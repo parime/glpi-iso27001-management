@@ -64,7 +64,7 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
     /** Champs stables de chaque classe, dans l'ordre des pages. */
     private const FIELDS = [
         Risk::class                 => ['id', 'entities_id', 'title', 'users_id', 'risk_level', 'residual_level'],
-        SupplierRisk::class         => ['id', 'entities_id', 'title', 'suppliers_id', 'risk_level'],
+        SupplierRisk::class         => ['id', 'entities_id', 'title', 'suppliers_id', 'risk_level', 'users_id'],
         Control::class              => ['id', 'code'],
         ControlTest::class          => ['id', 'plugin_grcmanager_controls_id', 'test_date', 'result'],
         BusinessProcess::class      => [

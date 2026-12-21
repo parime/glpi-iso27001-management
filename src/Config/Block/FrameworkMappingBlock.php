@@ -23,15 +23,20 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Config\Tab\FrameworksTab;
+use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\FrameworkMapping;
 use GlpiPlugin\Grcmanager\Services\Mapping\FrameworkCodes;
 use GlpiPlugin\Grcmanager\Services\Mapping\FrameworkMappingCsv;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalDocumentReader;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalMappingImport;
 use Html;
 use Session;
 
 /**
  * Issue #1448 : tables de correspondance entre deux référentiels quelconques, sans passer par
- * l'Annexe A. Import d'un fichier CSV (référentiels source et cible, source publiée et licence de la
+ * l'Annexe A. Import d'un fichier CSV ou, depuis le lot 3, d'une table publiée au format OSCAL
+ * (OscalMappingImport) (référentiels source et cible, source publiée et licence de la
  * table), analyse avec les lignes rejetées et un aperçu, puis import confirmé ; rien n'est
  * enregistré avant la confirmation. Liste des tables et suppression ; la recherche des
  * correspondances d'une exigence et le détail d'une table sont dans la rubrique « Réglementations »
@@ -133,18 +138,38 @@ final class FrameworkMappingBlock extends ConfigBlock
         $uploaded = is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK
             && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= 2 * 1024 * 1024;
         if ($error === '' && !$uploaded) {
-            $error = __('Choose a CSV file of 2 MB at most.', 'grcmanager');
+            $error = __('Choose a CSV or OSCAL file of 2 MB at most.', 'grcmanager');
         }
         if ($error !== '') {
             Session::addMessageAfterRedirect(htmlescape($error), false, ERROR);
             Html::redirect(self::url());
         }
         $content = (string) file_get_contents((string) $file['tmp_name']);
-        if (!mb_check_encoding($content, 'UTF-8')) {
-            // Fichier enregistré par un tableur en Windows-1252 (Excel en français).
-            $content = mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
+        $filename = (string) ($file['name'] ?? '');
+        $sourceReference = mb_substr(trim((string) ($_POST['source_reference'] ?? '')), 0, 255);
+        $oscal = OscalDocumentReader::detect($content, $filename) !== '';
+        if ($oscal) {
+            // Lot 3 : table publiée au format OSCAL (JSON, XML ou YAML), validée contre le schéma officiel.
+            $parsed = OscalMappingImport::parse(
+                $content,
+                $filename,
+                FrameworkCodes::codes($source),
+                FrameworkCodes::codes($target),
+                FrameworkCodes::oscalIds($source),
+                FrameworkCodes::oscalIds($target)
+            );
+            $sourceReference = $sourceReference !== '' ? $sourceReference : $parsed['title'];
+        } else {
+            if (!mb_check_encoding($content, 'UTF-8')) {
+                // Fichier enregistré par un tableur en Windows-1252 (Excel en français).
+                $content = mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
+            }
+            $parsed = FrameworkMappingCsv::parse(
+                $content,
+                FrameworkCodes::codes($source),
+                FrameworkCodes::codes($target)
+            );
         }
-        $parsed = FrameworkMappingCsv::parse($content, FrameworkCodes::codes($source), FrameworkCodes::codes($target));
         unset($content);
         $errors = [];
         foreach ($parsed['errors'] as $rejected) {
@@ -155,7 +180,7 @@ final class FrameworkMappingBlock extends ConfigBlock
             'name'             => $name,
             'source_framework' => $source,
             'target_framework' => $target,
-            'source_reference' => mb_substr(trim((string) ($_POST['source_reference'] ?? '')), 0, 255),
+            'source_reference' => $sourceReference,
             'licence'          => mb_substr(trim((string) ($_POST['licence'] ?? '')), 0, 255),
             'comment'          => trim((string) ($_POST['comment'] ?? '')),
         ];
@@ -166,6 +191,7 @@ final class FrameworkMappingBlock extends ConfigBlock
             'rejected' => count($parsed['errors']),
             'view'     => [
                 'token'            => $token,
+                'oscal'            => $oscal,
                 'name'             => $name,
                 'source'           => $available[$source],
                 'target'           => $available[$target],
@@ -270,7 +296,37 @@ final class FrameworkMappingBlock extends ConfigBlock
                 __('More than %s pairs: the following lines were not read.', 'grcmanager'),
                 $detail
             ),
-            default                                         => $reason,
+            // Lot 3 : table OSCAL.
+            OscalMappingImport::ERROR_NOT_MAPPING           => __(
+                'The file is not an OSCAL correspondence table: the "mapping-collection" object is missing.',
+                'grcmanager'
+            ),
+            OscalMappingImport::ERROR_SCHEMA                => sprintf(
+                __('Not compliant with the OSCAL %1$s mapping schema: %2$s', 'grcmanager'),
+                OscalBuilder::OSCAL_VERSION,
+                $detail
+            ),
+            OscalMappingImport::ERROR_NO_RELATIONSHIP       => __(
+                'The table states that these requirements are not related (no-relationship): not imported.',
+                'grcmanager'
+            ),
+            OscalMappingImport::ERROR_UNKNOWN_RELATIONSHIP  => sprintf(
+                __(
+                    'Unknown OSCAL relationship: %s (expected: equal-to, equivalent-to, subset-of, superset-of'
+                    . ' or intersects-with).',
+                    'grcmanager'
+                ),
+                $detail
+            ),
+            OscalMappingImport::ERROR_NOT_CONTROL           => sprintf(
+                __(
+                    'Only whole controls can be linked, not parts of their text: %s',
+                    'grcmanager'
+                ),
+                $detail
+            ),
+            // Lecture du fichier OSCAL (JSON, XML, YAML) : mêmes messages que l'import d'un catalogue.
+            default                                         => CustomFramework::errorLabel($reason, $detail),
         };
     }
 }

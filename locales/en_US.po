@@ -65699,6 +65699,548 @@ msgstr ""
 msgid "Component"
 msgstr "Component"
 
+msgid ""
+"A table published in the OSCAL Control Mapping format (JSON, XML or YAML "
+"file, \"mapping-collection\" object) is also accepted. It is checked against "
+"the official NIST schema; its relationships equal-to and equivalent-to, "
+"subset-of, superset-of and intersects-with are kept. Controls imported from "
+"an OSCAL catalog are recognised by their OSCAL identifier. The addresses of "
+"the catalogs named in the file are never opened: choose the two frameworks "
+"above."
+msgstr ""
+"A table published in the OSCAL Control Mapping format (JSON, XML or YAML "
+"file, \"mapping-collection\" object) is also accepted. It is checked against "
+"the official NIST schema; its relationships equal-to and equivalent-to, "
+"subset-of, superset-of and intersects-with are kept. Controls imported from "
+"an OSCAL catalog are recognised by their OSCAL identifier. The addresses of "
+"the catalogs named in the file are never opened: choose the two frameworks "
+"above."
+
+msgid "Choose a CSV or OSCAL file of 2 MB at most."
+msgstr "Choose a CSV or OSCAL file of 2 MB at most."
+
+msgid "Not compliant with the OSCAL %1$s mapping schema: %2$s"
+msgstr "Not compliant with the OSCAL %1$s mapping schema: %2$s"
+
+msgid "OSCAL Control Mapping model (NIST reference)"
+msgstr "OSCAL Control Mapping model (NIST reference)"
+
+msgid "OSCAL correspondence table"
+msgstr "OSCAL correspondence table"
+
+msgid "OSCAL entry"
+msgstr "OSCAL entry"
+
+msgid "Only whole controls can be linked, not parts of their text: %s"
+msgstr "Only whole controls can be linked, not parts of their text: %s"
+
+msgid ""
+"The file is not an OSCAL correspondence table: the \"mapping-collection\" "
+"object is missing."
+msgstr ""
+"The file is not an OSCAL correspondence table: the \"mapping-collection\" "
+"object is missing."
+
+msgid ""
+"The table states that these requirements are not related (no-relationship): "
+"not imported."
+msgstr ""
+"The table states that these requirements are not related (no-relationship): "
+"not imported."
+
+msgid ""
+"Unknown OSCAL relationship: %s (expected: equal-to, equivalent-to, subset-"
+"of, superset-of or intersects-with)."
+msgstr ""
+"Unknown OSCAL relationship: %s (expected: equal-to, equivalent-to, subset-"
+"of, superset-of or intersects-with)."
+
+msgid "%d requirement(s) of the assessment filled from the projection."
+msgstr "%d requirement(s) of the assessment filled from the projection."
+
+msgid "Assessment of"
+msgstr "Assessment of"
+
+msgid "Choose two different frameworks."
+msgstr "Choose two different frameworks."
+
+msgid "Copy the checked levels into the assessment of %s"
+msgstr "Copy the checked levels into the assessment of %s"
+
+msgid "Copy the deduced level of %s"
+msgstr "Copy the deduced level of %s"
+
+msgid "Copy the deduced levels into the requirements not yet assessed?"
+msgstr "Copy the deduced levels into the requirements not yet assessed?"
+
+msgid "Correspondence tables used:"
+msgstr "Correspondence tables used:"
+
+msgid "Deduced from"
+msgstr "Deduced from"
+
+msgid "Deduced from %1$s (%2$s) through the correspondence tables."
+msgstr "Deduced from %1$s (%2$s) through the correspondence tables."
+
+msgid "Deduced level"
+msgstr "Deduced level"
+
+msgid ""
+"Met: a requirement of the source that fully covers it (equivalent, or "
+"broader) is implemented. Partially met: a linked requirement is implemented "
+"or in progress without covering it fully. Nothing is changed in either "
+"assessment by this preview."
+msgstr ""
+"Met: a requirement of the source that fully covers it (equivalent, or "
+"broader) is implemented. Partially met: a linked requirement is implemented "
+"or in progress without covering it fully. Nothing is changed in either "
+"assessment by this preview."
+
+msgid "No correspondence"
+msgstr "No correspondence"
+
+msgid ""
+"No correspondence table links %1$s and %2$s: import one in the settings of "
+"the plugin (Frameworks tab)."
+msgstr ""
+"No correspondence table links %1$s and %2$s: import one in the settings of "
+"the plugin (Frameworks tab)."
+
+msgid ""
+"No framework with its own assessment is enabled: enable ISO 27001 or a "
+"custom framework."
+msgstr ""
+"No framework with its own assessment is enabled: enable ISO 27001 or a "
+"custom framework."
+
+msgid "Not assessed in the source"
+msgstr "Not assessed in the source"
+
+msgid ""
+"Only requirements not yet assessed can be checked: an existing assessment is "
+"never replaced. The comment of each copied requirement says where the level "
+"comes from."
+msgstr ""
+"Only requirements not yet assessed can be checked: an existing assessment is "
+"never replaced. The comment of each copied requirement says where the level "
+"comes from."
+
+msgid "Project an assessment onto another framework"
+msgstr "Project an assessment onto another framework"
+
+msgid "Projected onto"
+msgstr "Projected onto"
+
+msgid ""
+"See what the assessment of a framework gives for another one, through the "
+"imported correspondence tables: deduced level of each requirement, the "
+"requirements it comes from, and the requirements without correspondence. "
+"Only ISO 27001 (Statement of Applicability of the active entity) and custom "
+"frameworks have their own assessment and can be projected."
+msgstr ""
+"See what the assessment of a framework gives for another one, through the "
+"imported correspondence tables: deduced level of each requirement, the "
+"requirements it comes from, and the requirements without correspondence. "
+"Only ISO 27001 (Statement of Applicability of the active entity) and custom "
+"frameworks have their own assessment and can be projected."
+
+msgid "Without valid evidence"
+msgstr "Without valid evidence"
+
+msgid "You cannot change the assessment of this custom framework."
+msgstr "You cannot change the assessment of this custom framework."
+
+msgid "Requirement met"
+msgstr "Requirement met"
+
+msgid "Requirement partially met"
+msgstr "Requirement partially met"
+
+msgid "Requirement not met"
+msgstr "Requirement not met"
+
+msgid "Assessment in the target framework"
+msgstr "Assessment in the target framework"
+
+msgid ""
+"Cloud services: the cloud-specific ISO/IEC 27017 controls, their references "
+"on the controls and their state deduced from Annex A. Requires ISO 27001. "
+"Disabled by default."
+msgstr ""
+"Cloud services: the cloud-specific ISO/IEC 27017 controls, their references "
+"on the controls and their state deduced from Annex A. Requires ISO 27001. "
+"Disabled by default."
+
+msgid ""
+"Personal data in the public cloud: the ISO/IEC 27018 privacy principles for "
+"processors, their references on the controls and their state deduced from "
+"Annex A. Requires ISO 27001. Disabled by default."
+msgstr ""
+"Personal data in the public cloud: the ISO/IEC 27018 privacy principles for "
+"processors, their references on the controls and their state deduced from "
+"Annex A. Requires ISO 27001. Disabled by default."
+
+msgid "ISO 27017 cloud controls"
+msgstr "ISO 27017 cloud controls"
+
+msgid "ISO 27018 privacy principles"
+msgstr "ISO 27018 privacy principles"
+
+msgid "ISO/IEC 27017:2026: Security of cloud services"
+msgstr "ISO/IEC 27017:2026: Security of cloud services"
+
+msgid ""
+"Cloud-specific controls that complete ISO 27001 Annex A, whose state is "
+"deduced from the linked Annex A controls. The last column links to the "
+"modules of this plugin that already help meet them."
+msgstr ""
+"Cloud-specific controls that complete ISO 27001 Annex A, whose state is "
+"deduced from the linked Annex A controls. The last column links to the "
+"modules of this plugin that already help meet them."
+
+msgid ""
+"ISO/IEC 27017:2026 is protected by copyright: only its control numbers are "
+"used here; summaries and the mapping to ISO 27001 Annex A are written by "
+"this project, which is not affiliated with ISO or IEC. Import the text you "
+"hold as a custom framework."
+msgstr ""
+"ISO/IEC 27017:2026 is protected by copyright: only its control numbers are "
+"used here; summaries and the mapping to ISO 27001 Annex A are written by "
+"this project, which is not affiliated with ISO or IEC. Import the text you "
+"hold as a custom framework."
+
+msgid "ISO/IEC 27018:2025: Personal data in the public cloud"
+msgstr "ISO/IEC 27018:2025: Personal data in the public cloud"
+
+msgid ""
+"Controls for cloud providers acting as processors, grouped by privacy "
+"principle (PII.1 to PII.11 follow the order of the ISO/IEC 29100 principles; "
+"they are references of this project, not the numbers of the standard). The "
+"last column links to the modules of this plugin that already help meet them."
+msgstr ""
+"Controls for cloud providers acting as processors, grouped by privacy "
+"principle (PII.1 to PII.11 follow the order of the ISO/IEC 29100 principles; "
+"they are references of this project, not the numbers of the standard). The "
+"last column links to the modules of this plugin that already help meet them."
+
+msgid ""
+"ISO/IEC 27018:2025 is protected by copyright: no text of the standard is "
+"used here; summaries and the mapping to ISO 27001 Annex A are written by "
+"this project, which is not affiliated with ISO or IEC. Import the text you "
+"hold as a custom framework."
+msgstr ""
+"ISO/IEC 27018:2025 is protected by copyright: no text of the standard is "
+"used here; summaries and the mapping to ISO 27001 Annex A are written by "
+"this project, which is not affiliated with ISO or IEC. Import the text you "
+"hold as a custom framework."
+
+msgid "An external provider, or a customer recorded as a GLPI supplier."
+msgstr "An external provider, or a customer recorded as a GLPI supplier."
+
+msgid "Choose a supplier you can view."
+msgstr "Choose a supplier you can view."
+
+msgid "Choose what happened."
+msgstr "Choose what happened."
+
+msgid "Condition on reception"
+msgstr "Condition on reception"
+
+msgid ""
+"Creates a nonconformity attached to ISO 9001 (clause 8.5.3) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Creates a nonconformity attached to ISO 9001 (clause 8.5.3) to follow the "
+"corrective action. Save your changes first."
+
+#, php-format
+msgid "Customer or external provider property: %s"
+msgstr "Customer or external provider property: %s"
+
+msgid "Damage"
+msgstr "Damage"
+
+msgid "Delete this event?"
+msgstr "Delete this event?"
+
+msgid "Describe the property entrusted."
+msgstr "Describe the property entrusted."
+
+msgid "Describe what happened and what is done."
+msgstr "Describe what happened and what is done."
+
+msgid ""
+"E.g. test server lent by the customer, customer plans, supplier measuring "
+"tool, licence provided by the customer."
+msgstr ""
+"E.g. test server lent by the customer, customer plans, supplier measuring "
+"tool, licence provided by the customer."
+
+msgid "Entrusted property held"
+msgstr "Entrusted property held"
+
+msgid ""
+"Equipment, software, documents or data lent by customers or external "
+"providers: condition on reception, protection, losses and damage, return."
+msgstr ""
+"Equipment, software, documents or data lent by customers or external "
+"providers: condition on reception, protection, losses and damage, return."
+
+msgid "Event recorded for the property."
+msgstr "Event recorded for the property."
+
+msgid "External provider"
+msgstr "External provider"
+
+msgid "Give the date of the return."
+msgstr "Give the date of the return."
+
+msgid "Held, under our responsibility"
+msgstr "Held, under our responsibility"
+
+msgid ""
+"ISO 9001, clause 8.5.3 (property belonging to customers or external "
+"providers)"
+msgstr ""
+"ISO 9001, clause 8.5.3 (property belonging to customers or external "
+"providers)"
+
+msgid "Item in the GLPI inventory"
+msgstr "Item in the GLPI inventory"
+
+msgid "Leave empty if the owner has not been informed yet."
+msgstr "Leave empty if the owner has not been informed yet."
+
+msgid ""
+"Link an existing nonconformity when the property was lost, damaged or found "
+"unusable."
+msgstr ""
+"Link an existing nonconformity when the property was lost, damaged or found "
+"unusable."
+
+msgid ""
+"Lists the property that customers or external providers entrust to the "
+"organisation (equipment, software, documents, data), so that it is "
+"identified, checked on reception, protected while it is in your care and "
+"returned, and so that the owner is informed of any loss or damage."
+msgstr ""
+"Lists the property that customers or external providers entrust to the "
+"organisation (equipment, software, documents, data), so that it is "
+"identified, checked on reception, protected while it is in your care and "
+"returned, and so that the owner is informed of any loss or damage."
+
+msgid "Losses, damage and unusable property"
+msgstr "Losses, damage and unusable property"
+
+msgid "Lost or unusable"
+msgstr "Lost or unusable"
+
+msgid "Name the owner: a GLPI supplier, or the name of the customer."
+msgstr "Name the owner: a GLPI supplier, or the name of the customer."
+
+msgid "No entrusted property recorded here."
+msgstr "No entrusted property recorded here."
+
+msgid "Not informed yet"
+msgstr "Not informed yet"
+
+msgid ""
+"Optional: the computer, device, software or document of the inventory that "
+"is this property."
+msgstr ""
+"Optional: the computer, device, software or document of the inventory that "
+"is this property."
+
+msgid "Owner (GLPI supplier)"
+msgstr "Owner (GLPI supplier)"
+
+msgid "Owner (name)"
+msgstr "Owner (name)"
+
+msgid "Owner informed"
+msgstr "Owner informed"
+
+msgid "Owner informed on"
+msgstr "Owner informed on"
+
+msgid "Owner type"
+msgstr "Owner type"
+
+msgid "Person responsible"
+msgstr "Person responsible"
+
+msgid "Planned return"
+msgstr "Planned return"
+
+msgid "Property and owner"
+msgstr "Property and owner"
+
+msgid "Property entrusted"
+msgstr "Property entrusted"
+
+#, php-format
+msgid "Property entrusted: %s"
+msgstr "Property entrusted: %s"
+
+msgid "Property owner"
+msgstr "Property owner"
+
+msgid "Protection agreed"
+msgstr "Protection agreed"
+
+msgid "Reception and protection"
+msgstr "Reception and protection"
+
+msgid "Record a property received"
+msgstr "Record a property received"
+
+msgid "Record an event"
+msgstr "Record an event"
+
+msgid ""
+"Record each loss, damage or property found unusable, what is done about it "
+"and when the owner was informed. Attach photos and reports in the Documents "
+"tab."
+msgstr ""
+"Record each loss, damage or property found unusable, what is done about it "
+"and when the owner was informed. Attach photos and reports in the Documents "
+"tab."
+
+msgid ""
+"Record each property received, with its owner (a GLPI supplier, or the name "
+"of the customer) and, when it is in the GLPI inventory, the item concerned. "
+"Note its condition on reception, the protection agreed and the planned "
+"return. Record any loss, damage or unusable property in the dedicated tab "
+"with the date the owner was informed, attach the evidence as documents and "
+"create or link a nonconformity. Personal data entrusted by a customer is "
+"also described in the record of processing activities. Nothing is changed "
+"automatically."
+msgstr ""
+"Record each property received, with its owner (a GLPI supplier, or the name "
+"of the customer) and, when it is in the GLPI inventory, the item concerned. "
+"Note its condition on reception, the protection agreed and the planned "
+"return. Record any loss, damage or unusable property in the dedicated tab "
+"with the date the owner was informed, attach the evidence as documents and "
+"create or link a nonconformity. Personal data entrusted by a customer is "
+"also described in the record of processing activities. Nothing is changed "
+"automatically."
+
+msgid "Record the loss or the unusable property in the events tab first."
+msgstr "Record the loss or the unusable property in the events tab first."
+
+msgid "Record when the owner was informed of each event first."
+msgstr "Record when the owner was informed of each event first."
+
+msgid "Returned on"
+msgstr "Returned on"
+
+msgid "Returned to its owner"
+msgstr "Returned to its owner"
+
+msgid ""
+"Storage, access, confidentiality or use conditions agreed with the owner."
+msgstr ""
+"Storage, access, confidentiality or use conditions agreed with the owner."
+
+msgid "The owner cannot be informed before the event."
+msgstr "The owner cannot be informed before the event."
+
+msgid "The owner cannot be informed in the future."
+msgstr "The owner cannot be informed in the future."
+
+#, php-format
+msgid ""
+"The owner has not been informed of %d event(s) yet: record the date in the "
+"events tab."
+msgstr ""
+"The owner has not been informed of %d event(s) yet: record the date in the "
+"events tab."
+
+msgid "The planned return cannot precede the reception."
+msgstr "The planned return cannot precede the reception."
+
+msgid "The planned return date has passed."
+msgstr "The planned return date has passed."
+
+msgid "The return cannot precede the reception."
+msgstr "The return cannot precede the reception."
+
+msgid ""
+"The status never changes by itself. Returned requires the return date; lost "
+"or unusable requires the event; both require the owner to be informed of "
+"every event."
+msgstr ""
+"The status never changes by itself. Returned requires the return date; lost "
+"or unusable requires the event; both require the owner to be informed of "
+"every event."
+
+msgid "Unusable"
+msgstr "Unusable"
+
+msgid "What happened, the consequences for the owner and what is done."
+msgstr "What happened, the consequences for the owner and what is done."
+
+msgid ""
+"What was checked on reception: completeness, visible damage, serial number, "
+"version."
+msgstr ""
+"What was checked on reception: completeness, visible damage, serial number, "
+"version."
+
+msgid "When the owner is not a GLPI supplier, e.g. the name of the customer."
+msgstr "When the owner is not a GLPI supplier, e.g. the name of the customer."
+
+msgid "Customer or external provider property"
+msgid_plural "Customer or external provider property"
+msgstr[0] "Customer or external provider property"
+msgstr[1] "Customer or external provider property"
+
+msgid "This threat is already linked to a risk of the register."
+msgstr "This threat is already linked to a risk of the register."
+
+msgid "You are not allowed to create a risk in the entity of this application."
+msgstr ""
+"You are not allowed to create a risk in the entity of this application."
+
+msgid "%1$s: %2$s on %3$s"
+msgstr "%1$s: %2$s on %3$s"
+
+msgid "Measure chosen: %s"
+msgstr "Measure chosen: %s"
+
+msgid "Created from the threat analysis (STRIDE) of the application \"%s\"."
+msgstr "Created from the threat analysis (STRIDE) of the application \"%s\"."
+
+msgid "Threat analysis (STRIDE): %s"
+msgstr "Threat analysis (STRIDE): %s"
+
+msgid "Risk created from the threat: complete its assessment."
+msgstr "Risk created from the threat: complete its assessment."
+
+msgid "Export the analysis as PDF"
+msgstr "Export the analysis as PDF"
+
+msgid ""
+"Create a risk of the register from this threat, then complete its assessment"
+msgstr ""
+"Create a risk of the register from this threat, then complete its assessment"
+
+msgid ""
+"Threat analysis of the application with the STRIDE grid, evidence for "
+"controls %s."
+msgstr ""
+"Threat analysis of the application with the STRIDE grid, evidence for "
+"controls %s."
+
+msgid "Source of the categories: %s"
+msgstr "Source of the categories: %s"
+
+msgid "Generated by %s"
+msgstr "Generated by %s"
+
+msgid "Threats by STRIDE category"
+msgstr "Threats by STRIDE category"
+
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
 

@@ -69,6 +69,15 @@ class ThreatModel extends CommonGLPI
         return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/threatmodel.form.php';
     }
 
+    /** Issue #1701 : rapport PDF de l'analyse d'une application. */
+    public static function getPdfURL(int $appliancesId): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/threatmodel.pdf.php?appliances_id='
+            . $appliancesId;
+    }
+
     public static function canView(): bool
     {
         return (bool) Session::haveRight(self::RIGHTNAME, READ) && (bool) Appliance::canView();
@@ -302,6 +311,93 @@ class ThreatModel extends CommonGLPI
     }
 
     /**
+     * Issue #1701 : la personne peut créer un risque du registre depuis une menace (droit de création
+     * des risques, menace pas encore liée à un risque).
+     */
+    public static function canCreateRisk(): bool
+    {
+        return self::canView() && (bool) Risk::canCreate();
+    }
+
+    /**
+     * Issue #1701 : crée un risque du registre prérempli depuis une menace de l'application (titre,
+     * description, mesure retenue, application) et le lie à la menace. L'appelant a vérifié la
+     * lecture de la rubrique et la visibilité de l'application ; le droit de créer un risque dans
+     * l'entité est vérifié ici.
+     *
+     * @return int|string identifiant du risque créé, ou message d'erreur
+     */
+    public static function createRisk(int $appliancesId, int $threatId): int|string
+    {
+        global $DB;
+
+        if (!self::belongsTo($threatId, $appliancesId)) {
+            return __('This threat does not belong to the application.', 'grcmanager');
+        }
+        $threat = $DB->request(['FROM' => ThreatModelTables::THREATS, 'WHERE' => ['id' => $threatId]])->current();
+        if ((int) $threat['plugin_grcmanager_risks_id'] > 0) {
+            return __('This threat is already linked to a risk of the register.', 'grcmanager');
+        }
+        $risk = new Risk();
+        $input = self::riskInput($appliancesId, $threat);
+        if (!Risk::canCreate() || !$risk->can(-1, CREATE, $input)) {
+            return __('You are not allowed to create a risk in the entity of this application.', 'grcmanager');
+        }
+        $riskId = (int) $risk->add($input);
+        if ($riskId <= 0) {
+            return __('The risk could not be created.', 'grcmanager');
+        }
+        $DB->update(ThreatModelTables::THREATS, [
+            'plugin_grcmanager_risks_id' => $riskId,
+            'date_mod'                   => (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')),
+        ], ['id' => $threatId]);
+
+        return $riskId;
+    }
+
+    /**
+     * Champs du risque créé depuis une menace : catégorie « technique », statut « identifié »,
+     * entité de l'application (ou entité active si celle de l'application n'est visible que par
+     * récursivité).
+     *
+     * @param array<string, mixed> $threat
+     * @return array<string, mixed>
+     */
+    private static function riskInput(int $appliancesId, array $threat): array
+    {
+        $appliance = new Appliance();
+        $appliance->getFromDB($appliancesId);
+        $entity = (int) $appliance->fields['entities_id'];
+        if (!Session::haveAccessToEntity($entity)) {
+            $entity = (int) Session::getActiveEntity();
+        }
+        $category = self::categoryLabels()[(string) $threat['category']] ?? (string) $threat['category'];
+        $title = sprintf(
+            __('%1$s: %2$s on %3$s', 'grcmanager'),
+            (string) $appliance->fields['name'],
+            $category,
+            (string) $threat['component']
+        );
+        $parts = [(string) $threat['description']];
+        if (trim((string) ($threat['mitigation'] ?? '')) !== '') {
+            $parts[] = sprintf(__('Measure chosen: %s', 'grcmanager'), (string) $threat['mitigation']);
+        }
+        $parts[] = sprintf(
+            __('Created from the threat analysis (STRIDE) of the application "%s".', 'grcmanager'),
+            (string) $appliance->fields['name']
+        );
+
+        return [
+            'title'        => mb_substr($title, 0, 255),
+            'description'  => implode("\n\n", $parts),
+            'category'     => 'technical',
+            'entities_id'  => $entity,
+            'is_recursive' => 0,
+            'status'       => 'identified',
+        ];
+    }
+
+    /**
      * Enregistre une revue datée de l'analyse, avec le nombre de menaces et de menaces ouvertes à
      * cette date. L'appelant a vérifié les droits.
      */
@@ -431,10 +527,44 @@ class ThreatModel extends CommonGLPI
             'can_update'    => self::canDo(UPDATE),
             'can_purge'     => self::canDo(PURGE),
             'action'        => self::getFormURL(),
+            'can_add_risk'  => self::canCreateRisk(),
+            'pdf_url'       => self::getPdfURL($appliancesId),
             'source_url'    => Rules::SOURCE_URL,
             'sheet_url'     => TabLink::forItem(Appliance::class, $appliancesId, ApplicationSecurity::class),
             'has_sheet'     => ApplicationSecurity::getForAppliance($appliancesId) !== null,
         ];
+    }
+
+    /**
+     * Issue #1701 : rapport PDF (HTML pour Dompdf) de l'analyse d'une application visible : menaces
+     * par catégorie STRIDE, mesures, statuts, risques liés et revues, preuve pour A.8.25 à A.8.27.
+     */
+    public static function renderPdf(int $appliancesId): string
+    {
+        $appliance = new Appliance();
+        $appliance->getFromDB($appliancesId);
+        $data = self::tabData($appliancesId);
+        $byCategory = array_fill_keys(array_keys($data['categories']), []);
+        foreach ($data['threats'] as $threat) {
+            $byCategory[$threat['category']][] = $threat;
+        }
+
+        return TemplateRenderer::getInstance()->render('@grcmanager/pdf/threat_model_report.html.twig', [
+            'report_title'       => sprintf(
+                __('Threat analysis (STRIDE): %s', 'grcmanager'),
+                (string) $appliance->fields['name']
+            ),
+            'generated_at_label' => sprintf(
+                __('Generated on %s', 'grcmanager'),
+                Html::convDateTime((string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')))
+            ),
+            'perimeter'          => EntityPerimeter::isMultiEntity()
+                ? (string) Dropdown::getDropdownName('glpi_entities', (int) $appliance->fields['entities_id'])
+                : '',
+            'generated_by'       => getUserName((int) Session::getLoginUserID()),
+            'by_category'        => $byCategory,
+            'controls'           => implode(', ', self::CONTROL_CODES),
+        ] + $data);
     }
 
     // ------------------------------------------------------------------ Preuve.

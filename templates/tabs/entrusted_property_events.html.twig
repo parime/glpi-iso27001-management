@@ -1,0 +1,110 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1691 : onglet d'un bien confié : pertes, dommages et biens devenus inutilisables, datés, avec la
+   date à laquelle le propriétaire a été prévenu. Voir EntrustedProperty::displayTabContentForItem() ;
+   envois vers front/entrustedproperty.form.php. #}
+<div id="grc-entrusted-events">
+   <p class="text-muted">
+      <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Record each loss, damage or property found unusable, what is done about it and when the owner was informed. Attach photos and reports in the Documents tab.', 'grcmanager') }}
+   </p>
+
+   {% if events is empty %}
+      <p class="text-muted">{{ __('Nothing recorded yet.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="table-responsive mb-3">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Date') }}</th>
+                  <th>{{ __('What happened', 'grcmanager') }}</th>
+                  <th>{{ __('Description') }}</th>
+                  <th>{{ __('Owner informed on', 'grcmanager') }}</th>
+                  {% if can_edit %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
+               </tr>
+            </thead>
+            <tbody>
+               {% for event in events %}
+                  <tr>
+                     <td>{{ event.date ? event.date|formatted_date : '-' }}</td>
+                     <td><span class="badge bg-{{ event.kind_style.color }}-subtle text-{{ event.kind_style.color }}-emphasis"><i class="ti {{ event.kind_style.icon }} me-1" aria-hidden="true"></i>{{ event.kind_label }}</span></td>
+                     <td>{{ event.description|nl2br }}</td>
+                     <td>
+                        {% if event.informed %}
+                           <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ event.informed|formatted_date }}</span>
+                        {% elseif can_edit %}
+                           <form method="post" action="{{ action }}" class="d-flex gap-1">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                              <input type="hidden" name="id" value="{{ property.getID() }}">
+                              <input type="hidden" name="records_id" value="{{ event.id }}">
+                              <label class="visually-hidden" for="grc-entrusted-informed-{{ event.id }}">{{ __('Owner informed on', 'grcmanager') }}</label>
+                              <input type="date" class="form-control form-control-sm" id="grc-entrusted-informed-{{ event.id }}" name="owner_informed_date" value="{{ today }}" max="{{ today }}" required>
+                              <button type="submit" name="inform_owner" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-bell-ringing me-1" aria-hidden="true"></i>{{ __('Owner informed', 'grcmanager') }}</button>
+                           </form>
+                        {% else %}
+                           <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-bell-ringing me-1" aria-hidden="true"></i>{{ __('Not informed yet', 'grcmanager') }}</span>
+                        {% endif %}
+                     </td>
+                     {% if can_edit %}
+                        <td>
+                           <form method="post" action="{{ action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                              <input type="hidden" name="id" value="{{ property.getID() }}">
+                              <input type="hidden" name="records_id" value="{{ event.id }}">
+                              <button type="submit" name="delete_record" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete') }}" aria-label="{{ __('Delete') }}" onclick="return confirm({{ __('Delete this event?', 'grcmanager')|json_encode }});"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                           </form>
+                        </td>
+                     {% endif %}
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+
+   {% if can_edit %}
+      <div class="card">
+         <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Record an event', 'grcmanager') }}</h4></div>
+         <div class="card-body">
+            <form method="post" action="{{ action }}" class="row g-2">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+               <input type="hidden" name="id" value="{{ property.getID() }}">
+               <div class="col-md-4">
+                  <label class="form-label" for="grc-entrusted-kind">{{ __('What happened', 'grcmanager') }}</label>
+                  <select class="form-select" id="grc-entrusted-kind" name="kind" required>
+                     {% for value, label in kinds %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                  </select>
+               </div>
+               <div class="col-md-4">
+                  <label class="form-label" for="grc-entrusted-date">{{ __('Date') }}</label>
+                  <input type="date" class="form-control" id="grc-entrusted-date" name="event_date" value="{{ today }}" max="{{ today }}" required>
+               </div>
+               <div class="col-md-4">
+                  <label class="form-label" for="grc-entrusted-informed">{{ __('Owner informed on', 'grcmanager') }}</label>
+                  <input type="date" class="form-control" id="grc-entrusted-informed" name="owner_informed_date" max="{{ today }}">
+                  <div class="form-hint">{{ __('Leave empty if the owner has not been informed yet.', 'grcmanager') }}</div>
+               </div>
+               <div class="col-12">
+                  <label class="form-label" for="grc-entrusted-description">{{ __('Description') }}</label>
+                  <textarea class="form-control" id="grc-entrusted-description" name="description" rows="3" required></textarea>
+                  <div class="form-hint">{{ __('What happened, the consequences for the owner and what is done.', 'grcmanager') }}</div>
+               </div>
+               <div class="col-12">
+                  <button type="submit" name="add_record" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Add') }}</button>
+               </div>
+            </form>
+         </div>
+      </div>
+   {% endif %}
+</div>
