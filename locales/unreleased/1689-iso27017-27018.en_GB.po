@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Cloud services: the cloud-specific ISO/IEC 27017 controls, their references on the controls and their state deduced from Annex A. Requires ISO 27001. Disabled by default."
+msgstr "Cloud services: the cloud-specific ISO/IEC 27017 controls, their references on the controls and their state deduced from Annex A. Requires ISO 27001. Disabled by default."
+
+msgid "Personal data in the public cloud: the ISO/IEC 27018 privacy principles for processors, their references on the controls and their state deduced from Annex A. Requires ISO 27001. Disabled by default."
+msgstr "Personal data in the public cloud: the ISO/IEC 27018 privacy principles for processors, their references on the controls and their state deduced from Annex A. Requires ISO 27001. Disabled by default."
+
+msgid "ISO 27017 cloud controls"
+msgstr "ISO 27017 cloud controls"
+
+msgid "ISO 27018 privacy principles"
+msgstr "ISO 27018 privacy principles"
+
+msgid "ISO/IEC 27017:2026: Security of cloud services"
+msgstr "ISO/IEC 27017:2026: Security of cloud services"
+
+msgid "Cloud-specific controls that complete ISO 27001 Annex A, whose state is deduced from the linked Annex A controls. The last column links to the modules of this plugin that already help meet them."
+msgstr "Cloud-specific controls that complete ISO 27001 Annex A, whose state is deduced from the linked Annex A controls. The last column links to the modules of this plugin that already help meet them."
+
+msgid "ISO/IEC 27017:2026 is protected by copyright: only its control numbers are used here; summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC. Import the text you hold as a custom framework."
+msgstr "ISO/IEC 27017:2026 is protected by copyright: only its control numbers are used here; summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC. Import the text you hold as a custom framework."
+
+msgid "ISO/IEC 27018:2025: Personal data in the public cloud"
+msgstr "ISO/IEC 27018:2025: Personal data in the public cloud"
+
+msgid "Controls for cloud providers acting as processors, grouped by privacy principle (PII.1 to PII.11 follow the order of the ISO/IEC 29100 principles; they are references of this project, not the numbers of the standard). The last column links to the modules of this plugin that already help meet them."
+msgstr "Controls for cloud providers acting as processors, grouped by privacy principle (PII.1 to PII.11 follow the order of the ISO/IEC 29100 principles; they are references of this project, not the numbers of the standard). The last column links to the modules of this plugin that already help meet them."
+
+msgid "ISO/IEC 27018:2025 is protected by copyright: no text of the standard is used here; summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC. Import the text you hold as a custom framework."
+msgstr "ISO/IEC 27018:2025 is protected by copyright: no text of the standard is used here; summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC. Import the text you hold as a custom framework."
