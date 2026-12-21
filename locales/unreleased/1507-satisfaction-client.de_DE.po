@@ -141,9 +141,6 @@ msgstr "Verantwortlich für die Nachverfolgung"
 msgid "Prefilled with the results of the satisfaction surveys of GLPI tickets for the period. Check them, then add the survey to keep them as evidence."
 msgstr "Vorausgefüllt mit den Ergebnissen der Zufriedenheitsumfragen der GLPI-Tickets des Zeitraums. Prüfen Sie sie und fügen Sie dann die Umfrage hinzu, um sie als Nachweis aufzubewahren."
 
-msgid "Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products and services and the decisions taken on them, customer satisfaction."
-msgstr "Qualitätsmanagement (ISO 9001): Messmittel und ihre Kalibrierung, nichtkonforme Produkte und Dienstleistungen und die dazu getroffenen Entscheidungen, Kundenzufriedenheit."
-
 msgid "Questionnaires sent"
 msgstr "Versendete Fragebögen"
 

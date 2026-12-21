@@ -35,6 +35,7 @@ use GlpiPlugin\Grcmanager\Services\Quality\NonconformingOutputRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\Traits\Iso9001ScopedTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
+use GlpiPlugin\Grcmanager\Traits\QualityStatusListTrait;
 use Html;
 use Log;
 use NetworkEquipment;
@@ -62,6 +63,7 @@ class NonconformingOutput extends NonconformingOutputBase
 {
     use Iso9001ScopedTrait;
     use QualityRegisterTrait;
+    use QualityStatusListTrait;
 
     public const RIGHTNAME = SectionRights::QUALITY;
 
@@ -107,6 +109,16 @@ class NonconformingOutput extends NonconformingOutputBase
             Rules::STATUS_DECIDED => __('Decided, treatment in progress', 'grcmanager'),
             Rules::STATUS_CLOSED  => __('Closed, treated', 'grcmanager'),
         ];
+    }
+
+    protected static function statusOf(mixed $value): string
+    {
+        return Rules::status($value);
+    }
+
+    protected static function statusStyleOf(string $status): array
+    {
+        return Rules::statusStyle($status);
     }
 
     /** @return array<string, string> */
@@ -660,19 +672,7 @@ class NonconformingOutput extends NonconformingOutputBase
     public function rawSearchOptions()
     {
         $table = self::getTable();
-        $tab = [['id' => 'common', 'name' => self::getTypeName(1)]];
-        $tab[] = [
-            'id' => 1, 'table' => $table, 'field' => 'name', 'name' => __('Product or service', 'grcmanager'),
-            'datatype' => 'itemlink', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number',
-            'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => self::SEARCH_STATUS, 'table' => $table, 'field' => 'status', 'name' => __('Status'),
-            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
-        ];
+        $tab = self::statusSearchOptions();
         $tab[] = [
             'id' => self::SEARCH_DECISION, 'table' => $table, 'field' => 'decision',
             'name' => __('Decision', 'grcmanager'), 'datatype' => 'specific',
@@ -728,9 +728,7 @@ class NonconformingOutput extends NonconformingOutputBase
     {
         $value = is_array($values) ? ($values[$field] ?? '') : $values;
         if ($field === 'status') {
-            $status = Rules::status($value);
-
-            return self::badge(self::statusLabels()[$status], Rules::statusStyle($status));
+            return self::statusBadge($value);
         }
         if ($field === 'decision') {
             $decision = Rules::decision($value);
@@ -769,63 +767,12 @@ class NonconformingOutput extends NonconformingOutputBase
         ];
     }
 
-    /**
-     * Nombre d'éléments par statut, des entités de la session ; rien sans le droit de la page.
-     *
-     * @return array<string, int>
-     */
-    public static function counts(): array
-    {
-        global $DB;
 
-        $counts = array_fill_keys(Rules::STATUSES, 0);
-        if (!self::canView()) {
-            return $counts;
-        }
-        foreach (
-            $DB->request([
-                'SELECT'  => ['status', 'COUNT' => 'id AS total'],
-                'FROM'    => self::getTable(),
-                'WHERE'   => EntityPerimeter::criteria(self::getTable()),
-                'GROUPBY' => ['status'],
-            ]) as $row
-        ) {
-            $counts[Rules::status($row['status'])] += (int) $row['total'];
-        }
-
-        return $counts;
-    }
-
-    /** Adresse de la liste filtrée sur un statut ($operator 'equals' ou 'notequals'), ou de toute la liste. */
-    public static function listUrl(string $status = '', string $operator = 'equals'): string
-    {
-        if ($status === '') {
-            return self::getSearchURL();
-        }
-
-        return self::getSearchURL() . '?' . http_build_query([
-            'criteria' => [['field' => self::SEARCH_STATUS, 'searchtype' => $operator, 'value' => $status]],
-            'reset'    => 'reset',
-        ]);
-    }
 
     /** Encadré de la liste : un compteur par statut, chacun menant à la liste filtrée. */
     public static function showOverview(): void
     {
-        $counts = self::counts();
-        $cards = [];
-        foreach (Rules::STATUSES as $status) {
-            $cards[] = [
-                'label' => self::statusLabels()[$status],
-                'count' => $counts[$status],
-                'style' => Rules::statusStyle($status),
-                'url'   => self::listUrl($status),
-            ];
-        }
-        TemplateRenderer::getInstance()->display('@grcmanager/nonconforming_output_overview.html.twig', [
-            'cards'   => $cards,
-            'add_url' => self::canCreate() ? self::getFormURL() : '',
-        ]);
+        self::displayStatusOverview('@grcmanager/nonconforming_output_overview.html.twig');
     }
 
     /**
