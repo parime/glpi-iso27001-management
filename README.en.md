@@ -293,8 +293,8 @@ from the **GRC Manager** tab of Administration > Profiles.
 
 The menu follows the **active standards** (**General** tab of the plugin configuration). Without
 ISO/IEC 27001 (ISO 9001 alone, for instance), the ISMS screens are no longer offered (Statement of
-Applicability, clauses 4 to 10 requirements, evidence pack, OSCAL export, HDS) and the common screens
-speak of the "management system" instead of the ISMS.
+Applicability, evidence pack, OSCAL export, HDS) and the common screens speak of the "management
+system" instead of the ISMS.
 
 ## Sensitive registers
 

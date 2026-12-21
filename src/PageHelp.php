@@ -431,7 +431,11 @@ class PageHelp
                         . 'procedure).',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 27001, clauses 4 to 10', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO 27001, clauses 4 to 10', 'grcmanager'),
+                    __('Clauses 4 to 10 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             'complianceobligation' => [
                 'purpose'   => __(

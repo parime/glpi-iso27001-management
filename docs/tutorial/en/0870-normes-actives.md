@@ -72,10 +72,11 @@ of the **Controls, audits and evidence** tab of the configuration. The help
 of these alerts, the copies of training quizzes and the recipients of GLPI notifications use this
 name. The start checklist does not require it.
 
-The other ISO/IEC 27001 screens follow the same rule: without the standard, the **clauses 4 to 10
-requirements**, the **evidence pack** for the auditor, the **OSCAL export** of the Statement of
-Applicability and the **HDS** framework (whose certification relies on ISO/IEC 27001: its box is
-greyed out like the Annex A one) are no longer offered, and their old addresses are refused. The
+The other ISO/IEC 27001 screens follow the same rule: without the standard, the **evidence pack**
+for the auditor, the **OSCAL export** of the Statement of Applicability and the **HDS** framework
+(whose certification relies on ISO/IEC 27001: its box is greyed out like the Annex A one) are no
+longer offered, and their old addresses are refused. Clauses 4 to 10, common to the management
+system standards, stay offered as **Management system requirements (clauses 4 to 10)**. The
 help of the common pages (context, compliance obligations, policies, objectives, competences,
 trainings, management review, nonconformities) cites the clauses of the ISO management system
 standards instead of ISO/IEC 27001; the dashboard, the maturity score, the consistency checks, the

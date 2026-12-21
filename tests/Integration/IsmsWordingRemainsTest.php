@@ -32,20 +32,21 @@ use GlpiPlugin\Grcmanager\Services\Notification\NotificationTemplateDefaults;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 
 /**
- * Issue #1567 (dernier lot) : sans ISO 27001 active, les exigences des articles 4 à 10, le pack de
- * preuves, l'export OSCAL et HDS ne sont plus proposés ; les aides et descriptions communes ne citent
- * plus le SMSI ni ISO/IEC 27001. Aucun libellé traduit comparé : seulement des écarts et des clés.
+ * Issue #1567 (dernier lot) : sans ISO 27001 active, le pack de preuves, l'export OSCAL et HDS ne sont
+ * plus proposés ; les exigences des articles 4 à 10 (communes aux normes de systèmes de management),
+ * les aides et les descriptions communes ne citent plus le SMSI ni ISO/IEC 27001. Aucun libellé
+ * traduit comparé : seulement des écarts et des clés.
  */
 final class IsmsWordingRemainsTest extends GrcmanagerIntegrationTestCase
 {
     /** Pages communes dont la référence cite des articles communs aux normes de systèmes de management. */
     private const CLAUSE_PAGES = [
-        'contextitem', 'complianceobligation', 'policy', 'objective', 'competence', 'competencedeclaration',
-        'training', 'managementreview', 'nonconformity', 'maturitycampaign',
+        'ismsrequirement', 'contextitem', 'complianceobligation', 'policy', 'objective', 'competence',
+        'competencedeclaration', 'training', 'managementreview', 'nonconformity',
     ];
 
     /** Pages communes dont la description parlait du SMSI. */
-    private const PURPOSE_PAGES = ['maturity', 'consistencycheck', 'certificationreadiness'];
+    private const PURPOSE_PAGES = ['dashboard', 'maturity', 'consistencycheck', 'certificationreadiness'];
 
     protected function setUp(): void
     {
@@ -86,24 +87,31 @@ final class IsmsWordingRemainsTest extends GrcmanagerIntegrationTestCase
     public function testWithoutIso27001TheIsmsScreensAreNoLongerOffered(): void
     {
         $this->activate([StandardRules::ISO27001, StandardRules::ISO9001]);
-        $this->assertTrue(FrameworkConfig::isEnabled(FrameworkSelection::ISO27001));
-        $this->assertTrue(IsmsRequirement::isOffered());
-        $this->assertTrue((bool) IsmsRequirement::canView());
         $this->assertTrue(EvidencePack::canView());
         $this->assertTrue(OscalExport::canExport());
         $this->assertArrayNotHasKey(FrameworkSelection::HDS, FrameworkConfig::lockedByStandard());
 
         $this->activate([StandardRules::ISO9001]);
-        // L'Annexe A garde son état enregistré, mais ses écrans ne sont plus proposés.
-        $this->assertTrue(FrameworkConfig::isEnabled(FrameworkSelection::ISO27001));
-        $this->assertFalse(IsmsRequirement::isOffered());
-        $this->assertFalse((bool) IsmsRequirement::canView());
-        $this->assertFalse((bool) IsmsRequirement::canUpdate());
         $this->assertFalse(EvidencePack::canView());
         $this->assertFalse(EvidencePack::canGenerate());
         $this->assertFalse(OscalExport::canExport());
         $this->assertSame([], OscalExport::menu(['catalog']));
         $this->assertSame(StandardRules::ISO27001, FrameworkConfig::lockedByStandard()[FrameworkSelection::HDS] ?? '');
+        // Articles 4 à 10 communs aux normes de systèmes de management : toujours proposés (grille
+        // d'audit, étape de périmètre de la préparation à la certification ISO 9001).
+        $this->assertTrue((bool) IsmsRequirement::canView());
+    }
+
+    public function testClausesFourToTenAreNamedWithoutTheIsms(): void
+    {
+        $this->activate([StandardRules::ISO27001, StandardRules::ISO9001]);
+        $names = [IsmsRequirement::getTypeName(1), IsmsRequirement::getTypeName(2)];
+        $objectives = IsmsRequirement::getClauseTitle('6.2');
+
+        $this->activate([StandardRules::ISO9001]);
+        $this->assertNotSame($names[0], IsmsRequirement::getTypeName(1));
+        $this->assertNotSame($names[1], IsmsRequirement::getTypeName(2));
+        $this->assertNotSame($objectives, IsmsRequirement::getClauseTitle('6.2'));
     }
 
     public function testCommonTextsNoLongerCiteIso27001WithoutIt(): void

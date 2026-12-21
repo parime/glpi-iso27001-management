@@ -1,5 +1,7 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\n"
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid ""
 "Brings the results of the cloud configuration scanners Prowler and ScoutSuite"
@@ -84,4 +86,28 @@ msgstr "Article 9.3 des normes ISO de systèmes de management"
 
 msgid "Clause 10.2 of the ISO management system standards"
 msgstr "Article 10.2 des normes ISO de systèmes de management"
+
+msgid "Clauses 4 to 10 of the ISO management system standards"
+msgstr "Articles 4 à 10 des normes ISO de systèmes de management"
+
+msgid "Objectives and planning to achieve them"
+msgstr "Objectifs et planification des actions pour les atteindre"
+
+msgid ""
+"Management system requirements - clauses 4 to 10 of the ISO management system"
+" standards (references and short titles only)."
+msgstr ""
+"Exigences du système de management - articles 4 à 10 des normes ISO de "
+"systèmes de management (références et titres courts uniquement)."
+
+msgid ""
+"Management system completeness: %1$d %% (%2$d / %3$d requirements compliant)"
+msgstr ""
+"Complétude du système de management : %1$d %% (%2$d / %3$d exigences "
+"conformes)"
+
+msgid "Management system requirement (clauses 4 to 10)"
+msgid_plural "Management system requirements (clauses 4 to 10)"
+msgstr[0] "Exigence du système de management (articles 4 à 10)"
+msgstr[1] "Exigences du système de management (articles 4 à 10)"
 
