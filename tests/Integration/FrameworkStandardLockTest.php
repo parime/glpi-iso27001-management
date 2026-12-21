@@ -79,7 +79,10 @@ final class FrameworkStandardLockTest extends GrcmanagerIntegrationTestCase
         $this->activate([StandardRules::ISO9001]);
 
         $this->assertSame(
-            [FrameworkSelection::ISO27001 => StandardRules::ISO27001],
+            [
+                FrameworkSelection::ISO27001 => StandardRules::ISO27001,
+                FrameworkSelection::HDS      => StandardRules::ISO27001,
+            ],
             FrameworkConfig::lockedByStandard()
         );
         $data = FrameworksIsoBlock::data();

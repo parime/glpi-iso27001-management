@@ -27,6 +27,10 @@ use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
 // de la personne, jamais conservé. Comme les autres exports du plugin : lien direct, chaque export
 // tracé dans le journal d'audit.
 Session::checkRight(OscalExport::RIGHTNAME, READ);
+// Issue #1567 : rien à exporter sans ISO 27001 active (export bâti sur la SoA).
+if (!OscalExport::canExport()) {
+    throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
+}
 
 $model = (string) ($_GET['model'] ?? '');
 if (!in_array($model, OscalBuilder::MODELS, true)) {
