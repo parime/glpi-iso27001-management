@@ -476,6 +476,11 @@ function plugin_init_grcmanager(): void
 
     // Issue #1040 : onglet « Sécurité » de la fiche Fournisseur (risques, évaluations, réévaluation).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierSecurityTab::class, ['addtabon' => [Supplier::class]]);
+    // Issue #1507 (lot 7) : onglet « Qualité » des fournisseurs (évaluation sur les critères qualité,
+    // ISO 9001 8.4), à côté de l'onglet « Sécurité » ; proposé seulement avec ISO 9001 active.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\SupplierQualityEvaluation::class, [
+        'addtabon' => [Supplier::class],
+    ]);
     // Issue #1529 (lot C) : onglet « Normes » des objets communs à plusieurs normes.
     Plugin::registerClass(
         \GlpiPlugin\Grcmanager\ItemStandardTab::class,
@@ -668,7 +673,9 @@ function plugin_init_grcmanager(): void
     foreach (
         array_merge(
             \GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES,
-            \GlpiPlugin\Grcmanager\NonconformingOutput::ITEMTYPES
+            \GlpiPlugin\Grcmanager\NonconformingOutput::ITEMTYPES,
+            // Issue #1507 (lot 7) : un fournisseur supprimé définitivement emporte ses évaluations qualité.
+            [Supplier::class]
         ) as $qualityItemtype
     ) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$qualityItemtype] ??= 'plugin_grcmanager_forget_quality_item';

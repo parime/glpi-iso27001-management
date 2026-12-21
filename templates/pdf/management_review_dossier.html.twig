@@ -260,7 +260,7 @@
       <td><span class="num">{{ d.level }}</span>{{ __('Maturity level', 'grcmanager') }}</td>
       <td><span class="num">{{ d.trend ? (d.trend.direction == 'up' ? '+' : '') ~ d.trend.delta : '-' }}</span>{{ __('Change since the start of the period', 'grcmanager') }}</td>
       {% if d.consistency %}
-        <td><span class="num {{ d.consistency.gaps > 0 ? 'num-bad' }}">{{ d.consistency.gaps }}</span>{{ __('ISMS consistency gaps to fix before the audit', 'grcmanager') }}</td>
+        <td><span class="num {{ d.consistency.gaps > 0 ? 'num-bad' }}">{{ d.consistency.gaps }}</span>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::consistencyGapsLabel') }}</td>
       {% endif %}
     </tr></table>
     {% if d.history is not empty %}

@@ -258,14 +258,21 @@
                 <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-file-off me-1"></i>{{ __('No evidence', 'grcmanager') }}</span>
               {% endfor %}
               {% if can_attach %}
-                <form method="post" action="{{ form_url }}" enctype="multipart/form-data" class="d-flex gap-1 mt-1">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-                  <input type="hidden" name="id" value="{{ test.id }}">
-                  <label class="visually-hidden" for="grc-recovery-evidence-{{ test.id }}">{{ __('Attach evidence', 'grcmanager') }}</label>
-                  <input type="file" id="grc-recovery-evidence-{{ test.id }}" name="evidence_file" class="form-control form-control-sm" required>
-                  <button type="submit" name="attach_evidence" value="1" class="btn btn-sm btn-outline-primary text-nowrap"
-                          title="{{ __('Attach evidence', 'grcmanager') }}"><i class="ti ti-paperclip me-1"></i>{{ __('Attach', 'grcmanager') }}</button>
-                </form>
+                {# Un bouton « Joindre » replié par ligne : le champ fichier ne s'ouvre qu'à la demande,
+                   sans alourdir le tableau (details/summary, sans JavaScript). #}
+                <details class="mt-1">
+                  <summary class="btn btn-sm btn-outline-primary text-nowrap" title="{{ __('Attach evidence', 'grcmanager') }}">
+                    <i class="ti ti-paperclip me-1"></i>{{ __('Attach', 'grcmanager') }}
+                  </summary>
+                  <form method="post" action="{{ form_url }}" enctype="multipart/form-data" class="d-flex gap-1 mt-1">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="id" value="{{ test.id }}">
+                    <label class="visually-hidden" for="grc-recovery-evidence-{{ test.id }}">{{ __('Attach evidence', 'grcmanager') }}</label>
+                    <input type="file" id="grc-recovery-evidence-{{ test.id }}" name="evidence_file" class="form-control form-control-sm" required>
+                    <button type="submit" name="attach_evidence" value="1" class="btn btn-sm btn-primary text-nowrap"
+                            title="{{ __('Attach evidence', 'grcmanager') }}" aria-label="{{ __('Attach evidence', 'grcmanager') }}"><i class="ti ti-upload"></i></button>
+                  </form>
+                </details>
               {% endif %}
             </td>
             <td>{{ test.by }}</td>

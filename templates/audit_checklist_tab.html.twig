@@ -23,7 +23,7 @@
 
 {% if not allowed %}
    <div class="alert alert-warning" id="grc-checklist-denied">
-      <i class="ti ti-lock me-1"></i>{{ __('The audit checklist is reserved to the audit team and the CISO group, like the documents of the audit. Ask the audit owner to add you to the "Team" tab.', 'grcmanager') }}
+      <i class="ti ti-lock me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::checklistReserved') }}
    </div>
 {% else %}
 <div class="row g-3" id="grc-checklist">
@@ -45,7 +45,7 @@
          </div>
          <div class="card-body">
             <p class="text-muted small mb-2">
-               <i class="ti ti-info-circle me-1"></i>{{ __('One line per audited requirement: write the question you asked, who you interviewed, the evidence you examined (text, and documents of the "Documents" tab), then the result. For a non-conformity, an observation or an opportunity for improvement, "Create the finding" opens a pre-filled non-conformity that you review and save yourself. Like the documents of the audit, only the audit team and the CISO group see this checklist.', 'grcmanager') }}
+               <i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::checklistHelp') }}
             </p>
             {% if is_closed %}
                <div class="alert alert-secondary" id="grc-checklist-closed"><i class="ti ti-lock me-1"></i>{{ __('This audit is completed or cancelled: its checklist is read only. Set the audit back to "In progress" to change it.', 'grcmanager') }}</div>
@@ -164,7 +164,7 @@
                <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
                {{ fields.dropdownArrayField('refs', null, catalog_options, __('Requirements and controls', 'grcmanager'), v|merge({'field_class': 'col-12', 'multiple': true, 'values': scope_keys, 'rand': 'grcckrefs'})) }}
                <div class="col-12 form-hint">
-                  {{ __('ISMS requirements (clauses 4 to 10), applicable Annex A controls of the statement of applicability, and requirements of the enabled custom frameworks. Requirements already in the checklist are not offered again.', 'grcmanager') }}
+                  {{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditCatalogHelp') }}
                   {% if scope_keys is not empty %}{{ __('The controls of the audit scope (audit form) are preselected.', 'grcmanager') }}{% endif %}
                </div>
                <div class="col-12">

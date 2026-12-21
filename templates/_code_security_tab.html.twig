@@ -18,6 +18,7 @@
 {# Issue #858 : onglet « Sécurité du code » d'une application (Appliance) : résumé des alertes lues dans GitHub
    ou GitLab pour son dépôt, en lecture seule. #}
 {% import '@grcmanager/_code_security_macros.html.twig' as cs %}
+{% import '@grcmanager/_iac_scan_macros.html.twig' as iacm %}
 <div class="container-fluid" id="grc-code-security-tab">
    <p class="text-muted">
       <i class="ti ti-info-circle me-1"></i>{{ __('Security alerts of the code repository of this application, read only: vulnerable dependencies, exposed secrets and code analysis from GitHub or GitLab, issues bearing a security label from Forgejo or Gitea.', 'grcmanager') }}
@@ -68,8 +69,18 @@
             {% if total_alerts > alerts|length %}
                <p class="small">{{ __('%1$d alerts: the first %2$d are shown, priorities first.', 'grcmanager')|format(total_alerts, alerts|length) }}</p>
             {% endif %}
-            {{ cs.alerts_table(alerts, categories, severities, false) }}
+            {{ cs.alerts_table(alerts, alert_categories, severities, false) }}
          {% endif %}
       {% endif %}
    {% endif %}
+
+   {# Issue #1447 : constats ouverts des analyses d'infrastructure as code importées pour cette application. #}
+   {% if iac_total > 0 %}
+      <h3 class="h4 mt-3" id="grc-code-security-iac-alerts"><i class="ti ti-building-cog me-1"></i>{{ __('Open infrastructure as code findings: %d', 'grcmanager')|format(iac_total) }}</h3>
+      {% if iac_total > iac_alerts|length %}
+         <p class="small">{{ __('%1$d alerts: the first %2$d are shown, priorities first.', 'grcmanager')|format(iac_total, iac_alerts|length) }}</p>
+      {% endif %}
+      {{ cs.alerts_table(iac_alerts, alert_categories, severities, false) }}
+   {% endif %}
+   {{ iacm.card(iac, false) }}
 </div>

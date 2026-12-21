@@ -323,7 +323,7 @@ function plugin_grcmanager_dashboard_cards(?array $cards = null): array
         // Issue #614 : écarts de cohérence du SMSI, détail sur la page « Contrôles de cohérence ».
         'grcmanager_isms_consistency_gaps' => [
             'widgettype' => ['bigNumber'],
-            'label' => __('ISMS consistency gaps', 'grcmanager'),
+            'label' => \GlpiPlugin\Grcmanager\IsmsWording::consistencyGapsCard(),
             'group' => $group,
             'provider' => SecuredDashboardCards::class . '::ismsConsistencyGaps',
         ],
@@ -400,7 +400,7 @@ function plugin_grcmanager_dashboard_cards(?array $cards = null): array
         // Issue #32 (objectifs ISMS et suivi de KPI dans le temps, clause 6.2).
         'grcmanager_objectives_by_status' => [
             'widgettype' => ['multipleNumber', 'pie', 'donut', 'bar', 'hbar'],
-            'label' => __('ISMS objectives by status', 'grcmanager'),
+            'label' => \GlpiPlugin\Grcmanager\IsmsWording::objectivesByStatus(),
             'group' => $group,
             'provider' => SecuredDashboardCards::class . '::objectivesByStatus',
         ],
@@ -974,14 +974,17 @@ function plugin_grcmanager_forget_processing_activity_item(CommonDBTM $item): vo
 }
 
 /**
- * Issue #1507 : Hooks::ITEM_PURGE sur les matériels et les éléments liables à un élément de sortie non
- * conforme (setup.php) : le plan d'étalonnage et son historique disparaissent avec le matériel ; l'élément
- * non conforme reste au registre, sans lien.
+ * Issue #1507 : Hooks::ITEM_PURGE sur les matériels, les fournisseurs et les éléments liables à un
+ * élément de sortie non conforme (setup.php) : le plan d'étalonnage et son historique disparaissent
+ * avec le matériel, les évaluations qualité avec le fournisseur ; l'élément non conforme reste au
+ * registre, sans lien.
  */
 function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\CalibrationPlan::forgetAsset($item);
     \GlpiPlugin\Grcmanager\NonconformingOutput::forgetItem($item);
+    // Issue #1507 (lot 7) : et les évaluations qualité d'un fournisseur.
+    \GlpiPlugin\Grcmanager\SupplierQualityEvaluation::forgetSupplier($item);
 }
 
 /**
