@@ -35,12 +35,31 @@ management system**. The help of these pages cites clauses 5.3 and 7.2 of the IS
 system standards instead of ISO/IEC 27001. With ISO/IEC 27001 active, these screens still speak of
 the ISMS.
 
+The audit screens too: the audit checklist offers the **management system requirements (clauses 4
+to 10)**, the coverage page and the audit programme speak of the requirements and processes of the
+management system, like the certification sampling and the coverage rules. The group that reads the
+documents of all audits (**Internal audits** block of the **Controls, audits and evidence** tab of the configuration, **Team** and **Audit
+checklist** tabs of an audit) is called **Group with access to all audits** instead of **CISO
+group**. The help of the audit, programme and sampling pages cites clauses 9.2 and 9.2.2 of the ISO
+management system standards and ISO/IEC 17021-1 instead of ISO/IEC 27001 and 27006-1.
+
 The dashboard follows the active standards. ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR each have
 three cards (open nonconformities, internal audits by status, objectives by status) that only count
 the items linked to the standard; they are placed on the overview, one row per active standard. The
 Statement of Applicability cards are only placed when ISO/IEC 27001 is active. Common cards (risks,
 nonconformities, actions, audits) always stay. Activating a standard adds its cards in a free spot;
 deactivating it removes nothing from your dashboard: its cards are only hidden.
+
+Without ISO/IEC 27001, the steering screens also speak of the management system: the dashboard is
+called **GRC Manager - Overview** and its cards **Management system consistency gaps** and
+**Management system objectives by status**; the page and PDF report of the **Management system
+consistency checks**; on the **Maturity score** page, the components **Applicable controls
+implemented** and **Management system requirements (clauses 4 to 10) met** and the chart **Control
+implementation by theme**; the management review preparatory file (PDF) and the context report
+(columns **Effect on the management system**, **Requirements retained by the management system**,
+**Links with the management system**). The effectiveness test reminders and the escalation of
+automated tests warn the **group with access to all audits** instead of the **CISO group**. The
+dashboard takes its new name when you save the active standards, unless you renamed it yourself.
 In that case, the **Frameworks** tab of the configuration no longer offers ISO/IEC 27001 Annex A:
 its box is greyed out, marked **Standard not active**, with a link to the **Active standards** box.
 It keeps its state, and the controls already created stay with their data. NIS2, DORA and custom

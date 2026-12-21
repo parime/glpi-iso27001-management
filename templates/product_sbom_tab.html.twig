@@ -24,11 +24,22 @@
    {% endif %}
 {% endmacro %}
 {% import _self as sbom_macros %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{# Issue #1443 : le même onglet sert la fiche d'un fournisseur (SBOM et VEX reçus). #}
+{% set supplier_mode = supplier_mode|default(false) %}
+{% set owner_field = owner_field|default('appliances_id') %}
+{% set owner_id = owner_id|default(appliances_id) %}
 <div class="container-fluid" id="grc-product-sbom">
+   {% if supplier_mode %}
+      <p class="text-muted">
+         <i class="ti ti-info-circle me-1"></i>{{ __('Import here the SBOM and VEX documents this supplier sends you for its products. Each SBOM is matched with a software of your inventory, and the vulnerabilities of its components are shown with the supplier\'s VEX statements.', 'grcmanager') }}
+      </p>
+   {% else %}
    <p class="text-muted">
       <i class="ti ti-info-circle me-1"></i>{{ __('An SBOM lists the components (libraries, packages) of one version of this product. Import one file per released version; the vulnerabilities found stay here with your VEX statements.', 'grcmanager') }}
       <a href="{{ register_url }}">{{ __('Open the register', 'grcmanager') }}</a>
    </p>
+   {% endif %}
 
    {# Issue #1442 : projets Dependency-Track rattachés, constats et règles enfreintes. #}
    {% if dtrack is defined and dtrack is not null %}
@@ -43,16 +54,25 @@
                <div class="card-body">
                   <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-                     <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                     <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
                      <div class="col-sm-4">
                         <label class="form-label" for="grc-sbom-version">{{ __('Product version', 'grcmanager') }}</label>
-                        <input type="text" class="form-control" id="grc-sbom-version" name="product_version" maxlength="100" placeholder="2.4.0" required>
+                        {% if supplier_mode %}
+                           <input type="text" class="form-control" id="grc-sbom-version" name="product_version" maxlength="100" placeholder="{{ __('Read from the file', 'grcmanager') }}">
+                        {% else %}
+                           <input type="text" class="form-control" id="grc-sbom-version" name="product_version" maxlength="100" placeholder="2.4.0" required>
+                        {% endif %}
                      </div>
                      <div class="col-sm-8">
-                        <label class="form-label" for="grc-sbom-file">{{ __('CycloneDX or SPDX file (JSON)', 'grcmanager') }}</label>
-                        <input type="file" class="form-control" id="grc-sbom-file" name="sbom_file" accept=".json,application/json" required>
+                        {% if supplier_mode %}
+                           <label class="form-label" for="grc-sbom-file">{{ __('CycloneDX (JSON or XML) or SPDX (JSON) file', 'grcmanager') }}</label>
+                           <input type="file" class="form-control" id="grc-sbom-file" name="sbom_file" accept=".json,.xml,application/json,application/xml,text/xml" required>
+                        {% else %}
+                           <label class="form-label" for="grc-sbom-file">{{ __('CycloneDX or SPDX file (JSON)', 'grcmanager') }}</label>
+                           <input type="file" class="form-control" id="grc-sbom-file" name="sbom_file" accept=".json,application/json" required>
+                        {% endif %}
                      </div>
-                     <div class="col-12 small text-muted">{{ __('%1$d MB and %2$d components at most. Vulnerabilities and analyses written in a CycloneDX file are kept too.', 'grcmanager')|format(max_mb, max_components) }}</div>
+                     <div class="col-12 small text-muted">{{ __('%1$d MB and %2$d components at most. Vulnerabilities and analyses written in a CycloneDX file are kept too.', 'grcmanager')|format(max_mb, max_components) }}{% if supplier_mode %} {{ __('A new SBOM of the same product and version replaces the previous one.', 'grcmanager') }}{% endif %}</div>
                      <div class="col-12"><button type="submit" name="import_sbom" value="1" class="btn btn-primary"><i class="ti ti-upload me-1"></i>{{ __('Import', 'grcmanager') }}</button></div>
                   </form>
                </div>
@@ -64,7 +84,24 @@
                <div class="card-body">
                   <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-                     <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                     <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
+                     {% if supplier_mode %}
+                        <div class="col-sm-6">
+                           <label class="form-label" for="grc-vex-product">{{ __('Product', 'grcmanager') }}</label>
+                           <select class="form-select" id="grc-vex-product" name="product_key">
+                              <option value="">{{ __('All products of this supplier', 'grcmanager') }}</option>
+                              {% for key, name in products %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
+                           </select>
+                        </div>
+                        <div class="col-sm-6">
+                           <label class="form-label" for="grc-vex-version">{{ __('Product version', 'grcmanager') }}</label>
+                           <input type="text" class="form-control" id="grc-vex-version" name="product_version" maxlength="100" placeholder="{{ __('Read from the file, or all versions', 'grcmanager') }}">
+                        </div>
+                        <div class="col-12">
+                           <label class="form-label" for="grc-vex-file">{{ __('CycloneDX VEX (JSON or XML), OpenVEX or CSAF VEX file', 'grcmanager') }}</label>
+                           <input type="file" class="form-control" id="grc-vex-file" name="vex_file" accept=".json,.xml,application/json,application/xml,text/xml" required>
+                        </div>
+                     {% else %}
                      <div class="col-sm-4">
                         <label class="form-label" for="grc-vex-version">{{ __('Product version', 'grcmanager') }}</label>
                         <input type="text" class="form-control" id="grc-vex-version" name="product_version" maxlength="100" placeholder="{{ __('All versions', 'grcmanager') }}">
@@ -73,6 +110,7 @@
                         <label class="form-label" for="grc-vex-file">{{ __('CycloneDX VEX or OpenVEX file (JSON)', 'grcmanager') }}</label>
                         <input type="file" class="form-control" id="grc-vex-file" name="vex_file" accept=".json,application/json" required>
                      </div>
+                     {% endif %}
                      <div class="col-12 small text-muted">{{ __('A new statement replaces the previous one for the same vulnerability, component and version.', 'grcmanager') }}</div>
                      <div class="col-12"><button type="submit" name="import_vex" value="1" class="btn btn-primary"><i class="ti ti-upload me-1"></i>{{ __('Import', 'grcmanager') }}</button></div>
                   </form>
@@ -83,13 +121,21 @@
    {% endif %}
 
    {% if sboms is empty %}
+      {% if supplier_mode %}
+         <div class="alert alert-warning"><i class="ti ti-file-off me-1"></i>{{ __('No SBOM received from this supplier yet. Ask it for one for each product you use (CycloneDX or SPDX).', 'grcmanager') }}</div>
+      {% else %}
       <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('No SBOM imported for this product yet.', 'grcmanager') }}</div>
+      {% endif %}
    {% endif %}
 
    {% for sbom in sboms %}
       <div class="card mb-3 grc-sbom">
          <div class="card-header d-flex flex-wrap align-items-center gap-2">
+            {% if supplier_mode %}
+               <h4 class="card-title mb-0"><i class="ti ti-packages me-1"></i>{{ sbom.product_name ?: sbom.document_name }} - {{ __('Version %s', 'grcmanager')|format(sbom.product_version) }}</h4>
+            {% else %}
             <h4 class="card-title mb-0"><i class="ti ti-packages me-1"></i>{{ __('Version %s', 'grcmanager')|format(sbom.product_version) }}</h4>
+            {% endif %}
             <span class="badge bg-azure-subtle text-azure-emphasis">{{ formats[sbom.format]|default(sbom.format) }} {{ sbom.spec_version }}</span>
             <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-box me-1"></i>{{ __('%d component(s)', 'grcmanager')|format(sbom.components) }}</span>
             {% if sbom.indicators is defined %}
@@ -112,6 +158,37 @@
                </form>
             {% endif %}
          </div>
+         {% if supplier_mode %}
+            {# Issue #1443 : rapprochement du produit décrit avec un logiciel du parc. #}
+            <div class="card-body border-bottom py-2 d-flex flex-wrap align-items-center gap-2 grc-sbom-match">
+               {% set match = sbom.match_status %}
+               <span class="badge bg-{{ match_colors[match]|default('secondary') }}-subtle text-{{ match_colors[match]|default('secondary') }}-emphasis"><i class="ti {{ match in ['matched', 'manual'] ? 'ti-link' : (match == 'ambiguous' ? 'ti-arrows-split' : 'ti-unlink') }} me-1"></i>{{ match_labels[match]|default(match) }}</span>
+               {% if sbom.match_method and match_methods[sbom.match_method] is defined %}<span class="small text-muted">{{ match_methods[sbom.match_method] }}</span>{% endif %}
+               {% if sbom.software %}
+                  <a href="{{ sbom.software.url }}"><i class="ti ti-apps me-1"></i>{{ sbom.software.name }}</a>
+                  {% if sbom.software.version_found %}
+                     <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-device-desktop me-1"></i>{{ __('Version %1$s: %2$d installation(s)', 'grcmanager')|format(sbom.product_version, sbom.software.installations) }}</span>
+                  {% else %}
+                     <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Version %s not in the inventory', 'grcmanager')|format(sbom.product_version) }}</span>
+                  {% endif %}
+               {% endif %}
+               {% if sbom.product_purl or sbom.product_cpe %}<span class="small text-muted text-break">{{ sbom.product_purl ?: sbom.product_cpe }}</span>{% endif %}
+               {% if can_link and match != 'matched' %}
+                  <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-1 ms-auto">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="sboms_id" value="{{ sbom.id }}">
+                     {% if sbom.candidates is not empty %}
+                        <select name="softwares_id" class="form-select form-select-sm w-auto" aria-label="{{ __('Software of the inventory', 'grcmanager') }}">
+                           {% for id, label in sbom.candidates %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
+                        </select>
+                     {% else %}
+                        {{ fields.dropdownField('Software', 'softwares_id', sbom.softwares_id, '', {'no_label': true, 'rand': sbom.id, 'aria_label': __('Software of the inventory', 'grcmanager')}) }}
+                     {% endif %}
+                     <button type="submit" name="link_software" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-link me-1"></i>{{ __('Link to this software', 'grcmanager') }}</button>
+                  </form>
+               {% endif %}
+            </div>
+         {% endif %}
          {% if sbom.findings is defined %}
             <div class="card-body">
                <h5><i class="ti ti-bug me-1"></i>{{ __('Known vulnerabilities of the components', 'grcmanager') }}</h5>
@@ -147,10 +224,11 @@
                                  <td>
                                     <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-1">
                                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-                                       <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                                       <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
                                        <input type="hidden" name="vulnerability_id" value="{{ f.vulnerability_id }}">
                                        <input type="hidden" name="component" value="{{ f.component_key }}">
                                        <input type="hidden" name="product_version" value="{{ sbom.product_version }}">
+                                       {% if supplier_mode %}<input type="hidden" name="product_key" value="{{ sbom.product_key }}">{% endif %}
                                        <select name="status" class="form-select form-select-sm w-auto" aria-label="{{ __('VEX status', 'grcmanager') }}">
                                           {% for key, label in statuses %}<option value="{{ key }}" {{ f.status == key ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
                                        </select>
@@ -210,7 +288,16 @@
          {% if can_edit %}
             <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-               <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+               <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
+               {% if supplier_mode %}
+                  <div class="col-md-12 col-lg-3">
+                     <label class="form-label" for="grc-vex-decl-product">{{ __('Product', 'grcmanager') }}</label>
+                     <select class="form-select" id="grc-vex-decl-product" name="product_key">
+                        <option value="">{{ __('All products of this supplier', 'grcmanager') }}</option>
+                        {% for key, name in products %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
+                     </select>
+                  </div>
+               {% endif %}
                <div class="col-md-2">
                   <label class="form-label" for="grc-vex-id">{{ __('Vulnerability', 'grcmanager') }}</label>
                   <input type="text" class="form-control" id="grc-vex-id" name="vulnerability_id" maxlength="64" placeholder="CVE-2024-12345" required>
@@ -244,11 +331,12 @@
             </form>
          {% endif %}
          {% if statements is empty %}
-            <p class="text-muted mb-0">{{ __('No VEX statement for this product.', 'grcmanager') }}</p>
+            <p class="text-muted mb-0">{{ supplier_mode ? __('No VEX statement from this supplier.', 'grcmanager') : __('No VEX statement for this product.', 'grcmanager') }}</p>
          {% else %}
             <div class="table-responsive">
                <table class="table table-sm table-hover align-middle">
                   <thead><tr>
+                     {% if supplier_mode %}<th>{{ __('Product', 'grcmanager') }}</th>{% endif %}
                      <th>{{ __('Vulnerability', 'grcmanager') }}</th><th>{{ __('Component', 'grcmanager') }}</th><th>{{ __('Version') }}</th>
                      <th>{{ __('VEX status', 'grcmanager') }}</th><th>{{ __('Source') }}</th><th>{{ __('Last update') }}</th>
                      {% if can_edit %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
@@ -256,6 +344,7 @@
                   <tbody>
                   {% for s in statements %}
                      <tr>
+                        {% if supplier_mode %}<td>{{ s.product_label ?: __('All products of this supplier', 'grcmanager') }}</td>{% endif %}
                         <td>{{ s.vulnerability_id }}</td>
                         <td class="small text-break">{{ s.component ?: __('Whole product', 'grcmanager') }}</td>
                         <td>{{ s.product_version ?: __('All versions', 'grcmanager') }}</td>

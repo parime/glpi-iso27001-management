@@ -29,3 +29,8 @@ CISO with ISO/IEC 27001, the DPO with GDPR, and the **Management system manager*
 ISO 14001, ISO 45001 or TAPA. The button that adds the default functions (competences page)
 follows the same rule. A role that is no longer offered keeps its group and address: it comes back
 unchanged if its standard is activated again.
+
+Without ISO/IEC 27001 active (for example ISO 9001 alone), the CISO role is not offered: the group
+that reads the documents of all internal audits is then chosen directly in the **Controls, audits
+and evidence** tab, **Internal audits** box (**Group** list, then **Save**). It is the same
+setting: the CISO role takes it over unchanged if ISO/IEC 27001 is activated.

@@ -1,0 +1,102 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Import here the SBOM and VEX documents this supplier sends you for its products. Each SBOM is matched with a software of your inventory, and the vulnerabilities of its components are shown with the supplier's VEX statements."
+msgstr "Zaimportuj tutaj dokumenty SBOM i VEX, które ten dostawca przesyła dla swoich produktów. Każdy SBOM jest dopasowywany do oprogramowania z Twojego inwentarza, a podatności jego komponentów są pokazywane wraz z deklaracjami VEX dostawcy."
+
+msgid "%d not linked to a software of the inventory"
+msgstr "%d niepowiązanych z oprogramowaniem inwentarza"
+
+msgid "%d supplier(s) that sent an SBOM"
+msgstr "%d dostawca(-ów), którzy przesłali SBOM"
+
+msgid "A new SBOM of the same product and version replaces the previous one."
+msgstr "Nowy SBOM tego samego produktu i wersji zastępuje poprzedni."
+
+msgid "All products of this supplier"
+msgstr "Wszystkie produkty tego dostawcy"
+
+msgid "Ambiguous: several software"
+msgstr "Niejednoznaczne: kilka programów"
+
+msgid "Choose a software of the inventory that you can see."
+msgstr "Wybierz oprogramowanie z inwentarza, które możesz zobaczyć."
+
+msgid "CycloneDX (JSON or XML) or SPDX (JSON) file"
+msgstr "Plik CycloneDX (JSON lub XML) lub SPDX (JSON)"
+
+msgid "CycloneDX VEX (JSON or XML), OpenVEX or CSAF VEX file"
+msgstr "Plik CycloneDX VEX (JSON lub XML), OpenVEX lub CSAF VEX"
+
+msgid "Last SBOM received on %s."
+msgstr "Ostatni SBOM otrzymano %s."
+
+msgid "Link to this software"
+msgstr "Powiąż z tym oprogramowaniem"
+
+msgid "Matched by hand"
+msgstr "Dopasowane ręcznie"
+
+msgid "Matched with the inventory"
+msgstr "Dopasowane do inwentarza"
+
+msgid "No SBOM received from this supplier yet. Ask it for one for each product you use (CycloneDX or SPDX)."
+msgstr "Nie otrzymano jeszcze żadnego SBOM od tego dostawcy. Poproś o jeden dla każdego używanego produktu (CycloneDX lub SPDX)."
+
+msgid "No VEX statement from this supplier."
+msgstr "Brak deklaracji VEX tego dostawcy."
+
+msgid "Not found in the inventory"
+msgstr "Nie znaleziono w inwentarzu"
+
+msgid "Open the SBOM and VEX tab"
+msgstr "Otwórz kartę SBOM i VEX"
+
+msgid "Read from the file"
+msgstr "Odczytana z pliku"
+
+msgid "Read from the file, or all versions"
+msgstr "Odczytana z pliku, w przeciwnym razie wszystkie wersje"
+
+msgid "SBOM missing"
+msgstr "Brak SBOM"
+
+msgid "Software bills of materials (SBOM)"
+msgstr "Zestawienia komponentów oprogramowania (SBOM)"
+
+msgid "Software of the inventory saved."
+msgstr "Zapisano oprogramowanie z inwentarza."
+
+msgid "Software of the inventory"
+msgstr "Oprogramowanie z inwentarza"
+
+msgid "The file contains no VEX statement (CycloneDX with an analysis, OpenVEX or CSAF VEX)."
+msgstr "Plik nie zawiera żadnej deklaracji VEX (CycloneDX z analizą, OpenVEX lub CSAF VEX)."
+
+msgid "The file is neither a CycloneDX (JSON or XML) nor an SPDX 2 (JSON) software bill of materials."
+msgstr "Plik nie jest zestawieniem komponentów oprogramowania CycloneDX (JSON lub XML) ani SPDX 2 (JSON)."
+
+msgid "The file is not valid JSON or XML, is nested too deeply, or declares XML entities."
+msgstr "Plik nie jest poprawnym JSON ani XML, jest zbyt głęboko zagnieżdżony lub deklaruje encje XML."
+
+msgid "The previous SBOM of this version was replaced."
+msgstr "Poprzedni SBOM tej wersji został zastąpiony."
+
+msgid "This supplier has not sent any SBOM yet. Asking for one (CycloneDX or SPDX) for each product you use lets you see which of its components are vulnerable."
+msgstr "Ten dostawca nie przesłał jeszcze żadnego SBOM. Poproszenie o niego (CycloneDX lub SPDX) dla każdego używanego produktu pozwala zobaczyć, które jego komponenty są podatne."
+
+msgid "Version %1$s: %2$d installation(s)"
+msgstr "Wersja %1$s: %2$d instalacja(-e)"
+
+msgid "Version %s not in the inventory"
+msgstr "Wersji %s brak w inwentarzu"
+
+msgid "by CPE identifier"
+msgstr "według identyfikatora CPE"
+
+msgid "by name"
+msgstr "według nazwy"
+
+msgid "by package URL (purl)"
+msgstr "według adresu URL pakietu (purl)"

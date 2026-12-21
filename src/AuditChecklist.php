@@ -133,7 +133,7 @@ class AuditChecklist extends CommonGLPI
     public static function getRefTypes(): array
     {
         return [
-            Rules::TYPE_CLAUSE  => __('ISMS requirement', 'grcmanager'),
+            Rules::TYPE_CLAUSE  => IsmsWording::auditRequirement(),
             Rules::TYPE_CONTROL => __('Annex A control', 'grcmanager'),
             Rules::TYPE_CUSTOM  => __('Framework requirement', 'grcmanager'),
             Rules::TYPE_FREE    => __('Free item', 'grcmanager'),
@@ -330,7 +330,7 @@ class AuditChecklist extends CommonGLPI
                 $codes[(string) $row['code']] = (int) $row['id'];
             }
             uksort($codes, 'version_compare');
-            $group = __('ISMS requirements (clauses 4 to 10)', 'grcmanager');
+            $group = IsmsWording::auditRequirementGroup();
             foreach ($codes as $code => $id) {
                 $code = (string) $code;
                 $catalog[Rules::TYPE_CLAUSE . ':' . $code] = [

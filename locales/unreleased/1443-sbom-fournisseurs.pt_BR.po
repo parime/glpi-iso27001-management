@@ -1,0 +1,102 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Import here the SBOM and VEX documents this supplier sends you for its products. Each SBOM is matched with a software of your inventory, and the vulnerabilities of its components are shown with the supplier's VEX statements."
+msgstr "Importe aqui os SBOM e documentos VEX que este fornecedor envia para os seus produtos. Cada SBOM é associado a um software do seu inventário, e as vulnerabilidades dos seus componentes são mostradas com as declarações VEX do fornecedor."
+
+msgid "%d not linked to a software of the inventory"
+msgstr "%d sem ligação a um software do inventário"
+
+msgid "%d supplier(s) that sent an SBOM"
+msgstr "%d fornecedor(es) que enviaram um SBOM"
+
+msgid "A new SBOM of the same product and version replaces the previous one."
+msgstr "Um novo SBOM do mesmo produto e versão substitui o anterior."
+
+msgid "All products of this supplier"
+msgstr "Todos os produtos deste fornecedor"
+
+msgid "Ambiguous: several software"
+msgstr "Ambíguo: vários softwares"
+
+msgid "Choose a software of the inventory that you can see."
+msgstr "Escolha um software do inventário que possa ver."
+
+msgid "CycloneDX (JSON or XML) or SPDX (JSON) file"
+msgstr "Arquivo CycloneDX (JSON ou XML) ou SPDX (JSON)"
+
+msgid "CycloneDX VEX (JSON or XML), OpenVEX or CSAF VEX file"
+msgstr "Arquivo CycloneDX VEX (JSON ou XML), OpenVEX ou CSAF VEX"
+
+msgid "Last SBOM received on %s."
+msgstr "Último SBOM recebido em %s."
+
+msgid "Link to this software"
+msgstr "Associar a este software"
+
+msgid "Matched by hand"
+msgstr "Associado manualmente"
+
+msgid "Matched with the inventory"
+msgstr "Associado ao inventário"
+
+msgid "No SBOM received from this supplier yet. Ask it for one for each product you use (CycloneDX or SPDX)."
+msgstr "Ainda não foi recebido nenhum SBOM deste fornecedor. Peça-lhe um para cada produto que utiliza (CycloneDX ou SPDX)."
+
+msgid "No VEX statement from this supplier."
+msgstr "Nenhuma declaração VEX deste fornecedor."
+
+msgid "Not found in the inventory"
+msgstr "Não encontrado no inventário"
+
+msgid "Open the SBOM and VEX tab"
+msgstr "Abrir o aba SBOM e VEX"
+
+msgid "Read from the file"
+msgstr "Lida do arquivo"
+
+msgid "Read from the file, or all versions"
+msgstr "Lida do arquivo, ou todas as versões"
+
+msgid "SBOM missing"
+msgstr "SBOM em falta"
+
+msgid "Software bills of materials (SBOM)"
+msgstr "Listas de materiais de software (SBOM)"
+
+msgid "Software of the inventory saved."
+msgstr "Software do inventário salvo."
+
+msgid "Software of the inventory"
+msgstr "Software do inventário"
+
+msgid "The file contains no VEX statement (CycloneDX with an analysis, OpenVEX or CSAF VEX)."
+msgstr "O arquivo não contém nenhuma declaração VEX (CycloneDX com uma análise, OpenVEX ou CSAF VEX)."
+
+msgid "The file is neither a CycloneDX (JSON or XML) nor an SPDX 2 (JSON) software bill of materials."
+msgstr "O arquivo não é uma lista de materiais de software CycloneDX (JSON ou XML) nem SPDX 2 (JSON)."
+
+msgid "The file is not valid JSON or XML, is nested too deeply, or declares XML entities."
+msgstr "O arquivo não é um JSON ou XML válido, está demasiado aninhado ou declara entidades XML."
+
+msgid "The previous SBOM of this version was replaced."
+msgstr "O SBOM anterior desta versão foi substituído."
+
+msgid "This supplier has not sent any SBOM yet. Asking for one (CycloneDX or SPDX) for each product you use lets you see which of its components are vulnerable."
+msgstr "Este fornecedor ainda não enviou nenhum SBOM. Pedir um (CycloneDX ou SPDX) para cada produto que utiliza permite ver quais dos seus componentes são vulneráveis."
+
+msgid "Version %1$s: %2$d installation(s)"
+msgstr "Versão %1$s: %2$d instalação(ões)"
+
+msgid "Version %s not in the inventory"
+msgstr "Versão %s ausente do inventário"
+
+msgid "by CPE identifier"
+msgstr "por identificador CPE"
+
+msgid "by name"
+msgstr "por nome"
+
+msgid "by package URL (purl)"
+msgstr "por URL do pacote (purl)"

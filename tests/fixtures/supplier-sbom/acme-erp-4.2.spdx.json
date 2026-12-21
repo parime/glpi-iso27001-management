@@ -1,0 +1,55 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "acme-erp-4.2",
+  "documentNamespace": "https://example.com/spdxdocs/acme-erp-4.2-0f8a0d2c",
+  "creationInfo": {
+    "created": "2026-01-15T10:00:00Z",
+    "creators": ["Organization: Example Supplier"]
+  },
+  "documentDescribes": ["SPDXRef-Package-acme-erp"],
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-acme-erp",
+      "name": "Acme ERP",
+      "versionInfo": "4.2",
+      "supplier": "Organization: Example Supplier",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/example-supplier/acme-erp@4.2"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-log4j-core",
+      "name": "log4j-core",
+      "versionInfo": "2.14.1",
+      "downloadLocation": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceType": "cpe23Type",
+          "referenceLocator": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Package-acme-erp",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-log4j-core"
+    }
+  ]
+}

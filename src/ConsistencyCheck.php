@@ -55,7 +55,7 @@ class ConsistencyCheck extends CommonGLPI
 
     public static function getTypeName($nb = 0)
     {
-        return __('ISMS consistency checks', 'grcmanager');
+        return \GlpiPlugin\Grcmanager\IsmsWording::consistencyChecks();
     }
 
     public static function getIcon()
@@ -1577,7 +1577,7 @@ class ConsistencyCheck extends CommonGLPI
     public static function renderPdf(array $report): string
     {
         return TemplateRenderer::getInstance()->render('@grcmanager/pdf/consistency_report.html.twig', [
-            'report_title'       => __('ISMS consistency checks: audit readiness', 'grcmanager'),
+            'report_title'       => \GlpiPlugin\Grcmanager\IsmsWording::consistencyReportTitle(),
             'generated_at_label' => sprintf(
                 __('Generated on %s', 'grcmanager'),
                 Html::convDateTime(date('Y-m-d H:i:s'))

@@ -17,6 +17,8 @@
 <div class="grcmanager-pilotage" hidden></div>
 {# Issue #166 : score de maturité cyber, avec le détail du calcul. #}
 {# Issue #1066 : teintes assombries (texte blanc du badge lisible, 4,5:1 au moins). #}
+{# Issue #1567 : Annexe A seulement avec ISO 27001 active. #}
+{% set themes_title = call('GlpiPlugin\\Grcmanager\\IsmsWording::maturityThemes') %}
 {% set level_colors = {1: '#b02a2a', 2: '#a84300', 3: '#8a5a00', 4: '#4d7a0e', 5: '#1f7a2e'} %}
 <div class="container-fluid my-2">
    <div class="row g-3">
@@ -60,14 +62,14 @@
 
       <div class="col-lg-6">
          <div class="card h-100">
-            <div class="card-header"><h2 class="card-title"><i class="ti ti-chart-radar me-2"></i>{{ __('Annex A implementation by theme', 'grcmanager') }}</h2></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-chart-radar me-2"></i>{{ themes_title }}</h2></div>
             <div class="card-body">
                {% if themes is empty %}
-                  <p class="text-muted">{{ __('No control declared applicable in the SoA.', 'grcmanager') }}</p>
+                  <p class="text-muted">{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::maturityNoTheme') }}</p>
                {% else %}
                   {# Issue #1066 : alternative textuelle du graphique (thème et taux de mise en œuvre). #}
                   <div id="grc-maturity-radar" style="height: 300px;" data-themes="{{ themes|json_encode }}" role="img"
-                       aria-label="{{ __('Annex A implementation by theme', 'grcmanager') }} : {{ themes|map(t => t.label ~ ' ' ~ (t.value ?? 0)|round ~ ' %')|join(', ') }}"></div>
+                       aria-label="{{ themes_title }} : {{ themes|map(t => t.label ~ ' ' ~ (t.value ?? 0)|round ~ ' %')|join(', ') }}"></div>
                {% endif %}
             </div>
          </div>

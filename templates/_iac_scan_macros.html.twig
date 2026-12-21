@@ -1,0 +1,150 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1447 : cadre des analyses d'infrastructure as code importées (Checkov, KICS, Trivy, SARIF), sur la page
+   « Sécurité du code » (toutes les applications visibles) et dans l'onglet d'une application. GLPI ne lance aucune
+   analyse : le rapport de l'outil est envoyé ici. Reçoit « iac » (CodeSecurity::iacData()). #}
+{% macro card(iac, show_application) %}
+   <div class="card mb-3" id="grc-cs-iac">
+      <div class="card-header">
+         <h2 class="card-title h3"><i class="ti ti-building-cog me-2"></i>{{ __('Infrastructure as code analyses', 'grcmanager') }}</h2>
+         <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ iac.history|length }}</span></div>
+      </div>
+      <div class="card-body small">
+         <p class="text-muted mb-2">
+            {{ __('Import the report of an analysis of your infrastructure files (Terraform, CloudFormation, Kubernetes, Dockerfile...) for an application. Each new report of the same tool is compared with the previous one: a finding appears, stays present or is marked corrected when it is no longer in the report. GLPI runs no analysis and keeps no part of your code: only the rule, the file, the line and the resource concerned.', 'grcmanager') }}
+         </p>
+         <div class="mb-2">
+            <span class="badge bg-purple-subtle text-purple-emphasis me-1"><i class="ti ti-checklist me-1"></i>Checkov</span><code class="me-3">checkov -d . -o sarif</code>
+            <span class="badge bg-teal-subtle text-teal-emphasis me-1"><i class="ti ti-search me-1"></i>KICS</span><code class="me-3">kics scan -p . -o .</code>
+            <span class="badge bg-cyan-subtle text-cyan-emphasis me-1"><i class="ti ti-shield-search me-1"></i>Trivy</span><code class="me-3">trivy config --format json -o trivy.json .</code>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-file-code me-1"></i>SARIF 2.1.0</span>
+         </div>
+         {% if iac.can_manage and (iac.appliance > 0 or iac.applications is not empty) %}
+            <form method="post" action="{{ iac.action }}" enctype="multipart/form-data" class="row g-2 align-items-end" id="grc-cs-iac-form">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               {% if iac.appliance > 0 %}
+                  <input type="hidden" name="appliances_id" value="{{ iac.appliance }}">
+                  <input type="hidden" name="iac_return" value="tab">
+               {% else %}
+                  <div class="col-md-4">
+                     <label class="form-label" for="grc-cs-iac-application">{{ __('Application', 'grcmanager') }}</label>
+                     <select class="form-select" id="grc-cs-iac-application" name="appliances_id" required>
+                        <option value="">{{ __('Choose the analysed application', 'grcmanager') }}</option>
+                        {% for id, name in iac.applications %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
+                     </select>
+                  </div>
+               {% endif %}
+               <div class="col-md-5">
+                  <label class="form-label" for="grc-cs-iac-file">{{ __('Report file (.json or .sarif)', 'grcmanager') }}</label>
+                  <input type="file" class="form-control" id="grc-cs-iac-file" name="iac_file" accept=".json,.sarif,application/json,application/sarif+json" required>
+                  <div class="form-text">{{ __('%d MB at most. Import the full report of the repository each time: a finding missing from the report is considered corrected.', 'grcmanager')|format(iac.max_mb) }}</div>
+               </div>
+               <div class="col-md-3">
+                  <button type="submit" class="btn btn-primary" name="import_iac" value="1"><i class="ti ti-file-import me-1"></i>{{ __('Import the report', 'grcmanager') }}</button>
+               </div>
+            </form>
+         {% elseif iac.can_manage %}
+            <p class="text-muted mb-0">{{ __('No application in your entities: an analysis report is always imported for an application.', 'grcmanager') }}</p>
+         {% endif %}
+      </div>
+
+      {% if iac.history is empty %}
+         <div class="card-body text-muted border-top">{{ __('No infrastructure as code report imported yet.', 'grcmanager') }}</div>
+      {% else %}
+         <div class="table-responsive border-top">
+            <table class="table table-sm table-vcenter card-table" id="grc-cs-iac-history">
+               <thead><tr>
+                  <th>{{ __('Imported on', 'grcmanager') }}</th>
+                  {% if show_application %}<th>{{ __('Application', 'grcmanager') }}</th>{% endif %}
+                  <th>{{ __('Tool', 'grcmanager') }}</th>
+                  <th>{{ __('Analysis date', 'grcmanager') }}</th>
+                  <th>{{ __('Findings', 'grcmanager') }}</th>
+                  <th>{{ __('Appeared', 'grcmanager') }}</th>
+                  <th>{{ __('Still present', 'grcmanager') }}</th>
+                  <th>{{ __('Corrected', 'grcmanager') }}</th>
+                  <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+               </tr></thead>
+               <tbody>
+               {% for row in iac.history %}
+                  <tr>
+                     <td class="small">{{ row.import_label }}<div class="text-muted text-break">{{ row.file_name }}</div></td>
+                     {% if show_application %}<td><a href="{{ row.application_url }}">{{ row.application }}</a></td>{% endif %}
+                     <td>
+                        <span class="badge bg-{{ row.tool_info.color }}-subtle text-{{ row.tool_info.color }}-emphasis"><i class="{{ row.tool_info.icon }} me-1"></i>{{ row.tool_info.label }}</span>
+                        {% if row.tool_label %}<div class="small text-muted">{{ row.tool_label }}</div>{% endif %}
+                     </td>
+                     <td class="small">{{ row.scan_label }}</td>
+                     <td>
+                        {{ row.finding_count }}
+                        {% if row.truncated %}<div><span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Only the first findings were kept', 'grcmanager') }}</span></div>{% endif %}
+                     </td>
+                     <td><span class="badge {{ row.new_count > 0 ? 'bg-azure-subtle text-azure-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}"><i class="ti ti-sparkles me-1"></i>{{ row.new_count }}</span></td>
+                     <td><span class="badge {{ row.still_count > 0 ? 'bg-orange-subtle text-orange-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}"><i class="ti ti-repeat me-1"></i>{{ row.still_count }}</span></td>
+                     <td><span class="badge {{ row.fixed_count > 0 ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}"><i class="ti ti-circle-check me-1"></i>{{ row.fixed_count }}</span></td>
+                     <td>
+                        {% if iac.can_manage %}
+                           <form method="post" action="{{ iac.action }}" data-grc-confirm="{{ __('Delete all the imported reports and findings of this tool for this application?', 'grcmanager') }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="appliances_id" value="{{ row.appliances_id }}">
+                              <input type="hidden" name="tool" value="{{ row.tool }}">
+                              {% if iac.appliance > 0 %}<input type="hidden" name="iac_return" value="tab">{% endif %}
+                              <button type="submit" class="btn btn-sm btn-outline-danger" name="delete_iac" value="1" title="{{ __('Delete the results of this tool for this application', 'grcmanager') }}" aria-label="{{ __('Delete the results of this tool for this application', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                           </form>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+
+      {% if iac.fixed is not empty %}
+         <div class="card-body border-top pb-0">
+            <h3 class="h4"><i class="ti ti-circle-check text-success me-1"></i>{{ __('Recently corrected findings', 'grcmanager') }}</h3>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table" id="grc-cs-iac-fixed">
+               <thead><tr>
+                  {% if show_application %}<th>{{ __('Application', 'grcmanager') }}</th>{% endif %}
+                  <th>{{ __('Severity', 'grcmanager') }}</th>
+                  <th>{{ __('Finding', 'grcmanager') }}</th>
+                  <th>{{ __('Appeared on', 'grcmanager') }}</th>
+                  <th>{{ __('Corrected on', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+               {% for row in iac.fixed %}
+                  {% set severity = iac.severities[row.severity]|default(iac.severities.medium) %}
+                  <tr>
+                     {% if show_application %}<td><a href="{{ row.application_url }}">{{ row.application }}</a></td>{% endif %}
+                     <td><span class="badge bg-{{ severity.color }}-subtle text-{{ severity.color }}-emphasis">{{ severity.label }}</span></td>
+                     <td>
+                        <span class="text-break">{{ row.title }}</span>
+                        {% if row.rule_id %}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ row.rule_id }}</span>{% endif %}
+                        <div class="small text-muted text-break">
+                           <span class="badge bg-{{ row.tool_info.color }}-subtle text-{{ row.tool_info.color }}-emphasis me-1">{{ row.tool_info.label }}</span>{{ row.file_path }}{% if row.resource %} · {{ row.resource }}{% endif %}
+                        </div>
+                     </td>
+                     <td class="small">{{ row.first_label }}</td>
+                     <td><span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ row.fixed_label }}</span></td>
+                  </tr>
+               {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+   {% include '@grcmanager/_confirm_forms.html.twig' %}
+{% endmacro %}
