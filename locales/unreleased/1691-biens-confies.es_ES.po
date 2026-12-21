@@ -119,6 +119,9 @@ msgstr "Bien confiado"
 msgid "Property entrusted: %s"
 msgstr "Bien confiado: %s"
 
+msgid "Property owner"
+msgstr "Propietario del bien"
+
 msgid "Protection agreed"
 msgstr "Protección acordada"
 

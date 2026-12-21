@@ -119,6 +119,9 @@ msgstr "Property entrusted"
 msgid "Property entrusted: %s"
 msgstr "Property entrusted: %s"
 
+msgid "Property owner"
+msgstr "Property owner"
+
 msgid "Protection agreed"
 msgstr "Protection agreed"
 

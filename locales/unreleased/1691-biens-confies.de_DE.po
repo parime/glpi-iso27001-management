@@ -119,6 +119,9 @@ msgstr "Anvertrautes Eigentum"
 msgid "Property entrusted: %s"
 msgstr "Anvertrautes Eigentum: %s"
 
+msgid "Property owner"
+msgstr "Eigentümer"
+
 msgid "Protection agreed"
 msgstr "Vereinbarter Schutz"
 

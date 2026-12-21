@@ -119,6 +119,9 @@ msgstr "Powierzona własność"
 msgid "Property entrusted: %s"
 msgstr "Powierzona własność: %s"
 
+msgid "Property owner"
+msgstr "Właściciel własności"
+
 msgid "Protection agreed"
 msgstr "Uzgodniona ochrona"
 
