@@ -373,6 +373,10 @@ function plugin_init_grcmanager(): void
     // Issue #840 : onglet « Virtualisation » des ordinateurs (VM lues dans Proxmox VE et vCenter, hôte),
     // lecture seule, affiché quand un hyperviseur est configuré.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Virtualization::class, ['addtabon' => ['Computer']]);
+    // Issue #1691 : onglet « Biens confiés » des éléments du parc et des fournisseurs (ISO 9001, 8.5.3).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\EntrustedProperty::class, [
+        'addtabon' => array_merge(\GlpiPlugin\Grcmanager\EntrustedProperty::ITEMTYPES, [Supplier::class]),
+    ]);
     // Issue #1507 (lot 4) : onglet « Étalonnage » des matériels (équipements de mesure, ISO 9001, 7.1.5).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CalibrationPlan::class, [
         'addtabon' => \GlpiPlugin\Grcmanager\CalibrationPlan::ITEMTYPES,
@@ -679,6 +683,12 @@ function plugin_init_grcmanager(): void
         ) as $qualityItemtype
     ) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$qualityItemtype] ??= 'plugin_grcmanager_forget_quality_item';
+    }
+    // Issue #1691 : un élément du parc supprimé définitivement n'est plus lié à un bien confié (les
+    // rappels déjà posés pour ces types appellent aussi plugin_grcmanager_forget_quality_item, sauf
+    // celui des documents, qui oublie lui-même le lien).
+    foreach (\GlpiPlugin\Grcmanager\EntrustedProperty::ITEMTYPES as $entrustedItemtype) {
+        $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$entrustedItemtype] ??= 'plugin_grcmanager_forget_quality_item';
     }
     // Rapports générés (audit, revue des accès, post-incident, cellule de crise) : lisibles par
     // les seules personnes qui lisent leur objet source, voir \GlpiPlugin\Grcmanager\RestrictedDocument.
