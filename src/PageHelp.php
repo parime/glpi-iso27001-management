@@ -46,10 +46,17 @@ class PageHelp
     {
         return [
             'dashboard' => [
-                'purpose'  => __(
-                    'The information security management system dashboard: risks, controls, incidents, deadlines '
-                        . 'and reviews at a glance.',
-                    'grcmanager'
+                'purpose'  => IsmsWording::pick(
+                    __(
+                        'The information security management system dashboard: risks, controls, incidents, deadlines '
+                            . 'and reviews at a glance.',
+                        'grcmanager'
+                    ),
+                    __(
+                        'The management system dashboard: risks, controls, incidents, deadlines and reviews at a '
+                            . 'glance.',
+                        'grcmanager'
+                    )
                 ),
                 'expected' => __(
                     'Click a card to open the matching list. The dashboard menu lets you add or move cards, and '
@@ -58,10 +65,17 @@ class PageHelp
                 ),
             ],
             'maturity' => [
-                'purpose'  => __(
-                    'The cyber maturity score (0 to 100): an overview of the progress of your security management '
-                        . 'system, computed from your data.',
-                    'grcmanager'
+                'purpose'  => IsmsWording::pick(
+                    __(
+                        'The cyber maturity score (0 to 100): an overview of the progress of your security management '
+                            . 'system, computed from your data.',
+                        'grcmanager'
+                    ),
+                    __(
+                        'The cyber maturity score (0 to 100): an overview of the progress of your management system, '
+                            . 'computed from your data.',
+                        'grcmanager'
+                    )
                 ),
                 'expected' => __(
                     'Present it in management reviews; the calculation details show which components to improve '
@@ -106,11 +120,19 @@ class PageHelp
             ],
             // Issue #614 : contrôles de cohérence du SMSI avant un audit.
             'consistencycheck' => [
-                'purpose'  => __(
-                    'Before an audit, this page gathers the inconsistencies of your security management system: '
-                        . 'risks without an owner, controls without evidence, expired evidence, policies not reviewed, '
-                        . 'nonconformities closed without action, and more.',
-                    'grcmanager'
+                'purpose'  => IsmsWording::pick(
+                    __(
+                        'Before an audit, this page gathers the inconsistencies of your security management '
+                            . 'system: risks without an owner, controls without evidence, expired evidence, policies '
+                            . 'not reviewed, nonconformities closed without action, and more.',
+                        'grcmanager'
+                    ),
+                    __(
+                        'Before an audit, this page gathers the inconsistencies of your management system: risks '
+                            . 'without an owner, controls without evidence, expired evidence, policies not reviewed, '
+                            . 'nonconformities closed without action, and more.',
+                        'grcmanager'
+                    )
                 ),
                 'expected' => __(
                     'Start with the high severity gaps. Click an item to open it, fix it, then come back: the page is '
@@ -145,11 +167,19 @@ class PageHelp
             ],
             // Issue #619 : préparation à la certification ISO 27001.
             'certificationreadiness' => [
-                'purpose'  => __(
-                    'This page guides you, step by step, from setting up your security management system to '
-                        . 'the certification audit: for each step, it shows what is expected, where you stand '
-                        . 'according to the data already entered, and the screen to open to complete it.',
-                    'grcmanager'
+                'purpose'  => IsmsWording::pick(
+                    __(
+                        'This page guides you, step by step, from setting up your security management system to '
+                            . 'the certification audit: for each step, it shows what is expected, where you stand '
+                            . 'according to the data already entered, and the screen to open to complete it.',
+                        'grcmanager'
+                    ),
+                    __(
+                        'This page guides you, step by step, from setting up your management system to the '
+                            . 'certification audit: for each step, it shows what is expected, where you stand '
+                            . 'according to the data already entered, and the screen to open to complete it.',
+                        'grcmanager'
+                    )
                 ),
                 'expected' => __(
                     'Follow the steps in order, starting with the one marked as the next step. Click its button to '
@@ -412,7 +442,11 @@ class PageHelp
                     'List them with their source and owner, and set a review date to check they are still met.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 27001, 4.2; Annex A 5.31', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO 27001, 4.2; Annex A 5.31', 'grcmanager'),
+                    __('Clause 4.2 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             'processingactivity' => [
                 'purpose'   => __(
@@ -564,7 +598,11 @@ class PageHelp
                         . 'auditor.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO/IEC 27001, clauses 4.1 and 4.2', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO/IEC 27001, clauses 4.1 and 4.2', 'grcmanager'),
+                    __('Clauses 4.1 and 4.2 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             // Issue #778 : sécurité physique des sites (comparaison et liste des évaluations).
             'physicalsecurity' => [
@@ -696,7 +734,11 @@ class PageHelp
                     'Describe each competence and link the trainings that give it, with the level reached.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO/IEC 27001, clause 7.2', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO/IEC 27001, clause 7.2', 'grcmanager'),
+                    __('Clause 7.2 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             'competencedeclaration' => [
                 'purpose'   => __(
@@ -709,7 +751,11 @@ class PageHelp
                         . 'the Documents tab.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO/IEC 27001, clause 7.2', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO/IEC 27001, clause 7.2', 'grcmanager'),
+                    __('Clause 7.2 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             'databreach' => [
                 'purpose'   => __(
@@ -759,7 +805,11 @@ class PageHelp
                         . 'its effectiveness before closing.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 27001, 10.2', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO 27001, 10.2', 'grcmanager'),
+                    __('Clause 10.2 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             'training' => [
                 'purpose'   => __(
@@ -770,7 +820,11 @@ class PageHelp
                     'Record each session, its participants and its renewal date; a reminder is sent when it is due.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 27001, 7.2 and 7.3', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO 27001, 7.2 and 7.3', 'grcmanager'),
+                    __('Clauses 7.2 and 7.3 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             // Issue #604 : simulations d'hameçonnage, preuve de sensibilisation.
             'phishingcampaign' => [
@@ -814,7 +868,11 @@ class PageHelp
                         . 'decisions and the resulting actions.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 27001, 9.3', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO 27001, 9.3', 'grcmanager'),
+                    __('Clause 9.3 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             'objective' => [
                 'purpose'   => __('Security objectives and their indicators measured over time.', 'grcmanager'),
@@ -823,7 +881,11 @@ class PageHelp
                         . 'the target.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 27001, 6.2 and 9.1', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO 27001, 6.2 and 9.1', 'grcmanager'),
+                    __('Clauses 6.2 and 9.1 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             'accessreview' => [
                 'purpose'   => __(
@@ -933,7 +995,11 @@ class PageHelp
                     'Upload each policy, have it approved, distribute it and review it when due.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO 27001, 5.2; Annex A 5.1', 'grcmanager'),
+                // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.
+                'reference' => IsmsWording::pick(
+                    __('ISO 27001, 5.2; Annex A 5.1', 'grcmanager'),
+                    __('Clause 5.2 of the ISO management system standards', 'grcmanager')
+                ),
             ],
             'evidence' => [
                 'purpose'  => __(
