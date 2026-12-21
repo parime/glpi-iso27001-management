@@ -1012,9 +1012,10 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     }
 
     /**
+     * @param string $name
      * @return array{description?: string}
      */
-    public static function cronInfo(string $name): array
+    public static function cronInfo($name): array
     {
         return $name === 'regulatorydeadlines'
             ? ['description' => __(

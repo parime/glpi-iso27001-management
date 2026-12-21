@@ -795,7 +795,8 @@ class ApprovedApplication extends ApprovedApplicationBase
 
     // ------------------------------------------------------------------ Revue périodique.
 
-    public static function cronInfo(string $name): array
+    /** @param string $name */
+    public static function cronInfo($name): array
     {
         return [
             'description' => __(

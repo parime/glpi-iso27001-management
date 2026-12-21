@@ -458,9 +458,10 @@ class EndOfLife extends CommonGLPI
     }
 
     /**
+     * @param string $name
      * @return array{description?: string}
      */
-    public static function cronInfo(string $name): array
+    public static function cronInfo($name): array
     {
         return $name === self::CRON_NAME
             ? ['description' => __('End of support of software, systems and firmwares (endoflife.date)', 'grcmanager')]

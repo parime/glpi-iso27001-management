@@ -917,7 +917,8 @@ class RiskIndicator extends RiskIndicatorBase
         return $this->recordValue($value, $today, '', true);
     }
 
-    public static function cronInfo(string $name): array
+    /** @param string $name */
+    public static function cronInfo($name): array
     {
         return ['description' => __('Measure automatic risk indicators (KRI)', 'grcmanager')];
     }

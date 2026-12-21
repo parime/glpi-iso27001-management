@@ -544,7 +544,8 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
     // Rappel de réévaluation annuelle
     // ---------------------------------------------------------------------------------------------
 
-    public static function cronInfo(string $name): array
+    /** @param string $name */
+    public static function cronInfo($name): array
     {
         return [
             'description' => __(

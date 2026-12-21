@@ -493,7 +493,7 @@ jobs:
 
       - name: Extrait le code de GLPI 11 et GLPI 12 des images officielles
         run: |
-          for v in 11.0.12 12.0.1; do
+          for v in 11.0.0 11.0.12 12.0.1; do
             docker create --name "glpi-$v" "glpi/glpi:$v"
             mkdir -p "/tmp/glpi-$v"
             docker cp "glpi-$v:/var/www/glpi/src" "/tmp/glpi-$v/src"
@@ -501,10 +501,11 @@ jobs:
           done
 
       - name: Charge les classes du plugin sur chaque combinaison PHP x GLPI
-        # GLPI 11 : PHP 8.2 a 8.5 ; GLPI 12 : PHP 8.3 a 8.5.
+        # GLPI 11 : PHP 8.2 a 8.5 ; GLPI 12 : PHP 8.3 a 8.5. Issue #1700 : aussi la plus ancienne
+        # version supportee (11.0.0, PLUGIN_GRCMANAGER_MIN_GLPI), dont certaines signatures different.
         run: |
           status=0
-          for combo in "8.2 11.0.12" "8.3 11.0.12" "8.4 11.0.12" "8.5 11.0.12" \
+          for combo in "8.2 11.0.0" "8.5 11.0.0" "8.2 11.0.12" "8.3 11.0.12" "8.4 11.0.12" "8.5 11.0.12" \
                        "8.3 12.0.1" "8.4 12.0.1" "8.5 12.0.1"; do
             set -- $combo
             docker run --rm -v "$PWD:/p" -v "/tmp/glpi-$2:/g" "php:$1-cli" \
