@@ -20,3 +20,21 @@ msgstr "Para cada controle, indique se ele se aplica, por quê e em que estágio
 
 msgid "Clause 6.1 of the ISO management system standards"
 msgstr "Cláusula 6.1 das normas ISO de sistemas de gestão"
+
+msgid "Own controls"
+msgstr "Medidas próprias"
+
+msgid "Security controls of the entity \"%s\"."
+msgstr "Medidas de segurança da entidade \"%s\"."
+
+msgid "Inherited controls"
+msgstr "Medidas herdadas"
+
+msgid "The entity \"%1$s\" follows the security controls of the entity \"%2$s\"."
+msgstr "A entidade \"%1$s\" segue as medidas de segurança da entidade \"%2$s\"."
+
+msgid "Create separate security controls for this entity? Its 93 controls start from the current applicability and justifications, and every control has to be implemented again in this entity."
+msgstr "Criar medidas de segurança próprias para esta entidade? Seus 93 controles partem da aplicabilidade e das justificativas atuais, e cada controle precisará ser implementado novamente nesta entidade."
+
+msgid "Create the security controls of this entity"
+msgstr "Criar as medidas de segurança desta entidade"

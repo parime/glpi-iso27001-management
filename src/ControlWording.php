@@ -67,6 +67,48 @@ final class ControlWording
     }
 
     /**
+     * Bandeau du périmètre (plusieurs entités GLPI) : SoA propre ou héritée, création de la SoA de
+     * l'entité. Les textes avec %s se complètent dans le gabarit (filtre format).
+     *
+     * @return array{own: string, own_text: string, inherited: string, inherited_text: string,
+     *     confirm: string, create: string}
+     */
+    public static function perimeterTexts(): array
+    {
+        if (IsmsWording::isms()) {
+            return [
+                'own'            => __('Own SoA', 'grcmanager'),
+                'own_text'       => __('Statement of Applicability of the entity "%s".', 'grcmanager'),
+                'inherited'      => __('Inherited SoA', 'grcmanager'),
+                'inherited_text' => __('The entity "%1$s" follows the SoA of the entity "%2$s".', 'grcmanager'),
+                'confirm'        => __(
+                    'Create a separate SoA for this entity? Its 93 controls start from the current applicability '
+                        . 'and justifications, and every control has to be implemented again in this entity.',
+                    'grcmanager'
+                ),
+                'create'         => __('Create the SoA of this entity', 'grcmanager'),
+            ];
+        }
+
+        return [
+            'own'            => __('Own controls', 'grcmanager'),
+            'own_text'       => __('Security controls of the entity "%s".', 'grcmanager'),
+            'inherited'      => __('Inherited controls', 'grcmanager'),
+            'inherited_text' => __(
+                'The entity "%1$s" follows the security controls of the entity "%2$s".',
+                'grcmanager'
+            ),
+            'confirm'        => __(
+                'Create separate security controls for this entity? Its 93 controls start from the current '
+                    . 'applicability and justifications, and every control has to be implemented again in this '
+                    . 'entity.',
+                'grcmanager'
+            ),
+            'create'         => __('Create the security controls of this entity', 'grcmanager'),
+        ];
+    }
+
+    /**
      * L'approbation de la SoA par la direction est-elle proposée ? Elle est propre à ISO 27001 : sans
      * cette norme, sa page est refusée, et le bouton et les rappels qui y mènent sont masqués.
      */

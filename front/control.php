@@ -52,6 +52,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/control_list_header.html.t
     'changed_since'   => $changedSince ? (int) $lastApprovedVersion['version'] : 0,
     // Issue #536 : SoA de quelle entité, et création de la SoA propre à l'entité active.
     'perimeter'       => \GlpiPlugin\Grcmanager\EntityPerimeter::soaBanner(),
+    'perimeter_texts' => \GlpiPlugin\Grcmanager\ControlWording::perimeterTexts(),
     // Issue #610 : synthèse de la SoA par attribut des mesures (type, propriété, concept...).
     'attribute_summary' => \GlpiPlugin\Grcmanager\Control::attributeSummary(),
     // Issue #609 : synthèse par thème (applicables, exclues, mises en œuvre, en cours, prévues).

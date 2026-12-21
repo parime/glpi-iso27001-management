@@ -56,6 +56,9 @@ final class IsmsWordingControlsTest extends GrcmanagerIntegrationTestCase
             'description' => ControlSection::description(),
             'header'      => ControlWording::listHeader(),
         ];
+        foreach (ControlWording::perimeterTexts() as $key => $text) {
+            $texts['perimeter_' . $key] = $text;
+        }
         foreach (PageHelp::texts()['control'] as $key => $text) {
             $texts['help_' . $key] = (string) $text;
         }
@@ -76,6 +79,7 @@ final class IsmsWordingControlsTest extends GrcmanagerIntegrationTestCase
             'pending_version'   => 3,
             'changed_since'     => 2,
             'perimeter'         => null,
+            'perimeter_texts'   => ControlWording::perimeterTexts(),
             'attribute_summary' => [],
             'theme_summary'     => [],
             'oscal_menu'        => [],
@@ -88,7 +92,7 @@ final class IsmsWordingControlsTest extends GrcmanagerIntegrationTestCase
         $isms = $this->textsWith(StandardRules::ISO27001, StandardRules::ISO9001);
 
         $this->assertSame(array_keys($isms), array_keys($neutral));
-        $this->assertCount(6, $neutral);
+        $this->assertCount(12, $neutral);
         foreach ($neutral as $key => $text) {
             $this->assertNotSame('', $text, $key);
             $this->assertNotSame($isms[$key], $text, "$key : même texte avec et sans ISO 27001");

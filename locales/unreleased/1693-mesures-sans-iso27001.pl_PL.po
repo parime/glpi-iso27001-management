@@ -20,3 +20,21 @@ msgstr "Dla każdego zabezpieczenia wskaż, czy ma zastosowanie, dlaczego i jak 
 
 msgid "Clause 6.1 of the ISO management system standards"
 msgstr "Punkt 6.1 norm ISO dotyczących systemów zarządzania"
+
+msgid "Own controls"
+msgstr "Własne zabezpieczenia"
+
+msgid "Security controls of the entity \"%s\"."
+msgstr "Zabezpieczenia jednostki „%s”."
+
+msgid "Inherited controls"
+msgstr "Dziedziczone zabezpieczenia"
+
+msgid "The entity \"%1$s\" follows the security controls of the entity \"%2$s\"."
+msgstr "Jednostka „%1$s” stosuje zabezpieczenia jednostki „%2$s”."
+
+msgid "Create separate security controls for this entity? Its 93 controls start from the current applicability and justifications, and every control has to be implemented again in this entity."
+msgstr "Utworzyć własne zabezpieczenia dla tej jednostki? Jej 93 zabezpieczenia przejmują obecne zastosowanie i uzasadnienia, a każde zabezpieczenie trzeba wdrożyć ponownie w tej jednostce."
+
+msgid "Create the security controls of this entity"
+msgstr "Utwórz zabezpieczenia tej jednostki"
