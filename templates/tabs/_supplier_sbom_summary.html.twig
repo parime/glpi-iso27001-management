@@ -1,0 +1,40 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1443 : SBOM reçus de ce fournisseur, ou badge « SBOM absent » (A.5.21). #}
+{% if sbom is not null %}
+   <div class="card mt-3" id="grc-supplier-sbom-summary">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+         <h4 class="card-title mb-0"><i class="ti ti-packages me-1"></i>{{ __('Software bills of materials (SBOM)', 'grcmanager') }}</h4>
+         {% if sbom.count == 0 %}
+            <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-file-off me-1"></i>{{ __('SBOM missing', 'grcmanager') }}</span>
+         {% else %}
+            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-file-check me-1"></i>{{ __('%d product(s) with an SBOM', 'grcmanager')|format(sbom.products) }}</span>
+            {% if sbom.unmatched > 0 %}
+               <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-unlink me-1"></i>{{ __('%d not linked to a software of the inventory', 'grcmanager')|format(sbom.unmatched) }}</span>
+            {% endif %}
+            <span class="badge {{ sbom.affected > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }}"><i class="ti ti-alert-octagon me-1"></i>{{ __('%d affected', 'grcmanager')|format(sbom.affected) }}</span>
+            <span class="badge {{ sbom.without_statement > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }}"><i class="ti ti-help-hexagon me-1"></i>{{ __('%d without VEX statement', 'grcmanager')|format(sbom.without_statement) }}</span>
+         {% endif %}
+      </div>
+      <div class="card-body small">
+         {% if sbom.count == 0 %}
+            <p class="mb-1">{{ __('This supplier has not sent any SBOM yet. Asking for one (CycloneDX or SPDX) for each product you use lets you see which of its components are vulnerable.', 'grcmanager') }}</p>
+         {% else %}
+            <p class="mb-1 text-muted">{{ __('Last SBOM received on %s.', 'grcmanager')|format(sbom.last) }}</p>
+         {% endif %}
+         <a href="{{ sbom.url }}"><i class="ti ti-arrow-right me-1"></i>{{ __('Open the SBOM and VEX tab', 'grcmanager') }}</a>
+      </div>
+   </div>
+{% endif %}

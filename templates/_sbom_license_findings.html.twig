@@ -13,7 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1446 : constats de licence d'une nomenclature (onglet « SBOM et VEX » d'une application),
-   inclus par product_sbom_tab.html.twig ; reçoit sbom, license, can_edit, action, appliances_id. #}
+   inclus par product_sbom_tab.html.twig ; reçoit sbom, license, can_edit, action et owner_field, owner_id
+   (application, ou fournisseur depuis #1679). #}
 {% set lr = sbom.license %}
 <div class="mt-3 grc-sbom-licenses">
    <h5 class="d-flex flex-wrap align-items-center gap-2">
@@ -71,7 +72,7 @@
                         {% if license.waivers is not empty %}
                            <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-1 mt-1">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
-                              <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                              <input type="hidden" name="{{ owner_field }}" value="{{ owner_id }}">
                               <input type="hidden" name="component" value="{{ issue.name }}">
                               <select name="plugin_grcmanager_waivers_id" class="form-select form-select-sm w-auto" aria-label="{{ _n('Waiver', 'Waivers', 1, 'grcmanager') }}">
                                  {% for id, name in license.waivers %}<option value="{{ id }}">{{ name }}</option>{% endfor %}

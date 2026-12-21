@@ -84,9 +84,9 @@
       </div>
    </div>
    <div class="card-body">
-      <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('The processes are the ISMS activities of the responsibility matrix. The processes chosen here fill the multi-year audit programme and are used to check the independence of the auditors.', 'grcmanager') }}</p>
+      <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditProcessesHelp') }}</p>
       {% if choices is empty %}
-         <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No ISMS activity in the entity of the audit: create them in the responsibility matrix first.', 'grcmanager') }}
+         <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditNoActivity') }}
             <a href="{{ raci_url }}">{{ __('Responsibility matrix', 'grcmanager') }}</a></div>
       {% elseif can_edit %}
          <form method="post" action="{{ action }}">
@@ -168,7 +168,7 @@
       <h2 class="card-title"><i class="ti ti-mail-forward me-2"></i>{{ __('Report delivered to management', 'grcmanager') }}</h2>
    </div>
    <div class="card-body">
-      <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('The results of the audit must be reported to management (ISO 27001 9.2.2). The delivery date and the recipient appear in the management review dossier (9.3.2 d 3).', 'grcmanager') }}</p>
+      <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditReportingHelp') }}</p>
       {% if delivery %}
          <p id="grc-report-delivery"><span class="badge bg-green-lt"><i class="ti ti-check me-1"></i>{{ __('Delivered on %1$s to %2$s', 'grcmanager')|format(delivery_text, recipient) }}</span>
             {% if delivery.comment %}<span class="small text-muted ms-2">{{ delivery.comment }}</span>{% endif %}</p>

@@ -35,7 +35,7 @@ trait IsmsRoleTargets
     /** À appeler depuis addAdditionalTargets(). */
     protected function addIsmsRoleTargets(bool $withDpo): void
     {
-        $this->addTarget(IsmsRoles::TARGET_CISO_EMAIL, __('CISO generic address (GRC Manager)', 'grcmanager'));
+        $this->addTarget(IsmsRoles::TARGET_CISO_EMAIL, \GlpiPlugin\Grcmanager\CisoGroupWording::notificationAddress());
         if ($withDpo) {
             $this->addTarget(IsmsRoles::TARGET_DPO_GROUP, __('DPO group (GRC Manager)', 'grcmanager'));
             $this->addTarget(IsmsRoles::TARGET_DPO_EMAIL, __('DPO generic address (GRC Manager)', 'grcmanager'));

@@ -1,0 +1,102 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Import here the SBOM and VEX documents this supplier sends you for its products. Each SBOM is matched with a software of your inventory, and the vulnerabilities of its components are shown with the supplier's VEX statements."
+msgstr "Importieren Sie hier die SBOM- und VEX-Dokumente, die Ihnen dieser Lieferant für seine Produkte schickt. Jede SBOM wird einer Software Ihres Inventars zugeordnet, und die Schwachstellen ihrer Komponenten werden mit den VEX-Erklärungen des Lieferanten angezeigt."
+
+msgid "%d not linked to a software of the inventory"
+msgstr "%d keiner Software des Inventars zugeordnet"
+
+msgid "%d supplier(s) that sent an SBOM"
+msgstr "%d Lieferant(en) mit gesendeter SBOM"
+
+msgid "A new SBOM of the same product and version replaces the previous one."
+msgstr "Eine neue SBOM desselben Produkts und derselben Version ersetzt die vorherige."
+
+msgid "All products of this supplier"
+msgstr "Alle Produkte dieses Lieferanten"
+
+msgid "Ambiguous: several software"
+msgstr "Mehrdeutig: mehrere Software"
+
+msgid "Choose a software of the inventory that you can see."
+msgstr "Wählen Sie eine Software des Inventars, die Sie sehen können."
+
+msgid "CycloneDX (JSON or XML) or SPDX (JSON) file"
+msgstr "CycloneDX- (JSON oder XML) oder SPDX-Datei (JSON)"
+
+msgid "CycloneDX VEX (JSON or XML), OpenVEX or CSAF VEX file"
+msgstr "CycloneDX-VEX- (JSON oder XML), OpenVEX- oder CSAF-VEX-Datei"
+
+msgid "Last SBOM received on %s."
+msgstr "Letzte SBOM erhalten am %s."
+
+msgid "Link to this software"
+msgstr "Dieser Software zuordnen"
+
+msgid "Matched by hand"
+msgstr "Manuell zugeordnet"
+
+msgid "Matched with the inventory"
+msgstr "Dem Inventar zugeordnet"
+
+msgid "No SBOM received from this supplier yet. Ask it for one for each product you use (CycloneDX or SPDX)."
+msgstr "Von diesem Lieferanten wurde noch keine SBOM empfangen. Fordern Sie eine für jedes verwendete Produkt an (CycloneDX oder SPDX)."
+
+msgid "No VEX statement from this supplier."
+msgstr "Keine VEX-Erklärung dieses Lieferanten."
+
+msgid "Not found in the inventory"
+msgstr "Nicht im Inventar gefunden"
+
+msgid "Open the SBOM and VEX tab"
+msgstr "Registerkarte SBOM und VEX öffnen"
+
+msgid "Read from the file"
+msgstr "Aus der Datei gelesen"
+
+msgid "Read from the file, or all versions"
+msgstr "Aus der Datei gelesen, sonst alle Versionen"
+
+msgid "SBOM missing"
+msgstr "SBOM fehlt"
+
+msgid "Software bills of materials (SBOM)"
+msgstr "Software-Stücklisten (SBOM)"
+
+msgid "Software of the inventory saved."
+msgstr "Software des Inventars gespeichert."
+
+msgid "Software of the inventory"
+msgstr "Software des Inventars"
+
+msgid "The file contains no VEX statement (CycloneDX with an analysis, OpenVEX or CSAF VEX)."
+msgstr "Die Datei enthält keine VEX-Erklärung (CycloneDX mit Analyse, OpenVEX oder CSAF VEX)."
+
+msgid "The file is neither a CycloneDX (JSON or XML) nor an SPDX 2 (JSON) software bill of materials."
+msgstr "Die Datei ist weder eine CycloneDX- (JSON oder XML) noch eine SPDX-2-Software-Stückliste (JSON)."
+
+msgid "The file is not valid JSON or XML, is nested too deeply, or declares XML entities."
+msgstr "Die Datei ist kein gültiges JSON oder XML, ist zu tief verschachtelt oder deklariert XML-Entitäten."
+
+msgid "The previous SBOM of this version was replaced."
+msgstr "Die vorherige SBOM dieser Version wurde ersetzt."
+
+msgid "This supplier has not sent any SBOM yet. Asking for one (CycloneDX or SPDX) for each product you use lets you see which of its components are vulnerable."
+msgstr "Dieser Lieferant hat noch keine SBOM gesendet. Wenn Sie für jedes verwendete Produkt eine anfordern (CycloneDX oder SPDX), sehen Sie, welche seiner Komponenten verwundbar sind."
+
+msgid "Version %1$s: %2$d installation(s)"
+msgstr "Version %1$s: %2$d Installation(en)"
+
+msgid "Version %s not in the inventory"
+msgstr "Version %s nicht im Inventar"
+
+msgid "by CPE identifier"
+msgstr "per CPE-Kennung"
+
+msgid "by name"
+msgstr "per Name"
+
+msgid "by package URL (purl)"
+msgstr "per Paket-URL (purl)"

@@ -131,7 +131,7 @@
       </form>
     {% endif %}
   </div>
-  <div class="form-hint mt-2">{{ __('A process that is not tested in time is reported to its owner and to the CISO group by an automatic action; nothing is changed automatically.', 'grcmanager') }}</div>
+  <div class="form-hint mt-2">{{ call('GlpiPlugin\\Grcmanager\\CisoGroupWording::recoveryHint') }}</div>
 </div>
 
 <h3>{{ _n('Recovery test', 'Recovery tests', 2, 'grcmanager') }}</h3>

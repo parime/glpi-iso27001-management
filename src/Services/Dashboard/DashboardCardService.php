@@ -68,7 +68,7 @@ final class DashboardCardService
 
         return [
             'number' => $summary['gaps'],
-            'label'  => $params['label'] ?? __('ISMS consistency gaps to fix before the audit', 'grcmanager'),
+            'label'  => $params['label'] ?? \GlpiPlugin\Grcmanager\IsmsWording::consistencyGapsLabel(),
             'icon'   => 'ti ti-list-check',
             'url'    => \GlpiPlugin\Grcmanager\ConsistencyCheck::getSearchURL(),
         ];
@@ -1115,7 +1115,7 @@ final class DashboardCardService
 
         return [
             'data' => $data,
-            'label' => $params['label'] ?? __('ISMS objectives by status', 'grcmanager'),
+            'label' => $params['label'] ?? \GlpiPlugin\Grcmanager\IsmsWording::objectivesByStatus(),
             'icon' => 'ti ti-chart-pie',
         ];
     }
