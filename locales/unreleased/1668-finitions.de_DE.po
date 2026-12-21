@@ -1,9 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "Component"
-msgstr "Komponente"
-
-msgid "Remove all licence rules? Every licence will then follow the status of licences without a rule."
-msgstr "Alle Lizenzregeln entfernen? Jede Lizenz folgt dann dem Status der Lizenzen ohne Regel."
