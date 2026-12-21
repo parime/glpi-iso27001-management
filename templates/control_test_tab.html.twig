@@ -35,7 +35,7 @@
   <div class="card-body">
     {% if can_edit %}
       <form method="post" action="{{ form_url }}" class="row g-2 align-items-end">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
         <input type="hidden" name="plugin_grcmanager_controls_id" value="{{ controls_id }}">
         <div class="col-md-3">
           <label class="form-label" for="grc-test-frequency">{{ __('Frequency', 'grcmanager') }}</label>
@@ -81,7 +81,7 @@
           <span class="badge {{ check.result.class }}"><i class="ti {{ check.result.icon }} me-1"></i>{{ check.result.label }}</span>
           {% if all_entities %}
             <form method="post" action="{{ form_url }}" class="ms-auto">
-              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
               <input type="hidden" name="plugin_grcmanager_controls_id" value="{{ controls_id }}">
               <button type="submit" name="record_check" value="{{ check.key }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-test-pipe me-1"></i>{{ __('Record as a test', 'grcmanager') }}</button>
             </form>
@@ -106,7 +106,7 @@
   <div class="card-body">
     <p class="text-muted">{{ __('The items are drawn at random from what you can see in GLPI (your active entities and rights). The population, the criteria, the size, the seed, the date and the author are kept with the sample: the same draw can be checked again by the auditor.', 'grcmanager') }}</p>
     <form method="post" action="{{ sample_url }}" class="row g-2">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="plugin_grcmanager_controls_id" value="{{ controls_id }}">
       <div class="col-md-12">
         <label class="form-label" for="grc-sample-question">{{ __('Question checked on each item', 'grcmanager') }}</label>
@@ -194,7 +194,7 @@
 
 {% if can_edit %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3" enctype="multipart/form-data">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="plugin_grcmanager_controls_id" value="{{ controls_id }}">
   <h3 class="card-title"><i class="ti ti-plus me-1"></i>{{ __('Record a test', 'grcmanager') }}</h3>
   <div class="row g-2">
@@ -281,7 +281,7 @@
             {% endif %}
             {% if test.can_review %}
               <form method="post" action="{{ form_url }}" class="mt-2 grc-review-form">
-                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="id" value="{{ test.id }}">
                 <textarea name="review_comment" class="form-control form-control-sm mb-1" rows="2" aria-label="{{ __('Review comment', 'grcmanager') }}" placeholder="{{ __('Review comment (required to return the test)', 'grcmanager') }}"></textarea>
                 <div class="d-flex gap-1">
@@ -302,7 +302,7 @@
             <a href="{{ test.pdf_url }}" class="btn btn-sm btn-ghost-secondary" title="{{ __('Test record for the auditor (PDF)', 'grcmanager') }}" aria-label="{{ __('Test record for the auditor (PDF)', 'grcmanager') }}"><i class="ti ti-file-type-pdf"></i></a>
             {% if test.can_purge %}
               <form method="post" action="{{ form_url }}" onsubmit="return confirm('{{ __('Delete this test?', 'grcmanager')|e('js') }}');">
-                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="id" value="{{ test.id }}">
                 <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
               </form>

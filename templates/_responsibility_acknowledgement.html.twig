@@ -35,7 +35,7 @@
       {% if can_update and ack.pending > 0 %}
          {% if ack_can_remind %}
             <form method="post" action="{{ ack_action }}" class="d-inline">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <button type="submit" name="remind" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-mail-forward me-1"></i>{{ _n('Remind %d person', 'Remind %d people', ack.pending, 'grcmanager')|format(ack.pending) }}</button>
             </form>
          {% else %}

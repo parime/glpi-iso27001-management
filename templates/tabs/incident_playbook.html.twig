@@ -46,7 +46,7 @@
   <div class="row g-2 mb-3">
     <div class="col-lg-6">
       <form method="post" action="{{ form_url }}" class="card card-body h-100">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
         <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ item.getID() }}">
         <label class="form-label" for="grc-playbook">{{ __('Apply a playbook', 'grcmanager') }}</label>
         <div class="d-flex gap-2">
@@ -62,7 +62,7 @@
     </div>
     <div class="col-lg-6">
       <form method="post" action="{{ form_url }}" class="card card-body h-100">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
         <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ item.getID() }}">
         <label class="form-label" for="grc-task-name">{{ __('Add a task specific to this incident', 'grcmanager') }}</label>
         <div class="d-flex flex-wrap gap-2">
@@ -121,7 +121,7 @@
         {% endif %}
         {% if can_edit %}
           <form method="post" action="{{ form_url }}" class="row g-2 mt-1 align-items-center">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ task.id }}">
             <div class="col-md-3">
               <select name="status" class="form-select form-select-sm" aria-label="{{ __('Status') }}">

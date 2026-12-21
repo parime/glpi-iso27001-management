@@ -27,7 +27,7 @@
          <span class="flex-fill">{{ __('A processing activity of the GDPR record cites this data, but it is not marked as containing personal data.', 'grcmanager') }}</span>
          {% if can_update_item %}
             <form method="post" action="{{ item_form_url }}" class="d-inline">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ items_id }}">
                <input type="hidden" name="is_personal_data" value="1">
                <button type="submit" name="update" value="1" class="btn btn-sm btn-warning"><i class="ti ti-check me-1"></i>{{ __('Mark as containing personal data', 'grcmanager') }}</button>
@@ -37,7 +37,7 @@
    {% endif %}
    {% if can_link and choices is not empty %}
       <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 align-items-center mb-3">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="itemtype" value="{{ itemtype }}">
          <input type="hidden" name="items_id" value="{{ items_id }}">
          <select name="plugin_grcmanager_processingactivities_id" class="form-select" style="max-width: 420px;" aria-label="{{ __('Processing activity', 'grcmanager') }}">
@@ -71,7 +71,7 @@
                {% if can_link %}
                   <td class="text-end">
                      <form method="post" action="{{ action }}" class="d-inline">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="itemtype" value="{{ itemtype }}">
                         <input type="hidden" name="items_id" value="{{ items_id }}">
                         <input type="hidden" name="plugin_grcmanager_processingactivities_id" value="{{ a.id }}">

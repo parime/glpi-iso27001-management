@@ -63,7 +63,7 @@
             <p class="text-muted mb-2">{{ __('You have no subscription link yet. Create one to see your deadlines in your calendar application.', 'grcmanager') }}</p>
          {% endif %}
          <form method="post" action="{{ subscription.action_url }}" class="d-flex flex-wrap gap-2">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             {% if mine %}<input type="hidden" name="mine" value="1">{% endif %}
             <button type="submit" name="generate_calendar_token" value="1" class="btn btn-sm btn-primary">
                {% if token %}<i class="ti ti-refresh me-1"></i>{{ __('Regenerate the link', 'grcmanager') }}{% else %}<i class="ti ti-link-plus me-1"></i>{{ __('Create a subscription link', 'grcmanager') }}{% endif %}

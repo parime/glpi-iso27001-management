@@ -92,7 +92,7 @@
                         <a href="{{ row.ticket_url }}" class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket', 'grcmanager') }}</a>
                      {% elseif row.can_ticket %}
                         <form method="post" action="{{ action }}" class="d-inline">
-                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="endpoint_vulnerability_id" value="{{ row.id }}">
                            <button type="submit" name="create_endpoint_ticket" value="1" class="btn btn-sm btn-outline-primary" title="{{ __('Create a remediation ticket linked to the computer', 'grcmanager') }}"><i class="ti ti-ticket me-1"></i>{{ __('Create a ticket', 'grcmanager') }}</button>
                         </form>

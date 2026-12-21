@@ -175,7 +175,7 @@
                      <td class="small">
                         {% if can_manage %}
                            <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-1">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="computers_id" value="{{ row.id }}">
                               <label class="form-check mb-0">
                                  <input class="form-check-input" type="checkbox" name="is_backed_up" value="1" {{ row.key.is_backed_up ? 'checked' }}>

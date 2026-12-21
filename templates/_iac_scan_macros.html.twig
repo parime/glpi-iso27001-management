@@ -33,7 +33,7 @@
          </div>
          {% if iac.can_manage and (iac.appliance > 0 or iac.applications is not empty) %}
             <form method="post" action="{{ iac.action }}" enctype="multipart/form-data" class="row g-2 align-items-end" id="grc-cs-iac-form">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                {% if iac.appliance > 0 %}
                   <input type="hidden" name="appliances_id" value="{{ iac.appliance }}">
                   <input type="hidden" name="iac_return" value="tab">
@@ -96,7 +96,7 @@
                      <td>
                         {% if iac.can_manage %}
                            <form method="post" action="{{ iac.action }}" data-grc-confirm="{{ __('Delete all the imported reports and findings of this tool for this application?', 'grcmanager') }}">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="appliances_id" value="{{ row.appliances_id }}">
                               <input type="hidden" name="tool" value="{{ row.tool }}">
                               {% if iac.appliance > 0 %}<input type="hidden" name="iac_return" value="tab">{% endif %}

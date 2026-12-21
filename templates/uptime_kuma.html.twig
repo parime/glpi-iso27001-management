@@ -131,7 +131,7 @@
                         {% endfor %}
                         {% if can_manage and process_choices is not empty %}
                            <form method="post" action="{{ action }}" class="d-flex gap-1 mt-1">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="uptimekuma_monitor" value="{{ monitor.id }}">
                               <select class="form-select form-select-sm" name="uptimekuma_process" aria-label="{{ __('Business process', 'grcmanager') }}" title="{{ __('Business process that depends on this service', 'grcmanager') }}">
                                  <option value="0">-----</option>
@@ -150,7 +150,7 @@
                         {% endif %}
                         {% if monitor.can_propose and can_incident %}
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <button type="submit" class="btn btn-sm btn-outline-danger mb-1" name="uptimekuma_incident" value="{{ monitor.id }}"><i class="ti ti-shield-plus me-1"></i>{{ __('Propose as security incident', 'grcmanager') }}</button>
                            </form>
                         {% endif %}
@@ -252,7 +252,7 @@
          <div class="d-flex flex-wrap gap-2">
             {% if can_manage %}
                <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   {% if connection.configured %}
                      <button type="submit" class="btn btn-primary" name="read_uptimekuma" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
                   {% endif %}

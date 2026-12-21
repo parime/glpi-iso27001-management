@@ -100,7 +100,7 @@
       </table>
    </div>
    {% if can_update %}
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <button type="submit" name="save_appetite" value="1" class="btn btn-primary">{{ __('Save') }}</button>
    </form>
    {% endif %}

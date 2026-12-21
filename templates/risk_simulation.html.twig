@@ -65,7 +65,7 @@
             {% endif %}
             {% if can_run %}
                <form method="post" action="{{ run_url }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <button type="submit" name="run_simulation" value="1" class="btn btn-primary"><i class="ti ti-player-play me-1"></i>{{ __('Run the simulation', 'grcmanager') }}</button>
                   {# Réglages déjà rappelés avec le dernier résultat, sauf s'ils ont changé depuis. #}
                   {% if result and not result.other_settings %}

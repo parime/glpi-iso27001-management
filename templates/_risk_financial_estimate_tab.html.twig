@@ -83,7 +83,7 @@
     </div>
 
     <form method="post" action="{{ form_action }}">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="id" value="{{ risk_id }}">
       <h5><i class="ti ti-pencil me-1"></i>{{ __('Estimate', 'grcmanager') }}</h5>
       <table class="table table-sm table-vcenter mb-1">

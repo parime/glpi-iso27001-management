@@ -96,7 +96,7 @@
                         <td class="text-end text-nowrap">
                            {% if row.status == 'todo' and row.proposed %}
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="software" value="{{ row.name }}">
                                  <input type="hidden" name="cpe" value="{{ row.proposed }}">
                                  <input type="hidden" name="filter" value="{{ filter }}">
@@ -109,7 +109,7 @@
                            {% endif %}
                            {% if row.status != 'watched' %}
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="software" value="{{ row.name }}">
                                  <input type="hidden" name="filter" value="{{ filter }}">
                                  <input type="hidden" name="search" value="{{ search }}">
@@ -127,7 +127,7 @@
                      <tr class="bg-light">
                         <td colspan="6">
                            <form method="post" action="{{ action }}">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="software" value="{{ row.name }}">
                               <input type="hidden" name="filter" value="{{ filter }}">
                               <input type="hidden" name="search" value="{{ search }}">

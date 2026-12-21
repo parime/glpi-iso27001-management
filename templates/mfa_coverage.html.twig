@@ -179,7 +179,7 @@
                      {% if can_manage %}
                         <td class="text-end">
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="provider" value="{{ import.provider }}">
                               <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_mfa" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
                            </form>
@@ -192,7 +192,7 @@
          {% endif %}
          {% if can_manage %}
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <div class="col-md-4">
                   <label class="form-label" for="grc-mfa-provider">{{ __('Identity provider', 'grcmanager') }}</label>
                   <select class="form-select" id="grc-mfa-provider" name="provider">
@@ -236,7 +236,7 @@
          <div class="d-flex flex-wrap gap-2">
             {% if can_manage and graph.configured %}
                <form method="post" action="{{ action }}">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <button type="submit" class="btn btn-primary" name="fetch_mfa_graph" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now from Microsoft Graph', 'grcmanager') }}</button>
                </form>
             {% endif %}
@@ -270,7 +270,7 @@
                   <span class="ms-auto d-flex flex-wrap gap-2">
                      {% if can_manage and p.configured %}
                         <form method="post" action="{{ action }}">
-                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="provider" value="{{ code }}">
                            <button type="submit" class="btn btn-sm btn-primary" name="fetch_mfa_provider" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
                         </form>

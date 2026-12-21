@@ -35,7 +35,7 @@
       {% if can_record %}
          <form method="post" action="{{ action }}" class="mb-3" id="grc-risk-review-form">
             <input type="hidden" name="plugin_grcmanager_risks_id" value="{{ risk_id }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <div class="row g-2 align-items-end">
                <div class="col-md-7">
                   <label class="form-label" for="grc-review-comment">{{ __('Finding of the review', 'grcmanager') }}</label>
