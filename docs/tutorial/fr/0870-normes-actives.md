@@ -76,6 +76,16 @@ reprise des processus). Il s'appelle alors **Groupe d'accès à tous les audits*
 bloc **Audits internes** de l'onglet **Mesures, audits et preuves** de la configuration. Les aides de ces alertes, les copies des quiz de formation et
 les destinataires des notifications de GLPI portent ce nom. La liste de démarrage ne l'exige pas.
 
+Les autres écrans propres à ISO/IEC 27001 suivent la même règle : sans la norme, les **exigences
+des articles 4 à 10**, le **pack de preuves** pour l'auditeur, l'**export OSCAL** de la Déclaration
+d'applicabilité et le référentiel **HDS** (dont la certification s'appuie sur ISO/IEC 27001 : sa
+case est grisée comme celle de l'Annexe A) ne sont plus proposés, et leurs anciennes adresses sont
+refusées. L'aide des pages communes (contexte, obligations de conformité, politiques, objectifs,
+compétences, formations, revue de direction, non-conformités) cite les articles des normes ISO de
+systèmes de management au lieu d'ISO/IEC 27001 ; le tableau de bord, le score de maturité, les
+contrôles de cohérence, la préparation à la certification et les imports de scanners et du cloud
+parlent du **système de management**.
+
 ## Donner l'accès à une norme
 
 Dans **Administration > Profils**, onglet **GRC Manager**, chaque norme active a une ligne
