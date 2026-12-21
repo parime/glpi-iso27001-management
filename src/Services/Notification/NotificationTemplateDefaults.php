@@ -562,9 +562,11 @@ final class NotificationTemplateDefaults
                 'Sauvegarde attendue non arrivée', '',
             ],
             // Issue #774, lot 3 : écarts de compétence sans formation planifiée (article 7.2).
+            // Issue #1567 : commentaire sans le SMSI, commun à toutes les normes ; c'est la description de
+            // la tâche planifiée (CompetenceGapAlert::cronInfo()), déjà extraite et traduite.
             'competence_gaps_unplanned' => [
                 CompetenceGapAlert::class, CompetenceGapAlert::EVENT, 'Competence gaps without planned training',
-                $sentByTask . 'a person who holds an ISMS function has a competence gap with no planned training.',
+                'Warns the owner of the competence gaps that have no planned training',
                 [Notification::ITEM_USER, NotificationTargetCompetenceGapAlert::TARGET_CISO_GROUP],
                 'Écarts de compétence sans formation planifiée', '',
             ],

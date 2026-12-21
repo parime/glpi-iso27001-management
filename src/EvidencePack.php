@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidencePackRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceRecurrenceRules as RecurrenceRules;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceValidity;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use Session;
 
@@ -90,14 +91,18 @@ class EvidencePack extends CommonGLPI
         return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/evidencepack.php';
     }
 
+    /**
+     * Issue #1567 : dossier propre à ISO 27001 (mesures de l'Annexe A, SoA), proposé seulement quand
+     * la norme est active et accessible à la personne.
+     */
     public static function canView(): bool
     {
-        return (bool) Session::haveRight(self::RIGHTNAME, READ);
+        return StandardRights::has(StandardRules::ISO27001) && (bool) Session::haveRight(self::RIGHTNAME, READ);
     }
 
     public static function canGenerate(): bool
     {
-        return (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
+        return StandardRights::has(StandardRules::ISO27001) && (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
     }
 
     /**
