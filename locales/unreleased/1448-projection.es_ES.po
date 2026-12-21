@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%d requirement(s) of the assessment filled from the projection."
+msgstr "%d requisito(s) de la evaluación completado(s) a partir de la proyección."
+
+msgid "Assessment of"
+msgstr "Evaluación de"
+
+msgid "Choose two different frameworks."
+msgstr "Elija dos marcos diferentes."
+
+msgid "Copy the checked levels into the assessment of %s"
+msgstr "Copiar los niveles marcados en la evaluación de %s"
+
+msgid "Copy the deduced level of %s"
+msgstr "Copiar el nivel deducido de %s"
+
+msgid "Copy the deduced levels into the requirements not yet assessed?"
+msgstr "¿Copiar los niveles deducidos en los requisitos aún no evaluados?"
+
+msgid "Correspondence tables used:"
+msgstr "Tablas de correspondencia utilizadas:"
+
+msgid "Deduced from"
+msgstr "Deducido de"
+
+msgid "Deduced from %1$s (%2$s) through the correspondence tables."
+msgstr "Deducido de %1$s (%2$s) mediante las tablas de correspondencia."
+
+msgid "Deduced level"
+msgstr "Nivel deducido"
+
+msgid "Met: a requirement of the source that fully covers it (equivalent, or broader) is implemented. Partially met: a linked requirement is implemented or in progress without covering it fully. Nothing is changed in either assessment by this preview."
+msgstr "Cumplido: un requisito de la fuente que lo cubre por completo (equivalente o más amplio) está implementado. Parcialmente cumplido: un requisito vinculado está implementado o en curso sin cubrirlo por completo. Esta vista previa no modifica ninguna de las dos evaluaciones."
+
+msgid "No correspondence"
+msgstr "Sin correspondencia"
+
+msgid "No correspondence table links %1$s and %2$s: import one in the settings of the plugin (Frameworks tab)."
+msgstr "Ninguna tabla de correspondencia vincula %1$s y %2$s: importe una en la configuración del plugin (pestaña Marcos de referencia)."
+
+msgid "No framework with its own assessment is enabled: enable ISO 27001 or a custom framework."
+msgstr "No hay ningún marco con evaluación propia activado: active ISO 27001 o un marco personalizado."
+
+msgid "Not assessed in the source"
+msgstr "No evaluado en la fuente"
+
+
+msgid "Only requirements not yet assessed can be checked: an existing assessment is never replaced. The comment of each copied requirement says where the level comes from."
+msgstr "Solo se pueden marcar los requisitos aún no evaluados: nunca se sustituye una evaluación existente. El comentario de cada requisito copiado indica de dónde procede el nivel."
+
+msgid "Project an assessment onto another framework"
+msgstr "Proyectar una evaluación en otro marco"
+
+msgid "Projected onto"
+msgstr "Proyectada en"
+
+msgid "See what the assessment of a framework gives for another one, through the imported correspondence tables: deduced level of each requirement, the requirements it comes from, and the requirements without correspondence. Only ISO 27001 (Statement of Applicability of the active entity) and custom frameworks have their own assessment and can be projected."
+msgstr "Vea lo que da la evaluación de un marco para otro, mediante las tablas de correspondencia importadas: nivel deducido de cada requisito, requisitos de los que procede y requisitos sin correspondencia. Solo ISO 27001 (Declaración de aplicabilidad de la entidad activa) y los marcos personalizados tienen evaluación propia y pueden proyectarse."
+
+msgid "Without valid evidence"
+msgstr "Sin prueba válida"
+
+msgid "You cannot change the assessment of this custom framework."
+msgstr "No puede modificar la evaluación de este marco personalizado."
+
+msgid "Requirement met"
+msgstr "Requisito cumplido"
+
+msgid "Requirement partially met"
+msgstr "Requisito parcialmente cumplido"
+
+msgid "Requirement not met"
+msgstr "Requisito no cumplido"
+
+msgid "Assessment in the target framework"
+msgstr "Evaluación en el marco de destino"
