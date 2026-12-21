@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\HardwareModelEol;
 use GlpiPlugin\Grcmanager\HardwareWarranty;
 use GlpiPlugin\Grcmanager\Menu;
@@ -43,7 +44,7 @@ Menu::showSection(HardwareModelEol::class);
 TemplateRenderer::getInstance()->display('@grcmanager/hardware_model_eol.html.twig', [
     'hardware_eol' => HardwareWarranty::modelConfigData(),
     'action'       => HardwareModelEol::getSearchURL(),
-    'csrf_token'   => Session::getNewCSRFToken(),
+    'csrf_token'   => Csrf::token(),
     'can_edit'     => HardwareModelEol::canEdit(),
     'warning_days' => (int) \GlpiPlugin\Grcmanager\Services\Lifecycle\EndOfLifeStore::settings()['warning_days'],
     'park_url'     => \GlpiPlugin\Grcmanager\ParkVulnerability::getSearchURL() . '#grc-hardware-warranty',

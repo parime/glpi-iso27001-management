@@ -1,0 +1,25 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1447 : cadre de preuve des analyses d'infrastructure as code importées (mesures A.8.9, A.8.27 et A.8.32), dans
+   les entités de la personne. Reçoit « evidence » (CodeSecurity::iacEvidence()), affiché par control_form.html.twig. #}
+{% set s = evidence.summary %}
+<div id="grc-iac-scan-evidence">
+   <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-building-cog me-1"></i>{{ __('Applications analysed: %d', 'grcmanager')|format(evidence.applications) }}</span>
+   <span class="badge {{ s.severities.critical + s.severities.high > 0 ? 'bg-danger-subtle text-danger-emphasis' : (s.open > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis') }} me-1"><i class="ti ti-bug me-1"></i>{{ __('Open findings: %1$d, including %2$d critical or high', 'grcmanager')|format(s.open, s.severities.critical + s.severities.high) }}</span>
+   <span class="badge {{ s.overdue > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-alarm me-1"></i>{{ __('Findings past their deadline: %d', 'grcmanager')|format(s.overdue) }}</span>
+   <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-circle-check me-1"></i>{{ __('Corrected in the last 90 days: %d', 'grcmanager')|format(evidence.fixed_90) }}</span>
+   {% if evidence.date %}<span class="small text-muted me-2">{{ __('Last report imported on %s', 'grcmanager')|format(evidence.date) }}</span>{% endif %}
+   <a href="{{ evidence.url }}">{{ __('View the details', 'grcmanager') }}</a>
+</div>
