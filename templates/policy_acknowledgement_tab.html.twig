@@ -39,7 +39,7 @@
                         <span class="flex-grow-1">{{ row.name }}{% if row.is_recursive %} <span class="text-muted small">{{ __('(and sub-entities)', 'grcmanager') }}</span>{% endif %}</span>
                         {% if can_update %}
                            <form method="post" action="{{ action }}" class="m-0">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="policies_id" value="{{ policy_id }}">
                               <input type="hidden" name="audience_id" value="{{ row.id }}">
                               <button type="submit" name="remove_audience" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
@@ -53,7 +53,7 @@
             {% if can_update %}
                {% for type, cfg in {'Group': [__('Add a group', 'grcmanager'), 'ti-users-group'], 'Profile': [__('Add a profile', 'grcmanager'), 'ti-id-badge-2'], 'Entity': [__('Add an entity', 'grcmanager'), 'ti-building']} %}
                   <form method="post" action="{{ action }}" class="mb-3 grc-ack-add-{{ type|lower }}">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="policies_id" value="{{ policy_id }}">
                      <input type="hidden" name="itemtype" value="{{ type }}">
                      <label class="form-label"><i class="ti {{ cfg[1] }} me-1"></i>{{ cfg[0] }}</label>
@@ -71,7 +71,7 @@
 
                <hr class="my-3">
                <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2" id="grc-ack-days-form">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="policies_id" value="{{ policy_id }}">
                   <label class="form-label mb-0" for="grc-ack-days"><i class="ti ti-calendar-time me-1"></i>{{ __('Response deadline', 'grcmanager') }}</label>
                   <div class="input-group" style="max-width: 11rem">
@@ -113,7 +113,7 @@
             {% endif %}
             {% if can_launch %}
                <form method="post" action="{{ action }}" class="mb-3">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="policies_id" value="{{ policy_id }}">
                   <button type="submit" name="launch" value="1" class="btn btn-primary" id="grc-ack-launch"><i class="ti ti-send me-1"></i>{{ __('Launch the campaign for version %s', 'grcmanager')|format(version) }}</button>
                   <div class="form-hint">{{ __('Each person of the audience is notified and confirms from "My GRC space" or the "Policies to read" tab of their preferences. A later new version launches a new campaign automatically.', 'grcmanager') }}</div>
@@ -195,7 +195,7 @@
                   {% endif %}
                   {% if can_update and current.is_open %}
                      <form method="post" action="{{ action }}" class="d-flex gap-2 m-0">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="policies_id" value="{{ policy_id }}">
                         <input type="hidden" name="campaigns_id" value="{{ current.campaign.id }}">
                         {% if p.pending > 0 %}
@@ -241,7 +241,7 @@
                               {% if h.report_url %}<a href="{{ h.report_url }}" class="btn btn-sm btn-ghost-success" title="{{ __('Archived evidence (%s)', 'grcmanager')|format(control_code) }}"><i class="ti ti-file-certificate"></i></a>{% endif %}
                               {% if can_update and h.status == 'open' %}
                                  <form method="post" action="{{ action }}" class="d-inline m-0">
-                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                     <input type="hidden" name="policies_id" value="{{ policy_id }}">
                                     <input type="hidden" name="campaigns_id" value="{{ h.id }}">
                                     <button type="submit" name="close" value="1" class="btn btn-sm btn-ghost-success" title="{{ __('Close and archive as evidence (%s)', 'grcmanager')|format(control_code) }}"><i class="ti ti-archive"></i></button>

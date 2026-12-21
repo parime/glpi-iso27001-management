@@ -32,7 +32,7 @@
             {% if raci_url %}<a href="{{ raci_url }}">{{ __('Responsibility matrix', 'grcmanager') }}</a>{% endif %}</div>
       {% elseif can_edit %}
          <form method="post" action="{{ action }}" id="grc-sampling-audit-form">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit.getID() }}">
             {{ fields.dropdownArrayField('processes', null, choices, __('Sampled processes', 'grcmanager'), {
                'multiple': true,

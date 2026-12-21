@@ -39,7 +39,7 @@
             </div>
          {% else %}
             <form method="post" action="{{ action }}" class="mb-3">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ item.id }}">
                <p class="text-muted">{{ __('Check the Contents of the dossier tab first. Once submitted, the PDF of the dossier is kept as it is, with its SHA-256 fingerprint.', 'grcmanager') }}</p>
                <button type="submit" name="submit_dossier" value="1" class="btn btn-primary"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Submit the dossier', 'grcmanager') }}</button>
@@ -70,7 +70,7 @@
             <div class="alert alert-warning" role="status"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('You are not the accreditation authority: you can only record a decision the authority signed on paper. Attach the signed decision in the Documents tab first.', 'grcmanager') }}</div>
          {% endif %}
          <form method="post" action="{{ action }}" class="row g-3 mb-3">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ item.id }}">
             <fieldset class="col-12">
                <legend class="form-label">{{ __('Decision', 'grcmanager') }}</legend>

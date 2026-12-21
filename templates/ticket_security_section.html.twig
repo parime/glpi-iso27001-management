@@ -36,7 +36,7 @@
             </div>
          {% elseif can_create %}
             <button type="button" class="btn btn-outline-danger w-100" id="grcmanager-qualify-{{ tickets_id }}"
-                    data-action="{{ action }}" data-token="{{ csrf_token() }}" data-ticket="{{ tickets_id }}"
+                    data-action="{{ action }}" data-token="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}" data-ticket="{{ tickets_id }}"
                     data-confirm="{{ __('Create a security incident from this ticket? The ticket keeps its status and assignment.', 'grcmanager') }}">
                <i class="ti ti-shield-plus me-1"></i>{{ __('Escalate to a security incident', 'grcmanager') }}
             </button>

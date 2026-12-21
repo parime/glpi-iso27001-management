@@ -63,7 +63,7 @@
       </table>
       {% if pending %}
          <form method="post" action="{{ mine.action }}" class="d-flex flex-wrap gap-2 align-items-center">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="fingerprint" value="{{ mine.fingerprint }}">
             <label class="form-check mb-0 me-2">
                <input class="form-check-input" type="checkbox" name="confirm_read" value="1" required>

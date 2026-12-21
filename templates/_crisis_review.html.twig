@@ -62,7 +62,7 @@
                {% if editable and exercise.ended %}
                   <td colspan="3">
                      <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 align-items-center">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="id" value="{{ exercise.id }}">
                         <select name="outcome" class="form-select form-select-sm w-auto" required aria-label="{{ __('Outcome', 'grcmanager') }}">
                            <option value="">{{ __('To evaluate', 'grcmanager') }}</option>
@@ -78,7 +78,7 @@
                   <td class="text-end">
                      {% if editable and not exercise.ended %}
                         <form method="post" action="{{ action }}" class="d-inline">
-                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="id" value="{{ exercise.id }}">
                            <button type="submit" name="delete_objective" value="{{ o.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                         </form>
@@ -92,7 +92,7 @@
 {% endif %}
 {% if editable and not exercise.ended %}
    <form method="post" action="{{ action }}" class="d-flex gap-2 mb-2">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="id" value="{{ exercise.id }}">
       <input type="text" class="form-control" name="objective" required maxlength="255" placeholder="{{ __('New objective, for example: restore the file server within 4 hours', 'grcmanager') }}" aria-label="{{ __('New objective', 'grcmanager') }}">
       <button type="submit" name="add_objective" value="1" class="btn btn-primary text-nowrap"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
@@ -132,7 +132,7 @@
                      <details>
                         <summary class="btn btn-sm btn-outline-primary"><i class="ti ti-list-check me-1"></i>{{ __('Create an improvement action', 'grcmanager') }}</summary>
                         <form method="post" action="{{ action }}" class="row g-2 mt-1 grc-crisis-action">
-                           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="id" value="{{ exercise.id }}">
                            {{ fields.dropdownArrayField('action_type', action_types|keys|first, action_types, __('Type', 'grcmanager'), v|merge({'field_class': 'col-12'})) }}
                            {% if action_types.treatment is defined %}
@@ -152,7 +152,7 @@
                <td class="text-end">
                   {% if editable and f.action is null %}
                      <form method="post" action="{{ action }}" class="d-inline">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="id" value="{{ exercise.id }}">
                         <button type="submit" name="delete_finding" value="{{ f.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                      </form>
@@ -168,7 +168,7 @@
 {% endif %}
 {% if editable %}
    <form method="post" action="{{ action }}" class="row g-2 align-items-end mt-1 mb-2">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="id" value="{{ exercise.id }}">
       <div class="col-md-4">
          <label class="form-label" for="grc-finding-name">{{ __('New finding', 'grcmanager') }}</label>
@@ -197,7 +197,7 @@
          <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1"></i>{{ review.refusal_message }}</div>
       {% else %}
          <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 mb-2" data-grc-confirm="{{ __('Validate the review? It will no longer be editable and the validated report will be archived.', 'grcmanager') }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ exercise.id }}">
             <input type="text" class="form-control flex-grow-1" style="min-width: 16rem" name="comment" maxlength="2000" placeholder="{{ __('Comment (optional)', 'grcmanager') }}" aria-label="{{ __('Comment', 'grcmanager') }}">
             <button type="submit" name="validate_review" value="1" class="btn btn-success"><i class="ti ti-rosette-discount-check me-1"></i>{{ __('Validate the review', 'grcmanager') }}</button>
@@ -208,7 +208,7 @@
    {% endif %}
 {% elseif can_validate %}
    <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 mb-2" data-grc-confirm="{{ __('Return the review to draft? The reason is recorded in the validation history.', 'grcmanager') }}">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="id" value="{{ exercise.id }}">
       <input type="text" class="form-control flex-grow-1" style="min-width: 16rem" name="reason" required maxlength="2000" placeholder="{{ __('Reason for returning to draft (required)', 'grcmanager') }}" aria-label="{{ __('Reason', 'grcmanager') }}">
       <button type="submit" name="reopen_review" value="1" class="btn btn-outline-warning"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Return to draft', 'grcmanager') }}</button>

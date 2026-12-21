@@ -28,6 +28,10 @@ d'applicabilité ne sont plus proposés, la liste de démarrage ne demande plus 
 les libellés propres au SMSI deviennent neutres : le droit commun s'appelle **Gouvernance, risques
 et conformité**, la rubrique **Organisation du système de management**, la vue du tableau de bord
 **Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
+La rubrique des mesures s'appelle alors **Mesures de sécurité** : l'en-tête de la liste ne cite plus
+la Déclaration d'applicabilité et le bouton **Approbation par la direction** n'est plus affiché.
+**Mon espace GRC** et le récapitulatif par e-mail ne proposent plus d'approuver une version de la
+SoA en attente.
 
 Les écrans de l'organisation suivent la même règle : le bloc **Rôles du SMSI** de l'onglet
 **Personnes et politiques** devient **Rôles du système de management**, la matrice des
@@ -75,6 +79,17 @@ Sans ISO/IEC 27001, le groupe RSSI garde son rôle : il lit tous les audits et r
 reprise des processus). Il s'appelle alors **Groupe d'accès à tous les audits** et se choisit dans le
 bloc **Audits internes** de l'onglet **Mesures, audits et preuves** de la configuration. Les aides de ces alertes, les copies des quiz de formation et
 les destinataires des notifications de GLPI portent ce nom. La liste de démarrage ne l'exige pas.
+
+Les autres écrans propres à ISO/IEC 27001 suivent la même règle : sans la norme, le **pack de
+preuves** pour l'auditeur, l'**export OSCAL** de la Déclaration d'applicabilité et le référentiel
+**HDS** (dont la certification s'appuie sur ISO/IEC 27001 : sa case est grisée comme celle de
+l'Annexe A) ne sont plus proposés, et leurs anciennes adresses sont refusées. Les articles 4 à 10,
+communs aux normes de systèmes de management, restent proposés sous le nom **Exigences du système
+de management (articles 4 à 10)**. L'aide des pages communes (contexte, obligations de conformité, politiques, objectifs,
+compétences, formations, revue de direction, non-conformités) cite les articles des normes ISO de
+systèmes de management au lieu d'ISO/IEC 27001 ; le tableau de bord, le score de maturité, les
+contrôles de cohérence, la préparation à la certification et les imports de scanners et du cloud
+parlent du **système de management**.
 
 ## Donner l'accès à une norme
 

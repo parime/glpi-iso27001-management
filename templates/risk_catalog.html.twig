@@ -21,7 +21,7 @@
    {% include '@grcmanager/_risk_catalog_views.html.twig' %}
 
    <form method="post" action="{{ action }}">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       {% for group, group_label in groups %}
       <h3 class="mt-3 mb-2">{{ group_label }}</h3>
       {% if group == 'infrastructure' %}

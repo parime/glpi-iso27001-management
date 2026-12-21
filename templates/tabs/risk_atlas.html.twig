@@ -27,7 +27,7 @@
 
 {% if can_edit %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="plugin_grcmanager_risks_id" value="{{ risk_id }}">
   <div class="row g-2 align-items-end">
     <div class="col-lg-5">
@@ -88,7 +88,7 @@
           </div>
           {% if can_edit %}
             <form method="post" action="{{ form_url }}" onsubmit="return confirm('{{ __('Unlink this technique?', 'grcmanager')|e('js') }}');">
-              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
               <input type="hidden" name="id" value="{{ row.row_id }}">
               <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Unlink', 'grcmanager') }}" aria-label="{{ __('Unlink', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
             </form>
@@ -97,7 +97,7 @@
         <div class="card-body py-2">
           {% if can_edit %}
             <form method="post" action="{{ form_url }}" class="mb-2">
-              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
               <input type="hidden" name="id" value="{{ row.row_id }}">
               <input type="hidden" name="update" value="1">
               <input type="text" name="comment" value="{{ row.comment }}" maxlength="1000"

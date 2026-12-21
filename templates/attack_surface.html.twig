@@ -92,7 +92,7 @@
                            <td class="text-end">
                               {% if enabled and d.is_active %}
                                  <form method="post" action="{{ action }}" class="d-inline">
-                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                     <input type="hidden" name="id" value="{{ d.id }}">
                                     <button type="submit" class="btn btn-sm btn-outline-primary" name="search_domain" value="1" title="{{ __('Can take up to a minute: the public service is sometimes slow.', 'grcmanager') }}"><i class="ti ti-search me-1" aria-hidden="true"></i>{{ __('Search now', 'grcmanager') }}</button>
                                  </form>
@@ -169,13 +169,13 @@
                            {% if can_manage %}
                               {% if h.verdict == 'reviewed' %}
                                  <form method="post" action="{{ action }}" class="d-inline">
-                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                     <input type="hidden" name="id" value="{{ h.id }}">
                                     <button type="submit" class="btn btn-sm btn-ghost-secondary" name="unreview_host" value="1"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Review again', 'grcmanager') }}</button>
                                  </form>
                               {% elseif h.verdict != 'known' %}
                                  <form method="post" action="{{ action }}" class="d-flex gap-1">
-                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                     <input type="hidden" name="id" value="{{ h.id }}">
                                     <label class="visually-hidden" for="grc-review-{{ h.id }}">{{ __('Comment', 'grcmanager') }}</label>
                                     <input type="text" class="form-control form-control-sm" id="grc-review-{{ h.id }}" name="review_comment" maxlength="255" placeholder="{{ __('Why (decommissioned, test...)', 'grcmanager') }}">
@@ -256,7 +256,7 @@
                <li><strong>Censys</strong> : {{ __('JSON host records of Censys Search (result list of the command line tool, or a single host).', 'grcmanager') }} <a href="https://docs.censys.com/docs/ls-hosts" target="_blank" rel="noopener noreferrer">{{ __('Format', 'grcmanager') }}</a></li>
             </ul>
             <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <div class="col-md-3">
                   <label class="form-label" for="grc-attack-surface-source">{{ __('Source', 'grcmanager') }}</label>
                   <select class="form-select" id="grc-attack-surface-source" name="source" required>
@@ -275,7 +275,7 @@
             </form>
             {% if services is not empty %}
                <form method="post" action="{{ action }}" class="mt-3 d-flex gap-2 flex-wrap">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="clear_import" value="1">
                   {% for key in ['shodan', 'censys'] %}
                      <button type="submit" class="btn btn-sm btn-ghost-danger" name="source" value="{{ key }}" onclick="return confirm('{{ __('Remove the services imported from this source in the current entity?', 'grcmanager')|e('js') }}');"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Remove the %s import', 'grcmanager')|format(sources[key].label) }}</button>

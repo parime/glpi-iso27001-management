@@ -45,7 +45,7 @@
       {% endif %}
       <form method="post" id="grc-report-form" class="card">
          <div class="card-body">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="t" value="{{ token }}">
             <fieldset class="mb-3">
                <legend class="form-label required">{{ __('What do you want to report?', 'grcmanager') }}</legend>

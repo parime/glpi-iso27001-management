@@ -21,7 +21,7 @@
    </div>
    <div class="card-body">
       <form method="post" action="{{ action }}">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="id" value="{{ campaign.id }}">
          <p><i class="ti ti-file-text me-1"></i><strong>{{ file_name }}</strong> : {{ row_count }} {{ __('line(s)', 'grcmanager') }}{% if truncated %} <span class="badge bg-orange-lt">{{ __('truncated to the first %d lines', 'grcmanager')|format(max_rows) }}</span>{% endif %}</p>
 

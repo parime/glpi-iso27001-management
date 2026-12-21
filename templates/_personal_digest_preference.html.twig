@@ -37,7 +37,7 @@
             </div>
          {% endif %}
          <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-2">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <div>
                <label class="form-label" for="grc-personal-digest-frequency">{{ __('Receive my summary', 'grcmanager') }}</label>
                <select class="form-select" name="personal_digest_frequency" id="grc-personal-digest-frequency">

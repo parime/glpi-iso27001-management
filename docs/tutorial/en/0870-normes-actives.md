@@ -25,7 +25,10 @@ Without ISO/IEC 27001 (ISO 9001 alone, for example), the scoping and the approva
 of Applicability are no longer offered, the start checklist no longer asks to scope the SoA, and
 the labels specific to the ISMS become neutral: the common right is called **Governance, risks and
 compliance**, the section **Management system organisation**, the dashboard view **Overview**.
-Risks, controls, audits, nonconformities and documents stay available.
+Risks, controls, audits, nonconformities and documents stay available. The controls section is then
+called **Security controls**: the header of the list no longer cites the Statement of Applicability
+and the **Management approval** button is no longer shown. **My GRC space** and the e-mail digest
+no longer offer to approve a pending version of the SoA.
 
 The organisation screens follow the same rule: the **ISMS roles** block of the **People and
 policies** tab becomes **Management system roles**, the responsibility matrix (page, PDF, archive
@@ -71,6 +74,16 @@ It is then called **Group with access to all audits** and is chosen in the **Int
 of the **Controls, audits and evidence** tab of the configuration. The help
 of these alerts, the copies of training quizzes and the recipients of GLPI notifications use this
 name. The start checklist does not require it.
+
+The other ISO/IEC 27001 screens follow the same rule: without the standard, the **evidence pack**
+for the auditor, the **OSCAL export** of the Statement of Applicability and the **HDS** framework
+(whose certification relies on ISO/IEC 27001: its box is greyed out like the Annex A one) are no
+longer offered, and their old addresses are refused. Clauses 4 to 10, common to the management
+system standards, stay offered as **Management system requirements (clauses 4 to 10)**. The
+help of the common pages (context, compliance obligations, policies, objectives, competences,
+trainings, management review, nonconformities) cites the clauses of the ISO management system
+standards instead of ISO/IEC 27001; the dashboard, the maturity score, the consistency checks, the
+certification readiness and the scanner and cloud imports speak of the **management system**.
 
 ## Granting access to a standard
 

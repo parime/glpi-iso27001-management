@@ -51,7 +51,7 @@
       {% endif %}
       {% if can_manage and configured %}
         <form method="post" action="{{ action_url }}">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
           <button type="submit" name="sync_mantra" value="1" class="btn btn-primary"><i class="ti ti-refresh me-1"></i>{{ __('Synchronize now', 'grcmanager') }}</button>
         </form>
       {% endif %}

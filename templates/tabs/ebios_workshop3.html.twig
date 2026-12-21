@@ -34,7 +34,7 @@
 
 {% if can_edit %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="element" value="stakeholder">
   <input type="hidden" name="{{ fk }}" value="{{ item.getID() }}">
   <div class="row g-2 align-items-end">
@@ -132,13 +132,13 @@
             {% if can_edit %}
               <td class="text-nowrap">
                 <form method="post" action="{{ form_url }}" id="{{ update_form }}" class="d-inline">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="element" value="stakeholder">
                   <input type="hidden" name="id" value="{{ s.id }}">
                   <button type="submit" name="update" class="btn btn-sm btn-outline-primary" title="{{ __('Save') }}" aria-label="{{ __('Save') }}"><i class="ti ti-device-floppy"></i></button>
                 </form>
                 <form method="post" action="{{ form_url }}" class="d-inline" onsubmit="return confirm('{{ __('Remove this stakeholder and the scenarios that go through it?', 'grcmanager')|e('js') }}');">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="element" value="stakeholder">
                   <input type="hidden" name="id" value="{{ s.id }}">
                   <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
@@ -160,7 +160,7 @@
   </div>
 {% elseif can_edit %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="element" value="strategic">
   <input type="hidden" name="{{ fk }}" value="{{ item.getID() }}">
   <div class="row g-2 align-items-end">
@@ -230,7 +230,7 @@
           <td style="min-width: 16rem">
             {% if can_edit %}
               <form method="post" action="{{ form_url }}" class="d-flex gap-1 align-items-center">
-                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="element" value="strategic">
                 <input type="hidden" name="id" value="{{ scenario.id }}">
                 <input type="text" name="measures" value="{{ scenario.measures }}" class="form-control form-control-sm" aria-label="{{ __('Measures planned on this path', 'grcmanager') }}">
@@ -243,7 +243,7 @@
           {% if can_edit %}
             <td>
               <form method="post" action="{{ form_url }}" onsubmit="return confirm('{{ __('Remove this strategic scenario and its operational scenarios?', 'grcmanager')|e('js') }}');">
-                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="element" value="strategic">
                 <input type="hidden" name="id" value="{{ scenario.id }}">
                 <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>

@@ -24,6 +24,7 @@ use Computer;
 use GlpiPlugin\Grcmanager\AssetSecurity;
 use GlpiPlugin\Grcmanager\CloudSecurity;
 use GlpiPlugin\Grcmanager\ConfigurationCompliance;
+use GlpiPlugin\Grcmanager\IsmsWording;
 use GlpiPlugin\Grcmanager\Navigation\Section\AssetSecuritySection;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 
@@ -59,11 +60,20 @@ final class CloudSecurityFeature implements
     {
         return [
             'cloudsecurity' => [
-                'purpose'   => __(
-                    'Brings the results of the cloud configuration scanners Prowler and ScoutSuite into the ISMS: '
-                        . 'findings by cloud account and by service, with their severity and their CIS and ISO/IEC '
-                        . '27001 references, followed from one report to the next (new, still present, fixed).',
-                    'grcmanager'
+                'purpose'   => IsmsWording::pick(
+                    __(
+                        'Brings the results of the cloud configuration scanners Prowler and ScoutSuite into the ISMS: '
+                            . 'findings by cloud account and by service, with their severity and their CIS and ISO/IEC '
+                            . '27001 references, followed from one report to the next (new, still present, fixed).',
+                        'grcmanager'
+                    ),
+                    __(
+                        'Brings the results of the cloud configuration scanners Prowler and ScoutSuite into the '
+                            . 'management system: findings by cloud account and by service, with their severity and '
+                            . 'their CIS and ISO/IEC 27001 references, followed from one report to the next (new, '
+                            . 'still present, fixed).',
+                        'grcmanager'
+                    )
                 ),
                 'expected'  => __(
                     'Run Prowler or ScoutSuite on your accounts yourself, import the report after each run, link '

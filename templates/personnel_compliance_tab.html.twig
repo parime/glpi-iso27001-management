@@ -80,7 +80,7 @@
          <div class="card-body">
             <p class="text-muted small"><i class="ti ti-lock me-1"></i>{{ __('Only the status and the dates are recorded here. The supporting documents stay with HR: do not attach them.', 'grcmanager') }}</p>
             <form method="post" action="{{ form_url }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="users_id" value="{{ row.id }}">
                <div class="row g-3">
                   <div class="col-md-3">
@@ -112,7 +112,7 @@
 
    {% if can_notify %}
       <form method="post" action="{{ form_url }}" class="d-flex align-items-center gap-2">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="users_id" value="{{ row.id }}">
          <button type="submit" name="notify" value="1" class="btn btn-outline-warning"><i class="ti ti-bell-ringing me-1"></i>{{ __('Notify the manager of the gaps', 'grcmanager') }}</button>
          {% if record.date_notified %}<span class="small text-muted">{{ __('Last notification: %s', 'grcmanager')|format(record.date_notified|formatted_datetime) }}</span>{% endif %}

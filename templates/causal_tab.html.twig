@@ -33,7 +33,7 @@
                         {% if r.node.visible %}<a href="{{ r.node.url }}">{{ r.node.label }}</a>{% else %}<span class="text-muted">{{ r.node.label }}</span>{% endif %}
                         {% if can_edit %}
                            <form method="post" action="{{ form_url }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="id" value="{{ r.id }}">
                               <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove this link', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
                            </form>
@@ -48,7 +48,7 @@
 
    {% if can_edit and choices is not empty %}
       <form method="post" action="{{ form_url }}" class="row g-2 align-items-end mt-2">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="item_key" value="{{ item_key }}">
          <div class="col-md-3">
             <label class="form-label" for="grc-causal-direction">{{ __('This item', 'grcmanager') }}</label>

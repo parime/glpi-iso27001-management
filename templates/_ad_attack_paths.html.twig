@@ -85,7 +85,7 @@
                   <a class="badge bg-orange-subtle text-orange-emphasis" href="{{ d.risk_url }}"><i class="ti ti-alert-triangle me-1"></i>{{ __('Risk in the register:', 'grcmanager') }} {{ d.risk_name }}</a>
                {% elseif can_risk and d.paths > 0 %}
                   <form method="post" action="{{ action }}" class="d-inline">
-                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="path_id" value="{{ d.id }}">
                      <button type="submit" name="attack_path_risk" value="1" class="btn btn-sm btn-outline-warning"><i class="ti ti-alert-triangle me-1"></i>{{ __('Create the risk in the register', 'grcmanager') }}</button>
                   </form>
@@ -141,7 +141,7 @@
                         <td class="text-end">
                            {% if can_manage %}
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="path_id" value="{{ h.id }}">
                                  <button type="submit" name="clear_attack_path" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete this import', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                               </form>
@@ -169,7 +169,7 @@
       <p class="small text-muted">{{ __('Only the number of accounts with a path and the most exposed accounts (name, type, number of steps) are kept: no other property of the graph.', 'grcmanager') }}</p>
       {% if can_manage %}
          <form method="post" action="{{ action }}" enctype="multipart/form-data" class="row g-2 align-items-end" id="grc-ad-path-import">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <div class="col-md-6">
                <label class="form-label" for="grc-ad-path-file">{{ __('Export file: JSON (%d MB at most)', 'grcmanager')|format(max_mb) }}</label>
                <input type="file" class="form-control" id="grc-ad-path-file" name="attack_path_file" accept=".json,application/json" required>

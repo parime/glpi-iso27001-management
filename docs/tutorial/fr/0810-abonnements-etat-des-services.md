@@ -1,6 +1,6 @@
 ### Prévenir les utilisateurs abonnés quand un service change d'état
 
-Une fois l'état des services en place ({{step:0800-etat-des-services}}), les utilisateurs
+Une fois l'état des services en place ({{step:0801-etat-des-services}}), les utilisateurs
 peuvent demander à être prévenus par e-mail des pannes et du retour à la normale.
 
 1. Dans **Configuration > Plugins > GRC Manager**, onglet **Risques et incidents**, bloc **État des

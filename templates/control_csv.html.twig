@@ -49,7 +49,7 @@
   <form method="post" action="{{ path('/plugins/grcmanager/front/control.csv.php') }}" enctype="multipart/form-data" class="card">
     <div class="card-body">
       <h2 class="card-title">{{ __('Import a modified CSV', 'grcmanager') }}</h2>
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="file" name="soa_file" accept=".csv" class="form-control mb-2" required aria-label="{{ __('CSV file', 'grcmanager') }}" aria-describedby="grc-soa-csv-hint">
       <small class="form-hint d-block mb-2" id="grc-soa-csv-hint">
         {{ __('Expected file: the one downloaded above, possibly edited (semicolon-separated columns). Only the applicabilite, etat_mise_en_oeuvre and justification columns are applied, matched by the control\'s code. No row is ever created or deleted.', 'grcmanager') }}

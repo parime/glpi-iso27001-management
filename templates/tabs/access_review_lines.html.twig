@@ -24,7 +24,7 @@
          </div>
          {% if can_manage %}
             <form method="post" action="{{ form_action }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ item.id }}">
                <button type="submit" name="launch" value="1" class="btn btn-primary"><i class="ti ti-player-play me-1"></i>{{ __('Launch the campaign', 'grcmanager') }}</button>
             </form>
@@ -46,7 +46,7 @@
          {% endif %}
          {% if can_manage %}
             <form method="post" action="{{ form_action }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ item.id }}">
                {% if status == 'open' %}
                   <button type="submit" name="close" value="1" class="btn btn-success"
@@ -73,7 +73,7 @@
          <span class="text-muted small flex-grow-1">{{ __('Proposals only: each reviewer decides. Set the rules on the campaign form.', 'grcmanager') }}</span>
          {% if can_refresh %}
             <form method="post" action="{{ form_action }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ item.id }}">
                <button type="submit" name="refresh_suggestions" value="1" class="btn btn-sm btn-outline-secondary"
                   title="{{ __('Recompute the suggestion of the accounts still to review (decided accounts keep the one their reviewer saw).', 'grcmanager') }}">
@@ -86,7 +86,7 @@
    <div class="card">
       <div class="card-body">
          <form method="post" action="{{ decide_url }}">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             {{ include('@grcmanager/tabs/_access_review_rows.html.twig', {show_reviewer: true}) }}
             {% if can_decide %}
                <button type="submit" name="save_decisions" value="1" class="btn btn-primary mt-3"><i class="ti ti-device-floppy me-1"></i>{{ __('Save decisions', 'grcmanager') }}</button>

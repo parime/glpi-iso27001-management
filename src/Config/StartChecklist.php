@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Config;
 use Config;
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\AuditTeam;
+use GlpiPlugin\Grcmanager\ControlWording;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\IsmsRoles;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig;
@@ -245,7 +246,7 @@ final class StartChecklist
                 'menu'  => sprintf(
                     '%s > %s > %s',
                     __('GRC & Compliance', 'grcmanager'),
-                    __('Security controls (SoA)', 'grcmanager'),
+                    ControlWording::sectionTitle(),
                     SoaScoping::getTypeName()
                 ),
                 'icon'  => 'ti-checklist',

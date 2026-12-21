@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Feature;
 
 use CommonDBTM;
 use Computer;
+use GlpiPlugin\Grcmanager\IsmsWording;
 use GlpiPlugin\Grcmanager\ScannerImport;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use GlpiPlugin\Grcmanager\Services\Scanner\ScannerReports;
@@ -44,14 +45,25 @@ final class ScannerImportFeature implements
     {
         return [
             'scannerimport' => [
-                'purpose'   => __(
-                    'Brings the results of your network vulnerability scanner (Greenbone / OpenVAS, Tenable Nessus, '
-                        . 'Qualys VM or Rapid7 InsightVM) and of your penetration tests and application scans (ZAP, '
-                        . 'Nuclei, Nmap, Burp Suite, generic CSV file or entry by hand) into the ISMS: '
-                        . 'each finding is matched to a GLPI computer, kept from one scan to the next and closed '
-                        . 'when a later scan of the same host no longer reports it or when a dated retest shows it '
-                        . 'fixed.',
-                    'grcmanager'
+                'purpose'   => IsmsWording::pick(
+                    __(
+                        'Brings the results of your network vulnerability scanner (Greenbone / OpenVAS, Tenable '
+                            . 'Nessus, Qualys VM or Rapid7 InsightVM) and of your penetration tests and application '
+                            . 'scans (ZAP, Nuclei, Nmap, Burp Suite, generic CSV file or entry by hand) into the ISMS: '
+                            . 'each finding is matched to a GLPI computer, kept from one scan to the next and closed '
+                            . 'when a later scan of the same host no longer reports it or when a dated retest shows '
+                            . 'it fixed.',
+                        'grcmanager'
+                    ),
+                    __(
+                        'Brings the results of your network vulnerability scanner (Greenbone / OpenVAS, Tenable '
+                            . 'Nessus, Qualys VM or Rapid7 InsightVM) and of your penetration tests and application '
+                            . 'scans (ZAP, Nuclei, Nmap, Burp Suite, generic CSV file or entry by hand) into the '
+                            . 'management system: each finding is matched to a GLPI computer, kept from one scan to '
+                            . 'the next and closed when a later scan of the same host no longer reports it or when a '
+                            . 'dated retest shows it fixed.',
+                        'grcmanager'
+                    )
                 ),
                 'expected'  => __(
                     'Import the exported report after each scan, match the hosts that were not recognised, then '

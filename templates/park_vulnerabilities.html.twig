@@ -24,7 +24,7 @@
       <a class="btn btn-outline-secondary ms-auto" href="{{ action }}?{{ pdf_query|url_encode }}" id="grc-park-pdf" title="{{ __('Fleet state, what to do first, the most severe vulnerabilities and the software requiring an action, with the filters shown. To file as evidence for control A.8.8.', 'grcmanager') }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('PDF report for management', 'grcmanager') }}</a>
       {% if can_update and summary.enabled %}
          <form method="post" action="{{ action }}" class="d-inline">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <button type="submit" name="sync_now" value="1" class="btn btn-outline-secondary" title="{{ __('Checks two pending versions right away; the automatic action checks the others.', 'grcmanager') }}"><i class="ti ti-refresh me-1"></i>{{ __('Check now', 'grcmanager') }}</button>
          </form>
       {% endif %}
@@ -40,7 +40,7 @@
    {# Issue #485 : rapport des vulnérabilités par e-mail. Issue #1039 : envoi immédiat ici (sorti de la
       configuration, qui garde la fréquence, le seuil et les destinataires). #}
    <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2 text-muted small mb-2" id="grc-vulnerability-digest">
-      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <i class="ti ti-mail-bolt" aria-hidden="true"></i>
       {% if digest.frequency %}
          <span>{{ __('Report by email: %1$s, next one on %2$s.', 'grcmanager')|format(digest.frequency|lower, digest.next) }}</span>
@@ -301,7 +301,7 @@
                            <a href="{{ config('root_doc') }}/front/ticket.form.php?id={{ row.tickets_id }}">#{{ row.tickets_id }}</a>
                         {% elseif can_ticket %}
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="canonical_id" value="{{ row.canonical_id }}">
                               <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Create the software update ticket', 'grcmanager') }}"><i class="ti ti-ticket"></i></button>
                            </form>
@@ -393,7 +393,7 @@
          {# Issue #1359 : inventaire Ansible des ordinateurs à mettre à jour (lecture seulement). #}
          {% if can_export_ansible and (version_status.counts['action_required'] or version_status.counts['to_update']) %}
          <form method="post" action="{{ action }}" class="d-inline ms-auto">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <button type="submit" name="export_ansible" value="1" class="btn btn-outline-secondary btn-sm" title="{{ __('One group per software with the computers to update or with an action required, in the INI inventory format of Ansible. Computers whose GLPI name is not a valid host name are left out.', 'grcmanager') }}"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Ansible inventory', 'grcmanager') }}</button>
          </form>
          {% endif %}

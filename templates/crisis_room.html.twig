@@ -52,7 +52,7 @@
       {# Issue #733 : type d'exercice, modifiable tant que le bilan n'est pas validé. #}
       {% if can_act and not exercise.validated %}
          <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-2 mb-3">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="id" value="{{ exercise.id }}">
             <div>
                <label class="form-label" for="grc-exercise-type"><i class="ti ti-category me-1"></i>{{ __('Type of exercise', 'grcmanager') }}</label>
@@ -84,7 +84,7 @@
                      <td class="text-end">
                         {% if can_act and not exercise.ended and s.minutes is null %}
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="id" value="{{ exercise.id }}">
                               <button type="submit" name="step_done" value="{{ s.id }}" class="btn btn-sm btn-success"><i class="ti ti-check me-1"></i>{{ _x('task', 'Done', 'grcmanager') }}</button>
                            </form>
@@ -115,7 +115,7 @@
                         <td class="text-end">
                            {% if can_act and not exercise.ended and not r.restored_at %}
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="id" value="{{ exercise.id }}">
                                  <button type="submit" name="restored" value="{{ r.key }}" class="btn btn-sm btn-success"><i class="ti ti-plug-connected me-1"></i>{{ __('Restored', 'grcmanager') }}</button>
                               </form>
@@ -156,7 +156,7 @@
             {% endif %}
             {% if recovery_processes is not empty %}
                <form method="post" action="{{ recovery_url }}" class="row g-2 align-items-end mb-2">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="plugin_grcmanager_crisisexercises_id" value="{{ exercise.id }}">
                   <div class="col-md-4">
                      <label class="form-label" for="grc-crisis-process">{{ _n('Business process', 'Business processes', 1, 'grcmanager') }}</label>
@@ -187,7 +187,7 @@
          <h3 class="mt-4" id="grc-crisis-journal"><i class="ti ti-notebook me-1"></i>{{ __('Crisis log', 'grcmanager') }}</h3>
          {% if can_journal and not exercise.ended %}
             <form method="post" action="{{ action }}" class="d-flex gap-2 mb-2">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <input type="hidden" name="id" value="{{ exercise.id }}">
                <input type="text" class="form-control" name="journal" required maxlength="2000" placeholder="{{ __('Decision, finding, call made… (timestamped automatically)', 'grcmanager') }}" aria-label="{{ __('New log entry', 'grcmanager') }}">
                <button type="submit" class="btn btn-primary text-nowrap"><i class="ti ti-plus me-1"></i>{{ __('Add', 'grcmanager') }}</button>
@@ -242,7 +242,7 @@
                   {% endif %}
                   {% if can_act and not exercise.validated %}
                      <form method="post" action="{{ action }}" class="mt-2">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="id" value="{{ exercise.id }}">
                         <button type="submit" name="finish" value="1" class="btn btn-outline-secondary btn-sm"><i class="ti ti-refresh me-1"></i>{{ __('Regenerate the report', 'grcmanager') }}</button>
                      </form>
@@ -251,14 +251,14 @@
                {% elseif can_act %}
                   {% if drill %}
                      <form method="post" action="{{ action }}" data-grc-confirm="{{ __('Finish the exercise? Steps not done will be counted as missed.', 'grcmanager') }}">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="id" value="{{ exercise.id }}">
                         <button type="submit" name="finish" value="1" class="btn btn-danger"><i class="ti ti-flag-check me-1"></i>{{ __('Finish the exercise and generate the report', 'grcmanager') }}</button>
                      </form>
                      <div class="form-hint">{{ __('The PDF report is archived on the exercise incident and as evidence on SoA controls A.5.29 and A.5.30.', 'grcmanager') }}</div>
                   {% else %}
                      <form method="post" action="{{ action }}" data-grc-confirm="{{ __('Close the crisis team? The timer stops; the incident itself stays open.', 'grcmanager') }}">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="id" value="{{ exercise.id }}">
                         <button type="submit" name="finish" value="1" class="btn btn-danger"><i class="ti ti-flag-check me-1"></i>{{ __('Close the crisis team and generate the report', 'grcmanager') }}</button>
                      </form>

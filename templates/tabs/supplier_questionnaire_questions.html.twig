@@ -30,7 +30,7 @@
          {% for section in sections %}{% if section %}<option value="{{ section }}"></option>{% endif %}{% endfor %}
       </datalist>
       <form method="post" action="{{ action }}" id="grc-template-questions-form">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="id" value="{{ template_id }}">
          <div class="table-responsive">
          <table class="table table-sm table-vcenter card-table" id="grc-question-list">

@@ -12,5 +12,5 @@ contractor who maintains the payroll application"):
    their level and a link to each one.
 
 To assess the supplier itself (questionnaire, score, reassessment), use the supplier risk register
-instead ({{step:0600-supplier-security-in-management}}). A supplier deleted permanently is no
+instead ({{step:0601-supplier-security-in-management}}). A supplier deleted permanently is no
 longer linked to any risk.

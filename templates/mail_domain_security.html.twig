@@ -50,7 +50,7 @@
          {% if can_manage and domains is not empty %}
             <div class="card-actions">
                <form method="post" action="{{ action }}" class="d-inline">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <button type="submit" class="btn btn-sm btn-primary" name="check_all_domains" value="1" title="{{ _n('At most %d domain per click', 'At most %d domains per click', max_check, 'grcmanager')|format(max_check) }}"><i class="ti ti-refresh me-1"></i>{{ __('Check all domains', 'grcmanager') }}</button>
                </form>
             </div>
@@ -91,13 +91,13 @@
                         {% if can_manage %}
                            <td class="text-end text-nowrap">
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="id" value="{{ d.id }}">
                                  <button type="submit" class="btn btn-sm btn-outline-primary" name="check_domain" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Check now', 'grcmanager') }}</button>
                               </form>
                               <a class="btn btn-sm btn-ghost-secondary" href="{{ action }}?edit={{ d.id }}#grc-mail-domain-form" title="{{ __('Edit', 'grcmanager') }}"><i class="ti ti-pencil"></i></a>
                               <form method="post" action="{{ action }}" class="d-inline">
-                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="id" value="{{ d.id }}">
                                  <button type="submit" class="btn btn-sm btn-ghost-danger" name="delete_domain" value="1" title="{{ __('Remove', 'grcmanager') }}" onclick="return confirm('{{ __('Remove this domain from the list? Nothing is changed in the DNS.', 'grcmanager')|e('js') }}');"><i class="ti ti-trash"></i></button>
                               </form>
@@ -151,7 +151,7 @@
          </div>
          <div class="card-body">
             <form method="post" action="{{ action }}">
-               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                {% if e %}<input type="hidden" name="id" value="{{ e.id }}">{% endif %}
                <div class="row g-3">
                   <div class="col-md-4">

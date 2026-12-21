@@ -3,7 +3,7 @@
 Vendors and integrators increasingly deliver the software bill of materials (SBOM) of their
 products, and VEX documents that say which vulnerabilities of their components really affect you.
 GRC keeps them on the supplier's record, in the same tab as for your own products
-({{step:0470-sbom-and-vex-of-your-products}}).
+({{step:0472-sbom-and-vex-of-your-products}}).
 
 1. Open the supplier in **Management > Suppliers**, **SBOM and VEX** tab.
 2. In **Import an SBOM**, choose the file you received: CycloneDX in JSON or XML, or SPDX 2.3 in
@@ -32,7 +32,7 @@ GRC keeps them on the supplier's record, in the same tab as for your own product
    first.
 6. The supplier's **Security** tab shows an **SBOM missing** badge until a file has been received,
    and the A.5.21 control record counts the suppliers that sent an SBOM.
-7. The **licence rules** set for your own products ({{step:0470-sbom-and-vex-of-your-products}})
+7. The **licence rules** set for your own products ({{step:0472-sbom-and-vex-of-your-products}})
    also apply to the bills of materials of suppliers: each card shows the forbidden licences and
    those to review, and a waiver can cover a component. The A.5.32 control record counts these
    products with yours.

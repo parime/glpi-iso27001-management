@@ -190,7 +190,7 @@
                         {% if problem.ticket_url %}<a class="badge bg-blue-subtle text-blue-emphasis me-1" href="{{ problem.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket', 'grcmanager') }}</a>{% endif %}
                         {% if problem.high and ((can_incident and not problem.incident_url) or (can_ticket and not problem.ticket_url)) %}
                            <form method="post" action="{{ action }}" class="d-inline">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               {% if can_incident and not problem.incident_url %}
                                  <button type="submit" class="btn btn-sm btn-outline-danger mb-1" name="zabbix_incident" value="{{ problem.id }}"><i class="ti ti-shield-plus me-1"></i>{{ __('Propose as security incident', 'grcmanager') }}</button>
                               {% endif %}
@@ -249,7 +249,7 @@
                         {% if service.process_url %}<a href="{{ service.process_url }}">{{ service.process }}</a>{% endif %}
                         {% if can_manage and process_choices is not empty %}
                            <form method="post" action="{{ action }}" class="d-flex gap-1 mt-1">
-                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="zabbix_service" value="{{ service.id }}">
                               <select class="form-select form-select-sm" name="zabbix_process" aria-label="{{ __('Business process', 'grcmanager') }}">
                                  <option value="0">-----</option>
@@ -341,7 +341,7 @@
          <div class="d-flex flex-wrap gap-2">
             {% if can_manage %}
                <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   {% if connection.configured %}
                      <button type="submit" class="btn btn-primary" name="read_zabbix" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
                   {% endif %}

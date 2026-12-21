@@ -32,7 +32,7 @@
          </div>
       {% endif %}
       <form method="post" action="{{ action }}" id="grc-customer-import-form">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="id" value="{{ questionnaire.id }}">
          <div class="row g-3 mb-3">
             {% set kinds = {

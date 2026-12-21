@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Navigation\Section;
 use GlpiPlugin\Grcmanager\CodeSecurity;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlBlocker;
+use GlpiPlugin\Grcmanager\ControlWording;
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\DoraRegister;
 use GlpiPlugin\Grcmanager\ImpactAnalysis;
@@ -51,7 +52,8 @@ final class ControlSection extends AbstractSection
 
     public static function title(): string
     {
-        return __('Security controls (SoA)', 'grcmanager');
+        // Issue #1693 : sans ISO 27001, la rubrique ne parle plus de la SoA.
+        return ControlWording::sectionTitle();
     }
 
     public static function hub(): bool
@@ -61,11 +63,7 @@ final class ControlSection extends AbstractSection
 
     public static function description(): string
     {
-        return __(
-            'The security measures of Annex A and the Statement of Applicability: which measures apply, what '
-                . 'blocks them and whether they work.',
-            'grcmanager'
-        );
+        return ControlWording::sectionDescription();
     }
 
     public static function todoSources(): array

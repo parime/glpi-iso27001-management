@@ -23,7 +23,7 @@
    {# Lot 3 : PDF daté joint aux mesures A.5.5 et A.5.6 de la déclaration d'applicabilité. #}
    {% if can_archive %}
       <form method="post" action="{{ register_url }}" class="d-inline">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <button type="submit" name="archive" value="1" class="btn btn-outline-secondary btn-sm" title="{{ __('Saves the register as a dated PDF document on the controls A.5.5 and A.5.6 of the Statement of Applicability.', 'grcmanager') }}"><i class="ti ti-archive me-1"></i>{{ __('Archive on controls A.5.5 and A.5.6', 'grcmanager') }}</button>
       </form>
    {% endif %}

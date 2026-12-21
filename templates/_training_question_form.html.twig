@@ -15,7 +15,7 @@
 {# Issue #883 : ajout (q vide) ou modification d'une question de la banque ; #1384 : plusieurs bonnes réponses. #}
 {% set key = q ? q.id : 'new' %}
 <form method="post" action="{{ action }}" class="row g-2 mt-1 text-wrap">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="trainings_id" value="{{ training_id }}">
   {% if q %}<input type="hidden" name="questions_id" value="{{ q.id }}">{% endif %}
   <div class="col-md-8">

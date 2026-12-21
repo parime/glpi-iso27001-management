@@ -44,7 +44,7 @@
 </div>
 
 <form method="post" action="{{ page_url }}">
-  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="size" value="{{ preview.to }}">
 
   {% if step == 'mapping' %}

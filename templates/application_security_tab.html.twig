@@ -99,7 +99,7 @@
 
    {% if can_edit %}
       <form method="post" action="{{ action }}">
-         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
          <div class="row">
             {{ fields.dropdownField('User', 'users_id_owner', profile.users_id_owner|default(0), __('Secure development owner', 'grcmanager'), {

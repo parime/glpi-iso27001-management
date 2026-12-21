@@ -1,6 +1,6 @@
 ### Repérer les protocoles TLS anciens des contrôleurs de serveurs (mesures A.8.9 et A.8.24)
 
-Chaque lecture Redfish d'un contrôleur ({{step:0440-review-server-management-controllers}}) cherche
+Chaque lecture Redfish d'un contrôleur ({{step:0444-review-server-management-controllers}}) cherche
 aussi les versions de TLS acceptées par son interface HTTPS. Rien n'est modifié : uniquement des
 requêtes de lecture (GET) vers l'adresse configurée.
 
