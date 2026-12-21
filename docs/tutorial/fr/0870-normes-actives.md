@@ -30,6 +30,8 @@ et conformité**, la rubrique **Organisation du système de management**, la vue
 **Vue d'ensemble**. Les risques, mesures, audits, non-conformités et documents restent disponibles.
 La rubrique des mesures s'appelle alors **Mesures de sécurité** : l'en-tête de la liste ne cite plus
 la Déclaration d'applicabilité et le bouton **Approbation par la direction** n'est plus affiché.
+**Mon espace GRC** et le récapitulatif par e-mail ne proposent plus d'approuver une version de la
+SoA en attente.
 
 Les écrans de l'organisation suivent la même règle : le bloc **Rôles du SMSI** de l'onglet
 **Personnes et politiques** devient **Rôles du système de management**, la matrice des
