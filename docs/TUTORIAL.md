@@ -1090,7 +1090,11 @@ garde la trace. Il faut le droit **Sécurité du parc** et la lecture des applic
    indiquez le **composant ou flux** (par exemple « page de connexion »), décrivez la menace, la
    **mesure retenue** et le **statut**. Une mesure en place doit être décrite.
 3. Si la menace mérite un suivi dans le registre des risques, choisissez le **risque du registre**
-   correspondant. Un risque que vous ne pouvez pas lire n'est pas proposé.
+   correspondant. Un risque que vous ne pouvez pas lire n'est pas proposé. S'il n'existe pas
+   encore, cliquez sur **Créer un risque** dans la colonne **Risque du registre** de la menace
+   (droit de création des risques) : le risque est créé avec le nom de l'application, la catégorie,
+   le composant, la menace et la mesure retenue, lié à la menace, et sa fiche s'ouvre pour que vous
+   complétiez la cotation.
 4. Le bilan en haut de l'onglet compte les menaces par catégorie : une catégorie grisée n'a encore
    aucune menace étudiée. **Modifier** et **Supprimer** agissent sur une ligne.
 5. Quand l'analyse est relue (au moins tous les 12 mois et après chaque évolution importante),
@@ -1100,6 +1104,9 @@ garde la trace. Il faut le droit **Sécurité du parc** et la lecture des applic
 6. Sur la fiche des mesures A.8.25 à A.8.27 de la SoA, le cadre **Analyse des menaces des
    applications (STRIDE)** compte les applications du registre qui ont une analyse, celles revues
    dans les 12 derniers mois et les menaces encore ouvertes.
+7. Pour remettre l'analyse à l'auditeur, cliquez sur **Exporter l'analyse en PDF** au-dessus de la
+   liste des menaces. Le rapport reprend le bilan, les menaces par catégorie STRIDE avec leur
+   mesure, leur statut et leur risque, et les revues datées.
 
 ### Étape 37 : Prouver la sensibilisation par les simulations d'hameçonnage (article 7.3, mesure A.6.3)
 
@@ -5369,7 +5376,58 @@ relie directement les exigences des deux référentiels.
    licence de chaque table ; cliquez sur son nom pour lire ses paires. La suppression se fait dans
    la configuration ; l'import et la suppression sont inscrits au journal d'audit.
 
-### Étape 176 : Maîtriser la conception et le développement (ISO 9001)
+### Étape 176 : Importer une table de correspondance publiée au format OSCAL
+
+Certains éditeurs publient leurs tables de correspondance au format OSCAL Control Mapping du NIST
+(objet `mapping-collection`) plutôt qu'en tableur. Le même cadre que pour le CSV
+(175) les importe sans conversion.
+
+1. Téléchargez la table chez son éditeur, au format JSON, XML ou YAML, et vérifiez sa licence. Le
+   fichier ne doit pas dépasser 2 Mo. La description du format est publiée par le NIST :
+   https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/mapping/json-outline/
+2. Si l'un des deux référentiels est un catalogue OSCAL, importez-le d'abord comme référentiel
+   personnalisé (89) : ses mesures gardent leur identifiant OSCAL,
+   ce qui permet de reconnaître `ac-2.1` pour la mesure `AC-02(01)`.
+3. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Référentiels**, cadre
+   **Correspondances entre référentiels**. Donnez un nom à la table, choisissez le **Référentiel
+   source** et le **Référentiel cible** : les adresses des catalogues écrites dans le fichier ne sont
+   jamais ouvertes, c'est vous qui dites à quels référentiels du plugin elles correspondent.
+4. Choisissez le fichier dans **Fichier CSV ou OSCAL** et cliquez sur **Analyser le fichier**. Si la
+   **Source de la table** est vide, le titre du document OSCAL est repris.
+5. Le fichier est contrôlé avec le schéma officiel OSCAL 1.2.3 : un fichier non conforme est refusé
+   en entier, avec la raison. Un fichier XML qui déclare un DOCTYPE ou des entités est refusé.
+6. L'analyse liste les entrées rejetées, repérées par leur numéro (**Entrée OSCAL**) : relation
+   `no-relationship`, partie du texte d'une mesure (`statement`) au lieu d'une mesure entière,
+   relation inconnue ou d'un autre vocabulaire, exigence inconnue du référentiel. Les relations
+   `equal-to` et `equivalent-to` deviennent « équivalente », `subset-of` « couverte par l'autre »,
+   `superset-of` « couvre l'autre » et `intersects-with` « recouvrement partiel ».
+7. Cliquez sur **Confirmer l'import**. La table se consulte ensuite dans **Réglementations >
+   Correspondances entre référentiels**, comme une table importée en CSV.
+
+### Étape 177 : Projeter une évaluation sur un autre référentiel
+
+Une fois une table de correspondance importée (175),
+l'évaluation d'un référentiel peut être lue dans un autre : par exemple l'état de vos mesures ISO 27001
+vu depuis NIS2, ou depuis le référentiel de sécurité de votre groupe.
+
+1. Ouvrez **Réglementations > Correspondances entre référentiels**, cadre **Projeter une évaluation
+   sur un autre référentiel**.
+2. Dans **Évaluation de**, choisissez la source : ISO 27001 (Déclaration d'applicabilité de l'entité
+   active, avec ses preuves) ou un référentiel personnalisé (son auto-évaluation). Les autres
+   référentiels intégrés n'ont pas d'évaluation propre : leur état se lit déjà dans **Évaluation par
+   référentiel**. Dans **Projetée sur**, choisissez la cible, puis cliquez sur **Aperçu**.
+3. Les badges comptent les exigences de la cible par niveau déduit. Une exigence est **satisfaite**
+   seulement si une exigence source qui la couvre entièrement (équivalente, ou plus large) est mise
+   en œuvre ; elle est **partiellement satisfaite** si une exigence reliée est faite ou en cours sans
+   la couvrir entièrement. La colonne **Déduit de** donne, pour chaque exigence, les exigences source,
+   leur relation, leur état et la table utilisée ; **Sans correspondance** signale les exigences
+   qu'aucune table ne relie. L'aperçu ne modifie rien.
+4. Si la cible est un référentiel personnalisé que vous pouvez modifier, cochez les exigences à
+   remplir (seules celles pas encore évaluées peuvent l'être) et cliquez sur **Recopier les niveaux
+   cochés dans l'évaluation**. Une évaluation existante n'est jamais remplacée ; le commentaire de
+   chaque exigence recopiée cite la source, et la copie est inscrite au journal d'audit.
+
+### Étape 178 : Maîtriser la conception et le développement (ISO 9001)
 
 Avec ISO 9001 active, la rubrique **Qualité (ISO 9001)** du menu GRC a une page **Dossiers de
 conception et développement** (exigence 8.3 de la norme) : chaque nouveau produit ou service conçu a
@@ -5402,6 +5460,65 @@ preuves.
 La liste montre un compteur par statut ; ses filtres et ses exports CSV et PDF sont ceux de GLPI. La
 carte **Conceptions en cours** peut être ajoutée au tableau de bord. Rien ne change automatiquement :
 le statut est toujours choisi par l'utilisateur.
+
+### Étape 179 : Prendre soin des biens confiés par les clients et les prestataires (ISO 9001)
+
+Avec ISO 9001 active, la rubrique **Qualité (ISO 9001)** du menu GRC a une page **Biens d'un client ou
+d'un prestataire externe** (exigence 8.5.3 de la norme) : un matériel, un logiciel, un document ou des
+données prêtés par un client ou un prestataire sont identifiés, vérifiés à la réception, protégés tant
+qu'ils sont chez vous, puis restitués ; le propriétaire est prévenu de toute perte ou de tout dommage.
+
+1. Il faut le droit **Qualité, ISO 9001** et l'accès à la norme ISO 9001 (voir
+   166).
+2. Cliquez sur **Enregistrer un bien reçu**. Décrivez le **bien confié** (par exemple « Serveur de test
+   prêté par le client »), le **type de propriétaire** (client ou prestataire externe) et le
+   **propriétaire** : un fournisseur de GLPI, ou simplement son nom. Si le bien est au parc GLPI,
+   choisissez l'**élément** (ordinateur, périphérique, logiciel, document…) : le parc n'est pas
+   recopié. Depuis la fiche d'un élément du parc ou d'un fournisseur, l'onglet **Biens d'un client ou
+   d'un prestataire externe** ouvre une fiche déjà remplie.
+3. Notez la **date de réception**, l'**état constaté à la réception**, la **protection convenue**
+   (stockage, accès, confidentialité) et la **restitution prévue**. Une restitution prévue dépassée est
+   signalée sur la fiche.
+4. En cas de perte, de dommage ou de bien devenu inutilisable, enregistrez-le dans l'onglet **Pertes,
+   dommages et biens inutilisables**, avec la date à laquelle le **propriétaire a été prévenu**. S'il
+   ne l'est pas encore, le bouton **Propriétaire prévenu** de l'onglet enregistre la date plus tard.
+   Joignez photos et rapports dans l'onglet **Documents**.
+5. Cliquez sur **Créer la non-conformité** pour suivre l'action corrective : elle est rattachée à
+   ISO 9001, avec l'exigence 8.5.3. Vous pouvez aussi lier une non-conformité existante.
+6. Passez le bien à **Restitué à son propriétaire** (avec la date de restitution) ou à **Perdu ou
+   inutilisable** (après avoir enregistré l'événement). Ces deux statuts exigent que le propriétaire ait
+   été prévenu de chaque événement.
+
+Les données personnelles confiées par un client sont aussi décrites dans le registre des traitements.
+La liste montre un compteur par statut ; ses filtres et ses exports sont ceux de GLPI. La carte **Biens
+confiés détenus** peut être ajoutée au tableau de bord. Rien ne change automatiquement.
+
+### Étape 180 : Ajouter ISO 27017 et ISO 27018 (cloud) à la déclaration d'applicabilité ISO 27001
+
+Un fournisseur de services cloud certifié ISO 27001 ajoute souvent les mesures d'ISO/IEC 27017
+(sécurité des services cloud) et d'ISO/IEC 27018 (données personnelles dans le cloud public, quand il
+agit comme sous-traitant) à sa déclaration d'applicabilité, et les fait auditer avec son certificat.
+Les deux référentiels sont désactivés par défaut et ne sont proposés que si la norme ISO 27001 est
+active (163).
+
+1. Dans la configuration du plugin, onglet **Référentiels**, ouvrez la famille **Normes ISO**.
+   Cochez **ISO/IEC 27017:2026**, **ISO/IEC 27018:2025** ou les deux, puis cliquez sur
+   **Enregistrer**.
+2. Ouvrez la page **Référentiels** : une carte par norme liste les mesures propres au cloud
+   d'ISO 27017 (`CLD.5.38`, `CLD.5.39`, `CLD.8.35`, `CLD.8.36` et la surveillance de l'annexe B)
+   et les principes d'ISO 27018 (`PII.1` à `PII.11`), avec les mesures de l'Annexe A reliées
+   (cliquables) et les modules du plugin qui produisent déjà des preuves.
+3. Sur la fiche d'une mesure de l'Annexe A, un badge (« ISO 27017 CLD.5.38 », « ISO 27018 PII.11 »)
+   montre ce qu'elle couvre. L'état de chaque mesure cloud se déduit des mesures de l'Annexe A
+   reliées : il apparaît dans l'évaluation par référentiel et dans le taux par référentiel du
+   tableau de bord.
+
+Les normes ISO sont protégées par le droit d'auteur : le plugin ne reprend que les numéros des mesures
+d'ISO 27017 et nos propres intitulés. Pour ISO 27018, `PII.1` à `PII.11` suivent l'ordre des
+principes d'ISO/IEC 29100 : ce sont des repères du plugin, pas les numéros de la norme. Pour
+travailler avec le texte exact que votre organisation a acheté, importez-le en référentiel
+personnalisé (89). La correspondance avec l'Annexe A est
+indicative : revoyez-la avec votre auditeur.
 
 ## 🇬🇧 English
 
@@ -6419,7 +6536,10 @@ You need the **Asset security** right and read access to appliances.
    (for example "login page"), describe the threat, the **measure chosen** and the **status**. A
    measure in place must be described.
 3. If the threat needs to be followed in the risk register, choose the matching **risk of the
-   register**. A risk you cannot read is not offered.
+   register**. A risk you cannot read is not offered. If it does not exist yet, click **Create a
+   risk** in the **Risk of the register** column of the threat (risk creation right): the risk is
+   created with the name of the application, the category, the component, the threat and the
+   measure chosen, linked to the threat, and its form opens so that you complete the assessment.
 4. The summary at the top of the tab counts the threats per category: a greyed category has no
    threat studied yet. **Edit** and **Delete** act on one line.
 5. When the analysis is reviewed (at least every 12 months and after each major change), write a
@@ -6429,6 +6549,9 @@ You need the **Asset security** right and read access to appliances.
 6. On the form of controls A.8.25 to A.8.27 of the SoA, the **Threat analysis of the applications
    (STRIDE)** box counts the applications of the register that have an analysis, those reviewed in
    the last 12 months and the threats still open.
+7. To hand the analysis to the auditor, click **Export the analysis as PDF** above the list of
+   threats. The report shows the summary, the threats by STRIDE category with their measure, status
+   and risk, and the dated reviews.
 
 ### Step 37: Use phishing simulations as evidence of awareness (clause 7.3, control A.6.3)
 
@@ -10511,7 +10634,58 @@ frameworks directly.
    licence of each table; click its name to read its pairs. Tables are deleted in the settings;
    import and deletion are written to the audit log.
 
-### Step 176: Control design and development (ISO 9001)
+### Step 176: Import a correspondence table published in the OSCAL format
+
+Some publishers release their correspondence tables in the NIST OSCAL Control Mapping format
+(`mapping-collection` object) rather than as a spreadsheet. The same block as for CSV
+(175) imports them without any conversion.
+
+1. Download the table from its publisher, as a JSON, XML or YAML file, and check its licence. The
+   file must not exceed 2 MB. NIST publishes the description of the format:
+   https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/mapping/json-outline/
+2. If one of the two frameworks is an OSCAL catalog, import it first as a custom framework
+   (89): its controls keep their OSCAL identifier, so that
+   `ac-2.1` is recognised as the control `AC-02(01)`.
+3. Open **Setup > Plugins > GRC Manager**, **Frameworks** tab, **Correspondences between
+   frameworks** block. Name the table and choose the **Source framework** and the **Target
+   framework**: the catalog addresses written in the file are never opened, you say which frameworks
+   of the plugin they stand for.
+4. Choose the file in **CSV or OSCAL file** and click **Analyse the file**. If the **Source of the
+   table** is empty, the title of the OSCAL document is used.
+5. The file is checked against the official OSCAL 1.2.3 schema: a file that does not comply is
+   refused as a whole, with the reason. An XML file that declares a DOCTYPE or entities is refused.
+6. The analysis lists the rejected entries, identified by their number (**OSCAL entry**):
+   `no-relationship`, a part of the text of a control (`statement`) instead of a whole control, an
+   unknown relationship or one from another vocabulary, a requirement unknown in the framework. The
+   relationships `equal-to` and `equivalent-to` become "equivalent", `subset-of` "covered by the
+   other one", `superset-of` "covers the other one" and `intersects-with` "partial overlap".
+7. Click **Confirm the import**. The table can then be read in **Regulations > Correspondences
+   between frameworks**, like a table imported from CSV.
+
+### Step 177: Project an assessment onto another framework
+
+Once a correspondence table is imported (175), the
+assessment of a framework can be read in another one: for example the state of your ISO 27001
+controls seen from NIS2, or from the security framework of your group.
+
+1. Open **Regulations > Correspondences between frameworks**, **Project an assessment onto another
+   framework** frame.
+2. In **Assessment of**, choose the source: ISO 27001 (Statement of Applicability of the active
+   entity, with its evidence) or a custom framework (its self-assessment). The other built-in
+   frameworks have no assessment of their own: their state is already shown in **Assessment by
+   framework**. In **Projected onto**, choose the target, then click **Preview**.
+3. The badges count the requirements of the target by deduced level. A requirement is **met** only
+   if a source requirement that fully covers it (equivalent, or broader) is implemented; it is
+   **partially met** if a linked requirement is done or in progress without covering it fully. The
+   **Deduced from** column gives, for each requirement, the source requirements, their relationship,
+   their state and the table used; **No correspondence** flags the requirements that no table links.
+   The preview changes nothing.
+4. If the target is a custom framework you can edit, check the requirements to fill in (only those
+   not yet assessed can be checked) and click **Copy the checked levels into the assessment**. An
+   existing assessment is never replaced; the comment of each copied requirement names the source,
+   and the copy is written to the audit log.
+
+### Step 178: Control design and development (ISO 9001)
 
 With ISO 9001 active, the **Quality (ISO 9001)** section of the GRC menu has a **Design and
 development projects** page (clause 8.3 of the standard): each new product or service designed has a
@@ -10543,3 +10717,57 @@ file that follows a planned and controlled path, from planning to validation, wi
 The list shows a counter per status; its filters and its CSV and PDF exports are those of GLPI. The
 **Designs in progress** card can be added to the dashboard. Nothing changes automatically: the status
 is always chosen by the user.
+
+### Step 179: Take care of property entrusted by customers and providers (ISO 9001)
+
+With ISO 9001 active, the **Quality (ISO 9001)** section of the GRC menu has a **Customer or external
+provider property** page (clause 8.5.3 of the standard): equipment, software, documents or data lent
+by a customer or a provider are identified, checked on reception, protected while they are in your
+care, then returned; the owner is informed of any loss or damage.
+
+1. You need the **Quality, ISO 9001** right and access to the ISO 9001 standard (see
+   166).
+2. Click **Record a property received**. Describe the **property entrusted** (for example "Test server
+   lent by the customer"), the **owner type** (customer or external provider) and the **owner**: a
+   GLPI supplier, or just its name. If the property is in the GLPI inventory, choose the **item**
+   (computer, device, software, document…): the inventory is not copied. From an inventory item or a
+   supplier, the **Customer or external provider property** tab opens a prefilled record.
+3. Note the **reception date**, the **condition on reception**, the **protection agreed** (storage,
+   access, confidentiality) and the **planned return**. A planned return that has passed is shown on
+   the record.
+4. If the property is lost, damaged or becomes unusable, record it in the **Losses, damage and
+   unusable property** tab, with the date the **owner was informed**. If they are not informed yet,
+   the **Owner informed** button of the tab records the date later. Attach photos and reports in the
+   **Documents** tab.
+5. Click **Create the nonconformity** to follow the corrective action: it is attached to ISO 9001,
+   with clause 8.5.3. You can also link an existing nonconformity.
+6. Set the property to **Returned to its owner** (with the return date) or **Lost or unusable** (after
+   recording the event). Both statuses require the owner to have been informed of every event.
+
+Personal data entrusted by a customer is also described in the record of processing activities. The
+list shows a counter per status; its filters and exports are those of GLPI. The **Entrusted property
+held** card can be added to the dashboard. Nothing changes automatically.
+
+### Step 180: Add ISO 27017 and ISO 27018 (cloud) to the ISO 27001 statement of applicability
+
+A cloud service provider certified ISO 27001 often adds the controls of ISO/IEC 27017 (security of
+cloud services) and ISO/IEC 27018 (personal data in the public cloud, when it acts as a processor) to
+its statement of applicability, and has them audited with its certificate. Both frameworks are
+disabled by default and are only offered when the ISO 27001 standard is active
+(163).
+
+1. In the plugin configuration, **Frameworks** tab, open the **ISO standards** family. Tick
+   **ISO/IEC 27017:2026**, **ISO/IEC 27018:2025** or both, then click **Save**.
+2. Open the **Reference frameworks** page: one card per standard lists the cloud-specific controls of
+   ISO 27017 (`CLD.5.38`, `CLD.5.39`, `CLD.8.35`, `CLD.8.36` and the monitoring of Annex B) and the
+   principles of ISO 27018 (`PII.1` to `PII.11`), with the linked Annex A controls (clickable) and the
+   plugin modules that already produce evidence.
+3. On an Annex A control, a badge ("ISO 27017 CLD.5.38", "ISO 27018 PII.11") shows what it covers.
+   The state of each cloud control is deduced from the linked Annex A controls: it appears in the
+   per-framework assessment and in the per-framework rate of the dashboard.
+
+ISO standards are protected by copyright: the plugin only uses the control numbers of ISO 27017 and
+its own titles. For ISO 27018, `PII.1` to `PII.11` follow the order of the ISO/IEC 29100 principles:
+they are references of the plugin, not the numbers of the standard. To work with the exact text your
+organisation bought, import it as a custom framework (89). The
+mapping to Annex A is indicative: review it with your auditor.

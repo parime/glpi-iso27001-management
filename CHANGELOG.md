@@ -7,6 +7,83 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.116.0] - 2026-12-21
+
+### Added
+
+- **Import des tables de correspondance OSCAL** (issue #1448, dernier lot). Le cadre
+  **Correspondances entre référentiels** (onglet **Référentiels** de la configuration) accepte, en
+  plus du CSV, une table publiée au format OSCAL Control Mapping du NIST (objet
+  `mapping-collection`, fichier JSON, XML ou YAML de 2 Mo au plus). Le fichier est d'abord contrôlé
+  avec le schéma officiel OSCAL 1.2.3, joint au plugin : rien n'est retenu d'un fichier non
+  conforme. Les relations `equal-to` et `equivalent-to`, `subset-of`, `superset-of` et
+  `intersects-with` deviennent les relations du plugin ; une entrée à plusieurs sources ou cibles
+  donne une paire par combinaison. Les mesures d'un référentiel importé d'un catalogue OSCAL sont
+  reconnues par leur identifiant OSCAL (`ac-2.1` pour `AC-02(01)`). Les entrées `no-relationship`,
+  les parties de texte (`statement`) et les relations d'un autre vocabulaire sont rejetées avec leur
+  raison, comme les lignes d'un CSV. Lecture sûre : déclarations DOCTYPE et entités XML refusées,
+  aucun accès réseau, et les adresses des catalogues citées dans le fichier ne sont jamais ouvertes.
+  Mêmes droits que l'import CSV, même analyse avant confirmation, import journalisé.
+
+- **Projection d'une évaluation sur un autre référentiel** (issue #1448, deuxième lot). La page
+  **Réglementations > Correspondances entre référentiels** montre ce que donne l'évaluation d'un
+  référentiel pour un autre, à travers les tables de correspondance importées et sans passer par
+  l'Annexe A : par exemple l'état des mesures ISO 27001 de la Déclaration d'applicabilité projeté sur
+  NIS2 ou sur un référentiel de groupe. Pour chaque exigence cible : le niveau déduit (satisfaite,
+  partiellement satisfaite, non satisfaite, non applicable, non évaluée dans la source), l'état de
+  preuve, les exigences source dont il vient avec leur relation et leur table, et les exigences
+  **sans correspondance**. Règle prudente : une exigence n'est satisfaite que si une exigence source
+  qui la couvre entièrement (équivalente ou plus large) est mise en œuvre. Sources possibles : ISO
+  27001 et les référentiels personnalisés, les seuls dont le plugin tient une évaluation propre.
+  Quand la cible est un référentiel personnalisé, les niveaux déduits se recopient **sur clic** dans
+  les exigences pas encore évaluées (jamais d'écrasement), avec un commentaire qui cite la source ;
+  la copie est inscrite au journal d'audit.
+
+- **ISO/IEC 27017 et ISO/IEC 27018 (cloud) en complément d'ISO 27001** (issue #1689). Deux
+  référentiels de la famille **Normes ISO**, désactivés par défaut et proposés seulement quand la
+  norme ISO 27001 est active : ISO/IEC 27017:2026 (mesures propres au cloud `CLD.5.38`, `CLD.5.39`,
+  `CLD.8.35`, `CLD.8.36` et surveillance des services cloud de l'annexe B) et ISO/IEC 27018:2025
+  (données personnelles dans le cloud public, rangées par principe de protection de la vie privée,
+  `PII.1` à `PII.11` dans l'ordre d'ISO/IEC 29100). Comme pour ISO 27701, seuls les numéros et des
+  intitulés rédigés par le projet sont repris, avec un lien vers la page officielle de l'ISO ; le
+  texte détenu par l'organisation s'importe en référentiel personnalisé. Chaque mesure est reliée de
+  façon indicative aux mesures de l'Annexe A : badge sur la fiche de la mesure, carte sur la page
+  Référentiels, état déduit dans l'évaluation par référentiel, taux sur le tableau de bord et codes
+  reconnus par les tables de correspondance.
+
+- **Biens des clients ou des prestataires externes** (issue #1691, ISO 9001 exigence 8.5.3). Avec
+  ISO 9001 active, la rubrique **Qualité (ISO 9001)** a une nouvelle page **Biens d'un client ou d'un
+  prestataire externe** : chaque bien confié (matériel, logiciel, document, données) a son
+  propriétaire (client ou prestataire : fournisseur de GLPI, ou nom), l'élément du parc GLPI concerné
+  s'il y est (le parc n'a pas de champ propriétaire et n'est pas recopié), la date et l'état constaté à
+  la réception, la protection convenue, la restitution prévue et faite. L'onglet **Pertes, dommages et
+  biens inutilisables** enregistre chaque événement avec la date à laquelle le propriétaire a été
+  prévenu (bouton **Propriétaire prévenu** pour la noter plus tard). Un bien ne passe à **Restitué**
+  qu'avec sa date de restitution, à **Perdu ou inutilisable** qu'avec l'événement, et dans les deux cas
+  qu'une fois le propriétaire prévenu de chaque événement. Une non-conformité se crée depuis le bien,
+  rattachée à ISO 9001 (exigence 8.5.3), ou s'y lie ; les preuves se joignent dans l'onglet
+  **Documents**. Les fiches des éléments du parc et des fournisseurs ont un onglet qui liste leurs
+  biens confiés. Carte de tableau de bord **Biens confiés détenus**. Il faut le droit **Qualité,
+  ISO 9001** et l'accès à la norme ; sans ISO 9001 active, rien de nouveau n'apparaît. Un élément ou un
+  fournisseur supprimé définitivement laisse le bien au registre, sans lien (le nom du fournisseur est
+  gardé). Rien n'est modifié automatiquement.
+
+- **Analyse des menaces : rapport PDF et création d'un risque depuis une menace** (issue #1701).
+  Dans l'onglet **Analyse des menaces** d'une application :
+  - le bouton **Exporter l'analyse en PDF** produit un rapport à remettre à l'auditeur (preuve
+    pour A.8.25 à A.8.27) : bilan, menaces par catégorie STRIDE avec le composant, la mesure
+    retenue, le statut et le risque lié, revues datées de l'analyse ;
+  - le bouton **Créer un risque** d'une menace sans risque crée un risque du registre prérempli
+    (application, catégorie, composant, menace, mesure retenue), le lie à la menace et ouvre sa
+    fiche pour compléter la cotation. Il faut le droit de créer un risque dans l'entité de
+    l'application.
+
+### Changed
+
+- **Surface d'intégration** (#1637) : le responsable d'un risque fournisseur (`users_id` de
+  `SupplierRisk`) rejoint les champs stables documentés dans `docs/INTEGRATION.md`, à la demande
+  d'un plugin tiers qui l'affiche ; le test de contrat le vérifie.
+
 ## [2.115.0] - 2026-12-21
 
 ### Added
