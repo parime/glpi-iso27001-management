@@ -31,14 +31,29 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 // suppressions, depuis l'onglet « SBOM et VEX » d'une application (seul écran qui poste ici).
 // Droit : mise à jour du plugin, vérifiée avant toute lecture ; l'application doit être visible
 // par la personne (droit natif ET entité, can()). Jeton CSRF vérifié par GLPI.
-if (!ProductSbom::canView()) {
+// Issue #1443 : le même formulaire sert l'onglet de la fiche fournisseur (suppliers_id) ; le
+// fournisseur doit alors être visible par la personne (droit natif ET entité, can()).
+if (!ProductSbom::canView() && !ProductSbom::canViewSupplier()) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE);
 
 /** Application visible par la personne, ou page introuvable. */
 $checkAppliance = static function (int $appliancesId): void {
-    if ($appliancesId <= 0 || !(new Appliance())->can($appliancesId, READ)) {
+    if ($appliancesId <= 0 || !ProductSbom::canView() || !(new Appliance())->can($appliancesId, READ)) {
+        throw new \Glpi\Exception\Http\NotFoundHttpException();
+    }
+};
+
+/** Propriétaire (application ou fournisseur) visible par la personne, ou page introuvable. */
+$checkOwner = static function (array $owner) use ($checkAppliance): void {
+    [$field, $id] = $owner;
+    if ($field !== ProductSbom::OWNER_SUPPLIER) {
+        $checkAppliance($id);
+
+        return;
+    }
+    if ($id <= 0 || !ProductSbom::canViewSupplier() || !(new Supplier())->can($id, READ)) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
 };
@@ -67,7 +82,75 @@ $readUpload = static function (string $field): ?string {
 };
 
 $appliancesId = (int) ($_POST['appliances_id'] ?? 0);
+$suppliersId = (int) ($_POST['suppliers_id'] ?? 0);
 $version = is_string($_POST['product_version'] ?? null) ? $_POST['product_version'] : '';
+
+// Issue #1443 : SBOM, VEX et déclaration d'un fournisseur.
+if ($suppliersId > 0 && (isset($_POST['import_sbom']) || isset($_POST['import_vex']) || isset($_POST['declare']))) {
+    $checkOwner([ProductSbom::OWNER_SUPPLIER, $suppliersId]);
+    $productKey = is_string($_POST['product_key'] ?? null) ? $_POST['product_key'] : '';
+    if (isset($_POST['import_sbom'])) {
+        $content = $readUpload('sbom_file');
+        if ($content !== null) {
+            $name = is_string($_FILES['sbom_file']['name'] ?? null) ? $_FILES['sbom_file']['name'] : '';
+            $result = ProductSbom::importSupplierSbom($suppliersId, $version, $content, $name);
+            if ($result['error'] !== '') {
+                Session::addMessageAfterRedirect(htmlescape(ProductSbom::errorMessage($result['error'])), false, ERROR);
+            } else {
+                Session::addMessageAfterRedirect(htmlescape(sprintf(
+                    __(
+                        'SBOM imported: %1$d component(s), %2$d vulnerability(ies) cited, %3$d VEX statement(s).',
+                        'grcmanager'
+                    ),
+                    $result['components'],
+                    $result['vulnerabilities'],
+                    $result['statements']
+                ) . ' ' . (ProductSbom::matchLabels()[$result['match']] ?? '')
+                    . ($result['replaced']
+                        ? ' ' . __('The previous SBOM of this version was replaced.', 'grcmanager')
+                        : '')));
+            }
+        }
+    } elseif (isset($_POST['import_vex'])) {
+        $content = $readUpload('vex_file');
+        if ($content !== null) {
+            $result = ProductSbom::importSupplierVex($suppliersId, $productKey, $version, $content);
+            if ($result['error'] !== '') {
+                Session::addMessageAfterRedirect(htmlescape(ProductSbom::errorMessage($result['error'])), false, ERROR);
+            } else {
+                Session::addMessageAfterRedirect(htmlescape(sprintf(
+                    __('VEX document imported: %d statement(s).', 'grcmanager'),
+                    $result['statements']
+                )));
+            }
+        }
+    } else {
+        $error = ProductSbom::declare($suppliersId, $_POST, ProductSbom::OWNER_SUPPLIER);
+        if ($error !== '') {
+            Session::addMessageAfterRedirect(htmlescape(ProductSbom::errorMessage($error)), false, ERROR);
+        } else {
+            Session::addMessageAfterRedirect(htmlescape(__('VEX statement saved.', 'grcmanager')));
+        }
+    }
+    Html::back();
+}
+
+// Issue #1443 : logiciel du parc choisi à la main pour une nomenclature de fournisseur.
+if (isset($_POST['link_software'])) {
+    $sbomsId = (int) ($_POST['sboms_id'] ?? 0);
+    $owner = ProductSbom::ownerOfSbom($sbomsId);
+    if ($owner[0] !== ProductSbom::OWNER_SUPPLIER) {
+        throw new \Glpi\Exception\Http\NotFoundHttpException();
+    }
+    $checkOwner($owner);
+    $error = ProductSbom::linkSoftware($sbomsId, (int) ($_POST['softwares_id'] ?? 0));
+    if ($error !== '') {
+        Session::addMessageAfterRedirect(htmlescape(ProductSbom::errorMessage($error)), false, ERROR);
+    } else {
+        Session::addMessageAfterRedirect(htmlescape(__('Software of the inventory saved.', 'grcmanager')));
+    }
+    Html::back();
+}
 
 if (isset($_POST['import_sbom'])) {
     $checkAppliance($appliancesId);
@@ -122,7 +205,7 @@ if (isset($_POST['declare'])) {
 
 if (isset($_POST['delete_sbom'])) {
     $sbomsId = (int) ($_POST['sboms_id'] ?? 0);
-    $checkAppliance(ProductSbom::applianceOfSbom($sbomsId));
+    $checkOwner(ProductSbom::ownerOfSbom($sbomsId));
     ProductSbom::deleteSbom($sbomsId);
     Session::addMessageAfterRedirect(htmlescape(__('SBOM deleted.', 'grcmanager')));
     Html::back();
@@ -130,7 +213,7 @@ if (isset($_POST['delete_sbom'])) {
 
 if (isset($_POST['delete_statement'])) {
     $statementsId = (int) ($_POST['statements_id'] ?? 0);
-    $checkAppliance(ProductSbom::applianceOfStatement($statementsId));
+    $checkOwner(ProductSbom::ownerOfStatement($statementsId));
     ProductSbom::deleteStatement($statementsId);
     Session::addMessageAfterRedirect(htmlescape(__('VEX statement deleted.', 'grcmanager')));
     Html::back();

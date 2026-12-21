@@ -286,7 +286,11 @@ function plugin_init_grcmanager(): void
     // mise en production » des changements liés à une application.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ApplicationSecurity::class, ['addtabon' => [Appliance::class]]);
     // Issue #869 : onglet « SBOM et VEX » des applications (nomenclatures et déclarations VEX).
-    Plugin::registerClass(\GlpiPlugin\Grcmanager\ProductSbom::class, ['addtabon' => [Appliance::class]]);
+    // Issue #1443 : même onglet sur la fiche du fournisseur (SBOM et VEX reçus).
+    Plugin::registerClass(
+        \GlpiPlugin\Grcmanager\ProductSbom::class,
+        ['addtabon' => [Appliance::class, Supplier::class]]
+    );
     // Issue #858 : onglet « Sécurité du code » des applications (alertes GitHub et GitLab, lecture seule).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CodeSecurity::class, ['addtabon' => [Appliance::class]]);
     // Issue #622 : onglet « Usage autorisé » des applications, et « Applications autorisées » des préférences.

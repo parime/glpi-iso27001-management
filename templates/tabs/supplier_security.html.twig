@@ -139,3 +139,5 @@
 {% include '@grcmanager/tabs/supplier_posture.html.twig' with {'posture': posture ?? null} only %}
 {# Issue #857 : comptes cloud liés au fournisseur (Prowler, ScoutSuite). #}
 {% include '@grcmanager/tabs/supplier_cloud_security.html.twig' with {'cloud': cloud ?? null} only %}
+{# Issue #1443 : SBOM reçus du fournisseur, ou « SBOM absent ». #}
+{% include '@grcmanager/tabs/_supplier_sbom_summary.html.twig' with {'sbom': sbom ?? null} only %}

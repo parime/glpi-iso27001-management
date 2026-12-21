@@ -30,6 +30,9 @@ use Migration;
  * - sbomcomponents : composants lus dans le fichier (nom, version, purl, CPE, licences) ;
  * - sbomvulnerabilities : vulnérabilités citées par le fichier lui-même (CycloneDX) ;
  * - vexstatements : déclarations VEX (saisies ou importées), par application, version et vulnérabilité.
+ *
+ * Issue #1443 : une nomenclature ou une déclaration appartient soit à une application
+ * (appliances_id), soit à un fournisseur GLPI (suppliers_id) ; voir migrate().
  */
 final class SbomTables implements FeatureTables
 {
@@ -111,8 +114,60 @@ final class SbomTables implements FeatureTables
         }
     }
 
+    /**
+     * Issue #1443 : nomenclatures et VEX reçus d'un fournisseur GLPI (et non d'une application
+     * développée), rapprochées d'un logiciel du parc. Rejouable : chaque colonne n'est ajoutée que
+     * si elle manque.
+     *
+     * - sboms : fournisseur, produit décrit (nom, purl, CPE, clé d'identité pour la réimportation),
+     *   logiciel et version du parc retenus, état et méthode du rapprochement ;
+     * - vexstatements : fournisseur et produit visé (clé d'identité, vide : tous ses produits).
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if ($DB->tableExists(self::SBOMS)) {
+            $fields = [
+                'suppliers_id'        => ['fkey', ['after' => 'appliances_id']],
+                'product_key'         => ["varchar(255) NOT NULL DEFAULT ''", [
+                    'after' => 'product_version', 'comment' => 'purl sans version ou nom normalise',
+                ]],
+                'product_name'        => ["varchar(255) NOT NULL DEFAULT ''", ['after' => 'product_key']],
+                'product_purl'        => ["varchar(512) NOT NULL DEFAULT ''", ['after' => 'product_name']],
+                'product_cpe'         => ["varchar(512) NOT NULL DEFAULT ''", ['after' => 'product_purl']],
+                'softwares_id'        => ['fkey', ['after' => 'product_cpe']],
+                'softwareversions_id' => ['fkey', ['after' => 'softwares_id']],
+                'match_status'        => ["varchar(16) NOT NULL DEFAULT ''", [
+                    'after' => 'softwareversions_id', 'comment' => 'matched, ambiguous, not_found ou manual',
+                ]],
+                'match_method'        => ["varchar(16) NOT NULL DEFAULT ''", [
+                    'after' => 'match_status', 'comment' => 'cpe, purl ou name',
+                ]],
+            ];
+            foreach ($fields as $name => [$type, $options]) {
+                if (!$DB->fieldExists(self::SBOMS, $name)) {
+                    $migration->addField(self::SBOMS, $name, $type, $options);
+                }
+            }
+            foreach (['suppliers_id', 'softwares_id'] as $key) {
+                $migration->addKey(self::SBOMS, $key);
+            }
+            $migration->migrationOneTable(self::SBOMS);
+        }
+
+        if ($DB->tableExists(self::VEX)) {
+            if (!$DB->fieldExists(self::VEX, 'suppliers_id')) {
+                $migration->addField(self::VEX, 'suppliers_id', 'fkey', ['after' => 'appliances_id']);
+            }
+            if (!$DB->fieldExists(self::VEX, 'product_key')) {
+                $migration->addField(self::VEX, 'product_key', "varchar(255) NOT NULL DEFAULT ''", [
+                    'after' => 'product_version', 'comment' => 'Fournisseur : produit vise, vide pour tous',
+                ]);
+            }
+            $migration->addKey(self::VEX, 'suppliers_id');
+            $migration->migrationOneTable(self::VEX);
+        }
     }
 
     public static function uninstall(Migration $migration): void

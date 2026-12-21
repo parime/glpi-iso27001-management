@@ -1,0 +1,102 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Import here the SBOM and VEX documents this supplier sends you for its products. Each SBOM is matched with a software of your inventory, and the vulnerabilities of its components are shown with the supplier's VEX statements."
+msgstr "Importe aquí los SBOM y documentos VEX que este proveedor le envía para sus productos. Cada SBOM se relaciona con un software de su inventario, y las vulnerabilidades de sus componentes se muestran con las declaraciones VEX del proveedor."
+
+msgid "%d not linked to a software of the inventory"
+msgstr "%d sin vincular a un software del inventario"
+
+msgid "%d supplier(s) that sent an SBOM"
+msgstr "%d proveedor(es) que enviaron un SBOM"
+
+msgid "A new SBOM of the same product and version replaces the previous one."
+msgstr "Un nuevo SBOM del mismo producto y versión sustituye al anterior."
+
+msgid "All products of this supplier"
+msgstr "Todos los productos de este proveedor"
+
+msgid "Ambiguous: several software"
+msgstr "Ambiguo: varios software"
+
+msgid "Choose a software of the inventory that you can see."
+msgstr "Elija un software del inventario que pueda ver."
+
+msgid "CycloneDX (JSON or XML) or SPDX (JSON) file"
+msgstr "Archivo CycloneDX (JSON o XML) o SPDX (JSON)"
+
+msgid "CycloneDX VEX (JSON or XML), OpenVEX or CSAF VEX file"
+msgstr "Archivo CycloneDX VEX (JSON o XML), OpenVEX o CSAF VEX"
+
+msgid "Last SBOM received on %s."
+msgstr "Último SBOM recibido el %s."
+
+msgid "Link to this software"
+msgstr "Vincular a este software"
+
+msgid "Matched by hand"
+msgstr "Relacionado manualmente"
+
+msgid "Matched with the inventory"
+msgstr "Relacionado con el inventario"
+
+msgid "No SBOM received from this supplier yet. Ask it for one for each product you use (CycloneDX or SPDX)."
+msgstr "Aún no se ha recibido ningún SBOM de este proveedor. Pídale uno para cada producto que utilice (CycloneDX o SPDX)."
+
+msgid "No VEX statement from this supplier."
+msgstr "Ninguna declaración VEX de este proveedor."
+
+msgid "Not found in the inventory"
+msgstr "No encontrado en el inventario"
+
+msgid "Open the SBOM and VEX tab"
+msgstr "Abrir la pestaña SBOM y VEX"
+
+msgid "Read from the file"
+msgstr "Leída del archivo"
+
+msgid "Read from the file, or all versions"
+msgstr "Leída del archivo, o todas las versiones"
+
+msgid "SBOM missing"
+msgstr "SBOM ausente"
+
+msgid "Software bills of materials (SBOM)"
+msgstr "Listas de materiales de software (SBOM)"
+
+msgid "Software of the inventory saved."
+msgstr "Software del inventario guardado."
+
+msgid "Software of the inventory"
+msgstr "Software del inventario"
+
+msgid "The file contains no VEX statement (CycloneDX with an analysis, OpenVEX or CSAF VEX)."
+msgstr "El archivo no contiene ninguna declaración VEX (CycloneDX con un análisis, OpenVEX o CSAF VEX)."
+
+msgid "The file is neither a CycloneDX (JSON or XML) nor an SPDX 2 (JSON) software bill of materials."
+msgstr "El archivo no es una lista de materiales de software CycloneDX (JSON o XML) ni SPDX 2 (JSON)."
+
+msgid "The file is not valid JSON or XML, is nested too deeply, or declares XML entities."
+msgstr "El archivo no es un JSON o XML válido, está demasiado anidado o declara entidades XML."
+
+msgid "The previous SBOM of this version was replaced."
+msgstr "Se ha sustituido el SBOM anterior de esta versión."
+
+msgid "This supplier has not sent any SBOM yet. Asking for one (CycloneDX or SPDX) for each product you use lets you see which of its components are vulnerable."
+msgstr "Este proveedor aún no ha enviado ningún SBOM. Pedirle uno (CycloneDX o SPDX) para cada producto que utilice le permite ver cuáles de sus componentes son vulnerables."
+
+msgid "Version %1$s: %2$d installation(s)"
+msgstr "Versión %1$s: %2$d instalación(es)"
+
+msgid "Version %s not in the inventory"
+msgstr "Versión %s ausente del inventario"
+
+msgid "by CPE identifier"
+msgstr "por identificador CPE"
+
+msgid "by name"
+msgstr "por nombre"
+
+msgid "by package URL (purl)"
+msgstr "por URL de paquete (purl)"
