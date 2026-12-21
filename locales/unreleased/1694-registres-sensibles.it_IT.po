@@ -1,7 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-msgid "The risk register, fleet vulnerabilities and network flow matrix describe the organisation's weak points. They have their own right (GRC Manager tab of profiles): give it only to the management system manager and risk owners."
-msgstr "Il registro dei rischi, le vulnerabilità del parco e la matrice dei flussi di rete descrivono i punti deboli dell'organizzazione. Hanno un diritto dedicato (scheda GRC Manager dei profili): assegnarlo solo al responsabile del sistema di gestione e ai titolari dei rischi."

@@ -7,6 +7,304 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.115.0] - 2026-12-21
+
+### Added
+
+- **SBOM et VEX reçus des fournisseurs** (issue #1443, mesures A.5.19 à A.5.22 et A.8.8). La fiche
+  d'un fournisseur GLPI a désormais l'onglet **SBOM et VEX**, le même que celui des applications
+  (#869) : on y importe la nomenclature logicielle que le fournisseur livre pour un produit
+  (CycloneDX en JSON ou en XML, SPDX 2.3 en JSON) puis ses documents VEX (CycloneDX VEX, OpenVEX ou
+  CSAF 2.0 profil VEX). Le produit décrit par le fichier est **rapproché d'un logiciel du parc** :
+  par identifiant CPE (produits et alias de la veille du parc), par purl, sinon par nom, avec un
+  statut clair (**rapproché**, **ambigu**, **non trouvé**, **rapproché à la main**) ; le logiciel
+  peut être choisi à la main, et la carte indique si la version est installée et combien de fois.
+  Les vulnérabilités des composants (citées par le fichier ou connues de la veille du parc) sont
+  montrées avec la déclaration VEX du fournisseur. Réimporter le même produit et la même version
+  remplace le fichier précédent, sans doublon. L'onglet **Sécurité** du fournisseur affiche un badge
+  **SBOM absent** ou le nombre de produits couverts, et la mesure A.5.21 compte les fournisseurs qui
+  ont envoyé un SBOM. Lecture sûre : taille et nombre d'éléments bornés, profondeur JSON limitée,
+  XML refusé s'il déclare un DOCTYPE ou des entités, aucun accès réseau.
+
+- **Licences des composants des SBOM** (issue #1446, mesures A.5.32 et A.8.28). Nouveau cadre
+  « Licences des composants des SBOM » dans Configuration > Plugins > GRC Manager, onglet Parc :
+  chaque licence SPDX est autorisée, à examiner ou interdite, avec un statut pour les licences sans
+  règle (à examiner par défaut) et quatre familles de copyleft proposées (faible, fort, réseau,
+  maximal, d'après la liste du Blue Oak Council). Les identifiants sont vérifiés contre la liste
+  officielle des licences SPDX (version 3.29.0), embarquée dans le plugin. Dans l'onglet « SBOM et
+  VEX » d'une application, chaque composant a un badge coloré (autorisée, à examiner, interdite,
+  licence non déclarée, couverte par une dérogation), les composants à traiter sont listés avec la
+  licence en cause, et une dérogation (#170) peut couvrir un composant pour une version ou pour
+  toutes. Les expressions SPDX sont lues selon l'annexe D de la spécification SPDX 2.3 : avec AND,
+  la règle la plus stricte l'emporte ; avec OR, la plus favorable ; une expression illisible est
+  toujours à examiner. Encadré sur la mesure A.5.32 et sur la page du registre du développement
+  sécurisé. Calcul local, aucun appel extérieur.
+
+- **Import des analyses d'infrastructure as code (Checkov, KICS, Trivy, SARIF)** (issue #1447,
+  mesures A.8.9, A.8.27 et A.8.32). Sur la page **Sécurité du code** (cadre **Analyses
+  d'infrastructure as code**) et dans l'onglet **Sécurité du code** d'une application, un formulaire
+  importe le rapport d'une analyse de fichiers Terraform, CloudFormation, Kubernetes ou Dockerfile :
+  SARIF 2.1.0 (Checkov `-o sarif`, KICS, Trivy ou tout outil SARIF), JSON de KICS et JSON de Trivy
+  (`trivy config --format json`). Le JSON natif de Checkov, non décrit par sa documentation, n'est
+  pas lu. Chaque rapport d'un outil est comparé au précédent pour la même application : constats
+  apparus, toujours présents, corrigés (absents du rapport) ou réapparus ; le même fichier importé
+  deux fois et un rapport plus ancien que le dernier sont refusés. Les constats ouverts rejoignent
+  les alertes de la sécurité du code (badge **Infrastructure as code**, gravité colorée, échéance de
+  la politique de correction, indicateur des alertes hors délai) ; historique des imports et liste
+  des constats corrigés ; cadre de preuve sur A.8.9, A.8.27 et A.8.32. GLPI ne lance aucune analyse ;
+  le fichier (10 Mo et 5 000 constats au plus) est seulement décodé comme du JSON, jamais conservé ni
+  exécuté, et aucun extrait de code n'est gardé. Droits : ceux de la sécurité du code (lecture du
+  plugin et des applications) ; import et effacement : modification du plugin, pour une application
+  des entités de la session.
+
+- **Correspondances directes entre référentiels** (issue #1448, premier lot). Deux référentiels
+  quelconques se relient désormais sans passer par l'Annexe A de l'ISO 27001 : par exemple ISO 9001
+  et NIS2, NIS2 et le NIST CSF, ou un référentiel personnalisé et un référentiel intégré. Dans
+  **Configuration > Plugins > GRC Manager**, onglet **Référentiels**, le cadre **Correspondances
+  entre référentiels** importe une table de correspondance en CSV (une paire d'exigences par ligne :
+  `source_code`, `target_code`, `relationship`, `comment`) avec analyse, lignes rejetées et
+  confirmation avant tout enregistrement. Les codes sont vérifiés contre le catalogue du plugin
+  quand il le connaît (« 5.1 » est lu « A.5.1 ») ; la relation suit les relations ensemblistes du
+  NIST IR 8278 Rev.1 (équivalente, couverte par l'autre, couvre l'autre, recouvrement partiel,
+  liée). La source et la licence de chaque table sont enregistrées, puisque les tables publiées
+  (programme OLIR du NIST, table de l'ENISA pour le règlement d'exécution 2024/2690) ont leur
+  propre licence ; aucune table n'est livrée avec le plugin. La nouvelle page **Réglementations >
+  Correspondances entre référentiels** cherche les correspondances d'une exigence dans les deux sens
+  et montre les paires de chaque table. Import et suppression sont journalisés.
+
+- **Évaluation qualité des fournisseurs** (issue #1507, lot 7, ISO 9001 exigence 8.4). Avec ISO 9001
+  active, la fiche d'un fournisseur de GLPI a un onglet **Qualité**, à côté de l'onglet **Sécurité**
+  (questionnaires et risques fournisseurs, inchangés) : pas de nouveau registre. Chaque évaluation
+  (sélection d'un nouveau fournisseur, réévaluation périodique ou après un événement) note cinq
+  critères qualité de 1 à 4 (conformité des livraisons, respect des délais, réactivité, traitement des
+  réclamations, management de la qualité du fournisseur), calcule un score sur 100 et enregistre la
+  décision de l'évaluateur (approuvé, approuvé sous conditions, non approuvé), ses conditions ou son
+  motif, obligatoires hors approbation, et la prochaine réévaluation (un an par défaut). La nouvelle
+  page **Évaluations qualité des fournisseurs** de la rubrique **Qualité (ISO 9001)** liste la
+  dernière décision de chaque fournisseur, avec un compteur par statut (non approuvé, réévaluation en
+  retard ou bientôt due, à jour). Il faut le droit **Qualité, ISO 9001**, l'accès à la norme et la
+  lecture des fournisseurs ; sans ISO 9001 active, rien de nouveau n'apparaît. Un fournisseur supprimé
+  définitivement emporte ses évaluations. Rien n'est modifié automatiquement.
+
+- **Satisfaction des clients** (issue #1507, lot 6, ISO 9001 exigence 9.1.2). Nouvelle page de la
+  rubrique **Qualité (ISO 9001)** : enquêtes de satisfaction (période, questionnaires envoyés,
+  répondants, note moyenne sur 5), réclamations, compliments et suggestions, avec le client ou
+  segment, la date, le ticket de GLPI au besoin, l'analyse et les actions décidées, le responsable et,
+  pour une réclamation, la date de réponse au client. Le statut (à analyser, analysé, clos) est choisi
+  par l'utilisateur : l'analyse est exigée dès « analysé », une réclamation ne se clôt pas sans
+  réponse au client. **Créer la non-conformité** crée une non-conformité rattachée à ISO 9001
+  (exigence 9.1.2), une seule fois, ou une non-conformité existante peut être liée. Au-dessus de la
+  liste, sur 3 à 24 mois : retours par type, note moyenne des enquêtes pondérée par les répondants,
+  retours à analyser, réclamations non closes. Les **enquêtes de satisfaction des tickets de GLPI**
+  sont lues directement, sans système parallèle (droit **Statistiques** de GLPI, entités de la
+  session) : envoyées, réponses et taux de réponse, note moyenne ramenée sur 5, satisfaits et
+  insatisfaits ; **Enregistrer ces résultats** ouvre une enquête préremplie pour les garder comme
+  preuve. Carte **Retours clients à analyser** pour le tableau de bord. Sans le droit de la rubrique,
+  l'accès à ISO 9001 ou la norme active, rien n'apparaît.
+
+- **Choix des normes dans la liste de démarrage** (issue #1568). Sur une installation neuve, la
+  liste de démarrage de l'onglet Général commence par les cases des normes à gérer (ISO/IEC 27001,
+  ISO 9001, ISO 14001, ISO 45001, TAPA, RGPD) et un bouton « Confirmer les normes ». Le choix est
+  enregistré par le réglage « Normes actives », avec le même contrôle : au moins une norme reste
+  active. Les étapes suivantes suivent ce choix : sans ISO/IEC 27001, ni groupe RSSI, ni test de
+  connecteur, ni cadrage de la SoA, mais le groupe de chaque rôle proposé par les normes. Une
+  installation mise à jour n'est pas concernée : l'étape y est déjà faite.
+
+- **Alerte quand une sauvegarde attendue n'arrive pas** (issue #1637, mesure A.8.13). Dans la
+  configuration du plugin, onglet **Parc**, cadre **Alerte quand une sauvegarde attendue n'arrive
+  pas** (sous les profils de sauvegarde attendus de #1646), un interrupteur active l'action
+  automatique `backupalert` (toutes les heures, désactivée par défaut). Elle compare la dernière
+  sauvegarde réussie connue de chaque actif à l'intervalle maximal de son profil et envoie la
+  notification GLPI « Expected backup missing » (une par entité, liste des actifs en retard ou sans
+  sauvegarde réussie connue, lien vers la couverture des sauvegardes). Destinataires réglables dans
+  la notification (groupe RSSI par défaut, profils, groupes, utilisateurs), chacun devant lire la
+  rubrique Sécurité du parc et les ordinateurs de l'entité. Un retard n'est signalé qu'une fois pour
+  une même dernière sauvegarde réussie ; il l'est de nouveau seulement s'il se résout puis revient.
+  Les actifs sans profil ne sont pas surveillés. Aucune sauvegarde lancée, rien de modifié, aucun
+  point d'entrée public ni sans session. Lecture interne `BackupCoverage::rowsForPerimeter()`.
+
+- **Rapport de preuve des sauvegardes par groupe de processus (PDF)** (issue #1645, mesures A.8.13 et
+  A.5.30, suite de #1637). Sur la page **Couverture des sauvegardes**, le cadre **Rapport de preuve
+  des sauvegardes (PDF)** produit, pour une catégorie de processus métier (#1644), toutes ou quelques
+  processus choisis, un rapport regroupé par catégorie : actifs concernés utilisés par chaque
+  processus, état de leurs sauvegardes au regard du RPO, conformité au profil attendu (#1646),
+  dernier test de reprise du processus au regard du RTO et du RPO, présence d'une preuve jointe
+  (#1647) et synthèse chiffrée par processus, par catégorie et pour tout le périmètre. Deux
+  versions : **interne** (noms des actifs, dernière sauvegarde, travail et outil, écarts au profil,
+  noms des fichiers de preuve) et **externe** pour un auditeur ou un client (chiffres seulement : ni
+  noms d'actifs, ni noms d'hôtes, ni adresses IP, ni travaux, ni outils, ni noms de fichiers de
+  preuve, ni nom de la personne qui génère le rapport ; les noms des processus et des catégories
+  restent). Droits : lecture de la couverture des sauvegardes (rubrique Sécurité du parc et lecture
+  des ordinateurs) et lecture des processus métier ; processus lisibles et actifs des entités de la
+  session seulement. Rapport produit à la demande, jamais conservé, export tracé dans le journal.
+
+- **Analyse des menaces (STRIDE) des applications développées en interne** (issue #1688). Nouvel
+  onglet **Analyse des menaces** sur la fiche d'une application (Parc > Applications), à côté du
+  **Développement sécurisé** :
+  - une ligne par menace : catégorie de la grille STRIDE (usurpation d'identité, altération,
+    répudiation, divulgation d'informations, déni de service, élévation de privilèges), composant
+    ou flux concerné, description, mesure retenue, statut (à traiter, mesure prévue, mesure en
+    place, risque accepté) et lien facultatif vers un risque du registre ;
+  - un bilan par catégorie, qui montre les catégories encore sans menace étudiée ;
+  - des revues datées de l'analyse (personne, commentaire, nombre de menaces et de menaces
+    ouvertes), avec la date de la prochaine revue (12 mois) et une alerte de revue en retard ;
+  - un lien vers la documentation Microsoft qui définit les catégories STRIDE.
+  Sur la fiche des mesures A.8.25 à A.8.27, un cadre de preuve compte les applications du
+  registre qui ont une analyse, celles revues dans les 12 derniers mois et les menaces ouvertes.
+  Droits : rubrique **Sécurité du parc** et lecture des applications, dans les entités de la
+  personne.
+
+- **Conception et développement** (issue #1690, ISO 9001 exigence 8.3). Avec ISO 9001 active, la
+  rubrique **Qualité (ISO 9001)** a une nouvelle page **Dossiers de conception et développement** :
+  un dossier par nouveau produit ou service, éventuellement lié au projet GLPI qui porte le planning
+  et les tâches (pas de doublon des projets). Le dossier décrit la planification (8.3.2), les
+  éléments d'entrée (8.3.3) et de sortie (8.3.5) ; son onglet **Revues, vérifications, validations
+  et modifications** enregistre chaque revue, vérification et validation (8.3.4) avec sa date, son
+  résultat et les actions décidées, et chaque modification de la conception (8.3.6) avec la personne
+  qui l'a autorisée. Les preuves se joignent dans l'onglet **Documents** de GLPI. Un encadré montre
+  les étapes faites ; le dossier ne passe à **Terminé** qu'une fois toutes faites, dont une
+  validation conforme. Un problème trouvé crée une non-conformité rattachée à ISO 9001 (exigence
+  8.3), ou se lie à une non-conformité existante. La fiche d'un projet GLPI a un onglet listant ses
+  dossiers, avec un bouton pour en ouvrir un. Carte de tableau de bord **Conceptions en cours**. Il
+  faut le droit **Qualité, ISO 9001** et l'accès à la norme ; sans ISO 9001 active, rien de nouveau
+  n'apparaît. Un projet GLPI supprimé définitivement laisse le dossier au registre, sans lien. Rien
+  n'est modifié automatiquement.
+
+### Changed
+
+- **Normes actives : écrans des audits sans le SMSI** (issue #1567, deuxième lot). Quand ISO/IEC
+  27001 n'est pas une norme active (ISO 9001 seule, par exemple), les écrans des audits parlent du
+  « système de management » : type de ligne et exigences proposées de la grille d'audit, page de
+  couverture, programme d'audit et onglet **Programme et indépendance**, échantillonnage de
+  certification, règles de couverture (formulaire et recherche), aides des pages des audits, du
+  programme et de l'échantillonnage (articles 9.2 et 9.2.2 des normes ISO de systèmes de management,
+  ISO/IEC 17021-1). Le **Groupe RSSI** des audits internes s'appelle alors **Groupe d'accès à tous
+  les audits** (bloc de la configuration, onglets **Équipe**, **Grille d'audit** et
+  téléchargements d'un audit). Avec ISO/IEC 27001 active, rien ne change.
+
+- **Normes actives : le groupe RSSI sans ISO/IEC 27001** (issue #1567, quatrième lot). Quand
+  ISO/IEC 27001 n'est pas une norme active, le groupe RSSI (lecture de tous les audits, alertes)
+  s'appelle **Groupe d'accès à tous les audits** et se choisit dans le bloc **Audits internes** de
+  l'onglet **Mesures, audits et preuves** (issue #1671), où renvoient les aides. Ce nom remplace
+  « groupe RSSI » dans les destinataires des notifications de GLPI (groupe et adresse générique),
+  les aides de l'alerte de sauvegarde attendue, de la surveillance des fuites de données, du rapport
+  des vulnérabilités du parc, des alertes d'indicateurs de risque, des tests de reprise d'un
+  processus et des copies de quiz de formation. Le profil prêt à l'emploi « Audit interne » et la
+  page des compétences sans fonction ne parlent plus du SMSI ni du RSSI. Un champ absent du
+  formulaire des rôles ne remet plus le groupe ou l'adresse d'un rôle à zéro. Avec ISO/IEC 27001
+  active, rien ne change.
+
+- **Normes actives : pilotage et tableau de bord sans le SMSI** (issue #1567, troisième lot). Quand
+  ISO/IEC 27001 n'est pas une norme active (ISO 9001 seule, par exemple), les écrans de pilotage
+  parlent du « système de management » : nom du tableau de bord (**GRC Manager - Vue d'ensemble**,
+  appliqué à l'enregistrement des normes actives si le nom par défaut n'a pas été changé) et message
+  « tableau de bord indisponible », cartes des écarts de cohérence et des objectifs par statut,
+  page, bloc de configuration et rapport PDF des contrôles de cohérence, composantes et graphique
+  par thème du score de maturité, dossier de revue de direction (PDF), colonnes du rapport du
+  contexte, étape des droits de la liste de démarrage. Les rappels des tests d'efficacité et
+  l'escalade des tests automatisés (configuration et onglet d'une mesure) parlent du **groupe
+  d'accès à tous les audits** au lieu du **groupe RSSI**. Avec ISO/IEC 27001 active, rien ne change.
+
+- **Normes actives : derniers écrans du SMSI hors ISO/IEC 27001** (issue #1567, dernier lot). Sans
+  ISO/IEC 27001 active, le **pack de preuves**, l'**export OSCAL** de la Déclaration d'applicabilité
+  et le référentiel **HDS** ne sont plus proposés (menus, boutons et anciennes adresses refusées ; la
+  case HDS de l'onglet Référentiels est grisée comme celle de l'Annexe A et garde son état). Les
+  articles 4 à 10, communs aux normes de systèmes de management, deviennent les **Exigences du
+  système de management (articles 4 à 10)** (nom, en-tête de la liste, complétude, titre de
+  l'article 6.2 et aide de la page).
+  L'aide des pages communes (contexte, obligations de conformité, politiques, objectifs, compétences,
+  formations, revue de direction, non-conformités) cite les articles des normes ISO de systèmes de
+  management au lieu d'ISO/IEC 27001, et les descriptions du tableau de bord, du score de maturité,
+  des contrôles de cohérence, de la préparation à la certification et des imports de scanners et du
+  cloud parlent du système de management. Le commentaire par défaut de la notification des écarts de
+  compétence (nouvelles installations) ne parle plus des fonctions du SMSI. Avec ISO/IEC 27001
+  active, rien ne change.
+
+- **Normes actives : textes de l'organisation sans le SMSI** (issue #1567, premier lot). Quand
+  ISO/IEC 27001 n'est pas une norme active (ISO 9001 seule, par exemple), les écrans communs de
+  l'organisation parlent du « système de management » et non plus du SMSI : bloc **Rôles du système
+  de management** (onglet Personnes et politiques, matrice des responsabilités et son PDF), activités
+  et matrice des responsabilités (page, PDF, archive, version figée, e-mail de prise de
+  connaissance), fonctions et compétences (page, fiche d'une personne, PDF, archive), **Mes
+  responsabilités dans le système de management** et aide de Mon espace GRC, titres des articles 4.3
+  et 4.4 cités par la matrice, libellé du droit de la rubrique Organisation et aide des pages
+  (articles 5.3 et 7.2 des normes ISO de systèmes de management).
+  Avec ISO/IEC 27001 active, rien ne change. Règle commune : `IsmsWording`.
+
+- **SBOM et VEX des fournisseurs, suite** (issue #1679, après #1443).
+  - Réimporter un SBOM n'écrase plus une déclaration VEX importée à part ou saisie dans l'onglet :
+    un document VEX explicite l'emporte sur l'analyse intégrée à la nomenclature. Entre deux
+    documents de même nature, le plus récent selon la date écrite dans le document l'emporte, et
+    non le dernier importé (CycloneDX `metadata.timestamp`, SPDX `creationInfo.created`, OpenVEX
+    `last_updated` ou `timestamp`, CSAF `current_release_date`). Les déclarations existantes
+    reçoivent leur origine à la mise à jour.
+  - L'onglet **SBOM et VEX** de la fiche fournisseur a son encadré « À quoi sert cette page ? ».
+  - Les règles de licence (#1446) s'appliquent aux nomenclatures des fournisseurs : badges et
+    constats par composant, dérogation rattachable à un composant, et prise en compte dans
+    l'encadré de la mesure A.5.32.
+
+- **Approbations de la SoA en attente sans ISO 27001** (issue #1693, suite). Quand ISO/IEC 27001
+  n'est pas une norme active, **Mon espace GRC**, l'accueil des rubriques et le récapitulatif
+  personnel par e-mail ne proposent plus d'approuver une version de la SoA en attente, ni pour soi
+  ni pour un absent qu'on remplace : la page d'approbation est refusée dans ce cas. Un lien reçu
+  plus tôt par e-mail mène à un message qui explique que la norme n'est pas active et où
+  l'activer. Avec ISO/IEC 27001 active, rien ne change.
+
+- **Mesures de sécurité sans ISO 27001 : plus de SoA ni d'approbation** (issue #1693). Quand
+  ISO/IEC 27001 n'est pas une norme active (ISO 9001 seule, par exemple), la rubrique s'appelle
+  **Mesures de sécurité** dans le menu GRC et dans la liste de démarrage, sa description et l'en-tête
+  de la liste des mesures ne citent plus la Déclaration d'applicabilité ni la clause 6.1.3, et l'aide
+  de la page ne demande plus de faire approuver la SoA. Avec plusieurs entités, le bandeau du
+  périmètre parle des **mesures propres** ou **héritées** de l'entité au lieu de sa SoA. Le bouton **Approbation par la direction** et
+  les rappels d'approbation de la SoA sont masqués, au lieu de mener à une page refusée. Avec
+  ISO/IEC 27001 active, rien ne change. Règle commune : `IsmsWording`.
+
+- **Registres sensibles : conseil sans le RSSI hors ISO 27001** (issue #1694). Dans la page du
+  plugin, onglet Général, le bloc **Registres sensibles** conseille de donner le droit des registres
+  sensibles au responsable du système de management et aux propriétaires de risques quand
+  ISO/IEC 27001 n'est pas une norme active (ISO 9001 seule, par exemple). Avec ISO/IEC 27001 active,
+  le conseil cite toujours le RSSI. Règle commune : `IsmsWording`.
+
+### Fixed
+
+- **GLPI 12 : plus d'avertissement de dépréciation du jeton CSRF** (issue #1668). Les pages du plugin
+  qui préparaient un jeton par `Session::getNewCSRFToken()` (configuration, fin de vie des modèles,
+  approbations de politiques et de la SoA, veille logicielle, périmètre, notation et risque
+  résiduel) passent par une aide qui garde le jeton sous GLPI 11, où il est toujours vérifié, et ne
+  l'appelle plus sous GLPI 12, qui protège les formulaires sans jeton.
+- **Tests de reprise : colonne « Preuve » allégée** (issue #1668, suite de #1647). Chaque ligne
+  n'affiche plus qu'un bouton **Joindre** ; le champ fichier s'ouvre au clic.
+- **Traduction** : « Component » s'affiche désormais « Composant » en français (au lieu de
+  « Composante »), dans les écrans SBOM, Dependency-Track, conformité du personnel et maturité.
+- **Mise à jour depuis une ancienne version** : l'installation s'arrêtait sur « Unknown column
+  'origin' in glpi_plugin_grcmanager_parkcves » quand la base précédait à la fois #1620 et la colonne
+  `origin` des CVE du parc ; la colonne `origin` est maintenant ajoutée avant `platforms`.
+- **Règles de licences SBOM** (issue #1668, suite de #1446) : le bouton **Retirer toutes les
+  règles** demande désormais une confirmation, comme les autres suppressions du plugin.
+
+- **Groupe d'accès à tous les audits sans ISO/IEC 27001** (issue #1671). Avec des normes actives
+  sans ISO/IEC 27001 (par exemple ISO 9001 seule), le rôle RSSI n'est pas proposé dans les rôles du
+  système de management, et le groupe qui lit les documents de tous les audits internes ne pouvait
+  plus être choisi : le lien de l'encadré **Audits internes** menait à un réglage absent. Ce groupe
+  se choisit maintenant directement dans l'encadré **Audits internes** (onglet **Contrôles, audits
+  et preuves**), avec le droit de modifier la configuration du plugin. Même réglage
+  (`ciso_groups_id`) : avec ISO/IEC 27001 active, rien ne change (choix dans le rôle RSSI, lien
+  conservé) et le groupe déjà choisi est gardé.
+
+- **GLPI 12 : plus d'avertissement de dépréciation du jeton CSRF dans les formulaires** (issue
+  #1674, suite de #1668). Tous les gabarits du plugin obtiennent leur jeton par
+  `Compat\Csrf::token()` au lieu de la fonction Twig `csrf_token()` de GLPI : le jeton reste envoyé
+  et vérifié sous GLPI 11, et GLPI 12 n'appelle plus `Session::getNewCSRFToken()`, déprécié. Un test
+  empêche de réintroduire `csrf_token()` dans les gabarits.
+
+- **Installation sur les premières versions de GLPI 11.0** (issue #1700). Sur GLPI 11.0.0 à 11.0.8
+  environ, l'installation s'arrêtait sur une erreur fatale : la tâche automatique des incidents de
+  sécurité déclarait `cronInfo(string $name)`, alors que GLPI y déclare encore
+  `CommonITILObject::cronInfo($name)` sans type. Les 39 déclarations `cronInfo()` du plugin
+  reprennent la signature de GLPI (paramètre sans type, type documenté). Le contrôle de
+  compatibilité de la CI charge désormais toutes les classes du plugin, et plus seulement celles
+  des couches de compatibilité, y compris sur GLPI 11.0.0, la plus ancienne version prise en charge.
+
 ## [2.114.0] - 2026-12-20
 
 ### Added
