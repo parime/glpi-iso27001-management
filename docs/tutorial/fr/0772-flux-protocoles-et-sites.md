@@ -1,6 +1,6 @@
 ### Protocoles applicatifs, chiffrement et sites des flux
 
-Suite de {{step:0760-vpn-matrice-des-flux}} : chaque flux indique son protocole applicatif, s'il
+Suite de {{step:0764-vpn-matrice-des-flux}} : chaque flux indique son protocole applicatif, s'il
 est chiffré et entre quels sites il circule.
 
 1. Ouvrez Parc > Sécurité du parc > **Matrice des flux**, puis un flux. Le bloc **Protocole

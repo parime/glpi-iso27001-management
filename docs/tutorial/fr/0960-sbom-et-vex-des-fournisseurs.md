@@ -3,7 +3,7 @@
 Les éditeurs et intégrateurs livrent de plus en plus la nomenclature logicielle (SBOM) de leurs
 produits, et des documents VEX qui disent quelles vulnérabilités de leurs composants vous concernent
 vraiment. GRC les range sur la fiche du fournisseur, avec le même onglet que pour vos propres
-produits ({{step:0470-sbom-and-vex-of-your-products}}).
+produits ({{step:0472-sbom-and-vex-of-your-products}}).
 
 1. Ouvrez le fournisseur dans **Gestion > Fournisseurs**, onglet **SBOM et VEX**.
 2. Dans **Importer un SBOM**, choisissez le fichier reçu : CycloneDX en JSON ou en XML, ou SPDX 2.3
@@ -33,6 +33,6 @@ produits ({{step:0470-sbom-and-vex-of-your-products}}).
 6. L'onglet **Sécurité** du fournisseur affiche un badge **SBOM absent** tant qu'aucun fichier n'a
    été reçu, et la fiche de la mesure A.5.21 compte les fournisseurs qui ont envoyé un SBOM.
 7. Les **règles de licence** réglées pour vos propres produits
-   ({{step:0470-sbom-and-vex-of-your-products}}) s'appliquent aussi aux nomenclatures des
+   ({{step:0472-sbom-and-vex-of-your-products}}) s'appliquent aussi aux nomenclatures des
    fournisseurs : chaque carte affiche les licences interdites ou à examiner, et une dérogation peut
    couvrir un composant. La fiche de la mesure A.5.32 compte ces produits avec les vôtres.

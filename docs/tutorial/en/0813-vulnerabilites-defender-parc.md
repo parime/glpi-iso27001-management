@@ -1,7 +1,7 @@
 ### Track the Defender for Endpoint vulnerabilities in the fleet vulnerabilities (control A.8.8)
 
 When the Microsoft Defender for Endpoint reading is ticked (see
-{{step:0790-workstation-compliance-intune-defender}}), its vulnerabilities follow the same cycle as
+{{step:0793-workstation-compliance-intune-defender}}), its vulnerabilities follow the same cycle as
 the SentinelOne ones and the software watch. Nothing is written to Microsoft.
 
 1. In Setup > Plugins > GRC Manager, **Connectors** tab, **Microsoft Entra ID and Microsoft Graph**

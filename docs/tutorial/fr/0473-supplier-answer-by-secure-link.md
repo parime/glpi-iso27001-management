@@ -1,7 +1,7 @@
 ### Faire répondre un fournisseur par lien sécurisé
 
 Si vos fournisseurs peuvent joindre votre GLPI, ils peuvent répondre au questionnaire en ligne, sans
-compte GLPI (sinon, voir {{step:0460-supplier-answer-by-file}}).
+compte GLPI (sinon, voir {{step:0461-supplier-answer-by-file}}).
 
 1. Un administrateur du plugin active **Réponse du fournisseur par lien sécurisé** dans la
    configuration du plugin. La fonction est désactivée par défaut.

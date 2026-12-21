@@ -1,6 +1,6 @@
 ### Suivre le firmware des cartes de gestion et revoir leurs comptes (mesures A.8.8 et A.8.2)
 
-Une fois les contrôleurs lus ({{step:0440-review-server-management-controllers}}), leur firmware
+Une fois les contrôleurs lus ({{step:0444-review-server-management-controllers}}), leur firmware
 et le BIOS du serveur sont suivis comme les autres firmwares du parc, et leurs comptes locaux entrent
 dans la revue des accès.
 
