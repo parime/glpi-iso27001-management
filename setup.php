@@ -385,6 +385,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\NonconformingOutput::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Nonconformity::class],
     ]);
+    // Issue #1690 : onglet « Conception et développement » des projets GLPI (ISO 9001, 8.3).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\DesignProject::class, [
+        'addtabon' => ['Project'],
+    ]);
     // Issue #1039 : onglet « Fin de vie constructeur » des fiches de modèles de matériel (ComputerModel,
     // MonitorModel, NetworkEquipmentModel…), sorti de la page de configuration.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\HardwareModelEol::class, [

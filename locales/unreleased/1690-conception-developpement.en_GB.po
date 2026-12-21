@@ -1,0 +1,209 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$s of %2$s: %3$s"
+msgstr "%1$s of %2$s: %3$s"
+
+#, php-format
+msgid "%d%% done"
+msgstr "%d%% done"
+
+#, php-format
+msgid "%d%% of the steps done"
+msgstr "%d%% of the steps done"
+
+msgid "A conforming validation"
+msgstr "A conforming validation"
+
+msgid "Actions needed"
+msgstr "Actions needed"
+
+msgid "Add a record"
+msgstr "Add a record"
+
+msgid "At least one design review"
+msgstr "At least one design review"
+
+msgid "At least one verification"
+msgstr "At least one verification"
+
+msgid "Choose a project you can view."
+msgstr "Choose a project you can view."
+
+msgid "Choose the kind of record."
+msgstr "Choose the kind of record."
+
+msgid "Completed, design validated"
+msgstr "Completed, design validated"
+
+msgid "Creates a nonconformity attached to ISO 9001 (clause 8.3) to follow the corrective action. Save your changes first."
+msgstr "Creates a nonconformity attached to ISO 9001 (clause 8.3) to follow the corrective action. Save your changes first."
+
+msgid "Decided or authorised by"
+msgstr "Decided or authorised by"
+
+msgid "Delete this record?"
+msgstr "Delete this record?"
+
+msgid "Describe the actions decided when the result is not conforming."
+msgstr "Describe the actions decided when the result is not conforming."
+
+msgid "Describe what was done or the reason for the change."
+msgstr "Describe what was done or the reason for the change."
+
+#, php-format
+msgid "Design and development: %s"
+msgstr "Design and development: %s"
+
+msgid "Design change"
+msgstr "Design change"
+
+msgid "Design files of new products and services: planning, inputs, reviews, verifications, validations, outputs and changes."
+msgstr "Design files of new products and services: planning, inputs, reviews, verifications, validations, outputs and changes."
+
+msgid "Design in progress"
+msgstr "Design in progress"
+
+msgid "Design inputs"
+msgstr "Design inputs"
+
+msgid "Design manager"
+msgstr "Design manager"
+
+msgid "Design outputs"
+msgstr "Design outputs"
+
+msgid "Design review"
+msgstr "Design review"
+
+msgid "Designs in progress"
+msgstr "Designs in progress"
+
+msgid "E.g. new customer portal, managed backup offer, version 2 of the badge reader."
+msgstr "E.g. new customer portal, managed backup offer, version 2 of the badge reader."
+
+msgid "For a review, verification or validation: what was checked and against which inputs. For a change: what changes and why."
+msgstr "For a review, verification or validation: what was checked and against which inputs. For a change: what changes and why."
+
+msgid "Functional and performance requirements, legal and regulatory requirements, standards the organisation committed to, lessons from previous designs, possible consequences of failure."
+msgstr "Functional and performance requirements, legal and regulatory requirements, standards the organisation committed to, lessons from previous designs, possible consequences of failure."
+
+msgid "Give the date."
+msgstr "Give the date."
+
+msgid "ISO 9001, clause 8.3 (design and development of products and services)"
+msgstr "ISO 9001, clause 8.3 (design and development of products and services)"
+
+msgid "Internal teams, suppliers, customers or users involved, and how they work together."
+msgstr "Internal teams, suppliers, customers or users involved, and how they work together."
+
+msgid "Keeps one design file per new product or service, so that the design follows a planned and controlled path: planning, inputs, reviews, verifications and validations, outputs and changes, each with its date, its result and its evidence."
+msgstr "Keeps one design file per new product or service, so that the design follows a planned and controlled path: planning, inputs, reviews, verifications and validations, outputs and changes, each with its date, its result and its evidence."
+
+msgid "Link an existing nonconformity when a review, verification or validation found a problem to correct."
+msgstr "Link an existing nonconformity when a review, verification or validation found a problem to correct."
+
+msgid "Name the person who authorised the change."
+msgstr "Name the person who authorised the change."
+
+msgid "Name the product or service designed."
+msgstr "Name the product or service designed."
+
+msgid "No design file linked to this project."
+msgstr "No design file linked to this project."
+
+msgid "Not used for a design change."
+msgstr "Not used for a design change."
+
+msgid "Nothing recorded yet."
+msgstr "Nothing recorded yet."
+
+msgid "Open a design file"
+msgstr "Open a design file"
+
+msgid "Open a design file for this project"
+msgstr "Open a design file for this project"
+
+msgid "Open a file for each product or service designed, optionally linked to the GLPI project that carries the schedule and the tasks. Describe the planning, the inputs and the outputs, record each review, verification, validation and change in the dedicated tab, and attach the minutes and test reports as documents. Create or link a nonconformity when a check finds a problem. The file can be completed once every step is done. Nothing is changed automatically."
+msgstr "Open a file for each product or service designed, optionally linked to the GLPI project that carries the schedule and the tasks. Describe the planning, the inputs and the outputs, record each review, verification, validation and change in the dedicated tab, and attach the minutes and test reports as documents. Create or link a nonconformity when a check finds a problem. The file can be completed once every step is done. Nothing is changed automatically."
+
+#, php-format
+msgid "Open the GLPI project: %s"
+msgstr "Open the GLPI project: %s"
+
+msgid "Optional: the GLPI project that carries the schedule, the tasks and the team."
+msgstr "Optional: the GLPI project that carries the schedule, the tasks and the team."
+
+#, php-format
+msgid "Participants: %s"
+msgstr "Participants: %s"
+
+msgid "People and teams involved"
+msgstr "People and teams involved"
+
+msgid "Planned stages and controls"
+msgstr "Planned stages and controls"
+
+msgid "Planning of the design"
+msgstr "Planning of the design"
+
+msgid "Product or service designed"
+msgstr "Product or service designed"
+
+#, php-format
+msgid "Product or service designed: %s"
+msgstr "Product or service designed: %s"
+
+msgid "Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products and services and the decisions taken on them, customer satisfaction, design and development of products and services."
+msgstr "Quality management (ISO 9001): measuring equipment and its calibration, nonconforming products and services and the decisions taken on them, customer satisfaction, design and development of products and services."
+
+msgid "Record added to the design file."
+msgstr "Record added to the design file."
+
+msgid "Record each design review, verification and validation with its date, what was checked and the result, and each change to the design with its reason and who authorised it. Attach the minutes and test reports in the Documents tab."
+msgstr "Record each design review, verification and validation with its date, what was checked and the result, and each change to the design with its reason and who authorised it. Attach the minutes and test reports in the Documents tab."
+
+msgid "Required for a design change: the person who authorised it."
+msgstr "Required for a design change: the person who authorised it."
+
+msgid "Required when the result is not conforming or actions are needed."
+msgstr "Required when the result is not conforming or actions are needed."
+
+msgid "Reviews, verifications, validations and changes"
+msgstr "Reviews, verifications, validations and changes"
+
+msgid "Reviews, verifications, validations and design changes are recorded in the next tab; evidence (minutes, test reports, plans) is attached in the Documents tab. The design can be set to completed once every step is done."
+msgstr "Reviews, verifications, validations and design changes are recorded in the next tab; evidence (minutes, test reports, plans) is attached in the Documents tab. The design can be set to completed once every step is done."
+
+msgid "Stages of the design, when the reviews, verifications and validations take place, who is responsible, the resources needed."
+msgstr "Stages of the design, when the reviews, verifications and validations take place, who is responsible, the resources needed."
+
+msgid "Steps of the design (ISO 9001, clause 8.3)"
+msgstr "Steps of the design (ISO 9001, clause 8.3)"
+
+msgid "The date cannot be in the future."
+msgstr "The date cannot be in the future."
+
+#, php-format
+msgid "The design cannot be completed yet. Missing: %s."
+msgstr "The design cannot be completed yet. Missing: %s."
+
+msgid "The status never changes by itself. Completed requires every step of the design to be done."
+msgstr "The status never changes by itself. Completed requires every step of the design to be done."
+
+msgid "The target date cannot precede the start date."
+msgstr "The target date cannot precede the start date."
+
+msgid "What the design produced (specifications, plans, procedures, acceptance criteria) and how it meets the inputs."
+msgstr "What the design produced (specifications, plans, procedures, acceptance criteria) and how it meets the inputs."
+
+msgid "What was done or changed"
+msgstr "What was done or changed"
+
+msgid "Design and development project"
+msgid_plural "Design and development projects"
+msgstr[0] "Design and development project"
+msgstr[1] "Design and development projects"

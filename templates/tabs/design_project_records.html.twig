@@ -1,0 +1,131 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1690 : onglet d'un dossier de conception : revues, vérifications et validations (8.3.4) et
+   modifications de la conception (8.3.6), datées, avec leur résultat et les actions décidées. Voir
+   DesignProject::displayTabContentForItem() ; envois vers front/designproject.form.php. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+<div id="grc-design-records">
+   <p class="text-muted">
+      <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Record each design review, verification and validation with its date, what was checked and the result, and each change to the design with its reason and who authorised it. Attach the minutes and test reports in the Documents tab.', 'grcmanager') }}
+   </p>
+
+   {% if records is empty %}
+      <p class="text-muted">{{ __('Nothing recorded yet.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="table-responsive mb-3">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Date') }}</th>
+                  <th>{{ __('Type', 'grcmanager') }}</th>
+                  <th>{{ __('What was done or changed', 'grcmanager') }}</th>
+                  <th>{{ __('Result', 'grcmanager') }}</th>
+                  <th>{{ __('Actions decided', 'grcmanager') }}</th>
+                  <th>{{ __('Decided or authorised by', 'grcmanager') }}</th>
+                  {% if can_edit %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
+               </tr>
+            </thead>
+            <tbody>
+               {% for record in records %}
+                  <tr>
+                     <td>{{ record.date ? record.date|formatted_date : '-' }}</td>
+                     <td>
+                        <span class="badge bg-{{ record.kind_style.color }}-subtle text-{{ record.kind_style.color }}-emphasis"><i class="ti {{ record.kind_style.icon }} me-1" aria-hidden="true"></i>{{ record.kind_label }}</span>
+                        {% if record.clause %}<span class="text-muted small ms-1">{{ record.clause }}</span>{% endif %}
+                     </td>
+                     <td>
+                        {{ record.summary|nl2br }}
+                        {% if record.participants %}<div class="small text-muted">{{ __('Participants: %s', 'grcmanager')|format(record.participants) }}</div>{% endif %}
+                     </td>
+                     <td>
+                        {% if record.result_label %}
+                           <span class="badge bg-{{ record.result_style.color }}-subtle text-{{ record.result_style.color }}-emphasis"><i class="ti {{ record.result_style.icon }} me-1" aria-hidden="true"></i>{{ record.result_label }}</span>
+                        {% else %}-{% endif %}
+                     </td>
+                     <td>{{ record.actions ? record.actions|nl2br : '-' }}</td>
+                     <td>{{ record.decider ?: '-' }}</td>
+                     {% if can_edit %}
+                        <td>
+                           <form method="post" action="{{ action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                              <input type="hidden" name="id" value="{{ project.getID() }}">
+                              <input type="hidden" name="records_id" value="{{ record.id }}">
+                              <button type="submit" name="delete_record" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete') }}" aria-label="{{ __('Delete') }}" onclick="return confirm({{ __('Delete this record?', 'grcmanager')|json_encode }});"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                           </form>
+                        </td>
+                     {% endif %}
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+
+   {% if can_edit %}
+      <div class="card">
+         <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a record', 'grcmanager') }}</h4></div>
+         <div class="card-body">
+            <form method="post" action="{{ action }}" class="row g-2">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+               <input type="hidden" name="id" value="{{ project.getID() }}">
+               <div class="col-md-4">
+                  <label class="form-label" for="grc-design-kind">{{ __('Type', 'grcmanager') }}</label>
+                  <select class="form-select" id="grc-design-kind" name="kind" required>
+                     {% for value, label in kinds %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                  </select>
+               </div>
+               <div class="col-md-3">
+                  <label class="form-label" for="grc-design-date">{{ __('Date') }}</label>
+                  <input type="date" class="form-control" id="grc-design-date" name="record_date" value="{{ today }}" max="{{ today }}" required>
+               </div>
+               <div class="col-md-5">
+                  <label class="form-label" for="grc-design-participants">{{ __('Participants', 'grcmanager') }}</label>
+                  <input type="text" class="form-control" id="grc-design-participants" name="participants" maxlength="255">
+               </div>
+               <div class="col-12">
+                  <label class="form-label" for="grc-design-summary">{{ __('What was done or changed', 'grcmanager') }}</label>
+                  <textarea class="form-control" id="grc-design-summary" name="summary" rows="3" required></textarea>
+                  <div class="form-hint">{{ __('For a review, verification or validation: what was checked and against which inputs. For a change: what changes and why.', 'grcmanager') }}</div>
+               </div>
+               <div class="col-md-4">
+                  <label class="form-label" for="grc-design-result">{{ __('Result', 'grcmanager') }}</label>
+                  <select class="form-select" id="grc-design-result" name="result">
+                     {% for value, label in results %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                  </select>
+                  <div class="form-hint">{{ __('Not used for a design change.', 'grcmanager') }}</div>
+               </div>
+               <div class="col-md-8">
+                  {{ fields.dropdownField('User', 'users_id_decision', 0, __('Decided or authorised by', 'grcmanager'), {
+                     'right': 'all',
+                     'entity': project.fields['entities_id'],
+                     'full_width': true,
+                     'is_horizontal': false,
+                     'add_field_html': hints.hint(__('Required for a design change: the person who authorised it.', 'grcmanager')),
+                  }) }}
+               </div>
+               <div class="col-12">
+                  <label class="form-label" for="grc-design-actions">{{ __('Actions decided', 'grcmanager') }}</label>
+                  <textarea class="form-control" id="grc-design-actions" name="actions" rows="2"></textarea>
+                  <div class="form-hint">{{ __('Required when the result is not conforming or actions are needed.', 'grcmanager') }}</div>
+               </div>
+               <div class="col-12">
+                  <button type="submit" name="add_record" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Add') }}</button>
+               </div>
+            </form>
+         </div>
+      </div>
+   {% endif %}
+</div>
