@@ -1,0 +1,47 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1690 : onglet de la fiche d'un projet GLPI : dossiers de conception et développement liés (droit de
+   la rubrique « Qualité » et accès à ISO 9001). Voir DesignProject::displayTabContentForItem(). #}
+<div id="grc-design-project-tab">
+   {% if rows is empty %}
+      <p class="text-muted">{{ __('No design file linked to this project.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead>
+               <tr>
+                  <th>{{ __('Product or service', 'grcmanager') }}</th>
+                  <th>{{ __('Status') }}</th>
+                  <th>{{ __('Target date', 'grcmanager') }}</th>
+                  <th>{{ __('Steps done', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td><a href="{{ row.url }}"><i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ row.name }}</a></td>
+                     <td><span class="badge bg-{{ row.status_style.color }}-subtle text-{{ row.status_style.color }}-emphasis"><i class="ti {{ row.status_style.icon }} me-1" aria-hidden="true"></i>{{ row.status_label }}</span></td>
+                     <td>{{ row.target_date ?: '-' }}</td>
+                     <td>{{ row.progress }}%</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+   {% if add_url %}
+      <a class="btn btn-outline-primary mt-2" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Open a design file for this project', 'grcmanager') }}</a>
+   {% endif %}
+</div>
