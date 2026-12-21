@@ -519,9 +519,10 @@ class EvidenceSource extends CommonDBTM
     // ------------------------------------------------------------------ Tâche automatique.
 
     /**
+     * @param string $name
      * @return array<string, string>
      */
-    public static function cronInfo(string $name): array
+    public static function cronInfo($name): array
     {
         return $name === Settings::CRON_NAME
             ? ['description' => __(

@@ -380,7 +380,8 @@ class TrainingCycle extends CommonGLPI
         $DB->delete(TrainingProgrammeTables::PROGRAMMES, ['plugin_grcmanager_trainings_id' => $trainingId]);
     }
 
-    public static function cronInfo(string $name): array
+    /** @param string $name */
+    public static function cronInfo($name): array
     {
         return $name === self::CRON_NAME
             ? ['description' => __(

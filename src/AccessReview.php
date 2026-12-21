@@ -1001,9 +1001,10 @@ class AccessReview extends AccessReviewBase
     }
 
     /**
+     * @param string $name
      * @return array<string, mixed>
      */
-    public static function cronInfo(string $name): array
+    public static function cronInfo($name): array
     {
         return [
             'description' => __('Reminds reviewers who are late on an access review', 'grcmanager'),
