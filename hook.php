@@ -1090,6 +1090,8 @@ function plugin_grcmanager_addWhere($link, $nott, $itemtype, $ID, $val, $searcht
 function plugin_grcmanager_forget_treatment_item(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\RiskTreatmentItem::forgetItem($item);
+    // Issue #1690 : un projet supprimé n'est plus lié aux dossiers de conception (ISO 9001, 8.3).
+    \GlpiPlugin\Grcmanager\DesignProject::forgetProject($item);
 }
 
 function plugin_grcmanager_install(): bool
