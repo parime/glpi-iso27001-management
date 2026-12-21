@@ -1,0 +1,192 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "An external provider, or a customer recorded as a GLPI supplier."
+msgstr "Un prestataire externe, ou un client enregistré comme fournisseur dans GLPI."
+
+msgid "Choose a supplier you can view."
+msgstr "Choisissez un fournisseur que vous pouvez voir."
+
+msgid "Choose what happened."
+msgstr "Choisissez ce qui s'est passé."
+
+msgid "Condition on reception"
+msgstr "État à la réception"
+
+msgid "Creates a nonconformity attached to ISO 9001 (clause 8.5.3) to follow the corrective action. Save your changes first."
+msgstr "Crée une non-conformité rattachée à ISO 9001 (clause 8.5.3) pour suivre l'action corrective. Enregistrez d'abord vos modifications."
+
+#, php-format
+msgid "Customer or external provider property: %s"
+msgstr "Bien d'un client ou d'un prestataire externe : %s"
+
+msgid "Damage"
+msgstr "Dommage"
+
+msgid "Delete this event?"
+msgstr "Supprimer cet événement ?"
+
+msgid "Describe the property entrusted."
+msgstr "Décrivez le bien confié."
+
+msgid "Describe what happened and what is done."
+msgstr "Décrivez ce qui s'est passé et ce qui est fait."
+
+msgid "E.g. test server lent by the customer, customer plans, supplier measuring tool, licence provided by the customer."
+msgstr "Ex. : serveur de test prêté par le client, plans du client, outil de mesure du prestataire, licence fournie par le client."
+
+msgid "Entrusted property held"
+msgstr "Biens confiés détenus"
+
+msgid "Equipment, software, documents or data lent by customers or external providers: condition on reception, protection, losses and damage, return."
+msgstr "Matériels, logiciels, documents ou données prêtés par les clients ou les prestataires externes : état à la réception, protection, pertes et dommages, restitution."
+
+msgid "Event recorded for the property."
+msgstr "Événement enregistré pour le bien."
+
+msgid "External provider"
+msgstr "Prestataire externe"
+
+msgid "Give the date of the return."
+msgstr "Indiquez la date de restitution."
+
+msgid "Held, under our responsibility"
+msgstr "Détenu, sous notre responsabilité"
+
+msgid "ISO 9001, clause 8.5.3 (property belonging to customers or external providers)"
+msgstr "ISO 9001, clause 8.5.3 (biens appartenant aux clients ou aux prestataires externes)"
+
+msgid "Item in the GLPI inventory"
+msgstr "Élément du parc GLPI"
+
+msgid "Leave empty if the owner has not been informed yet."
+msgstr "Laissez vide si le propriétaire n'a pas encore été prévenu."
+
+msgid "Link an existing nonconformity when the property was lost, damaged or found unusable."
+msgstr "Liez une non-conformité existante quand le bien a été perdu, endommagé ou trouvé inutilisable."
+
+msgid "Lists the property that customers or external providers entrust to the organisation (equipment, software, documents, data), so that it is identified, checked on reception, protected while it is in your care and returned, and so that the owner is informed of any loss or damage."
+msgstr "Recense les biens que les clients ou les prestataires externes confient à l'organisme (matériels, logiciels, documents, données), pour qu'ils soient identifiés, vérifiés à la réception, protégés tant qu'ils sont sous votre responsabilité puis restitués, et pour que le propriétaire soit prévenu de toute perte ou de tout dommage."
+
+msgid "Losses, damage and unusable property"
+msgstr "Pertes, dommages et biens inutilisables"
+
+msgid "Lost or unusable"
+msgstr "Perdu ou inutilisable"
+
+msgid "Name the owner: a GLPI supplier, or the name of the customer."
+msgstr "Indiquez le propriétaire : un fournisseur de GLPI, ou le nom du client."
+
+msgid "No entrusted property recorded here."
+msgstr "Aucun bien confié enregistré ici."
+
+msgid "Not informed yet"
+msgstr "Pas encore prévenu"
+
+msgid "Optional: the computer, device, software or document of the inventory that is this property."
+msgstr "Facultatif : l'ordinateur, le matériel, le logiciel ou le document du parc qui est ce bien."
+
+msgid "Owner (GLPI supplier)"
+msgstr "Propriétaire (fournisseur de GLPI)"
+
+msgid "Owner (name)"
+msgstr "Propriétaire (nom)"
+
+msgid "Owner informed"
+msgstr "Propriétaire prévenu"
+
+msgid "Owner informed on"
+msgstr "Propriétaire prévenu le"
+
+msgid "Owner type"
+msgstr "Type de propriétaire"
+
+msgid "Person responsible"
+msgstr "Responsable"
+
+msgid "Planned return"
+msgstr "Restitution prévue"
+
+msgid "Property and owner"
+msgstr "Bien et propriétaire"
+
+msgid "Property entrusted"
+msgstr "Bien confié"
+
+#, php-format
+msgid "Property entrusted: %s"
+msgstr "Bien confié : %s"
+
+msgid "Protection agreed"
+msgstr "Protection convenue"
+
+msgid "Reception and protection"
+msgstr "Réception et protection"
+
+msgid "Record a property received"
+msgstr "Enregistrer un bien reçu"
+
+msgid "Record an event"
+msgstr "Enregistrer un événement"
+
+msgid "Record each loss, damage or property found unusable, what is done about it and when the owner was informed. Attach photos and reports in the Documents tab."
+msgstr "Enregistrez chaque perte, dommage ou bien trouvé inutilisable, ce qui est fait et la date à laquelle le propriétaire a été prévenu. Joignez photos et rapports dans l'onglet Documents."
+
+msgid "Record each property received, with its owner (a GLPI supplier, or the name of the customer) and, when it is in the GLPI inventory, the item concerned. Note its condition on reception, the protection agreed and the planned return. Record any loss, damage or unusable property in the dedicated tab with the date the owner was informed, attach the evidence as documents and create or link a nonconformity. Personal data entrusted by a customer is also described in the record of processing activities. Nothing is changed automatically."
+msgstr "Enregistrez chaque bien reçu, avec son propriétaire (un fournisseur de GLPI, ou le nom du client) et, s'il est au parc GLPI, l'élément concerné. Notez son état à la réception, la protection convenue et la restitution prévue. Enregistrez toute perte, tout dommage ou bien inutilisable dans l'onglet dédié avec la date à laquelle le propriétaire a été prévenu, joignez les preuves en documents et créez ou liez une non-conformité. Les données personnelles confiées par un client sont aussi décrites dans le registre des traitements. Rien n'est modifié automatiquement."
+
+msgid "Record the loss or the unusable property in the events tab first."
+msgstr "Enregistrez d'abord la perte ou le bien inutilisable dans l'onglet des événements."
+
+msgid "Record when the owner was informed of each event first."
+msgstr "Enregistrez d'abord la date à laquelle le propriétaire a été prévenu de chaque événement."
+
+msgid "Returned on"
+msgstr "Restitué le"
+
+msgid "Returned to its owner"
+msgstr "Restitué à son propriétaire"
+
+msgid "Storage, access, confidentiality or use conditions agreed with the owner."
+msgstr "Conditions de stockage, d'accès, de confidentialité ou d'utilisation convenues avec le propriétaire."
+
+msgid "The owner cannot be informed before the event."
+msgstr "Le propriétaire ne peut pas être prévenu avant l'événement."
+
+msgid "The owner cannot be informed in the future."
+msgstr "Le propriétaire ne peut pas être prévenu dans le futur."
+
+#, php-format
+msgid "The owner has not been informed of %d event(s) yet: record the date in the events tab."
+msgstr "Le propriétaire n'a pas encore été prévenu de %d événement(s) : enregistrez la date dans l'onglet des événements."
+
+msgid "The planned return cannot precede the reception."
+msgstr "La restitution prévue ne peut pas précéder la réception."
+
+msgid "The planned return date has passed."
+msgstr "La date de restitution prévue est dépassée."
+
+msgid "The return cannot precede the reception."
+msgstr "La restitution ne peut pas précéder la réception."
+
+msgid "The status never changes by itself. Returned requires the return date; lost or unusable requires the event; both require the owner to be informed of every event."
+msgstr "Le statut ne change jamais tout seul. Restitué exige la date de restitution ; perdu ou inutilisable exige l'événement ; les deux exigent que le propriétaire ait été prévenu de chaque événement."
+
+msgid "Unusable"
+msgstr "Inutilisable"
+
+msgid "What happened, the consequences for the owner and what is done."
+msgstr "Ce qui s'est passé, les conséquences pour le propriétaire et ce qui est fait."
+
+msgid "What was checked on reception: completeness, visible damage, serial number, version."
+msgstr "Ce qui a été vérifié à la réception : complétude, dommages visibles, numéro de série, version."
+
+msgid "When the owner is not a GLPI supplier, e.g. the name of the customer."
+msgstr "Quand le propriétaire n'est pas un fournisseur de GLPI, par exemple le nom du client."
+
+msgid "Customer or external provider property"
+msgid_plural "Customer or external provider property"
+msgstr[0] "Bien d'un client ou d'un prestataire externe"
+msgstr[1] "Biens d'un client ou d'un prestataire externe"
