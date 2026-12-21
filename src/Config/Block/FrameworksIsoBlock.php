@@ -49,6 +49,8 @@ final class FrameworksIsoBlock extends FrameworkFamilyBlock
     {
         return [
             FrameworkSelection::ISO27001,
+            FrameworkSelection::ISO27017,
+            FrameworkSelection::ISO27018,
             FrameworkSelection::ISO27701,
             FrameworkSelection::ISO22301,
             FrameworkSelection::ISO42001,

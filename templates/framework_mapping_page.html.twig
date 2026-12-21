@@ -64,6 +64,8 @@
     </div>
   </div>
 
+  {{ include('@grcmanager/framework_projection.html.twig') }}
+
   {% if fm.opened %}
     {% set opened = fm.opened %}
     <div class="card mb-3 border-azure" id="grc-framework-mapping-table">

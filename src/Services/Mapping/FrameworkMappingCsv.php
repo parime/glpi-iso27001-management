@@ -80,11 +80,7 @@ final class FrameworkMappingCsv
         if (!in_array('source_code', $columns, true) || !in_array('target_code', $columns, true)) {
             return ['rows' => [], 'errors' => [self::error($headerLine, '', self::ERROR_MISSING_COLUMNS)]];
         }
-        $sourceIndex = self::index($sourceCodes);
-        $targetIndex = self::index($targetCodes);
-        $rows = [];
-        $errors = [];
-        $seen = [];
+        $entries = [];
         foreach (array_slice($records, 1) as [$line, $fields]) {
             $values = [];
             foreach ($fields as $position => $value) {
@@ -92,6 +88,32 @@ final class FrameworkMappingCsv
                     $values[$columns[$position]] = trim((string) $value);
                 }
             }
+            $entries[] = [$line, $values];
+        }
+
+        return self::validate($entries, $sourceCodes, $targetCodes);
+    }
+
+    /**
+     * Contrôle des couples lus, quel que soit le format du fichier (CSV, ou table OSCAL depuis
+     * OscalMappingImport) : codes connus, relation reconnue, doublons, nombre de couples.
+     *
+     * @param list<array{0: int, 1: array<string, string>}> $entries numéro de ligne (ou d'entrée)
+     *     et valeurs source_code, target_code, relationship, comment
+     * @param list<string>|null $sourceCodes
+     * @param list<string>|null $targetCodes
+     * @return array{rows: list<array{line: int, source_code: string, target_code: string,
+     *     relationship: string, comment: string}>,
+     *     errors: list<array{line: int, code: string, reason: string, detail: string}>}
+     */
+    public static function validate(array $entries, ?array $sourceCodes, ?array $targetCodes): array
+    {
+        $sourceIndex = self::index($sourceCodes);
+        $targetIndex = self::index($targetCodes);
+        $rows = [];
+        $errors = [];
+        $seen = [];
+        foreach ($entries as [$line, $values]) {
             if (implode('', $values) === '') {
                 continue;
             }
@@ -232,7 +254,7 @@ final class FrameworkMappingCsv
     /**
      * @return array{line: int, code: string, reason: string, detail: string}
      */
-    private static function error(int $line, string $code, string $reason, string $detail = ''): array
+    public static function error(int $line, string $code, string $reason, string $detail = ''): array
     {
         return ['line' => $line, 'code' => $code, 'reason' => $reason, 'detail' => $detail];
     }

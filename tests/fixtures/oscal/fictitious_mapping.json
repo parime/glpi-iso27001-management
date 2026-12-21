@@ -1,0 +1,79 @@
+{
+  "mapping-collection": {
+    "uuid": "6f1c2d3e-4a5b-4c6d-8e7f-000000001448",
+    "metadata": {
+      "title": "Fictitious correspondence table: Example Catalog to Example Regulation",
+      "last-modified": "2026-12-21T00:00:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3"
+    },
+    "provenance": {
+      "method": "human",
+      "matching-rationale": "semantic",
+      "status": "complete",
+      "mapping-description": "Fictitious data for the tests of the plugin."
+    },
+    "mappings": [
+      {
+        "uuid": "6f1c2d3e-4a5b-4c6d-8e7f-000000000001",
+        "source-resource": {
+          "type": "catalog",
+          "href": "https://catalog.example/source-catalog.json"
+        },
+        "target-resource": {
+          "type": "catalog",
+          "href": "https://catalog.example/target-catalog.json"
+        },
+        "maps": [
+          {
+            "uuid": "6f1c2d3e-4a5b-4c6d-8e7f-000000000011",
+            "relationship": "equivalent-to",
+            "sources": [{ "type": "control", "id-ref": "ctl-1" }],
+            "targets": [{ "type": "control", "id-ref": "req-a" }]
+          },
+          {
+            "uuid": "6f1c2d3e-4a5b-4c6d-8e7f-000000000012",
+            "relationship": "subset-of",
+            "sources": [{ "type": "control", "id-ref": "ctl-2" }],
+            "targets": [
+              { "type": "control", "id-ref": "req-b" },
+              { "type": "control", "id-ref": "req-c" }
+            ]
+          },
+          {
+            "uuid": "6f1c2d3e-4a5b-4c6d-8e7f-000000000013",
+            "relationship": "superset-of",
+            "sources": [{ "type": "control", "id-ref": "ctl-3" }],
+            "targets": [{ "type": "control", "id-ref": "req-d" }]
+          },
+          {
+            "uuid": "6f1c2d3e-4a5b-4c6d-8e7f-000000000014",
+            "matching-rationale": "functional",
+            "relationship": "intersects-with",
+            "sources": [{ "type": "control", "id-ref": "ctl-4" }],
+            "targets": [{ "type": "control", "id-ref": "req-e" }],
+            "remarks": "Only the logging part overlaps."
+          },
+          {
+            "uuid": "6f1c2d3e-4a5b-4c6d-8e7f-000000000015",
+            "relationship": "no-relationship",
+            "sources": [{ "type": "control", "id-ref": "ctl-5" }],
+            "targets": [{ "type": "control", "id-ref": "req-f" }]
+          },
+          {
+            "uuid": "6f1c2d3e-4a5b-4c6d-8e7f-000000000016",
+            "relationship": "equal-to",
+            "sources": [{ "type": "statement", "id-ref": "ctl-1_smt.a" }],
+            "targets": [{ "type": "control", "id-ref": "req-a" }]
+          },
+          {
+            "uuid": "6f1c2d3e-4a5b-4c6d-8e7f-000000000017",
+            "relationship": "equal-to",
+            "sources": [{ "type": "control", "id-ref": "ctl-6" }],
+            "targets": [{ "type": "control", "id-ref": "req-unknown" }]
+          }
+        ]
+      }
+    ]
+  }
+}

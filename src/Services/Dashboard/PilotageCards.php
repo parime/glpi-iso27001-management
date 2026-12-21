@@ -31,6 +31,8 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
@@ -138,6 +140,11 @@ final class PilotageCards
             // Issue #617 : règlement d'exécution (UE) 2024/2690, correspondance indicative de ce projet.
             'NIS2 2024/2690' => [FrameworkSelection::NIS2_2690, static fn (string $code): bool
                 => Nis2ImplementingCatalogDefaults::requirementsForControl($code) !== []],
+            // Issue #1689 : compléments cloud d'ISO 27001, correspondance indicative de ce projet.
+            'ISO 27017'    => [FrameworkSelection::ISO27017, static fn (string $code): bool
+                => Iso27017CatalogDefaults::objectivesForControl($code) !== []],
+            'ISO 27018'    => [FrameworkSelection::ISO27018, static fn (string $code): bool
+                => Iso27018CatalogDefaults::objectivesForControl($code) !== []],
         ];
     }
 

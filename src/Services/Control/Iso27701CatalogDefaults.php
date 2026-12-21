@@ -33,6 +33,8 @@ namespace GlpiPlugin\Grcmanager\Services\Control;
  */
 final class Iso27701CatalogDefaults
 {
+    use AnnexAObjectivesTrait;
+
     public const SOURCE_URL = 'https://www.iso.org/standard/27701';
 
     /**
@@ -139,21 +141,4 @@ final class Iso27701CatalogDefaults
             'modules' => ['incidents'],
         ],
     ];
-
-    /**
-     * Objectifs ISO 27701 reliés à une mesure de l'Annexe A ISO 27001.
-     *
-     * @return list<string>
-     */
-    public static function objectivesForControl(string $annexACode): array
-    {
-        $codes = [];
-        foreach (self::OBJECTIVES as $code => $objective) {
-            if (in_array($annexACode, $objective['annex_a'], true)) {
-                $codes[] = $code;
-            }
-        }
-
-        return $codes;
-    }
 }

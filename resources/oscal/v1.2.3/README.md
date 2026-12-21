@@ -14,6 +14,8 @@ s'en sert pour valider un catalogue OSCAL avant de l'importer (issue #1369,
 | `oscal_assessment-results_schema.json` | résultats d'évaluation (`assessment-results`) |
 | `oscal_catalog_schema.xsd` | catalogue au format XML (issue #1432) |
 | `oscal_profile_schema.xsd` | profil au format XML (issue #1432) |
+| `oscal_mapping_schema.json` | table de correspondance (`mapping-collection`, issue #1448) |
+| `oscal_mapping_schema.xsd` | table de correspondance au format XML (issue #1448) |
 
 - Source : https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3 (fichiers joints à la
   publication du 2026-08-07, téléchargés le 2026-12-08).
@@ -32,6 +34,8 @@ ab95836e9e8dfeb6fde80007f6cc76fa3192f595d427c751a3f3923c3f474fc2  oscal_catalog_
 99b1bee2df5604a7d4f1faeab43148e0bd4c4a1f513cd0d2d0c7896aa216a1e7  oscal_ssp_schema.json
 07e8131af5efb67be209cd5403a9eaaf4650b9ffb73d7a1d9a6ccdac388525be  oscal_catalog_schema.xsd
 02b8c7a08547b40da9448a7810ad403d5e7b7a4c11ec95c77875976a1c1e56f3  oscal_profile_schema.xsd
+ed28b68c8e56cc7d39f0c6076a5d7da3e8100fbe25abf5bb731120bd34f8817e  oscal_mapping_schema.json
+b27bc05adaccdd90922095e2cdf02cc0c060da210a5ae8681dd2dbe190c68449  oscal_mapping_schema.xsd
 ```
 
 Différences entre 1.1.3 et 1.2.3 qui touchent les exports du plugin (notes de version
@@ -43,4 +47,5 @@ https://github.com/usnistgov/OSCAL/releases/tag/v1.2.0 à v1.2.3, et comparaison
 - `system-implementation/users` devient facultatif (le plugin le garde) ;
 - le type d'observation `finding` devient `implementation-issue` (le plugin utilise
   `control-objective`, inchangé) ;
-- nouveau modèle de correspondance (Control Mapping), non utilisé ici.
+- nouveau modèle de correspondance (Control Mapping) : importé depuis l'issue #1448 en table de
+  correspondance entre deux référentiels (schémas JSON et XSD téléchargés le 2026-12-21).

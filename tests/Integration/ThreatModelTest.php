@@ -215,4 +215,56 @@ final class ThreatModelTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, countElementsInTable(ThreatModelTables::THREATS, ['appliances_id' => $app]));
         $this->assertSame(0, countElementsInTable(ThreatModelTables::REVIEWS, ['appliances_id' => $app]));
     }
+
+    /** Issue #1701 : risque créé depuis une menace, puis rapport PDF de l'analyse. */
+    public function testARiskIsCreatedFromAThreatAndTheReportListsTheAnalysis(): void
+    {
+        $app = $this->apps['portal'];
+        $this->assertNull(ThreatModel::saveThreat($app, $this->threat(Rules::INFORMATION_DISCLOSURE)));
+        $this->assertNull(ThreatModel::saveThreat($app, $this->threat(Rules::SPOOFING, Rules::STATUS_MITIGATED)));
+        $threats = ThreatModel::threatsFor($app);
+        $disclosure = (int) $threats[1]['id'];
+
+        // Menace d'une autre application : refusée, aucun risque créé.
+        $this->assertIsString(ThreatModel::createRisk($this->apps['hidden'], $disclosure));
+
+        $riskId = ThreatModel::createRisk($app, $disclosure);
+        $this->assertIsInt($riskId);
+        $risk = new Risk();
+        $this->assertTrue($risk->getFromDB($riskId));
+        $this->assertSame($this->entity, (int) $risk->fields['entities_id']);
+        $this->assertSame('technical', $risk->fields['category']);
+        $this->assertStringContainsString('stride-portal' . $this->suffix, (string) $risk->fields['title']);
+        $this->assertStringContainsString('API ' . Rules::INFORMATION_DISCLOSURE, (string) $risk->fields['title']);
+        $this->assertStringContainsString(
+            'Menace ' . Rules::INFORMATION_DISCLOSURE . ' ' . $this->suffix,
+            (string) $risk->fields['description']
+        );
+        $this->assertSame($riskId, (int) ThreatModel::threatsFor($app)[1]['plugin_grcmanager_risks_id']);
+        // Déjà liée : pas de second risque.
+        $this->assertIsString(ThreatModel::createRisk($app, $disclosure));
+
+        // Sans droit de créer un risque : refus, bouton masqué.
+        $right = $_SESSION['glpiactiveprofile'][Risk::RIGHTNAME] ?? 0;
+        $_SESSION['glpiactiveprofile'][Risk::RIGHTNAME] = READ;
+        try {
+            $this->assertFalse(ThreatModel::canCreateRisk());
+            $this->assertFalse(ThreatModel::tabData($app)['can_add_risk']);
+            $this->assertIsString(ThreatModel::createRisk($app, (int) $threats[0]['id']));
+        } finally {
+            $_SESSION['glpiactiveprofile'][Risk::RIGHTNAME] = $right;
+        }
+        $this->assertTrue(ThreatModel::tabData($app)['can_add_risk']);
+
+        $this->assertTrue(ThreatModel::recordReview($app, 'Revue PDF ' . $this->suffix));
+        $html = ThreatModel::renderPdf($app);
+        $this->assertStringContainsString('stride-portal' . $this->suffix, $html);
+        $this->assertStringContainsString('Menace ' . Rules::SPOOFING . ' ' . $this->suffix, $html);
+        $this->assertStringContainsString('Mesure ' . Rules::SPOOFING, $html);
+        $this->assertStringContainsString('Revue PDF ' . $this->suffix, $html);
+        $this->assertSame($risk->fields['title'], ThreatModel::tabData($app)['threats'][1]['risk_name']);
+        $this->assertStringContainsString(Rules::SOURCE_URL, $html);
+        $this->assertStringContainsString('A.8.25', $html);
+        $this->assertStringEndsWith('/front/threatmodel.pdf.php?appliances_id=' . $app, ThreatModel::getPdfURL($app));
+    }
 }

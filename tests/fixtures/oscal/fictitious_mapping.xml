@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapping-collection xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="6f1c2d3e-4a5b-4c6d-8e7f-000000001448">
+  <metadata>
+    <title>Fictitious correspondence table: Example Catalog to Example Regulation</title>
+    <last-modified>2026-12-21T00:00:00Z</last-modified>
+    <version>1.0</version>
+    <oscal-version>1.2.3</oscal-version>
+  </metadata>
+  <provenance method="human" matching-rationale="semantic" status="complete">
+    <mapping-description><p>Fictitious data for the tests of the plugin.</p></mapping-description>
+  </provenance>
+  <mapping uuid="6f1c2d3e-4a5b-4c6d-8e7f-000000000001">
+    <source-resource type="catalog" href="https://catalog.example/source-catalog.json"/>
+    <target-resource type="catalog" href="https://catalog.example/target-catalog.json"/>
+    <map uuid="6f1c2d3e-4a5b-4c6d-8e7f-000000000011">
+      <relationship>equivalent-to</relationship>
+      <source type="control" id-ref="ctl-1"/>
+      <target type="control" id-ref="req-a"/>
+    </map>
+    <map uuid="6f1c2d3e-4a5b-4c6d-8e7f-000000000012">
+      <relationship>subset-of</relationship>
+      <source type="control" id-ref="ctl-2"/>
+      <target type="control" id-ref="req-b"/>
+      <target type="control" id-ref="req-c"/>
+    </map>
+  </mapping>
+</mapping-collection>

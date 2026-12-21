@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Compat\Base\DesignProjectBase;
 use GlpiPlugin\Grcmanager\Install\DesignProjectTables;
 use GlpiPlugin\Grcmanager\Services\Quality\DesignProjectRules as Rules;
 use GlpiPlugin\Grcmanager\Traits\Iso9001ScopedTrait;
+use GlpiPlugin\Grcmanager\Traits\QualityRecordsTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityStatusListTrait;
 use Html;
@@ -54,6 +55,7 @@ class DesignProject extends DesignProjectBase
     use Iso9001ScopedTrait;
     use QualityRegisterTrait;
     use QualityStatusListTrait;
+    use QualityRecordsTrait;
 
     public const RIGHTNAME = SectionRights::QUALITY;
 
@@ -240,30 +242,19 @@ class DesignProject extends DesignProjectBase
     // Revues, vérifications, validations et modifications
     // ------------------------------------------------------------------
 
-    /**
-     * Enregistrements du dossier, du plus récent au plus ancien.
-     *
-     * @return list<array<string, mixed>>
-     */
-    public static function records(int $projectId): array
+    protected static function recordsTable(): string
     {
-        global $DB;
+        return DesignProjectTables::RECORDS;
+    }
 
-        if ($projectId <= 0) {
-            return [];
-        }
-        $rows = [];
-        foreach (
-            $DB->request([
-                'FROM'  => DesignProjectTables::RECORDS,
-                'WHERE' => [self::FK => $projectId],
-                'ORDER' => ['record_date DESC', 'id DESC'],
-            ]) as $row
-        ) {
-            $rows[] = $row;
-        }
+    protected static function recordsDateField(): string
+    {
+        return 'record_date';
+    }
 
-        return $rows;
+    protected static function recordAddedMessage(): string
+    {
+        return __('Record added to the design file.', 'grcmanager');
     }
 
     /**
@@ -274,8 +265,6 @@ class DesignProject extends DesignProjectBase
      */
     public static function addRecord(self $project, array $input): int
     {
-        global $DB;
-
         $record = [
             'kind'              => Rules::kind($input['kind'] ?? ''),
             'record_date'       => Rules::date($input['record_date'] ?? null),
@@ -295,47 +284,14 @@ class DesignProject extends DesignProjectBase
         }
         $errors = Rules::recordErrors($record, CalibrationPlan::today());
         if ($errors !== []) {
-            self::refuse(implode(' ', array_map(
-                static fn (string $error): string => self::recordErrorLabels()[$error],
-                $errors
-            )));
-
-            return 0;
-        }
-        $DB->insert(DesignProjectTables::RECORDS, $record + [
-            self::FK        => (int) $project->getID(),
-            'users_id'      => (int) Session::getLoginUserID(),
-            'date_creation' => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-        ]);
-        $recordId = (int) $DB->insertId();
-        Log::history(
-            (int) $project->getID(),
-            self::class,
-            [0, '', sprintf(
-                '%s, %s',
-                self::kindLabels()[$record['kind']],
-                Html::convDate((string) $record['record_date'])
-            )],
-            '',
-            Log::HISTORY_LOG_SIMPLE_MESSAGE
-        );
-
-        return $recordId;
-    }
-
-    /** Supprime un enregistrement du dossier (droit de modification vérifié par l'appelant). */
-    public static function deleteRecord(self $project, int $recordId): bool
-    {
-        global $DB;
-
-        if ($recordId <= 0) {
-            return false;
+            return self::refuseRecord($errors, self::recordErrorLabels());
         }
 
-        return (bool) $DB->delete(
-            DesignProjectTables::RECORDS,
-            ['id' => $recordId, self::FK => (int) $project->getID()]
-        );
+        return self::insertRecord($project, $record, sprintf(
+            '%s, %s',
+            self::kindLabels()[$record['kind']],
+            Html::convDate((string) $record['record_date'])
+        ));
     }
 
     /**
@@ -569,13 +525,6 @@ class DesignProject extends DesignProjectBase
         ];
     }
 
-    public function cleanDBonPurge()
-    {
-        global $DB;
-
-        $DB->delete(DesignProjectTables::RECORDS, [self::FK => (int) $this->getID()]);
-    }
-
     /**
      * Hooks::ITEM_PURGE (hook.php) : un projet GLPI supprimé définitivement n'est plus lié ; le dossier
      * de conception reste au registre.
@@ -666,8 +615,6 @@ class DesignProject extends DesignProjectBase
         ];
     }
 
-
-
     /** Encadré de la liste : un compteur par statut, chacun menant à la liste filtrée. */
     public static function showOverview(): void
     {
@@ -691,30 +638,5 @@ class DesignProject extends DesignProjectBase
             'label'  => $params['label'] ?? __('Designs in progress', 'grcmanager'),
             'icon'   => 'ti ti-bulb',
         ];
-    }
-
-    /**
-     * Envois de la fiche (front/designproject.form.php) : enregistrements du dossier (ajout,
-     * suppression), sinon ceux du registre (QualityRegisterTrait). Droit ET entité du dossier visé
-     * (check) pour chaque écriture ; jeton CSRF vérifié par GLPI.
-     *
-     * @param array<string, mixed> $post
-     * @param array<string, mixed> $displayOptions
-     */
-    public static function handleRequest(array $post, array $displayOptions): void
-    {
-        if (isset($post['add_record']) || isset($post['delete_record'])) {
-            $project = new self();
-            $project->check((int) ($post['id'] ?? 0), UPDATE);
-            if (isset($post['add_record'])) {
-                if (self::addRecord($project, $post) > 0) {
-                    Session::addMessageAfterRedirect(htmlescape(__('Record added to the design file.', 'grcmanager')));
-                }
-            } else {
-                self::deleteRecord($project, (int) ($post['records_id'] ?? 0));
-            }
-            Html::back();
-        }
-        self::handleFormRequest($post, $displayOptions);
     }
 }

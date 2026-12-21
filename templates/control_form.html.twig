@@ -139,6 +139,22 @@
       {% endset %}
       {% set framework_rows = framework_rows|merge({'iso27701': fields.htmlField('', iso27701_html, __('ISO 27701 objectives', 'grcmanager'), {'full_width': true})}) %}
    {% endif %}
+   {# Issue #1689 : mesures ISO/IEC 27017 (cloud) et principes ISO/IEC 27018 (données personnelles dans
+      le cloud public), correspondance indicative établie par ce projet. #}
+   {% if iso27017 is not empty %}
+      {% set iso27017_html %}
+         {% for c in iso27017 %}<span class="badge bg-cyan-lt me-1">ISO 27017 {{ c }}</span>{% endfor %}
+         {{ _self.referentials_hint(__('Indicative mapping made by this project: see', 'grcmanager'), referentials_url) }}
+      {% endset %}
+      {% set framework_rows = framework_rows|merge({'iso27017': fields.htmlField('', iso27017_html, __('ISO 27017 cloud controls', 'grcmanager'), {'full_width': true})}) %}
+   {% endif %}
+   {% if iso27018 is not empty %}
+      {% set iso27018_html %}
+         {% for c in iso27018 %}<span class="badge bg-purple-lt me-1">ISO 27018 {{ c }}</span>{% endfor %}
+         {{ _self.referentials_hint(__('Indicative mapping made by this project: see', 'grcmanager'), referentials_url) }}
+      {% endset %}
+      {% set framework_rows = framework_rows|merge({'iso27018': fields.htmlField('', iso27018_html, __('ISO 27018 privacy principles', 'grcmanager'), {'full_width': true})}) %}
+   {% endif %}
    {# Issue #379 : articles ISO 22301 (continuité), correspondance indicative établie par ce projet. #}
    {% if iso22301 is not empty %}
       {% set iso22301_html %}
