@@ -1,0 +1,255 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1448 : tables de correspondance entre deux référentiels quelconques, sans passer par
+   l'Annexe A (FrameworkMappingBlock). Import CSV analysé puis confirmé, recherche des
+   correspondances d'une exigence dans les deux sens, liste et détail des tables. #}
+{% set fm = framework_mapping %}
+<div class="card mb-3 grcmanager-controls" id="grc-framework-mapping">
+  <div class="card-header">
+    <h3 class="card-title mb-0"><i class="ti ti-arrows-exchange me-1"></i>{{ __('Correspondences between frameworks', 'grcmanager') }}</h3>
+  </div>
+  <div class="card-body">
+    <div class="alert alert-info d-block">
+      <h4 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this block for?', 'grcmanager') }}</h4>
+      <div class="text-secondary">{{ __('Link the requirements of two frameworks directly, without going through ISO 27001 Annex A: for example ISO 9001 and NIS2, or a custom framework and a built-in one. Import a correspondence table (one pair of requirements per line), then look up which requirements of the other frameworks match a given requirement, in both directions.', 'grcmanager') }}</div>
+      <div class="text-secondary mt-1"><i class="ti ti-license me-1"></i>{{ __('Published correspondence tables have their own licence: give the source and the licence of the table when you import it, and check that the licence allows you to use it.', 'grcmanager') }}</div>
+      <div class="text-secondary mt-1">
+        {{ __('Examples of published tables (to download from their publisher, not included in the plugin):', 'grcmanager') }}
+        <ul class="mb-0">
+          <li><a href="https://csrc.nist.gov/projects/olir" target="_blank" rel="noopener noreferrer">{{ __('NIST OLIR programme (Online Informative References) and its catalogue', 'grcmanager') }}</a></li>
+          <li><a href="https://www.enisa.europa.eu/publications/nis2-technical-implementation-guidance" target="_blank" rel="noopener noreferrer">{{ __('ENISA, technical implementation guidance of Implementing Regulation (EU) 2024/2690, with its mapping table', 'grcmanager') }}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    {% if fm.analysis %}
+      {% set analysis = fm.analysis %}
+      <div class="card mb-3 border-primary">
+        <div class="card-header">
+          <h4 class="card-title mb-0"><i class="ti ti-report-search me-1"></i>{{ __('Analysis of the correspondence table "%s"', 'grcmanager')|format(analysis.name) }}</h4>
+        </div>
+        <div class="card-body">
+          <div class="mb-2"><span class="badge bg-azure-subtle text-azure-emphasis">{{ analysis.source }}</span> <i class="ti ti-arrow-right mx-1"></i> <span class="badge bg-purple-subtle text-purple-emphasis">{{ analysis.target }}</span></div>
+          {% if analysis.source_reference or analysis.licence %}
+            <div class="text-secondary small mb-2">
+              {% if analysis.source_reference %}<span class="me-3"><i class="ti ti-book me-1"></i>{{ analysis.source_reference }}</span>{% endif %}
+              {% if analysis.licence %}<span><i class="ti ti-license me-1"></i>{{ analysis.licence }}</span>{% endif %}
+            </div>
+          {% endif %}
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-success-subtle text-success-emphasis fs-5"><i class="ti ti-circle-check me-1"></i>{{ __('%d valid lines', 'grcmanager')|format(analysis.valid) }}</span>
+            <span class="badge {{ analysis.errors is empty ? 'bg-secondary-subtle text-secondary-emphasis' : 'bg-danger-subtle text-danger-emphasis' }} fs-5"><i class="ti ti-circle-x me-1"></i>{{ __('%d rejected lines', 'grcmanager')|format(analysis.errors|length) }}</span>
+          </div>
+          {% for side in [{'verified': analysis.source_verified, 'label': analysis.source}, {'verified': analysis.target_verified, 'label': analysis.target}] %}
+            {% if not side.verified %}
+              <div class="alert alert-warning py-2"><i class="ti ti-alert-triangle me-1"></i>{{ __('The plugin does not know the list of requirements of "%s": its codes are kept as written, without being checked.', 'grcmanager')|format(side.label) }}</div>
+            {% endif %}
+          {% endfor %}
+
+          {% if analysis.errors is not empty %}
+            <div class="alert alert-warning d-block">
+              <h4 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Rejected lines', 'grcmanager') }}</h4>
+              <div class="text-secondary mb-2">{{ __('These lines will not be imported. Correct them in your file and analyse it again, or import the valid lines now.', 'grcmanager') }}</div>
+              <table class="table table-sm mb-0">
+                <thead><tr><th>{{ __('Line', 'grcmanager') }}</th><th>{{ __('Code') }}</th><th>{{ __('Reason', 'grcmanager') }}</th></tr></thead>
+                <tbody>
+                  {% for error in analysis.errors %}
+                    <tr><td>{{ error.line ?: '' }}</td><td>{% if error.code %}<code>{{ error.code }}</code>{% endif %}</td><td>{{ error.message }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+
+          <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            {% if analysis.rows is not empty %}
+              {{ include('@grcmanager/config/blocks/_framework_mapping_rows.html.twig', {'rows': analysis.rows, 'source': analysis.source, 'target': analysis.target, 'fm': fm}) }}
+              {% if analysis.valid > analysis.rows|length %}
+                <div class="text-secondary small mb-2">{{ __('Only the first %d pairs are shown.', 'grcmanager')|format(fm.preview_rows) }}</div>
+              {% endif %}
+              <input type="hidden" name="import_token" value="{{ analysis.token }}">
+              <div class="d-flex gap-2 mt-2">
+                <button type="submit" name="confirm_framework_mapping" value="1" class="btn btn-primary"><i class="ti ti-check me-1"></i>{{ __('Confirm the import', 'grcmanager') }}</button>
+                <button type="submit" name="cancel_framework_mapping" value="1" class="btn btn-outline-secondary">{{ __('Cancel', 'grcmanager') }}</button>
+              </div>
+            {% else %}
+              <div class="alert alert-danger mb-0"><i class="ti ti-file-off me-1"></i>{{ __('No line can be imported: correct the file and analyse it again.', 'grcmanager') }}</div>
+              <button type="submit" name="cancel_framework_mapping" value="1" class="btn btn-outline-secondary mt-2"><i class="ti ti-arrow-left me-1"></i>{{ __('Choose another file', 'grcmanager') }}</button>
+            {% endif %}
+          </form>
+        </div>
+      </div>
+    {% elseif fm.can_create %}
+      <h4><i class="ti ti-file-import me-1"></i>{{ __('Import a correspondence table', 'grcmanager') }}</h4>
+      {% if fm.frameworks|length < 2 %}
+        <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1"></i>{{ __('At least two frameworks must be enabled (or active standards) to link them.', 'grcmanager') }}</div>
+      {% else %}
+        <div class="text-secondary small mb-2">
+          <strong>{{ __('Expected columns', 'grcmanager') }}</strong>
+          <ul class="mb-1">
+            <li><code>source_code</code> : {{ __('code of the requirement in the source framework, required (for example 21.2.a for NIS2)', 'grcmanager') }}</li>
+            <li><code>target_code</code> : {{ __('code of the requirement in the target framework, required; one pair per line', 'grcmanager') }}</li>
+            <li><code>relationship</code> : {{ __('equivalent, subset (the source requirement is covered by the target one), superset (it covers the target one), partial, or empty if the table does not say', 'grcmanager') }}</li>
+            <li><code>comment</code> : {{ __('optional explanation of the pair', 'grcmanager') }}</li>
+          </ul>
+          {{ __('Semicolon or comma separator, UTF-8 encoding (a file saved by Excel is also accepted). %d pairs at most. French column names are accepted too.', 'grcmanager')|format(fm.max_rows) }}
+          <div class="mt-1"><code>source_code;target_code;relationship;comment</code></div>
+        </div>
+        <form method="post" enctype="multipart/form-data" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label required" for="grc-fm-name">{{ __('Name of the table', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-fm-name" name="name" maxlength="255" required placeholder="{{ __('For example: NIS2 to group requirements', 'grcmanager') }}">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label required" for="grc-fm-source">{{ __('Source framework', 'grcmanager') }}</label>
+              <select class="form-select" id="grc-fm-source" name="source_framework" required>
+                <option value="">-----</option>
+                {% for key, label in fm.frameworks %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label required" for="grc-fm-target">{{ __('Target framework', 'grcmanager') }}</label>
+              <select class="form-select" id="grc-fm-target" name="target_framework" required>
+                <option value="">-----</option>
+                {% for key, label in fm.frameworks %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="grc-fm-reference">{{ __('Source of the table', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-fm-reference" name="source_reference" maxlength="255" placeholder="{{ __('Publisher, document or address', 'grcmanager') }}">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="grc-fm-licence">{{ __('Licence of the table', 'grcmanager') }}</label>
+              <input type="text" class="form-control" id="grc-fm-licence" name="licence" maxlength="255" placeholder="{{ __('For example: CC BY 4.0, internal document', 'grcmanager') }}">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label required" for="grc-fm-file">{{ __('CSV file', 'grcmanager') }}</label>
+              <input type="file" class="form-control" id="grc-fm-file" name="mapping_file" accept=".csv,text/csv,.txt" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="grc-fm-comment">{{ __('Comment') }}</label>
+              <textarea class="form-control" id="grc-fm-comment" name="comment" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <button type="submit" name="analyse_framework_mapping" value="1" class="btn btn-primary"><i class="ti ti-report-search me-1"></i>{{ __('Analyse the file', 'grcmanager') }}</button>
+          </div>
+          <div class="form-hint mt-2"><i class="ti ti-shield-check me-1"></i>{{ __('Nothing is saved before you confirm: the analysis first shows the rejected lines and the pairs read.', 'grcmanager') }}</div>
+        </form>
+      {% endif %}
+    {% endif %}
+
+    <h4 class="mt-4"><i class="ti ti-search me-1"></i>{{ __('Correspondences of a requirement', 'grcmanager') }}</h4>
+    <form method="get" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end mb-2">
+      <input type="hidden" name="tab" value="frameworks">
+      <div class="col-md-5">
+        <label class="form-label" for="grc-fm-lookup-framework">{{ __('Framework', 'grcmanager') }}</label>
+        <select class="form-select" id="grc-fm-lookup-framework" name="fm_framework">
+          {% for key, label in fm.frameworks %}<option value="{{ key }}" {{ key == fm.lookup.framework ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="grc-fm-lookup-code">{{ __('Requirement code', 'grcmanager') }}</label>
+        <input type="text" class="form-control" id="grc-fm-lookup-code" name="fm_code" maxlength="50" value="{{ fm.lookup.code }}" placeholder="21.2.a">
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-outline-primary"><i class="ti ti-search me-1"></i>{{ __('Search', 'grcmanager') }}</button>
+      </div>
+    </form>
+    {% if fm.lookup.searched %}
+      {% if fm.lookup.results is empty %}
+        <div class="text-secondary"><i class="ti ti-info-circle me-1"></i>{{ __('No correspondence for %1$s in %2$s.', 'grcmanager')|format(fm.lookup.code, fm.lookup.label) }}</div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter">
+            <thead><tr><th>{{ __('Relationship of %s', 'grcmanager')|format(fm.lookup.code) }}</th><th>{{ __('Framework', 'grcmanager') }}</th><th>{{ __('Requirement', 'grcmanager') }}</th><th>{{ __('Correspondence table', 'grcmanager') }}</th></tr></thead>
+            <tbody>
+              {% for result in fm.lookup.results %}
+                <tr>
+                  {% set rel = fm.relationships[result.relationship] ?? fm.relationships['related'] %}
+                  <td><span class="badge {{ rel.class }} text-nowrap"><i class="{{ rel.icon }} me-1"></i>{{ rel.label }}</span></td>
+                  <td>{{ result.framework_label }}</td>
+                  <td><code>{{ result.code }}</code>{% if result.title %} <span class="text-secondary">{{ result.title }}</span>{% endif %}</td>
+                  <td>{{ result.mapping_name }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    {% endif %}
+
+    <h4 class="mt-4"><i class="ti ti-table me-1"></i>{{ __('Imported correspondence tables', 'grcmanager') }}</h4>
+    {% if fm.tables is empty %}
+      <div class="text-secondary"><i class="ti ti-info-circle me-1"></i>{{ fm.can_create ? __('No correspondence table yet: import one above.', 'grcmanager') : __('No correspondence table yet.', 'grcmanager') }}</div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead><tr>
+            <th>{{ __('Name') }}</th><th>{{ __('Frameworks', 'grcmanager') }}</th><th>{{ __('Pairs', 'grcmanager') }}</th>
+            <th>{{ __('Source and licence', 'grcmanager') }}</th><th>{{ __('Last import', 'grcmanager') }}</th><th></th>
+          </tr></thead>
+          <tbody>
+            {% for table in fm.tables %}
+              <tr>
+                <td><a href="{{ table.view_url }}" class="fw-bold">{{ table.name }}</a></td>
+                <td><span class="badge bg-azure-subtle text-azure-emphasis">{{ table.source }}</span> <i class="ti ti-arrows-exchange mx-1"></i> <span class="badge bg-purple-subtle text-purple-emphasis">{{ table.target }}</span></td>
+                <td>
+                  <div>{{ table.count }}</div>
+                  {% for key, count in table.by_relationship %}<span class="badge {{ fm.relationships[key].class }} me-1" title="{{ fm.relationships[key].label }}"><i class="{{ fm.relationships[key].icon }} me-1"></i>{{ count }}</span>{% endfor %}
+                </td>
+                <td class="small">
+                  {% if table.source_url %}<a href="{{ table.source_url }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link me-1"></i>{{ table.source_reference }}</a>{% elseif table.source_reference %}<i class="ti ti-book me-1"></i>{{ table.source_reference }}{% else %}<span class="text-secondary">{{ __('Source not given', 'grcmanager') }}</span>{% endif %}
+                  <div>{% if table.licence %}<i class="ti ti-license me-1"></i>{{ table.licence }}{% else %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Licence not given', 'grcmanager') }}</span>{% endif %}</div>
+                </td>
+                <td class="text-secondary">{{ table.imported }}</td>
+                <td class="text-nowrap">
+                  <a href="{{ table.view_url }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-list-details me-1"></i>{{ __('Pairs', 'grcmanager') }}</a>
+                  {% if fm.can_purge %}
+                    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="d-inline" data-grc-confirm="{{ __('Delete this correspondence table?', 'grcmanager') }}">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                      <input type="hidden" name="mapping_id" value="{{ table.id }}">
+                      <button type="submit" name="delete_framework_mapping" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete') }}</button>
+                    </form>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    {% if fm.opened %}
+      {% set opened = fm.opened %}
+      <div class="card mt-3 border-azure">
+        <div class="card-header">
+          <h4 class="card-title mb-0"><i class="ti ti-list-details me-1"></i>{{ opened.name }}</h4>
+          <div class="card-actions"><a href="{{ fm.block_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-x me-1"></i>{{ __('Close') }}</a></div>
+        </div>
+        <div class="card-body">
+          {% if opened.comment %}<div class="text-secondary mb-2">{{ opened.comment|nl2br }}</div>{% endif %}
+          {{ include('@grcmanager/config/blocks/_framework_mapping_rows.html.twig', {'rows': opened.rows, 'source': opened.source, 'target': opened.target, 'fm': fm}) }}
+          {% if opened.count > opened.rows|length %}
+            <div class="text-secondary small">{{ __('Only the first %d pairs are shown.', 'grcmanager')|format(fm.preview_rows) }}</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
