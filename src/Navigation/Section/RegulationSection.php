@@ -84,25 +84,35 @@ final class RegulationSection extends AbstractSection
 
     public static function pages(): array
     {
+        // Issue #1448 : registres nationaux de NIS2 repliés sous un onglet (barre de 7 onglets au plus,
+        // avec la page des correspondances entre référentiels).
+        $national = __('National implementation', 'grcmanager');
+
         return [
             FrameworkAssessment::class,
             self::RECYF => [
-                'title'     => RecyfRequirement::getTypeName(2),
-                'page'      => '/plugins/grcmanager/front/recyfrequirement.php',
-                'icon'      => 'ti ti-flag',
-                'rights_of' => RecyfRequirement::class,
+                'title'          => RecyfRequirement::getTypeName(2),
+                'page'           => '/plugins/grcmanager/front/recyfrequirement.php',
+                'icon'           => 'ti ti-flag',
+                'rights_of'      => RecyfRequirement::class,
+                'tab_group'      => $national,
+                'tab_group_icon' => 'ti ti-flag',
             ],
             self::ACN => [
-                'title'     => AcnRequirement::getTypeName(2),
-                'page'      => '/plugins/grcmanager/front/acnrequirement.php',
-                'icon'      => 'ti ti-flag',
-                'rights_of' => AcnRequirement::class,
+                'title'          => AcnRequirement::getTypeName(2),
+                'page'           => '/plugins/grcmanager/front/acnrequirement.php',
+                'icon'           => 'ti ti-flag',
+                'rights_of'      => AcnRequirement::class,
+                'tab_group'      => $national,
+                'tab_group_icon' => 'ti ti-flag',
             ],
             self::DL125 => [
-                'title'     => Dl125Requirement::getTypeName(2),
-                'page'      => '/plugins/grcmanager/front/dl125requirement.php',
-                'icon'      => 'ti ti-flag',
-                'rights_of' => Dl125Requirement::class,
+                'title'          => Dl125Requirement::getTypeName(2),
+                'page'           => '/plugins/grcmanager/front/dl125requirement.php',
+                'icon'           => 'ti ti-flag',
+                'rights_of'      => Dl125Requirement::class,
+                'tab_group'      => $national,
+                'tab_group_icon' => 'ti ti-flag',
             ],
         ];
     }
