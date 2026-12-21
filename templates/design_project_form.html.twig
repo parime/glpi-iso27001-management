@@ -1,0 +1,133 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1690 : fiche d'un dossier de conception et développement (ISO 9001, 8.3) : avancement des étapes,
+   planification, éléments d'entrée et de sortie, non-conformité liée. Les revues, vérifications,
+   validations et modifications sont dans l'onglet suivant. Voir DesignProject::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+
+   <div class="col-12 mb-3" id="grc-design-steps">
+      <div class="card card-sm">
+         <div class="card-body">
+            <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+               <h4 class="mb-0"><i class="ti ti-route me-1" aria-hidden="true"></i>{{ __('Steps of the design (ISO 9001, clause 8.3)', 'grcmanager') }}</h4>
+               <span class="badge bg-{{ progress == 100 ? 'green' : 'blue' }}-subtle text-{{ progress == 100 ? 'green' : 'blue' }}-emphasis">{{ __('%d%% of the steps done', 'grcmanager')|format(progress) }}</span>
+            </div>
+            <ul class="list-unstyled mb-1 row">
+               {% for step in checklist %}
+                  <li class="col-md-6 col-lg-4">
+                     {% if step.done %}
+                        <i class="ti ti-circle-check text-green me-1" aria-hidden="true"></i><span class="visually-hidden">{{ __('Done', 'grcmanager') }}:</span>
+                     {% else %}
+                        <i class="ti ti-circle-dashed text-muted me-1" aria-hidden="true"></i><span class="visually-hidden">{{ __('To do', 'grcmanager') }}:</span>
+                     {% endif %}
+                     {{ step.label }} <span class="text-muted small">({{ step.clause }})</span>
+                  </li>
+               {% endfor %}
+            </ul>
+            <div class="form-hint">{{ __('Reviews, verifications, validations and design changes are recorded in the next tab; evidence (minutes, test reports, plans) is attached in the Documents tab. The design can be set to completed once every step is done.', 'grcmanager') }}</div>
+         </div>
+      </div>
+   </div>
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ __('Product or service designed', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Product or service', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. new customer portal, managed backup offer, version 2 of the badge reader.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id_manager', item.fields['users_id_manager'], __('Design manager', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+   }) }}
+   {% if can_view_projects %}
+      {{ fields.dropdownField('Project', 'projects_id', item.fields['projects_id'], __('GLPI project', 'grcmanager'), {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('Optional: the GLPI project that carries the schedule, the tasks and the team.', 'grcmanager')),
+      }) }}
+      {% if glpi_project is not null %}
+         <div class="col-12 mb-2">
+            <a href="{{ glpi_project.url }}"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Open the GLPI project: %s', 'grcmanager')|format(glpi_project.name) }}</a>
+            <span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ __('%d%% done', 'grcmanager')|format(glpi_project.percent) }}</span>
+         </div>
+      {% endif %}
+   {% endif %}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status'), {
+      'add_field_html': hints.hint(__('The status never changes by itself. Completed requires every step of the design to be done.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ __('Planning', 'grcmanager') }} <span class="text-muted small">(8.3.2)</span></h4>
+   </div>
+   {{ fields.dateField('start_date', item.fields['start_date'], __('Start date')) }}
+   {{ fields.dateField('target_date', item.fields['target_date'], __('Target date', 'grcmanager')) }}
+   {{ fields.textareaField('planned_stages', item.fields['planned_stages'], __('Planned stages and controls', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Stages of the design, when the reviews, verifications and validations take place, who is responsible, the resources needed.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('participants', item.fields['participants'], __('People and teams involved', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Internal teams, suppliers, customers or users involved, and how they work together.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ __('Design inputs', 'grcmanager') }} <span class="text-muted small">(8.3.3)</span></h4>
+   </div>
+   {{ fields.textareaField('inputs', item.fields['inputs'], __('Design inputs', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Functional and performance requirements, legal and regulatory requirements, standards the organisation committed to, lessons from previous designs, possible consequences of failure.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Design outputs', 'grcmanager') }} <span class="text-muted small">(8.3.5)</span></h4>
+   </div>
+   {{ fields.textareaField('outputs', item.fields['outputs'], __('Design outputs', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What the design produced (specifications, plans, procedures, acceptance criteria) and how it meets the inputs.', 'grcmanager')),
+   }) }}
+
+   {% if not is_new %}
+      <div class="col-12 mt-3 mb-2">
+         <h4 class="mb-0"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Nonconformity and corrective action', 'grcmanager') }}</h4>
+      </div>
+      {% if nc is not null %}
+         <div class="col-12 mb-2">
+            <div class="card card-sm">
+               <div class="card-body">
+                  <a href="{{ nc.url }}" class="fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ nc.name }}</a>
+                  {% if nc.status %}<span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ nc.status }}</span>{% endif %}
+                  <div class="small text-muted mt-1">
+                     {{ __('Corrective action: %s', 'grcmanager')|format(nc.corrective_action ?: __('not defined yet', 'grcmanager')) }}
+                  </div>
+               </div>
+            </div>
+         </div>
+      {% endif %}
+      {{ fields.dropdownArrayField('nonconformities_id', item.fields['nonconformities_id'], nonconformities, __('Linked nonconformity', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Link an existing nonconformity when a review, verification or validation found a problem to correct.', 'grcmanager')),
+      }) }}
+      {% if can_create_nc %}
+         <div class="col-12 mb-2">
+            <button type="submit" name="create_nonconformity" value="1" class="btn btn-outline-warning"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Create the nonconformity', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Creates a nonconformity attached to ISO 9001 (clause 8.3) to follow the corrective action. Save your changes first.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}
