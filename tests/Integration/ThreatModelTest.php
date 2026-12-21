@@ -97,9 +97,15 @@ final class ThreatModelTest extends GrcmanagerIntegrationTestCase
         $visibleRisk = (int) (new Risk())->add([
             'title' => 'PHPU-1688-RISK-' . $this->suffix, 'entities_id' => $this->entity,
         ]);
+        // Risk::add() refuse une entité hors de la session : le risque caché est créé pendant que
+        // l'entité cachée est active, puis la session revient à la seule entité de test.
+        $_SESSION['glpiactiveentities'] = [$this->entity, $this->hiddenEntity];
+        $_SESSION['glpiactiveentities_string'] = self::entitiesString([$this->entity, $this->hiddenEntity]);
         $hiddenRisk = (int) (new Risk())->add([
             'title' => 'PHPU-1688-HIDDEN-' . $this->suffix, 'entities_id' => $this->hiddenEntity,
         ]);
+        $_SESSION['glpiactiveentities'] = [$this->entity];
+        $_SESSION['glpiactiveentities_string'] = self::entitiesString([$this->entity]);
         $this->assertGreaterThan(0, $visibleRisk);
         $this->assertGreaterThan(0, $hiddenRisk);
 
