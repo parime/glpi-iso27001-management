@@ -455,4 +455,63 @@ final class VeeamClientTest extends TestCase
         self::assertSame(['1.3-rev0', '1.3-rev2'], VeeamClient::versionList(' 1.3-rev0,1.3-rev2 , 1.3-rev0, x, 1.3'));
         self::assertSame([], VeeamClient::versionList(''));
     }
+    /**
+     * Issue #1735 : page d'erreur d'un proxy Squid (en-têtes X-Squid-Error et Via, corps HTML), telle
+     * que relevée dans l'issue : ce n'est pas une réponse de Veeam, qui répond en JSON.
+     */
+    public function testProxyAnswersAreRecognized(): void
+    {
+        $squid = ['content-type' => 'text/html;charset=utf-8', 'x-squid-error' => 'ERR_CONNECT_FAIL 110'];
+        $html = '<!DOCTYPE html><html><head><title>ERROR</title></head></html>';
+        self::assertTrue(VeeamClient::isProxyAnswer(502, $squid, $html));
+        self::assertTrue(VeeamClient::isProxyAnswer(403, ['x-squid-error' => 'ERR_ACCESS_DENIED 0'], $html));
+        self::assertTrue(VeeamClient::isProxyAnswer(504, ['via' => '1.1 proxy.exemple.test'], ''));
+        self::assertTrue(VeeamClient::isProxyAnswer(503, [], '  ' . $html));
+        // Réponses de Veeam : JSON, ou code qui n'est pas celui d'une passerelle.
+        self::assertFalse(VeeamClient::isProxyAnswer(502, ['content-type' => 'application/json'], '{"error":"x"}'));
+        self::assertFalse(VeeamClient::isProxyAnswer(500, ['content-type' => 'text/html'], $html));
+        self::assertFalse(VeeamClient::isProxyAnswer(401, ['via' => '1.1 proxy.exemple.test'], ''));
+    }
+
+    /**
+     * Issue #1735 : derrière le proxy de GLPI, une page 502 du proxy donne l'erreur « proxy » (plus
+     * celle de la révision de l'API), avec le diagnostic ; avec l'option sans proxy, la même réponse
+     * n'est pas attribuée au proxy de GLPI.
+     */
+    public function testGatewayPageBehindTheGlpiProxyIsAProxyError(): void
+    {
+        $previous = $GLOBALS['CFG_GLPI'] ?? null;
+        $GLOBALS['CFG_GLPI'] = ['proxy_name' => 'proxy.exemple.test', 'proxy_port' => 3128];
+        try {
+            $squid = static fn (): array => [
+                'status'      => 502,
+                'body'        => '<!DOCTYPE html><html><head><title>ERROR: The requested URL could not be '
+                    . 'retrieved</title></head></html>',
+                'retry_after' => 0,
+                'error'       => 'http_status: HTTP 502',
+                'headers'     => [
+                    'Content-Type'  => 'text/html;charset=utf-8',
+                    'X-Squid-Error' => 'ERR_CONNECT_FAIL 110',
+                ],
+            ];
+            $proxied = new VeeamClient(self::BASE, self::USER, self::PASSWORD, '1.3-rev2', $squid);
+            self::assertSame(VeeamClient::ERROR_PROXY, $proxied->test());
+            self::assertSame(VeeamClient::ERROR_PROXY, $proxied->fetch(self::NOW)['error']);
+            $diagnostic = $proxied->diagnostic();
+            self::assertSame(502, $diagnostic['status']);
+            self::assertTrue($diagnostic['proxy']);
+            self::assertStringContainsString('<!DOCTYPE html>', $diagnostic['answer']);
+            self::assertSame('1.3-rev2', $proxied->usedApiVersion());
+
+            $direct = new VeeamClient(self::BASE, self::USER, self::PASSWORD, '1.3-rev2', $squid, true);
+            self::assertSame(VeeamClient::ERROR_STATUS, $direct->test());
+            self::assertFalse($direct->diagnostic()['proxy']);
+        } finally {
+            if ($previous === null) {
+                unset($GLOBALS['CFG_GLPI']);
+            } else {
+                $GLOBALS['CFG_GLPI'] = $previous;
+            }
+        }
+    }
 }

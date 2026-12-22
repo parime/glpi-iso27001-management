@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "The GLPI proxy could not reach the Veeam server: tick \"Do not use the GLPI proxy\" in the Veeam connector settings if the server has an internal address, or check the proxy."
+msgstr "Serwer proxy GLPI nie mógł połączyć się z serwerem Veeam: zaznacz „Nie używaj serwera proxy GLPI” w ustawieniach konektora Veeam, jeśli serwer ma adres wewnętrzny, lub sprawdź serwer proxy."
+
+msgid "Do not use the GLPI proxy"
+msgstr "Nie używaj serwera proxy GLPI"
+
+msgid "Tick it when the Veeam server has an internal address that the proxy set in GLPI cannot reach: GLPI then calls it directly. The other checks of outgoing connections still apply."
+msgstr "Zaznacz, gdy serwer Veeam ma adres wewnętrzny, do którego serwer proxy ustawiony w GLPI nie może dotrzeć: GLPI łączy się wtedy z nim bezpośrednio. Pozostałe kontrole połączeń wychodzących nadal obowiązują."
+
+msgid "A proxy is set in GLPI"
+msgstr "W GLPI ustawiono serwer proxy"
