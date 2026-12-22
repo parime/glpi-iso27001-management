@@ -278,6 +278,10 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
             (new \GLPIKey())->getFields(),
             'Colonne du secret déclarée dans Hooks::SECURED_FIELDS.'
         );
+        // La commande de changement de clé rechiffre aussi une valeur vide : pas un secret enregistré.
+        $this->assertFalse(VirtualizationConnections::hasStoredSecret(''));
+        $this->assertFalse(VirtualizationConnections::hasStoredSecret((string) (new \GLPIKey())->encrypt('')));
+        $this->assertTrue(VirtualizationConnections::hasStoredSecret((string) (new \GLPIKey())->encrypt('secret-fictif')));
     }
 
     public function testReadMatchesVmsAndReportsTheGaps(): void

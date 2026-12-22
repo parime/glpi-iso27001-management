@@ -110,11 +110,20 @@ final class VirtualizationConnections
             'url'               => (string) $row['url'],
             'identity'          => (string) $row['identity'],
             // Seulement sa présence : le secret chiffré ne sort jamais d'ici, sauf pour l'appel.
-            'has_secret'        => (string) ($row['secret'] ?? '') !== '',
+            'has_secret'        => self::hasStoredSecret((string) ($row['secret'] ?? '')),
             'verify_tls'        => (int) $row['verify_tls'] !== 0,
             'use_common_entity' => (int) $row['use_common_entity'] !== 0,
             'entities_id'       => (int) $row['entities_id'],
         ];
+    }
+
+    /**
+     * Vrai si un secret est enregistré. La commande de changement de clé de GLPI rechiffre aussi une
+     * valeur vide (connexion sans secret) : seul le secret déchiffré compte.
+     */
+    public static function hasStoredSecret(string $stored): bool
+    {
+        return $stored !== '' && (string) (new GLPIKey())->decrypt($stored) !== '';
     }
 
     /** Nom du produit (non traduit). */
