@@ -29,7 +29,7 @@ final class EdrTableSchema
     /**
      * Crée la table des propositions si elle n'existe pas.
      */
-    public static function createProposals(
+    public static function createProposalTable(
         string $table,
         int $externalIdLength,
         string $agentComment,

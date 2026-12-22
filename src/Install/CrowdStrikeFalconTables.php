@@ -41,7 +41,7 @@ final class CrowdStrikeFalconTables implements FeatureTables
     {
         global $DB;
 
-        EdrTableSchema::createProposals(
+        EdrTableSchema::createProposalTable(
             self::ALERTS,
             255,
             'agent_id = device_id du poste',
