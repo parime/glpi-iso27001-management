@@ -365,8 +365,7 @@ final class MockCrowdStrikeFalcon
         int $severity,
         int $daysAgo,
         string $link
-    ): array
-    {
+    ): array {
         $cid = 'c0000000000000000000000000000850';
 
         return [
