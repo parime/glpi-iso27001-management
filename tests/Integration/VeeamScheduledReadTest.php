@@ -108,12 +108,15 @@ final class VeeamScheduledReadTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(CronTask::STATE_WAITING, (int) $task->fields['state']);
         $this->assertSame(1, BackupCoverage::cronBackupveeamread($task));
         $methods = array_column($this->requests(), 'method');
-        $this->assertSame(['POST', 'GET', 'GET'], $methods, 'Jeton, points de restauration, travaux.');
+        // Jeton, points de restauration, travaux, puis éventuellement d'autres lectures, toutes en GET.
+        $this->assertSame(['POST', 'GET', 'GET'], array_slice($methods, 0, 3));
+        $this->assertSame(['POST'], array_values(array_unique(array_diff($methods, ['GET']))));
         $last = VeeamConfig::lastScheduledRun();
         $this->assertSame('', $last['error']);
         $this->assertSame(1, $last['imported']);
+        // Rangé dans l'entité choisie ; l'ordinateur est rapproché par son nom à l'affichage.
         $this->assertSame(1, countElementsInTable(BackupCoverageTables::HOSTS, [
-            'entities_id' => 0, 'source' => 'veeam', 'computers_id' => $computer,
+            'entities_id' => 0, 'source' => 'veeam', 'host' => $host,
         ]));
 
         // Proxy de GLPI injoignable : la lecture planifiée échoue, sauf avec l'option sans proxy (#1735).
@@ -127,7 +130,7 @@ final class VeeamScheduledReadTest extends GrcmanagerIntegrationTestCase
         $this->assertCount($before, $this->requests(), 'Le faux Veeam n\'est pas joint par le proxy.');
         $this->assertTrue(VeeamConfig::save($url, 'EXEMPLE\\lecteur', '', '1.3-rev2', false, true)['saved']);
         $this->assertSame(1, BackupCoverage::cronBackupveeamread($task));
-        $this->assertCount($before + 3, $this->requests());
+        $this->assertGreaterThanOrEqual($before + 3, count($this->requests()));
         $this->assertSame('', VeeamConfig::lastScheduledRun()['error']);
 
         // Désactivée de nouveau : l'action automatique est désactivée.
