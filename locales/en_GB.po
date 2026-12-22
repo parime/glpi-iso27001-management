@@ -66267,6 +66267,9 @@ msgstr ""
 "the server, which refused the revision %2$s chosen in the settings. Choose "
 "%1$s and save to use it directly."
 
+msgid "Not saved: enter the secret again, the address of the server changed."
+msgstr "Not saved: enter the secret again, the address of the server changed."
+
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
 

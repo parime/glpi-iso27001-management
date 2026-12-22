@@ -63013,3 +63013,6 @@ msgstr ""
 "Conexão com o Veeam bem-sucedida com a revisão %1$s da API REST anunciada "
 "pelo servidor, que recusou a revisão %2$s escolhida nas configurações. "
 "Escolha %1$s e salve para usá-la diretamente."
+
+msgid "Not saved: enter the secret again, the address of the server changed."
+msgstr "Não salvo: digite o segredo novamente, o endereço do servidor mudou."
