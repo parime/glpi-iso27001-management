@@ -117,18 +117,9 @@ final class SectionRightsTables implements FeatureTables
 
             return;
         }
-        $superAdmins = $DB->request([
-            'SELECT' => ['id'],
-            'FROM'   => 'glpi_profiles',
-            'WHERE'  => ['name' => 'Super-Admin'],
-        ]);
-        foreach ($superAdmins as $row) {
-            $DB->update(
-                'glpi_profilerights',
-                ['rights' => SectionRights::bits($right)],
-                ['profiles_id' => (int) $row['id'], 'name' => $right]
-            );
-        }
+        // Issue #1717 : profil d'id 4 et profil de la personne qui installe (avant : profil nommé
+        // « Super-Admin », introuvable s'il avait été renommé).
+        InitialRights::grant($right, SectionRights::bits($right));
     }
 
     /**

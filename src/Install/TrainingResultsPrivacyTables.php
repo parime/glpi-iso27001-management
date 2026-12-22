@@ -52,17 +52,12 @@ final class TrainingResultsPrivacyTables implements FeatureTables
                 $readers[] = (int) $row['profiles_id'];
             }
         }
-        $superAdmins = $DB->request([
-            'SELECT' => ['id'],
-            'FROM'   => 'glpi_profiles',
-            'WHERE'  => ['name' => 'Super-Admin'],
-        ]);
-        foreach ($superAdmins as $row) {
-            $readers[] = (int) $row['id'];
-        }
         foreach (array_unique($readers) as $profileId) {
             $DB->update('glpi_profilerights', ['rights' => READ], ['profiles_id' => $profileId, 'name' => $right]);
         }
+        // Issue #1717 : profil d'id 4 et profil de la personne qui installe (avant : profil nommé
+        // « Super-Admin », introuvable s'il avait été renommé).
+        InitialRights::grant($right, READ);
     }
 
     public static function uninstall(Migration $migration): void

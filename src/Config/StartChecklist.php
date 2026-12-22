@@ -23,6 +23,7 @@ use Config;
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\AuditTeam;
 use GlpiPlugin\Grcmanager\ControlWording;
+use GlpiPlugin\Grcmanager\Install\InitialRights;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\IsmsRoles;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig;
@@ -140,21 +141,12 @@ final class StartChecklist
      */
     private static function profileRightsGiven(): bool
     {
-        global $DB;
-
-        $superAdmins = [];
-        $profiles = $DB->request([
-            'SELECT' => ['id'],
-            'FROM'   => Profile::getTable(),
-            'WHERE'  => ['name' => 'Super-Admin'],
-        ]);
-        foreach ($profiles as $row) {
-            $superAdmins[] = (int) $row['id'];
-        }
-        $where = ['name' => Installer::RIGHT_NAME, 'rights' => ['>', 0]];
-        if ($superAdmins !== []) {
-            $where['NOT'] = ['profiles_id' => $superAdmins];
-        }
+        // Issue #1717 : le Super-Admin est reconnu à son id, même renommé.
+        $where = [
+            'name'   => Installer::RIGHT_NAME,
+            'rights' => ['>', 0],
+            'NOT'    => ['profiles_id' => InitialRights::SUPER_ADMIN_PROFILE],
+        ];
 
         return countElementsInTable('glpi_profilerights', $where) > 0;
     }
