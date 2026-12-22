@@ -460,7 +460,15 @@ final class Http
             $options['no_proxy'] = '*';
         }
         try {
-            $response = self::glpi12Client($bypassProxy)->request($method, $url, $options);
+            // Sans proxy (#1735) : 4e paramètre $bypass_proxy du constructeur quand le cœur le propose
+            // (il décide alors lui-même des réseaux privés pour ce contexte), sinon l'option no_proxy
+            // de la requête suffit.
+            $constructor = new \ReflectionMethod(\Glpi\Toolbox\HttpClient::class, '__construct');
+            $withBypass = $bypassProxy && $constructor->getNumberOfParameters() >= 4;
+            $client = $withBypass
+                ? new \Glpi\Toolbox\HttpClient(self::CONTEXT, [], false, true)
+                : new \Glpi\Toolbox\HttpClient(self::CONTEXT);
+            $response = $client->request($method, $url, $options);
         } catch (\Throwable $e) {
             // Le client du cœur lève une exception pour toute réponse 3xx, 4xx ou 5xx, qui porte la
             // réponse (interface HttpExceptionInterface de Symfony) ; sinon, échec réseau.
@@ -481,21 +489,6 @@ final class Http
             'retry_after' => (int) ($responseHeaders['retry-after'][0] ?? 0),
             'headers'     => $first,
         ];
-    }
-
-    /**
-     * Client du cœur GLPI 12. Sans proxy (#1735) : 4e paramètre $bypass_proxy du constructeur quand
-     * le cœur le propose (il décide alors lui-même des réseaux privés pour ce contexte), sinon
-     * l'option no_proxy de la requête suffit.
-     */
-    private static function glpi12Client(bool $bypassProxy): \Glpi\Toolbox\HttpClient
-    {
-        $constructor = new \ReflectionMethod(\Glpi\Toolbox\HttpClient::class, '__construct');
-        if ($bypassProxy && $constructor->getNumberOfParameters() >= 4) {
-            return new \Glpi\Toolbox\HttpClient(self::CONTEXT, [], false, true);
-        }
-
-        return new \Glpi\Toolbox\HttpClient(self::CONTEXT);
     }
 
     /**
