@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 00:22+0000\n"
+"POT-Creation-Date: 2026-12-22 03:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -9896,51 +9896,51 @@ msgstr ""
 msgid "Settings saved. They are now in %s."
 msgstr ""
 
-#: src/Config/StartChecklist.php:190 templates/_evidence_sources.html.twig
+#: src/Config/StartChecklist.php:182 templates/_evidence_sources.html.twig
 msgid "Open the setting"
 msgstr ""
 
-#: src/Config/StartChecklist.php:196
+#: src/Config/StartChecklist.php:188
 msgid "Choose the standards to manage"
 msgstr ""
 
-#: src/Config/StartChecklist.php:203
+#: src/Config/StartChecklist.php:195
 msgid "Choose the frameworks"
 msgstr ""
 
-#: src/Config/StartChecklist.php:210
+#: src/Config/StartChecklist.php:202
 msgid "Validate the risk matrix"
 msgstr ""
 
-#: src/Config/StartChecklist.php:217
+#: src/Config/StartChecklist.php:209
 msgid "Give the rights to a profile"
 msgstr ""
 
-#: src/Config/StartChecklist.php:220
+#: src/Config/StartChecklist.php:212
 msgid "Open the profiles"
 msgstr ""
 
-#: src/Config/StartChecklist.php:224
+#: src/Config/StartChecklist.php:216
 msgid "Choose the CISO group"
 msgstr ""
 
-#: src/Config/StartChecklist.php:231
+#: src/Config/StartChecklist.php:223
 msgid "Choose the group of each role"
 msgstr ""
 
-#: src/Config/StartChecklist.php:238
+#: src/Config/StartChecklist.php:230
 msgid "Test at least one connector"
 msgstr ""
 
-#: src/Config/StartChecklist.php:245
+#: src/Config/StartChecklist.php:237
 msgid "Scope the Statement of Applicability"
 msgstr ""
 
-#: src/Config/StartChecklist.php:248 src/Menu.php:37
+#: src/Config/StartChecklist.php:240 src/Menu.php:37
 msgid "GRC & Compliance"
 msgstr ""
 
-#: src/Config/StartChecklist.php:256
+#: src/Config/StartChecklist.php:248
 msgid "Open the screen"
 msgstr ""
 
