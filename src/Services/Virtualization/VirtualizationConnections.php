@@ -50,6 +50,11 @@ final class VirtualizationConnections
     public const ERROR_SOURCE = 'source';
     public const ERROR_LIMIT = 'limit';
     public const ERROR_NOT_FOUND = 'not_found';
+    /** Issue #1635 : adresse changée sans nouveau secret (il ne part pas vers un autre serveur). */
+    public const ERROR_SECRET_REQUIRED = 'secret_required';
+
+    /** Colonne chiffrée par GLPIKey (Hooks::SECURED_FIELDS : reprise par le changement de clé de GLPI). */
+    public const SECURED_FIELDS = [VirtualizationTables::CONNECTIONS . '.secret'];
 
     /**
      * Connexions, par produit puis par nom.
@@ -105,11 +110,20 @@ final class VirtualizationConnections
             'url'               => (string) $row['url'],
             'identity'          => (string) $row['identity'],
             // Seulement sa présence : le secret chiffré ne sort jamais d'ici, sauf pour l'appel.
-            'has_secret'        => (string) ($row['secret'] ?? '') !== '',
+            'has_secret'        => self::hasStoredSecret((string) ($row['secret'] ?? '')),
             'verify_tls'        => (int) $row['verify_tls'] !== 0,
             'use_common_entity' => (int) $row['use_common_entity'] !== 0,
             'entities_id'       => (int) $row['entities_id'],
         ];
+    }
+
+    /**
+     * Vrai si un secret est enregistré. La commande de changement de clé de GLPI rechiffre aussi une
+     * valeur vide (connexion sans secret) : seul le secret déchiffré compte.
+     */
+    public static function hasStoredSecret(string $stored): bool
+    {
+        return $stored !== '' && (string) (new GLPIKey())->decrypt($stored) !== '';
     }
 
     /** Nom du produit (non traduit). */
@@ -264,6 +278,14 @@ final class VirtualizationConnections
             }
         }
         $secret = trim((string) ($input['secret'] ?? ''));
+        // Le secret enregistré ne part jamais vers une autre adresse que celle pour laquelle il a été saisi :
+        // une adresse changée (même serveur écrit autrement accepté) exige de le saisir à nouveau.
+        if (
+            $current !== null && $current['has_secret'] && $secret === '' && empty($input['clear_secret'])
+            && Rules::normalizeBaseUrl($url, true) !== Rules::normalizeBaseUrl($current['url'], true)
+        ) {
+            return $refused(self::ERROR_SECRET_REQUIRED);
+        }
         if (!empty($input['clear_secret']) && ($current['has_secret'] ?? false)) {
             $values['secret'] = '';
             $changes['secret'] = 'changed';

@@ -359,6 +359,10 @@ function plugin_init_grcmanager(): void
         // Issue #1480 : clé d'accès et clé secrète de l'API de Tenable Security Center (lecture seule).
         \GlpiPlugin\Grcmanager\Services\TenableSc\TenableScConfig::SECURED
     );
+    // Issue #1635 : secret de chaque connexion de virtualisation, chiffré par GLPIKey dans sa table ;
+    // déclaré pour que la commande de changement de clé de GLPI le rechiffre.
+    $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] =
+        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections::SECURED_FIELDS;
     // Issue #836 : onglet « Supervision Zabbix » sur les ordinateurs, les matériels réseau et les
     // processus métier (lecture seule).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ZabbixMonitoring::class, [

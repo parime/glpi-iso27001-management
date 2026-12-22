@@ -325,6 +325,14 @@ final class ConnectorSettingsBlocksTest extends GrcmanagerIntegrationTestCase
         self::assertSame(1, $refused['errors']);
         self::assertSame('grc@pve!lecture', VirtualizationConnections::get($pve['id'])['identity']);
 
+        // Autre serveur sans nouveau secret : refusé, le secret enregistré ne part pas ailleurs.
+        $moved = $this->submit(VirtualizationConnectorBlock::class, [
+            'save_virt_connection' => '1', 'virt_connection_id' => (string) $pve['id'],
+            'virt_url_host' => 'autre.example.test', 'virt_url_port' => '8006', 'virt_identity' => 'grc@pve!lecture',
+        ]);
+        self::assertSame(1, $moved['errors']);
+        self::assertSame('https://pve.example.test:8006', VirtualizationConnections::get($pve['id'])['url']);
+
         $this->submit(VirtualizationConnectorBlock::class, [
             'add_virt_connection' => '1',
             'virt_source'         => 'vcenter',
