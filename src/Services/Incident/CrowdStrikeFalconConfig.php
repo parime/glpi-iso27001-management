@@ -19,9 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
-use Config;
-use GLPIKey;
-use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
 
 /**
  * Issue #850 : réglages du connecteur CrowdStrike Falcon (contexte plugin:grcmanager).
@@ -60,30 +58,28 @@ final class CrowdStrikeFalconConfig
 
     public static function isEnabled(): bool
     {
-        return (self::values()[self::ENABLED_KEY] ?? '0') === '1';
+        return self::store()->isOn(self::ENABLED_KEY);
     }
 
     public static function cloud(): string
     {
-        return CrowdStrikeFalconClient::normalizeCloud(self::values()[self::CLOUD_KEY] ?? '')
+        return CrowdStrikeFalconClient::normalizeCloud(self::store()->text(self::CLOUD_KEY))
             ?? CrowdStrikeFalconClient::DEFAULT_CLOUD;
     }
 
     public static function clientId(): string
     {
-        return (string) (self::values()[self::CLIENT_ID_KEY] ?? '');
+        return self::store()->text(self::CLIENT_ID_KEY);
     }
 
     public static function hasSecret(): bool
     {
-        return (self::values()[self::SECRET_KEY] ?? '') !== '';
+        return self::store()->text(self::SECRET_KEY) !== '';
     }
 
     public static function secret(): string
     {
-        $stored = (string) (self::values()[self::SECRET_KEY] ?? '');
-
-        return $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored);
+        return self::store()->decrypted(self::SECRET_KEY);
     }
 
     /** Identifiant et secret présents : la connexion peut être testée. */
@@ -94,12 +90,12 @@ final class CrowdStrikeFalconConfig
 
     public static function entityId(): int
     {
-        return max(0, (int) (self::values()[self::ENTITY_KEY] ?? 0));
+        return self::store()->positive(self::ENTITY_KEY);
     }
 
     public static function timeout(): int
     {
-        return CrowdStrikeFalconClient::normalizeTimeout(self::values()[self::TIMEOUT_KEY] ?? '');
+        return CrowdStrikeFalconClient::normalizeTimeout(self::store()->text(self::TIMEOUT_KEY));
     }
 
     public static function client(): CrowdStrikeFalconClient
@@ -110,7 +106,7 @@ final class CrowdStrikeFalconConfig
     /** Date de départ des alertes (FIRST_RUN_DAYS jours en arrière à la première lecture). */
     public static function alertsSince(): string
     {
-        $value = (string) (self::values()[self::ALERTS_SINCE_KEY] ?? '');
+        $value = self::store()->text(self::ALERTS_SINCE_KEY);
         if ($value !== '') {
             return $value;
         }
@@ -121,7 +117,7 @@ final class CrowdStrikeFalconConfig
 
     public static function setAlertsSince(string $date): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [self::ALERTS_SINCE_KEY => $date]);
+        self::store()->write([self::ALERTS_SINCE_KEY => $date]);
     }
 
     /**
@@ -129,9 +125,7 @@ final class CrowdStrikeFalconConfig
      */
     public static function lastRun(): ?array
     {
-        $run = json_decode((string) (self::values()[self::LAST_RUN_KEY] ?? ''), true);
-
-        return is_array($run) && isset($run['date'], $run['steps']) && is_array($run['steps']) ? $run : null;
+        return self::store()->run(self::LAST_RUN_KEY);
     }
 
     /**
@@ -139,10 +133,7 @@ final class CrowdStrikeFalconConfig
      */
     public static function setLastRun(array $steps): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [self::LAST_RUN_KEY => (string) json_encode([
-            'date'  => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-            'steps' => $steps,
-        ])]);
+        self::store()->writeRun(self::LAST_RUN_KEY, $steps);
     }
 
     /**
@@ -152,13 +143,7 @@ final class CrowdStrikeFalconConfig
      */
     public static function saveChecks(array $results, string $date): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [
-            self::CHECKS_KEY => EdrPrerequisites::encode(
-                array_keys(CrowdStrikeFalconClient::PERMISSIONS),
-                $results,
-                $date
-            ),
-        ]);
+        self::store()->writeChecks(self::CHECKS_KEY, CrowdStrikeFalconClient::PERMISSIONS, $results, $date);
     }
 
     /**
@@ -169,10 +154,7 @@ final class CrowdStrikeFalconConfig
      */
     public static function checks(): array
     {
-        return EdrPrerequisites::decode(
-            (string) (self::values()[self::CHECKS_KEY] ?? ''),
-            CrowdStrikeFalconClient::PERMISSIONS
-        );
+        return self::store()->readChecks(self::CHECKS_KEY, CrowdStrikeFalconClient::PERMISSIONS);
     }
 
     /**
@@ -221,7 +203,7 @@ final class CrowdStrikeFalconConfig
         }
         $configured = $clientId !== '' && (trim($secret) !== '' || (!$clearSecret && self::hasSecret()));
         $values[self::ENABLED_KEY] = $enabled && $configured ? '1' : '0';
-        Config::setConfigurationValues(self::CONTEXT, $values);
+        self::store()->write($values);
 
         return array_filter([
             'falcon_enabled'     => $before['enabled'] !== self::isEnabled() ? (int) self::isEnabled() : null,
@@ -233,12 +215,9 @@ final class CrowdStrikeFalconConfig
         ], static fn ($value): bool => $value !== null);
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private static function values(): array
+    private static function store(): EdrConfigStore
     {
-        return Config::getConfigurationValues(self::CONTEXT, [
+        return new EdrConfigStore([
             self::ENABLED_KEY, self::CLOUD_KEY, self::CLIENT_ID_KEY, self::SECRET_KEY, self::ENTITY_KEY,
             self::ALERTS_SINCE_KEY, self::LAST_RUN_KEY, self::TIMEOUT_KEY, self::CHECKS_KEY,
         ]);

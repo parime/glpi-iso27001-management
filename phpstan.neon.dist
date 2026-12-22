@@ -147,6 +147,8 @@ parameters:
         # propositions (trait utilisé par les classes CommonDBTM des connecteurs), même raison.
         - src/Services/Incident/Edr/EdrComputerMatcher.php
         - src/Services/Incident/Edr/EdrProposalWorkflow.php
+        # Issue #850 : lecture et écriture communes des réglages EDR (Config, GLPIKey).
+        - src/Services/Incident/Edr/EdrConfigStore.php
         # Issue #1225 : réglages du connecteur Mantra (Config, GLPIKey), même raison.
         - src/Services/Training/MantraConfig.php
         # Security-incident module absorbed from glpi-security-incidents (ROADMAP.md "Version

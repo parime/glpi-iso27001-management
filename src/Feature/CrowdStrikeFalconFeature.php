@@ -114,41 +114,25 @@ final class CrowdStrikeFalconFeature implements ControlEvidenceProvider, AssetSe
         if ($device !== null && (string) $device['agent_version'] !== '') {
             $facts[] = sprintf(__('Falcon sensor version: %s', 'grcmanager'), (string) $device['agent_version']);
         }
-        if ($pending > 0) {
-            return [
-                'status'  => Rules::STATUS_CRITICAL,
-                'summary' => sprintf(
-                    __('%d CrowdStrike Falcon alerts waiting to be reviewed for this computer.', 'grcmanager'),
-                    $pending
-                ),
-                'facts'   => $facts,
-                'url'     => $url,
-            ];
-        }
-        if ($device === null) {
-            return [
-                'status'  => Rules::STATUS_WARNING,
-                'summary' => __('No CrowdStrike Falcon host matched this computer.', 'grcmanager'),
-                'url'     => $url,
-            ];
-        }
-        if ((int) $device['is_active'] !== 1) {
-            return [
-                'status'  => Rules::STATUS_WARNING,
-                'summary' => __(
-                    'CrowdStrike Falcon has not seen this computer recently: it may no longer be protected.',
-                    'grcmanager'
-                ),
-                'facts'   => $facts,
-                'url'     => $url,
-            ];
-        }
+        [$status, $summary] = match (true) {
+            $pending > 0 => [Rules::STATUS_CRITICAL, sprintf(
+                __('%d CrowdStrike Falcon alerts waiting to be reviewed for this computer.', 'grcmanager'),
+                $pending
+            )],
+            $device === null => [
+                Rules::STATUS_WARNING,
+                __('No CrowdStrike Falcon host matched this computer.', 'grcmanager'),
+            ],
+            (int) $device['is_active'] !== 1 => [Rules::STATUS_WARNING, __(
+                'CrowdStrike Falcon has not seen this computer recently: it may no longer be protected.',
+                'grcmanager'
+            )],
+            default => [
+                Rules::STATUS_OK,
+                __('Seen recently by CrowdStrike Falcon, no alert waiting.', 'grcmanager'),
+            ],
+        };
 
-        return [
-            'status'  => Rules::STATUS_OK,
-            'summary' => __('Seen recently by CrowdStrike Falcon, no alert waiting.', 'grcmanager'),
-            'facts'   => $facts,
-            'url'     => $url,
-        ];
+        return ['status' => $status, 'summary' => $summary, 'facts' => $facts, 'url' => $url];
     }
 }

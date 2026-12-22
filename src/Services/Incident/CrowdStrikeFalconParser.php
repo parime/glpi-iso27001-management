@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrValues;
+
 /**
  * Issue #850 : lecture des réponses des API de CrowdStrike Falcon. Fonctions pures, sans base ni
  * réseau : chaque objet est ramené à un tableau de chaînes bornées ; un objet sans identifiant est
@@ -43,7 +45,7 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
 final class CrowdStrikeFalconParser
 {
     /** Longueur maximale gardée pour un champ texte. */
-    public const MAX_LENGTH = 1000;
+    public const MAX_LENGTH = EdrValues::MAX_LENGTH;
 
     /**
      * Jeton d'accès de la réponse du service OAuth2, ou null si absent.
@@ -118,23 +120,23 @@ final class CrowdStrikeFalconParser
      */
     public static function device(array $item): ?array
     {
-        $id = self::str($item, 'device_id');
+        $id = EdrValues::str($item, 'device_id');
         if ($id === '') {
             return null;
         }
-        $os = self::str($item, 'os_product_name');
+        $os = EdrValues::str($item, 'os_product_name');
         if ($os === '') {
-            $os = trim(self::str($item, 'platform_name') . ' ' . self::str($item, 'os_version'));
+            $os = trim(EdrValues::str($item, 'platform_name') . ' ' . EdrValues::str($item, 'os_version'));
         }
 
         return [
             'device_id'     => mb_substr($id, 0, 64),
-            'computer_name' => mb_substr(self::str($item, 'hostname'), 0, 255),
-            'serial'        => mb_substr(self::str($item, 'serial_number'), 0, 255),
+            'computer_name' => mb_substr(EdrValues::str($item, 'hostname'), 0, 255),
+            'serial'        => mb_substr(EdrValues::str($item, 'serial_number'), 0, 255),
             'os'            => mb_substr($os, 0, 255),
-            'agent_version' => mb_substr(self::str($item, 'agent_version'), 0, 64),
-            'last_seen'     => self::str($item, 'last_seen'),
-            'status'        => mb_substr(self::str($item, 'status'), 0, 32),
+            'agent_version' => mb_substr(EdrValues::str($item, 'agent_version'), 0, 64),
+            'last_seen'     => EdrValues::str($item, 'last_seen'),
+            'status'        => mb_substr(EdrValues::str($item, 'status'), 0, 32),
         ];
     }
 
@@ -148,43 +150,43 @@ final class CrowdStrikeFalconParser
      */
     public static function alert(array $item): ?array
     {
-        $id = self::str($item, 'composite_id');
+        $id = EdrValues::str($item, 'composite_id');
         if ($id === '') {
             return null;
         }
-        $severity = self::str($item, 'severity_name');
+        $severity = EdrValues::str($item, 'severity_name');
         if ($severity === '') {
-            $severity = self::str($item, 'severity');
+            $severity = EdrValues::str($item, 'severity');
         }
-        $title = self::str($item, 'display_name');
+        $title = EdrValues::str($item, 'display_name');
         if ($title === '') {
-            $title = self::str($item, 'name');
+            $title = EdrValues::str($item, 'name');
         }
-        $technique = self::str($item, 'technique_id');
-        $techniqueName = self::str($item, 'technique');
-        $file = self::str($item, 'filepath');
+        $technique = EdrValues::str($item, 'technique_id');
+        $techniqueName = EdrValues::str($item, 'technique');
+        $file = EdrValues::str($item, 'filepath');
 
-        return self::bounded([
+        return EdrValues::bounded([
             'kind'           => 'alert',
             'alert_id'       => $id,
-            'detected_at'    => self::str($item, 'created_timestamp'),
+            'detected_at'    => EdrValues::str($item, 'created_timestamp'),
             'title'          => $title !== '' ? $title : $id,
-            'classification' => self::str($item, 'description'),
+            'classification' => EdrValues::str($item, 'description'),
             'hostname'       => '',
-            'agent_id'       => self::str($item, 'agent_id'),
-            'username'       => self::str($item, 'user_name'),
+            'agent_id'       => EdrValues::str($item, 'agent_id'),
+            'username'       => EdrValues::str($item, 'user_name'),
             'severity'       => $severity,
-            'tactic'         => self::str($item, 'tactic'),
+            'tactic'         => EdrValues::str($item, 'tactic'),
             'technique'      => $technique !== '' ? trim($technique . ' ' . $techniqueName) : $techniqueName,
-            'command_line'   => self::str($item, 'cmdline'),
-            'sha256'         => self::str($item, 'sha256'),
-            'md5'            => self::str($item, 'md5'),
-            'file_name'      => $file !== '' ? $file : self::str($item, 'filename'),
+            'command_line'   => EdrValues::str($item, 'cmdline'),
+            'sha256'         => EdrValues::str($item, 'sha256'),
+            'md5'            => EdrValues::str($item, 'md5'),
+            'file_name'      => $file !== '' ? $file : EdrValues::str($item, 'filename'),
             'ip'             => '',
             'domain'         => '',
             'url'            => '',
-            'console_url'    => self::consoleUrl(self::str($item, 'falcon_host_link')),
-            'status'         => self::str($item, 'status'),
+            'console_url'    => self::consoleUrl(EdrValues::str($item, 'falcon_host_link')),
+            'status'         => EdrValues::str($item, 'status'),
         ]);
     }
 
@@ -213,31 +215,6 @@ final class CrowdStrikeFalconParser
      */
     public static function apiDate(string $date): string
     {
-        try {
-            $value = new \DateTimeImmutable($date, new \DateTimeZone('UTC'));
-        } catch (\Exception) {
-            $value = new \DateTimeImmutable('@0');
-        }
-
-        return $value->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z');
-    }
-
-    /**
-     * @param array<string, string> $values
-     * @return array<string, string>
-     */
-    private static function bounded(array $values): array
-    {
-        return array_map(static fn (string $value): string => mb_substr($value, 0, self::MAX_LENGTH), $values);
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     */
-    private static function str(array $data, string $key): string
-    {
-        $value = $data[$key] ?? null;
-
-        return is_scalar($value) && !is_bool($value) ? trim((string) $value) : '';
+        return EdrValues::utc($date);
     }
 }

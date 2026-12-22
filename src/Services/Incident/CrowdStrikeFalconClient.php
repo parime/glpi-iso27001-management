@@ -20,7 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
 use Closure;
-use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrHttpCaller;
 
 /**
  * Issue #850 : client en LECTURE SEULE des API de CrowdStrike Falcon. Liste fermée d'opérations
@@ -56,8 +56,9 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * Le secret n'est envoyé qu'au service de jeton du cloud choisi, dans le corps de la requête ; le
  * jeton obtenu n'est gardé qu'en mémoire pour le passage en cours. Ni l'un ni l'autre n'apparaît
  * dans une adresse ou un message d'erreur. Les adresses sont fixées par la documentation (seul le
- * cloud se choisit). Les appels passent par Http::send() (#658 : proxy de GLPI, délai, adresses
- * internes refusées, redirections refusées). Le transport est injectable pour les tests.
+ * cloud se choisit). Les appels passent par EdrHttpCaller, donc par Http::send() (#658 : proxy
+ * de GLPI, délai, adresses internes refusées, redirections refusées). Le transport est injectable
+ * pour les tests.
  *
  * Erreurs non bloquantes : la lecture en cours s'arrête et reprend au passage suivant ; rien
  * n'est levé.
@@ -107,17 +108,15 @@ final class CrowdStrikeFalconClient
     /** Identifiants d'alertes demandés par page (valeur par défaut de la documentation). */
     public const ALERTS_PAGE = 100;
 
-    public const ERROR_UNAUTHORIZED = 'unauthorized';
-    public const ERROR_FORBIDDEN = 'forbidden';
-    public const ERROR_NOT_FOUND = 'not_found';
-    public const ERROR_RATE_LIMITED = 'rate_limited';
-    public const ERROR_UNREACHABLE = 'unreachable';
-    /** Adresse interne refusée par Http::send(). */
-    public const ERROR_INTERNAL = 'internal_address';
+    public const ERROR_UNAUTHORIZED = EdrHttpCaller::ERROR_UNAUTHORIZED;
+    public const ERROR_FORBIDDEN = EdrHttpCaller::ERROR_FORBIDDEN;
+    public const ERROR_NOT_FOUND = EdrHttpCaller::ERROR_NOT_FOUND;
+    public const ERROR_RATE_LIMITED = EdrHttpCaller::ERROR_RATE_LIMITED;
+    public const ERROR_UNREACHABLE = EdrHttpCaller::ERROR_UNREACHABLE;
+    public const ERROR_INTERNAL = EdrHttpCaller::ERROR_INTERNAL;
     public const ERROR_INVALID = 'invalid_response';
-    public const ERROR_STATUS = 'http_error';
-    /** 500, 502, 503 ou 504. */
-    public const ERROR_UNAVAILABLE = 'unavailable';
+    public const ERROR_STATUS = EdrHttpCaller::ERROR_STATUS;
+    public const ERROR_UNAVAILABLE = EdrHttpCaller::ERROR_UNAVAILABLE;
     /** Cloud absent de la liste publiée. */
     public const ERROR_CLOUD = 'bad_cloud';
 
@@ -131,18 +130,13 @@ final class CrowdStrikeFalconClient
     public const MIN_TIMEOUT = 5;
     public const MAX_TIMEOUT = 300;
 
-    /** @var Transport */
-    private Closure $transport;
-
-    /** @var Closure(int): void */
-    private Closure $sleeper;
+    private readonly EdrHttpCaller $http;
 
     private readonly int $timeout;
 
     private readonly string $cloud;
 
     private ?string $accessToken = null;
-    private float $lastCall = 0.0;
 
     /**
      * @param Transport|null $transport Transport HTTP (Http::send() par défaut)
@@ -158,21 +152,7 @@ final class CrowdStrikeFalconClient
     ) {
         $this->cloud = self::normalizeCloud($cloud) ?? '';
         $this->timeout = self::normalizeTimeout($timeout);
-        $seconds = $this->timeout;
-        $this->transport = $transport ?? static function (
-            string $method,
-            string $url,
-            array $headers,
-            ?string $body
-        ) use ($seconds): array {
-            $error = null;
-            $response = Http::send($method, $url, $headers, $error, $seconds, $body);
-
-            return $response + ['error' => (string) $error];
-        };
-        $this->sleeper = $sleeper ?? static function (int $microseconds): void {
-            usleep($microseconds);
-        };
+        $this->http = new EdrHttpCaller($this->timeout, $transport, $sleeper, self::MIN_INTERVAL_US);
     }
 
     public function timeout(): int
@@ -439,16 +419,7 @@ final class CrowdStrikeFalconClient
 
     public static function errorOf(int $status): string
     {
-        return match (true) {
-            $status >= 200 && $status < 300 => '',
-            $status === 0                   => self::ERROR_UNREACHABLE,
-            $status === 401                 => self::ERROR_UNAUTHORIZED,
-            $status === 403                 => self::ERROR_FORBIDDEN,
-            $status === 404                 => self::ERROR_NOT_FOUND,
-            $status === 429                 => self::ERROR_RATE_LIMITED,
-            in_array($status, [500, 502, 503, 504], true) => self::ERROR_UNAVAILABLE,
-            default                         => self::ERROR_STATUS,
-        };
+        return EdrHttpCaller::statusError($status);
     }
 
     /**
@@ -456,34 +427,15 @@ final class CrowdStrikeFalconClient
      */
     private function errorOfResult(array $result): string
     {
-        $transportError = (string) ($result['error'] ?? '');
-        if (
-            $result['status'] === 0
-            && (
-                str_starts_with($transportError, Http::ERROR_INTERNAL)
-                || str_starts_with($transportError, Http::ERROR_GLPI_CONTEXT)
-            )
-        ) {
-            return self::ERROR_INTERNAL;
-        }
-
-        return self::errorOf($result['status']);
+        return EdrHttpCaller::resultError($result);
     }
 
     /**
-     * Un appel, espacé d'au moins MIN_INTERVAL_US du précédent.
-     *
      * @param array<string, string> $headers
      * @return HttpResult
      */
     private function call(string $method, string $url, array $headers, ?string $body): array
     {
-        $elapsed = (int) ((microtime(true) - $this->lastCall) * 1000000);
-        if ($this->lastCall > 0 && $elapsed < self::MIN_INTERVAL_US) {
-            ($this->sleeper)(self::MIN_INTERVAL_US - $elapsed);
-        }
-        $this->lastCall = microtime(true);
-
-        return ($this->transport)($method, $url, $headers, $body);
+        return $this->http->call($method, $url, $headers, $body);
     }
 }

@@ -69,6 +69,9 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
         CrowdStrikeFalconClient::ERROR_UNAVAILABLE, CrowdStrikeFalconClient::ERROR_CLOUD, self::SKIPPED,
     ];
 
+    /** Champs du poste lus tels quels par le parseur. */
+    private const DEVICE_FIELDS = ['device_id', 'computer_name', 'serial', 'os', 'agent_version', 'status'];
+
     /** Propositions affichées au plus dans l'écran de vérification. */
     public const MAX_SHOWN = 200;
 
@@ -179,59 +182,34 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
      */
     public static function syncDevices(CrowdStrikeFalconClient $client): array
     {
-        global $DB;
-
-        $seen = [];
+        $kept = [];
         $new = 0;
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
         $activeSince = date('Y-m-d H:i:s', strtotime($now) - CrowdStrikeFalconConfig::ACTIVE_DAYS * 86400);
-        $onItems = static function (array $items) use (&$seen, &$new, $DB, $now, $activeSince): void {
+        $fetch = $client->fetchDevices(static function (array $items) use (&$kept, &$new, $now, $activeSince): void {
             foreach ($items as $item) {
                 $device = CrowdStrikeFalconParser::device($item);
                 if ($device === null) {
                     continue;
                 }
-                $computerId = self::matchComputer($device['computer_name'], $device['serial']);
                 $lastSeen = EdrCsvImport::parseDate($device['last_seen']);
-                $row = [
-                    'device_id'     => $device['device_id'],
-                    'computer_name' => $device['computer_name'],
-                    'serial'        => $device['serial'],
-                    'os'            => $device['os'],
-                    'agent_version' => $device['agent_version'],
-                    'status'        => $device['status'],
-                    'is_active'     => $lastSeen !== null && strcmp($lastSeen, $activeSince) >= 0 ? 1 : 0,
-                    'last_seen'     => $lastSeen,
-                    'computers_id'  => $computerId,
-                    'entities_id'   => self::entityFor($computerId),
-                    'date_mod'      => $now,
-                ];
-                $existing = $DB->request([
-                    'SELECT' => ['id'],
-                    'FROM'   => self::AGENTS_TABLE,
-                    'WHERE'  => ['device_id' => $device['device_id']],
-                ])->current();
-                if ($existing !== null) {
-                    $DB->update(self::AGENTS_TABLE, $row, ['id' => (int) $existing['id']]);
-                    $seen[] = (int) $existing['id'];
-                } else {
-                    $DB->insert(self::AGENTS_TABLE, $row);
-                    $seen[] = (int) $DB->insertId();
-                    $new++;
-                }
+                $computerId = self::matchComputer($device['computer_name'], $device['serial']);
+                $saved = self::upsertEdrAgent('device_id', [
+                    'is_active'    => $lastSeen !== null && strcmp($lastSeen, $activeSince) >= 0 ? 1 : 0,
+                    'last_seen'    => $lastSeen,
+                    'computers_id' => $computerId,
+                    'entities_id'  => self::entityFor($computerId),
+                    'date_mod'     => $now,
+                ] + array_intersect_key($device, array_flip(self::DEVICE_FIELDS)));
+                $kept[] = $saved['id'];
+                $new += $saved['new'] ? 1 : 0;
             }
-        };
-        $fetch = $client->fetchDevices($onItems);
+        });
         if ($fetch['complete']) {
-            $DB->delete(self::AGENTS_TABLE, $seen === [] ? ['id' => ['>', 0]] : ['NOT' => ['id' => $seen]]);
+            self::forgetUnseenAgents($kept);
         }
 
-        return [
-            'items'    => $fetch['items'],
-            'new'      => $new,
-            'complete' => $fetch['complete'],
-            'error'    => $fetch['error'],
-        ];
+        return self::edrStepResult($fetch, $new);
     }
 
     /**
@@ -266,12 +244,7 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
             CrowdStrikeFalconConfig::setAlertsSince($latest);
         }
 
-        return [
-            'items'    => $fetch['items'],
-            'new'      => $new,
-            'complete' => $fetch['complete'],
-            'error'    => $fetch['error'],
-        ];
+        return self::edrStepResult($fetch, $new);
     }
 
     /**
@@ -282,40 +255,14 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
      */
     public static function propose(array $proposal): bool
     {
-        global $DB;
-
         $alertId = mb_substr($proposal['alert_id'], 0, 255);
-        if (
-            countElementsInTable(self::getTable(), ['external_id' => $alertId]) > 0
-            || countElementsInTable(SecurityIncidentEdrImport::getAlertsTable(), ['alert_id' => $alertId]) > 0
-        ) {
+        if (self::isKnownEdrAlert($alertId)) {
             return false;
         }
         $device = self::deviceOf($proposal['agent_id']);
         $proposal['hostname'] = $device['computer_name'];
-        $computerId = $device['computers_id'];
-        $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
 
-        return $DB->insert(self::getTable(), [
-            'external_id'   => $alertId,
-            'kind'          => 'alert',
-            'name'          => mb_substr(
-                $proposal['title'] !== '' ? $proposal['title'] : 'CrowdStrike Falcon: ' . $proposal['hostname'],
-                0,
-                255
-            ),
-            'detected_at'   => EdrCsvImport::parseDate($proposal['detected_at']),
-            'severity'      => EdrCsvImport::severity($proposal['severity']),
-            'hostname'      => mb_substr($proposal['hostname'], 0, 255),
-            'username'      => mb_substr($proposal['username'], 0, 255),
-            'agent_id'      => mb_substr($proposal['agent_id'], 0, 64),
-            'computers_id'  => $computerId,
-            'entities_id'   => self::entityFor($computerId),
-            'data'          => (string) json_encode($proposal, JSON_UNESCAPED_UNICODE),
-            'status'        => self::STATUS_PENDING,
-            'date_creation' => $now,
-            'date_mod'      => $now,
-        ]) !== false;
+        return self::storeEdrProposal($proposal, $alertId, 'CrowdStrike Falcon', $device['computers_id']);
     }
 
     /**
@@ -463,18 +410,11 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
             return;
         }
         $steps = self::synchronize(CrowdStrikeFalconConfig::client());
-        $errors = array_filter(
-            array_column($steps, 'error'),
-            static fn (string $error): bool => $error !== '' && $error !== self::SKIPPED
-        );
-        Session::addMessageAfterRedirect(htmlescape(sprintf(
+        self::reportEdrRun($steps, sprintf(
             __('CrowdStrike Falcon read: %1$d new alert(s) to review, %2$d host(s).', 'grcmanager'),
             $steps['alerts']['new'],
             $steps['devices']['items']
-        )), false, $errors === [] ? INFO : WARNING);
-        foreach (array_unique($errors) as $error) {
-            Session::addMessageAfterRedirect(htmlescape(self::errorLabel($error)), false, WARNING);
-        }
+        ), self::SKIPPED);
     }
 
     /**
