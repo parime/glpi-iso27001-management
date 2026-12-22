@@ -32,22 +32,6 @@ final class BackupCoverageFeature implements
     ControlEvidenceProvider,
     PageHelpProvider
 {
-    /**
-     * Issue #958 : taux d'actifs critiques avec une sauvegarde récente, à côté des actifs critiques
-     * sans journalisation (A.8.13 près de A.8.15 et A.8.16).
-     */
-    public static function dashboardCards(): array
-    {
-        return [
-            'grcmanager_backup_critical_recent' => [
-                'widgettype' => ['bigNumber'],
-                'label'      => __('Critical assets with a recent backup (%)', 'grcmanager'),
-                'provider'   => BackupCoverage::class . '::criticalRecentBackupCard',
-                'after'      => 'grcmanager_log_critical_without_logs',
-            ],
-        ];
-    }
-
     public static function pageHelp(): array
     {
         return [
@@ -100,5 +84,21 @@ final class BackupCoverageFeature implements
     public static function controlEvidence(string $code): ?array
     {
         return BackupCoverage::evidence($code);
+    }
+
+    /**
+     * Issue #958 : taux d'actifs critiques avec une sauvegarde récente, à côté des actifs critiques
+     * sans journalisation (A.8.13 près de A.8.15 et A.8.16).
+     */
+    public static function dashboardCards(): array
+    {
+        return [
+            'grcmanager_backup_critical_recent' => [
+                'widgettype' => ['bigNumber'],
+                'label'      => __('Critical assets with a recent backup (%)', 'grcmanager'),
+                'provider'   => BackupCoverage::class . '::criticalRecentBackupCard',
+                'after'      => 'grcmanager_log_critical_without_logs',
+            ],
+        ];
     }
 }
