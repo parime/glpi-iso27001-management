@@ -132,7 +132,8 @@ final class Http
         string $url,
         bool $resolve = true,
         ?bool $allowPrivate = null,
-        ?string &$resolvedIp = null
+        ?string &$resolvedIp = null,
+        bool $bypassProxy = false
     ): ?string {
         $resolvedIp = null;
         $parts = parse_url(trim($url));
@@ -172,7 +173,7 @@ final class Http
         $ips = self::resolve($host);
         if ($ips === []) {
             // Derrière un proxy, c'est lui qui résout : le serveur GLPI peut ne pas connaître le nom.
-            return self::usesProxy() ? null : self::ERROR_UNRESOLVED;
+            return self::usesProxy() && !$bypassProxy ? null : self::ERROR_UNRESOLVED;
         }
         if (!$allowPrivate) {
             foreach ($ips as $ip) {
@@ -199,6 +200,10 @@ final class Http
      * $responseHeaders (#917) : en-têtes de la réponse, noms en minuscules, valeurs multiples
      * jointes par « , » comme le permet la RFC 9110 (en-têtes Link de la pagination d'Okta,
      * X-Rate-Limit-Reset…).
+     * $bypassProxy (#1735) : appel direct, sans le proxy réglé dans GLPI (serveur à une adresse
+     * interne que le proxy ne joint pas), seulement sur option explicite de l'administrateur pour ce
+     * connecteur ; tous les autres contrôles restent appliqués, l'adresse est alors résolue et
+     * épinglée comme sans proxy.
      *
      * @param array<string, string> $headers
      * @param array<string, string>|null $responseHeaders
@@ -213,7 +218,8 @@ final class Http
         int $timeout = self::DEFAULT_TIMEOUT,
         ?string $body = null,
         bool $verifyTls = true,
-        ?array &$responseHeaders = null
+        ?array &$responseHeaders = null,
+        bool $bypassProxy = false
     ): array {
         $error = null;
         $responseHeaders = [];
@@ -221,7 +227,7 @@ final class Http
 
         $allowPrivate = self::allowsPrivateNetworks();
         $pinnedIp = null;
-        $refusal = self::checkUrl($url, true, $allowPrivate, $pinnedIp);
+        $refusal = self::checkUrl($url, true, $allowPrivate, $pinnedIp, $bypassProxy);
         if ($refusal !== null) {
             $error = $refusal;
             if ($refusal === self::ERROR_ALLOWLIST) {
@@ -249,14 +255,14 @@ final class Http
             }
         }
         // Épinglage sur l'adresse contrôlée (sans proxy : avec un proxy, c'est lui qui se connecte).
-        $pin = $pinnedIp !== null && !self::usesProxy() ? $pinnedIp : null;
+        $pin = $pinnedIp !== null && (!self::usesProxy() || $bypassProxy) ? $pinnedIp : null;
         $method = strtoupper($method);
         $timeout = max(1, $timeout);
 
         try {
             $response = $glpi12
-                ? self::sendWithGlpi12($method, $url, $host, $pin, $sent, $timeout, $body, $verifyTls)
-                : self::sendWithGlpi11($method, $url, $host, $pin, $sent, $timeout, $body, $verifyTls);
+                ? self::sendWithGlpi12($method, $url, $host, $pin, $sent, $timeout, $body, $verifyTls, $bypassProxy)
+                : self::sendWithGlpi11($method, $url, $host, $pin, $sent, $timeout, $body, $verifyTls, $bypassProxy);
         } catch (\Throwable $e) {
             $error = self::ERROR_TRANSPORT . ': ' . $e->getMessage();
 
@@ -426,7 +432,8 @@ final class Http
         array $headers,
         int $timeout,
         ?string $body = null,
-        bool $verifyTls = true
+        bool $verifyTls = true,
+        bool $bypassProxy = false
     ): array {
         if (!class_exists(\Glpi\Toolbox\HttpClient::class)) {
             throw new \LogicException('Glpi\Toolbox\HttpClient is not available.');
@@ -447,8 +454,21 @@ final class Http
             $options['verify_peer'] = false;
             $options['verify_host'] = false;
         }
+        if ($bypassProxy) {
+            // Option no_proxy « * » de Symfony HttpClient : aucun proxy pour cette requête, même celui du
+            // cœur (que le constructeur du cœur règle sinon dans les options du client).
+            $options['no_proxy'] = '*';
+        }
         try {
-            $response = (new \Glpi\Toolbox\HttpClient(self::CONTEXT))->request($method, $url, $options);
+            // Sans proxy (#1735) : 4e paramètre $bypass_proxy du constructeur quand le cœur le propose
+            // (il décide alors lui-même des réseaux privés pour ce contexte), sinon l'option no_proxy
+            // de la requête suffit.
+            $constructor = new \ReflectionMethod(\Glpi\Toolbox\HttpClient::class, '__construct');
+            $withBypass = $bypassProxy && $constructor->getNumberOfParameters() >= 4;
+            $client = $withBypass
+                ? new \Glpi\Toolbox\HttpClient(self::CONTEXT, [], false, true)
+                : new \Glpi\Toolbox\HttpClient(self::CONTEXT);
+            $response = $client->request($method, $url, $options);
         } catch (\Throwable $e) {
             // Le client du cœur lève une exception pour toute réponse 3xx, 4xx ou 5xx, qui porte la
             // réponse (interface HttpExceptionInterface de Symfony) ; sinon, échec réseau.
@@ -483,7 +503,8 @@ final class Http
         array $headers,
         int $timeout,
         ?string $body = null,
-        bool $verifyTls = true
+        bool $verifyTls = true,
+        bool $bypassProxy = false
     ): array {
         $options = [
             'headers'         => $headers,
@@ -505,7 +526,15 @@ final class Http
                 ];
             }
         }
-        $response = \Toolbox::getGuzzleClient(['timeout' => $timeout])->request($method, $url, $options);
+        $client = ['timeout' => $timeout];
+        if ($bypassProxy) {
+            // #1735 : « proxy_excluded » de Toolbox::getGuzzleClient() (GLPI 11.0.x récents) et, pour
+            // toutes les versions, option proxy vide de la requête : CURLOPT_PROXY "" désactive tout
+            // proxy, y compris celui des variables d'environnement.
+            $client['proxy_excluded'] = true;
+            $options['proxy'] = '';
+        }
+        $response = \Toolbox::getGuzzleClient($client)->request($method, $url, $options);
         $first = [];
         foreach ($response->getHeaders() as $name => $values) {
             $first[strtolower((string) $name)] = implode(', ', array_map('strval', (array) $values));
@@ -531,6 +560,12 @@ final class Http
         }
 
         return array_values(array_unique(array_map('strval', $ips)));
+    }
+
+    /** Un proxy est-il réglé dans GLPI (Configuration > Générale > Proxy) ? */
+    public static function proxyConfigured(): bool
+    {
+        return self::usesProxy();
     }
 
     private static function usesProxy(): bool
