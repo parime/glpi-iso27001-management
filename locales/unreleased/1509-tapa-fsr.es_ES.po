@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "At the latest"
+msgstr "A más tardar"
+
+msgid "Certificate number"
+msgstr "Número del certificado"
+
+msgid "Certification deadlines"
+msgstr "Plazos de la certificación"
+
+msgid "Certification scheme"
+msgstr "Modalidad de certificación"
+
+msgid "Corrective action (SCAR) raised by the auditor: answer within %1$d business days with the planned actions, and close it within %2$d days at most, unless a waiver is granted. Record it as a nonconformity linked to the TAPA standard."
+msgstr "Acción correctiva (SCAR) emitida por el auditor: responda en un plazo de %1$d días hábiles con las acciones previstas y ciérrela en %2$d días como máximo, salvo que se conceda una exención. Regístrela como no conformidad vinculada a la norma TAPA."
+
+msgid "Date of the certificate"
+msgstr "Fecha del certificado"
+
+msgid "End of validity of the certificate"
+msgstr "Fin de validez del certificado"
+
+msgid "Enter the date of the certificate to compute the deadlines."
+msgstr "Introduzca la fecha del certificado para calcular los plazos."
+
+msgid "FSR requirements"
+msgstr "Requisitos FSR"
+
+msgid "For example FSR 2023."
+msgstr "Por ejemplo FSR 2023."
+
+msgid "Framework holding your FSR requirements"
+msgstr "Marco que contiene sus requisitos FSR"
+
+msgid "Interim audit, anniversary %d"
+msgstr "Auditoría intermedia, aniversario %d"
+
+msgid "Level A: elevated security protection"
+msgstr "Nivel A: protección de seguridad elevada"
+
+msgid "Level B: moderate security protection"
+msgstr "Nivel B: protección de seguridad moderada"
+
+msgid "Level C: standard security protection"
+msgstr "Nivel C: protección de seguridad estándar"
+
+msgid "Multi-site certification (audit by a certification body)"
+msgstr "Certificación multisitio (auditoría por un organismo de certificación)"
+
+msgid "No framework chosen: import your FSR requirements as a custom framework, then choose it above."
+msgstr "Ningún marco elegido: importe sus requisitos FSR como marco personalizado y luego elíjalo arriba."
+
+msgid "Recertification audit recommended"
+msgstr "Auditoría de recertificación recomendada"
+
+msgid "Self-certification (level C only)"
+msgstr "Autocertificación (solo nivel C)"
+
+msgid "Self-certification only leads to level C: choose level C or another scheme."
+msgstr "La autocertificación solo conduce al nivel C: elija el nivel C u otra modalidad."
+
+msgid "Single-site certification (audit by a certification body)"
+msgstr "Certificación de un solo sitio (auditoría por un organismo de certificación)"
+
+msgid "TAPA FSR"
+msgstr "TAPA FSR"
+
+msgid "TAPA FSR certification of the site"
+msgstr "Certificación TAPA FSR del sitio"
+
+msgid "TAPA certification saved."
+msgstr "Certificación TAPA guardada."
+
+msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
+msgstr "Los requisitos TAPA FSR están reservados a los miembros de TAPA: importe los suyos como marco personalizado y luego elíjalo aquí. La evaluación de seguridad física terminada del sitio sirve como auditoría intermedia anual. La próxima evaluación del sitio retoma estos ajustes."
+
+msgid "The certificate is valid for three years without extension. Each interim audit is due at the anniversary of the certificate and submitted at the latest %d days later; it counts as done when a completed assessment of the site falls in that period. The recertification audit is recommended three months before the end of validity."
+msgstr "El certificado es válido tres años, sin prórroga. Cada auditoría intermedia vence en el aniversario del certificado y se entrega como máximo %d días después; cuenta como hecha cuando una evaluación terminada del sitio cae en ese periodo. Se recomienda la auditoría de recertificación tres meses antes del fin de la validez."
+
+msgid "Upcoming"
+msgstr "Próximo"
+
+msgid "Version of the standard"
+msgstr "Versión de la norma"

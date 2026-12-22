@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "At the latest"
+msgstr "Al più tardi"
+
+msgid "Certificate number"
+msgstr "Numero del certificato"
+
+msgid "Certification deadlines"
+msgstr "Scadenze della certificazione"
+
+msgid "Certification scheme"
+msgstr "Modalità di certificazione"
+
+msgid "Corrective action (SCAR) raised by the auditor: answer within %1$d business days with the planned actions, and close it within %2$d days at most, unless a waiver is granted. Record it as a nonconformity linked to the TAPA standard."
+msgstr "Azione correttiva (SCAR) emessa dall'auditor: rispondete entro %1$d giorni lavorativi con le azioni previste e chiudetela entro %2$d giorni al massimo, salvo deroga concessa. Registratela come non conformità collegata alla norma TAPA."
+
+msgid "Date of the certificate"
+msgstr "Data del certificato"
+
+msgid "End of validity of the certificate"
+msgstr "Fine della validità del certificato"
+
+msgid "Enter the date of the certificate to compute the deadlines."
+msgstr "Inserite la data del certificato per calcolare le scadenze."
+
+msgid "FSR requirements"
+msgstr "Requisiti FSR"
+
+msgid "For example FSR 2023."
+msgstr "Ad esempio FSR 2023."
+
+msgid "Framework holding your FSR requirements"
+msgstr "Framework che contiene i vostri requisiti FSR"
+
+msgid "Interim audit, anniversary %d"
+msgstr "Audit intermedio, anniversario %d"
+
+msgid "Level A: elevated security protection"
+msgstr "Livello A: protezione di sicurezza elevata"
+
+msgid "Level B: moderate security protection"
+msgstr "Livello B: protezione di sicurezza moderata"
+
+msgid "Level C: standard security protection"
+msgstr "Livello C: protezione di sicurezza standard"
+
+msgid "Multi-site certification (audit by a certification body)"
+msgstr "Certificazione multisito (audit di un organismo di certificazione)"
+
+msgid "No framework chosen: import your FSR requirements as a custom framework, then choose it above."
+msgstr "Nessun framework scelto: importate i vostri requisiti FSR come framework personalizzato, poi sceglietelo sopra."
+
+msgid "Recertification audit recommended"
+msgstr "Audit di ricertificazione consigliato"
+
+msgid "Self-certification (level C only)"
+msgstr "Autocertificazione (solo livello C)"
+
+msgid "Self-certification only leads to level C: choose level C or another scheme."
+msgstr "L'autocertificazione porta solo al livello C: scegliete il livello C o un'altra modalità."
+
+msgid "Single-site certification (audit by a certification body)"
+msgstr "Certificazione monosito (audit di un organismo di certificazione)"
+
+msgid "TAPA FSR"
+msgstr "TAPA FSR"
+
+msgid "TAPA FSR certification of the site"
+msgstr "Certificazione TAPA FSR del sito"
+
+msgid "TAPA certification saved."
+msgstr "Certificazione TAPA salvata."
+
+msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
+msgstr "I requisiti TAPA FSR sono riservati ai membri TAPA: importate i vostri come framework personalizzato, poi sceglietelo qui. La valutazione della sicurezza fisica completata del sito vale come audit intermedio annuale. La prossima valutazione del sito riprende queste impostazioni."
+
+msgid "The certificate is valid for three years without extension. Each interim audit is due at the anniversary of the certificate and submitted at the latest %d days later; it counts as done when a completed assessment of the site falls in that period. The recertification audit is recommended three months before the end of validity."
+msgstr "Il certificato è valido tre anni, senza proroga. Ogni audit intermedio è dovuto all'anniversario del certificato e consegnato al più tardi %d giorni dopo; conta come fatto quando una valutazione completata del sito cade in quel periodo. L'audit di ricertificazione è consigliato tre mesi prima della fine della validità."
+
+msgid "Upcoming"
+msgstr "In arrivo"
+
+msgid "Version of the standard"
+msgstr "Versione della norma"
