@@ -50,6 +50,11 @@ final class VirtualizationConnections
     public const ERROR_SOURCE = 'source';
     public const ERROR_LIMIT = 'limit';
     public const ERROR_NOT_FOUND = 'not_found';
+    /** Issue #1635 : adresse changée sans nouveau secret (il ne part pas vers un autre serveur). */
+    public const ERROR_SECRET_REQUIRED = 'secret_required';
+
+    /** Colonne chiffrée par GLPIKey (Hooks::SECURED_FIELDS : reprise par le changement de clé de GLPI). */
+    public const SECURED_FIELDS = [VirtualizationTables::CONNECTIONS . '.secret'];
 
     /**
      * Connexions, par produit puis par nom.
@@ -264,6 +269,14 @@ final class VirtualizationConnections
             }
         }
         $secret = trim((string) ($input['secret'] ?? ''));
+        // Le secret enregistré ne part jamais vers une autre adresse que celle pour laquelle il a été saisi :
+        // une adresse changée (même serveur écrit autrement accepté) exige de le saisir à nouveau.
+        if (
+            $current !== null && $current['has_secret'] && $secret === '' && empty($input['clear_secret'])
+            && Rules::normalizeBaseUrl($url, true) !== Rules::normalizeBaseUrl($current['url'], true)
+        ) {
+            return $refused(self::ERROR_SECRET_REQUIRED);
+        }
         if (!empty($input['clear_secret']) && ($current['has_secret'] ?? false)) {
             $values['secret'] = '';
             $changes['secret'] = 'changed';

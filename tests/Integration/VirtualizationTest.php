@@ -246,6 +246,40 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(VirtualizationConnections::get($this->pve)['has_secret']);
     }
 
+    /**
+     * Issue #1635 : le secret enregistré ne part jamais vers une autre adresse que la sienne, et sa
+     * colonne est reprise par la commande de changement de clé de GLPI.
+     */
+    public function testSecretIsBoundToItsAddressAndFollowsTheGlpiKeyChange(): void
+    {
+        $this->assertTrue(VirtualizationConnections::get($this->pve)['has_secret']);
+        $moved = VirtualizationConnections::save($this->pve, [
+            'name' => 'Proxmox site A', 'url' => 'https://autre.example.test:8006', 'identity' => 'audit@pve!grc',
+            'verify_tls' => true,
+        ]);
+        $this->assertFalse($moved['saved']);
+        $this->assertSame(VirtualizationConnections::ERROR_SECRET_REQUIRED, $moved['error']);
+        $this->assertSame('https://pve.example.test:8006', VirtualizationConnections::get($this->pve)['url']);
+
+        // Même serveur écrit autrement : accepté sans ressaisie.
+        $this->assertTrue(VirtualizationConnections::save($this->pve, [
+            'name' => 'Proxmox site A', 'url' => 'https://pve.example.test:8006/', 'identity' => 'audit@pve!grc',
+            'verify_tls' => true,
+        ])['saved']);
+        // Nouvelle adresse avec un nouveau secret : acceptée.
+        $this->assertTrue(VirtualizationConnections::save($this->pve, [
+            'name' => 'Proxmox site A', 'url' => 'https://autre.example.test:8006', 'identity' => 'audit@pve!grc',
+            'secret' => 'nouveau-secret-fictif', 'verify_tls' => true,
+        ])['saved']);
+        $this->assertSame('https://autre.example.test:8006', VirtualizationConnections::get($this->pve)['url']);
+
+        $this->assertContains(
+            VirtualizationTables::CONNECTIONS . '.secret',
+            (new \GLPIKey())->getFields(),
+            'Colonne du secret déclarée dans Hooks::SECURED_FIELDS.'
+        );
+    }
+
     public function testReadMatchesVmsAndReportsTheGaps(): void
     {
         $result = Virtualization::read([$this->pve => self::proxmox()]);
