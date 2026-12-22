@@ -376,6 +376,12 @@ function plugin_init_grcmanager(): void
     // Issue #843 : onglet « Contrôleur de gestion » sur les ordinateurs (iLO, iDRAC, XClarity, IPMI),
     // lecture seule.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ServerManagement::class, ['addtabon' => ['Computer']]);
+    // Mot de passe des contrôleurs de gestion, chiffré par GLPIKey dans sa table : déclaré pour que la
+    // commande de changement de clé de GLPI le rechiffre. Ajouté aux colonnes déjà déclarées.
+    $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] = array_merge(
+        (array) ($PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] ?? []),
+        \GlpiPlugin\Grcmanager\ServerManagement::SECURED_FIELDS
+    );
     // Issue #840 : onglet « Virtualisation » des ordinateurs (VM lues dans Proxmox VE et vCenter, hôte),
     // lecture seule, affiché quand un hyperviseur est configuré.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Virtualization::class, ['addtabon' => ['Computer']]);

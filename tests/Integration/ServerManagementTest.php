@@ -176,6 +176,19 @@ final class ServerManagementTest extends GrcmanagerIntegrationTestCase
         ])['error']);
     }
 
+    /**
+     * Le mot de passe chiffré est déclaré à GLPI : la commande de changement de clé
+     * (security:change_key) ne rechiffre que les colonnes de GLPIKey::getFields().
+     */
+    public function testPasswordColumnFollowsTheGlpiKeyChange(): void
+    {
+        $this->assertContains(
+            Tables::CONTROLLERS . '.password',
+            (new GLPIKey())->getFields(),
+            'Colonne du mot de passe déclarée dans Hooks::SECURED_FIELDS.'
+        );
+    }
+
     public function testReadMatchesTheServerAndReportsGaps(): void
     {
         global $DB;
