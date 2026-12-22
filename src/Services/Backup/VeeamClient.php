@@ -41,7 +41,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
  * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string,
  *     headers?: array<string, string>}
  * @phpstan-type Diagnostic array{status: int, configured: string, sent: string, supported: list<string>,
- *     deprecated: list<string>, answer: string}
+ *     deprecated: list<string>, answer: string, proxy: bool}
  * @phpstan-type Transport Closure(string, string, array<string, string>, ?string): HttpResult
  * @phpstan-type HostRow array{host: string, ip: string, job: string, last_success: ?string,
  *     last_attempt: ?string, last_result: string, computers_id: int}
@@ -101,6 +101,11 @@ final class VeeamClient
     public const ERROR_TOO_LARGE = 'too_large';
     /** Issue #1718 : révision de l'API refusée par le serveur (absente des révisions qu'il annonce). */
     public const ERROR_API_VERSION = 'api_version';
+    /**
+     * Issue #1735 : réponse d'erreur du proxy réglé dans GLPI, pas de Veeam (le proxy n'a pas joint le
+     * serveur, par exemple une adresse interne) : la révision de l'API n'est pas en cause.
+     */
+    public const ERROR_PROXY = 'proxy_error';
 
     /**
      * Issue #1718 : en-têtes de réponse où le serveur annonce les révisions qu'il accepte. Ils ne
@@ -135,28 +140,47 @@ final class VeeamClient
     /** @var Diagnostic */
     private array $diagnostic;
 
+    /** Issue #1735 : les appels passent-ils par le proxy réglé dans GLPI ? */
+    private readonly bool $throughProxy;
+
+    /** Issue #1735 : la dernière réponse vient-elle visiblement du proxy ? */
+    private bool $proxyAnswer = false;
+
     /**
      * @param Transport|null $transport Transport HTTP (Http::send() par défaut)
+     * @param bool $bypassProxy Issue #1735 : appel direct, sans le proxy réglé dans GLPI
      */
     public function __construct(
         private readonly string $baseUrl,
         private readonly string $username,
         #[\SensitiveParameter] private readonly string $password,
         private readonly string $apiVersion = self::DEFAULT_API_VERSION,
-        ?Closure $transport = null
+        ?Closure $transport = null,
+        bool $bypassProxy = false
     ) {
         $this->transport = $transport ?? static function (
             string $method,
             string $url,
             array $headers,
             ?string $body
-        ): array {
+        ) use ($bypassProxy): array {
             $error = null;
             $responseHeaders = [];
-            $response = Http::send($method, $url, $headers, $error, self::TIMEOUT, $body, true, $responseHeaders);
+            $response = Http::send(
+                $method,
+                $url,
+                $headers,
+                $error,
+                self::TIMEOUT,
+                $body,
+                true,
+                $responseHeaders,
+                $bypassProxy
+            );
 
             return $response + ['error' => (string) $error, 'headers' => $responseHeaders];
         };
+        $this->throughProxy = !$bypassProxy && Http::proxyConfigured();
         $this->usedVersion = $apiVersion;
         $this->diagnostic = [
             'status'     => 0,
@@ -165,6 +189,7 @@ final class VeeamClient
             'supported'  => [],
             'deprecated' => [],
             'answer'     => '',
+            'proxy'      => $this->throughProxy,
         ];
     }
 
@@ -299,7 +324,11 @@ final class VeeamClient
             ], null, $token);
             $error = self::errorOf($result['status'], (string) ($result['error'] ?? ''));
             if ($error !== '') {
-                return ['items' => [], 'error' => $this->versionRefused() ? self::ERROR_API_VERSION : $error];
+                return ['items' => [], 'error' => match (true) {
+                    $this->versionRefused() => self::ERROR_API_VERSION,
+                    $this->proxyAnswer      => self::ERROR_PROXY,
+                    default                 => $error,
+                }];
             }
             $json = json_decode($result['body'], true);
             if (!is_array($json) || !isset($json['data']) || !is_array($json['data'])) {
@@ -341,6 +370,9 @@ final class VeeamClient
         }
         if (($result['status'] < 200 || $result['status'] >= 300) && $this->versionRefused()) {
             return ['token' => '', 'error' => self::ERROR_API_VERSION];
+        }
+        if ($this->proxyAnswer) {
+            return ['token' => '', 'error' => self::ERROR_PROXY];
         }
         // Compte ou mot de passe refusés : 400 ou 401 selon la version.
         if (in_array($result['status'], [400, 401], true)) {
@@ -397,9 +429,34 @@ final class VeeamClient
             'supported'  => self::versionList((string) ($responseHeaders[self::SUPPORTED_VERSIONS_HEADER] ?? '')),
             'deprecated' => self::versionList((string) ($responseHeaders[self::DEPRECATED_VERSIONS_HEADER] ?? '')),
             'answer'     => $failed ? $this->excerpt($result['body'], $token) : '',
+            'proxy'      => $this->throughProxy,
         ];
+        $this->proxyAnswer = $failed && $this->throughProxy
+            && self::isProxyAnswer($result['status'], $responseHeaders, $result['body']);
 
         return $result;
+    }
+
+    /**
+     * Issue #1735 : la réponse vient-elle visiblement d'un proxy, pas de Veeam ? En-tête X-Squid-Error
+     * (page d'erreur de Squid), ou code 502, 503 ou 504 (passerelle) avec un en-tête Via (RFC 9110,
+     * section 7.6.3, ajouté par un intermédiaire) ou une page HTML : l'API REST de Veeam répond en
+     * JSON (en-tête Accept: application/json de la documentation).
+     *
+     * @param array<string, string> $headers noms en minuscules
+     */
+    public static function isProxyAnswer(int $status, array $headers, string $body): bool
+    {
+        if (isset($headers['x-squid-error'])) {
+            return true;
+        }
+        if (!in_array($status, [502, 503, 504], true)) {
+            return false;
+        }
+        $html = str_contains(strtolower($headers['content-type'] ?? ''), 'text/html')
+            || str_starts_with(ltrim($body), '<');
+
+        return isset($headers['via']) || $html;
     }
 
     /**

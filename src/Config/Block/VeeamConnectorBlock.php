@@ -83,6 +83,9 @@ final class VeeamConnectorBlock extends ConfigBlock
                 'api_versions' => VeeamClient::API_VERSIONS,
                 'deprecated'   => VeeamClient::DEPRECATED_API_VERSIONS,
                 'has_password' => VeeamConfig::hasPassword(),
+                // Issue #1735 : appel direct, sans le proxy de GLPI.
+                'bypass_proxy'     => VeeamConfig::bypassProxy(),
+                'proxy_configured' => Http::proxyConfigured(),
                 'configured'   => VeeamConfig::isConfigured(),
                 'lookback'     => VeeamClient::LOOKBACK_DAYS,
                 'last_read'    => $lastRead !== '' ? (string) Html::convDateTime($lastRead) : '',
@@ -125,7 +128,8 @@ final class VeeamConnectorBlock extends ConfigBlock
             (string) ($_POST['veeam_username'] ?? ''),
             (string) ($_POST['veeam_password'] ?? ''),
             (string) ($_POST['veeam_api_version'] ?? ''),
-            !empty($_POST['veeam_clear_password'])
+            !empty($_POST['veeam_clear_password']),
+            !empty($_POST['veeam_bypass_proxy'])
         );
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(

@@ -278,7 +278,7 @@ class BackupCoverage extends CommonGLPI
      * et celles que le serveur accepte, puis le code HTTP et un extrait de la réponse du serveur.
      *
      * @param array{status?: int, configured?: string, sent?: string, supported?: list<string>,
-     *     deprecated?: list<string>, answer?: string} $diagnostic
+     *     deprecated?: list<string>, answer?: string, proxy?: bool} $diagnostic
      */
     public static function veeamErrorMessage(string $code, array $diagnostic = []): string
     {
@@ -304,11 +304,17 @@ class BackupCoverage extends CommonGLPI
 
     /**
      * @param array{status?: int, configured?: string, sent?: string, supported?: list<string>,
-     *     deprecated?: list<string>, answer?: string} $diagnostic
+     *     deprecated?: list<string>, answer?: string, proxy?: bool} $diagnostic
      */
     private static function veeamErrorText(string $code, array $diagnostic): string
     {
         return match ($code) {
+            // Issue #1735 : la réponse vient du proxy de GLPI, la révision de l'API n'est pas en cause.
+            VeeamClient::ERROR_PROXY        => __(
+                'The GLPI proxy could not reach the Veeam server: tick "Do not use the GLPI proxy" in the Veeam '
+                    . 'connector settings if the server has an internal address, or check the proxy.',
+                'grcmanager'
+            ),
             VeeamClient::ERROR_API_VERSION  => sprintf(
                 __(
                     'Veeam refused the REST API revision %1$s. Revisions accepted by this server: %2$s. Choose one '
@@ -1076,7 +1082,7 @@ class BackupCoverage extends CommonGLPI
      *
      * @return array{imported: int, matched: int, unmatched: int, runs: int, jobs: int, error: string,
      *     diagnostic?: array{status: int, configured: string, sent: string, supported: list<string>,
-     *     deprecated: list<string>, answer: string}}
+     *     deprecated: list<string>, answer: string, proxy: bool}}
      */
     public static function importFromVeeam(?VeeamClient $client = null): array
     {
