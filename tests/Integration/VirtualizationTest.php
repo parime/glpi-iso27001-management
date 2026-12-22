@@ -280,8 +280,9 @@ final class VirtualizationTest extends GrcmanagerIntegrationTestCase
         );
         // La commande de changement de clé rechiffre aussi une valeur vide : pas un secret enregistré.
         $this->assertFalse(VirtualizationConnections::hasStoredSecret(''));
-        $this->assertFalse(VirtualizationConnections::hasStoredSecret((string) (new \GLPIKey())->encrypt('')));
-        $this->assertTrue(VirtualizationConnections::hasStoredSecret((string) (new \GLPIKey())->encrypt('secret-fictif')));
+        $key = new \GLPIKey();
+        $this->assertFalse(VirtualizationConnections::hasStoredSecret((string) $key->encrypt('')));
+        $this->assertTrue(VirtualizationConnections::hasStoredSecret((string) $key->encrypt('secret-fictif')));
     }
 
     public function testReadMatchesVmsAndReportsTheGaps(): void
