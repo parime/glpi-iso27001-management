@@ -137,6 +137,8 @@ parameters:
         - src/Services/Incident/SophosCentralConfig.php
         # Issue #850 : réglages du connecteur ESET PROTECT (Config, GLPIKey), même raison.
         - src/Services/Incident/EsetProtectConfig.php
+        # Issue #850 : réglages du connecteur CrowdStrike Falcon (Config, GLPIKey), même raison.
+        - src/Services/Incident/CrowdStrikeFalconConfig.php
         # Issue #1442 : réglages du connecteur Dependency-Track (Config, GLPIKey), même raison.
         - src/Services/DependencyTrack/DependencyTrackConfig.php
         # Issue #1480 : réglages du connecteur Tenable Security Center (Config, GLPIKey), même raison.
