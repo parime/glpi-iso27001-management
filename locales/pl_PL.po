@@ -63058,3 +63058,29 @@ msgstr "Wygenerowane przez %s"
 
 msgid "Threats by STRIDE category"
 msgstr "Zagrożenia według kategorii STRIDE"
+
+#, php-format
+msgid ""
+"Diagnosis: HTTP %1$d, REST API revision sent %2$s, revisions accepted by the "
+"server %3$s, answer of the server: %4$s"
+msgstr ""
+"Diagnostyka: HTTP %1$d, wysłana wersja REST API %2$s, wersje akceptowane "
+"przez serwer %3$s, odpowiedź serwera: %4$s"
+
+#, php-format
+msgid ""
+"Veeam refused the REST API revision %1$s. Revisions accepted by this server: "
+"%2$s. Choose one of them in the Veeam connector settings."
+msgstr ""
+"Veeam odrzucił wersję %1$s REST API. Wersje akceptowane przez ten serwer: "
+"%2$s. Wybierz jedną z nich w ustawieniach konektora Veeam."
+
+#, php-format
+msgid ""
+"Connection to Veeam succeeded with the REST API revision %1$s announced by "
+"the server, which refused the revision %2$s chosen in the settings. Choose "
+"%1$s and save to use it directly."
+msgstr ""
+"Połączenie z Veeam udane z wersją %1$s REST API ogłoszoną przez serwer, "
+"który odrzucił wersję %2$s wybraną w ustawieniach. Wybierz %1$s i zapisz, "
+"aby używać jej bezpośrednio."

@@ -145,9 +145,29 @@ final class VeeamConnectorBlock extends ConfigBlock
     /** Essai de la connexion enregistrée : demande d'un jeton, rien n'est lu ni enregistré. */
     private static function test(): void
     {
-        $error = VeeamConfig::client()->test();
+        $client = VeeamConfig::client();
+        $error = $client->test();
         if ($error !== '') {
-            Session::addMessageAfterRedirect(htmlescape(BackupCoverage::veeamErrorMessage($error)), false, ERROR);
+            Session::addMessageAfterRedirect(
+                htmlescape(BackupCoverage::veeamErrorMessage($error, $client->diagnostic())),
+                false,
+                ERROR
+            );
+
+            return;
+        }
+        $configured = VeeamConfig::apiVersion();
+        if ($client->usedApiVersion() !== $configured) {
+            // Issue #1718 : la révision réglée a été refusée, celle annoncée par le serveur a réussi.
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __(
+                    'Connection to Veeam succeeded with the REST API revision %1$s announced by the server, which '
+                        . 'refused the revision %2$s chosen in the settings. Choose %1$s and save to use it directly.',
+                    'grcmanager'
+                ),
+                $client->usedApiVersion(),
+                $configured
+            )), false, WARNING);
 
             return;
         }

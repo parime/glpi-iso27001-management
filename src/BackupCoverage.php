@@ -273,11 +273,51 @@ class BackupCoverage extends CommonGLPI
     }
 
     /**
-     * Message d'une erreur de lecture de Veeam (jamais le mot de passe ni le jeton).
+     * Message d'une erreur de lecture de Veeam (jamais le mot de passe ni le jeton). Issue #1718 :
+     * avec le diagnostic du client (VeeamClient::diagnostic()), le message donne la révision refusée
+     * et celles que le serveur accepte, puis le code HTTP et un extrait de la réponse du serveur.
+     *
+     * @param array{status?: int, configured?: string, sent?: string, supported?: list<string>,
+     *     deprecated?: list<string>, answer?: string} $diagnostic
      */
-    public static function veeamErrorMessage(string $code): string
+    public static function veeamErrorMessage(string $code, array $diagnostic = []): string
+    {
+        $message = self::veeamErrorText($code, $diagnostic);
+        $status = (int) ($diagnostic['status'] ?? 0);
+        if ($status === 0) {
+            return $message;
+        }
+        $accepted = array_merge($diagnostic['supported'] ?? [], $diagnostic['deprecated'] ?? []);
+
+        return $message . ' ' . sprintf(
+            __(
+                'Diagnosis: HTTP %1$d, REST API revision sent %2$s, revisions accepted by the server %3$s, answer '
+                    . 'of the server: %4$s',
+                'grcmanager'
+            ),
+            $status,
+            (string) ($diagnostic['sent'] ?? ''),
+            $accepted === [] ? '-' : implode(', ', $accepted),
+            ($diagnostic['answer'] ?? '') === '' ? '-' : (string) $diagnostic['answer']
+        );
+    }
+
+    /**
+     * @param array{status?: int, configured?: string, sent?: string, supported?: list<string>,
+     *     deprecated?: list<string>, answer?: string} $diagnostic
+     */
+    private static function veeamErrorText(string $code, array $diagnostic): string
     {
         return match ($code) {
+            VeeamClient::ERROR_API_VERSION  => sprintf(
+                __(
+                    'Veeam refused the REST API revision %1$s. Revisions accepted by this server: %2$s. Choose one '
+                        . 'of them in the Veeam connector settings.',
+                    'grcmanager'
+                ),
+                (string) ($diagnostic['sent'] ?? ''),
+                implode(', ', array_merge($diagnostic['supported'] ?? [], $diagnostic['deprecated'] ?? []))
+            ),
             VeeamClient::ERROR_CONFIG       => __(
                 'Veeam is not configured: enter the address of the server, the account and its password.',
                 'grcmanager'
@@ -1034,7 +1074,9 @@ class BackupCoverage extends CommonGLPI
      * Lit Veeam Backup & Replication (sur clic) et range le résultat comme un import de Veeam de
      * l'entité active. Une lecture refusée ou incomplète ne remplace rien.
      *
-     * @return array{imported: int, matched: int, unmatched: int, runs: int, jobs: int, error: string}
+     * @return array{imported: int, matched: int, unmatched: int, runs: int, jobs: int, error: string,
+     *     diagnostic?: array{status: int, configured: string, sent: string, supported: list<string>,
+     *     deprecated: list<string>, answer: string}}
      */
     public static function importFromVeeam(?VeeamClient $client = null): array
     {
@@ -1045,11 +1087,14 @@ class BackupCoverage extends CommonGLPI
         $client ??= VeeamConfig::client();
         $fetch = $client->fetch(Session::getCurrentTime() ?? date('Y-m-d H:i:s'));
         if ($fetch['error'] !== '' || !$fetch['complete']) {
-            return ['error' => $fetch['error'] !== '' ? $fetch['error'] : VeeamClient::ERROR_TOO_LARGE] + $empty;
+            return [
+                'error'      => $fetch['error'] !== '' ? $fetch['error'] : VeeamClient::ERROR_TOO_LARGE,
+                'diagnostic' => $client->diagnostic(),
+            ] + $empty;
         }
 
         return self::store('veeam', $fetch['hosts'], $fetch['jobs'], 'api', null, '', $fetch['runs'])
-            + ['jobs' => count($fetch['jobs']), 'error' => ''];
+            + ['jobs' => count($fetch['jobs']), 'error' => '', 'diagnostic' => $client->diagnostic()];
     }
 
     // ------------------------------------------------------------------ Dossier surveillé (#1452).

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:54+0000\n"
+"POT-Creation-Date: 2026-12-22 00:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3676,7 +3676,7 @@ msgstr ""
 msgid "Rule disabled"
 msgstr ""
 
-#: src/AccessReview.php:467 src/BackupCoverage.php:1394
+#: src/AccessReview.php:467 src/BackupCoverage.php:1439
 #: templates/control_auto_test_tab.html.twig
 #, php-format
 msgid "%d day"
@@ -6250,108 +6250,122 @@ msgstr ""
 msgid "You do not have the right to import."
 msgstr ""
 
-#: src/BackupCoverage.php:282
+#: src/BackupCoverage.php:294
+#, php-format
+msgid ""
+"Diagnosis: HTTP %1$d, REST API revision sent %2$s, revisions accepted by the "
+"server %3$s, answer of the server: %4$s"
+msgstr ""
+
+#: src/BackupCoverage.php:314
+#, php-format
+msgid ""
+"Veeam refused the REST API revision %1$s. Revisions accepted by this server: "
+"%2$s. Choose one of them in the Veeam connector settings."
+msgstr ""
+
+#: src/BackupCoverage.php:322
 msgid ""
 "Veeam is not configured: enter the address of the server, the account and "
 "its password."
 msgstr ""
 
-#: src/BackupCoverage.php:286
+#: src/BackupCoverage.php:326
 msgid ""
 "Veeam refused the account: check the user name (DOMAIN\\user) and the "
 "password."
 msgstr ""
 
-#: src/BackupCoverage.php:290
+#: src/BackupCoverage.php:330
 msgid ""
 "Access refused by Veeam: give the account at least the Veeam Backup Viewer "
 "role."
 msgstr ""
 
-#: src/BackupCoverage.php:293
+#: src/BackupCoverage.php:333
 msgid "Veeam asks to slow down: try again in a few minutes."
 msgstr ""
 
-#: src/BackupCoverage.php:295
+#: src/BackupCoverage.php:335
 msgid ""
 "The Veeam server has an internal address: an administrator must allow "
 "internal addresses in the configuration page of the plugin."
 msgstr ""
 
-#: src/BackupCoverage.php:300
+#: src/BackupCoverage.php:340
 msgid ""
 "The Veeam server could not be reached: check the address, the port (9419 by "
 "default), the network access and that its certificate is trusted by the GLPI "
 "server."
 msgstr ""
 
-#: src/BackupCoverage.php:305
+#: src/BackupCoverage.php:345
 msgid ""
 "Veeam returned too many restore points to be read at once: nothing was "
 "replaced. Import a CSV export instead."
 msgstr ""
 
-#: src/BackupCoverage.php:310
+#: src/BackupCoverage.php:350
 msgid ""
 "Veeam returned an error: check the REST API revision chosen for your version."
 msgstr ""
 
-#: src/BackupCoverage.php:313
+#: src/BackupCoverage.php:353
 msgid "Veeam returned an unexpected answer."
 msgstr ""
 
-#: src/BackupCoverage.php:830
+#: src/BackupCoverage.php:870
 #, php-format
 msgid "%d s"
 msgstr ""
 
-#: src/BackupCoverage.php:831 src/BusinessProcessRecovery.php:106
+#: src/BackupCoverage.php:871 src/BusinessProcessRecovery.php:106
 #, php-format
 msgid "%d min"
 msgstr ""
 
-#: src/BackupCoverage.php:833 src/BusinessProcessRecovery.php:109
+#: src/BackupCoverage.php:873 src/BusinessProcessRecovery.php:109
 #, php-format
 msgid "%1$d h %2$02d min"
 msgstr ""
 
-#: src/BackupCoverage.php:838
+#: src/BackupCoverage.php:878
 #, php-format
 msgid "%1$d d %2$d h"
 msgstr ""
 
-#: src/BackupCoverage.php:855
+#: src/BackupCoverage.php:895
 #, php-format
 msgid "%s B"
 msgstr ""
 
-#: src/BackupCoverage.php:855 templates/evidence_pack.html.twig
+#: src/BackupCoverage.php:895 templates/evidence_pack.html.twig
 #: templates/pdf/evidence_pack_index.html.twig
 #, php-format
 msgid "%s MB"
 msgstr ""
 
-#: src/BackupCoverage.php:855
+#: src/BackupCoverage.php:895
 #, php-format
 msgid "%s kB"
 msgstr ""
 
-#: src/BackupCoverage.php:856
+#: src/BackupCoverage.php:896
 #, php-format
 msgid "%s GB"
 msgstr ""
 
-#: src/BackupCoverage.php:856
+#: src/BackupCoverage.php:896
 #, php-format
 msgid "%s TB"
 msgstr ""
 
-#: src/BackupCoverage.php:1130
+#: src/BackupCoverage.php:1175
 msgid ""
 "Backup coverage: imports the backup exports dropped in the watched folder"
 msgstr ""
 
-#: src/BackupCoverage.php:1395 templates/_official_contact_rows.html.twig
+#: src/BackupCoverage.php:1440 templates/_official_contact_rows.html.twig
 #: templates/pdf/_official_contacts_table.html.twig
 #, php-format
 msgid "%d hour"
@@ -6359,7 +6373,7 @@ msgid_plural "%d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/BackupCoverage.php:1564 src/BackupProfiles.php:303
+#: src/BackupCoverage.php:1609 src/BackupProfiles.php:303
 #: templates/_approved_application_evidence.html.twig
 #: templates/_data_transfer_evidence.html.twig
 #: templates/_mfa_coverage_evidence.html.twig
@@ -6371,17 +6385,17 @@ msgstr[1] ""
 msgid "Computed on %s"
 msgstr ""
 
-#: src/BackupCoverage.php:1572
+#: src/BackupCoverage.php:1617
 #, php-format
 msgid "%1$s: watched folder, file %2$s imported on %3$s"
 msgstr ""
 
-#: src/BackupCoverage.php:1582
+#: src/BackupCoverage.php:1627
 #: src/Feature/Security360MoreSourcesFeature.php:113
 msgid "Backups"
 msgstr ""
 
-#: src/BackupCoverage.php:1586 src/BackupCoverage.php:1645
+#: src/BackupCoverage.php:1631 src/BackupCoverage.php:1690
 #: src/ConfigurationCompliance.php:871 src/ExternalAttackSurface.php:1209
 #: src/MailDomainSecurity.php:810 templates/_ad_attack_path_evidence.html.twig
 #: templates/_ad_attack_paths.html.twig
@@ -6412,43 +6426,43 @@ msgstr ""
 msgid "View the details"
 msgstr ""
 
-#: src/BackupCoverage.php:1591
+#: src/BackupCoverage.php:1636
 msgid "No backup tool read yet"
 msgstr ""
 
-#: src/BackupCoverage.php:1593 src/ConfigurationCompliance.php:877
+#: src/BackupCoverage.php:1638 src/ConfigurationCompliance.php:877
 msgid "Import results"
 msgstr ""
 
-#: src/BackupCoverage.php:1604
+#: src/BackupCoverage.php:1649
 msgid "Backup coverage: not measured"
 msgstr ""
 
-#: src/BackupCoverage.php:1605
+#: src/BackupCoverage.php:1650
 #, php-format
 msgid "Recent backups: %d%%"
 msgstr ""
 
-#: src/BackupCoverage.php:1614
+#: src/BackupCoverage.php:1659
 #, php-format
 msgid "%d critical asset(s) without a recent backup"
 msgstr ""
 
-#: src/BackupCoverage.php:1623
+#: src/BackupCoverage.php:1668
 #, php-format
 msgid "%1$d asset(s) whose last backup failed, %2$d job(s) failed"
 msgstr ""
 
-#: src/BackupCoverage.php:1632
+#: src/BackupCoverage.php:1677
 msgid "Restore tests"
 msgstr ""
 
-#: src/BackupCoverage.php:1639
+#: src/BackupCoverage.php:1684
 #, php-format
 msgid "%d critical asset(s) without a recent restore test"
 msgstr ""
 
-#: src/BackupCoverage.php:1659
+#: src/BackupCoverage.php:1704
 #, php-format
 msgid "%1$d of %2$d recent restore test(s) with attached evidence"
 msgstr ""
@@ -9829,7 +9843,15 @@ msgstr ""
 msgid "Veeam settings saved."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:154
+#: src/Config/Block/VeeamConnectorBlock.php:164
+#, php-format
+msgid ""
+"Connection to Veeam succeeded with the REST API revision %1$s announced by "
+"the server, which refused the revision %2$s chosen in the settings. Choose "
+"%1$s and save to use it directly."
+msgstr ""
+
+#: src/Config/Block/VeeamConnectorBlock.php:174
 msgid "Connection to Veeam succeeded."
 msgstr ""
 

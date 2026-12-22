@@ -38,7 +38,10 @@ use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
  * - Appels par Http::send() (#658 : proxy de GLPI, délai, redirections refusées, adresses internes
  *   refusées sauf autorisation de l'administrateur). Transport injectable pour les tests.
  *
- * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string}
+ * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string,
+ *     headers?: array<string, string>}
+ * @phpstan-type Diagnostic array{status: int, configured: string, sent: string, supported: list<string>,
+ *     deprecated: list<string>, answer: string}
  * @phpstan-type Transport Closure(string, string, array<string, string>, ?string): HttpResult
  * @phpstan-type HostRow array{host: string, ip: string, job: string, last_success: ?string,
  *     last_attempt: ?string, last_result: string, computers_id: int}
@@ -96,6 +99,23 @@ final class VeeamClient
     public const ERROR_INVALID = 'invalid_response';
     public const ERROR_STATUS = 'http_error';
     public const ERROR_TOO_LARGE = 'too_large';
+    /** Issue #1718 : révision de l'API refusée par le serveur (absente des révisions qu'il annonce). */
+    public const ERROR_API_VERSION = 'api_version';
+
+    /**
+     * Issue #1718 : en-têtes de réponse où le serveur annonce les révisions qu'il accepte. Ils ne
+     * figurent pas dans la liste des en-têtes de réponse de la documentation (Overview, Request and
+     * Response Headers, https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev2/tag/SectionOverview) ;
+     * ils ont été relevés sur la réponse d'un serveur VBR 13.1.2.57 (issue #1718) :
+     * « api-supported-versions: 1.3-rev0, 1.3-rev1, 1.3-rev2 » et « api-deprecated-versions: 1.1-rev0,
+     * 1.1-rev1, 1.1-rev2, 1.2-rev0, 1.2-rev1 ». Ils ne servent qu'à expliquer un refus et à proposer
+     * une révision annoncée par le serveur lui-même ; leur absence ne change rien.
+     */
+    public const SUPPORTED_VERSIONS_HEADER = 'api-supported-versions';
+    public const DEPRECATED_VERSIONS_HEADER = 'api-deprecated-versions';
+
+    /** Longueur maximale de l'extrait de la réponse d'erreur gardé pour le diagnostic. */
+    public const ANSWER_EXCERPT = 300;
 
     /** Pages lues au plus par liste (sur clic : la page web doit répondre). */
     public const MAX_PAGES = 50;
@@ -108,6 +128,12 @@ final class VeeamClient
 
     /** @var Transport */
     private Closure $transport;
+
+    /** Révision envoyée (celle de la configuration, ou celle annoncée par le serveur après un refus). */
+    private string $usedVersion;
+
+    /** @var Diagnostic */
+    private array $diagnostic;
 
     /**
      * @param Transport|null $transport Transport HTTP (Http::send() par défaut)
@@ -126,10 +152,38 @@ final class VeeamClient
             ?string $body
         ): array {
             $error = null;
-            $response = Http::send($method, $url, $headers, $error, self::TIMEOUT, $body);
+            $responseHeaders = [];
+            $response = Http::send($method, $url, $headers, $error, self::TIMEOUT, $body, true, $responseHeaders);
 
-            return $response + ['error' => (string) $error];
+            return $response + ['error' => (string) $error, 'headers' => $responseHeaders];
         };
+        $this->usedVersion = $apiVersion;
+        $this->diagnostic = [
+            'status'     => 0,
+            'configured' => $apiVersion,
+            'sent'       => $apiVersion,
+            'supported'  => [],
+            'deprecated' => [],
+            'answer'     => '',
+        ];
+    }
+
+    /** Révision de l'API utilisée par le dernier appel (issue #1718). */
+    public function usedApiVersion(): string
+    {
+        return $this->usedVersion;
+    }
+
+    /**
+     * Issue #1718 : de quoi comprendre le dernier échec, sans secret : code HTTP, révision demandée
+     * par la configuration et révision envoyée, révisions annoncées par le serveur, extrait de sa
+     * réponse d'erreur (le mot de passe et le jeton en sont retirés s'ils y figuraient).
+     *
+     * @return Diagnostic
+     */
+    public function diagnostic(): array
+    {
+        return $this->diagnostic;
     }
 
     /**
@@ -239,14 +293,13 @@ final class VeeamClient
                 '&',
                 PHP_QUERY_RFC3986
             );
-            $result = ($this->transport)('GET', $url, [
+            $result = $this->call('GET', $url, [
                 'Authorization' => 'Bearer ' . $token,
-                'x-api-version' => $this->apiVersion,
                 'Accept'        => 'application/json',
-            ], null);
+            ], null, $token);
             $error = self::errorOf($result['status'], (string) ($result['error'] ?? ''));
             if ($error !== '') {
-                return ['items' => [], 'error' => $error];
+                return ['items' => [], 'error' => $this->versionRefused() ? self::ERROR_API_VERSION : $error];
             }
             $json = json_decode($result['body'], true);
             if (!is_array($json) || !isset($json['data']) || !is_array($json['data'])) {
@@ -278,20 +331,17 @@ final class VeeamClient
      */
     private function token(): array
     {
-        $result = ($this->transport)(
-            'POST',
-            $this->baseUrl . self::TOKEN_PATH,
-            [
-                'Content-Type'  => 'application/x-www-form-urlencoded',
-                'Accept'        => 'application/json',
-                'x-api-version' => $this->apiVersion,
-            ],
-            http_build_query([
-                'grant_type' => 'password',
-                'username'   => $this->username,
-                'password'   => $this->password,
-            ], '', '&', PHP_QUERY_RFC3986)
-        );
+        $result = $this->requestToken();
+        // Issue #1718 : révision refusée et absente de celles que le serveur annonce : un seul nouvel
+        // essai, avec la plus récente des révisions annoncées que le connecteur connaît.
+        $announced = $this->announcedVersion();
+        if (($result['status'] < 200 || $result['status'] >= 300) && $announced !== null) {
+            $this->usedVersion = $announced;
+            $result = $this->requestToken();
+        }
+        if (($result['status'] < 200 || $result['status'] >= 300) && $this->versionRefused()) {
+            return ['token' => '', 'error' => self::ERROR_API_VERSION];
+        }
         // Compte ou mot de passe refusés : 400 ou 401 selon la version.
         if (in_array($result['status'], [400, 401], true)) {
             return ['token' => '', 'error' => self::ERROR_UNAUTHORIZED];
@@ -306,6 +356,107 @@ final class VeeamClient
         return is_string($token) && $token !== ''
             ? ['token' => $token, 'error' => '']
             : ['token' => '', 'error' => self::ERROR_INVALID];
+    }
+
+    /** @return HttpResult */
+    private function requestToken(): array
+    {
+        return $this->call(
+            'POST',
+            $this->baseUrl . self::TOKEN_PATH,
+            [
+                'Content-Type' => 'application/x-www-form-urlencoded',
+                'Accept'       => 'application/json',
+            ],
+            http_build_query([
+                'grant_type' => 'password',
+                'username'   => $this->username,
+                'password'   => $this->password,
+            ], '', '&', PHP_QUERY_RFC3986)
+        );
+    }
+
+    /**
+     * Un appel, avec l'en-tête x-api-version obligatoire sur chaque requête (« You must specify the
+     * Veeam Backup & Replication REST API version and revision in each request », section Versioning
+     * de la documentation). Le diagnostic garde le code, les révisions annoncées et, en cas d'échec,
+     * un extrait de la réponse.
+     *
+     * @param array<string, string> $headers
+     * @return HttpResult
+     */
+    private function call(string $method, string $url, array $headers, ?string $body, string $token = ''): array
+    {
+        $result = ($this->transport)($method, $url, $headers + ['x-api-version' => $this->usedVersion], $body);
+        $responseHeaders = array_change_key_case($result['headers'] ?? [], CASE_LOWER);
+        $failed = $result['status'] < 200 || $result['status'] >= 300;
+        $this->diagnostic = [
+            'status'     => $result['status'],
+            'configured' => $this->apiVersion,
+            'sent'       => $this->usedVersion,
+            'supported'  => self::versionList((string) ($responseHeaders[self::SUPPORTED_VERSIONS_HEADER] ?? '')),
+            'deprecated' => self::versionList((string) ($responseHeaders[self::DEPRECATED_VERSIONS_HEADER] ?? '')),
+            'answer'     => $failed ? $this->excerpt($result['body'], $token) : '',
+        ];
+
+        return $result;
+    }
+
+    /**
+     * Révisions d'un en-tête « 1.3-rev0, 1.3-rev1 » (valeurs au format <version>-<revision> seulement).
+     *
+     * @return list<string>
+     */
+    public static function versionList(string $header): array
+    {
+        $versions = [];
+        foreach (explode(',', $header) as $value) {
+            $value = trim($value);
+            if (preg_match('/^\d+\.\d+-rev\d+$/', $value) === 1 && !in_array($value, $versions, true)) {
+                $versions[] = $value;
+            }
+        }
+
+        return $versions;
+    }
+
+    /**
+     * La révision envoyée est-elle refusée ? Seulement si le serveur a annoncé ses révisions et que
+     * celle envoyée n'y est pas (ni acceptée ni dépréciée, une révision dépréciée restant utilisable).
+     */
+    private function versionRefused(): bool
+    {
+        $known = array_merge($this->diagnostic['supported'], $this->diagnostic['deprecated']);
+
+        return $this->diagnostic['supported'] !== [] && !in_array($this->usedVersion, $known, true);
+    }
+
+    /**
+     * Après un refus de la révision : la plus récente des révisions annoncées « supported » par le
+     * serveur que le connecteur connaît (API_VERSIONS), si elle diffère de celle déjà essayée.
+     */
+    private function announcedVersion(): ?string
+    {
+        if (!$this->versionRefused()) {
+            return null;
+        }
+        foreach (array_reverse(self::API_VERSIONS) as $version) {
+            if (in_array($version, $this->diagnostic['supported'], true)) {
+                return $version !== $this->usedVersion ? $version : null;
+            }
+        }
+
+        return null;
+    }
+
+    /** Extrait d'une réponse d'erreur sur une ligne, sans le mot de passe ni le jeton. */
+    private function excerpt(string $body, string $token): string
+    {
+        $secrets = array_values(array_filter([$this->password, $token], static fn (string $s): bool => $s !== ''));
+        $text = str_replace($secrets, '***', $body);
+        $text = trim((string) preg_replace('/[\x00-\x1F\x7F\s]+/u', ' ', $text));
+
+        return mb_substr($text, 0, self::ANSWER_EXCERPT);
     }
 
     /**
