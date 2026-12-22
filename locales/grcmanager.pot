@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 03:56+0000\n"
+"POT-Creation-Date: 2026-12-22 09:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2570,7 +2570,7 @@ msgstr ""
 
 #: front/virtualization.php:45 src/AuditChecklist.php:695
 #: src/Config/Block/CodeHostingConnectorBlock.php:167
-#: src/Config/Block/VirtualizationConnectorBlock.php:257
+#: src/Config/Block/VirtualizationConnectorBlock.php:261
 #: src/ControlBlocker.php:270 src/ParkRemediation.php:347
 #: src/PhysicalSecurity.php:362 src/PhysicalSecurityCheck.php:270
 #: src/RiskProfiles.php:146 src/Services/Dashboard/DashboardCardService.php:630
@@ -3762,8 +3762,8 @@ msgstr ""
 
 #: src/AccessReviewBmcAccount.php:209 src/AccessReviewContainerAccount.php:183
 #: src/CodeSecurity.php:240
-#: src/Config/Block/VirtualizationConnectorBlock.php:193 src/IacScan.php:134
-#: src/ServerManagement.php:340 src/UptimeKumaMonitoring.php:212
+#: src/Config/Block/VirtualizationConnectorBlock.php:197 src/IacScan.php:134
+#: src/ServerManagement.php:346 src/UptimeKumaMonitoring.php:212
 #: src/Virtualization.php:206 src/ZabbixMonitoring.php:255
 #: src/ZabbixMonitoring.php:295 src/ZabbixMonitoring.php:329
 #: src/ZabbixMonitoring.php:362
@@ -4609,7 +4609,7 @@ msgstr ""
 #: src/Config/Block/FrameworkMappingBlock.php:265 src/ControlTest.php:657
 #: src/CustomFramework.php:414 src/CustomerQuestionnaireQuestion.php:508
 #: src/ProductSbom.php:280 src/RiskRegisterImport.php:497
-#: src/ServerManagement.php:341 src/Services/Settings/SettingsFileStore.php:234
+#: src/ServerManagement.php:347 src/Services/Settings/SettingsFileStore.php:234
 #: src/SupplierEvaluationFile.php:322
 msgid "The file is empty."
 msgstr ""
@@ -6184,7 +6184,7 @@ msgstr ""
 #: src/BackupCoverage.php:205 src/ConfigurationCompliance.php:173
 #: src/DiskEncryption.php:143 src/MailDomainSecurity.php:661
 #: src/PatchCompliance.php:155 src/ServerHealth.php:112
-#: src/ServerManagement.php:1075 src/SupplierPosture.php:698
+#: src/ServerManagement.php:1081 src/SupplierPosture.php:698
 #: src/UptimeKumaMonitoring.php:149 templates/disk_encryption.html.twig
 #: templates/park_vulnerabilities.html.twig
 msgid "Unknown"
@@ -8970,7 +8970,7 @@ msgstr ""
 #: src/Config/Block/TrainingResultsPrivacyBlock.php:83
 #: src/Config/Block/TrustCenterBlock.php:79
 #: src/Config/Block/UptimeKumaConnectorBlock.php:174
-#: src/Config/Block/VirtualizationConnectorBlock.php:244
+#: src/Config/Block/VirtualizationConnectorBlock.php:248
 #: src/Config/Block/VirtualizationSnapshotBlock.php:94
 #: src/Config/Block/WhistleblowingBlock.php:82
 #: src/Config/Block/ZabbixConnectorBlock.php:195
@@ -9106,7 +9106,7 @@ msgid "Code security settings saved."
 msgstr ""
 
 #: src/Config/Block/CodeHostingConnectorBlock.php:174
-#: src/Config/Block/VirtualizationConnectorBlock.php:265
+#: src/Config/Block/VirtualizationConnectorBlock.php:269
 #: src/Config/Block/ZabbixConnectorBlock.php:213
 #, php-format
 msgid "Connection to %s succeeded."
@@ -9508,7 +9508,7 @@ msgid ""
 msgstr ""
 
 #: src/Config/Block/LogApiConnectorBlock.php:167
-#: src/Config/Block/VirtualizationConnectorBlock.php:208
+#: src/Config/Block/VirtualizationConnectorBlock.php:212
 #, php-format
 msgid "%s settings saved."
 msgstr ""
@@ -9867,7 +9867,11 @@ msgstr ""
 msgid "Maximum of %d connections reached: delete one to add another."
 msgstr ""
 
-#: src/Config/Block/VirtualizationConnectorBlock.php:226
+#: src/Config/Block/VirtualizationConnectorBlock.php:194
+msgid "Not saved: enter the secret again, the address of the server changed."
+msgstr ""
+
+#: src/Config/Block/VirtualizationConnectorBlock.php:230
 #, php-format
 msgid "Connection %1$s deleted, with its readings (%2$d host(s), %3$d VM(s))."
 msgstr ""
@@ -17574,7 +17578,7 @@ msgid "Known vulnerabilities"
 msgstr ""
 
 #: src/Feature/Security360CoreSourcesFeature.php:77
-#: src/ServerManagement.php:1213
+#: src/ServerManagement.php:1219
 msgid "Management controller"
 msgstr ""
 
@@ -17841,7 +17845,7 @@ msgstr ""
 msgid "Server management controllers with a serious gap"
 msgstr ""
 
-#: src/Feature/ServerManagementFeature.php:76 src/ServerManagement.php:88
+#: src/Feature/ServerManagementFeature.php:76 src/ServerManagement.php:94
 #: templates/server_management_item_tab.html.twig
 #: templates/tabs/access_review_bmc_accounts.html.twig
 msgid "Server management controllers"
@@ -26698,7 +26702,7 @@ msgid_plural "Record of processing activities"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ProcessingActivity.php:110 src/ServerManagement.php:1127
+#: src/ProcessingActivity.php:110 src/ServerManagement.php:1133
 #: src/Services/PrivacyRegister/CnilRegisterExport.php:89
 #: src/Services/PrivacyRegister/RegisterActorsStore.php:118
 #: templates/privileged_vault.html.twig templates/server_management.html.twig
@@ -30081,267 +30085,267 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: src/ServerManagement.php:143
+#: src/ServerManagement.php:149
 #: templates/_dependency_track_application.html.twig
 msgid "Last reading failed"
 msgstr ""
 
-#: src/ServerManagement.php:144
+#: src/ServerManagement.php:150
 msgid "The values shown come from the previous successful reading."
 msgstr ""
 
-#: src/ServerManagement.php:148 templates/server_management_item_tab.html.twig
+#: src/ServerManagement.php:154 templates/server_management_item_tab.html.twig
 msgid "Never read"
 msgstr ""
 
-#: src/ServerManagement.php:149
+#: src/ServerManagement.php:155
 msgid "Click \"Read now\" to read the controller."
 msgstr ""
 
-#: src/ServerManagement.php:153
+#: src/ServerManagement.php:159
 msgid "IPMI over the network enabled"
 msgstr ""
 
-#: src/ServerManagement.php:155
+#: src/ServerManagement.php:161
 msgid ""
 "IPMI over LAN has known weaknesses (password hashes can be retrieved): "
 "disable it if it is not used."
 msgstr ""
 
-#: src/ServerManagement.php:162 templates/server_management.html.twig
+#: src/ServerManagement.php:168 templates/server_management.html.twig
 msgid "Default account still enabled"
 msgstr ""
 
-#: src/ServerManagement.php:164
+#: src/ServerManagement.php:170
 msgid ""
 "A factory account (root, Administrator, ADMIN, USERID) is enabled: check "
 "that its password was changed, or disable it."
 msgstr ""
 
-#: src/ServerManagement.php:171 templates/server_management.html.twig
+#: src/ServerManagement.php:177 templates/server_management.html.twig
 msgid "Outside the administration networks"
 msgstr ""
 
-#: src/ServerManagement.php:173
+#: src/ServerManagement.php:179
 msgid ""
 "The address of the controller is not in an administration network declared "
 "in the network flow matrix: segregation gap."
 msgstr ""
 
-#: src/ServerManagement.php:180
+#: src/ServerManagement.php:186
 msgid "Telnet enabled"
 msgstr ""
 
-#: src/ServerManagement.php:181
+#: src/ServerManagement.php:187
 msgid "Telnet sends the password in clear text: disable it."
 msgstr ""
 
-#: src/ServerManagement.php:185
+#: src/ServerManagement.php:191
 msgid "Old protocols (SSLv3, TLS 1.0 or 1.1)"
 msgstr ""
 
-#: src/ServerManagement.php:186
+#: src/ServerManagement.php:192
 msgid ""
 "Read from the controller (Redfish) or the import: keep only TLS 1.2 and "
 "later."
 msgstr ""
 
-#: src/ServerManagement.php:190
+#: src/ServerManagement.php:196
 msgid "Certificate expired"
 msgstr ""
 
-#: src/ServerManagement.php:191
+#: src/ServerManagement.php:197
 msgid "The HTTPS certificate of the controller has expired."
 msgstr ""
 
-#: src/ServerManagement.php:195
+#: src/ServerManagement.php:201
 msgid "Hardware health critical"
 msgstr ""
 
-#: src/ServerManagement.php:196
+#: src/ServerManagement.php:202
 msgid "The controller reports a critical hardware state."
 msgstr ""
 
-#: src/ServerManagement.php:200
+#: src/ServerManagement.php:206
 msgid "Firmware with a priority vulnerability"
 msgstr ""
 
-#: src/ServerManagement.php:202
+#: src/ServerManagement.php:208
 msgid ""
 "The firmware of the controller or the BIOS has a known vulnerability that is "
 "exploited, critical or likely to be exploited (page \"Fleet "
 "vulnerabilities\"): update it first."
 msgstr ""
 
-#: src/ServerManagement.php:209
+#: src/ServerManagement.php:215
 msgid "Firmware no longer supported"
 msgstr ""
 
-#: src/ServerManagement.php:211
+#: src/ServerManagement.php:217
 msgid ""
 "The firmware of the controller or the BIOS has reached its end of support "
 "(endoflife.date): no more security fixes."
 msgstr ""
 
-#: src/ServerManagement.php:218
+#: src/ServerManagement.php:224
 msgid "Firmware with known vulnerabilities"
 msgstr ""
 
-#: src/ServerManagement.php:220
+#: src/ServerManagement.php:226
 msgid ""
 "The firmware of the controller or the BIOS has known vulnerabilities (page "
 "\"Fleet vulnerabilities\")."
 msgstr ""
 
-#: src/ServerManagement.php:227
+#: src/ServerManagement.php:233
 msgid "Firmware support ending soon"
 msgstr ""
 
-#: src/ServerManagement.php:228
+#: src/ServerManagement.php:234
 msgid ""
 "The end of support of the firmware or the BIOS is near (endoflife.date)."
 msgstr ""
 
-#: src/ServerManagement.php:232
+#: src/ServerManagement.php:238
 msgid "SNMP v1 or v2c enabled"
 msgstr ""
 
-#: src/ServerManagement.php:233
+#: src/ServerManagement.php:239
 msgid "SNMP v1 and v2c use a community sent in clear text: prefer SNMPv3."
 msgstr ""
 
-#: src/ServerManagement.php:237
+#: src/ServerManagement.php:243
 msgid "Secure Boot disabled"
 msgstr ""
 
-#: src/ServerManagement.php:238
+#: src/ServerManagement.php:244
 msgid "Secure Boot of the server is disabled."
 msgstr ""
 
-#: src/ServerManagement.php:242
+#: src/ServerManagement.php:248
 msgid "Self-signed certificate"
 msgstr ""
 
-#: src/ServerManagement.php:243
+#: src/ServerManagement.php:249
 msgid "Replace it with a certificate of your certification authority."
 msgstr ""
 
-#: src/ServerManagement.php:247
+#: src/ServerManagement.php:253
 msgid "Certificate not verified"
 msgstr ""
 
-#: src/ServerManagement.php:249
+#: src/ServerManagement.php:255
 msgid ""
 "The controller is read with the option accepting a self-signed certificate: "
 "its identity is not verified."
 msgstr ""
 
-#: src/ServerManagement.php:256
+#: src/ServerManagement.php:262
 msgid "Hardware health degraded"
 msgstr ""
 
-#: src/ServerManagement.php:257
+#: src/ServerManagement.php:263
 msgid "The controller reports a warning on the hardware."
 msgstr ""
 
-#: src/ServerManagement.php:261
+#: src/ServerManagement.php:267
 msgid "Certificate expiring soon"
 msgstr ""
 
-#: src/ServerManagement.php:262
+#: src/ServerManagement.php:268
 #, php-format
 msgid "The HTTPS certificate expires within %d days."
 msgstr ""
 
-#: src/ServerManagement.php:266
+#: src/ServerManagement.php:272
 msgid "No matching server in GLPI"
 msgstr ""
 
-#: src/ServerManagement.php:268
+#: src/ServerManagement.php:274
 msgid ""
 "No computer of GLPI has this serial number: choose the server by hand on the "
 "controller."
 msgstr ""
 
-#: src/ServerManagement.php:298
+#: src/ServerManagement.php:304
 msgid ""
 "Enter the address, the account and the password of the controller first."
 msgstr ""
 
-#: src/ServerManagement.php:302
+#: src/ServerManagement.php:308
 msgid "The controller refused the account or the password."
 msgstr ""
 
-#: src/ServerManagement.php:306
+#: src/ServerManagement.php:312
 msgid "The controller refused access: give the account the read-only role."
 msgstr ""
 
-#: src/ServerManagement.php:310
+#: src/ServerManagement.php:316
 msgid ""
 "The controller has an internal address, refused by default: allow internal "
 "addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ServerManagement.php:315
+#: src/ServerManagement.php:321
 msgid ""
 "The certificate of the controller is not trusted (self-signed or expired): "
 "install a certificate of your certification authority, or tick \"Accept a "
 "self-signed certificate\" for this controller."
 msgstr ""
 
-#: src/ServerManagement.php:321
+#: src/ServerManagement.php:327
 msgid ""
 "The controller could not be reached: check the address, the network access "
 "or the GLPI proxy."
 msgstr ""
 
-#: src/ServerManagement.php:325
+#: src/ServerManagement.php:331
 msgid ""
 "No Redfish service at this address: for a controller with IPMI only, use the "
 "CSV import."
 msgstr ""
 
-#: src/ServerManagement.php:329
+#: src/ServerManagement.php:335
 msgid ""
 "The address must be a https:// address of the controller, without path or "
 "parameters."
 msgstr ""
 
-#: src/ServerManagement.php:332
+#: src/ServerManagement.php:338
 msgid "Enter a name."
 msgstr ""
 
-#: src/ServerManagement.php:333
+#: src/ServerManagement.php:339
 msgid "Enter the password again: the address or the account changed."
 msgstr ""
 
-#: src/ServerManagement.php:334
+#: src/ServerManagement.php:340
 msgid "The server chosen cannot be used."
 msgstr ""
 
-#: src/ServerManagement.php:336
+#: src/ServerManagement.php:342
 msgid ""
 "This controller comes from the CSV import: import the file again to update "
 "it."
 msgstr ""
 
-#: src/ServerManagement.php:339
+#: src/ServerManagement.php:345
 msgid "Controller not found."
 msgstr ""
 
-#: src/ServerManagement.php:342
+#: src/ServerManagement.php:348
 msgid "The file has no \"name\" column."
 msgstr ""
 
-#: src/ServerManagement.php:343
+#: src/ServerManagement.php:349
 msgid "The controller returned an unexpected answer."
 msgstr ""
 
-#: src/ServerManagement.php:1127 templates/server_management_item_tab.html.twig
+#: src/ServerManagement.php:1133 templates/server_management_item_tab.html.twig
 msgid "BIOS"
 msgstr ""
 
-#: src/ServerManagement.php:1265
+#: src/ServerManagement.php:1271
 msgid ""
 "Server management controllers: reads inventory, gaps, accounts and health by "
 "Redfish (read only)"

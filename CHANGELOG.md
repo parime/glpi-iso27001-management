@@ -7,6 +7,25 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.117.2] - 2026-12-22
+
+### Security
+
+- **Virtualisation : secret des connexions lié à leur adresse et repris au changement de clé**
+  (issue #1635). Changer l'adresse d'une connexion Proxmox VE ou vCenter exige désormais de saisir à
+  nouveau son secret (ou son mot de passe) : le secret enregistré n'est jamais envoyé à un autre
+  serveur que celui pour lequel il a été saisi (le même serveur écrit autrement reste accepté). La
+  colonne du secret est déclarée à GLPI, si bien que la commande de changement de clé de GLPI
+  (`glpi:security:change_key`) la rechiffre comme les autres secrets ; sans cela, les connexions
+  devenaient inutilisables après un changement de clé.
+
+- **Gestion des serveurs : mot de passe des contrôleurs repris au changement de clé de GLPI**
+  (PR #1733). Le mot de passe des contrôleurs de gestion (iLO, iDRAC, XClarity, IPMI) est chiffré
+  par la clé de GLPI ; sa colonne est désormais déclarée à GLPI, si bien que la commande de
+  changement de clé (`glpi:security:change_key`) le rechiffre comme les autres secrets. Sans cela,
+  la lecture Redfish échouait après un changement de clé. Si la clé de GLPI a déjà été changée
+  depuis l'enregistrement d'un contrôleur, saisissez à nouveau son mot de passe.
+
 ## [2.117.1] - 2026-12-22
 
 ### Fixed
