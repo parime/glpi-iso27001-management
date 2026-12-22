@@ -72,6 +72,12 @@ class ServerManagement extends CommonGLPI
     /** Contrôleurs et serveurs listés au plus sur la page. */
     public const MAX_ROWS = 300;
 
+    /**
+     * Colonne chiffrée par GLPIKey, déclarée dans Hooks::SECURED_FIELDS (setup.php) pour que la
+     * commande de changement de clé de GLPI (security:change_key) la rechiffre.
+     */
+    public const SECURED_FIELDS = [Tables::CONTROLLERS . '.password'];
+
     /** Lot 3 : lecture planifiée de tous les contrôleurs Redfish (tâche désactivée par défaut). */
     public const CRON_NAME = 'bmcread';
 
