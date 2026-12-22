@@ -22,7 +22,7 @@ final class ErmCorporateRisksTest extends GrcmanagerIntegrationTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        FakeErmRisk::reset();
+        FakeErmRisk::resetFake();
         ErmRiskProvider::$riskClass = FakeErmRisk::class;
         ErmRiskProvider::$forceActive = true;
         $today = date('Y-m-d');
@@ -50,7 +50,7 @@ final class ErmCorporateRisksTest extends GrcmanagerIntegrationTestCase
     {
         ErmRiskProvider::$riskClass = null;
         ErmRiskProvider::$forceActive = null;
-        FakeErmRisk::reset();
+        FakeErmRisk::resetFake();
         parent::tearDown();
     }
 

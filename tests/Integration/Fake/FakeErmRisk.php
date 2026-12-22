@@ -21,7 +21,7 @@ final class FakeErmRisk extends \CommonDBTM
     /** @var array<string, mixed> */
     public static array $lastCriteria = [];
 
-    public static function reset(): void
+    public static function resetFake(): void
     {
         self::$rows = [];
         self::$canView = true;
