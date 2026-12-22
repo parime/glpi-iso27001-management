@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 09:57+0000\n"
+"POT-Creation-Date: 2026-12-22 22:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3676,7 +3676,7 @@ msgstr ""
 msgid "Rule disabled"
 msgstr ""
 
-#: src/AccessReview.php:467 src/BackupCoverage.php:1439
+#: src/AccessReview.php:467 src/BackupCoverage.php:1445
 #: templates/control_auto_test_tab.html.twig
 #, php-format
 msgid "%d day"
@@ -6258,114 +6258,121 @@ msgid ""
 msgstr ""
 
 #: src/BackupCoverage.php:314
+msgid ""
+"The GLPI proxy could not reach the Veeam server: tick \"Do not use the GLPI "
+"proxy\" in the Veeam connector settings if the server has an internal "
+"address, or check the proxy."
+msgstr ""
+
+#: src/BackupCoverage.php:320
 #, php-format
 msgid ""
 "Veeam refused the REST API revision %1$s. Revisions accepted by this server: "
 "%2$s. Choose one of them in the Veeam connector settings."
 msgstr ""
 
-#: src/BackupCoverage.php:322
+#: src/BackupCoverage.php:328
 msgid ""
 "Veeam is not configured: enter the address of the server, the account and "
 "its password."
 msgstr ""
 
-#: src/BackupCoverage.php:326
+#: src/BackupCoverage.php:332
 msgid ""
 "Veeam refused the account: check the user name (DOMAIN\\user) and the "
 "password."
 msgstr ""
 
-#: src/BackupCoverage.php:330
+#: src/BackupCoverage.php:336
 msgid ""
 "Access refused by Veeam: give the account at least the Veeam Backup Viewer "
 "role."
 msgstr ""
 
-#: src/BackupCoverage.php:333
+#: src/BackupCoverage.php:339
 msgid "Veeam asks to slow down: try again in a few minutes."
 msgstr ""
 
-#: src/BackupCoverage.php:335
+#: src/BackupCoverage.php:341
 msgid ""
 "The Veeam server has an internal address: an administrator must allow "
 "internal addresses in the configuration page of the plugin."
 msgstr ""
 
-#: src/BackupCoverage.php:340
+#: src/BackupCoverage.php:346
 msgid ""
 "The Veeam server could not be reached: check the address, the port (9419 by "
 "default), the network access and that its certificate is trusted by the GLPI "
 "server."
 msgstr ""
 
-#: src/BackupCoverage.php:345
+#: src/BackupCoverage.php:351
 msgid ""
 "Veeam returned too many restore points to be read at once: nothing was "
 "replaced. Import a CSV export instead."
 msgstr ""
 
-#: src/BackupCoverage.php:350
+#: src/BackupCoverage.php:356
 msgid ""
 "Veeam returned an error: check the REST API revision chosen for your version."
 msgstr ""
 
-#: src/BackupCoverage.php:353
+#: src/BackupCoverage.php:359
 msgid "Veeam returned an unexpected answer."
 msgstr ""
 
-#: src/BackupCoverage.php:870
+#: src/BackupCoverage.php:876
 #, php-format
 msgid "%d s"
 msgstr ""
 
-#: src/BackupCoverage.php:871 src/BusinessProcessRecovery.php:106
+#: src/BackupCoverage.php:877 src/BusinessProcessRecovery.php:106
 #, php-format
 msgid "%d min"
 msgstr ""
 
-#: src/BackupCoverage.php:873 src/BusinessProcessRecovery.php:109
+#: src/BackupCoverage.php:879 src/BusinessProcessRecovery.php:109
 #, php-format
 msgid "%1$d h %2$02d min"
 msgstr ""
 
-#: src/BackupCoverage.php:878
+#: src/BackupCoverage.php:884
 #, php-format
 msgid "%1$d d %2$d h"
 msgstr ""
 
-#: src/BackupCoverage.php:895
+#: src/BackupCoverage.php:901
 #, php-format
 msgid "%s B"
 msgstr ""
 
-#: src/BackupCoverage.php:895 templates/evidence_pack.html.twig
+#: src/BackupCoverage.php:901 templates/evidence_pack.html.twig
 #: templates/pdf/evidence_pack_index.html.twig
 #, php-format
 msgid "%s MB"
 msgstr ""
 
-#: src/BackupCoverage.php:895
+#: src/BackupCoverage.php:901
 #, php-format
 msgid "%s kB"
 msgstr ""
 
-#: src/BackupCoverage.php:896
+#: src/BackupCoverage.php:902
 #, php-format
 msgid "%s GB"
 msgstr ""
 
-#: src/BackupCoverage.php:896
+#: src/BackupCoverage.php:902
 #, php-format
 msgid "%s TB"
 msgstr ""
 
-#: src/BackupCoverage.php:1175
+#: src/BackupCoverage.php:1181
 msgid ""
 "Backup coverage: imports the backup exports dropped in the watched folder"
 msgstr ""
 
-#: src/BackupCoverage.php:1440 templates/_official_contact_rows.html.twig
+#: src/BackupCoverage.php:1446 templates/_official_contact_rows.html.twig
 #: templates/pdf/_official_contacts_table.html.twig
 #, php-format
 msgid "%d hour"
@@ -6373,7 +6380,7 @@ msgid_plural "%d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/BackupCoverage.php:1609 src/BackupProfiles.php:303
+#: src/BackupCoverage.php:1615 src/BackupProfiles.php:303
 #: templates/_approved_application_evidence.html.twig
 #: templates/_data_transfer_evidence.html.twig
 #: templates/_mfa_coverage_evidence.html.twig
@@ -6385,17 +6392,17 @@ msgstr[1] ""
 msgid "Computed on %s"
 msgstr ""
 
-#: src/BackupCoverage.php:1617
+#: src/BackupCoverage.php:1623
 #, php-format
 msgid "%1$s: watched folder, file %2$s imported on %3$s"
 msgstr ""
 
-#: src/BackupCoverage.php:1627
+#: src/BackupCoverage.php:1633
 #: src/Feature/Security360MoreSourcesFeature.php:113
 msgid "Backups"
 msgstr ""
 
-#: src/BackupCoverage.php:1631 src/BackupCoverage.php:1690
+#: src/BackupCoverage.php:1637 src/BackupCoverage.php:1696
 #: src/ConfigurationCompliance.php:871 src/ExternalAttackSurface.php:1209
 #: src/MailDomainSecurity.php:810 templates/_ad_attack_path_evidence.html.twig
 #: templates/_ad_attack_paths.html.twig
@@ -6426,43 +6433,43 @@ msgstr ""
 msgid "View the details"
 msgstr ""
 
-#: src/BackupCoverage.php:1636
+#: src/BackupCoverage.php:1642
 msgid "No backup tool read yet"
 msgstr ""
 
-#: src/BackupCoverage.php:1638 src/ConfigurationCompliance.php:877
+#: src/BackupCoverage.php:1644 src/ConfigurationCompliance.php:877
 msgid "Import results"
 msgstr ""
 
-#: src/BackupCoverage.php:1649
+#: src/BackupCoverage.php:1655
 msgid "Backup coverage: not measured"
 msgstr ""
 
-#: src/BackupCoverage.php:1650
+#: src/BackupCoverage.php:1656
 #, php-format
 msgid "Recent backups: %d%%"
 msgstr ""
 
-#: src/BackupCoverage.php:1659
+#: src/BackupCoverage.php:1665
 #, php-format
 msgid "%d critical asset(s) without a recent backup"
 msgstr ""
 
-#: src/BackupCoverage.php:1668
+#: src/BackupCoverage.php:1674
 #, php-format
 msgid "%1$d asset(s) whose last backup failed, %2$d job(s) failed"
 msgstr ""
 
-#: src/BackupCoverage.php:1677
+#: src/BackupCoverage.php:1683
 msgid "Restore tests"
 msgstr ""
 
-#: src/BackupCoverage.php:1684
+#: src/BackupCoverage.php:1690
 #, php-format
 msgid "%d critical asset(s) without a recent restore test"
 msgstr ""
 
-#: src/BackupCoverage.php:1704
+#: src/BackupCoverage.php:1710
 #, php-format
 msgid "%1$d of %2$d recent restore test(s) with attached evidence"
 msgstr ""
@@ -8334,7 +8341,7 @@ msgstr ""
 msgid "Container image analysis"
 msgstr ""
 
-#: src/Compat/Http.php:325
+#: src/Compat/Http.php:331
 #, php-format
 msgid ""
 "GLPI also refuses internal addresses for this plugin: add %s to the constant "
@@ -8342,7 +8349,7 @@ msgid ""
 "local_define.php)."
 msgstr ""
 
-#: src/Compat/Http.php:391
+#: src/Compat/Http.php:397
 #, php-format
 msgid ""
 "The outgoing request to %s was refused: the address is not allowed by the "
@@ -9833,17 +9840,17 @@ msgstr ""
 msgid "Connection to Uptime Kuma succeeded."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:132
+#: src/Config/Block/VeeamConnectorBlock.php:136
 msgid ""
 "Not saved: the address must start with https:// (for example https://"
 "veeam.example.test:9419) and contain no user name or password."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:142
+#: src/Config/Block/VeeamConnectorBlock.php:146
 msgid "Veeam settings saved."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:164
+#: src/Config/Block/VeeamConnectorBlock.php:168
 #, php-format
 msgid ""
 "Connection to Veeam succeeded with the REST API revision %1$s announced by "
@@ -9851,7 +9858,7 @@ msgid ""
 "%1$s and save to use it directly."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:174
+#: src/Config/Block/VeeamConnectorBlock.php:178
 msgid "Connection to Veeam succeeded."
 msgstr ""
 
@@ -49481,6 +49488,10 @@ msgid "Warn before a certificate expires (days)"
 msgstr ""
 
 #: templates/config/blocks/_veeam_connector.html.twig
+msgid "A proxy is set in GLPI"
+msgstr ""
+
+#: templates/config/blocks/_veeam_connector.html.twig
 msgid "Address of the Veeam server"
 msgstr ""
 
@@ -49488,6 +49499,10 @@ msgstr ""
 msgid ""
 "Check that the REST API service runs (port 9419 by default) and that its "
 "certificate is trusted by the GLPI server."
+msgstr ""
+
+#: templates/config/blocks/_veeam_connector.html.twig
+msgid "Do not use the GLPI proxy"
 msgstr ""
 
 #: templates/config/blocks/_veeam_connector.html.twig
@@ -49508,6 +49523,13 @@ msgid ""
 "(revisions deprecated by Veeam 13): 1.1-rev1 from 12.1, 1.1-rev2 from 12.2, "
 "1.2 from 12.3. An older revision stays accepted by a more recent server, not "
 "the reverse."
+msgstr ""
+
+#: templates/config/blocks/_veeam_connector.html.twig
+msgid ""
+"Tick it when the Veeam server has an internal address that the proxy set in "
+"GLPI cannot reach: GLPI then calls it directly. The other checks of outgoing "
+"connections still apply."
 msgstr ""
 
 #: templates/config/blocks/_veeam_connector.html.twig
