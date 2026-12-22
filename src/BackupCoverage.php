@@ -74,6 +74,9 @@ class BackupCoverage extends CommonGLPI
     /** Issue #1452 : action automatique d'import du dossier surveillé. */
     public const CRON_NAME = 'backupcoverageimport';
 
+    /** Issue #958 : action automatique de lecture de Veeam (désactivée par défaut). */
+    public const CRON_VEEAM = 'backupveeamread';
+
     /** Actifs, hôtes et travaux listés au plus sur la page (écarts d'abord). */
     public const MAX_ROWS = 300;
 
@@ -1078,16 +1081,17 @@ class BackupCoverage extends CommonGLPI
 
     /**
      * Lit Veeam Backup & Replication (sur clic) et range le résultat comme un import de Veeam de
-     * l'entité active. Une lecture refusée ou incomplète ne remplace rien.
+     * l'entité active. Une lecture refusée ou incomplète ne remplace rien. Issue #958 : $entity donné
+     * par l'action automatique (sans session ni droits : entité réglée par l'administrateur).
      *
      * @return array{imported: int, matched: int, unmatched: int, runs: int, jobs: int, error: string,
      *     diagnostic?: array{status: int, configured: string, sent: string, supported: list<string>,
      *     deprecated: list<string>, answer: string, proxy: bool}}
      */
-    public static function importFromVeeam(?VeeamClient $client = null): array
+    public static function importFromVeeam(?VeeamClient $client = null, ?int $entity = null): array
     {
         $empty = ['imported' => 0, 'matched' => 0, 'unmatched' => 0, 'runs' => 0, 'jobs' => 0];
-        if (!self::canManage()) {
+        if ($entity === null && !self::canManage()) {
             return ['error' => 'rights'] + $empty;
         }
         $client ??= VeeamConfig::client();
@@ -1099,7 +1103,7 @@ class BackupCoverage extends CommonGLPI
             ] + $empty;
         }
 
-        return self::store('veeam', $fetch['hosts'], $fetch['jobs'], 'api', null, '', $fetch['runs'])
+        return self::store('veeam', $fetch['hosts'], $fetch['jobs'], 'api', $entity, '', $fetch['runs'])
             + ['jobs' => count($fetch['jobs']), 'error' => '', 'diagnostic' => $client->diagnostic()];
     }
 
@@ -1176,12 +1180,58 @@ class BackupCoverage extends CommonGLPI
      */
     public static function cronInfo($name): array
     {
-        return $name === self::CRON_NAME
-            ? ['description' => __(
+        return match ($name) {
+            self::CRON_NAME  => ['description' => __(
                 'Backup coverage: imports the backup exports dropped in the watched folder',
                 'grcmanager'
-            )]
-            : [];
+            )],
+            self::CRON_VEEAM => ['description' => __(
+                'Backup coverage: reads Veeam Backup & Replication',
+                'grcmanager'
+            )],
+            default          => [],
+        };
+    }
+
+    /**
+     * Issue #958 : lecture planifiée de Veeam, désactivée par défaut, dans l'entité réglée par
+     * l'administrateur (connecteur Veeam, onglet Connecteurs). Mêmes réglages que la lecture sur clic,
+     * option « sans proxy de GLPI » (#1735) comprise. Bilan gardé pour le bloc de réglages ; le
+     * journal de la tâche ne reçoit qu'un code d'erreur, jamais une adresse ni un secret.
+     */
+    public static function cronBackupveeamread(CronTask $task): int
+    {
+        if (!VeeamConfig::scheduleEnabled()) {
+            return 0;
+        }
+        $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
+        $entity = VeeamConfig::scheduleEntity();
+        if ($entity < 0 || !(new Entity())->getFromDB($entity)) {
+            VeeamConfig::saveLastScheduledRun(['date' => $now, 'error' => 'entity', 'imported' => 0]);
+            $task->log('Veeam: entity');
+
+            return 0;
+        }
+        if (!VeeamConfig::isConfigured()) {
+            VeeamConfig::saveLastScheduledRun(['date' => $now, 'error' => VeeamClient::ERROR_CONFIG, 'imported' => 0]);
+            $task->log('Veeam: ' . VeeamClient::ERROR_CONFIG);
+
+            return 0;
+        }
+        $result = self::importFromVeeam(VeeamConfig::client(), $entity);
+        VeeamConfig::saveLastScheduledRun([
+            'date'     => $now,
+            'error'    => $result['error'],
+            'imported' => $result['imported'],
+        ]);
+        if ($result['error'] !== '') {
+            $task->log('Veeam: ' . $result['error']);
+
+            return 0;
+        }
+        $task->addVolume($result['imported']);
+
+        return 1;
     }
 
     public static function cronBackupcoverageimport(CronTask $task): int
