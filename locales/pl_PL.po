@@ -63084,3 +63084,6 @@ msgstr ""
 "Połączenie z Veeam udane z wersją %1$s REST API ogłoszoną przez serwer, "
 "który odrzucił wersję %2$s wybraną w ustawieniach. Wybierz %1$s i zapisz, "
 "aby używać jej bezpośrednio."
+
+msgid "Not saved: enter the secret again, the address of the server changed."
+msgstr "Nie zapisano: wprowadź ponownie sekret, adres serwera się zmienił."

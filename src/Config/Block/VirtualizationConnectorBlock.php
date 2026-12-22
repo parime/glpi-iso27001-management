@@ -190,6 +190,10 @@ final class VirtualizationConnectorBlock extends ConfigBlock
                         . 'allowed), without user name, password or parameters.',
                     'grcmanager'
                 ),
+                VirtualizationConnections::ERROR_SECRET_REQUIRED => __(
+                    'Not saved: enter the secret again, the address of the server changed.',
+                    'grcmanager'
+                ),
                 default => __('You are not allowed to do this.', 'grcmanager'),
             }), false, ERROR);
 

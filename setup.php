@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.117.1');
+define('PLUGIN_GRCMANAGER_VERSION', '2.117.2');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -359,6 +359,10 @@ function plugin_init_grcmanager(): void
         // Issue #1480 : clé d'accès et clé secrète de l'API de Tenable Security Center (lecture seule).
         \GlpiPlugin\Grcmanager\Services\TenableSc\TenableScConfig::SECURED
     );
+    // Issue #1635 : secret de chaque connexion de virtualisation, chiffré par GLPIKey dans sa table ;
+    // déclaré pour que la commande de changement de clé de GLPI le rechiffre.
+    $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] =
+        \GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections::SECURED_FIELDS;
     // Issue #836 : onglet « Supervision Zabbix » sur les ordinateurs, les matériels réseau et les
     // processus métier (lecture seule).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ZabbixMonitoring::class, [
@@ -372,6 +376,12 @@ function plugin_init_grcmanager(): void
     // Issue #843 : onglet « Contrôleur de gestion » sur les ordinateurs (iLO, iDRAC, XClarity, IPMI),
     // lecture seule.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ServerManagement::class, ['addtabon' => ['Computer']]);
+    // Mot de passe des contrôleurs de gestion, chiffré par GLPIKey dans sa table : déclaré pour que la
+    // commande de changement de clé de GLPI le rechiffre. Ajouté aux colonnes déjà déclarées.
+    $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] = array_merge(
+        (array) ($PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] ?? []),
+        \GlpiPlugin\Grcmanager\ServerManagement::SECURED_FIELDS
+    );
     // Issue #840 : onglet « Virtualisation » des ordinateurs (VM lues dans Proxmox VE et vCenter, hôte),
     // lecture seule, affiché quand un hyperviseur est configuré.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Virtualization::class, ['addtabon' => ['Computer']]);

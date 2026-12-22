@@ -63542,3 +63542,8 @@ msgstr ""
 "Connexion à Veeam réussie avec la révision %1$s de l'API REST annoncée par "
 "le serveur, qui a refusé la révision %2$s choisie dans les réglages. "
 "Choisissez %1$s et enregistrez pour l'utiliser directement."
+
+msgid "Not saved: enter the secret again, the address of the server changed."
+msgstr ""
+"Non enregistré : saisissez à nouveau le secret, l'adresse du serveur a "
+"changé."

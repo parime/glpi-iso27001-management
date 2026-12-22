@@ -63384,3 +63384,7 @@ msgstr ""
 "Connessione a Veeam riuscita con la revisione %1$s dell'API REST annunciata "
 "dal server, che ha rifiutato la revisione %2$s scelta nelle impostazioni. "
 "Scegliere %1$s e salvare per usarla direttamente."
+
+msgid "Not saved: enter the secret again, the address of the server changed."
+msgstr ""
+"Non salvato: inserite di nuovo il segreto, l’indirizzo del server è cambiato."
