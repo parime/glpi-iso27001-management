@@ -199,29 +199,38 @@ final class PhysicalSecurityTapa
             'milestones'         => $milestones,
             'next'               => TapaRules::nextMilestone($milestones),
             'warnings'           => TapaRules::warnings($level, $scheme),
-            'framework'          => self::frameworkSummary($frameworkId, (int) $assessment->fields['entities_id']),
+            'framework'          => self::frameworkSummary(
+                $frameworkId,
+                (int) $assessment->fields['entities_id'],
+                $level
+            ),
         ];
     }
 
     /**
      * Avancement de l'auto-évaluation du référentiel importé, pour l'entité de l'évaluation, ou null
-     * (aucun référentiel choisi, ou pas le droit de lire les référentiels).
+     * (aucun référentiel choisi, ou pas le droit de lire les référentiels). Avec un niveau visé,
+     * seulement les exigences qui s'appliquent à ce niveau (colonne « levels » du fichier importé).
      *
-     * @return array{name: string, url: string, counts: array<string, int>, total: int}|null
+     * @return array{name: string, url: string, counts: array<string, int>, total: int, all: int,
+     *     level: string}|null
      */
-    private static function frameworkSummary(int $frameworkId, int $entityId): ?array
+    private static function frameworkSummary(int $frameworkId, int $entityId, string $level): ?array
     {
         $framework = new CustomFramework();
         if ($frameworkId <= 0 || !CustomFramework::canView() || !$framework->getFromDB($frameworkId)) {
             return null;
         }
-        $counts = CustomAssessment::counts($frameworkId, CustomAssessment::followedEntity($frameworkId, $entityId));
+        $followed = CustomAssessment::followedEntity($frameworkId, $entityId);
+        $counts = CustomAssessment::counts($frameworkId, $followed, $level);
 
         return [
             'name'   => (string) $framework->fields['name'],
             'url'    => CustomFramework::getFormURLWithID($frameworkId),
             'counts' => $counts,
             'total'  => array_sum($counts),
+            'all'    => array_sum(CustomAssessment::counts($frameworkId, $followed)),
+            'level'  => $level,
         ];
     }
 

@@ -123,6 +123,10 @@ foreach (CustomAssessment::requirements($id, $assessmentEntity) as $row) {
         'title'       => (string) $row['title'],
         'description' => (string) ($row['description'] ?? ''),
         'controls'    => $controls,
+        // Issue #1509 : niveaux auxquels s'applique l'exigence (vide : tous).
+        'levels'      => \GlpiPlugin\Grcmanager\Services\Control\RequirementLevels::decode(
+            (string) ($row['levels'] ?? '')
+        ),
         'status'      => $status,
         'comment'     => (string) ($row['comment'] ?? ''),
         'removed_on'  => $row['date_removed'] !== null ? Html::convDate((string) $row['date_removed']) : '',

@@ -23,7 +23,7 @@
    </div>
    <div class="card-body">
       <p class="text-muted small mb-3">
-         <i class="ti ti-info-circle me-1"></i>{{ __('The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings.', 'grcmanager') }}
+         <i class="ti ti-info-circle me-1"></i>{{ __('The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework (optional "levels" column, for example "A B", to count only those of the target level), then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings.', 'grcmanager') }}
       </p>
 
       {% for warning in tapa.warnings %}
@@ -92,7 +92,11 @@
       {% else %}
          <div class="mb-3" id="grc-physical-tapa-framework">
             <a href="{{ tapa.framework.url }}" class="fw-bold">{{ tapa.framework.name }}</a>
-            <span class="text-muted small ms-1">{{ __('%d requirements', 'grcmanager')|format(tapa.framework.total) }}</span>
+            {% if tapa.framework.level and tapa.framework.total != tapa.framework.all %}
+               <span class="text-muted small ms-1" id="grc-physical-tapa-level-filter">{{ __('%1$d requirements applicable to level %2$s, out of %3$d', 'grcmanager')|format(tapa.framework.total, tapa.framework.level, tapa.framework.all) }}</span>
+            {% else %}
+               <span class="text-muted small ms-1">{{ __('%d requirements', 'grcmanager')|format(tapa.framework.total) }}</span>
+            {% endif %}
             <div class="d-flex flex-wrap gap-2 mt-1">
                {% for status, count in tapa.framework.counts %}
                   {% if count > 0 %}

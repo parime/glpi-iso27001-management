@@ -74,8 +74,8 @@ msgstr "Certificazione TAPA FSR del sito"
 msgid "TAPA certification saved."
 msgstr "Certificazione TAPA salvata."
 
-msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
-msgstr "I requisiti TAPA FSR sono riservati ai membri TAPA: importate i vostri come framework personalizzato, poi sceglietelo qui. La valutazione della sicurezza fisica completata del sito vale come audit intermedio annuale. La prossima valutazione del sito riprende queste impostazioni."
+msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework (optional \"levels\" column, for example \"A B\", to count only those of the target level), then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
+msgstr "I requisiti TAPA FSR sono riservati ai membri TAPA: importate i vostri come framework personalizzato (colonna facoltativa «levels», ad esempio «A B», per contare solo quelli del livello obiettivo), poi sceglietelo qui. La valutazione della sicurezza fisica completata del sito vale come audit intermedio annuale. La prossima valutazione del sito riprende queste impostazioni."
 
 msgid "The certificate is valid for three years without extension. Each interim audit is due at the anniversary of the certificate and submitted at the latest %d days later; it counts as done when a completed assessment of the site falls in that period. The recertification audit is recommended three months before the end of validity."
 msgstr "Il certificato è valido tre anni, senza proroga. Ogni audit intermedio è dovuto all'anniversario del certificato e consegnato al più tardi %d giorni dopo; conta come fatto quando una valutazione completata del sito cade in quel periodo. L'audit di ricertificazione è consigliato tre mesi prima della fine della validità."
