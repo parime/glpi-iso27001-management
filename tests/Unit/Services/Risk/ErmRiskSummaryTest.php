@@ -34,7 +34,10 @@ final class ErmRiskSummaryTest extends TestCase
         $summary = ErmRiskSummary::summarize([], self::TODAY, self::BOUNDS);
 
         self::assertSame(0, $summary['open']);
-        self::assertSame(['low' => 0, 'medium' => 0, 'high' => 0, 'critical' => 0, 'not_assessed' => 0], $summary['by_level']);
+        self::assertSame(
+            ['low' => 0, 'medium' => 0, 'high' => 0, 'critical' => 0, 'not_assessed' => 0],
+            $summary['by_level']
+        );
         self::assertSame([], $summary['top']);
     }
 
@@ -51,7 +54,10 @@ final class ErmRiskSummaryTest extends TestCase
         ], self::TODAY, self::BOUNDS);
 
         self::assertSame(3, $summary['open']);
-        self::assertSame(['low' => 0, 'medium' => 0, 'high' => 1, 'critical' => 1, 'not_assessed' => 1], $summary['by_level']);
+        self::assertSame(
+            ['low' => 0, 'medium' => 0, 'high' => 1, 'critical' => 1, 'not_assessed' => 1],
+            $summary['by_level']
+        );
         self::assertSame(3, $summary['accepted']);
         // Échue la veille seulement : une acceptation valable jusqu'à aujourd'hui court encore.
         self::assertSame(1, $summary['acceptance_expired']);

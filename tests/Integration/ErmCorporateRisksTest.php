@@ -27,18 +27,22 @@ final class ErmCorporateRisksTest extends GrcmanagerIntegrationTestCase
         ErmRiskProvider::$forceActive = true;
         $today = date('Y-m-d');
         FakeErmRisk::$rows = [
-            ['id' => 1, 'code' => 'ERM-1', 'name' => 'Rupture fictive de la chaîne logistique', 'status' => 'identified',
+            ['id' => 1, 'code' => 'ERM-1', 'name' => 'Rupture fictive de la chaîne logistique',
+                'status' => 'identified',
                 'residual_level' => 'critical', 'residual_score' => 20, 'users_id' => 7, 'causes' => 'Texte fictif',
                 'review_date' => null, 'acceptance_valid_until' => null, 'date_creation' => $today . ' 08:00:00'],
             ['id' => 2, 'code' => 'ERM-2', 'name' => 'Risque fictif de change', 'status' => 'in_treatment',
                 'residual_level' => 'medium', 'residual_score' => 6, 'users_id' => 7, 'causes' => '',
-                'review_date' => '2000-01-01', 'acceptance_valid_until' => null, 'date_creation' => '2020-01-01 08:00:00'],
-            ['id' => 3, 'code' => 'ERM-3', 'name' => 'Risque fictif caché', 'status' => 'identified', 'hidden' => true,
+                'review_date' => '2000-01-01', 'acceptance_valid_until' => null,
+                'date_creation' => '2020-01-01 08:00:00'],
+            ['id' => 3, 'code' => 'ERM-3', 'name' => 'Risque fictif caché', 'status' => 'identified',
+                'hidden' => true,
                 'residual_level' => 'critical', 'residual_score' => 25, 'users_id' => 8, 'causes' => '',
                 'review_date' => null, 'acceptance_valid_until' => null, 'date_creation' => '2020-01-01 08:00:00'],
             ['id' => 4, 'code' => 'ERM-4', 'name' => 'Risque fictif accepté', 'status' => 'accepted',
                 'residual_level' => 'low', 'residual_score' => 2, 'users_id' => 7, 'causes' => '',
-                'review_date' => null, 'acceptance_valid_until' => '2000-01-01', 'date_creation' => '2020-01-01 08:00:00'],
+                'review_date' => null, 'acceptance_valid_until' => '2000-01-01',
+                'date_creation' => '2020-01-01 08:00:00'],
         ];
     }
 

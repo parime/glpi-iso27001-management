@@ -55,6 +55,9 @@ parameters:
         # CommonDBTM du plugin, même raison que RiskMatrixConfig.php ci-dessous. MySpaceRules.php,
         # dans le même dossier, reste dans le périmètre : PHP pur.
         - src/Services/Workspace/MySpaceProvider.php
+        # Issue #1198 : lit le plugin ERM par sa classe CommonDBTM et la session (analysé avec GLPI
+        # dans phpstan.glpi.neon) ; ErmRiskSummary.php, dans le même dossier, reste ici : PHP pur.
+        - src/Services/Risk/ErmRiskProvider.php
         # Depends on GLPI's legacy global-namespace CommonDBTM classes (PluginGrcmanager*), not
         # available for static analysis, see above. src/Install/ is entirely GLPI-dependent and
         # stays out of `paths` altogether for the same reason.
