@@ -133,21 +133,24 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
         ];
     }
 
-    /** @return array<string, string> */
+    /** @return array<string, string> évolutions affichées (rien sans deux mesures) */
     public static function trendLabels(): array
     {
         return [
-            Rules::TREND_NONE   => '',
             Rules::TREND_BETTER => __('Better than the previous measurement', 'grcmanager'),
             Rules::TREND_WORSE  => __('Worse than the previous measurement', 'grcmanager'),
             Rules::TREND_STABLE => __('Same as the previous measurement', 'grcmanager'),
         ];
     }
 
-    /** @return array<string, string> */
+    /**
+     * Libellés de la colonne target_reached (0 ou 1) : PHP range les clés '1' et '0' en entiers.
+     *
+     * @return array<int, string>
+     */
     private static function reachedLabels(): array
     {
-        return ['1' => __('Target reached', 'grcmanager'), '0' => __('Target not reached', 'grcmanager')];
+        return [1 => __('Target reached', 'grcmanager'), 0 => __('Target not reached', 'grcmanager')];
     }
 
     // ------------------------------------------------------------------
@@ -512,7 +515,7 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
             'max_months'      => Rules::MAX_MONTHS,
             'state_label'     => self::stateLabels()[$state],
             'state_style'     => Rules::stateStyle($state),
-            'trend_label'     => self::trendLabels()[$trend],
+            'trend_label'     => self::trendLabels()[$trend] ?? '',
             'trend_style'     => Rules::trendStyle($trend),
             'previous_value'  => $previous === null ? '' : self::formatNumber($previous),
             'next_measure'    => $next === null ? '' : Html::convDate($next),
