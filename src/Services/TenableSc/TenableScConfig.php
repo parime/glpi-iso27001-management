@@ -23,6 +23,7 @@ use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityRules;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
+use GlpiPlugin\Grcmanager\Services\Settings\ConnectorSettings;
 
 /**
  * Issue #1480 : réglages du connecteur Tenable Security Center (contexte plugin:grcmanager).
@@ -144,9 +145,7 @@ final class TenableScConfig
      */
     public static function lastRun(): ?array
     {
-        $run = json_decode((string) (self::values()[self::LAST_RUN_KEY] ?? ''), true);
-
-        return is_array($run) && isset($run['date'], $run['steps']) && is_array($run['steps']) ? $run : null;
+        return ConnectorSettings::decodeRun(self::values()[self::LAST_RUN_KEY] ?? '');
     }
 
     /**
@@ -154,10 +153,7 @@ final class TenableScConfig
      */
     public static function setLastRun(array $steps): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [self::LAST_RUN_KEY => (string) json_encode([
-            'date'  => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-            'steps' => $steps,
-        ])]);
+        ConnectorSettings::storeRun(self::LAST_RUN_KEY, $steps);
     }
 
     /**
