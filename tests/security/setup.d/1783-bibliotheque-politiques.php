@@ -21,7 +21,11 @@ $libraryPolicy = static function (
     string $text,
     string $code,
     array $users
-) use ($add, $insertOnce, $DB): array {
+) use (
+    $add,
+    $insertOnce,
+    $DB
+): array {
     $policyId = $add(new \GlpiPlugin\Grcmanager\Policy(), [
         'title'            => $title,
         'description'      => $text,
