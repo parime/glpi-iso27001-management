@@ -14,7 +14,7 @@
 {# Issue #1183 : critères qui traduisent l'historique des pertes en niveaux de la matrice. #}
 <div class="card mb-3" id="grc-loss-criteria-config">
   <div class="card-body">
-    <h4><i class="ti ti-receipt-2 me-1"></i>{{ __('Loss history criteria', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-receipt-2 me-1"></i>{{ __('Loss history criteria', 'grcmanager') }}</h2>
     <p class="text-muted">
       {{ __('The loss events of the last %d years suggest the likelihood and the impact of each risk. Give the upper limit of each level; the highest level covers everything above. Without economic impact criteria, no impact is suggested.', 'grcmanager')|format(loss_window_years) }}
     </p>
@@ -22,7 +22,7 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="row g-3">
         <div class="col-lg-6">
-          <h5>{{ __('Economic impact criteria (largest loss)', 'grcmanager') }}</h5>
+          <h3 class="h5">{{ __('Economic impact criteria (largest loss)', 'grcmanager') }}</h3>
           <table class="table table-sm table-vcenter">
             <thead><tr><th>{{ __('Impact', 'grcmanager') }}</th><th>{{ __('Up to (amount)', 'grcmanager') }}</th></tr></thead>
             <tbody>
@@ -42,7 +42,7 @@
           </table>
         </div>
         <div class="col-lg-6">
-          <h5>{{ __('Likelihood criteria (events per year)', 'grcmanager') }}</h5>
+          <h3 class="h5">{{ __('Likelihood criteria (events per year)', 'grcmanager') }}</h3>
           <table class="table table-sm table-vcenter">
             <thead><tr><th>{{ __('Likelihood', 'grcmanager') }}</th><th>{{ __('Up to (per year)', 'grcmanager') }}</th></tr></thead>
             <tbody>

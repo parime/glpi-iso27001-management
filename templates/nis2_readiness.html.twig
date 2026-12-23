@@ -23,7 +23,7 @@
    <div class="row g-3">
       <div class="col-md-6 col-xl-4">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-route me-2"></i>{{ __('NIS2 compliance score', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-route me-2"></i>{{ __('NIS2 compliance score', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <div class="display-6 fw-bold text-{{ summary.color }}" id="grc-nis2-score">{{ summary.score is null ? '-' : summary.score ~ ' / 100' }}</div>
                <div class="progress progress-lg my-2" role="progressbar" aria-label="{{ __('NIS2 compliance score', 'grcmanager') }}" aria-valuenow="{{ summary.score ?? 0 }}" aria-valuemin="0" aria-valuemax="100">
@@ -36,7 +36,7 @@
       </div>
       <div class="col-md-6 col-xl-4">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-list-numbers me-2"></i>{{ __('Criteria', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-list-numbers me-2"></i>{{ __('Criteria', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <div class="d-flex flex-wrap gap-2 mb-3">
                   {% for key, style in styles %}
@@ -57,7 +57,7 @@
       </div>
       <div class="col-xl-4">
          <div class="card h-100 {{ summary.next ? 'border-primary' : 'border-success' }}">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-flag me-2"></i>{{ __('Next step', 'grcmanager') }}</h3></div>
+            <div class="card-header"><h2 class="card-title"><i class="ti ti-flag me-2"></i>{{ __('Next step', 'grcmanager') }}</h2></div>
             <div class="card-body" id="grc-nis2-next">
                {% if summary.next %}
                   <p class="mb-1"><strong>{{ summary.next.number }}. {{ summary.next.title }}</strong>
@@ -86,7 +86,7 @@
    {% for phase in phases %}
       <div class="card mt-3 grc-nis2-group" data-group="{{ phase.key }}">
          <div class="card-header d-flex flex-wrap align-items-center gap-2">
-            <h3 class="card-title mb-0"><i class="ti {{ phase.icon }} me-2"></i>{{ phase.label }}</h3>
+            <h2 class="card-title mb-0"><i class="ti {{ phase.icon }} me-2"></i>{{ phase.label }}</h2>
             <span class="text-muted small">{{ phase.summary }}</span>
             <span class="ms-auto d-flex gap-1">
                {% for key in ['done', 'partial', 'todo'] %}

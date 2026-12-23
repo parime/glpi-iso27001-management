@@ -21,9 +21,9 @@
   {# Ancien bloc du DPO (#375) : ses liens config.php#grc-dpo-config mènent ici. #}
   <span id="grc-dpo-config"></span>
   <div class="card-body">
-    <h4 class="d-flex align-items-center">
+    <h2 class="h4 d-flex align-items-center">
       <i class="ti ti-users-group me-2"></i>{{ isms ? __('ISMS roles', 'grcmanager') : __('Management system roles', 'grcmanager') }}
-    </h4>
+    </h2>
     <p class="text-muted">
       {{ isms ? __('For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications and reads the documents of the internal audits (CISO); the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (ISMS organisation).', 'grcmanager') : __('For each role, choose the GLPI group of the people who hold it (holders and substitutes) and a generic e-mail address that does not change when the person changes. The group receives the notifications; the generic address is shown on the registers and can be chosen as a notification recipient. The roles are shown on the responsibility matrix (Management system organisation).', 'grcmanager') }}
     </p>
@@ -33,14 +33,14 @@
         {% for role in isms_roles %}
           <div class="col-12 col-lg-6">
             <div class="border rounded p-3 h-100">
-              <h5 class="d-flex align-items-center">
+              <h3 class="h5 d-flex align-items-center">
                 <i class="ti {{ role.key == 'dpo' ? 'ti-shield-lock' : (role.key == 'system_manager' ? 'ti-briefcase' : 'ti-shield-check') }} me-2"></i>{{ role.label }}
                 {% if role.group_id > 0 %}
                   <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-check me-1"></i>{{ _n('%d member', '%d members', role.members|length, 'grcmanager')|format(role.members|length) }}</span>
                 {% else %}
                   <span class="badge bg-warning-subtle text-warning-emphasis ms-2"><i class="ti ti-alert-triangle me-1"></i>{{ __('No group', 'grcmanager') }}</span>
                 {% endif %}
-              </h5>
+              </h3>
               {{ fields.dropdownField('Group', role.key ~ '_groups_id', role.group_id, _n('Group', 'Groups', 1), {'entity': -1, 'readonly': not can_edit_config, 'full_width': true}) }}
               <label class="form-label" for="grc-isms-role-{{ role.key }}-email">{{ __('Generic e-mail address', 'grcmanager') }}</label>
               <input type="email" class="form-control" id="grc-isms-role-{{ role.key }}-email" name="{{ role.key }}_email" maxlength="255" value="{{ role.email }}" placeholder="{{ role.key }}@example.org" {{ can_edit_config ? '' : 'disabled' }}>

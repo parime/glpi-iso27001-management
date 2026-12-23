@@ -16,7 +16,7 @@
 {% set action = config('root_doc') ~ '/plugins/grcmanager/front/config.php' %}
 <div class="card mb-3" id="grc-business-process-categories">
   <div class="card-body">
-    <h4><i class="ti ti-category-2 me-1"></i>{{ _n('Business process category', 'Business process categories', 2, 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-category-2 me-1"></i>{{ _n('Business process category', 'Business process categories', 2, 'grcmanager') }}</h2>
     <p class="text-muted">
       {{ __('Optional categories (for example core, support or management processes) to group the business processes in their list, in the business continuity plan and in the backup coverage. Choose the category on each process.', 'grcmanager') }}
     </p>

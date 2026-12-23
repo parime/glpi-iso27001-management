@@ -1,0 +1,75 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "EDR coverage"
+msgstr "Copertura EDR"
+
+msgid "EDR coverage of the fleet (%)"
+msgstr "Copertura EDR del parco (%)"
+
+msgid "Inactive agent"
+msgstr "Agente inattivo"
+
+msgid "No EDR agent"
+msgstr "Nessun agente EDR"
+
+msgid "Shows which computers are protected by an active EDR agent, whatever the vendor: SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon and Microsoft Defender for Endpoint, as read by their read-only connectors. Lists the computers without an agent and those whose agent is no longer active."
+msgstr "Mostra quali computer sono protetti da un agente EDR attivo, qualunque sia il fornitore: SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon e Microsoft Defender for Endpoint, così come letti dai loro connettori in sola lettura. Elenca i computer senza agente e quelli il cui agente non è più attivo."
+
+msgid "Set up at least one EDR connector in the plugin configuration (Connectors tab) and start a reading. Then deploy the agent on the computers without one and check those whose agent is inactive. Nothing is ever sent to the vendors. Record the result as an effectiveness test of the control to keep the evidence."
+msgstr "Configurare almeno un connettore EDR nella configurazione del plugin (scheda Connettori) e avviare una lettura. Installare poi l'agente sui computer che ne sono privi e verificare quelli il cui agente è inattivo. Nulla viene mai inviato ai fornitori. Registrare il risultato come test di efficacia del controllo per conservarne l'evidenza."
+
+msgid "ISO/IEC 27001, controls A.8.7 and A.8.16"
+msgstr "ISO/IEC 27001, controlli A.8.7 e A.8.16"
+
+msgid "No EDR source has been read yet."
+msgstr "Nessuna fonte EDR è stata ancora letta."
+
+msgid "Set up a read-only EDR connector (SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon) or Microsoft Defender for Endpoint, then start a reading: the coverage of the fleet appears here."
+msgstr "Configurare un connettore EDR in sola lettura (SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon) o Microsoft Defender for Endpoint, quindi avviare una lettura: la copertura del parco compare qui."
+
+msgid "Open the connectors"
+msgstr "Apri i connettori"
+
+msgid "Computers protected by an active EDR agent"
+msgstr "Computer protetti da un agente EDR attivo"
+
+msgid "%1$d of %2$d computers"
+msgstr "%1$d computer su %2$d"
+
+msgid "Computers without an EDR agent"
+msgstr "Computer senza agente EDR"
+
+msgid "Computers whose EDR agent is inactive"
+msgstr "Computer il cui agente EDR è inattivo"
+
+msgid "EDR sources read"
+msgstr "Fonti EDR lette"
+
+msgid "EDR sources"
+msgstr "Fonti EDR"
+
+msgid "EDR alerts to review"
+msgstr "Avvisi EDR da verificare"
+
+msgid "Active agents"
+msgstr "Agenti attivi"
+
+msgid "Computers covered"
+msgstr "Computer coperti"
+
+msgid "Already read"
+msgstr "Già letta"
+
+msgid "Computers without an active EDR agent"
+msgstr "Computer senza agente EDR attivo"
+
+msgid "Every computer has an active EDR agent."
+msgstr "Ogni computer ha un agente EDR attivo."
+
+msgid "Last seen by the console"
+msgstr "Visto l'ultima volta dalla console"
+
+msgid "%1$d computers listed out of %2$d."
+msgstr "%1$d computer elencati su %2$d."

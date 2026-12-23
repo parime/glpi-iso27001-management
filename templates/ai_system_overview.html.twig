@@ -19,7 +19,7 @@
    <div class="col-lg-6">
       <div class="card h-100" id="grc-ai-system-categories">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('AI systems by risk category', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('AI systems by risk category', 'grcmanager') }}</h2>
             {% if can_create %}
                <div class="card-actions">
                   <a class="btn btn-sm btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add an AI system', 'grcmanager') }}</a>
@@ -46,7 +46,7 @@
    <div class="col-lg-6">
       <div class="card h-100" id="grc-ai-system-attention">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('AI systems to review or complete', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('AI systems to review or complete', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             {% if attention is empty %}

@@ -64,7 +64,7 @@ final class IsmsWordingTest extends GrcmanagerIntegrationTestCase
             IsmsRolesBlock::template(),
             IsmsRolesBlock::data() + ['csrf_token' => 'token', 'can_edit_config' => true]
         );
-        $this->assertSame(1, preg_match('#<h4[^>]*>(.*?)</h4>#s', $html, $heading));
+        $this->assertSame(1, preg_match('#<h2[^>]*>(.*?)</h2>#s', $html, $heading));
 
         return [
             'function'        => IsmsFunction::getTypeName(2),

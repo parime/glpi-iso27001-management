@@ -52,7 +52,7 @@
    {# Éléments du coffre : écarts d'abord. #}
    <div class="card mb-3" id="grc-vault-entries-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-key me-2"></i>{{ __('Shared and privileged accounts in the vault', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-key me-2"></i>{{ __('Shared and privileged accounts in the vault', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_entries }}</span></div>
       </div>
       {% if entries is empty %}
@@ -94,7 +94,7 @@
    {# Membres du coffre : écarts d'abord. #}
    <div class="card mb-3" id="grc-vault-members-list">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-users me-2"></i>{{ __('Members of the vault', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-users me-2"></i>{{ __('Members of the vault', 'grcmanager') }}</h2>
          <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_members }}</span></div>
       </div>
       {% if members is empty %}
@@ -134,7 +134,7 @@
    {% if show_equipment %}
       <div class="card mb-3" id="grc-vault-equipment">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-server-cog me-2"></i>{{ __('Server controller administrator accounts missing from the vault', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-server-cog me-2"></i>{{ __('Server controller administrator accounts missing from the vault', 'grcmanager') }}</h2>
             <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ equipment|length }}</span></div>
          </div>
          <div class="card-body small pb-0 text-muted">{{ __('Enabled administrator accounts read on the server management controllers (iLO, iDRAC, XClarity, IPMI). An account is found in the vault when an item has the same login name and cites the controller (name, host or IP address).', 'grcmanager') }}</div>
@@ -158,7 +158,7 @@
    {# Import CSV de métadonnées. #}
    <div class="card mb-3" id="grc-vault-import">
       <div class="card-header">
-         <h3 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import the vault metadata', 'grcmanager') }}</h3>
+         <h2 class="card-title"><i class="ti ti-file-import me-2"></i>{{ __('Import the vault metadata', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
          <p class="small">{{ __('Import a CSV file with a header, one line per item or per member. A new import of the same source and the same kind replaces the previous one in the current entity.', 'grcmanager') }}</p>
@@ -223,7 +223,7 @@
    {# Lecture des membres par l'API publique de Bitwarden, sur clic, en lecture seule. #}
    <div class="card mb-3" id="grc-vault-bitwarden">
       <div class="card-header">
-         <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+         <h2 class="card-title d-flex align-items-center flex-wrap gap-2">
             <i class="ti ti-cloud-download"></i>{{ __('Read the members from Bitwarden', 'grcmanager') }}
             <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
             {% if bitwarden.configured %}
@@ -231,7 +231,7 @@
             {% else %}
                <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-off me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
             {% endif %}
-         </h3>
+         </h2>
       </div>
       <div class="card-body">
          <p class="small">{{ __('With the organization API key of Bitwarden (Teams and Enterprise plans), GLPI reads the members, their role, their two-step login and their collections when you click the button. The result replaces the Bitwarden members import of the current entity. The items are not exposed by this API: import them as a CSV file.', 'grcmanager') }}</p>

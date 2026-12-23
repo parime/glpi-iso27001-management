@@ -21,7 +21,7 @@
 {% set disabled = can_edit_config ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-virtualization-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-server-2"></i>{{ __('Virtualization: Proxmox VE and vCenter (read only)', 'grcmanager') }}
       {% if v.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
@@ -29,7 +29,7 @@
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
       <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-plug me-1"></i>{{ __('%d connection(s)', 'grcmanager')|format(v.connections|length) }}</span>
-    </h4>
+    </h2>
     <p class="small mb-2 text-muted">
       {{ __('The hosts, clusters and virtual machines are read to compare them with the GLPI inventory, report the old snapshots and check the high availability of the critical VMs. Nothing is started or changed in the hypervisors. The native ESX inventory of the GLPI agent is not replaced.', 'grcmanager') }}
       {{ __('Add one connection per server: several Proxmox VE servers that are not in the same cluster, or several vCenter servers that are not linked.', 'grcmanager') }}
@@ -62,7 +62,7 @@
 
     {% for conn in v.connections %}
       <div class="border rounded p-3 mb-3" id="grc-virt-connection-{{ conn.id }}">
-        <h5 class="d-flex align-items-center flex-wrap gap-2">
+        <h3 class="h5 d-flex align-items-center flex-wrap gap-2">
           <i class="ti {{ conn.source == 'vcenter' ? 'ti-cloud-computing' : 'ti-box-multiple' }}"></i>{{ conn.name }}
           <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ conn.product }}</span>
           {% if conn.configured %}
@@ -77,7 +77,7 @@
           {% if conn.entity_name %}
             <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-building me-1"></i>{{ conn.entity_name }}</span>
           {% endif %}
-        </h5>
+        </h3>
         {% if conn.last_error %}<p class="small text-danger"><i class="ti ti-alert-triangle me-1"></i>{{ conn.last_error }}</p>{% endif %}
         {% include '@grcmanager/config/_virtualization_connection_form.html.twig' with {conn: conn} %}
       </div>
@@ -91,11 +91,11 @@
         </div>
         {% set blank = {id: 0, name: '', url_parts: {host: '', port: '', http: false}, identity: '', has_secret: false, verify_tls: true, use_common_entity: true, entities_id: v.entity, configured: false} %}
         <div class="collapse {{ v.connections is empty ? 'show' }} border rounded p-3 mb-3" id="grc-virt-add-proxmox">
-          <h5><i class="ti ti-box-multiple me-1"></i>{{ __('New Proxmox VE connection', 'grcmanager') }}</h5>
+          <h3 class="h5"><i class="ti ti-box-multiple me-1"></i>{{ __('New Proxmox VE connection', 'grcmanager') }}</h3>
           {% include '@grcmanager/config/_virtualization_connection_form.html.twig' with {conn: blank|merge({source: 'proxmox'})} %}
         </div>
         <div class="collapse border rounded p-3 mb-3" id="grc-virt-add-vcenter">
-          <h5><i class="ti ti-cloud-computing me-1"></i>{{ __('New vCenter connection', 'grcmanager') }}</h5>
+          <h3 class="h5"><i class="ti ti-cloud-computing me-1"></i>{{ __('New vCenter connection', 'grcmanager') }}</h3>
           {% include '@grcmanager/config/_virtualization_connection_form.html.twig' with {conn: blank|merge({source: 'vcenter'})} %}
         </div>
       {% else %}
@@ -104,7 +104,7 @@
     {% endif %}
 
     {# Lecture #}
-    <h5 class="mt-4"><i class="ti ti-refresh me-1"></i>{{ __('Readings', 'grcmanager') }}</h5>
+    <h3 class="h5 mt-4"><i class="ti ti-refresh me-1"></i>{{ __('Readings', 'grcmanager') }}</h3>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="col-md-6">

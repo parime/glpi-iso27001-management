@@ -16,7 +16,7 @@
 {% set p = vault_policy %}
 <div class="card mb-3" id="grc-vault-rotation-config">
   <div class="card-body">
-    <h4><i class="ti ti-refresh-alert me-2"></i>{{ __('How often must shared passwords be changed?', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-refresh-alert me-2"></i>{{ __('How often must shared passwords be changed?', 'grcmanager') }}</h2>
     <p class="small mb-2">{{ __('A password of a shared or privileged account kept in the vault that has not been changed for longer is reported on the privileged accounts page and in the access reviews.', 'grcmanager') }}</p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
