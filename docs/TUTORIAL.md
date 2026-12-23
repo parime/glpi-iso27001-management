@@ -4442,7 +4442,31 @@ connecteurs SentinelOne, Sophos Central et ESET PROTECT.
 
 Aucune action n'est envoyée aux postes : pas d'isolement, pas de changement d'état des alertes.
 
-### Étape 154 : Protéger les résultats des formations : seuil de répondants et résultats nominatifs (A.6.3)
+### Étape 154 : Suivre la couverture EDR du parc, quel que soit l'éditeur
+
+Une fois au moins un connecteur EDR lu (SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike
+Falcon, ou Microsoft Defender for Endpoint par la conformité des postes), le plugin réunit leurs
+agents pour répondre à une question simple : quels ordinateurs sont réellement protégés ?
+
+1. Ouvrez Parc > Sécurité du parc > **Couverture EDR** (groupe Supervision). Le premier cadre donne
+   la part des **ordinateurs protégés par un agent EDR actif**, toutes sources confondues : un
+   ordinateur suivi par deux éditeurs n'est compté qu'une fois, et il suffit qu'un de ses agents
+   soit actif. Seuls les ordinateurs de vos entités sont comptés.
+2. Les deux cadres suivants comptent les **ordinateurs sans agent EDR** (aucun agent rapproché) et
+   les **ordinateurs dont l'agent EDR est inactif** (des agents rapprochés, aucun vu récemment).
+3. Le tableau **Sources EDR** indique, pour chaque éditeur, s'il a déjà été lu, son nombre
+   d'agents, d'agents actifs et d'ordinateurs couverts. Une source jamais lue n'entre pas dans le calcul ; le
+   bouton **Ouvrir les connecteurs** mène aux réglages (onglet Connecteurs de la configuration du
+   plugin).
+4. Le tableau **Ordinateurs sans agent EDR actif** liste les écarts, agents inactifs d'abord, avec
+   l'éditeur et la date du dernier contact. Déployez l'agent sur les ordinateurs qui n'en ont pas et
+   vérifiez ceux dont l'agent ne remonte plus ; le taux se met à jour à la lecture suivante des
+   connecteurs.
+5. Le même taux est disponible comme carte **Couverture EDR du parc (%)** du tableau de bord et
+   comme source d'indicateur de risque (KRI) du même nom, pour fixer un seuil et suivre son
+   évolution. Rien n'est jamais envoyé aux éditeurs.
+
+### Étape 155 : Protéger les résultats des formations : seuil de répondants et résultats nominatifs (A.6.3)
 
 Les résultats d'une formation sont des données personnelles. Avec trois participants, un taux de
 réussite de 67 % laisse deviner qui a échoué ; et tous ceux qui lisent les formations n'ont pas
@@ -4466,7 +4490,7 @@ Chaque personne formée voit toujours ses propres résultats dans **Mes formatio
 dans **Mon espace GRC**. À la mise à jour du plugin, les profils qui lisaient déjà les formations
 ont reçu ce droit : rien ne change tant que vous ne le retirez pas.
 
-### Étape 155 : Faire confirmer à chacun ses responsabilités (clause 5.3)
+### Étape 156 : Faire confirmer à chacun ses responsabilités (clause 5.3)
 
 La matrice des responsabilités attribue les rôles ; la clause 5.3 demande aussi qu'ils soient
 **communiqués**. Chaque personne affectée confirme donc elle-même avoir pris connaissance de ses
@@ -4491,7 +4515,7 @@ activités, et cette confirmation sert de preuve.
 5. Le PDF de la matrice (**Télécharger en PDF** ou **Archiver comme preuve**) reprend le taux et les
    personnes en attente : c'est la preuve de communication des responsabilités à montrer en audit.
 
-### Étape 156 : Faire approuver et revoir la matrice des responsabilités (clauses 5.3, 7.5 et 9.3)
+### Étape 157 : Faire approuver et revoir la matrice des responsabilités (clauses 5.3, 7.5 et 9.3)
 
 La matrice des responsabilités est un document du SMSI : la direction l'approuve, elle est revue au
 moins une fois par an et à chaque changement d'organisation, et ses révisions sont tracées.
@@ -4514,7 +4538,7 @@ moins une fois par an et à chaque changement d'organisation, et ses révisions 
    corrigez, puis refaites approuver. La revue de direction (dossier préparatoire) reprend l'état de
    la matrice ; **Télécharger en CSV** donne la matrice en tableur.
 
-### Étape 157 : Ouvrir un canal de signalement anonyme (A.6.8, directive (UE) 2019/1937)
+### Étape 158 : Ouvrir un canal de signalement anonyme (A.6.8, directive (UE) 2019/1937)
 
 Une personne qui constate une fuite de données, une fraude ou un harcèlement doit pouvoir le signaler
 sans craindre d'être reconnue. Le canal d'alerte anonyme est une page servie par GLPI, sans compte :
@@ -4548,7 +4572,7 @@ pas ouvert.
 Chaque consultation et chaque action est inscrite au journal d'audit, au nom du gestionnaire.
 Supprimez un signalement clos dès qu'il n'est plus utile de le garder.
 
-### Étape 158 : Relier OWASP Dependency-Track (lecture seule) pour l'analyse des composants des applications
+### Étape 159 : Relier OWASP Dependency-Track (lecture seule) pour l'analyse des composants des applications
 
 Dependency-Track, logiciel libre de l'OWASP, analyse en continu les nomenclatures logicielles
 (SBOM) de vos applications et trouve leurs composants vulnérables. Le plugin lit ses résultats,
@@ -4576,7 +4600,7 @@ sans jamais rien y modifier, pour les montrer à côté de vos applications.
    les constats critiques ou élevés ouverts, ceux qui ne sont pas encore analysés et les violations
    bloquantes des règles.
 
-### Étape 159 : Surveiller une mesure chaque jour avec un test automatique (clause 9.1, A.5.36)
+### Étape 160 : Surveiller une mesure chaque jour avec un test automatique (clause 9.1, A.5.36)
 
 Un test d'efficacité ponctuel prouve qu'une mesure fonctionnait le jour du test. Un test automatique
 la surveille tous les jours et garde la preuve de cette surveillance. Il ne crée pas de nouveau
@@ -4608,7 +4632,7 @@ Seules les personnes qui peuvent voir l'indicateur voient sa valeur ; les autres
 mesure voient seulement **Réussi** ou **En échec**. Pour garder l'historique d'un test dont vous
 n'avez plus besoin, désactivez-le (**Modifier le test**, case **Actif**) plutôt que de le supprimer.
 
-### Étape 160 : Présenter la revue de direction et le rapport au comité des risques en diaporama (clauses 9.1 et 9.3)
+### Étape 161 : Présenter la revue de direction et le rapport au comité des risques en diaporama (clauses 9.1 et 9.3)
 
 La direction présente souvent la revue de direction et le rapport au comité sous forme de
 diaporama. GRC produit ce diaporama au format PowerPoint (16:9), à côté du PDF, avec les mêmes
@@ -4639,7 +4663,7 @@ service extérieur.
    Le fichier s'ouvre dans PowerPoint, LibreOffice Impress ou Google Slides ; chaque téléchargement
    est tracé dans le journal des événements de GLPI.
 
-### Étape 161 : Recopier les réglages de GRC d'une instance à l'autre avec un fichier YAML (clause 7.5.3)
+### Étape 162 : Recopier les réglages de GRC d'une instance à l'autre avec un fichier YAML (clause 7.5.3)
 
 Les réglages du plugin peuvent être enregistrés dans un fichier lisible : vous gardez ainsi leurs
 versions (dans un dépôt Git par exemple), vous les faites relire avant un changement, ou vous les
@@ -4668,7 +4692,7 @@ désignent les objets de l'instance d'origine : vérifiez-les dans l'aperçu.
 Appliquer un fichier exige aussi les droits de modifier la configuration générale de GLPI et les
 registres sensibles, comme les cadres des réglages concernés.
 
-### Étape 162 : Relier Tenable Security Center (lecture seule) pour suivre les vulnérabilités du parc
+### Étape 163 : Relier Tenable Security Center (lecture seule) pour suivre les vulnérabilités du parc
 
 Tenable Security Center (anciennement Tenable.sc) rassemble les résultats de vos scanners Nessus.
 Le plugin lit ses vulnérabilités et ses hôtes, sans jamais rien y modifier, et les rattache aux
@@ -4702,7 +4726,7 @@ Seules des lectures partent vers Tenable Security Center. Sa documentation ne co
 requête GET pour les vulnérabilités : le plugin utilise sa requête d'analyse (`POST
 /rest/analysis`), qui ne modifie rien, et aucune autre requête POST.
 
-### Étape 163 : Donner à un profil l'accès à une seule rubrique : l'exemple des formations (clause 7.2)
+### Étape 164 : Donner à un profil l'accès à une seule rubrique : l'exemple des formations (clause 7.2)
 
 Une personne chargée des formations et de la sensibilisation n'a pas à voir les risques, les audits
 ni les mesures. Depuis cette version, la rubrique **Personnel et sensibilisation** a son propre
@@ -4734,7 +4758,7 @@ Rien ne change à la mise à jour : chaque profil existant reçoit, pour la nouv
 qu'il avait pour **Administration du plugin GRC (réglages)**, et garde donc exactement les mêmes accès.
 Les autres rubriques recevront leur propre ligne dans les prochaines versions.
 
-### Étape 164 : Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations, comptes, parc, organisation du SMSI ou pilotage (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18, A.5.19 et A.8.8)
+### Étape 165 : Donner à un profil l'accès aux seuls risques, fournisseurs, audits, non-conformités, politiques, mesures, réglementations, comptes, parc, organisation du SMSI ou pilotage (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 et mesures A.5.18, A.5.19 et A.8.8)
 
 Un propriétaire de risques ou un comité des risques n'a pas à voir les audits, les formations ni
 les vulnérabilités du parc. La rubrique **Risques** a son propre droit, qui ouvre aussi la rubrique
@@ -4842,7 +4866,7 @@ La ligne **Administration du plugin GRC (réglages)** (anciennement « Gouvernan
 Le tableau de bord s'ouvre avec cette ligne ou avec n'importe quelle ligne de rubrique. Ne la
 donnez qu'aux administrateurs du plugin.
 
-### Étape 165 : Rapport PDF des vulnérabilités du parc pour la direction (mesure A.8.8)
+### Étape 166 : Rapport PDF des vulnérabilités du parc pour la direction (mesure A.8.8)
 
 La page des vulnérabilités du parc se résume en un PDF de quelques pages pour la direction, à
 verser comme preuve de la mesure A.8.8.
@@ -4869,7 +4893,7 @@ verser comme preuve de la mesure A.8.8.
    d'inventaire et date du dernier inventaire. L'adresse IP n'apparaît qu'avec le droit de lecture
    des ordinateurs. **Exporter en CSV** et **Exporter en PDF** reprennent les mêmes colonnes.
 
-### Étape 166 : Choisir les normes gérées par le plugin
+### Étape 167 : Choisir les normes gérées par le plugin
 
 Toutes les organisations n'ont pas besoin de toutes les normes : certaines ne pilotent que leur SMSI
 (ISO/IEC 27001), d'autres y ajoutent le RGPD ou la qualité (ISO 9001). Le plugin ne montre que les
@@ -5044,7 +5068,7 @@ Avec ISO 9001 seule, ces écrans parlent du système de management, sans libell�
 les contrôles de l'Annexe A ne sont plus proposés sur la fiche d'un audit. L'encadré « À quoi sert
 cette page ? » ne renvoie plus aux articles d'ISO/IEC 27001 quand votre profil n'a pas accès au SMSI.
 
-### Étape 167 : Tenir le registre des traitements au format du modèle de la CNIL (RGPD, article 30)
+### Étape 168 : Tenir le registre des traitements au format du modèle de la CNIL (RGPD, article 30)
 
 La CNIL propose un modèle de registre : le **modèle de registre simplifié**
 (`registre-traitement-simplifie.ods`, fichier du 18/02/2020), à télécharger depuis sa page
@@ -5082,7 +5106,7 @@ la fiche GRC, apparaît parmi les catégories de données comme dans le modèle 
 conservation de la fiche est reprise sur chaque catégorie ; le type de destinataire est laissé vide
 (les destinataires de la fiche sont repris dans la colonne « Précisions »).
 
-### Étape 168 : Importer un registre des traitements rempli dans le modèle de la CNIL
+### Étape 169 : Importer un registre des traitements rempli dans le modèle de la CNIL
 
 Vous tenez déjà votre registre dans le **modèle de registre simplifié** de la CNIL
 (`registre-traitement-simplifie.ods`, fichier du 18/02/2020, page
@@ -5130,7 +5154,7 @@ UE, catégories de personnes, mesures de sécurité et responsables conjoints, a
 et fournisseurs reliés, et le DPO, le représentant et la raison sociale de l'entité. Une catégorie
 sans équivalent dans GRC est rangée dans **Autres**, son nom restant dans le détail des données.
 
-### Étape 169 : Suivre l'étalonnage des équipements de mesure (ISO 9001)
+### Étape 170 : Suivre l'étalonnage des équipements de mesure (ISO 9001)
 
 Avec ISO 9001 active, le menu GRC a une rubrique **Qualité (ISO 9001)**. Sa première page,
 **Équipements de mesure**, suit les instruments dont les mesures doivent être fiables (exigence 7.1.5
@@ -5163,7 +5187,7 @@ l'équipement ; d'autres destinataires peuvent être ajoutés à la notification
 à étalonner**. Quand ISO 9001 n'est pas active, la rubrique, l'onglet et l'alerte disparaissent, sans
 perte de données.
 
-### Étape 170 : Maîtriser les produits et services non conformes (ISO 9001)
+### Étape 171 : Maîtriser les produits et services non conformes (ISO 9001)
 
 Avec ISO 9001 active, la rubrique **Qualité (ISO 9001)** du menu GRC a une page **Éléments de sortie
 non conformes** (exigence 8.7 de la norme) : un produit livré ou un service rendu qui ne répond pas
@@ -5171,7 +5195,7 @@ aux exigences est enregistré, puis une personne habilitée décide de ce qu'on 
 soit ni utilisé ni livré par erreur.
 
 1. Il faut le droit **Qualité, ISO 9001** et l'accès à la norme ISO 9001 (voir
-   169). Les personnes habilitées à décider ont ces deux droits dans
+   170). Les personnes habilitées à décider ont ces deux droits dans
    l'entité de l'élément.
 2. Cliquez sur **Enregistrer un élément non conforme**. Indiquez le **produit ou service** (par
    exemple « Livraison de 20 portables configurés »), au besoin le logiciel, l'application, le
@@ -5194,7 +5218,7 @@ exports CSV et PDF sont ceux de GLPI. La carte **Éléments de sortie non confor
 ajoutée au tableau de bord. Rien ne change automatiquement : le statut est toujours choisi par
 l'utilisateur.
 
-### Étape 171 : Écrire la politique de sauvegarde par type d'actif et suivre les écarts (mesure A.8.13)
+### Étape 172 : Écrire la politique de sauvegarde par type d'actif et suivre les écarts (mesure A.8.13)
 
 Un profil de sauvegarde écrit ce qui est attendu pour un type d'actif : par exemple, des serveurs
 critiques sauvegardés toutes les 24 heures, avec un test de restauration tous les 6 mois. La page
@@ -5226,14 +5250,14 @@ lecture des ordinateurs ; le droit de modifier la rubrique pour enregistrer les 
    fiche de la mesure A.8.13, le cadre **Profils de sauvegarde attendus** montre les profils et le
    nombre d'actifs en écart.
 
-### Étape 172 : Suivre la satisfaction des clients (ISO 9001)
+### Étape 173 : Suivre la satisfaction des clients (ISO 9001)
 
 Avec ISO 9001 active, la rubrique **Qualité (ISO 9001)** du menu GRC a une page **Satisfaction des
 clients** (exigence 9.1.2 de la norme) : on y garde la trace de ce que les clients pensent des
 produits et services, on l'analyse et on suit les actions décidées.
 
 1. Il faut le droit **Qualité, ISO 9001** et l'accès à la norme ISO 9001 (voir
-   169).
+   170).
 2. Cliquez sur **Enregistrer un retour client**. Donnez un **sujet** (par exemple « Enquête annuelle
    de satisfaction » ou « Réclamation pour une livraison en retard »), le **type de retour**
    (enquête de satisfaction, réclamation, compliment, suggestion), le **client ou segment**, la
@@ -5261,11 +5285,11 @@ enquête préremplie s'ouvre, enregistrée seulement quand vous l'ajoutez.
 La carte **Retours clients à analyser** peut être ajoutée au tableau de bord. Rien ne change
 automatiquement : le statut est toujours choisi par l'utilisateur.
 
-### Étape 173 : Être prévenu quand une sauvegarde attendue n'arrive pas (mesure A.8.13)
+### Étape 174 : Être prévenu quand une sauvegarde attendue n'arrive pas (mesure A.8.13)
 
 Une sauvegarde qui échoue se voit ; une sauvegarde qui ne tourne plus du tout passe souvent
 inaperçue. L'alerte compare, toutes les heures, la dernière sauvegarde réussie de chaque actif à son
-profil de sauvegarde (voir étape 171) et envoie une
+profil de sauvegarde (voir étape 172) et envoie une
 notification quand elle est en retard. Il faut le droit de la rubrique Sécurité du parc et la
 lecture des ordinateurs ; le droit de modifier la rubrique pour activer l'alerte.
 
@@ -5287,7 +5311,7 @@ lecture des ordinateurs ; le droit de modifier la rubrique pour activer l'alerte
    résout (une sauvegarde réussie arrive à temps, ou le profil change) puis revient. Rien n'est
    modifié automatiquement, et aucune sauvegarde n'est lancée.
 
-### Étape 174 : Remettre un rapport de preuve des sauvegardes par groupe de processus (mesures A.8.13 et A.5.30)
+### Étape 175 : Remettre un rapport de preuve des sauvegardes par groupe de processus (mesures A.8.13 et A.5.30)
 
 Pour un audit ou un client, la page de couverture des sauvegardes (voir étape
 51) produit un rapport PDF regroupé par catégorie de
@@ -5316,14 +5340,14 @@ voyez ; il est produit à la demande et n'est pas conservé ; chaque export est 
 5. Sans filtre, une dernière partie compte les actifs à sauvegarder qu'aucun processus ne cite :
    liez-les dans l'onglet **Dépendances** d'un processus pour qu'ils entrent dans le bon groupe.
 
-### Étape 175 : Évaluer les fournisseurs sur la qualité (ISO 9001)
+### Étape 176 : Évaluer les fournisseurs sur la qualité (ISO 9001)
 
 Avec ISO 9001 active, la maîtrise des prestataires externes (exigence 8.4 de la norme) se fait dans la
 fiche du fournisseur de GLPI, sans nouveau registre : l'onglet **Qualité** s'ajoute à côté de l'onglet
 **Sécurité**, qui garde les questionnaires et les risques fournisseurs.
 
 1. Il faut le droit **Qualité, ISO 9001**, l'accès à la norme ISO 9001 (voir
-   169) et la lecture des fournisseurs.
+   170) et la lecture des fournisseurs.
 2. Ouvrez un fournisseur (**Gestion > Fournisseurs**), puis son onglet **Qualité**.
 3. Dans **Évaluer ce fournisseur sur la qualité**, choisissez le type (**Sélection d'un nouveau
    fournisseur** pour un premier choix, **Réévaluation périodique** ensuite, ou **Réévaluation après
@@ -5344,7 +5368,7 @@ dernière décision de chaque fournisseur, avec un compteur par statut : non app
 retard, réévaluation bientôt due (30 jours), à jour. Cliquez sur un compteur pour filtrer la liste.
 Sans ISO 9001 active, ni l'onglet ni la page n'apparaissent ; les évaluations sont gardées.
 
-### Étape 176 : Vérifier les licences des composants de vos produits (mesure A.5.32)
+### Étape 177 : Vérifier les licences des composants de vos produits (mesure A.5.32)
 
 Un SBOM indique la licence de chaque composant (voir étape 62).
 GRC compare ces licences aux règles de votre organisation : une licence est autorisée, à examiner ou
@@ -5379,7 +5403,7 @@ Règles de lecture : avec `A AND B`, les deux licences s'appliquent et la règle
 l'emporte ; avec `A OR B`, vous pouvez choisir, la règle la plus favorable l'emporte. Tout est
 calculé dans GLPI, rien n'est envoyé à l'extérieur.
 
-### Étape 177 : Recevoir les SBOM et VEX de vos fournisseurs et les rapprocher de votre parc (mesures A.5.21 et A.8.8)
+### Étape 178 : Recevoir les SBOM et VEX de vos fournisseurs et les rapprocher de votre parc (mesures A.5.21 et A.8.8)
 
 Les éditeurs et intégrateurs livrent de plus en plus la nomenclature logicielle (SBOM) de leurs
 produits, et des documents VEX qui disent quelles vulnérabilités de leurs composants vous concernent
@@ -5418,7 +5442,7 @@ produits (62).
    fournisseurs : chaque carte affiche les licences interdites ou à examiner, et une dérogation peut
    couvrir un composant. La fiche de la mesure A.5.32 compte ces produits avec les vôtres.
 
-### Étape 178 : Relier directement deux référentiels par une table de correspondance
+### Étape 179 : Relier directement deux référentiels par une table de correspondance
 
 Quand vous suivez plusieurs référentiels (NIS2 et le NIST CSF, ISO 9001 et NIS2, un référentiel de
 groupe importé (90) et un référentiel intégré), passer par
@@ -5427,7 +5451,7 @@ relie directement les exigences des deux référentiels.
 
 1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Référentiels**, cadre
    **Correspondances entre référentiels**. La liste des référentiels proposés suit les référentiels
-   activés et les normes actives (166).
+   activés et les normes actives (167).
 2. Préparez un fichier CSV avec une paire d'exigences par ligne et les colonnes `source_code`
    (code dans le référentiel source, par exemple `21.2.a` pour NIS2), `target_code` (code dans le
    référentiel cible, par exemple `GV.RM-01` pour le NIST CSF), `relationship` et `comment`
@@ -5453,11 +5477,11 @@ relie directement les exigences des deux référentiels.
    licence de chaque table ; cliquez sur son nom pour lire ses paires. La suppression se fait dans
    la configuration ; l'import et la suppression sont inscrits au journal d'audit.
 
-### Étape 179 : Importer une table de correspondance publiée au format OSCAL
+### Étape 180 : Importer une table de correspondance publiée au format OSCAL
 
 Certains éditeurs publient leurs tables de correspondance au format OSCAL Control Mapping du NIST
 (objet `mapping-collection`) plutôt qu'en tableur. Le même cadre que pour le CSV
-(178) les importe sans conversion.
+(179) les importe sans conversion.
 
 1. Téléchargez la table chez son éditeur, au format JSON, XML ou YAML, et vérifiez sa licence. Le
    fichier ne doit pas dépasser 2 Mo. La description du format est publiée par le NIST :
@@ -5481,9 +5505,9 @@ Certains éditeurs publient leurs tables de correspondance au format OSCAL Contr
 7. Cliquez sur **Confirmer l'import**. La table se consulte ensuite dans **Réglementations >
    Correspondances entre référentiels**, comme une table importée en CSV.
 
-### Étape 180 : Projeter une évaluation sur un autre référentiel
+### Étape 181 : Projeter une évaluation sur un autre référentiel
 
-Une fois une table de correspondance importée (178),
+Une fois une table de correspondance importée (179),
 l'évaluation d'un référentiel peut être lue dans un autre : par exemple l'état de vos mesures ISO 27001
 vu depuis NIS2, ou depuis le référentiel de sécurité de votre groupe.
 
@@ -5504,7 +5528,7 @@ vu depuis NIS2, ou depuis le référentiel de sécurité de votre groupe.
    cochés dans l'évaluation**. Une évaluation existante n'est jamais remplacée ; le commentaire de
    chaque exigence recopiée cite la source, et la copie est inscrite au journal d'audit.
 
-### Étape 181 : Maîtriser la conception et le développement (ISO 9001)
+### Étape 182 : Maîtriser la conception et le développement (ISO 9001)
 
 Avec ISO 9001 active, la rubrique **Qualité (ISO 9001)** du menu GRC a une page **Dossiers de
 conception et développement** (exigence 8.3 de la norme) : chaque nouveau produit ou service conçu a
@@ -5512,7 +5536,7 @@ un dossier qui suit un parcours planifié et maîtrisé, de la planification à 
 preuves.
 
 1. Il faut le droit **Qualité, ISO 9001** et l'accès à la norme ISO 9001 (voir
-   169).
+   170).
 2. Cliquez sur **Ouvrir un dossier de conception**. Indiquez le **produit ou service conçu** (par
    exemple « Nouveau portail client »), le **responsable de la conception** et, au besoin, le
    **projet GLPI** qui porte le planning, les tâches et l'équipe. Depuis la fiche d'un projet GLPI,
@@ -5538,7 +5562,7 @@ La liste montre un compteur par statut ; ses filtres et ses exports CSV et PDF s
 carte **Conceptions en cours** peut être ajoutée au tableau de bord. Rien ne change automatiquement :
 le statut est toujours choisi par l'utilisateur.
 
-### Étape 182 : Prendre soin des biens confiés par les clients et les prestataires (ISO 9001)
+### Étape 183 : Prendre soin des biens confiés par les clients et les prestataires (ISO 9001)
 
 Avec ISO 9001 active, la rubrique **Qualité (ISO 9001)** du menu GRC a une page **Biens d'un client ou
 d'un prestataire externe** (exigence 8.5.3 de la norme) : un matériel, un logiciel, un document ou des
@@ -5546,7 +5570,7 @@ données prêtés par un client ou un prestataire sont identifiés, vérifiés �
 qu'ils sont chez vous, puis restitués ; le propriétaire est prévenu de toute perte ou de tout dommage.
 
 1. Il faut le droit **Qualité, ISO 9001** et l'accès à la norme ISO 9001 (voir
-   169).
+   170).
 2. Cliquez sur **Enregistrer un bien reçu**. Décrivez le **bien confié** (par exemple « Serveur de test
    prêté par le client »), le **type de propriétaire** (client ou prestataire externe) et le
    **propriétaire** : un fournisseur de GLPI, ou simplement son nom. Si le bien est au parc GLPI,
@@ -5570,13 +5594,13 @@ Les données personnelles confiées par un client sont aussi décrites dans le r
 La liste montre un compteur par statut ; ses filtres et ses exports sont ceux de GLPI. La carte **Biens
 confiés détenus** peut être ajoutée au tableau de bord. Rien ne change automatiquement.
 
-### Étape 183 : Ajouter ISO 27017 et ISO 27018 (cloud) à la déclaration d'applicabilité ISO 27001
+### Étape 184 : Ajouter ISO 27017 et ISO 27018 (cloud) à la déclaration d'applicabilité ISO 27001
 
 Un fournisseur de services cloud certifié ISO 27001 ajoute souvent les mesures d'ISO/IEC 27017
 (sécurité des services cloud) et d'ISO/IEC 27018 (données personnelles dans le cloud public, quand il
 agit comme sous-traitant) à sa déclaration d'applicabilité, et les fait auditer avec son certificat.
 Les deux référentiels sont désactivés par défaut et ne sont proposés que si la norme ISO 27001 est
-active (166).
+active (167).
 
 1. Dans la configuration du plugin, onglet **Référentiels**, ouvrez la famille **Normes ISO**.
    Cochez **ISO/IEC 27017:2026**, **ISO/IEC 27018:2025** ou les deux, puis cliquez sur
@@ -5596,6 +5620,174 @@ principes d'ISO/IEC 29100 : ce sont des repères du plugin, pas les numéros de 
 travailler avec le texte exact que votre organisation a acheté, importez-le en référentiel
 personnalisé (90). La correspondance avec l'Annexe A est
 indicative : revoyez-la avec votre auditeur.
+
+### Étape 185 : Évaluer les dangers et risques professionnels (ISO 45001)
+
+Avec ISO 45001 active (configuration du plugin, onglet **Général**, normes actives), le menu GRC a une
+rubrique **Santé et sécurité au travail (ISO 45001)**. Sa première page, **Dangers et risques
+professionnels**, est le registre des risques pour la santé et la sécurité des travailleurs (exigence
+6.1.2 de la norme). En France, elle peut servir de document unique d'évaluation des risques : l'export
+CSV ou PDF de la liste donne l'inventaire par unité de travail.
+
+1. Donnez le droit à votre responsable santé et sécurité : **Administration > Profils**, onglet **GRC
+   Manager**, ligne **Santé et sécurité, ISO 45001**, et la case **Accès** de la ligne **Norme : ISO
+   45001**. À l'installation, seul le Super-Admin a ce droit. La ligne n'est proposée que si ISO 45001
+   est active.
+2. Cliquez sur **Enregistrer un risque**. Décrivez le **risque** (par exemple « Chute en portant des
+   cartons dans l'escalier »), l'**unité de travail** (une équipe, un atelier, un métier ou une
+   situation de travail), le lieu de GLPI au besoin, le **type de danger**, la **situation
+   d'exposition** et le nombre de **personnes exposées**.
+3. Cotez le risque sans tenir compte des mesures en place : **gravité** et **probabilité** de 1 à 4.
+   Le score (gravité x probabilité) donne le niveau : élevé à partir de 9, moyen à partir de 4. Cette
+   grille est un choix par défaut : l'employeur choisit sa méthode.
+4. Décrivez les **mesures en place**, puis la **cotation résiduelle** (le risque qui reste avec ces
+   mesures). Elle ne peut pas dépasser la cotation initiale ; le niveau actuel la suit dès qu'elle est
+   donnée.
+5. Prévoyez les **actions** de prévention avec leur **type**, du plus efficace au moins efficace selon
+   les principes généraux de prévention : éviter le risque, le combattre à la source, remplacer ce qui
+   est dangereux, protection collective, organisation et consignes, et en dernier les équipements de
+   protection individuelle. Donnez l'**échéance** et le **responsable**, puis passez le statut à
+   **Actions en cours**. Un risque est **Maîtrisé** quand les mesures en place et la cotation
+   résiduelle sont renseignées. Un risque élevé traité seulement par la protection individuelle est
+   signalé sur la fiche.
+6. Indiquez la date de la **dernière mise à jour** : l'évaluation se revoit au moins une fois par an,
+   et après tout changement important ou accident, avec les travailleurs concernés. Si une mesure manque
+   ou une action n'est pas tenue, **Créer la non-conformité** la rattache à ISO 45001 (exigence 6.1.2).
+
+Au-dessus de la liste, une carte par niveau actuel filtre la liste ; deux compteurs montrent les
+actions en retard et les risques qui n'ont pas été mis à jour depuis plus de 12 mois. La carte
+**Risques professionnels élevés** peut être ajoutée au tableau de bord. Rien ne change
+automatiquement : le statut est toujours choisi par l'utilisateur. Sources publiques : INRS,
+[évaluation des risques professionnels](https://www.inrs.fr/demarche/evaluation-risques-professionnels),
+[document unique](https://www.inrs.fr/demarche/document-unique) et
+[principes généraux de prévention](https://www.inrs.fr/demarche/principes-generaux).
+
+### Étape 186 : Suivre les accidents, incidents et presque-accidents (ISO 45001)
+
+La rubrique **Santé et sécurité au travail (ISO 45001)** a une deuxième page, **Accidents, incidents
+et presque-accidents** (exigence 10.2 de la norme) : chaque événement y est enregistré, ses causes
+analysées et les actions suivies. La page d'accueil de la rubrique mène aux deux pages.
+
+1. Il faut le droit **Santé et sécurité, ISO 45001** et l'accès à la norme ISO 45001 (voir
+   185).
+2. Cliquez sur **Enregistrer un événement**. Donnez un **objet** (par exemple « Glissade sur un sol
+   mouillé à l'entrepôt »), le **type** (accident avec arrêt, sans arrêt, de trajet, incident sans
+   blessure, presque-accident, situation dangereuse signalée), la **date**, l'unité de travail, le lieu,
+   les **faits** et les **mesures immédiates**.
+3. **Aucun nom ni aucune donnée de santé** (nature de la lésion, diagnostic) : ces informations restent
+   dans le dossier des ressources humaines et de la santé au travail. Indiquez seulement la **référence
+   de la déclaration** et, pour un accident avec arrêt, les **jours d'arrêt**.
+4. Analysez l'événement avec les personnes concernées : **analyse des causes**, **actions décidées**,
+   **responsable du suivi**, puis passez le statut à **Analysé** puis **Clos**. Liez le **risque
+   professionnel** du registre pour mettre à jour son évaluation. Si une action corrective est
+   nécessaire, **Créer la non-conformité** la rattache à ISO 45001 (exigence 10.2).
+
+Au-dessus de la liste, choisissez la période (3 à 24 mois) et saisissez les **heures travaillées** de
+la période : la page calcule le **taux de fréquence** (accidents avec arrêt x 1 000 000 / heures
+travaillées) et le **taux de gravité** (jours perdus x 1 000 / heures travaillées), selon les formules
+publiées par l'[INRS](https://www.inrs.fr/demarche/atmp/statistiques-nationales.html). Les heures ne
+sont pas enregistrées. Une carte par type d'événement et les événements à analyser mènent à la liste
+filtrée ; la carte **Accidents et incidents à analyser** peut être ajoutée au tableau de bord.
+
+La consultation des travailleurs et les obligations légales de santé et sécurité se suivent avec les
+modules existants : obligations de conformité et référentiels personnalisés rattachés à ISO 45001, que
+l'organisation peut importer elle-même.
+
+### Étape 187 : Recenser les aspects et impacts environnementaux (ISO 14001)
+
+Avec ISO 14001 active (configuration du plugin, onglet **Général**, normes actives), le menu GRC a une
+rubrique **Environnement (ISO 14001)**. Sa première page, **Aspects et impacts environnementaux**, est
+le registre de ce que vos activités, produits et services font à l'environnement (exigence 6.1.2 de la
+norme).
+
+1. Donnez le droit à votre responsable environnement : **Administration > Profils**, onglet **GRC
+   Manager**, ligne **Environnement, ISO 14001**, et la case **Accès** de la ligne **Norme : ISO
+   14001**. À l'installation, seul le Super-Admin a ce droit. La ligne n'est proposée que si ISO 14001
+   est active.
+2. Cliquez sur **Enregistrer un aspect**. Décrivez l'**aspect** (par exemple « Électricité consommée
+   par la salle serveurs »), l'**activité, le produit ou le service** concerné, le site au besoin, le
+   **type d'aspect**, s'il est **direct** (sous votre maîtrise) ou **indirect** (chez un fournisseur ou
+   un client sur lequel vous avez une influence) et l'**impact** sur l'environnement.
+3. Choisissez la **condition de fonctionnement** : normale, anormale (démarrage, arrêt, maintenance)
+   ou situation d'urgence (accident, déversement, incendie).
+4. Cotez la **gravité** et la **fréquence** de 1 à 4. Liez l'**obligation de conformité** qui
+   s'applique (une loi, un arrêté, une autorisation, un engagement, à enregistrer d'abord dans le
+   registre des obligations) et cochez **Attente des parties intéressées** si des riverains, des
+   clients, des salariés ou des autorités en ont exprimé une.
+5. La **significativité** est calculée à l'enregistrement : l'aspect est significatif si gravité x
+   fréquence atteint 9, si une obligation est liée, si des parties intéressées ont une attente, ou pour
+   une situation d'urgence de gravité 3 ou plus. La fiche indique la raison. Cette grille est un choix
+   par défaut : votre organisation choisit ses critères.
+6. Décrivez les **moyens de maîtrise en place** et leur efficacité, prévoyez les **actions** avec leur
+   **échéance** et leur **responsable**, puis passez le statut à **Actions en cours**. Un aspect est
+   **Maîtrisé** quand ses moyens de maîtrise sont décrits et jugés efficaces. Un aspect significatif sans
+   maîtrise efficace ni action prévue est signalé sur la fiche. Si une maîtrise échoue ou qu'une
+   obligation n'est pas tenue, **Créer la non-conformité** la rattache à ISO 14001 (exigence 6.1.2).
+
+Au-dessus de la liste, quatre compteurs montrent les aspects significatifs, ceux qui restent à traiter,
+les situations d'urgence et les actions en retard. La carte **Aspects environnementaux significatifs**
+peut être ajoutée au tableau de bord. Rien ne change automatiquement : le statut est toujours choisi
+par l'utilisateur. Critères publics suivis : [règlement EMAS (CE) n° 1221/2009, annexe I points 4 et
+5](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02009R1221-20190109).
+
+### Étape 188 : Préparer la réponse aux situations d'urgence environnementales (ISO 14001)
+
+La rubrique **Environnement (ISO 14001)** a une seconde page, **Préparation et réponse aux situations
+d'urgence** (exigence 8.2 de la norme). Elle prépare la réponse aux urgences raisonnablement prévisibles
+sur vos sites (déversement de carburant ou de produit chimique, fuite de gaz réfrigérant, incendie et
+ses eaux d'extinction, inondation) et garde la trace des exercices qui la testent.
+
+1. Depuis la fiche d'un aspect en **situation d'urgence**, cliquez sur **Préparer la réponse à cette
+   situation d'urgence** : la fiche s'ouvre avec l'aspect, son nom et son lieu déjà remplis. Vous pouvez
+   aussi partir de **Préparer une situation d'urgence** au-dessus de la liste.
+2. Décrivez **ce qui peut se produire** et les **conséquences pour l'environnement**.
+3. Remplissez la **réponse préparée** : les **moyens d'intervention** (kit antipollution, bac de
+   rétention, vanne d'arrêt, extincteurs : où ils sont et qui les vérifie), les **actions de réponse**
+   étape par étape, la personne qui **déclenche et coordonne la réponse** et les **autorités et services
+   à alerter**. Tant qu'un de ces quatre points manque, la fiche indique que la réponse n'est pas prête.
+4. Si la situation peut aussi devenir une crise pour l'organisation, liez son **scénario de crise** du
+   plan de continuité (rubrique Crise et continuité).
+5. Choisissez la fréquence des **exercices** (12 mois par défaut, 36 au plus). Après chaque exercice
+   (exercice terrain, exercice sur table ou événement réel géré), notez sa **date**, son **résultat** et
+   le **retour d'expérience**, obligatoire si la réponse n'a pas entièrement fonctionné. Joignez le
+   compte rendu dans l'onglet **Documents**. La date du **prochain exercice** est calculée à
+   l'enregistrement.
+6. Si un exercice a révélé un écart, **Créer la non-conformité** la rattache à ISO 14001 (exigence 8.2).
+
+Au-dessus de la liste, les compteurs montrent les exercices jamais faits ou en retard, les réponses
+incomplètement décrites et les aspects d'urgence significatifs sans réponse préparée. La carte
+**Exercices d'urgence environnementale à faire** peut être ajoutée au tableau de bord. Référence
+publique pour le contenu d'un plan d'urgence interne et le test des plans au moins tous les trois ans :
+[directive Seveso III 2012/18/UE, article 12 et annexe
+IV](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32012L0018).
+
+### Étape 189 : Suivre les indicateurs de performance environnementale (ISO 14001)
+
+La troisième page de la rubrique **Environnement (ISO 14001)**, **Indicateurs de performance
+environnementale**, suit en chiffres l'énergie et l'eau consommées, les déchets, les matières et les
+émissions, et relie ces chiffres aux objectifs environnementaux (exigences 6.2 et 9.1.1 de la norme).
+
+1. Créez d'abord l'objectif environnemental (rubrique **Non-conformités et amélioration**, page **Objectifs**), rattaché à ISO
+   14001, avec sa cible chiffrée si vous en avez une.
+2. Depuis la fiche d'un aspect significatif, cliquez sur **Suivre cet aspect avec un indicateur** :
+   la fiche s'ouvre avec l'aspect, son domaine et son lieu déjà remplis. Vous pouvez aussi partir de
+   **Ajouter un indicateur** au-dessus de la liste.
+3. Donnez le nom de l'indicateur, son **domaine**, son **unité** (MWh, m3, t, kg CO2e, pourcentage) et
+   le **sens attendu** : plus bas, c'est mieux (consommation) ou plus haut, c'est mieux (part recyclée).
+4. Décrivez la **source des données et le calcul** (factures, bordereaux, relevés de compteurs) et
+   choisissez le **responsable de la mesure**.
+5. Liez l'**objectif**, puis notez la **valeur de départ** et la **valeur cible**.
+6. À chaque mesure, remplacez la **dernière valeur** et sa date. La valeur précédente est gardée pour
+   montrer l'évolution, et la nouvelle valeur est ajoutée aux mesures de l'objectif lié si vous pouvez
+   le modifier : la trajectoire de l'objectif se remplit toute seule.
+7. Si une cible est manquée ou qu'une mesure n'a pas été faite, **Créer la non-conformité** la
+   rattache à ISO 14001 (exigence 9.1.1).
+
+Au-dessus de la liste, les compteurs montrent les mesures jamais faites ou en retard, les cibles non
+atteintes, les indicateurs sans objectif et les aspects significatifs sans indicateur. La carte
+**Indicateurs environnementaux à mesurer** peut être ajoutée au tableau de bord. Référence publique
+pour les domaines des indicateurs de base : [règlement EMAS (CE) n° 1221/2009, annexe
+IV](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02009R1221-20190109).
 
 ## 🇬🇧 English
 
@@ -9816,7 +10008,31 @@ SentinelOne, Sophos Central and ESET PROTECT connectors.
 
 No action is ever sent to the computers: no containment, no alert status changed.
 
-### Step 154: Protect the training results: respondent threshold and results by person (A.6.3)
+### Step 154: Follow the EDR coverage of the fleet, whatever the vendor
+
+Once at least one EDR connector has been read (SentinelOne, Sophos Central, ESET PROTECT,
+CrowdStrike Falcon, or Microsoft Defender for Endpoint through workstation compliance), the plugin
+brings their agents together to answer a simple question: which computers are really protected?
+
+1. Open Assets > Asset security > **EDR coverage** (Monitoring group). The first frame gives the
+   share of **computers protected by an active EDR agent**, all sources together: a computer
+   followed by two vendors is counted once, and one active agent is enough. Only the computers of
+   your entities are counted.
+2. The next two frames count the **computers without an EDR agent** (no matched agent) and the
+   **computers whose EDR agent is inactive** (matched agents, none seen recently).
+3. The **EDR sources** table shows, for each vendor, whether it has been read, its number of agents,
+   of active agents and of computers covered. A source never read is left out of the calculation;
+   the **Open the connectors** button leads to the settings (Connectors tab of the plugin
+   configuration).
+4. The **Computers without an active EDR agent** table lists the gaps, inactive agents first, with
+   the vendor and the date of the last contact. Deploy the agent on the computers without one and
+   check those whose agent no longer reports; the rate is updated at the next reading of the
+   connectors.
+5. The same rate is available as the **EDR coverage of the fleet (%)** card of the dashboard and as
+   a key risk indicator (KRI) source of the same name, to set a threshold and follow its trend.
+   Nothing is ever sent to the vendors.
+
+### Step 155: Protect the training results: respondent threshold and results by person (A.6.3)
 
 Training results are personal data. With three participants, a pass rate of 67 % tells who
 failed; and not everyone who reads the trainings needs to know the score of each person.
@@ -9838,7 +10054,7 @@ Every trained person still sees their own results in **My trainings** (preferenc
 GRC space**. When the plugin is updated, the profiles that already read the trainings receive this
 right: nothing changes until you remove it.
 
-### Step 155: Have everyone acknowledge their responsibilities (clause 5.3)
+### Step 156: Have everyone acknowledge their responsibilities (clause 5.3)
 
 The responsibility matrix assigns the roles; clause 5.3 also asks for them to be **communicated**.
 Each person assigned therefore confirms personally that they have taken note of their activities,
@@ -9863,7 +10079,7 @@ and this confirmation is the evidence.
    people waiting: this is the evidence that responsibilities have been communicated, to show in an
    audit.
 
-### Step 156: Have the responsibility matrix approved and reviewed (clauses 5.3, 7.5 and 9.3)
+### Step 157: Have the responsibility matrix approved and reviewed (clauses 5.3, 7.5 and 9.3)
 
 The responsibility matrix is an ISMS document: management approves it, it is reviewed at least once
 a year and after each change to the organisation, and its revisions are recorded.
@@ -9884,7 +10100,7 @@ a year and after each change to the organisation, and its revisions are recorded
    again. The management review (preparatory file) includes the state of the matrix; **Download as
    CSV** gives the matrix as a spreadsheet.
 
-### Step 157: Open an anonymous alert channel (A.6.8, Directive (EU) 2019/1937)
+### Step 158: Open an anonymous alert channel (A.6.8, Directive (EU) 2019/1937)
 
 A person who notices a data leak, fraud or harassment must be able to report it without fearing to be
 recognised. The anonymous alert channel is a page served by GLPI, without an account: it keeps
@@ -9916,7 +10132,7 @@ neither IP address, nor browser, nor name. It stays closed until an administrato
 Each consultation and each action is written in the audit log, in the name of the handler. Delete a
 closed report as soon as it no longer needs to be kept.
 
-### Step 158: Connect OWASP Dependency-Track (read only) for the analysis of application components
+### Step 159: Connect OWASP Dependency-Track (read only) for the analysis of application components
 
 Dependency-Track, free software from OWASP, continuously analyses the software bills of materials
 (SBOM) of your applications and finds their vulnerable components. The plugin reads its results,
@@ -9942,7 +10158,7 @@ without ever changing anything there, to show them next to your applications.
    analysis (Dependency-Track)** frame sums up the applications analysed, the open critical or high
    findings, those not analysed yet and the blocking policy violations.
 
-### Step 159: Monitor a control every day with an automated test (clause 9.1, A.5.36)
+### Step 160: Monitor a control every day with an automated test (clause 9.1, A.5.36)
 
 A one-off effectiveness test proves that a control worked on the day of the test. An automated test
 monitors it every day and keeps the evidence of this monitoring. It adds no new calculation: it
@@ -9973,7 +10189,7 @@ Only the people who can see the indicator see its value; the other readers of th
 **Passed** or **Failed**. To keep the history of a test you no longer need, deactivate it (**Change
 the test**, **Active** box) rather than deleting it.
 
-### Step 160: Present the management review and the risk committee report as slides (clauses 9.1 and 9.3)
+### Step 161: Present the management review and the risk committee report as slides (clauses 9.1 and 9.3)
 
 Top management often presents the management review and the committee report as slides. GRC
 builds these slides as a PowerPoint file (16:9), next to the PDF, with the same figures and the
@@ -10002,7 +10218,7 @@ same rights. The file is built on the GLPI server: nothing is sent to an outside
    PowerPoint, LibreOffice Impress or Google Slides; each download is recorded in the GLPI event
    log.
 
-### Step 161: Copying the GRC settings from one instance to another with a YAML file (clause 7.5.3)
+### Step 162: Copying the GRC settings from one instance to another with a YAML file (clause 7.5.3)
 
 The plugin settings can be saved in a readable file: you keep their versions (in a Git repository
 for example), have them reviewed before a change, or copy them from a test instance to production.
@@ -10029,7 +10245,7 @@ processes refer to the objects of the source instance: check them in the preview
 Applying a file also requires the rights to update the general configuration of GLPI and the
 sensitive registers, like the boxes of the settings concerned.
 
-### Step 162: Connect Tenable Security Center (read only) to follow the vulnerabilities of the fleet
+### Step 163: Connect Tenable Security Center (read only) to follow the vulnerabilities of the fleet
 
 Tenable Security Center (formerly Tenable.sc) gathers the results of your Nessus scanners. The
 plugin reads its vulnerabilities and its hosts, without ever changing anything there, and links them
@@ -10063,7 +10279,7 @@ Only readings are sent to Tenable Security Center. Its documentation has no GET 
 vulnerabilities: the plugin uses its analysis query (`POST /rest/analysis`), which changes nothing,
 and no other POST request.
 
-### Step 163: Giving a profile access to one section only: the training example (clause 7.2)
+### Step 164: Giving a profile access to one section only: the training example (clause 7.2)
 
 A person in charge of training and awareness does not need to see the risks, the audits or the
 controls. From this version on, the **People and awareness** section has its own right: a profile
@@ -10094,7 +10310,7 @@ Nothing changes on upgrade: each existing profile receives, for the new line, th
 **GRC plugin administration (settings)**, and so keeps exactly the same access. The other sections will get
 their own line in the next versions.
 
-### Step 164: Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts, the assets, the ISMS organisation or the steering only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
+### Step 165: Give a profile access to the risks, the suppliers, the audits, the nonconformities, the policies, the controls, the regulations, the accounts, the assets, the ISMS organisation or the steering only (clauses 5.2, 6.1.2, 6.1.3, 8.2, 9.2, 10 and controls A.5.18, A.5.19 and A.8.8)
 
 A risk owner or a risk committee does not need to see the audits, the training or the fleet
 vulnerabilities. The **Risks** section has its own right, which also opens the **Risk analyses**
@@ -10195,7 +10411,7 @@ covers only:
 The dashboard opens with this line or with any section line. Give it to the plugin administrators
 only.
 
-### Step 165: Fleet vulnerabilities PDF report for management (control A.8.8)
+### Step 166: Fleet vulnerabilities PDF report for management (control A.8.8)
 
 The fleet vulnerabilities page can be summed up in a PDF of a few pages for management, to file
 as evidence for control A.8.8.
@@ -10221,7 +10437,7 @@ as evidence for control A.8.8.
    inventory agent and date of the last inventory. The IP address only appears with the right to
    read computers. **Export to CSV** and **Export to PDF** use the same columns.
 
-### Step 166: Choose the standards handled by the plugin
+### Step 167: Choose the standards handled by the plugin
 
 Not every organisation needs every standard: some only run their ISMS (ISO/IEC 27001), others add
 the GDPR or quality (ISO 9001). The plugin only shows the standards you activate.
@@ -10388,7 +10604,7 @@ With ISO 9001 alone, these screens speak of the management system, with no ISMS-
 and Annex A controls are no longer offered on an audit form. The "What is this page for?" box no
 longer refers to ISO/IEC 27001 clauses when your profile cannot access the ISMS.
 
-### Step 167: Keep the record of processing activities in the CNIL template format (GDPR, article 30)
+### Step 168: Keep the record of processing activities in the CNIL template format (GDPR, article 30)
 
 The French data protection authority (CNIL) provides a record template: the **simplified record
 template** (`registre-traitement-simplifie.ods`, file of 18/02/2020), to download from its page
@@ -10425,7 +10641,7 @@ record, appears among the categories of data as in the template; the retention p
 is repeated on each category; the type of recipient is left empty (the recipients of the record go
 to the "Further details" column).
 
-### Step 168: Import a record of processing activities filled in the CNIL template
+### Step 169: Import a record of processing activities filled in the CNIL template
 
 Do you already keep your record in the **simplified record template** of the French data
 protection authority (CNIL) (`registre-traitement-simplifie.ods`, file of 18/02/2020, page
@@ -10474,7 +10690,7 @@ software and suppliers, and the DPO, the representative and the company name of 
 category without an equivalent in GRC is filed under **Other**, its name staying in the data
 details.
 
-### Step 169: Follow the calibration of measuring equipment (ISO 9001)
+### Step 170: Follow the calibration of measuring equipment (ISO 9001)
 
 With ISO 9001 active, the GRC menu has a **Quality (ISO 9001)** section. Its first page, **Measuring
 equipment**, follows the instruments whose measurements must be reliable (requirement 7.1.5 of the
@@ -10505,7 +10721,7 @@ who have the **Quality** section and access to ISO 9001 in the entity of the equ
 recipients can be added to the **Measuring equipment to calibrate** notification. When ISO 9001 is
 not active, the section, the tab and the alert disappear, with no data lost.
 
-### Step 170: Control nonconforming products and services (ISO 9001)
+### Step 171: Control nonconforming products and services (ISO 9001)
 
 With ISO 9001 active, the **Quality (ISO 9001)** section of the GRC menu has a **Nonconforming
 outputs** page (clause 8.7 of the standard): a product delivered or a service provided that does not
@@ -10513,7 +10729,7 @@ meet the requirements is recorded, then an authorised person decides what to do 
 is neither used nor delivered by mistake.
 
 1. You need the **Quality, ISO 9001** right and access to the ISO 9001 standard (see
-   169). The people authorised to decide have both rights in the
+   170). The people authorised to decide have both rights in the
    entity of the output.
 2. Click **Record a nonconforming output**. Give the **product or service** (for example "Delivery of
    20 configured laptops"), if needed the software, application, asset or contract of GLPI concerned,
@@ -10535,7 +10751,7 @@ calibration. The list shows a counter per status; its filters (status, decision)
 exports are those of GLPI. The **Open nonconforming outputs** card can be added to the dashboard.
 Nothing changes automatically: the status is always chosen by the user.
 
-### Step 171: Write down the backup policy by type of asset and follow the gaps (control A.8.13)
+### Step 172: Write down the backup policy by type of asset and follow the gaps (control A.8.13)
 
 A backup profile states what is expected for a type of asset: for example, critical servers backed
 up every 24 hours, with a restore test every 6 months. The backup coverage page
@@ -10563,14 +10779,14 @@ the right to change the section to save the profiles.
    form of control A.8.13, the **Expected backup profiles** frame shows the profiles and the number
    of assets with gaps.
 
-### Step 172: Follow customer satisfaction (ISO 9001)
+### Step 173: Follow customer satisfaction (ISO 9001)
 
 With ISO 9001 active, the **Quality (ISO 9001)** section of the GRC menu has a **Customer
 satisfaction** page (clause 9.1.2 of the standard): it keeps track of what customers think of the
 products and services, so that it is analysed and the actions decided are followed.
 
 1. You need the **Quality, ISO 9001** right and access to the ISO 9001 standard (see
-   169).
+   170).
 2. Click **Record a customer feedback**. Give a **subject** (for example "Annual satisfaction survey"
    or "Complaint about a late delivery"), the **type of feedback** (satisfaction survey, complaint,
    compliment, suggestion), the **customer or segment**, the **date of the feedback** and, if needed,
@@ -10599,11 +10815,11 @@ prefilled survey opens, saved only when you add it.
 The **Customer feedback to analyse** card can be added to the dashboard. Nothing changes
 automatically: the status is always chosen by the user.
 
-### Step 173: Being warned when an expected backup has not arrived (control A.8.13)
+### Step 174: Being warned when an expected backup has not arrived (control A.8.13)
 
 A failed backup is visible; a backup that no longer runs at all often goes unnoticed. Every hour,
 the alert compares the last successful backup of each asset with its backup profile (see step
-171) and sends a notification when it is late. You need
+172) and sends a notification when it is late. You need
 the right of the asset security section and read access to computers; the right to update the
 section to enable the alert.
 
@@ -10624,7 +10840,7 @@ section to enable the alert.
    (a successful backup arrives on time, or the profile changes) and then comes back. Nothing is
    changed automatically, and no backup is started.
 
-### Step 174: Hand over a backup evidence report per group of business processes (controls A.8.13 and A.5.30)
+### Step 175: Hand over a backup evidence report per group of business processes (controls A.8.13 and A.5.30)
 
 For an audit or a customer, the backup coverage page (see step
 51) produces a PDF report grouped by business process
@@ -10652,14 +10868,14 @@ on demand and not stored; each export is recorded in the log.
 5. Without a filter, a last part counts the assets to back up that no process lists: link them in
    the **Dependencies** tab of a process so that they join the right group.
 
-### Step 175: Evaluate suppliers on quality (ISO 9001)
+### Step 176: Evaluate suppliers on quality (ISO 9001)
 
 With ISO 9001 active, the control of external providers (clause 8.4 of the standard) is done in the
 GLPI supplier form, without a new register: the **Quality** tab is added next to the **Security** tab,
 which keeps the questionnaires and supplier risks.
 
 1. You need the **Quality, ISO 9001** right, access to the ISO 9001 standard (see
-   169) and read access to suppliers.
+   170) and read access to suppliers.
 2. Open a supplier (**Management > Suppliers**), then its **Quality** tab.
 3. In **Evaluate this supplier on quality**, choose the type (**Selection of a new supplier** for a
    first choice, **Periodic re-evaluation** afterwards, or **Re-evaluation after an event**, for
@@ -10680,7 +10896,7 @@ of each supplier, with a counter per status: not approved, re-evaluation overdue
 soon (30 days), up to date. Click a counter to filter the list. Without ISO 9001 active, neither the
 tab nor the page appear; the evaluations are kept.
 
-### Step 176: Check the licences of the components of your products (control A.5.32)
+### Step 177: Check the licences of the components of your products (control A.5.32)
 
 An SBOM gives the licence of each component (see step 62).
 GRC compares these licences with the rules of your organisation: a licence is allowed, to review or
@@ -10713,7 +10929,7 @@ Reading rules: with `A AND B`, both licences apply and the strictest rule wins; 
 may choose, the most favourable rule wins. Everything is computed inside GLPI, nothing is sent
 outside.
 
-### Step 177: Receive the SBOM and VEX of your suppliers and match them with your inventory (controls A.5.21 and A.8.8)
+### Step 178: Receive the SBOM and VEX of your suppliers and match them with your inventory (controls A.5.21 and A.8.8)
 
 Vendors and integrators increasingly deliver the software bill of materials (SBOM) of their
 products, and VEX documents that say which vulnerabilities of their components really affect you.
@@ -10752,7 +10968,7 @@ GRC keeps them on the supplier's record, in the same tab as for your own product
    those to review, and a waiver can cover a component. The A.5.32 control record counts these
    products with yours.
 
-### Step 178: Link two frameworks directly with a correspondence table
+### Step 179: Link two frameworks directly with a correspondence table
 
 When you follow several frameworks (NIS2 and the NIST CSF, ISO 9001 and NIS2, a group framework you
 imported (90) and a built-in one), going through ISO 27001
@@ -10761,7 +10977,7 @@ frameworks directly.
 
 1. Open **Setup > Plugins > GRC Manager**, **Frameworks** tab, **Correspondences between
    frameworks** frame. The frameworks offered follow the enabled frameworks and the active
-   standards (166).
+   standards (167).
 2. Prepare a CSV file with one pair of requirements per line and the columns `source_code` (code
    in the source framework, for example `21.2.a` for NIS2), `target_code` (code in the target
    framework, for example `GV.RM-01` for the NIST CSF), `relationship` and `comment` (optional).
@@ -10787,11 +11003,11 @@ frameworks directly.
    licence of each table; click its name to read its pairs. Tables are deleted in the settings;
    import and deletion are written to the audit log.
 
-### Step 179: Import a correspondence table published in the OSCAL format
+### Step 180: Import a correspondence table published in the OSCAL format
 
 Some publishers release their correspondence tables in the NIST OSCAL Control Mapping format
 (`mapping-collection` object) rather than as a spreadsheet. The same block as for CSV
-(178) imports them without any conversion.
+(179) imports them without any conversion.
 
 1. Download the table from its publisher, as a JSON, XML or YAML file, and check its licence. The
    file must not exceed 2 MB. NIST publishes the description of the format:
@@ -10815,9 +11031,9 @@ Some publishers release their correspondence tables in the NIST OSCAL Control Ma
 7. Click **Confirm the import**. The table can then be read in **Regulations > Correspondences
    between frameworks**, like a table imported from CSV.
 
-### Step 180: Project an assessment onto another framework
+### Step 181: Project an assessment onto another framework
 
-Once a correspondence table is imported (178), the
+Once a correspondence table is imported (179), the
 assessment of a framework can be read in another one: for example the state of your ISO 27001
 controls seen from NIS2, or from the security framework of your group.
 
@@ -10838,14 +11054,14 @@ controls seen from NIS2, or from the security framework of your group.
    existing assessment is never replaced; the comment of each copied requirement names the source,
    and the copy is written to the audit log.
 
-### Step 181: Control design and development (ISO 9001)
+### Step 182: Control design and development (ISO 9001)
 
 With ISO 9001 active, the **Quality (ISO 9001)** section of the GRC menu has a **Design and
 development projects** page (clause 8.3 of the standard): each new product or service designed has a
 file that follows a planned and controlled path, from planning to validation, with its evidence.
 
 1. You need the **Quality, ISO 9001** right and access to the ISO 9001 standard (see
-   169).
+   170).
 2. Click **Open a design file**. Give the **product or service designed** (for example "New customer
    portal"), the **design manager** and, if needed, the **GLPI project** that carries the schedule,
    the tasks and the team. From a GLPI project, the **Design and development projects** tab opens a
@@ -10871,7 +11087,7 @@ The list shows a counter per status; its filters and its CSV and PDF exports are
 **Designs in progress** card can be added to the dashboard. Nothing changes automatically: the status
 is always chosen by the user.
 
-### Step 182: Take care of property entrusted by customers and providers (ISO 9001)
+### Step 183: Take care of property entrusted by customers and providers (ISO 9001)
 
 With ISO 9001 active, the **Quality (ISO 9001)** section of the GRC menu has a **Customer or external
 provider property** page (clause 8.5.3 of the standard): equipment, software, documents or data lent
@@ -10879,7 +11095,7 @@ by a customer or a provider are identified, checked on reception, protected whil
 care, then returned; the owner is informed of any loss or damage.
 
 1. You need the **Quality, ISO 9001** right and access to the ISO 9001 standard (see
-   169).
+   170).
 2. Click **Record a property received**. Describe the **property entrusted** (for example "Test server
    lent by the customer"), the **owner type** (customer or external provider) and the **owner**: a
    GLPI supplier, or just its name. If the property is in the GLPI inventory, choose the **item**
@@ -10901,13 +11117,13 @@ Personal data entrusted by a customer is also described in the record of process
 list shows a counter per status; its filters and exports are those of GLPI. The **Entrusted property
 held** card can be added to the dashboard. Nothing changes automatically.
 
-### Step 183: Add ISO 27017 and ISO 27018 (cloud) to the ISO 27001 statement of applicability
+### Step 184: Add ISO 27017 and ISO 27018 (cloud) to the ISO 27001 statement of applicability
 
 A cloud service provider certified ISO 27001 often adds the controls of ISO/IEC 27017 (security of
 cloud services) and ISO/IEC 27018 (personal data in the public cloud, when it acts as a processor) to
 its statement of applicability, and has them audited with its certificate. Both frameworks are
 disabled by default and are only offered when the ISO 27001 standard is active
-(166).
+(167).
 
 1. In the plugin configuration, **Frameworks** tab, open the **ISO standards** family. Tick
    **ISO/IEC 27017:2026**, **ISO/IEC 27018:2025** or both, then click **Save**.
@@ -10924,3 +11140,166 @@ its own titles. For ISO 27018, `PII.1` to `PII.11` follow the order of the ISO/I
 they are references of the plugin, not the numbers of the standard. To work with the exact text your
 organisation bought, import it as a custom framework (90). The
 mapping to Annex A is indicative: review it with your auditor.
+
+### Step 185: Assess occupational hazards and risks (ISO 45001)
+
+With ISO 45001 active (plugin configuration, **General** tab, active standards), the GRC menu has a
+**Health and safety (ISO 45001)** section. Its first page, **Occupational hazards and risks**, is the
+register of the risks to the health and safety of workers (clause 6.1.2 of the standard). In France,
+it can serve as the single risk assessment document: the CSV or PDF export of the list gives the
+inventory by work unit.
+
+1. Give the right to your health and safety manager: **Administration > Profiles**, **GRC Manager**
+   tab, row **Health and safety, ISO 45001**, and the **Access** box of the row **Standard: ISO
+   45001**. At installation, only the Super-Admin has this right. The row is only offered when ISO
+   45001 is active.
+2. Click **Record a risk**. Describe the **risk** (for example "Fall when carrying boxes down the
+   stairs"), the **work unit** (a team, a workshop, a trade or a work situation), the GLPI location if
+   needed, the **type of hazard**, the **exposure situation** and the number of **people exposed**.
+3. Rate the risk without taking the measures in place into account: **severity** and **probability**
+   from 1 to 4. The score (severity x probability) gives the level: high from 9, medium from 4. This
+   grid is a default choice: the employer chooses the method.
+4. Describe the **measures in place**, then the **residual rating** (the risk that remains with these
+   measures). It cannot exceed the initial rating; the current level follows it once it is given.
+5. Plan the prevention **actions** with their **type**, from the most to the least effective following
+   the general principles of prevention: avoid the risk, combat it at source, replace what is
+   dangerous, collective protection, organisation and instructions, and last personal protective
+   equipment. Give the **due date** and the **person in charge**, then set the status to **Actions in
+   progress**. A risk is **Controlled** when the measures in place and the residual rating are given.
+   A high risk treated only by personal protective equipment is flagged on the form.
+6. Give the date of the **last update**: the assessment is reviewed at least once a year, and after
+   any significant change or accident, with the workers concerned. If a measure is missing or an action
+   was not carried out, **Create the nonconformity** attaches it to ISO 45001 (clause 6.1.2).
+
+Above the list, one card per current level filters the list; two counters show the actions past their
+due date and the risks not updated for more than 12 months. The **High occupational risks** card can
+be added to the dashboard. Nothing changes automatically: the status is always chosen by the user.
+Public sources (in French): INRS,
+[occupational risk assessment](https://www.inrs.fr/demarche/evaluation-risques-professionnels),
+[single risk assessment document](https://www.inrs.fr/demarche/document-unique) and
+[general principles of prevention](https://www.inrs.fr/demarche/principes-generaux).
+
+### Step 186: Follow accidents, incidents and near misses (ISO 45001)
+
+The **Health and safety (ISO 45001)** section has a second page, **Accidents, incidents and near
+misses** (clause 10.2 of the standard): each event is recorded there, its causes analysed and the
+actions followed. The home page of the section leads to both pages.
+
+1. You need the **Health and safety, ISO 45001** right and access to the ISO 45001 standard (see
+   185).
+2. Click **Record an event**. Give a **subject** (for example "Slip on a wet floor in the warehouse"),
+   the **type** (accident with lost time, without lost time, commuting accident, incident without
+   injury, near miss, dangerous situation reported), the **date**, the work unit, the location, the
+   **facts** and the **immediate measures**.
+3. **No names and no health information** (nature of the injury, diagnosis): they stay in the file of
+   the human resources and occupational health service. Only give the **declaration reference** and,
+   for an accident with lost time, the **days lost**.
+4. Analyse the event with the people concerned: **analysis of the causes**, **actions decided**,
+   **person in charge of the follow-up**, then set the status to **Analysed** and then **Closed**. Link
+   the **occupational risk** of the register to update its assessment. If a corrective action is
+   needed, **Create the nonconformity** attaches it to ISO 45001 (clause 10.2).
+
+Above the list, choose the period (3 to 24 months) and enter the **hours worked** over the period: the
+page computes the **frequency rate** (accidents with lost time x 1,000,000 / hours worked) and the
+**severity rate** (days lost x 1,000 / hours worked), following the formulas published by
+[INRS](https://www.inrs.fr/demarche/atmp/statistiques-nationales.html) (in French). The hours are not
+saved. One card per type of event and the events to analyse lead to the filtered list; the **Work
+accidents and incidents to analyse** card can be added to the dashboard.
+
+Worker consultation and legal health and safety obligations are followed with the existing modules:
+compliance obligations and custom frameworks attached to ISO 45001, which the organisation can import
+itself.
+
+### Step 187: Recording environmental aspects and impacts (ISO 14001)
+
+With ISO 14001 active (plugin configuration, **General** tab, active standards), the GRC menu has an
+**Environment (ISO 14001)** section. Its first page, **Environmental aspects and impacts**, is the
+register of what your activities, products and services do to the environment (clause 6.1.2 of the
+standard).
+
+1. Give the right to your environmental manager: **Administration > Profiles**, **GRC Manager** tab,
+   **Environment, ISO 14001** row, and the **Access** box of the **Standard: ISO 14001** row. At
+   installation, only Super-Admin has this right. The row is offered only when ISO 14001 is active.
+2. Click **Record an aspect**. Describe the **aspect** (for example "Electricity used by the server
+   room"), the **activity, product or service** concerned, the site if needed, the **type of aspect**,
+   whether it is **direct** (under your control) or **indirect** (at a supplier or customer you can
+   influence) and the **impact** on the environment.
+3. Choose the **operating condition**: normal, abnormal (start-up, shutdown, maintenance) or emergency
+   situation (accident, spill, fire).
+4. Rate the **severity** and the **frequency** from 1 to 4. Link the **compliance obligation** that
+   applies (a law, an order, a permit, a commitment, recorded first in the register of obligations) and
+   tick **Concern of interested parties** when neighbours, customers, employees or authorities have
+   expressed one.
+5. The **significance** is computed when you save: the aspect is significant when severity x frequency
+   reaches 9, when an obligation is linked, when interested parties have a concern, or for an emergency
+   situation of severity 3 or more. The form shows the reason. This grid is a default choice: your
+   organisation chooses its criteria.
+6. Describe the **controls in place** and how effective they are, plan the **actions** with their **due
+   date** and the **person in charge**, then set the status to **Actions in progress**. An aspect is
+   **Controlled** when its controls are described and effective. A significant aspect without effective
+   control or planned action is flagged on the form. When a control fails or an obligation is not met,
+   **Create the nonconformity** attaches it to ISO 14001 (clause 6.1.2).
+
+Above the list, four counters show the significant aspects, those still to treat, the emergency
+situations and the overdue actions. The **Significant environmental aspects** card can be added to the
+dashboard. Nothing changes automatically: the status is always chosen by the user. Public criteria
+followed: [EMAS Regulation (EC) No 1221/2009, Annex I points 4 and
+5](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1221-20190109).
+
+### Step 188: Preparing the response to environmental emergencies (ISO 14001)
+
+The **Environment (ISO 14001)** section has a second page, **Emergency preparedness and response**
+(clause 8.2 of the standard). It prepares the response to the emergencies that can reasonably happen on
+your sites (fuel or chemical spill, leak of refrigerant gas, fire and its extinguishing water, flood)
+and keeps track of the exercises that test it.
+
+1. From an aspect in an **emergency situation**, click **Prepare the response to this emergency
+   situation**: the form opens with the aspect, its name and its location already filled in. You can
+   also start from **Prepare an emergency situation** above the list.
+2. Describe **what can happen** and the **consequences for the environment**.
+3. Fill in the **prepared response**: the **response equipment and resources** (spill kit, retention
+   tray, shut-off valve, extinguishers: where they are and who checks them), the **response actions**
+   step by step, the person who **triggers and coordinates the response** and the **authorities and
+   services to alert**. While one of these four points is missing, the form says that the response is
+   not ready.
+4. When the situation can also become a crisis for the organisation, link its **crisis scenario** from
+   the continuity plan (Crisis and continuity section).
+5. Choose how often to run **exercises** (12 months by default, 36 at most). After each exercise (a
+   drill, a desk exercise or a real event handled), record its **date**, its **result** and the
+   **lessons learned**, required when the response did not fully work. Attach the report in the
+   **Documents** tab. The date of the **next exercise** is computed when you save.
+6. When an exercise showed a gap, **Create the nonconformity** attaches it to ISO 14001 (clause 8.2).
+
+Above the list, the counters show the exercises never done or overdue, the responses not fully
+described and the significant emergency aspects without a prepared response. The **Environmental
+emergency exercises due** card can be added to the dashboard. Public reference for the contents of an
+internal emergency plan and for testing plans at least every three years: [Seveso III Directive
+2012/18/EU, article 12 and Annex IV](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0018).
+
+### Step 189: Following environmental performance indicators (ISO 14001)
+
+The third page of the **Environment (ISO 14001)** section, **Environmental performance indicators**,
+follows with figures the energy and water used, waste, materials and emissions, and links these
+figures to the environmental objectives (clauses 6.2 and 9.1.1 of the standard).
+
+1. First create the environmental objective (**Nonconformities and improvement** section, **Objectives** page), attached to ISO
+   14001, with its numeric target if you have one.
+2. From a significant aspect, click **Follow this aspect with an indicator**: the form opens with the
+   aspect, its area and its location already filled in. You can also start from **Add an indicator**
+   above the list.
+3. Give the name of the indicator, its **area**, its **unit** (MWh, m3, t, kg CO2e, percentage) and the
+   **expected direction**: lower is better (consumption) or higher is better (share recycled).
+4. Describe the **data source and calculation** (invoices, collection slips, meter readings) and choose
+   who is **responsible for the measurement**.
+5. Link the **objective**, then record the **baseline value** and the **target value**.
+6. At each measurement, replace the **last value** and its date. The previous value is kept to show the
+   trend, and the new value is added to the measurements of the linked objective when you can modify
+   it: the trajectory of the objective fills in by itself.
+7. When a target is missed or a measurement was not made, **Create the nonconformity** attaches it to
+   ISO 14001 (clause 9.1.1).
+
+Above the list, the counters show the measurements never made or overdue, the targets not reached, the
+indicators without an objective and the significant aspects without an indicator. The **Environmental
+indicators to measure** card can be added to the dashboard. Public reference for the core indicator
+areas: [EMAS Regulation (EC) No 1221/2009, Annex
+IV](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1221-20190109).

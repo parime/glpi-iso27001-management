@@ -7,6 +7,179 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.119.0] - 2026-12-23
+
+### Added
+
+- **Aspects et impacts environnementaux** (issue #1506, lot 1, ISO 14001 exigence 6.1.2). Nouvelle
+  rubrique **Environnement (ISO 14001)**, sous son propre droit (donné au seul Super-Admin à
+  l'installation), affichée seulement quand ISO 14001 est active et que le profil a l'accès à la
+  norme. Sa page **Aspects et impacts environnementaux** est le registre des aspects par activité,
+  produit ou service (lieu de GLPI au besoin) : famille d'aspect (rejets dans l'air, dans l'eau,
+  déchets, sols, énergie, ressources, nuisances locales, transport...), impact, aspect direct ou
+  indirect, condition de fonctionnement (normale, anormale, urgence), cotation gravité x fréquence de
+  1 à 4, obligation de conformité liée (registre des obligations) et attente des parties intéressées.
+  La **significativité** est calculée à chaque enregistrement : score d'au moins 9 (grille par
+  défaut), obligation liée, attente des parties intéressées ou situation d'urgence de gravité 3 ou
+  plus, avec la raison affichée sur la fiche. Moyens de maîtrise et leur efficacité, actions prévues
+  avec échéance et responsable, dernière revue ; le statut (identifié, actions en cours, maîtrisé) est
+  choisi par l'utilisateur. Un aspect significatif sans maîtrise efficace ni action prévue est
+  signalé ; **Créer la non-conformité** la rattache à ISO 14001 (exigence 6.1.2). Indicateurs
+  au-dessus de la liste et carte **Aspects environnementaux significatifs** pour le tableau de bord.
+  Critères publics suivis : règlement EMAS (CE) n° 1221/2009, annexe I points 4 et 5 ; aucun texte de
+  norme repris.
+
+- **Indicateurs de performance environnementale** (issue #1506, lot 3, ISO 14001 exigences 6.2 et
+  9.1.1). La rubrique **Environnement (ISO 14001)** a une troisième page, **Indicateurs de
+  performance environnementale** : pour chaque indicateur, domaine (énergie, matières, eau, déchets,
+  utilisation des sols et biodiversité, émissions, autre), unité, sens attendu (plus bas ou plus haut,
+  c'est mieux), aspect environnemental suivi, **objectif lié**, valeur de départ, cible, périodicité de
+  mesure (3 mois par défaut, 12 au plus), source des données et responsable. À chaque mesure, la
+  nouvelle valeur remplace la précédente, qui est gardée pour afficher l'évolution, et elle est
+  **ajoutée aux mesures de l'objectif lié** quand l'utilisateur peut modifier cet objectif. La fiche
+  affiche l'état (jamais mesuré, mesure en retard, cible atteinte ou non, pas de cible chiffrée) et
+  l'évolution ; la prochaine mesure et l'atteinte de la cible sont calculées. **Suivre cet aspect avec
+  un indicateur** depuis la fiche d'un aspect significatif ouvre une fiche préremplie. **Créer la
+  non-conformité** la rattache à ISO 14001 (exigence 9.1.1). Compteurs au-dessus de la liste (mesures
+  à faire, cibles non atteintes, indicateurs sans objectif, aspects significatifs sans indicateur) et
+  carte **Indicateurs environnementaux à mesurer** pour le tableau de bord. Supprimer un aspect ou un
+  objectif délie les indicateurs qui y renvoyaient. Référence publique : règlement EMAS (CE)
+  n° 1221/2009, annexe IV (indicateurs de base) ; aucun texte de norme repris.
+
+- **Situations d'urgence environnementales** (issue #1506, lot 2, ISO 14001 exigence 8.2). La rubrique
+  **Environnement (ISO 14001)** a une seconde page, **Préparation et réponse aux situations
+  d'urgence** : pour chaque situation (déversement, fuite, incendie, inondation), aspect
+  environnemental lié, lieu, ce qui peut se produire, conséquences, moyens d'intervention, actions de
+  réponse, personne qui déclenche et coordonne, autorités et services à alerter, scénario de crise du
+  plan de continuité lié. La fiche signale une réponse incomplète. Exercices : périodicité (12 mois par
+  défaut, 36 au plus), date, résultat et retour d'expérience (obligatoire si la réponse n'a pas
+  entièrement fonctionné) ; le prochain exercice est calculé et son état affiché (jamais fait, en
+  retard, sous 30 jours, à jour). **Préparer la réponse à cette situation d'urgence** depuis la fiche
+  d'un aspect en situation d'urgence ouvre une fiche préremplie. **Créer la non-conformité** la
+  rattache à ISO 14001 (exigence 8.2). Indicateurs au-dessus de la liste (dont les aspects d'urgence
+  significatifs sans réponse préparée) et carte **Exercices d'urgence environnementale à faire** pour
+  le tableau de bord. Supprimer un aspect ou une obligation de conformité délie les fiches qui y
+  renvoyaient. Référence publique : directive Seveso III 2012/18/UE, article 12 et annexe IV ; aucun
+  texte de norme repris.
+
+- **Accidents, incidents et presque-accidents** (issue #1508, lot 2, ISO 45001 exigence 10.2).
+  Deuxième page de la rubrique **Santé et sécurité au travail (ISO 45001)**, qui devient une rubrique
+  à page d'accueil : accidents avec ou sans arrêt, de trajet, incidents sans blessure,
+  presque-accidents et situations dangereuses, avec la date, l'unité de travail, le lieu, les faits,
+  les mesures immédiates, l'analyse des causes, les actions décidées, le responsable et le risque du
+  registre lié. Aucune donnée de santé : ni nom, ni nature de lésion, ni diagnostic, seulement la
+  référence de la déclaration et les jours d'arrêt. Le statut (signalé, analysé, clos) est choisi par
+  l'utilisateur ; l'analyse est exigée dès « analysé », les actions pour clore. **Créer la
+  non-conformité** la rattache à ISO 45001 (exigence 10.2). Au-dessus de la liste, sur 3 à 24 mois :
+  événements par type, jours perdus, **taux de fréquence** et **taux de gravité** (formules de
+  l'INRS, heures travaillées saisies et non enregistrées), événements à analyser ; carte **Accidents
+  et incidents à analyser** pour le tableau de bord.
+
+- **Dangers et risques professionnels** (issue #1508, lot 1, ISO 45001 exigence 6.1.2). Nouvelle
+  rubrique **Santé et sécurité au travail (ISO 45001)**, sous son propre droit (donné au seul
+  Super-Admin à l'installation), affichée seulement quand ISO 45001 est active et que le profil a
+  l'accès à la norme. Sa page **Dangers et risques professionnels** est le registre des risques par
+  unité de travail (lieu de GLPI au besoin) : type de danger, situation d'exposition, personnes
+  exposées, cotation initiale gravité x probabilité de 1 à 4 (niveau élevé dès 9, moyen dès 4, grille
+  par défaut), mesures en place et cotation résiduelle (jamais au-dessus de l'initiale), actions de
+  prévention avec leur type dans l'ordre des principes généraux de prévention, échéance et
+  responsable, date de la dernière mise à jour (au moins annuelle). Le statut (identifié, actions en
+  cours, maîtrisé) est choisi par l'utilisateur ; un risque élevé traité seulement par la protection
+  individuelle est signalé. **Créer la non-conformité** la rattache à ISO 45001 (exigence 6.1.2).
+  Indicateurs au-dessus de la liste (niveau actuel, actions en retard, mises à jour attendues), carte
+  **Risques professionnels élevés** pour le tableau de bord ; l'export CSV ou PDF de la liste donne
+  l'inventaire d'un document unique d'évaluation des risques. Sources publiques citées (INRS) ; aucun
+  texte de norme repris.
+
+- **« Mes politiques » : retrouver et relire les politiques reçues** (issue #1783, lot 1, mesures A.5.1
+  et A.6.3). Nouvel onglet des préférences, juste après « Politiques à lire » (aussi dans l'interface
+  simplifiée), et page `front/policylibrary.php` : la liste permanente des politiques approuvées que
+  la personne a reçues par diffusion, dans leur version approuvée en vigueur, avec l'état de son
+  accusé de lecture (confirmé le..., à confirmer, non confirmé). Lecture seule, sans aucun droit sur
+  le plugin. Recherche par **code** et par **nom**, sans tenir compte de la casse ni des accents. Le
+  public est appliqué avant la recherche : une politique qui n'est pas destinée à la personne
+  n'apparaît ni dans les résultats, ni dans les compteurs, ni dans les suggestions. Une politique
+  retirée (archivée) disparaît ; l'historique des accusés est conservé.
+- **Code court d'une politique** (POL-SI-001), facultatif, saisi sur la fiche de la politique, unique
+  par entité sans tenir compte de la casse, avec une colonne et un critère de recherche « Code ».
+
+- **Vulnérabilités du parc : export CSV de toute la liste** (mesure A.8.8). Bouton « Exporter en
+  CSV » à côté du rapport PDF, avec les filtres affichés : une ligne par CVE et par logiciel, toutes
+  les lignes (la page n'en affiche que 200), avec les versions touchées, les machines, CVSS, EPSS,
+  CISA KEV, le niveau et l'état de correction, l'échéance, la première détection, la régression et
+  le ticket. Mêmes droits et entités que la page ; export journalisé.
+
+- **Audit d'accessibilité complet** (issue #663). Nouveau script `tests/security/a11y-audit.py` : il
+  lance toutes les règles axe-core des WCAG 2.0, 2.1 et 2.2 (A et AA) et les bonnes pratiques sur
+  toutes les pages du plugin, hors éléments du cœur de GLPI, et compte les nœuds en défaut par page et
+  par règle (JSON et résumé en Markdown). Il s'exécute en tranches parallèles pour auditer les
+  quelque 340 pages en quelques minutes.
+
+- **Cliquet d'accessibilité en CI** (issue #663). Le contrôle `tests/security/a11y-check.py`
+  continue d'échouer sur toute violation grave d'une règle déjà corrigée. Sur ses pages clés, il
+  lance aussi toutes les règles axe-core des WCAG 2.2 A et AA et les bonnes pratiques. Une règle
+  qui se met à échouer sur une page où elle passait fait échouer la CI, quelle que soit sa gravité.
+  La référence est `tests/security/a11y-baseline.json`, en clair et en sombre, sur GLPI 11 et 12.
+  Le cliquet compte des couples (page, règle) et non des nœuds, qui varient avec les données. Un
+  couple corrigé est signalé pour qu'on le retire du fichier.
+
+- **Déclaration d'accessibilité** (issue #663), en français et en anglais :
+  `docs/ACCESSIBILITY.md` et `docs/ACCESSIBILITY.en.md`. Elle indique le niveau évalué
+  (partiellement conforme au niveau AA du RGAA 4.1 et des WCAG 2.2, sur la base de tests
+  automatisés), les défauts connus du plugin et du cœur de GLPI, ce qui n'a pas été vérifié
+  (lecteur d'écran) et la méthode.
+
+- **Couverture EDR du parc, quel que soit l'éditeur** (issue #850, mesures A.8.7 et A.8.16). Nouvelle
+  page Parc > Sécurité du parc > **Couverture EDR** : part des ordinateurs protégés par un agent EDR
+  actif, toutes sources confondues (SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon et
+  Microsoft Defender for Endpoint), état de chaque source et liste des ordinateurs **sans agent** ou
+  **à l'agent inactif** (source et dernier contact). Le même taux alimente une carte du tableau de
+  bord et une source d'indicateur de risque (KRI) « Couverture EDR du parc (%) ». Lecture seule :
+  rien n'est envoyé aux éditeurs.
+
+### Changed
+
+- **Vulnérabilités du parc : correction confirmée par l'inventaire** (mesure A.8.8). Une
+  vulnérabilité qui n'est plus trouvée ne compte comme corrigée que si chaque machine qui portait la
+  version touchée a remonté depuis un inventaire récent (moins de 30 jours), ou a été retirée de
+  GLPI. Sinon sa correction reste **à confirmer** : elle reste ouverte et son délai court toujours.
+  Quand la version touchée est toujours installée mais que la source ne la vise plus, la
+  vulnérabilité est **close** sans compter comme corrigée. Une vulnérabilité qui revient après une
+  correction confirmée est signalée comme **régression** sur sa ligne et dans les indicateurs.
+
+- **CI : contrôles de sécurité communs v1.15.3** (parime/glpi-plugin-security#74, #76). L'archive
+  publiée est contrôlée aussi pour les documents et scripts internes : `tools/` et `docs/design/`
+  n'y sont plus livrés. Un contrôle dans un vrai GLPI vérifie aussi que tout secret chiffré par
+  GLPIKey est déclaré à GLPI, pour qu'un changement de clé le rechiffre.
+
+- **CI : contrôles de sécurité communs v1.15.4** (parime/glpi-plugin-security#78). `AGENTS.md`,
+  destiné aux assistants de code qui travaillent sur le dépôt, est un fichier de développement :
+  il n'est plus livré dans l'archive publiée (`export-ignore`), et le contrôle de l'archive refuse
+  désormais ces consignes (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`).
+
+### Fixed
+
+- **Accessibilité, corrections communes** (issue #663, audit complet de décembre).
+  - Contraste (WCAG 1.4.3, RGAA 3.2), sur tous les écrans du plugin et ses formulaires génériques :
+    - en thème clair : boutons « contour » et « fantôme » (primaire, avertissement, succès, danger) et boutons pleins « succès », « danger » et « info » ;
+    - choix des normes actives de la configuration ;
+    - adresse du centre de confiance ;
+    - en thème sombre, les règles déjà appliquées aux écrans du plugin valent aussi pour ses formulaires génériques : aides, liens, boutons pleins et case « Sous-entités ».
+  - Ordre des titres : les cartes des pages de synthèse passent en h2 sous le titre h1 de la page. Sont concernées les pages Systèmes d'IA, Pertes, Coffre des comptes à privilèges, Bibliothèque de réponses, Homologations, Simulation des risques, Rapport du comité des risques, Correspondance des référentiels, Validation de la matrice des responsabilités, Centre de confiance, Préparation NIS2 et Abonnements à l'état des services. Les blocs de la page de configuration ont aussi été remontés : le premier titre de chaque bloc passe en h2, sans changement de taille.
+  - Rapport du comité des risques : la première colonne a un en-tête nommé, visible des seuls lecteurs d'écran.
+
+- **Accessibilité** (issue #663) : les colonnes d'action et de libellé sans en-tête ont un en-tête
+  nommé, lu par les lecteurs d'écran (17 tableaux). Dans « Mon espace », « Mes responsabilités »
+  passe en titre de niveau 3 sous le titre de la carte. Le cliquet d'accessibilité ne tolère plus
+  de défaut sur les référentiels personnalisés et « Mon espace » ; les notifications « toast » de
+  GLPI sont exclues du contrôle, comme les autres éléments du cœur.
+
+### Security
+
+- **Politique retirée** (issue #1783) : une politique archivée n'est plus proposée « à lire » et ses
+  documents ne sont plus remis à son public ; la confirmation déjà donnée reste dans l'historique,
+  sans le texte. « Mes politiques » n'affiche jamais un premier brouillon jamais approuvé.
+
 ## [2.118.0] - 2026-12-23
 
 ### Added
