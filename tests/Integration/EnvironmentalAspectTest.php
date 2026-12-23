@@ -318,7 +318,7 @@ final class EnvironmentalAspectTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         $ids = array_column((new EnvironmentalAspect())->rawSearchOptions(), 'id');
-        foreach ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16, 17, 18, 19, 20, 80] as $option) {
+        foreach ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16, 17, 18, 19, 21, 80] as $option) {
             $this->assertContains($option, $ids);
         }
         $this->assertSame(count($ids), count(array_unique($ids)));

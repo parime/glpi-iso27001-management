@@ -236,11 +236,7 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
             }
         }
         $merged = $input + ($isAdd ? [] : $this->fields);
-        $message = self::inputError($merged);
-        if ($message !== '') {
-            return self::refuse($message);
-        }
-        $links = [
+        $message = self::inputError($merged) ?: $this->unreadableLinkMessage($input, [
             'locations_id'             => [Location::class, __('Choose a location you can view.', 'grcmanager')],
             'complianceobligations_id' => [
                 ComplianceObligation::class,
@@ -250,11 +246,9 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
                 Nonconformity::class,
                 __('Choose a nonconformity you can view.', 'grcmanager'),
             ],
-        ];
-        foreach ($links as $field => [$itemtype, $refusal]) {
-            if ($this->linksUnreadable($input, $field, $itemtype)) {
-                return self::refuse($refusal);
-            }
+        ]);
+        if ($message !== '') {
+            return self::refuse($message);
         }
 
         return array_merge($input, Rules::computed($merged));
@@ -445,80 +439,65 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
 
     public function rawSearchOptions()
     {
-        $table = self::getTable();
-        $options = [['id' => 'common', 'name' => self::getTypeName(1)]];
-        // id => [champ, libellé, type de donnée] des colonnes de la table.
-        $columns = [
-            1  => ['name', self::getTypeName(1), 'itemlink'],
-            2  => ['id', __('ID'), 'number'],
-            self::SEARCH_SIGNIFICANT => ['is_significant', __('Significance', 'grcmanager'), 'specific'],
-            self::SEARCH_STATUS      => ['status', __('Status'), 'specific'],
-            5  => ['activity', __('Activity, product or service', 'grcmanager'), 'string'],
-            6  => ['aspect_category', __('Type of aspect', 'grcmanager'), 'specific'],
-            self::SEARCH_SITUATION   => ['situation', __('Operating condition', 'grcmanager'), 'specific'],
-            8  => ['aspect_scope', __('Direct or indirect', 'grcmanager'), 'specific'],
-            9  => ['score', __('Score (severity x frequency)', 'grcmanager'), 'number'],
-            10 => ['control_level', __('Control', 'grcmanager'), 'specific'],
-            11 => ['action_due_date', __('Due date of the actions', 'grcmanager'), 'date'],
-            12 => ['last_review_date', __('Last review', 'grcmanager'), 'date'],
-            13 => ['impact', __('Environmental impact', 'grcmanager'), 'text'],
-            14 => ['existing_controls', __('Controls in place', 'grcmanager'), 'text'],
-            15 => ['planned_actions', __('Actions planned', 'grcmanager'), 'text'],
-            16 => ['stakeholder_concern', __('Concern of interested parties', 'grcmanager'), 'bool'],
-        ];
-        foreach ($columns as $id => [$field, $label, $type]) {
-            $option = ['id' => $id, 'table' => $table, 'field' => $field, 'name' => $label, 'datatype' => $type];
-            if ($type === 'specific') {
-                $option['searchtype'] = ['equals', 'notequals'];
-            }
-            if (!in_array($type, ['string', 'date'], true)) {
-                $option['massiveaction'] = false;
-            }
-            $options[] = $option;
-        }
-        $links = [
-            17 => [
-                'glpi_users', 'name', 'users_id_owner', __('Person in charge of the actions', 'grcmanager'), 'dropdown',
+        return [
+            ['id' => 'common', 'name' => self::getTypeName(1)],
+            self::columnOption(1, 'name', self::getTypeName(1), 'itemlink'),
+            self::columnOption(2, 'id', __('ID'), 'number'),
+            self::columnOption(
+                self::SEARCH_SIGNIFICANT,
+                'is_significant',
+                __('Significance', 'grcmanager'),
+                'specific'
+            ),
+            self::columnOption(self::SEARCH_STATUS, 'status', __('Status'), 'specific'),
+            self::columnOption(5, 'activity', __('Activity, product or service', 'grcmanager'), 'string'),
+            self::columnOption(6, 'aspect_category', __('Type of aspect', 'grcmanager'), 'specific'),
+            self::columnOption(
+                self::SEARCH_SITUATION,
+                'situation',
+                __('Operating condition', 'grcmanager'),
+                'specific'
+            ),
+            self::columnOption(8, 'aspect_scope', __('Direct or indirect', 'grcmanager'), 'specific'),
+            self::columnOption(9, 'score', __('Score (severity x frequency)', 'grcmanager'), 'number'),
+            self::columnOption(10, 'control_level', __('Control', 'grcmanager'), 'specific'),
+            self::columnOption(11, 'action_due_date', __('Due date of the actions', 'grcmanager'), 'date'),
+            self::columnOption(12, 'last_review_date', __('Last review', 'grcmanager'), 'date'),
+            self::columnOption(13, 'impact', __('Environmental impact', 'grcmanager'), 'text'),
+            self::columnOption(14, 'existing_controls', __('Controls in place', 'grcmanager'), 'text'),
+            self::columnOption(15, 'planned_actions', __('Actions planned', 'grcmanager'), 'text'),
+            self::columnOption(16, 'stakeholder_concern', __('Concern of interested parties', 'grcmanager'), 'bool'),
+            [
+                'id' => 21, 'table' => ComplianceObligation::getTable(), 'field' => 'title',
+                'linkfield' => 'complianceobligations_id', 'name' => ComplianceObligation::getTypeName(1),
+                'datatype' => 'itemlink', 'massiveaction' => false,
             ],
-            18 => ['glpi_locations', 'completename', 'locations_id', Location::getTypeName(1), 'dropdown'],
-            19 => [
-                ComplianceObligation::getTable(), 'title', 'complianceobligations_id',
-                ComplianceObligation::getTypeName(1), 'itemlink',
-            ],
-            20 => [Nonconformity::getTable(), 'title', 'nonconformities_id', Nonconformity::getTypeName(1), 'itemlink'],
+            ...self::followUpOptions(17, __('Person in charge of the actions', 'grcmanager')),
         ];
-        foreach ($links as $id => [$linkTable, $field, $linkfield, $label, $type]) {
-            $options[] = [
-                'id' => $id, 'table' => $linkTable, 'field' => $field, 'linkfield' => $linkfield, 'name' => $label,
-                'datatype' => $type, 'massiveaction' => false,
-            ] + ($linkTable === 'glpi_users' ? ['right' => 'all'] : []);
-        }
-
-        return array_merge($options, EntityPerimeter::searchOptions($table));
     }
 
     public static function getSpecificValueToDisplay($field, $values, array $options = [])
     {
-        $value = is_array($values) ? ($values[$field] ?? '') : $values;
+        $plain = [
+            'aspect_category' => [Rules::category(...), self::categoryLabels()],
+            'aspect_scope'    => [Rules::scope(...), self::scopeLabels()],
+            'control_level'   => [Rules::control(...), self::controlLabels()],
+        ];
+        if (isset($plain[$field])) {
+            [$normalize, $labels] = $plain[$field];
 
-        return match ($field) {
-            'is_significant'  => self::badge(
-                self::significanceLabels()[(int) $value === 1 ? '1' : '0'],
-                Rules::significanceStyle((int) $value === 1)
-            ),
-            'status'          => self::badge(
-                self::statusLabels()[Rules::status($value)],
-                Rules::statusStyle((string) $value)
-            ),
-            'situation'       => self::badge(
-                self::situationLabels()[Rules::situation($value)],
-                Rules::situationStyle((string) $value)
-            ),
-            'aspect_category' => htmlescape(self::categoryLabels()[Rules::category($value)]),
-            'aspect_scope'    => htmlescape(self::scopeLabels()[Rules::scope($value)]),
-            'control_level'   => htmlescape(self::controlLabels()[Rules::control($value)]),
-            default           => parent::getSpecificValueToDisplay($field, $values, $options),
-        };
+            return htmlescape($labels[$normalize(is_array($values) ? ($values[$field] ?? '') : $values)]);
+        }
+
+        return self::badgeValue($field, $values, [
+            'is_significant' => [
+                static fn (mixed $v): string => (int) $v === 1 ? '1' : '0',
+                self::significanceLabels(),
+                static fn (string $v): array => Rules::significanceStyle($v === '1'),
+            ],
+            'status'         => [Rules::status(...), self::statusLabels(), Rules::statusStyle(...)],
+            'situation'      => [Rules::situation(...), self::situationLabels(), Rules::situationStyle(...)],
+        ]) ?? parent::getSpecificValueToDisplay($field, $values, $options);
     }
 
     /**

@@ -78,28 +78,7 @@ final class EnvironmentalAspectTables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        global $DB;
-
-        if ($DB->tableExists(self::TABLE)) {
-            return;
-        }
-        $definitions = array_map(
-            static fn (string $column, string $sql): string
-                => sprintf('`%s` %s', $column, str_replace('%u', $keySign, $sql)),
-            array_keys(self::COLUMNS),
-            self::COLUMNS
-        );
-        $definitions[] = 'PRIMARY KEY (`id`)';
-        foreach (self::KEYS as $key) {
-            $definitions[] = sprintf('KEY `%1$s` (`%1$s`)', $key);
-        }
-        $DB->doQuery(sprintf(
-            "CREATE TABLE `%s` (\n    %s\n) ENGINE=InnoDB DEFAULT CHARSET=%s COLLATE=%s",
-            self::TABLE,
-            implode(",\n    ", $definitions),
-            $charset,
-            $collation
-        ));
+        SimpleTable::createTable(self::TABLE, self::COLUMNS, self::KEYS, $keySign, $charset, $collation);
     }
 
     public static function migrate(Migration $migration): void
