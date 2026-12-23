@@ -563,6 +563,8 @@ class ControlBlocker extends CommonGLPI
             'Sophos Central' => [\GlpiPlugin\Grcmanager\SophosCentralAlert::coverage(), null],
             // Issue #850 : postes inscrits et synchronisés récemment avec ESET PROTECT.
             'ESET PROTECT' => [\GlpiPlugin\Grcmanager\EsetProtectAlert::coverage(), null],
+            // Issue #850 : postes vus récemment par la console CrowdStrike Falcon.
+            'CrowdStrike Falcon' => [\GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert::coverage(), null],
         ];
         foreach ($sources as $tool => [$coverage, $url]) {
             if ($coverage === null || (int) $coverage['computers'] <= 0) {

@@ -7,6 +7,79 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.118.0] - 2026-12-23
+
+### Added
+
+- **Risques d'entreprise du plugin ERM dans le rapport au comité des risques** (issue #1198). Quand
+  le plugin ERM (daniellopez6/glpi-plugin-erm) est actif, le rapport du trimestre en cours (page et
+  PDF) montre une carte « Risques d'entreprise (plugin ERM) » : risques ouverts par niveau résiduel,
+  identifiés pendant le trimestre, acceptés, acceptations échues, revues en retard, et les cinq
+  risques ouverts au score résiduel le plus élevé (lien vers leur fiche ERM). Lecture seule, par la
+  classe du plugin ERM et ses droits dans la session (droit de lecture, puis visibilité de chaque
+  risque, y compris le droit « ses propres risques ») ; GRC n'écrit rien chez le plugin ERM et
+  n'ouvre aucune entrée par laquelle il écrirait dans GRC. Plugin absent ou inactif, ou droit
+  manquant : la carte n'apparaît pas. Pas d'instantané pour les trimestres passés (la tâche
+  planifiée n'a pas de session).
+
+- **Certification TAPA FSR d'un site** (issue #1509). Avec la norme TAPA active et l'accès à cette
+  norme, l'évaluation de sécurité physique d'un site a un onglet « TAPA FSR » : niveau visé (A, B,
+  C), mode de certification (mono-site, multi-site, auto-certification au niveau C seulement),
+  version de la norme, date et numéro du certificat, et référentiel personnalisé où l'organisation a
+  importé ses exigences FSR (avancement de leur auto-évaluation). Échéances calculées : audits
+  intermédiaires aux 1er et 2e anniversaires (remis au plus tard 30 jours après, faits quand une
+  évaluation terminée du site tombe dans leur période), audit de recertification conseillé trois
+  mois avant la fin, fin de validité à trois ans. Rappel du délai d'une action corrective (SCAR) :
+  réponse sous 10 jours ouvrés, clôture sous 60 jours. La réévaluation du site reprend ces réglages.
+  Aucun texte TAPA dans le plugin : seuls les faits publiés dans le document public « FSR 2023
+  Certification Framework Document » sont repris.
+
+- **Niveaux des exigences d'un référentiel personnalisé** (issue #1509). Le fichier importé peut avoir
+  une colonne facultative « levels » (aussi « niveaux », « niveau », « level ») : niveaux auxquels
+  s'applique chaque exigence, par exemple « A B » pour TAPA FSR ; vide, l'exigence s'applique à tous
+  les niveaux. Un niveau invalide rejette la ligne avec un message ; un fichier sans cette colonne
+  garde les niveaux déjà importés. Les niveaux s'affichent sur chaque exigence, et l'onglet TAPA FSR
+  d'un site ne compte que les exigences de son niveau visé.
+
+- **Connecteur CrowdStrike Falcon en lecture seule** (issue #850, mesures A.8.7, A.8.16, A.5.25 et
+  A.5.26), sur le modèle de SentinelOne, Sophos Central et ESET PROTECT. Dans l'onglet
+  **Connecteurs** de la configuration : cloud de la console (US-1, US-2, EU-1, US-GOV-1),
+  identifiant et secret d'un client d'API qui n'a que la lecture de Hosts et d'Alerts (secret
+  chiffré avec la clé de GLPI, jamais réaffiché), test de la connexion avec l'état de chaque
+  droit, lecture automatique toutes les heures (désactivée par défaut). Les postes sont rapprochés
+  des ordinateurs GLPI (numéro de série, puis nom exact) avec la version du capteur ; les alertes
+  sont **proposées** dans Assistance > Incidents de sécurité > Import des alertes EDR, avec la
+  tactique et la technique MITRE ATT&CK, et ne deviennent des incidents que sur clic. Cadre
+  **Couverture CrowdStrike Falcon** sur les mesures A.8.7 et A.8.16, source dans l'onglet
+  Sécurité 360° de l'ordinateur. Rien n'est jamais envoyé à CrowdStrike : ni isolement, ni
+  changement d'état d'une alerte.
+
+- **Carte du tableau de bord « Actifs critiques avec une sauvegarde récente (%) »** (issue #958,
+  premier lot). Dans GRC > Pilotage > Tableau de bord, à côté des actifs critiques sans
+  journalisation : part des actifs critiques dont la dernière sauvegarde réussie respecte leur RPO,
+  calculée comme le taux de la page Couverture des sauvegardes, avec un lien vers cette page. La
+  carte reste vide sans le droit de lecture des sauvegardes et des ordinateurs.
+
+- **Échecs de sauvegarde par machine depuis Veeam** (issue #958). La lecture de Veeam Backup &
+  Replication lit aussi les sessions de tâche de sauvegarde des mêmes jours (`GET
+  /api/v1/taskSessions`, rôle Backup Viewer suffisant) : chaque machine prend le résultat de sa
+  dernière session (réussite, avertissement ou échec) et non plus seulement sa dernière sauvegarde
+  réussie, si bien qu'une machine dont la dernière sauvegarde a échoué apparaît « en échec » même
+  quand un point de restauration plus ancien existe encore. Chaque session terminée devient une
+  exécution de l'historique, avec son début, sa durée et la taille transférée. Les sessions en
+  cours sont ignorées. Si le serveur ne donne pas les sessions de tâche (droits, révision), la
+  lecture se fait comme avant à partir des seuls points de restauration.
+
+- **Lecture planifiée de Veeam** (issue #958). Dans Configuration > onglet **Connecteurs**, bloc
+  Veeam, nouvelle partie **Lecture planifiée** : interrupteur « Lire Veeam automatiquement » et
+  entité des résultats. L'action automatique `backupveeamread` (désactivée par défaut, une fois par
+  jour, fréquence réglable dans Configuration > Actions automatiques) lit Veeam comme le bouton
+  « Lire maintenant depuis Veeam », avec la même adresse, le même compte, la même révision de l'API
+  et l'option « Ne pas passer par le proxy de GLPI » (#1735), puis remplace les résultats Veeam de
+  l'entité choisie. Le bloc affiche le bilan du dernier passage (date, machines lues ou message
+  d'erreur) ; le journal de l'action automatique ne reçoit qu'un code d'erreur. Le réglage exige,
+  comme le dossier surveillé, le droit de modifier la configuration de GLPI.
+
 ## [2.117.3] - 2026-12-22
 
 ### Fixed

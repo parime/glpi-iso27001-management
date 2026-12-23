@@ -217,7 +217,7 @@ class CustomFramework extends CustomFrameworkBase
      *
      * @return array<int, array{code: string, theme: string, title: string, description: string,
      *     annex_a: string, rank: int, is_removed: int, oscal_id: string, oscal_parent: string,
-     *     oscal_params: string}>
+     *     oscal_params: string, levels: string}>
      */
     public static function getExistingForSync(int $id): array
     {
@@ -235,6 +235,8 @@ class CustomFramework extends CustomFrameworkBase
                 'oscal_id'     => (string) ($row['oscal_id'] ?? ''),
                 'oscal_parent' => (string) ($row['oscal_parent'] ?? ''),
                 'oscal_params' => (string) ($row['oscal_params'] ?? ''),
+                // Issue #1509 : niveaux auxquels s'applique l'exigence (colonne facultative).
+                'levels'       => (string) ($row['levels'] ?? ''),
             ];
         }
 
@@ -428,6 +430,13 @@ class CustomFramework extends CustomFrameworkBase
             ),
             CustomFrameworkCsv::ERROR_UNKNOWN_ANNEX_A => sprintf(
                 __('Unknown ISO 27001 Annex A control: %s (expected format: A.5.1).', 'grcmanager'),
+                $detail
+            ),
+            CustomFrameworkCsv::ERROR_INVALID_LEVELS  => sprintf(
+                __(
+                    'Invalid levels: %s (expected letters or digits separated by spaces, for example: A B C).',
+                    'grcmanager'
+                ),
                 $detail
             ),
             CustomFrameworkCsv::ERROR_TOO_MANY_ROWS   => sprintf(

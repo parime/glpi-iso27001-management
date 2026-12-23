@@ -44,6 +44,8 @@ final class CustomFrameworkCsv
     public const ERROR_UNKNOWN_ANNEX_A = 'unknown_annex_a';
     public const ERROR_CODE_TOO_LONG = 'code_too_long';
     public const ERROR_TOO_MANY_ROWS = 'too_many_rows';
+    /** Issue #1509 : niveau invalide dans la colonne facultative « levels ». */
+    public const ERROR_INVALID_LEVELS = 'invalid_levels';
 
     /** En-tête du modèle téléchargeable, dans l'ordre des colonnes. */
     public const TEMPLATE_HEADER = ['code', 'theme', 'title', 'description', 'annex_a'];
@@ -56,12 +58,14 @@ final class CustomFrameworkCsv
         'description' => ['description', 'detail', 'details', 'texte', 'text', 'contenu'],
         'annex_a'     => ['annex_a', 'annexe_a', 'annexa', 'annexea', 'iso_27001', 'iso27001', 'iso_27001_annex_a',
             'iso_27001_annexe_a', 'correspondance', 'mapping', 'mesures', 'controls'],
+        // Issue #1509 : colonne facultative, niveaux auxquels s'applique l'exigence (TAPA : A, B, C).
+        'levels'      => ['levels', 'level', 'niveaux', 'niveau', 'security_level', 'security_levels'],
     ];
 
     /**
      * @param list<string> $annexACodes codes connus de l'Annexe A (« A.5.1 »)
      * @return array{rows: list<array{line: int, code: string, theme: string, title: string,
-     *     description: string, annex_a: list<string>}>,
+     *     description: string, annex_a: list<string>, levels?: string}>,
      *     errors: list<array{line: int, code: string, reason: string, detail: string}>}
      */
     public static function parse(string $content, array $annexACodes): array
@@ -126,8 +130,16 @@ final class CustomFrameworkCsv
                 $errors[] = self::error($line, $code, self::ERROR_UNKNOWN_ANNEX_A, implode(', ', $unknown));
                 continue;
             }
+            $levels = null;
+            if (in_array('levels', $columns, true)) {
+                $levels = RequirementLevels::normalize($values['levels'] ?? '');
+                if ($levels === null) {
+                    $errors[] = self::error($line, $code, self::ERROR_INVALID_LEVELS, $values['levels'] ?? '');
+                    continue;
+                }
+            }
             $seen[$key] = $line;
-            $rows[] = [
+            $row = [
                 'line'        => $line,
                 'code'        => $code,
                 'theme'       => mb_substr(self::normalizeSpaces($values['theme'] ?? ''), 0, 255),
@@ -135,6 +147,8 @@ final class CustomFrameworkCsv
                 'description' => $values['description'] ?? '',
                 'annex_a'     => array_values($annexA),
             ];
+            // Colonne absente du fichier : les niveaux déjà saisis restent (CustomFrameworkSync).
+            $rows[] = $levels === null ? $row : $row + ['levels' => $levels];
         }
 
         return ['rows' => $rows, 'errors' => $errors];
