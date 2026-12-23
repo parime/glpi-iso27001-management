@@ -18,11 +18,11 @@
 {% set pi = profile_import %}
 <div class="card mb-3" id="grc-oscal-profile-import">
   <div class="card-header">
-    <h3 class="card-title mb-0"><i class="ti ti-filter-check me-1"></i>{{ __('Apply an OSCAL profile', 'grcmanager') }}</h3>
+    <h2 class="card-title mb-0"><i class="ti ti-filter-check me-1"></i>{{ __('Apply an OSCAL profile', 'grcmanager') }}</h2>
   </div>
   <div class="card-body">
     <div class="alert alert-info d-block">
-      <h4 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this block for?', 'grcmanager') }}</h4>
+      <h3 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this block for?', 'grcmanager') }}</h3>
       <div class="text-secondary">{{ __('An OSCAL profile (a baseline, such as the NIST SP 800-53 LOW, MODERATE or HIGH baselines) says which controls of a catalog you keep and how their parameters are set. Import the catalog above first, then apply the profile to it: the controls kept are marked as selected, the others are proposed as not applicable, with a justification to write.', 'grcmanager') }}</div>
       <div class="text-secondary mt-1"><i class="ti ti-shield-check me-1"></i>{{ __('An existing justification or an already assessed status is never replaced.', 'grcmanager') }}</div>
     </div>
@@ -31,12 +31,12 @@
       {% set analysis = pi.analysis %}
       <div class="card mb-3 border-primary">
         <div class="card-header">
-          <h4 class="card-title mb-0"><i class="ti ti-report-search me-1"></i>{{ __('Profile "%1$s" applied to "%2$s"', 'grcmanager')|format(analysis.title, analysis.framework_name) }}{% if analysis.version %} <span class="badge bg-blue-subtle text-blue-emphasis ms-1">{{ analysis.version }}</span>{% endif %}</h4>
+          <h3 class="card-title mb-0"><i class="ti ti-report-search me-1"></i>{{ __('Profile "%1$s" applied to "%2$s"', 'grcmanager')|format(analysis.title, analysis.framework_name) }}{% if analysis.version %} <span class="badge bg-blue-subtle text-blue-emphasis ms-1">{{ analysis.version }}</span>{% endif %}</h3>
         </div>
         <div class="card-body">
           {% if analysis.errors is not empty %}
             <div class="alert alert-danger d-block">
-              <h4 class="alert-title"><i class="ti ti-file-off me-1"></i>{{ __('The profile cannot be applied', 'grcmanager') }}</h4>
+              <h3 class="alert-title"><i class="ti ti-file-off me-1"></i>{{ __('The profile cannot be applied', 'grcmanager') }}</h3>
               <ul class="mb-0">
                 {% for error in analysis.errors %}<li>{% if error.code %}<code class="me-1">{{ error.code }}</code>{% endif %}{{ error.message }}</li>{% endfor %}
               </ul>
@@ -76,7 +76,7 @@
             {% endif %}
             {% if analysis.unknown_count > 0 or analysis.unavailable_ids is not empty or analysis.unknown_params is not empty or analysis.alters > 0 %}
               <div class="alert alert-warning d-block">
-                <h4 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Ignored', 'grcmanager') }}</h4>
+                <h3 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Ignored', 'grcmanager') }}</h3>
                 {% if analysis.unknown_count > 0 %}
                   <div class="mb-1">{{ __('%d controls of the profile are not in the framework:', 'grcmanager')|format(analysis.unknown_count) }} {% for id in analysis.unknown_ids %}<code class="me-1">{{ id }}</code>{% endfor %}</div>
                 {% endif %}
@@ -173,7 +173,7 @@
 
     {% set applied = pi.frameworks|filter(fw => fw.profile) %}
     {% if applied is not empty %}
-      <h4 class="mt-4"><i class="ti ti-history me-1"></i>{{ __('Profiles applied', 'grcmanager') }}</h4>
+      <h3 class="h4 mt-4"><i class="ti ti-history me-1"></i>{{ __('Profiles applied', 'grcmanager') }}</h3>
       <ul class="list-unstyled mb-0">
         {% for fw in applied %}
           <li class="mb-1"><span class="fw-bold">{{ fw.name }}</span> : <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-filter-check me-1"></i>{{ fw.profile }}</span> <span class="text-secondary small">{{ fw.applied }}</span></li>

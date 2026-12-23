@@ -19,14 +19,14 @@
 {% set action = config('root_doc') ~ '/plugins/grcmanager/front/config.php' %}
 <div class="card mb-3" id="grc-endoflife-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center">
+    <h2 class="h4 d-flex align-items-center">
       <i class="ti ti-calendar-x me-2"></i>{{ __('End of support (endoflife.date)', 'grcmanager') }}
       {% if eol.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-plug-connected me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2"><i class="ti ti-plug-off me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="text-muted">
       {{ __('Shows which installed software, operating systems and firmwares no longer receive security fixes, from the public site endoflife.date (ISO 27001 A.8.8 and A.8.9). Once a day, the plugin reads the end of support dates of the products found in the inventory; only the product name is sent (for instance "debian"), never the name of a computer or of an entity. Nothing is changed in the inventory, and no ticket is created.', 'grcmanager') }}
     </p>

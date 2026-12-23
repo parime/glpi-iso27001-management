@@ -18,19 +18,19 @@
 {% set can_save = can_edit_config and wb.can_enable %}
 <div class="card mb-3" id="grc-whistleblowing-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center">
+    <h2 class="h4 d-flex align-items-center">
       <i class="ti ti-speakerphone me-2"></i>{{ __('Anonymous alert channel', 'grcmanager') }}
       {% if wb.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-plug-connected me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2"><i class="ti ti-plug-off me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="text-muted">
       {{ __('A public page served by GLPI where anyone (staff, former staff, suppliers...) can report a breach without an account and without giving their name. The author receives a follow-up code to read your answers and write again. When this setting is off, the page answers "not found".', 'grcmanager') }}
     </p>
     <div class="alert alert-warning" id="grc-whistleblowing-logs">
-      <h5 class="alert-title"><i class="ti ti-eye-off me-1"></i>{{ __('Anonymity: what GLPI keeps and what your web server keeps', 'grcmanager') }}</h5>
+      <h3 class="alert-title"><i class="ti ti-eye-off me-1"></i>{{ __('Anonymity: what GLPI keeps and what your web server keeps', 'grcmanager') }}</h3>
       <ul class="mb-1">
         <li>{{ __('The plugin stores neither the IP address, nor the browser, nor a GLPI account or session of the author, and does not write the report in the history of GLPI. Only a fingerprint of the follow-up code is kept.', 'grcmanager') }}</li>
         <li>{{ __('Your web server, reverse proxy or firewall may log the IP address and the browser of each visit: this is outside the control of GLPI. Disable the access log for the address of this page, or keep it as short as possible.', 'grcmanager') }}</li>

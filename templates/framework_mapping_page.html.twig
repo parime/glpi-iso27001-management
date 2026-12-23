@@ -18,7 +18,7 @@
 <div class="grcmanager-controls">
   <div class="card mb-3">
     <div class="card-header">
-      <h3 class="card-title mb-0"><i class="ti ti-search me-1"></i>{{ __('Correspondences of a requirement', 'grcmanager') }}</h3>
+      <h2 class="card-title mb-0"><i class="ti ti-search me-1"></i>{{ __('Correspondences of a requirement', 'grcmanager') }}</h2>
       {% if fm.settings_url %}
         <div class="card-actions"><a href="{{ fm.settings_url }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-file-import me-1"></i>{{ __('Import a correspondence table', 'grcmanager') }}</a></div>
       {% endif %}
@@ -70,7 +70,7 @@
     {% set opened = fm.opened %}
     <div class="card mb-3 border-azure" id="grc-framework-mapping-table">
       <div class="card-header">
-        <h3 class="card-title mb-0"><i class="ti ti-list-details me-1"></i>{{ opened.name }}</h3>
+        <h2 class="card-title mb-0"><i class="ti ti-list-details me-1"></i>{{ opened.name }}</h2>
         <div class="card-actions"><a href="{{ fm.page_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-x me-1"></i>{{ __('Close') }}</a></div>
       </div>
       <div class="card-body">
@@ -90,7 +90,7 @@
 
   <div class="card mb-3">
     <div class="card-header">
-      <h3 class="card-title mb-0"><i class="ti ti-table me-1"></i>{{ __('Imported correspondence tables', 'grcmanager') }}</h3>
+      <h2 class="card-title mb-0"><i class="ti ti-table me-1"></i>{{ __('Imported correspondence tables', 'grcmanager') }}</h2>
     </div>
     {% if fm.tables is empty %}
       <div class="card-body text-secondary"><i class="ti ti-info-circle me-1"></i>{{ fm.settings_url ? __('No correspondence table yet: import one in the settings.', 'grcmanager') : __('No correspondence table yet.', 'grcmanager') }}</div>

@@ -18,14 +18,14 @@
 {% set disabled = can_edit_config ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-bitwarden-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-lock-access"></i>{{ __('Connection to Bitwarden (read only)', 'grcmanager') }}
       {% if bw.configured %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-x me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="small mb-2">
       {{ __('GLPI reads the members of your Bitwarden organization from the privileged accounts page, on request: email address, role, status, two-step login and accessible collections. Never an item, a password or a note.', 'grcmanager') }}
       <span class="d-block text-secondary mt-1"><i class="ti ti-arrow-right me-1"></i>{{ __('Results in the menu: %s', 'grcmanager')|format(bw.page_path) }}</span>

@@ -18,7 +18,7 @@
 {% set disabled = s.can_edit ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-evidence-sources">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-folder-search"></i>{{ __('Evidence: watched sources', 'grcmanager') }}
       {% if s.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Automatic check enabled', 'grcmanager') }}</span>
@@ -28,7 +28,7 @@
       {% if s.relative and not s.found %}
         <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-folder-x me-1"></i>{{ __('Folder not found', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="small mb-2">{{ __('An evidence can follow a folder of the server or a SharePoint library. When a newer file is dropped there, GRC proposes to renew its validity date in the "Evidence validities" tab of the item; the date only changes when someone accepts it, and the decision is kept in the audit log. Nothing is written in the folder or in SharePoint, and files are never opened: only their name, size and date are read.', 'grcmanager') }}</p>
     <p class="small mb-2">
       {% if s.last_date %}
