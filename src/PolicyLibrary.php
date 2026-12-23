@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
+use Document;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLibraryRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
@@ -184,6 +185,29 @@ class PolicyLibrary extends CommonGLPI
         return true;
     }
 
+    /**
+     * Documents de la politique remis au lecteur (PolicyAcknowledgement::getPolicyDocuments()), dont
+     * le fichier existe : jamais un lien qui mènerait à une page introuvable.
+     *
+     * @return list<array{id: int, name: string, url: string}>
+     */
+    private static function availableDocuments(int $policyId): array
+    {
+        $available = [];
+        foreach (PolicyAcknowledgement::getPolicyDocuments($policyId) as $document) {
+            $item = new Document();
+            if (
+                $item->getFromDB($document['id'])
+                && (string) $item->fields['filepath'] !== ''
+                && is_file(GLPI_DOC_DIR . '/' . $item->fields['filepath'])
+            ) {
+                $available[] = $document;
+            }
+        }
+
+        return $available;
+    }
+
     /** Bibliothèque de la personne, filtrée par la recherche (vide : toute la bibliothèque). */
     public static function show(int $usersId, string $query): void
     {
@@ -195,7 +219,7 @@ class PolicyLibrary extends CommonGLPI
                 'acknowledged_text'  => $entry['acknowledged'] !== '' ? Html::convDateTime($entry['acknowledged']) : '',
                 'due_text'           => Html::convDate($entry['due_date']),
                 'approval_text'      => $entry['approval_date'] !== '' ? Html::convDate($entry['approval_date']) : '',
-                'documents'          => PolicyAcknowledgement::getPolicyDocuments($entry['policies_id']),
+                'documents'          => self::availableDocuments($entry['policies_id']),
                 'history_text'       => array_map(static fn (array $h): array => $h + [
                     'acknowledged_text' => Html::convDateTime($h['acknowledged']),
                 ], $entry['history']),
