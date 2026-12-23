@@ -56,7 +56,9 @@ Ce sont les couples (page, règle) qui restent dans `tests/security/a11y-baselin
 
 ### Dans le cœur de GLPI 12
 
-Ces défauts ne se corrigent pas dans le plugin. Ils sont signalés aux développeurs de GLPI :
+Ces défauts ne se corrigent pas dans le plugin. Ils seront signalés aux développeurs de GLPI.
+Le contrôle en intégration continue exclut ces éléments du cœur (liste `CORE` de
+`tests/security/a11y-check.py`) ou les admet dans la référence :
 
 - champ de date créé par `fields.dateField` (champ visible `*_input` de flatpickr) sans libellé
   associé, sur les fiches de politique et d'audit ;

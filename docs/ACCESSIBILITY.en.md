@@ -53,7 +53,9 @@ These are the (page, rule) pairs still listed in `tests/security/a11y-baseline.j
 
 ### In the GLPI 12 core
 
-These defects cannot be fixed in the plugin. They are reported to the GLPI developers:
+These defects cannot be fixed in the plugin. They will be reported to the GLPI developers.
+The continuous integration check excludes these core elements (the `CORE` list in
+`tests/security/a11y-check.py`) or allows them in the baseline:
 
 - date field created by `fields.dateField` (the visible flatpickr `*_input` field) with no
   associated label, on the policy and audit forms;

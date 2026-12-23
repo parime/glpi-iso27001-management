@@ -26,25 +26,16 @@
       "crisisscenario.form.php": [
         "heading-order"
       ],
-      "customframework.php": [
-        "color-contrast",
-        "empty-table-header",
-        "heading-order"
-      ],
       "databreach.form.php": [
         "heading-order"
       ],
       "datasubjectrequest.form.php": [
-        "heading-order",
-        "region"
+        "heading-order"
       ],
       "ismsrequirement.php": [
         "target-size"
       ],
       "maturitycampaign.form.php": [
-        "heading-order"
-      ],
-      "myspace.php": [
         "heading-order"
       ],
       "playbook.form.php": [
@@ -88,25 +79,16 @@
       "crisisscenario.form.php": [
         "heading-order"
       ],
-      "customframework.php": [
-        "color-contrast",
-        "empty-table-header",
-        "heading-order"
-      ],
       "databreach.form.php": [
         "heading-order"
       ],
       "datasubjectrequest.form.php": [
-        "heading-order",
-        "region"
+        "heading-order"
       ],
       "ismsrequirement.php": [
         "target-size"
       ],
       "maturitycampaign.form.php": [
-        "heading-order"
-      ],
-      "myspace.php": [
         "heading-order"
       ],
       "playbook.form.php": [
