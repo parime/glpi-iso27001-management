@@ -1,0 +1,50 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1783 : une politique de la bibliothèque « Mes politiques », en lecture seule : texte figé à
+   la dernière approbation et documents destinés au lecteur. #}
+<div class="card" id="grc-policy-library-entry">
+   <div class="card-header">
+      <div class="d-flex flex-wrap align-items-center gap-2 w-100">
+         <h3 class="card-title mb-0 flex-grow-1"><i class="ti ti-shield-lock me-2"></i>{{ row.title }}</h3>
+         {% if row.code is not empty %}
+            <span class="badge bg-secondary-lt">{{ row.code }}</span>
+         {% endif %}
+         <span class="badge bg-purple-lt"><i class="ti ti-versions me-1"></i>{{ __('Version %s', 'grcmanager')|format(row.version) }}</span>
+         {{ include('@grcmanager/_policy_library_state.html.twig', {'row': row}) }}
+      </div>
+   </div>
+   <div class="card-body">
+      {% if text %}
+         <div class="mb-3" id="grc-policy-library-text">{{ text|nl2br }}</div>
+      {% endif %}
+      {% if documents is empty %}
+         {% if not text %}
+            <p class="small text-muted mb-3"><i class="ti ti-file-off me-1"></i>{{ __('No text and no document are available for this policy.', 'grcmanager') }}</p>
+         {% endif %}
+      {% else %}
+         <div class="d-flex flex-wrap gap-2 mb-3">
+            {% for doc in documents %}
+               <a class="btn btn-outline-primary grc-policy-library-doc" href="{{ doc.url }}"><i class="ti ti-file-download me-1"></i>{{ __('Open: %s', 'grcmanager')|format(doc.name) }}</a>
+            {% endfor %}
+         </div>
+      {% endif %}
+      <div class="d-flex flex-wrap gap-2">
+         <a class="btn btn-outline-secondary" href="{{ back_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to my policies', 'grcmanager') }}</a>
+         {% if row.state == 'to_confirm' %}
+            <a class="btn btn-success" href="{{ to_read }}"><i class="ti ti-circle-check me-1"></i>{{ __('Confirm in "Policies to read"', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+   </div>
+</div>

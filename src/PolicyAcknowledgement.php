@@ -28,6 +28,7 @@ use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Policy\AcknowledgementRules;
+use GlpiPlugin\Grcmanager\Services\Policy\PolicyLibraryRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use Group;
 use Group_User;
@@ -819,7 +820,10 @@ class PolicyAcknowledgement extends CommonGLPI
             if (!$isCurrent && $acknowledged === null) {
                 continue;
             }
-            $pending = $acknowledged === null && $row['status'] === AcknowledgementRules::STATUS_OPEN;
+            // Issue #1783 : une politique retirée (archivée) n'est plus à lire ; la confirmation
+            // déjà donnée reste en historique, sans le texte.
+            $withdrawn = PolicyLibraryRules::isWithdrawn((string) $row['policy_status']);
+            $pending = $acknowledged === null && $row['status'] === AcknowledgementRules::STATUS_OPEN && !$withdrawn;
             if ($acknowledged === null && !$pending) {
                 continue;
             }
@@ -829,7 +833,7 @@ class PolicyAcknowledgement extends CommonGLPI
                 'title'        => (string) $row['title'],
                 // Issue #1429 : paragraphes réservés à une entité résolus selon l'entité active du lecteur.
                 // Issue #1555 : texte figé à la dernière approbation, jamais un brouillon en cours.
-                'description'  => self::approvedTextOf([
+                'description'  => $withdrawn ? '' : self::approvedTextOf([
                     'description'   => $row['description'],
                     'status'        => $row['policy_status'],
                     'approved_text' => $row['approved_text'],
@@ -936,6 +940,14 @@ class PolicyAcknowledgement extends CommonGLPI
     public static function canDownload(int $policyId, int $documentsId, int $usersId): bool
     {
         if (!self::isInAudience($policyId, $usersId)) {
+            return false;
+        }
+        // Issue #1783 : une politique retirée (archivée) n'est plus remise à son public.
+        $policy = new Policy();
+        if (
+            !$policy->getFromDB($policyId)
+            || PolicyLibraryRules::isWithdrawn((string) ($policy->fields['status'] ?? ''))
+        ) {
             return false;
         }
 
@@ -1071,6 +1083,8 @@ class PolicyAcknowledgement extends CommonGLPI
             'pending' => array_values(array_filter($rows, static fn (array $r): bool => $r['pending'])),
             'done'    => array_values(array_filter($rows, static fn (array $r): bool => !$r['pending'])),
             'action'  => self::getFormURL(),
+            // Issue #1783 : bibliothèque « Mes politiques ».
+            'library_url' => PolicyLibrary::getSearchURL(),
         ]);
     }
 

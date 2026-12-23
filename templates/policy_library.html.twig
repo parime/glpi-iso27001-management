@@ -1,0 +1,65 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1783 : bibliothèque « Mes politiques » (préférences et front/policylibrary.php). Seules les
+   politiques diffusées à la personne connectée, dans leur version approuvée en vigueur ; la recherche
+   et les compteurs ne portent que sur elles. #}
+<div class="card" id="grc-policy-library">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-books me-2"></i>{{ __('My policies', 'grcmanager') }}</h3>
+      <div class="card-actions">
+         <span class="badge bg-blue-lt" id="grc-policy-library-count"><i class="ti ti-list me-1"></i>{{ query is empty ? __('%d policy(ies)', 'grcmanager')|format(total) : __('%1$d of %2$d policy(ies)', 'grcmanager')|format(rows|length, total) }}</span>
+      </div>
+   </div>
+   <div class="card-body">
+      <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('The policies your organisation has sent you, in their current approved version. Search them by code or by name. To confirm a policy, use "Policies to read".', 'grcmanager') }}</p>
+      <form method="get" action="{{ search_url }}" class="d-flex flex-wrap align-items-end gap-2 mb-3" role="search">
+         <div>
+            <label class="form-label" for="grc-policy-library-q">{{ __('Code or name', 'grcmanager') }}</label>
+            <input type="search" class="form-control" id="grc-policy-library-q" name="q" value="{{ query }}" maxlength="100" placeholder="POL-SI-001">
+         </div>
+         <button type="submit" class="btn btn-primary"><i class="ti ti-search me-1"></i>{{ __('Search', 'grcmanager') }}</button>
+         {% if query is not empty %}
+            <a class="btn btn-outline-secondary" href="{{ search_url }}"><i class="ti ti-x me-1"></i>{{ __('Clear', 'grcmanager') }}</a>
+         {% endif %}
+         <a class="btn btn-outline-primary ms-auto" href="{{ to_read }}"><i class="ti ti-file-check me-1"></i>{{ __('Policies to read', 'grcmanager') }}</a>
+      </form>
+      {% if total == 0 %}
+         <div class="alert alert-info mb-0" id="grc-policy-library-empty"><i class="ti ti-info-circle me-1"></i>{{ __('No policy has been sent to you yet.', 'grcmanager') }}</div>
+      {% elseif rows is empty %}
+         <div class="alert alert-warning mb-0" id="grc-policy-library-none"><i class="ti ti-search-off me-1"></i>{{ __('No policy matches your search.', 'grcmanager') }}</div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table" id="grc-policy-library-list">
+               <thead><tr>
+                  <th scope="col">{{ __('Code', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Policy', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Version', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('My acknowledgement', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr>
+                        <td>{% if row.code is not empty %}<span class="badge bg-secondary-lt">{{ row.code }}</span>{% endif %}</td>
+                        <td><a href="{{ row.url }}">{{ row.title }}</a></td>
+                        <td><span class="badge bg-purple-lt">{{ row.version }}</span></td>
+                        <td>{{ include('@grcmanager/_policy_library_state.html.twig', {'row': row}) }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

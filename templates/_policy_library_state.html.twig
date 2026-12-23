@@ -1,0 +1,22 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1783 : état de la confirmation de la personne sur la campagne en cours. #}
+{% if row.state == 'confirmed' %}
+   <span class="badge bg-green-lt"><i class="ti ti-circle-check me-1"></i>{{ __('Confirmed on %s', 'grcmanager')|format(row.acknowledged_text) }}</span>
+{% elseif row.state == 'to_confirm' %}
+   <span class="badge bg-orange-lt"><i class="ti ti-clock me-1"></i>{{ __('To confirm by %s', 'grcmanager')|format(row.due_text) }}</span>
+{% else %}
+   <span class="badge bg-secondary-lt"><i class="ti ti-circle-minus me-1"></i>{{ __('Not confirmed', 'grcmanager') }}</span>
+{% endif %}

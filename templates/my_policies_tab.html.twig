@@ -17,7 +17,11 @@
 <div class="card mb-3">
    <div class="card-header">
       <h3 class="card-title"><i class="ti ti-file-check me-2"></i>{{ __('Security policies to read', 'grcmanager') }}</h3>
-      <div class="card-actions">
+      <div class="card-actions d-flex align-items-center gap-2">
+         {# Issue #1783 : toutes les politiques reçues, avec recherche par code et par nom. #}
+         {% if library_url is defined %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ library_url }}"><i class="ti ti-books me-1"></i>{{ __('My policies', 'grcmanager') }}</a>
+         {% endif %}
          <span class="badge {{ pending is empty ? 'bg-green-lt' : 'bg-orange-lt' }}" id="grc-mypolicies-count"><i class="ti ti-list-check me-1"></i>{{ __('%d to read', 'grcmanager')|format(pending|length) }}</span>
       </div>
    </div>

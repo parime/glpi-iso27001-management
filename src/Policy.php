@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditionalText;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditions;
+use GlpiPlugin\Grcmanager\Services\Policy\PolicyLibraryRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyReviewReminderService;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
@@ -263,6 +264,15 @@ class Policy extends PolicyBase
             'datatype' => 'specific',
         ];
 
+        // Issue #1783 : code court de la politique (POL-SI-001).
+        $tab[] = [
+            'id'       => 11,
+            'table'    => $this->getTable(),
+            'field'    => 'code',
+            'name'     => __('Code', 'grcmanager'),
+            'datatype' => 'string',
+        ];
+
         // Issue #1505 (lot 2) : normes rattachées (recherche, colonne et exports).
         array_push($tab, ...ItemStandardSearch::optionsFor(self::class));
 
@@ -442,6 +452,10 @@ class Policy extends PolicyBase
             return false;
         }
 
+        if (array_key_exists('code', $input) && !$this->validateCode($input)) {
+            return false;
+        }
+
         $input['status'] = $status;
         $input = $this->freezeApprovedText($input, $status);
         if (array_key_exists('acknowledgement_days', $input)) {
@@ -470,6 +484,47 @@ class Policy extends PolicyBase
         }
 
         return $input;
+    }
+
+    /**
+     * Issue #1783 : code court optionnel (POL-SI-001), unique par entité. Vide devient NULL (l'index
+     * unique accepte plusieurs politiques sans code).
+     *
+     * @param array<string, mixed> $input
+     */
+    private function validateCode(array &$input): bool
+    {
+        $code = PolicyLibraryRules::sanitizeCode($input['code']);
+        if (!PolicyLibraryRules::isValidCode($code)) {
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __(
+                    'The code may contain up to %d letters, digits, dots, dashes, underscores or slashes, '
+                        . 'and must start with a letter or a digit.',
+                    'grcmanager'
+                ),
+                PolicyLibraryRules::CODE_MAX_LENGTH
+            )), false, ERROR);
+
+            return false;
+        }
+        $input['code'] = $code;
+        if ($code === null) {
+            return true;
+        }
+        $where = ['code' => $code, 'entities_id' => (int) ($this->fields['entities_id'] ?? 0)];
+        if (!$this->isNewItem()) {
+            $where['NOT'] = ['id' => $this->getID()];
+        }
+        if (countElementsInTable(self::getTable(), $where) > 0) {
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __('The code %s is already used by another policy.', 'grcmanager'),
+                $code
+            )), false, ERROR);
+
+            return false;
+        }
+
+        return true;
     }
 
     /**
