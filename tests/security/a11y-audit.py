@@ -14,6 +14,7 @@ Usage : python3 a11y-audit.py <url GLPI> <dossier front/> <fichier JSON> <fichie
         python3 a11y-audit.py --report <fichier Markdown> <fichier JSON>...  (fusion de tranches)
 Variable A11Y_SHARD=i/n : n'audite que la tranche i (de 1 à n) des pages, pour lancer n navigateurs
 en parallèle ; les fichiers JSON des tranches se fusionnent ensuite avec --report.
+Variable A11Y_PAGES=a.php,b.php : n'audite que ces pages (vérification d'un correctif).
 """
 import hashlib
 import json
@@ -68,6 +69,9 @@ def axe_source():
 def pages():
     # Formulaires : la page de création seule (sans identifiant), comme un utilisateur qui clique « Ajouter ».
     names = sorted(n for n in os.listdir(FRONT) if n.endswith('.php') and not n.endswith(SKIP_SUFFIXES))
+    only = [n for n in os.environ.get('A11Y_PAGES', '').split(',') if n]
+    if only:
+        names = [n for n in names if n in only]
     shard, _, count = os.environ.get('A11Y_SHARD', '1/1').partition('/')
     return names[int(shard) - 1::int(count or 1)]
 
