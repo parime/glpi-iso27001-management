@@ -76,7 +76,7 @@
    {# Sources : chaque éditeur, lu ou non. #}
    <div class="card mb-3" id="grc-edr-sources">
       <div class="card-header d-flex flex-wrap align-items-center gap-2">
-         <h3 class="card-title mb-0"><i class="ti ti-plug-connected me-1"></i>{{ __('EDR sources', 'grcmanager') }}</h3>
+         <h2 class="card-title h3 mb-0"><i class="ti ti-plug-connected me-1"></i>{{ __('EDR sources', 'grcmanager') }}</h2>
          <div class="ms-auto d-flex gap-2">
             {% if import_url %}
                <a class="btn btn-sm btn-outline-secondary" href="{{ import_url }}"><i class="ti ti-file-import me-1"></i>{{ __('EDR alerts to review', 'grcmanager') }}</a>
@@ -122,7 +122,7 @@
       {# Écarts : ordinateurs sans agent ou à l'agent inactif. #}
       <div class="card" id="grc-edr-gaps">
          <div class="card-header">
-            <h3 class="card-title mb-0"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Computers without an active EDR agent', 'grcmanager') }}</h3>
+            <h2 class="card-title h3 mb-0"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Computers without an active EDR agent', 'grcmanager') }}</h2>
          </div>
          {% if rows is empty %}
             <div class="card-body text-success" id="grc-edr-gaps-empty"><i class="ti ti-circle-check me-1"></i>{{ __('Every computer has an active EDR agent.', 'grcmanager') }}</div>
