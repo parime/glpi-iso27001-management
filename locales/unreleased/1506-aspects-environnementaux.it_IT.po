@@ -1,0 +1,267 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "1 - Exceptional"
+msgstr "1 - Eccezionale"
+
+msgid "1 - Negligible, quickly reversible"
+msgstr "1 - Trascurabile, rapidamente reversibile"
+
+msgid "2 - Limited, local and reversible"
+msgstr "2 - Limitato, locale e reversibile"
+
+msgid "2 - Occasional (a few times a year)"
+msgstr "2 - Occasionale (alcune volte all'anno)"
+
+msgid "3 - Frequent (monthly or weekly)"
+msgstr "3 - Frequente (mensile o settimanale)"
+
+msgid "3 - Serious, lasting or beyond the site"
+msgstr "3 - Grave, duraturo o oltre il sito"
+
+msgid "4 - Continuous or daily"
+msgstr "4 - Continua o quotidiana"
+
+msgid "4 - Major, irreversible or fragile environment"
+msgstr "4 - Rilevante, irreversibile o ambiente fragile"
+
+msgid "Abnormal operation (start-up, shutdown, maintenance)"
+msgstr "Funzionamento anomalo (avvio, arresto, manutenzione)"
+
+msgid "Activity, product or service"
+msgstr "Attività, prodotto o servizio"
+
+msgid "Activity, product or service: %s"
+msgstr "Attività, prodotto o servizio: %s"
+
+msgid "Additives, auxiliaries and semi-finished goods"
+msgstr "Additivi, ausiliari e semilavorati"
+
+msgid "Aspect and impact"
+msgstr "Aspetto e impatto"
+
+msgid "Aspects recorded in your entities: %d"
+msgstr "Aspetti registrati nelle vostre entità: %d"
+
+msgid "Choose a compliance obligation you can view."
+msgstr "Scegliete un obbligo di conformità che potete consultare."
+
+msgid "Compliance obligation"
+msgstr "Obbligo di conformità"
+
+msgid "Concern of interested parties"
+msgstr "Preoccupazione delle parti interessate"
+
+msgid "Consider normal operation, start-up, shutdown and maintenance, and the emergency situations that can reasonably be foreseen."
+msgstr "Considerate il funzionamento normale, l'avvio, l'arresto e la manutenzione, nonché le situazioni di emergenza ragionevolmente prevedibili."
+
+msgid "Control and actions"
+msgstr "Controllo e azioni"
+
+msgid "Control: %s"
+msgstr "Controllo: %s"
+
+msgid "Controls in place"
+msgstr "Controlli in atto"
+
+msgid "Controls in place: %s"
+msgstr "Controlli in atto: %s"
+
+msgid "Creates a nonconformity attached to ISO 14001 (clause 6.1.2) to follow the corrective action. Save your changes first."
+msgstr "Crea una non conformità collegata a ISO 14001 (punto 6.1.2) per seguire l'azione correttiva. Salvate prima le modifiche."
+
+msgid "Describe the environmental aspect."
+msgstr "Descrivete l'aspetto ambientale."
+
+msgid "Direct (under your control)"
+msgstr "Diretto (sotto il vostro controllo)"
+
+msgid "Direct or indirect"
+msgstr "Diretto o indiretto"
+
+msgid "E.g. data centre operation, purchase and renewal of equipment, maintenance, deliveries."
+msgstr "Ad es.: gestione del data center, acquisto e rinnovo delle apparecchiature, manutenzione, consegne."
+
+msgid "Effectively controlled"
+msgstr "Controllato efficacemente"
+
+msgid "Emergency situation (accident, spill, fire)"
+msgstr "Situazione di emergenza (incidente, sversamento, incendio)"
+
+msgid "Emergency situations identified"
+msgstr "Situazioni di emergenza identificate"
+
+msgid "Emissions to air"
+msgstr "Emissioni in atmosfera"
+
+msgid "Energy use"
+msgstr "Consumo di energia"
+
+msgid "Environment (ISO 14001)"
+msgstr "Ambiente (ISO 14001)"
+
+msgid "Environment, ISO 14001 (environmental aspects and impacts)"
+msgstr "Ambiente, ISO 14001 (aspetti e impatti ambientali)"
+
+msgid "Environmental aspect"
+msgid_plural "Environmental aspects"
+msgstr[0] "Aspetto ambientale"
+msgstr[1] "Aspetti ambientali"
+
+msgid "Environmental aspect: %s"
+msgstr "Aspetto ambientale: %s"
+
+msgid "Environmental aspects and impacts"
+msgstr "Aspetti e impatti ambientali"
+
+msgid "Environmental impact"
+msgstr "Impatto ambientale"
+
+msgid "Environmental management system: register of environmental aspects and impacts."
+msgstr "Sistema di gestione ambientale: registro degli aspetti e impatti ambientali."
+
+msgid "For each activity, record its aspects, rate their severity and frequency, link the compliance obligation that applies and tick the concern of interested parties when there is one: the significance is then computed. Describe the controls in place, plan actions for the significant aspects that are not controlled, and review the register when an activity changes. Your organisation chooses its own criteria: this grid is a default that you can adapt."
+msgstr "Per ogni attività, registrate i suoi aspetti, valutatene gravità e frequenza, collegate l'obbligo di conformità applicabile e spuntate la preoccupazione delle parti interessate se presente: la significatività viene allora calcolata. Descrivete i controlli in atto, pianificate azioni per gli aspetti significativi non controllati e riesaminate il registro quando un'attività cambia. La vostra organizzazione sceglie i propri criteri: questa griglia è un'impostazione predefinita che potete adattare."
+
+msgid "Give the activity, product or service concerned."
+msgstr "Indicate l'attività, il prodotto o il servizio interessato."
+
+msgid "ISO 14001, clause 6.1.2 (environmental aspects); EMAS Regulation (EC) No 1221/2009, Annex I points 4 and 5 (public criteria for significance)"
+msgstr "ISO 14001, punto 6.1.2 (aspetti ambientali); Regolamento EMAS (CE) n. 1221/2009, allegato I punti 4 e 5 (criteri pubblici di significatività)"
+
+msgid "Identified, to assess"
+msgstr "Identificato, da valutare"
+
+msgid "Identified: to assess. Actions in progress: actions planned with a due date. Controlled: controls in place and effective. The status never changes by itself."
+msgstr "Identificato: da valutare. Azioni in corso: azioni previste con una scadenza. Controllato: controlli in atto ed efficaci. Lo stato non cambia mai da solo."
+
+msgid "Impact: %s"
+msgstr "Impatto: %s"
+
+msgid "Indirect (influence on suppliers, customers, users)"
+msgstr "Indiretto (influenza su fornitori, clienti, utenti)"
+
+msgid "Indirect: an aspect of a supplier, a customer or a user that you can influence, for example through purchasing."
+msgstr "Indiretto: un aspetto di un fornitore, un cliente o un utente che potete influenzare, ad esempio tramite gli acquisti."
+
+msgid "Law, regulation, permit or commitment that applies to this aspect, from the register of obligations."
+msgstr "Legge, regolamento, autorizzazione o impegno applicabile a questo aspetto, dal registro degli obblighi."
+
+msgid "Link an existing nonconformity when a control fails or an obligation is not met."
+msgstr "Collegate una non conformità esistente quando un controllo fallisce o un obbligo non è rispettato."
+
+msgid "Lists how the activities, products and services of your entities interact with the environment (aspects) and what they change in it (impacts), in normal and abnormal operation and in foreseeable emergency situations. The significant aspects are the ones to control first."
+msgstr "Elenca come le attività, i prodotti e i servizi delle vostre entità interagiscono con l'ambiente (aspetti) e cosa vi modificano (impatti), in funzionamento normale e anomalo e nelle situazioni di emergenza prevedibili. Gli aspetti significativi sono quelli da controllare per primi."
+
+msgid "Local nuisances (noise, vibration, odour, dust, visual)"
+msgstr "Disturbi locali (rumore, vibrazioni, odori, polveri, impatto visivo)"
+
+msgid "Natural resources and raw materials (including water)"
+msgstr "Risorse naturali e materie prime (compresa l'acqua)"
+
+msgid "No control in place"
+msgstr "Nessun controllo in atto"
+
+msgid "Normal operation"
+msgstr "Funzionamento normale"
+
+msgid "Open the obligation"
+msgstr "Apri l'obbligo"
+
+msgid "Operating condition"
+msgstr "Condizione operativa"
+
+msgid "Optional: the site concerned."
+msgstr "Facoltativo: il sito interessato."
+
+msgid "Partly controlled"
+msgstr "Parzialmente controllato"
+
+msgid "Potential harm, reversibility and fragility of the environment concerned."
+msgstr "Danno potenziale, reversibilità e fragilità dell'ambiente interessato."
+
+msgid "Record an aspect"
+msgstr "Registra un aspetto"
+
+msgid "Releases to water (including groundwater)"
+msgstr "Scarichi in acqua (comprese le acque sotterranee)"
+
+msgid "Review the aspect when an activity, a site or an obligation changes."
+msgstr "Riesaminate l'aspetto quando cambia un'attività, un sito o un obbligo."
+
+msgid "Score (severity x frequency)"
+msgstr "Punteggio (gravità x frequenza)"
+
+msgid "Score: %d / 16"
+msgstr "Punteggio: %d / 16"
+
+msgid "Significance"
+msgstr "Significatività"
+
+msgid "Significant"
+msgstr "Significativo"
+
+msgid "Significant aspect without effective control or planned action: plan how to control it."
+msgstr "Aspetto significativo senza controllo efficace né azione prevista: pianificate come controllarlo."
+
+msgid "Significant aspects"
+msgstr "Aspetti significativi"
+
+msgid "Significant because of: %s"
+msgstr "Significativo a causa di: %s"
+
+msgid "Significant environmental aspects"
+msgstr "Aspetti ambientali significativi"
+
+msgid "Significant when severity x frequency reaches %d, when a compliance obligation applies, when interested parties have a concern, or for an emergency situation of severity 3 or more. This grid is a default choice: adapt the way you use it to your organisation."
+msgstr "Significativo quando gravità x frequenza raggiunge %d, quando si applica un obbligo di conformità, quando le parti interessate hanno una preoccupazione, o per una situazione di emergenza di gravità 3 o superiore. Questa griglia è un'impostazione predefinita: adattatene l'uso alla vostra organizzazione."
+
+msgid "Significant, without effective control or planned action"
+msgstr "Significativi, senza controllo efficace né azione prevista"
+
+msgid "The date of the last review cannot be in the future."
+msgstr "La data dell'ultimo riesame non può essere nel futuro."
+
+msgid "Tick when neighbours, customers, employees, authorities or associations have expressed an expectation or a complaint about this aspect."
+msgstr "Spuntate quando vicini, clienti, dipendenti, autorità o associazioni hanno espresso un'aspettativa o un reclamo su questo aspetto."
+
+msgid "Transport of goods and business travel"
+msgstr "Trasporto merci e trasferte di lavoro"
+
+msgid "Type of aspect"
+msgstr "Tipo di aspetto"
+
+msgid "Use and contamination of land"
+msgstr "Uso e contaminazione del suolo"
+
+msgid "Waste (production, sorting, disposal)"
+msgstr "Rifiuti (produzione, raccolta differenziata, smaltimento)"
+
+msgid "What already limits the impact: equipment, procedures, monitoring, contracts, training."
+msgstr "Ciò che già limita l'impatto: attrezzature, procedure, monitoraggio, contratti, formazione."
+
+msgid "What changes in the environment, harmful or beneficial. E.g. greenhouse gas emissions, soil pollution, depletion of resources."
+msgstr "Ciò che cambia nell'ambiente, in modo dannoso o benefico. Ad es.: emissioni di gas serra, inquinamento del suolo, esaurimento delle risorse."
+
+msgid "What interacts with the environment. E.g. electricity used by the server room, disposal of end-of-life equipment, fuel spill from the generator."
+msgstr "Ciò che interagisce con l'ambiente. Ad es.: elettricità consumata dalla sala server, smaltimento delle apparecchiature a fine vita, perdita di carburante dal gruppo elettrogeno."
+
+msgid "a concern of interested parties"
+msgstr "una preoccupazione delle parti interessate"
+
+msgid "a linked compliance obligation"
+msgstr "un obbligo di conformità collegato"
+
+msgid "a serious emergency situation"
+msgstr "una situazione di emergenza grave"
+
+msgid "an effective control"
+msgstr "un controllo efficace"
+
+msgid "severity x frequency of %d or more"
+msgstr "gravità x frequenza pari ad almeno %d"
+
+msgid "the controls in place"
+msgstr "i controlli in atto"

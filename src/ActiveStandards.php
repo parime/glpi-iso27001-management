@@ -316,7 +316,11 @@ final class ActiveStandards
             ],
             StandardRules::ISO14001 => [
                 __('ISO 14001: environment', 'grcmanager'),
-                __('Environmental management system. Its own registers will come in later versions.', 'grcmanager'),
+                // Issue #1506 : premier registre propre, les aspects et impacts environnementaux.
+                __(
+                    'Environmental management system: register of environmental aspects and impacts.',
+                    'grcmanager'
+                ),
                 'ti-leaf',
             ],
             StandardRules::ISO45001 => [
