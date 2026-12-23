@@ -178,4 +178,39 @@ final class PhysicalSecurityTapaTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('CERT-FICTIF-03', $html);
         $this->assertStringNotContainsString('grc-physical-tapa-warning', $html);
     }
+
+    public function testFrameworkCountsOnlyTheRequirementsOfTheTargetLevel(): void
+    {
+        $frameworkId = (int) (new CustomFramework())->add(['name' => 'Exigences FSR fictives par niveau ' . uniqid()]);
+        $this->assertGreaterThan(0, $frameworkId);
+        foreach (['FSR-NIV-1' => 'A B C', 'FSR-NIV-2' => 'A', 'FSR-NIV-3' => ''] as $code => $levels) {
+            $this->assertGreaterThan(0, (int) (new CustomRequirement())->add([
+                'plugin_grcmanager_customframeworks_id' => $frameworkId, 'code' => $code,
+                'title' => 'Exigence fictive ' . $code, 'levels' => $levels,
+            ]));
+        }
+        $item = $this->assessment($this->site(), '2026-03-02');
+
+        $this->assertTrue(PhysicalSecurityTapa::save($item, [
+            'level' => 'B', 'plugin_grcmanager_customframeworks_id' => $frameworkId,
+        ]));
+        $framework = PhysicalSecurityTapa::present($item, '2026-12-22')['framework'];
+        $this->assertSame(2, $framework['total']);
+        $this->assertSame(3, $framework['all']);
+
+        $this->assertTrue(PhysicalSecurityTapa::save($item, [
+            'level' => 'A', 'plugin_grcmanager_customframeworks_id' => $frameworkId,
+        ]));
+        $this->assertSame(3, PhysicalSecurityTapa::present($item, '2026-12-22')['framework']['total']);
+
+        ob_start();
+        PhysicalSecurityTapa::showForAssessment($item);
+        $this->assertStringNotContainsString('grc-physical-tapa-level-filter', (string) ob_get_clean());
+        $this->assertTrue(PhysicalSecurityTapa::save($item, [
+            'level' => 'C', 'plugin_grcmanager_customframeworks_id' => $frameworkId,
+        ]));
+        ob_start();
+        PhysicalSecurityTapa::showForAssessment($item);
+        $this->assertStringContainsString('grc-physical-tapa-level-filter', (string) ob_get_clean());
+    }
 }

@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Levels"
+msgstr "Livelli"
+
+msgid "Levels to which the requirement applies"
+msgstr "Livelli a cui si applica il requisito"
+
+msgid "Invalid levels: %s (expected letters or digits separated by spaces, for example: A B C)."
+msgstr "Livelli non validi: %s (attesi lettere o cifre separate da spazi, ad esempio: A B C)."
+
+msgid "%1$d requirements applicable to level %2$s, out of %3$d"
+msgstr "%1$d requisiti applicabili al livello %2$s, su %3$d"

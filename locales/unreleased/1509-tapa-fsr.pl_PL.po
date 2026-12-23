@@ -74,8 +74,8 @@ msgstr "Certyfikacja TAPA FSR obiektu"
 msgid "TAPA certification saved."
 msgstr "Zapisano certyfikację TAPA."
 
-msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
-msgstr "Wymagania TAPA FSR są zastrzeżone dla członków TAPA: zaimportuj swoje jako ramy niestandardowe, a następnie wybierz je tutaj. Zakończona ocena bezpieczeństwa fizycznego obiektu służy jako coroczny audyt okresowy. Następna ocena obiektu przejmuje te ustawienia."
+msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework (optional \"levels\" column, for example \"A B\", to count only those of the target level), then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
+msgstr "Wymagania TAPA FSR są zastrzeżone dla członków TAPA: zaimportuj swoje jako ramy niestandardowe (opcjonalna kolumna „levels”, na przykład „A B”, aby liczyć tylko wymagania poziomu docelowego), a następnie wybierz je tutaj. Zakończona ocena bezpieczeństwa fizycznego obiektu służy jako coroczny audyt okresowy. Następna ocena obiektu przejmuje te ustawienia."
 
 msgid "The certificate is valid for three years without extension. Each interim audit is due at the anniversary of the certificate and submitted at the latest %d days later; it counts as done when a completed assessment of the site falls in that period. The recertification audit is recommended three months before the end of validity."
 msgstr "Certyfikat jest ważny trzy lata bez przedłużenia. Każdy audyt okresowy przypada w rocznicę certyfikatu i należy go przekazać najpóźniej %d dni później; uznaje się go za wykonany, gdy zakończona ocena obiektu przypada w tym okresie. Audyt recertyfikacyjny zaleca się na trzy miesiące przed końcem ważności."

@@ -74,8 +74,8 @@ msgstr "Certificação TAPA FSR do site"
 msgid "TAPA certification saved."
 msgstr "Certificação TAPA salva."
 
-msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
-msgstr "Os requisitos TAPA FSR são reservados aos membros da TAPA: importe os seus como referencial personalizado e escolha-o aqui. A avaliação de segurança física concluída do site serve como auditoria intermediária anual. A próxima avaliação do site retoma estas configurações."
+msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework (optional \"levels\" column, for example \"A B\", to count only those of the target level), then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
+msgstr "Os requisitos TAPA FSR são reservados aos membros da TAPA: importe os seus como referencial personalizado (coluna opcional «levels», por exemplo «A B», para contar apenas os do nível visado) e escolha-o aqui. A avaliação de segurança física concluída do site serve como auditoria intermediária anual. A próxima avaliação do site retoma estas configurações."
 
 msgid "The certificate is valid for three years without extension. Each interim audit is due at the anniversary of the certificate and submitted at the latest %d days later; it counts as done when a completed assessment of the site falls in that period. The recertification audit is recommended three months before the end of validity."
 msgstr "O certificado é válido por três anos, sem prorrogação. Cada auditoria intermediária vence no aniversário do certificado e é entregue no máximo %d dias depois; conta como feita quando uma avaliação concluída do site cai nesse período. A auditoria de recertificação é recomendada três meses antes do fim da validade."

@@ -74,8 +74,8 @@ msgstr "TAPA FSR certification of the site"
 msgid "TAPA certification saved."
 msgstr "TAPA certification saved."
 
-msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
-msgstr "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
+msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework (optional \"levels\" column, for example \"A B\", to count only those of the target level), then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
+msgstr "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework (optional \"levels\" column, for example \"A B\", to count only those of the target level), then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
 
 msgid "The certificate is valid for three years without extension. Each interim audit is due at the anniversary of the certificate and submitted at the latest %d days later; it counts as done when a completed assessment of the site falls in that period. The recertification audit is recommended three months before the end of validity."
 msgstr "The certificate is valid for three years without extension. Each interim audit is due at the anniversary of the certificate and submitted at the latest %d days later; it counts as done when a completed assessment of the site falls in that period. The recertification audit is recommended three months before the end of validity."

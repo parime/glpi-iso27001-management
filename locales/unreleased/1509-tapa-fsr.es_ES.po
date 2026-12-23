@@ -74,8 +74,8 @@ msgstr "Certificación TAPA FSR del sitio"
 msgid "TAPA certification saved."
 msgstr "Certificación TAPA guardada."
 
-msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
-msgstr "Los requisitos TAPA FSR están reservados a los miembros de TAPA: importe los suyos como marco personalizado y luego elíjalo aquí. La evaluación de seguridad física terminada del sitio sirve como auditoría intermedia anual. La próxima evaluación del sitio retoma estos ajustes."
+msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework (optional \"levels\" column, for example \"A B\", to count only those of the target level), then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
+msgstr "Los requisitos TAPA FSR están reservados a los miembros de TAPA: importe los suyos como marco personalizado (columna opcional «levels», por ejemplo «A B», para contar solo los del nivel objetivo) y luego elíjalo aquí. La evaluación de seguridad física terminada del sitio sirve como auditoría intermedia anual. La próxima evaluación del sitio retoma estos ajustes."
 
 msgid "The certificate is valid for three years without extension. Each interim audit is due at the anniversary of the certificate and submitted at the latest %d days later; it counts as done when a completed assessment of the site falls in that period. The recertification audit is recommended three months before the end of validity."
 msgstr "El certificado es válido tres años, sin prórroga. Cada auditoría intermedia vence en el aniversario del certificado y se entrega como máximo %d días después; cuenta como hecha cuando una evaluación terminada del sitio cae en ese periodo. Se recomienda la auditoría de recertificación tres meses antes del fin de la validez."
