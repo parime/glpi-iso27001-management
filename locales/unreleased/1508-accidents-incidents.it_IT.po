@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Accident with lost time"
+msgstr "Infortunio con assenza dal lavoro"
+
+msgid "Accident without lost time"
+msgstr "Infortunio senza assenza dal lavoro"
+
+msgid "Accidents with lost time x 1,000,000 / hours worked (INRS)."
+msgstr "Infortuni con assenza x 1.000.000 / ore lavorate (INRS)."
+
+msgid "Accidents, incidents and near misses"
+msgstr "Infortuni, incidenti e mancati infortuni"
+
+msgid "Analysis of the causes"
+msgstr "Analisi delle cause"
+
+msgid "Choose an occupational risk you can view."
+msgstr "Scegliete un rischio professionale che potete vedere."
+
+msgid "Commuting accident"
+msgstr "Infortunio in itinere"
+
+msgid "Creates a nonconformity attached to ISO 45001 (clause 10.2) to follow the corrective action. Save your changes first."
+msgstr "Crea una non conformità collegata a ISO 45001 (punto 10.2) per seguire l'azione correttiva. Salvate prima le modifiche."
+
+msgid "Dangerous situation reported"
+msgstr "Situazione pericolosa segnalata"
+
+msgid "Date of the event: %s"
+msgstr "Data dell'evento: %s"
+
+msgid "Days lost (accidents with lost time)"
+msgstr "Giorni persi (infortuni con assenza)"
+
+msgid "Days lost x 1,000 / hours worked (INRS)."
+msgstr "Giorni persi x 1.000 / ore lavorate (INRS)."
+
+msgid "Days lost"
+msgstr "Giorni di assenza"
+
+msgid "Declaration and lost time"
+msgstr "Denuncia e assenza"
+
+msgid "Declaration reference"
+msgstr "Riferimento della denuncia"
+
+msgid "E.g. slip on a wet floor in the warehouse, pallet fallen from a rack without injury."
+msgstr "Ad es. scivolata su un pavimento bagnato in magazzino, pallet caduto da una scaffalatura senza feriti."
+
+msgid "Event: %s"
+msgstr "Evento: %s"
+
+msgid "Events to analyse, all dates"
+msgstr "Eventi da analizzare, tutte le date"
+
+msgid "Facts"
+msgstr "Fatti"
+
+msgid "Frequency rate"
+msgstr "Indice di frequenza"
+
+msgid "Give the hours worked"
+msgstr "Indicate le ore lavorate"
+
+msgid "Hours worked over the period"
+msgstr "Ore lavorate nel periodo"
+
+msgid "ISO 45001, clause 10.2 (incident, nonconformity and corrective action); frequency and severity rates as defined by INRS"
+msgstr "ISO 45001, punto 10.2 (incidente, non conformità e azione correttiva); indici di frequenza e gravità come definiti dall'INRS"
+
+msgid "Immediate measures"
+msgstr "Misure immediate"
+
+msgid "Incident without injury"
+msgstr "Incidente senza lesioni"
+
+msgid "Keeps track of the work accidents, incidents without injury, near misses and dangerous situations of your entities, so that their causes are analysed and actions prevent them from happening again. Near misses and dangerous situations are early warnings: record them too."
+msgstr "Tiene traccia degli infortuni sul lavoro, incidenti senza lesioni, mancati infortuni e situazioni pericolose delle vostre entità, affinché le cause siano analizzate e le azioni ne evitino il ripetersi. I mancati infortuni e le situazioni pericolose sono segnali premonitori: registrateli anch'essi."
+
+msgid "Near miss: an event that could have injured someone but did not. Dangerous situation: a hazard noticed before any event."
+msgstr "Mancato infortunio: un evento che avrebbe potuto ferire qualcuno ma non l'ha fatto. Situazione pericolosa: un pericolo notato prima di qualsiasi evento."
+
+msgid "No names and no health information here (nature of the injury, diagnosis): they stay in the file of the human resources and occupational health service. Describe the facts and give the reference of the declaration."
+msgstr "Nessun nome né dato sanitario qui (natura della lesione, diagnosi): restano nel fascicolo delle risorse umane e del servizio di medicina del lavoro. Descrivete i fatti e indicate il riferimento della denuncia."
+
+msgid "Occupational health and safety (ISO 45001): hazards and risks by work unit with their prevention actions, work accidents, incidents and near misses with their analysis and the frequency and severity rates."
+msgstr "Salute e sicurezza sul lavoro (ISO 45001): pericoli e rischi per unità di lavoro con le loro azioni di prevenzione, infortuni, incidenti e mancati infortuni con la loro analisi e gli indici di frequenza e gravità."
+
+msgid "Only for an accident with lost time: used for the severity rate."
+msgstr "Solo per un infortunio con assenza: serve per l'indice di gravità."
+
+msgid "Open the risk: %s"
+msgstr "Apri il rischio: %s"
+
+msgid "Record each event with its date, work unit and the facts, without names or health information: keep those in the file of the human resources and occupational health service, and give its reference here. Analyse the causes, decide the actions, link the risk of the register to update its assessment, and create a nonconformity when a corrective action is needed. Give the hours worked to compute the frequency and severity rates. Nothing is changed automatically."
+msgstr "Registrate ogni evento con data, unità di lavoro e fatti, senza nomi né dati sanitari: conservateli nel fascicolo delle risorse umane e del servizio di medicina del lavoro e indicatene qui il riferimento. Analizzate le cause, decidete le azioni, collegate il rischio del registro per aggiornarne la valutazione e create una non conformità quando serve un'azione correttiva. Indicate le ore lavorate per calcolare gli indici di frequenza e gravità. Nulla cambia automaticamente."
+
+msgid "Reference of the declaration or of the file kept by the human resources, for an accident."
+msgstr "Riferimento della denuncia o del fascicolo tenuto dalle risorse umane, per un infortunio."
+
+msgid "Reported, to analyse"
+msgstr "Segnalato, da analizzare"
+
+msgid "Reported: to analyse. Analysed: the causes are recorded and the actions are in progress. Closed: the actions decided are recorded. The status never changes by itself."
+msgstr "Segnalato: da analizzare. Analizzato: le cause sono registrate e le azioni sono in corso. Chiuso: le azioni decise sono registrate. Lo stato non cambia mai da solo."
+
+msgid "Severity rate"
+msgstr "Indice di gravità"
+
+msgid "The date of the event cannot be in the future."
+msgstr "La data dell'evento non può essere nel futuro."
+
+msgid "The facts that led to the event and their causes, looked for with the people concerned, without seeking someone to blame."
+msgstr "I fatti che hanno portato all'evento e le loro cause, ricercati con le persone interessate, senza cercare un colpevole."
+
+msgid "The risk of the register concerned: update its assessment after the analysis."
+msgstr "Il rischio del registro interessato: aggiornatene la valutazione dopo l'analisi."
+
+msgid "Type of event"
+msgstr "Tipo di evento"
+
+msgid "What happened, where, during which task, without naming anyone."
+msgstr "Cosa è successo, dove, durante quale compito, senza nominare nessuno."
+
+msgid "What was done at once to make the situation safe."
+msgstr "Cosa è stato fatto subito per mettere in sicurezza la situazione."
+
+msgid "What will be done so that the event does not happen again, by whom and by when."
+msgstr "Cosa sarà fatto perché l'evento non si ripeta, da chi ed entro quando."
+
+msgid "Work accident or incident"
+msgid_plural "Work accidents and incidents"
+msgstr[0] "Infortunio o incidente sul lavoro"
+msgstr[1] "Infortuni e incidenti sul lavoro"
+
+msgid "Work accident or incident: %s"
+msgstr "Infortunio o incidente sul lavoro: %s"
+
+msgid "Work accidents and incidents to analyse"
+msgstr "Infortuni e incidenti da analizzare"
+
+msgid "Work accidents, incidents, near misses and dangerous situations, with the analysis of their causes and the frequency and severity rates."
+msgstr "Infortuni sul lavoro, incidenti, mancati infortuni e situazioni pericolose, con l'analisi delle cause e gli indici di frequenza e gravità."
+
+msgid "the actions decided"
+msgstr "le azioni decise"
+
+msgid "the analysis of the causes"
+msgstr "l'analisi delle cause"

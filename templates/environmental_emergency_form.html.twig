@@ -1,0 +1,127 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1506 (lot 2) : fiche d'une situation d'urgence environnementale (ISO 14001, 8.2) : situation et
+   aspect lié, réponse préparée (moyens, actions, coordination, alerte), scénario de crise du plan de
+   continuité, exercices et retour d'expérience, non-conformité liée. Voir EnvironmentalEmergency::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if not is_new %}
+      <div class="col-12 mb-2 d-flex flex-wrap gap-2 align-items-center">
+         <span class="badge bg-{{ state_style.color }}-subtle text-{{ state_style.color }}-emphasis fs-4"><i class="ti {{ state_style.icon }} me-1" aria-hidden="true"></i>{{ state_label }}</span>
+         {% if next_exercise %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Next exercise by %s', 'grcmanager')|format(next_exercise) }}</span>
+         {% endif %}
+      </div>
+      {% if not_ready is not empty %}
+         <div class="col-12 mb-2">
+            <div class="alert alert-warning mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('The response is not ready yet. Describe %s.', 'grcmanager')|format(not_ready|join(', ')) }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ __('Emergency situation', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Emergency situation', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. fuel spill from the generator tank, leak of refrigerant gas from the air conditioning, fire in the battery room.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField(aspect_fk, item.fields[aspect_fk], aspects, aspect_label, {
+      'add_field_html': hints.hint(__('The aspect of the register in an emergency situation that this response covers.', 'grcmanager')),
+   }) }}
+   {% if aspect is not null %}
+      <div class="col-12 mb-2 small"><a href="{{ aspect.url }}"><i class="ti ti-leaf me-1" aria-hidden="true"></i>{{ aspect.name }}</a></div>
+   {% endif %}
+   {% if can_locations %}
+      {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], location_label, {
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+   {{ fields.textareaField('scenario', item.fields['scenario'], __('What can happen', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('The event, its causes and how it can spread.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('consequences', item.fields['consequences'], __('Consequences for the environment', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('E.g. pollution of soil, water or air, harm to the neighbourhood, polluted extinguishing water.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-first-aid-kit me-1" aria-hidden="true"></i>{{ __('Prepared response', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textareaField('response_means', item.fields['response_means'], __('Response equipment and resources', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Where they are and who checks them. E.g. spill kit, retention tray, shut-off valve, extinguishers.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('response_actions', item.fields['response_actions'], __('Response actions', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What to do to control the event and limit its consequences, step by step, including how people on site are warned.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Triggers and coordinates the response', 'grcmanager'), {
+      'right': 'all',
+   }) }}
+   {{ fields.textareaField('alert_contacts', item.fields['alert_contacts'], __('Authorities and services to alert', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Emergency services, environmental authority, water or waste operator, neighbours: who, how and with what information.', 'grcmanager')),
+   }) }}
+   {% if can_crises %}
+      {{ fields.dropdownArrayField(crisis_fk, item.fields[crisis_fk], crises, __('Crisis scenario of the continuity plan', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Optional: when the situation can also become a crisis for the organisation, link its scenario from Crisis and continuity.', 'grcmanager')),
+      }) }}
+      {% if crisis is not null %}
+         <div class="col-12 mb-2 small"><a href="{{ crisis.url }}"><i class="ti ti-lifebuoy me-1" aria-hidden="true"></i>{{ crisis.name }}</a></div>
+      {% endif %}
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-run me-1" aria-hidden="true"></i>{{ __('Exercises and lessons learned', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.numberField('exercise_months', item.fields['exercise_months'], __('Exercise every (months)', 'grcmanager'), {
+      'min': 1,
+      'max': max_months,
+      'add_field_html': hints.hint(__('12 months by default, 36 at most. A drill, a desk exercise or a real event handled counts.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('last_exercise_date', item.fields['last_exercise_date'], __('Last exercise', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('last_exercise_result', item.fields['last_exercise_result'], results, __('Result of the last exercise', 'grcmanager')) }}
+   {{ fields.textareaField('lessons_learned', item.fields['lessons_learned'], __('Lessons learned', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What worked, what did not, and what changes. Required when the response did not fully work. Attach the exercise report in the Documents tab.', 'grcmanager')),
+   }) }}
+
+   {% if not is_new %}
+      <div class="col-12 mt-3 mb-2">
+         <h4 class="mb-0"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Nonconformity and corrective action', 'grcmanager') }}</h4>
+      </div>
+      {% if nc is not null %}
+         <div class="col-12 mb-2">
+            <a href="{{ nc.url }}" class="fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ nc.name }}</a>
+            {% if nc.status %}<span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ nc.status }}</span>{% endif %}
+         </div>
+      {% endif %}
+      {{ fields.dropdownArrayField('nonconformities_id', item.fields['nonconformities_id'], nonconformities, __('Linked nonconformity', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Link an existing nonconformity when an exercise or a real event showed a gap.', 'grcmanager')),
+      }) }}
+      {% if can_create_nc %}
+         <div class="col-12 mb-2">
+            <button type="submit" name="create_nonconformity" value="1" class="btn btn-outline-warning"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Create the nonconformity', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Creates a nonconformity attached to ISO 14001 (clause 8.2) to follow the corrective action. Save your changes first.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}

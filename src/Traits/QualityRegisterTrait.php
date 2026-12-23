@@ -21,12 +21,14 @@ namespace GlpiPlugin\Grcmanager\Traits;
 
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\StandardRights;
 use Html;
+use Location;
 use Session;
 
 /**
@@ -60,7 +62,7 @@ trait QualityRegisterTrait
     /**
      * Choix des options de recherche « specific », par champ.
      *
-     * @return array<string, array<string, string>>
+     * @return array<string, array<int|string, string>>
      */
     abstract protected static function selectChoices(): array;
 
@@ -107,6 +109,23 @@ trait QualityRegisterTrait
         $id = (int) ($input[$field] ?? 0);
 
         return $id > 0 && $id !== (int) ($this->fields[$field] ?? 0) && FormPreset::readableId($itemtype, $id) === 0;
+    }
+
+    /**
+     * Message du premier lien changé vers un objet illisible, '' si tous sont lisibles.
+     *
+     * @param array<string, mixed> $input
+     * @param array<string, array{0: class-string, 1: string}> $links champ => [classe, message]
+     */
+    private function unreadableLinkMessage(array $input, array $links): string
+    {
+        foreach ($links as $field => [$itemtype, $message]) {
+            if ($this->linksUnreadable($input, $field, $itemtype)) {
+                return $message;
+            }
+        }
+
+        return '';
     }
 
     /** La session peut-elle créer la non-conformité de cet élément (une seule fois) ? */
@@ -157,6 +176,74 @@ trait QualityRegisterTrait
         $value = is_array($values) ? ($values[$field] ?? '') : $values;
 
         return Dropdown::showFromArray($name, $choices, ['display' => false, 'value' => $value] + $options);
+    }
+
+    /**
+     * Badge d'une colonne à valeurs fermées, null si $field n'en fait pas partie.
+     *
+     * @param array<string, array{0: callable(mixed): string, 1: array<int|string, string>, 2: callable(string): array{
+     *     color: string, icon: string}}> $badges colonne => [normalisation, libellés, style]
+     */
+    private static function badgeValue(string $field, mixed $values, array $badges): ?string
+    {
+        if (!isset($badges[$field])) {
+            return null;
+        }
+        [$normalize, $labels, $style] = $badges[$field];
+        $key = $normalize(is_array($values) ? ($values[$field] ?? '') : $values);
+
+        return self::badge($labels[$key], $style($key));
+    }
+
+    /**
+     * Option de recherche sur une colonne de la table de l'élément ; les listes fermées et les textes
+     * longs ne sont pas modifiables en masse.
+     *
+     * @param array<string, mixed> $extra
+     * @return array<string, mixed>
+     */
+    private static function columnOption(
+        int $id,
+        string $field,
+        string $name,
+        string $datatype,
+        array $extra = []
+    ): array {
+        $option = [
+            'id' => $id, 'table' => static::getTable(), 'field' => $field, 'name' => $name, 'datatype' => $datatype,
+        ];
+        if ($datatype === 'specific') {
+            $option['searchtype'] = ['equals', 'notequals'];
+        }
+        if (in_array($datatype, ['itemlink', 'specific', 'text', 'number'], true)) {
+            $option['massiveaction'] = false;
+        }
+
+        return $extra + $option;
+    }
+
+    /**
+     * Options de recherche de fin de registre à partir de $firstId : responsable du suivi, lieu,
+     * non-conformité liée, puis périmètre d'entités.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function followUpOptions(int $firstId, string $ownerLabel): array
+    {
+        $links = [
+            ['glpi_users', 'name', 'users_id_owner', $ownerLabel, 'dropdown'],
+            ['glpi_locations', 'completename', 'locations_id', Location::getTypeName(1), 'dropdown'],
+            [Nonconformity::getTable(), 'title', 'nonconformities_id', Nonconformity::getTypeName(1), 'itemlink'],
+        ];
+        $tab = [];
+        foreach ($links as $i => [$table, $field, $linkfield, $name, $datatype]) {
+            $tab[] = [
+                'id' => $firstId + $i, 'table' => $table, 'field' => $field, 'linkfield' => $linkfield,
+                'name' => $name, 'datatype' => $datatype, 'massiveaction' => false,
+            ] + ($table === 'glpi_users' ? ['right' => 'all'] : []);
+        }
+
+        return [...$tab, ...EntityPerimeter::searchOptions(static::getTable())];
     }
 
     /** @param array{color: string, icon: string} $style */
