@@ -74,8 +74,7 @@ final class SentinelOneMultiSiteTest extends GrcmanagerIntegrationTestCase
         string $mockToken,
         int $entityId = 0,
         bool $active = true
-    ): int
-    {
+    ): int {
         $this->tokens[$name] = $mockToken;
 
         return SentinelOneConnections::save(0, $name, $url, 'stored-' . $name, false, $entityId, $active)['id'];
@@ -223,11 +222,11 @@ final class SentinelOneMultiSiteTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         $entity = $this->createTestEntity(0, 'PHPU-1797 reprise ' . random_int(1000, 9999));
-        $cipher = (string) (new GLPIKey())->encrypt(self::SECRET);
         \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [
             SentinelOneConfig::ENABLED_KEY       => '1',
             SentinelOneConfig::URL_KEY           => self::BASE,
-            SentinelOneConfig::TOKEN_KEY         => $cipher,
+            // Configuration sécurisée : GLPI chiffre le jeton à l'enregistrement, comme la page d'avant.
+            SentinelOneConfig::TOKEN_KEY         => self::SECRET,
             SentinelOneConfig::ENTITY_KEY        => (string) $entity,
             SentinelOneConfig::THREATS_SINCE_KEY => '2026-01-10T00:00:00.000Z',
             SentinelOneConfig::ALERTS_SINCE_KEY  => '2026-01-11T00:00:00.000Z',

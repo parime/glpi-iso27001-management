@@ -175,13 +175,17 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
         $config = SentinelOneAlert::configData();
         $this->assertArrayNotHasKey('review_url', $config);
         $this->assertArrayNotHasKey('agents', $config);
-        $this->assertArrayHasKey('url', $config);
-        $this->assertArrayHasKey('has_token', $config);
+        // Issue #1797 : réglages par connexion (adresse, présence de la clé), plus une seule console.
+        $this->assertArrayHasKey('connections', $config);
+        $this->assertArrayHasKey('timeout', $config);
 
         $template = (string) file_get_contents(dirname(__DIR__, 2) . '/templates/config/blocks/_sentinelone.html.twig');
         $this->assertStringNotContainsString('fetch_sentinelone_now', $template);
         $this->assertStringNotContainsString('review_url', $template);
-        $this->assertStringContainsString('test_sentinelone_config', $template);
+        $form = (string) file_get_contents(
+            dirname(__DIR__, 2) . '/templates/config/_sentinelone_connection_form.html.twig'
+        );
+        $this->assertStringContainsString('test_sentinelone_connection', $form);
         // Issue #850 : la carte de revue est commune aux EDR ; le préfixe s1 vient de reviewData().
         $import = (string) file_get_contents(dirname(__DIR__, 2) . '/templates/_edr_vendor_review.html.twig');
         $this->assertStringContainsString('{{ review.prefix }}_fetch_now', $import);
