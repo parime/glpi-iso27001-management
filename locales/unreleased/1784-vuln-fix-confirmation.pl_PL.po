@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d back after a fix confirmed by the inventory (regression) over %2$d days"
+msgstr "%1$d powróciło po usunięciu potwierdzonym przez inwentaryzację (regresja) w ciągu %2$d dni"
+
+msgid "%d no longer found but not yet confirmed fixed by a recent inventory"
+msgstr "%d nie jest już wykrywanych, ale usunięcie nie zostało jeszcze potwierdzone aktualną inwentaryzacją"
+
+msgid "Each asset that carried the vulnerable version must send an inventory newer than the last finding and less than %d days old (or be removed from GLPI). Until then the vulnerability stays open and its deadline keeps running."
+msgstr "Każdy zasób, który miał podatną wersję, musi przesłać inwentaryzację nowszą niż ostatnie stwierdzenie i młodszą niż %d dni (lub zostać usunięty z GLPI). Do tego czasu podatność pozostaje otwarta, a jej termin nadal biegnie."
+
+msgid "%d fix(es) awaiting confirmation by a recent inventory"
+msgstr "%d usunięć oczekuje na potwierdzenie aktualną inwentaryzacją"
+
+msgid "%1$d regression(s) over %2$d days: back after a confirmed fix"
+msgstr "%1$d regresji w ciągu %2$d dni: powrót po potwierdzonym usunięciu"
+
+msgid "The deadline runs from the first detection by the plugin. A vulnerability counts as fixed only when a recent inventory of each asset concerned shows it is gone; if the vulnerable version is still installed but the source no longer lists it, it is closed without counting as fixed. A waiver in progress replaces the deadline by its end date. Nothing is changed automatically."
+msgstr "Termin biegnie od pierwszego wykrycia przez wtyczkę. Podatność liczy się jako usunięta dopiero wtedy, gdy aktualna inwentaryzacja każdego zasobu pokazuje, że zniknęła; jeśli podatna wersja jest nadal zainstalowana, ale źródło już jej nie wymienia, podatność zostaje zamknięta bez liczenia jako usunięta. Trwający wyjątek zastępuje termin swoją datą końcową. Nic nie jest zmieniane automatycznie."
+
+msgid "The vulnerable version came back after an inventory had confirmed the fix (%d time(s))."
+msgstr "Podatna wersja powróciła po tym, jak inwentaryzacja potwierdziła usunięcie (%d raz(y))."
+
+msgid "Regression on %s"
+msgstr "Regresja %s"

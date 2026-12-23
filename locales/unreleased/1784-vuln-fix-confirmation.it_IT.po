@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d back after a fix confirmed by the inventory (regression) over %2$d days"
+msgstr "%1$d ricomparse dopo una correzione confermata dall'inventario (regressione) in %2$d giorni"
+
+msgid "%d no longer found but not yet confirmed fixed by a recent inventory"
+msgstr "%d non più trovate ma non ancora confermate come corrette da un inventario recente"
+
+msgid "Each asset that carried the vulnerable version must send an inventory newer than the last finding and less than %d days old (or be removed from GLPI). Until then the vulnerability stays open and its deadline keeps running."
+msgstr "Ogni asset che aveva la versione vulnerabile deve inviare un inventario successivo all'ultima rilevazione e risalente a meno di %d giorni (o essere rimosso da GLPI). Fino ad allora la vulnerabilità resta aperta e il suo termine continua a decorrere."
+
+msgid "%d fix(es) awaiting confirmation by a recent inventory"
+msgstr "%d correzione/i in attesa di conferma da un inventario recente"
+
+msgid "%1$d regression(s) over %2$d days: back after a confirmed fix"
+msgstr "%1$d regressione/i in %2$d giorni: ricomparse dopo una correzione confermata"
+
+msgid "The deadline runs from the first detection by the plugin. A vulnerability counts as fixed only when a recent inventory of each asset concerned shows it is gone; if the vulnerable version is still installed but the source no longer lists it, it is closed without counting as fixed. A waiver in progress replaces the deadline by its end date. Nothing is changed automatically."
+msgstr "Il termine decorre dal primo rilevamento da parte del plugin. Una vulnerabilità conta come corretta solo quando un inventario recente di ogni asset interessato mostra che è scomparsa; se la versione vulnerabile è ancora installata ma la fonte non la elenca più, viene chiusa senza contare come corretta. Una deroga in corso sostituisce la scadenza con la sua data di fine. Nulla viene modificato automaticamente."
+
+msgid "The vulnerable version came back after an inventory had confirmed the fix (%d time(s))."
+msgstr "La versione vulnerabile è ricomparsa dopo che un inventario aveva confermato la correzione (%d volta/e)."
+
+msgid "Regression on %s"
+msgstr "Regressione il %s"

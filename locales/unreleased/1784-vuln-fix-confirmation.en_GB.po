@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d back after a fix confirmed by the inventory (regression) over %2$d days"
+msgstr "%1$d back after a fix confirmed by the inventory (regression) over %2$d days"
+
+msgid "%d no longer found but not yet confirmed fixed by a recent inventory"
+msgstr "%d no longer found but not yet confirmed fixed by a recent inventory"
+
+msgid "Each asset that carried the vulnerable version must send an inventory newer than the last finding and less than %d days old (or be removed from GLPI). Until then the vulnerability stays open and its deadline keeps running."
+msgstr "Each asset that carried the vulnerable version must send an inventory newer than the last finding and less than %d days old (or be removed from GLPI). Until then the vulnerability stays open and its deadline keeps running."
+
+msgid "%d fix(es) awaiting confirmation by a recent inventory"
+msgstr "%d fix(es) awaiting confirmation by a recent inventory"
+
+msgid "%1$d regression(s) over %2$d days: back after a confirmed fix"
+msgstr "%1$d regression(s) over %2$d days: back after a confirmed fix"
+
+msgid "The deadline runs from the first detection by the plugin. A vulnerability counts as fixed only when a recent inventory of each asset concerned shows it is gone; if the vulnerable version is still installed but the source no longer lists it, it is closed without counting as fixed. A waiver in progress replaces the deadline by its end date. Nothing is changed automatically."
+msgstr "The deadline runs from the first detection by the plugin. A vulnerability counts as fixed only when a recent inventory of each asset concerned shows it is gone; if the vulnerable version is still installed but the source no longer lists it, it is closed without counting as fixed. A waiver in progress replaces the deadline by its end date. Nothing is changed automatically."
+
+msgid "The vulnerable version came back after an inventory had confirmed the fix (%d time(s))."
+msgstr "The vulnerable version came back after an inventory had confirmed the fix (%d time(s))."
+
+msgid "Regression on %s"
+msgstr "Regression on %s"

@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d back after a fix confirmed by the inventory (regression) over %2$d days"
+msgstr "%1$d nach einer durch das Inventar bestätigten Behebung zurückgekehrt (Regression) in %2$d Tagen"
+
+msgid "%d no longer found but not yet confirmed fixed by a recent inventory"
+msgstr "%d nicht mehr gefunden, aber noch nicht durch ein aktuelles Inventar als behoben bestätigt"
+
+msgid "Each asset that carried the vulnerable version must send an inventory newer than the last finding and less than %d days old (or be removed from GLPI). Until then the vulnerability stays open and its deadline keeps running."
+msgstr "Jedes Asset, das die verwundbare Version trug, muss ein Inventar senden, das neuer als die letzte Feststellung und weniger als %d Tage alt ist (oder aus GLPI entfernt werden). Bis dahin bleibt die Schwachstelle offen und ihre Frist läuft weiter."
+
+msgid "%d fix(es) awaiting confirmation by a recent inventory"
+msgstr "%d Behebung(en) warten auf Bestätigung durch ein aktuelles Inventar"
+
+msgid "%1$d regression(s) over %2$d days: back after a confirmed fix"
+msgstr "%1$d Regression(en) in %2$d Tagen: nach bestätigter Behebung zurückgekehrt"
+
+msgid "The deadline runs from the first detection by the plugin. A vulnerability counts as fixed only when a recent inventory of each asset concerned shows it is gone; if the vulnerable version is still installed but the source no longer lists it, it is closed without counting as fixed. A waiver in progress replaces the deadline by its end date. Nothing is changed automatically."
+msgstr "Die Frist läuft ab der ersten Erkennung durch das Plugin. Eine Schwachstelle gilt erst als behoben, wenn ein aktuelles Inventar jedes betroffenen Assets zeigt, dass sie verschwunden ist; ist die verwundbare Version noch installiert, wird sie von der Quelle aber nicht mehr aufgeführt, wird sie geschlossen, ohne als behoben zu zählen. Eine laufende Ausnahme ersetzt die Fälligkeit durch ihr Enddatum. Nichts wird automatisch geändert."
+
+msgid "The vulnerable version came back after an inventory had confirmed the fix (%d time(s))."
+msgstr "Die verwundbare Version ist zurückgekehrt, nachdem ein Inventar die Behebung bestätigt hatte (%d Mal)."
+
+msgid "Regression on %s"
+msgstr "Regression am %s"
