@@ -63040,3 +63040,485 @@ msgstr ""
 
 msgid "A proxy is set in GLPI"
 msgstr "Há um proxy configurado no GLPI"
+
+msgid "Corporate risks (ERM plugin)"
+msgstr "Riscos corporativos (plugin ERM)"
+
+msgid "See the corporate risks"
+msgstr "Ver os riscos corporativos"
+
+msgid ""
+"Read from the ERM plugin with your rights in that plugin. Residual levels. "
+"No comparison with the previous quarter: only today's situation is shown."
+msgstr ""
+"Lido do plugin ERM com as suas permissões nesse plugin. Níveis residuais. "
+"Sem comparação com o trimestre anterior: apenas a situação de hoje é exibida."
+
+msgid "Accepted risks"
+msgstr "Riscos aceitos"
+
+msgid "Accepted risks whose acceptance has expired"
+msgstr "Riscos aceitos cuja aceitação expirou"
+
+msgid "Open risks whose review is overdue"
+msgstr "Riscos abertos com revisão atrasada"
+
+msgid "Open corporate risks with the highest residual score."
+msgstr "Riscos corporativos abertos com a maior pontuação residual."
+
+msgid "No open corporate risk in this perimeter."
+msgstr "Nenhum risco corporativo aberto neste perímetro."
+
+msgid ""
+"Corporate risks from the ERM plugin are shown for the current quarter only: "
+"no snapshot of them is recorded."
+msgstr ""
+"Os riscos corporativos do plugin ERM são exibidos apenas para o trimestre "
+"atual: nenhum instantâneo deles é registrado."
+
+msgid "At the latest"
+msgstr "No máximo"
+
+msgid "Certificate number"
+msgstr "Número do certificado"
+
+msgid "Certification deadlines"
+msgstr "Prazos da certificação"
+
+msgid "Certification scheme"
+msgstr "Modalidade de certificação"
+
+msgid ""
+"Corrective action (SCAR) raised by the auditor: answer within %1$d business "
+"days with the planned actions, and close it within %2$d days at most, unless "
+"a waiver is granted. Record it as a nonconformity linked to the TAPA "
+"standard."
+msgstr ""
+"Ação corretiva (SCAR) emitida pelo auditor: responda em até %1$d dias úteis "
+"com as ações previstas e encerre-a em no máximo %2$d dias, salvo isenção "
+"concedida. Registre-a como não conformidade vinculada à norma TAPA."
+
+msgid "Date of the certificate"
+msgstr "Data do certificado"
+
+msgid "End of validity of the certificate"
+msgstr "Fim da validade do certificado"
+
+msgid "Enter the date of the certificate to compute the deadlines."
+msgstr "Informe a data do certificado para calcular os prazos."
+
+msgid "FSR requirements"
+msgstr "Requisitos FSR"
+
+msgid "For example FSR 2023."
+msgstr "Por exemplo FSR 2023."
+
+msgid "Framework holding your FSR requirements"
+msgstr "Referencial que contém seus requisitos FSR"
+
+msgid "Interim audit, anniversary %d"
+msgstr "Auditoria intermediária, aniversário %d"
+
+msgid "Level A: elevated security protection"
+msgstr "Nível A: proteção de segurança elevada"
+
+msgid "Level B: moderate security protection"
+msgstr "Nível B: proteção de segurança moderada"
+
+msgid "Level C: standard security protection"
+msgstr "Nível C: proteção de segurança padrão"
+
+msgid "Multi-site certification (audit by a certification body)"
+msgstr "Certificação multisite (auditoria por um organismo de certificação)"
+
+msgid ""
+"No framework chosen: import your FSR requirements as a custom framework, "
+"then choose it above."
+msgstr ""
+"Nenhum referencial escolhido: importe seus requisitos FSR como referencial "
+"personalizado e escolha-o acima."
+
+msgid "Recertification audit recommended"
+msgstr "Auditoria de recertificação recomendada"
+
+msgid "Self-certification (level C only)"
+msgstr "Autocertificação (somente nível C)"
+
+msgid ""
+"Self-certification only leads to level C: choose level C or another scheme."
+msgstr ""
+"A autocertificação leva apenas ao nível C: escolha o nível C ou outra "
+"modalidade."
+
+msgid "Single-site certification (audit by a certification body)"
+msgstr ""
+"Certificação de site único (auditoria por um organismo de certificação)"
+
+msgid "TAPA FSR"
+msgstr "TAPA FSR"
+
+msgid "TAPA FSR certification of the site"
+msgstr "Certificação TAPA FSR do site"
+
+msgid "TAPA certification saved."
+msgstr "Certificação TAPA salva."
+
+msgid ""
+"The TAPA FSR requirements are reserved for TAPA members: import yours as a "
+"custom framework (optional \"levels\" column, for example \"A B\", to count "
+"only those of the target level), then choose it here. The completed physical "
+"security assessment of the site serves as the yearly interim audit. The next "
+"assessment of the site takes over these settings."
+msgstr ""
+"Os requisitos TAPA FSR são reservados aos membros da TAPA: importe os seus "
+"como referencial personalizado (coluna opcional «levels», por exemplo «A B», "
+"para contar apenas os do nível visado) e escolha-o aqui. A avaliação de "
+"segurança física concluída do site serve como auditoria intermediária anual. "
+"A próxima avaliação do site retoma estas configurações."
+
+msgid ""
+"The certificate is valid for three years without extension. Each interim "
+"audit is due at the anniversary of the certificate and submitted at the "
+"latest %d days later; it counts as done when a completed assessment of the "
+"site falls in that period. The recertification audit is recommended three "
+"months before the end of validity."
+msgstr ""
+"O certificado é válido por três anos, sem prorrogação. Cada auditoria "
+"intermediária vence no aniversário do certificado e é entregue no máximo %d "
+"dias depois; conta como feita quando uma avaliação concluída do site cai "
+"nesse período. A auditoria de recertificação é recomendada três meses antes "
+"do fim da validade."
+
+msgid "Upcoming"
+msgstr "Próximo"
+
+msgid "Version of the standard"
+msgstr "Versão da norma"
+
+msgid "Levels"
+msgstr "Níveis"
+
+msgid "Levels to which the requirement applies"
+msgstr "Níveis aos quais o requisito se aplica"
+
+msgid ""
+"Invalid levels: %s (expected letters or digits separated by spaces, for "
+"example: A B C)."
+msgstr ""
+"Níveis inválidos: %s (esperado: letras ou dígitos separados por espaços, por "
+"exemplo: A B C)."
+
+msgid "%1$d requirements applicable to level %2$s, out of %3$d"
+msgstr "%1$d requisitos aplicáveis ao nível %2$s, de %3$d"
+
+msgid "CrowdStrike Falcon alerts"
+msgstr "Alertas do CrowdStrike Falcon"
+
+msgid "CrowdStrike Falcon: reads the hosts and new alerts (read only)"
+msgstr "CrowdStrike Falcon: lê os hosts e os novos alertas (somente leitura)"
+
+msgid "CrowdStrike Falcon alerts to review"
+msgstr "Alertas do CrowdStrike Falcon a revisar"
+
+msgid "No CrowdStrike Falcon alert waiting for review."
+msgstr "Nenhum alerta do CrowdStrike Falcon aguardando revisão."
+
+msgid ""
+"Tick the alerts that deserve a security incident: each one becomes an "
+"incident with its computer, its MITRE ATT&CK tactic and technique when "
+"CrowdStrike gives them. The others can be set aside. Nothing is changed in "
+"CrowdStrike Falcon."
+msgstr ""
+"Marque os alertas que merecem um incidente de segurança: cada um vira um "
+"incidente com o seu computador, a sua tática e a sua técnica MITRE ATT&CK "
+"quando o CrowdStrike as fornece. Os outros podem ser descartados. Nada é "
+"alterado no CrowdStrike Falcon."
+
+msgid "Host name in CrowdStrike Falcon"
+msgstr "Nome do host no CrowdStrike Falcon"
+
+msgid "Enter the client ID and the secret of the CrowdStrike API client first."
+msgstr ""
+"Informe primeiro o ID do cliente e o segredo do cliente de API do "
+"CrowdStrike."
+
+msgid "CrowdStrike Falcon read: %1$d new alert(s) to review, %2$d host(s)."
+msgstr ""
+"Leitura do CrowdStrike Falcon: %1$d novo(s) alerta(s) a revisar, %2$d "
+"host(s)."
+
+msgid ""
+"CrowdStrike refused the API client: check the client ID, the secret and the "
+"cloud."
+msgstr ""
+"O CrowdStrike recusou o cliente de API: verifique o ID do cliente, o segredo "
+"e a nuvem."
+
+msgid ""
+"The CrowdStrike API client is not allowed to read this information (403): "
+"give it the read scopes Hosts and Alerts."
+msgstr ""
+"O cliente de API do CrowdStrike não tem permissão para ler esta informação "
+"(403): dê a ele os escopos de leitura Hosts e Alerts."
+
+msgid "This information is not available for this CrowdStrike account (404)."
+msgstr ""
+"Esta informação não está disponível para esta conta do CrowdStrike (404)."
+
+msgid ""
+"CrowdStrike limits the number of requests (429): the next run resumes where "
+"this one stopped."
+msgstr ""
+"O CrowdStrike limita o número de requisições (429): a próxima execução "
+"retoma de onde esta parou."
+
+msgid ""
+"The CrowdStrike API could not be reached: check the outgoing connections of "
+"the GLPI server (HTTPS, port 443) and its proxy."
+msgstr ""
+"Não foi possível acessar a API do CrowdStrike: verifique as conexões de "
+"saída do servidor GLPI (HTTPS, porta 443) e o seu proxy."
+
+msgid ""
+"The address of the CrowdStrike API was refused as an internal address: check "
+"the DNS of the GLPI server."
+msgstr ""
+"O endereço da API do CrowdStrike foi recusado como endereço interno: "
+"verifique o DNS do servidor GLPI."
+
+msgid "The CrowdStrike API sent an unexpected answer."
+msgstr "A API do CrowdStrike enviou uma resposta inesperada."
+
+msgid "The CrowdStrike API is unavailable: the next run tries again."
+msgstr ""
+"A API do CrowdStrike está indisponível: a próxima execução tenta novamente."
+
+msgid "Choose the cloud of your CrowdStrike Falcon account."
+msgstr "Escolha a nuvem da sua conta do CrowdStrike Falcon."
+
+msgid "The CrowdStrike API returned an error."
+msgstr "A API do CrowdStrike retornou um erro."
+
+msgid "US-1 (United States)"
+msgstr "US-1 (Estados Unidos)"
+
+msgid "US-2 (United States)"
+msgstr "US-2 (Estados Unidos)"
+
+msgid "EU-1 (Europe)"
+msgstr "EU-1 (Europa)"
+
+msgid "US-GOV-1 (US government)"
+msgstr "US-GOV-1 (governo dos EUA)"
+
+msgid "CrowdStrike Falcon coverage"
+msgstr "Cobertura do CrowdStrike Falcon"
+
+msgid "Endpoint protection (CrowdStrike Falcon)"
+msgstr "Proteção do posto (CrowdStrike Falcon)"
+
+msgid "Falcon sensor version: %s"
+msgstr "Versão do sensor Falcon: %s"
+
+msgid "%d CrowdStrike Falcon alerts waiting to be reviewed for this computer."
+msgstr ""
+"%d alertas do CrowdStrike Falcon aguardam revisão para este computador."
+
+msgid "No CrowdStrike Falcon host matched this computer."
+msgstr "Nenhum host do CrowdStrike Falcon foi associado a este computador."
+
+msgid ""
+"CrowdStrike Falcon has not seen this computer recently: it may no longer be "
+"protected."
+msgstr ""
+"O CrowdStrike Falcon não viu este computador recentemente: ele pode não "
+"estar mais protegido."
+
+msgid "Seen recently by CrowdStrike Falcon, no alert waiting."
+msgstr "Visto recentemente pelo CrowdStrike Falcon, nenhum alerta aguardando."
+
+msgid "CrowdStrike Falcon settings saved."
+msgstr "Configurações do CrowdStrike Falcon salvas."
+
+msgid ""
+"Connection to CrowdStrike Falcon succeeded: %1$s host(s) and %2$s alert(s) "
+"visible."
+msgstr ""
+"Conexão com o CrowdStrike Falcon bem-sucedida: %1$s host(s) e %2$s alerta(s) "
+"visíveis."
+
+msgid "%d host(s) not seen by the console recently"
+msgstr "%d host(s) não vistos recentemente pelo console"
+
+msgid ""
+"From the last reading of CrowdStrike Falcon: a computer is covered when a "
+"host seen recently by the console is matched with it (serial number or exact "
+"name)."
+msgstr ""
+"Segundo a última leitura do CrowdStrike Falcon: um computador está coberto "
+"quando um host visto recentemente pelo console é associado a ele (número de "
+"série ou nome exato)."
+
+msgid "CrowdStrike Falcon connector"
+msgstr "Conector CrowdStrike Falcon"
+
+msgid ""
+"Every hour, the alerts of CrowdStrike Falcon are fetched and proposed as "
+"security incidents on the EDR import screen: nothing is created without your "
+"validation. The hosts are matched with the GLPI computers (serial number, "
+"then exact name), with the version of their sensor. Nothing is ever sent to "
+"CrowdStrike (no containment, no alert status changed)."
+msgstr ""
+"A cada hora, os alertas do CrowdStrike Falcon são lidos e propostos como "
+"incidentes de segurança na tela de importação EDR: nada é criado sem a sua "
+"validação. Os hosts são associados aos computadores do GLPI (número de "
+"série, depois nome exato), com a versão do seu sensor. Nada é jamais enviado "
+"ao CrowdStrike (nenhum isolamento, nenhuma mudança de status de alerta)."
+
+msgid ""
+"In the Falcon console, open Support and resources > API clients and keys, "
+"and add a new API client for GLPI."
+msgstr ""
+"No console Falcon, abra Support and resources > API clients and keys e "
+"adicione um cliente de API para o GLPI."
+
+msgid ""
+"Tick only the Read scope of Hosts and of Alerts, as shown below. Copy the "
+"client ID and the secret: the secret is shown only once."
+msgstr ""
+"Marque apenas o escopo Read de Hosts e de Alerts, como mostrado abaixo. "
+"Copie o ID do cliente e o segredo: o segredo é exibido apenas uma vez."
+
+msgid ""
+"Choose the cloud of your Falcon console, enter the client ID and the secret, "
+"save, then click \"Test the connection\"."
+msgstr ""
+"Escolha a nuvem do seu console Falcon, informe o ID do cliente e o segredo, "
+"salve e clique em \"Testar a ligação\"."
+
+msgid "Get a token for the API client"
+msgstr "Obter um token para o cliente de API"
+
+msgid "Match the hosts with GLPI and follow their sensor"
+msgstr "Associar os hosts ao GLPI e acompanhar o seu sensor"
+
+msgid "Propose the alerts as security incidents"
+msgstr "Propor os alertas como incidentes de segurança"
+
+msgid "Scope of the API client"
+msgstr "Escopo do cliente de API"
+
+msgid "Scope missing: give this scope to the API client"
+msgstr "Escopo ausente: dê este escopo ao cliente de API"
+
+msgid "Not available for this CrowdStrike account"
+msgstr "Não disponível para esta conta do CrowdStrike"
+
+msgid ""
+"A computer counts as covered when the Falcon console has seen its host in "
+"the last %d days."
+msgstr ""
+"Um computador conta como coberto quando o console Falcon viu o seu host nos "
+"últimos %d dias."
+
+msgid "Fetch automatically from CrowdStrike Falcon"
+msgstr "Ler automaticamente o CrowdStrike Falcon"
+
+msgid ""
+"Turns on the automatic action that reads CrowdStrike Falcon every hour. Off "
+"by default."
+msgstr ""
+"Ativa a ação automática que lê o CrowdStrike Falcon a cada hora. Desativada "
+"por padrão."
+
+msgid "Cloud"
+msgstr "Nuvem"
+
+msgid "Shown in the address of your Falcon console."
+msgstr "Visível no endereço do seu console Falcon."
+
+msgid "The API client created for GLPI."
+msgstr "O cliente de API criado para o GLPI."
+
+msgid ""
+"Encrypted with the GLPI key, sent only to the CrowdStrike token service of "
+"the cloud to get a 30-minute token, never displayed again nor logged."
+msgstr ""
+"Criptografado com a chave do GLPI, enviado apenas ao serviço de tokens do "
+"CrowdStrike da nuvem para obter um token de 30 minutos, nunca exibido "
+"novamente nem registrado."
+
+msgid ""
+"The alerts read from CrowdStrike Falcon are reviewed, and a reading can be "
+"started at any time, in Assistance > Security incidents > EDR alerts import."
+msgstr ""
+"Os alertas lidos do CrowdStrike Falcon são revisados, e uma leitura pode ser "
+"iniciada a qualquer momento, em Assistência > Incidentes de segurança > "
+"Importação de alertas EDR."
+
+msgid "Critical assets with a recent backup (%)"
+msgstr "Ativos críticos com um backup recente (%)"
+
+msgid ""
+"When you click the button, GLPI reads from the REST API of Veeam the restore "
+"points of the last %d days (so the last successful backup of each machine), "
+"the backup task sessions of the same days (so the result of each machine, "
+"failures included) and the last result of each job. The result replaces the "
+"Veeam import of the current entity. No backup is ever started and nothing is "
+"changed in Veeam."
+msgstr ""
+"Ao clicar no botão, o GLPI lê na API REST do Veeam os pontos de restauração "
+"dos últimos %d dias (ou seja, o último backup bem-sucedido de cada máquina), "
+"as sessões de tarefa de backup dos mesmos dias (ou seja, o resultado de cada "
+"máquina, falhas incluídas) e o último resultado de cada job. O resultado "
+"substitui a importação do Veeam da entidade atual. Nenhum backup é iniciado "
+"e nada é alterado no Veeam."
+
+msgid "Backup coverage: reads Veeam Backup & Replication"
+msgstr "Cobertura de backups: lê o Veeam Backup & Replication"
+
+msgid "Scheduled reading of Veeam saved."
+msgstr "Leitura agendada do Veeam salva."
+
+msgid ""
+"The entity of the scheduled reading no longer exists: save the settings "
+"again."
+msgstr ""
+"A entidade da leitura agendada não existe mais: salve as configurações "
+"novamente."
+
+msgid "Scheduled reading"
+msgstr "Leitura agendada"
+
+msgid ""
+"GLPI reads Veeam by itself, like the \"Read now from Veeam\" button, and "
+"replaces the Veeam results of the chosen entity. The same address, account, "
+"REST API revision and proxy option are used. The frequency is set in Setup > "
+"Automatic actions."
+msgstr ""
+"O GLPI lê o Veeam sozinho, como o botão “Ler agora do Veeam”, e substitui os "
+"resultados do Veeam da entidade escolhida. São usados o mesmo endereço, a "
+"mesma conta, a mesma revisão da API REST e a mesma opção de proxy. A "
+"frequência é definida em Configurar > Ações automáticas."
+
+#, php-format
+msgid "Last scheduled reading: %s"
+msgstr "Última leitura agendada: %s"
+
+msgid "No scheduled reading yet."
+msgstr "Nenhuma leitura agendada ainda."
+
+msgid "Entity of the results"
+msgstr "Entidade dos resultados"
+
+msgid "No entity saved yet: the scheduled reading waits for it."
+msgstr "Nenhuma entidade salva ainda: a leitura agendada aguarda por ela."
+
+msgid "Read Veeam automatically"
+msgstr "Ler o Veeam automaticamente"
+
+#, php-format
+msgid "%d machine read."
+msgid_plural "%d machines read."
+msgstr[0] "%d máquina lida."
+msgstr[1] "%d máquinas lidas."

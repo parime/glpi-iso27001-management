@@ -183,6 +183,14 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(50, $data['summary']['concerned']['rate']);
         $this->assertSame(1, $data['summary']['critical']['uncovered']);
         $this->assertSame(1, $data['summary']['critical_untested']);
+        // Issue #958 : carte du tableau de bord, seul actif critique sans sauvegarde récente : 0 %.
+        $card = BackupCoverage::criticalRecentBackupCard();
+        $this->assertSame(0, $card['number']);
+        $this->assertSame(BackupCoverage::getSearchURL(), $card['url']);
+        $this->assertArrayHasKey(
+            'grcmanager_backup_critical_recent',
+            \GlpiPlugin\Grcmanager\Feature\BackupCoverageFeature::dashboardCards()
+        );
         $this->assertContains('inconnu-' . $this->suffix, array_column($data['unmatched'], 'host'));
         $this->assertSame(['acronis'], array_column($data['sources'], 'source'));
 
@@ -194,6 +202,19 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
         );
         $this->assertSame(Rules::STATUS_OK, $this->row($this->pc['critical'])['status']);
         $this->assertSame(Rules::STATUS_NONE, $this->row($this->pc['server_ok'])['status']);
+        $this->assertSame(100, BackupCoverage::criticalRecentBackupCard()['number'], 'Actif critique sauvegardé.');
+
+        // Sans droit de lecture des ordinateurs : carte vide.
+        $computerRight = $_SESSION['glpiactiveprofile']['computer'];
+        $_SESSION['glpiactiveprofile']['computer'] = 0;
+        BackupCoverage::reset();
+        try {
+            $this->assertSame(0, BackupCoverage::criticalRecentBackupCard()['number']);
+            $this->assertSame('', BackupCoverage::criticalRecentBackupCard()['url']);
+        } finally {
+            $_SESSION['glpiactiveprofile']['computer'] = $computerRight;
+            BackupCoverage::reset();
+        }
 
         $this->assertTrue(BackupCoverage::clear('acronis'));
         $this->assertSame(0, countElementsInTable(BackupCoverageTables::HOSTS, ['entities_id' => $this->entity]));
@@ -252,6 +273,51 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
 
         $this->assertTrue(BackupCoverage::clear('veeam'));
         $this->assertSame(0, countElementsInTable(BackupCoverageTables::JOBS, ['entities_id' => $this->entity]));
+    }
+
+    /**
+     * Issue #958 : une session de tâche en échec, plus récente que le dernier point de restauration,
+     * met la machine en échec ; sa dernière réussite reste celle du point. Faux serveur bâti sur la
+     * documentation (https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev2/tag/Sessions).
+     */
+    public function testVeeamTaskSessionFailureMarksTheMachineAsFailed(): void
+    {
+        $name = $this->host('srv-ok');
+        $at = static fn (int $ago): string => gmdate('Y-m-d\TH:i:s', time() - $ago);
+        $bodies = [
+            VeeamClient::RESTORE_POINTS_PATH => [['name' => $name, 'creationTime' => $at(7200) . 'Z']],
+            VeeamClient::TASK_SESSIONS_PATH  => [
+                [
+                    'name' => $name, 'type' => 'Backup', 'sessionType' => 'BackupJob', 'state' => 'Stopped',
+                    'creationTime' => $at(1800), 'endTime' => $at(1700),
+                    'result' => ['result' => 'Failed', 'message' => 'Erreur de test', 'isCanceled' => false],
+                    'progress' => ['duration' => '00:01:40', 'transferredSize' => 0],
+                ],
+            ],
+        ];
+        $client = new VeeamClient(
+            'https://veeam.exemple.test:9419',
+            'EXEMPLE\\lecteur',
+            'mot-de-passe-fictif-958',
+            VeeamClient::DEFAULT_API_VERSION,
+            static function (string $method, string $url) use ($bodies): array {
+                if ($method === 'POST') {
+                    return ['status' => 200, 'body' => '{"access_token":"jeton-fictif"}', 'retry_after' => 0];
+                }
+                $data = $bodies[(string) parse_url($url, PHP_URL_PATH)] ?? [];
+
+                return ['status' => 200, 'retry_after' => 0, 'body' => (string) json_encode([
+                    'data' => $data, 'pagination' => ['total' => count($data), 'count' => count($data), 'skip' => 0],
+                ])];
+            }
+        );
+
+        $result = BackupCoverage::importFromVeeam($client);
+        $this->assertSame('', $result['error']);
+        $this->assertSame(1, $result['matched']);
+        $row = $this->row($this->pc['server_ok']);
+        $this->assertSame(Rules::STATUS_FAILED, $row['status']);
+        $this->assertNotNull($row['last_success'], 'La réussite du point de restauration reste connue.');
     }
 
     /**

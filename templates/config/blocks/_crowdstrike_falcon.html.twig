@@ -1,0 +1,151 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #850 : connecteur CrowdStrike Falcon en lecture seule (voir CrowdStrikeFalconBlock,
+   CrowdStrikeFalconAlert). Le secret n'est jamais renvoyé au navigateur : le champ reste vide, un
+   badge indique s'il est enregistré. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set fa = falcon %}
+<div class="card mb-3" id="grc-crowdstrike-falcon">
+  <div class="card-body">
+    <h4 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-shield-search"></i>{{ __('CrowdStrike Falcon connector', 'grcmanager') }}
+      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+      {% if fa.enabled %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
+      {% endif %}
+    </h4>
+    <p class="text-muted">
+      {{ __('Every hour, the alerts of CrowdStrike Falcon are fetched and proposed as security incidents on the EDR import screen: nothing is created without your validation. The hosts are matched with the GLPI computers (serial number, then exact name), with the version of their sensor. Nothing is ever sent to CrowdStrike (no containment, no alert status changed).', 'grcmanager') }}
+    </p>
+    <p class="small mb-1"><strong>{{ __('Before you start', 'grcmanager') }}</strong></p>
+    <ol class="small text-muted">
+      <li>{{ __('In the Falcon console, open Support and resources > API clients and keys, and add a new API client for GLPI.', 'grcmanager') }}</li>
+      <li>{{ __('Tick only the Read scope of Hosts and of Alerts, as shown below. Copy the client ID and the secret: the secret is shown only once.', 'grcmanager') }}</li>
+      <li>{{ __('Choose the cloud of your Falcon console, enter the client ID and the secret, save, then click "Test the connection".', 'grcmanager') }}</li>
+    </ol>
+    {% set check_labels = {
+      'token': __('Get a token for the API client', 'grcmanager'),
+      'devices': __('Match the hosts with GLPI and follow their sensor', 'grcmanager'),
+      'alerts': __('Propose the alerts as security incidents', 'grcmanager'),
+    } %}
+    <div class="table-responsive mb-3">
+      {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
+        checks: fa.checks,
+        check_labels: check_labels,
+        hint_id: 'grc-falcon-checks-hint',
+        permission_header: __('Scope of the API client', 'grcmanager'),
+        missing_label: __('Scope missing: give this scope to the API client', 'grcmanager'),
+        unavailable_label: __('Not available for this CrowdStrike account', 'grcmanager'),
+      }, with_context = false) }}
+      <p class="form-hint mb-0">{{ __('A computer counts as covered when the Falcon console has seen its host in the last %d days.', 'grcmanager')|format(fa.active_days) }}</p>
+    </div>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-2">
+        <input type="hidden" name="falcon_enabled" value="0">
+        <input type="checkbox" class="form-check-input" role="switch" id="grc-falcon-enabled" name="falcon_enabled" value="1" {{ fa.enabled ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+        <label class="form-check-label" for="grc-falcon-enabled">{{ __('Fetch automatically from CrowdStrike Falcon', 'grcmanager') }}</label>
+        <div class="form-hint">{{ __('Turns on the automatic action that reads CrowdStrike Falcon every hour. Off by default.', 'grcmanager') }}</div>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label" for="grc-falcon-cloud"><i class="ti ti-world me-1"></i>{{ __('Cloud', 'grcmanager') }}</label>
+          <select class="form-select" id="grc-falcon-cloud" name="falcon_cloud" {{ can_edit_config ? '' : 'disabled' }}>
+            {% for code, label in fa.clouds %}
+              <option value="{{ code }}" {{ code == fa.cloud ? 'selected' }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-hint">{{ __('Shown in the address of your Falcon console.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-falcon-client-id">{{ __('Client ID', 'grcmanager') }}</label>
+          <input type="text" class="form-control" id="grc-falcon-client-id" name="falcon_client_id" value="{{ fa.client_id }}" autocomplete="off" maxlength="255" {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('The API client created for GLPI.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-falcon-secret">{{ __('Client secret', 'grcmanager') }}</label>
+          <input type="password" class="form-control" id="grc-falcon-secret" name="falcon_client_secret" value="" autocomplete="new-password" placeholder="{{ fa.has_secret ? __('Secret saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">
+            {% if fa.has_secret %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Secret saved', 'grcmanager') }}</span>{% endif %}
+            {{ __('Encrypted with the GLPI key, sent only to the CrowdStrike token service of the cloud to get a 30-minute token, never displayed again nor logged.', 'grcmanager') }}
+          </div>
+          {% if fa.has_secret %}
+            <div class="form-check mt-1">
+              <input type="checkbox" class="form-check-input" id="grc-falcon-clear" name="falcon_clear_secret" value="1" {{ can_edit_config ? '' : 'disabled' }}>
+              <label class="form-check-label" for="grc-falcon-clear">{{ __('Delete the saved secret', 'grcmanager') }}</label>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="mt-2" style="max-width: 32rem">
+        {{ fields.dropdownField('Entity', 'falcon_entities_id', fa.entities_id, __('Entity of the alerts whose computer is not found in GLPI', 'grcmanager'), {
+          'field_class': 'col-12',
+          'label_class': 'col-12',
+          'input_class': 'col-12',
+        }) }}
+      </div>
+      <div class="mt-2" style="max-width: 32rem">
+        <label class="form-label" for="grc-falcon-timeout"><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Request timeout (seconds)', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="grc-falcon-timeout" name="falcon_timeout" value="{{ fa.timeout }}" min="{{ fa.timeout_min }}" max="{{ fa.timeout_max }}" step="1" required {{ can_edit_config ? '' : 'disabled' }}>
+        <div class="form-hint">{{ __('How long to wait for each answer before giving up (%1$d seconds by default, from %2$d to %3$d).', 'grcmanager')|format(fa.timeout_default, fa.timeout_min, fa.timeout_max) }}</div>
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <button type="submit" name="save_falcon" class="btn btn-primary">{{ __('Save') }}</button>
+          {% if fa.configured %}
+            <button type="submit" name="test_falcon" class="btn btn-outline-secondary"><i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'grcmanager') }}</button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </form>
+
+    {% if fa.cron_url %}
+      <div class="form-hint mt-2">
+        <i class="ti ti-clock me-1"></i>{{ __('Automatic action', 'grcmanager') }} :
+        {% if fa.cron_active %}
+          <span class="badge bg-success-subtle text-success-emphasis">{{ __('active', 'grcmanager') }}</span>
+        {% else %}
+          <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('disabled', 'grcmanager') }}</span>
+        {% endif %}
+        <a href="{{ fa.cron_url }}">{{ __('Open the automatic action', 'grcmanager') }}</a>
+      </div>
+    {% endif %}
+
+    {% if fa.last_run %}
+      {% set fa_errors = fa.last_run.steps|filter(step => step.error is not empty) %}
+      <p class="mt-3 mb-1">
+        <i class="ti ti-history me-1"></i>{{ __('Last read: %s', 'grcmanager')|format(fa.last_run.date) }}
+        {% if fa_errors is empty %}
+          <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('No error', 'grcmanager') }}</span>
+        {% endif %}
+      </p>
+      {% if fa_errors is not empty %}
+        <ul class="list-unstyled mb-2">
+          {% for key, step in fa_errors %}
+            <li class="mb-1">
+              <strong>{{ fa.step_labels[key] ?? key }}</strong> :
+              <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ fa.error_labels[step.error] ?? step.error }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endif %}
+    <p class="form-hint mt-2 mb-0">
+      <i class="ti ti-info-circle me-1"></i>{{ __('The alerts read from CrowdStrike Falcon are reviewed, and a reading can be started at any time, in Assistance > Security incidents > EDR alerts import.', 'grcmanager') }}
+    </p>
+  </div>
+</div>

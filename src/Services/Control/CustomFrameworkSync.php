@@ -48,9 +48,10 @@ final class CustomFrameworkSync
     /**
      * @param array<int, array{code: string, theme: string, title: string, description: string,
      *     annex_a: string, rank: int, is_removed: int, oscal_id?: string, oscal_parent?: string,
-     *     oscal_params?: string}> $existing id => exigence enregistrée
+     *     oscal_params?: string, levels?: string}> $existing id => exigence enregistrée
      * @param list<array{line: int, code: string, theme: string, title: string, description: string,
-     *     annex_a: list<string>, oscal_id?: string, oscal_parent?: string, oscal_params?: string}> $rows
+     *     annex_a: list<string>, oscal_id?: string, oscal_parent?: string, oscal_params?: string,
+     *     levels?: string}> $rows
      *     lignes valides du fichier
      * @return list<array{action: string, id: int, code: string, title: string, line: int,
      *     fields: array<string, string|int>, changed: list<string>}>
@@ -72,7 +73,7 @@ final class CustomFrameworkSync
                 'annex_a'     => self::encodeAnnexA($row['annex_a']),
                 'rank'        => $rank + 1,
             ];
-            foreach (self::OSCAL_FIELDS as $field) {
+            foreach ([...self::OSCAL_FIELDS, 'levels'] as $field) {
                 if (array_key_exists($field, $row)) {
                     $fields[$field] = (string) $row[$field];
                 }

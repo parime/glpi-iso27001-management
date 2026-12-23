@@ -289,4 +289,113 @@ trait EdrProposalWorkflow
             array_map(static fn (string $code): string => static::errorLabel($code), static::ERROR_CODES)
         );
     }
+
+    /**
+     * Issue #850 : enregistre un poste lu par la console (clé : $keyColumn), nouveau ou connu.
+     * Renvoie son identifiant et s'il est nouveau.
+     *
+     * @param array<string, mixed> $row
+     * @return array{id: int, new: bool}
+     */
+    protected static function upsertEdrAgent(string $keyColumn, array $row): array
+    {
+        global $DB;
+
+        $known = $DB->request([
+            'SELECT' => ['id'],
+            'FROM'   => static::AGENTS_TABLE,
+            'WHERE'  => [$keyColumn => $row[$keyColumn]],
+        ])->current();
+        if ($known === null) {
+            $DB->insert(static::AGENTS_TABLE, $row);
+
+            return ['id' => (int) $DB->insertId(), 'new' => true];
+        }
+        $DB->update(static::AGENTS_TABLE, $row, ['id' => (int) $known['id']]);
+
+        return ['id' => (int) $known['id'], 'new' => false];
+    }
+
+    /**
+     * Issue #850 : après une liste complète, oublie les postes que la console n'a plus.
+     *
+     * @param list<int> $kept
+     */
+    protected static function forgetUnseenAgents(array $kept): void
+    {
+        global $DB;
+
+        $DB->delete(static::AGENTS_TABLE, $kept !== [] ? ['NOT' => ['id' => $kept]] : ['id' => ['>', 0]]);
+    }
+
+    /**
+     * Issue #850 : bilan d'une liste (lecture du client et nombre de nouveautés).
+     *
+     * @param array{items: int, complete: bool, error: string} $fetch
+     * @return array{items: int, new: int, complete: bool, error: string}
+     */
+    protected static function edrStepResult(array $fetch, int $new): array
+    {
+        return ['new' => $new] + array_intersect_key($fetch, ['items' => 0, 'complete' => 0, 'error' => 0]);
+    }
+
+    /**
+     * Issue #850 : identifiant d'alerte déjà connu, ici ou dans l'import EDR par fichier.
+     */
+    protected static function isKnownEdrAlert(string $alertId): bool
+    {
+        return countElementsInTable(static::getTable(), ['external_id' => $alertId]) > 0
+            || countElementsInTable(SecurityIncidentEdrImport::getAlertsTable(), ['alert_id' => $alertId]) > 0;
+    }
+
+    /**
+     * Issue #850 : enregistre une alerte comme proposition en attente.
+     *
+     * @param array<string, string> $proposal champs de l'import EDR (hostname compris)
+     */
+    protected static function storeEdrProposal(array $proposal, string $alertId, string $vendor, int $computerId): bool
+    {
+        global $DB;
+
+        $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
+        $title = $proposal['title'] !== '' ? $proposal['title'] : $vendor . ': ' . $proposal['hostname'];
+        $row = [
+            'external_id'   => $alertId,
+            'kind'          => 'alert',
+            'name'          => mb_substr($title, 0, 255),
+            'detected_at'   => EdrCsvImport::parseDate($proposal['detected_at']),
+            'severity'      => EdrCsvImport::severity($proposal['severity']),
+            'agent_id'      => mb_substr($proposal['agent_id'], 0, 64),
+            'computers_id'  => $computerId,
+            'entities_id'   => static::entityFor($computerId),
+            'data'          => (string) json_encode($proposal, JSON_UNESCAPED_UNICODE),
+            'status'        => static::STATUS_PENDING,
+            'date_creation' => $now,
+            'date_mod'      => $now,
+        ];
+        foreach (['hostname', 'username'] as $field) {
+            $row[$field] = mb_substr($proposal[$field], 0, 255);
+        }
+
+        return $DB->insert(static::getTable(), $row) !== false;
+    }
+
+    /**
+     * Issue #850 : messages d'une lecture demandée à la main (bilan, puis chaque erreur une fois).
+     *
+     * @param array<string, array{items: int, new: int, complete: bool, error: string}> $steps
+     */
+    protected static function reportEdrRun(array $steps, string $summary, string $skipped): void
+    {
+        $problems = [];
+        foreach ($steps as $step) {
+            if ($step['error'] !== '' && $step['error'] !== $skipped) {
+                $problems[$step['error']] = static::errorLabel($step['error']);
+            }
+        }
+        Session::addMessageAfterRedirect(htmlescape($summary), false, $problems === [] ? INFO : WARNING);
+        foreach ($problems as $label) {
+            Session::addMessageAfterRedirect(htmlescape($label), false, WARNING);
+        }
+    }
 }

@@ -20,6 +20,7 @@ use Glpi\Exception\Http\BadRequestHttpException;
 use GlpiPlugin\Grcmanager\PhysicalSecurity;
 use GlpiPlugin\Grcmanager\PhysicalSecurityAssessment;
 use GlpiPlugin\Grcmanager\PhysicalSecurityCheck;
+use GlpiPlugin\Grcmanager\PhysicalSecurityTapa;
 use GlpiPlugin\Grcmanager\PhysicalSecurityZone;
 
 // Issue #778 : évaluation de la sécurité physique d'un site, ses lignes A.7.x et ses zones. Chaque
@@ -44,7 +45,7 @@ if (isset($_POST['add'])) {
     Html::back();
 } elseif (
     isset($_POST['save_check']) || isset($_POST['add_zone']) || isset($_POST['save_zone'])
-    || isset($_POST['delete_zone'])
+    || isset($_POST['delete_zone']) || isset($_POST['save_tapa'])
 ) {
     $assessmentId = (int) ($_POST[PhysicalSecurityAssessment::FK] ?? 0);
     if ($assessmentId <= 0 || !$item->getFromDB($assessmentId)) {
@@ -56,6 +57,23 @@ if (isset($_POST['add'])) {
             throw new BadRequestHttpException();
         }
         Session::addMessageAfterRedirect(htmlescape(__('Control saved.', 'grcmanager')));
+    } elseif (isset($_POST['save_tapa'])) {
+        // Issue #1509 : norme TAPA active et accès à cette norme, en plus du droit de l'évaluation.
+        if (!PhysicalSecurityTapa::isAvailable()) {
+            throw new AccessDeniedHttpException();
+        }
+        if (PhysicalSecurityTapa::save($item, $_POST)) {
+            Session::addMessageAfterRedirect(htmlescape(__('TAPA certification saved.', 'grcmanager')));
+        } else {
+            Session::addMessageAfterRedirect(
+                htmlescape(__(
+                    'Self-certification only leads to level C: choose level C or another scheme.',
+                    'grcmanager'
+                )),
+                false,
+                ERROR
+            );
+        }
     } elseif (isset($_POST['add_zone'])) {
         if (!PhysicalSecurityZone::addZone($item, $_POST)) {
             Session::addMessageAfterRedirect(htmlescape(__('Give the zone a name.', 'grcmanager')), false, ERROR);

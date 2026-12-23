@@ -21,6 +21,8 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\AssetSecurity;
 use Computer;
+use Config;
+use CronTask;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\BackupCoverage;
 use GlpiPlugin\Grcmanager\Compat\Http;
@@ -83,6 +85,8 @@ final class VeeamConnectorBlock extends ConfigBlock
                 'api_versions' => VeeamClient::API_VERSIONS,
                 'deprecated'   => VeeamClient::DEPRECATED_API_VERSIONS,
                 'has_password' => VeeamConfig::hasPassword(),
+                // Issue #958 : lecture planifiée (action automatique), entité et dernier passage.
+                'schedule'     => self::scheduleData(),
                 // Issue #1735 : appel direct, sans le proxy de GLPI.
                 'bypass_proxy'     => VeeamConfig::bypassProxy(),
                 'proxy_configured' => Http::proxyConfigured(),
@@ -96,12 +100,17 @@ final class VeeamConnectorBlock extends ConfigBlock
 
     public static function handle(): bool
     {
-        if (!isset($_POST['save_veeam']) && !isset($_POST['test_veeam'])) {
+        if (!isset($_POST['save_veeam']) && !isset($_POST['test_veeam']) && !isset($_POST['save_veeam_schedule'])) {
             return false;
         }
         Session::checkRight(BackupCoverage::RIGHTNAME, UPDATE);
         Session::checkRight(Computer::$rightname, READ);
-        if (isset($_POST['save_veeam'])) {
+        if (isset($_POST['save_veeam_schedule'])) {
+            // Issue #958 : comme le dossier surveillé, une tâche sans session écrit dans une entité :
+            // droit de modifier la configuration de GLPI en plus.
+            Session::checkRight(Config::$rightname, UPDATE);
+            self::saveSchedule();
+        } elseif (isset($_POST['save_veeam'])) {
             self::save();
         } else {
             self::test();
@@ -109,6 +118,64 @@ final class VeeamConnectorBlock extends ConfigBlock
         MovedSettings::redirect(self::ANCHOR);
 
         return true;
+    }
+
+    /**
+     * Issue #958 : réglages et bilan de la lecture planifiée.
+     *
+     * @return array{enabled: bool, entity: int, entity_set: bool, can_edit: bool, last_date: string,
+     *     last_error: string, last_imported: int, cron_url: string}
+     */
+    private static function scheduleData(): array
+    {
+        global $CFG_GLPI;
+
+        $entity = VeeamConfig::scheduleEntity();
+        $last = VeeamConfig::lastScheduledRun();
+        $task = new CronTask();
+        $cronUrl = $task->getFromDBByCrit(['itemtype' => BackupCoverage::class, 'name' => BackupCoverage::CRON_VEEAM])
+            ? CronTask::getFormURLWithID($task->getID())
+            : (string) ($CFG_GLPI['root_doc'] ?? '') . '/front/crontask.php';
+
+        return [
+            'enabled'       => VeeamConfig::scheduleEnabled(),
+            'entity'        => max(0, $entity),
+            'entity_set'    => $entity >= 0,
+            'can_edit'      => (bool) Session::haveRight(Config::$rightname, UPDATE)
+                && (bool) Session::haveRight(BackupCoverage::RIGHTNAME, UPDATE),
+            'last_date'     => $last['date'] !== '' ? (string) Html::convDateTime($last['date']) : '',
+            'last_error'    => match ($last['error']) {
+                ''       => '',
+                'entity' => __(
+                    'The entity of the scheduled reading no longer exists: save the settings again.',
+                    'grcmanager'
+                ),
+                default  => BackupCoverage::veeamErrorMessage($last['error']),
+            },
+            'last_imported' => $last['imported'],
+            'cron_url'      => $cronUrl,
+        ];
+    }
+
+    private static function saveSchedule(): void
+    {
+        $saved = VeeamConfig::saveSchedule(
+            !empty($_POST['veeam_schedule_enabled']),
+            (int) ($_POST['veeam_schedule_entities_id'] ?? -1)
+        );
+        if (!$saved['saved']) {
+            Session::addMessageAfterRedirect(
+                htmlescape(__('Not saved: choose an entity you have access to.', 'grcmanager')),
+                false,
+                ERROR
+            );
+
+            return;
+        }
+        if ($saved['changes'] !== []) {
+            AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $saved['changes']]);
+        }
+        Session::addMessageAfterRedirect(htmlescape(__('Scheduled reading of Veeam saved.', 'grcmanager')));
     }
 
     /** Ancien envoi de front/backupcoverage.php, accepté pendant une version. */
