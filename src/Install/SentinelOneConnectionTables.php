@@ -76,7 +76,7 @@ final class SentinelOneConnectionTables
         $field = SentinelOneConnections::FIELD;
         foreach (self::LINKED as $table) {
             if ($DB->tableExists($table) && !$DB->fieldExists($table, $field)) {
-                $migration->addField($table, $field, 'fkey', ['comment' => 'Connexion (site) qui l a lue']);
+                $migration->addField($table, $field, 'fkey');
                 $migration->addKey($table, $field);
                 $migration->migrationOneTable($table);
             }

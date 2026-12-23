@@ -158,7 +158,12 @@ class SentinelOneAlert extends SentinelOneAlertBase
                 $volume += $step['items'];
                 if ($step['error'] !== '') {
                     // Nom du site, code d'erreur et libellé seulement : ni clé, ni adresse complète.
-                    $task->log(sprintf('SentinelOne [%s] %s: %s', $run['name'], $name, self::errorLabel($step['error'])));
+                    $task->log(sprintf(
+                        'SentinelOne [%s] %s: %s',
+                        $run['name'],
+                        $name,
+                        self::errorLabel($step['error'])
+                    ));
                 }
             }
         }
@@ -174,7 +179,8 @@ class SentinelOneAlert extends SentinelOneAlertBase
      *
      * @param (\Closure(array<string, mixed>): SentinelOneClient)|null $clientOf client d'une connexion
      *     (SentinelOneConnections::client() par défaut ; injectable pour les tests)
-     * @return array<int, array{name: string, steps: array<string, array{items: int, new: int, complete: bool, error: string}>}>
+     * @return array<int, array{name: string, steps: array<string, array{items: int, new: int,
+     *     complete: bool, error: string}>}>
      */
     public static function synchronizeAll(?\Closure $clientOf = null): array
     {
