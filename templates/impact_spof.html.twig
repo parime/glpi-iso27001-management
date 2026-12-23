@@ -27,7 +27,7 @@
          <div class="card-body text-muted"><i class="ti ti-circle-check me-1 text-green"></i>{{ __('No single point of failure detected. Classify the availability of critical assets and describe their dependencies for a complete analysis.', 'grcmanager') }}</div>
       {% else %}
          <table class="table table-vcenter card-table">
-            <thead><tr><th>{{ __('Single source', 'grcmanager') }}</th><th>{{ __('Critical items depending on it', 'grcmanager') }}</th><th></th></tr></thead>
+            <thead><tr><th>{{ __('Single source', 'grcmanager') }}</th><th>{{ __('Critical items depending on it', 'grcmanager') }}</th><th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
             <tbody>
             {% for p in points %}
                <tr>

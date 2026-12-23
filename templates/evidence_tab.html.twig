@@ -21,7 +21,7 @@
    <div class="alert alert-info">{{ __('No linked document: first add the evidence in the Documents tab.', 'grcmanager') }}</div>
 {% else %}
    <table class="table table-sm align-middle">
-      <thead><tr><th>{{ __('Document', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th><th>{{ __('Valid until', 'grcmanager') }}</th><th>{{ __('Recurring renewal', 'grcmanager') }}</th><th>{{ __('Renewal owner', 'grcmanager') }}</th><th></th></tr></thead>
+      <thead><tr><th>{{ __('Document', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th><th>{{ __('Valid until', 'grcmanager') }}</th><th>{{ __('Recurring renewal', 'grcmanager') }}</th><th>{{ __('Renewal owner', 'grcmanager') }}</th><th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
       <tbody>
          {% for doc in documents %}
             {% set form_id = 'grcmanager-evidence-' ~ doc.documents_id %}
