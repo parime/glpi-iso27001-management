@@ -1,0 +1,210 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "3 months by default, 12 at most."
+msgstr "3 meses por defecto, 12 como máximo."
+
+msgid "Add an indicator"
+msgstr "Añadir un indicador"
+
+msgid "Baseline date"
+msgstr "Fecha de referencia"
+
+msgid "Baseline value"
+msgstr "Valor de referencia"
+
+msgid "Better than the previous measurement"
+msgstr "Mejor que la medición anterior"
+
+msgid "Choose an objective you can view."
+msgstr "Elija un objetivo que pueda consultar."
+
+msgid "Creates a nonconformity attached to ISO 14001 (clause 9.1.1) to follow the corrective action. Save your changes first."
+msgstr "Crea una no conformidad vinculada a ISO 14001 (apartado 9.1.1) para seguir la acción correctiva. Guarde primero sus cambios."
+
+msgid "Data source and calculation"
+msgstr "Fuente de los datos y cálculo"
+
+msgid "E.g. MWh, m3, t, kg CO2e or a percentage. Use the same unit for every measurement."
+msgstr "Ej.: MWh, m3, t, kg CO2e o un porcentaje. Use la misma unidad en cada medición."
+
+msgid "E.g. electricity used by the data centre, share of waste recycled, water used per employee."
+msgstr "Ej.: electricidad consumida por el centro de datos, porcentaje de residuos reciclados, agua consumida por empleado."
+
+msgid "Emissions (greenhouse gases, air)"
+msgstr "Emisiones (gases de efecto invernadero, aire)"
+
+msgid "Energy"
+msgstr "Energía"
+
+msgid "Energy, water, waste, materials, emissions: values measured over time, targets and the environmental objectives they measure."
+msgstr "Energía, agua, residuos, materiales, emisiones: valores medidos en el tiempo, metas y los objetivos ambientales que miden."
+
+msgid "Environmental indicator"
+msgid_plural "Environmental indicators"
+msgstr[0] "Indicador ambiental"
+msgstr[1] "Indicadores ambientales"
+
+msgid "Environmental indicator: %s"
+msgstr "Indicador ambiental: %s"
+
+msgid "Environmental indicators to measure"
+msgstr "Indicadores ambientales por medir"
+
+msgid "Environmental management (ISO 14001): environmental aspects and impacts with their significance, the preparation of the response to environmental emergencies with its exercises, and the environmental performance indicators linked to the objectives."
+msgstr "Gestión ambiental (ISO 14001): aspectos e impactos ambientales con su significancia, preparación de la respuesta a las emergencias ambientales con sus ejercicios, e indicadores de desempeño ambiental vinculados a los objetivos."
+
+msgid "Environmental management system: environmental aspects and impacts, emergency preparedness and environmental performance indicators."
+msgstr "Sistema de gestión ambiental: aspectos e impactos ambientales, preparación ante emergencias e indicadores de desempeño ambiental."
+
+msgid "Environmental performance indicators"
+msgstr "Indicadores de desempeño ambiental"
+
+msgid "Expected direction"
+msgstr "Sentido esperado"
+
+msgid "Follow this aspect with an indicator"
+msgstr "Seguir este aspecto con un indicador"
+
+msgid "Follows the environmental performance with figures: energy and water used, waste produced and recycled, materials, greenhouse gas emissions, and shows whether the environmental objectives are being reached."
+msgstr "Sigue el desempeño ambiental con cifras: energía y agua consumidas, residuos generados y reciclados, materiales, emisiones de gases de efecto invernadero, y muestra si se están alcanzando los objetivos ambientales."
+
+msgid "For each indicator, give its area, its unit, whether lower or higher is better, the aspect it follows and the objective it measures, the baseline and the target. Say where the figures come from and who measures them. At each measurement, replace the last value and its date: the previous value is kept for the trend and the value is added to the measurements of the objective."
+msgstr "Para cada indicador, indique su ámbito, su unidad, si es mejor que baje o que suba, el aspecto que sigue y el objetivo que mide, el valor de referencia y la meta. Indique de dónde proceden las cifras y quién las mide. En cada medición, sustituya el último valor y su fecha: el valor anterior se conserva para la tendencia y el valor se añade a las mediciones del objetivo."
+
+msgid "Give the date of the measurement with its value."
+msgstr "Indique la fecha de la medición junto con su valor."
+
+msgid "Give the value of the measurement with its date."
+msgstr "Indique el valor de la medición junto con su fecha."
+
+msgid "Higher is better"
+msgstr "Cuanto más alto, mejor"
+
+msgid "ISO 14001, clauses 6.2 (environmental objectives) and 9.1.1 (monitoring and measurement); EMAS Regulation (EC) No 1221/2009, Annex IV (public reference for the core indicators)"
+msgstr "ISO 14001, apartados 6.2 (objetivos ambientales) y 9.1.1 (seguimiento y medición); Reglamento EMAS (CE) n.º 1221/2009, anexo IV (referencia pública para los indicadores básicos)"
+
+msgid "Indicator"
+msgstr "Indicador"
+
+msgid "Indicators followed in your entities: %d"
+msgstr "Indicadores seguidos en sus entidades: %d"
+
+msgid "Indicators without an objective"
+msgstr "Indicadores sin objetivo"
+
+msgid "Land use and biodiversity"
+msgstr "Uso del suelo y biodiversidad"
+
+msgid "Last value: %1$s %2$s on %3$s"
+msgstr "Último valor: %1$s %2$s el %3$s"
+
+msgid "Link an existing nonconformity when a target is missed or a measurement was not made."
+msgstr "Vincule una no conformidad existente cuando no se alcanza una meta o no se realizó una medición."
+
+msgid "Lower is better"
+msgstr "Cuanto más bajo, mejor"
+
+msgid "Materials"
+msgstr "Materiales"
+
+msgid "Measure every (months)"
+msgstr "Medición cada (meses)"
+
+msgid "Measured on"
+msgstr "Medido el"
+
+msgid "Measurement"
+msgstr "Medición"
+
+msgid "Measurement added to the objective %s."
+msgstr "Medición añadida al objetivo %s."
+
+msgid "Measurement overdue"
+msgstr "Medición vencida"
+
+msgid "Measurements never made or overdue"
+msgstr "Mediciones nunca realizadas o vencidas"
+
+msgid "Name the indicator."
+msgstr "Indique el nombre del indicador."
+
+msgid "Never measured"
+msgstr "Nunca medido"
+
+msgid "Next measurement"
+msgstr "Próxima medición"
+
+msgid "Next measurement by %s"
+msgstr "Próxima medición antes del %s"
+
+msgid "No numeric target"
+msgstr "Sin objetivo numérico"
+
+msgid "Objective and target"
+msgstr "Objetivo y meta"
+
+msgid "Previous value: %s"
+msgstr "Valor anterior: %s"
+
+msgid "Reached when the last value is at or below the target (lower is better) or at or above it (higher is better)."
+msgstr "Alcanzada cuando el último valor es igual o inferior a la meta (cuanto más bajo, mejor) o igual o superior a ella (cuanto más alto, mejor)."
+
+msgid "Responsible for the measurement"
+msgstr "Responsable de la medición"
+
+msgid "Same as the previous measurement"
+msgstr "Igual que la medición anterior"
+
+msgid "Significant aspects without an indicator"
+msgstr "Aspectos significativos sin indicador"
+
+msgid "State: %s"
+msgstr "Estado: %s"
+
+msgid "Target not reached"
+msgstr "Objetivo no alcanzado"
+
+msgid "Target of the objective: %s"
+msgstr "Meta del objetivo: %s"
+
+msgid "Target: %1$s %2$s (%3$s)"
+msgstr "Objetivo: %1$s %2$s (%3$s)"
+
+msgid "Targets not reached"
+msgstr "Metas no alcanzadas"
+
+msgid "The aspect of the register that this indicator follows, usually a significant one."
+msgstr "El aspecto del registro que sigue este indicador, normalmente uno significativo."
+
+msgid "The core areas of the EMAS regulation: energy, materials, water, waste, land use and biodiversity, emissions."
+msgstr "Los ámbitos básicos del Reglamento EMAS: energía, materiales, agua, residuos, uso del suelo y biodiversidad, emisiones."
+
+msgid "The date of the measurement cannot be in the future."
+msgstr "La fecha de la medición no puede ser futura."
+
+msgid "The environmental objective that this indicator measures. Each new value is also added to the measurements of the objective when you can modify it."
+msgstr "El objetivo ambiental que mide este indicador. Cada nuevo valor también se añade a las mediciones del objetivo si puede modificarlo."
+
+msgid "The starting point the progress is measured from."
+msgstr "El punto de partida desde el que se mide el progreso."
+
+msgid "This value is too large."
+msgstr "Este valor es demasiado grande."
+
+msgid "To record a new measurement, replace the value and its date: the previous value is kept to show the trend."
+msgstr "Para registrar una nueva medición, sustituya el valor y su fecha: el valor anterior se conserva para mostrar la tendencia."
+
+msgid "Waste"
+msgstr "Residuos"
+
+msgid "Water"
+msgstr "Agua"
+
+msgid "Where the figures come from and how they are calculated, so that the next person measures the same way. E.g. energy supplier invoices, waste collection slips, meter readings."
+msgstr "De dónde proceden las cifras y cómo se calculan, para que la siguiente persona mida de la misma forma. Ej.: facturas del proveedor de energía, albaranes de recogida de residuos, lecturas de contadores."
+
+msgid "Worse than the previous measurement"
+msgstr "Peor que la medición anterior"

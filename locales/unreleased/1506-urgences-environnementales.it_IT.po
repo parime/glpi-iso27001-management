@@ -56,9 +56,6 @@ msgstr "Situazioni di emergenza ambientale (sversamento, perdita, incendio, allu
 msgid "Environmental emergency: %s"
 msgstr "Emergenza ambientale: %s"
 
-msgid "Environmental management (ISO 14001): environmental aspects and impacts with their significance, and the preparation of the response to environmental emergencies with its exercises."
-msgstr "Gestione ambientale (ISO 14001): aspetti e impatti ambientali con la loro significatività, e preparazione della risposta alle emergenze ambientali con le relative esercitazioni."
-
 msgid "Exercise due within 30 days"
 msgstr "Esercitazione da svolgere entro 30 giorni"
 

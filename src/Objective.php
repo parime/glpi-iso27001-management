@@ -57,7 +57,19 @@ use Session;
 class Objective extends ObjectiveBase
 {
     // Issue #1529 : filtré par les normes de la session (ItemStandard).
-    use StandardFilteredTrait;
+    use StandardFilteredTrait {
+        cleanDBonPurge as private purgeStandardLinks;
+    }
+
+    /**
+     * Issue #1506 (lot 3) : un objectif supprimé n'est plus cité par les indicateurs environnementaux
+     * qui y étaient rattachés ; puis les rattachements aux normes (StandardFilteredTrait).
+     */
+    public function cleanDBonPurge()
+    {
+        EnvironmentalIndicator::forgetObjective((int) $this->getID());
+        $this->purgeStandardLinks();
+    }
 
     public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
