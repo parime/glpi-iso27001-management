@@ -41,33 +41,15 @@ final class EsetProtectTables implements FeatureTables
     {
         global $DB;
 
-        if (!$DB->tableExists(self::ALERTS)) {
-            $DB->doQuery("CREATE TABLE `" . self::ALERTS . "` (
-                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
-                `external_id` varchar(64) NOT NULL DEFAULT '' COMMENT 'uuid ESET de la detection (anti-doublon)',
-                `kind` varchar(10) NOT NULL DEFAULT 'alert',
-                `name` varchar(255) NOT NULL DEFAULT '',
-                `detected_at` timestamp NULL DEFAULT NULL,
-                `severity` varchar(10) NOT NULL DEFAULT 'minor',
-                `hostname` varchar(255) NOT NULL DEFAULT '',
-                `username` varchar(255) NOT NULL DEFAULT '',
-                `agent_id` varchar(64) NOT NULL DEFAULT '' COMMENT 'context.deviceUuid = uuid du poste',
-                `computers_id` int {$keySign} NOT NULL DEFAULT 0,
-                `entities_id` int {$keySign} NOT NULL DEFAULT 0,
-                `is_recursive` tinyint NOT NULL DEFAULT 0,
-                `data` longtext COMMENT 'Champs lus dans l API (JSON), jamais modifies',
-                `status` varchar(10) NOT NULL DEFAULT 'pending' COMMENT 'pending, imported, ignored',
-                `plugin_grcmanager_securityincidents_id` int {$keySign} NOT NULL DEFAULT 0,
-                `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Qui a importe ou ecarte',
-                `date_creation` timestamp NULL DEFAULT NULL,
-                `date_mod` timestamp NULL DEFAULT NULL,
-                PRIMARY KEY (`id`),
-                UNIQUE KEY `external_id` (`external_id`),
-                KEY `status` (`status`),
-                KEY `entities_id` (`entities_id`),
-                KEY `computers_id` (`computers_id`)
-            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
-        }
+        EdrTableSchema::createProposalTable(
+            self::ALERTS,
+            64,
+            'context.deviceUuid = uuid du poste',
+            $keySign,
+            $charset,
+            $collation,
+            'uuid ESET de la detection (anti-doublon)'
+        );
         if (!$DB->tableExists(self::DEVICES)) {
             $DB->doQuery("CREATE TABLE `" . self::DEVICES . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,

@@ -179,13 +179,11 @@ class EsetProtectAlert extends EsetProtectAlertBase
      */
     public static function syncDevices(EsetProtectClient $client): array
     {
-        global $DB;
-
         $seen = [];
         $new = 0;
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
         $activeSince = date('Y-m-d H:i:s', strtotime($now) - EsetProtectConfig::ACTIVE_DAYS * 86400);
-        $onItems = static function (array $items) use (&$seen, &$new, $DB, $now, $activeSince): void {
+        $onItems = static function (array $items) use (&$seen, &$new, $now, $activeSince): void {
             foreach ($items as $item) {
                 $device = EsetProtectParser::device($item);
                 if ($device === null) {
@@ -197,7 +195,7 @@ class EsetProtectAlert extends EsetProtectAlertBase
                 }
                 $lastSeen = EdrCsvImport::parseDate($device['last_sync']);
                 $enrolled = !in_array($device['enrollment'], ['pending', 'failed'], true);
-                $row = [
+                $saved = self::upsertEdrAgent('device_uuid', [
                     'device_uuid'   => $device['device_uuid'],
                     'computer_name' => $device['computer_name'],
                     'display_name'  => $device['display_name'],
@@ -213,33 +211,17 @@ class EsetProtectAlert extends EsetProtectAlertBase
                     'computers_id'  => $computerId,
                     'entities_id'   => self::entityFor($computerId),
                     'date_mod'      => $now,
-                ];
-                $existing = $DB->request([
-                    'SELECT' => ['id'],
-                    'FROM'   => self::AGENTS_TABLE,
-                    'WHERE'  => ['device_uuid' => $device['device_uuid']],
-                ])->current();
-                if ($existing !== null) {
-                    $DB->update(self::AGENTS_TABLE, $row, ['id' => (int) $existing['id']]);
-                    $seen[] = (int) $existing['id'];
-                } else {
-                    $DB->insert(self::AGENTS_TABLE, $row);
-                    $seen[] = (int) $DB->insertId();
-                    $new++;
-                }
+                ]);
+                $seen[] = $saved['id'];
+                $new += $saved['new'] ? 1 : 0;
             }
         };
         $fetch = $client->fetchAll('devices', [], $onItems);
         if ($fetch['complete']) {
-            $DB->delete(self::AGENTS_TABLE, $seen === [] ? ['id' => ['>', 0]] : ['NOT' => ['id' => $seen]]);
+            self::forgetUnseenAgents($seen);
         }
 
-        return [
-            'items'    => $fetch['items'],
-            'new'      => $new,
-            'complete' => $fetch['complete'],
-            'error'    => $fetch['error'],
-        ];
+        return self::edrStepResult($fetch, $new);
     }
 
     /**
@@ -275,12 +257,7 @@ class EsetProtectAlert extends EsetProtectAlertBase
             EsetProtectConfig::setDetectionsSince($latest);
         }
 
-        return [
-            'items'    => $fetch['items'],
-            'new'      => $new,
-            'complete' => $fetch['complete'],
-            'error'    => $fetch['error'],
-        ];
+        return self::edrStepResult($fetch, $new);
     }
 
     /**
@@ -291,40 +268,14 @@ class EsetProtectAlert extends EsetProtectAlertBase
      */
     public static function propose(array $proposal): bool
     {
-        global $DB;
-
         $alertId = mb_substr($proposal['alert_id'], 0, 64);
-        if (
-            countElementsInTable(self::getTable(), ['external_id' => $alertId]) > 0
-            || countElementsInTable(SecurityIncidentEdrImport::getAlertsTable(), ['alert_id' => $alertId]) > 0
-        ) {
+        if (self::isKnownEdrAlert($alertId)) {
             return false;
         }
         $device = self::deviceOf($proposal['agent_id']);
         $proposal['hostname'] = $device['computer_name'];
-        $computerId = $device['computers_id'];
-        $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
 
-        return $DB->insert(self::getTable(), [
-            'external_id'   => $alertId,
-            'kind'          => 'alert',
-            'name'          => mb_substr(
-                $proposal['title'] !== '' ? $proposal['title'] : 'ESET PROTECT: ' . $proposal['hostname'],
-                0,
-                255
-            ),
-            'detected_at'   => EdrCsvImport::parseDate($proposal['detected_at']),
-            'severity'      => EdrCsvImport::severity($proposal['severity']),
-            'hostname'      => mb_substr($proposal['hostname'], 0, 255),
-            'username'      => mb_substr($proposal['username'], 0, 255),
-            'agent_id'      => mb_substr($proposal['agent_id'], 0, 64),
-            'computers_id'  => $computerId,
-            'entities_id'   => self::entityFor($computerId),
-            'data'          => (string) json_encode($proposal, JSON_UNESCAPED_UNICODE),
-            'status'        => self::STATUS_PENDING,
-            'date_creation' => $now,
-            'date_mod'      => $now,
-        ]) !== false;
+        return self::storeEdrProposal($proposal, $alertId, 'ESET PROTECT', $device['computers_id']);
     }
 
     /**
@@ -482,18 +433,11 @@ class EsetProtectAlert extends EsetProtectAlertBase
             return;
         }
         $steps = self::synchronize(EsetProtectConfig::client());
-        $errors = array_filter(
-            array_column($steps, 'error'),
-            static fn (string $error): bool => $error !== '' && $error !== self::SKIPPED
-        );
-        Session::addMessageAfterRedirect(htmlescape(sprintf(
+        self::reportEdrRun($steps, sprintf(
             __('ESET PROTECT read: %1$d new detection(s) to review, %2$d managed computer(s).', 'grcmanager'),
             $steps['detections']['new'],
             $steps['devices']['items']
-        )), false, $errors === [] ? INFO : WARNING);
-        foreach (array_unique($errors) as $error) {
-            Session::addMessageAfterRedirect(htmlescape(self::errorLabel($error)), false, WARNING);
-        }
+        ), self::SKIPPED);
     }
 
     /**
