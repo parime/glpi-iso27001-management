@@ -28,7 +28,7 @@ use GlpiPlugin\Grcmanager\Services\Maturity\MaturityScore;
  * pleinement applicable exige une justification, et le taux se calcule comme pour l'Annexe A
  * (MaturityScore::implementationRate()).
  */
-final class AcnRules
+final class AcnRules implements NationalRegisterRules
 {
     public const APPLICABILITIES = ['yes', 'partial', 'no'];
     public const STATUSES = ['not_started', 'in_progress', 'implemented', 'verified'];

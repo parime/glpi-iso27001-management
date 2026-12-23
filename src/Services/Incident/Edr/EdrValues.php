@@ -41,6 +41,45 @@ final class EdrValues
     }
 
     /**
+     * Champ scalaire, booléens compris (true donne « 1 », false une chaîne vide), sans espaces aux
+     * bords ; '' sinon. Lecture des connecteurs Sophos Central, ESET PROTECT et SentinelOne.
+     *
+     * @param array<string, mixed> $data
+     */
+    public static function scalar(array $data, string $key): string
+    {
+        $value = $data[$key] ?? null;
+
+        return is_scalar($value) ? trim((string) $value) : '';
+    }
+
+    /**
+     * Objet JSON lu sous $key, [] s'il manque ou n'en est pas un.
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    public static function arr(array $data, string $key): array
+    {
+        $value = $data[$key] ?? null;
+
+        return is_array($value) ? $value : [];
+    }
+
+    /**
+     * Liste JSON lue sous $key, renumérotée ; [] si elle manque.
+     *
+     * @param array<string, mixed> $data
+     * @return list<mixed>
+     */
+    public static function items(array $data, string $key): array
+    {
+        $value = $data[$key] ?? null;
+
+        return is_array($value) ? array_values($value) : [];
+    }
+
+    /**
      * Textes coupés à MAX_LENGTH caractères.
      *
      * @param array<string, string> $values

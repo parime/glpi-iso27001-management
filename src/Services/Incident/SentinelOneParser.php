@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrValues;
+
 /**
  * Issue #707 : lecture des réponses de la Management API v2.1 de SentinelOne (menaces, alertes,
  * agents, vulnérabilités applicatives). Fonctions pures, sans base ni réseau : chaque objet est
@@ -42,7 +44,7 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
 final class SentinelOneParser
 {
     /** Longueur maximale gardée pour un champ texte (titre, ligne de commande...). */
-    public const MAX_LENGTH = 1000;
+    public const MAX_LENGTH = EdrValues::MAX_LENGTH;
 
     /**
      * Adresse de la console ramenée à « https://hôte[:port] » (sans chemin, ni identifiants, ni
@@ -106,28 +108,28 @@ final class SentinelOneParser
      */
     public static function threat(array $item, string $consoleUrl = ''): ?array
     {
-        $info = self::arr($item, 'threatInfo');
-        $realtime = self::arr($item, 'agentRealtimeInfo');
-        $detection = self::arr($item, 'agentDetectionInfo');
-        $id = self::str($item, 'id') ?: self::str($info, 'threatId');
+        $info = EdrValues::arr($item, 'threatInfo');
+        $realtime = EdrValues::arr($item, 'agentRealtimeInfo');
+        $detection = EdrValues::arr($item, 'agentDetectionInfo');
+        $id = EdrValues::scalar($item, 'id') ?: EdrValues::scalar($info, 'threatId');
         if ($id === '') {
             return null;
         }
-        $confidence = strtolower(self::str($info, 'confidenceLevel'));
-        [$tactics, $techniques] = self::mitre(self::list($item, 'indicators'));
-        $process = self::str($info, 'originatorProcess');
-        $arguments = self::str($info, 'maliciousProcessArguments');
+        $confidence = strtolower(EdrValues::scalar($info, 'confidenceLevel'));
+        [$tactics, $techniques] = self::mitre(EdrValues::items($item, 'indicators'));
+        $process = EdrValues::scalar($info, 'originatorProcess');
+        $arguments = EdrValues::scalar($info, 'maliciousProcessArguments');
 
-        return self::bounded([
+        return EdrValues::bounded([
             'kind'         => 'threat',
             'alert_id'     => $id,
-            'detected_at'  => self::str($info, 'createdAt') ?: self::str($info, 'identifiedAt'),
-            'title'        => self::str($info, 'threatName') ?: self::str($info, 'classification'),
-            'classification' => self::str($info, 'classification'),
-            'hostname'     => self::str($realtime, 'agentComputerName'),
-            'agent_id'     => self::str($realtime, 'agentId'),
-            'agent_uuid'   => self::str($realtime, 'agentUuid') ?: self::str($detection, 'agentUuid'),
-            'username'     => self::str($detection, 'agentLastLoggedInUserName'),
+            'detected_at'  => EdrValues::scalar($info, 'createdAt') ?: EdrValues::scalar($info, 'identifiedAt'),
+            'title'        => EdrValues::scalar($info, 'threatName') ?: EdrValues::scalar($info, 'classification'),
+            'classification' => EdrValues::scalar($info, 'classification'),
+            'hostname'     => EdrValues::scalar($realtime, 'agentComputerName'),
+            'agent_id'     => EdrValues::scalar($realtime, 'agentId'),
+            'agent_uuid'   => EdrValues::scalar($realtime, 'agentUuid') ?: EdrValues::scalar($detection, 'agentUuid'),
+            'username'     => EdrValues::scalar($detection, 'agentLastLoggedInUserName'),
             // Confiance de SentinelOne : « malicious » (menace confirmée) est critique, « suspicious » majeure.
             'severity'     => match ($confidence) {
                 'malicious'  => 'Critical',
@@ -137,16 +139,16 @@ final class SentinelOneParser
             'tactic'       => implode(', ', $tactics),
             'technique'    => implode(', ', $techniques),
             'command_line' => trim($process . ' ' . $arguments),
-            'sha256'       => self::hash(self::str($info, 'sha256'), 64),
-            'md5'          => self::hash(self::str($info, 'md5'), 32),
-            'file_name'    => self::str($info, 'filePath'),
-            'ip'           => self::str($detection, 'agentIpV4'),
+            'sha256'       => self::hash(EdrValues::scalar($info, 'sha256'), 64),
+            'md5'          => self::hash(EdrValues::scalar($info, 'md5'), 32),
+            'file_name'    => EdrValues::scalar($info, 'filePath'),
+            'ip'           => EdrValues::scalar($detection, 'agentIpV4'),
             'domain'       => '',
             'url'          => '',
             // #1084 : l'adresse d'une page de la console n'est pas décrite par l'API : lien vers
             // la console elle-même, l'identifiant de la menace se recherche dans sa liste.
             'console_url'  => $consoleUrl,
-            'status'       => self::str($info, 'incidentStatus'),
+            'status'       => EdrValues::scalar($info, 'incidentStatus'),
         ]);
     }
 
@@ -173,39 +175,39 @@ final class SentinelOneParser
      */
     public static function alert(array $item, string $consoleUrl = ''): ?array
     {
-        $alert = self::arr($item, 'alertInfo');
-        $rule = self::arr($item, 'ruleInfo');
-        $agent = self::arr($item, 'agentDetectionInfo');
-        $process = self::arr($item, 'sourceProcessInfo');
-        $target = self::arr($item, 'targetProcessInfo');
-        $id = self::str($alert, 'alertId');
+        $alert = EdrValues::arr($item, 'alertInfo');
+        $rule = EdrValues::arr($item, 'ruleInfo');
+        $agent = EdrValues::arr($item, 'agentDetectionInfo');
+        $process = EdrValues::arr($item, 'sourceProcessInfo');
+        $target = EdrValues::arr($item, 'targetProcessInfo');
+        $id = EdrValues::scalar($alert, 'alertId');
         if ($id === '') {
             return null;
         }
 
-        return self::bounded([
+        return EdrValues::bounded([
             'kind'         => 'alert',
             'alert_id'     => $id,
-            'detected_at'  => self::str($alert, 'createdAt') ?: self::str($alert, 'reportedAt'),
-            'title'        => self::str($rule, 'name'),
+            'detected_at'  => EdrValues::scalar($alert, 'createdAt') ?: EdrValues::scalar($alert, 'reportedAt'),
+            'title'        => EdrValues::scalar($rule, 'name'),
             'classification' => '',
-            'hostname'     => self::str($agent, 'name'),
+            'hostname'     => EdrValues::scalar($agent, 'name'),
             'agent_id'     => '',
-            'agent_uuid'   => self::str($agent, 'uuid'),
-            'username'     => self::str($process, 'user'),
-            'severity'     => self::str($rule, 'severity'),
+            'agent_uuid'   => EdrValues::scalar($agent, 'uuid'),
+            'username'     => EdrValues::scalar($process, 'user'),
+            'severity'     => EdrValues::scalar($rule, 'severity'),
             'tactic'       => '',
             'technique'    => '',
-            'command_line' => self::str($process, 'commandline'),
-            'sha256'       => self::hash(self::str($process, 'fileHashSha256'), 64),
-            'md5'          => self::hash(self::str($process, 'fileHashMd5'), 32),
-            'file_name'    => self::str($process, 'filePath') ?: self::str($target, 'tgtFilePath'),
-            'ip'           => self::str($alert, 'srcIp') ?: self::str($alert, 'dstIp'),
-            'domain'       => self::str($alert, 'dnsRequest'),
+            'command_line' => EdrValues::scalar($process, 'commandline'),
+            'sha256'       => self::hash(EdrValues::scalar($process, 'fileHashSha256'), 64),
+            'md5'          => self::hash(EdrValues::scalar($process, 'fileHashMd5'), 32),
+            'file_name'    => EdrValues::scalar($process, 'filePath') ?: EdrValues::scalar($target, 'tgtFilePath'),
+            'ip'           => EdrValues::scalar($alert, 'srcIp') ?: EdrValues::scalar($alert, 'dstIp'),
+            'domain'       => EdrValues::scalar($alert, 'dnsRequest'),
             'url'          => '',
             // Adresse d'une page de la console non décrite par l'API : lien vers la console.
             'console_url'  => $consoleUrl,
-            'status'       => self::str($alert, 'incidentStatus'),
+            'status'       => EdrValues::scalar($alert, 'incidentStatus'),
         ]);
     }
 
@@ -218,7 +220,7 @@ final class SentinelOneParser
      */
     public static function agent(array $item): ?array
     {
-        $id = self::str($item, 'id');
+        $id = EdrValues::scalar($item, 'id');
         if ($id === '') {
             return null;
         }
@@ -226,12 +228,12 @@ final class SentinelOneParser
 
         return [
             'agent_id'      => mb_substr($id, 0, 64),
-            'uuid'          => mb_substr(self::str($item, 'uuid'), 0, 64),
-            'computer_name' => mb_substr(self::str($item, 'computerName'), 0, 255),
-            'serial'        => mb_substr(self::str($item, 'serialNumber'), 0, 255),
+            'uuid'          => mb_substr(EdrValues::scalar($item, 'uuid'), 0, 64),
+            'computer_name' => mb_substr(EdrValues::scalar($item, 'computerName'), 0, 255),
+            'serial'        => mb_substr(EdrValues::scalar($item, 'serialNumber'), 0, 255),
             'is_active'     => $active === true || $active === 1 || $active === 'true',
-            'last_active'   => self::str($item, 'lastActiveDate'),
-            'os'            => mb_substr(self::str($item, 'osName'), 0, 255),
+            'last_active'   => EdrValues::scalar($item, 'lastActiveDate'),
+            'os'            => mb_substr(EdrValues::scalar($item, 'osName'), 0, 255),
         ];
     }
 
@@ -254,26 +256,29 @@ final class SentinelOneParser
      */
     public static function vulnerability(array $item): ?array
     {
-        $cve = strtoupper(self::str($item, 'cveId'));
-        if (preg_match('/^CVE-\d{4}-\d{4,}$/', $cve) !== 1 || strcasecmp(self::str($item, 'status'), 'Removed') === 0) {
+        $cve = strtoupper(EdrValues::scalar($item, 'cveId'));
+        if (
+            preg_match('/^CVE-\d{4}-\d{4,}$/', $cve) !== 1
+            || strcasecmp(EdrValues::scalar($item, 'status'), 'Removed') === 0
+        ) {
             return null;
         }
-        $score = self::str($item, 'baseScore');
-        $score = $score !== '' ? $score : self::str($item, 'nvdBaseScore');
+        $score = EdrValues::scalar($item, 'baseScore');
+        $score = $score !== '' ? $score : EdrValues::scalar($item, 'nvdBaseScore');
         $score = is_numeric($score) && (float) $score >= 0 && (float) $score <= 10 ? (float) $score : null;
 
         return [
             'cve'           => $cve,
-            'endpoint_id'   => mb_substr(self::str($item, 'endpointId'), 0, 64),
-            'endpoint_name' => mb_substr(self::str($item, 'endpointName'), 0, 255),
+            'endpoint_id'   => mb_substr(EdrValues::scalar($item, 'endpointId'), 0, 64),
+            'endpoint_name' => mb_substr(EdrValues::scalar($item, 'endpointName'), 0, 255),
             'application'   => mb_substr(
-                self::str($item, 'applicationName') ?: self::str($item, 'application'),
+                EdrValues::scalar($item, 'applicationName') ?: EdrValues::scalar($item, 'application'),
                 0,
                 255
             ),
-            'version'       => mb_substr(self::str($item, 'applicationVersion'), 0, 100),
+            'version'       => mb_substr(EdrValues::scalar($item, 'applicationVersion'), 0, 100),
             'score'         => $score,
-            'severity'      => mb_substr(strtolower(self::str($item, 'severity')), 0, 20),
+            'severity'      => mb_substr(strtolower(EdrValues::scalar($item, 'severity')), 0, 20),
         ];
     }
 
@@ -375,14 +380,14 @@ final class SentinelOneParser
             if (!is_array($indicator)) {
                 continue;
             }
-            foreach (self::list($indicator, 'tactics') as $tactic) {
+            foreach (EdrValues::items($indicator, 'tactics') as $tactic) {
                 if (!is_array($tactic)) {
                     continue;
                 }
-                $tactics[] = self::str($tactic, 'name');
-                foreach (self::list($tactic, 'techniques') as $technique) {
+                $tactics[] = EdrValues::scalar($tactic, 'name');
+                foreach (EdrValues::items($tactic, 'techniques') as $technique) {
                     if (is_array($technique)) {
-                        $techniques[] = self::str($technique, 'name');
+                        $techniques[] = EdrValues::scalar($technique, 'name');
                     }
                 }
             }
@@ -392,47 +397,10 @@ final class SentinelOneParser
         return [$clean($tactics), $clean($techniques)];
     }
 
-    /**
-     * @param array<string, string> $values
-     * @return array<string, string>
-     */
-    private static function bounded(array $values): array
-    {
-        return array_map(static fn (string $value): string => mb_substr($value, 0, self::MAX_LENGTH), $values);
-    }
-
     private static function hash(string $value, int $length): string
     {
         $value = strtolower($value);
 
         return preg_match('/^[a-f0-9]{' . $length . '}$/', $value) === 1 ? $value : '';
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     * @return array<string, mixed>
-     */
-    private static function arr(array $data, string $key): array
-    {
-        return is_array($data[$key] ?? null) ? $data[$key] : [];
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     * @return list<mixed>
-     */
-    private static function list(array $data, string $key): array
-    {
-        return is_array($data[$key] ?? null) ? array_values($data[$key]) : [];
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     */
-    private static function str(array $data, string $key): string
-    {
-        $value = $data[$key] ?? '';
-
-        return is_scalar($value) ? trim((string) $value) : '';
     }
 }

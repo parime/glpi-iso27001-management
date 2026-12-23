@@ -179,18 +179,16 @@ class SentinelOneAlert extends SentinelOneAlertBase
      */
     public static function syncAgents(SentinelOneClient $client): array
     {
-        global $DB;
-
         $seen = [];
         $new = 0;
-        $onItems = static function (array $items) use (&$seen, &$new, $DB): void {
+        $onItems = static function (array $items) use (&$seen, &$new): void {
             foreach ($items as $item) {
                 $agent = SentinelOneParser::agent($item);
                 if ($agent === null) {
                     continue;
                 }
                 $computerId = self::matchComputer($agent['computer_name'], $agent['serial']);
-                $row = [
+                $saved = self::upsertEdrAgent('agent_id', [
                     'agent_id'      => $agent['agent_id'],
                     'uuid'          => $agent['uuid'],
                     'computer_name' => $agent['computer_name'],
@@ -201,34 +199,18 @@ class SentinelOneAlert extends SentinelOneAlertBase
                     'computers_id'  => $computerId,
                     'entities_id'   => self::entityFor($computerId),
                     'date_mod'      => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-                ];
-                $existing = $DB->request([
-                    'SELECT' => ['id'],
-                    'FROM'   => self::AGENTS_TABLE,
-                    'WHERE'  => ['agent_id' => $agent['agent_id']],
-                ])->current();
-                if ($existing !== null) {
-                    $DB->update(self::AGENTS_TABLE, $row, ['id' => (int) $existing['id']]);
-                    $seen[] = (int) $existing['id'];
-                } else {
-                    $DB->insert(self::AGENTS_TABLE, $row);
-                    $seen[] = (int) $DB->insertId();
-                    $new++;
-                }
+                ]);
+                $seen[] = $saved['id'];
+                $new += $saved['new'] ? 1 : 0;
             }
         };
         $fetch = $client->fetchAll('agents', ['limit' => '1000'], $onItems);
         // Liste complète : les agents disparus de la console sont oubliés.
         if ($fetch['complete']) {
-            $DB->delete(self::AGENTS_TABLE, $seen === [] ? ['id' => ['>', 0]] : ['NOT' => ['id' => $seen]]);
+            self::forgetUnseenAgents($seen);
         }
 
-        return [
-            'items'    => $fetch['items'],
-            'new'      => $new,
-            'complete' => $fetch['complete'],
-            'error'    => $fetch['error'],
-        ];
+        return self::edrStepResult($fetch, $new);
     }
 
     /**
@@ -273,12 +255,7 @@ class SentinelOneAlert extends SentinelOneAlertBase
             SentinelOneConfig::setSince($list, $latest);
         }
 
-        return [
-            'items'    => $fetch['items'],
-            'new'      => $new,
-            'complete' => $fetch['complete'],
-            'error'    => $fetch['error'],
-        ];
+        return self::edrStepResult($fetch, $new);
     }
 
     /**
@@ -288,13 +265,8 @@ class SentinelOneAlert extends SentinelOneAlertBase
      */
     public static function propose(array $proposal): bool
     {
-        global $DB;
-
         $alertId = mb_substr($proposal['alert_id'], 0, 64);
-        if (
-            countElementsInTable(self::getTable(), ['external_id' => $alertId]) > 0
-            || countElementsInTable(SecurityIncidentEdrImport::getAlertsTable(), ['alert_id' => $alertId]) > 0
-        ) {
+        if (self::isKnownEdrAlert($alertId)) {
             return false;
         }
         $computerId = self::computerOfAgent($proposal['agent_id']);
@@ -306,26 +278,13 @@ class SentinelOneAlert extends SentinelOneAlertBase
             $computerId = self::matchComputer($proposal['hostname'], '');
         }
 
-        return $DB->insert(self::getTable(), [
-            'external_id'   => $alertId,
-            'kind'          => $proposal['kind'] === 'alert' ? 'alert' : 'threat',
-            'name'          => mb_substr(
-                $proposal['title'] !== '' ? $proposal['title'] : 'SentinelOne: ' . $proposal['hostname'],
-                0,
-                255
-            ),
-            'detected_at'   => EdrCsvImport::parseDate($proposal['detected_at']),
-            'severity'      => EdrCsvImport::severity($proposal['severity']),
-            'hostname'      => mb_substr($proposal['hostname'], 0, 255),
-            'username'      => mb_substr($proposal['username'], 0, 255),
-            'agent_id'      => mb_substr($proposal['agent_id'], 0, 64),
-            'computers_id'  => $computerId,
-            'entities_id'   => self::entityFor($computerId),
-            'data'          => (string) json_encode($proposal, JSON_UNESCAPED_UNICODE),
-            'status'        => self::STATUS_PENDING,
-            'date_creation' => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-            'date_mod'      => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-        ]) !== false;
+        return self::storeEdrProposal(
+            $proposal,
+            $alertId,
+            'SentinelOne',
+            $computerId,
+            $proposal['kind'] === 'alert' ? 'alert' : 'threat'
+        );
     }
 
     /**
@@ -403,12 +362,7 @@ class SentinelOneAlert extends SentinelOneAlertBase
             $DB->delete(self::VULNERABILITIES_TABLE, $seen === [] ? ['id' => ['>', 0]] : ['NOT' => ['id' => $seen]]);
         }
 
-        return [
-            'items'    => $fetch['items'],
-            'new'      => $new,
-            'complete' => $fetch['complete'],
-            'error'    => $fetch['error'],
-        ];
+        return self::edrStepResult($fetch, $new);
     }
 
     private static function computerOfAgent(string $agentId): int
@@ -521,11 +475,7 @@ class SentinelOneAlert extends SentinelOneAlertBase
             return;
         }
         $steps = self::synchronize(SentinelOneConfig::client());
-        $errors = array_filter(
-            array_column($steps, 'error'),
-            static fn (string $error): bool => $error !== '' && $error !== self::SKIPPED
-        );
-        Session::addMessageAfterRedirect(htmlescape(sprintf(
+        self::reportEdrRun($steps, sprintf(
             __(
                 'SentinelOne read: %1$d new alert(s) to review, %2$d agent(s), %3$d '
                     . 'application vulnerabilities.',
@@ -534,10 +484,7 @@ class SentinelOneAlert extends SentinelOneAlertBase
             $steps['threats']['new'] + $steps['alerts']['new'],
             $steps['agents']['items'],
             $steps['vulnerabilities']['items']
-        )), false, $errors === [] ? INFO : WARNING);
-        foreach (array_unique($errors) as $error) {
-            Session::addMessageAfterRedirect(htmlescape(self::errorLabel($error)), false, WARNING);
-        }
+        ), self::SKIPPED);
     }
 
     /**

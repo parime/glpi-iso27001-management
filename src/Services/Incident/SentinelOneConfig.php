@@ -19,9 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
-use Config;
-use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
 
 /**
@@ -75,14 +74,14 @@ final class SentinelOneConfig
 
     public static function isEnabled(): bool
     {
-        return (self::values()[self::ENABLED_KEY] ?? '0') === '1';
+        return self::store()->isOn(self::ENABLED_KEY);
     }
 
     /** Adresse de la console enregistrée, normalisée (vide si absente ou refusée). */
     public static function url(): string
     {
         return SentinelOneParser::normalizeConsoleUrl(
-            (string) (self::values()[self::URL_KEY] ?? ''),
+            self::store()->text(self::URL_KEY),
             Http::allowsPrivateNetworks()
         ) ?? '';
     }
@@ -90,19 +89,17 @@ final class SentinelOneConfig
     /** Adresse telle qu'enregistrée, pour le formulaire. */
     public static function rawUrl(): string
     {
-        return (string) (self::values()[self::URL_KEY] ?? '');
+        return self::store()->text(self::URL_KEY);
     }
 
     public static function hasToken(): bool
     {
-        return (self::values()[self::TOKEN_KEY] ?? '') !== '';
+        return self::store()->text(self::TOKEN_KEY) !== '';
     }
 
     public static function token(): string
     {
-        $stored = (string) (self::values()[self::TOKEN_KEY] ?? '');
-
-        return $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored);
+        return self::store()->decrypted(self::TOKEN_KEY);
     }
 
     /** Adresse et jeton présents : la connexion peut être testée. */
@@ -113,13 +110,13 @@ final class SentinelOneConfig
 
     public static function entityId(): int
     {
-        return max(0, (int) (self::values()[self::ENTITY_KEY] ?? 0));
+        return self::store()->positive(self::ENTITY_KEY);
     }
 
     /** Criticité minimale des vulnérabilités importées ('' : toutes, comportement par défaut). */
     public static function minSeverity(): string
     {
-        $value = (string) (self::values()[self::MIN_SEVERITY_KEY] ?? '');
+        $value = self::store()->text(self::MIN_SEVERITY_KEY);
 
         return in_array($value, SentinelOneParser::SEVERITY_LEVELS, true) ? $value : '';
     }
@@ -127,7 +124,7 @@ final class SentinelOneConfig
     /** Enregistre la criticité minimale ; une valeur inconnue revient à « toutes ». */
     public static function setMinSeverity(string $minSeverity): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [
+        self::store()->write([
             self::MIN_SEVERITY_KEY => in_array($minSeverity, SentinelOneParser::SEVERITY_LEVELS, true)
                 ? $minSeverity
                 : '',
@@ -137,13 +134,13 @@ final class SentinelOneConfig
     /** Délai d'attente des requêtes, en secondes (20 par défaut). */
     public static function timeout(): int
     {
-        return SentinelOneClient::normalizeTimeout(self::values()[self::TIMEOUT_KEY] ?? '');
+        return SentinelOneClient::normalizeTimeout(self::store()->text(self::TIMEOUT_KEY));
     }
 
     /** Enregistre le délai d'attente, ramené dans ses bornes. */
     public static function setTimeout(mixed $seconds): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [
+        self::store()->write([
             self::TIMEOUT_KEY => (string) SentinelOneClient::normalizeTimeout($seconds),
         ]);
     }
@@ -156,7 +153,7 @@ final class SentinelOneConfig
     public static function since(string $list): string
     {
         $key = $list === 'alerts' ? self::ALERTS_SINCE_KEY : self::THREATS_SINCE_KEY;
-        $value = (string) (self::values()[$key] ?? '');
+        $value = self::store()->text($key);
 
         return $value !== ''
             ? $value
@@ -165,7 +162,7 @@ final class SentinelOneConfig
 
     public static function setSince(string $list, string $date): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [
+        self::store()->write([
             ($list === 'alerts' ? self::ALERTS_SINCE_KEY : self::THREATS_SINCE_KEY) => $date,
         ]);
     }
@@ -175,9 +172,7 @@ final class SentinelOneConfig
      */
     public static function lastRun(): ?array
     {
-        $run = json_decode((string) (self::values()[self::LAST_RUN_KEY] ?? ''), true);
-
-        return is_array($run) && isset($run['date'], $run['steps']) && is_array($run['steps']) ? $run : null;
+        return self::store()->run(self::LAST_RUN_KEY);
     }
 
     /**
@@ -185,10 +180,7 @@ final class SentinelOneConfig
      */
     public static function setLastRun(array $steps): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [self::LAST_RUN_KEY => (string) json_encode([
-            'date'  => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-            'steps' => $steps,
-        ])]);
+        self::store()->writeRun(self::LAST_RUN_KEY, $steps);
     }
 
     /**
@@ -199,13 +191,7 @@ final class SentinelOneConfig
      */
     public static function saveChecks(array $results, string $date): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [
-            self::CHECKS_KEY => EdrPrerequisites::encode(
-                array_keys(SentinelOneClient::PREREQUISITES),
-                $results,
-                $date
-            ),
-        ]);
+        self::store()->writeChecks(self::CHECKS_KEY, SentinelOneClient::PREREQUISITES, $results, $date);
     }
 
     /**
@@ -216,10 +202,7 @@ final class SentinelOneConfig
      */
     public static function checks(): array
     {
-        return EdrPrerequisites::decode(
-            (string) (self::values()[self::CHECKS_KEY] ?? ''),
-            SentinelOneClient::PREREQUISITES
-        );
+        return self::store()->readChecks(self::CHECKS_KEY, SentinelOneClient::PREREQUISITES);
     }
 
     /** État affiché d'un code d'erreur de vérification. */
@@ -264,17 +247,14 @@ final class SentinelOneConfig
             $values[self::CHECKS_KEY] = '';
         }
         $values[self::ENABLED_KEY] = $enabled && $normalized !== null ? '1' : '0';
-        Config::setConfigurationValues(self::CONTEXT, $values);
+        self::store()->write($values);
 
         return $normalized !== null;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private static function values(): array
+    private static function store(): EdrConfigStore
     {
-        return Config::getConfigurationValues(self::CONTEXT, [
+        return new EdrConfigStore([
             self::ENABLED_KEY, self::URL_KEY, self::TOKEN_KEY, self::ENTITY_KEY,
             self::THREATS_SINCE_KEY, self::ALERTS_SINCE_KEY, self::LAST_RUN_KEY, self::MIN_SEVERITY_KEY,
             self::TIMEOUT_KEY, self::CHECKS_KEY,
