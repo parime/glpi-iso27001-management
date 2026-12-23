@@ -68,7 +68,13 @@ final class SentinelOneMultiSiteTest extends GrcmanagerIntegrationTestCase
         ]);
     }
 
-    private function connection(string $name, string $url, string $mockToken, int $entityId = 0, bool $active = true): int
+    private function connection(
+        string $name,
+        string $url,
+        string $mockToken,
+        int $entityId = 0,
+        bool $active = true
+    ): int
     {
         $this->tokens[$name] = $mockToken;
 
@@ -269,7 +275,9 @@ final class SentinelOneMultiSiteTest extends GrcmanagerIntegrationTestCase
         $branch = $this->connection('Agence', self::BASE2, MockSentinelOne::SITE2_TOKEN);
         SentinelOneAlert::synchronizeAll($this->clients());
 
-        $computers = static fn (?array $data): array => array_values(array_unique(array_column($data['rows'] ?? [], 'computers_id')));
+        $computers = static fn (?array $data): array => array_values(array_unique(
+            array_column($data['rows'] ?? [], 'computers_id')
+        ));
         $all = EndpointVulnerability::pageData(false, false, []);
         self::assertNotNull($all);
         self::assertSame([$branch => 'Agence', $head => 'Siège'], $all['sites']);

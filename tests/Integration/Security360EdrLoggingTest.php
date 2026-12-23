@@ -86,7 +86,15 @@ final class Security360EdrLoggingTest extends GrcmanagerIntegrationTestCase
     private function sentinelOneRead(): void
     {
         // Issue #1797 : connexion SentinelOne (une par site).
-        SentinelOneConnections::save(0, 'PHPU-1513', 'https://phpu1513.sentinelone.example.test', 'PHPU-1513-fake-token', false, 0, true);
+        SentinelOneConnections::save(
+            0,
+            'PHPU-1513',
+            'https://phpu1513.sentinelone.example.test',
+            'PHPU-1513-fake-token',
+            false,
+            0,
+            true
+        );
         SentinelOneConfig::setLastRun(['agents' => ['items' => 1, 'complete' => true, 'error' => '']]);
     }
 

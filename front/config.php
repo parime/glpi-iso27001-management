@@ -234,7 +234,11 @@ if (
             !empty($_POST['sentinelone_enabled'])
         );
         if ($saved['id'] === 0) {
-            Session::addMessageAfterRedirect(htmlescape(__('This connection no longer exists.', 'grcmanager')), false, ERROR);
+            Session::addMessageAfterRedirect(
+                htmlescape(__('This connection no longer exists.', 'grcmanager')),
+                false,
+                ERROR
+            );
         } elseif (!$saved['url_ok']) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'The console address was not saved: it must start with https:// and contain no user name or password.',

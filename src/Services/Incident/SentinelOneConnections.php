@@ -229,7 +229,11 @@ final class SentinelOneConnections
         if (self::find($id) === null) {
             return false;
         }
-        foreach ([\GlpiPlugin\Grcmanager\SentinelOneAlert::AGENTS_TABLE, \GlpiPlugin\Grcmanager\SentinelOneAlert::VULNERABILITIES_TABLE] as $table) {
+        $tables = [
+            \GlpiPlugin\Grcmanager\SentinelOneAlert::AGENTS_TABLE,
+            \GlpiPlugin\Grcmanager\SentinelOneAlert::VULNERABILITIES_TABLE,
+        ];
+        foreach ($tables as $table) {
             if ($DB->tableExists($table) && $DB->fieldExists($table, self::FIELD)) {
                 $DB->delete($table, [self::FIELD => $id]);
             }
