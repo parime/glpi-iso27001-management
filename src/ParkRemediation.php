@@ -22,6 +22,8 @@ namespace GlpiPlugin\Grcmanager;
 use Config;
 use GlpiPlugin\Grcmanager\Services\Classification\ClassificationLevels;
 use GlpiPlugin\Grcmanager\Services\Cve\ContextualSeverityRules as ContextRules;
+use GlpiPlugin\Grcmanager\Services\Cve\FixConfirmationRules;
+use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 use GlpiPlugin\Grcmanager\Services\Cve\RemediationRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Waiver\WaiverRules;
 use Html;
@@ -182,6 +184,7 @@ final class ParkRemediation
         $now = date('Y-m-d H:i:s');
         $changed = 0;
         $seen = [];
+        $scopes = [];
         // Issue #1621 : exclusions en vigueur, par entité.
         $excluded = ParkCveExclusion::activeKeys();
         foreach (ParkVulnerability::getVulnerabilityRows(false, []) as $row) {
@@ -221,30 +224,177 @@ final class ParkRemediation
                 $today,
                 $settings
             );
-            $fields = self::toColumns($next) + ['entities' => json_encode($entities)];
+            $fields = self::toColumns($next) + ['entities' => json_encode($entities)]
+                + self::observation($existing, $row, $today, $scopes);
             if ($existing === null) {
                 $DB->insert(self::TABLE, [
                     'plugin_grcmanager_canonicalproducts_id' => $row['canonical_id'],
                     'cve_id'                                 => $row['cve_id'],
+                    'date_observed'                          => $now,
                     'date_creation'                          => $now,
                     'date_mod'                               => $now,
                 ] + $fields);
                 $changed++;
             } elseif (self::differs($existing, $fields)) {
-                $DB->update(self::TABLE, $fields + ['date_mod' => $now], ['id' => $existing['id']]);
+                $DB->update(self::TABLE, $fields + ['date_observed' => $now, 'date_mod' => $now], [
+                    'id' => $existing['id'],
+                ]);
                 $changed++;
+            } elseif (self::observedBefore($existing, $now)) {
+                // Constat renouvelé : une correction ne sera confirmée que par un inventaire postérieur.
+                $DB->update(self::TABLE, ['date_observed' => $now], ['id' => $existing['id']]);
             }
         }
         // Issue #1621 : une CVE exclue (faux positif), dans au moins une entité, n'est pas marquée
-        // corrigée.
+        // corrigée. Une CVE disparue n'est corrigée que si l'inventaire le confirme
+        // (FixConfirmationRules) ; sinon sa correction reste à confirmer, ou elle est close quand
+        // la version touchée est toujours installée (la source ne la vise plus).
         foreach ($records as $key => $record) {
-            if (!isset($seen[$key]) && !isset($excluded[$key]) && $record['date_fixed'] === null) {
-                $DB->update(self::TABLE, ['date_fixed' => $today, 'date_mod' => $now], ['id' => $record['id']]);
+            if (
+                isset($seen[$key]) || isset($excluded[$key])
+                || $record['date_fixed'] !== null || $record['date_closed'] !== null
+            ) {
+                continue;
+            }
+            $fields = self::disappearance($record, $today);
+            if (self::differs($record, $fields)) {
+                $DB->update(self::TABLE, $fields + ['date_mod' => $now], ['id' => $record['id']]);
                 $changed++;
             }
         }
 
         return $changed;
+    }
+
+    /**
+     * Colonnes du constat d'une vulnérabilité présente : versions, systèmes visés et machines
+     * touchées (pour confirmer plus tard sa correction), et régression quand elle revient après
+     * une correction confirmée.
+     *
+     * @param array<string, mixed>|null $existing
+     * @param array<string, mixed> $row Ligne de ParkVulnerability::getVulnerabilityRows().
+     * @param array<string, list<string>> $scopes Machines déjà lues, par produit, versions et systèmes.
+     * @return array<string, mixed>
+     */
+    private static function observation(?array $existing, array $row, string $today, array &$scopes): array
+    {
+        $versions = array_values(array_unique(array_map('strval', $row['versions'])));
+        sort($versions);
+        $platforms = array_values(array_map('strval', $row['platforms'] ?? []));
+        $cacheKey = $row['canonical_id'] . "\0" . implode("\1", $versions) . "\0" . implode(',', $platforms);
+        if (!isset($scopes[$cacheKey])) {
+            $keys = [];
+            foreach (ParkVulnerabilitySync::machinesFor((int) $row['canonical_id'], $versions, [], $platforms) as $m) {
+                $keys[] = FixConfirmationRules::machineKey($m['itemtype'], $m['items_id']);
+            }
+            $keys = array_values(array_unique($keys));
+            sort($keys);
+            $scopes[$cacheKey] = $keys;
+        }
+        $fields = [
+            'scope'         => (string) json_encode([
+                'versions'  => $versions,
+                'platforms' => $platforms,
+                'machines'  => $scopes[$cacheKey],
+            ]),
+            'fix_confirmed' => 0,
+            'date_gone'     => null,
+            'date_closed'   => null,
+        ];
+        if ($existing !== null && FixConfirmationRules::isRegression($existing)) {
+            $fields['regressions'] = (int) $existing['regressions'] + 1;
+            $fields['date_regression'] = $today;
+        }
+
+        return $fields;
+    }
+
+    /**
+     * Colonnes d'une vulnérabilité qui n'est plus trouvée dans le parc : corrigée (confirmée par
+     * l'inventaire), correction non confirmée, ou close.
+     *
+     * @param array<string, mixed> $record
+     * @return array<string, mixed>
+     */
+    private static function disappearance(array $record, string $today): array
+    {
+        $scope = $record['scope'];
+        if ($scope === null) {
+            // Suivi antérieur à la confirmation (aucune machine connue) : comportement d'avant.
+            return ['date_fixed' => $today, 'fix_confirmed' => 0, 'date_gone' => null];
+        }
+        $stillInstalled = !(new CanonicalProduct())->getFromDB($record['canonical_id'])
+            || ($scope['versions'] !== [] && ParkVulnerabilitySync::machinesFor(
+                $record['canonical_id'],
+                $scope['versions'],
+                [],
+                $scope['platforms']
+            ) !== []);
+        $verdict = FixConfirmationRules::evaluate(
+            $stillInstalled,
+            $stillInstalled ? [] : self::assetsOf($scope['machines']),
+            (string) ($record['date_observed'] ?? ''),
+            $record['date_last_seen'],
+            $today
+        );
+
+        return match ($verdict['status']) {
+            FixConfirmationRules::CLOSED    => ['date_closed' => $today, 'date_gone' => null],
+            FixConfirmationRules::CONFIRMED => [
+                'date_fixed' => $verdict['date'], 'fix_confirmed' => 1, 'date_gone' => null,
+            ],
+            default                         => ['date_gone' => $record['date_gone'] ?? $today],
+        };
+    }
+
+    /**
+     * Lignes des actifs du dernier constat (null pour un actif qui n'existe plus), par clé « type:id ».
+     *
+     * @param list<string> $keys
+     * @return array<string, array<string, mixed>|null>
+     */
+    private static function assetsOf(array $keys): array
+    {
+        global $DB;
+
+        $ids = [];
+        $assets = [];
+        foreach ($keys as $key) {
+            $machine = FixConfirmationRules::parseMachineKey($key);
+            if ($machine === null || !is_a($machine['itemtype'], \CommonDBTM::class, true)) {
+                continue;
+            }
+            $assets[$key] = null;
+            $ids[$machine['itemtype']][] = $machine['items_id'];
+        }
+        foreach ($ids as $itemtype => $list) {
+            $table = $itemtype::getTable();
+            $select = ['id'];
+            foreach (['is_deleted', 'is_dynamic', 'last_inventory_update'] as $field) {
+                if ($DB->fieldExists($table, $field)) {
+                    $select[] = $field;
+                }
+            }
+            foreach (array_chunk($list, 500) as $chunk) {
+                foreach ($DB->request(['SELECT' => $select, 'FROM' => $table, 'WHERE' => ['id' => $chunk]]) as $row) {
+                    $assets[FixConfirmationRules::machineKey($itemtype, (int) $row['id'])] = $row;
+                }
+            }
+        }
+
+        return $assets;
+    }
+
+    /**
+     * Dernier constat enregistré il y a plus d'une heure (ou jamais) : à renouveler.
+     *
+     * @param array<string, mixed> $existing
+     */
+    private static function observedBefore(array $existing, string $now): bool
+    {
+        $observed = (string) ($existing['date_observed'] ?? '');
+
+        return $observed === '' || strtotime($observed) < strtotime($now) - HOUR_TIMESTAMP;
     }
 
     /**
@@ -289,6 +439,9 @@ final class ParkRemediation
                     'url'  => $canReadWaivers ? Waiver::getFormURLWithID($waiver['id']) : '',
                     'end'  => (string) Html::convDate($waiver['date_end']),
                 ],
+                // Revenue après une correction confirmée par l'inventaire.
+                'regression' => $record['date_regression'],
+                'regressions' => $record['regressions'],
             ];
         }
 
@@ -313,19 +466,36 @@ final class ParkRemediation
         $records = self::records();
         $waivers = self::waiversByCve(array_values(array_unique(array_column($records, 'cve_id'))));
         $states = [];
+        $unconfirmed = 0;
+        $regressions = 0;
+        $windowStart = date('Y-m-d', (int) strtotime($today . ' -' . Rules::WINDOW_DAYS . ' days'));
         foreach ($records as $record) {
+            // Close : la source ne vise plus la version installée, rien n'a été corrigé ni n'est ouvert.
+            if ($record['date_closed'] !== null) {
+                continue;
+            }
             if ($active !== [] && array_intersect($record['entities'], $active) === []) {
                 continue;
             }
             $waiver = $waivers[$record['cve_id']] ?? null;
             $states[] = Rules::state($record, $waiver['date_end'] ?? null, $today, $settings)
                 + ['date_fixed' => $record['date_fixed']];
+            if ($record['date_fixed'] === null && $record['date_gone'] !== null) {
+                $unconfirmed++;
+            }
+            if ($record['date_regression'] !== null && $record['date_regression'] > $windowStart) {
+                $regressions++;
+            }
         }
         $indicators = Rules::indicators($states, $today, $settings);
         $labels = self::getLevelLabels();
         foreach ($indicators['by_level'] as $level => $counts) {
             $indicators['by_level'][$level]['label'] = $labels[$level];
         }
+        // Disparues sans inventaire récent qui le confirme : toujours comptées comme ouvertes.
+        $indicators['unconfirmed'] = $unconfirmed;
+        $indicators['regressions'] = $regressions;
+        $indicators['stale_days'] = FixConfirmationRules::STALE_DAYS;
 
         return $indicators;
     }
@@ -371,6 +541,19 @@ final class ParkRemediation
             $parts[] = sprintf(
                 __('%d covered by a waiver', 'grcmanager'),
                 $indicators['waived']
+            );
+        }
+        if ($indicators['regressions'] > 0) {
+            $parts[] = sprintf(
+                __('%1$d back after a fix confirmed by the inventory (regression) over %2$d days', 'grcmanager'),
+                $indicators['regressions'],
+                Rules::WINDOW_DAYS
+            );
+        }
+        if ($indicators['unconfirmed'] > 0) {
+            $parts[] = sprintf(
+                __('%d no longer found but not yet confirmed fixed by a recent inventory', 'grcmanager'),
+                $indicators['unconfirmed']
             );
         }
 
@@ -509,7 +692,10 @@ final class ParkRemediation
      * @param list<string>|null $cveIds Restriction facultative.
      * @return array<string, array{id: int, canonical_id: int, cve_id: string, date_first_seen: string,
      *     date_start: string, date_last_seen: string, date_fixed: ?string, level: string, is_critical: bool,
-     *     date_level: string, previous_due: ?string, entities: list<int>}>
+     *     date_level: string, previous_due: ?string, entities: list<int>, date_observed: ?string,
+     *     scope: array{versions: list<string>, platforms: list<string>, machines: list<string>}|null,
+     *     fix_confirmed: int, date_gone: ?string, date_closed: ?string, regressions: int,
+     *     date_regression: ?string}>
      */
     public static function records(?array $cveIds = null): array
     {
@@ -523,9 +709,20 @@ final class ParkRemediation
             $criteria['WHERE'] = ['cve_id' => $cveIds];
         }
         $records = [];
+        $date = static fn (mixed $value): ?string => $value !== null && $value !== '' ? (string) $value : null;
         foreach ($DB->request($criteria) as $row) {
             $entities = json_decode((string) ($row['entities'] ?? ''), true);
-            $records[$row['plugin_grcmanager_canonicalproducts_id'] . "\0" . $row['cve_id']] = [
+            $key = $row['plugin_grcmanager_canonicalproducts_id'] . "\0" . $row['cve_id'];
+            $records[$key] = [
+                'date_observed'   => $date($row['date_observed'] ?? null),
+                'scope'           => self::decodeScope((string) ($row['scope'] ?? '')),
+                'fix_confirmed'   => (int) ($row['fix_confirmed'] ?? 0),
+                'date_gone'       => $date($row['date_gone'] ?? null),
+                'date_closed'     => $date($row['date_closed'] ?? null),
+                'regressions'     => (int) ($row['regressions'] ?? 0),
+                'date_regression' => $date($row['date_regression'] ?? null),
+            ];
+            $records[$key] = [
                 'id'              => (int) $row['id'],
                 'canonical_id'    => (int) $row['plugin_grcmanager_canonicalproducts_id'],
                 'cve_id'          => (string) $row['cve_id'],
@@ -538,10 +735,32 @@ final class ParkRemediation
                 'date_level'      => (string) $row['date_level'],
                 'previous_due'    => $row['previous_due'] !== null ? (string) $row['previous_due'] : null,
                 'entities'        => is_array($entities) ? array_map('intval', $entities) : [],
-            ];
+            ] + $records[$key];
         }
 
         return $records;
+    }
+
+    /**
+     * Versions, systèmes visés et machines du dernier constat ; null s'il n'a jamais été enregistré.
+     *
+     * @return array{versions: list<string>, platforms: list<string>, machines: list<string>}|null
+     */
+    private static function decodeScope(string $json): ?array
+    {
+        $scope = $json !== '' ? json_decode($json, true) : null;
+        if (!is_array($scope)) {
+            return null;
+        }
+        $list = static fn (mixed $values): array => is_array($values)
+            ? array_values(array_map('strval', array_filter($values, 'is_scalar')))
+            : [];
+
+        return [
+            'versions'  => $list($scope['versions'] ?? null),
+            'platforms' => $list($scope['platforms'] ?? null),
+            'machines'  => $list($scope['machines'] ?? null),
+        ];
     }
 
     /**
@@ -646,6 +865,9 @@ final class ParkRemediation
     {
         $existing['entities'] = json_encode($existing['entities']);
         $existing['is_critical'] = (int) $existing['is_critical'];
+        if (is_array($existing['scope'] ?? null)) {
+            $existing['scope'] = (string) json_encode($existing['scope']);
+        }
         foreach ($fields as $column => $value) {
             if (($existing[$column] ?? null) !== $value) {
                 return true;
