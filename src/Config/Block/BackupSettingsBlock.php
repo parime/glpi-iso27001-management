@@ -31,7 +31,8 @@ use Session;
 /**
  * Issue #1042 : actifs à sauvegarder, ancienneté admise sans RPO et fréquence des tests de
  * restauration (déplacés de front/backupcoverage.php, save_backup_settings). Valables pour tous les
- * outils de sauvegarde (Veeam et imports CSV) : onglet Parc. Droits d'origine.
+ * outils de sauvegarde (Veeam et imports CSV) : onglet Parc. Droits d'origine. Issue #1618 :
+ * ancienneté admise d'une copie hors ligne, en jours.
  */
 final class BackupSettingsBlock extends ConfigBlock
 {
@@ -92,6 +93,9 @@ final class BackupSettingsBlock extends ConfigBlock
             'restore_months' => $_POST['backup_restore_months'] ?? '',
             // Issue #1637 : absent d'un ancien envoi, la conservation garde sa valeur.
             'history_days'   => $_POST['backup_history_days'] ?? $before['history_days'],
+            // Issue #1618 : ancienneté admise d'une copie hors ligne (0 = indicateur désactivé) ;
+            // absente d'un ancien envoi, elle garde sa valeur.
+            'offline_days'   => $_POST['backup_offline_days'] ?? $before['offline_days'],
         ]);
         if ($after !== $before) {
             AuditLog::record('config_change', 'Config', 0, 0, 'success', [

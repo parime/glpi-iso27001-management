@@ -481,6 +481,15 @@ final class Security360MoreSourcesFeature implements AssetSecuritySourcesProvide
         if ($status === Rules::STATUS_OK && $row['restore'] !== BackupRules::RESTORE_RECENT) {
             $status = Rules::STATUS_WARNING;
         }
+        // Issue #1618 : dernière copie hors ligne, un fait de plus seulement (l'état ne change pas).
+        if (($row['offline'] ?? '') !== '') {
+            $facts[] = $row['last_offline_copy'] !== null
+                ? sprintf(
+                    __('Last offline copy: %s', 'grcmanager'),
+                    (string) Html::convDateTime((string) $row['last_offline_copy'])
+                )
+                : (string) BackupCoverage::offlineInfos()[BackupRules::OFFLINE_NONE]['label'];
+        }
 
         return [
             'status'  => $status,
