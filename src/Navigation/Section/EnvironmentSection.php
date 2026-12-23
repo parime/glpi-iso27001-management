@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\EnvironmentalAspect;
+use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\OccupationalRisk;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 
