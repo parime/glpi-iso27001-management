@@ -1,0 +1,54 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%d offline copy"
+msgid_plural "%d offline copies"
+msgstr[0] "%d copia offline"
+msgstr[1] "%d copie offline"
+
+msgid "All assets"
+msgstr "Tutti gli asset"
+
+msgid "An offline copy (tape, disconnected media) is the copy that ransomware cannot encrypt. It is imported with the optional CSV column kind and followed apart: it never changes the state or the date of the main backup."
+msgstr "Una copia offline (nastro, supporto scollegato) è la copia che un ransomware non può cifrare. Si importa con la colonna CSV facoltativa kind e si segue a parte: non cambia mai lo stato né la data del backup principale."
+
+#, php-format
+msgid "Critical assets with a recent offline copy: %1$d / %2$d"
+msgstr "Asset critici con una copia offline recente: %1$d / %2$d"
+
+#, php-format
+msgid "Last offline copy: %s"
+msgstr "Ultima copia offline: %s"
+
+msgid "Maximum age of an offline copy (days, 0 = off)"
+msgstr "Età massima di una copia offline (giorni, 0 = disattivato)"
+
+msgid "No offline copy"
+msgstr "Nessuna copia offline"
+
+msgid "Offline copy"
+msgstr "Copia offline"
+
+msgid "Offline copy indicator off"
+msgstr "Indicatore delle copie offline disattivato"
+
+msgid "Offline copy too old"
+msgstr "Copia offline troppo vecchia"
+
+#, php-format
+msgid "Offline copy: maximum age %d day"
+msgid_plural "Offline copy: maximum age %d days"
+msgstr[0] "Copia offline: età massima %d giorno"
+msgstr[1] "Copia offline: età massima %d giorni"
+
+msgid "Optional column kind (or type, copy): tape, offline or hors ligne marks an offline copy, followed apart without changing the state of the main backup. An import only replaces the lines of the kinds it contains."
+msgstr "Colonna facoltativa kind (o type, copy): tape, offline o hors ligne indica una copia offline, seguita a parte senza cambiare lo stato del backup principale. Un'importazione sostituisce solo le righe dei tipi che contiene."
+
+msgid "Recent offline copy"
+msgstr "Copia offline recente"
+
+msgid "Without a recent offline copy"
+msgstr "Senza copia offline recente"

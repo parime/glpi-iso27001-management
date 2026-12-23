@@ -186,6 +186,9 @@ if (isset($_GET['history'])) {
 // Encadré « À quoi sert cette page ? ».
 \GlpiPlugin\Grcmanager\PageHelp::show('backupcoverage');
 
-BackupCoverage::showPage();
+// Issue #1618 : filtre de la liste sur les actifs sans copie hors ligne récente (valeur fermée).
+BackupCoverage::showPage(
+    ($_GET['offline'] ?? '') === BackupCoverage::FILTER_OFFLINE ? BackupCoverage::FILTER_OFFLINE : ''
+);
 
 Html::footer();

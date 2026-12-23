@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#, php-format
+msgid "%d offline copy"
+msgid_plural "%d offline copies"
+msgstr[0] "%d kopia offline"
+msgstr[1] "%d kopie offline"
+msgstr[2] "%d kopii offline"
+
+msgid "All assets"
+msgstr "Wszystkie zasoby"
+
+msgid "An offline copy (tape, disconnected media) is the copy that ransomware cannot encrypt. It is imported with the optional CSV column kind and followed apart: it never changes the state or the date of the main backup."
+msgstr "Kopia offline (taśma, odłączony nośnik) to kopia, której ransomware nie może zaszyfrować. Importuje się ją z opcjonalną kolumną CSV kind i śledzi osobno: nigdy nie zmienia stanu ani daty głównej kopii zapasowej."
+
+#, php-format
+msgid "Critical assets with a recent offline copy: %1$d / %2$d"
+msgstr "Zasoby krytyczne z aktualną kopią offline: %1$d / %2$d"
+
+#, php-format
+msgid "Last offline copy: %s"
+msgstr "Ostatnia kopia offline: %s"
+
+msgid "Maximum age of an offline copy (days, 0 = off)"
+msgstr "Maksymalny wiek kopii offline (dni, 0 = wyłączone)"
+
+msgid "No offline copy"
+msgstr "Brak kopii offline"
+
+msgid "Offline copy"
+msgstr "Kopia offline"
+
+msgid "Offline copy indicator off"
+msgstr "Wskaźnik kopii offline wyłączony"
+
+msgid "Offline copy too old"
+msgstr "Kopia offline zbyt stara"
+
+#, php-format
+msgid "Offline copy: maximum age %d day"
+msgid_plural "Offline copy: maximum age %d days"
+msgstr[0] "Kopia offline: maksymalny wiek %d dzień"
+msgstr[1] "Kopia offline: maksymalny wiek %d dni"
+msgstr[2] "Kopia offline: maksymalny wiek %d dni"
+
+msgid "Optional column kind (or type, copy): tape, offline or hors ligne marks an offline copy, followed apart without changing the state of the main backup. An import only replaces the lines of the kinds it contains."
+msgstr "Opcjonalna kolumna kind (lub type, copy): tape, offline lub hors ligne oznacza kopię offline, śledzoną osobno bez zmiany stanu głównej kopii zapasowej. Import zastępuje tylko wiersze rodzajów, które zawiera."
+
+msgid "Recent offline copy"
+msgstr "Aktualna kopia offline"
+
+msgid "Without a recent offline copy"
+msgstr "Bez aktualnej kopii offline"
