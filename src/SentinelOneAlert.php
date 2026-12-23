@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrProposalWorkflow;
 use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneClient;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig;
+use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConnections;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneParser;
 use Session;
 
@@ -38,6 +39,11 @@ use Session;
  *
  * Cloisonnement par entité : une proposition prend l'entité de l'ordinateur GLPI reconnu, sinon
  * l'entité choisie dans la configuration ; on ne voit et ne traite que celles de ses entités.
+ *
+ * Issue #1797 : plusieurs connexions (une par site, chacune sa clé d'API et son entité). Chacune est
+ * lue à son tour ; une connexion en échec, même sur une exception, n'empêche pas les suivantes.
+ * Agents, vulnérabilités et propositions gardent leur connexion : une liste complète d'un site ne
+ * retire que les lignes de ce site.
  */
 class SentinelOneAlert extends SentinelOneAlertBase
 {
@@ -66,6 +72,19 @@ class SentinelOneAlert extends SentinelOneAlertBase
     /** Propositions affichées au plus dans l'écran de vérification. */
     public const MAX_SHOWN = 200;
 
+    /** Listes lues à chaque passage, dans cet ordre. */
+    public const LISTS = ['agents', 'threats', 'alerts', 'vulnerabilities'];
+
+    /**
+     * Issue #1797 : connexion en cours de lecture (entité par défaut, reprise, rattachement des
+     * lignes) ; null hors lecture.
+     *
+     * @var array{id: int, name: string, url: string, api_token: string, entities_id: int,
+     *     is_active: int, threats_since: string, alerts_since: string, last_run: string,
+     *     checks: string}|null
+     */
+    private static ?array $connection = null;
+
     /** Erreurs qui arrêtent le passage (les autres listes ne répondraient pas mieux). */
     private const BLOCKING_ERRORS = [
         SentinelOneClient::ERROR_UNAUTHORIZED,
@@ -90,9 +109,12 @@ class SentinelOneAlert extends SentinelOneAlertBase
         return 'ti ti-shield-search';
     }
 
+    /** Entité de la connexion en cours de lecture, sinon celle de la première connexion. */
     public static function defaultEntityId(): int
     {
-        return SentinelOneConfig::entityId();
+        $connection = self::$connection ?? (SentinelOneConnections::all()[0] ?? null);
+
+        return $connection['entities_id'] ?? 0;
     }
 
     public static function importSource(): string
@@ -127,16 +149,17 @@ class SentinelOneAlert extends SentinelOneAlertBase
 
     public static function cronSentinelone(CronTask $task): int
     {
-        if (!SentinelOneConfig::isEnabled() || !SentinelOneConfig::isConfigured()) {
+        if (!SentinelOneConfig::isEnabled()) {
             return 0;
         }
-        $steps = self::synchronize(SentinelOneConfig::client());
         $volume = 0;
-        foreach ($steps as $name => $step) {
-            $volume += $step['items'];
-            if ($step['error'] !== '') {
-                // Code d'erreur et libellé seulement : ni jeton, ni adresse complète.
-                $task->log(sprintf('SentinelOne %s: %s', $name, self::errorLabel($step['error'])));
+        foreach (self::synchronizeAll() as $run) {
+            foreach ($run['steps'] as $name => $step) {
+                $volume += $step['items'];
+                if ($step['error'] !== '') {
+                    // Nom du site, code d'erreur et libellé seulement : ni clé, ni adresse complète.
+                    $task->log(sprintf('SentinelOne [%s] %s: %s', $run['name'], $name, self::errorLabel($step['error'])));
+                }
             }
         }
         $task->addVolume($volume);
@@ -145,33 +168,114 @@ class SentinelOneAlert extends SentinelOneAlertBase
     }
 
     /**
-     * Un passage complet : agents, menaces, alertes, vulnérabilités. Bilan par liste, aussi gardé
-     * dans la configuration (affiché sur la page de configuration).
+     * Issue #1797 : lit chaque connexion active, l'une après l'autre. Une erreur (même une exception)
+     * sur une connexion est notée dans son bilan et n'arrête pas les autres. Le suivi des
+     * vulnérabilités du parc est recalculé une fois, à la fin.
      *
+     * @param (\Closure(array<string, mixed>): SentinelOneClient)|null $clientOf client d'une connexion
+     *     (SentinelOneConnections::client() par défaut ; injectable pour les tests)
+     * @return array<int, array{name: string, steps: array<string, array{items: int, new: int, complete: bool, error: string}>}>
+     */
+    public static function synchronizeAll(?\Closure $clientOf = null): array
+    {
+        $clientOf ??= static fn (array $connection): SentinelOneClient => SentinelOneConnections::client($connection);
+        $runs = [];
+        foreach (SentinelOneConnections::active() as $connection) {
+            try {
+                $steps = self::synchronize($clientOf($connection), $connection['id'], false);
+            } catch (\Throwable $e) {
+                // Message de l'exception jamais repris : il pourrait contenir une adresse.
+                $steps = array_fill_keys(
+                    self::LISTS,
+                    ['items' => 0, 'new' => 0, 'complete' => false, 'error' => SentinelOneClient::ERROR_STATUS]
+                );
+                SentinelOneConnections::setLastRun($connection['id'], $steps);
+                self::$connection = null;
+            }
+            $runs[$connection['id']] = ['name' => $connection['name'], 'steps' => $steps];
+        }
+        if ($runs !== []) {
+            SentinelOneConfig::setLastRun(self::mergeSteps(array_column($runs, 'steps')));
+            EndpointVulnerability::sync();
+        }
+
+        return $runs;
+    }
+
+    /**
+     * Un passage complet d'une connexion : agents, menaces, alertes, vulnérabilités. Bilan par
+     * liste, gardé dans la connexion (affiché sur la page de configuration). Sans connexion
+     * indiquée, la première.
+     *
+     * @param bool $refresh recalcule le suivi du parc et le bilan global (lecture d'une seule connexion)
      * @return array<string, array{items: int, new: int, complete: bool, error: string}>
      */
-    public static function synchronize(SentinelOneClient $client): array
+    public static function synchronize(SentinelOneClient $client, int $connectionId = 0, bool $refresh = true): array
     {
-        $steps = [];
-        $stop = false;
-        foreach (['agents', 'threats', 'alerts', 'vulnerabilities'] as $list) {
-            if ($stop) {
-                $steps[$list] = ['items' => 0, 'new' => 0, 'complete' => false, 'error' => self::SKIPPED];
-                continue;
+        self::$connection = $connectionId > 0
+            ? SentinelOneConnections::find($connectionId)
+            : (SentinelOneConnections::all()[0] ?? null);
+        try {
+            $steps = [];
+            $stop = false;
+            foreach (self::LISTS as $list) {
+                if ($stop) {
+                    $steps[$list] = ['items' => 0, 'new' => 0, 'complete' => false, 'error' => self::SKIPPED];
+                    continue;
+                }
+                $steps[$list] = match ($list) {
+                    'agents'          => self::syncAgents($client),
+                    'vulnerabilities' => self::syncVulnerabilities($client),
+                    default           => self::syncProposals($client, $list),
+                };
+                $stop = in_array($steps[$list]['error'], self::BLOCKING_ERRORS, true);
             }
-            $steps[$list] = match ($list) {
-                'agents'          => self::syncAgents($client),
-                'vulnerabilities' => self::syncVulnerabilities($client),
-                default           => self::syncProposals($client, $list),
-            };
-            $stop = in_array($steps[$list]['error'], self::BLOCKING_ERRORS, true);
+            if (self::$connection !== null) {
+                SentinelOneConnections::setLastRun(self::$connection['id'], $steps);
+            }
+        } finally {
+            self::$connection = null;
         }
-        SentinelOneConfig::setLastRun($steps);
-        // Issue #1206 : suivi des vulnérabilités dans « Vulnérabilités du parc » (première détection,
-        // échéance, correction) à partir de la liste qui vient d'être lue.
-        EndpointVulnerability::sync();
+        if ($refresh) {
+            SentinelOneConfig::setLastRun($steps);
+            // Issue #1206 : suivi des vulnérabilités dans « Vulnérabilités du parc » (première
+            // détection, échéance, correction) à partir de la liste qui vient d'être lue.
+            EndpointVulnerability::sync();
+        }
 
         return $steps;
+    }
+
+    /**
+     * Bilan global de plusieurs connexions : éléments et nouveautés additionnés, liste complète si
+     * elle l'est partout, première erreur rencontrée.
+     *
+     * @param list<array<string, array{items: int, new: int, complete: bool, error: string}>> $runs
+     * @return array<string, array{items: int, new: int, complete: bool, error: string}>
+     */
+    public static function mergeSteps(array $runs): array
+    {
+        $merged = [];
+        foreach (self::LISTS as $list) {
+            $merged[$list] = ['items' => 0, 'new' => 0, 'complete' => true, 'error' => ''];
+            foreach ($runs as $steps) {
+                $step = $steps[$list] ?? ['items' => 0, 'new' => 0, 'complete' => false, 'error' => ''];
+                $merged[$list]['items'] += $step['items'];
+                $merged[$list]['new'] += $step['new'];
+                $merged[$list]['complete'] = $merged[$list]['complete'] && $step['complete'];
+                if ($merged[$list]['error'] === '' && $step['error'] !== '') {
+                    $merged[$list]['error'] = $step['error'];
+                }
+            }
+        }
+
+        return $merged;
+    }
+
+    /** Rattachement à la connexion en cours (colonne de connexion), vide hors lecture. */
+    private static function connectionScope(): array
+    {
+        return self::$connection === null ? [] : [SentinelOneConnections::FIELD => self::$connection['id']];
     }
 
     /**
@@ -199,15 +303,16 @@ class SentinelOneAlert extends SentinelOneAlertBase
                     'computers_id'  => $computerId,
                     'entities_id'   => self::entityFor($computerId),
                     'date_mod'      => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-                ]);
+                ] + self::connectionScope());
                 $seen[] = $saved['id'];
                 $new += $saved['new'] ? 1 : 0;
             }
         };
         $fetch = $client->fetchAll('agents', ['limit' => '1000'], $onItems);
         // Liste complète : les agents disparus de la console sont oubliés.
+        // Issue #1797 : seulement ceux de cette connexion.
         if ($fetch['complete']) {
-            self::forgetUnseenAgents($seen);
+            self::forgetUnseenAgents($seen, self::connectionScope());
         }
 
         return self::edrStepResult($fetch, $new);
@@ -222,11 +327,11 @@ class SentinelOneAlert extends SentinelOneAlertBase
      */
     public static function syncProposals(SentinelOneClient $client, string $list): array
     {
-        $since = SentinelOneConfig::since($list);
+        $since = SentinelOneConnections::since(self::$connection, $list);
         $latest = $since;
         $ordered = true;
         $new = 0;
-        $console = SentinelOneConfig::url();
+        $console = self::$connection === null ? '' : SentinelOneConnections::url(self::$connection);
         $fetch = $client->fetchAll(
             $list,
             ['createdAt__gt' => $since, 'sortBy' => SentinelOneClient::SORT_BY_CREATED[$list], 'sortOrder' => 'asc'],
@@ -251,8 +356,8 @@ class SentinelOneAlert extends SentinelOneAlertBase
         );
         // Reprise : la date avance si la liste est complète, ou si elle arrive triée (une lecture
         // interrompue reprend alors après la dernière alerte lue, sans en sauter).
-        if ($latest !== $since && ($fetch['complete'] || $ordered)) {
-            SentinelOneConfig::setSince($list, $latest);
+        if ($latest !== $since && ($fetch['complete'] || $ordered) && self::$connection !== null) {
+            SentinelOneConnections::setSince(self::$connection['id'], $list, $latest);
         }
 
         return self::edrStepResult($fetch, $new);
@@ -283,7 +388,8 @@ class SentinelOneAlert extends SentinelOneAlertBase
             $alertId,
             'SentinelOne',
             $computerId,
-            $proposal['kind'] === 'alert' ? 'alert' : 'threat'
+            $proposal['kind'] === 'alert' ? 'alert' : 'threat',
+            self::connectionScope()
         );
     }
 
@@ -300,7 +406,8 @@ class SentinelOneAlert extends SentinelOneAlertBase
         $seen = [];
         $new = 0;
         $minSeverity = SentinelOneConfig::minSeverity();
-        $onItems = static function (array $items) use (&$seen, &$new, $DB, $minSeverity): void {
+        $scope = self::connectionScope();
+        $onItems = static function (array $items) use (&$seen, &$new, $DB, $minSeverity, $scope): void {
             foreach ($items as $item) {
                 $finding = SentinelOneParser::vulnerability($item);
                 if ($finding === null) {
@@ -341,7 +448,7 @@ class SentinelOneAlert extends SentinelOneAlertBase
                     'severity'      => $finding['severity'],
                     'computers_id'  => $computerId,
                     'date_mod'      => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-                ];
+                ] + $scope;
                 $existing = $DB->request([
                     'SELECT' => ['id'],
                     'FROM'   => self::VULNERABILITIES_TABLE,
@@ -358,8 +465,12 @@ class SentinelOneAlert extends SentinelOneAlertBase
             }
         };
         $fetch = $client->fetchAll('vulnerabilities', ['limit' => '1000'], $onItems);
+        // Issue #1797 : une liste complète ne retire que les lignes de cette connexion.
         if ($fetch['complete']) {
-            $DB->delete(self::VULNERABILITIES_TABLE, $seen === [] ? ['id' => ['>', 0]] : ['NOT' => ['id' => $seen]]);
+            $DB->delete(
+                self::VULNERABILITIES_TABLE,
+                $scope + ($seen === [] ? ['id' => ['>', 0]] : ['NOT' => ['id' => $seen]])
+            );
         }
 
         return self::edrStepResult($fetch, $new);
@@ -450,7 +561,8 @@ class SentinelOneAlert extends SentinelOneAlertBase
                 ? \GlpiPlugin\Grcmanager\Config\ConfigTabs::anchorUrl('grc-sentinelone') : '',
             // Issue #1041 : lecture à la demande et résultat de la dernière lecture, sortis de la
             // configuration (même droit qu'avant : modifier la configuration du plugin).
-            'can_fetch'    => $canEditConfig && SentinelOneConfig::isConfigured(),
+            // Issue #1797 : lecture des connexions actives.
+            'can_fetch'    => $canEditConfig && SentinelOneConfig::isEnabled(),
             'steps'        => is_array($run['steps'] ?? null) ? $run['steps'] : [],
             'step_labels'  => self::getStepLabels(),
             'error_labels' => self::errorLabels(),
@@ -466,15 +578,16 @@ class SentinelOneAlert extends SentinelOneAlertBase
      */
     public static function fetchNow(): void
     {
-        if (!SentinelOneConfig::isConfigured()) {
+        if (!SentinelOneConfig::isEnabled()) {
             Session::addMessageAfterRedirect(htmlescape(__(
-                'Enter the console address and the API token first.',
+                'Add a SentinelOne connection with its console address and API key, and turn it on, first.',
                 'grcmanager'
             )), false, ERROR);
 
             return;
         }
-        $steps = self::synchronize(SentinelOneConfig::client());
+        $runs = self::synchronizeAll();
+        $steps = self::mergeSteps(array_column($runs, 'steps'));
         self::reportEdrRun($steps, sprintf(
             __(
                 'SentinelOne read: %1$d new alert(s) to review, %2$d agent(s), %3$d '
@@ -485,6 +598,17 @@ class SentinelOneAlert extends SentinelOneAlertBase
             $steps['agents']['items'],
             $steps['vulnerabilities']['items']
         ), self::SKIPPED);
+        // Issue #1797 : chaque connexion en échec est nommée, les autres ont été lues.
+        foreach ($runs as $run) {
+            $errors = array_diff(array_filter(array_column($run['steps'], 'error')), [self::SKIPPED]);
+            if ($errors !== []) {
+                Session::addMessageAfterRedirect(htmlescape(sprintf(
+                    __('Connection "%1$s": %2$s', 'grcmanager'),
+                    $run['name'],
+                    self::errorLabel((string) reset($errors))
+                )), false, WARNING);
+            }
+        }
     }
 
     /**
@@ -547,12 +671,11 @@ class SentinelOneAlert extends SentinelOneAlertBase
         return [
             'enabled'      => SentinelOneConfig::isEnabled(),
             'configured'   => SentinelOneConfig::isConfigured(),
-            'url'          => SentinelOneConfig::rawUrl(),
-            // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
-            'url_parts'    => \GlpiPlugin\Grcmanager\Config\ConnectorAddress::parts(SentinelOneConfig::rawUrl()),
+            // Issue #1797 : une ligne par connexion (site), sans clé d'API, seulement sa présence.
+            'connections'  => array_map([SentinelOneConnections::class, 'view'], SentinelOneConnections::all()),
+            // Prérequis d'une nouvelle connexion : tout « non vérifié ».
+            'new_checks'   => SentinelOneConnections::checks(null),
             'allow_private' => \GlpiPlugin\Grcmanager\Compat\Http::allowsPrivateNetworks(),
-            'has_token'    => SentinelOneConfig::hasToken(),
-            'entities_id'  => SentinelOneConfig::entityId(),
             'min_severity' => SentinelOneConfig::minSeverity(),
             'min_severity_labels' => self::minSeverityLabels(),
             // Issue #1206 : délai d'attente des requêtes et ses bornes.
@@ -561,8 +684,6 @@ class SentinelOneAlert extends SentinelOneAlertBase
             'timeout_max'  => SentinelOneClient::MAX_TIMEOUT,
             'timeout_default' => SentinelOneClient::TIMEOUT,
             'last_run'     => SentinelOneConfig::lastRun(),
-            // Issue #1084 : droits à donner au jeton et état de la dernière vérification.
-            'checks'       => SentinelOneConfig::checks(),
             'cron_url'     => $hasTask ? CronTask::getFormURLWithID($task->getID()) : '',
             'cron_active'  => $hasTask && (int) $task->fields['state'] !== CronTask::STATE_DISABLE,
             'step_labels'  => self::getStepLabels(),

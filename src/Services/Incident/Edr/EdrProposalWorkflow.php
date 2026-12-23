@@ -319,13 +319,19 @@ trait EdrProposalWorkflow
     /**
      * Issue #850 : après une liste complète, oublie les postes que la console n'a plus.
      *
+     * Issue #1797 : $scope limite l'oubli aux postes d'une connexion (SentinelOne multi-sites).
+     *
      * @param list<int> $kept
+     * @param array<string, int> $scope
      */
-    protected static function forgetUnseenAgents(array $kept): void
+    protected static function forgetUnseenAgents(array $kept, array $scope = []): void
     {
         global $DB;
 
-        $DB->delete(static::AGENTS_TABLE, $kept !== [] ? ['NOT' => ['id' => $kept]] : ['id' => ['>', 0]]);
+        $DB->delete(
+            static::AGENTS_TABLE,
+            $scope + ($kept !== [] ? ['NOT' => ['id' => $kept]] : ['id' => ['>', 0]])
+        );
     }
 
     /**
@@ -353,13 +359,15 @@ trait EdrProposalWorkflow
      *
      * @param array<string, string> $proposal champs de l'import EDR (hostname compris)
      * @param string $kind type de la proposition ('alert', ou 'threat' pour SentinelOne)
+     * @param array<string, int> $extra colonnes propres au connecteur (#1797 : connexion SentinelOne)
      */
     protected static function storeEdrProposal(
         array $proposal,
         string $alertId,
         string $vendor,
         int $computerId,
-        string $kind = 'alert'
+        string $kind = 'alert',
+        array $extra = []
     ): bool {
         global $DB;
 
@@ -378,7 +386,7 @@ trait EdrProposalWorkflow
             'status'        => static::STATUS_PENDING,
             'date_creation' => $now,
             'date_mod'      => $now,
-        ];
+        ] + $extra;
         foreach (['hostname', 'username'] as $field) {
             $row[$field] = mb_substr($proposal[$field], 0, 255);
         }

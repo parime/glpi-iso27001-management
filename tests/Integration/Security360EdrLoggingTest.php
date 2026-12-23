@@ -25,8 +25,8 @@ use GlpiPlugin\Grcmanager\Feature\Security360MoreSourcesFeature as Sources;
 use GlpiPlugin\Grcmanager\LogCoverage;
 use GlpiPlugin\Grcmanager\SentinelOneAlert;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig;
+use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConnections;
 use GlpiPlugin\Grcmanager\Services\Security360\Security360Rules as Rules;
-use GLPIKey;
 
 /**
  * Issue #1513 (couverture) : sources « protection des postes » (SentinelOne, lue par la tâche
@@ -85,10 +85,8 @@ final class Security360EdrLoggingTest extends GrcmanagerIntegrationTestCase
     /** Connecteur configuré et déjà lu par la tâche automatique (configuration annulée en fin de test). */
     private function sentinelOneRead(): void
     {
-        Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [
-            SentinelOneConfig::URL_KEY   => 'https://phpu1513.sentinelone.example.test',
-            SentinelOneConfig::TOKEN_KEY => (new GLPIKey())->encrypt('PHPU-1513-fake-token'),
-        ]);
+        // Issue #1797 : connexion SentinelOne (une par site).
+        SentinelOneConnections::save(0, 'PHPU-1513', 'https://phpu1513.sentinelone.example.test', 'PHPU-1513-fake-token', false, 0, true);
         SentinelOneConfig::setLastRun(['agents' => ['items' => 1, 'complete' => true, 'error' => '']]);
     }
 
@@ -143,9 +141,8 @@ final class Security360EdrLoggingTest extends GrcmanagerIntegrationTestCase
 
     public function testTheProtectionSourceIsAbsentWhileTheConnectorHasReadNothing(): void
     {
-        Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [
-            SentinelOneConfig::URL_KEY => '', SentinelOneConfig::TOKEN_KEY => '', SentinelOneConfig::LAST_RUN_KEY => '',
-        ]);
+        $GLOBALS['DB']->delete(SentinelOneConnections::TABLE, ['id' => ['>', 0]]);
+        Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [SentinelOneConfig::LAST_RUN_KEY => '']);
         $this->agent(true);
         $this->assertNull(Sources::edr($this->server));
     }
