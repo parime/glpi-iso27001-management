@@ -18,9 +18,9 @@
 {% set pa = privacy_actors %}
 <div class="card mb-3" id="grc-privacy-register-actors-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center">
+    <h2 class="h4 d-flex align-items-center">
       <i class="ti ti-id-badge-2 me-2" aria-hidden="true"></i>{{ __('Record of processing activities: controller, representative and DPO', 'grcmanager') }}
-    </h4>
+    </h2>
     <p class="text-muted">
       {{ __('These contact details head the record of processing activities, in the PDF export and in the export in the CNIL format. Fill them in for each entity that keeps its own register; an entity without its own details uses those of its nearest parent entity.', 'grcmanager') }}
       <a href="{{ pa.model_url }}" target="_blank" rel="noopener noreferrer">{{ __('CNIL record template (%s)', 'grcmanager')|format(pa.model_date) }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
@@ -45,7 +45,7 @@
           {% for role in pa.roles %}
             <div class="col-12 col-xl-4">
               <div class="border rounded p-3 h-100">
-                <h5 class="d-flex align-items-center flex-wrap gap-2">
+                <h3 class="h5 d-flex align-items-center flex-wrap gap-2">
                   {{ role.label }}
                   {% if role.values|filter(v => v is not empty) is not empty %}
                     <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Filled in for this entity', 'grcmanager') }}</span>
@@ -54,7 +54,7 @@
                   {% else %}
                     <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Not filled in', 'grcmanager') }}</span>
                   {% endif %}
-                </h5>
+                </h3>
                 {% if role.key == 'representative' %}
                   <div class="form-hint mb-2">{{ __('Only if the controller is established outside the European Union.', 'grcmanager') }}</div>
                 {% endif %}

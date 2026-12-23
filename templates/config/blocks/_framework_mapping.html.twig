@@ -19,11 +19,11 @@
 {% set fm = framework_mapping %}
 <div class="card mb-3 grcmanager-controls" id="grc-framework-mapping">
   <div class="card-header">
-    <h3 class="card-title mb-0"><i class="ti ti-arrows-exchange me-1"></i>{{ __('Correspondences between frameworks', 'grcmanager') }}</h3>
+    <h2 class="card-title mb-0"><i class="ti ti-arrows-exchange me-1"></i>{{ __('Correspondences between frameworks', 'grcmanager') }}</h2>
   </div>
   <div class="card-body">
     <div class="alert alert-info d-block">
-      <h4 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this block for?', 'grcmanager') }}</h4>
+      <h3 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this block for?', 'grcmanager') }}</h3>
       <div class="text-secondary">{{ __('Link the requirements of two frameworks directly, without going through ISO 27001 Annex A: for example ISO 9001 and NIS2, or a custom framework and a built-in one. Import a correspondence table (one pair of requirements per line), then look up which requirements of the other frameworks match a given requirement, in both directions.', 'grcmanager') }}</div>
       <div class="text-secondary mt-1"><i class="ti ti-license me-1"></i>{{ __('Published correspondence tables have their own licence: give the source and the licence of the table when you import it, and check that the licence allows you to use it.', 'grcmanager') }}</div>
       <div class="text-secondary mt-1">
@@ -39,7 +39,7 @@
       {% set analysis = fm.analysis %}
       <div class="card mb-3 border-primary">
         <div class="card-header">
-          <h4 class="card-title mb-0"><i class="ti ti-report-search me-1"></i>{{ __('Analysis of the correspondence table "%s"', 'grcmanager')|format(analysis.name) }}</h4>
+          <h3 class="card-title mb-0"><i class="ti ti-report-search me-1"></i>{{ __('Analysis of the correspondence table "%s"', 'grcmanager')|format(analysis.name) }}</h3>
         </div>
         <div class="card-body">
           <div class="mb-2"><span class="badge bg-azure-subtle text-azure-emphasis">{{ analysis.source }}</span> <i class="ti ti-arrow-right mx-1"></i> <span class="badge bg-purple-subtle text-purple-emphasis">{{ analysis.target }}</span></div>
@@ -61,7 +61,7 @@
 
           {% if analysis.errors is not empty %}
             <div class="alert alert-warning d-block">
-              <h4 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Rejected lines', 'grcmanager') }}</h4>
+              <h3 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Rejected lines', 'grcmanager') }}</h3>
               <div class="text-secondary mb-2">{{ __('These lines will not be imported. Correct them in your file and analyse it again, or import the valid lines now.', 'grcmanager') }}</div>
               <table class="table table-sm mb-0">
                 <thead><tr><th>{{ analysis.oscal ? __('OSCAL entry', 'grcmanager') : __('Line', 'grcmanager') }}</th><th>{{ __('Code') }}</th><th>{{ __('Reason', 'grcmanager') }}</th></tr></thead>
@@ -94,7 +94,7 @@
         </div>
       </div>
     {% elseif fm.can_create %}
-      <h4><i class="ti ti-file-import me-1"></i>{{ __('Import a correspondence table', 'grcmanager') }}</h4>
+      <h3 class="h4"><i class="ti ti-file-import me-1"></i>{{ __('Import a correspondence table', 'grcmanager') }}</h3>
       {% if fm.frameworks|length < 2 %}
         <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1"></i>{{ __('At least two frameworks must be enabled (or active standards) to link them.', 'grcmanager') }}</div>
       {% else %}
@@ -160,7 +160,7 @@
       {% endif %}
     {% endif %}
 
-    <h4 class="mt-4"><i class="ti ti-table me-1"></i>{{ __('Imported correspondence tables', 'grcmanager') }}</h4>
+    <h3 class="h4 mt-4"><i class="ti ti-table me-1"></i>{{ __('Imported correspondence tables', 'grcmanager') }}</h3>
     <div class="text-secondary small mb-2"><i class="ti ti-search me-1"></i>{{ __('To look up the correspondences of a requirement and read the pairs of a table, open Regulations > Correspondences between frameworks in the GRC menu.', 'grcmanager') }}</div>
     {% if fm.tables is empty %}
       <div class="text-secondary"><i class="ti ti-info-circle me-1"></i>{{ fm.can_create ? __('No correspondence table yet: import one above.', 'grcmanager') : __('No correspondence table yet.', 'grcmanager') }}</div>

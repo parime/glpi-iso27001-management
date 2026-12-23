@@ -15,7 +15,7 @@
 {# Issue #885 : validation en plusieurs étapes des modifications de cotation (désactivée par défaut). #}
 <div class="card mb-3" id="grc-risk-rating-approval-config">
   <div class="card-body">
-    <h4><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Validation of rating changes', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Validation of rating changes', 'grcmanager') }}</h2>
     <p class="text-muted">
       {{ __('Optional. When enabled, a change to the probability or the impact of an existing risk (initial or residual), from the risk form, a mass update, the CSV import or the API, is not applied directly: it waits until a member of the group of each step, in order, has approved it, and never the person who made the change. A rejection, with its reason, keeps the current rating. The rating of a new risk is not concerned.', 'grcmanager') }}
     </p>

@@ -19,7 +19,7 @@
 {% set disabled = can_edit_config ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-kuma-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-world-check"></i>{{ __('Connection to Uptime Kuma (read only)', 'grcmanager') }}
       {% if k.configured %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
@@ -31,7 +31,7 @@
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="small mb-2">
       {% if k.last_read %}
         <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-clock me-1"></i>{{ __('Last reading: %s', 'grcmanager')|format(k.last_read) }}</span>
@@ -100,7 +100,7 @@
       {% endif %}
     </form>
 
-    <h5 class="mt-4"><i class="ti ti-adjustments me-1"></i>{{ __('Thresholds', 'grcmanager') }}</h5>
+    <h3 class="h5 mt-4"><i class="ti ti-adjustments me-1"></i>{{ __('Thresholds', 'grcmanager') }}</h3>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2 align-items-end">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="col-md-3">

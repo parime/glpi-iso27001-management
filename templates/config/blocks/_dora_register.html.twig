@@ -17,7 +17,7 @@
    modifier le plugin. #}
 {% import '@grcmanager/dora/_macros.html.twig' as m %}
 <div class="card mb-3" id="grc-dora-settings">
-   <div class="card-header"><h3 class="card-title"><i class="ti ti-building-bank me-2"></i>{{ __('Financial entity maintaining the register', 'grcmanager') }} <span class="badge bg-secondary-lt fw-normal">B_01.01 / B_01.02</span></h3></div>
+   <div class="card-header"><h2 class="card-title"><i class="ti ti-building-bank me-2"></i>{{ __('Financial entity maintaining the register', 'grcmanager') }} <span class="badge bg-secondary-lt fw-normal">B_01.01 / B_01.02</span></h2></div>
    <div class="card-body">
       <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-3">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

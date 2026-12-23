@@ -15,7 +15,7 @@
 {# Issue #614 : contrôles de cohérence du SMSI, chaque règle activable et son seuil réglable. #}
 <div class="card mb-3" id="grc-consistency-rules">
   <div class="card-body">
-    <h4><i class="ti ti-list-check me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::consistencyChecks') }}</h4>
+    <h2 class="h4"><i class="ti ti-list-check me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::consistencyChecks') }}</h2>
     <p class="text-muted">
       {{ __('Untick a rule that does not apply to your organisation: it is no longer checked nor counted in the score. The thresholds set how strict each rule is. Nothing is ever modified by these checks.', 'grcmanager') }}
     </p>
