@@ -51,4 +51,25 @@ final class PolicyLifecycleTest extends TestCase
         self::assertFalse(PolicyLifecycle::isApprovalDateMissing('draft', null));
         self::assertFalse(PolicyLifecycle::isApprovalDateMissing('archived', null));
     }
+
+    public function testOnlyAnArchivedPolicyIsWithdrawn(): void
+    {
+        self::assertTrue(PolicyLifecycle::isWithdrawn('archived'));
+        self::assertFalse(PolicyLifecycle::isWithdrawn('approved'));
+        self::assertFalse(PolicyLifecycle::isWithdrawn('draft'));
+        self::assertFalse(PolicyLifecycle::isWithdrawn(null));
+    }
+
+    public function testOnlyAnApprovedVersionInForce(): void
+    {
+        self::assertTrue(PolicyLifecycle::hasApprovedVersion('approved', null));
+        self::assertTrue(PolicyLifecycle::hasApprovedVersion('approved', 'Texte'));
+        // Nouvelle version en préparation : la version approuvée reste en vigueur.
+        self::assertTrue(PolicyLifecycle::hasApprovedVersion('draft', 'Texte'));
+        // Premier brouillon, jamais approuvé.
+        self::assertFalse(PolicyLifecycle::hasApprovedVersion('draft', null));
+        // Retirée.
+        self::assertFalse(PolicyLifecycle::hasApprovedVersion('archived', 'Texte'));
+        self::assertFalse(PolicyLifecycle::hasApprovedVersion(null, null));
+    }
 }

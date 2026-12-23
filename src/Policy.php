@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditionalText;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditions;
+use GlpiPlugin\Grcmanager\Services\Policy\PolicyLibraryRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyReviewReminderService;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
@@ -263,6 +264,15 @@ class Policy extends PolicyBase
             'datatype' => 'specific',
         ];
 
+        // Issue #1783 : code court de la politique.
+        $tab[] = [
+            'id'       => 11,
+            'table'    => $this->getTable(),
+            'field'    => 'code',
+            'name'     => __('Code', 'grcmanager'),
+            'datatype' => 'string',
+        ];
+
         // Issue #1505 (lot 2) : normes rattachées (recherche, colonne et exports).
         array_push($tab, ...ItemStandardSearch::optionsFor(self::class));
 
@@ -450,6 +460,14 @@ class Policy extends PolicyBase
         if (array_key_exists('is_it_charter', $input)) {
             $input['is_it_charter'] = empty($input['is_it_charter']) ? 0 : 1;
         }
+        // Issue #1783 : code court, unique par entité (vide : aucun code).
+        if (array_key_exists('code', $input)) {
+            $code = $this->validateCode($input['code']);
+            if ($code === false) {
+                return false;
+            }
+            $input['code'] = $code;
+        }
         if (array_key_exists('approval_quorum', $input)) {
             $input['approval_quorum'] = PolicyApprovalRules::sanitizeQuorum($input['approval_quorum']);
         }
@@ -470,6 +488,57 @@ class Policy extends PolicyBase
         }
 
         return $input;
+    }
+
+    /**
+     * Issue #1783 : code court de la politique (POL-SI-001), cherché dans « Mes politiques ». Vide :
+     * aucun code (NULL, l'index unique l'accepte plusieurs fois). Unique par entité, sans tenir
+     * compte de la casse.
+     *
+     * @return string|null|false le code à enregistrer, false s'il est refusé (message affiché)
+     */
+    private function validateCode(mixed $value): string|null|false
+    {
+        $code = PolicyLibraryRules::normalizeCode($value);
+        if ($code === '') {
+            return null;
+        }
+        if (!PolicyLibraryRules::isValidCode($code)) {
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __(
+                    'The code must be short (%d characters at most) and contain only letters, digits, dashes, '
+                        . 'dots, underscores or slashes, for example POL-SI-001.',
+                    'grcmanager'
+                ),
+                PolicyLibraryRules::CODE_MAX_LENGTH
+            )), false, ERROR);
+
+            return false;
+        }
+        if ($this->isCodeTaken($code)) {
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __('The code %s is already used by another policy: choose another one.', 'grcmanager'),
+                $code
+            )), false, ERROR);
+
+            return false;
+        }
+
+        return $code;
+    }
+
+    /** Code déjà porté par une autre politique de la même entité (la collation ignore la casse). */
+    private function isCodeTaken(string $code): bool
+    {
+        $where = [
+            'code'        => $code,
+            'entities_id' => (int) ($this->fields['entities_id'] ?? 0),
+        ];
+        if (!$this->isNewItem()) {
+            $where[] = ['NOT' => ['id' => $this->getID()]];
+        }
+
+        return countElementsInTable(self::getTable(), $where) > 0;
     }
 
     /**
@@ -697,6 +766,8 @@ class Policy extends PolicyBase
             'statuses'       => $statuses,
             'default_status' => PolicyLifecycle::STATUS_DRAFT,
             'categories'     => self::getCategories(),
+            // Issue #1783 : code court de la politique.
+            'code_max_length' => PolicyLibraryRules::CODE_MAX_LENGTH,
             'category'       => $category,
             'domains'        => OperatingProcedure::domainChoices($domain),
             'domain'         => $domain,

@@ -361,6 +361,27 @@ final class ParkRemediationTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(1, $this->ourIndicators($today)['regressions']);
     }
 
+    public function testCsvExportHasEveryRowWithItsRemediationState(): void
+    {
+        $this->fleet();
+        ParkRemediation::sync('2026-10-01');
+
+        $rows = array_values($this->ourRows('2026-10-20'));
+        $csv = ParkVulnerability::csvRows($rows);
+        $this->assertCount(count($rows) + 1, $csv, 'En-tête puis une ligne par vulnérabilité.');
+        $width = count($csv[0]);
+        $byCve = [];
+        foreach (array_slice($csv, 1) as $line) {
+            $this->assertCount($width, $line);
+            $byCve[$line[0]] = $line;
+        }
+        $this->assertSame(self::ALL, array_values(array_intersect(self::ALL, array_keys($byCve))));
+        $this->assertSame(2, $byCve[self::KEV][3], 'Deux machines.');
+        $this->assertSame('2026-10-08', $byCve[self::KEV][16], 'Échéance.');
+        $this->assertSame('2026-10-01', $byCve[self::KEV][17], 'Première détection.');
+        $this->assertNotSame('', $byCve[self::KEV][15], 'État de la correction.');
+    }
+
     public function testCriticalAssetsGetAShorterDeadline(): void
     {
         $this->fleet();

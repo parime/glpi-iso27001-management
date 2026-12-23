@@ -88,11 +88,12 @@ RULES = [
 ]
 
 # Éléments de GLPI exclus de l'analyse (barre d'outils des tableaux de bord comprise ; badges et
-# titres des cartes des tableaux de bord et des listes du cœur pour le contraste).
+# titres des cartes des tableaux de bord et des listes du cœur pour le contraste ; notifications
+# « toast » de GLPI, dont l'en-tête manque de contraste et qui sont hors des repères de page).
 CORE = [
     'header', 'aside', '.navbar', '.search-pager', '.select2-container', '.flatpickr-calendar',
     '.flatpickr-input', '.debug-card', '[id^="comment_link_"]', '.dashboard .toolbar', '.glpi-badge',
-    '.dashboard .main-label',
+    '.dashboard .main-label', '.toast-container',
 ]
 # Contraste : badges du plugin et encadré d'aide, où qu'ils soient dans la page.
 # Issue #1067 : rubrique « Mon espace », tout le contenu des cartes (lignes en retard comprises).

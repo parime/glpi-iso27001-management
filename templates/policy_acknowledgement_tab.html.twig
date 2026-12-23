@@ -221,7 +221,7 @@
             <div class="card-header"><h2 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Previous campaigns', 'grcmanager') }}</h2></div>
             <div class="card-body">
                <table class="table table-sm table-vcenter" id="grc-ack-history">
-                  <thead><tr><th>{{ __('Version', 'grcmanager') }}</th><th>{{ __('Launched on', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th><th class="text-end">{{ __('Confirmed', 'grcmanager') }}</th><th class="text-end">{{ __('Rate', 'grcmanager') }}</th><th></th></tr></thead>
+                  <thead><tr><th>{{ __('Version', 'grcmanager') }}</th><th>{{ __('Launched on', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th><th class="text-end">{{ __('Confirmed', 'grcmanager') }}</th><th class="text-end">{{ __('Rate', 'grcmanager') }}</th><th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
                   <tbody>
                      {% for h in history %}
                         <tr>

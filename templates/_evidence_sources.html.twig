@@ -28,7 +28,7 @@
    </div>
 {% else %}
    <table class="table table-sm align-middle">
-      <thead><tr><th>{{ __('Document', 'grcmanager') }}</th><th>{{ __('Watched source', 'grcmanager') }}</th><th>{{ __('Validity duration', 'grcmanager') }}</th><th>{{ __('State', 'grcmanager') }}</th><th></th></tr></thead>
+      <thead><tr><th>{{ __('Document', 'grcmanager') }}</th><th>{{ __('Watched source', 'grcmanager') }}</th><th>{{ __('Validity duration', 'grcmanager') }}</th><th>{{ __('State', 'grcmanager') }}</th><th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
       <tbody>
          {% for src in es.sources %}
             {% set form_id = 'grcmanager-evidence-source-' ~ src.documents_id %}

@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "My policies"
+msgstr "Mes politiques"
+
+msgid "%d policy"
+msgid_plural "%d policies"
+msgstr[0] "%d politique"
+msgstr[1] "%d politiques"
+
+msgid "The approved policies your organisation has sent you, in their version in force. You can come back here at any time to read them again. To confirm that you have read a policy, use \"Policies to read\"."
+msgstr "Les politiques approuvées que votre organisation vous a diffusées, dans leur version en vigueur. Vous pouvez revenir ici à tout moment pour les relire. Pour confirmer la lecture d'une politique, passez par « Politiques à lire »."
+
+msgid "Search by code or name"
+msgstr "Rechercher par code ou par nom"
+
+msgid "For example: POL-SI-001 or encryption"
+msgstr "Par exemple : POL-SI-001 ou chiffrement"
+
+msgid "Show all my policies"
+msgstr "Afficher toutes mes politiques"
+
+msgid "No policy has been sent to you yet. When your organisation sends you a policy to read, it appears in \"Policies to read\", then stays here."
+msgstr "Aucune politique ne vous a encore été diffusée. Quand votre organisation vous diffuse une politique à lire, elle apparaît dans « Politiques à lire », puis reste ici."
+
+msgid "%1$d of %2$d policies match \"%3$s\""
+msgstr "%1$d politique(s) sur %2$d correspondent à « %3$s »"
+
+msgid "None of your policies matches this search. Check the code or try another word of the name."
+msgstr "Aucune de vos politiques ne correspond à cette recherche. Vérifiez le code ou essayez un autre mot du nom."
+
+msgid "Confirmed on %s"
+msgstr "Confirmée le %s"
+
+msgid "Open \"Policies to read\" to confirm"
+msgstr "Ouvrir « Politiques à lire » pour confirmer"
+
+msgid "To confirm by %s"
+msgstr "À confirmer avant le %s"
+
+msgid "Not confirmed"
+msgstr "Non confirmée"
+
+msgid "Read the policy"
+msgstr "Lire la politique"
+
+msgid "No text or document is available for this policy: ask its owner."
+msgstr "Aucun texte ni document n'est disponible pour cette politique : adressez-vous à son responsable."
+
+msgid "Earlier versions you confirmed:"
+msgstr "Versions précédentes que vous avez confirmées :"
+
+msgid "Version %1$s on %2$s"
+msgstr "Version %1$s le %2$s"
+
+msgid "All my policies"
+msgstr "Toutes mes politiques"
+
+msgid "Optional short reference, unique, for example POL-SI-001. The people who receive the policy can find it by this code in \"My policies\"."
+msgstr "Référence courte facultative, unique, par exemple POL-SI-001. Les personnes qui reçoivent la politique peuvent la retrouver par ce code dans « Mes politiques »."
+
+msgid "The code must be short (%d characters at most) and contain only letters, digits, dashes, dots, underscores or slashes, for example POL-SI-001."
+msgstr "Le code doit être court (%d caractères au plus) et ne contenir que des lettres, des chiffres, des tirets, des points, des tirets bas ou des barres obliques, par exemple POL-SI-001."
+
+msgid "The code %s is already used by another policy: choose another one."
+msgstr "Le code %s est déjà utilisé par une autre politique : choisissez-en un autre."
+
+msgid "Lets you find and read again, at any time, the policies your organisation has sent you, without needing any right on the plugin."
+msgstr "Permet de retrouver et de relire à tout moment les politiques que votre organisation vous a diffusées, sans aucun droit sur le plugin."
+
+msgid "Search a policy by its code or by a word of its name, then open it to read the approved version in force. Only the policies sent to you are listed; withdrawn policies no longer appear."
+msgstr "Cherchez une politique par son code ou par un mot de son nom, puis ouvrez-la pour lire la version approuvée en vigueur. Seules les politiques qui vous ont été diffusées sont listées ; les politiques retirées n'apparaissent plus."
+
+msgid "ISO/IEC 27001, controls A.5.1 and A.6.3"
+msgstr "ISO/IEC 27001, mesures A.5.1 et A.6.3"
