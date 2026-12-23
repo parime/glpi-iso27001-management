@@ -9,6 +9,9 @@
  * - iso-sst : rubrique « Santé et sécurité au travail » complète, accès ISO 45001, entité A ;
  * - iso-sst-sans-norme : même rubrique, sans l'accès à ISO 45001 ;
  * - iso-sst-sans-rubrique : accès ISO 45001 et droit commun, sans la rubrique.
+ * Les comptes ont un nom (« Sst fictif ») : la liste paginée de la conformité du personnel (50 par
+ * page, triée par nom) garde ainsi le « Collaborateur securite A » en première page, avant les comptes
+ * sans nom.
  * La norme ISO 45001 reste inactive dans le jeu de données : le fragment de la matrice l'active le
  * temps de ses contrôles. Rien n'est créé au second passage : risques, profils et comptes sont retrouvés.
  */
@@ -63,3 +66,6 @@ $ids['user_hse_no_section'] = $userId(
         Installer::RIGHT_NAME    => ALLSTANDARDRIGHT,
     ]))
 );
+foreach (['user_hse', 'user_hse_no_standard', 'user_hse_no_section'] as $keyUser1508) {
+    $DB->update('glpi_users', ['realname' => 'Sst fictif', 'firstname' => $keyUser1508], ['id' => $ids[$keyUser1508]]);
+}
