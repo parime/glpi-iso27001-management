@@ -276,6 +276,51 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
     }
 
     /**
+     * Issue #958 : une session de tâche en échec, plus récente que le dernier point de restauration,
+     * met la machine en échec ; sa dernière réussite reste celle du point. Faux serveur bâti sur la
+     * documentation (https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev2/tag/Sessions).
+     */
+    public function testVeeamTaskSessionFailureMarksTheMachineAsFailed(): void
+    {
+        $name = $this->host('srv-ok');
+        $at = static fn (int $ago): string => gmdate('Y-m-d\TH:i:s', time() - $ago);
+        $bodies = [
+            VeeamClient::RESTORE_POINTS_PATH => [['name' => $name, 'creationTime' => $at(7200) . 'Z']],
+            VeeamClient::TASK_SESSIONS_PATH  => [
+                [
+                    'name' => $name, 'type' => 'Backup', 'sessionType' => 'BackupJob', 'state' => 'Stopped',
+                    'creationTime' => $at(1800), 'endTime' => $at(1700),
+                    'result' => ['result' => 'Failed', 'message' => 'Erreur de test', 'isCanceled' => false],
+                    'progress' => ['duration' => '00:01:40', 'transferredSize' => 0],
+                ],
+            ],
+        ];
+        $client = new VeeamClient(
+            'https://veeam.exemple.test:9419',
+            'EXEMPLE\\lecteur',
+            'mot-de-passe-fictif-958',
+            VeeamClient::DEFAULT_API_VERSION,
+            static function (string $method, string $url) use ($bodies): array {
+                if ($method === 'POST') {
+                    return ['status' => 200, 'body' => '{"access_token":"jeton-fictif"}', 'retry_after' => 0];
+                }
+                $data = $bodies[(string) parse_url($url, PHP_URL_PATH)] ?? [];
+
+                return ['status' => 200, 'retry_after' => 0, 'body' => (string) json_encode([
+                    'data' => $data, 'pagination' => ['total' => count($data), 'count' => count($data), 'skip' => 0],
+                ])];
+            }
+        );
+
+        $result = BackupCoverage::importFromVeeam($client);
+        $this->assertSame('', $result['error']);
+        $this->assertSame(1, $result['matched']);
+        $row = $this->row($this->pc['server_ok']);
+        $this->assertSame(Rules::STATUS_FAILED, $row['status']);
+        $this->assertNotNull($row['last_success'], 'La réussite du point de restauration reste connue.');
+    }
+
+    /**
      * Issue #1718 : le message d'erreur donne la révision demandée et celles que le serveur accepte,
      * puis le code HTTP et l'extrait de la réponse (assertions sur les valeurs, pas sur le libellé).
      */
