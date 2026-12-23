@@ -46,6 +46,12 @@ final class SentinelOneConnections
 
     public const MAX_NAME = 255;
 
+    /**
+     * Colonne chiffrée par GLPIKey, déclarée dans setup.php (Hooks::SECURED_FIELDS) : la commande
+     * security:change_key de GLPI la rechiffre avec la nouvelle clé.
+     */
+    public const SECURED_FIELDS = [self::TABLE . '.api_token'];
+
     public static function tableExists(): bool
     {
         global $DB;
