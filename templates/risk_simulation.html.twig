@@ -19,7 +19,7 @@
    <div class="col-lg-7">
       <div class="card h-100" id="grc-risk-simulation-method">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-bulb me-1 text-yellow"></i>{{ __('How does the simulation work?', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-bulb me-1 text-yellow"></i>{{ __('How does the simulation work?', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             <ol class="mb-0 ps-3">
@@ -35,7 +35,7 @@
    <div class="col-lg-5">
       <div class="card h-100" id="grc-risk-simulation-run">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-player-play me-1"></i>{{ __('Simulation', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-player-play me-1"></i>{{ __('Simulation', 'grcmanager') }}</h2>
             {% if config_url %}
                <div class="card-actions">
                   <a class="btn btn-sm btn-ghost-secondary" href="{{ config_url }}"><i class="ti ti-adjustments me-1"></i>{{ __('Settings of the simulation', 'grcmanager') }}</a>
@@ -91,7 +91,7 @@
    {% else %}
       <div class="card mb-3" id="grc-risk-simulation-portfolio">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-briefcase me-1"></i>{{ __('All the simulated risks', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-briefcase me-1"></i>{{ __('All the simulated risks', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             <p class="small text-secondary">
@@ -135,7 +135,7 @@
                   {% endif %}
                </div>
                <div class="col-xl-7">
-                  <h4 class="mb-1">{{ __('Loss exceedance curve', 'grcmanager') }}</h4>
+                  <h3 class="h4 mb-1">{{ __('Loss exceedance curve', 'grcmanager') }}</h3>
                   <p class="small text-secondary mb-2">{{ __('A point (X, Y) reads: the loss of the year exceeds X with a probability of Y %.', 'grcmanager') }}</p>
                   {% include '@grcmanager/_risk_simulation_chart.html.twig' with {chart: result.chart, choices: result.choices} only %}
                </div>
@@ -145,7 +145,7 @@
 
       <div class="card mb-3" id="grc-risk-simulation-risks">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-list-details me-1"></i>{{ __('By risk', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-list-details me-1"></i>{{ __('By risk', 'grcmanager') }}</h2>
          </div>
          <div class="table-responsive">
             <table class="table table-sm table-vcenter card-table">

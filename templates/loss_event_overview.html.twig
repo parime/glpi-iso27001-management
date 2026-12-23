@@ -17,7 +17,7 @@
    <div class="col-lg-6">
       <div class="card h-100" id="grc-loss-underestimated">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-alert-triangle me-1 text-danger"></i>{{ __('Risks underestimated according to loss history', 'grcmanager') }}</h3>
+            <h2 class="card-title"><i class="ti ti-alert-triangle me-1 text-danger"></i>{{ __('Risks underestimated according to loss history', 'grcmanager') }}</h2>
          </div>
          <div class="card-body">
             {% if underestimated is empty %}
@@ -43,7 +43,7 @@
       <div class="col-lg-6">
          <div class="card h-100" id="grc-loss-incidents">
             <div class="card-header">
-               <h3 class="card-title"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Closed security incidents to record', 'grcmanager') }}</h3>
+               <h2 class="card-title"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Closed security incidents to record', 'grcmanager') }}</h2>
             </div>
             <div class="card-body">
                {% if incidents is empty %}

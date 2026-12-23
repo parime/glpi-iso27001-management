@@ -21,7 +21,7 @@
 {% set disabled = can_edit_config ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-tenable-sc-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-radar-2"></i>{{ __('Tenable Security Center connector', 'grcmanager') }}
       <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
       {% if tsc.enabled %}
@@ -32,7 +32,7 @@
       {% if tsc.server.version %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-versions me-1"></i>{{ __('Version %s', 'grcmanager')|format(tsc.server.version) }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="text-muted">
       {{ __('Tenable Security Center (formerly Tenable.sc) gathers the results of your Nessus scanners. Once a day, the plugin reads the vulnerabilities (low to critical) and the hosts it knows, and matches each host to the GLPI computer of the same name or IP address. The vulnerabilities appear with the other scanner reports, and the hosts unknown to GLPI are listed. Nothing is ever changed in Tenable Security Center (no scan, no accepted risk, no score).', 'grcmanager') }}
     </p>

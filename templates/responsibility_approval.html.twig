@@ -41,7 +41,7 @@
 
 {% for version in my_pending %}
    <div class="card mb-3 border-primary" id="grc-responsibility-pending-{{ version.id }}">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-signature me-2"></i>{{ __('Version %d of the responsibility matrix is awaiting your approval', 'grcmanager')|format(version.version) }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-signature me-2"></i>{{ __('Version %d of the responsibility matrix is awaiting your approval', 'grcmanager')|format(version.version) }}</h2></div>
       <div class="card-body">
          <p class="mb-1">{{ __('Requested by %s.', 'grcmanager')|format(version.author) }}</p>
          <p class="mb-1">{{ __('%1$s: %2$s')|format(__('Reason for the revision', 'grcmanager'), version.reason) }}</p>
@@ -69,14 +69,14 @@
 
 {% if can_read and status.change_count > 0 and status.approved is not null %}
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-git-compare me-2"></i>{{ __('Changes since approved version %d', 'grcmanager')|format(status.approved.version) }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-git-compare me-2"></i>{{ __('Changes since approved version %d', 'grcmanager')|format(status.approved.version) }}</h2></div>
       <div class="card-body">{{ m.change_list(status.changes_rows) }}</div>
    </div>
 {% endif %}
 
 {% if can_request %}
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-send me-2"></i>{{ __('Have the matrix approved by management', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-send me-2"></i>{{ __('Have the matrix approved by management', 'grcmanager') }}</h2></div>
       <div class="card-body">
          {% if not status.has_activities %}
             <p class="text-secondary mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('The matrix has no activity yet: there is nothing to approve.', 'grcmanager') }}</p>
@@ -111,7 +111,7 @@
 
 {% if can_read %}
    <div class="card mb-3" id="grc-responsibility-history">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Revision history', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Revision history', 'grcmanager') }}</h2></div>
       {% if history is empty %}
          <div class="card-body text-secondary">{{ __('No version yet.', 'grcmanager') }}</div>
       {% else %}

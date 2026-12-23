@@ -15,14 +15,14 @@
 {# Issue #862 : réglages de l'état des services (activation, services affichés). #}
 <div class="card mb-3" id="grc-service-status-settings">
   <div class="card-body">
-    <h4>
+    <h2 class="h4">
       <i class="ti ti-traffic-lights me-1" aria-hidden="true"></i>{{ __('Service status', 'grcmanager') }}
       {% if service_status_settings.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Enabled', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2"><i class="ti ti-power me-1" aria-hidden="true"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="text-muted">
       {{ __('During an outage, tells the users which services are down and since when, so that they do not all open the same ticket. The states are changed in Assistance > Crisis and continuity > Service status; the users see a banner on the home page of the simplified interface.', 'grcmanager') }}
     </p>

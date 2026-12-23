@@ -17,7 +17,7 @@
 {% import 'components/form/fields_macros.html.twig' as fields %}
 <div class="card mb-3" id="grc-accreditation-settings">
   <div class="card-body">
-    <h4><i class="ti ti-rosette-discount-check me-1" aria-hidden="true"></i>{{ accreditation_title }}</h4>
+    <h2 class="h4"><i class="ti ti-rosette-discount-check me-1" aria-hidden="true"></i>{{ accreditation_title }}</h2>
     <p class="text-muted">{{ __('Values proposed for a new accreditation dossier and delay of the renewal reminder. Each dossier keeps its own authority and the duration chosen at the decision.', 'grcmanager') }}</p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
