@@ -352,16 +352,22 @@ trait EdrProposalWorkflow
      * Issue #850 : enregistre une alerte comme proposition en attente.
      *
      * @param array<string, string> $proposal champs de l'import EDR (hostname compris)
+     * @param string $kind type de la proposition ('alert', ou 'threat' pour SentinelOne)
      */
-    protected static function storeEdrProposal(array $proposal, string $alertId, string $vendor, int $computerId): bool
-    {
+    protected static function storeEdrProposal(
+        array $proposal,
+        string $alertId,
+        string $vendor,
+        int $computerId,
+        string $kind = 'alert'
+    ): bool {
         global $DB;
 
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
         $title = $proposal['title'] !== '' ? $proposal['title'] : $vendor . ': ' . $proposal['hostname'];
         $row = [
             'external_id'   => $alertId,
-            'kind'          => 'alert',
+            'kind'          => $kind,
             'name'          => mb_substr($title, 0, 255),
             'detected_at'   => EdrCsvImport::parseDate($proposal['detected_at']),
             'severity'      => EdrCsvImport::severity($proposal['severity']),

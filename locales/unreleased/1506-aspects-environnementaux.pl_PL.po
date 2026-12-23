@@ -121,9 +121,6 @@ msgstr "Aspekty i wpływy środowiskowe"
 msgid "Environmental impact"
 msgstr "Wpływ na środowisko"
 
-msgid "Environmental management system: register of environmental aspects and impacts."
-msgstr "System zarządzania środowiskowego: rejestr aspektów i wpływów środowiskowych."
-
 msgid "For each activity, record its aspects, rate their severity and frequency, link the compliance obligation that applies and tick the concern of interested parties when there is one: the significance is then computed. Describe the controls in place, plan actions for the significant aspects that are not controlled, and review the register when an activity changes. Your organisation chooses its own criteria: this grid is a default that you can adapt."
 msgstr "Dla każdej działalności zapisz jej aspekty, oceń ich dotkliwość i częstotliwość, powiąż obowiązujące zobowiązanie dotyczące zgodności i zaznacz oczekiwania zainteresowanych stron, jeśli istnieją: znaczenie zostanie wtedy obliczone. Opisz istniejące środki kontroli, zaplanuj działania dla niekontrolowanych aspektów znaczących i przeglądaj rejestr, gdy działalność się zmienia. Twoja organizacja wybiera własne kryteria: ta siatka jest ustawieniem domyślnym, które możesz dostosować."
 

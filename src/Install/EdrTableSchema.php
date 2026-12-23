@@ -22,7 +22,7 @@ namespace GlpiPlugin\Grcmanager\Install;
 /**
  * Issue #850 : structure commune de la table des alertes proposées par un connecteur EDR (même
  * forme pour chaque éditeur, lue par EdrProposalWorkflow). Seule la longueur de l'identifiant
- * externe change d'un éditeur à l'autre. Utilisée à l'installation seulement.
+ * externe et les commentaires changent d'un éditeur à l'autre. Utilisée à l'installation seulement.
  */
 final class EdrTableSchema
 {
@@ -35,7 +35,8 @@ final class EdrTableSchema
         string $agentComment,
         string $keySign,
         string $charset,
-        string $collation
+        string $collation,
+        string $externalIdComment = 'Identifiant de l alerte (anti-doublon)'
     ): void {
         global $DB;
 
@@ -44,9 +45,10 @@ final class EdrTableSchema
         }
         $length = max(64, min(255, $externalIdLength));
         $comment = str_replace("'", ' ', $agentComment);
+        $externalComment = str_replace("'", ' ', $externalIdComment);
         $DB->doQuery("CREATE TABLE `" . $table . "` (
             `id` int {$keySign} NOT NULL AUTO_INCREMENT,
-            `external_id` varchar({$length}) NOT NULL DEFAULT '' COMMENT 'Identifiant de l alerte (anti-doublon)',
+            `external_id` varchar({$length}) NOT NULL DEFAULT '' COMMENT '{$externalComment}',
             `kind` varchar(10) NOT NULL DEFAULT 'alert',
             `name` varchar(255) NOT NULL DEFAULT '',
             `detected_at` timestamp NULL DEFAULT NULL,

@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Dl125;
 
+use GlpiPlugin\Grcmanager\Services\Acn\NationalRegisterRules;
 use GlpiPlugin\Grcmanager\Services\Recyf\RecyfRules;
 
 /**
@@ -27,7 +28,7 @@ use GlpiPlugin\Grcmanager\Services\Recyf\RecyfRules;
  * Mêmes valeurs que la SoA et que les registres ReCyF et NIS2 Italia pour l'applicabilité et l'état
  * de mise en œuvre (AcnRules) ; synthèse calculée comme celle du ReCyF (RecyfRules::summary()).
  */
-final class Dl125Rules
+final class Dl125Rules implements NationalRegisterRules
 {
     public static function normalizeCategory(mixed $value): string
     {

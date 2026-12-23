@@ -58,9 +58,6 @@ msgstr "Sytuacje awaryjne dla środowiska (wyciek, nieszczelność, pożar, pow�
 msgid "Environmental emergency: %s"
 msgstr "Awaria środowiskowa: %s"
 
-msgid "Environmental management (ISO 14001): environmental aspects and impacts with their significance, and the preparation of the response to environmental emergencies with its exercises."
-msgstr "Zarządzanie środowiskowe (ISO 14001): aspekty i wpływy środowiskowe wraz z ich znaczeniem oraz przygotowanie reakcji na awarie środowiskowe wraz z ćwiczeniami."
-
 msgid "Exercise due within 30 days"
 msgstr "Ćwiczenie w ciągu 30 dni"
 

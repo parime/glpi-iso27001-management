@@ -119,9 +119,6 @@ msgstr "Umweltaspekte und -auswirkungen"
 msgid "Environmental impact"
 msgstr "Umweltauswirkung"
 
-msgid "Environmental management system: register of environmental aspects and impacts."
-msgstr "Umweltmanagementsystem: Register der Umweltaspekte und -auswirkungen."
-
 msgid "For each activity, record its aspects, rate their severity and frequency, link the compliance obligation that applies and tick the concern of interested parties when there is one: the significance is then computed. Describe the controls in place, plan actions for the significant aspects that are not controlled, and review the register when an activity changes. Your organisation chooses its own criteria: this grid is a default that you can adapt."
 msgstr "Erfassen Sie für jede Tätigkeit ihre Aspekte, bewerten Sie Schwere und Häufigkeit, verknüpfen Sie die geltende bindende Verpflichtung und kreuzen Sie das Anliegen interessierter Parteien an, falls vorhanden: Die Bedeutung wird dann berechnet. Beschreiben Sie die vorhandenen Beherrschungsmaßnahmen, planen Sie Maßnahmen für nicht beherrschte bedeutende Aspekte und überprüfen Sie das Register, wenn sich eine Tätigkeit ändert. Ihre Organisation wählt ihre eigenen Kriterien: Dieses Raster ist eine anpassbare Voreinstellung."
 

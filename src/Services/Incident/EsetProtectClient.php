@@ -20,7 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
 use Closure;
-use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrHttpCaller;
 
 /**
  * Issue #850 : client en LECTURE SEULE d'ESET PROTECT par ESET Connect. Seule requête POST : la
@@ -99,17 +99,17 @@ final class EsetProtectClient
     /** Taille de page demandée (1000 au plus selon la documentation). */
     public const PAGE_SIZE = 500;
 
-    public const ERROR_UNAUTHORIZED = 'unauthorized';
-    public const ERROR_FORBIDDEN = 'forbidden';
-    public const ERROR_NOT_FOUND = 'not_found';
-    public const ERROR_RATE_LIMITED = 'rate_limited';
-    public const ERROR_UNREACHABLE = 'unreachable';
+    public const ERROR_UNAUTHORIZED = EdrHttpCaller::ERROR_UNAUTHORIZED;
+    public const ERROR_FORBIDDEN = EdrHttpCaller::ERROR_FORBIDDEN;
+    public const ERROR_NOT_FOUND = EdrHttpCaller::ERROR_NOT_FOUND;
+    public const ERROR_RATE_LIMITED = EdrHttpCaller::ERROR_RATE_LIMITED;
+    public const ERROR_UNREACHABLE = EdrHttpCaller::ERROR_UNREACHABLE;
     /** Adresse interne refusée par Http::send(). */
-    public const ERROR_INTERNAL = 'internal_address';
+    public const ERROR_INTERNAL = EdrHttpCaller::ERROR_INTERNAL;
     public const ERROR_INVALID = 'invalid_response';
-    public const ERROR_STATUS = 'http_error';
+    public const ERROR_STATUS = EdrHttpCaller::ERROR_STATUS;
     /** 500, 502, 503 (maintenance) ou 504 : « Try again later ». */
-    public const ERROR_UNAVAILABLE = 'unavailable';
+    public const ERROR_UNAVAILABLE = EdrHttpCaller::ERROR_UNAVAILABLE;
     /** Réponse toujours en attente (202) après les nouvelles demandes. */
     public const ERROR_PENDING = 'pending';
     /** Région absente de la liste publiée. */
@@ -129,8 +129,7 @@ final class EsetProtectClient
     public const MIN_TIMEOUT = 5;
     public const MAX_TIMEOUT = 300;
 
-    /** @var Transport */
-    private Closure $transport;
+    private readonly EdrHttpCaller $http;
 
     /** @var Closure(int): void */
     private Closure $sleeper;
@@ -140,7 +139,6 @@ final class EsetProtectClient
     private readonly string $region;
 
     private ?string $accessToken = null;
-    private float $lastCall = 0.0;
 
     /**
      * @param Transport|null $transport Transport HTTP (Http::send() par défaut)
@@ -156,22 +154,11 @@ final class EsetProtectClient
     ) {
         $this->region = self::normalizeRegion($region) ?? '';
         $this->timeout = self::normalizeTimeout($timeout);
-        $seconds = $this->timeout;
-        $this->transport = $transport ?? static function (
-            string $method,
-            string $url,
-            array $headers,
-            ?string $body
-        ) use ($seconds): array {
-            $error = null;
-            $responseHeaders = [];
-            $response = Http::send($method, $url, $headers, $error, $seconds, $body, true, $responseHeaders);
-
-            return $response + ['error' => (string) $error, 'headers' => $responseHeaders];
-        };
         $this->sleeper = $sleeper ?? static function (int $microseconds): void {
             usleep($microseconds);
         };
+        // En-têtes de réponse lus : response-id d'une réponse en attente (202).
+        $this->http = new EdrHttpCaller($this->timeout, $transport, $this->sleeper, self::MIN_INTERVAL_US, true);
     }
 
     public function timeout(): int
@@ -360,17 +347,8 @@ final class EsetProtectClient
 
     public static function errorOf(int $status): string
     {
-        return match (true) {
-            $status === 202                 => self::ERROR_PENDING,
-            $status >= 200 && $status < 300 => '',
-            $status === 0                   => self::ERROR_UNREACHABLE,
-            $status === 401                 => self::ERROR_UNAUTHORIZED,
-            $status === 403                 => self::ERROR_FORBIDDEN,
-            $status === 404                 => self::ERROR_NOT_FOUND,
-            $status === 429                 => self::ERROR_RATE_LIMITED,
-            in_array($status, [500, 502, 503, 504], true) => self::ERROR_UNAVAILABLE,
-            default                         => self::ERROR_STATUS,
-        };
+        // 202 : réponse en attente (en-tête response-id), propre à ESET Connect.
+        return $status === 202 ? self::ERROR_PENDING : EdrHttpCaller::statusError($status);
     }
 
     /**
@@ -378,18 +356,7 @@ final class EsetProtectClient
      */
     private function errorOfResult(array $result): string
     {
-        $transportError = (string) ($result['error'] ?? '');
-        if (
-            $result['status'] === 0
-            && (
-                str_starts_with($transportError, Http::ERROR_INTERNAL)
-                || str_starts_with($transportError, Http::ERROR_GLPI_CONTEXT)
-            )
-        ) {
-            return self::ERROR_INTERNAL;
-        }
-
-        return self::errorOf($result['status']);
+        return $result['status'] === 202 ? self::ERROR_PENDING : EdrHttpCaller::resultError($result);
     }
 
     /**
@@ -421,12 +388,6 @@ final class EsetProtectClient
      */
     private function send(string $method, string $url, array $headers, ?string $body): array
     {
-        $elapsed = (int) ((microtime(true) - $this->lastCall) * 1000000);
-        if ($this->lastCall > 0 && $elapsed < self::MIN_INTERVAL_US) {
-            ($this->sleeper)(self::MIN_INTERVAL_US - $elapsed);
-        }
-        $this->lastCall = microtime(true);
-
-        return ($this->transport)($method, $url, $headers, $body);
+        return $this->http->call($method, $url, $headers, $body);
     }
 }
