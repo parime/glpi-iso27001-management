@@ -141,6 +141,71 @@
          {% endif %}
       {% endfor %}
 
+      {# Issue #1198 : risques d'entreprise du plugin ERM, en lecture seule, avec les droits de la
+         personne connectée dans ce plugin (ErmRiskProvider). Trimestre en cours seulement. #}
+      {% if erm_risks is not null %}
+         {% set erm_levels = levels|merge({'not_assessed': __('Not assessed', 'grcmanager')}) %}
+         <div class="col-xl-6">
+            <div class="card h-100" id="grc-committee-erm-risks">
+               <div class="card-header">
+                  <h3 class="card-title"><i class="ti ti-building-bank me-1"></i>{{ __('Corporate risks (ERM plugin)', 'grcmanager') }}</h3>
+                  <div class="card-actions"><a href="{{ erm_risks.list_url }}" class="btn btn-sm btn-outline-secondary">{{ __('See the corporate risks', 'grcmanager') }}</a></div>
+               </div>
+               <div class="card-body pb-0">
+                  <div class="small text-muted">{{ __('Read from the ERM plugin with your rights in that plugin. Residual levels. No comparison with the previous quarter: only today\'s situation is shown.', 'grcmanager') }}</div>
+               </div>
+               <table class="table table-sm card-table mb-0">
+                  <thead>
+                     <tr><th></th><th class="text-end">{{ quarter_label }}</th></tr>
+                  </thead>
+                  <tbody>
+                     <tr><td>{{ __('Open risks', 'grcmanager') }}</td><td class="text-end">{{ erm_risks.open }}</td></tr>
+                     {% for key, value in erm_risks.by_level %}
+                        {% if key != 'not_assessed' or value > 0 %}
+                           <tr><td>{{ __('Level', 'grcmanager') }} : {{ erm_levels[key]|default(key) }}</td><td class="text-end">{{ value }}</td></tr>
+                        {% endif %}
+                     {% endfor %}
+                     <tr><td>{{ __('Identified during the quarter', 'grcmanager') }}</td><td class="text-end">{{ erm_risks.identified }}</td></tr>
+                     <tr><td>{{ __('Accepted risks', 'grcmanager') }}</td><td class="text-end">{{ erm_risks.accepted }}</td></tr>
+                     <tr>
+                        <td>{{ __('Accepted risks whose acceptance has expired', 'grcmanager') }}</td>
+                        <td class="text-end {{ erm_risks.acceptance_expired > 0 ? 'text-danger fw-bold' : '' }}">{{ erm_risks.acceptance_expired }}</td>
+                     </tr>
+                     <tr>
+                        <td>{{ __('Open risks whose review is overdue', 'grcmanager') }}</td>
+                        <td class="text-end {{ erm_risks.review_overdue > 0 ? 'text-danger fw-bold' : '' }}">{{ erm_risks.review_overdue }}</td>
+                     </tr>
+                  </tbody>
+               </table>
+               <div class="card-body">
+                  <div class="small text-muted mb-1">{{ __('Open corporate risks with the highest residual score.', 'grcmanager') }}</div>
+                  {% if erm_risks.top is empty %}
+                     <div class="text-muted">{{ __('No open corporate risk in this perimeter.', 'grcmanager') }}</div>
+                  {% else %}
+                     <table class="table table-sm mb-0">
+                        <thead><tr><th>{{ __('Name') }}</th><th>{{ __('Level', 'grcmanager') }}</th><th class="text-end">{{ __('Score', 'grcmanager') }}</th></tr></thead>
+                        <tbody>
+                           {% for risk in erm_risks.top %}
+                              <tr>
+                                 <td><a href="{{ risk.url }}" class="text-decoration-underline">{{ risk.code ? risk.code ~ ' - ' : '' }}{{ risk.name }}</a></td>
+                                 <td><span class="badge {{ {'low': 'bg-green-lt', 'medium': 'bg-yellow-lt', 'high': 'bg-orange-lt', 'critical': 'bg-red-lt'}[risk.level]|default('bg-secondary-lt') }}">{{ erm_levels[risk.level]|default(risk.level) }}</span></td>
+                                 <td class="text-end">{{ risk.score }}</td>
+                              </tr>
+                           {% endfor %}
+                        </tbody>
+                     </table>
+                  {% endif %}
+               </div>
+            </div>
+         </div>
+      {% elseif erm_past_quarter %}
+         <div class="col-12">
+            <div class="alert alert-secondary mb-0" id="grc-committee-erm-past">
+               <i class="ti ti-building-bank me-1"></i>{{ __('Corporate risks from the ERM plugin are shown for the current quarter only: no snapshot of them is recorded.', 'grcmanager') }}
+            </div>
+         </div>
+      {% endif %}
+
       {% if kris is not null %}
          <div class="col-12">
             <div class="card" id="grc-committee-kris">

@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use CronTask;
 use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Config\Block\CrowdStrikeFalconBlock;
 use GlpiPlugin\Grcmanager\Config\Block\DependencyTrackBlock;
 use GlpiPlugin\Grcmanager\Config\Block\EntraGraphConnectorBlock;
 use GlpiPlugin\Grcmanager\Config\Block\EsetProtectBlock;
@@ -34,6 +35,7 @@ use GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig;
 use GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig;
 use GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig;
+use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SophosCentralConfig;
 use GlpiPlugin\Grcmanager\Services\TenableSc\TenableScConfig;
@@ -82,6 +84,7 @@ final class SecurityConnectorSettingsTest extends GrcmanagerIntegrationTestCase
         $posts = [
             EsetProtectBlock::class         => ['save_eset' => '1', 'eset_password' => 'PHPU1513-PW'],
             SophosCentralBlock::class       => ['test_sophos' => '1'],
+            CrowdStrikeFalconBlock::class   => ['save_falcon' => '1', 'falcon_client_secret' => 'PHPU1513-CS'],
             TenableScBlock::class           => ['save_tenablesc' => '1', 'tenablesc_secret_key' => 'PHPU1513'],
             DependencyTrackBlock::class     => ['save_dtrack' => '1', 'dtrack_api_key' => 'PHPU1513'],
             OktaMfaConnectorBlock::class    => ['save_mfa_okta' => '1', 'mfa_okta_token' => 'PHPU1513'],
@@ -136,6 +139,54 @@ final class SecurityConnectorSettingsTest extends GrcmanagerIntegrationTestCase
 
         // Essai sans configuration : erreur, aucun appel.
         $test = $this->submit(EsetProtectBlock::class, ['test_eset' => '1']);
+        $this->assertSame('redirect', $test['result']);
+        $this->assertSame(1, $test['errors']);
+    }
+
+    public function testFalconSecretIsEncryptedKeptAndClearedAndTheTaskFollowsTheSwitch(): void
+    {
+        $post = [
+            'save_falcon'          => '1',
+            'falcon_enabled'       => '1',
+            'falcon_cloud'         => 'US-2',
+            'falcon_client_id'     => ' PHPU1513-CLIENT ',
+            'falcon_client_secret' => 'PHPU1513-FALCON-SECRET',
+            'falcon_entities_id'   => '0',
+            'falcon_timeout'       => '25',
+        ];
+        $result = $this->submit(CrowdStrikeFalconBlock::class, $post);
+        $this->assertSame('redirect', $result['result']);
+        $this->assertSame(0, $result['errors']);
+        $this->assertSame('us-2', CrowdStrikeFalconConfig::cloud());
+        $this->assertSame('PHPU1513-CLIENT', CrowdStrikeFalconConfig::clientId());
+        $this->assertSame(25, CrowdStrikeFalconConfig::timeout());
+        $this->assertTrue(CrowdStrikeFalconConfig::isEnabled());
+        $this->assertEncrypted(CrowdStrikeFalconConfig::SECRET_KEY, 'PHPU1513-FALCON-SECRET');
+        $cron = [
+            \GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert::class,
+            \GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert::CRON_NAME,
+        ];
+        $this->assertSame(CronTask::STATE_WAITING, $this->cronState(...$cron), 'tâche planifiée activée');
+
+        // Secret vide : gardé ; cloud inconnu : le précédent reste.
+        $this->submit(CrowdStrikeFalconBlock::class, ['falcon_client_secret' => '', 'falcon_cloud' => 'mars'] + $post);
+        $this->assertSame('PHPU1513-FALCON-SECRET', CrowdStrikeFalconConfig::secret());
+        $this->assertSame('us-2', CrowdStrikeFalconConfig::cloud());
+        $html = $this->renderBlock(CrowdStrikeFalconBlock::template(), CrowdStrikeFalconBlock::data());
+        $this->assertStringContainsString('id="' . CrowdStrikeFalconBlock::ANCHOR . '"', $html);
+        $this->assertStringNotContainsString('PHPU1513-FALCON-SECRET', $html);
+
+        // Effacement : connecteur désactivé (pas de lecture sans secret).
+        $this->submit(
+            CrowdStrikeFalconBlock::class,
+            ['falcon_clear_secret' => '1', 'falcon_client_secret' => ''] + $post
+        );
+        $this->assertFalse(CrowdStrikeFalconConfig::hasSecret());
+        $this->assertFalse(CrowdStrikeFalconConfig::isEnabled());
+        $this->assertSame(CronTask::STATE_DISABLE, $this->cronState(...$cron), 'tâche planifiée désactivée');
+
+        // Essai sans configuration : erreur, aucun appel.
+        $test = $this->submit(CrowdStrikeFalconBlock::class, ['test_falcon' => '1']);
         $this->assertSame('redirect', $test['result']);
         $this->assertSame(1, $test['errors']);
     }

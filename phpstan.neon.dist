@@ -52,11 +52,16 @@ parameters:
         - src/Services/Accreditation
         # Issue #1508 : règles du registre des risques professionnels (ISO 45001), PHP pur.
         - src/Services/Hse
+        # Issue #1509 : règles de la certification TAPA FSR d'un site, PHP pur.
+        - src/Services/Physical/TapaRules.php
     excludePaths:
         # Issue #539 : lit les registres du plugin via le $DB global, Session et les classes
         # CommonDBTM du plugin, même raison que RiskMatrixConfig.php ci-dessous. MySpaceRules.php,
         # dans le même dossier, reste dans le périmètre : PHP pur.
         - src/Services/Workspace/MySpaceProvider.php
+        # Issue #1198 : lit le plugin ERM par sa classe CommonDBTM et la session (analysé avec GLPI
+        # dans phpstan.glpi.neon) ; ErmRiskSummary.php, dans le même dossier, reste ici : PHP pur.
+        - src/Services/Risk/ErmRiskProvider.php
         # Depends on GLPI's legacy global-namespace CommonDBTM classes (PluginGrcmanager*), not
         # available for static analysis, see above. src/Install/ is entirely GLPI-dependent and
         # stays out of `paths` altogether for the same reason.
@@ -139,6 +144,8 @@ parameters:
         - src/Services/Incident/SophosCentralConfig.php
         # Issue #850 : réglages du connecteur ESET PROTECT (Config, GLPIKey), même raison.
         - src/Services/Incident/EsetProtectConfig.php
+        # Issue #850 : réglages du connecteur CrowdStrike Falcon (Config, GLPIKey), même raison.
+        - src/Services/Incident/CrowdStrikeFalconConfig.php
         # Issue #1442 : réglages du connecteur Dependency-Track (Config, GLPIKey), même raison.
         - src/Services/DependencyTrack/DependencyTrackConfig.php
         # Issue #1480 : réglages du connecteur Tenable Security Center (Config, GLPIKey), même raison.
@@ -147,6 +154,8 @@ parameters:
         # propositions (trait utilisé par les classes CommonDBTM des connecteurs), même raison.
         - src/Services/Incident/Edr/EdrComputerMatcher.php
         - src/Services/Incident/Edr/EdrProposalWorkflow.php
+        # Issue #850 : lecture et écriture communes des réglages EDR (Config, GLPIKey).
+        - src/Services/Incident/Edr/EdrConfigStore.php
         # Issue #1225 : réglages du connecteur Mantra (Config, GLPIKey), même raison.
         - src/Services/Training/MantraConfig.php
         # Security-incident module absorbed from glpi-security-incidents (ROADMAP.md "Version

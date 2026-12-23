@@ -201,7 +201,7 @@
          </h2>
       </div>
       <div class="card-body">
-         <p class="small">{{ __('When you click the button, GLPI reads from the REST API of Veeam the restore points of the last %d days (so the last successful backup of each machine) and the last result of each job. The result replaces the Veeam import of the current entity. No backup is ever started, nothing is changed in Veeam and nothing runs automatically.', 'grcmanager')|format(veeam.lookback) }}</p>
+         <p class="small">{{ __('When you click the button, GLPI reads from the REST API of Veeam the restore points of the last %d days (so the last successful backup of each machine), the backup task sessions of the same days (so the result of each machine, failures included) and the last result of each job. The result replaces the Veeam import of the current entity. No backup is ever started and nothing is changed in Veeam.', 'grcmanager')|format(veeam.lookback) }}</p>
          <div class="d-flex flex-wrap gap-2">
             {% if can_manage and veeam.configured %}
                <form method="post" action="{{ action }}">

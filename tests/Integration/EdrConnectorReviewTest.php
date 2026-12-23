@@ -22,9 +22,11 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use Computer;
 use CronTask;
 use GLPIKey;
+use GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert;
 use GlpiPlugin\Grcmanager\EsetProtectAlert;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\SentinelOneAlert;
+use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneClient;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig;
@@ -77,6 +79,18 @@ final class EdrConnectorReviewTest extends GrcmanagerIntegrationTestCase
                     EsetProtectConfig::ENABLED_KEY => '1',
                 ],
                 'cronEsetprotect',
+            ],
+            'CrowdStrike Falcon' => [
+                CrowdStrikeFalconAlert::class,
+                [
+                    CrowdStrikeFalconConfig::CLIENT_ID_KEY => 'phpu-1513-client',
+                    CrowdStrikeFalconConfig::SECRET_KEY    => '*',
+                ],
+                [
+                    CrowdStrikeFalconConfig::CLIENT_ID_KEY => '', CrowdStrikeFalconConfig::SECRET_KEY => '',
+                    CrowdStrikeFalconConfig::ENABLED_KEY => '1',
+                ],
+                'cronCrowdstrikefalcon',
             ],
             'Sophos Central' => [
                 SophosCentralAlert::class,
