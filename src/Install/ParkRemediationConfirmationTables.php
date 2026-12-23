@@ -34,11 +34,23 @@ final class ParkRemediationConfirmationTables implements FeatureTables
 
     /** Colonne => [type, options de Migration::addField()]. */
     private const FIELDS = [
-        'date_observed'   => ['timestamp', ['value' => null, 'after' => 'entities']],
-        'scope'           => ['mediumtext', ['value' => null, 'after' => 'date_observed']],
-        'fix_confirmed'   => ['tinyint NOT NULL DEFAULT 0', ['after' => 'scope']],
-        'date_gone'       => ['date', ['value' => null, 'after' => 'fix_confirmed']],
-        'date_closed'     => ['date', ['value' => null, 'after' => 'date_gone']],
+        'date_observed'   => ['timestamp', [
+            'value' => null, 'after' => 'entities', 'comment' => 'Dernier constat (date et heure)',
+        ]],
+        'scope'           => ['mediumtext', [
+            'value'   => null,
+            'after'   => 'date_observed',
+            'comment' => 'Versions, systemes et machines du dernier constat (JSON)',
+        ]],
+        'fix_confirmed'   => ['tinyint NOT NULL DEFAULT 0', [
+            'after' => 'scope', 'comment' => 'Correction confirmee par l inventaire',
+        ]],
+        'date_gone'       => ['date', [
+            'value' => null, 'after' => 'fix_confirmed', 'comment' => 'Disparue, correction non confirmee depuis',
+        ]],
+        'date_closed'     => ['date', [
+            'value' => null, 'after' => 'date_gone', 'comment' => 'Close : la source ne vise plus la version',
+        ]],
         'regressions'     => ['integer', ['value' => 0, 'after' => 'date_closed']],
         'date_regression' => ['date', ['value' => null, 'after' => 'regressions']],
     ];
