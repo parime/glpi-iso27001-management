@@ -27,5 +27,9 @@ Session::checkLoginUser();
 
 AuditorAccess::header(PolicyLibrary::getTypeName(), PolicyLibrary::getSearchURL());
 \GlpiPlugin\Grcmanager\PageHelp::show('policylibrary');
-PolicyLibrary::show((int) Session::getLoginUserID(), (string) ($_GET['search'] ?? ''));
+// Issue #1783 : un paramètre en tableau (search[]=...) est ignoré, sans avertissement PHP.
+PolicyLibrary::show(
+    (int) Session::getLoginUserID(),
+    \GlpiPlugin\Grcmanager\Services\Policy\PolicyLibraryRules::normalizeQuery($_GET['search'] ?? '')
+);
 AuditorAccess::footer();
