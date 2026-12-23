@@ -1188,3 +1188,90 @@ main#page:has(.grcmanager-pilotage) :is(a, .btn, .form-control, .form-select, .f
 [data-glpi-theme-dark="1"] main#page:has(.grcmanager-pilotage) :is(a, .btn, .form-control, .form-select, .form-check-input, summary):focus-visible {
     outline-color: #fff;
 }
+
+/*
+ * 13. Issue #663, audit complet de décembre 2026 : règles communes à tous les écrans du plugin, y
+ *     compris les formulaires génériques de GLPI (repérés par un formulaire envoyé au plugin), là où
+ *     les lots par rubrique (sections 9 à 12) ne s'appliquaient pas encore.
+ *     Thème clair : boutons « contour » et « fantôme » primaires, d'avertissement, de succès et de
+ *     danger assombris dans la même teinte ; boutons pleins « succès », « danger » et « info » plus
+ *     foncés, texte blanc (au moins 4,5:1, WCAG 1.4.3, RGAA 3.2) ; choix des normes actives de la
+ *     configuration écrits dans la couleur du texte (choix coché : primaire assombrie).
+ *     Thème sombre : textes d'aide et libellés des cases à cocher des formulaires génériques
+ *     (« Sous-entités » de l'en-tête des fiches) éclaircis comme en section 6.
+ */
+html:not([data-glpi-theme-dark="1"]) main#page:has([class*="grcmanager-"], [id^="grc-"], form[action*="/plugins/grcmanager/"])
+    :is(.btn-outline-primary, .btn-ghost-primary) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has([class*="grcmanager-"], [id^="grc-"], form[action*="/plugins/grcmanager/"])
+    :is(.btn-outline-warning, .btn-ghost-warning) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+    color: color-mix(in srgb, var(--tblr-warning, #f59f00) 50%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has([class*="grcmanager-"], [id^="grc-"], form[action*="/plugins/grcmanager/"])
+    :is(.btn-outline-success, .btn-ghost-success) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-success, #2fb344) 55%, #000);
+    color: color-mix(in srgb, var(--tblr-success, #2fb344) 55%, #000);
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has([class*="grcmanager-"], [id^="grc-"], form[action*="/plugins/grcmanager/"])
+    :is(.btn-outline-danger, .btn-ghost-danger) {
+    --tblr-btn-color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+    color: color-mix(in srgb, var(--tblr-danger, #d63939) 80%, #000);
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], form[action*="/plugins/grcmanager/"]) .btn-success {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #1f7a2e;
+    --tblr-btn-border-color: #1f7a2e;
+    --tblr-btn-hover-bg: #186124;
+    --tblr-btn-hover-color: #fff;
+    color: #fff;
+    background-color: #1f7a2e;
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], form[action*="/plugins/grcmanager/"]) .btn-danger {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #b02a2a;
+    --tblr-btn-border-color: #b02a2a;
+    --tblr-btn-hover-bg: #8f2121;
+    --tblr-btn-hover-color: #fff;
+    color: #fff;
+    background-color: #b02a2a;
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], form[action*="/plugins/grcmanager/"]) .btn-info {
+    --tblr-btn-color: #fff;
+    --tblr-btn-bg: #3d6aa6;
+    --tblr-btn-border-color: #3d6aa6;
+    --tblr-btn-hover-bg: #335a8d;
+    --tblr-btn-hover-color: #fff;
+    color: #fff;
+    background-color: #3d6aa6;
+}
+
+#grc-active-standards-config .form-selectgroup-label,
+#grc-active-standards-config .form-selectgroup-label strong {
+    color: var(--tblr-body-color);
+}
+
+html:not([data-glpi-theme-dark="1"]) #grc-active-standards-config .form-selectgroup-input:checked + .form-selectgroup-label :is(strong, span) {
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+[data-glpi-theme-dark="1"] #grc-active-standards-config .form-selectgroup-input:checked + .form-selectgroup-label :is(strong, span) {
+    color: #fff;
+}
+
+[data-glpi-theme-dark="1"] main#page:has(form[action*="/plugins/grcmanager/"])
+    :is(.form-hint, .form-text, .form-check-label):not(.badge *, .bg-light *) {
+    color: color-mix(in srgb, var(--tblr-secondary, #737572) 50%, #fff) !important;
+}
+
+#grc-trust-center-url[readonly] {
+    color: var(--tblr-body-color);
+}

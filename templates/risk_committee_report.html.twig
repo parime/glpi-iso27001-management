@@ -77,10 +77,10 @@
          {% if part.data is not null %}
             <div class="col-xl-6">
                <div class="card h-100" id="grc-committee-{{ part.id }}">
-                  <div class="card-header"><h3 class="card-title"><i class="{{ part.icon }} me-1"></i>{{ part.title }}</h3></div>
+                  <div class="card-header"><h2 class="card-title"><i class="{{ part.icon }} me-1"></i>{{ part.title }}</h2></div>
                   <table class="table table-sm card-table mb-0">
                      <thead>
-                        <tr><th></th><th class="text-end">{{ quarter_label }}</th><th class="text-end">{{ __('Since the previous quarter', 'grcmanager') }}</th></tr>
+                        <tr><th scope="col"><span class="visually-hidden">{{ __('Indicator', 'grcmanager') }}</span></th><th class="text-end">{{ quarter_label }}</th><th class="text-end">{{ __('Since the previous quarter', 'grcmanager') }}</th></tr>
                      </thead>
                      <tbody>
                         <tr>
@@ -145,7 +145,7 @@
          <div class="col-12">
             <div class="card" id="grc-committee-kris">
                <div class="card-header">
-                  <h3 class="card-title"><i class="ti ti-activity-heartbeat me-1"></i>{{ __('Risk indicators (KRI)', 'grcmanager') }}</h3>
+                  <h2 class="card-title"><i class="ti ti-activity-heartbeat me-1"></i>{{ __('Risk indicators (KRI)', 'grcmanager') }}</h2>
                   <div class="card-actions"><a href="{{ kri_url }}" class="btn btn-sm btn-outline-secondary">{{ __('See the indicators', 'grcmanager') }}</a></div>
                </div>
                <div class="table-responsive">
