@@ -22,6 +22,9 @@
       {# Issue #1493 : rapport PDF pour la direction, avec les filtres affichés. #}
       {% set pdf_query = {'export': 'pdf'}|merge(priority_only ? {'priority': 1} : {})|merge(overdue_only ? {'overdue': 1} : {}) %}
       <a class="btn btn-outline-secondary ms-auto" href="{{ action }}?{{ pdf_query|url_encode }}" id="grc-park-pdf" title="{{ __('Fleet state, what to do first, the most severe vulnerabilities and the software requiring an action, with the filters shown. To file as evidence for control A.8.8.', 'grcmanager') }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('PDF report for management', 'grcmanager') }}</a>
+      {# Export CSV de toute la liste, avec les filtres affichés. #}
+      {% set csv_query = {'export': 'csv'}|merge(priority_only ? {'priority': 1} : {})|merge(overdue_only ? {'overdue': 1} : {}) %}
+      <a class="btn btn-outline-secondary" href="{{ action }}?{{ csv_query|url_encode }}" id="grc-park-csv" title="{{ __('Every vulnerability of the list, not only the ones shown, with its CVSS, EPSS and CISA KEV signals and its remediation state, with the filters shown.', 'grcmanager') }}"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export to CSV', 'grcmanager') }}</a>
       {% if can_update and summary.enabled %}
          <form method="post" action="{{ action }}" class="d-inline">
             <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
