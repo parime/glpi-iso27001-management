@@ -142,6 +142,8 @@ parameters:
         - src/Services/Incident/CraReportingConfig.php
         # Issue #707 : Config et GLPIKey du cœur (jeton chiffré), même raison que CraReportingConfig.
         - src/Services/Incident/SentinelOneConfig.php
+        # Issue #1797 : connexions SentinelOne (table du plugin, GLPIKey, Config, Dropdown), même raison.
+        - src/Services/Incident/SentinelOneConnections.php
         # Issue #850 : réglages du connecteur Sophos Central (Config, GLPIKey), même raison.
         - src/Services/Incident/SophosCentralConfig.php
         # Issue #850 : réglages du connecteur ESET PROTECT (Config, GLPIKey), même raison.

@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneClient;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig;
+use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConnections;
 use GlpiPlugin\Grcmanager\Services\Incident\SophosCentralConfig;
 use GlpiPlugin\Grcmanager\SophosCentralAlert;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -103,14 +104,9 @@ final class EdrConnectorReviewTest extends GrcmanagerIntegrationTestCase
             ],
             'SentinelOne' => [
                 SentinelOneAlert::class,
-                [
-                    SentinelOneConfig::URL_KEY   => 'https://phpu-1513.sentinelone.net',
-                    SentinelOneConfig::TOKEN_KEY => '*',
-                ],
-                [
-                    SentinelOneConfig::URL_KEY => '', SentinelOneConfig::TOKEN_KEY => '',
-                    SentinelOneConfig::ENABLED_KEY => '1',
-                ],
+                // Issue #1797 : réglages d'une connexion (clés « s1: », voir configure()).
+                ['s1:url' => 'https://phpu-1513.sentinelone.net', 's1:token' => '*'],
+                ['s1:url' => '', 's1:token' => '', 's1:active' => '1'],
                 'cronSentinelone',
             ],
         ];
@@ -121,6 +117,33 @@ final class EdrConnectorReviewTest extends GrcmanagerIntegrationTestCase
      */
     private function configure(array $values): void
     {
+        global $DB;
+
+        // Issue #1797 : SentinelOne se règle par connexion ; une seule pendant le test.
+        $s1 = [];
+        foreach ($values as $key => $value) {
+            if (str_starts_with($key, 's1:')) {
+                $s1[substr($key, 3)] = $value;
+                unset($values[$key]);
+            }
+        }
+        if ($s1 !== []) {
+            $DB->delete(SentinelOneConnections::TABLE, ['id' => ['>', 0]]);
+            if (($s1['url'] ?? '') !== '' || ($s1['token'] ?? '') !== '') {
+                SentinelOneConnections::save(
+                    0,
+                    'PHPU-1513',
+                    (string) ($s1['url'] ?? ''),
+                    ($s1['token'] ?? '') === '*' ? self::SECRET : (string) ($s1['token'] ?? ''),
+                    false,
+                    0,
+                    ($s1['active'] ?? '1') === '1'
+                );
+            }
+            if ($values === []) {
+                return;
+            }
+        }
         foreach ($values as $key => $value) {
             if ($value === '*') {
                 $values[$key] = (string) (new GLPIKey())->encrypt(self::SECRET);
@@ -298,9 +321,12 @@ final class EdrConnectorReviewTest extends GrcmanagerIntegrationTestCase
         string $cron
     ): void {
         $this->configure($configured);
-        $encrypted = (string) \Config::getConfigurationValues('plugin:grcmanager', [array_key_last($configured)])[
-            array_key_last($configured)
-        ];
+        $encrypted = str_starts_with((string) array_key_last($configured), 's1:')
+            ? (string) (SentinelOneConnections::all()[0]['api_token'] ?? '')
+            : (string) \Config::getConfigurationValues('plugin:grcmanager', [array_key_last($configured)])[
+                array_key_last($configured)
+            ];
+        $this->assertNotSame('', $encrypted);
 
         $data = $class::configData();
         $this->assertTrue($data['configured']);
@@ -328,11 +354,7 @@ final class EdrConnectorReviewTest extends GrcmanagerIntegrationTestCase
 
         $DB->delete(SentinelOneAlert::getTable(), ['id' => ['>', 0]]);
         \GlpiPlugin\Grcmanager\Compat\Http::setAllowPrivateNetworks(false);
-        $this->configure([
-            SentinelOneConfig::ENABLED_KEY => '1',
-            SentinelOneConfig::URL_KEY     => 'https://127.0.0.1:9',
-            SentinelOneConfig::TOKEN_KEY   => '*',
-        ]);
+        $this->configure(['s1:active' => '1', 's1:url' => 'https://127.0.0.1:9', 's1:token' => '*']);
 
         // Tâche automatique : refus gardé par son code dans le bilan, rien de lu.
         $task = $this->task();
