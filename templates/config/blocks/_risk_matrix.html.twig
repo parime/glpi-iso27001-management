@@ -16,7 +16,7 @@
    RiskMatrixConfig), onglet Risques de la configuration (issue #1036). #}
 <div class="card mb-3" id="grc-risk-matrix-config">
   <div class="card-body">
-    <h4>{{ __('Risk matrix', 'grcmanager') }}</h4>
+    <h2 class="h4">{{ __('Risk matrix', 'grcmanager') }}</h2>
     <p class="text-muted">
       {{ __('Automatically determines a risk\'s level (low/medium/high/critical) from its probability and impact. The default values below reproduce exactly the register\'s behaviour before this screen existed: no existing risk changes level until you edit the grid.', 'grcmanager') }}
     </p>
@@ -63,7 +63,7 @@
        axe, indépendamment (3 x 5 par exemple). Le changement passe par un écran de correspondance
        (front/riskscale.php) : simple lien GET ici, rien n'est écrit. #}
     <hr>
-    <h4><i class="ti ti-grid-dots me-1"></i>{{ __('Matrix size', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-grid-dots me-1"></i>{{ __('Matrix size', 'grcmanager') }}</h2>
     <p class="text-muted">
       {{ __('Current size: %s.', 'grcmanager')|format(risk_scale_sizes[risk_scale_size]|default(risk_scale_size)) }}
       {{ __('Probability and impact can each have from 3 to 5 levels, independently, for example 3 levels of probability and 5 levels of impact. The colours of the new grid are proposed from the score (probability rank x impact rank) and can be adjusted afterwards.', 'grcmanager') }}
@@ -91,7 +91,7 @@
        par défaut, traduit dans la langue de chaque utilisateur. Seules les clés connues sont gardées
        (RiskScale::sanitizeLabels), le libellé est échappé à l'affichage. #}
     <hr>
-    <h4><i class="ti ti-tags me-1"></i>{{ __('Level labels', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-tags me-1"></i>{{ __('Level labels', 'grcmanager') }}</h2>
     <p class="text-muted">
       {{ __('Rename the levels of probability and impact to match your method, for example the wording of your risk management policy. Leave a field empty to keep the default label, translated into the language of each user; a label you enter is shown as is in every language. Renaming a level changes nothing in existing risks.', 'grcmanager') }}
     </p>
@@ -103,7 +103,7 @@
           'impact': {'title': __('Impact', 'grcmanager'), 'values': risk_impacts, 'defaults': risk_default_impacts, 'icon': 'ti-flame'}
         } %}
           <div class="col-md-6">
-            <h5><i class="ti {{ axis_data.icon }} me-1"></i>{{ axis_data.title }}</h5>
+            <h3 class="h5"><i class="ti {{ axis_data.icon }} me-1"></i>{{ axis_data.title }}</h3>
             {% for key, label in axis_data.values %}
               <div class="mb-2">
                 <label class="form-label" for="grc-scale-label-{{ axis }}-{{ key }}">

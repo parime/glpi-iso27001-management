@@ -1,0 +1,141 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1508 (lot 1) : fiche d'un risque professionnel (ISO 45001, 6.1.2) : danger et unité de travail,
+   cotation initiale, mesures en place et cotation résiduelle, actions de prévention, mise à jour,
+   non-conformité liée. Voir OccupationalRisk::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if not is_new %}
+      <div class="col-12 mb-2 d-flex flex-wrap gap-2 align-items-center">
+         <span class="badge bg-{{ level_style.color }}-subtle text-{{ level_style.color }}-emphasis fs-4"><i class="ti {{ level_style.icon }} me-1" aria-hidden="true"></i>{{ __('Current level: %s', 'grcmanager')|format(level_label) }}</span>
+         <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Initial score: %d / 16', 'grcmanager')|format(initial_score) }}</span>
+         {% if residual_score > 0 %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Residual score: %d / 16', 'grcmanager')|format(residual_score) }}</span>
+         {% endif %}
+         {% if review_overdue %}
+            <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-calendar-exclamation me-1" aria-hidden="true"></i>{{ __('Update overdue', 'grcmanager') }}</span>
+         {% endif %}
+      </div>
+      {% if individual_only %}
+         <div class="col-12 mb-2">
+            <div class="alert alert-warning mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('High risk treated only by personal protective equipment: look first for a way to avoid the risk, act at source or protect collectively.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Hazard and exposure', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Risk', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. fall when carrying boxes down the stairs, back pain when lifting loads, stress from customer aggression.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('work_unit', item.fields['work_unit'], __('Work unit', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('A team, a workshop, a trade or a work situation in which people are exposed to the same hazards. E.g. warehouse, service desk, field technicians.', 'grcmanager')),
+   }) }}
+   {% if can_locations %}
+      {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], location_label, {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('Optional: the GLPI location of the work unit.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.dropdownArrayField('hazard_category', item.fields['hazard_category'], categories, __('Type of hazard', 'grcmanager'), {
+      'required': true,
+   }) }}
+   {{ fields.textareaField('exposure', item.fields['exposure'], __('Exposure situation', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('When and how people are exposed: task, frequency, duration, conditions.', 'grcmanager')),
+   }) }}
+   {{ fields.numberField('exposed_count', item.fields['exposed_count'], __('People exposed', 'grcmanager'), {
+      'min': 0,
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('Initial rating', 'grcmanager') }}</h4>
+      <div class="form-hint">{{ __('Without taking the measures in place into account. Score = severity x probability: high from 9, medium from 4. This grid is a default choice: adapt the way you use it to your organisation.', 'grcmanager') }}</div>
+   </div>
+   {{ fields.dropdownArrayField('severity', item.fields['severity'], severities, __('Severity', 'grcmanager'), {
+      'required': true,
+   }) }}
+   {{ fields.dropdownArrayField('probability', item.fields['probability'], probabilities, __('Probability', 'grcmanager'), {
+      'required': true,
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Measures in place and residual rating', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textareaField('existing_measures', item.fields['existing_measures'], __('Measures in place', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What already reduces the risk: equipment, guards, procedures, training, protective equipment.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('residual_severity', item.fields['residual_severity'], residual_sev, __('Residual severity', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('residual_probability', item.fields['residual_probability'], residual_prob, __('Residual probability', 'grcmanager'), {
+      'add_field_html': hints.hint(__('The risk that remains with the measures in place. Required to set the risk as controlled.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Prevention actions', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textareaField('planned_actions', item.fields['planned_actions'], __('Actions planned', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What will be done to reduce the risk further, and how.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('measure_type', item.fields['measure_type'], measures, __('Type of measure planned', 'grcmanager'), {
+      'add_field_html': hints.hint(__('From the most to the least effective, following the general principles of prevention: personal protective equipment comes after collective protection.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('action_due_date', item.fields['action_due_date'], __('Due date of the actions', 'grcmanager')) }}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Person in charge of the actions', 'grcmanager'), {
+      'right': 'all',
+   }) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status'), {
+      'add_field_html': hints.hint(__('Identified: to treat. Actions in progress: actions planned with a due date. Controlled: measures in place and residual rating given. The status never changes by itself.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('last_review_date', item.fields['last_review_date'], __('Last update', 'grcmanager'), {
+      'add_field_html': hints.hint(next_review ? __('Next update expected by %s, and after any significant change or accident.', 'grcmanager')|format(next_review) : __('Day the assessment of this risk was last reviewed, with the workers concerned. Review it at least once a year.', 'grcmanager')),
+   }) }}
+
+   {% if not is_new %}
+      <div class="col-12 mt-3 mb-2">
+         <h4 class="mb-0"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Nonconformity and corrective action', 'grcmanager') }}</h4>
+      </div>
+      {% if nc is not null %}
+         <div class="col-12 mb-2">
+            <div class="card card-sm">
+               <div class="card-body">
+                  <a href="{{ nc.url }}" class="fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ nc.name }}</a>
+                  {% if nc.status %}<span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ nc.status }}</span>{% endif %}
+                  <div class="small text-muted mt-1">
+                     {{ __('Corrective action: %s', 'grcmanager')|format(nc.corrective_action ?: __('not defined yet', 'grcmanager')) }}
+                  </div>
+               </div>
+            </div>
+         </div>
+      {% endif %}
+      {{ fields.dropdownArrayField('nonconformities_id', item.fields['nonconformities_id'], nonconformities, __('Linked nonconformity', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Link an existing nonconformity when a measure is missing or an action was not carried out.', 'grcmanager')),
+      }) }}
+      {% if can_create_nc %}
+         <div class="col-12 mb-2">
+            <button type="submit" name="create_nonconformity" value="1" class="btn btn-outline-warning"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Create the nonconformity', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Creates a nonconformity attached to ISO 45001 (clause 6.1.2) to follow the corrective action. Save your changes first.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}

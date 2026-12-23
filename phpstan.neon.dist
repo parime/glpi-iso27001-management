@@ -50,6 +50,8 @@ parameters:
         - src/Services/Backup/VeeamClient.php
         # Issue #547 : règles des dossiers d'homologation (RGS, PSSIE), PHP pur.
         - src/Services/Accreditation
+        # Issue #1508 : règles du registre des risques professionnels (ISO 45001), PHP pur.
+        - src/Services/Hse
         # Issue #1509 : règles de la certification TAPA FSR d'un site, PHP pur.
         - src/Services/Physical/TapaRules.php
     excludePaths:

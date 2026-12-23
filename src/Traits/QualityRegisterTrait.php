@@ -25,7 +25,6 @@ use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Nonconformity;
-use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\StandardRights;
 use Html;
 use Session;
@@ -36,6 +35,10 @@ use Session;
  * la création, refus avec message, lien vérifié vers un objet lisible, non-conformité créée une seule
  * fois et rattachée à ISO 9001 (exigence CLAUSE de la classe), badges et listes des options de
  * recherche, traitement des envois de la fiche.
+ *
+ * Issue #1508 : sert aussi aux registres d'une autre norme (santé et sécurité au travail, ISO 45001) :
+ * la non-conformité est rattachée à la norme de la classe (activeStandard(), Iso9001ScopedTrait ou
+ * Iso45001ScopedTrait).
  */
 trait QualityRegisterTrait
 {
@@ -60,6 +63,9 @@ trait QualityRegisterTrait
      * @return array<string, array<string, string>>
      */
     abstract protected static function selectChoices(): array;
+
+    /** Clé de la norme du registre (StandardRules), donnée par Iso9001ScopedTrait ou Iso45001ScopedTrait. */
+    abstract public static function activeStandard(): string;
 
     public function prepareInputForAdd($input)
     {
@@ -110,12 +116,12 @@ trait QualityRegisterTrait
             && (int) ($this->fields['nonconformities_id'] ?? 0) === 0
             && (bool) $this->can((int) $this->getID(), UPDATE)
             && (bool) Nonconformity::canCreate()
-            && StandardRights::has(StandardRules::ISO9001);
+            && StandardRights::has(static::activeStandard());
     }
 
     /**
-     * Crée la non-conformité (titre, lignes de description, responsable), rattachée à ISO 9001 avec
-     * l'exigence CLAUSE de la classe, et l'y lie.
+     * Crée la non-conformité (titre, lignes de description, responsable), rattachée à la norme de la
+     * classe (ISO 9001, ISO 45001) avec l'exigence CLAUSE de la classe, et l'y lie.
      *
      * @param list<string> $lines
      * @return int identifiant de la non-conformité, 0 si refusé
@@ -136,7 +142,7 @@ trait QualityRegisterTrait
         if ($ncId <= 0) {
             return 0;
         }
-        ItemStandard::set(Nonconformity::class, $ncId, [StandardRules::ISO9001]);
+        ItemStandard::set(Nonconformity::class, $ncId, [static::activeStandard()]);
         $this->update(['id' => (int) $this->getID(), 'nonconformities_id' => $ncId]);
 
         return $ncId;
