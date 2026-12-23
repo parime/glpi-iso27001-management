@@ -16,14 +16,14 @@
 {% set ba = backup_alert %}
 <div class="card mb-3" id="grc-backup-alert-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-bell-ringing"></i>{{ __('Alert when an expected backup has not arrived', 'grcmanager') }}
       {% if ba.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis" data-backup-alert-state="on"><i class="ti ti-player-play me-1"></i>{{ __('Alert enabled', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis" data-backup-alert-state="off"><i class="ti ti-player-pause me-1"></i>{{ __('Alert disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <div class="alert alert-info mb-3">
       <div class="d-flex">
         <i class="ti ti-help-circle me-2 fs-2"></i>

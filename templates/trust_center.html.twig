@@ -42,7 +42,7 @@
    {# ---------------------------------------------------------------- État de la page publique #}
    {% if enabled %}
       <div class="alert alert-success" id="grc-trust-center-on">
-         <h4 class="alert-title"><i class="ti ti-world-check me-1"></i>{{ __('The trust center page is open', 'grcmanager') }}</h4>
+         <h2 class="alert-title"><i class="ti ti-world-check me-1"></i>{{ __('The trust center page is open', 'grcmanager') }}</h2>
          <div class="text-secondary mb-2">{{ __('Only the published elements are shown. Address to share with your customers and prospects:', 'grcmanager') }}</div>
          <div class="input-group" style="max-width: 48rem;">
             <input type="text" class="form-control font-monospace" readonly value="{{ public_url }}" id="grc-trust-center-url" aria-label="{{ __('Address of the trust center page', 'grcmanager') }}">
@@ -51,7 +51,7 @@
       </div>
    {% else %}
       <div class="alert alert-warning" id="grc-trust-center-off">
-         <h4 class="alert-title"><i class="ti ti-plug-off me-1"></i>{{ __('The trust center page is disabled', 'grcmanager') }}</h4>
+         <h2 class="alert-title"><i class="ti ti-plug-off me-1"></i>{{ __('The trust center page is disabled', 'grcmanager') }}</h2>
          <div class="text-secondary">{{ __('Nothing is visible from outside, even the published elements. You can prepare the elements; an administrator opens the page in the plugin settings.', 'grcmanager') }}
             {% if config_url %}<a href="{{ config_url }}">{{ __('Open the settings', 'grcmanager') }}</a>{% endif %}</div>
       </div>
@@ -59,7 +59,7 @@
 
    {% if new_link %}
       <div class="alert alert-success" id="grc-trust-center-new-link">
-         <h4 class="alert-title"><i class="ti ti-copy me-1"></i>{{ __('Access link to send', 'grcmanager') }}</h4>
+         <h2 class="alert-title"><i class="ti ti-copy me-1"></i>{{ __('Access link to send', 'grcmanager') }}</h2>
          <input type="text" class="form-control font-monospace" readonly value="{{ new_link }}" id="grc-trust-center-link" aria-label="{{ __('Access link to send', 'grcmanager') }}">
          <div class="form-hint">{{ __('Copy it now: it is shown only once (GLPI keeps only a fingerprint of it). Send it by the means of your choice.', 'grcmanager') }}</div>
       </div>
@@ -67,7 +67,7 @@
 
    {# ---------------------------------------------------------------- Éléments #}
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Elements of the page', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Elements of the page', 'grcmanager') }}</h2></div>
       <div class="card-body">
          {% if items is empty %}
             <div class="alert alert-info mb-0" id="grc-trust-center-empty"><i class="ti ti-info-circle me-1"></i>{{ __('No element yet. Add below what you want to share; nothing is published until you choose it.', 'grcmanager') }}</div>
@@ -131,7 +131,7 @@
 
    {% if can_manage %}
       <div class="card mb-3" id="grc-trust-center-add">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('Add an element', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title"><i class="ti ti-plus me-2"></i>{{ __('Add an element', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <p class="text-muted">{{ __('Each element is added to the entity %s, not published and reserved for the holders of an access link. Choose "Everyone (public)" only for what anyone may read.', 'grcmanager')|format(entity_label) }}</p>
 
@@ -230,7 +230,7 @@
 
    {# ---------------------------------------------------------------- Liens d'accès #}
    <div class="card mb-3" id="grc-trust-center-tokens">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-key me-2"></i>{{ __('Access links (non-disclosure agreement)', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-key me-2"></i>{{ __('Access links (non-disclosure agreement)', 'grcmanager') }}</h2></div>
       <div class="card-body">
          <p class="text-muted">{{ __('A personal link opens the elements reserved under NDA of the entity in which it was created and of its sub-entities. It expires and can be revoked at any time; each opening and each download is recorded.', 'grcmanager') }}</p>
          {% if can_manage %}
@@ -287,7 +287,7 @@
 
    {# ---------------------------------------------------------------- Consultations #}
    <div class="card mb-3" id="grc-trust-center-accesses">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Consultations with an access link', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Consultations with an access link', 'grcmanager') }}</h2></div>
       <div class="card-body">
          {% if accesses is empty %}
             <p class="text-muted mb-0">{{ __('No consultation yet.', 'grcmanager') }}</p>

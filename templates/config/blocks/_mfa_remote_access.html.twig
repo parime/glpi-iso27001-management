@@ -17,7 +17,7 @@
 {% set r = mfa_remote %}
 <div class="card mb-3" id="grc-mfa-remote-config">
   <div class="card-body">
-    <h4><i class="ti ti-world-share me-2"></i>{{ __('Which accounts have remote access?', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-world-share me-2"></i>{{ __('Which accounts have remote access?', 'grcmanager') }}</h2>
     <p class="small mb-2">
       {% if r.names is empty %}
         {{ __('No group chosen: only the accounts marked remote_access in an import count as remote access accounts.', 'grcmanager') }}

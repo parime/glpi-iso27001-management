@@ -18,14 +18,14 @@
 {% set action = config('root_doc') ~ '/plugins/grcmanager/front/config.php' %}
 <div class="card mb-3" id="grc-attack-surface-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-world-www" aria-hidden="true"></i>{{ __('External attack surface', 'grcmanager') }}
       {% if d.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1" aria-hidden="true"></i>{{ __('Enabled', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-off me-1" aria-hidden="true"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="text-muted small">
       {{ __('Looks for the subdomains of your domains in the public certificate transparency logs, through the free public search service %s. Only the domain name is sent; no server of yours is contacted and no port is scanned. Disabled by default because it makes outgoing HTTPS requests; each domain must also be enabled below.', 'grcmanager')|format(d.service_name) }}
       <a href="{{ d.service_url }}" target="_blank" rel="noopener noreferrer" class="ms-1"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ d.service_name }}</a>
@@ -52,7 +52,7 @@
       {% endif %}
     </form>
 
-    <h5 class="mt-2"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Watched domains', 'grcmanager') }}</h5>
+    <h3 class="h5 mt-2"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Watched domains', 'grcmanager') }}</h3>
     {% if d.domains is empty %}
       <div class="alert alert-info" id="grc-attack-surface-no-domain"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No domain watched yet. Add the domains your organisation owns (for example example.org), then enable the ones to search.', 'grcmanager') }}</div>
     {% else %}
