@@ -79,7 +79,7 @@ final class OccupationalRiskTables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        SimpleTable::create(self::TABLE, self::COLUMNS, self::KEYS, $keySign, $charset, $collation);
+        SimpleTable::createTable(self::TABLE, self::COLUMNS, self::KEYS, $keySign, $charset, $collation);
     }
 
     public static function migrate(Migration $migration): void

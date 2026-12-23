@@ -29,7 +29,7 @@ final class SimpleTable
      * @param array<string, string> $columns colonne => définition SQL
      * @param list<string> $keys colonnes indexées
      */
-    public static function create(
+    public static function createTable(
         string $table,
         array $columns,
         array $keys,
