@@ -1622,11 +1622,23 @@ dans l'outil ni dans GLPI. Il faut le droit du plugin et le droit natif de lectu
    est ignorée si l'ordinateur n'existe pas, est à la corbeille ou hors de l'entité réglée. La page
    indique la provenance (dossier surveillé, nom du fichier, date) et le bouton **Importer le dossier
    maintenant** lance un passage tout de suite.
+
+   Les **copies hors ligne** (copies sur bande, support déconnecté) sont la copie qu'un rançongiciel
+   ne peut pas chiffrer, le « 1 » de la règle 3-2-1. Ajoutez à l'export une colonne facultative
+   `kind` (ou `type`, `copy`) : les valeurs `tape`, `bande`, `offline` ou `hors ligne` désignent une
+   copie hors ligne, toute autre valeur une sauvegarde principale. Une copie hors ligne est suivie à
+   part : elle ne change jamais l'état ni la date de la sauvegarde principale, ni l'indicateur de
+   risque, ni l'alerte, ni l'historique des exécutions. Un import ne remplace que les lignes des
+   natures qu'il contient : l'export des copies sur bande d'un outil n'efface pas ses sauvegardes
+   principales, et inversement. Dans le même cadre de réglages que l'étape 2, l'**ancienneté
+   maximale d'une copie hors ligne** vaut 30 jours par défaut (`0` désactive l'indicateur).
 5. La liste **Actifs qui doivent être sauvegardés** commence par ceux qui n'ont aucune sauvegarde,
    puis ceux dont la sauvegarde est trop ancienne, puis ceux dont la dernière tentative a échoué.
    Elle donne l'ancienneté admise et son origine, et le dernier test de restauration repris des
    exercices de reprise : enregistrez le test sur le processus (onglet « Stratégie de reprise ») en
    désignant l'actif testé. Les machines sauvegardées que GLPI ne connaît pas sont listées à part.
+   Dès qu'une copie hors ligne a été importée, une colonne **Copie hors ligne** (récente, trop
+   ancienne ou aucune) s'ajoute, avec le filtre **Sans copie hors ligne récente**.
 6. Sous l'outil de sauvegarde d'un actif, le lien **Historique des exécutions** liste toutes les
    exécutions de sauvegarde importées pour lui, de la plus récente à la plus ancienne : date,
    résultat (badge de couleur), durée et taille quand le fichier les donne (colonnes comme
@@ -1640,8 +1652,10 @@ dans l'outil ni dans GLPI. Il faut le droit du plugin et le droit natif de lectu
    outil, pas l'historique. L'historique suit les mêmes droits que la page.
 7. Sur la fiche des mesures A.8.13 et A.5.30, le cadre « Couverture des sauvegardes » montre le taux
    de sauvegardes récentes, les actifs critiques sans sauvegarde récente, les échecs et les actifs
-   critiques sans test de restauration récent. Les indicateurs de risque proposent la source
-   « Actifs critiques sans sauvegarde récente (%) ».
+   critiques sans test de restauration récent, et, dès qu'une copie hors ligne a été importée, les
+   actifs critiques avec une copie hors ligne récente (par exemple « 3 / 4 ») ; la vue Sécurité 360°
+   d'un actif indique la date de sa dernière copie hors ligne. Les indicateurs de risque proposent
+   la source « Actifs critiques sans sauvegarde récente (%) ».
 
 ### Étape 52 : Mesurer la maturité de chaque mesure et fixer les cibles (articles 6.2, 9.3 et 10.1)
 
@@ -3275,6 +3289,12 @@ logiciels. Sans connecteur, rien de ce qui suit n'apparaît.
 7. Quand SentinelOne ne signale plus la vulnérabilité, la ligne passe corrigée et quitte la liste ;
    le résumé compte les corrections des 90 derniers jours. Si elle revient, la ligne est rouverte
    avec sa date de première détection d'origine.
+8. **Plusieurs sites** (issue #1797) : si chaque site a sa propre clé d'API SentinelOne, cliquez
+   sur **Ajouter une connexion SentinelOne** dans la carte du connecteur, pour chaque site : nom du
+   site, adresse de la console, clé d'API, entité GLPI des alertes sans ordinateur reconnu, puis
+   **Tester la connexion**. Chaque connexion montre la date et l'état de sa dernière lecture ; une
+   connexion en échec n'empêche pas la lecture des autres. Dès deux connexions, le cadre ci-dessus
+   propose un filtre **Site SentinelOne**.
 
 ### Étape 111 : Suivre la sensibilisation et l'hameçonnage de Mantra (exigence 7.3, mesure A.6.3)
 
@@ -7307,11 +7327,21 @@ GLPI. You need the plugin right and the native right to read computers.
    ignored when the computer does not exist, is in the trash or is outside the chosen entity. The page
    shows where the results come from (watched folder, file name, date) and the button **Import the
    folder now** runs a pass at once.
+
+   **Offline copies** (copies to tape, disconnected media) are the copy that ransomware cannot
+   encrypt, the "1" of the 3-2-1 rule. Add an optional `kind` column (or `type`, `copy`) to the
+   export: the values `tape`, `bande`, `offline` or `hors ligne` mark an offline copy, any other value
+   a primary backup. An offline copy is followed apart: it never changes the state or the date of the
+   primary backup, the risk indicator, the alert or the run history. An import only replaces the
+   lines of the kinds it contains: the tape export of a tool does not erase its primary backups, and
+   the other way round. In the same settings frame as step 2, the **maximum age of an offline copy**
+   is 30 days by default (`0` turns the indicator off).
 5. The list **Assets that must be backed up** starts with those without any backup, then those whose
    backup is too old, then those whose last attempt failed. It gives the maximum age and where it
    comes from, and the last restore test taken from the recovery exercises: record the test on the
    process ("Recovery strategy" tab), naming the asset tested. Backed up machines that GLPI does not
-   know are listed apart.
+   know are listed apart. As soon as an offline copy has been imported, an **Offline copy** column
+   (recent, too old or none) is added, with the filter **Without a recent offline copy**.
 6. Under the backup tool of an asset, the **Run history** link lists every backup run imported for
    it, most recent first: date, result (coloured badge), duration and size when the file gives them
    (columns such as `start time`, `end time`, `duration`, `size` or `transferred`), tool and job.
@@ -7323,7 +7353,9 @@ GLPI. You need the plugin right and the native right to read computers.
    results of a tool, not the history. The history follows the same rights as the page.
 7. On controls A.8.13 and A.5.30, the "Backup coverage" box shows the rate of recent backups, the
    critical assets without a recent backup, the failures and the critical assets without a recent
-   restore test. Risk indicators offer the source "Critical assets without a recent backup (%)".
+   restore test, and, as soon as an offline copy has been imported, the critical assets with a recent
+   offline copy (for example "3 / 4"); the Security 360° view of an asset gives the date of its last
+   offline copy. Risk indicators offer the source "Critical assets without a recent backup (%)".
 
 ### Step 52: Rate the maturity of each control and set the targets (clauses 6.2, 9.3 and 10.1)
 
@@ -8896,6 +8928,11 @@ connector, nothing below appears.
 7. When SentinelOne no longer reports the vulnerability, the line is marked as fixed and leaves the
    list; the summary counts the fixes of the last 90 days. If it comes back, the line is reopened
    with its original first detection date.
+8. **Several sites** (issue #1797): if each site has its own SentinelOne API key, click **Add a
+   SentinelOne connection** in the connector card, once per site: site name, console address, API
+   key, GLPI entity of the alerts whose computer is not found, then **Test the connection**. Each
+   connection shows the date and status of its last reading; a failing connection does not stop the
+   others. From two connections on, the card above offers a **SentinelOne site** filter.
 
 ### Step 111: Follow the awareness training and phishing of Mantra (clause 7.3, control A.6.3)
 
