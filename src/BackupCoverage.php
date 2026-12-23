@@ -1009,6 +1009,26 @@ class BackupCoverage extends CommonGLPI
     }
 
     /**
+     * Issue #958 : carte du tableau de bord « actifs critiques avec une sauvegarde récente » (%) :
+     * part des actifs critiques dont la dernière sauvegarde réussie respecte leur RPO (en échec
+     * compris, comme le taux de la page). 0 sans actif critique concerné. Rien sans les droits.
+     *
+     * @param array<string, mixed> $params
+     * @return array{number: int, url: string, label: string, icon: string}
+     */
+    public static function criticalRecentBackupCard(array $params = []): array
+    {
+        $number = self::canView() ? (int) (self::summary()['critical']['rate'] ?? 0) : 0;
+
+        return [
+            'number' => $number,
+            'url'    => self::canView() ? self::getSearchURL() : '',
+            'label'  => (string) ($params['label'] ?? __('Critical assets with a recent backup (%)', 'grcmanager')),
+            'icon'   => 'ti ti-database-export',
+        ];
+    }
+
+    /**
      * KRI « actifs critiques sans sauvegarde récente » (%) sur un périmètre d'entités, sans session.
      *
      * @param list<int> $perimeter

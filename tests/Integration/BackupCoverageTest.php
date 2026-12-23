@@ -183,6 +183,14 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(50, $data['summary']['concerned']['rate']);
         $this->assertSame(1, $data['summary']['critical']['uncovered']);
         $this->assertSame(1, $data['summary']['critical_untested']);
+        // Issue #958 : carte du tableau de bord, seul actif critique sans sauvegarde récente : 0 %.
+        $card = BackupCoverage::criticalRecentBackupCard();
+        $this->assertSame(0, $card['number']);
+        $this->assertSame(BackupCoverage::getSearchURL(), $card['url']);
+        $this->assertArrayHasKey(
+            'grcmanager_backup_critical_recent',
+            \GlpiPlugin\Grcmanager\Feature\BackupCoverageFeature::dashboardCards()
+        );
         $this->assertContains('inconnu-' . $this->suffix, array_column($data['unmatched'], 'host'));
         $this->assertSame(['acronis'], array_column($data['sources'], 'source'));
 
@@ -194,6 +202,19 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
         );
         $this->assertSame(Rules::STATUS_OK, $this->row($this->pc['critical'])['status']);
         $this->assertSame(Rules::STATUS_NONE, $this->row($this->pc['server_ok'])['status']);
+        $this->assertSame(100, BackupCoverage::criticalRecentBackupCard()['number'], 'Actif critique sauvegardé.');
+
+        // Sans droit de lecture des ordinateurs : carte vide.
+        $computerRight = $_SESSION['glpiactiveprofile']['computer'];
+        $_SESSION['glpiactiveprofile']['computer'] = 0;
+        BackupCoverage::reset();
+        try {
+            $this->assertSame(0, BackupCoverage::criticalRecentBackupCard()['number']);
+            $this->assertSame('', BackupCoverage::criticalRecentBackupCard()['url']);
+        } finally {
+            $_SESSION['glpiactiveprofile']['computer'] = $computerRight;
+            BackupCoverage::reset();
+        }
 
         $this->assertTrue(BackupCoverage::clear('acronis'));
         $this->assertSame(0, countElementsInTable(BackupCoverageTables::HOSTS, ['entities_id' => $this->entity]));

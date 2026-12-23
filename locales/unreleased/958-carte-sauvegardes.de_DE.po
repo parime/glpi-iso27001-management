@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Critical assets with a recent backup (%)"
+msgstr "Kritische Assets mit aktueller Sicherung (%)"
