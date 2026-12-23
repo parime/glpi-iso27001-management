@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "My policies"
+msgstr "Minhas políticas"
+
+msgid "%d policy(ies)"
+msgstr "%d política(s)"
+
+msgid "%1$d of %2$d policy(ies)"
+msgstr "%1$d de %2$d política(s)"
+
+msgid "The policies your organisation has sent you, in their current approved version. Search them by code or by name. To confirm a policy, use \"Policies to read\"."
+msgstr "As políticas que sua organização enviou a você, na versão aprovada em vigor. Pesquise-as por código ou por nome. Para confirmar uma política, use \"Políticas a ler\"."
+
+msgid "Code or name"
+msgstr "Código ou nome"
+
+msgid "Clear"
+msgstr "Limpar"
+
+msgid "No policy has been sent to you yet."
+msgstr "Nenhuma política foi enviada a você ainda."
+
+msgid "No policy matches your search."
+msgstr "Nenhuma política corresponde à sua pesquisa."
+
+msgid "My acknowledgement"
+msgstr "Minha confirmação"
+
+msgid "Confirmed on %s"
+msgstr "Confirmada em %s"
+
+msgid "To confirm by %s"
+msgstr "A confirmar até %s"
+
+msgid "Not confirmed"
+msgstr "Não confirmada"
+
+msgid "No text and no document are available for this policy."
+msgstr "Nenhum texto ou documento está disponível para esta política."
+
+msgid "Back to my policies"
+msgstr "Voltar às minhas políticas"
+
+msgid "Confirm in \"Policies to read\""
+msgstr "Confirmar em \"Políticas a ler\""
+
+msgid "The code may contain up to %d letters, digits, dots, dashes, underscores or slashes, and must start with a letter or a digit."
+msgstr "O código pode ter no máximo %d letras, algarismos, pontos, hifens, sublinhados ou barras, e deve começar por uma letra ou um algarismo."
+
+msgid "The code %s is already used by another policy."
+msgstr "O código %s já é usado por outra política."
+
+msgid "Optional short code, unique in the library (for example POL-SI-001). The people who received the policy can search it by this code in \"My policies\"."
+msgstr "Código curto opcional, único na biblioteca (por exemplo POL-SI-001). Quem recebeu a política pode pesquisá-la por este código em \"Minhas políticas\"."

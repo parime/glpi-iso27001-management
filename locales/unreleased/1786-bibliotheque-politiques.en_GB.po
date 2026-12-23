@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "My policies"
+msgstr "My policies"
+
+msgid "%d policy(ies)"
+msgstr "%d policy(ies)"
+
+msgid "%1$d of %2$d policy(ies)"
+msgstr "%1$d of %2$d policy(ies)"
+
+msgid "The policies your organisation has sent you, in their current approved version. Search them by code or by name. To confirm a policy, use \"Policies to read\"."
+msgstr "The policies your organisation has sent you, in their current approved version. Search them by code or by name. To confirm a policy, use \"Policies to read\"."
+
+msgid "Code or name"
+msgstr "Code or name"
+
+msgid "Clear"
+msgstr "Clear"
+
+msgid "No policy has been sent to you yet."
+msgstr "No policy has been sent to you yet."
+
+msgid "No policy matches your search."
+msgstr "No policy matches your search."
+
+msgid "My acknowledgement"
+msgstr "My acknowledgement"
+
+msgid "Confirmed on %s"
+msgstr "Confirmed on %s"
+
+msgid "To confirm by %s"
+msgstr "To confirm by %s"
+
+msgid "Not confirmed"
+msgstr "Not confirmed"
+
+msgid "No text and no document are available for this policy."
+msgstr "No text and no document are available for this policy."
+
+msgid "Back to my policies"
+msgstr "Back to my policies"
+
+msgid "Confirm in \"Policies to read\""
+msgstr "Confirm in \"Policies to read\""
+
+msgid "The code may contain up to %d letters, digits, dots, dashes, underscores or slashes, and must start with a letter or a digit."
+msgstr "The code may contain up to %d letters, digits, dots, dashes, underscores or slashes, and must start with a letter or a digit."
+
+msgid "The code %s is already used by another policy."
+msgstr "The code %s is already used by another policy."
+
+msgid "Optional short code, unique in the library (for example POL-SI-001). The people who received the policy can search it by this code in \"My policies\"."
+msgstr "Optional short code, unique in the library (for example POL-SI-001). The people who received the policy can search it by this code in \"My policies\"."

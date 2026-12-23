@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+msgid "My policies"
+msgstr "Moje polityki"
+
+msgid "%d policy(ies)"
+msgstr "Polityki: %d"
+
+msgid "%1$d of %2$d policy(ies)"
+msgstr "%1$d z %2$d polityk"
+
+msgid "The policies your organisation has sent you, in their current approved version. Search them by code or by name. To confirm a policy, use \"Policies to read\"."
+msgstr "Polityki przekazane przez Twoją organizację, w obowiązującej zatwierdzonej wersji. Wyszukuj je po kodzie lub nazwie. Aby potwierdzić politykę, użyj „Polityki do przeczytania”."
+
+msgid "Code or name"
+msgstr "Kod lub nazwa"
+
+msgid "Clear"
+msgstr "Wyczyść"
+
+msgid "No policy has been sent to you yet."
+msgstr "Nie przekazano Ci jeszcze żadnej polityki."
+
+msgid "No policy matches your search."
+msgstr "Żadna polityka nie pasuje do wyszukiwania."
+
+msgid "My acknowledgement"
+msgstr "Moje potwierdzenie"
+
+msgid "Confirmed on %s"
+msgstr "Potwierdzono %s"
+
+msgid "To confirm by %s"
+msgstr "Do potwierdzenia do %s"
+
+msgid "Not confirmed"
+msgstr "Niepotwierdzona"
+
+msgid "No text and no document are available for this policy."
+msgstr "Dla tej polityki nie ma dostępnego tekstu ani dokumentu."
+
+msgid "Back to my policies"
+msgstr "Powrót do moich polityk"
+
+msgid "Confirm in \"Policies to read\""
+msgstr "Potwierdź w „Polityki do przeczytania”"
+
+msgid "The code may contain up to %d letters, digits, dots, dashes, underscores or slashes, and must start with a letter or a digit."
+msgstr "Kod może zawierać najwyżej %d liter, cyfr, kropek, myślników, podkreśleń lub ukośników i musi zaczynać się literą lub cyfrą."
+
+msgid "The code %s is already used by another policy."
+msgstr "Kod %s jest już używany przez inną politykę."
+
+msgid "Optional short code, unique in the library (for example POL-SI-001). The people who received the policy can search it by this code in \"My policies\"."
+msgstr "Opcjonalny krótki kod, unikalny w bibliotece (na przykład POL-SI-001). Osoby, które otrzymały politykę, mogą ją wyszukać po tym kodzie w „Moje polityki”."

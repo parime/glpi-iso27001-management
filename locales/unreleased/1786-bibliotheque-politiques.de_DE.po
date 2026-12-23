@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "My policies"
+msgstr "Meine Richtlinien"
+
+msgid "%d policy(ies)"
+msgstr "%d Richtlinie(n)"
+
+msgid "%1$d of %2$d policy(ies)"
+msgstr "%1$d von %2$d Richtlinie(n)"
+
+msgid "The policies your organisation has sent you, in their current approved version. Search them by code or by name. To confirm a policy, use \"Policies to read\"."
+msgstr "Die Richtlinien, die Ihre Organisation Ihnen zugestellt hat, in ihrer gültigen genehmigten Fassung. Suchen Sie nach Code oder Name. Um eine Richtlinie zu bestätigen, nutzen Sie „Zu lesende Richtlinien“."
+
+msgid "Code or name"
+msgstr "Code oder Name"
+
+msgid "Clear"
+msgstr "Zurücksetzen"
+
+msgid "No policy has been sent to you yet."
+msgstr "Ihnen wurde noch keine Richtlinie zugestellt."
+
+msgid "No policy matches your search."
+msgstr "Keine Richtlinie entspricht Ihrer Suche."
+
+msgid "My acknowledgement"
+msgstr "Meine Bestätigung"
+
+msgid "Confirmed on %s"
+msgstr "Bestätigt am %s"
+
+msgid "To confirm by %s"
+msgstr "Zu bestätigen bis %s"
+
+msgid "Not confirmed"
+msgstr "Nicht bestätigt"
+
+msgid "No text and no document are available for this policy."
+msgstr "Für diese Richtlinie sind weder Text noch Dokument verfügbar."
+
+msgid "Back to my policies"
+msgstr "Zurück zu meinen Richtlinien"
+
+msgid "Confirm in \"Policies to read\""
+msgstr "In „Zu lesende Richtlinien“ bestätigen"
+
+msgid "The code may contain up to %d letters, digits, dots, dashes, underscores or slashes, and must start with a letter or a digit."
+msgstr "Der Code darf höchstens %d Buchstaben, Ziffern, Punkte, Bindestriche, Unterstriche oder Schrägstriche enthalten und muss mit einem Buchstaben oder einer Ziffer beginnen."
+
+msgid "The code %s is already used by another policy."
+msgstr "Der Code %s wird bereits von einer anderen Richtlinie verwendet."
+
+msgid "Optional short code, unique in the library (for example POL-SI-001). The people who received the policy can search it by this code in \"My policies\"."
+msgstr "Optionaler Kurzcode, eindeutig in der Bibliothek (zum Beispiel POL-SI-001). Wer die Richtlinie erhalten hat, kann sie unter „Meine Richtlinien“ mit diesem Code suchen."

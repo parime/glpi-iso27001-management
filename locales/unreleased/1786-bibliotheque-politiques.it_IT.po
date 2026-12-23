@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "My policies"
+msgstr "Le mie politiche"
+
+msgid "%d policy(ies)"
+msgstr "%d politica/e"
+
+msgid "%1$d of %2$d policy(ies)"
+msgstr "%1$d di %2$d politica/e"
+
+msgid "The policies your organisation has sent you, in their current approved version. Search them by code or by name. To confirm a policy, use \"Policies to read\"."
+msgstr "Le politiche che la sua organizzazione le ha inviato, nella versione approvata in vigore. Le cerchi per codice o per nome. Per confermare una politica, usi «Politiche da leggere»."
+
+msgid "Code or name"
+msgstr "Codice o nome"
+
+msgid "Clear"
+msgstr "Cancella"
+
+msgid "No policy has been sent to you yet."
+msgstr "Non le è stata ancora inviata nessuna politica."
+
+msgid "No policy matches your search."
+msgstr "Nessuna politica corrisponde alla ricerca."
+
+msgid "My acknowledgement"
+msgstr "La mia conferma"
+
+msgid "Confirmed on %s"
+msgstr "Confermata il %s"
+
+msgid "To confirm by %s"
+msgstr "Da confermare entro il %s"
+
+msgid "Not confirmed"
+msgstr "Non confermata"
+
+msgid "No text and no document are available for this policy."
+msgstr "Per questa politica non sono disponibili né testo né documenti."
+
+msgid "Back to my policies"
+msgstr "Torna alle mie politiche"
+
+msgid "Confirm in \"Policies to read\""
+msgstr "Conferma in «Politiche da leggere»"
+
+msgid "The code may contain up to %d letters, digits, dots, dashes, underscores or slashes, and must start with a letter or a digit."
+msgstr "Il codice può contenere al massimo %d lettere, cifre, punti, trattini, trattini bassi o barre, e deve iniziare con una lettera o una cifra."
+
+msgid "The code %s is already used by another policy."
+msgstr "Il codice %s è già usato da un'altra politica."
+
+msgid "Optional short code, unique in the library (for example POL-SI-001). The people who received the policy can search it by this code in \"My policies\"."
+msgstr "Codice breve facoltativo, unico nella biblioteca (ad esempio POL-SI-001). Chi ha ricevuto la politica può cercarla con questo codice in «Le mie politiche»."
