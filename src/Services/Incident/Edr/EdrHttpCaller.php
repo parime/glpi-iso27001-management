@@ -28,7 +28,8 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * pour les tests ; appels espacés d'un intervalle minimal ; code d'erreur commun de chaque
  * réponse. Aucun en-tête ni corps n'est journalisé.
  *
- * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string}
+ * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string,
+ *     headers?: array<string, string>}
  * @phpstan-type Transport Closure(string, string, array<string, string>, ?string): HttpResult
  */
 final class EdrHttpCaller
@@ -76,7 +77,8 @@ final class EdrHttpCaller
         private readonly int $timeout,
         ?Closure $transport,
         ?Closure $sleeper,
-        private readonly int $minIntervalUs
+        private readonly int $minIntervalUs,
+        private readonly bool $withHeaders = false
     ) {
         $this->transport = $transport;
         $this->sleeper = $sleeper;
@@ -105,9 +107,12 @@ final class EdrHttpCaller
             return ($this->transport)($method, $url, $headers, $body);
         }
         $failure = null;
-
-        return Http::send($method, $url, $headers, $failure, $this->timeout, $body)
+        $responseHeaders = [];
+        $result = Http::send($method, $url, $headers, $failure, $this->timeout, $body, true, $responseHeaders)
             + ['error' => (string) $failure];
+
+        // En-têtes de la réponse seulement pour qui les lit (ESET PROTECT : response-id).
+        return $this->withHeaders ? $result + ['headers' => $responseHeaders] : $result;
     }
 
     /** Code d'erreur d'un statut HTTP ('' pour 2xx). */
