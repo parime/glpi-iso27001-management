@@ -68,6 +68,8 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
   l'accordéon, deux régions portant le même nom ;
 - notifications (toasts) : texte blanc sur bleu clair (#80abe4, 2,4:1) pour l'en-tête
   « Information », contenu placé hors des régions de la page ;
+- infobulle Bootstrap du formulaire générique ouverte au chargement et rattachée à `<body>`,
+  hors des régions de la page (formulaire d'exercice des droits RGPD) ;
 - libellés des cartes « grand nombre » du tableau de bord sous le seuil de contraste ;
 - palette sombre `darker` : liens gris moyen (#888 sur #242323) et badges d'entité ;
 - cases à cocher des actions de masse de 20 px, sans espace suffisant autour (WCAG 2.5.8).

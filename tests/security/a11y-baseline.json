@@ -30,7 +30,8 @@
         "heading-order"
       ],
       "datasubjectrequest.form.php": [
-        "heading-order"
+        "heading-order",
+        "region"
       ],
       "ismsrequirement.php": [
         "target-size"
@@ -83,7 +84,8 @@
         "heading-order"
       ],
       "datasubjectrequest.form.php": [
-        "heading-order"
+        "heading-order",
+        "region"
       ],
       "ismsrequirement.php": [
         "target-size"

@@ -65,6 +65,8 @@ The continuous integration check excludes these core elements (the `CORE` list i
   same name;
 - notifications (toasts): white text on light blue (#80abe4, 2.4:1) in the "Information" header,
   content placed outside the page landmarks;
+- Bootstrap tooltip of the generic form, opened on load and attached to `<body>`, outside the page
+  landmarks (GDPR data subject request form);
 - labels of the dashboard "big number" cards below the contrast threshold;
 - dark `darker` palette: mid-grey links (#888 on #242323) and entity badges;
 - 20 px mass action check boxes without enough space around them (WCAG 2.5.8).
