@@ -1,0 +1,105 @@
+# GRC Manager accessibility statement
+
+[Version française](ACCESSIBILITY.md)
+
+This statement covers the GRC Manager plugin for GLPI 11 and GLPI 12: the operational screens (the
+plugin's menus), the plugin's configuration page and its forms. It follows issue
+[#663](https://github.com/parime/glpi-iso27001-management/issues/663).
+
+## Compliance status
+
+GRC Manager is **partially compliant** with level **AA** of RGAA 4.1 and WCAG 2.2.
+
+This rating relies on **automated tests only**. No manual audit of the 106 RGAA criteria has been
+carried out, so no RGAA compliance rate is claimed. Automated tests detect only part of the
+possible defects. A page with no detected violation is not necessarily compliant.
+
+## Test results
+
+Full audit with every axe-core rule for WCAG 2.0, 2.1 and 2.2 A and AA plus best practices, on
+every plugin page that opens without a parameter. Super-administrator account, GLPI 12.0,
+December 2026:
+
+| Theme | Pages audited | Pages with no detected violation | Failing nodes (contrast) |
+|---|---|---|---|
+| Light (default palette) | 187 | 157 | 43 |
+| Dark (`darker` palette) | 186 | 140 | 104 |
+
+The plugin's own defects found by this audit were then fixed: button contrast, help texts and
+check boxes of the forms in the dark theme, heading order, empty table headers. The details by page
+and by rule are published in issue #663.
+
+In continuous integration, under GLPI 11 and GLPI 12, in the light and dark themes, on about 120
+key pages:
+
+- no serious or critical violation is allowed on the rules already fixed;
+- a ratchet blocks any new violation, whatever its severity, of a rule that used to pass on a page.
+
+The violations still allowed are listed in `tests/security/a11y-baseline.json`.
+
+## Known defects
+
+### In the plugin
+
+These are the (page, rule) pairs still listed in `tests/security/a11y-baseline.json`:
+
+- **Heading order under GLPI 11**: the header of generic forms (h3) and the titles of their
+  sections come from the GLPI 11 core. This affects the forms of the GDPR registers, crisis
+  message templates, scenarios, remediation playbooks and maturity campaigns, as well as the
+  compliance event and coverage rule lists.
+- **Target size** (WCAG 2.5.8): the 20 px mass action check boxes in the lists of ISMS
+  requirements, controls, treatment actions and breach exposure. These check boxes are drawn by the
+  GLPI core.
+
+### In the GLPI 12 core
+
+These defects cannot be fixed in the plugin. They will be reported to the GLPI developers.
+The continuous integration check excludes these core elements (the `CORE` list in
+`tests/security/a11y-check.py`) or allows them in the baseline:
+
+- date field created by `fields.dateField` (the visible flatpickr `*_input` field) with no
+  associated label, on the policy and audit forms;
+- section titles of generic forms (`card-subtitle fs-4`) that skip a level;
+- ticket form used by security incidents: TinyMCE editor in an iframe with no title, file upload
+  field with no label, invalid `aria-controls` attribute on the accordion, two regions with the
+  same name;
+- notifications (toasts): white text on light blue (#80abe4, 2.4:1) in the "Information" header,
+  content placed outside the page landmarks;
+- Bootstrap tooltip of the generic form, opened on load and attached to `<body>`, outside the page
+  landmarks (GDPR data subject request form);
+- labels of the dashboard "big number" cards below the contrast threshold;
+- dark `darker` palette: mid-grey links (#888 on #242323) and entity badges;
+- 20 px mass action check boxes without enough space around them (WCAG 2.5.8).
+
+## What has not been checked
+
+- **Manual check with the keyboard only and with a screen reader (NVDA)** on the five key journeys
+  of issue #663: report an incident, rate a risk, approve a SoA control, answer an evidence request,
+  approve a policy. This check needs a person and a real screen reader. It is still to be done and
+  will be recorded in the issue.
+- **Limited account**: the full December 2026 pass used the super-administrator account. The
+  limited account was audited in November 2026.
+- **Documents produced by the plugin** (PDF reports, presentations, CSV exports): not evaluated.
+
+## Method
+
+- **Tool**: axe-core 4.10.2. The script is downloaded from cdnjs and its SHA-256 fingerprint is
+  checked on every run.
+- **Browser**: Chromium, in the official Playwright for Python Docker image v1.57.0 (pinned by
+  digest), 1440 x 1000 pixel window.
+- **Rules**: tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `best-practice`.
+- **Excluded elements**, which belong to the GLPI core: header, side menu, list pagination, select2
+  drop-down lists, flatpickr date fields, dashboard toolbar.
+- **Scripts**:
+  - `tests/security/a11y-audit.py`: on-demand full audit, with a JSON and Markdown report by page
+    and by rule;
+  - `tests/security/a11y-check.py`: check and ratchet in continuous integration, with
+    `tests/security/a11y-palette.php` for the dark theme.
+- **Environments**: GLPI 12.0 for the full audit; GLPI 11.0 and 12.0 in continuous integration,
+  with the security test data set.
+
+## Report a defect
+
+Open an issue on [GitHub](https://github.com/parime/glpi-iso27001-management/issues) with the
+`accessibility` label. Give the page, the browser and, if you use one, the assistive technology
+(screen reader, magnifier, voice control).

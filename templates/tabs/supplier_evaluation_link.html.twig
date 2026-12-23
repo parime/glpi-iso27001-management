@@ -40,7 +40,7 @@
          <h4><span class="badge bg-orange-subtle text-orange-emphasis me-1"><i class="ti ti-inbox"></i></span>{{ __('Answers to review', 'grcmanager') }}</h4>
          <div class="table-responsive mb-3">
             <table class="table table-sm table-vcenter card-table" id="grc-link-drafts">
-               <thead><tr><th>{{ __('Received on', 'grcmanager') }}</th><th>{{ __('Answers', 'grcmanager') }}</th><th>{{ __('Documents', 'grcmanager') }}</th><th></th></tr></thead>
+               <thead><tr><th>{{ __('Received on', 'grcmanager') }}</th><th>{{ __('Answers', 'grcmanager') }}</th><th>{{ __('Documents', 'grcmanager') }}</th><th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
                <tbody>
                {% for draft in drafts %}
                   <tr>
@@ -95,7 +95,7 @@
             <table class="table table-sm table-vcenter card-table" id="grc-links">
                <thead><tr>
                   <th>{{ __('Status', 'grcmanager') }}</th><th>{{ __('Created', 'grcmanager') }}</th><th>{{ __('Expires', 'grcmanager') }}</th>
-                  <th>{{ __('Sendings', 'grcmanager') }}</th><th>{{ __('Openings', 'grcmanager') }}</th><th>{{ __('Created by', 'grcmanager') }}</th><th></th>
+                  <th>{{ __('Sendings', 'grcmanager') }}</th><th>{{ __('Openings', 'grcmanager') }}</th><th>{{ __('Created by', 'grcmanager') }}</th><th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th>
                </tr></thead>
                <tbody>
                {% for link in links %}
