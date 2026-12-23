@@ -23,6 +23,7 @@ use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityRules;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
+use GlpiPlugin\Grcmanager\Services\Settings\ConnectorSettings;
 
 /**
  * Issue #1442 : réglages du connecteur Dependency-Track (contexte plugin:grcmanager).
@@ -120,9 +121,7 @@ final class DependencyTrackConfig
      */
     public static function lastRun(): ?array
     {
-        $run = json_decode((string) (self::values()[self::LAST_RUN_KEY] ?? ''), true);
-
-        return is_array($run) && isset($run['date'], $run['steps']) && is_array($run['steps']) ? $run : null;
+        return ConnectorSettings::decodeRun(self::values()[self::LAST_RUN_KEY] ?? '');
     }
 
     /**
@@ -130,10 +129,7 @@ final class DependencyTrackConfig
      */
     public static function setLastRun(array $steps): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [self::LAST_RUN_KEY => (string) json_encode([
-            'date'  => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-            'steps' => $steps,
-        ])]);
+        ConnectorSettings::storeRun(self::LAST_RUN_KEY, $steps);
     }
 
     /**
@@ -219,14 +215,13 @@ final class DependencyTrackConfig
             self::ALLOW_HTTP_KEY => $allowHttp ? '1' : '0',
             self::TIMEOUT_KEY    => (string) DependencyTrackClient::normalizeTimeout($timeout),
         ];
-        $keyChanged = false;
-        if ($clearKey) {
-            $values[self::API_KEY] = '';
-            $keyChanged = self::hasApiKey();
-        } elseif (trim($apiKey) !== '') {
-            $values[self::API_KEY] = trim($apiKey);
-            $keyChanged = true;
-        }
+        $keyChanged = ConnectorSettings::applySecret(
+            $values,
+            self::API_KEY,
+            trim($apiKey),
+            $clearKey,
+            self::hasApiKey()
+        );
         if ($keyChanged || $normalized !== $before['url']) {
             $values[self::CHECKS_KEY] = '';
             $values[self::SERVER_KEY] = '';
