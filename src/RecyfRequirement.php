@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Recyf\RecyfCatalogDefaults as Catalog;
 use GlpiPlugin\Grcmanager\Services\Recyf\RecyfRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\NationalCodeRegisterTrait;
 use GlpiPlugin\Grcmanager\Traits\NationalRegisterTrait;
 use Session;
 
@@ -51,6 +52,7 @@ use Session;
 class RecyfRequirement extends RecyfRequirementBase
 {
     use NationalRegisterTrait;
+    use NationalCodeRegisterTrait;
 
     public const RIGHTNAME = SectionRights::REGULATION;
 
@@ -137,7 +139,7 @@ class RecyfRequirement extends RecyfRequirementBase
     }
 
     // ------------------------------------------------------------------
-    // Catégorie par entité, saisie et fiches : NationalRegisterTrait
+    // Catégorie par entité, saisie et fiches : NationalRegisterTrait, NationalCodeRegisterTrait
     // ------------------------------------------------------------------
 
     protected static function registerRules(): string
@@ -148,6 +150,11 @@ class RecyfRequirement extends RecyfRequirementBase
     protected static function isCatalogCode(string $code): bool
     {
         return isset(Catalog::MEASURES[$code]);
+    }
+
+    protected static function missingRegisterCodes(array $existing): array
+    {
+        return Rules::missingCodes($existing);
     }
 
     protected static function justificationRequiredMessage(): string

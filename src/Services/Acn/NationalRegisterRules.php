@@ -21,7 +21,7 @@ namespace GlpiPlugin\Grcmanager\Services\Acn;
 
 /**
  * Règles pures communes aux registres nationaux de NIS2 tenus par entité (NationalRegisterTrait) :
- * même forme pour ReCyF (RecyfRules) et NIS2 Portugal (Dl125Rules).
+ * même forme pour NIS2 Italia (AcnRules), ReCyF (RecyfRules) et NIS2 Portugal (Dl125Rules).
  */
 interface NationalRegisterRules
 {
@@ -35,14 +35,6 @@ interface NationalRegisterRules
      * @return list<array<string, mixed>>
      */
     public static function inCatalog(array $rows, string $category): array;
-
-    /**
-     * Codes du catalogue absents du registre.
-     *
-     * @param list<string> $existing codes déjà enregistrés
-     * @return list<string>
-     */
-    public static function missingCodes(array $existing): array;
 
     /**
      * Entité la plus proche qui a une catégorie, null sinon.

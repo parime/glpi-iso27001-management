@@ -23,17 +23,16 @@ use Document_Item;
 use Dropdown;
 use Entity;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
-use GlpiPlugin\Grcmanager\Services\Acn\AcnRules;
 use GlpiPlugin\Grcmanager\Services\Acn\NationalRegisterRules;
 use GlpiPlugin\Grcmanager\Services\Perimeter\PerimeterRules;
 use Log;
 use Session;
 
 /**
- * Registres nationaux de NIS2 tenus par entité (ReCyF #599, NIS2 Portugal #1255) : catégorie réglée
- * par entité, création des fiches du catalogue, registres accessibles, saisie (applicabilité, état,
- * justification) et fiches du registre. La classe donne ses règles (registerRules()), son catalogue
- * (isCatalogCode()) et le message de justification ; ENTITIES_TABLE est la table des catégories.
+ * Registres nationaux de NIS2 tenus par entité (NIS2 Italia #703, ReCyF #599, NIS2 Portugal #1255) :
+ * catégorie réglée par entité, registres accessibles et registre ouvert, entités de la
+ * configuration, onglets et fiches du registre. La classe donne ses règles (registerRules()) et la
+ * création de ses fiches (seed()) ; ENTITIES_TABLE est la table des catégories.
  */
 trait NationalRegisterTrait
 {
@@ -47,14 +46,15 @@ trait NationalRegisterTrait
      */
     abstract protected static function registerRules(): string;
 
-    /** Code présent dans le catalogue du registre. */
-    abstract protected static function isCatalogCode(string $code): bool;
-
-    /** Message affiché quand une fiche non applicable n'est pas justifiée. */
-    abstract protected static function justificationRequiredMessage(): string;
+    /**
+     * Crée les fiches absentes du registre de l'entité. Rejouable.
+     *
+     * @return int nombre de fiches créées
+     */
+    abstract public static function seed(int $entityId): int;
 
     // ------------------------------------------------------------------
-    // Catégorie par entité et création des fiches
+    // Catégorie par entité
     // ------------------------------------------------------------------
 
     /**
@@ -126,44 +126,6 @@ trait NationalRegisterTrait
         self::resetCategories();
 
         return self::seed($entityId);
-    }
-
-    /**
-     * Crée les fiches absentes du registre de l'entité (tout le catalogue). Rejouable.
-     *
-     * @return int nombre de fiches créées
-     */
-    public static function seed(int $entityId): int
-    {
-        global $DB;
-
-        $existing = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['code'],
-                'FROM'   => self::getTable(),
-                'WHERE'  => ['entities_id' => $entityId],
-            ]) as $row
-        ) {
-            $existing[] = (string) $row['code'];
-        }
-        $created = 0;
-        foreach (self::registerRules()::missingCodes($existing) as $code) {
-            $requirement = new self();
-            if (
-                $requirement->add([
-                    'entities_id'           => $entityId,
-                    'code'                  => $code,
-                    'applicability'         => 'yes',
-                    'implementation_status' => 'not_started',
-                    '_no_history'           => true,
-                ])
-            ) {
-                $created++;
-            }
-        }
-
-        return $created;
     }
 
     /**
@@ -259,57 +221,6 @@ trait NationalRegisterTrait
             ->addStandardTab(Log::class, $tabs, $options);
 
         return $tabs;
-    }
-
-    public function prepareInputForAdd($input)
-    {
-        $input['entities_id']  = (int) ($input['entities_id'] ?? EntityPerimeter::activeEntity());
-        $input['is_recursive'] = 1;
-        if (!self::isCatalogCode((string) ($input['code'] ?? ''))) {
-            return false;
-        }
-
-        return $this->normalizeInput($input, []);
-    }
-
-    public function prepareInputForUpdate($input)
-    {
-        // Le code (ou numéro) identifie la fiche dans le catalogue et dans le registre de son entité.
-        unset($input['code'], $input['entities_id'], $input['is_recursive']);
-
-        return $this->normalizeInput($input, $this->fields);
-    }
-
-    /**
-     * @param array<string, mixed> $input
-     * @param array<string, mixed> $current
-     * @return array<string, mixed>|false
-     */
-    private function normalizeInput(array $input, array $current)
-    {
-        if (array_key_exists('applicability', $input)) {
-            $input['applicability'] = AcnRules::normalizeApplicability($input['applicability']);
-        }
-        if (array_key_exists('implementation_status', $input)) {
-            $input['implementation_status'] = AcnRules::normalizeStatus($input['implementation_status']);
-        }
-        if (array_key_exists('users_id', $input)) {
-            $input['users_id'] = max(0, (int) $input['users_id']);
-        }
-        if (array_key_exists('due_date', $input) && in_array($input['due_date'], ['', null, 'NULL'], true)) {
-            $input['due_date'] = 'NULL';
-        }
-        if (AcnRules::errors(array_merge($current, $input)) !== []) {
-            Session::addMessageAfterRedirect(
-                htmlescape(self::justificationRequiredMessage()),
-                false,
-                ERROR
-            );
-
-            return false;
-        }
-
-        return $input;
     }
 
     // ------------------------------------------------------------------
