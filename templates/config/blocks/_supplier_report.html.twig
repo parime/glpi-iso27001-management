@@ -17,14 +17,14 @@
 {% set report = supplier_report %}
 <div class="card mb-3" id="grc-supplier-report-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center">
+    <h2 class="h4 d-flex align-items-center">
       <i class="ti ti-speakerphone me-2"></i>{{ __('Risk and incident reports from suppliers', 'grcmanager') }}
       {% if report.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-plug-connected me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2"><i class="ti ti-plug-off me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="text-muted">
       {{ __('Lets a supplier or a partner report a risk or an incident that concerns you, on a page served by GLPI, without a GLPI account, from a personal link created on its record (Management > Suppliers, tab "Supplier reports"). Enable it only if this GLPI can be reached by your suppliers. The link belongs to one supplier, expires, can be used a limited number of times and can be revoked. What the supplier sends is a statement to triage: nothing is created or changed until you decide.', 'grcmanager') }}
     </p>

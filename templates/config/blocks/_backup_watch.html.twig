@@ -19,7 +19,7 @@
 {% set disabled = w.can_edit ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-backup-watch">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-folder-down"></i>{{ __('Backup coverage: watched folder', 'grcmanager') }}
       {% if w.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Automatic import enabled', 'grcmanager') }}</span>
@@ -29,7 +29,7 @@
       {% if w.relative and not w.found %}
         <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-folder-x me-1"></i>{{ __('Folder not found', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="small mb-2">{{ __('Drop the CSV exports of your backup tool in this folder, for example with a scheduled export. The automatic action imports them like the manual CSV import, then moves each file into the "imported" or "rejected" sub-folder. Each file replaces the previous results of the chosen tool in the chosen entity. An optional computers_id column (GLPI computer ID) takes precedence over the name and the IP address.', 'grcmanager') }}</p>
     <p class="small mb-2">
       {% if w.last_date %}

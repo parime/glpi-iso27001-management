@@ -65,7 +65,7 @@
 {% endmacro %}
 <div class="card mb-3" id="grc-mcp-server-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-robot me-1"></i>{{ __('AI assistant (MCP)', 'grcmanager') }}
       {% if mcp.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
@@ -73,7 +73,7 @@
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-plug-off me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
       <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
-    </h4>
+    </h2>
     <div class="alert alert-info d-flex" role="note">
       <i class="ti ti-help-circle me-2 fs-2"></i>
       <div>
@@ -84,7 +84,7 @@
       </div>
     </div>
 
-    <h5 class="mt-3"><i class="ti ti-settings me-1"></i>{{ __('Settings', 'grcmanager') }}</h5>
+    <h3 class="h5 mt-3"><i class="ti ti-settings me-1"></i>{{ __('Settings', 'grcmanager') }}</h3>
     <form method="post" action="{{ action }}">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="form-check form-switch mb-3">
@@ -123,7 +123,7 @@
       <span class="form-hint ms-2">{{ __('Checks that the server answers and lists the tools available with your own rights.', 'grcmanager') }}</span>
     </form>
 
-    <h5 class="mt-4"><i class="ti ti-key me-1"></i>{{ __('My tokens', 'grcmanager') }}</h5>
+    <h3 class="h5 mt-4"><i class="ti ti-key me-1"></i>{{ __('My tokens', 'grcmanager') }}</h3>
     <p class="text-muted">{{ __('A token lets an assistant read the data with your rights. Create one per assistant or per computer; revoke it when you stop using it.', 'grcmanager') }}</p>
     {% if mcp.created_token is not empty %}
       <div class="alert alert-warning" role="status">
@@ -157,7 +157,7 @@
     {% endif %}
 
     {% if mcp.can_configure %}
-      <h5 class="mt-4"><i class="ti ti-users me-1"></i>{{ __('All tokens', 'grcmanager') }}</h5>
+      <h3 class="h5 mt-4"><i class="ti ti-users me-1"></i>{{ __('All tokens', 'grcmanager') }}</h3>
       {% if mcp.all_tokens is not empty %}
         {{ _self.token_table(mcp.all_tokens, states, action, csrf_token, true) }}
       {% else %}
@@ -165,7 +165,7 @@
       {% endif %}
     {% endif %}
 
-    <h5 class="mt-4"><i class="ti ti-plug me-1"></i>{{ __('Connect an assistant', 'grcmanager') }}</h5>
+    <h3 class="h5 mt-4"><i class="ti ti-plug me-1"></i>{{ __('Connect an assistant', 'grcmanager') }}</h3>
     <ol>
       <li>{{ __('Create a token above and copy it.', 'grcmanager') }}</li>
       <li>{{ __('In your assistant, add an MCP server of type "HTTP" (sometimes called "Streamable HTTP") with this address:', 'grcmanager') }}

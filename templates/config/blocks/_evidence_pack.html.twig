@@ -15,7 +15,7 @@
 {# Issue #1045 : limite de taille du dossier de preuves (venue de front/evidencepack.php). #}
 <div class="card mb-3" id="grc-evidence-pack-settings">
   <div class="card-body">
-    <h4><i class="ti ti-file-zip me-1"></i>{{ pack_title }}</h4>
+    <h2 class="h4"><i class="ti ti-file-zip me-1"></i>{{ pack_title }}</h2>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <label class="form-label" for="grc-pack-max">{{ __('Maximum size of the archive (MB)', 'grcmanager') }}</label>

@@ -20,7 +20,7 @@
 {% set disabled = can_edit_config ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-dependency-track-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-radar-2"></i>{{ __('OWASP Dependency-Track connector', 'grcmanager') }}
       <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
       {% if dt.enabled %}
@@ -31,7 +31,7 @@
       {% if dt.server.version %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-versions me-1"></i>{{ __('Version %s', 'grcmanager')|format(dt.server.version) }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="text-muted">
       {{ __('Dependency-Track analyses the software bills of materials (SBOM) of your applications and finds their vulnerable components. Once a day, the plugin reads the projects, their findings with the analysis decisions and EPSS, and the policy violations. Each project is then linked to a GLPI application, in its "SBOM and VEX" tab. Nothing is ever sent to Dependency-Track (no analysis, no suppression, no upload).', 'grcmanager') }}
     </p>
