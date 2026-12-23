@@ -326,6 +326,34 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
     }
 
     // ------------------------------------------------------------------
+    // Liens supprimés
+    // ------------------------------------------------------------------
+
+    /** Issue #1506 (lot 2) : un aspect supprimé n'est plus cité par les situations d'urgence. */
+    public function cleanDBonPurge()
+    {
+        EnvironmentalEmergency::forgetAspect($this);
+    }
+
+    /**
+     * Obligation de conformité supprimée : les aspects qui la citaient ne la citent plus et leur
+     * significativité est recalculée.
+     */
+    public static function forgetObligation(int $obligationId): void
+    {
+        global $DB;
+
+        $table = self::getTable();
+        $rows = iterator_to_array(
+            $DB->request(['FROM' => $table, 'WHERE' => ['complianceobligations_id' => $obligationId]])
+        );
+        foreach ($rows as $row) {
+            $row['complianceobligations_id'] = 0;
+            $DB->update($table, ['complianceobligations_id' => 0] + Rules::computed($row), ['id' => (int) $row['id']]);
+        }
+    }
+
+    // ------------------------------------------------------------------
     // Non-conformité liée
     // ------------------------------------------------------------------
 
@@ -428,6 +456,14 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
             'nonconformities'    => NonconformingOutput::nonconformityChoices($ncId),
             'nc'                 => NonconformingOutput::readableNonconformity($ncId),
             'can_create_nc'      => $this->canCreateNonconformity(),
+            // Lot 2 : préparer la réponse à une situation d'urgence depuis l'aspect.
+            'emergency_url'      => !$this->isNewItem()
+                && Rules::situation($fields['situation'] ?? '') === Rules::SITUATION_EMERGENCY
+                && EnvironmentalEmergency::canCreate()
+                ? EnvironmentalEmergency::getFormURL() . '?' . http_build_query([
+                    EnvironmentalEmergency::ASPECT_FK => (int) $this->getID(),
+                ])
+                : '',
         ]);
 
         return true;
