@@ -18,13 +18,13 @@ Compatible GLPI 11 et 12.
 **Des risques suivis jusqu’à la décision**
 
 - Registre des risques (humain, processus, physique, tiers, technique), matrice probabilité x impact réglable, cartographie, plans de traitement et acceptation tracée.
-- Études EBIOS Risk Manager en cinq ateliers, catalogue de risques types (infrastructure, IA), import CSV d’un registre tenu en tableur.
+- Études EBIOS Risk Manager en cinq ateliers, simulation Monte-Carlo des pertes, catalogue de risques types (infrastructure, IA), import CSV d’un registre tenu en tableur.
 - Risques fournisseurs : questionnaire rempli par le fournisseur via un lien sécurisé, contrats et preuves GLPI, veille des avis du CERT-FR qui le citent.
 
 **Une conformité que vous pouvez démontrer**
 
 - Déclaration d’Applicabilité des 93 mesures de l’Annexe A ISO/IEC 27001:2022, approuvée et figée par la direction (PDF avec empreinte SHA-256), exigences des articles 4 à 10.
-- Référentiels reliés à l’Annexe A : NIS2, guide d’hygiène de l’ANSSI, NIST CSF, CIS Controls, et selon vos besoins DORA (avec son registre d’informations), ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act ou HDS. Vos propres référentiels s’importent en CSV.
+- Plus de 25 normes et référentiels activables, reliés à l’Annexe A : NIS2 et ses déclinaisons française (ReCyF), italienne (ACN) et portugaise, guide d’hygiène de l’ANSSI, NIST CSF 2.0, CIS Controls v8, et selon vos besoins DORA (avec son registre d’informations), ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act ou HDS. Vos propres référentiels s’importent en CSV ou OSCAL, et une même évaluation se projette sur plusieurs normes.
 - Plusieurs normes au même endroit : qualité ISO 9001, environnement ISO 14001 (aspects, urgences, indicateurs), santé et sécurité ISO 45001 (risques professionnels, accidents), TAPA et RGPD (registre des traitements, AIPD, demandes des personnes, violations).
 - Politiques versionnées, approuvées par la direction, diffusées avec accusé de lecture et retrouvées par chacun dans « Mes politiques ».
 - Preuves datées avec rappel avant expiration, pack de preuves en ZIP pour l’auditeur, export OSCAL.
@@ -38,6 +38,7 @@ Compatible GLPI 11 et 12.
 **Une sécurité opérationnelle branchée sur le parc**
 
 - Vulnérabilités des logiciels installés (NVD, CISA KEV, EPSS, CERT-FR), un ticket de mise à jour par logiciel et des délais de correction suivis.
+- Contrôles automatiques sur les données de GLPI (antivirus, chiffrement des disques, inventaire, comptes), avec un ticket de mise en conformité par contrôle et des revues périodiques en tickets récurrents.
 - Couverture des postes et des sauvegardes comme preuves, en lecture seule : SentinelOne, CrowdStrike Falcon, Sophos Central, ESET PROTECT, Microsoft Defender, Wazuh, Veeam.
 - Incidents de sécurité (objet ITIL complet) avec délais de notification NIS2, RGPD, DORA et CRA, cellule de crise, exercices chronométrés et rapport post-incident.
 - Plan de continuité : analyse d’impact (BIA), RTO et RPO, dépendances, tests de reprise, plan en PDF.
@@ -45,6 +46,8 @@ Compatible GLPI 11 et 12.
 - Formations notées, campagnes d’hameçonnage importées, canal de signalement anonyme, page de confiance pour vos clients.
 
 Chaque écran explique à quoi il sert et ce qui est attendu. Les référentiels et connecteurs optionnels sont désactivés par défaut : vous n’affichez que ce qui vous concerne. Le plugin ne change jamais un statut, un droit ou une affectation de lui-même : il crée un ticket ou une notification, et respecte les droits natifs de GLPI.
+
+Logiciel libre (GPL), auto-hébergé, en français et en anglais, sans abonnement par utilisateur.
             </fr>
             <en>
 GLPI already knows your workstations, servers, software, contracts and suppliers. GLPI GRC Manager builds on that data to run your management system in the same place as operations: risks are linked to real assets, evidence comes from tickets and the inventory, and every deadline becomes a ticket or a notification for the right person. No more spreadsheet that goes stale the day after the audit.
@@ -54,13 +57,13 @@ Compatible with GLPI 11 and 12.
 **Risks followed through to the decision**
 
 - Risk register (people, process, physical, third party, technical), configurable probability x impact matrix, heat map, treatment plans and recorded acceptance.
-- EBIOS Risk Manager studies in five workshops, typical risk catalogue (infrastructure, AI), CSV import of a register kept in a spreadsheet.
+- EBIOS Risk Manager studies in five workshops, Monte Carlo loss simulation, typical risk catalogue (infrastructure, AI), CSV import of a register kept in a spreadsheet.
 - Supplier risks: questionnaire filled in by the supplier through a secure link, GLPI contracts and evidence, watch of the CERT-FR advisories naming the supplier.
 
 **Compliance you can demonstrate**
 
 - Statement of Applicability for the 93 ISO/IEC 27001:2022 Annex A controls, approved and frozen by management (PDF with a SHA-256 fingerprint), clauses 4 to 10 requirements.
-- Frameworks mapped to Annex A: NIS2, ANSSI hygiene guide, NIST CSF, CIS Controls, and as needed DORA (with its register of information), ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act or HDS. Your own frameworks can be imported from CSV.
+- More than 25 standards and frameworks to activate, mapped to Annex A: NIS2 and its French (ReCyF), Italian (ACN) and Portuguese versions, ANSSI hygiene guide, NIST CSF 2.0, CIS Controls v8, and as needed DORA (with its register of information), ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act or HDS. Your own frameworks can be imported from CSV or OSCAL, and one assessment can be projected onto several standards.
 - Several standards in one place: ISO 9001 quality, ISO 14001 environment (aspects, emergencies, indicators), ISO 45001 health and safety (occupational risks, accidents), TAPA and GDPR (record of processing, DPIA, data subject requests, breaches).
 - Versioned policies, approved by management, distributed with read acknowledgement and found again by everyone in “My policies”.
 - Dated evidence with a reminder before expiry, ZIP evidence pack for the auditor, OSCAL export.
@@ -74,6 +77,7 @@ Compatible with GLPI 11 and 12.
 **Operational security wired to the inventory**
 
 - Vulnerabilities of installed software (NVD, CISA KEV, EPSS, CERT-FR), one update ticket per software and tracked remediation deadlines.
+- Automated checks on GLPI data (antivirus, disk encryption, inventory, accounts), with one remediation ticket per check and periodic reviews as recurrent tickets.
 - Endpoint and backup coverage as evidence, read only: SentinelOne, CrowdStrike Falcon, Sophos Central, ESET PROTECT, Microsoft Defender, Wazuh, Veeam.
 - Security incidents (full ITIL object) with NIS2, GDPR, DORA and CRA notification deadlines, crisis team, timed exercises and post-incident report.
 - Business continuity: business impact analysis (BIA), RTO and RPO, dependencies, recovery tests, PDF plan.
@@ -81,6 +85,8 @@ Compatible with GLPI 11 and 12.
 - Scored trainings, imported phishing campaigns, anonymous reporting channel, trust page for your customers.
 
 Every screen explains what it is for and what is expected. Optional frameworks and connectors are disabled by default: you only show what concerns you. The plugin never changes a status, a right or an assignment on its own: it creates a ticket or a notification, and follows the native GLPI rights.
+
+Free software (GPL), self-hosted, in English and French, with no per-user subscription.
             </en>
         </long>
     </description>

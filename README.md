@@ -41,8 +41,8 @@ chaque échéance devient un ticket ou une notification pour la bonne personne.
 
 | Vous voulez... | Le plugin vous donne |
 |---|---|
-| Décider sur des risques à jour | Registre des risques lié aux actifs GLPI, matrice réglable, cartographie, plans de traitement, études EBIOS RM, risques fournisseurs avec questionnaire par lien sécurisé |
-| Prouver votre conformité | SoA des 93 mesures de l'Annexe A approuvée et figée par la direction, NIS2, ANSSI, NIST CSF, CIS Controls, et à activer DORA, ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act, HDS ou vos propres référentiels |
+| Décider sur des risques à jour | Registre des risques lié aux actifs GLPI, matrice réglable, cartographie, plans de traitement, études EBIOS RM, simulation Monte-Carlo, risques fournisseurs avec questionnaire par lien sécurisé |
+| Prouver votre conformité | SoA des 93 mesures de l'Annexe A approuvée et figée par la direction ; plus de 25 normes et référentiels activables : NIS2 et ses déclinaisons française (ReCyF), italienne (ACN) et portugaise, ANSSI, NIST CSF 2.0, CIS Controls v8, DORA, ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act, HDS, ou vos propres référentiels (CSV, OSCAL) ; une même évaluation projetée sur plusieurs normes |
 | Tenir plusieurs normes au même endroit | ISO 9001, ISO 14001, ISO 45001, TAPA et RGPD (traitements, AIPD, demandes des personnes, violations) à côté de l'ISO 27001 |
 | Arriver serein à l'audit | Preuves datées avec rappel, demandes de preuves aux équipes, accès auditeur limité dans le temps, contrôles de cohérence, pack de preuves ZIP, export OSCAL |
 | Informer la direction | Tableaux de bord RSSI et Direction, score de maturité, dossier de revue de direction en PDF et PowerPoint |
@@ -52,7 +52,7 @@ chaque échéance devient un ticket ou une notification pour la bonne personne.
 
 Le plugin ne change jamais un statut, un droit ou une affectation de lui-même : il crée le ticket
 ou la notification, et l'équipe décide. Les référentiels et connecteurs optionnels sont désactivés
-par défaut.
+par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisateur.
 
 <p align="center"><img src="docs/screenshots/tutorial/41-dashboard-default-isms.png" alt="Tableau de bord ISMS par défaut" width="720"></p>
 

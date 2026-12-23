@@ -40,8 +40,8 @@ ticket or a notification for the right person.
 
 | You want to... | The plugin gives you |
 |---|---|
-| Decide on up-to-date risks | Risk register linked to GLPI assets, configurable matrix, heat map, treatment plans, EBIOS RM studies, supplier risks with a questionnaire sent through a secure link |
-| Prove your compliance | SoA of the 93 Annex A controls approved and frozen by management, NIS2, ANSSI, NIST CSF, CIS Controls, and to activate DORA, ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act, HDS or your own frameworks |
+| Decide on up-to-date risks | Risk register linked to GLPI assets, configurable matrix, heat map, treatment plans, EBIOS RM studies, Monte Carlo simulation, supplier risks with a questionnaire sent through a secure link |
+| Prove your compliance | SoA of the 93 Annex A controls approved and frozen by management; more than 25 standards and frameworks to activate: NIS2 and its French (ReCyF), Italian (ACN) and Portuguese versions, ANSSI, NIST CSF 2.0, CIS Controls v8, DORA, ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act, HDS, or your own frameworks (CSV, OSCAL); one assessment projected onto several standards |
 | Keep several standards in one place | ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR (processing, DPIA, data subject requests, breaches) next to ISO 27001 |
 | Face the audit calmly | Dated evidence with reminders, evidence requests to the teams, time-limited auditor access, consistency checks, ZIP evidence pack, OSCAL export |
 | Keep management informed | CISO and Management dashboards, maturity score, management review file as PDF and PowerPoint |
@@ -51,7 +51,7 @@ ticket or a notification for the right person.
 
 The plugin never changes a status, a right or an assignment on its own: it creates the ticket or
 the notification, and the team decides. Optional frameworks and connectors are disabled by
-default.
+default. Free software (GPL), self-hosted, with no per-user subscription.
 
 <p align="center"><img src="docs/screenshots/tutorial/41-dashboard-default-isms.png" alt="Default ISMS dashboard" width="720"></p>
 
