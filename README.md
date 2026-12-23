@@ -448,6 +448,7 @@ les audits/CAPA, avec une capture d'écran réelle par étape (disponible en fra
 |---|---|
 | [docs/ROLES.md](docs/ROLES.md) | Parcours par rôle : administrateur, RSSI, propriétaire, auditeur, direction |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | Surface d'intégration en lecture seule pour les plugins tiers : classes, droits, champs et valeurs stables |
+| [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) | Déclaration d'accessibilité : niveau évalué (RGAA 4.1, WCAG 2.2 AA), défauts connus, méthode |
 | [docs/design/DEVELOPMENT_PLAN.md](docs/design/DEVELOPMENT_PLAN.md) | Plan de développement par sprints |
 | [ROADMAP.md](ROADMAP.md) | Roadmap publique par version |
 | [CHANGELOG.md](CHANGELOG.md) | Historique des évolutions |
