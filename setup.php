@@ -559,6 +559,8 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\TrainingQuiz::class, ['addtabon' => [Preference::class]]);
     // Issue #535 : « Politiques à lire », dans les préférences de chaque utilisateur.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyAcknowledgement::class, ['addtabon' => [Preference::class]]);
+    // Issue #1783 : « Mes politiques », juste après « Politiques à lire » (lecture seule, sans droit).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyLibrary::class, ['addtabon' => [Preference::class]]);
     // Issue #879 : onglets « Mesures couvertes » d'une politique et « Textes de référence » d'une mesure.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyCoverage::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Policy::class, \GlpiPlugin\Grcmanager\Control::class],

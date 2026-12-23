@@ -1071,6 +1071,8 @@ class PolicyAcknowledgement extends CommonGLPI
             'pending' => array_values(array_filter($rows, static fn (array $r): bool => $r['pending'])),
             'done'    => array_values(array_filter($rows, static fn (array $r): bool => !$r['pending'])),
             'action'  => self::getFormURL(),
+            // Issue #1783 : lien vers « Mes politiques » (bibliothèque en lecture).
+            'library_url' => PolicyLibrary::getSearchURL(),
         ]);
     }
 
