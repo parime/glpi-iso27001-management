@@ -89,6 +89,15 @@ final class VeeamClient
     public const TOKEN_PATH = '/api/oauth2/token';
     public const RESTORE_POINTS_PATH = '/api/v1/restorePoints';
     public const JOB_STATES_PATH = '/api/v1/jobs/states';
+    /**
+     * Issue #958 : sessions de tâche (une par machine et par exécution d'un travail), « Get All Task
+     * Sessions », https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev2/tag/Sessions : GET
+     * /api/v1/taskSessions, rôle Backup Viewer suffisant, filtres typeFilter (Backup…),
+     * createdAfterFilter, orderColumn (CreationTime…), orderAsc ; chaque élément donne name (la
+     * machine), creationTime, endTime, state, result { result: None, Success, Warning ou Failed,
+     * message }, progress { duration « HH:MM:SS », transferredSize… }.
+     */
+    public const TASK_SESSIONS_PATH = '/api/v1/taskSessions';
 
     public const ERROR_CONFIG = 'not_configured';
     public const ERROR_UNAUTHORIZED = 'unauthorized';
@@ -253,12 +262,20 @@ final class VeeamClient
     /**
      * Lit les points de restauration récents et l'état des travaux.
      *
+     * Issue #958 : puis les sessions de tâche des mêmes jours, pour le résultat de chaque machine (échecs
+     * compris) et ses exécutions (durée, taille). Lecture facultative : si elle échoue (serveur ou
+     * révision qui ne la propose pas, droits), les points de restauration suffisent comme avant et
+     * « sessions » vaut false.
+     *
      * @return array{hosts: list<HostRow>, jobs: list<JobRow>, runs: list<RunRow>, points: int, complete: bool,
-     *     error: string}
+     *     error: string, sessions: bool, failures: int}
      */
     public function fetch(string $now, int $maxPages = self::MAX_PAGES): array
     {
-        $out = ['hosts' => [], 'jobs' => [], 'runs' => [], 'points' => 0, 'complete' => false, 'error' => ''];
+        $out = [
+            'hosts' => [], 'jobs' => [], 'runs' => [], 'points' => 0, 'complete' => false, 'error' => '',
+            'sessions' => false, 'failures' => 0,
+        ];
         if ($this->baseUrl === '' || trim($this->username) === '' || $this->password === '') {
             return ['error' => self::ERROR_CONFIG] + $out;
         }
@@ -280,14 +297,151 @@ final class VeeamClient
             return ['error' => $jobs['error']] + $out;
         }
 
+        $sessions = $this->list(self::TASK_SESSIONS_PATH, [
+            'typeFilter'         => 'Backup',
+            'orderColumn'        => 'CreationTime',
+            'orderAsc'           => 'false',
+            'createdAfterFilter' => $since,
+        ], $token['token'], $maxPages);
+        $read = $sessions['error'] === '';
+        $hosts = self::hostRows($points['items']);
+        $runs = self::runRows($points['items']);
+        if ($read) {
+            $byHost = [];
+            foreach ($hosts as $row) {
+                $byHost[mb_strtolower($row['host'])] = $row;
+            }
+            foreach (self::sessionHostRows($sessions['items']) as $row) {
+                $key = mb_strtolower($row['host']);
+                $byHost[$key] = BackupCoverageRules::merge($byHost[$key] ?? null, $row);
+            }
+            $hosts = array_values($byHost);
+            // Une machine qui a des sessions tire d'elles seules ses exécutions (réussies ou non, durée et
+            // taille) : ses points de restauration en doubleraient les réussites. Les autres gardent
+            // celles de leurs points.
+            $sessionRuns = self::sessionRunRows($sessions['items']);
+            $withSessions = array_flip(array_map(
+                static fn (array $run): string => mb_strtolower($run['host']),
+                $sessionRuns
+            ));
+            $runs = array_merge($sessionRuns, array_values(array_filter(
+                $runs,
+                static fn (array $run): bool => !isset($withSessions[mb_strtolower($run['host'])])
+            )));
+        }
+
         return [
-            'hosts'    => self::hostRows($points['items']),
+            'hosts'    => $hosts,
             'jobs'     => self::jobRows($jobs['items']),
-            'runs'     => self::runRows($points['items']),
+            'runs'     => $runs,
             'points'   => count($points['items']),
             'complete' => true,
             'error'    => '',
+            'sessions' => $read,
+            'failures' => count(array_filter(
+                $hosts,
+                static fn (array $row): bool => $row['last_result'] === BackupCoverageRules::RESULT_FAILED
+            )),
         ];
+    }
+
+    /**
+     * Issue #958 : résultat de la dernière session de tâche de chaque machine (une session terminée,
+     * résultat Success, Warning ou Failed ; « None » = en cours, ignorée). Dernière réussite : fin de
+     * la dernière session réussie ou en avertissement. Les dates sans fuseau (exemple de la
+     * documentation) sont lues en UTC, comme les autres dates sans fuseau du connecteur.
+     *
+     * @param list<array<string, mixed>> $items
+     * @return list<HostRow>
+     */
+    public static function sessionHostRows(array $items): array
+    {
+        $hosts = [];
+        foreach (self::finishedSessions($items) as $session) {
+            $key = mb_strtolower($session['host']);
+            $success = $session['result'] !== BackupCoverageRules::RESULT_FAILED ? $session['date'] : null;
+            $hosts[$key] = BackupCoverageRules::merge($hosts[$key] ?? null, [
+                'host'         => $session['host'],
+                'ip'           => '',
+                'job'          => '',
+                'last_success' => $success,
+                'last_attempt' => $session['date'],
+                'last_result'  => $session['result'],
+                'computers_id' => 0,
+            ]);
+        }
+
+        return array_values($hosts);
+    }
+
+    /**
+     * Issue #958 : une exécution par session de tâche terminée (échecs compris), avec début, durée
+     * (progress.duration, sinon fin moins début) et taille transférée (progress.transferredSize).
+     *
+     * @param list<array<string, mixed>> $items
+     * @return list<RunRow>
+     */
+    public static function sessionRunRows(array $items): array
+    {
+        $runs = [];
+        foreach (self::finishedSessions($items) as $session) {
+            foreach (
+                BackupRunRules::fromRow(
+                    $session['host'],
+                    '',
+                    0,
+                    '',
+                    $session['date'],
+                    null,
+                    $session['result'],
+                    $session['started'],
+                    $session['duration'],
+                    $session['size']
+                ) as $run
+            ) {
+                $runs[] = $run;
+            }
+        }
+
+        return $runs;
+    }
+
+    /**
+     * Sessions de tâche terminées et lisibles : machine, date de fin (ou de création), début, résultat
+     * normalisé, durée et taille.
+     *
+     * @param list<array<string, mixed>> $items
+     * @return list<array{host: string, date: string, started: ?string, result: string, duration: ?int,
+     *     size: ?int}>
+     */
+    private static function finishedSessions(array $items): array
+    {
+        $sessions = [];
+        foreach ($items as $item) {
+            $name = is_string($item['name'] ?? null) ? mb_substr(trim($item['name']), 0, 255) : '';
+            $raw = is_array($item['result'] ?? null) ? ($item['result']['result'] ?? null) : null;
+            $result = BackupCoverageRules::normalizeResult($raw);
+            $started = is_string($item['creationTime'] ?? null) ? EdrCsvImport::parseDate($item['creationTime']) : null;
+            $ended = is_string($item['endTime'] ?? null) ? EdrCsvImport::parseDate($item['endTime']) : null;
+            $date = $ended ?? $started;
+            if ($name === '' || $date === null || $result === BackupCoverageRules::RESULT_UNKNOWN) {
+                continue;
+            }
+            $progress = is_array($item['progress'] ?? null) ? $item['progress'] : [];
+            $size = $progress['transferredSize'] ?? null;
+            $sessions[] = [
+                'host'     => $name,
+                'date'     => $date,
+                'started'  => $ended !== null ? $started : null,
+                'result'   => $result,
+                'duration' => is_string($progress['duration'] ?? null)
+                    ? BackupRunRules::parseDuration($progress['duration'])
+                    : null,
+                'size'     => is_int($size) || (is_float($size) && $size >= 0) ? max(0, (int) $size) : null,
+            ];
+        }
+
+        return $sessions;
     }
 
     /**

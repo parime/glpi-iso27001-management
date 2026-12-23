@@ -197,7 +197,7 @@ HEADING_PAGES += [
 PARC_PAGES = [
     'assetsecurity.php', 'parkvulnerability.php', 'parkmachines.php', 'softwarewatch.php', 'scannerimport.php',
     'hardwaremodeleol.php', 'patchcompliance.php', 'softwarelicensecompliance.php', 'complianceaudit.php',
-    'configcompliance.php', 'cloudsecurity.php', 'endpointcompliance.php', 'logcoverage.php',
+    'configcompliance.php', 'cloudsecurity.php', 'endpointcompliance.php', 'logcoverage.php', 'edrcoverage.php',
     'zabbixmonitoring.php', 'uptimekuma.php', 'virtualization.php', 'servermanagement.php', 'backupcoverage.php',
     'maildomainsecurity.php', 'attacksurface.php', 'networkflow.matrix.php', 'networkflow.import.php',
     'securedevelopment.php', 'codesecurity.php', 'productsbom.php', 'securityincidentedrimport.php',

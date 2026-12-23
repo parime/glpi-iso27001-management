@@ -137,6 +137,9 @@
                   <td class="text-nowrap"><code>{{ r.code }}</code></td>
                   <td>
                     <div class="fw-bold">{{ r.title }}</div>
+                    {% if r.levels|default([]) is not empty %}
+                      <span class="badge bg-indigo-lt grc-cf-levels" title="{{ __('Levels to which the requirement applies', 'grcmanager') }}"><i class="ti ti-stairs me-1"></i>{{ __('Levels', 'grcmanager') }} : {{ r.levels|join(', ') }}</span>
+                    {% endif %}
                     {% if r.profile == 'selected' %}
                       <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Selected by the profile', 'grcmanager') }}</span>
                     {% elseif r.profile == 'excluded' %}

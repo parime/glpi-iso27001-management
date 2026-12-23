@@ -86,6 +86,42 @@
   {% endif %}
 {% endfor %}
 
+{# Issue #1198 : risques d'entreprise du plugin ERM (trimestre en cours, droits de qui génère). #}
+{% if erm_risks is not null %}
+  {% set erm_levels = levels|merge({'not_assessed': __('Not assessed', 'grcmanager')}) %}
+  <h2>{{ __('Corporate risks (ERM plugin)', 'grcmanager') }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead><tr><th></th><th>{{ quarter_label }}</th></tr></thead>
+    <tbody>
+      <tr><td>{{ __('Open risks', 'grcmanager') }}</td><td>{{ erm_risks.open }}</td></tr>
+      {% for key, value in erm_risks.by_level %}
+        {% if key != 'not_assessed' or value > 0 %}
+          <tr><td>{{ __('Level', 'grcmanager') }} : {{ erm_levels[key]|default(key) }}</td><td>{{ value }}</td></tr>
+        {% endif %}
+      {% endfor %}
+      <tr><td>{{ __('Identified during the quarter', 'grcmanager') }}</td><td>{{ erm_risks.identified }}</td></tr>
+      <tr><td>{{ __('Accepted risks', 'grcmanager') }}</td><td>{{ erm_risks.accepted }}</td></tr>
+      <tr><td>{{ __('Accepted risks whose acceptance has expired', 'grcmanager') }}</td><td>{{ erm_risks.acceptance_expired }}</td></tr>
+      <tr><td>{{ __('Open risks whose review is overdue', 'grcmanager') }}</td><td>{{ erm_risks.review_overdue }}</td></tr>
+    </tbody>
+  </table>
+  {% if erm_risks.top is not empty %}
+    <table class="grcmanager-pdf-table">
+      <thead><tr><th>{{ __('Name') }}</th><th>{{ __('Level', 'grcmanager') }}</th><th>{{ __('Score', 'grcmanager') }}</th></tr></thead>
+      <tbody>
+        {% for risk in erm_risks.top %}
+          <tr>
+            <td>{{ risk.code ? risk.code ~ ' - ' : '' }}{{ risk.name }}</td>
+            <td class="grc-level-{{ risk.level }}">{{ erm_levels[risk.level]|default(risk.level) }}</td>
+            <td>{{ risk.score }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+  <p class="grc-muted">{{ __('Read from the ERM plugin with your rights in that plugin. Residual levels. No comparison with the previous quarter: only today\'s situation is shown.', 'grcmanager') }}</p>
+{% endif %}
+
 {% if kris is not null %}
   <h2>{{ __('Risk indicators (KRI)', 'grcmanager') }}</h2>
   <table class="grcmanager-pdf-table">

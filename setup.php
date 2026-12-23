@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.117.2');
+define('PLUGIN_GRCMANAGER_VERSION', '2.118.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -336,6 +336,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Incident\SophosCentralConfig::SECURED,
         // Issue #850 : mot de passe du compte API d'ESET PROTECT (ESET Connect).
         \GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig::SECURED,
+        // Issue #850 : secret du client d'API de CrowdStrike Falcon.
+        \GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,

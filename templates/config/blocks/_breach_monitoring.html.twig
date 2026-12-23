@@ -16,14 +16,14 @@
 {% set ro = can_edit_sensitive ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-breach-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center gap-2">
+    <h2 class="h4 d-flex align-items-center gap-2">
       <i class="ti ti-mail-exclamation" aria-hidden="true"></i>{{ __('Data breach monitoring', 'grcmanager') }}
       {% if breach_enabled %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ __('Enabled', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1" aria-hidden="true"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+    </h2>
     <p class="text-muted">
       {{ call('GlpiPlugin\\Grcmanager\\CisoGroupWording::breachHelp') }}
     </p>
@@ -55,7 +55,7 @@
       </fieldset>
 
       <div class="border rounded p-2 mb-2">
-        <h5 class="mb-1"><i class="ti ti-world-search me-1" aria-hidden="true"></i>XposedOrNot</h5>
+        <h3 class="h5 mb-1"><i class="ti ti-world-search me-1" aria-hidden="true"></i>XposedOrNot</h3>
         <p class="text-muted small mb-2">
           {{ __('Free API: up to %d addresses per run (the provider allows 25 per hour and 100 per day); the next run resumes where the previous one stopped. To go faster, run the "breachmonitor" automatic action every hour.', 'grcmanager')|format(breach_xon_limit) }}
           <a href="https://xposedornot.com/api_doc" target="_blank" rel="noopener noreferrer">{{ __('API documentation', 'grcmanager') }}</a>
@@ -72,7 +72,7 @@
       </div>
 
       <div class="border rounded p-2 mb-2">
-        <h5 class="mb-1"><i class="ti ti-shield-lock me-1" aria-hidden="true"></i>Have I Been Pwned</h5>
+        <h3 class="h5 mb-1"><i class="ti ti-shield-lock me-1" aria-hidden="true"></i>Have I Been Pwned</h3>
         <label class="form-label" for="grc-hibp-key">{{ __('Have I Been Pwned API key', 'grcmanager') }}</label>
         <input type="password" class="form-control mb-1" id="grc-hibp-key" name="hibp_api_key" value="" autocomplete="new-password" placeholder="{{ breach_has_key ? __('Key saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ ro }}>
         <p class="text-muted small mb-1">{{ __('Encrypted with the GLPI key and never displayed again.', 'grcmanager') }}</p>

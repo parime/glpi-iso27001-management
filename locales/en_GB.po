@@ -321,8 +321,8 @@ msgstr "Verified breach"
 #: templates/policy_acknowledgement_tab.html.twig
 #: templates/supplier_risk_form.html.twig templates/evidence_tab.html.twig
 #: templates/objective_form.html.twig templates/my_evidence_requests.html.twig
-#: templates/processing_activity_form.html.twig
-#: templates/policy_form.html.twig templates/risk_indicator_form.html.twig
+#: templates/processing_activity_form.html.twig templates/policy_form.html.twig
+#: templates/risk_indicator_form.html.twig
 #: templates/risk_treatment_plan.html.twig
 #: templates/tabs/control_access_reviews.html.twig
 #: templates/tabs/business_process_risks.html.twig
@@ -1568,8 +1568,8 @@ msgstr "Met"
 msgid "Overdue"
 msgstr "Overdue"
 
-#: templates/pdf/postmortem_report.html.twig
-#: templates/postmortem_tab.html.twig src/DataBreach.php:131
+#: templates/pdf/postmortem_report.html.twig templates/postmortem_tab.html.twig
+#: src/DataBreach.php:131
 msgid "Not notified"
 msgstr "Not notified"
 
@@ -1693,8 +1693,8 @@ msgstr "Scope"
 msgid "Affected items"
 msgstr "Affected items"
 
-#: templates/pdf/postmortem_report.html.twig
-#: inc/securityincident.class.php:234 src/SecurityIncidentTicket.php:117
+#: templates/pdf/postmortem_report.html.twig inc/securityincident.class.php:234
+#: src/SecurityIncidentTicket.php:117
 msgid "Linked tickets"
 msgstr "Linked tickets"
 
@@ -2378,8 +2378,8 @@ msgstr "No finding for this audit."
 msgid "Corrective action"
 msgstr "Corrective action"
 
-#: templates/pdf/internal_audit_report.html.twig
-#: templates/audit_form.html.twig src/Audit.php:250
+#: templates/pdf/internal_audit_report.html.twig templates/audit_form.html.twig
+#: src/Audit.php:250
 msgid "Conclusion"
 msgstr "Conclusion"
 
@@ -2460,9 +2460,9 @@ msgstr "Control details"
 msgid "Theme"
 msgstr "Theme"
 
-#: templates/pdf/soa_report.html.twig
-#: templates/custom_framework_list.html.twig templates/referentiels.html.twig
-#: templates/control_form.html.twig front/customframework.php:157
+#: templates/pdf/soa_report.html.twig templates/custom_framework_list.html.twig
+#: templates/referentiels.html.twig templates/control_form.html.twig
+#: front/customframework.php:157
 msgctxt "label"
 msgid "Title"
 msgstr "Title"
@@ -2818,9 +2818,8 @@ msgstr "No risk linked to this process."
 #: templates/tabs/ebios_workshop5.html.twig
 #: templates/tabs/business_process_risks.html.twig
 #: templates/risk_form.html.twig templates/risk_appetite.html.twig
-#: src/NotificationTargetRisk.php:95
-#: src/NotificationTargetSupplierRisk.php:118 src/Risk.php:378
-#: src/SupplierRisk.php:208
+#: src/NotificationTargetRisk.php:95 src/NotificationTargetSupplierRisk.php:118
+#: src/Risk.php:378 src/SupplierRisk.php:208
 msgid "Risk level"
 msgstr "Risk level"
 
@@ -2911,10 +2910,9 @@ msgstr "Name"
 #: templates/risk_indicator_form.html.twig
 #: templates/itil_classification_section.html.twig
 #: templates/network_flow_import.html.twig
-#: templates/custom_framework_form.html.twig
-#: inc/securityincident.class.php:940 src/NetworkFlow.php:255
-#: src/NetworkFlow.php:400 src/NotificationTargetRiskIndicator.php:155
-#: src/RiskIndicator.php:733
+#: templates/custom_framework_form.html.twig inc/securityincident.class.php:940
+#: src/NetworkFlow.php:255 src/NetworkFlow.php:400
+#: src/NotificationTargetRiskIndicator.php:155 src/RiskIndicator.php:733
 msgid "Source"
 msgstr "Source"
 
@@ -2933,9 +2931,9 @@ msgstr "Protocol and ports"
 #: templates/pdf/policy_version.html.twig
 #: templates/pdf/risk_register_report.html.twig
 #: templates/supplier_risk_form.html.twig templates/objective_form.html.twig
-#: templates/processing_activity_form.html.twig
-#: templates/policy_form.html.twig templates/risk_indicator_form.html.twig
-#: templates/risk_form.html.twig templates/compliance_obligation_form.html.twig
+#: templates/processing_activity_form.html.twig templates/policy_form.html.twig
+#: templates/risk_indicator_form.html.twig templates/risk_form.html.twig
+#: templates/compliance_obligation_form.html.twig
 #: templates/network_flow_form.html.twig src/ComplianceObligation.php:213
 #: src/NetworkFlow.php:266 src/Objective.php:190 src/Policy.php:176
 #: src/ProcessingActivity.php:571 src/ProcessingActivity.php:997
@@ -3018,9 +3016,8 @@ msgid "Risks in the register"
 msgstr "Risks in the register"
 
 #: templates/pdf/risk_register_report.html.twig
-#: templates/pdf/dpia_report.html.twig
-#: templates/park_vulnerabilities.html.twig templates/tabs/dpia.html.twig
-#: templates/risk_form.html.twig
+#: templates/pdf/dpia_report.html.twig templates/park_vulnerabilities.html.twig
+#: templates/tabs/dpia.html.twig templates/risk_form.html.twig
 msgid "Level"
 msgstr "Level"
 
@@ -3044,9 +3041,8 @@ msgstr "Category"
 #: templates/management_review_form.html.twig src/ComplianceObligation.php:222
 #: src/ManagementReview.php:304
 #: src/NotificationTargetComplianceObligation.php:94
-#: src/NotificationTargetRisk.php:96
-#: src/NotificationTargetSupplierRisk.php:119 src/Risk.php:411
-#: src/RiskRegisterImport.php:599 src/SupplierRisk.php:241
+#: src/NotificationTargetRisk.php:96 src/NotificationTargetSupplierRisk.php:119
+#: src/Risk.php:411 src/RiskRegisterImport.php:599 src/SupplierRisk.php:241
 msgid "Review date"
 msgstr "Review date"
 
@@ -3059,8 +3055,8 @@ msgstr "Approved"
 
 #: templates/pdf/dpia_report.html.twig templates/tabs/dpia.html.twig
 #: templates/audit_evidence_requests_tab.html.twig
-#: templates/policy_approval_tab.html.twig src/Policy.php:98
-#: src/Policy.php:245 src/ProcessingActivity.php:130
+#: templates/policy_approval_tab.html.twig src/Policy.php:98 src/Policy.php:245
+#: src/ProcessingActivity.php:130
 msgid "Draft"
 msgstr "Draft"
 
@@ -3489,10 +3485,9 @@ msgstr "ISO 27001 %s"
 msgid "How to fix"
 msgstr "How to fix"
 
-#: templates/pdf/consistency_report.html.twig
-#: templates/park_machines.html.twig templates/my_space.html.twig
-#: templates/network_flow_matrix.html.twig templates/tabs/ioc.html.twig
-#: templates/network_flow_import.html.twig
+#: templates/pdf/consistency_report.html.twig templates/park_machines.html.twig
+#: templates/my_space.html.twig templates/network_flow_matrix.html.twig
+#: templates/tabs/ioc.html.twig templates/network_flow_import.html.twig
 #: templates/compliance_event_form.html.twig
 #: templates/compliance_obligation_form.html.twig
 #: templates/network_flow_form.html.twig front/consistencycheck.export.php:51
@@ -4254,9 +4249,8 @@ msgstr "Versions to check manually"
 msgid "CISA KEV catalog updated"
 msgstr "CISA KEV catalog updated"
 
-#: templates/park_vulnerabilities.html.twig
-#: templates/account_hygiene.html.twig templates/periodic_reviews.html.twig
-#: src/ControlTestReminder.php:79
+#: templates/park_vulnerabilities.html.twig templates/account_hygiene.html.twig
+#: templates/periodic_reviews.html.twig src/ControlTestReminder.php:79
 msgid "Never"
 msgstr "Never"
 
@@ -4422,8 +4416,8 @@ msgstr "CVSS"
 msgid "EPSS"
 msgstr "EPSS"
 
-#: templates/park_vulnerabilities.html.twig
-#: templates/park_cve_ticket.html.twig templates/park_item_tab.html.twig
+#: templates/park_vulnerabilities.html.twig templates/park_cve_ticket.html.twig
+#: templates/park_item_tab.html.twig
 msgid "Exploited"
 msgstr "Exploited"
 
@@ -6385,9 +6379,8 @@ msgid "Record this breach in the register"
 msgstr "Record this breach in the register"
 
 #: templates/tabs/incident_playbook.html.twig
-#: templates/tabs/incident_data_breach.html.twig
-#: front/databreach.export.php:35 front/databreach.php:27
-#: src/DataBreach.php:88
+#: templates/tabs/incident_data_breach.html.twig front/databreach.export.php:35
+#: front/databreach.php:27 src/DataBreach.php:88
 msgid "Breach register"
 msgstr "Breach register"
 
@@ -8851,8 +8844,8 @@ msgstr "Confidentiality"
 msgid "Integrity"
 msgstr "Integrity"
 
-#: templates/asset_classification_tab.html.twig
-#: src/AssetClassification.php:189 src/Risk.php:837
+#: templates/asset_classification_tab.html.twig src/AssetClassification.php:189
+#: src/Risk.php:837
 msgid "Not classified"
 msgstr "Not classified"
 
@@ -9350,8 +9343,8 @@ msgstr ""
 "Optional. Do not put the name of the person here: it stays in the field "
 "below."
 
-#: templates/data_subject_request_form.html.twig
-#: src/DataSubjectRequest.php:385 src/NotificationTargetPolicyVersion.php:139
+#: templates/data_subject_request_form.html.twig src/DataSubjectRequest.php:385
+#: src/NotificationTargetPolicyVersion.php:139
 #: src/NotificationTargetSoaVersion.php:104
 msgid "Requester"
 msgstr "Requester"
@@ -66269,6 +66262,503 @@ msgstr ""
 
 msgid "Not saved: enter the secret again, the address of the server changed."
 msgstr "Not saved: enter the secret again, the address of the server changed."
+
+msgid ""
+"The GLPI proxy could not reach the Veeam server: tick \"Do not use the GLPI "
+"proxy\" in the Veeam connector settings if the server has an internal "
+"address, or check the proxy."
+msgstr ""
+"The GLPI proxy could not reach the Veeam server: tick \"Do not use the GLPI "
+"proxy\" in the Veeam connector settings if the server has an internal "
+"address, or check the proxy."
+
+msgid "Do not use the GLPI proxy"
+msgstr "Do not use the GLPI proxy"
+
+msgid ""
+"Tick it when the Veeam server has an internal address that the proxy set in "
+"GLPI cannot reach: GLPI then calls it directly. The other checks of outgoing "
+"connections still apply."
+msgstr ""
+"Tick it when the Veeam server has an internal address that the proxy set in "
+"GLPI cannot reach: GLPI then calls it directly. The other checks of outgoing "
+"connections still apply."
+
+msgid "A proxy is set in GLPI"
+msgstr "A proxy is set in GLPI"
+
+msgid "Corporate risks (ERM plugin)"
+msgstr "Corporate risks (ERM plugin)"
+
+msgid "See the corporate risks"
+msgstr "See the corporate risks"
+
+msgid ""
+"Read from the ERM plugin with your rights in that plugin. Residual levels. "
+"No comparison with the previous quarter: only today's situation is shown."
+msgstr ""
+"Read from the ERM plugin with your rights in that plugin. Residual levels. "
+"No comparison with the previous quarter: only today's situation is shown."
+
+msgid "Accepted risks"
+msgstr "Accepted risks"
+
+msgid "Accepted risks whose acceptance has expired"
+msgstr "Accepted risks whose acceptance has expired"
+
+msgid "Open risks whose review is overdue"
+msgstr "Open risks whose review is overdue"
+
+msgid "Open corporate risks with the highest residual score."
+msgstr "Open corporate risks with the highest residual score."
+
+msgid "No open corporate risk in this perimeter."
+msgstr "No open corporate risk in this perimeter."
+
+msgid ""
+"Corporate risks from the ERM plugin are shown for the current quarter only: "
+"no snapshot of them is recorded."
+msgstr ""
+"Corporate risks from the ERM plugin are shown for the current quarter only: "
+"no snapshot of them is recorded."
+
+msgid "At the latest"
+msgstr "At the latest"
+
+msgid "Certificate number"
+msgstr "Certificate number"
+
+msgid "Certification deadlines"
+msgstr "Certification deadlines"
+
+msgid "Certification scheme"
+msgstr "Certification scheme"
+
+msgid ""
+"Corrective action (SCAR) raised by the auditor: answer within %1$d business "
+"days with the planned actions, and close it within %2$d days at most, unless "
+"a waiver is granted. Record it as a nonconformity linked to the TAPA "
+"standard."
+msgstr ""
+"Corrective action (SCAR) raised by the auditor: answer within %1$d business "
+"days with the planned actions, and close it within %2$d days at most, unless "
+"a waiver is granted. Record it as a nonconformity linked to the TAPA "
+"standard."
+
+msgid "Date of the certificate"
+msgstr "Date of the certificate"
+
+msgid "End of validity of the certificate"
+msgstr "End of validity of the certificate"
+
+msgid "Enter the date of the certificate to compute the deadlines."
+msgstr "Enter the date of the certificate to compute the deadlines."
+
+msgid "FSR requirements"
+msgstr "FSR requirements"
+
+msgid "For example FSR 2023."
+msgstr "For example FSR 2023."
+
+msgid "Framework holding your FSR requirements"
+msgstr "Framework holding your FSR requirements"
+
+msgid "Interim audit, anniversary %d"
+msgstr "Interim audit, anniversary %d"
+
+msgid "Level A: elevated security protection"
+msgstr "Level A: elevated security protection"
+
+msgid "Level B: moderate security protection"
+msgstr "Level B: moderate security protection"
+
+msgid "Level C: standard security protection"
+msgstr "Level C: standard security protection"
+
+msgid "Multi-site certification (audit by a certification body)"
+msgstr "Multi-site certification (audit by a certification body)"
+
+msgid ""
+"No framework chosen: import your FSR requirements as a custom framework, "
+"then choose it above."
+msgstr ""
+"No framework chosen: import your FSR requirements as a custom framework, "
+"then choose it above."
+
+msgid "Recertification audit recommended"
+msgstr "Recertification audit recommended"
+
+msgid "Self-certification (level C only)"
+msgstr "Self-certification (level C only)"
+
+msgid ""
+"Self-certification only leads to level C: choose level C or another scheme."
+msgstr ""
+"Self-certification only leads to level C: choose level C or another scheme."
+
+msgid "Single-site certification (audit by a certification body)"
+msgstr "Single-site certification (audit by a certification body)"
+
+msgid "TAPA FSR"
+msgstr "TAPA FSR"
+
+msgid "TAPA FSR certification of the site"
+msgstr "TAPA FSR certification of the site"
+
+msgid "TAPA certification saved."
+msgstr "TAPA certification saved."
+
+msgid ""
+"The TAPA FSR requirements are reserved for TAPA members: import yours as a "
+"custom framework (optional \"levels\" column, for example \"A B\", to count "
+"only those of the target level), then choose it here. The completed physical "
+"security assessment of the site serves as the yearly interim audit. The next "
+"assessment of the site takes over these settings."
+msgstr ""
+"The TAPA FSR requirements are reserved for TAPA members: import yours as a "
+"custom framework (optional \"levels\" column, for example \"A B\", to count "
+"only those of the target level), then choose it here. The completed physical "
+"security assessment of the site serves as the yearly interim audit. The next "
+"assessment of the site takes over these settings."
+
+msgid ""
+"The certificate is valid for three years without extension. Each interim "
+"audit is due at the anniversary of the certificate and submitted at the "
+"latest %d days later; it counts as done when a completed assessment of the "
+"site falls in that period. The recertification audit is recommended three "
+"months before the end of validity."
+msgstr ""
+"The certificate is valid for three years without extension. Each interim "
+"audit is due at the anniversary of the certificate and submitted at the "
+"latest %d days later; it counts as done when a completed assessment of the "
+"site falls in that period. The recertification audit is recommended three "
+"months before the end of validity."
+
+msgid "Upcoming"
+msgstr "Upcoming"
+
+msgid "Version of the standard"
+msgstr "Version of the standard"
+
+msgid "Levels"
+msgstr "Levels"
+
+msgid "Levels to which the requirement applies"
+msgstr "Levels to which the requirement applies"
+
+msgid ""
+"Invalid levels: %s (expected letters or digits separated by spaces, for "
+"example: A B C)."
+msgstr ""
+"Invalid levels: %s (expected letters or digits separated by spaces, for "
+"example: A B C)."
+
+msgid "%1$d requirements applicable to level %2$s, out of %3$d"
+msgstr "%1$d requirements applicable to level %2$s, out of %3$d"
+
+msgid "CrowdStrike Falcon alerts"
+msgstr "CrowdStrike Falcon alerts"
+
+msgid "CrowdStrike Falcon: reads the hosts and new alerts (read only)"
+msgstr "CrowdStrike Falcon: reads the hosts and new alerts (read only)"
+
+msgid "CrowdStrike Falcon alerts to review"
+msgstr "CrowdStrike Falcon alerts to review"
+
+msgid "No CrowdStrike Falcon alert waiting for review."
+msgstr "No CrowdStrike Falcon alert waiting for review."
+
+msgid ""
+"Tick the alerts that deserve a security incident: each one becomes an "
+"incident with its computer, its MITRE ATT&CK tactic and technique when "
+"CrowdStrike gives them. The others can be set aside. Nothing is changed in "
+"CrowdStrike Falcon."
+msgstr ""
+"Tick the alerts that deserve a security incident: each one becomes an "
+"incident with its computer, its MITRE ATT&CK tactic and technique when "
+"CrowdStrike gives them. The others can be set aside. Nothing is changed in "
+"CrowdStrike Falcon."
+
+msgid "Host name in CrowdStrike Falcon"
+msgstr "Host name in CrowdStrike Falcon"
+
+msgid "Enter the client ID and the secret of the CrowdStrike API client first."
+msgstr ""
+"Enter the client ID and the secret of the CrowdStrike API client first."
+
+msgid "CrowdStrike Falcon read: %1$d new alert(s) to review, %2$d host(s)."
+msgstr "CrowdStrike Falcon read: %1$d new alert(s) to review, %2$d host(s)."
+
+msgid ""
+"CrowdStrike refused the API client: check the client ID, the secret and the "
+"cloud."
+msgstr ""
+"CrowdStrike refused the API client: check the client ID, the secret and the "
+"cloud."
+
+msgid ""
+"The CrowdStrike API client is not allowed to read this information (403): "
+"give it the read scopes Hosts and Alerts."
+msgstr ""
+"The CrowdStrike API client is not allowed to read this information (403): "
+"give it the read scopes Hosts and Alerts."
+
+msgid "This information is not available for this CrowdStrike account (404)."
+msgstr "This information is not available for this CrowdStrike account (404)."
+
+msgid ""
+"CrowdStrike limits the number of requests (429): the next run resumes where "
+"this one stopped."
+msgstr ""
+"CrowdStrike limits the number of requests (429): the next run resumes where "
+"this one stopped."
+
+msgid ""
+"The CrowdStrike API could not be reached: check the outgoing connections of "
+"the GLPI server (HTTPS, port 443) and its proxy."
+msgstr ""
+"The CrowdStrike API could not be reached: check the outgoing connections of "
+"the GLPI server (HTTPS, port 443) and its proxy."
+
+msgid ""
+"The address of the CrowdStrike API was refused as an internal address: check "
+"the DNS of the GLPI server."
+msgstr ""
+"The address of the CrowdStrike API was refused as an internal address: check "
+"the DNS of the GLPI server."
+
+msgid "The CrowdStrike API sent an unexpected answer."
+msgstr "The CrowdStrike API sent an unexpected answer."
+
+msgid "The CrowdStrike API is unavailable: the next run tries again."
+msgstr "The CrowdStrike API is unavailable: the next run tries again."
+
+msgid "Choose the cloud of your CrowdStrike Falcon account."
+msgstr "Choose the cloud of your CrowdStrike Falcon account."
+
+msgid "The CrowdStrike API returned an error."
+msgstr "The CrowdStrike API returned an error."
+
+msgid "US-1 (United States)"
+msgstr "US-1 (United States)"
+
+msgid "US-2 (United States)"
+msgstr "US-2 (United States)"
+
+msgid "EU-1 (Europe)"
+msgstr "EU-1 (Europe)"
+
+msgid "US-GOV-1 (US government)"
+msgstr "US-GOV-1 (US government)"
+
+msgid "CrowdStrike Falcon coverage"
+msgstr "CrowdStrike Falcon coverage"
+
+msgid "Endpoint protection (CrowdStrike Falcon)"
+msgstr "Endpoint protection (CrowdStrike Falcon)"
+
+msgid "Falcon sensor version: %s"
+msgstr "Falcon sensor version: %s"
+
+msgid "%d CrowdStrike Falcon alerts waiting to be reviewed for this computer."
+msgstr "%d CrowdStrike Falcon alerts waiting to be reviewed for this computer."
+
+msgid "No CrowdStrike Falcon host matched this computer."
+msgstr "No CrowdStrike Falcon host matched this computer."
+
+msgid ""
+"CrowdStrike Falcon has not seen this computer recently: it may no longer be "
+"protected."
+msgstr ""
+"CrowdStrike Falcon has not seen this computer recently: it may no longer be "
+"protected."
+
+msgid "Seen recently by CrowdStrike Falcon, no alert waiting."
+msgstr "Seen recently by CrowdStrike Falcon, no alert waiting."
+
+msgid "CrowdStrike Falcon settings saved."
+msgstr "CrowdStrike Falcon settings saved."
+
+msgid ""
+"Connection to CrowdStrike Falcon succeeded: %1$s host(s) and %2$s alert(s) "
+"visible."
+msgstr ""
+"Connection to CrowdStrike Falcon succeeded: %1$s host(s) and %2$s alert(s) "
+"visible."
+
+msgid "%d host(s) not seen by the console recently"
+msgstr "%d host(s) not seen by the console recently"
+
+msgid ""
+"From the last reading of CrowdStrike Falcon: a computer is covered when a "
+"host seen recently by the console is matched with it (serial number or exact "
+"name)."
+msgstr ""
+"From the last reading of CrowdStrike Falcon: a computer is covered when a "
+"host seen recently by the console is matched with it (serial number or exact "
+"name)."
+
+msgid "CrowdStrike Falcon connector"
+msgstr "CrowdStrike Falcon connector"
+
+msgid ""
+"Every hour, the alerts of CrowdStrike Falcon are fetched and proposed as "
+"security incidents on the EDR import screen: nothing is created without your "
+"validation. The hosts are matched with the GLPI computers (serial number, "
+"then exact name), with the version of their sensor. Nothing is ever sent to "
+"CrowdStrike (no containment, no alert status changed)."
+msgstr ""
+"Every hour, the alerts of CrowdStrike Falcon are fetched and proposed as "
+"security incidents on the EDR import screen: nothing is created without your "
+"validation. The hosts are matched with the GLPI computers (serial number, "
+"then exact name), with the version of their sensor. Nothing is ever sent to "
+"CrowdStrike (no containment, no alert status changed)."
+
+msgid ""
+"In the Falcon console, open Support and resources > API clients and keys, "
+"and add a new API client for GLPI."
+msgstr ""
+"In the Falcon console, open Support and resources > API clients and keys, "
+"and add a new API client for GLPI."
+
+msgid ""
+"Tick only the Read scope of Hosts and of Alerts, as shown below. Copy the "
+"client ID and the secret: the secret is shown only once."
+msgstr ""
+"Tick only the Read scope of Hosts and of Alerts, as shown below. Copy the "
+"client ID and the secret: the secret is shown only once."
+
+msgid ""
+"Choose the cloud of your Falcon console, enter the client ID and the secret, "
+"save, then click \"Test the connection\"."
+msgstr ""
+"Choose the cloud of your Falcon console, enter the client ID and the secret, "
+"save, then click \"Test the connection\"."
+
+msgid "Get a token for the API client"
+msgstr "Get a token for the API client"
+
+msgid "Match the hosts with GLPI and follow their sensor"
+msgstr "Match the hosts with GLPI and follow their sensor"
+
+msgid "Propose the alerts as security incidents"
+msgstr "Propose the alerts as security incidents"
+
+msgid "Scope of the API client"
+msgstr "Scope of the API client"
+
+msgid "Scope missing: give this scope to the API client"
+msgstr "Scope missing: give this scope to the API client"
+
+msgid "Not available for this CrowdStrike account"
+msgstr "Not available for this CrowdStrike account"
+
+msgid ""
+"A computer counts as covered when the Falcon console has seen its host in "
+"the last %d days."
+msgstr ""
+"A computer counts as covered when the Falcon console has seen its host in "
+"the last %d days."
+
+msgid "Fetch automatically from CrowdStrike Falcon"
+msgstr "Fetch automatically from CrowdStrike Falcon"
+
+msgid ""
+"Turns on the automatic action that reads CrowdStrike Falcon every hour. Off "
+"by default."
+msgstr ""
+"Turns on the automatic action that reads CrowdStrike Falcon every hour. Off "
+"by default."
+
+msgid "Cloud"
+msgstr "Cloud"
+
+msgid "Shown in the address of your Falcon console."
+msgstr "Shown in the address of your Falcon console."
+
+msgid "The API client created for GLPI."
+msgstr "The API client created for GLPI."
+
+msgid ""
+"Encrypted with the GLPI key, sent only to the CrowdStrike token service of "
+"the cloud to get a 30-minute token, never displayed again nor logged."
+msgstr ""
+"Encrypted with the GLPI key, sent only to the CrowdStrike token service of "
+"the cloud to get a 30-minute token, never displayed again nor logged."
+
+msgid ""
+"The alerts read from CrowdStrike Falcon are reviewed, and a reading can be "
+"started at any time, in Assistance > Security incidents > EDR alerts import."
+msgstr ""
+"The alerts read from CrowdStrike Falcon are reviewed, and a reading can be "
+"started at any time, in Assistance > Security incidents > EDR alerts import."
+
+msgid "Critical assets with a recent backup (%)"
+msgstr "Critical assets with a recent backup (%)"
+
+msgid ""
+"When you click the button, GLPI reads from the REST API of Veeam the restore "
+"points of the last %d days (so the last successful backup of each machine), "
+"the backup task sessions of the same days (so the result of each machine, "
+"failures included) and the last result of each job. The result replaces the "
+"Veeam import of the current entity. No backup is ever started and nothing is "
+"changed in Veeam."
+msgstr ""
+"When you click the button, GLPI reads from the REST API of Veeam the restore "
+"points of the last %d days (so the last successful backup of each machine), "
+"the backup task sessions of the same days (so the result of each machine, "
+"failures included) and the last result of each job. The result replaces the "
+"Veeam import of the current entity. No backup is ever started and nothing is "
+"changed in Veeam."
+
+msgid "Backup coverage: reads Veeam Backup & Replication"
+msgstr "Backup coverage: reads Veeam Backup & Replication"
+
+msgid "Scheduled reading of Veeam saved."
+msgstr "Scheduled reading of Veeam saved."
+
+msgid ""
+"The entity of the scheduled reading no longer exists: save the settings "
+"again."
+msgstr ""
+"The entity of the scheduled reading no longer exists: save the settings "
+"again."
+
+msgid "Scheduled reading"
+msgstr "Scheduled reading"
+
+msgid ""
+"GLPI reads Veeam by itself, like the \"Read now from Veeam\" button, and "
+"replaces the Veeam results of the chosen entity. The same address, account, "
+"REST API revision and proxy option are used. The frequency is set in Setup > "
+"Automatic actions."
+msgstr ""
+"GLPI reads Veeam by itself, like the \"Read now from Veeam\" button, and "
+"replaces the Veeam results of the chosen entity. The same address, account, "
+"REST API revision and proxy option are used. The frequency is set in Setup > "
+"Automatic actions."
+
+#, php-format
+msgid "Last scheduled reading: %s"
+msgstr "Last scheduled reading: %s"
+
+msgid "No scheduled reading yet."
+msgstr "No scheduled reading yet."
+
+msgid "Entity of the results"
+msgstr "Entity of the results"
+
+msgid "No entity saved yet: the scheduled reading waits for it."
+msgstr "No entity saved yet: the scheduled reading waits for it."
+
+msgid "Read Veeam automatically"
+msgstr "Read Veeam automatically"
+
+#, php-format
+msgid "%d machine read."
+msgid_plural "%d machines read."
+msgstr[0] "%d machine read."
+msgstr[1] "%d machines read."
 
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
