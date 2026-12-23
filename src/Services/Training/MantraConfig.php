@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Training;
 use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Settings\ConnectorSettings;
 
 /**
  * Issue #1225 : réglages du connecteur Mantra (contexte plugin:grcmanager, supprimés à la
@@ -113,9 +114,7 @@ final class MantraConfig
      */
     public static function lastRun(): ?array
     {
-        $run = json_decode((string) (self::values()[self::LAST_RUN_KEY] ?? ''), true);
-
-        return is_array($run) && isset($run['date'], $run['steps']) && is_array($run['steps']) ? $run : null;
+        return ConnectorSettings::decodeRun(self::values()[self::LAST_RUN_KEY] ?? '');
     }
 
     /**
@@ -123,10 +122,7 @@ final class MantraConfig
      */
     public static function setLastRun(array $steps): void
     {
-        Config::setConfigurationValues(self::CONTEXT, [self::LAST_RUN_KEY => (string) json_encode([
-            'date'  => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-            'steps' => $steps,
-        ])]);
+        ConnectorSettings::storeRun(self::LAST_RUN_KEY, $steps);
     }
 
     /**
@@ -165,12 +161,10 @@ final class MantraConfig
                 $changes[$key] = $value;
             }
         }
-        $secret = trim($secret);
-        if ($clearSecret && self::hasSecret()) {
-            $values[self::SECRET_KEY] = '';
-            $changes[self::SECRET_KEY] = 'changed';
-        } elseif (!$clearSecret && $secret !== '') {
-            $values[self::SECRET_KEY] = $secret;
+        // Effacement demandé sans secret enregistré : rien à écrire.
+        $stored = self::hasSecret();
+        $secret = $clearSecret ? '' : trim($secret);
+        if (ConnectorSettings::applySecret($values, self::SECRET_KEY, $secret, $clearSecret && $stored, $stored)) {
             // Seulement le fait qu'il ait changé, jamais sa valeur.
             $changes[self::SECRET_KEY] = 'changed';
         }
