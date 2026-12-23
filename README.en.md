@@ -4,8 +4,8 @@
 
 <p align="center"><img src="logo.png" alt="GLPI GRC Manager" width="180"></p>
 
-> Generic Governance, Risk and Compliance (GRC) and ISO 27001 platform, natively integrated into
-> GLPI.
+> Run your ISO 27001 ISMS and your NIS2, GDPR or DORA compliance right inside GLPI: risks, SoA,
+> evidence, audits, incidents and vulnerabilities tied to your real inventory.
 
 [🇫🇷 Français](README.md) | 🇬🇧 **English**
 
@@ -25,17 +25,35 @@ To explore the whole plugin screen by screen: [tutorial](docs/TUTORIAL.md#-engli
 
 ## The problem
 
-GLPI knows exactly which hardware, software and systems make up your organization. What it can't
-natively do is answer the questions a security officer or an ISO 27001 auditor actually asks:
+GLPI knows exactly which hardware, software, contracts and suppliers make up your organization.
+What it does not tell you is what a CISO or an ISO 27001 auditor asks:
 
-> **What are my organization's risks, not just the technical ones, who accepted them and why, and
-> am I compliant with Annex A?**
+> **What are our risks, not just the technical ones, who accepted them and why, which controls
+> are in place, and where is the evidence?**
 
-**GLPI GRC Manager** covers generic organizational risk (ISO 27001 clause 6.1.2/8.2): people,
-process, physical, third-party, with acceptance, treatment, a Statement of Applicability (SoA),
-internal audits and corrective actions: and, since v2.0, a real "Security Incident" ITIL object
-(absorbed from the sibling plugin glpi-security-incidents, now archived), with its ISO 27001
-classification fields merged directly onto it.
+Those answers often live in spreadsheets and shared folders that go stale the day after the
+audit. **GLPI GRC Manager** puts them in GLPI, next to the data that proves them: risks are linked
+to real assets, evidence comes from tickets and the inventory, and every deadline becomes a
+ticket or a notification for the right person.
+
+## At a glance
+
+| You want to... | The plugin gives you |
+|---|---|
+| Decide on up-to-date risks | Risk register linked to GLPI assets, configurable matrix, heat map, treatment plans, EBIOS RM studies, supplier risks with a questionnaire sent through a secure link |
+| Prove your compliance | SoA of the 93 Annex A controls approved and frozen by management, NIS2, ANSSI, NIST CSF, CIS Controls, and to activate DORA, ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act, HDS or your own frameworks |
+| Keep several standards in one place | ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR (processing, DPIA, data subject requests, breaches) next to ISO 27001 |
+| Face the audit calmly | Dated evidence with reminders, evidence requests to the teams, time-limited auditor access, consistency checks, ZIP evidence pack, OSCAL export |
+| Keep management informed | CISO and Management dashboards, maturity score, management review file as PDF and PowerPoint |
+| React fast to an incident | ITIL security incident with NIS2, GDPR, DORA and CRA deadlines, crisis team, exercises, post-incident report |
+| Reduce the fleet's exposure | CVEs of installed software (NVD, KEV, EPSS, CERT-FR), one ticket per software, remediation deadlines, EDR and backup coverage, access reviews, network flow matrix |
+| Let everyone know what to do | "My GRC space" lists what is waiting for each person, sorted by due date |
+
+The plugin never changes a status, a right or an assignment on its own: it creates the ticket or
+the notification, and the team decides. Optional frameworks and connectors are disabled by
+default.
+
+<p align="center"><img src="docs/screenshots/tutorial/41-dashboard-default-isms.png" alt="Default ISMS dashboard" width="720"></p>
 
 ## What the plugin brings (see ROADMAP.md)
 
@@ -229,7 +247,10 @@ classification fields merged directly onto it.
   data subjects and data, recipients, transfers outside the EU, retention, security measures), linked to GLPI
   applications, assets and suppliers and to SoA controls, with its gaps, a yearly review and a PDF or CSV
   export for the supervisory authority. Dedicated right "Personal data protection" (plus read on the general
-  right to see the menu entry). DPIA and data subject requests to come.
+  right to see the menu entry).
+- **Data protection impact assessments (DPIA, GDPR article 35)**: one per processing, frozen once
+  approved, and **data subject requests** (articles 15 to 22) with their response deadline; same right
+  as the record of processing.
 - **Register of personal data breaches (GDPR, article 33.5)**: every breach is documented, notified or
   not (facts, nature, people and data concerned, processing activities, consequences, measures), with the
   72 h deadline, the reasoned decision to notify the supervisory authority or not (reasons for any delay
