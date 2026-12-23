@@ -158,6 +158,14 @@ final class SectionRights
     public const HSE = 'plugin_grcmanager_hse';
 
     /**
+     * Issue #1506 : rubrique « Environnement (ISO 14001) » : aspects et impacts environnementaux
+     * (6.1.2), puis situations d'urgence et indicateurs. Registres nouveaux : seul le Super-Admin le
+     * reçoit à sa création. Un écran de la rubrique exige aussi l'accès à la norme ISO 14001, active
+     * (standard()).
+     */
+    public const ENVIRONMENT = 'plugin_grcmanager_environment';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -233,6 +241,7 @@ final class SectionRights
                 'grcmanager'
             ),
             self::HSE => __('Health and safety, ISO 45001 (occupational hazards and risks)', 'grcmanager'),
+            self::ENVIRONMENT => __('Environment, ISO 14001 (environmental aspects and impacts)', 'grcmanager'),
         ];
     }
 
@@ -246,7 +255,7 @@ final class SectionRights
         return [
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
             self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET, self::ORGANISATION,
-            self::PILOTAGE, self::CRISIS_TEMPLATE, self::QUALITY, self::HSE,
+            self::PILOTAGE, self::CRISIS_TEMPLATE, self::QUALITY, self::HSE, self::ENVIRONMENT,
         ];
     }
 
@@ -258,10 +267,10 @@ final class SectionRights
     public static function source(string $right): string
     {
         return match ($right) {
-            self::RISK, self::SUPPLIER => Installer::SENSITIVE_RIGHT,
-            // Issues #1507 et #1508 : registres nouveaux, rien à reprendre (Super-Admin seulement).
-            self::QUALITY, self::HSE => '',
-            default    => Installer::RIGHT_NAME,
+            self::RISK, self::SUPPLIER                  => Installer::SENSITIVE_RIGHT,
+            // Issues #1506, #1507 et #1508 : registres nouveaux, rien à reprendre (Super-Admin seulement).
+            self::QUALITY, self::HSE, self::ENVIRONMENT => '',
+            default                                     => Installer::RIGHT_NAME,
         };
     }
 
@@ -273,10 +282,12 @@ final class SectionRights
     public static function standard(string $right): string
     {
         return match ($right) {
-            self::QUALITY => StandardRules::ISO9001,
+            self::QUALITY     => StandardRules::ISO9001,
             // Issue #1508 : santé et sécurité au travail.
-            self::HSE     => StandardRules::ISO45001,
-            default       => '',
+            self::HSE         => StandardRules::ISO45001,
+            // Issue #1506 : environnement.
+            self::ENVIRONMENT => StandardRules::ISO14001,
+            default           => '',
         };
     }
 

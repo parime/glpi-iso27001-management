@@ -1,0 +1,129 @@
+{
+  "_doc": "Issue #663 : couples (page, règle axe-core) en défaut admis par le cliquet de tests/security/a11y-check.py, par thème, union de GLPI 11 et 12. Ne jamais en ajouter pour faire passer la CI : corriger la page. Retirer un couple dès qu'il ne se produit plus (notice de la CI).",
+  "themes": {
+    "darker": {
+      "breachexposure.php": [
+        "target-size"
+      ],
+      "complianceevent.form.php": [
+        "heading-order"
+      ],
+      "complianceevent.php": [
+        "heading-order"
+      ],
+      "complianceobligation.form.php": [
+        "heading-order"
+      ],
+      "control.php": [
+        "target-size"
+      ],
+      "coveragerule.php": [
+        "heading-order"
+      ],
+      "crisismessagetemplate.form.php": [
+        "heading-order"
+      ],
+      "crisisscenario.form.php": [
+        "heading-order"
+      ],
+      "customframework.php": [
+        "color-contrast",
+        "empty-table-header",
+        "heading-order"
+      ],
+      "databreach.form.php": [
+        "heading-order"
+      ],
+      "datasubjectrequest.form.php": [
+        "heading-order",
+        "region"
+      ],
+      "ismsrequirement.php": [
+        "target-size"
+      ],
+      "maturitycampaign.form.php": [
+        "heading-order"
+      ],
+      "myspace.php": [
+        "heading-order"
+      ],
+      "playbook.form.php": [
+        "heading-order"
+      ],
+      "processingactivity.form.php": [
+        "heading-order"
+      ],
+      "risktreatmentaction.php": [
+        "target-size"
+      ],
+      "subprocessor.form.php": [
+        "heading-order"
+      ],
+      "transferassessment.form.php": [
+        "heading-order"
+      ]
+    },
+    "default": {
+      "breachexposure.php": [
+        "target-size"
+      ],
+      "complianceevent.form.php": [
+        "heading-order"
+      ],
+      "complianceevent.php": [
+        "heading-order"
+      ],
+      "complianceobligation.form.php": [
+        "heading-order"
+      ],
+      "control.php": [
+        "target-size"
+      ],
+      "coveragerule.php": [
+        "heading-order"
+      ],
+      "crisismessagetemplate.form.php": [
+        "heading-order"
+      ],
+      "crisisscenario.form.php": [
+        "heading-order"
+      ],
+      "customframework.php": [
+        "color-contrast",
+        "empty-table-header",
+        "heading-order"
+      ],
+      "databreach.form.php": [
+        "heading-order"
+      ],
+      "datasubjectrequest.form.php": [
+        "heading-order",
+        "region"
+      ],
+      "ismsrequirement.php": [
+        "target-size"
+      ],
+      "maturitycampaign.form.php": [
+        "heading-order"
+      ],
+      "myspace.php": [
+        "heading-order"
+      ],
+      "playbook.form.php": [
+        "heading-order"
+      ],
+      "processingactivity.form.php": [
+        "heading-order"
+      ],
+      "risktreatmentaction.php": [
+        "target-size"
+      ],
+      "subprocessor.form.php": [
+        "heading-order"
+      ],
+      "transferassessment.form.php": [
+        "heading-order"
+      ]
+    }
+  }
+}
