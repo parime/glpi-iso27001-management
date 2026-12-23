@@ -20,7 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
 use Closure;
-use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrHttpCaller;
 
 /**
  * Issue #707 : client en LECTURE SEULE de la Management API v2.1 de SentinelOne. Il n'envoie que
@@ -87,15 +87,15 @@ final class SentinelOneClient
         'alerts'  => 'alertInfoCreatedAt',
     ];
 
-    public const ERROR_UNAUTHORIZED = 'unauthorized';
-    public const ERROR_FORBIDDEN = 'forbidden';
-    public const ERROR_NOT_FOUND = 'not_found';
-    public const ERROR_RATE_LIMITED = 'rate_limited';
-    public const ERROR_UNREACHABLE = 'unreachable';
+    public const ERROR_UNAUTHORIZED = EdrHttpCaller::ERROR_UNAUTHORIZED;
+    public const ERROR_FORBIDDEN = EdrHttpCaller::ERROR_FORBIDDEN;
+    public const ERROR_NOT_FOUND = EdrHttpCaller::ERROR_NOT_FOUND;
+    public const ERROR_RATE_LIMITED = EdrHttpCaller::ERROR_RATE_LIMITED;
+    public const ERROR_UNREACHABLE = EdrHttpCaller::ERROR_UNREACHABLE;
     /** Adresse interne refusée par Http::send() (réglage de la page de configuration). */
-    public const ERROR_INTERNAL = 'internal_address';
+    public const ERROR_INTERNAL = EdrHttpCaller::ERROR_INTERNAL;
     public const ERROR_INVALID = 'invalid_response';
-    public const ERROR_STATUS = 'http_error';
+    public const ERROR_STATUS = EdrHttpCaller::ERROR_STATUS;
 
     /** Taille des pages demandées par défaut (l'API accepte de 1 à 1000 pour ces quatre listes). */
     public const PAGE_SIZE = 100;
@@ -112,8 +112,7 @@ final class SentinelOneClient
     public const MIN_TIMEOUT = 5;
     public const MAX_TIMEOUT = 300;
 
-    /** @var Transport */
-    private Closure $transport;
+    private readonly EdrHttpCaller $http;
 
     private readonly int $timeout;
 
@@ -129,13 +128,14 @@ final class SentinelOneClient
         int $timeout = self::TIMEOUT
     ) {
         $this->timeout = self::normalizeTimeout($timeout);
-        $seconds = $this->timeout;
-        $this->transport = $transport ?? static function (string $url, array $headers) use ($seconds): array {
-            $error = null;
-            $response = Http::send('GET', $url, $headers, $error, $seconds);
-
-            return $response + ['error' => (string) $error];
-        };
+        // Lectures GET seulement, sans écart imposé entre deux appels.
+        $this->http = new EdrHttpCaller(
+            $this->timeout,
+            $transport === null ? null : static fn (string $method, string $url, array $headers, ?string $body): array
+                => $transport($url, $headers),
+            null,
+            0
+        );
     }
 
     /** Délai d'attente appliqué à chaque requête, en secondes. */
@@ -248,21 +248,11 @@ final class SentinelOneClient
         }
         $url = $this->baseUrl . self::API_PREFIX . self::ENDPOINTS[$endpoint]
             . ($query === [] ? '' : '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986));
-        $result = ($this->transport)($url, [
+        $result = $this->http->call('GET', $url, [
             'Authorization' => 'ApiToken ' . $this->apiToken,
             'Accept'        => 'application/json',
-        ]);
-        $error = self::errorOf($result['status']);
-        $transportError = (string) ($result['error'] ?? '');
-        if (
-            $result['status'] === 0
-            && (
-                str_starts_with($transportError, Http::ERROR_INTERNAL)
-                || str_starts_with($transportError, Http::ERROR_GLPI_CONTEXT)
-            )
-        ) {
-            $error = self::ERROR_INTERNAL;
-        }
+        ], null);
+        $error = self::withoutUnavailable(EdrHttpCaller::resultError($result));
         if ($error !== '') {
             return ['error' => $error, 'retry_after' => max(0, $result['retry_after'])] + $empty;
         }
@@ -276,14 +266,12 @@ final class SentinelOneClient
 
     public static function errorOf(int $status): string
     {
-        return match (true) {
-            $status >= 200 && $status < 300 => '',
-            $status === 0                   => self::ERROR_UNREACHABLE,
-            $status === 401                 => self::ERROR_UNAUTHORIZED,
-            $status === 403                 => self::ERROR_FORBIDDEN,
-            $status === 404                 => self::ERROR_NOT_FOUND,
-            $status === 429                 => self::ERROR_RATE_LIMITED,
-            default                         => self::ERROR_STATUS,
-        };
+        return self::withoutUnavailable(EdrHttpCaller::statusError($status));
+    }
+
+    /** Pas de message propre aux codes 5xx pour SentinelOne : ils restent une erreur HTTP. */
+    private static function withoutUnavailable(string $error): string
+    {
+        return $error === EdrHttpCaller::ERROR_UNAVAILABLE ? self::ERROR_STATUS : $error;
     }
 }
