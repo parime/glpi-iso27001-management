@@ -147,19 +147,14 @@ class RecyfRequirement extends RecyfRequirementBase
         return Rules::class;
     }
 
-    protected static function isCatalogCode(string $code): bool
+    protected static function justificationRequiredMessage(): string
     {
-        return isset(Catalog::MEASURES[$code]);
+        return __('A justification is required whenever a measure is not fully applicable.', 'grcmanager');
     }
 
     protected static function missingRegisterCodes(array $existing): array
     {
         return Rules::missingCodes($existing);
-    }
-
-    protected static function justificationRequiredMessage(): string
-    {
-        return __('A justification is required whenever a measure is not fully applicable.', 'grcmanager');
     }
 
     /**

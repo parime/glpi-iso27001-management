@@ -26,16 +26,13 @@ use Session;
 /**
  * Registres nationaux de NIS2 dont la fiche est identifiée par son seul code (ReCyF #599, NIS2
  * Portugal #1255) : création des fiches du catalogue et saisie (applicabilité, état,
- * justification). La classe donne son catalogue (isCatalogCode(), missingRegisterCodes()) et son
- * message de justification. Complète NationalRegisterTrait.
+ * justification). La classe donne son catalogue (missingRegisterCodes()) et son message de
+ * justification. Complète NationalRegisterTrait.
  */
 trait NationalCodeRegisterTrait
 {
-    /** Code présent dans le catalogue du registre. */
-    abstract protected static function isCatalogCode(string $code): bool;
-
     /**
-     * Codes du catalogue absents du registre.
+     * Codes du catalogue absents du registre ; avec un registre vide, tout le catalogue.
      *
      * @param list<string> $existing codes déjà enregistrés
      * @return list<string>
@@ -87,7 +84,7 @@ trait NationalCodeRegisterTrait
     {
         $input['entities_id']  = (int) ($input['entities_id'] ?? EntityPerimeter::activeEntity());
         $input['is_recursive'] = 1;
-        if (!self::isCatalogCode((string) ($input['code'] ?? ''))) {
+        if (!in_array((string) ($input['code'] ?? ''), self::missingRegisterCodes([]), true)) {
             return false;
         }
 

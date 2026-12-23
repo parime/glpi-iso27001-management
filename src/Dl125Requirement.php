@@ -150,11 +150,6 @@ class Dl125Requirement extends Dl125RequirementBase
         return Rules::class;
     }
 
-    protected static function isCatalogCode(string $code): bool
-    {
-        return isset(Catalog::MEASURES[$code]);
-    }
-
     protected static function missingRegisterCodes(array $existing): array
     {
         return Rules::missingCodes($existing);
