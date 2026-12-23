@@ -1,0 +1,161 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1074 : repère de la rubrique « Parc et sécurité technique » pour les règles d'accessibilité. #}
+<div class="grcmanager-parc" hidden></div>
+{# Issue #850 : couverture EDR du parc, quel que soit l'éditeur, dans les entités de la personne.
+   Lecture seule : rien n'est envoyé aux éditeurs. #}
+<div id="grc-edr-coverage">
+   {% if summary is null %}
+      <div class="alert alert-info d-flex align-items-start" id="grc-edr-coverage-empty">
+         <i class="ti ti-info-circle me-2 fs-2"></i>
+         <div>
+            <div class="fw-bold">{{ __('No EDR source has been read yet.', 'grcmanager') }}</div>
+            <div>{{ __('Set up a read-only EDR connector (SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon) or Microsoft Defender for Endpoint, then start a reading: the coverage of the fleet appears here.', 'grcmanager') }}</div>
+            {% if config_url %}
+               <a class="btn btn-sm btn-outline-primary mt-2" href="{{ config_url }}"><i class="ti ti-plug-connected me-1"></i>{{ __('Open the connectors', 'grcmanager') }}</a>
+            {% endif %}
+         </div>
+      </div>
+   {% else %}
+      {% set rate_color = summary.rate is null ? 'secondary' : (summary.rate >= 95 ? 'success' : (summary.rate >= 80 ? 'warning' : 'danger')) %}
+      <div class="row row-cards mb-3">
+         <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body">
+            <div class="d-flex align-items-center">
+               <span class="badge bg-{{ rate_color }}-subtle text-{{ rate_color }}-emphasis me-2 fs-3"><i class="ti ti-shield-check"></i></span>
+               <div>
+                  <div class="fw-bold fs-3" id="grc-edr-rate">{{ summary.rate is null ? '-' : summary.rate ~ ' %' }}</div>
+                  <div class="small">{{ __('Computers protected by an active EDR agent', 'grcmanager') }}</div>
+               </div>
+            </div>
+            <div class="small text-muted mt-1">{{ __('%1$d of %2$d computers', 'grcmanager')|format(summary.covered, summary.computers) }}</div>
+         </div></div></div>
+         {% set none_color = summary.without > 0 ? 'danger' : 'success' %}
+         <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body">
+            <div class="d-flex align-items-center">
+               <span class="badge bg-{{ none_color }}-subtle text-{{ none_color }}-emphasis me-2 fs-3"><i class="ti ti-shield-x"></i></span>
+               <div>
+                  <div class="fw-bold fs-3" id="grc-edr-without">{{ summary.without }}</div>
+                  <div class="small">{{ __('Computers without an EDR agent', 'grcmanager') }}</div>
+               </div>
+            </div>
+         </div></div></div>
+         {% set inactive_color = summary.inactive > 0 ? 'warning' : 'success' %}
+         <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body">
+            <div class="d-flex align-items-center">
+               <span class="badge bg-{{ inactive_color }}-subtle text-{{ inactive_color }}-emphasis me-2 fs-3"><i class="ti ti-shield-off"></i></span>
+               <div>
+                  <div class="fw-bold fs-3" id="grc-edr-inactive">{{ summary.inactive }}</div>
+                  <div class="small">{{ __('Computers whose EDR agent is inactive', 'grcmanager') }}</div>
+               </div>
+            </div>
+         </div></div></div>
+         <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body">
+            <div class="d-flex align-items-center">
+               <span class="badge bg-primary-subtle text-primary-emphasis me-2 fs-3"><i class="ti ti-plug-connected"></i></span>
+               <div>
+                  <div class="fw-bold fs-3">{{ summary.ready|length }}</div>
+                  <div class="small">{{ __('EDR sources read', 'grcmanager') }}</div>
+               </div>
+            </div>
+         </div></div></div>
+      </div>
+   {% endif %}
+
+   {# Sources : chaque éditeur, lu ou non. #}
+   <div class="card mb-3" id="grc-edr-sources">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+         <h3 class="card-title mb-0"><i class="ti ti-plug-connected me-1"></i>{{ __('EDR sources', 'grcmanager') }}</h3>
+         <div class="ms-auto d-flex gap-2">
+            {% if import_url %}
+               <a class="btn btn-sm btn-outline-secondary" href="{{ import_url }}"><i class="ti ti-file-import me-1"></i>{{ __('EDR alerts to review', 'grcmanager') }}</a>
+            {% endif %}
+            {% if config_url %}
+               <a class="btn btn-sm btn-outline-primary" href="{{ config_url }}"><i class="ti ti-settings me-1"></i>{{ __('Open the connectors', 'grcmanager') }}</a>
+            {% endif %}
+         </div>
+      </div>
+      <div class="table-responsive">
+         <table class="table table-sm table-hover card-table mb-0">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Source', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Status', 'grcmanager') }}</th>
+                  <th scope="col" class="text-end">{{ __('Agents', 'grcmanager') }}</th>
+                  <th scope="col" class="text-end">{{ __('Active agents', 'grcmanager') }}</th>
+                  <th scope="col" class="text-end">{{ __('Computers covered', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for source in sources %}
+                  <tr data-source="{{ source.key }}">
+                     <td>{{ source.label }}</td>
+                     <td>
+                        {% if source.ready %}
+                           <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Already read', 'grcmanager') }}</span>
+                        {% else %}
+                           <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-minus me-1"></i>{{ __('Never read', 'grcmanager') }}</span>
+                        {% endif %}
+                     </td>
+                     <td class="text-end">{{ source.ready ? source.agents : '-' }}</td>
+                     <td class="text-end">{{ source.ready ? source.active : '-' }}</td>
+                     <td class="text-end">{{ source.ready ? source.covered : '-' }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   </div>
+
+   {% if summary is not null %}
+      {# Écarts : ordinateurs sans agent ou à l'agent inactif. #}
+      <div class="card" id="grc-edr-gaps">
+         <div class="card-header">
+            <h3 class="card-title mb-0"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Computers without an active EDR agent', 'grcmanager') }}</h3>
+         </div>
+         {% if rows is empty %}
+            <div class="card-body text-success" id="grc-edr-gaps-empty"><i class="ti ti-circle-check me-1"></i>{{ __('Every computer has an active EDR agent.', 'grcmanager') }}</div>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-sm table-hover card-table mb-0">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Computer', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Entity', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Status', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Source', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Last seen by the console', 'grcmanager') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in rows %}
+                        {% set info = state_infos[row.state] %}
+                        <tr data-computer="{{ row.id }}" data-state="{{ row.state }}">
+                           <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                           <td>{{ row.entity }}</td>
+                           <td><span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis"><i class="{{ info.icon }} me-1"></i>{{ info.label }}</span></td>
+                           <td>{{ row.sources|join(', ') }}</td>
+                           <td>{{ row.last_seen ? row.last_seen|formatted_datetime : '-' }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            {% if gap_total > rows|length %}
+               <div class="card-footer small text-muted">{{ __('%1$d computers listed out of %2$d.', 'grcmanager')|format(rows|length, gap_total) }}</div>
+            {% endif %}
+         {% endif %}
+      </div>
+   {% endif %}
+</div>
