@@ -32,6 +32,9 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  *
  * Lot 1 : dangers et risques professionnels (page parente). Les lots suivants y ajoutent leurs
  * écrans par leur descripteur (MenuPagesProvider).
+ *
+ * Lot 2 : avec les accidents, incidents et presque-accidents (WorkIncidentFeature), la rubrique a
+ * plusieurs écrans : page d'accueil (hub()) avec sa description.
  */
 final class HseSection extends AbstractSection
 {
@@ -48,6 +51,21 @@ final class HseSection extends AbstractSection
     public static function title(): string
     {
         return __('Health and safety (ISO 45001)', 'grcmanager');
+    }
+
+    public static function hub(): bool
+    {
+        return true;
+    }
+
+    public static function description(): string
+    {
+        return __(
+            'Occupational health and safety (ISO 45001): hazards and risks by work unit with their prevention '
+                . 'actions, work accidents, incidents and near misses with their analysis and the frequency and '
+                . 'severity rates.',
+            'grcmanager'
+        );
     }
 
     /**

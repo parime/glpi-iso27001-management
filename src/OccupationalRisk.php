@@ -220,15 +220,12 @@ class OccupationalRisk extends OccupationalRiskBase
         }
 
         $merged = $input + ($isAdd ? [] : $this->fields);
-        $error = self::ruleError($merged);
+        $error = self::ruleError($merged) ?: $this->unreadableLinkMessage($input, [
+            'locations_id'       => [Location::class, __('Choose a location you can view.', 'grcmanager')],
+            'nonconformities_id' => [Nonconformity::class, __('Choose a nonconformity you can view.', 'grcmanager')],
+        ]);
         if ($error !== '') {
             return self::refuse($error);
-        }
-        if ($this->linksUnreadable($input, 'locations_id', Location::class)) {
-            return self::refuse(__('Choose a location you can view.', 'grcmanager'));
-        }
-        if ($this->linksUnreadable($input, 'nonconformities_id', Nonconformity::class)) {
-            return self::refuse(__('Choose a nonconformity you can view.', 'grcmanager'));
         }
 
         return $input + Rules::computed($merged);
@@ -352,6 +349,12 @@ class OccupationalRisk extends OccupationalRiskBase
         );
     }
 
+    /** Issue #1508 (lot 2) : un risque supprimé définitivement n'est plus lié aux accidents et incidents. */
+    public function cleanDBonPurge()
+    {
+        WorkIncident::forgetRisk($this);
+    }
+
     // ------------------------------------------------------------------
     // Fiche
     // ------------------------------------------------------------------
@@ -418,104 +421,37 @@ class OccupationalRisk extends OccupationalRiskBase
 
     public function rawSearchOptions()
     {
-        $table = self::getTable();
-        $tab = [['id' => 'common', 'name' => self::getTypeName(1)]];
-        $tab[] = [
-            'id' => 1, 'table' => $table, 'field' => 'name', 'name' => __('Risk', 'grcmanager'),
-            'datatype' => 'itemlink', 'massiveaction' => false,
+        return [
+            ['id' => 'common', 'name' => self::getTypeName(1)],
+            self::columnOption(1, 'name', __('Risk', 'grcmanager'), 'itemlink'),
+            self::columnOption(2, 'id', __('ID'), 'number'),
+            self::columnOption(self::SEARCH_LEVEL, 'current_level', __('Current level', 'grcmanager'), 'specific'),
+            self::columnOption(self::SEARCH_STATUS, 'status', __('Status'), 'specific'),
+            self::columnOption(5, 'work_unit', __('Work unit', 'grcmanager'), 'string'),
+            self::columnOption(6, 'hazard_category', __('Type of hazard', 'grcmanager'), 'specific'),
+            self::columnOption(7, 'initial_score', __('Initial score', 'grcmanager'), 'number'),
+            self::columnOption(8, 'residual_score', __('Residual score', 'grcmanager'), 'number'),
+            self::columnOption(9, 'exposed_count', __('People exposed', 'grcmanager'), 'number'),
+            self::columnOption(10, 'action_due_date', __('Due date of the actions', 'grcmanager'), 'date'),
+            self::columnOption(11, 'last_review_date', __('Last update', 'grcmanager'), 'date'),
+            self::columnOption(12, 'exposure', __('Exposure situation', 'grcmanager'), 'text'),
+            self::columnOption(13, 'existing_measures', __('Measures in place', 'grcmanager'), 'text'),
+            self::columnOption(14, 'planned_actions', __('Actions planned', 'grcmanager'), 'text'),
+            self::columnOption(15, 'measure_type', __('Type of measure planned', 'grcmanager'), 'specific'),
+            ...self::followUpOptions(16, __('Person in charge of the actions', 'grcmanager')),
         ];
-        $tab[] = [
-            'id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number',
-            'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => self::SEARCH_LEVEL, 'table' => $table, 'field' => 'current_level',
-            'name' => __('Current level', 'grcmanager'), 'datatype' => 'specific',
-            'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => self::SEARCH_STATUS, 'table' => $table, 'field' => 'status', 'name' => __('Status'),
-            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 5, 'table' => $table, 'field' => 'work_unit', 'name' => __('Work unit', 'grcmanager'),
-            'datatype' => 'string',
-        ];
-        $tab[] = [
-            'id' => 6, 'table' => $table, 'field' => 'hazard_category', 'name' => __('Type of hazard', 'grcmanager'),
-            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 7, 'table' => $table, 'field' => 'initial_score', 'name' => __('Initial score', 'grcmanager'),
-            'datatype' => 'number', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 8, 'table' => $table, 'field' => 'residual_score', 'name' => __('Residual score', 'grcmanager'),
-            'datatype' => 'number', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 9, 'table' => $table, 'field' => 'exposed_count',
-            'name' => __('People exposed', 'grcmanager'), 'datatype' => 'number', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 10, 'table' => $table, 'field' => 'action_due_date',
-            'name' => __('Due date of the actions', 'grcmanager'), 'datatype' => 'date',
-        ];
-        $tab[] = [
-            'id' => 11, 'table' => $table, 'field' => 'last_review_date',
-            'name' => __('Last update', 'grcmanager'), 'datatype' => 'date',
-        ];
-        $tab[] = [
-            'id' => 12, 'table' => $table, 'field' => 'exposure', 'name' => __('Exposure situation', 'grcmanager'),
-            'datatype' => 'text', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 13, 'table' => $table, 'field' => 'existing_measures',
-            'name' => __('Measures in place', 'grcmanager'), 'datatype' => 'text', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 14, 'table' => $table, 'field' => 'planned_actions',
-            'name' => __('Actions planned', 'grcmanager'), 'datatype' => 'text', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 15, 'table' => $table, 'field' => 'measure_type',
-            'name' => __('Type of measure planned', 'grcmanager'), 'datatype' => 'specific',
-            'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 16, 'table' => 'glpi_users', 'field' => 'name', 'linkfield' => 'users_id_owner',
-            'name' => __('Person in charge of the actions', 'grcmanager'), 'datatype' => 'dropdown',
-            'right' => 'all', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 17, 'table' => 'glpi_locations', 'field' => 'completename', 'linkfield' => 'locations_id',
-            'name' => Location::getTypeName(1), 'datatype' => 'dropdown', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 18, 'table' => Nonconformity::getTable(), 'field' => 'title',
-            'linkfield' => 'nonconformities_id', 'name' => Nonconformity::getTypeName(1),
-            'datatype' => 'itemlink', 'massiveaction' => false,
-        ];
-        foreach (EntityPerimeter::searchOptions($table) as $option) {
-            $tab[] = $option;
-        }
-
-        return $tab;
     }
 
     public static function getSpecificValueToDisplay($field, $values, array $options = [])
     {
+        $badge = self::badgeValue($field, $values, [
+            'status'        => [Rules::status(...), self::statusLabels(), Rules::statusStyle(...)],
+            'current_level' => [Rules::level(...), self::levelLabels(), Rules::levelStyle(...)],
+        ]);
+        if ($badge !== null) {
+            return $badge;
+        }
         $value = is_array($values) ? ($values[$field] ?? '') : $values;
-        if ($field === 'status') {
-            $status = Rules::status($value);
-
-            return self::badge(self::statusLabels()[$status], Rules::statusStyle($status));
-        }
-        if ($field === 'current_level') {
-            $level = Rules::level($value);
-
-            return self::badge(self::levelLabels()[$level], Rules::levelStyle($level));
-        }
         if ($field === 'hazard_category') {
             return htmlescape(self::categoryLabels()[Rules::category($value)]);
         }
