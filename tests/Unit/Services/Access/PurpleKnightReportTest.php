@@ -105,13 +105,13 @@ final class PurpleKnightReportTest extends TestCase
 
         // Balises et mots de passe dans les cellules : retirés, jamais gardés.
         $csv = "Indicator Name,Status,Result Message,Description\n"
-            . "\"<script>alert(1)</script>GPP check\",Failed,\"password: Fictif-835!\",Passwords in group policies\n";
+            . "\"<script>alert(1)</script>GPP check\",Failed,\"password: Fictif-835!\",Passwords stored in GPO files\n";
         $report = PurpleKnightReport::parse($csv);
         $this->assertTrue($report['secrets']);
         $encoded = (string) json_encode($report);
         $this->assertStringNotContainsString('Fictif-835', $encoded);
         $this->assertStringNotContainsString('<script>', $encoded);
-        $this->assertSame('Passwords in group policies', $report['rules'][0]['rationale']);
+        $this->assertSame('Passwords stored in GPO files', $report['rules'][0]['rationale']);
 
         // Nombre de lignes borné.
         $many = "Indicator Name,Status\n" . str_repeat("Check,Failed\n", 10)
