@@ -123,7 +123,7 @@ final class EvidenceRequestRulesTest extends TestCase
 
     public function testReferenceIsTrimmedAndBounded(): void
     {
-        self::assertSame('A.5.1 politique', Rules::reference("  A.5.1 \n politique "));
+        self::assertSame('A.5.1 annexe', Rules::reference("  A.5.1 \n annexe "));
         self::assertSame(Rules::MAX_REFERENCE_LENGTH, mb_strlen(Rules::reference(str_repeat('é', 400))));
         self::assertSame('', Rules::reference(['x']));
     }

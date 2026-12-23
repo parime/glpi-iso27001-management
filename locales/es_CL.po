@@ -1389,9 +1389,9 @@ msgstr ""
 "nunca para la correspondencia."
 
 msgid ""
-"A CPE identifier as reported by the NVD for this product (e.g. "
-"\"cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*\"). Several identifiers can point "
-"to the same product."
+"A CPE identifier as reported by the NVD for this product (e.g. \"cpe:2.3:a:"
+"apache:log4j:*:*:*:*:*:*:*:*\"). Several identifiers can point to the same "
+"product."
 msgstr ""
 "Un identificador CPE tal como lo indica la NVD para este producto (p. ej. "
 "\"cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*\"). Varios identificadores pueden "
@@ -3167,8 +3167,8 @@ msgstr ""
 
 msgid "Backup;backup;Main site;Recovery site;tcp;10000;Nightly replication;;"
 msgstr ""
-"Copia de seguridad;backup;Sede principal;Sede de "
-"respaldo;tcp;10000;Replicación nocturna;;"
+"Copia de seguridad;backup;Sede principal;Sede de respaldo;tcp;10000;"
+"Replicación nocturna;;"
 
 msgid ""
 "Types: internal, publication, outbound, tunnel, partner, admin, backup, "
@@ -3454,8 +3454,8 @@ msgstr "Versiones comprobadas por ejecución"
 
 msgid "Pick a suggestion or enter a valid CPE 2.3 (cpe:2.3:a:vendor:product)."
 msgstr ""
-"Elija una sugerencia o introduzca un CPE 2.3 válido "
-"(cpe:2.3:a:fabricante:producto)."
+"Elija una sugerencia o introduzca un CPE 2.3 válido (cpe:2.3:a:fabricante:"
+"producto)."
 
 #, php-format
 msgid "\"%s\" is now watched."
@@ -8363,11 +8363,11 @@ msgstr ""
 "arriba:"
 
 msgid ""
-"Useful evidence formats (to allow in the GLPI document "
-"types): .log, .evtx, .json, .pcap, .eml, .csv, .zip."
+"Useful evidence formats (to allow in the GLPI document types): .log, .evtx, ."
+"json, .pcap, .eml, .csv, .zip."
 msgstr ""
-"Formatos de prueba útiles (a permitir en los tipos de documento de "
-"GLPI): .log, .evtx, .json, .pcap, .eml, .csv, .zip."
+"Formatos de prueba útiles (a permitir en los tipos de documento de GLPI): ."
+"log, .evtx, .json, .pcap, .eml, .csv, .zip."
 
 #, php-format
 msgid "%d evidence(s) checked: all intact."
@@ -15001,8 +15001,8 @@ msgid ""
 "One CSV file per template of the implementing regulation, with the official "
 "column codes (c0010...), as in an xBRL-CSV report package. Closed lists are "
 "written with their official English wording: your reporting tool converts "
-"them into the codes of the EBA taxonomy and adds the package files "
-"(report.json, parameters, filing indicators)."
+"them into the codes of the EBA taxonomy and adds the package files (report."
+"json, parameters, filing indicators)."
 msgstr ""
 "Un archivo CSV por plantilla del reglamento de ejecución, con los códigos de "
 "columna oficiales (c0010...), como en un paquete de reporte xBRL-CSV. Las "
@@ -16027,8 +16027,8 @@ msgstr "%1$s - versión %2$s enviada para aprobación"
 msgid ""
 "%1$s asks you to approve version %2$s of the security policy \"%3$s\" (%4$s)."
 msgstr ""
-"%1$s le pide que apruebe la versión %2$s de la política de seguridad «%3$s» "
-"(%4$s)."
+"%1$s le pide que apruebe la versión %2$s de la política de seguridad "
+"«%3$s» (%4$s)."
 
 #, php-format
 msgid "%1$s, version %2$s"
@@ -17227,8 +17227,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI also refuses internal addresses for this plugin: add %s to the constant "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 msgstr ""
 "GLPI también rechaza las direcciones internas para este plugin: añada %s a "
 "la constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
@@ -18279,8 +18279,8 @@ msgstr "Ajustes y correspondencias"
 
 msgid ""
 "Not enabled: the plugin can show which software, operating systems and "
-"firmwares no longer receive security fixes, from the public site "
-"endoflife.date."
+"firmwares no longer receive security fixes, from the public site endoflife."
+"date."
 msgstr ""
 "No activado: el plugin puede indicar qué software, sistemas operativos y "
 "firmwares ya no reciben parches de seguridad, según el sitio público "
@@ -18324,11 +18324,11 @@ msgid_plural ""
 "%d names of the inventory are not linked to an endoflife.date product and "
 "are not followed."
 msgstr[0] ""
-"%d nombre del inventario no está vinculado a ningún producto de "
-"endoflife.date y no se sigue."
+"%d nombre del inventario no está vinculado a ningún producto de endoflife."
+"date y no se sigue."
 msgstr[1] ""
-"%d nombres del inventario no están vinculados a ningún producto de "
-"endoflife.date y no se siguen."
+"%d nombres del inventario no están vinculados a ningún producto de endoflife."
+"date y no se siguen."
 
 msgid "Add a link"
 msgstr "Añadir una correspondencia"
@@ -18422,8 +18422,8 @@ msgid ""
 "Well-known names are linked automatically (for instance \"Debian GNU/Linux\" "
 "or \"Mozilla Firefox\"). For any other name, add a link: type the name "
 "exactly as GLPI shows it, and the product identifier found in the address of "
-"its page on endoflife.date (for instance \"fortios\" for https://"
-"endoflife.date/fortios). Leave the product empty to stop following a name."
+"its page on endoflife.date (for instance \"fortios\" for https://endoflife."
+"date/fortios). Leave the product empty to stop following a name."
 msgstr ""
 "Los nombres conocidos se vinculan automáticamente (por ejemplo «Debian GNU/"
 "Linux» o «Mozilla Firefox»). Para cualquier otro nombre, añada una "
@@ -20857,14 +20857,13 @@ msgid "Justification of a different result"
 msgstr "Justificación de un resultado distinto"
 
 msgid ""
-"Each item of the population is ranked by the SHA-256 fingerprint of "
-"\"seed:identifier\"; the first items of this ranking form the sample. The "
-"same population and the same seed always give the same sample."
+"Each item of the population is ranked by the SHA-256 fingerprint of \"seed:"
+"identifier\"; the first items of this ranking form the sample. The same "
+"population and the same seed always give the same sample."
 msgstr ""
-"Cada elemento de la población se ordena según la huella SHA-256 de "
-"«semilla:identificador»; los primeros elementos de esta clasificación forman "
-"la muestra. La misma población y la misma semilla dan siempre la misma "
-"muestra."
+"Cada elemento de la población se ordena según la huella SHA-256 de «semilla:"
+"identificador»; los primeros elementos de esta clasificación forman la "
+"muestra. La misma población y la misma semilla dan siempre la misma muestra."
 
 #, php-format
 msgid "Back to the tests of %s"
@@ -30271,8 +30270,8 @@ msgstr ""
 "asociar."
 
 msgid ""
-"Not saved: the address must start with https:// (for example https://"
-"veeam.example.test:9419) and contain no user name or password."
+"Not saved: the address must start with https:// (for example https://veeam."
+"example.test:9419) and contain no user name or password."
 msgstr ""
 "No guardado: la dirección debe empezar por https:// (por ejemplo https://"
 "veeam.example.test:9419) y no contener usuario ni contraseña."
@@ -31290,8 +31289,8 @@ msgstr ""
 "la carpeta de salida."
 
 msgid ""
-"Run the health check (--healthcheck option), then import the "
-"ad_hc_[domain].xml file (not the HTML file)."
+"Run the health check (--healthcheck option), then import the ad_hc_[domain]."
+"xml file (not the HTML file)."
 msgstr ""
 "Ejecute el control de salud (opción --healthcheck) e importe el archivo "
 "ad_hc_[domain].xml (no el archivo HTML)."
@@ -31578,12 +31577,11 @@ msgid "Imports and changes over time"
 msgstr "Importaciones y cambios en el tiempo"
 
 msgid ""
-"In PowerShell, run for example: ./Export-GrcShareAccess.ps1 -Depth 2 "
-"-OutFile shares.csv (Depth: how many folder levels under each share are "
-"read)."
+"In PowerShell, run for example: ./Export-GrcShareAccess.ps1 -Depth 2 -"
+"OutFile shares.csv (Depth: how many folder levels under each share are read)."
 msgstr ""
-"En PowerShell, ejecute por ejemplo: ./Export-GrcShareAccess.ps1 -Depth 2 "
-"-OutFile shares.csv (Depth: cuántos niveles de carpetas se leen bajo cada "
+"En PowerShell, ejecute por ejemplo: ./Export-GrcShareAccess.ps1 -Depth 2 -"
+"OutFile shares.csv (Depth: cuántos niveles de carpetas se leen bajo cada "
 "recurso compartido)."
 
 msgid "New rights"
@@ -32985,12 +32983,12 @@ msgstr ""
 
 msgid ""
 "Users > User roles: create a role of type User with API access limited to "
-"the methods host.get, problem.get, event.get, service.get, sla.get and "
-"sla.getsli."
+"the methods host.get, problem.get, event.get, service.get, sla.get and sla."
+"getsli."
 msgstr ""
 "Usuarios > Roles de usuario: cree un rol de tipo Usuario con acceso a la API "
-"limitado a los métodos host.get, problem.get, event.get, service.get, "
-"sla.get y sla.getsli."
+"limitado a los métodos host.get, problem.get, event.get, service.get, sla."
+"get y sla.getsli."
 
 msgid ""
 "Users > Users: create a user with this role, in a user group with read "
@@ -33636,12 +33634,12 @@ msgstr ""
 
 #: templates/share_access.html.twig
 msgid ""
-"Application permissions to grant, with admin consent (read only): "
-"Sites.Read.All, Files.Read.All, User.Read.All and GroupMember.Read.All."
+"Application permissions to grant, with admin consent (read only): Sites.Read."
+"All, Files.Read.All, User.Read.All and GroupMember.Read.All."
 msgstr ""
 "Permisos de aplicación que conceder, con consentimiento del administrador "
-"(solo lectura): Sites.Read.All, Files.Read.All, User.Read.All y "
-"GroupMember.Read.All."
+"(solo lectura): Sites.Read.All, Files.Read.All, User.Read.All y GroupMember."
+"Read.All."
 
 #: templates/share_access.html.twig
 msgid "Microsoft Graph connected"
@@ -38626,11 +38624,11 @@ msgstr ""
 "se ejecuta automáticamente."
 
 msgid ""
-"For the sharing rights, also grant Sites.Read.All, Files.Read.All, "
-"User.Read.All and GroupMember.Read.All."
+"For the sharing rights, also grant Sites.Read.All, Files.Read.All, User.Read."
+"All and GroupMember.Read.All."
 msgstr ""
-"Para los derechos de uso compartido, conceda también Sites.Read.All, "
-"Files.Read.All, User.Read.All y GroupMember.Read.All."
+"Para los derechos de uso compartido, conceda también Sites.Read.All, Files."
+"Read.All, User.Read.All y GroupMember.Read.All."
 
 msgid ""
 "The tenant, the application ID and the client secret are entered in the "
@@ -43427,8 +43425,8 @@ msgid ""
 "after a first successful read."
 msgstr ""
 "Introduzca la dirección y la clave de una herramienta que utilice "
-"(SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub o GitLab, "
-"endoflife.date): el paso queda hecho tras una primera lectura correcta."
+"(SentinelOne, Zabbix, OpManager, Uptime Kuma, GitHub o GitLab, endoflife."
+"date): el paso queda hecho tras una primera lectura correcta."
 
 msgid "Monitoring disabled in %s"
 msgstr "Supervisión desactivada en %s"
@@ -45234,8 +45232,8 @@ msgid "Automatic import enabled"
 msgstr "Importación automática activada"
 
 msgid ""
-"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-"
-"report.dat or lynis.log of Lynis."
+"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-report."
+"dat or lynis.log of Lynis."
 msgstr ""
 "Elija un archivo de resultados: archivo XML de OpenSCAP (XCCDF o ARF), o "
 "lynis-report.dat o lynis.log de Lynis."
@@ -45742,10 +45740,10 @@ msgid ""
 "Sources: the split into loss event frequency and loss magnitude, with "
 "calibrated minimum, most likely and maximum estimates, follows the FAIR "
 "method (The Open Group, Risk Analysis standard O-RA); the return on security "
-"investment follows ENISA, \"Introduction to Return on Security Investment\" "
-"(2012); ISO/IEC 27005 accepts quantitative estimates of likelihood and "
-"consequences. These are estimates to support decisions, not accounting "
-"figures."
+"investment follows ENISA, \"Introduction to Return on Security "
+"Investment\" (2012); ISO/IEC 27005 accepts quantitative estimates of "
+"likelihood and consequences. These are estimates to support decisions, not "
+"accounting figures."
 msgstr ""
 "Fuentes: la división en frecuencia de los eventos de pérdida y magnitud de "
 "la pérdida, con estimaciones calibradas de mínimo, más probable y máximo, "
@@ -46328,9 +46326,8 @@ msgstr ""
 "leen archivos: nada se modifica automáticamente, ni en GLPI ni en el escáner."
 
 msgid ""
-"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
-"Nessus .nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV "
-"export."
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus ."
+"nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV export."
 msgstr ""
 "Formato no reconocido: importe un informe XML de Greenbone (OpenVAS), un "
 "archivo .nessus de Nessus, un informe de análisis XML de Qualys o una "
@@ -46447,8 +46444,8 @@ msgid ""
 "Choose a report exported from the scanner: XML (Greenbone, Qualys), .nessus "
 "(Nessus) or CSV (InsightVM)."
 msgstr ""
-"Elija un informe exportado desde el escáner: XML (Greenbone, "
-"Qualys), .nessus (Nessus) o CSV (InsightVM)."
+"Elija un informe exportado desde el escáner: XML (Greenbone, Qualys), ."
+"nessus (Nessus) o CSV (InsightVM)."
 
 #, php-format
 msgid ""
@@ -46848,11 +46845,11 @@ msgid "Wildcard certificate"
 msgstr "Certificado comodín"
 
 msgid ""
-"data file of the website or of the \"shodan download\" command (.json "
-"or .json.gz, one banner per line)."
+"data file of the website or of the \"shodan download\" command (.json or ."
+"json.gz, one banner per line)."
 msgstr ""
-"archivo de datos del sitio web o del comando «shodan download» (.json "
-"o .json.gz, un banner por línea)."
+"archivo de datos del sitio web o del comando «shodan download» (.json o ."
+"json.gz, un banner por línea)."
 
 msgid "%1$d open cloud findings, %2$d of them critical or high."
 msgstr "%1$d hallazgos en la nube abiertos, %2$d de ellos críticos o altos."
@@ -46961,12 +46958,11 @@ msgid "Import a cloud report"
 msgstr "Importar un informe de la nube"
 
 msgid ""
-"Import the file scoutsuite-report/scoutsuite-results/"
-"scoutsuite_results_*.js. It is read as data only: nothing in it is run."
+"Import the file scoutsuite-report/scoutsuite-results/scoutsuite_results_*."
+"js. It is read as data only: nothing in it is run."
 msgstr ""
-"Importe el archivo scoutsuite-report/scoutsuite-results/"
-"scoutsuite_results_*.js. Se lee solo como datos: no se ejecuta nada de su "
-"contenido."
+"Importe el archivo scoutsuite-report/scoutsuite-results/scoutsuite_results_*."
+"js. Se lee solo como datos: no se ejecuta nada de su contenido."
 
 msgid ""
 "JSON or JS file, %d MB at most. The file itself is not kept: only the failed "
@@ -47335,8 +47331,8 @@ msgstr "Conexión con Google Workspace correcta."
 msgid ""
 "Not saved: the Okta domain must be a domain name such as example.okta.com."
 msgstr ""
-"No guardado: el dominio de Okta debe ser un nombre de dominio como "
-"example.okta.com."
+"No guardado: el dominio de Okta debe ser un nombre de dominio como example."
+"okta.com."
 
 msgid "Okta settings saved."
 msgstr "Ajustes de Okta guardados."
@@ -47395,8 +47391,8 @@ msgid ""
 "and the administrator address."
 msgstr ""
 "Google rechazó la cuenta de servicio: compruebe la clave, la delegación de "
-"todo el dominio de su ID de cliente con el ámbito "
-"admin.directory.user.readonly y la dirección del administrador."
+"todo el dominio de su ID de cliente con el ámbito admin.directory.user."
+"readonly y la dirección del administrador."
 
 msgid ""
 "Access refused by Okta: the API token must belong to an administrator "
@@ -47690,8 +47686,8 @@ msgid ""
 "*). The host field must be a keyword field (host.name in the ECS schema, or "
 "host.keyword)."
 msgstr ""
-"Índices separados por comas, comodines permitidos (por ejemplo logs-"
-"*,filebeat-*). El campo del host debe ser de tipo keyword (host.name en el "
+"Índices separados por comas, comodines permitidos (por ejemplo logs-*,"
+"filebeat-*). El campo del host debe ser de tipo keyword (host.name en el "
 "esquema ECS, o host.keyword)."
 
 msgid ""
@@ -51989,9 +51985,9 @@ msgstr ""
 "WindowsDefenderATP, con el consentimiento del administrador."
 
 msgid ""
-"Access refused by Microsoft Graph: grant the "
-"DeviceManagementManagedDevices.Read.All application permission with admin "
-"consent; the tenant also needs an active Intune licence."
+"Access refused by Microsoft Graph: grant the DeviceManagementManagedDevices."
+"Read.All application permission with admin consent; the tenant also needs an "
+"active Intune licence."
 msgstr ""
 "Acceso denegado por Microsoft Graph: conceda el permiso de aplicación "
 "DeviceManagementManagedDevices.Read.All con el consentimiento del "
@@ -53293,9 +53289,9 @@ msgid ""
 "> Notifications), sent by the GLPI e-mail queue. No other channel is used."
 msgstr ""
 "Desactivado por defecto. Los suscriptores reciben un correo en cada cambio "
-"de estado mediante la notificación de GLPI «Cambio de estado de un servicio» "
-"(Configuración > Notificaciones), enviada por la cola de correos de GLPI. No "
-"se utiliza ningún otro canal."
+"de estado mediante la notificación de GLPI «Cambio de estado de un "
+"servicio» (Configuración > Notificaciones), enviada por la cola de correos "
+"de GLPI. No se utiliza ningún otro canal."
 
 msgid "How to unsubscribe"
 msgstr "Cómo darse de baja"
@@ -53893,9 +53889,9 @@ msgid ""
 "trainings\"."
 msgstr ""
 "La nota y el resultado de cada participante solo se muestran a los perfiles "
-"con el derecho «Leer los resultados por persona (formaciones)» "
-"(Administración > Perfiles > pestaña GRC Manager). Cada persona ve siempre "
-"sus propios resultados en «Mis formaciones»."
+"con el derecho «Leer los resultados por persona "
+"(formaciones)» (Administración > Perfiles > pestaña GRC Manager). Cada "
+"persona ve siempre sus propios resultados en «Mis formaciones»."
 
 msgid "Training pass rate, all sessions: %s"
 msgstr "Tasa de aprobados de la formación, todas las sesiones: %s"
@@ -54859,10 +54855,10 @@ msgstr ""
 "cerrarse con una nueva prueba."
 
 msgid ""
-"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
-"Nessus .nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV "
-"export, a ZAP JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a "
-"Burp Suite XML issues export or the generic CSV file of the plugin."
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus ."
+"nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV export, a ZAP "
+"JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a Burp Suite "
+"XML issues export or the generic CSV file of the plugin."
 msgstr ""
 "Formato no reconocido: importe un informe XML de Greenbone (OpenVAS), un "
 "archivo .nessus de Nessus, un informe de análisis XML de Qualys, una "
@@ -54985,8 +54981,8 @@ msgstr ""
 "date (vea el archivo de ejemplo)."
 
 msgid ""
-"generate the \"Traditional JSON Report\" or \"Traditional XML Report\" "
-"(Report menu, or the -J or -x option of the packaged scans)."
+"generate the \"Traditional JSON Report\" or \"Traditional XML "
+"Report\" (Report menu, or the -J or -x option of the packaged scans)."
 msgstr ""
 "genere el informe «Traditional JSON Report» o «Traditional XML Report» (menú "
 "Report, u opción -J o -x de los análisis empaquetados)."
@@ -56473,8 +56469,8 @@ msgstr ""
 "No se encuentra la biblioteca o la carpeta en este sitio de SharePoint."
 
 msgid ""
-"Microsoft Graph refused the reading: check the Sites.Read.All and "
-"Files.Read.All application permissions."
+"Microsoft Graph refused the reading: check the Sites.Read.All and Files.Read."
+"All application permissions."
 msgstr ""
 "Microsoft Graph rechazó la lectura: compruebe los permisos de aplicación "
 "Sites.Read.All y Files.Read.All."
@@ -57784,10 +57780,10 @@ msgstr ""
 
 msgid ""
 "Send the CNIL record template you filled in (file \"registre-traitement-"
-"simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)"
-"\". Nothing is changed when the file is sent: each processing activity is "
-"shown first, and only the lines you tick are applied. A field left empty in "
-"the file never empties a record."
+"simplifie.ods\"), or a file exported with \"Export in the CNIL format "
+"(ODS)\". Nothing is changed when the file is sent: each processing activity "
+"is shown first, and only the lines you tick are applied. A field left empty "
+"in the file never empties a record."
 msgstr ""
 "Envíe el modelo de registro de la CNIL que ha completado (archivo \"registre-"
 "traitement-simplifie.ods\") o un archivo exportado con \"Exportar en el "
@@ -59583,9 +59579,9 @@ msgid ""
 "configuration, \"Security group (optional)\" setting): for the other users, "
 "the boxes ticked here are not enough."
 msgstr ""
-"Los incidentes de seguridad están reservados a los miembros del grupo «%s» "
-"(configuración del plugin, ajuste «Grupo de seguridad (opcional)»): para los "
-"demás usuarios, las casillas marcadas aquí no bastan."
+"Los incidentes de seguridad están reservados a los miembros del grupo "
+"«%s» (configuración del plugin, ajuste «Grupo de seguridad (opcional)»): "
+"para los demás usuarios, las casillas marcadas aquí no bastan."
 
 #, php-format
 msgid "%d connection(s)"
@@ -60737,8 +60733,8 @@ msgstr ""
 "related)."
 
 msgid ""
-"code of the requirement in the source framework, required (for example "
-"21.2.a for NIS2)"
+"code of the requirement in the source framework, required (for example 21.2."
+"a for NIS2)"
 msgstr ""
 "código del requisito en el marco de origen, obligatorio (por ejemplo 21.2.a "
 "para NIS2)"
@@ -63942,3 +63938,1777 @@ msgid "%d machine read."
 msgid_plural "%d machines read."
 msgstr[0] "%d máquina leída."
 msgstr[1] "%d máquinas leídas."
+
+msgid "1 - Exceptional"
+msgstr "1 - Excepcional"
+
+msgid "1 - Negligible, quickly reversible"
+msgstr "1 - Insignificante, rápidamente reversible"
+
+msgid "2 - Limited, local and reversible"
+msgstr "2 - Limitado, local y reversible"
+
+msgid "2 - Occasional (a few times a year)"
+msgstr "2 - Ocasional (algunas veces al año)"
+
+msgid "3 - Frequent (monthly or weekly)"
+msgstr "3 - Frecuente (mensual o semanal)"
+
+msgid "3 - Serious, lasting or beyond the site"
+msgstr "3 - Grave, duradero o más allá del emplazamiento"
+
+msgid "4 - Continuous or daily"
+msgstr "4 - Continua o diaria"
+
+msgid "4 - Major, irreversible or fragile environment"
+msgstr "4 - Mayor, irreversible o entorno frágil"
+
+msgid "Abnormal operation (start-up, shutdown, maintenance)"
+msgstr "Funcionamiento anormal (arranque, parada, mantenimiento)"
+
+msgid "Activity, product or service"
+msgstr "Actividad, producto o servicio"
+
+msgid "Activity, product or service: %s"
+msgstr "Actividad, producto o servicio: %s"
+
+msgid "Additives, auxiliaries and semi-finished goods"
+msgstr "Aditivos, auxiliares y productos semielaborados"
+
+msgid "Aspect and impact"
+msgstr "Aspecto e impacto"
+
+msgid "Aspects recorded in your entities: %d"
+msgstr "Aspectos registrados en sus entidades: %d"
+
+msgid "Choose a compliance obligation you can view."
+msgstr "Elija una obligación de cumplimiento que pueda consultar."
+
+msgid "Compliance obligation"
+msgstr "Obligación de cumplimiento"
+
+msgid "Concern of interested parties"
+msgstr "Inquietud de las partes interesadas"
+
+msgid ""
+"Consider normal operation, start-up, shutdown and maintenance, and the "
+"emergency situations that can reasonably be foreseen."
+msgstr ""
+"Tenga en cuenta el funcionamiento normal, el arranque, la parada y el "
+"mantenimiento, así como las situaciones de emergencia razonablemente "
+"previsibles."
+
+msgid "Control and actions"
+msgstr "Control y acciones"
+
+msgid "Control: %s"
+msgstr "Control: %s"
+
+msgid "Controls in place"
+msgstr "Controles implantados"
+
+msgid "Controls in place: %s"
+msgstr "Controles implantados: %s"
+
+msgid ""
+"Creates a nonconformity attached to ISO 14001 (clause 6.1.2) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Crea una no conformidad vinculada a ISO 14001 (apartado 6.1.2) para seguir "
+"la acción correctiva. Guarde primero sus cambios."
+
+msgid "Describe the environmental aspect."
+msgstr "Describa el aspecto ambiental."
+
+msgid "Direct (under your control)"
+msgstr "Directo (bajo su control)"
+
+msgid "Direct or indirect"
+msgstr "Directo o indirecto"
+
+msgid ""
+"E.g. data centre operation, purchase and renewal of equipment, maintenance, "
+"deliveries."
+msgstr ""
+"P. ej.: explotación del centro de datos, compra y renovación de equipos, "
+"mantenimiento, entregas."
+
+msgid "Effectively controlled"
+msgstr "Controlado eficazmente"
+
+msgid "Emergency situation (accident, spill, fire)"
+msgstr "Situación de emergencia (accidente, derrame, incendio)"
+
+msgid "Emergency situations identified"
+msgstr "Situaciones de emergencia identificadas"
+
+msgid "Emissions to air"
+msgstr "Emisiones a la atmósfera"
+
+msgid "Energy use"
+msgstr "Consumo de energía"
+
+msgid "Environment (ISO 14001)"
+msgstr "Medio ambiente (ISO 14001)"
+
+msgid "Environment, ISO 14001 (environmental aspects and impacts)"
+msgstr "Medio ambiente, ISO 14001 (aspectos e impactos ambientales)"
+
+msgid "Environmental aspect"
+msgid_plural "Environmental aspects"
+msgstr[0] "Aspecto ambiental"
+msgstr[1] "Aspectos ambientales"
+
+msgid "Environmental aspect: %s"
+msgstr "Aspecto ambiental: %s"
+
+msgid "Environmental aspects and impacts"
+msgstr "Aspectos e impactos ambientales"
+
+msgid "Environmental impact"
+msgstr "Impacto ambiental"
+
+msgid ""
+"For each activity, record its aspects, rate their severity and frequency, "
+"link the compliance obligation that applies and tick the concern of "
+"interested parties when there is one: the significance is then computed. "
+"Describe the controls in place, plan actions for the significant aspects "
+"that are not controlled, and review the register when an activity changes. "
+"Your organisation chooses its own criteria: this grid is a default that you "
+"can adapt."
+msgstr ""
+"Para cada actividad, registre sus aspectos, puntúe su gravedad y su "
+"frecuencia, vincule la obligación de cumplimiento aplicable y marque la "
+"inquietud de las partes interesadas si la hay: la significancia se calcula "
+"entonces. Describa los controles implantados, planifique acciones para los "
+"aspectos significativos no controlados y revise el registro cuando cambie "
+"una actividad. Su organización elige sus propios criterios: esta tabla es un "
+"valor por defecto que puede adaptar."
+
+msgid "Give the activity, product or service concerned."
+msgstr "Indique la actividad, el producto o el servicio afectado."
+
+msgid ""
+"ISO 14001, clause 6.1.2 (environmental aspects); EMAS Regulation (EC) No "
+"1221/2009, Annex I points 4 and 5 (public criteria for significance)"
+msgstr ""
+"ISO 14001, apartado 6.1.2 (aspectos ambientales); Reglamento EMAS (CE) n.º "
+"1221/2009, anexo I puntos 4 y 5 (criterios públicos de significancia)"
+
+msgid "Identified, to assess"
+msgstr "Identificado, por evaluar"
+
+msgid ""
+"Identified: to assess. Actions in progress: actions planned with a due date. "
+"Controlled: controls in place and effective. The status never changes by "
+"itself."
+msgstr ""
+"Identificado: por evaluar. Acciones en curso: acciones previstas con una "
+"fecha límite. Controlado: controles implantados y eficaces. El estado nunca "
+"cambia solo."
+
+msgid "Impact: %s"
+msgstr "Impacto: %s"
+
+msgid "Indirect (influence on suppliers, customers, users)"
+msgstr "Indirecto (influencia sobre proveedores, clientes, usuarios)"
+
+msgid ""
+"Indirect: an aspect of a supplier, a customer or a user that you can "
+"influence, for example through purchasing."
+msgstr ""
+"Indirecto: un aspecto de un proveedor, un cliente o un usuario en el que "
+"puede influir, por ejemplo mediante las compras."
+
+msgid ""
+"Law, regulation, permit or commitment that applies to this aspect, from the "
+"register of obligations."
+msgstr ""
+"Ley, reglamento, permiso o compromiso aplicable a este aspecto, del registro "
+"de obligaciones."
+
+msgid ""
+"Link an existing nonconformity when a control fails or an obligation is not "
+"met."
+msgstr ""
+"Vincule una no conformidad existente cuando falla un control o no se cumple "
+"una obligación."
+
+msgid ""
+"Lists how the activities, products and services of your entities interact "
+"with the environment (aspects) and what they change in it (impacts), in "
+"normal and abnormal operation and in foreseeable emergency situations. The "
+"significant aspects are the ones to control first."
+msgstr ""
+"Enumera cómo las actividades, productos y servicios de sus entidades "
+"interactúan con el medio ambiente (aspectos) y lo que cambian en él "
+"(impactos), en funcionamiento normal y anormal y en situaciones de "
+"emergencia previsibles. Los aspectos significativos son los que hay que "
+"controlar primero."
+
+msgid "Local nuisances (noise, vibration, odour, dust, visual)"
+msgstr "Molestias locales (ruido, vibraciones, olores, polvo, impacto visual)"
+
+msgid "Natural resources and raw materials (including water)"
+msgstr "Recursos naturales y materias primas (incluida el agua)"
+
+msgid "No control in place"
+msgstr "Sin control implantado"
+
+msgid "Normal operation"
+msgstr "Funcionamiento normal"
+
+msgid "Open the obligation"
+msgstr "Abrir la obligación"
+
+msgid "Operating condition"
+msgstr "Condición de funcionamiento"
+
+msgid "Optional: the site concerned."
+msgstr "Opcional: el emplazamiento afectado."
+
+msgid "Partly controlled"
+msgstr "Parcialmente controlado"
+
+msgid ""
+"Potential harm, reversibility and fragility of the environment concerned."
+msgstr "Daño potencial, reversibilidad y fragilidad del entorno afectado."
+
+msgid "Record an aspect"
+msgstr "Registrar un aspecto"
+
+msgid "Releases to water (including groundwater)"
+msgstr "Vertidos al agua (incluidas las aguas subterráneas)"
+
+msgid "Review the aspect when an activity, a site or an obligation changes."
+msgstr ""
+"Revise el aspecto cuando cambie una actividad, un emplazamiento o una "
+"obligación."
+
+msgid "Score (severity x frequency)"
+msgstr "Puntuación (gravedad x frecuencia)"
+
+msgid "Score: %d / 16"
+msgstr "Puntuación: %d / 16"
+
+msgid "Significance"
+msgstr "Significancia"
+
+msgid "Significant"
+msgstr "Significativo"
+
+msgid ""
+"Significant aspect without effective control or planned action: plan how to "
+"control it."
+msgstr ""
+"Aspecto significativo sin control eficaz ni acción prevista: planifique cómo "
+"controlarlo."
+
+msgid "Significant aspects"
+msgstr "Aspectos significativos"
+
+msgid "Significant because of: %s"
+msgstr "Significativo debido a: %s"
+
+msgid "Significant environmental aspects"
+msgstr "Aspectos ambientales significativos"
+
+msgid ""
+"Significant when severity x frequency reaches %d, when a compliance "
+"obligation applies, when interested parties have a concern, or for an "
+"emergency situation of severity 3 or more. This grid is a default choice: "
+"adapt the way you use it to your organisation."
+msgstr ""
+"Significativo cuando gravedad x frecuencia alcanza %d, cuando se aplica una "
+"obligación de cumplimiento, cuando las partes interesadas tienen una "
+"inquietud, o en una situación de emergencia de gravedad 3 o más. Esta tabla "
+"es un valor por defecto: adapte su uso a su organización."
+
+msgid "Significant, without effective control or planned action"
+msgstr "Significativos, sin control eficaz ni acción prevista"
+
+msgid "The date of the last review cannot be in the future."
+msgstr "La fecha de la última revisión no puede ser futura."
+
+msgid ""
+"Tick when neighbours, customers, employees, authorities or associations have "
+"expressed an expectation or a complaint about this aspect."
+msgstr ""
+"Marque si vecinos, clientes, empleados, autoridades o asociaciones han "
+"expresado una expectativa o una queja sobre este aspecto."
+
+msgid "Transport of goods and business travel"
+msgstr "Transporte de mercancías y viajes de trabajo"
+
+msgid "Type of aspect"
+msgstr "Tipo de aspecto"
+
+msgid "Use and contamination of land"
+msgstr "Uso y contaminación del suelo"
+
+msgid "Waste (production, sorting, disposal)"
+msgstr "Residuos (generación, separación, eliminación)"
+
+msgid ""
+"What already limits the impact: equipment, procedures, monitoring, "
+"contracts, training."
+msgstr ""
+"Lo que ya limita el impacto: equipos, procedimientos, seguimiento, "
+"contratos, formación."
+
+msgid ""
+"What changes in the environment, harmful or beneficial. E.g. greenhouse gas "
+"emissions, soil pollution, depletion of resources."
+msgstr ""
+"Lo que cambia en el medio ambiente, de forma perjudicial o beneficiosa. P. "
+"ej.: emisiones de gases de efecto invernadero, contaminación del suelo, "
+"agotamiento de recursos."
+
+msgid ""
+"What interacts with the environment. E.g. electricity used by the server "
+"room, disposal of end-of-life equipment, fuel spill from the generator."
+msgstr ""
+"Lo que interactúa con el medio ambiente. P. ej.: electricidad consumida por "
+"la sala de servidores, eliminación de equipos al final de su vida útil, "
+"derrame de combustible del grupo electrógeno."
+
+msgid "a concern of interested parties"
+msgstr "una inquietud de las partes interesadas"
+
+msgid "a linked compliance obligation"
+msgstr "una obligación de cumplimiento vinculada"
+
+msgid "a serious emergency situation"
+msgstr "una situación de emergencia grave"
+
+msgid "an effective control"
+msgstr "un control eficaz"
+
+msgid "severity x frequency of %d or more"
+msgstr "gravedad x frecuencia de %d o más"
+
+msgid "the controls in place"
+msgstr "los controles implantados"
+
+msgid "3 months by default, 12 at most."
+msgstr "3 meses por defecto, 12 como máximo."
+
+msgid "Add an indicator"
+msgstr "Añadir un indicador"
+
+msgid "Baseline date"
+msgstr "Fecha de referencia"
+
+msgid "Baseline value"
+msgstr "Valor de referencia"
+
+msgid "Better than the previous measurement"
+msgstr "Mejor que la medición anterior"
+
+msgid "Choose an objective you can view."
+msgstr "Elija un objetivo que pueda consultar."
+
+msgid ""
+"Creates a nonconformity attached to ISO 14001 (clause 9.1.1) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Crea una no conformidad vinculada a ISO 14001 (apartado 9.1.1) para seguir "
+"la acción correctiva. Guarde primero sus cambios."
+
+msgid "Data source and calculation"
+msgstr "Fuente de los datos y cálculo"
+
+msgid ""
+"E.g. MWh, m3, t, kg CO2e or a percentage. Use the same unit for every "
+"measurement."
+msgstr ""
+"Ej.: MWh, m3, t, kg CO2e o un porcentaje. Use la misma unidad en cada "
+"medición."
+
+msgid ""
+"E.g. electricity used by the data centre, share of waste recycled, water "
+"used per employee."
+msgstr ""
+"Ej.: electricidad consumida por el centro de datos, porcentaje de residuos "
+"reciclados, agua consumida por empleado."
+
+msgid "Emissions (greenhouse gases, air)"
+msgstr "Emisiones (gases de efecto invernadero, aire)"
+
+msgid "Energy"
+msgstr "Energía"
+
+msgid ""
+"Energy, water, waste, materials, emissions: values measured over time, "
+"targets and the environmental objectives they measure."
+msgstr ""
+"Energía, agua, residuos, materiales, emisiones: valores medidos en el "
+"tiempo, metas y los objetivos ambientales que miden."
+
+msgid "Environmental indicator"
+msgid_plural "Environmental indicators"
+msgstr[0] "Indicador ambiental"
+msgstr[1] "Indicadores ambientales"
+
+msgid "Environmental indicator: %s"
+msgstr "Indicador ambiental: %s"
+
+msgid "Environmental indicators to measure"
+msgstr "Indicadores ambientales por medir"
+
+msgid ""
+"Environmental management (ISO 14001): environmental aspects and impacts with "
+"their significance, the preparation of the response to environmental "
+"emergencies with its exercises, and the environmental performance indicators "
+"linked to the objectives."
+msgstr ""
+"Gestión ambiental (ISO 14001): aspectos e impactos ambientales con su "
+"significancia, preparación de la respuesta a las emergencias ambientales con "
+"sus ejercicios, e indicadores de desempeño ambiental vinculados a los "
+"objetivos."
+
+msgid ""
+"Environmental management system: environmental aspects and impacts, "
+"emergency preparedness and environmental performance indicators."
+msgstr ""
+"Sistema de gestión ambiental: aspectos e impactos ambientales, preparación "
+"ante emergencias e indicadores de desempeño ambiental."
+
+msgid "Environmental performance indicators"
+msgstr "Indicadores de desempeño ambiental"
+
+msgid "Expected direction"
+msgstr "Sentido esperado"
+
+msgid "Follow this aspect with an indicator"
+msgstr "Seguir este aspecto con un indicador"
+
+msgid ""
+"Follows the environmental performance with figures: energy and water used, "
+"waste produced and recycled, materials, greenhouse gas emissions, and shows "
+"whether the environmental objectives are being reached."
+msgstr ""
+"Sigue el desempeño ambiental con cifras: energía y agua consumidas, residuos "
+"generados y reciclados, materiales, emisiones de gases de efecto "
+"invernadero, y muestra si se están alcanzando los objetivos ambientales."
+
+msgid ""
+"For each indicator, give its area, its unit, whether lower or higher is "
+"better, the aspect it follows and the objective it measures, the baseline "
+"and the target. Say where the figures come from and who measures them. At "
+"each measurement, replace the last value and its date: the previous value is "
+"kept for the trend and the value is added to the measurements of the "
+"objective."
+msgstr ""
+"Para cada indicador, indique su ámbito, su unidad, si es mejor que baje o "
+"que suba, el aspecto que sigue y el objetivo que mide, el valor de "
+"referencia y la meta. Indique de dónde proceden las cifras y quién las mide. "
+"En cada medición, sustituya el último valor y su fecha: el valor anterior se "
+"conserva para la tendencia y el valor se añade a las mediciones del objetivo."
+
+msgid "Give the date of the measurement with its value."
+msgstr "Indique la fecha de la medición junto con su valor."
+
+msgid "Give the value of the measurement with its date."
+msgstr "Indique el valor de la medición junto con su fecha."
+
+msgid "Higher is better"
+msgstr "Cuanto más alto, mejor"
+
+msgid ""
+"ISO 14001, clauses 6.2 (environmental objectives) and 9.1.1 (monitoring and "
+"measurement); EMAS Regulation (EC) No 1221/2009, Annex IV (public reference "
+"for the core indicators)"
+msgstr ""
+"ISO 14001, apartados 6.2 (objetivos ambientales) y 9.1.1 (seguimiento y "
+"medición); Reglamento EMAS (CE) n.º 1221/2009, anexo IV (referencia pública "
+"para los indicadores básicos)"
+
+msgid "Indicator"
+msgstr "Indicador"
+
+msgid "Indicators followed in your entities: %d"
+msgstr "Indicadores seguidos en sus entidades: %d"
+
+msgid "Indicators without an objective"
+msgstr "Indicadores sin objetivo"
+
+msgid "Land use and biodiversity"
+msgstr "Uso del suelo y biodiversidad"
+
+msgid "Last value: %1$s %2$s on %3$s"
+msgstr "Último valor: %1$s %2$s el %3$s"
+
+msgid ""
+"Link an existing nonconformity when a target is missed or a measurement was "
+"not made."
+msgstr ""
+"Vincule una no conformidad existente cuando no se alcanza una meta o no se "
+"realizó una medición."
+
+msgid "Lower is better"
+msgstr "Cuanto más bajo, mejor"
+
+msgid "Materials"
+msgstr "Materiales"
+
+msgid "Measure every (months)"
+msgstr "Medición cada (meses)"
+
+msgid "Measured on"
+msgstr "Medido el"
+
+msgid "Measurement"
+msgstr "Medición"
+
+msgid "Measurement added to the objective %s."
+msgstr "Medición añadida al objetivo %s."
+
+msgid "Measurement overdue"
+msgstr "Medición vencida"
+
+msgid "Measurements never made or overdue"
+msgstr "Mediciones nunca realizadas o vencidas"
+
+msgid "Name the indicator."
+msgstr "Indique el nombre del indicador."
+
+msgid "Never measured"
+msgstr "Nunca medido"
+
+msgid "Next measurement"
+msgstr "Próxima medición"
+
+msgid "Next measurement by %s"
+msgstr "Próxima medición antes del %s"
+
+msgid "No numeric target"
+msgstr "Sin objetivo numérico"
+
+msgid "Objective and target"
+msgstr "Objetivo y meta"
+
+msgid "Previous value: %s"
+msgstr "Valor anterior: %s"
+
+msgid ""
+"Reached when the last value is at or below the target (lower is better) or "
+"at or above it (higher is better)."
+msgstr ""
+"Alcanzada cuando el último valor es igual o inferior a la meta (cuanto más "
+"bajo, mejor) o igual o superior a ella (cuanto más alto, mejor)."
+
+msgid "Responsible for the measurement"
+msgstr "Responsable de la medición"
+
+msgid "Same as the previous measurement"
+msgstr "Igual que la medición anterior"
+
+msgid "Significant aspects without an indicator"
+msgstr "Aspectos significativos sin indicador"
+
+msgid "State: %s"
+msgstr "Estado: %s"
+
+msgid "Target not reached"
+msgstr "Objetivo no alcanzado"
+
+msgid "Target of the objective: %s"
+msgstr "Meta del objetivo: %s"
+
+msgid "Target: %1$s %2$s (%3$s)"
+msgstr "Objetivo: %1$s %2$s (%3$s)"
+
+msgid "Targets not reached"
+msgstr "Metas no alcanzadas"
+
+msgid ""
+"The aspect of the register that this indicator follows, usually a "
+"significant one."
+msgstr ""
+"El aspecto del registro que sigue este indicador, normalmente uno "
+"significativo."
+
+msgid ""
+"The core areas of the EMAS regulation: energy, materials, water, waste, land "
+"use and biodiversity, emissions."
+msgstr ""
+"Los ámbitos básicos del Reglamento EMAS: energía, materiales, agua, "
+"residuos, uso del suelo y biodiversidad, emisiones."
+
+msgid "The date of the measurement cannot be in the future."
+msgstr "La fecha de la medición no puede ser futura."
+
+msgid ""
+"The environmental objective that this indicator measures. Each new value is "
+"also added to the measurements of the objective when you can modify it."
+msgstr ""
+"El objetivo ambiental que mide este indicador. Cada nuevo valor también se "
+"añade a las mediciones del objetivo si puede modificarlo."
+
+msgid "The starting point the progress is measured from."
+msgstr "El punto de partida desde el que se mide el progreso."
+
+msgid "This value is too large."
+msgstr "Este valor es demasiado grande."
+
+msgid ""
+"To record a new measurement, replace the value and its date: the previous "
+"value is kept to show the trend."
+msgstr ""
+"Para registrar una nueva medición, sustituya el valor y su fecha: el valor "
+"anterior se conserva para mostrar la tendencia."
+
+msgid "Waste"
+msgstr "Residuos"
+
+msgid "Water"
+msgstr "Agua"
+
+msgid ""
+"Where the figures come from and how they are calculated, so that the next "
+"person measures the same way. E.g. energy supplier invoices, waste "
+"collection slips, meter readings."
+msgstr ""
+"De dónde proceden las cifras y cómo se calculan, para que la siguiente "
+"persona mida de la misma forma. Ej.: facturas del proveedor de energía, "
+"albaranes de recogida de residuos, lecturas de contadores."
+
+msgid "Worse than the previous measurement"
+msgstr "Peor que la medición anterior"
+
+msgid ""
+"12 months by default, 36 at most. A drill, a desk exercise or a real event "
+"handled counts."
+msgstr ""
+"12 meses por defecto, 36 como máximo. Cuenta un simulacro, un ejercicio de "
+"mesa o un suceso real gestionado."
+
+msgid "Authorities and services to alert"
+msgstr "Autoridades y servicios a los que avisar"
+
+msgid "Choose a crisis scenario you can view."
+msgstr "Elija un escenario de crisis que pueda consultar."
+
+msgid "Choose an environmental aspect you can view."
+msgstr "Elija un aspecto ambiental que pueda consultar."
+
+msgid "Consequences for the environment"
+msgstr "Consecuencias para el medio ambiente"
+
+msgid ""
+"Creates a nonconformity attached to ISO 14001 (clause 8.2) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Crea una no conformidad vinculada a ISO 14001 (apartado 8.2) para seguir la "
+"acción correctiva. Guarde primero sus cambios."
+
+msgid "Crisis scenario of the continuity plan"
+msgstr "Escenario de crisis del plan de continuidad"
+
+msgid ""
+"E.g. fuel spill from the generator tank, leak of refrigerant gas from the "
+"air conditioning, fire in the battery room."
+msgstr ""
+"Ej.: derrame de combustible del depósito del grupo electrógeno, fuga de gas "
+"refrigerante de la climatización, incendio en la sala de baterías."
+
+msgid ""
+"E.g. pollution of soil, water or air, harm to the neighbourhood, polluted "
+"extinguishing water."
+msgstr ""
+"Ej.: contaminación del suelo, del agua o del aire, molestias al vecindario, "
+"aguas de extinción contaminadas."
+
+msgid "Emergency preparedness and response"
+msgstr "Preparación y respuesta ante emergencias"
+
+msgid ""
+"Emergency services, environmental authority, water or waste operator, "
+"neighbours: who, how and with what information."
+msgstr ""
+"Servicios de emergencia, autoridad ambiental, gestor del agua o de residuos, "
+"vecinos: quién, cómo y con qué información."
+
+msgid "Emergency situation"
+msgstr "Situación de emergencia"
+
+msgid "Emergency situations prepared in your entities: %d"
+msgstr "Situaciones de emergencia preparadas en sus entidades: %d"
+
+msgid "Environmental emergency exercises due"
+msgstr "Ejercicios de emergencia ambiental pendientes"
+
+msgid "Environmental emergency situation"
+msgid_plural "Environmental emergency situations"
+msgstr[0] "Situación de emergencia ambiental"
+msgstr[1] "Situaciones de emergencia ambiental"
+
+msgid ""
+"Environmental emergency situations (spill, leak, fire, flood): response "
+"means and actions, who to alert, exercises and lessons learned."
+msgstr ""
+"Situaciones de emergencia ambiental (derrame, fuga, incendio, inundación): "
+"medios y acciones de respuesta, a quién avisar, ejercicios y lecciones "
+"aprendidas."
+
+msgid "Environmental emergency: %s"
+msgstr "Emergencia ambiental: %s"
+
+msgid "Exercise due within 30 days"
+msgstr "Ejercicio previsto en los próximos 30 días"
+
+msgid "Exercise every (months)"
+msgstr "Ejercicio cada (meses)"
+
+msgid "Exercise overdue"
+msgstr "Ejercicio vencido"
+
+msgid "Exercised on time"
+msgstr "Ejercicio al día"
+
+msgid "Exercises and lessons learned"
+msgstr "Ejercicios y lecciones aprendidas"
+
+msgid "Exercises never done or overdue"
+msgstr "Ejercicios nunca realizados o vencidos"
+
+msgid ""
+"For each situation, link the environmental aspect, describe what can happen, "
+"the response equipment and resources, the actions to control the event and "
+"limit its consequences, who triggers and coordinates the response and which "
+"authorities and services to alert. Link the crisis scenario of the "
+"continuity plan when there is one. Test the response regularly, record the "
+"date, the result and the lessons learned, and attach the exercise report in "
+"the Documents tab."
+msgstr ""
+"Para cada situación, vincule el aspecto ambiental y describa lo que puede "
+"ocurrir, los medios de respuesta, las acciones para controlar el suceso y "
+"limitar sus consecuencias, quién activa y coordina la respuesta y a qué "
+"autoridades y servicios avisar. Vincule el escenario de crisis del plan de "
+"continuidad si existe. Pruebe la respuesta con regularidad, registre la "
+"fecha, el resultado y las lecciones aprendidas, y adjunte el informe del "
+"ejercicio en la pestaña Documentos."
+
+msgid "Give the date of the exercise with its result."
+msgstr "Indique la fecha del ejercicio junto con su resultado."
+
+msgid "Give the result of the exercise with its date."
+msgstr "Indique el resultado del ejercicio junto con su fecha."
+
+msgid ""
+"ISO 14001, clause 8.2 (emergency preparedness and response); Seveso III "
+"Directive 2012/18/EU, article 12 and Annex IV (public reference for internal "
+"emergency plans)"
+msgstr ""
+"ISO 14001, apartado 8.2 (preparación y respuesta ante emergencias); "
+"Directiva Seveso III 2012/18/UE, artículo 12 y anexo IV (referencia pública "
+"para los planes de emergencia interiores)"
+
+msgid "Last exercise"
+msgstr "Último ejercicio"
+
+msgid "Last exercise: %1$s, %2$s"
+msgstr "Último ejercicio: %1$s, %2$s"
+
+msgid "Lessons learned: %s"
+msgstr "Lecciones aprendidas: %s"
+
+msgid ""
+"Link an existing nonconformity when an exercise or a real event showed a gap."
+msgstr ""
+"Vincule una no conformidad existente cuando un ejercicio o un suceso real "
+"haya mostrado una carencia."
+
+msgid "Name the emergency situation."
+msgstr "Indique el nombre de la situación de emergencia."
+
+msgid "Next exercise"
+msgstr "Próximo ejercicio"
+
+msgid "Next exercise by %s"
+msgstr "Próximo ejercicio antes del %s"
+
+msgid "Not described yet: %s"
+msgstr "Aún sin describir: %s"
+
+msgid ""
+"Optional: when the situation can also become a crisis for the organisation, "
+"link its scenario from Crisis and continuity."
+msgstr ""
+"Opcional: si la situación también puede convertirse en una crisis para la "
+"organización, vincule su escenario desde Crisis y continuidad."
+
+msgid "Prepare an emergency situation"
+msgstr "Preparar una situación de emergencia"
+
+msgid "Prepare the response to this emergency situation"
+msgstr "Preparar la respuesta a esta situación de emergencia"
+
+msgid "Prepared response"
+msgstr "Respuesta preparada"
+
+msgid ""
+"Prepares the response to the environmental emergencies that can reasonably "
+"happen on your sites, such as a fuel or chemical spill, a leak of "
+"refrigerant gas, a fire and its extinguishing water, or a flood, and keeps "
+"track of the exercises that test this response."
+msgstr ""
+"Prepara la respuesta a las emergencias ambientales que pueden ocurrir "
+"razonablemente en sus sitios, como un derrame de combustible o de producto "
+"químico, una fuga de gas refrigerante, un incendio y sus aguas de extinción "
+"o una inundación, y registra los ejercicios que ponen a prueba esta "
+"respuesta."
+
+msgid "Response actions"
+msgstr "Acciones de respuesta"
+
+msgid "Response did not work"
+msgstr "La respuesta no funcionó"
+
+msgid "Response equipment and resources"
+msgstr "Medios y recursos de respuesta"
+
+msgid "Response partly worked"
+msgstr "La respuesta funcionó parcialmente"
+
+msgid "Response worked as planned"
+msgstr "La respuesta funcionó según lo previsto"
+
+msgid "Responses not fully described"
+msgstr "Respuestas descritas de forma incompleta"
+
+msgid "Result of the last exercise"
+msgstr "Resultado del último ejercicio"
+
+msgid "Significant emergency aspects without a prepared response"
+msgstr "Aspectos de emergencia significativos sin respuesta preparada"
+
+msgid ""
+"The aspect of the register in an emergency situation that this response "
+"covers."
+msgstr ""
+"El aspecto del registro en situación de emergencia que cubre esta respuesta."
+
+msgid "The date of the exercise cannot be in the future."
+msgstr "La fecha del ejercicio no puede ser futura."
+
+msgid "The event, its causes and how it can spread."
+msgstr "El suceso, sus causas y cómo puede propagarse."
+
+msgid "The response is not ready yet. Describe %s."
+msgstr "La respuesta aún no está lista. Describa %s."
+
+msgid "Triggers and coordinates the response"
+msgstr "Activa y coordina la respuesta"
+
+msgid "What can happen"
+msgstr "Lo que puede ocurrir"
+
+msgid ""
+"What to do to control the event and limit its consequences, step by step, "
+"including how people on site are warned."
+msgstr ""
+"Qué hacer para controlar el suceso y limitar sus consecuencias, paso a paso, "
+"incluido cómo se avisa a las personas presentes en el sitio."
+
+msgid ""
+"What worked, what did not, and what changes. Required when the response did "
+"not fully work. Attach the exercise report in the Documents tab."
+msgstr ""
+"Lo que funcionó, lo que no y lo que cambia. Obligatorio si la respuesta no "
+"funcionó del todo. Adjunte el informe del ejercicio en la pestaña Documentos."
+
+msgid ""
+"Where they are and who checks them. E.g. spill kit, retention tray, shut-off "
+"valve, extinguishers."
+msgstr ""
+"Dónde están y quién los revisa. Ej.: kit antiderrames, cubeto de retención, "
+"válvula de corte, extintores."
+
+msgid "Write the lessons learned: the response did not fully work."
+msgstr "Redacte las lecciones aprendidas: la respuesta no funcionó del todo."
+
+msgid "the authorities and services to alert"
+msgstr "las autoridades y servicios a los que avisar"
+
+msgid "the person who triggers and coordinates the response"
+msgstr "la persona que activa y coordina la respuesta"
+
+msgid "the response actions"
+msgstr "las acciones de respuesta"
+
+msgid "the response equipment and resources"
+msgstr "los medios y recursos de respuesta"
+
+msgid "Accident with lost time"
+msgstr "Accidente con baja"
+
+msgid "Accident without lost time"
+msgstr "Accidente sin baja"
+
+msgid "Accidents with lost time x 1,000,000 / hours worked (INRS)."
+msgstr "Accidentes con baja x 1.000.000 / horas trabajadas (INRS)."
+
+msgid "Accidents, incidents and near misses"
+msgstr "Accidentes, incidentes y cuasi accidentes"
+
+msgid "Analysis of the causes"
+msgstr "Análisis de las causas"
+
+msgid "Choose an occupational risk you can view."
+msgstr "Elija un riesgo laboral que pueda ver."
+
+msgid "Commuting accident"
+msgstr "Accidente in itinere"
+
+msgid ""
+"Creates a nonconformity attached to ISO 45001 (clause 10.2) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Crea una no conformidad vinculada a ISO 45001 (apartado 10.2) para seguir la "
+"acción correctiva. Guarde primero sus cambios."
+
+msgid "Dangerous situation reported"
+msgstr "Situación peligrosa notificada"
+
+msgid "Date of the event: %s"
+msgstr "Fecha del suceso: %s"
+
+msgid "Days lost (accidents with lost time)"
+msgstr "Días perdidos (accidentes con baja)"
+
+msgid "Days lost x 1,000 / hours worked (INRS)."
+msgstr "Días perdidos x 1.000 / horas trabajadas (INRS)."
+
+msgid "Days lost"
+msgstr "Días de baja"
+
+msgid "Declaration and lost time"
+msgstr "Declaración y baja"
+
+msgid "Declaration reference"
+msgstr "Referencia de la declaración"
+
+msgid ""
+"E.g. slip on a wet floor in the warehouse, pallet fallen from a rack without "
+"injury."
+msgstr ""
+"P. ej., resbalón en un suelo mojado del almacén, palé caído de una "
+"estantería sin heridos."
+
+msgid "Event: %s"
+msgstr "Suceso: %s"
+
+msgid "Events to analyse, all dates"
+msgstr "Sucesos por analizar, todas las fechas"
+
+msgid "Facts"
+msgstr "Hechos"
+
+msgid "Frequency rate"
+msgstr "Índice de frecuencia"
+
+msgid "Give the hours worked"
+msgstr "Indique las horas trabajadas"
+
+msgid "Hours worked over the period"
+msgstr "Horas trabajadas en el periodo"
+
+msgid ""
+"ISO 45001, clause 10.2 (incident, nonconformity and corrective action); "
+"frequency and severity rates as defined by INRS"
+msgstr ""
+"ISO 45001, apartado 10.2 (incidente, no conformidad y acción correctiva); "
+"índices de frecuencia y gravedad según la definición del INRS"
+
+msgid "Immediate measures"
+msgstr "Medidas inmediatas"
+
+msgid "Incident without injury"
+msgstr "Incidente sin lesiones"
+
+msgid ""
+"Keeps track of the work accidents, incidents without injury, near misses and "
+"dangerous situations of your entities, so that their causes are analysed and "
+"actions prevent them from happening again. Near misses and dangerous "
+"situations are early warnings: record them too."
+msgstr ""
+"Registra los accidentes de trabajo, incidentes sin lesiones, cuasi "
+"accidentes y situaciones peligrosas de sus entidades, para que se analicen "
+"sus causas y las acciones eviten que se repitan. Los cuasi accidentes y las "
+"situaciones peligrosas son señales de alerta: regístrelos también."
+
+msgid ""
+"Near miss: an event that could have injured someone but did not. Dangerous "
+"situation: a hazard noticed before any event."
+msgstr ""
+"Cuasi accidente: un suceso que podría haber herido a alguien pero no lo "
+"hizo. Situación peligrosa: un peligro detectado antes de cualquier suceso."
+
+msgid ""
+"No names and no health information here (nature of the injury, diagnosis): "
+"they stay in the file of the human resources and occupational health "
+"service. Describe the facts and give the reference of the declaration."
+msgstr ""
+"Ningún nombre ni dato de salud aquí (naturaleza de la lesión, diagnóstico): "
+"permanecen en el expediente de recursos humanos y del servicio de salud "
+"laboral. Describa los hechos e indique la referencia de la declaración."
+
+msgid ""
+"Occupational health and safety (ISO 45001): hazards and risks by work unit "
+"with their prevention actions, work accidents, incidents and near misses "
+"with their analysis and the frequency and severity rates."
+msgstr ""
+"Seguridad y salud en el trabajo (ISO 45001): peligros y riesgos por unidad "
+"de trabajo con sus acciones de prevención, accidentes de trabajo, incidentes "
+"y cuasi accidentes con su análisis y los índices de frecuencia y gravedad."
+
+msgid "Only for an accident with lost time: used for the severity rate."
+msgstr "Solo para un accidente con baja: sirve para el índice de gravedad."
+
+msgid "Open the risk: %s"
+msgstr "Abrir el riesgo: %s"
+
+msgid ""
+"Record each event with its date, work unit and the facts, without names or "
+"health information: keep those in the file of the human resources and "
+"occupational health service, and give its reference here. Analyse the "
+"causes, decide the actions, link the risk of the register to update its "
+"assessment, and create a nonconformity when a corrective action is needed. "
+"Give the hours worked to compute the frequency and severity rates. Nothing "
+"is changed automatically."
+msgstr ""
+"Registre cada suceso con su fecha, su unidad de trabajo y los hechos, sin "
+"nombres ni datos de salud: consérvelos en el expediente de recursos humanos "
+"y del servicio de salud laboral, e indique aquí su referencia. Analice las "
+"causas, decida las acciones, vincule el riesgo del registro para actualizar "
+"su evaluación y cree una no conformidad cuando sea necesaria una acción "
+"correctiva. Indique las horas trabajadas para calcular los índices de "
+"frecuencia y gravedad. Nada cambia automáticamente."
+
+msgid ""
+"Reference of the declaration or of the file kept by the human resources, for "
+"an accident."
+msgstr ""
+"Referencia de la declaración o del expediente que lleva recursos humanos, "
+"para un accidente."
+
+msgid "Reported, to analyse"
+msgstr "Notificado, por analizar"
+
+msgid ""
+"Reported: to analyse. Analysed: the causes are recorded and the actions are "
+"in progress. Closed: the actions decided are recorded. The status never "
+"changes by itself."
+msgstr ""
+"Notificado: por analizar. Analizado: las causas están registradas y las "
+"acciones en curso. Cerrado: las acciones decididas están registradas. El "
+"estado nunca cambia solo."
+
+msgid "Severity rate"
+msgstr "Índice de gravedad"
+
+msgid "The date of the event cannot be in the future."
+msgstr "La fecha del suceso no puede estar en el futuro."
+
+msgid ""
+"The facts that led to the event and their causes, looked for with the people "
+"concerned, without seeking someone to blame."
+msgstr ""
+"Los hechos que llevaron al suceso y sus causas, buscados con las personas "
+"afectadas, sin buscar culpables."
+
+msgid ""
+"The risk of the register concerned: update its assessment after the analysis."
+msgstr ""
+"El riesgo del registro afectado: actualice su evaluación tras el análisis."
+
+msgid "Type of event"
+msgstr "Tipo de suceso"
+
+msgid "What happened, where, during which task, without naming anyone."
+msgstr "Qué ocurrió, dónde y durante qué tarea, sin nombrar a nadie."
+
+msgid "What was done at once to make the situation safe."
+msgstr ""
+"Lo que se hizo de inmediato para poner la situación en condiciones seguras."
+
+msgid ""
+"What will be done so that the event does not happen again, by whom and by "
+"when."
+msgstr ""
+"Lo que se hará para que el suceso no se repita, por quién y para cuándo."
+
+msgid "Work accident or incident"
+msgid_plural "Work accidents and incidents"
+msgstr[0] "Accidente o incidente de trabajo"
+msgstr[1] "Accidentes e incidentes de trabajo"
+
+msgid "Work accident or incident: %s"
+msgstr "Accidente o incidente de trabajo: %s"
+
+msgid "Work accidents and incidents to analyse"
+msgstr "Accidentes e incidentes por analizar"
+
+msgid ""
+"Work accidents, incidents, near misses and dangerous situations, with the "
+"analysis of their causes and the frequency and severity rates."
+msgstr ""
+"Accidentes de trabajo, incidentes, cuasi accidentes y situaciones "
+"peligrosas, con el análisis de sus causas y los índices de frecuencia y "
+"gravedad."
+
+msgid "the actions decided"
+msgstr "las acciones decididas"
+
+msgid "the analysis of the causes"
+msgstr "el análisis de las causas"
+
+msgid "1 - Minor (first aid)"
+msgstr "1 - Leve (primeros auxilios)"
+
+msgid "1 - Unlikely"
+msgstr "1 - Improbable"
+
+msgid "2 - Possible"
+msgstr "2 - Posible"
+
+msgid "2 - Significant (lost time)"
+msgstr "2 - Significativa (baja laboral)"
+
+msgid "3 - Likely"
+msgstr "3 - Probable"
+
+msgid "3 - Serious (lasting effects)"
+msgstr "3 - Grave (secuelas duraderas)"
+
+msgid "4 - Almost certain"
+msgstr "4 - Casi seguro"
+
+msgid "4 - Very serious (permanent disability or death)"
+msgstr "4 - Muy grave (incapacidad permanente o muerte)"
+
+msgid ""
+"A team, a workshop, a trade or a work situation in which people are exposed "
+"to the same hazards. E.g. warehouse, service desk, field technicians."
+msgstr ""
+"Un equipo, un taller, un oficio o una situación de trabajo en la que las "
+"personas están expuestas a los mismos peligros. P. ej., almacén, centro de "
+"servicios, técnicos de campo."
+
+msgid "Actions in progress"
+msgstr "Acciones en curso"
+
+msgid "Actions past their due date"
+msgstr "Acciones atrasadas"
+
+msgid "Actions planned"
+msgstr "Acciones previstas"
+
+msgid "Actions planned: %s"
+msgstr "Acciones previstas: %s"
+
+msgid "Avoid the risk"
+msgstr "Evitar el riesgo"
+
+msgid "Biological agents"
+msgstr "Agentes biológicos"
+
+msgid "Chemical products"
+msgstr "Productos químicos"
+
+msgid "Choose a location you can view."
+msgstr "Elija una ubicación que pueda ver."
+
+msgid "Collective protection"
+msgstr "Protección colectiva"
+
+msgid "Combat the risk at source"
+msgstr "Combatir el riesgo en su origen"
+
+msgid "Controlled"
+msgstr "Controlado"
+
+msgid ""
+"Creates a nonconformity attached to ISO 45001 (clause 6.1.2) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Crea una no conformidad vinculada a ISO 45001 (apartado 6.1.2) para seguir "
+"la acción correctiva. Guarde primero sus cambios."
+
+msgid "Current level of the risk: %s"
+msgstr "Nivel actual del riesgo: %s"
+
+msgid "Current level: %s"
+msgstr "Nivel actual: %s"
+
+msgid ""
+"Day the assessment of this risk was last reviewed, with the workers "
+"concerned. Review it at least once a year."
+msgstr ""
+"Día en que la evaluación de este riesgo se revisó por última vez, con los "
+"trabajadores afectados. Revísela al menos una vez al año."
+
+msgid "Describe the risk."
+msgstr "Describa el riesgo."
+
+msgid "Due date of the actions"
+msgstr "Fecha límite de las acciones"
+
+msgid ""
+"E.g. fall when carrying boxes down the stairs, back pain when lifting loads, "
+"stress from customer aggression."
+msgstr ""
+"P. ej., caída al bajar cajas por la escalera, dolor de espalda al levantar "
+"cargas, estrés por la agresividad de clientes."
+
+msgid "Electricity"
+msgstr "Electricidad"
+
+msgid "Exposure situation"
+msgstr "Situación de exposición"
+
+msgid "Falls (same level or from height)"
+msgstr "Caídas (al mismo nivel o en altura)"
+
+msgid "Fire and explosion"
+msgstr "Incendio y explosión"
+
+msgid ""
+"For each work unit, record the risks with the people exposed, rate their "
+"severity and probability, describe the measures in place and the actions "
+"planned with their due date and the person in charge. Prefer avoiding the "
+"risk, then acting at source, substitution and collective protection: "
+"personal protective equipment comes last. Involve the workers and their "
+"representatives. Update each risk at least once a year and after any "
+"significant change or accident. The status never changes by itself."
+msgstr ""
+"Para cada unidad de trabajo, registre los riesgos con las personas "
+"expuestas, valore su gravedad y probabilidad, describa las medidas "
+"existentes y las acciones previstas con su fecha límite y su responsable. "
+"Priorice evitar el riesgo, luego actuar en el origen, la sustitución y la "
+"protección colectiva: los equipos de protección individual van al final. "
+"Implique a los trabajadores y a sus representantes. Actualice cada riesgo al "
+"menos una vez al año y tras cualquier cambio importante o accidente. El "
+"estado nunca cambia solo."
+
+msgid ""
+"From the most to the least effective, following the general principles of "
+"prevention: personal protective equipment comes after collective protection."
+msgstr ""
+"De la más a la menos eficaz, según los principios generales de prevención: "
+"los equipos de protección individual van después de la protección colectiva."
+
+msgid ""
+"Give both the severity and the probability of the residual rating, or "
+"neither."
+msgstr ""
+"Indique a la vez la gravedad y la probabilidad de la valoración residual, o "
+"ninguna de las dos."
+
+msgid "Give the work unit concerned."
+msgstr "Indique la unidad de trabajo afectada."
+
+msgid "Hazard and exposure"
+msgstr "Peligro y exposición"
+
+msgid "Health and safety (ISO 45001)"
+msgstr "Seguridad y salud en el trabajo (ISO 45001)"
+
+msgid "Health and safety, ISO 45001 (occupational hazards and risks)"
+msgstr "Seguridad y salud, ISO 45001 (peligros y riesgos laborales)"
+
+msgid "High occupational risks"
+msgstr "Riesgos laborales elevados"
+
+msgid ""
+"High risk treated only by personal protective equipment: look first for a "
+"way to avoid the risk, act at source or protect collectively."
+msgstr ""
+"Riesgo elevado tratado solo con equipos de protección individual: busque "
+"primero cómo evitar el riesgo, actuar en el origen o proteger de forma "
+"colectiva."
+
+msgid ""
+"ISO 45001, clause 6.1.2 (hazard identification and assessment of risks); in "
+"France, Labour Code articles L. 4121-2 and R. 4121-1 (general principles of "
+"prevention, single risk assessment document)"
+msgstr ""
+"ISO 45001, apartado 6.1.2 (identificación de peligros y evaluación de "
+"riesgos); en Francia, artículos L. 4121-2 y R. 4121-1 del Código del Trabajo "
+"(principios generales de prevención, documento único de evaluación de "
+"riesgos)"
+
+msgid "Identified, to treat"
+msgstr "Identificado, por tratar"
+
+msgid ""
+"Identified: to treat. Actions in progress: actions planned with a due date. "
+"Controlled: measures in place and residual rating given. The status never "
+"changes by itself."
+msgstr ""
+"Identificado: por tratar. Acciones en curso: acciones previstas con fecha "
+"límite. Controlado: medidas existentes y valoración residual indicadas. El "
+"estado nunca cambia solo."
+
+msgid "Initial rating"
+msgstr "Valoración inicial"
+
+msgid "Initial score: %d / 16"
+msgstr "Puntuación inicial: %d / 16"
+
+msgid ""
+"Link an existing nonconformity when a measure is missing or an action was "
+"not carried out."
+msgstr ""
+"Vincule una no conformidad existente cuando falte una medida o no se haya "
+"realizado una acción."
+
+msgid ""
+"Lists the occupational hazards and risks of your entities by work unit, with "
+"their rating before and after the measures in place and the prevention "
+"actions planned. In France, this register can serve as the single risk "
+"assessment document: export the list in CSV or PDF to obtain the inventory "
+"by work unit."
+msgstr ""
+"Enumera los peligros y riesgos laborales de sus entidades por unidad de "
+"trabajo, con su valoración antes y después de las medidas existentes y las "
+"acciones de prevención previstas. En Francia, este registro puede servir "
+"como documento único de evaluación de riesgos: exporte la lista en CSV o PDF "
+"para obtener el inventario por unidad de trabajo."
+
+msgid "Machines and tools"
+msgstr "Máquinas y herramientas"
+
+msgid "Manual handling and postures"
+msgstr "Manipulación manual y posturas"
+
+msgid "Measures in place and residual rating"
+msgstr "Medidas existentes y valoración residual"
+
+msgid "Measures in place"
+msgstr "Medidas existentes"
+
+msgid "Measures in place: %s"
+msgstr "Medidas existentes: %s"
+
+msgid ""
+"Next update expected by %s, and after any significant change or accident."
+msgstr ""
+"Próxima actualización prevista a más tardar el %s, y tras cualquier cambio "
+"importante o accidente."
+
+msgid "Noise, vibration, heat, cold, radiation"
+msgstr "Ruido, vibraciones, calor, frío, radiaciones"
+
+msgid "Not rated yet"
+msgstr "Aún sin valorar"
+
+msgid "Not updated for more than %d months"
+msgstr "Sin actualizar desde hace más de %d meses"
+
+msgid "Occupational hazards and risks"
+msgstr "Peligros y riesgos laborales"
+
+msgid "Occupational risk"
+msgid_plural "Occupational risks"
+msgstr[0] "Riesgo laboral"
+msgstr[1] "Riesgos laborales"
+
+msgid "Occupational risk: %s"
+msgstr "Riesgo laboral: %s"
+
+msgid "Optional: the GLPI location of the work unit."
+msgstr "Opcional: la ubicación de GLPI de la unidad de trabajo."
+
+msgid "Organisation, instructions and training"
+msgstr "Organización, instrucciones y formación"
+
+msgid "People exposed"
+msgstr "Personas expuestas"
+
+msgid "Person in charge of the actions"
+msgstr "Responsable de las acciones"
+
+msgid "Personal protective equipment"
+msgstr "Equipos de protección individual"
+
+msgid "Prevention actions"
+msgstr "Acciones de prevención"
+
+msgid "Psychosocial risks (workload, violence, isolation)"
+msgstr "Riesgos psicosociales (carga de trabajo, violencia, aislamiento)"
+
+msgid "Record a risk"
+msgstr "Registrar un riesgo"
+
+msgid "Replace what is dangerous by what is less dangerous"
+msgstr "Sustituir lo peligroso por lo que entrañe poco o ningún peligro"
+
+msgid "Residual score: %d / 16"
+msgstr "Puntuación residual: %d / 16"
+
+msgid "Residual severity"
+msgstr "Gravedad residual"
+
+msgid "Risks recorded in your entities: %d"
+msgstr "Riesgos registrados en sus entidades: %d"
+
+msgid "The date of the last update cannot be in the future."
+msgstr "La fecha de la última actualización no puede estar en el futuro."
+
+msgid ""
+"The residual rating cannot be higher than the initial rating: measures do "
+"not increase a risk."
+msgstr ""
+"La valoración residual no puede superar la inicial: las medidas no aumentan "
+"un riesgo."
+
+msgid ""
+"The risk that remains with the measures in place. Required to set the risk "
+"as controlled."
+msgstr ""
+"El riesgo que permanece con las medidas existentes. Necesaria para marcar el "
+"riesgo como controlado."
+
+msgid "Traffic and travel (vehicles, road)"
+msgstr "Circulación y desplazamientos (vehículos, carretera)"
+
+msgid "Type of hazard"
+msgstr "Tipo de peligro"
+
+msgid "Type of measure planned"
+msgstr "Tipo de medida prevista"
+
+msgid "Update overdue"
+msgstr "Actualización atrasada"
+
+msgid ""
+"What already reduces the risk: equipment, guards, procedures, training, "
+"protective equipment."
+msgstr ""
+"Lo que ya reduce el riesgo: equipos, resguardos, procedimientos, formación, "
+"equipos de protección."
+
+msgid "What will be done to reduce the risk further, and how."
+msgstr "Lo que se hará para reducir más el riesgo, y cómo."
+
+msgid "When and how people are exposed: task, frequency, duration, conditions."
+msgstr ""
+"Cuándo y cómo están expuestas las personas: tarea, frecuencia, duración, "
+"condiciones."
+
+msgid ""
+"Without taking the measures in place into account. Score = severity x "
+"probability: high from 9, medium from 4. This grid is a default choice: "
+"adapt the way you use it to your organisation."
+msgstr ""
+"Sin tener en cuenta las medidas existentes. Puntuación = gravedad x "
+"probabilidad: elevado desde 9, medio desde 4. Esta escala es una opción por "
+"defecto: adapte su uso a su organización."
+
+msgid "Work unit"
+msgstr "Unidad de trabajo"
+
+msgid "Work unit: %s"
+msgstr "Unidad de trabajo: %s"
+
+msgid "the actions planned"
+msgstr "las acciones previstas"
+
+msgid "the due date of the actions"
+msgstr "la fecha límite de las acciones"
+
+msgid "the measures in place"
+msgstr "las medidas existentes"
+
+msgid "the residual rating"
+msgstr "la valoración residual"
+
+msgid "My policies"
+msgstr "Mis políticas"
+
+msgid "%d policy"
+msgid_plural "%d policies"
+msgstr[0] "%d política"
+msgstr[1] "%d políticas"
+
+msgid ""
+"The approved policies your organisation has sent you, in their version in "
+"force. You can come back here at any time to read them again. To confirm "
+"that you have read a policy, use \"Policies to read\"."
+msgstr ""
+"Las políticas aprobadas que su organización le ha enviado, en su versión "
+"vigente. Puede volver aquí en cualquier momento para releerlas. Para "
+"confirmar que ha leído una política, utilice «Políticas por leer»."
+
+msgid "Search by code or name"
+msgstr "Buscar por código o nombre"
+
+msgid "For example: POL-SI-001 or encryption"
+msgstr "Por ejemplo: POL-SI-001 o cifrado"
+
+msgid "Show all my policies"
+msgstr "Mostrar todas mis políticas"
+
+msgid ""
+"No policy has been sent to you yet. When your organisation sends you a "
+"policy to read, it appears in \"Policies to read\", then stays here."
+msgstr ""
+"Todavía no se le ha enviado ninguna política. Cuando su organización le "
+"envíe una política para leer, aparecerá en «Políticas por leer» y luego "
+"permanecerá aquí."
+
+msgid "%1$d of %2$d policies match \"%3$s\""
+msgstr "%1$d de %2$d políticas coinciden con «%3$s»"
+
+msgid ""
+"None of your policies matches this search. Check the code or try another "
+"word of the name."
+msgstr ""
+"Ninguna de sus políticas coincide con esta búsqueda. Compruebe el código o "
+"pruebe otra palabra del nombre."
+
+msgid "Confirmed on %s"
+msgstr "Confirmada el %s"
+
+msgid "Open \"Policies to read\" to confirm"
+msgstr "Abrir «Políticas por leer» para confirmar"
+
+msgid "To confirm by %s"
+msgstr "Por confirmar antes del %s"
+
+msgid "Not confirmed"
+msgstr "No confirmada"
+
+msgid "Read the policy"
+msgstr "Leer la política"
+
+msgid "No text or document is available for this policy: ask its owner."
+msgstr ""
+"No hay texto ni documento disponible para esta política: consulte a su "
+"responsable."
+
+msgid "Earlier versions you confirmed:"
+msgstr "Versiones anteriores que confirmó:"
+
+msgid "Version %1$s on %2$s"
+msgstr "Versión %1$s el %2$s"
+
+msgid "All my policies"
+msgstr "Todas mis políticas"
+
+msgid ""
+"Optional short reference, unique, for example POL-SI-001. The people who "
+"receive the policy can find it by this code in \"My policies\"."
+msgstr ""
+"Referencia corta opcional y única, por ejemplo POL-SI-001. Las personas que "
+"reciben la política pueden encontrarla con este código en «Mis políticas»."
+
+msgid ""
+"The code must be short (%d characters at most) and contain only letters, "
+"digits, dashes, dots, underscores or slashes, for example POL-SI-001."
+msgstr ""
+"El código debe ser corto (%d caracteres como máximo) y contener solo letras, "
+"cifras, guiones, puntos, guiones bajos o barras, por ejemplo POL-SI-001."
+
+msgid "The code %s is already used by another policy: choose another one."
+msgstr "El código %s ya lo utiliza otra política: elija otro."
+
+msgid ""
+"Lets you find and read again, at any time, the policies your organisation "
+"has sent you, without needing any right on the plugin."
+msgstr ""
+"Permite encontrar y releer en cualquier momento las políticas que su "
+"organización le ha enviado, sin necesidad de ningún derecho sobre el plugin."
+
+msgid ""
+"Search a policy by its code or by a word of its name, then open it to read "
+"the approved version in force. Only the policies sent to you are listed; "
+"withdrawn policies no longer appear."
+msgstr ""
+"Busque una política por su código o por una palabra de su nombre y ábrala "
+"para leer la versión aprobada vigente. Solo se muestran las políticas que se "
+"le han enviado; las políticas retiradas ya no aparecen."
+
+msgid "ISO/IEC 27001, controls A.5.1 and A.6.3"
+msgstr "ISO/IEC 27001, controles A.5.1 y A.6.3"
+
+msgid ""
+"%1$d back after a fix confirmed by the inventory (regression) over %2$d days"
+msgstr ""
+"%1$d reaparecidas tras una corrección confirmada por el inventario "
+"(regresión) en %2$d días"
+
+msgid "%d no longer found but not yet confirmed fixed by a recent inventory"
+msgstr ""
+"%d ya no encontradas pero aún no confirmadas como corregidas por un "
+"inventario reciente"
+
+msgid ""
+"Each asset that carried the vulnerable version must send an inventory newer "
+"than the last finding and less than %d days old (or be removed from GLPI). "
+"Until then the vulnerability stays open and its deadline keeps running."
+msgstr ""
+"Cada activo que tenía la versión vulnerable debe enviar un inventario "
+"posterior a la última constatación y de menos de %d días (o ser retirado de "
+"GLPI). Hasta entonces la vulnerabilidad sigue abierta y su plazo sigue "
+"corriendo."
+
+msgid "%d fix(es) awaiting confirmation by a recent inventory"
+msgstr ""
+"%d corrección(es) pendiente(s) de confirmación por un inventario reciente"
+
+msgid "%1$d regression(s) over %2$d days: back after a confirmed fix"
+msgstr ""
+"%1$d regresión(es) en %2$d días: reaparecidas tras una corrección confirmada"
+
+msgid ""
+"The deadline runs from the first detection by the plugin. A vulnerability "
+"counts as fixed only when a recent inventory of each asset concerned shows "
+"it is gone; if the vulnerable version is still installed but the source no "
+"longer lists it, it is closed without counting as fixed. A waiver in "
+"progress replaces the deadline by its end date. Nothing is changed "
+"automatically."
+msgstr ""
+"El plazo corre desde la primera detección por el plugin. Una vulnerabilidad "
+"solo cuenta como corregida cuando un inventario reciente de cada activo "
+"afectado muestra que ha desaparecido; si la versión vulnerable sigue "
+"instalada pero la fuente ya no la incluye, se cierra sin contar como "
+"corregida. Una excepción en curso sustituye el vencimiento por su fecha de "
+"fin. No se modifica nada automáticamente."
+
+msgid ""
+"The vulnerable version came back after an inventory had confirmed the fix "
+"(%d time(s))."
+msgstr ""
+"La versión vulnerable reapareció después de que un inventario confirmara la "
+"corrección (%d vez/veces)."
+
+msgid "Regression on %s"
+msgstr "Regresión el %s"
+
+msgid "EPSS percentile"
+msgstr "Percentil EPSS"
+
+msgid "CISA KEV due date"
+msgstr "Vencimiento CISA KEV"
+
+msgid "Remediation level"
+msgstr "Nivel de corrección"
+
+msgid "Remediation status"
+msgstr "Estado de la corrección"
+
+msgid "First detected"
+msgstr "Primera detección"
+
+msgid "Regression"
+msgstr "Regresión"
+
+msgid ""
+"Every vulnerability of the list, not only the ones shown, with its CVSS, "
+"EPSS and CISA KEV signals and its remediation state, with the filters shown."
+msgstr ""
+"Todas las vulnerabilidades de la lista, no solo las mostradas, con sus "
+"señales CVSS, EPSS y CISA KEV y su estado de corrección, según los filtros "
+"mostrados."
+
+msgid "EDR coverage"
+msgstr "Cobertura EDR"
+
+msgid "EDR coverage of the fleet (%)"
+msgstr "Cobertura EDR del parque (%)"
+
+msgid "Inactive agent"
+msgstr "Agente inactivo"
+
+msgid "No EDR agent"
+msgstr "Sin agente EDR"
+
+msgid ""
+"Shows which computers are protected by an active EDR agent, whatever the "
+"vendor: SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon and "
+"Microsoft Defender for Endpoint, as read by their read-only connectors. "
+"Lists the computers without an agent and those whose agent is no longer "
+"active."
+msgstr ""
+"Muestra qué ordenadores están protegidos por un agente EDR activo, sea cual "
+"sea el fabricante: SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike "
+"Falcon y Microsoft Defender for Endpoint, tal como los leen sus conectores "
+"de solo lectura. Enumera los ordenadores sin agente y aquellos cuyo agente "
+"ya no está activo."
+
+msgid ""
+"Set up at least one EDR connector in the plugin configuration (Connectors "
+"tab) and start a reading. Then deploy the agent on the computers without one "
+"and check those whose agent is inactive. Nothing is ever sent to the "
+"vendors. Record the result as an effectiveness test of the control to keep "
+"the evidence."
+msgstr ""
+"Configure al menos un conector EDR en la configuración del plugin (pestaña "
+"Conectores) e inicie una lectura. Después, despliegue el agente en los "
+"ordenadores que no lo tienen y revise aquellos cuyo agente está inactivo. "
+"Nunca se envía nada a los fabricantes. Registre el resultado como prueba de "
+"eficacia del control para conservar la evidencia."
+
+msgid "ISO/IEC 27001, controls A.8.7 and A.8.16"
+msgstr "ISO/IEC 27001, controles A.8.7 y A.8.16"
+
+msgid "No EDR source has been read yet."
+msgstr "Todavía no se ha leído ninguna fuente EDR."
+
+msgid ""
+"Set up a read-only EDR connector (SentinelOne, Sophos Central, ESET PROTECT, "
+"CrowdStrike Falcon) or Microsoft Defender for Endpoint, then start a "
+"reading: the coverage of the fleet appears here."
+msgstr ""
+"Configure un conector EDR de solo lectura (SentinelOne, Sophos Central, ESET "
+"PROTECT, CrowdStrike Falcon) o Microsoft Defender for Endpoint y, a "
+"continuación, inicie una lectura: la cobertura del parque aparece aquí."
+
+msgid "Open the connectors"
+msgstr "Abrir los conectores"
+
+msgid "Computers protected by an active EDR agent"
+msgstr "Ordenadores protegidos por un agente EDR activo"
+
+msgid "%1$d of %2$d computers"
+msgstr "%1$d de %2$d ordenadores"
+
+msgid "Computers without an EDR agent"
+msgstr "Ordenadores sin agente EDR"
+
+msgid "Computers whose EDR agent is inactive"
+msgstr "Ordenadores cuyo agente EDR está inactivo"
+
+msgid "EDR sources read"
+msgstr "Fuentes EDR leídas"
+
+msgid "EDR sources"
+msgstr "Fuentes EDR"
+
+msgid "EDR alerts to review"
+msgstr "Alertas EDR por revisar"
+
+msgid "Active agents"
+msgstr "Agentes activos"
+
+msgid "Computers covered"
+msgstr "Ordenadores cubiertos"
+
+msgid "Already read"
+msgstr "Ya leída"
+
+msgid "Computers without an active EDR agent"
+msgstr "Ordenadores sin agente EDR activo"
+
+msgid "Every computer has an active EDR agent."
+msgstr "Todos los ordenadores tienen un agente EDR activo."
+
+msgid "Last seen by the console"
+msgstr "Visto por última vez por la consola"
+
+msgid "%1$d computers listed out of %2$d."
+msgstr "%1$d ordenadores listados de %2$d."
