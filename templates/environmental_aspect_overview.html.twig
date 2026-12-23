@@ -1,0 +1,49 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1506 (lot 1) : indicateurs du registre des aspects environnementaux au-dessus de la liste :
+   aspects significatifs, significatifs à traiter, situations d'urgence, actions en retard.
+   Voir EnvironmentalAspect::showOverview(). #}
+{% set tiles = [
+   {'count': counts.significant, 'label': __('Significant aspects', 'grcmanager'), 'icon': 'ti-alert-triangle', 'color': counts.significant > 0 ? 'red' : 'green', 'url': significant_url},
+   {'count': counts.needs_action, 'label': __('Significant, without effective control or planned action', 'grcmanager'), 'icon': 'ti-list-check', 'color': counts.needs_action > 0 ? 'orange' : 'green', 'url': ''},
+   {'count': counts.emergency, 'label': __('Emergency situations identified', 'grcmanager'), 'icon': 'ti-urgent', 'color': 'blue', 'url': emergency_url},
+   {'count': counts.actions_overdue, 'label': __('Actions past their due date', 'grcmanager'), 'icon': 'ti-clock-exclamation', 'color': counts.actions_overdue > 0 ? 'red' : 'green', 'url': ''},
+] %}
+<section id="grc-environmental-aspects" class="mb-3" aria-label="{{ __('Environmental aspects and impacts', 'grcmanager') }}">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <span class="text-muted">{{ __('Aspects recorded in your entities: %d', 'grcmanager')|format(counts.total) }}</span>
+      {% if add_url %}
+         <a class="btn btn-primary ms-auto" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Record an aspect', 'grcmanager') }}</a>
+      {% endif %}
+   </div>
+   <div class="row row-cards">
+      {% for tile in tiles %}
+         <div class="col-sm-6 col-lg-3">
+            {% set body %}
+               <span class="avatar bg-{{ tile.color }}-lt me-3"><i class="ti {{ tile.icon }}" aria-hidden="true"></i></span>
+               <span>
+                  <span class="d-block fw-bold fs-3">{{ tile.count }}</span>
+                  <span class="d-block small">{{ tile.label }}</span>
+               </span>
+            {% endset %}
+            {% if tile.url %}
+               <a class="card card-sm card-link text-reset h-100" href="{{ tile.url }}"><span class="card-body d-flex align-items-center">{{ body }}</span></a>
+            {% else %}
+               <div class="card card-sm h-100"><div class="card-body d-flex align-items-center">{{ body }}</div></div>
+            {% endif %}
+         </div>
+      {% endfor %}
+   </div>
+</section>

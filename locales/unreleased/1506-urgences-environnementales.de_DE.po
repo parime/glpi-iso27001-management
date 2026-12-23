@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "12 months by default, 36 at most. A drill, a desk exercise or a real event handled counts."
+msgstr "Standardmäßig 12 Monate, höchstens 36. Es zählen eine praktische Übung, eine Planübung oder ein tatsächlich bewältigtes Ereignis."
+
+msgid "Authorities and services to alert"
+msgstr "Zu alarmierende Behörden und Stellen"
+
+msgid "Choose a crisis scenario you can view."
+msgstr "Wählen Sie ein Krisenszenario, das Sie einsehen dürfen."
+
+msgid "Choose an environmental aspect you can view."
+msgstr "Wählen Sie einen Umweltaspekt, den Sie einsehen dürfen."
+
+msgid "Consequences for the environment"
+msgstr "Folgen für die Umwelt"
+
+msgid "Creates a nonconformity attached to ISO 14001 (clause 8.2) to follow the corrective action. Save your changes first."
+msgstr "Erstellt eine Nichtkonformität zu ISO 14001 (Abschnitt 8.2), um die Korrekturmaßnahme zu verfolgen. Speichern Sie zuerst Ihre Änderungen."
+
+msgid "Crisis scenario of the continuity plan"
+msgstr "Krisenszenario des Kontinuitätsplans"
+
+msgid "E.g. fuel spill from the generator tank, leak of refrigerant gas from the air conditioning, fire in the battery room."
+msgstr "Z. B. Kraftstoffaustritt aus dem Tank des Notstromaggregats, Kältemittelleck der Klimaanlage, Brand im Batterieraum."
+
+msgid "E.g. pollution of soil, water or air, harm to the neighbourhood, polluted extinguishing water."
+msgstr "Z. B. Verschmutzung von Boden, Wasser oder Luft, Beeinträchtigung der Nachbarschaft, verunreinigtes Löschwasser."
+
+msgid "Emergency preparedness and response"
+msgstr "Notfallvorsorge und Gefahrenabwehr"
+
+msgid "Emergency services, environmental authority, water or waste operator, neighbours: who, how and with what information."
+msgstr "Rettungsdienste, Umweltbehörde, Wasser- oder Entsorgungsbetrieb, Nachbarn: wer, wie und mit welchen Informationen."
+
+msgid "Emergency situation"
+msgstr "Notfall"
+
+msgid "Emergency situations prepared in your entities: %d"
+msgstr "In Ihren Einheiten vorbereitete Notfälle: %d"
+
+msgid "Environmental emergency exercises due"
+msgstr "Fällige Übungen für Umweltnotfälle"
+
+msgid "Environmental emergency situation"
+msgid_plural "Environmental emergency situations"
+msgstr[0] "Umweltnotfall"
+msgstr[1] "Umweltnotfälle"
+
+msgid "Environmental emergency situations (spill, leak, fire, flood): response means and actions, who to alert, exercises and lessons learned."
+msgstr "Umweltnotfälle (Austritt, Leck, Brand, Hochwasser): Einsatzmittel und Maßnahmen, wer zu alarmieren ist, Übungen und Erkenntnisse."
+
+msgid "Environmental emergency: %s"
+msgstr "Umweltnotfall: %s"
+
+msgid "Environmental management (ISO 14001): environmental aspects and impacts with their significance, and the preparation of the response to environmental emergencies with its exercises."
+msgstr "Umweltmanagement (ISO 14001): Umweltaspekte und -auswirkungen mit ihrer Bedeutung sowie die Vorbereitung der Reaktion auf Umweltnotfälle mit ihren Übungen."
+
+msgid "Exercise due within 30 days"
+msgstr "Übung innerhalb von 30 Tagen fällig"
+
+msgid "Exercise every (months)"
+msgstr "Übung alle (Monate)"
+
+msgid "Exercise overdue"
+msgstr "Übung überfällig"
+
+msgid "Exercised on time"
+msgstr "Übung fristgerecht"
+
+msgid "Exercises and lessons learned"
+msgstr "Übungen und Erkenntnisse"
+
+msgid "Exercises never done or overdue"
+msgstr "Nie durchgeführte oder überfällige Übungen"
+
+msgid "For each situation, link the environmental aspect, describe what can happen, the response equipment and resources, the actions to control the event and limit its consequences, who triggers and coordinates the response and which authorities and services to alert. Link the crisis scenario of the continuity plan when there is one. Test the response regularly, record the date, the result and the lessons learned, and attach the exercise report in the Documents tab."
+msgstr "Verknüpfen Sie für jeden Notfall den Umweltaspekt und beschreiben Sie, was passieren kann, die Einsatzmittel, die Maßnahmen zur Beherrschung des Ereignisses und zur Begrenzung seiner Folgen, wer die Reaktion auslöst und koordiniert und welche Behörden und Stellen zu alarmieren sind. Verknüpfen Sie das Krisenszenario des Kontinuitätsplans, falls vorhanden. Testen Sie die Reaktion regelmäßig, erfassen Sie Datum, Ergebnis und Erkenntnisse und hängen Sie den Übungsbericht im Register Dokumente an."
+
+msgid "Give the date of the exercise with its result."
+msgstr "Geben Sie zum Ergebnis auch das Datum der Übung an."
+
+msgid "Give the result of the exercise with its date."
+msgstr "Geben Sie zum Datum auch das Ergebnis der Übung an."
+
+msgid "ISO 14001, clause 8.2 (emergency preparedness and response); Seveso III Directive 2012/18/EU, article 12 and Annex IV (public reference for internal emergency plans)"
+msgstr "ISO 14001, Abschnitt 8.2 (Notfallvorsorge und Gefahrenabwehr); Seveso-III-Richtlinie 2012/18/EU, Artikel 12 und Anhang IV (öffentliche Referenz für interne Notfallpläne)"
+
+msgid "Last exercise"
+msgstr "Letzte Übung"
+
+msgid "Last exercise: %1$s, %2$s"
+msgstr "Letzte Übung: %1$s, %2$s"
+
+msgid "Lessons learned: %s"
+msgstr "Erkenntnisse: %s"
+
+msgid "Link an existing nonconformity when an exercise or a real event showed a gap."
+msgstr "Verknüpfen Sie eine bestehende Nichtkonformität, wenn eine Übung oder ein tatsächliches Ereignis eine Lücke gezeigt hat."
+
+msgid "Name the emergency situation."
+msgstr "Benennen Sie den Notfall."
+
+msgid "Next exercise"
+msgstr "Nächste Übung"
+
+msgid "Next exercise by %s"
+msgstr "Nächste Übung bis %s"
+
+msgid "Not described yet: %s"
+msgstr "Noch nicht beschrieben: %s"
+
+msgid "Optional: when the situation can also become a crisis for the organisation, link its scenario from Crisis and continuity."
+msgstr "Optional: Wenn der Notfall auch zu einer Krise für die Organisation werden kann, verknüpfen Sie sein Szenario aus Krise und Kontinuität."
+
+msgid "Prepare an emergency situation"
+msgstr "Notfall vorbereiten"
+
+msgid "Prepare the response to this emergency situation"
+msgstr "Reaktion auf diesen Notfall vorbereiten"
+
+msgid "Prepared response"
+msgstr "Vorbereitete Reaktion"
+
+msgid "Prepares the response to the environmental emergencies that can reasonably happen on your sites, such as a fuel or chemical spill, a leak of refrigerant gas, a fire and its extinguishing water, or a flood, and keeps track of the exercises that test this response."
+msgstr "Bereitet die Reaktion auf Umweltnotfälle vor, die an Ihren Standorten vernünftigerweise eintreten können, etwa ein Austritt von Kraftstoff oder Chemikalien, ein Kältemittelleck, ein Brand mit Löschwasser oder ein Hochwasser, und dokumentiert die Übungen, mit denen diese Reaktion geprüft wird."
+
+msgid "Response actions"
+msgstr "Abwehrmaßnahmen"
+
+msgid "Response did not work"
+msgstr "Die Reaktion hat nicht funktioniert"
+
+msgid "Response equipment and resources"
+msgstr "Einsatzmittel und Ressourcen"
+
+msgid "Response partly worked"
+msgstr "Die Reaktion hat teilweise funktioniert"
+
+msgid "Response worked as planned"
+msgstr "Die Reaktion hat wie geplant funktioniert"
+
+msgid "Responses not fully described"
+msgstr "Unvollständig beschriebene Reaktionen"
+
+msgid "Result of the last exercise"
+msgstr "Ergebnis der letzten Übung"
+
+msgid "Significant emergency aspects without a prepared response"
+msgstr "Bedeutende Notfallaspekte ohne vorbereitete Reaktion"
+
+msgid "The aspect of the register in an emergency situation that this response covers."
+msgstr "Der Aspekt des Registers im Notfall, den diese Reaktion abdeckt."
+
+msgid "The date of the exercise cannot be in the future."
+msgstr "Das Datum der Übung darf nicht in der Zukunft liegen."
+
+msgid "The event, its causes and how it can spread."
+msgstr "Das Ereignis, seine Ursachen und wie es sich ausbreiten kann."
+
+msgid "The response is not ready yet. Describe %s."
+msgstr "Die Reaktion ist noch nicht bereit. Beschreiben Sie %s."
+
+msgid "Triggers and coordinates the response"
+msgstr "Löst die Reaktion aus und koordiniert sie"
+
+msgid "What can happen"
+msgstr "Was passieren kann"
+
+msgid "What to do to control the event and limit its consequences, step by step, including how people on site are warned."
+msgstr "Was zu tun ist, um das Ereignis zu beherrschen und seine Folgen zu begrenzen, Schritt für Schritt, einschließlich der Warnung der Personen vor Ort."
+
+msgid "What worked, what did not, and what changes. Required when the response did not fully work. Attach the exercise report in the Documents tab."
+msgstr "Was funktioniert hat, was nicht und was sich ändert. Pflicht, wenn die Reaktion nicht vollständig funktioniert hat. Hängen Sie den Übungsbericht im Register Dokumente an."
+
+msgid "Where they are and who checks them. E.g. spill kit, retention tray, shut-off valve, extinguishers."
+msgstr "Wo sie sich befinden und wer sie prüft. Z. B. Ölbindemittel-Set, Auffangwanne, Absperrventil, Feuerlöscher."
+
+msgid "Write the lessons learned: the response did not fully work."
+msgstr "Halten Sie die Erkenntnisse fest: Die Reaktion hat nicht vollständig funktioniert."
+
+msgid "the authorities and services to alert"
+msgstr "die zu alarmierenden Behörden und Stellen"
+
+msgid "the person who triggers and coordinates the response"
+msgstr "die Person, die die Reaktion auslöst und koordiniert"
+
+msgid "the response actions"
+msgstr "die Abwehrmaßnahmen"
+
+msgid "the response equipment and resources"
+msgstr "die Einsatzmittel und Ressourcen"

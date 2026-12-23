@@ -1,0 +1,49 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1506 (lot 2) : indicateurs des situations d'urgence environnementales au-dessus de la liste :
+   exercices jamais faits ou en retard, fiches incomplètes, aspects significatifs en situation d'urgence
+   sans réponse préparée. Voir EnvironmentalEmergency::showOverview(). #}
+{% set due = counts.never + counts.overdue %}
+{% set tiles = [
+   {'count': due, 'label': __('Exercises never done or overdue', 'grcmanager'), 'icon': 'ti-calendar-exclamation', 'color': due > 0 ? 'red' : 'green', 'url': due_url},
+   {'count': counts.not_ready, 'label': __('Responses not fully described', 'grcmanager'), 'icon': 'ti-list-details', 'color': counts.not_ready > 0 ? 'orange' : 'green', 'url': ''},
+   {'count': counts.uncovered, 'label': __('Significant emergency aspects without a prepared response', 'grcmanager'), 'icon': 'ti-leaf', 'color': counts.uncovered > 0 ? 'orange' : 'green', 'url': counts.uncovered > 0 ? aspects_url : ''},
+] %}
+<section id="grc-environmental-emergencies" class="mb-3" aria-label="{{ __('Emergency preparedness and response', 'grcmanager') }}">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <span class="text-muted">{{ __('Emergency situations prepared in your entities: %d', 'grcmanager')|format(counts.total) }}</span>
+      {% if add_url %}
+         <a class="btn btn-primary ms-auto" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Prepare an emergency situation', 'grcmanager') }}</a>
+      {% endif %}
+   </div>
+   <div class="row row-cards">
+      {% for tile in tiles %}
+         <div class="col-sm-6 col-lg-4">
+            {% set body %}
+               <span class="avatar bg-{{ tile.color }}-lt me-3"><i class="ti {{ tile.icon }}" aria-hidden="true"></i></span>
+               <span>
+                  <span class="d-block fw-bold fs-3">{{ tile.count }}</span>
+                  <span class="d-block small">{{ tile.label }}</span>
+               </span>
+            {% endset %}
+            {% if tile.url %}
+               <a class="card card-sm card-link text-reset h-100" href="{{ tile.url }}"><span class="card-body d-flex align-items-center">{{ body }}</span></a>
+            {% else %}
+               <div class="card card-sm h-100"><div class="card-body d-flex align-items-center">{{ body }}</div></div>
+            {% endif %}
+         </div>
+      {% endfor %}
+   </div>
+</section>
