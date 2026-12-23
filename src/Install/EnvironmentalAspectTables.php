@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
@@ -83,7 +84,8 @@ final class EnvironmentalAspectTables implements FeatureTables
             return;
         }
         $definitions = array_map(
-            static fn (string $column, string $sql): string => sprintf('`%s` %s', $column, str_replace('%u', $keySign, $sql)),
+            static fn (string $column, string $sql): string
+                => sprintf('`%s` %s', $column, str_replace('%u', $keySign, $sql)),
             array_keys(self::COLUMNS),
             self::COLUMNS
         );

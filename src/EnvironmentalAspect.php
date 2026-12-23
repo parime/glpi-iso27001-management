@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
@@ -245,7 +246,10 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
                 ComplianceObligation::class,
                 __('Choose a compliance obligation you can view.', 'grcmanager'),
             ],
-            'nonconformities_id'       => [Nonconformity::class, __('Choose a nonconformity you can view.', 'grcmanager')],
+            'nonconformities_id'       => [
+                Nonconformity::class,
+                __('Choose a nonconformity you can view.', 'grcmanager'),
+            ],
         ];
         foreach ($links as $field => [$itemtype, $refusal]) {
             if ($this->linksUnreadable($input, $field, $itemtype)) {
@@ -320,7 +324,11 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
         ];
         $missing = array_map(static fn (string $key): string => $needed[$key], Rules::missing($merged));
 
-        return $missing === [] ? '' : sprintf(__('To set this status, give %s.', 'grcmanager'), implode(', ', $missing));
+        if ($missing === []) {
+            return '';
+        }
+
+        return sprintf(__('To set this status, give %s.', 'grcmanager'), implode(', ', $missing));
     }
 
     // ------------------------------------------------------------------
@@ -351,7 +359,11 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
             __('Control: %s', 'grcmanager'),
             self::controlLabels()[Rules::control($fields['control_level'] ?? '')]
         );
-        foreach (['impact' => __('Impact: %s', 'grcmanager'), 'existing_controls' => __('Controls in place: %s', 'grcmanager')] as $field => $format) {
+        $texts = [
+            'impact'            => __('Impact: %s', 'grcmanager'),
+            'existing_controls' => __('Controls in place: %s', 'grcmanager'),
+        ];
+        foreach ($texts as $field => $format) {
             $text = trim((string) ($fields[$field] ?? ''));
             if ($text !== '') {
                 $lines[] = sprintf($format, $text);
@@ -413,7 +425,10 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
             'significant'        => $significant,
             'significance_label' => self::significanceLabels()[$significant ? '1' : '0'],
             'significance_style' => Rules::significanceStyle($significant),
-            'reasons'            => array_map(static fn (string $r): string => self::reasonLabels()[$r], Rules::reasons($fields)),
+            'reasons'            => array_map(
+                static fn (string $r): string => self::reasonLabels()[$r],
+                Rules::reasons($fields)
+            ),
             'score'              => (int) ($fields['score'] ?? 0),
             'needs_action'       => !$this->isNewItem() && Rules::needsAction($fields),
             'nonconformities'    => NonconformingOutput::nonconformityChoices($ncId),
@@ -462,9 +477,14 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
             $options[] = $option;
         }
         $links = [
-            17 => ['glpi_users', 'name', 'users_id_owner', __('Person in charge of the actions', 'grcmanager'), 'dropdown'],
+            17 => [
+                'glpi_users', 'name', 'users_id_owner', __('Person in charge of the actions', 'grcmanager'), 'dropdown',
+            ],
             18 => ['glpi_locations', 'completename', 'locations_id', Location::getTypeName(1), 'dropdown'],
-            19 => [ComplianceObligation::getTable(), 'title', 'complianceobligations_id', ComplianceObligation::getTypeName(1), 'itemlink'],
+            19 => [
+                ComplianceObligation::getTable(), 'title', 'complianceobligations_id',
+                ComplianceObligation::getTypeName(1), 'itemlink',
+            ],
             20 => [Nonconformity::getTable(), 'title', 'nonconformities_id', Nonconformity::getTypeName(1), 'itemlink'],
         ];
         foreach ($links as $id => [$linkTable, $field, $linkfield, $label, $type]) {
@@ -486,7 +506,10 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
                 self::significanceLabels()[(int) $value === 1 ? '1' : '0'],
                 Rules::significanceStyle((int) $value === 1)
             ),
-            'status'          => self::badge(self::statusLabels()[Rules::status($value)], Rules::statusStyle((string) $value)),
+            'status'          => self::badge(
+                self::statusLabels()[Rules::status($value)],
+                Rules::statusStyle((string) $value)
+            ),
             'situation'       => self::badge(
                 self::situationLabels()[Rules::situation($value)],
                 Rules::situationStyle((string) $value)
@@ -547,7 +570,10 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
     /** Liste filtrée sur une option de recherche. */
     public static function filteredUrl(int $option, string $value): string
     {
-        $query = ['reset' => 'reset', 'criteria' => [['field' => $option, 'searchtype' => 'equals', 'value' => $value]]];
+        $query = [
+            'reset'    => 'reset',
+            'criteria' => [['field' => $option, 'searchtype' => 'equals', 'value' => $value]],
+        ];
 
         return self::getSearchURL() . '?' . http_build_query($query);
     }

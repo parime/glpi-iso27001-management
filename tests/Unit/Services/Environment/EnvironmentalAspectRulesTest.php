@@ -112,7 +112,9 @@ final class EnvironmentalAspectRulesTest extends TestCase
             Rules::missing(['status' => Rules::STATUS_ACTIONS, 'planned_actions' => '  '])
         );
         $this->assertSame([], Rules::missing([
-            'status' => Rules::STATUS_ACTIONS, 'planned_actions' => 'Bac de rétention', 'action_due_date' => '2026-06-30',
+            'status'          => Rules::STATUS_ACTIONS,
+            'planned_actions' => 'Bac de rétention',
+            'action_due_date' => '2026-06-30',
         ]));
         $this->assertSame(
             [Rules::MISSING_CONTROLS, Rules::MISSING_EFFECTIVE],

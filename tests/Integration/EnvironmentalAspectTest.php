@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
@@ -163,13 +164,15 @@ final class EnvironmentalAspectTest extends GrcmanagerIntegrationTestCase
         SectionRightsTables::migrate(new \Migration('1.0.0'));
 
         $holders = [];
-        foreach ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => SectionRights::ENVIRONMENT]]) as $row) {
+        $rows = $DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => SectionRights::ENVIRONMENT]]);
+        foreach ($rows as $row) {
             if ((int) $row['rights'] > 0) {
                 $holders[] = (int) $row['profiles_id'];
             }
         }
-        $superAdmin = $DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_profiles', 'WHERE' => ['name' => 'Super-Admin']])
-            ->current();
+        $superAdmin = $DB->request([
+            'SELECT' => ['id'], 'FROM' => 'glpi_profiles', 'WHERE' => ['name' => 'Super-Admin'],
+        ])->current();
         $this->assertSame([(int) $superAdmin['id']], $holders);
     }
 
@@ -330,7 +333,8 @@ final class EnvironmentalAspectTest extends GrcmanagerIntegrationTestCase
                 EnvironmentalAspect::getSpecificValueToDisplay($field, [$field => $value])
             );
         }
-        foreach (['aspect_category' => 'air', 'aspect_scope' => 'indirect', 'control_level' => 'partial'] as $field => $value) {
+        $plain = ['aspect_category' => 'air', 'aspect_scope' => 'indirect', 'control_level' => 'partial'];
+        foreach ($plain as $field => $value) {
             $this->assertNotSame('', EnvironmentalAspect::getSpecificValueToDisplay($field, [$field => $value]));
         }
         $select = EnvironmentalAspect::getSpecificValueToSelect('situation', 'criteria[0][value]', 'normal');
