@@ -39,6 +39,8 @@ final class VeeamConfig
     public const USER_KEY = 'veeam_username';
     public const PASSWORD_KEY = 'veeam_password';
     public const VERSION_KEY = 'veeam_api_version';
+    /** Issue #1735 : appel direct du serveur Veeam, sans le proxy réglé dans GLPI. */
+    public const BYPASS_PROXY_KEY = 'veeam_bypass_proxy';
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::PASSWORD_KEY];
@@ -70,6 +72,12 @@ final class VeeamConfig
         return VeeamClient::isValidApiVersion($version) ? $version : VeeamClient::DEFAULT_API_VERSION;
     }
 
+    /** Issue #1735 : ne pas passer par le proxy de GLPI (serveur Veeam à une adresse interne). */
+    public static function bypassProxy(): bool
+    {
+        return (string) (self::values()[self::BYPASS_PROXY_KEY] ?? '') === '1';
+    }
+
     public static function hasPassword(): bool
     {
         return (string) (self::values()[self::PASSWORD_KEY] ?? '') !== '';
@@ -89,7 +97,9 @@ final class VeeamConfig
             self::url(),
             self::username(),
             $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored),
-            self::apiVersion()
+            self::apiVersion(),
+            null,
+            self::bypassProxy()
         );
     }
 
@@ -105,7 +115,8 @@ final class VeeamConfig
         string $username,
         #[\SensitiveParameter] string $password,
         string $apiVersion,
-        bool $clearPassword
+        bool $clearPassword,
+        bool $bypassProxy = false
     ): array {
         $url = trim($url);
         $normalized = $url === '' ? '' : VeeamClient::normalizeUrl($url, Http::allowsPrivateNetworks());
@@ -118,7 +129,12 @@ final class VeeamConfig
         $changes = [];
         $values = [];
         $stored = self::values();
-        $wanted = [self::URL_KEY => $normalized, self::USER_KEY => $username, self::VERSION_KEY => $apiVersion];
+        $wanted = [
+            self::URL_KEY          => $normalized,
+            self::USER_KEY         => $username,
+            self::VERSION_KEY      => $apiVersion,
+            self::BYPASS_PROXY_KEY => $bypassProxy ? '1' : '0',
+        ];
         foreach ($wanted as $key => $value) {
             if ($value !== (string) ($stored[$key] ?? '')) {
                 $values[$key] = $value;
@@ -147,7 +163,7 @@ final class VeeamConfig
     {
         return Config::getConfigurationValues(
             self::CONTEXT,
-            [self::URL_KEY, self::USER_KEY, self::PASSWORD_KEY, self::VERSION_KEY]
+            [self::URL_KEY, self::USER_KEY, self::PASSWORD_KEY, self::VERSION_KEY, self::BYPASS_PROXY_KEY]
         );
     }
 }
