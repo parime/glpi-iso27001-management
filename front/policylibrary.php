@@ -16,7 +16,6 @@
  */
 
 use GlpiPlugin\Grcmanager\AuditorAccess;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\PolicyLibrary;
 
 /**
@@ -27,6 +26,6 @@ use GlpiPlugin\Grcmanager\PolicyLibrary;
 Session::checkLoginUser();
 
 AuditorAccess::header(PolicyLibrary::getTypeName(), PolicyLibrary::getSearchURL());
-PageHelp::show('policylibrary');
+\GlpiPlugin\Grcmanager\PageHelp::show('policylibrary');
 PolicyLibrary::show((int) Session::getLoginUserID(), (string) ($_GET['search'] ?? ''));
 AuditorAccess::footer();
