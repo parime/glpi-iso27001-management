@@ -1,0 +1,50 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1506 (lot 3) : compteurs des indicateurs environnementaux au-dessus de la liste : mesures
+   jamais faites ou en retard, cibles non atteintes, indicateurs sans objectif, aspects significatifs
+   sans indicateur. Voir EnvironmentalIndicator::showOverview(). #}
+{% set due = counts.never + counts.overdue %}
+{% set tiles = [
+   {'count': due, 'label': __('Measurements never made or overdue', 'grcmanager'), 'icon': 'ti-calendar-exclamation', 'color': due > 0 ? 'red' : 'green', 'url': due_url},
+   {'count': counts.off_target, 'label': __('Targets not reached', 'grcmanager'), 'icon': 'ti-target-off', 'color': counts.off_target > 0 ? 'orange' : 'green', 'url': counts.off_target > 0 ? off_url : ''},
+   {'count': counts.no_objective, 'label': __('Indicators without an objective', 'grcmanager'), 'icon': 'ti-target-arrow', 'color': counts.no_objective > 0 ? 'yellow' : 'green', 'url': ''},
+   {'count': counts.uncovered, 'label': __('Significant aspects without an indicator', 'grcmanager'), 'icon': 'ti-leaf', 'color': counts.uncovered > 0 ? 'orange' : 'green', 'url': counts.uncovered > 0 ? aspects_url : ''},
+] %}
+<section id="grc-environmental-indicators" class="mb-3" aria-label="{{ __('Environmental performance indicators', 'grcmanager') }}">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <span class="text-muted">{{ __('Indicators followed in your entities: %d', 'grcmanager')|format(counts.total) }}</span>
+      {% if add_url %}
+         <a class="btn btn-primary ms-auto" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add an indicator', 'grcmanager') }}</a>
+      {% endif %}
+   </div>
+   <div class="row row-cards">
+      {% for tile in tiles %}
+         <div class="col-sm-6 col-lg-3">
+            {% set body %}
+               <span class="avatar bg-{{ tile.color }}-lt me-3"><i class="ti {{ tile.icon }}" aria-hidden="true"></i></span>
+               <span>
+                  <span class="d-block fw-bold fs-3">{{ tile.count }}</span>
+                  <span class="d-block small">{{ tile.label }}</span>
+               </span>
+            {% endset %}
+            {% if tile.url %}
+               <a class="card card-sm card-link text-reset h-100" href="{{ tile.url }}"><span class="card-body d-flex align-items-center">{{ body }}</span></a>
+            {% else %}
+               <div class="card card-sm h-100"><div class="card-body d-flex align-items-center">{{ body }}</div></div>
+            {% endif %}
+         </div>
+      {% endfor %}
+   </div>
+</section>

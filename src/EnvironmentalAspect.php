@@ -329,10 +329,14 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
     // Liens supprimés
     // ------------------------------------------------------------------
 
-    /** Issue #1506 (lot 2) : un aspect supprimé n'est plus cité par les situations d'urgence. */
+    /**
+     * Issue #1506 (lots 2 et 3) : un aspect supprimé n'est plus cité par les situations d'urgence ni
+     * par les indicateurs environnementaux.
+     */
     public function cleanDBonPurge()
     {
         EnvironmentalEmergency::forgetAspect($this);
+        EnvironmentalIndicator::forgetAspect($this);
     }
 
     /**
@@ -462,6 +466,13 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
                 && EnvironmentalEmergency::canCreate()
                 ? EnvironmentalEmergency::getFormURL() . '?' . http_build_query([
                     EnvironmentalEmergency::ASPECT_FK => (int) $this->getID(),
+                ])
+                : '',
+            // Lot 3 : suivre un aspect significatif avec un indicateur.
+            'indicator_url'      => !$this->isNewItem() && (int) ($fields['is_significant'] ?? 0) === 1
+                && EnvironmentalIndicator::canCreate()
+                ? EnvironmentalIndicator::getFormURL() . '?' . http_build_query([
+                    EnvironmentalIndicator::ASPECT_FK => (int) $this->getID(),
                 ])
                 : '',
         ]);

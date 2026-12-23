@@ -3,7 +3,7 @@
 # front/environmentalemergency.php (liste et indicateurs) et front/environmentalemergency.form.php.
 # Charge apres 1506-aspects-environnementaux.sh, dont il reprend env_standards_1506 et les comptes :
 # - ISO 14001 inactive : liste et fiche refusees a tous, super-admin compris ;
-# - le super-admin active ISO 14001 : liste, liste des exercices dus, fiche ; puis iso-env (entite A) :
+# - le super-admin active ISO 14001 : liste, fiche ; puis iso-env (entite A) :
 #   liste de A seulement, fiche de A, pas celle de B ; iso-env-sans-norme et iso-env-sans-rubrique :
 #   refus. Les normes du jeu de donnees (SMSI et RGPD) sont remises a la fin.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).

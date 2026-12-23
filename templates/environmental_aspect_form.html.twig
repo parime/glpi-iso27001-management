@@ -30,6 +30,9 @@
          {% if reasons is not empty %}
             <div class="small text-muted mt-1">{{ __('Significant because of: %s', 'grcmanager')|format(reasons|join(', ')) }}</div>
          {% endif %}
+         {% if indicator_url %}
+            <a class="btn btn-outline-primary btn-sm mt-2" href="{{ indicator_url }}"><i class="ti ti-chart-line me-1" aria-hidden="true"></i>{{ __('Follow this aspect with an indicator', 'grcmanager') }}</a>
+         {% endif %}
       </div>
       {% if needs_action %}
          <div class="col-12 mb-2">

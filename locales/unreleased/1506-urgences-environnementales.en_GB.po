@@ -56,9 +56,6 @@ msgstr "Environmental emergency situations (spill, leak, fire, flood): response 
 msgid "Environmental emergency: %s"
 msgstr "Environmental emergency: %s"
 
-msgid "Environmental management (ISO 14001): environmental aspects and impacts with their significance, and the preparation of the response to environmental emergencies with its exercises."
-msgstr "Environmental management (ISO 14001): environmental aspects and impacts with their significance, and the preparation of the response to environmental emergencies with its exercises."
-
 msgid "Exercise due within 30 days"
 msgstr "Exercise due within 30 days"
 

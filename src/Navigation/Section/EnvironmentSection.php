@@ -36,6 +36,8 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  *
  * Lot 2 : avec la préparation et la réponse aux situations d'urgence (EnvironmentalEmergencyFeature),
  * la rubrique a plusieurs écrans : page d'accueil (hub()) avec sa description.
+ *
+ * Lot 3 : indicateurs de performance environnementale (EnvironmentalIndicatorFeature).
  */
 final class EnvironmentSection extends AbstractSection
 {
@@ -63,7 +65,8 @@ final class EnvironmentSection extends AbstractSection
     {
         return __(
             'Environmental management (ISO 14001): environmental aspects and impacts with their significance, '
-                . 'and the preparation of the response to environmental emergencies with its exercises.',
+                . 'the preparation of the response to environmental emergencies with its exercises, and the '
+                . 'environmental performance indicators linked to the objectives.',
             'grcmanager'
         );
     }
