@@ -1,0 +1,270 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "1 - Minor (first aid)"
+msgstr "1 - Leve (primeros auxilios)"
+
+msgid "1 - Unlikely"
+msgstr "1 - Improbable"
+
+msgid "2 - Possible"
+msgstr "2 - Posible"
+
+msgid "2 - Significant (lost time)"
+msgstr "2 - Significativa (baja laboral)"
+
+msgid "3 - Likely"
+msgstr "3 - Probable"
+
+msgid "3 - Serious (lasting effects)"
+msgstr "3 - Grave (secuelas duraderas)"
+
+msgid "4 - Almost certain"
+msgstr "4 - Casi seguro"
+
+msgid "4 - Very serious (permanent disability or death)"
+msgstr "4 - Muy grave (incapacidad permanente o muerte)"
+
+msgid "A team, a workshop, a trade or a work situation in which people are exposed to the same hazards. E.g. warehouse, service desk, field technicians."
+msgstr "Un equipo, un taller, un oficio o una situación de trabajo en la que las personas están expuestas a los mismos peligros. P. ej., almacén, centro de servicios, técnicos de campo."
+
+msgid "Actions in progress"
+msgstr "Acciones en curso"
+
+msgid "Actions past their due date"
+msgstr "Acciones atrasadas"
+
+msgid "Actions planned"
+msgstr "Acciones previstas"
+
+msgid "Actions planned: %s"
+msgstr "Acciones previstas: %s"
+
+msgid "Avoid the risk"
+msgstr "Evitar el riesgo"
+
+msgid "Biological agents"
+msgstr "Agentes biológicos"
+
+msgid "Chemical products"
+msgstr "Productos químicos"
+
+msgid "Choose a location you can view."
+msgstr "Elija una ubicación que pueda ver."
+
+msgid "Collective protection"
+msgstr "Protección colectiva"
+
+msgid "Combat the risk at source"
+msgstr "Combatir el riesgo en su origen"
+
+msgid "Controlled"
+msgstr "Controlado"
+
+msgid "Creates a nonconformity attached to ISO 45001 (clause 6.1.2) to follow the corrective action. Save your changes first."
+msgstr "Crea una no conformidad vinculada a ISO 45001 (apartado 6.1.2) para seguir la acción correctiva. Guarde primero sus cambios."
+
+msgid "Current level of the risk: %s"
+msgstr "Nivel actual del riesgo: %s"
+
+msgid "Current level: %s"
+msgstr "Nivel actual: %s"
+
+msgid "Day the assessment of this risk was last reviewed, with the workers concerned. Review it at least once a year."
+msgstr "Día en que la evaluación de este riesgo se revisó por última vez, con los trabajadores afectados. Revísela al menos una vez al año."
+
+msgid "Describe the risk."
+msgstr "Describa el riesgo."
+
+msgid "Due date of the actions"
+msgstr "Fecha límite de las acciones"
+
+msgid "E.g. fall when carrying boxes down the stairs, back pain when lifting loads, stress from customer aggression."
+msgstr "P. ej., caída al bajar cajas por la escalera, dolor de espalda al levantar cargas, estrés por la agresividad de clientes."
+
+msgid "Electricity"
+msgstr "Electricidad"
+
+msgid "Exposure situation"
+msgstr "Situación de exposición"
+
+msgid "Falls (same level or from height)"
+msgstr "Caídas (al mismo nivel o en altura)"
+
+msgid "Fire and explosion"
+msgstr "Incendio y explosión"
+
+msgid "For each work unit, record the risks with the people exposed, rate their severity and probability, describe the measures in place and the actions planned with their due date and the person in charge. Prefer avoiding the risk, then acting at source, substitution and collective protection: personal protective equipment comes last. Involve the workers and their representatives. Update each risk at least once a year and after any significant change or accident. The status never changes by itself."
+msgstr "Para cada unidad de trabajo, registre los riesgos con las personas expuestas, valore su gravedad y probabilidad, describa las medidas existentes y las acciones previstas con su fecha límite y su responsable. Priorice evitar el riesgo, luego actuar en el origen, la sustitución y la protección colectiva: los equipos de protección individual van al final. Implique a los trabajadores y a sus representantes. Actualice cada riesgo al menos una vez al año y tras cualquier cambio importante o accidente. El estado nunca cambia solo."
+
+msgid "From the most to the least effective, following the general principles of prevention: personal protective equipment comes after collective protection."
+msgstr "De la más a la menos eficaz, según los principios generales de prevención: los equipos de protección individual van después de la protección colectiva."
+
+msgid "Give both the severity and the probability of the residual rating, or neither."
+msgstr "Indique a la vez la gravedad y la probabilidad de la valoración residual, o ninguna de las dos."
+
+msgid "Give the work unit concerned."
+msgstr "Indique la unidad de trabajo afectada."
+
+msgid "Hazard and exposure"
+msgstr "Peligro y exposición"
+
+msgid "Health and safety (ISO 45001)"
+msgstr "Seguridad y salud en el trabajo (ISO 45001)"
+
+msgid "Health and safety, ISO 45001 (occupational hazards and risks)"
+msgstr "Seguridad y salud, ISO 45001 (peligros y riesgos laborales)"
+
+msgid "High occupational risks"
+msgstr "Riesgos laborales elevados"
+
+msgid "High risk treated only by personal protective equipment: look first for a way to avoid the risk, act at source or protect collectively."
+msgstr "Riesgo elevado tratado solo con equipos de protección individual: busque primero cómo evitar el riesgo, actuar en el origen o proteger de forma colectiva."
+
+msgid "ISO 45001, clause 6.1.2 (hazard identification and assessment of risks); in France, Labour Code articles L. 4121-2 and R. 4121-1 (general principles of prevention, single risk assessment document)"
+msgstr "ISO 45001, apartado 6.1.2 (identificación de peligros y evaluación de riesgos); en Francia, artículos L. 4121-2 y R. 4121-1 del Código del Trabajo (principios generales de prevención, documento único de evaluación de riesgos)"
+
+msgid "Identified, to treat"
+msgstr "Identificado, por tratar"
+
+msgid "Identified: to treat. Actions in progress: actions planned with a due date. Controlled: measures in place and residual rating given. The status never changes by itself."
+msgstr "Identificado: por tratar. Acciones en curso: acciones previstas con fecha límite. Controlado: medidas existentes y valoración residual indicadas. El estado nunca cambia solo."
+
+msgid "Initial rating"
+msgstr "Valoración inicial"
+
+msgid "Initial score: %d / 16"
+msgstr "Puntuación inicial: %d / 16"
+
+msgid "Link an existing nonconformity when a measure is missing or an action was not carried out."
+msgstr "Vincule una no conformidad existente cuando falte una medida o no se haya realizado una acción."
+
+msgid "Lists the occupational hazards and risks of your entities by work unit, with their rating before and after the measures in place and the prevention actions planned. In France, this register can serve as the single risk assessment document: export the list in CSV or PDF to obtain the inventory by work unit."
+msgstr "Enumera los peligros y riesgos laborales de sus entidades por unidad de trabajo, con su valoración antes y después de las medidas existentes y las acciones de prevención previstas. En Francia, este registro puede servir como documento único de evaluación de riesgos: exporte la lista en CSV o PDF para obtener el inventario por unidad de trabajo."
+
+msgid "Machines and tools"
+msgstr "Máquinas y herramientas"
+
+msgid "Manual handling and postures"
+msgstr "Manipulación manual y posturas"
+
+msgid "Measures in place and residual rating"
+msgstr "Medidas existentes y valoración residual"
+
+msgid "Measures in place"
+msgstr "Medidas existentes"
+
+msgid "Measures in place: %s"
+msgstr "Medidas existentes: %s"
+
+msgid "Next update expected by %s, and after any significant change or accident."
+msgstr "Próxima actualización prevista a más tardar el %s, y tras cualquier cambio importante o accidente."
+
+msgid "Noise, vibration, heat, cold, radiation"
+msgstr "Ruido, vibraciones, calor, frío, radiaciones"
+
+msgid "Not rated yet"
+msgstr "Aún sin valorar"
+
+msgid "Not updated for more than %d months"
+msgstr "Sin actualizar desde hace más de %d meses"
+
+msgid "Occupational hazards and risks"
+msgstr "Peligros y riesgos laborales"
+
+msgid "Occupational risk"
+msgid_plural "Occupational risks"
+msgstr[0] "Riesgo laboral"
+msgstr[1] "Riesgos laborales"
+
+msgid "Occupational risk: %s"
+msgstr "Riesgo laboral: %s"
+
+msgid "Optional: the GLPI location of the work unit."
+msgstr "Opcional: la ubicación de GLPI de la unidad de trabajo."
+
+msgid "Organisation, instructions and training"
+msgstr "Organización, instrucciones y formación"
+
+msgid "People exposed"
+msgstr "Personas expuestas"
+
+msgid "Person in charge of the actions"
+msgstr "Responsable de las acciones"
+
+msgid "Personal protective equipment"
+msgstr "Equipos de protección individual"
+
+msgid "Prevention actions"
+msgstr "Acciones de prevención"
+
+msgid "Psychosocial risks (workload, violence, isolation)"
+msgstr "Riesgos psicosociales (carga de trabajo, violencia, aislamiento)"
+
+msgid "Record a risk"
+msgstr "Registrar un riesgo"
+
+msgid "Replace what is dangerous by what is less dangerous"
+msgstr "Sustituir lo peligroso por lo que entrañe poco o ningún peligro"
+
+msgid "Residual score: %d / 16"
+msgstr "Puntuación residual: %d / 16"
+
+msgid "Residual severity"
+msgstr "Gravedad residual"
+
+msgid "Risks recorded in your entities: %d"
+msgstr "Riesgos registrados en sus entidades: %d"
+
+msgid "The date of the last update cannot be in the future."
+msgstr "La fecha de la última actualización no puede estar en el futuro."
+
+msgid "The residual rating cannot be higher than the initial rating: measures do not increase a risk."
+msgstr "La valoración residual no puede superar la inicial: las medidas no aumentan un riesgo."
+
+msgid "The risk that remains with the measures in place. Required to set the risk as controlled."
+msgstr "El riesgo que permanece con las medidas existentes. Necesaria para marcar el riesgo como controlado."
+
+msgid "Traffic and travel (vehicles, road)"
+msgstr "Circulación y desplazamientos (vehículos, carretera)"
+
+msgid "Type of hazard"
+msgstr "Tipo de peligro"
+
+msgid "Type of measure planned"
+msgstr "Tipo de medida prevista"
+
+msgid "Update overdue"
+msgstr "Actualización atrasada"
+
+msgid "What already reduces the risk: equipment, guards, procedures, training, protective equipment."
+msgstr "Lo que ya reduce el riesgo: equipos, resguardos, procedimientos, formación, equipos de protección."
+
+msgid "What will be done to reduce the risk further, and how."
+msgstr "Lo que se hará para reducir más el riesgo, y cómo."
+
+msgid "When and how people are exposed: task, frequency, duration, conditions."
+msgstr "Cuándo y cómo están expuestas las personas: tarea, frecuencia, duración, condiciones."
+
+msgid "Without taking the measures in place into account. Score = severity x probability: high from 9, medium from 4. This grid is a default choice: adapt the way you use it to your organisation."
+msgstr "Sin tener en cuenta las medidas existentes. Puntuación = gravedad x probabilidad: elevado desde 9, medio desde 4. Esta escala es una opción por defecto: adapte su uso a su organización."
+
+msgid "Work unit"
+msgstr "Unidad de trabajo"
+
+msgid "Work unit: %s"
+msgstr "Unidad de trabajo: %s"
+
+msgid "the actions planned"
+msgstr "las acciones previstas"
+
+msgid "the due date of the actions"
+msgstr "la fecha límite de las acciones"
+
+msgid "the measures in place"
+msgstr "las medidas existentes"
+
+msgid "the residual rating"
+msgstr "la valoración residual"
