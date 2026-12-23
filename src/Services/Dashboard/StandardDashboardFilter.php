@@ -68,13 +68,24 @@ final class StandardDashboardFilter extends AbstractFilter
 
     public static function canBeApplied(string $table): bool
     {
+        return self::itemtypeOf($table) !== null;
+    }
+
+    /**
+     * Objet commun de la table, retrouvé dans ItemStandard::ITEMTYPES et non par
+     * getItemTypeForTable() : GLPI garde en mémoire la dernière classe vue pour une table, qui peut
+     * différer par la casse du nom (ce qui faisait échouer la comparaison stricte selon l'ordre des
+     * appels).
+     */
+    private static function itemtypeOf(string $table): ?string
+    {
         foreach (ItemStandard::ITEMTYPES as $itemtype) {
             if ($itemtype::getTable() === $table) {
-                return true;
+                return $itemtype;
             }
         }
 
-        return false;
+        return null;
     }
 
     /**
@@ -82,8 +93,8 @@ final class StandardDashboardFilter extends AbstractFilter
      */
     public static function getCriteria(string $table, $value): array
     {
-        $itemtype = getItemTypeForTable($table);
-        if (!is_string($value) || $value === '' || !in_array($itemtype, ItemStandard::ITEMTYPES, true)) {
+        $itemtype = self::itemtypeOf($table);
+        if (!is_string($value) || $value === '' || $itemtype === null) {
             return [];
         }
 
