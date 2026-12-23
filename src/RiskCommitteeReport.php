@@ -25,6 +25,7 @@ use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\RiskCommitteeTables;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
+use GlpiPlugin\Grcmanager\Services\Risk\ErmRiskProvider;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskCommitteeRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskHeatmapGrid;
@@ -448,6 +449,13 @@ class RiskCommitteeReport extends CommonGLPI
         if (RiskIndicator::canView()) {
             $report['kris'] = self::kriReport((array) ($now['kris'] ?? []), (array) ($before['kris'] ?? []));
         }
+        // Issue #1198 : risques d'entreprise du plugin ERM, lus par sa classe avec les droits de la
+        // session. Trimestre en cours seulement : la tâche planifiée n'a pas de session, aucun
+        // instantané n'en est donc enregistré.
+        $report['erm_risks'] = $report['is_live']
+            ? ErmRiskProvider::report(RiskIndicator::perimeter($entitiesId), $today, Rules::bounds($quarter))
+            : null;
+        $report['erm_past_quarter'] = !$report['is_live'] && ErmRiskProvider::riskClass() !== null;
 
         return $report;
     }

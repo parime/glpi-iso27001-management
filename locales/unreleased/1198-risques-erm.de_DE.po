@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Corporate risks (ERM plugin)"
+msgstr "Unternehmensrisiken (ERM-Plugin)"
+
+msgid "See the corporate risks"
+msgstr "Unternehmensrisiken anzeigen"
+
+msgid "Read from the ERM plugin with your rights in that plugin. Residual levels. No comparison with the previous quarter: only today's situation is shown."
+msgstr "Aus dem ERM-Plugin mit Ihren Rechten in diesem Plugin gelesen. Restrisikostufen. Kein Vergleich mit dem Vorquartal: Nur die heutige Lage wird angezeigt."
+
+msgid "Accepted risks"
+msgstr "Akzeptierte Risiken"
+
+msgid "Accepted risks whose acceptance has expired"
+msgstr "Akzeptierte Risiken mit abgelaufener Akzeptanz"
+
+msgid "Open risks whose review is overdue"
+msgstr "Offene Risiken mit überfälliger Überprüfung"
+
+msgid "Open corporate risks with the highest residual score."
+msgstr "Offene Unternehmensrisiken mit dem höchsten Restrisikowert."
+
+msgid "No open corporate risk in this perimeter."
+msgstr "Kein offenes Unternehmensrisiko in diesem Bereich."
+
+msgid "Corporate risks from the ERM plugin are shown for the current quarter only: no snapshot of them is recorded."
+msgstr "Die Unternehmensrisiken aus dem ERM-Plugin werden nur für das laufende Quartal angezeigt: Davon wird kein Schnappschuss gespeichert."
