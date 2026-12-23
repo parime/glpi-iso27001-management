@@ -49,11 +49,34 @@ class EdrFleetCoverage extends CommonGLPI
 {
     public const RIGHTNAME = SectionRights::ASSET;
 
+    /** Page de la couverture, depuis la racine de GLPI. */
+    public const PAGE = '/plugins/grcmanager/front/edrcoverage.php';
+
     /** Écarts listés au plus sur la page. */
     public const MAX_ROWS = 300;
 
     /** @var array<string, mixed>|null calcul de la requête (entités de la session) */
     private static ?array $memo = null;
+
+    /** Droit de la rubrique et lecture native des ordinateurs. */
+    public static function canView(): bool
+    {
+        return Computer::canView() && Session::haveRight(self::RIGHTNAME, READ);
+    }
+
+    public static function getMenuContent()
+    {
+        return self::canView()
+            ? ['title' => self::getTypeName(), 'page' => self::PAGE, 'icon' => self::getIcon()]
+            : false;
+    }
+
+    public static function getSearchURL($full = true)
+    {
+        global $CFG_GLPI;
+
+        return $full ? $CFG_GLPI['root_doc'] . self::PAGE : self::PAGE;
+    }
 
     public static function getTypeName($nb = 0)
     {
@@ -63,31 +86,6 @@ class EdrFleetCoverage extends CommonGLPI
     public static function getIcon()
     {
         return 'ti ti-shield-check';
-    }
-
-    public static function getSearchURL($full = true)
-    {
-        global $CFG_GLPI;
-
-        return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/edrcoverage.php';
-    }
-
-    public static function canView(): bool
-    {
-        return (bool) Session::haveRight(self::RIGHTNAME, READ) && (bool) Computer::canView();
-    }
-
-    public static function getMenuContent()
-    {
-        if (!self::canView()) {
-            return false;
-        }
-
-        return [
-            'title' => self::getTypeName(),
-            'page'  => self::getSearchURL(false),
-            'icon'  => self::getIcon(),
-        ];
     }
 
     public static function reset(): void
