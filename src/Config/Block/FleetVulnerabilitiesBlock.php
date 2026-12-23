@@ -56,6 +56,10 @@ final class FleetVulnerabilitiesBlock extends ConfigBlock
             'remediation_levels'   => \GlpiPlugin\Grcmanager\ParkRemediation::getLevelLabels(),
             'remediation_context'  => \GlpiPlugin\Grcmanager\VulnerabilityContext::isEnabled(),
             'max_tickets'          => \GlpiPlugin\Grcmanager\ParkVulnerability::MAX_TICKETS_PER_RUN,
+            // Issue #1794 : nombre maximal d'éléments liés à un ticket, réglable.
+            'max_items'            => \GlpiPlugin\Grcmanager\ParkVulnerability::getTicketItemLimit(),
+            'max_items_bound'      => \GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilityRules::TICKET_ITEMS_MAX,
+            'default_max_items'    => \GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilityRules::TICKET_ITEMS_DEFAULT,
         ];
     }
 }

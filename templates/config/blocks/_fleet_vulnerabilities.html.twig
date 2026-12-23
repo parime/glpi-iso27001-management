@@ -66,6 +66,12 @@
         </select>
         <div class="form-hint">{{ __('Per vulnerability: one ticket per CVE and per software, with the machines affected by that CVE only. A vulnerability already in an open ticket of its software gets no second ticket; open tickets keep their followups when the grouping changes.', 'grcmanager') }}</div>
       </div>
+      {# Issue #1794 : nombre maximal d'éléments (machines) liés à un ticket. #}
+      <div class="mb-2" style="max-width: 320px;">
+        <label class="form-label" for="park_ticket_max_items"><i class="ti ti-link me-1"></i>{{ __('Machines linked to a ticket, at most', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="park_ticket_max_items" name="park_ticket_max_items" min="1" max="{{ max_items_bound }}" step="1" value="{{ max_items }}" required>
+        <div class="form-hint">{{ __('Between 1 and %1$d, %2$d by default. The ticket always states the total number of affected machines; beyond this number, the other machines are listed on the Fleet vulnerabilities page only. Machines added by hand count too.', 'grcmanager')|format(max_items_bound, default_max_items) }}</div>
+      </div>
       <div class="form-hint mb-2">{{ __('A single open ticket per software, detailing its vulnerabilities and linked to the affected machines. At most %d tickets are created per run, most severe first. A followup is added when a new vulnerability exceeds the thresholds, when more machines are affected, when a vulnerability becomes actively exploited, or when no machine is vulnerable anymore. The ticket is never closed and its priority never changed automatically.', 'grcmanager')|format(max_tickets) }}</div>
 
       {# Issue #601 : délais de correction des vulnérabilités du parc, par niveau. #}
