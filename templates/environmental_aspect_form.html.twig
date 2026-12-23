@@ -68,6 +68,11 @@
    {{ fields.dropdownArrayField('situation', item.fields['situation'], situations, __('Operating condition', 'grcmanager'), {
       'add_field_html': hints.hint(__('Consider normal operation, start-up, shutdown and maintenance, and the emergency situations that can reasonably be foreseen.', 'grcmanager')),
    }) }}
+   {% if emergency_url %}
+      <div class="col-12 mb-2">
+         <a class="btn btn-outline-primary btn-sm" href="{{ emergency_url }}"><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ __('Prepare the response to this emergency situation', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
 
    <div class="col-12 mt-3 mb-2">
       <h4 class="mb-0"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Significance', 'grcmanager') }}</h4>

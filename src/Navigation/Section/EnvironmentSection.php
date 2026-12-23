@@ -33,6 +33,9 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  *
  * Lot 1 : aspects et impacts environnementaux (page parente). Les lots suivants y ajoutent leurs
  * écrans par leur descripteur (MenuPagesProvider).
+ *
+ * Lot 2 : avec la préparation et la réponse aux situations d'urgence (EnvironmentalEmergencyFeature),
+ * la rubrique a plusieurs écrans : page d'accueil (hub()) avec sa description.
  */
 final class EnvironmentSection extends AbstractSection
 {
@@ -49,6 +52,20 @@ final class EnvironmentSection extends AbstractSection
     public static function title(): string
     {
         return __('Environment (ISO 14001)', 'grcmanager');
+    }
+
+    public static function hub(): bool
+    {
+        return true;
+    }
+
+    public static function description(): string
+    {
+        return __(
+            'Environmental management (ISO 14001): environmental aspects and impacts with their significance, '
+                . 'and the preparation of the response to environmental emergencies with its exercises.',
+            'grcmanager'
+        );
     }
 
     /** Norme inactive : la rubrique sort du menu, au lieu d'une entrée qui mènerait à un refus. */
