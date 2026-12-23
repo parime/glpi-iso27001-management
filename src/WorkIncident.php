@@ -152,18 +152,16 @@ class WorkIncident extends WorkIncidentBase
         }
 
         $merged = $input + ($isAdd ? [] : $this->fields);
-        $error = self::ruleError($merged);
+        $error = self::ruleError($merged) ?: $this->unreadableLinkMessage($input, [
+            'locations_id'       => [Location::class, __('Choose a location you can view.', 'grcmanager')],
+            self::RISK_FK        => [
+                OccupationalRisk::class,
+                __('Choose an occupational risk you can view.', 'grcmanager'),
+            ],
+            'nonconformities_id' => [Nonconformity::class, __('Choose a nonconformity you can view.', 'grcmanager')],
+        ]);
         if ($error !== '') {
             return self::refuse($error);
-        }
-        if ($this->linksUnreadable($input, 'locations_id', Location::class)) {
-            return self::refuse(__('Choose a location you can view.', 'grcmanager'));
-        }
-        if ($this->linksUnreadable($input, self::RISK_FK, OccupationalRisk::class)) {
-            return self::refuse(__('Choose an occupational risk you can view.', 'grcmanager'));
-        }
-        if ($this->linksUnreadable($input, 'nonconformities_id', Nonconformity::class)) {
-            return self::refuse(__('Choose a nonconformity you can view.', 'grcmanager'));
         }
         if (array_key_exists('event_type', $input) || array_key_exists('lost_days', $input)) {
             $input['lost_days'] = Rules::lostDays((string) $merged['event_type'], $merged['lost_days'] ?? 0);
@@ -358,89 +356,32 @@ class WorkIncident extends WorkIncidentBase
 
     public function rawSearchOptions()
     {
-        $table = self::getTable();
-        $tab = [['id' => 'common', 'name' => self::getTypeName(1)]];
-        $tab[] = [
-            'id' => 1, 'table' => $table, 'field' => 'name', 'name' => __('Event', 'grcmanager'),
-            'datatype' => 'itemlink', 'massiveaction' => false,
+        return [
+            ['id' => 'common', 'name' => self::getTypeName(1)],
+            self::columnOption(1, 'name', __('Event', 'grcmanager'), 'itemlink'),
+            self::columnOption(2, 'id', __('ID'), 'number'),
+            self::columnOption(self::SEARCH_TYPE, 'event_type', __('Type of event', 'grcmanager'), 'specific'),
+            self::columnOption(self::SEARCH_STATUS, 'status', __('Status'), 'specific'),
+            self::columnOption(5, 'event_date', __('Date of the event', 'grcmanager'), 'date'),
+            self::columnOption(6, 'work_unit', __('Work unit', 'grcmanager'), 'string'),
+            self::columnOption(7, 'lost_days', __('Days lost', 'grcmanager'), 'number'),
+            self::columnOption(8, 'declaration_reference', __('Declaration reference', 'grcmanager'), 'string'),
+            self::columnOption(9, 'analysis', __('Analysis of the causes', 'grcmanager'), 'text'),
+            self::columnOption(10, 'actions', __('Actions decided', 'grcmanager'), 'text'),
+            [
+                'id' => 11, 'table' => OccupationalRisk::getTable(), 'field' => 'name', 'linkfield' => self::RISK_FK,
+                'name' => OccupationalRisk::getTypeName(1), 'datatype' => 'itemlink', 'massiveaction' => false,
+            ],
+            ...self::followUpOptions(12, __('Person in charge of the follow-up', 'grcmanager')),
         ];
-        $tab[] = [
-            'id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number',
-            'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => self::SEARCH_TYPE, 'table' => $table, 'field' => 'event_type',
-            'name' => __('Type of event', 'grcmanager'), 'datatype' => 'specific',
-            'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => self::SEARCH_STATUS, 'table' => $table, 'field' => 'status', 'name' => __('Status'),
-            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 5, 'table' => $table, 'field' => 'event_date', 'name' => __('Date of the event', 'grcmanager'),
-            'datatype' => 'date',
-        ];
-        $tab[] = [
-            'id' => 6, 'table' => $table, 'field' => 'work_unit', 'name' => __('Work unit', 'grcmanager'),
-            'datatype' => 'string',
-        ];
-        $tab[] = [
-            'id' => 7, 'table' => $table, 'field' => 'lost_days', 'name' => __('Days lost', 'grcmanager'),
-            'datatype' => 'number', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 8, 'table' => $table, 'field' => 'declaration_reference',
-            'name' => __('Declaration reference', 'grcmanager'), 'datatype' => 'string',
-        ];
-        $tab[] = [
-            'id' => 9, 'table' => $table, 'field' => 'analysis', 'name' => __('Analysis of the causes', 'grcmanager'),
-            'datatype' => 'text', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 10, 'table' => $table, 'field' => 'actions', 'name' => __('Actions decided', 'grcmanager'),
-            'datatype' => 'text', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 11, 'table' => OccupationalRisk::getTable(), 'field' => 'name', 'linkfield' => self::RISK_FK,
-            'name' => OccupationalRisk::getTypeName(1), 'datatype' => 'itemlink', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 12, 'table' => 'glpi_users', 'field' => 'name', 'linkfield' => 'users_id_owner',
-            'name' => __('Person in charge of the follow-up', 'grcmanager'), 'datatype' => 'dropdown',
-            'right' => 'all', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 13, 'table' => 'glpi_locations', 'field' => 'completename', 'linkfield' => 'locations_id',
-            'name' => Location::getTypeName(1), 'datatype' => 'dropdown', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 14, 'table' => Nonconformity::getTable(), 'field' => 'title',
-            'linkfield' => 'nonconformities_id', 'name' => Nonconformity::getTypeName(1),
-            'datatype' => 'itemlink', 'massiveaction' => false,
-        ];
-        foreach (EntityPerimeter::searchOptions($table) as $option) {
-            $tab[] = $option;
-        }
-
-        return $tab;
     }
 
     public static function getSpecificValueToDisplay($field, $values, array $options = [])
     {
-        $value = is_array($values) ? ($values[$field] ?? '') : $values;
-        if ($field === 'status') {
-            $status = Rules::status($value);
-
-            return self::badge(self::statusLabels()[$status], Rules::statusStyle($status));
-        }
-        if ($field === 'event_type') {
-            $type = Rules::type($value);
-
-            return self::badge(self::typeLabels()[$type], Rules::typeStyle($type));
-        }
-
-        return parent::getSpecificValueToDisplay($field, $values, $options);
+        return self::badgeValue($field, $values, [
+            'status'     => [Rules::status(...), self::statusLabels(), Rules::statusStyle(...)],
+            'event_type' => [Rules::type(...), self::typeLabels(), Rules::typeStyle(...)],
+        ]) ?? parent::getSpecificValueToDisplay($field, $values, $options);
     }
 
     /**

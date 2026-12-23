@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Hse;
 
 use GlpiPlugin\Grcmanager\Services\Quality\CalibrationRules;
+use GlpiPlugin\Grcmanager\Services\Quality\CustomerFeedbackRules;
 
 /**
  * Issue #1508 (lot 2) : règles du registre des accidents du travail, incidents et presque-accidents
@@ -59,8 +60,8 @@ final class WorkIncidentRules
     public const STATUSES = [self::STATUS_REPORTED, self::STATUS_ANALYSED, self::STATUS_CLOSED];
 
     /** Périodes proposées pour les indicateurs, en mois. */
-    public const PERIODS = [3, 6, 12, 24];
-    public const DEFAULT_PERIOD = 12;
+    public const PERIODS = CustomerFeedbackRules::PERIODS;
+    public const DEFAULT_PERIOD = CustomerFeedbackRules::DEFAULT_PERIOD;
 
     /** Champs manquants signalés par missing(). */
     public const MISSING_ANALYSIS = 'analysis';
@@ -100,20 +101,16 @@ final class WorkIncidentRules
         return self::type($type) === self::TYPE_LOST_TIME ? self::count($days) : 0;
     }
 
-    /** Période connue (mois), sinon 12. */
+    /** Période connue (mois), sinon 12 : mêmes périodes que les retours clients. */
     public static function months(mixed $value): int
     {
-        $months = is_numeric($value) ? (int) $value : 0;
-
-        return in_array($months, self::PERIODS, true) ? $months : self::DEFAULT_PERIOD;
+        return CustomerFeedbackRules::months($value);
     }
 
     /** Premier jour de la période de $months mois qui finit le jour $today (AAAA-MM-JJ). */
     public static function periodStart(string $today, int $months): string
     {
-        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $today) ?: new \DateTimeImmutable('today');
-
-        return $date->modify(sprintf('-%d months', self::months($months)))->modify('+1 day')->format('Y-m-d');
+        return CustomerFeedbackRules::periodStart($today, $months);
     }
 
     /** Heures travaillées saisies (nombre entier positif), 0 si absentes ou illisibles. */
