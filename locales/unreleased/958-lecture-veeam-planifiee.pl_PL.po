@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Backup coverage: reads Veeam Backup & Replication"
+msgstr "Pokrycie kopiami zapasowymi: odczytuje Veeam Backup & Replication"
+
+msgid "Scheduled reading of Veeam saved."
+msgstr "Zaplanowany odczyt Veeam zapisany."
+
+msgid "The entity of the scheduled reading no longer exists: save the settings again."
+msgstr "Jednostka zaplanowanego odczytu już nie istnieje: zapisz ponownie ustawienia."
+
+msgid "Scheduled reading"
+msgstr "Zaplanowany odczyt"
+
+msgid "GLPI reads Veeam by itself, like the \"Read now from Veeam\" button, and replaces the Veeam results of the chosen entity. The same address, account, REST API revision and proxy option are used. The frequency is set in Setup > Automatic actions."
+msgstr "GLPI samo odczytuje Veeam, jak przycisk „Odczytaj teraz z Veeam”, i zastępuje wyniki Veeam wybranej jednostki. Używane są ten sam adres, to samo konto, ta sama wersja REST API i ta sama opcja serwera proxy. Częstotliwość ustawia się w Konfiguracja > Akcje automatyczne."
+
+#, php-format
+msgid "Last scheduled reading: %s"
+msgstr "Ostatni zaplanowany odczyt: %s"
+
+msgid "No scheduled reading yet."
+msgstr "Jeszcze nie było zaplanowanego odczytu."
+
+msgid "Entity of the results"
+msgstr "Jednostka wyników"
+
+msgid "No entity saved yet: the scheduled reading waits for it."
+msgstr "Nie zapisano jeszcze jednostki: zaplanowany odczyt na nią czeka."
+
+msgid "Read Veeam automatically"
+msgstr "Odczytuj Veeam automatycznie"
+
+#, php-format
+msgid "%d machine read."
+msgid_plural "%d machines read."
+msgstr[0] "Odczytano %d maszynę."
+msgstr[1] "Odczytano %d maszyny."
+msgstr[2] "Odczytano %d maszyn."

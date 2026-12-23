@@ -140,6 +140,18 @@ final class BackupCoverageTables implements FeatureTables
                 'state'   => CronTask::STATE_DISABLE,
             ]
         );
+        // Issue #958 : lecture planifiée de Veeam, désactivée par défaut (le réglage du connecteur
+        // l'active). Une fois par jour par défaut, modifiable dans Configuration > Actions automatiques.
+        CronTask::Register(
+            BackupCoverage::class,
+            BackupCoverage::CRON_VEEAM,
+            DAY_TIMESTAMP,
+            [
+                'comment' => 'Lit Veeam Backup & Replication (couverture des sauvegardes)',
+                'mode'    => CronTask::MODE_EXTERNAL,
+                'state'   => CronTask::STATE_DISABLE,
+            ]
+        );
     }
 
     public static function migrate(Migration $migration): void

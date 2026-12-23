@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Backup coverage: reads Veeam Backup & Replication"
+msgstr "Cobertura de backups: lê o Veeam Backup & Replication"
+
+msgid "Scheduled reading of Veeam saved."
+msgstr "Leitura agendada do Veeam salva."
+
+msgid "The entity of the scheduled reading no longer exists: save the settings again."
+msgstr "A entidade da leitura agendada não existe mais: salve as configurações novamente."
+
+msgid "Scheduled reading"
+msgstr "Leitura agendada"
+
+msgid "GLPI reads Veeam by itself, like the \"Read now from Veeam\" button, and replaces the Veeam results of the chosen entity. The same address, account, REST API revision and proxy option are used. The frequency is set in Setup > Automatic actions."
+msgstr "O GLPI lê o Veeam sozinho, como o botão “Ler agora do Veeam”, e substitui os resultados do Veeam da entidade escolhida. São usados o mesmo endereço, a mesma conta, a mesma revisão da API REST e a mesma opção de proxy. A frequência é definida em Configurar > Ações automáticas."
+
+#, php-format
+msgid "Last scheduled reading: %s"
+msgstr "Última leitura agendada: %s"
+
+msgid "No scheduled reading yet."
+msgstr "Nenhuma leitura agendada ainda."
+
+msgid "Entity of the results"
+msgstr "Entidade dos resultados"
+
+msgid "No entity saved yet: the scheduled reading waits for it."
+msgstr "Nenhuma entidade salva ainda: a leitura agendada aguarda por ela."
+
+msgid "Read Veeam automatically"
+msgstr "Ler o Veeam automaticamente"
+
+#, php-format
+msgid "%d machine read."
+msgid_plural "%d machines read."
+msgstr[0] "%d máquina lida."
+msgstr[1] "%d máquinas lidas."
