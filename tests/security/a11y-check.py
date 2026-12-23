@@ -38,7 +38,8 @@ défaut doit figurer dans tests/security/a11y-baseline.json pour le thème : une
 nouvelle sur une page échoue, quelle que soit sa gravité. Le cliquet compte des couples et non des
 nœuds, qui varient avec les données. Un couple qui ne se produit plus est signalé : retirez-le du
 fichier pour que le plafond baisse. Sans entrée pour le thème dans le fichier, les couples observés
-sont seulement affichés (ligne A11Y-BASELINE), pour constituer le fichier.
+sont seulement affichés (ligne A11Y-BASELINE), pour constituer le fichier. Le fichier réunit les
+couples observés sous GLPI 11 et sous GLPI 12 : le même contrôle tourne sur les deux.
 
 Usage : python3 a11y-check.py <url GLPI> <nom du thème> [identifiant] [mot de passe]
 """
