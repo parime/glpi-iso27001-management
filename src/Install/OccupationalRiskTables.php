@@ -79,21 +79,7 @@ final class OccupationalRiskTables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        global $DB;
-
-        if ($DB->tableExists(self::TABLE)) {
-            return;
-        }
-        $lines = [];
-        foreach (self::COLUMNS as $column => $definition) {
-            $lines[] = '`' . $column . '` ' . str_replace('%u', $keySign, $definition);
-        }
-        $lines[] = 'PRIMARY KEY (`id`)';
-        foreach (self::KEYS as $key) {
-            $lines[] = 'KEY `' . $key . '` (`' . $key . '`)';
-        }
-        $DB->doQuery('CREATE TABLE `' . self::TABLE . "` (\n    " . implode(",\n    ", $lines)
-            . "\n) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+        SimpleTable::createTable(self::TABLE, self::COLUMNS, self::KEYS, $keySign, $charset, $collation);
     }
 
     public static function migrate(Migration $migration): void
