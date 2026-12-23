@@ -594,7 +594,21 @@ class SentinelOneAlert extends SentinelOneAlertBase
         }
         $runs = self::synchronizeAll();
         $steps = self::mergeSteps(array_column($runs, 'steps'));
-        self::reportEdrRun($steps, sprintf(
+        // Issue #1797 : bilan de toutes les connexions, puis chaque erreur une fois par connexion
+        // nommée (les autres connexions ont été lues).
+        $problems = [];
+        foreach ($runs as $run) {
+            foreach (array_unique(array_filter(array_column($run['steps'], 'error'))) as $error) {
+                if ($error !== self::SKIPPED) {
+                    $problems[] = sprintf(
+                        __('Connection "%1$s": %2$s', 'grcmanager'),
+                        $run['name'],
+                        self::errorLabel($error)
+                    );
+                }
+            }
+        }
+        Session::addMessageAfterRedirect(htmlescape(sprintf(
             __(
                 'SentinelOne read: %1$d new alert(s) to review, %2$d agent(s), %3$d '
                     . 'application vulnerabilities.',
@@ -603,17 +617,9 @@ class SentinelOneAlert extends SentinelOneAlertBase
             $steps['threats']['new'] + $steps['alerts']['new'],
             $steps['agents']['items'],
             $steps['vulnerabilities']['items']
-        ), self::SKIPPED);
-        // Issue #1797 : chaque connexion en échec est nommée, les autres ont été lues.
-        foreach ($runs as $run) {
-            $errors = array_diff(array_filter(array_column($run['steps'], 'error')), [self::SKIPPED]);
-            if ($errors !== []) {
-                Session::addMessageAfterRedirect(htmlescape(sprintf(
-                    __('Connection "%1$s": %2$s', 'grcmanager'),
-                    $run['name'],
-                    self::errorLabel((string) reset($errors))
-                )), false, WARNING);
-            }
+        )), false, $problems === [] ? INFO : WARNING);
+        foreach ($problems as $problem) {
+            Session::addMessageAfterRedirect(htmlescape($problem), false, WARNING);
         }
     }
 

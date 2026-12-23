@@ -97,7 +97,8 @@
         </p>
         {% if conn.last_run and conn.last_status != 'ok' %}
           <ul class="list-unstyled small mb-2">
-            {% for key, step in conn.last_run.steps|filter(step => step.error is not empty) %}
+            {# Les listes non lues (« skipped ») suivent l'erreur bloquante : seule celle-ci est affichée. #}
+            {% for key, step in conn.last_run.steps|filter(step => step.error is not empty and step.error != 'skipped') %}
               <li class="mb-1">
                 <strong>{{ s1.step_labels[key] ?? key }}</strong> :
                 <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ s1.error_labels[step.error] ?? step.error }}</span>
