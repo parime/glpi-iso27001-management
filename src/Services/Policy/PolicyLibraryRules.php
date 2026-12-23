@@ -94,7 +94,10 @@ final class PolicyLibraryRules
      */
     public static function search(array $entries, string $query): array
     {
-        $words = array_values(array_filter(explode(' ', self::fold(self::normalizeQuery($query))), 'strlen'));
+        $words = array_values(array_filter(
+            explode(' ', self::fold(self::normalizeQuery($query))),
+            static fn (string $word): bool => $word !== ''
+        ));
         if ($words === []) {
             return $entries;
         }
