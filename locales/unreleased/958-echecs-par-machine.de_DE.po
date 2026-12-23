@@ -1,7 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-msgid "When you click the button, GLPI reads from the REST API of Veeam the restore points of the last %d days (so the last successful backup of each machine), the backup task sessions of the same days (so the result of each machine, failures included) and the last result of each job. The result replaces the Veeam import of the current entity. No backup is ever started and nothing is changed in Veeam."
-msgstr "Wenn Sie auf die Schaltfläche klicken, liest GLPI über die REST-API von Veeam die Wiederherstellungspunkte der letzten %d Tage (also die letzte erfolgreiche Sicherung jeder Maschine), die Sicherungs-Tasksitzungen derselben Tage (also das Ergebnis jeder Maschine, einschließlich Fehlschlägen) und das letzte Ergebnis jedes Jobs. Das Ergebnis ersetzt den Veeam-Import der aktuellen Entität. Es wird nie eine Sicherung gestartet und in Veeam wird nichts geändert."
