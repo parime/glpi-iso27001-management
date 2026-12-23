@@ -1,0 +1,24 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "EPSS percentile"
+msgstr "Percentil EPSS"
+
+msgid "CISA KEV due date"
+msgstr "Vencimiento CISA KEV"
+
+msgid "Remediation level"
+msgstr "Nivel de corrección"
+
+msgid "Remediation status"
+msgstr "Estado de la corrección"
+
+msgid "First detected"
+msgstr "Primera detección"
+
+msgid "Regression"
+msgstr "Regresión"
+
+msgid "Every vulnerability of the list, not only the ones shown, with its CVSS, EPSS and CISA KEV signals and its remediation state, with the filters shown."
+msgstr "Todas las vulnerabilidades de la lista, no solo las mostradas, con sus señales CVSS, EPSS y CISA KEV y su estado de corrección, según los filtros mostrados."
