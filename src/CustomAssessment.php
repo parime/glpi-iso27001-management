@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Services\Compliance\CustomAssessmentRules;
 use GlpiPlugin\Grcmanager\Services\Compliance\FrameworkAssessmentRules;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
+use GlpiPlugin\Grcmanager\Services\Control\RequirementLevels;
 use GlpiPlugin\Grcmanager\Services\Perimeter\PerimeterRules;
 use Session;
 
@@ -279,15 +280,20 @@ final class CustomAssessment
     }
 
     /**
-     * Nombre d'exigences actives par statut, pour l'évaluation d'une entité.
+     * Nombre d'exigences actives par statut, pour l'évaluation d'une entité ; avec $level, seulement
+     * celles qui s'appliquent à ce niveau (issue #1509).
      *
      * @return array<string, int>
      */
-    public static function counts(int $frameworkId, int $entityId): array
+    public static function counts(int $frameworkId, int $entityId, string $level = ''): array
     {
         $counts = array_fill_keys(array_map('strval', array_keys(CustomRequirement::getStatuses())), 0);
         foreach (self::requirements($frameworkId, $entityId) as $row) {
-            if ((int) $row['is_removed'] === 1) {
+            // Issue #1509 : seulement les exigences qui s'appliquent au niveau visé, s'il est donné.
+            if (
+                (int) $row['is_removed'] === 1
+                || !RequirementLevels::appliesTo((string) ($row['levels'] ?? ''), $level)
+            ) {
                 continue;
             }
             $status = (string) $row['status'];

@@ -153,6 +153,119 @@ final class VeeamClientTest extends TestCase
         self::assertStringContainsString('createdAfterFilter=2026-05-15', $this->calls[1]['url']);
     }
 
+    /**
+     * Issue #958 : sessions de tâche, « Get All Task Sessions »
+     * (https://helpcenter.veeam.com/references/vbr/13/rest/1.3-rev2/tag/Sessions). Éléments bâtis sur
+     * l'exemple de la documentation : name = machine, creationTime et endTime sans fuseau, result
+     * { result, message, isCanceled }, progress { duration « HH:MM:SS », transferredSize }.
+     *
+     * @return array<string, mixed>
+     */
+    private static function taskSession(string $machine, string $created, ?string $ended, string $result): array
+    {
+        return [
+            'algorithm'       => 'Increment',
+            'state'           => $ended === null ? 'Working' : 'Stopped',
+            'name'            => $machine,
+            'restorePointId'  => '3fa85f64-5717-4562-b3fc-2c963f66afa6',
+            'repositoryId'    => '88788f9e-d8f5-4eb4-bc4f-9b3f5403bcec',
+            'usn'             => 0,
+            'result'          => ['result' => $result, 'message' => '', 'isCanceled' => false],
+            'progress'        => [
+                'bottleneck'      => 'Source',
+                'duration'        => '00:03:39',
+                'processingRate'  => 1048576,
+                'processedSize'   => 2147483648,
+                'readSize'        => 1073741824,
+                'transferredSize' => 536870912,
+                'progressPercent' => 100,
+            ],
+            'type'            => 'Backup',
+            'sessionType'     => 'BackupJob',
+            'id'              => 'a1b2c3d4-0000-4000-8000-000000000001',
+            'sessionId'       => 'a1b2c3d4-0000-4000-8000-000000000002',
+            'creationTime'    => $created,
+            'endTime'         => $ended,
+        ];
+    }
+
+    public function testTaskSessionsGiveTheResultOfEachMachine(): void
+    {
+        $result = $this->client([
+            VeeamClient::RESTORE_POINTS_PATH => [self::page([
+                ['name' => 'srv-paie', 'creationTime' => '2026-06-14T01:00:00Z'],
+                ['name' => 'srv-web', 'creationTime' => '2026-06-15T01:00:00Z'],
+                // Sauvegardée sans session de tâche lue : ses exécutions viennent de ses points.
+                ['name' => 'srv-agent', 'creationTime' => '2026-06-15T04:00:00Z'],
+            ])],
+            VeeamClient::JOB_STATES_PATH     => [self::page([])],
+            VeeamClient::TASK_SESSIONS_PATH  => [self::page([
+                // Échec la nuit suivante : la machine passe en échec, sa dernière réussite reste le 14.
+                self::taskSession('SRV-PAIE', '2026-06-15T01:00:00.407023', '2026-06-15T01:03:39.1', 'Failed'),
+                self::taskSession('srv-paie', '2026-06-14T00:56:21', '2026-06-14T01:00:00', 'Success'),
+                self::taskSession('srv-web', '2026-06-15T00:58:00', '2026-06-15T01:01:39', 'Warning'),
+                // Machine sans point de restauration : connue par ses seules sessions.
+                self::taskSession('srv-neuf', '2026-06-15T02:00:00', '2026-06-15T02:03:39', 'Failed'),
+                // En cours (résultat None) ou sans machine : ignorées.
+                self::taskSession('srv-web', '2026-06-15T03:00:00', null, 'None'),
+                self::taskSession('', '2026-06-15T03:00:00', '2026-06-15T03:01:00', 'Success'),
+            ])],
+        ])->fetch(self::NOW);
+
+        self::assertSame('', $result['error']);
+        self::assertTrue($result['sessions']);
+        self::assertSame(2, $result['failures']);
+        $hosts = array_column($result['hosts'], null, 'host');
+        self::assertSame(['srv-paie', 'srv-web', 'srv-agent', 'srv-neuf'], array_keys($hosts));
+        self::assertSame(Rules::RESULT_FAILED, $hosts['srv-paie']['last_result']);
+        self::assertSame(strtotime('2026-06-15T01:03:39Z'), strtotime((string) $hosts['srv-paie']['last_attempt']));
+        self::assertSame(strtotime('2026-06-14T01:00:00Z'), strtotime((string) $hosts['srv-paie']['last_success']));
+        self::assertSame(Rules::RESULT_WARNING, $hosts['srv-web']['last_result']);
+        self::assertSame(Rules::RESULT_FAILED, $hosts['srv-neuf']['last_result']);
+        self::assertNull($hosts['srv-neuf']['last_success']);
+
+        // Une exécution par session terminée, échecs compris, avec début, durée et taille ; les points
+        // de restauration ne comptent que pour la machine sans session.
+        self::assertSame(
+            [
+                Rules::RESULT_FAILED, Rules::RESULT_SUCCESS, Rules::RESULT_WARNING, Rules::RESULT_FAILED,
+                Rules::RESULT_SUCCESS,
+            ],
+            array_column($result['runs'], 'result')
+        );
+        self::assertSame('srv-agent', $result['runs'][4]['host']);
+        self::assertSame(219, $result['runs'][1]['duration_seconds']);
+        self::assertSame(536870912, $result['runs'][1]['size_bytes']);
+        self::assertSame(strtotime('2026-06-14T00:56:21Z'), strtotime((string) $result['runs'][1]['started_at']));
+
+        // Lecture en GET seulement, sauvegardes seules, depuis la même date que les points.
+        $last = end($this->calls);
+        self::assertIsArray($last);
+        self::assertSame('GET', $last['method']);
+        self::assertStringStartsWith(self::BASE . VeeamClient::TASK_SESSIONS_PATH . '?', $last['url']);
+        self::assertStringContainsString('typeFilter=Backup', $last['url']);
+        self::assertStringContainsString('createdAfterFilter=2026-05-15', $last['url']);
+    }
+
+    public function testUnreadableTaskSessionsKeepTheRestorePoints(): void
+    {
+        $result = $this->client([
+            VeeamClient::RESTORE_POINTS_PATH => [self::page([
+                ['name' => 'srv-paie', 'creationTime' => '2026-06-15T01:00:00Z'],
+            ])],
+            VeeamClient::JOB_STATES_PATH     => [self::page([])],
+            VeeamClient::TASK_SESSIONS_PATH  => [['status' => 403, 'body' => '{}']],
+        ])->fetch(self::NOW);
+
+        self::assertSame('', $result['error']);
+        self::assertTrue($result['complete']);
+        self::assertFalse($result['sessions']);
+        self::assertSame(0, $result['failures']);
+        self::assertCount(1, $result['hosts']);
+        self::assertSame(Rules::RESULT_SUCCESS, $result['hosts'][0]['last_result']);
+        self::assertCount(1, $result['runs']);
+    }
+
     public function testFollowsPagesUntilTheTotal(): void
     {
         $first = [];
@@ -276,10 +389,12 @@ final class VeeamClientTest extends TestCase
         $result = $this->client([
             VeeamClient::RESTORE_POINTS_PATH => [self::page([])],
             VeeamClient::JOB_STATES_PATH     => [self::page([])],
+            VeeamClient::TASK_SESSIONS_PATH  => [self::page([])],
         ], 200, '', VeeamClient::DEFAULT_API_VERSION)->fetch(self::NOW);
 
         self::assertSame('', $result['error']);
-        self::assertCount(3, $this->calls);
+        self::assertTrue($result['sessions']);
+        self::assertCount(4, $this->calls);
         foreach ($this->calls as $call) {
             self::assertSame('1.3-rev0', $call['headers']['x-api-version'] ?? null);
         }
@@ -393,11 +508,12 @@ final class VeeamClientTest extends TestCase
                 self::page([['name' => 'srv-paie', 'creationTime' => '2026-06-15T01:00:00Z']]),
             ],
             VeeamClient::JOB_STATES_PATH     => [self::page([])],
+            VeeamClient::TASK_SESSIONS_PATH  => [self::page([])],
         ])->fetch(self::NOW);
 
         self::assertSame('', $result['error']);
         self::assertSame(1, $result['points']);
-        self::assertSame(['1.3-rev3', '1.3-rev2', '1.3-rev2', '1.3-rev2'], $this->sentVersions());
+        self::assertSame(['1.3-rev3', '1.3-rev2', '1.3-rev2', '1.3-rev2', '1.3-rev2'], $this->sentVersions());
     }
 
     /**
