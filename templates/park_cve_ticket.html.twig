@@ -38,4 +38,4 @@
 <p><strong>{{ __('Patches and advisories', 'grcmanager') }}</strong></p>
 <ul>{% for l in links %}<li><a href="{{ l.url }}">{{ l.url }}</a></li>{% endfor %}</ul>
 {% endif %}
-<p>{{ __('Ticket opened by the fleet vulnerability watch. Affected machines are linked to the ticket (50 at most); the full list is on', 'grcmanager') }} <a href="{{ park_url }}">{{ park_url }}</a>.</p>
+<p>{{ __('Ticket opened by the fleet vulnerability watch. Affected machines are linked to the ticket (%d at most); the full list is on', 'grcmanager')|format(max_items) }} <a href="{{ park_url }}">{{ park_url }}</a>.</p>

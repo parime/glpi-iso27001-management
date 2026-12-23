@@ -1,0 +1,54 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%d offline copy"
+msgid_plural "%d offline copies"
+msgstr[0] "%d copia fuera de línea"
+msgstr[1] "%d copias fuera de línea"
+
+msgid "All assets"
+msgstr "Todos los activos"
+
+msgid "An offline copy (tape, disconnected media) is the copy that ransomware cannot encrypt. It is imported with the optional CSV column kind and followed apart: it never changes the state or the date of the main backup."
+msgstr "Una copia fuera de línea (cinta, soporte desconectado) es la copia que un ransomware no puede cifrar. Se importa con la columna CSV opcional kind y se sigue aparte: nunca cambia el estado ni la fecha de la copia de seguridad principal."
+
+#, php-format
+msgid "Critical assets with a recent offline copy: %1$d / %2$d"
+msgstr "Activos críticos con una copia fuera de línea reciente: %1$d / %2$d"
+
+#, php-format
+msgid "Last offline copy: %s"
+msgstr "Última copia fuera de línea: %s"
+
+msgid "Maximum age of an offline copy (days, 0 = off)"
+msgstr "Antigüedad máxima de una copia fuera de línea (días, 0 = desactivado)"
+
+msgid "No offline copy"
+msgstr "Sin copia fuera de línea"
+
+msgid "Offline copy"
+msgstr "Copia fuera de línea"
+
+msgid "Offline copy indicator off"
+msgstr "Indicador de copias fuera de línea desactivado"
+
+msgid "Offline copy too old"
+msgstr "Copia fuera de línea demasiado antigua"
+
+#, php-format
+msgid "Offline copy: maximum age %d day"
+msgid_plural "Offline copy: maximum age %d days"
+msgstr[0] "Copia fuera de línea: antigüedad máxima %d día"
+msgstr[1] "Copia fuera de línea: antigüedad máxima %d días"
+
+msgid "Optional column kind (or type, copy): tape, offline or hors ligne marks an offline copy, followed apart without changing the state of the main backup. An import only replaces the lines of the kinds it contains."
+msgstr "Columna opcional kind (o type, copy): tape, offline o hors ligne indica una copia fuera de línea, seguida aparte sin cambiar el estado de la copia de seguridad principal. Una importación solo reemplaza las líneas de los tipos que contiene."
+
+msgid "Recent offline copy"
+msgstr "Copia fuera de línea reciente"
+
+msgid "Without a recent offline copy"
+msgstr "Sin copia fuera de línea reciente"

@@ -60,6 +60,9 @@ use Session;
  * - Issue #1637 : historique des exécutions (une ligne par exécution importée, dédoublonnée,
  *   conservée selon le réglage), affiché par actif et lisible par assetBackupRuns() ; il ne change ni
  *   l'état des actifs ni l'indicateur de risque, calculés sur la dernière photographie.
+ * - Issue #1618 : copies hors ligne (bande, colonne facultative kind) suivies à part : dernière
+ *   copie réussie par actif, comparée à une ancienneté en jours. Elles ne changent jamais l'état,
+ *   la date de la sauvegarde principale, le KRI, l'alerte ni l'historique des exécutions.
  *
  * Droits : droit du plugin et lecture native des ordinateurs, dans les entités de la session ;
  * modification du plugin pour l'import, le connecteur et les réglages. Aucune sauvegarde n'est
@@ -234,6 +237,26 @@ class BackupCoverage extends CommonGLPI
     }
 
     /**
+     * Issue #1618 : dernière copie hors ligne d'un actif.
+     *
+     * @return array<string, array{label: string, color: string, icon: string}>
+     */
+    public static function offlineInfos(): array
+    {
+        return [
+            Rules::OFFLINE_RECENT => [
+                'label' => __('Recent offline copy', 'grcmanager'), 'color' => 'success', 'icon' => 'ti ti-lock',
+            ],
+            Rules::OFFLINE_OLD    => [
+                'label' => __('Offline copy too old', 'grcmanager'), 'color' => 'warning', 'icon' => 'ti ti-history',
+            ],
+            Rules::OFFLINE_NONE   => [
+                'label' => __('No offline copy', 'grcmanager'), 'color' => 'secondary', 'icon' => 'ti ti-lock-open',
+            ],
+        ];
+    }
+
+    /**
      * @return array<string, string>
      */
     public static function limitLabels(): array
@@ -366,7 +389,8 @@ class BackupCoverage extends CommonGLPI
     // ------------------------------------------------------------------ Réglages.
 
     /**
-     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int}
+     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int,
+     *     offline_days: int}
      */
     public static function getSettings(): array
     {
@@ -379,7 +403,8 @@ class BackupCoverage extends CommonGLPI
      * Les réglages absents de $settings gardent leur valeur enregistrée.
      *
      * @param array<mixed> $settings
-     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int} réglages enregistrés
+     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int,
+     *     offline_days: int} réglages enregistrés
      */
     public static function setSettings(array $settings): array
     {
@@ -535,7 +560,7 @@ class BackupCoverage extends CommonGLPI
      *
      * @param list<int>|null $entities périmètre (KRI) ; null = session
      * @return array{assets: list<array<string, mixed>>, unmatched: list<array<string, mixed>>,
-     *     sources: array<string, array<string, mixed>>}
+     *     sources: array<string, array<string, mixed>>, offline_rows: int}
      */
     private static function compute(?array $entities): array
     {
@@ -554,6 +579,9 @@ class BackupCoverage extends CommonGLPI
         $known = [];
         $sources = [];
         $unmatched = [];
+        // Issue #1618 : dernière copie hors ligne réussie par actif, à part des sauvegardes principales.
+        $offline = [];
+        $offlineRows = 0;
         foreach ($DB->request(['FROM' => BackupCoverageTables::HOSTS, 'WHERE' => $where]) as $row) {
             $source = Rules::normalizeSource($row['source']);
             $host = [
@@ -564,13 +592,26 @@ class BackupCoverage extends CommonGLPI
                 'last_success' => $row['last_success'] !== null ? (string) $row['last_success'] : null,
                 'last_attempt' => $row['last_attempt'] !== null ? (string) $row['last_attempt'] : null,
                 'last_result'  => self::result($row['last_result']),
+                'kind'         => ($row['kind'] ?? '') === Rules::KIND_OFFLINE
+                    ? Rules::KIND_OFFLINE
+                    : Rules::KIND_BACKUP,
             ];
+            $isOffline = $host['kind'] === Rules::KIND_OFFLINE;
             $sources[$source] ??= [
-                'source' => $source, 'label' => $labels[$source], 'hosts' => 0, 'matched' => 0,
+                'source' => $source, 'label' => $labels[$source], 'hosts' => 0, 'matched' => 0, 'offline' => 0,
                 'last_success' => null, 'date_import' => '', 'origin' => '', 'file_name' => '',
             ];
             $sources[$source]['hosts']++;
-            $sources[$source]['last_success'] = Rules::latest($sources[$source]['last_success'], $host['last_success']);
+            if ($isOffline) {
+                $sources[$source]['offline']++;
+                $offlineRows++;
+            } else {
+                // Issue #1618 : la date d'une copie ne rajeunit pas la sauvegarde la plus récente de l'outil.
+                $sources[$source]['last_success'] = Rules::latest(
+                    $sources[$source]['last_success'],
+                    $host['last_success']
+                );
+            }
             if ((string) $row['date_import'] >= $sources[$source]['date_import']) {
                 // Provenance de l'import le plus récent (#1452 : origine et nom du fichier).
                 $sources[$source]['date_import'] = (string) $row['date_import'];
@@ -587,6 +628,11 @@ class BackupCoverage extends CommonGLPI
                 continue;
             }
             $sources[$source]['matched']++;
+            if ($isOffline) {
+                // Issue #1618 : jamais fusionnée avec la sauvegarde principale (état et date inchangés).
+                $offline[$key] = Rules::latest($offline[$key] ?? null, $host['last_success']);
+                continue;
+            }
             $merged = Rules::merge($known[$key]['backup'] ?? null, $host);
             $known[$key] = [
                 'backup'  => $merged,
@@ -595,6 +641,8 @@ class BackupCoverage extends CommonGLPI
         }
 
         $objectives = self::objectives($assets, $entities);
+        // Issue #1618 : indicateur actif si une ancienneté est réglée et qu'une copie hors ligne a été importée.
+        $offlineOn = $settings['offline_days'] > 0 && $offlineRows > 0;
         $rows = [];
         foreach ($assets as $key => $asset) {
             if (!Rules::isConcerned($settings['scope'], $asset['critical'], $asset['is_server'])) {
@@ -632,10 +680,15 @@ class BackupCoverage extends CommonGLPI
                 'restore_test_id'    => $test['id'] ?? 0,
                 'process_categories' => $objectives['process_categories'][$key] ?? [],
                 'process_ids'        => $objectives['process_ids'][$key] ?? [],
+                // Issue #1618 : clé « last_offline_copy » réservée par BackupProfileRules (#1646).
+                'last_offline_copy'  => $offline[$key] ?? null,
+                'offline'            => $offlineOn
+                    ? Rules::offlineStatus($offline[$key] ?? null, $now, $settings['offline_days'])
+                    : '',
             ];
         }
 
-        return ['assets' => $rows, 'unmatched' => $unmatched, 'sources' => $sources];
+        return ['assets' => $rows, 'unmatched' => $unmatched, 'sources' => $sources, 'offline_rows' => $offlineRows];
     }
 
     private static function result(mixed $value): string
@@ -651,15 +704,15 @@ class BackupCoverage extends CommonGLPI
 
     /**
      * @return array{assets: list<array<string, mixed>>, unmatched: list<array<string, mixed>>,
-     *     sources: array<string, array<string, mixed>>}
+     *     sources: array<string, array<string, mixed>>, offline_rows: int}
      */
     private static function data(): array
     {
         if (!self::canView()) {
-            return ['assets' => [], 'unmatched' => [], 'sources' => []];
+            return ['assets' => [], 'unmatched' => [], 'sources' => [], 'offline_rows' => 0];
         }
         /** @var array{assets: list<array<string, mixed>>, unmatched: list<array<string, mixed>>,
-         *     sources: array<string, array<string, mixed>>} $memo */
+         *     sources: array<string, array<string, mixed>>, offline_rows: int} $memo */
         $memo = self::$memo ??= self::compute(null);
 
         return $memo;
@@ -985,8 +1038,12 @@ class BackupCoverage extends CommonGLPI
     /**
      * Synthèse : actifs concernés, actifs critiques, tests de restauration.
      *
+     * Issue #1618 : copies hors ligne (indicateur actif, actifs critiques avec une copie récente,
+     * actifs concernés sans copie récente), sans effet sur le reste de la synthèse.
+     *
      * @return array{concerned: array<string, mixed>, critical: array<string, mixed>, failed_jobs: int,
-     *     critical_untested: int, sources: int}
+     *     critical_untested: int, sources: int, offline: array{enabled: bool, critical_recent: int,
+     *     critical_total: int, missing: int}}
      */
     public static function summary(): array
     {
@@ -995,6 +1052,7 @@ class BackupCoverage extends CommonGLPI
             $data['assets'],
             static fn (array $row): bool => (bool) $row['critical']
         ));
+        $recent = static fn (array $row): bool => $row['offline'] === Rules::OFFLINE_RECENT;
 
         return [
             'concerned'         => Rules::summary($data['assets']),
@@ -1008,7 +1066,22 @@ class BackupCoverage extends CommonGLPI
                 static fn (array $row): bool => $row['restore'] !== Rules::RESTORE_RECENT
             )),
             'sources'           => count($data['sources']),
+            'offline'           => [
+                'enabled'         => self::offlineEnabled(),
+                'critical_recent' => count(array_filter($critical, $recent)),
+                'critical_total'  => count($critical),
+                'missing'         => count($data['assets']) - count(array_filter($data['assets'], $recent)),
+            ],
         ];
+    }
+
+    /**
+     * Issue #1618 : indicateur des copies hors ligne affiché (ancienneté réglée et au moins une copie
+     * hors ligne importée dans les entités de la session).
+     */
+    public static function offlineEnabled(): bool
+    {
+        return self::getSettings()['offline_days'] > 0 && self::data()['offline_rows'] > 0;
     }
 
     /**
@@ -1277,8 +1350,11 @@ class BackupCoverage extends CommonGLPI
      * L'identifiant d'ordinateur d'une ligne n'est gardé que si l'ordinateur existe, n'est ni
      * supprimé ni un gabarit, et appartient à l'entité de l'import ou à ses sous-entités.
      *
+     * Issue #1618 : un import ne remplace que les lignes des natures qu'il contient (un export des
+     * copies sur bande n'efface pas les sauvegardes principales du même outil, et inversement).
+     *
      * @param list<array{host: string, ip: string, job: string, last_success: ?string, last_attempt: ?string,
-     *     last_result: string, computers_id: int}> $rows
+     *     last_result: string, computers_id: int, kind: string}> $rows
      * @param list<array{name: string, type: string, last_run: ?string, last_result: string, objects: int}> $jobs
      * @param list<array{host: string, ip: string, computers_id: int, job: string, run_date: string,
      *     started_at: ?string, duration_seconds: ?int, result: string, size_bytes: ?int}> $runs
@@ -1302,7 +1378,12 @@ class BackupCoverage extends CommonGLPI
         $scope = array_map('intval', array_values(getSonsOf('glpi_entities', $entity)));
         $inventory = LogCoverage::inventory($folder ? $scope : null);
         $computers = self::validComputers(array_merge($rows, $runs), $scope);
-        $DB->delete(BackupCoverageTables::HOSTS, ['source' => $source, 'entities_id' => $entity]);
+        $replace = ['source' => $source, 'entities_id' => $entity];
+        $kinds = Rules::kinds($rows);
+        if ($kinds !== []) {
+            $replace['kind'] = $kinds;
+        }
+        $DB->delete(BackupCoverageTables::HOSTS, $replace);
         foreach ($rows as $row) {
             $computerId = isset($computers[$row['computers_id']]) ? $row['computers_id'] : 0;
             $DB->insert(BackupCoverageTables::HOSTS, [
@@ -1312,6 +1393,7 @@ class BackupCoverage extends CommonGLPI
                 'host'            => $row['host'],
                 'ip'              => $row['ip'],
                 'computers_id'    => $computerId,
+                'kind'            => $row['kind'] === Rules::KIND_OFFLINE ? Rules::KIND_OFFLINE : Rules::KIND_BACKUP,
                 'job'             => $row['job'],
                 'last_success'    => $row['last_success'],
                 'last_attempt'    => $row['last_attempt'],
@@ -1516,21 +1598,34 @@ class BackupCoverage extends CommonGLPI
             : sprintf(_n('%d hour', '%d hours', $hours, 'grcmanager'), $hours);
     }
 
+    /** Issue #1618 : filtre de la liste, actifs sans copie hors ligne récente. */
+    public const FILTER_OFFLINE = 'missing';
+
     /**
+     * @param string $offlineFilter FILTER_OFFLINE : actifs sans copie hors ligne récente (#1618)
      * @return array<string, mixed>
      */
-    public static function pageData(): array
+    public static function pageData(string $offlineFilter = ''): array
     {
         $data = self::data();
         $rank = static fn (array $row): int => (int) array_search($row['status'], Rules::STATUSES, true);
-        $listed = $data['assets'];
+        $all = $data['assets'];
         usort(
-            $listed,
+            $all,
             static fn (array $a, array $b): int => [$rank($a), !$a['critical'], $a['name']]
                 <=> [$rank($b), !$b['critical'], $b['name']]
         );
         // Issue #1646 : profil attendu et écarts de chaque actif, sans changer son état.
-        $listed = BackupProfiles::annotate($listed);
+        $all = BackupProfiles::annotate($all);
+        // Issue #1618 : le filtre ne porte que sur la liste affichée (profils calculés sur tous les actifs).
+        $offlineOn = self::offlineEnabled();
+        $filtered = $offlineOn && $offlineFilter === self::FILTER_OFFLINE;
+        $listed = $filtered
+            ? array_values(array_filter(
+                $all,
+                static fn (array $row): bool => $row['offline'] !== Rules::OFFLINE_RECENT
+            ))
+            : $all;
         $shown = array_slice($listed, 0, self::MAX_ROWS);
         $canProcess = (bool) BusinessProcess::canView();
         foreach ($shown as &$row) {
@@ -1550,6 +1645,9 @@ class BackupCoverage extends CommonGLPI
             }
             $row['history_url'] = in_array($row['itemtype'], self::HISTORY_ITEMTYPES, true)
                 ? self::historyUrl((string) $row['itemtype'], (int) $row['id'])
+                : '';
+            $row['last_offline_label'] = $row['last_offline_copy'] !== null
+                ? (string) Html::convDateTime((string) $row['last_offline_copy'])
                 : '';
         }
         unset($row);
@@ -1581,6 +1679,12 @@ class BackupCoverage extends CommonGLPI
             'infos'           => self::statusInfos(),
             'result_infos'    => self::resultInfos(),
             'restore_infos'   => self::restoreInfos(),
+            // Issue #1618 : copies hors ligne (colonne, filtre, ancienneté admise).
+            'offline_on'      => $offlineOn,
+            'offline_infos'   => self::offlineInfos(),
+            'offline_filter'  => $filtered,
+            'offline_url'     => self::getSearchURL() . '?offline=' . self::FILTER_OFFLINE . '#grc-backup-list',
+            'list_url'        => self::getSearchURL() . '#grc-backup-list',
             'limit_labels'    => self::limitLabels(),
             'rows'            => $shown,
             'total_rows'      => count($listed),
@@ -1614,7 +1718,7 @@ class BackupCoverage extends CommonGLPI
             ),
             'can_watch'       => \GlpiPlugin\Grcmanager\Config\Block\BackupWatchBlock::canView(),
             // Issue #1646 : profils de sauvegarde attendus et écarts.
-            'profiles'        => BackupProfiles::pageData($listed),
+            'profiles'        => BackupProfiles::pageData($all),
             // Issue #1645 : rapport de preuve par groupe de processus (PDF interne et externe).
             'evidence_report' => BackupEvidenceReport::formData(),
         ];
@@ -1648,9 +1752,12 @@ class BackupCoverage extends CommonGLPI
         return $groups;
     }
 
-    public static function showPage(): void
+    public static function showPage(string $offlineFilter = ''): void
     {
-        TemplateRenderer::getInstance()->display('@grcmanager/backup_coverage.html.twig', self::pageData());
+        TemplateRenderer::getInstance()->display(
+            '@grcmanager/backup_coverage.html.twig',
+            self::pageData($offlineFilter)
+        );
     }
 
     // ------------------------------------------------------------------ Preuves.
@@ -1736,6 +1843,23 @@ class BackupCoverage extends CommonGLPI
                 $summary['critical']['uncovered']
             ),
         ];
+        if ($summary['offline']['enabled']) {
+            // Issue #1618 : copies hors ligne (règle 3-2-1), montrées dès qu'une copie a été importée.
+            $offline = $summary['offline'];
+            $backups['badges'][] = [
+                'color' => match (true) {
+                    $offline['critical_total'] === 0                           => 'secondary',
+                    $offline['critical_recent'] === $offline['critical_total'] => 'success',
+                    default                                                    => 'warning',
+                },
+                'icon'  => 'ti ti-lock',
+                'text'  => sprintf(
+                    __('Critical assets with a recent offline copy: %1$d / %2$d', 'grcmanager'),
+                    $offline['critical_recent'],
+                    $offline['critical_total']
+                ),
+            ];
+        }
         if ($summary['concerned']['failed'] + $summary['failed_jobs'] > 0) {
             $backups['badges'][] = [
                 'color' => 'warning',

@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\IncidentSecurityGroup;
 use GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig;
+use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConnections;
 use GlpiPlugin\Grcmanager\SentinelOneAlert;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
@@ -189,86 +190,116 @@ if (isset($_POST['update_breach_config']) || isset($_POST['test_breach_config'])
 }
 
 // Issue #707 : connecteur SentinelOne en lecture seule. Réglage réservé au droit de modifier la
-// configuration du plugin ; le jeton n'est jamais renvoyé au navigateur ni écrit dans un journal.
+// configuration du plugin ; la clé d'API n'est jamais renvoyée au navigateur ni écrite dans un journal.
+// Issue #1797 : plusieurs connexions (une par site) ; réglages communs à part.
 if (
     isset($_POST['update_sentinelone_config'])
-    || isset($_POST['test_sentinelone_config'])
+    || isset($_POST['update_sentinelone_connection'])
+    || isset($_POST['delete_sentinelone_connection'])
+    || isset($_POST['test_sentinelone_connection'])
     || isset($_POST['fetch_sentinelone_now'])
 ) {
     Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE);
+    $connectionId = (int) ($_POST['sentinelone_connection_id'] ?? 0);
 
     if (isset($_POST['update_sentinelone_config'])) {
-        $wasEnabled = SentinelOneConfig::isEnabled();
-        $hadToken = SentinelOneConfig::hasToken();
-        $previousUrl = SentinelOneConfig::rawUrl();
+        // Réglages communs à toutes les connexions.
         $previousMinSeverity = SentinelOneConfig::minSeverity();
         $previousTimeout = SentinelOneConfig::timeout();
-        $accepted = SentinelOneConfig::save(
-            !empty($_POST['sentinelone_enabled']),
-            // Issue #1288 : adresse reçue en champs séparés (pare-feu applicatif), ou complète.
-            \GlpiPlugin\Grcmanager\Config\ConnectorAddress::fromPost($_POST, 'sentinelone_url'),
-            (string) ($_POST['sentinelone_api_token'] ?? ''),
-            !empty($_POST['sentinelone_clear_token']),
-            (int) ($_POST['sentinelone_entities_id'] ?? 0)
-        );
         SentinelOneConfig::setMinSeverity((string) ($_POST['sentinelone_vuln_min_severity'] ?? ''));
         // Issue #1206 : délai d'attente des requêtes, ramené entre 5 et 300 secondes.
         SentinelOneConfig::setTimeout((string) ($_POST['sentinelone_timeout'] ?? ''));
-        if (!$accepted) {
-            Session::addMessageAfterRedirect(htmlescape(__(
-                'The console address was not saved: it must start with https:// and contain no user name or password.',
-                'grcmanager'
-            )), false, ERROR);
-        }
-        // La tâche automatique suit l'interrupteur : désactivée tant que le connecteur l'est.
-        SentinelOneAlert::syncCronState(SentinelOneConfig::isEnabled());
         $changes = array_filter([
-            'sentinelone_enabled' => $wasEnabled !== SentinelOneConfig::isEnabled()
-                ? (int) SentinelOneConfig::isEnabled()
-                : null,
-            'sentinelone_url'     => $previousUrl !== SentinelOneConfig::rawUrl() ? SentinelOneConfig::rawUrl() : null,
             'sentinelone_vuln_min_severity' => $previousMinSeverity !== SentinelOneConfig::minSeverity()
                 ? SentinelOneConfig::minSeverity()
                 : null,
             'sentinelone_timeout' => $previousTimeout !== SentinelOneConfig::timeout()
                 ? SentinelOneConfig::timeout()
                 : null,
-            // Jeton : seulement le fait qu'il ait changé, jamais sa valeur.
-            'sentinelone_token'   => trim((string) ($_POST['sentinelone_api_token'] ?? '')) !== ''
-                || ($hadToken && !SentinelOneConfig::hasToken()) ? 'changed' : null,
         ], static fn ($value): bool => $value !== null);
         if ($changes !== []) {
             \GlpiPlugin\Grcmanager\AuditLog::record('config_change', 'Config', 0, 0, 'success', [
                 'changes' => $changes,
             ]);
         }
-    } elseif (!SentinelOneConfig::isConfigured()) {
-        Session::addMessageAfterRedirect(htmlescape(__(
-            'Enter the console address and the API token first.',
-            'grcmanager'
-        )), false, ERROR);
-    } elseif (isset($_POST['test_sentinelone_config'])) {
-        $test = SentinelOneConfig::client()->testConnection();
-        // Issue #1084 : état de chaque prérequis, affiché à l'écran de réglage.
-        SentinelOneConfig::saveChecks($test['checks'], (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')));
-        if (!$test['ok']) {
-            Session::addMessageAfterRedirect(htmlescape(SentinelOneAlert::errorLabel($test['error'])), false, ERROR);
-        } elseif ($test['empty']) {
-            Session::addMessageAfterRedirect(htmlescape(__(
-                'Connection accepted, but the token sees no agent and no threat: check '
-                    . 'that its user has the Viewer role on the right accounts or sites.',
-                'grcmanager'
-            )), false, WARNING);
-        } else {
-            $message = sprintf(
-                __('Connection to SentinelOne succeeded: %1$d agent(s) and %2$s threat(s) visible.', 'grcmanager'),
-                (int) $test['agents'],
-                $test['threats'] === null ? '?' : (string) $test['threats']
+    } elseif (isset($_POST['update_sentinelone_connection'])) {
+        $saved = SentinelOneConnections::save(
+            $connectionId,
+            (string) ($_POST['sentinelone_name'] ?? ''),
+            // Issue #1288 : adresse reçue en champs séparés (pare-feu applicatif), ou complète.
+            \GlpiPlugin\Grcmanager\Config\ConnectorAddress::fromPost($_POST, 'sentinelone_url'),
+            (string) ($_POST['sentinelone_api_token'] ?? ''),
+            !empty($_POST['sentinelone_clear_token']),
+            (int) ($_POST['sentinelone_entities_id'] ?? 0),
+            !empty($_POST['sentinelone_enabled'])
+        );
+        if ($saved['id'] === 0) {
+            Session::addMessageAfterRedirect(
+                htmlescape(__('This connection no longer exists.', 'grcmanager')),
+                false,
+                ERROR
             );
-            if ($test['error'] !== '') {
-                $message .= ' ' . SentinelOneAlert::errorLabel($test['error']);
+        } elseif (!$saved['url_ok']) {
+            Session::addMessageAfterRedirect(htmlescape(__(
+                'The console address was not saved: it must start with https:// and contain no user name or password.',
+                'grcmanager'
+            )), false, ERROR);
+        }
+        if ($saved['changes'] !== []) {
+            \GlpiPlugin\Grcmanager\AuditLog::record('config_change', 'Config', 0, 0, 'success', [
+                'changes' => ['sentinelone_connection_' . $saved['id'] => $saved['changes']],
+            ]);
+        }
+    } elseif (isset($_POST['delete_sentinelone_connection'])) {
+        if (SentinelOneConnections::delete($connectionId)) {
+            \GlpiPlugin\Grcmanager\EndpointVulnerability::sync();
+            \GlpiPlugin\Grcmanager\AuditLog::record('config_change', 'Config', 0, 0, 'success', [
+                'changes' => ['sentinelone_connection_' . $connectionId => 'deleted'],
+            ]);
+            Session::addMessageAfterRedirect(htmlescape(__('SentinelOne connection deleted.', 'grcmanager')));
+        }
+    } elseif (isset($_POST['test_sentinelone_connection'])) {
+        $connection = SentinelOneConnections::find($connectionId);
+        if ($connection === null || !SentinelOneConnections::isConfigured($connection)) {
+            Session::addMessageAfterRedirect(htmlescape(__(
+                'Enter the console address and the API token first.',
+                'grcmanager'
+            )), false, ERROR);
+        } else {
+            $test = SentinelOneConnections::client($connection)->testConnection();
+            // Issue #1084 : état de chaque prérequis, affiché à l'écran de réglage.
+            SentinelOneConnections::saveChecks(
+                $connectionId,
+                $test['checks'],
+                (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'))
+            );
+            $level = INFO;
+            if (!$test['ok']) {
+                $message = SentinelOneAlert::errorLabel($test['error']);
+                $level = ERROR;
+            } elseif ($test['empty']) {
+                $message = __(
+                    'Connection accepted, but the token sees no agent and no threat: check '
+                        . 'that its user has the Viewer role on the right accounts or sites.',
+                    'grcmanager'
+                );
+                $level = WARNING;
+            } else {
+                $message = sprintf(
+                    __('Connection to SentinelOne succeeded: %1$d agent(s) and %2$s threat(s) visible.', 'grcmanager'),
+                    (int) $test['agents'],
+                    $test['threats'] === null ? '?' : (string) $test['threats']
+                );
+                if ($test['error'] !== '') {
+                    $message .= ' ' . SentinelOneAlert::errorLabel($test['error']);
+                }
             }
-            Session::addMessageAfterRedirect(htmlescape($message));
+            // Issue #1797 : le message nomme la connexion testée.
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __('Connection "%1$s": %2$s', 'grcmanager'),
+                $connection['name'],
+                $message
+            )), false, $level);
         }
     } else {
         // Issue #1041 : « Récupérer maintenant » est passé sur la page d'import des alertes EDR
@@ -282,6 +313,8 @@ if (
         )));
         Html::redirect(\GlpiPlugin\Grcmanager\SecurityIncidentEdrImport::getImportURL() . '#grc-sentinelone-review');
     }
+    // La tâche automatique suit les connexions : active tant qu'au moins une l'est.
+    SentinelOneAlert::syncCronState(SentinelOneConfig::isEnabled());
 
     Html::back();
 }

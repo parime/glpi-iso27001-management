@@ -23,3 +23,8 @@ connector, nothing below appears.
 7. When SentinelOne no longer reports the vulnerability, the line is marked as fixed and leaves the
    list; the summary counts the fixes of the last 90 days. If it comes back, the line is reopened
    with its original first detection date.
+8. **Several sites** (issue #1797): if each site has its own SentinelOne API key, click **Add a
+   SentinelOne connection** in the connector card, once per site: site name, console address, API
+   key, GLPI entity of the alerts whose computer is not found, then **Test the connection**. Each
+   connection shows the date and status of its last reading; a failing connection does not stop the
+   others. From two connections on, the card above offers a **SentinelOne site** filter.

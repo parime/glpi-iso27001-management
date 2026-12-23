@@ -44,6 +44,9 @@ namespace GlpiPlugin\Grcmanager\Tests\Mock;
  * - mock-licence-token   : alertes refusées (403) et vulnérabilités absentes (404), comme une
  *                          licence sans ces modules ;
  * - mock-ratelimit-token : 429 (Retry-After: 30) à partir de la deuxième page des menaces ;
+ * - mock-site2-token     : issue #1797, clé d'un autre site (champ siteName des agents du schéma) :
+ *                          ses propres agents, une menace et deux vulnérabilités, identifiants
+ *                          distincts du premier site ;
  * - tout autre jeton     : 401.
  * Toute méthode autre que GET reçoit 405 : la console ne doit jamais recevoir d'action.
  */
@@ -53,6 +56,7 @@ final class MockSentinelOne
     public const EMPTY_TOKEN = 'mock-empty-token';
     public const LICENCE_TOKEN = 'mock-licence-token';
     public const RATE_LIMIT_TOKEN = 'mock-ratelimit-token';
+    public const SITE2_TOKEN = 'mock-site2-token';
 
     /** @var int Date de référence (les dates des données sont relatives : toujours récentes). */
     private int $now;
@@ -74,7 +78,7 @@ final class MockSentinelOne
         }
         $headers = array_change_key_case($headers);
         $token = preg_replace('/^ApiToken\s+/i', '', (string) ($headers['authorization'] ?? '')) ?? '';
-        if (!in_array($token, [self::VIEWER_TOKEN, self::EMPTY_TOKEN, self::LICENCE_TOKEN, self::RATE_LIMIT_TOKEN], true)) {
+        if (!in_array($token, [self::VIEWER_TOKEN, self::EMPTY_TOKEN, self::LICENCE_TOKEN, self::RATE_LIMIT_TOKEN, self::SITE2_TOKEN], true)) {
             return $this->json(401, ['errors' => [['code' => 4010010, 'title' => 'Authentication Failed']]]);
         }
         $list = match ($path) {
@@ -93,7 +97,11 @@ final class MockSentinelOne
         if ($token === self::LICENCE_TOKEN && $list === 'vulnerabilities') {
             return $this->json(404, ['errors' => [['code' => 4040010, 'title' => 'Not Found']]]);
         }
-        $items = $token === self::EMPTY_TOKEN ? [] : $this->items($list);
+        $items = match ($token) {
+            self::EMPTY_TOKEN => [],
+            self::SITE2_TOKEN => $this->site2Items($list),
+            default           => $this->items($list),
+        };
 
         $sortable = ['agents' => 'createdAt', 'threats' => 'createdAt', 'alerts' => 'alertInfoCreatedAt', 'vulnerabilities' => 'detectionDate'];
         if (isset($query['sortBy']) && $query['sortBy'] !== $sortable[$list] && $query['sortBy'] !== 'id') {
@@ -154,6 +162,51 @@ final class MockSentinelOne
             'threats'         => $this->threats(),
             'alerts'          => $this->alerts(),
             default           => $this->vulnerabilities(),
+        };
+    }
+
+    /**
+     * Issue #1797 : second site, vu avec sa propre clé (mêmes schémas, autres identifiants).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function site2Items(string $list): array
+    {
+        $suffix = static fn (string $id): string => '29' . substr($id, 2);
+        $agents = [
+            ['2900000000000000011', 'PC-AGENCE-01', 'SN-FICTIF-AG-01'],
+            ['2900000000000000012', 'PC-AGENCE-02', 'SN-FICTIF-AG-02'],
+        ];
+
+        return match ($list) {
+            'agents'  => array_map(fn (array $a): array => [
+                'id'             => $a[0],
+                'uuid'           => md5('agent-' . $a[0]),
+                'computerName'   => $a[1],
+                'serialNumber'   => $a[2],
+                'isActive'       => true,
+                'lastActiveDate' => $this->date(1),
+                'osName'         => 'Windows 11 Pro',
+                'siteName'       => 'Agence (fictive)',
+                'agentVersion'   => '24.2.3.471',
+            ], $agents),
+            'threats' => array_map(static function (array $threat) use ($suffix): array {
+                $threat['id'] = $suffix($threat['id']);
+                $threat['threatInfo']['threatId'] = $threat['id'];
+                $threat['agentRealtimeInfo']['agentId'] = '2900000000000000011';
+                $threat['agentRealtimeInfo']['agentUuid'] = md5('agent-2900000000000000011');
+                $threat['agentRealtimeInfo']['agentComputerName'] = 'PC-AGENCE-01';
+
+                return $threat;
+            }, array_slice($this->threats(), 0, 1)),
+            'alerts'  => [],
+            default   => array_map(static function (array $vuln): array {
+                $vuln['endpointId'] = '2900000000000000011';
+                $vuln['endpointName'] = 'PC-AGENCE-01';
+                $vuln['id'] = sha1('site2' . $vuln['id']);
+
+                return $vuln;
+            }, [$this->vulnerabilities()[1], $this->vulnerabilities()[3]]),
         };
     }
 

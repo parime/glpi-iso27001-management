@@ -43,6 +43,9 @@ use Migration;
  * photographie sans la remplacer ; identifiant d'exécution unique (run_key) pour ne pas doubler une
  * exécution quand le même export est rejoué ; purgé au-delà de la durée de conservation réglée.
  *
+ * Issue #1618 : nature d'une ligne de HOSTS (kind) : sauvegarde principale (backup, défaut) ou copie
+ * hors ligne (offline_copy, bande). Les lignes d'avant la colonne restent des sauvegardes principales.
+ *
  * Tables créées si absentes (rejouable), supprimées à la désinstallation ; découvertes par
  * FeatureTablesRegistry (aucune ligne dans Installer.php).
  */
@@ -67,6 +70,7 @@ final class BackupCoverageTables implements FeatureTables
                 `host` varchar(255) NOT NULL DEFAULT '' COMMENT 'Machine sauvegardee',
                 `ip` varchar(64) NOT NULL DEFAULT '',
                 `computers_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ordinateur donne par le fichier, verifie',
+                `kind` varchar(16) NOT NULL DEFAULT 'backup' COMMENT 'backup ou offline_copy',
                 `job` varchar(255) NOT NULL DEFAULT '' COMMENT 'Travail de sauvegarde',
                 `last_success` timestamp NULL DEFAULT NULL COMMENT 'Derniere sauvegarde reussie',
                 `last_attempt` timestamp NULL DEFAULT NULL COMMENT 'Derniere tentative',
@@ -165,6 +169,11 @@ final class BackupCoverageTables implements FeatureTables
         $migration->addField(self::HOSTS, 'file_name', "varchar(255) NOT NULL DEFAULT ''", [
             'after'   => 'users_id_import',
             'comment' => 'Fichier du dossier surveille',
+        ]);
+        // Issue #1618 : copies hors ligne suivies à part ; les lignes existantes restent « backup ».
+        $migration->addField(self::HOSTS, 'kind', "varchar(16) NOT NULL DEFAULT 'backup'", [
+            'after'   => 'computers_id',
+            'comment' => 'backup ou offline_copy',
         ]);
         $migration->migrationOneTable(self::HOSTS);
     }

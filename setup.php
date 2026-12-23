@@ -382,7 +382,9 @@ function plugin_init_grcmanager(): void
     // commande de changement de clé de GLPI le rechiffre. Ajouté aux colonnes déjà déclarées.
     $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] = array_merge(
         (array) ($PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] ?? []),
-        \GlpiPlugin\Grcmanager\ServerManagement::SECURED_FIELDS
+        \GlpiPlugin\Grcmanager\ServerManagement::SECURED_FIELDS,
+        // Issue #1797 : clé d'API de chaque connexion SentinelOne (rechiffrée par security:change_key).
+        \GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConnections::SECURED_FIELDS
     );
     // Issue #840 : onglet « Virtualisation » des ordinateurs (VM lues dans Proxmox VE et vCenter, hôte),
     // lecture seule, affiché quand un hyperviseur est configuré.

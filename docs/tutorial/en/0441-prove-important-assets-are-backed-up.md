@@ -40,11 +40,21 @@ GLPI. You need the plugin right and the native right to read computers.
    ignored when the computer does not exist, is in the trash or is outside the chosen entity. The page
    shows where the results come from (watched folder, file name, date) and the button **Import the
    folder now** runs a pass at once.
+
+   **Offline copies** (copies to tape, disconnected media) are the copy that ransomware cannot
+   encrypt, the "1" of the 3-2-1 rule. Add an optional `kind` column (or `type`, `copy`) to the
+   export: the values `tape`, `bande`, `offline` or `hors ligne` mark an offline copy, any other value
+   a primary backup. An offline copy is followed apart: it never changes the state or the date of the
+   primary backup, the risk indicator, the alert or the run history. An import only replaces the
+   lines of the kinds it contains: the tape export of a tool does not erase its primary backups, and
+   the other way round. In the same settings frame as step 2, the **maximum age of an offline copy**
+   is 30 days by default (`0` turns the indicator off).
 5. The list **Assets that must be backed up** starts with those without any backup, then those whose
    backup is too old, then those whose last attempt failed. It gives the maximum age and where it
    comes from, and the last restore test taken from the recovery exercises: record the test on the
    process ("Recovery strategy" tab), naming the asset tested. Backed up machines that GLPI does not
-   know are listed apart.
+   know are listed apart. As soon as an offline copy has been imported, an **Offline copy** column
+   (recent, too old or none) is added, with the filter **Without a recent offline copy**.
 6. Under the backup tool of an asset, the **Run history** link lists every backup run imported for
    it, most recent first: date, result (coloured badge), duration and size when the file gives them
    (columns such as `start time`, `end time`, `duration`, `size` or `transferred`), tool and job.
@@ -56,4 +66,6 @@ GLPI. You need the plugin right and the native right to read computers.
    results of a tool, not the history. The history follows the same rights as the page.
 7. On controls A.8.13 and A.5.30, the "Backup coverage" box shows the rate of recent backups, the
    critical assets without a recent backup, the failures and the critical assets without a recent
-   restore test. Risk indicators offer the source "Critical assets without a recent backup (%)".
+   restore test, and, as soon as an offline copy has been imported, the critical assets with a recent
+   offline copy (for example "3 / 4"); the Security 360° view of an asset gives the date of its last
+   offline copy. Risk indicators offer the source "Critical assets without a recent backup (%)".

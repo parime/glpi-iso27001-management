@@ -30,6 +30,22 @@
          {% endif %}
          <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('%d fixed in the last 90 days', 'grcmanager')|format(endpoint.summary.fixed) }}</span>
       </div>
+      {# Issue #1797 : filtre par site SentinelOne (dès deux connexions), en gardant les autres filtres. #}
+      {% if endpoint.sites is not empty %}
+         <form method="get" action="{{ action }}#grc-endpoint-vulnerabilities" class="d-flex flex-wrap align-items-center gap-2 mb-2" id="grc-endpoint-site-filter">
+            {% if priority_only %}<input type="hidden" name="priority" value="1">{% endif %}
+            {% if overdue_only %}<input type="hidden" name="overdue" value="1">{% endif %}
+            <label class="form-label mb-0" for="grc-endpoint-site"><i class="ti ti-building me-1"></i>{{ __('SentinelOne site', 'grcmanager') }}</label>
+            <select class="form-select form-select-sm w-auto" id="grc-endpoint-site" name="s1_site">
+               <option value="0">{{ __('All the sites', 'grcmanager') }}</option>
+               {% for id, name in endpoint.sites %}
+                  <option value="{{ id }}" {{ id == endpoint.site ? 'selected' }}>{{ name }}</option>
+               {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'grcmanager') }}</button>
+            {% if endpoint.site > 0 %}<span class="small text-muted">{{ __('Only the vulnerabilities reported by this site are listed; the computers seen by other tools only are hidden.', 'grcmanager') }}</span>{% endif %}
+         </form>
+      {% endif %}
       {% if endpoint.total > endpoint.rows|length %}<p class="small">{{ __('%1$d vulnerabilities: the %2$d highest-priority ones are shown.', 'grcmanager')|format(endpoint.total, endpoint.rows|length) }}</p>{% endif %}
    </div>
    {% if endpoint.rows is empty %}

@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\SentinelOneAlert;
 use GlpiPlugin\Grcmanager\Services\Control\SentinelOneEvidenceProvider;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneClient;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig;
+use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConnections;
 use GlpiPlugin\Grcmanager\Tests\Mock\MockSentinelOne;
 use PluginGrcmanagerSecurityIncident;
 use PluginGrcmanagerSecurityIncident_Item;
@@ -42,6 +43,9 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
     /** @var list<string> */
     private array $methods = [];
 
+    /** Issue #1797 : connexion de test (seule connexion pendant le test, transaction annulée ensuite). */
+    private int $connection = 0;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -57,13 +61,9 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
         $DB->delete(SecurityIncidentEdrImport::getAlertsTable(), [
             'OR' => [['alert_id' => ['LIKE', '195000000000000%']], ['alert_id' => ['LIKE', '196000000000000%']]],
         ]);
-        \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [
-            SentinelOneConfig::URL_KEY           => self::BASE,
-            SentinelOneConfig::THREATS_SINCE_KEY => '',
-            SentinelOneConfig::ALERTS_SINCE_KEY  => '',
-            SentinelOneConfig::ENTITY_KEY        => '0',
-            SentinelOneConfig::LAST_RUN_KEY      => '',
-        ]);
+        \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [SentinelOneConfig::LAST_RUN_KEY => '']);
+        $DB->delete(SentinelOneConnections::TABLE, ['id' => ['>', 0]]);
+        $this->connection = SentinelOneConnections::save(0, 'Siège', self::BASE, 'stored', false, 0, true)['id'];
     }
 
     private function client(string $token): SentinelOneClient
@@ -131,8 +131,8 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
         self::assertSame(7, $this->pendingCount());
 
         // Même en relisant tout depuis le début, aucun doublon.
-        SentinelOneConfig::setSince('threats', '');
-        SentinelOneConfig::setSince('alerts', '');
+        SentinelOneConnections::setSince($this->connection, 'threats', '');
+        SentinelOneConnections::setSince($this->connection, 'alerts', '');
         $steps = SentinelOneAlert::synchronize($this->client(MockSentinelOne::VIEWER_TOKEN));
         self::assertSame(0, $steps['threats']['new'] + $steps['alerts']['new']);
         self::assertSame(7, countElementsInTable(SentinelOneAlert::getTable()));
@@ -207,7 +207,7 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
 
         self::assertSame(5, $first['new']);
 
-        SentinelOneConfig::setSince('threats', '');
+        SentinelOneConnections::setSince($this->connection, 'threats', '');
         $paged = new SentinelOneClient(self::BASE, MockSentinelOne::RATE_LIMIT_TOKEN, $this->pagedTransport(2));
         $fetch = $paged->fetchAll('threats', [], static function (): void {
         });
@@ -242,9 +242,7 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
         $entityA = $this->createTestEntity(0, 'Entité S1 A ' . random_int(1000, 9999));
         $entityB = $this->createTestEntity(0, 'Entité S1 B ' . random_int(1000, 9999));
         $this->computer('PORTABLE-RH-' . random_int(1000, 9999), 'SN-FICTIF-RH-01', $entityA);
-        \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [
-            SentinelOneConfig::ENTITY_KEY => (string) $entityB,
-        ]);
+        $GLOBALS['DB']->update(SentinelOneConnections::TABLE, ['entities_id' => $entityB], ['id' => $this->connection]);
 
         SentinelOneAlert::synchronize($this->client(MockSentinelOne::VIEWER_TOKEN));
         self::assertSame(1, countElementsInTable(SentinelOneAlert::getTable(), ['entities_id' => $entityA]));
@@ -299,7 +297,6 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
     {
         $suffix = (string) random_int(1000, 9999);
         $this->computer('PORTABLE-RH-' . $suffix, 'SN-FICTIF-RH-01');
-        \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [SentinelOneConfig::TOKEN_KEY => 'stored']);
 
         $steps = SentinelOneAlert::synchronize($this->client(MockSentinelOne::VIEWER_TOKEN));
         // Neuf lignes lues, dont une sans CVE valide et une « Removed » (#1084), ignorées ; sans
@@ -375,7 +372,9 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
             self::assertSame(20, SentinelOneConfig::timeout());
             SentinelOneConfig::setTimeout('60');
             self::assertSame(60, SentinelOneConfig::timeout());
-            self::assertSame(60, SentinelOneConfig::client()->timeout());
+            $row = SentinelOneConnections::find($this->connection);
+            self::assertNotNull($row);
+            self::assertSame(60, SentinelOneConnections::client($row)->timeout());
             SentinelOneConfig::setTimeout('100000');
             self::assertSame(300, SentinelOneConfig::timeout());
             SentinelOneConfig::setTimeout('2');
@@ -391,33 +390,26 @@ final class SentinelOneConnectorTest extends GrcmanagerIntegrationTestCase
      */
     public function testPrerequisiteChecksAreSavedAndResetWhenTheTokenChanges(): void
     {
-        $rows = static fn (): array => array_column(SentinelOneConfig::checks()['rows'], 'status', 'key');
-        try {
-            \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [SentinelOneConfig::CHECKS_KEY => '']);
-            $lists = array_keys(SentinelOneClient::PREREQUISITES);
-            $unchecked = array_fill_keys($lists, SentinelOneConfig::CHECK_UNCHECKED);
-            self::assertSame($unchecked, $rows());
-            self::assertSame('', SentinelOneConfig::checks()['date']);
+        $checks = fn (): array => SentinelOneConnections::checks(SentinelOneConnections::find($this->connection));
+        $rows = static fn (array $checks): array => array_column($checks['rows'], 'status', 'key');
+        $lists = array_keys(SentinelOneClient::PREREQUISITES);
+        $unchecked = array_fill_keys($lists, SentinelOneConfig::CHECK_UNCHECKED);
+        self::assertSame($unchecked, $rows($checks()));
+        self::assertSame('', $checks()['date']);
 
-            $test = $this->client(MockSentinelOne::LICENCE_TOKEN)->testConnection();
-            SentinelOneConfig::saveChecks($test['checks'], '2026-01-15 10:00:00');
-            self::assertSame([
-                'agents'          => SentinelOneConfig::CHECK_OK,
-                'threats'         => SentinelOneConfig::CHECK_OK,
-                'alerts'          => SentinelOneConfig::CHECK_PERMISSION,
-                'vulnerabilities' => SentinelOneConfig::CHECK_UNAVAILABLE,
-            ], $rows());
-            self::assertSame('2026-01-15 10:00:00', SentinelOneConfig::checks()['date']);
-            self::assertSame('Custom Alerts.view', SentinelOneConfig::checks()['rows'][2]['permission']);
+        $test = $this->client(MockSentinelOne::LICENCE_TOKEN)->testConnection();
+        SentinelOneConnections::saveChecks($this->connection, $test['checks'], '2026-01-15 10:00:00');
+        self::assertSame([
+            'agents'          => SentinelOneConfig::CHECK_OK,
+            'threats'         => SentinelOneConfig::CHECK_OK,
+            'alerts'          => SentinelOneConfig::CHECK_PERMISSION,
+            'vulnerabilities' => SentinelOneConfig::CHECK_UNAVAILABLE,
+        ], $rows($checks()));
+        self::assertSame('2026-01-15 10:00:00', $checks()['date']);
+        self::assertSame('Custom Alerts.view', $checks()['rows'][2]['permission']);
 
-            // Nouveau jeton : l'ancienne vérification ne vaut plus.
-            SentinelOneConfig::save(false, self::BASE, 'phpunit-autre-jeton', false, 0);
-            self::assertSame(SentinelOneConfig::CHECK_UNCHECKED, $rows()['alerts']);
-        } finally {
-            \Config::setConfigurationValues(SentinelOneConfig::CONTEXT, [
-                SentinelOneConfig::CHECKS_KEY => '',
-                SentinelOneConfig::TOKEN_KEY  => '',
-            ]);
-        }
+        // Nouveau jeton : l'ancienne vérification ne vaut plus.
+        SentinelOneConnections::save($this->connection, 'Siège', self::BASE, 'phpunit-autre-jeton', false, 0, true);
+        self::assertSame(SentinelOneConfig::CHECK_UNCHECKED, $rows($checks())['alerts']);
     }
 }

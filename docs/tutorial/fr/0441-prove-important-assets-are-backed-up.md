@@ -41,11 +41,23 @@ dans l'outil ni dans GLPI. Il faut le droit du plugin et le droit natif de lectu
    est ignorée si l'ordinateur n'existe pas, est à la corbeille ou hors de l'entité réglée. La page
    indique la provenance (dossier surveillé, nom du fichier, date) et le bouton **Importer le dossier
    maintenant** lance un passage tout de suite.
+
+   Les **copies hors ligne** (copies sur bande, support déconnecté) sont la copie qu'un rançongiciel
+   ne peut pas chiffrer, le « 1 » de la règle 3-2-1. Ajoutez à l'export une colonne facultative
+   `kind` (ou `type`, `copy`) : les valeurs `tape`, `bande`, `offline` ou `hors ligne` désignent une
+   copie hors ligne, toute autre valeur une sauvegarde principale. Une copie hors ligne est suivie à
+   part : elle ne change jamais l'état ni la date de la sauvegarde principale, ni l'indicateur de
+   risque, ni l'alerte, ni l'historique des exécutions. Un import ne remplace que les lignes des
+   natures qu'il contient : l'export des copies sur bande d'un outil n'efface pas ses sauvegardes
+   principales, et inversement. Dans le même cadre de réglages que l'étape 2, l'**ancienneté
+   maximale d'une copie hors ligne** vaut 30 jours par défaut (`0` désactive l'indicateur).
 5. La liste **Actifs qui doivent être sauvegardés** commence par ceux qui n'ont aucune sauvegarde,
    puis ceux dont la sauvegarde est trop ancienne, puis ceux dont la dernière tentative a échoué.
    Elle donne l'ancienneté admise et son origine, et le dernier test de restauration repris des
    exercices de reprise : enregistrez le test sur le processus (onglet « Stratégie de reprise ») en
    désignant l'actif testé. Les machines sauvegardées que GLPI ne connaît pas sont listées à part.
+   Dès qu'une copie hors ligne a été importée, une colonne **Copie hors ligne** (récente, trop
+   ancienne ou aucune) s'ajoute, avec le filtre **Sans copie hors ligne récente**.
 6. Sous l'outil de sauvegarde d'un actif, le lien **Historique des exécutions** liste toutes les
    exécutions de sauvegarde importées pour lui, de la plus récente à la plus ancienne : date,
    résultat (badge de couleur), durée et taille quand le fichier les donne (colonnes comme
@@ -59,5 +71,7 @@ dans l'outil ni dans GLPI. Il faut le droit du plugin et le droit natif de lectu
    outil, pas l'historique. L'historique suit les mêmes droits que la page.
 7. Sur la fiche des mesures A.8.13 et A.5.30, le cadre « Couverture des sauvegardes » montre le taux
    de sauvegardes récentes, les actifs critiques sans sauvegarde récente, les échecs et les actifs
-   critiques sans test de restauration récent. Les indicateurs de risque proposent la source
-   « Actifs critiques sans sauvegarde récente (%) ».
+   critiques sans test de restauration récent, et, dès qu'une copie hors ligne a été importée, les
+   actifs critiques avec une copie hors ligne récente (par exemple « 3 / 4 ») ; la vue Sécurité 360°
+   d'un actif indique la date de sa dernière copie hors ligne. Les indicateurs de risque proposent
+   la source « Actifs critiques sans sauvegarde récente (%) ».
