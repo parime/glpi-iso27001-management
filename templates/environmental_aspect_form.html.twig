@@ -1,0 +1,144 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1506 (lot 1) : fiche d'un aspect environnemental (ISO 14001, 6.1.2) : aspect et activité,
+   impact et condition de fonctionnement, cotation et critères de significativité (EMAS, annexe I,
+   point 5), maîtrise et actions, revue, non-conformité liée. Voir EnvironmentalAspect::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if not is_new %}
+      <div class="col-12 mb-2">
+         <div class="d-flex flex-wrap gap-2 align-items-center">
+            <span class="badge bg-{{ significance_style.color }}-subtle text-{{ significance_style.color }}-emphasis fs-4"><i class="ti {{ significance_style.icon }} me-1" aria-hidden="true"></i>{{ significance_label }}</span>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Score: %d / 16', 'grcmanager')|format(score) }}</span>
+         </div>
+         {% if reasons is not empty %}
+            <div class="small text-muted mt-1">{{ __('Significant because of: %s', 'grcmanager')|format(reasons|join(', ')) }}</div>
+         {% endif %}
+      </div>
+      {% if needs_action %}
+         <div class="col-12 mb-2">
+            <div class="alert alert-warning mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Significant aspect without effective control or planned action: plan how to control it.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-leaf me-1" aria-hidden="true"></i>{{ __('Aspect and impact', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], aspect_label, {
+      'required': true,
+      'add_field_html': hints.hint(__('What interacts with the environment. E.g. electricity used by the server room, disposal of end-of-life equipment, fuel spill from the generator.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('activity', item.fields['activity'], __('Activity, product or service', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. data centre operation, purchase and renewal of equipment, maintenance, deliveries.', 'grcmanager')),
+   }) }}
+   {% if can_locations %}
+      {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], location_label, {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('Optional: the site concerned.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.dropdownArrayField('aspect_category', item.fields['aspect_category'], categories, __('Type of aspect', 'grcmanager'), {
+      'required': true,
+   }) }}
+   {{ fields.dropdownArrayField('aspect_scope', item.fields['aspect_scope'], scopes, __('Direct or indirect', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Indirect: an aspect of a supplier, a customer or a user that you can influence, for example through purchasing.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('impact', item.fields['impact'], __('Environmental impact', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What changes in the environment, harmful or beneficial. E.g. greenhouse gas emissions, soil pollution, depletion of resources.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('situation', item.fields['situation'], situations, __('Operating condition', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Consider normal operation, start-up, shutdown and maintenance, and the emergency situations that can reasonably be foreseen.', 'grcmanager')),
+   }) }}
+   {% if emergency_url %}
+      <div class="col-12 mb-2">
+         <a class="btn btn-outline-primary btn-sm" href="{{ emergency_url }}"><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ __('Prepare the response to this emergency situation', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Significance', 'grcmanager') }}</h4>
+      <div class="form-hint">{{ __('Significant when severity x frequency reaches %d, when a compliance obligation applies, when interested parties have a concern, or for an emergency situation of severity 3 or more. This grid is a default choice: adapt the way you use it to your organisation.', 'grcmanager')|format(significant_from) }}</div>
+   </div>
+   {{ fields.dropdownArrayField('severity', item.fields['severity'], severities, __('Severity', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('Potential harm, reversibility and fragility of the environment concerned.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('frequency', item.fields['frequency'], frequencies, __('Frequency', 'grcmanager'), {
+      'required': true,
+   }) }}
+   {{ fields.dropdownArrayField('complianceobligations_id', item.fields['complianceobligations_id'], obligations, __('Compliance obligation', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Law, regulation, permit or commitment that applies to this aspect, from the register of obligations.', 'grcmanager')),
+   }) }}
+   {% if obligation_url or obligations_url %}
+      <div class="col-12 mb-2 small">
+         {% if obligation_url %}<a href="{{ obligation_url }}" class="me-3"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Open the obligation', 'grcmanager') }}</a>{% endif %}
+         {% if obligations_url %}<a href="{{ obligations_url }}"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Register of obligations', 'grcmanager') }}</a>{% endif %}
+      </div>
+   {% endif %}
+   {{ fields.checkboxField('stakeholder_concern', item.fields['stakeholder_concern'], __('Concern of interested parties', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Tick when neighbours, customers, employees, authorities or associations have expressed an expectation or a complaint about this aspect.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Control and actions', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textareaField('existing_controls', item.fields['existing_controls'], __('Controls in place', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What already limits the impact: equipment, procedures, monitoring, contracts, training.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('control_level', item.fields['control_level'], controls, __('Control', 'grcmanager')) }}
+   {{ fields.textareaField('planned_actions', item.fields['planned_actions'], __('Actions planned', 'grcmanager'), {
+      'full_width': true,
+   }) }}
+   {{ fields.dateField('action_due_date', item.fields['action_due_date'], __('Due date of the actions', 'grcmanager')) }}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Person in charge of the actions', 'grcmanager'), {
+      'right': 'all',
+   }) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status'), {
+      'add_field_html': hints.hint(__('Identified: to assess. Actions in progress: actions planned with a due date. Controlled: controls in place and effective. The status never changes by itself.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('last_review_date', item.fields['last_review_date'], __('Last review', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Review the aspect when an activity, a site or an obligation changes.', 'grcmanager')),
+   }) }}
+
+   {% if not is_new %}
+      <div class="col-12 mt-3 mb-2">
+         <h4 class="mb-0"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Nonconformity and corrective action', 'grcmanager') }}</h4>
+      </div>
+      {% if nc is not null %}
+         <div class="col-12 mb-2">
+            <a href="{{ nc.url }}" class="fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ nc.name }}</a>
+            {% if nc.status %}<span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ nc.status }}</span>{% endif %}
+            <div class="small text-muted">{{ __('Corrective action: %s', 'grcmanager')|format(nc.corrective_action ?: __('not defined yet', 'grcmanager')) }}</div>
+         </div>
+      {% endif %}
+      {{ fields.dropdownArrayField('nonconformities_id', item.fields['nonconformities_id'], nonconformities, __('Linked nonconformity', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Link an existing nonconformity when a control fails or an obligation is not met.', 'grcmanager')),
+      }) }}
+      {% if can_create_nc %}
+         <div class="col-12 mb-2">
+            <button type="submit" name="create_nonconformity" value="1" class="btn btn-outline-warning"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Create the nonconformity', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Creates a nonconformity attached to ISO 14001 (clause 6.1.2) to follow the corrective action. Save your changes first.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}
