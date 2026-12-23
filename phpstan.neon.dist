@@ -52,6 +52,8 @@ parameters:
         - src/Services/Accreditation
         # Issue #1508 : règles du registre des risques professionnels (ISO 45001), PHP pur.
         - src/Services/Hse
+        # Issue #1506 : règles du registre des aspects environnementaux (ISO 14001), PHP pur.
+        - src/Services/Environment
     excludePaths:
         # Issue #539 : lit les registres du plugin via le $DB global, Session et les classes
         # CommonDBTM du plugin, même raison que RiskMatrixConfig.php ci-dessous. MySpaceRules.php,
