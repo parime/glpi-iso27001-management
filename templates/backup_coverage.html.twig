@@ -178,7 +178,7 @@
          <h2 class="card-title h3"><i class="ti ti-adjustments me-2"></i>{{ __('Which assets must be backed up, and how often?', 'grcmanager') }}</h2>
       </div>
       <div class="card-body">
-         <p class="mb-2"><i class="ti ti-info-circle me-1"></i>{{ scopes[settings.scope] }} · {{ __('Maximum age without RPO: %s', 'grcmanager')|format(max_age_label) }} · {{ _n('Restore test expected every %d month', 'Restore test expected every %d months', settings.restore_months, 'grcmanager')|format(settings.restore_months) }} · {{ _n('History kept %d day', 'History kept %d days', settings.history_days, 'grcmanager')|format(settings.history_days) }}</p>
+         <p class="mb-2"><i class="ti ti-info-circle me-1"></i>{{ scopes[settings.scope] }} · {{ __('Maximum age without RPO: %s', 'grcmanager')|format(max_age_label) }} · {{ _n('Restore test expected every %d month', 'Restore test expected every %d months', settings.restore_months, 'grcmanager')|format(settings.restore_months) }} · {{ _n('History kept %d day', 'History kept %d days', settings.history_days, 'grcmanager')|format(settings.history_days) }}{% if settings.offline_days > 0 %} · {{ _n('Offline copy: maximum age %d day', 'Offline copy: maximum age %d days', settings.offline_days, 'grcmanager')|format(settings.offline_days) }}{% else %} · {{ __('Offline copy indicator off', 'grcmanager') }}{% endif %}</p>
          <p class="text-muted small">{{ __('The maximum age of the last successful backup is the smallest RPO among the asset (C/I/A classification tab) and the business processes that use it. Without any RPO, the default maximum age applies. An asset is critical when one axis of its classification is high, or when a network flow publishes it on the Internet.', 'grcmanager') }}</p>
          <a class="btn btn-outline-secondary" href="{{ settings_url }}"><i class="ti ti-settings me-1"></i>{{ __('Change the settings', 'grcmanager') }}</a>
       </div>
@@ -228,6 +228,8 @@
             <li>{{ __('Proxmox Backup Server: list of the snapshots of a datastore (backup-id, backup-time), for example "proxmox-backup-client snapshot list --output-format json" converted to CSV.', 'grcmanager') }}</li>
             <li>{{ __('Recognized columns: host (or hostname, vm, device, client, backup-id), ip, job, last success (or last backup, backup-time), date of the run (or end time) and result (or status). A file with one line per run is accepted: the most recent run of each machine counts.', 'grcmanager') }}</li>
             <li>{{ __('Run history: each import also keeps one line per run (start time, duration and size when the file has them, for example start time, duration, size or transferred). Importing the same file again adds nothing.', 'grcmanager') }}</li>
+            {# Issue #1618 : copies hors ligne. #}
+            <li>{{ __('Optional column kind (or type, copy): tape, offline or hors ligne marks an offline copy, followed apart without changing the state of the main backup. An import only replaces the lines of the kinds it contains.', 'grcmanager') }}</li>
          </ul>
          {% if sources is not empty %}
             <div class="table-responsive">
@@ -244,7 +246,7 @@
                   {% for s in sources %}
                      <tr>
                         <td>{{ s.label }}{% if s.origin == 'api' %} <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Read directly', 'grcmanager') }}</span>{% elseif s.origin == 'folder' %} <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-folder-down me-1"></i>{{ __('Watched folder', 'grcmanager') }}</span>{% endif %}</td>
-                        <td class="text-end">{{ s.hosts }}</td>
+                        <td class="text-end">{{ s.hosts }}{% if s.offline > 0 %}<div class="small text-muted"><i class="ti ti-lock me-1"></i>{{ _n('%d offline copy', '%d offline copies', s.offline, 'grcmanager')|format(s.offline) }}</div>{% endif %}</td>
                         <td class="text-end">{{ s.matched }}</td>
                         <td>{{ s.last_success_label is empty ? '-' : s.last_success_label }}</td>
                         <td>{{ s.date_import_label is empty ? '-' : s.date_import_label }}{% if s.file_name is not empty %}<div class="small text-muted text-break"><i class="ti ti-file-text me-1"></i>{{ s.file_name }}</div>{% endif %}</td>
@@ -328,7 +330,17 @@
    <div class="card mb-3" id="grc-backup-list">
       <div class="card-header">
          <h2 class="card-title h3"><i class="ti ti-list-details me-2"></i>{{ __('Assets that must be backed up', 'grcmanager') }}</h2>
-         <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
+         <div class="card-actions d-flex align-items-center gap-2">
+            {# Issue #1618 : filtre sur les actifs sans copie hors ligne récente. #}
+            {% if offline_on %}
+               {% if offline_filter %}
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ list_url }}"><i class="ti ti-filter-off me-1"></i>{{ __('All assets', 'grcmanager') }}</a>
+               {% else %}
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ offline_url }}"><i class="ti ti-filter me-1"></i>{{ __('Without a recent offline copy', 'grcmanager') }}</a>
+               {% endif %}
+            {% endif %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span>
+         </div>
       </div>
       {% if rows is empty %}
          <div class="card-body text-muted">{{ __('No asset concerned in your entities.', 'grcmanager') }}</div>
@@ -345,6 +357,7 @@
                   <th>{{ __('Maximum age', 'grcmanager') }}</th>
                   <th>{{ __('Backup tool', 'grcmanager') }}</th>
                   <th>{{ __('Last restore test', 'grcmanager') }}</th>
+                  {% if offline_on %}<th>{{ __('Offline copy', 'grcmanager') }}</th>{% endif %}
                </tr></thead>
                <tbody>
                {% for row in rows %}
@@ -376,6 +389,13 @@
                            <div class="text-muted">{{ row.restore_label }}{% if row.restore_url is not empty %} · <a href="{{ row.restore_url }}">{{ row.restore_process }}</a>{% endif %}</div>
                         {% endif %}
                      </td>
+                     {% if offline_on %}
+                        {% set off = offline_infos[row.offline] %}
+                        <td class="small">
+                           <span class="badge bg-{{ off.color }}-subtle text-{{ off.color }}-emphasis"><i class="{{ off.icon }} me-1"></i>{{ off.label }}</span>
+                           {% if row.last_offline_label is not empty %}<div class="text-muted">{{ row.last_offline_label }}</div>{% endif %}
+                        </td>
+                     {% endif %}
                   </tr>
                {% endfor %}
                </tbody>
@@ -402,7 +422,7 @@
                <tbody>
                {% for host in unmatched %}
                   <tr>
-                     <td>{{ host.host }}{% if host.job is not empty %}<div class="small text-muted">{{ host.job }}</div>{% endif %}</td>
+                     <td>{{ host.host }}{% if host.kind == 'offline_copy' %} <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-lock me-1"></i>{{ __('Offline copy', 'grcmanager') }}</span>{% endif %}{% if host.job is not empty %}<div class="small text-muted">{{ host.job }}</div>{% endif %}</td>
                      <td>{{ host.ip }}</td>
                      <td>{{ host.source_label }}</td>
                      <td>{{ host.last_success_label is empty ? '-' : host.last_success_label }}</td>

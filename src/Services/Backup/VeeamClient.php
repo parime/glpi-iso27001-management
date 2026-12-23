@@ -44,7 +44,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
  *     deprecated: list<string>, answer: string, proxy: bool}
  * @phpstan-type Transport Closure(string, string, array<string, string>, ?string): HttpResult
  * @phpstan-type HostRow array{host: string, ip: string, job: string, last_success: ?string,
- *     last_attempt: ?string, last_result: string, computers_id: int}
+ *     last_attempt: ?string, last_result: string, computers_id: int, kind: string}
  * @phpstan-type JobRow array{name: string, type: string, last_run: ?string, last_result: string, objects: int}
  * @phpstan-type RunRow array{host: string, ip: string, computers_id: int, job: string, run_date: string,
  *     started_at: ?string, duration_seconds: ?int, result: string, size_bytes: ?int}
@@ -368,6 +368,8 @@ final class VeeamClient
                 'last_attempt' => $session['date'],
                 'last_result'  => $session['result'],
                 'computers_id' => 0,
+                // Issue #1618 : sessions lues = sauvegardes principales (bandes hors périmètre).
+                'kind'         => BackupCoverageRules::KIND_BACKUP,
             ]);
         }
 
@@ -719,6 +721,8 @@ final class VeeamClient
                 'last_attempt' => $created,
                 'last_result'  => BackupCoverageRules::RESULT_SUCCESS,
                 'computers_id' => 0,
+                // Issue #1618 : points de restauration lus = sauvegardes principales (bandes hors périmètre).
+                'kind'         => BackupCoverageRules::KIND_BACKUP,
             ]);
         }
 

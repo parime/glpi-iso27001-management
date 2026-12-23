@@ -41,20 +41,25 @@ final class BackupCoverageRulesTest extends TestCase
         self::assertSame(
             [
                 'scope' => Rules::SCOPE_CRITICAL_SERVERS, 'max_age_hours' => 48, 'restore_months' => 12,
-                'history_days' => 365,
+                'history_days' => 365, 'offline_days' => Rules::DEFAULT_OFFLINE_DAYS,
             ],
             Rules::normalizeSettings(null)
         );
         self::assertSame(
             [
                 'scope' => Rules::SCOPE_ALL, 'max_age_hours' => Rules::MAX_AGE_HOURS, 'restore_months' => 1,
-                'history_days' => 30,
+                'history_days' => 30, 'offline_days' => Rules::MAX_OFFLINE_DAYS,
             ],
             Rules::normalizeSettings([
                 'scope' => 'all', 'max_age_hours' => 999999, 'restore_months' => -4, 'history_days' => '2',
+                'offline_days' => 99999,
             ])
         );
         self::assertSame(Rules::SCOPE_CRITICAL_SERVERS, Rules::normalizeSettings(['scope' => '<b>'])['scope']);
+        // Issue #1618 : 0 désactive l'indicateur des copies hors ligne.
+        self::assertSame(0, Rules::normalizeSettings(['offline_days' => '0'])['offline_days']);
+        self::assertSame(0, Rules::normalizeSettings(['offline_days' => -5])['offline_days']);
+        self::assertSame(30, Rules::normalizeSettings(['offline_days' => 'x'])['offline_days']);
     }
 
     public function testSourceIsNormalized(): void
@@ -242,6 +247,72 @@ final class BackupCoverageRulesTest extends TestCase
         foreach (['', '0', '-3', '1.5', '1e3', '012', '99999999999', 'abc'] as $value) {
             self::assertSame(0, Rules::computerId($value), $value);
         }
+    }
+
+    public function testKindReadsOfflineCopiesOnly(): void
+    {
+        $offline = ['Tape', 'bande', 'Offline', 'offline_copy', 'Hors ligne', 'hors-ligne', 'Copie sur bande'];
+        foreach ($offline as $value) {
+            self::assertSame(Rules::KIND_OFFLINE, Rules::normalizeKind($value), $value);
+        }
+        foreach (['', 'backup', 'Full', 'Incremental', 'Backup Copy', 'VM', ['tape'], null] as $value) {
+            self::assertSame(Rules::KIND_BACKUP, Rules::normalizeKind($value));
+        }
+    }
+
+    /**
+     * Issue #1618 : une ligne offline_copy ne change jamais l'état ni la date de la sauvegarde
+     * principale, et n'entre pas dans l'historique des exécutions.
+     */
+    public function testOfflineCopyRowsAreNeverMergedWithTheMainBackup(): void
+    {
+        $parsed = Rules::parseCsv(
+            "host;last success;status;type\n"
+                . "srv-paie;2026-06-10 01:00:00;Success;Full\n"
+                . "srv-paie;2026-06-15 03:00:00;Success;Tape\n"
+                . "srv-paie;2026-06-14 03:00:00;Failed;Tape\n"
+                . "srv-rh;2026-06-15 01:00:00;Success;\n",
+            self::tz()
+        );
+
+        self::assertSame([], $parsed['errors']);
+        self::assertCount(3, $parsed['rows']);
+        [$backup, $copy, $other] = $parsed['rows'];
+        self::assertSame(Rules::KIND_BACKUP, $backup['kind']);
+        self::assertSame('2026-06-10 01:00:00', $backup['last_success'], 'La copie ne rajeunit pas la sauvegarde.');
+        self::assertSame(Rules::RESULT_SUCCESS, $backup['last_result'], 'L\'échec de la bande ne compte pas.');
+        self::assertSame(Rules::KIND_OFFLINE, $copy['kind']);
+        self::assertSame('2026-06-15 03:00:00', $copy['last_success']);
+        self::assertSame(Rules::KIND_BACKUP, $other['kind'], 'Sans valeur : sauvegarde principale.');
+        self::assertSame([Rules::KIND_BACKUP, Rules::KIND_OFFLINE], Rules::kinds($parsed['rows']));
+        self::assertSame([Rules::KIND_OFFLINE], Rules::kinds([$copy]));
+        self::assertSame([], Rules::kinds([]));
+        self::assertSame(
+            ['2026-06-10 01:00:00', '2026-06-15 01:00:00'],
+            array_column($parsed['runs'], 'run_date'),
+            'Historique : sauvegardes principales seulement.'
+        );
+    }
+
+    public function testAFileWithoutKindKeepsTheFormerBehaviour(): void
+    {
+        $parsed = Rules::parseCsv("host,last backup\nsrv-web,2026-06-15 01:00:00\n", self::tz());
+
+        self::assertSame(Rules::KIND_BACKUP, $parsed['rows'][0]['kind']);
+        self::assertSame([Rules::KIND_BACKUP], Rules::kinds($parsed['rows']));
+        self::assertCount(1, $parsed['runs']);
+    }
+
+    public function testOfflineStatus(): void
+    {
+        self::assertSame(Rules::OFFLINE_NONE, Rules::offlineStatus(null, self::NOW, 30));
+        self::assertSame(Rules::OFFLINE_RECENT, Rules::offlineStatus('2026-05-17 12:00:00', self::NOW, 30));
+        self::assertSame(Rules::OFFLINE_OLD, Rules::offlineStatus('2026-05-16 11:00:00', self::NOW, 30));
+        self::assertSame(
+            Rules::OFFLINE_RECENT,
+            Rules::offlineStatus('2026-06-15 00:00:00', self::NOW, 0),
+            'Au moins un jour.'
+        );
     }
 
     public function testTrappedValuesAreKeptAsPlainText(): void
