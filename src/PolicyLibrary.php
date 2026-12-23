@@ -122,6 +122,11 @@ class PolicyLibrary extends CommonGLPI
                 }
                 continue;
             }
+            // Seule une version approuvée en vigueur : jamais un premier brouillon (aucun texte approuvé).
+            $approvedText = $row['approved_text'] === null ? null : (string) $row['approved_text'];
+            if (!PolicyLifecycle::hasApprovedVersion((string) $row['policy_status'], $approvedText)) {
+                continue;
+            }
             $state = PolicyLibraryRules::ackState($acknowledged, (string) $row['campaign_status']);
             $byPolicy[$policyId] = [
                 'policies_id'   => $policyId,
