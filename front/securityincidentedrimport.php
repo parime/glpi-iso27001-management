@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert;
 use GlpiPlugin\Grcmanager\EsetProtectAlert;
 use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;
 use GlpiPlugin\Grcmanager\SentinelOneAlert;
@@ -35,12 +36,14 @@ if (isset($_GET['example'])) {
     return;
 }
 
-// Issue #707 / #850 : connecteurs EDR en lecture seule (SentinelOne, Sophos Central), même circuit.
+// Issue #707 / #850 : connecteurs EDR en lecture seule (SentinelOne, Sophos Central, ESET PROTECT,
+// CrowdStrike Falcon), même circuit.
 // Champs préfixés par connecteur (s1_..., sophos_...) ; les anciens noms de SentinelOne sont gardés.
 $edrConnectors = [
     's1'     => SentinelOneAlert::class,
     'sophos' => SophosCentralAlert::class,
     'eset'   => EsetProtectAlert::class,
+    'falcon' => CrowdStrikeFalconAlert::class,
 ];
 foreach ($edrConnectors as $prefix => $connector) {
     $anchor = $prefix === 's1' ? '#grc-sentinelone-review' : '#grc-' . $prefix . '-review';
@@ -214,6 +217,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/edr_import.html.twig', $pa
             SentinelOneAlert::reviewData(),
             SophosCentralAlert::reviewData(),
             EsetProtectAlert::reviewData(),
+            CrowdStrikeFalconAlert::reviewData(),
         ])) : [],
     'wazuh'       => $step === 'upload'
         ? WazuhAlertImport::reviewData(WazuhAlertGrouping::level($_GET['wazuh_level'] ?? null)) : null,

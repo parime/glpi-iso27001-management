@@ -278,6 +278,7 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
         $previous = self::previousAssessmentId($this);
         if ($previous > 0) {
             PhysicalSecurityZone::copyZones($previous, $this->getID());
+            PhysicalSecurityTapa::copy($previous, $this->getID());
         }
     }
 
@@ -285,6 +286,7 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
     {
         PhysicalSecurityCheck::purgeAssessment($this->getID());
         PhysicalSecurityZone::purgeAssessment($this->getID());
+        PhysicalSecurityTapa::purgeAssessment($this->getID());
     }
 
     /**
@@ -337,7 +339,10 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
                     null,
                     'ti ti-map-2'
                 ),
-            ];
+            ] + (PhysicalSecurityTapa::isAvailable() ? [
+                // Issue #1509 : certification TAPA FSR du site, avec la norme TAPA active.
+                3 => self::createTabEntry(__('TAPA FSR', 'grcmanager'), 0, null, 'ti ti-truck-delivery'),
+            ] : []);
         }
         if ($item instanceof Location && !$item->isNewItem() && $item->canViewItem()) {
             return self::createTabEntry(
@@ -363,6 +368,11 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
             }
             if ((int) $tabnum === 2) {
                 PhysicalSecurityZone::showForAssessment($item);
+            } elseif ((int) $tabnum === 3) {
+                if (!PhysicalSecurityTapa::isAvailable()) {
+                    return false;
+                }
+                PhysicalSecurityTapa::showForAssessment($item);
             } else {
                 PhysicalSecurityCheck::showForAssessment($item);
             }

@@ -344,6 +344,8 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'oscal_id'     => __('OSCAL identifier', 'grcmanager'),
             'oscal_parent' => __('OSCAL identifier', 'grcmanager'),
             'oscal_params' => __('OSCAL parameters', 'grcmanager'),
+            // Issue #1509 : niveaux auxquels s'applique l'exigence (colonne facultative).
+            'levels'       => __('Levels', 'grcmanager'),
         ];
         $steps = [];
         foreach ($plan as $step) {
