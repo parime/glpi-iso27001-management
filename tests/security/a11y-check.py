@@ -36,8 +36,8 @@ Issue #663, cliquet : sur chaque page, toutes les règles axe-core des WCAG 2.0,
 les bonnes pratiques sont aussi lancées, hors éléments de GLPI (CORE). Chaque couple (page, règle) en
 défaut doit figurer dans tests/security/a11y-baseline.json pour le thème : une violation d'une règle
 nouvelle sur une page échoue, quelle que soit sa gravité. Le cliquet compte des couples et non des
-nœuds, qui varient avec les données. Un couple qui ne se produit plus est signalé : retirez-le du
-fichier pour que le plafond baisse. Sans entrée pour le thème dans le fichier, les couples observés
+nœuds, qui varient avec les données. Un couple qui ne se produit pas est signalé : s'il ne se produit
+plus ni sous GLPI 11 ni sous GLPI 12, retirez-le du fichier pour que le plafond baisse. Sans entrée pour le thème dans le fichier, les couples observés
 sont seulement affichés (ligne A11Y-BASELINE), pour constituer le fichier. Le fichier réunit les
 couples observés sous GLPI 11 et sous GLPI 12 : le même contrôle tourne sur les deux.
 
@@ -340,8 +340,8 @@ def main():
         browser.close()
     gone = ratchet(observed, allowed, failures)
     for line in gone:
-        print('::notice::accessibilité, thème %s : %s ne se produit plus, retirez-le de a11y-baseline.json'
-              % (THEME, line))
+        print('::notice::accessibilité, thème %s : %s ne se produit pas sur cette version de GLPI ; s\'il '
+              'ne se produit pas non plus sur l\'autre (GLPI 11 et 12), retirez-le de a11y-baseline.json' % (THEME, line))
     for line in failures:
         print('::error::accessibilité, thème %s : %s' % (THEME, line))
     print('%s  %d pages, thème %s, %d violation(s) « serious » ou « critical » sur les règles corrigées'
