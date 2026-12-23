@@ -17,6 +17,8 @@
 /.glpi-security-exceptions.d export-ignore
 
 /changes export-ignore
+/tools export-ignore
+/docs/design export-ignore
 
 # Fins de ligne LF dans tous les clones, Windows compris : sync-locale-variants.sh compare les .po
 # avec sed et un ancrage de fin de ligne, et les scripts .sh tournent sous Linux (docker, CI). En
