@@ -50,6 +50,8 @@ parameters:
         - src/Services/Backup/VeeamClient.php
         # Issue #547 : règles des dossiers d'homologation (RGS, PSSIE), PHP pur.
         - src/Services/Accreditation
+        # Issue #1509 : règles de la certification TAPA FSR d'un site, PHP pur.
+        - src/Services/Physical/TapaRules.php
     excludePaths:
         # Issue #539 : lit les registres du plugin via le $DB global, Session et les classes
         # CommonDBTM du plugin, même raison que RiskMatrixConfig.php ci-dessous. MySpaceRules.php,

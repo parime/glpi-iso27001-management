@@ -33,6 +33,8 @@ final class PhysicalSecurityTables
     public const CHECKS = 'glpi_plugin_grcmanager_physicalsecuritychecks';
     public const CHECK_DOCUMENTS = 'glpi_plugin_grcmanager_physicalsecuritychecks_documents';
     public const ZONES = 'glpi_plugin_grcmanager_physicalsecurityzones';
+    /** Issue #1509 : certification TAPA FSR du site, une ligne par évaluation. */
+    public const TAPA = 'glpi_plugin_grcmanager_physicalsecuritytapas';
 
     /** Classes propres à ces tables (historique, documents liés : nettoyés à la désinstallation). */
     public const CLASSES = [
@@ -124,6 +126,28 @@ final class PhysicalSecurityTables
             ) {$suffix}");
         }
 
+        if (!$DB->tableExists(self::TAPA)) {
+            $DB->doQuery("CREATE TABLE `" . self::TAPA . "` (
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `plugin_grcmanager_physicalsecurityassessments_id` int {$keySign} NOT NULL DEFAULT 0,
+                `level` varchar(1) NOT NULL DEFAULT '' COMMENT 'Niveau TAPA vise : A, B, C',
+                `scheme` varchar(32) NOT NULL DEFAULT ''
+                    COMMENT 'single_site, multi_site, self_certification',
+                `standard_version` varchar(32) NOT NULL DEFAULT '' COMMENT 'Version de la norme FSR',
+                `certificate_date` date DEFAULT NULL COMMENT 'Date du certificat',
+                `certificate_number` varchar(64) NOT NULL DEFAULT '',
+                `plugin_grcmanager_customframeworks_id` int {$keySign} NOT NULL DEFAULT 0
+                    COMMENT 'Referentiel personnalise des exigences FSR importees',
+                `date_creation` timestamp NULL DEFAULT NULL,
+                `date_mod` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `assessment` (`plugin_grcmanager_physicalsecurityassessments_id`),
+                KEY `level` (`level`),
+                KEY `certificate_date` (`certificate_date`),
+                KEY `plugin_grcmanager_customframeworks_id` (`plugin_grcmanager_customframeworks_id`)
+            ) {$suffix}");
+        }
+
         // Rappel de réévaluation annuelle des sites.
         CronTask::Register(
             \GlpiPlugin\Grcmanager\PhysicalSecurityAssessment::class,
@@ -138,7 +162,7 @@ final class PhysicalSecurityTables
 
     public static function uninstall(Migration $migration): void
     {
-        foreach ([self::CHECK_DOCUMENTS, self::CHECKS, self::ZONES, self::ASSESSMENTS] as $table) {
+        foreach ([self::CHECK_DOCUMENTS, self::CHECKS, self::ZONES, self::TAPA, self::ASSESSMENTS] as $table) {
             $migration->dropTable($table);
         }
     }

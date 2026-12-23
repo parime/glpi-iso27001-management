@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "At the latest"
+msgstr "No máximo"
+
+msgid "Certificate number"
+msgstr "Número do certificado"
+
+msgid "Certification deadlines"
+msgstr "Prazos da certificação"
+
+msgid "Certification scheme"
+msgstr "Modalidade de certificação"
+
+msgid "Corrective action (SCAR) raised by the auditor: answer within %1$d business days with the planned actions, and close it within %2$d days at most, unless a waiver is granted. Record it as a nonconformity linked to the TAPA standard."
+msgstr "Ação corretiva (SCAR) emitida pelo auditor: responda em até %1$d dias úteis com as ações previstas e encerre-a em no máximo %2$d dias, salvo isenção concedida. Registre-a como não conformidade vinculada à norma TAPA."
+
+msgid "Date of the certificate"
+msgstr "Data do certificado"
+
+msgid "End of validity of the certificate"
+msgstr "Fim da validade do certificado"
+
+msgid "Enter the date of the certificate to compute the deadlines."
+msgstr "Informe a data do certificado para calcular os prazos."
+
+msgid "FSR requirements"
+msgstr "Requisitos FSR"
+
+msgid "For example FSR 2023."
+msgstr "Por exemplo FSR 2023."
+
+msgid "Framework holding your FSR requirements"
+msgstr "Referencial que contém seus requisitos FSR"
+
+msgid "Interim audit, anniversary %d"
+msgstr "Auditoria intermediária, aniversário %d"
+
+msgid "Level A: elevated security protection"
+msgstr "Nível A: proteção de segurança elevada"
+
+msgid "Level B: moderate security protection"
+msgstr "Nível B: proteção de segurança moderada"
+
+msgid "Level C: standard security protection"
+msgstr "Nível C: proteção de segurança padrão"
+
+msgid "Multi-site certification (audit by a certification body)"
+msgstr "Certificação multisite (auditoria por um organismo de certificação)"
+
+msgid "No framework chosen: import your FSR requirements as a custom framework, then choose it above."
+msgstr "Nenhum referencial escolhido: importe seus requisitos FSR como referencial personalizado e escolha-o acima."
+
+msgid "Recertification audit recommended"
+msgstr "Auditoria de recertificação recomendada"
+
+msgid "Self-certification (level C only)"
+msgstr "Autocertificação (somente nível C)"
+
+msgid "Self-certification only leads to level C: choose level C or another scheme."
+msgstr "A autocertificação leva apenas ao nível C: escolha o nível C ou outra modalidade."
+
+msgid "Single-site certification (audit by a certification body)"
+msgstr "Certificação de site único (auditoria por um organismo de certificação)"
+
+msgid "TAPA FSR"
+msgstr "TAPA FSR"
+
+msgid "TAPA FSR certification of the site"
+msgstr "Certificação TAPA FSR do site"
+
+msgid "TAPA certification saved."
+msgstr "Certificação TAPA salva."
+
+msgid "The TAPA FSR requirements are reserved for TAPA members: import yours as a custom framework, then choose it here. The completed physical security assessment of the site serves as the yearly interim audit. The next assessment of the site takes over these settings."
+msgstr "Os requisitos TAPA FSR são reservados aos membros da TAPA: importe os seus como referencial personalizado e escolha-o aqui. A avaliação de segurança física concluída do site serve como auditoria intermediária anual. A próxima avaliação do site retoma estas configurações."
+
+msgid "The certificate is valid for three years without extension. Each interim audit is due at the anniversary of the certificate and submitted at the latest %d days later; it counts as done when a completed assessment of the site falls in that period. The recertification audit is recommended three months before the end of validity."
+msgstr "O certificado é válido por três anos, sem prorrogação. Cada auditoria intermediária vence no aniversário do certificado e é entregue no máximo %d dias depois; conta como feita quando uma avaliação concluída do site cai nesse período. A auditoria de recertificação é recomendada três meses antes do fim da validade."
+
+msgid "Upcoming"
+msgstr "Próximo"
+
+msgid "Version of the standard"
+msgstr "Versão da norma"
