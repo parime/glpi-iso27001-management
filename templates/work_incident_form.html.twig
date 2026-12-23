@@ -1,0 +1,121 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1508 (lot 2) : fiche d'un accident du travail, incident ou presque-accident (ISO 45001, 10.2) :
+   l'événement, l'analyse et les actions, la déclaration, le risque et la non-conformité liés. Aucune donnée de
+   santé. Voir WorkIncident::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   <div class="col-12 mb-2">
+      <div class="alert alert-info mb-0"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('No names and no health information here (nature of the injury, diagnosis): they stay in the file of the human resources and occupational health service. Describe the facts and give the reference of the declaration.', 'grcmanager') }}</div>
+   </div>
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-first-aid-kit me-1" aria-hidden="true"></i>{{ __('Event', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Event', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. slip on a wet floor in the warehouse, pallet fallen from a rack without injury.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('event_type', item.fields['event_type'], types, __('Type of event', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('Near miss: an event that could have injured someone but did not. Dangerous situation: a hazard noticed before any event.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('event_date', item.fields['event_date'], __('Date of the event', 'grcmanager'), {
+      'required': true,
+   }) }}
+   {{ fields.textField('work_unit', item.fields['work_unit'], __('Work unit', 'grcmanager')) }}
+   {% if can_locations %}
+      {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], location_label, {
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+   {{ fields.textareaField('description', item.fields['description'], __('Facts', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What happened, where, during which task, without naming anyone.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('immediate_actions', item.fields['immediate_actions'], __('Immediate measures', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What was done at once to make the situation safe.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-file-certificate me-1" aria-hidden="true"></i>{{ __('Declaration and lost time', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('declaration_reference', item.fields['declaration_reference'], __('Declaration reference', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Reference of the declaration or of the file kept by the human resources, for an accident.', 'grcmanager')),
+   }) }}
+   {{ fields.numberField('lost_days', item.fields['lost_days'], __('Days lost', 'grcmanager'), {
+      'min': 0,
+      'add_field_html': hints.hint(__('Only for an accident with lost time: used for the severity rate.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Analysis and follow-up', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textareaField('analysis', item.fields['analysis'], __('Analysis of the causes', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('The facts that led to the event and their causes, looked for with the people concerned, without seeking someone to blame.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('actions', item.fields['actions'], __('Actions decided', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What will be done so that the event does not happen again, by whom and by when.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField(risk_fk, item.fields[risk_fk], risks, __('Occupational risk', 'grcmanager'), {
+      'add_field_html': hints.hint(__('The risk of the register concerned: update its assessment after the analysis.', 'grcmanager')),
+   }) }}
+   {% if risk is not null %}
+      <div class="col-12 mb-2">
+         <a href="{{ risk.url }}"><i class="ti ti-helmet me-1" aria-hidden="true"></i>{{ __('Open the risk: %s', 'grcmanager')|format(risk.name) }}</a>
+      </div>
+   {% endif %}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Person in charge of the follow-up', 'grcmanager'), {
+      'right': 'all',
+   }) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status'), {
+      'add_field_html': hints.hint(__('Reported: to analyse. Analysed: the causes are recorded and the actions are in progress. Closed: the actions decided are recorded. The status never changes by itself.', 'grcmanager')),
+   }) }}
+
+   {% if not is_new %}
+      <div class="col-12 mt-3 mb-2">
+         <h4 class="mb-0"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Nonconformity and corrective action', 'grcmanager') }}</h4>
+      </div>
+      {% if nc is not null %}
+         <div class="col-12 mb-2">
+            <div class="card card-sm">
+               <div class="card-body">
+                  <a href="{{ nc.url }}" class="fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ nc.name }}</a>
+                  {% if nc.status %}<span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ nc.status }}</span>{% endif %}
+                  <div class="small text-muted mt-1">
+                     {{ __('Corrective action: %s', 'grcmanager')|format(nc.corrective_action ?: __('not defined yet', 'grcmanager')) }}
+                  </div>
+               </div>
+            </div>
+         </div>
+      {% endif %}
+      {{ fields.dropdownArrayField('nonconformities_id', item.fields['nonconformities_id'], nonconformities, __('Linked nonconformity', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Link an existing nonconformity when the cause must be analysed and corrected.', 'grcmanager')),
+      }) }}
+      {% if can_create_nc %}
+         <div class="col-12 mb-2">
+            <button type="submit" name="create_nonconformity" value="1" class="btn btn-outline-warning"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Create the nonconformity', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Creates a nonconformity attached to ISO 45001 (clause 10.2) to follow the corrective action. Save your changes first.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}

@@ -352,6 +352,12 @@ class OccupationalRisk extends OccupationalRiskBase
         );
     }
 
+    /** Issue #1508 (lot 2) : un risque supprimé définitivement n'est plus lié aux accidents et incidents. */
+    public function cleanDBonPurge()
+    {
+        WorkIncident::forgetRisk($this);
+    }
+
     // ------------------------------------------------------------------
     // Fiche
     // ------------------------------------------------------------------
