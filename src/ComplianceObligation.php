@@ -59,7 +59,9 @@ use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
  */
 class ComplianceObligation extends ComplianceObligationBase
 {
-    use StandardFilteredTrait;
+    use StandardFilteredTrait {
+        cleanDBonPurge as private purgeStandardLinks;
+    }
 
     public const RIGHTNAME = SectionRights::ORGANISATION;
 
@@ -72,6 +74,16 @@ class ComplianceObligation extends ComplianceObligationBase
      * d'événement unique par itemtype, voir ReviewReminderService).
      */
     public const REVIEW_DUE_EVENT = 'review_due';
+
+    /**
+     * Issue #1506 : une obligation supprimée ne rend plus significatif l'aspect environnemental qui la
+     * citait ; puis les rattachements aux normes (StandardFilteredTrait).
+     */
+    public function cleanDBonPurge()
+    {
+        EnvironmentalAspect::forgetObligation((int) $this->getID());
+        $this->purgeStandardLinks();
+    }
 
     public static function getTable($classname = null)
     {

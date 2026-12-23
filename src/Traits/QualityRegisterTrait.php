@@ -62,7 +62,7 @@ trait QualityRegisterTrait
     /**
      * Choix des options de recherche « specific », par champ.
      *
-     * @return array<string, array<string, string>>
+     * @return array<string, array<int|string, string>>
      */
     abstract protected static function selectChoices(): array;
 
@@ -181,7 +181,7 @@ trait QualityRegisterTrait
     /**
      * Badge d'une colonne à valeurs fermées, null si $field n'en fait pas partie.
      *
-     * @param array<string, array{0: callable(mixed): string, 1: array<string, string>, 2: callable(string): array{
+     * @param array<string, array{0: callable(mixed): string, 1: array<int|string, string>, 2: callable(string): array{
      *     color: string, icon: string}}> $badges colonne => [normalisation, libellés, style]
      */
     private static function badgeValue(string $field, mixed $values, array $badges): ?string
