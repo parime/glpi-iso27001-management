@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Recyf;
 
+use GlpiPlugin\Grcmanager\Services\Acn\NationalRegisterRules;
 use GlpiPlugin\Grcmanager\Services\Acn\AcnRules;
 use GlpiPlugin\Grcmanager\Services\Maturity\MaturityScore;
 
@@ -29,7 +30,7 @@ use GlpiPlugin\Grcmanager\Services\Maturity\MaturityScore;
  * de mise en œuvre : une mesure non pleinement applicable exige une justification, et le taux se
  * calcule comme pour l'Annexe A (MaturityScore::implementationRate()).
  */
-final class RecyfRules
+final class RecyfRules implements NationalRegisterRules
 {
     public static function normalizeCategory(mixed $value): string
     {
