@@ -153,10 +153,14 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
         ];
     }
 
-    /** @return array<string, string> */
+    /**
+     * Libellés de la colonne is_significant (0 ou 1) : PHP range les clés '1' et '0' en entiers.
+     *
+     * @return array<int, string>
+     */
     public static function significanceLabels(): array
     {
-        return ['1' => __('Significant', 'grcmanager'), '0' => __('Not significant', 'grcmanager')];
+        return [1 => __('Significant', 'grcmanager'), 0 => __('Not significant', 'grcmanager')];
     }
 
     /** @return array<string, string> */
@@ -449,7 +453,7 @@ class EnvironmentalAspect extends EnvironmentalAspectBase
             'obligation_url'     => $obligationId > 0 ? ComplianceObligation::getFormURLWithID($obligationId) : '',
             'obligations_url'    => ComplianceObligation::canView() ? ComplianceObligation::getSearchURL() : '',
             'significant'        => $significant,
-            'significance_label' => self::significanceLabels()[$significant ? '1' : '0'],
+            'significance_label' => self::significanceLabels()[$significant ? 1 : 0],
             'significance_style' => Rules::significanceStyle($significant),
             'reasons'            => array_map(
                 static fn (string $r): string => self::reasonLabels()[$r],
