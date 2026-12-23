@@ -55,6 +55,19 @@ final class BackupCoverageRules
     public const RESTORE_FAILED = 'failed';
     public const RESTORE_NEVER = 'never';
 
+    /**
+     * Issue #1618 : nature d'une ligne importée. Une copie hors ligne (bande, support déconnecté)
+     * est suivie à part : elle ne change jamais l'état ni la date de la sauvegarde principale.
+     */
+    public const KIND_BACKUP = 'backup';
+    public const KIND_OFFLINE = 'offline_copy';
+    public const KINDS = [self::KIND_BACKUP, self::KIND_OFFLINE];
+
+    /** Issue #1618 : dernière copie hors ligne d'un actif. */
+    public const OFFLINE_RECENT = 'recent';
+    public const OFFLINE_OLD = 'old';
+    public const OFFLINE_NONE = 'none';
+
     /** Origine de l'ancienneté admise. */
     public const LIMIT_ASSET = 'asset';
     public const LIMIT_PROCESS = 'process';
@@ -71,6 +84,9 @@ final class BackupCoverageRules
     public const MAX_AGE_HOURS = 24 * 366;
     public const DEFAULT_RESTORE_MONTHS = 12;
     public const MAX_RESTORE_MONTHS = 60;
+    /** Issue #1618 : ancienneté admise d'une copie hors ligne, en jours (0 = indicateur désactivé). */
+    public const DEFAULT_OFFLINE_DAYS = 30;
+    public const MAX_OFFLINE_DAYS = 366;
 
     public const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -108,7 +124,15 @@ final class BackupCoverageRules
         // Issue #1452 : ordinateur GLPI déjà rapproché par l'outil qui produit le fichier (facultatif),
         // vérifié par le plugin et prioritaire sur le nom et l'adresse.
         'computers_id' => ['computersid', 'computerid', 'glpicomputersid', 'glpicomputerid', 'glpiid'],
+        // Issue #1618 : sauvegarde principale (défaut) ou copie hors ligne (bande…), facultatif.
+        'kind'         => ['kind', 'type', 'copy', 'copytype', 'typedecopie'],
     ];
+
+    /**
+     * Mots qui désignent une copie hors ligne, comparés sans accent ni séparateur (« hors ligne »,
+     * « Tape », « offline_copy »).
+     */
+    private const OFFLINE_WORDS = ['tape', 'bande', 'offline', 'horsligne'];
 
     /**
      * En-tête comparable : sans accent (exports en français : « Dernière sauvegarde »), minuscules,
@@ -138,8 +162,10 @@ final class BackupCoverageRules
      * Réglages relus d'une valeur stockée ou soumise : bornes et valeurs par défaut.
      *
      * Issue #1637 : durée de conservation de l'historique des exécutions (history_days).
+     * Issue #1618 : ancienneté admise d'une copie hors ligne, en jours (offline_days, 0 = désactivé).
      *
-     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int}
+     * @return array{scope: string, max_age_hours: int, restore_months: int, history_days: int,
+     *     offline_days: int}
      */
     public static function normalizeSettings(mixed $raw): array
     {
@@ -147,6 +173,7 @@ final class BackupCoverageRules
         $scope = (string) ($raw['scope'] ?? '');
         $hours = $raw['max_age_hours'] ?? null;
         $months = $raw['restore_months'] ?? null;
+        $offline = $raw['offline_days'] ?? null;
 
         return [
             'scope'          => in_array($scope, self::SCOPES, true) ? $scope : self::SCOPE_CRITICAL_SERVERS,
@@ -157,7 +184,60 @@ final class BackupCoverageRules
                 ? max(1, min(self::MAX_RESTORE_MONTHS, (int) $months))
                 : self::DEFAULT_RESTORE_MONTHS,
             'history_days'   => BackupRunRules::normalizeHistoryDays($raw['history_days'] ?? null),
+            'offline_days'   => is_numeric($offline)
+                ? max(0, min(self::MAX_OFFLINE_DAYS, (int) $offline))
+                : self::DEFAULT_OFFLINE_DAYS,
         ];
+    }
+
+    /**
+     * Issue #1618 : nature d'une ligne lue dans un export. « tape », « bande », « offline », « hors
+     * ligne » (ou « offline_copy ») désignent une copie hors ligne ; toute autre valeur, ou aucune,
+     * une sauvegarde principale (comportement d'avant la colonne).
+     */
+    public static function normalizeKind(mixed $value): string
+    {
+        $value = is_scalar($value) ? self::normalizeHeader((string) $value) : '';
+        foreach (self::OFFLINE_WORDS as $word) {
+            if ($value !== '' && str_contains($value, $word)) {
+                return self::KIND_OFFLINE;
+            }
+        }
+
+        return self::KIND_BACKUP;
+    }
+
+    /**
+     * Issue #1618 : état de la dernière copie hors ligne réussie d'un actif : aucune, plus ancienne
+     * que l'ancienneté admise (en jours), sinon récente.
+     */
+    public static function offlineStatus(?string $lastCopy, string $now, int $days): string
+    {
+        $age = self::ageHours($lastCopy, $now);
+        if ($age === null) {
+            return self::OFFLINE_NONE;
+        }
+
+        return $age > max(1, $days) * 24 ? self::OFFLINE_OLD : self::OFFLINE_RECENT;
+    }
+
+    /**
+     * Issue #1618 : natures présentes dans des lignes importées. Un import ne remplace que les lignes
+     * de ces natures : un export des copies sur bande n'efface pas les sauvegardes principales du
+     * même outil, et inversement.
+     *
+     * @param list<array{kind?: string}> $rows
+     * @return list<string>
+     */
+    public static function kinds(array $rows): array
+    {
+        $kinds = [];
+        foreach ($rows as $row) {
+            $kind = ($row['kind'] ?? self::KIND_BACKUP) === self::KIND_OFFLINE ? self::KIND_OFFLINE : self::KIND_BACKUP;
+            $kinds[$kind] = true;
+        }
+
+        return array_values(array_intersect(self::KINDS, array_keys($kinds)));
     }
 
     /**
@@ -315,14 +395,16 @@ final class BackupCoverageRules
 
     /**
      * Fusionne une sauvegarde dans l'état connu d'un hôte : dernière réussite la plus récente,
-     * dernière tentative la plus récente et son résultat, travail de la dernière tentative.
+     * dernière tentative la plus récente et son résultat, travail de la dernière tentative. Issue
+     * #1618 : les deux lignes sont de même nature (sauvegarde principale ou copie hors ligne), jamais
+     * mélangées par l'appelant.
      *
      * @param array{host: string, ip: string, job: string, last_success: ?string, last_attempt: ?string,
-     *     last_result: string, computers_id: int}|null $known
+     *     last_result: string, computers_id: int, kind: string}|null $known
      * @param array{host: string, ip: string, job: string, last_success: ?string, last_attempt: ?string,
-     *     last_result: string, computers_id: int} $row
+     *     last_result: string, computers_id: int, kind: string} $row
      * @return array{host: string, ip: string, job: string, last_success: ?string, last_attempt: ?string,
-     *     last_result: string, computers_id: int}
+     *     last_result: string, computers_id: int, kind: string}
      */
     public static function merge(?array $known, array $row): array
     {
@@ -356,9 +438,13 @@ final class BackupCoverageRules
      * qui n'a que cet identifiant est gardée, et les lignes du même ordinateur sont fusionnées.
      * Issue #1637 : chaque ligne donne aussi ses exécutions datées (« runs », non fusionnées), avec
      * début, durée et taille quand l'export les fournit (BackupRunRules).
+     * Issue #1618 : une colonne « kind » facultative distingue les copies hors ligne (bande), jamais
+     * fusionnées avec les sauvegardes principales du même hôte ; elles n'entrent pas dans
+     * l'historique des exécutions, qui reste celui des sauvegardes principales.
      *
      * @return array{rows: list<array{host: string, ip: string, job: string, last_success: ?string,
-     *     last_attempt: ?string, last_result: string, computers_id: int}>, errors: list<string>, truncated: bool,
+     *     last_attempt: ?string, last_result: string, computers_id: int, kind: string}>, errors: list<string>,
+     *     truncated: bool,
      *     runs: list<array{host: string, ip: string, computers_id: int, job: string, run_date: string,
      *     started_at: ?string, duration_seconds: ?int, result: string, size_bytes: ?int}>}
      */
@@ -409,21 +495,24 @@ final class BackupCoverageRules
                 // État de synthèse : le résultat est celui de la dernière tentative, datée de la réussite.
                 $attempt = $result === self::RESULT_FAILED ? null : $lastSuccess;
             }
-            $key = $computerId > 0 ? '#' . $computerId : mb_strtolower($host) . '|' . $ip;
+            $kind = self::normalizeKind($get($row, 'kind'));
+            $key = $kind . '|' . ($computerId > 0 ? '#' . $computerId : mb_strtolower($host) . '|' . $ip);
             $job = mb_substr($get($row, 'job'), 0, 255);
             $started = $get($row, 'started');
-            array_push($runs, ...BackupRunRules::fromRow(
-                $host,
-                $ip,
-                $computerId,
-                $job,
-                $attempt,
-                $lastSuccess,
-                $result,
-                $started !== '' ? EdrCsvImport::parseDate($started, $timezone) : null,
-                BackupRunRules::parseDuration($get($row, 'duration')),
-                BackupRunRules::parseSize($get($row, 'size'))
-            ));
+            if ($kind === self::KIND_BACKUP) {
+                array_push($runs, ...BackupRunRules::fromRow(
+                    $host,
+                    $ip,
+                    $computerId,
+                    $job,
+                    $attempt,
+                    $lastSuccess,
+                    $result,
+                    $started !== '' ? EdrCsvImport::parseDate($started, $timezone) : null,
+                    BackupRunRules::parseDuration($get($row, 'duration')),
+                    BackupRunRules::parseSize($get($row, 'size'))
+                ));
+            }
             $hosts[$key] = self::merge($hosts[$key] ?? null, [
                 'host'         => $host,
                 'ip'           => $ip,
@@ -432,6 +521,7 @@ final class BackupCoverageRules
                 'last_attempt' => $attempt,
                 'last_result'  => $result,
                 'computers_id' => $computerId,
+                'kind'         => $kind,
             ]);
         }
 

@@ -358,7 +358,10 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
         BackupCoverage::import('synology', $this->csv());
         $saved = BackupCoverage::setSettings(['scope' => 'critical', 'max_age_hours' => '8', 'restore_months' => '1']);
         $this->assertSame(
-            ['scope' => 'critical', 'max_age_hours' => 8, 'restore_months' => 1, 'history_days' => 365],
+            [
+                'scope' => 'critical', 'max_age_hours' => 8, 'restore_months' => 1, 'history_days' => 365,
+                'offline_days' => 30,
+            ],
             $saved
         );
         $this->assertSame($saved, BackupCoverage::getSettings());
@@ -368,6 +371,128 @@ final class BackupCoverageTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(Rules::STATUS_TOO_OLD, $this->row($this->pc['server_ok'])['status'], 'Une heure admise.');
         $this->assertSame(Rules::RESTORE_OLD, $this->row($this->pc['server_old'])['restore'], 'Un test par mois.');
         $this->assertSame(Rules::STATUS_NONE, $this->row($this->pc['plain'])['status']);
+    }
+
+    /**
+     * Issue #1618 : une copie hors ligne ne change jamais l'état ni la date de la sauvegarde
+     * principale (ni le KRI, ni l'état de la vue 360°, ni l'historique des exécutions) ; elle est
+     * suivie à part et un import ne remplace que les lignes de sa nature.
+     */
+    public function testOfflineCopiesNeverChangeTheMainBackup(): void
+    {
+        BackupCoverage::import('acronis', $this->csv());
+        $server = new \Computer();
+        $this->assertTrue($server->getFromDB($this->pc['server_old']));
+        $before = [
+            'old'      => $this->row($this->pc['server_old']),
+            'critical' => $this->row($this->pc['critical']),
+            'source'   => BackupCoverage::pageData()['sources'][0]['last_success'],
+            'kri'      => BackupCoverage::criticalWithoutRecentBackup([$this->entity]),
+            'view'     => \GlpiPlugin\Grcmanager\Feature\Security360MoreSourcesFeature::backups($server),
+            'runs'     => countElementsInTable(BackupCoverageTables::RUNS, ['entities_id' => $this->entity]),
+        ];
+        $this->assertFalse(BackupCoverage::offlineEnabled(), 'Aucune copie hors ligne importée.');
+        $this->assertSame('', $before['old']['offline']);
+
+        // Export des copies sur bande du même outil, plus récentes que les sauvegardes principales.
+        $tape = BackupCoverage::import(
+            'acronis',
+            "host;last success;status;kind\n"
+                . $this->host('srv-ancien') . ';' . self::at(1) . ";Success;Tape\n"
+                . $this->host('poste-paie') . ';' . self::at(1) . ";Success;bande\n"
+                . $this->host('srv-ok') . ';' . self::at(24 * 40) . ";Success;hors ligne\n"
+        );
+        $this->assertSame([], $tape['errors']);
+        $this->assertSame(3, $tape['imported']);
+        $this->assertSame(0, $tape['runs'], 'Les copies hors ligne n\'entrent pas dans l\'historique.');
+        $this->assertSame(
+            $before['runs'],
+            countElementsInTable(BackupCoverageTables::RUNS, ['entities_id' => $this->entity])
+        );
+        $this->assertSame(
+            6,
+            countElementsInTable(BackupCoverageTables::HOSTS, [
+                'entities_id' => $this->entity, 'source' => 'acronis', 'kind' => Rules::KIND_BACKUP,
+            ]),
+            'Les sauvegardes principales du même outil restent.'
+        );
+        $this->assertSame(
+            3,
+            countElementsInTable(BackupCoverageTables::HOSTS, [
+                'entities_id' => $this->entity, 'source' => 'acronis', 'kind' => Rules::KIND_OFFLINE,
+            ])
+        );
+
+        $old = $this->row($this->pc['server_old']);
+        $critical = $this->row($this->pc['critical']);
+        foreach (['status', 'last_success', 'last_attempt', 'last_result', 'job', 'age_hours'] as $field) {
+            $this->assertSame($before['old'][$field], $old[$field], $field);
+            $this->assertSame($before['critical'][$field], $critical[$field], $field);
+        }
+        $this->assertSame(Rules::STATUS_TOO_OLD, $old['status'], 'Copie d\'une heure : la sauvegarde reste ancienne.');
+        $this->assertSame($before['source'], BackupCoverage::pageData()['sources'][0]['last_success']);
+        $this->assertSame($before['kri'], BackupCoverage::criticalWithoutRecentBackup([$this->entity]));
+        $view = \GlpiPlugin\Grcmanager\Feature\Security360MoreSourcesFeature::backups($server);
+        $this->assertNotNull($view);
+        $this->assertNotNull($before['view']);
+        $this->assertSame($before['view']['status'], $view['status']);
+        $this->assertSame($before['view']['summary'], $view['summary']);
+        $this->assertCount(count($before['view']['facts']) + 1, $view['facts'], 'Un fait de plus seulement.');
+
+        // Suivi à part : récente, trop ancienne (40 jours pour 30), aucune.
+        $this->assertTrue(BackupCoverage::offlineEnabled());
+        $this->assertSame(Rules::OFFLINE_RECENT, $old['offline']);
+        $this->assertSame(Rules::OFFLINE_RECENT, $critical['offline']);
+        $this->assertSame(Rules::OFFLINE_OLD, $this->row($this->pc['server_ok'])['offline']);
+        $this->assertSame(Rules::OFFLINE_NONE, $this->row($this->pc['server_failed'])['offline']);
+        $summary = BackupCoverage::summary();
+        $this->assertSame(1, $summary['offline']['critical_recent']);
+        $this->assertSame(1, $summary['offline']['critical_total']);
+        $this->assertSame(2, $summary['offline']['missing']);
+        $evidence = BackupCoverage::evidence('A.8.13');
+        $this->assertNotNull($evidence);
+        $this->assertContains('ti ti-lock', array_column($evidence['sources'][0]['badges'], 'icon'));
+
+        // Filtre de la liste : actifs sans copie hors ligne récente ; les profils restent calculés sur tous.
+        $all = BackupCoverage::pageData();
+        $filtered = BackupCoverage::pageData(BackupCoverage::FILTER_OFFLINE);
+        $this->assertTrue($filtered['offline_filter']);
+        $this->assertSame($all['profiles'], $filtered['profiles']);
+        $ids = array_column($filtered['rows'], 'id');
+        sort($ids);
+        $expected = [$this->pc['server_ok'], $this->pc['server_failed']];
+        sort($expected);
+        $this->assertSame($expected, $ids);
+        $twig = \Glpi\Application\View\TemplateRenderer::getInstance();
+        $page = $twig->render('@grcmanager/backup_coverage.html.twig', $filtered);
+        $this->assertStringContainsString('href="' . $filtered['list_url'] . '"', $page, 'Retrait du filtre.');
+        $this->assertStringContainsString('ti ti-lock-open', $page, 'Colonne des copies hors ligne.');
+        $block = $twig->render(
+            '@grcmanager/config/blocks/_backup_settings.html.twig',
+            \GlpiPlugin\Grcmanager\Config\Block\BackupSettingsBlock::data()
+                + ['csrf_token' => '', 'can_edit_config' => true]
+        );
+        $this->assertStringContainsString('name="backup_offline_days"', $block);
+        $this->assertStringContainsString('value="30"', $block);
+
+        // Nouvel export des sauvegardes principales : les copies hors ligne restent.
+        BackupCoverage::import('acronis', $this->csv());
+        $this->assertSame(
+            3,
+            countElementsInTable(BackupCoverageTables::HOSTS, [
+                'entities_id' => $this->entity, 'kind' => Rules::KIND_OFFLINE,
+            ])
+        );
+
+        // Ancienneté à 0 : indicateur désactivé, sans effet sur le reste.
+        BackupCoverage::setSettings(['offline_days' => 0]);
+        $this->assertSame(0, BackupCoverage::getSettings()['offline_days']);
+        $this->assertFalse(BackupCoverage::offlineEnabled());
+        $this->assertSame('', $this->row($this->pc['server_old'])['offline']);
+        $this->assertFalse(BackupCoverage::pageData(BackupCoverage::FILTER_OFFLINE)['offline_filter']);
+        $evidence = BackupCoverage::evidence('A.8.13');
+        $this->assertNotNull($evidence);
+        $this->assertNotContains('ti ti-lock', array_column($evidence['sources'][0]['badges'], 'icon'));
     }
 
     public function testEvidenceKriAndRights(): void
