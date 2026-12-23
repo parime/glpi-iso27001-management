@@ -1,0 +1,159 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "CrowdStrike Falcon alerts"
+msgstr "Alerty CrowdStrike Falcon"
+
+msgid "CrowdStrike Falcon: reads the hosts and new alerts (read only)"
+msgstr "CrowdStrike Falcon: odczytuje hosty i nowe alerty (tylko odczyt)"
+
+msgid "CrowdStrike Falcon alerts to review"
+msgstr "Alerty CrowdStrike Falcon do weryfikacji"
+
+msgid "No CrowdStrike Falcon alert waiting for review."
+msgstr "Brak alertów CrowdStrike Falcon oczekujących na weryfikację."
+
+msgid "Tick the alerts that deserve a security incident: each one becomes an incident with its computer, its MITRE ATT&CK tactic and technique when CrowdStrike gives them. The others can be set aside. Nothing is changed in CrowdStrike Falcon."
+msgstr "Zaznacz alerty, które zasługują na incydent bezpieczeństwa: każdy staje się incydentem z komputerem oraz taktyką i techniką MITRE ATT&CK, jeśli CrowdStrike je podaje. Pozostałe można odłożyć. W CrowdStrike Falcon nic nie jest zmieniane."
+
+msgid "Host name in CrowdStrike Falcon"
+msgstr "Nazwa hosta w CrowdStrike Falcon"
+
+msgid "Enter the client ID and the secret of the CrowdStrike API client first."
+msgstr "Najpierw wprowadź identyfikator klienta i sekret klienta API CrowdStrike."
+
+msgid "CrowdStrike Falcon read: %1$d new alert(s) to review, %2$d host(s)."
+msgstr "Odczyt CrowdStrike Falcon: nowe alerty do weryfikacji: %1$d, hosty: %2$d."
+
+msgid "CrowdStrike refused the API client: check the client ID, the secret and the cloud."
+msgstr "CrowdStrike odrzucił klienta API: sprawdź identyfikator klienta, sekret i chmurę."
+
+msgid "The CrowdStrike API client is not allowed to read this information (403): give it the read scopes Hosts and Alerts."
+msgstr "Klient API CrowdStrike nie ma uprawnień do odczytu tej informacji (403): nadaj mu zakresy odczytu Hosts i Alerts."
+
+msgid "This information is not available for this CrowdStrike account (404)."
+msgstr "Ta informacja nie jest dostępna dla tego konta CrowdStrike (404)."
+
+msgid "CrowdStrike limits the number of requests (429): the next run resumes where this one stopped."
+msgstr "CrowdStrike ogranicza liczbę żądań (429): następne uruchomienie wznowi od miejsca, w którym to się zatrzymało."
+
+msgid "The CrowdStrike API could not be reached: check the outgoing connections of the GLPI server (HTTPS, port 443) and its proxy."
+msgstr "Nie można połączyć się z API CrowdStrike: sprawdź połączenia wychodzące serwera GLPI (HTTPS, port 443) i jego serwer proxy."
+
+msgid "The address of the CrowdStrike API was refused as an internal address: check the DNS of the GLPI server."
+msgstr "Adres API CrowdStrike został odrzucony jako adres wewnętrzny: sprawdź DNS serwera GLPI."
+
+msgid "The CrowdStrike API sent an unexpected answer."
+msgstr "API CrowdStrike wysłało nieoczekiwaną odpowiedź."
+
+msgid "The CrowdStrike API is unavailable: the next run tries again."
+msgstr "API CrowdStrike jest niedostępne: następne uruchomienie spróbuje ponownie."
+
+msgid "Choose the cloud of your CrowdStrike Falcon account."
+msgstr "Wybierz chmurę swojego konta CrowdStrike Falcon."
+
+msgid "The CrowdStrike API returned an error."
+msgstr "API CrowdStrike zwróciło błąd."
+
+msgid "US-1 (United States)"
+msgstr "US-1 (Stany Zjednoczone)"
+
+msgid "US-2 (United States)"
+msgstr "US-2 (Stany Zjednoczone)"
+
+msgid "EU-1 (Europe)"
+msgstr "EU-1 (Europa)"
+
+msgid "US-GOV-1 (US government)"
+msgstr "US-GOV-1 (administracja USA)"
+
+msgid "CrowdStrike Falcon coverage"
+msgstr "Pokrycie CrowdStrike Falcon"
+
+msgid "Endpoint protection (CrowdStrike Falcon)"
+msgstr "Ochrona stanowiska (CrowdStrike Falcon)"
+
+msgid "Falcon sensor version: %s"
+msgstr "Wersja czujnika Falcon: %s"
+
+msgid "%d CrowdStrike Falcon alerts waiting to be reviewed for this computer."
+msgstr "Alerty CrowdStrike Falcon oczekujące na weryfikację dla tego komputera: %d."
+
+msgid "No CrowdStrike Falcon host matched this computer."
+msgstr "Żaden host CrowdStrike Falcon nie został dopasowany do tego komputera."
+
+msgid "CrowdStrike Falcon has not seen this computer recently: it may no longer be protected."
+msgstr "CrowdStrike Falcon nie widział ostatnio tego komputera: może już nie być chroniony."
+
+msgid "Seen recently by CrowdStrike Falcon, no alert waiting."
+msgstr "Ostatnio widziany przez CrowdStrike Falcon, brak oczekujących alertów."
+
+msgid "CrowdStrike Falcon settings saved."
+msgstr "Zapisano ustawienia CrowdStrike Falcon."
+
+msgid "Connection to CrowdStrike Falcon succeeded: %1$s host(s) and %2$s alert(s) visible."
+msgstr "Połączenie z CrowdStrike Falcon udane: widoczne hosty: %1$s, alerty: %2$s."
+
+msgid "%d host(s) not seen by the console recently"
+msgstr "Hosty, których konsola ostatnio nie widziała: %d"
+
+msgid "From the last reading of CrowdStrike Falcon: a computer is covered when a host seen recently by the console is matched with it (serial number or exact name)."
+msgstr "Według ostatniego odczytu CrowdStrike Falcon: komputer jest objęty, gdy dopasowano do niego host widziany ostatnio przez konsolę (numer seryjny lub dokładna nazwa)."
+
+msgid "CrowdStrike Falcon connector"
+msgstr "Łącznik CrowdStrike Falcon"
+
+msgid "Every hour, the alerts of CrowdStrike Falcon are fetched and proposed as security incidents on the EDR import screen: nothing is created without your validation. The hosts are matched with the GLPI computers (serial number, then exact name), with the version of their sensor. Nothing is ever sent to CrowdStrike (no containment, no alert status changed)."
+msgstr "Co godzinę alerty CrowdStrike Falcon są odczytywane i proponowane jako incydenty bezpieczeństwa na ekranie importu EDR: nic nie jest tworzone bez Twojej akceptacji. Hosty są dopasowywane do komputerów GLPI (numer seryjny, potem dokładna nazwa), wraz z wersją ich czujnika. Nic nigdy nie jest wysyłane do CrowdStrike (brak izolacji, brak zmiany stanu alertu)."
+
+msgid "In the Falcon console, open Support and resources > API clients and keys, and add a new API client for GLPI."
+msgstr "W konsoli Falcon otwórz Support and resources > API clients and keys i dodaj klienta API dla GLPI."
+
+msgid "Tick only the Read scope of Hosts and of Alerts, as shown below. Copy the client ID and the secret: the secret is shown only once."
+msgstr "Zaznacz tylko zakres Read dla Hosts i Alerts, jak pokazano poniżej. Skopiuj identyfikator klienta i sekret: sekret jest wyświetlany tylko raz."
+
+msgid "Choose the cloud of your Falcon console, enter the client ID and the secret, save, then click \"Test the connection\"."
+msgstr "Wybierz chmurę swojej konsoli Falcon, wprowadź identyfikator klienta i sekret, zapisz, a następnie kliknij „Testuj połączenie”."
+
+msgid "Get a token for the API client"
+msgstr "Uzyskanie tokenu dla klienta API"
+
+msgid "Match the hosts with GLPI and follow their sensor"
+msgstr "Dopasowanie hostów do GLPI i śledzenie ich czujnika"
+
+msgid "Propose the alerts as security incidents"
+msgstr "Proponowanie alertów jako incydentów bezpieczeństwa"
+
+msgid "Scope of the API client"
+msgstr "Zakres klienta API"
+
+msgid "Scope missing: give this scope to the API client"
+msgstr "Brak zakresu: nadaj ten zakres klientowi API"
+
+msgid "Not available for this CrowdStrike account"
+msgstr "Niedostępne dla tego konta CrowdStrike"
+
+msgid "A computer counts as covered when the Falcon console has seen its host in the last %d days."
+msgstr "Komputer jest uznawany za objęty, gdy konsola Falcon widziała jego host w ciągu ostatnich %d dni."
+
+msgid "Fetch automatically from CrowdStrike Falcon"
+msgstr "Odczytuj automatycznie CrowdStrike Falcon"
+
+msgid "Turns on the automatic action that reads CrowdStrike Falcon every hour. Off by default."
+msgstr "Włącza działanie automatyczne, które co godzinę odczytuje CrowdStrike Falcon. Domyślnie wyłączone."
+
+msgid "Cloud"
+msgstr "Chmura"
+
+msgid "Shown in the address of your Falcon console."
+msgstr "Widoczna w adresie Twojej konsoli Falcon."
+
+msgid "The API client created for GLPI."
+msgstr "Klient API utworzony dla GLPI."
+
+msgid "Encrypted with the GLPI key, sent only to the CrowdStrike token service of the cloud to get a 30-minute token, never displayed again nor logged."
+msgstr "Zaszyfrowany kluczem GLPI, wysyłany tylko do usługi tokenów CrowdStrike w danej chmurze w celu uzyskania tokenu ważnego 30 minut, nigdy ponownie nie wyświetlany ani nie zapisywany w dziennikach."
+
+msgid "The alerts read from CrowdStrike Falcon are reviewed, and a reading can be started at any time, in Assistance > Security incidents > EDR alerts import."
+msgstr "Alerty odczytane z CrowdStrike Falcon weryfikuje się, a odczyt można uruchomić w dowolnym momencie, w Pomoc techniczna > Incydenty bezpieczeństwa > Import alertów EDR."
