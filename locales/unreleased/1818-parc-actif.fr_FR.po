@@ -1,0 +1,51 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Active equipment statuses saved."
+msgstr "Statuts du matériel actif enregistrés."
+
+msgid "Active equipment"
+msgstr "Matériel actif"
+
+msgid "Choose the GLPI statuses of the equipment actually in service (for example \"In use\"). The Asset security pages and their indicators then count only this equipment: equipment in stock, retired or lost is left out. A parent status includes all its sub-statuses. Without any status selected, the whole inventory counts, as before."
+msgstr "Choisissez les statuts GLPI du matériel réellement en service (par exemple « En service »). Les pages Sécurité du parc et leurs indicateurs ne comptent alors que ce matériel : le matériel en stock, retiré ou perdu est écarté. Un statut parent englobe tous ses sous-statuts. Sans statut choisi, tout l'inventaire compte, comme avant."
+
+msgid "Current setting"
+msgstr "Réglage actuel"
+
+msgid "Whole inventory (no status filter)."
+msgstr "Tout l'inventaire (aucun filtre de statut)."
+
+msgid "Limited to the statuses: %s"
+msgstr "Limité aux statuts : %s"
+
+msgid "Equipment without status included"
+msgstr "Matériel sans statut compté"
+
+msgid "Equipment without status left out"
+msgstr "Matériel sans statut écarté"
+
+msgid "Statuses of the active equipment"
+msgstr "Statuts du matériel actif"
+
+msgid "Leave empty to count the whole inventory. Choosing a parent status also selects its sub-statuses, including those created later."
+msgstr "Laissez vide pour compter tout l'inventaire. Choisir un statut parent retient aussi ses sous-statuts, y compris ceux créés plus tard."
+
+msgid "Also count equipment without status"
+msgstr "Compter aussi le matériel sans statut"
+
+msgid "Recommended: a newly inventoried machine often has no status yet and should stay visible in the security views."
+msgstr "Recommandé : une machine tout juste inventoriée n'a souvent pas encore de statut et doit rester visible dans les vues de sécurité."
+
+msgid "Fleet limited to the statuses: %s"
+msgstr "Parc limité aux statuts : %s"
+
+msgid "(equipment without status included)"
+msgstr "(matériel sans statut compté)"
+
+msgid "Change the active statuses"
+msgstr "Modifier les statuts actifs"
+
+msgid "This asset is outside the active fleet (statuses kept: %s): it is not counted on the Asset security pages and in their indicators."
+msgstr "Cet actif est hors du parc actif (statuts retenus : %s) : il n'est pas compté dans les pages Sécurité du parc ni dans leurs indicateurs."
