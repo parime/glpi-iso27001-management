@@ -91,6 +91,8 @@ class AuditLog extends CommonGLPI
             'review'            => __('Periodic review recorded', 'grcmanager'),
             // Issue #1449 : renouvellement d'une preuve proposé par sa source surveillée, accepté ou écarté.
             'evidence_renewal'  => __('Evidence renewal from a watched source', 'grcmanager'),
+            // Issue #1824 : anonymisation d'un compte GLPI sur une demande d'effacement (RGPD, article 17).
+            'gdpr_erasure'      => __('Personal data erased (GDPR)', 'grcmanager'),
         ];
     }
 

@@ -122,6 +122,8 @@ class DataSubjectRequest extends DataSubjectRequestBase
     {
         $tabs = [];
         $this->addDefaultFormTab($tabs)
+            // Issue #1824 : inventaire des données de la personne, export, anonymisation sur confirmation.
+            ->addStandardTab(DataSubjectExecution::class, $tabs, $options)
             ->addStandardTab(Document_Item::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
 
@@ -247,6 +249,7 @@ class DataSubjectRequest extends DataSubjectRequestBase
     public function post_purgeItem()
     {
         parent::post_purgeItem();
+        DataSubjectExecution::forgetRequest((int) $this->getID());
         AuditLog::record('purge', self::class, (int) $this->getID());
     }
 

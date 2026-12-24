@@ -1,0 +1,26 @@
+### Exécuter une demande d'accès ou d'effacement (RGPD) dans GLPI
+
+Une demande d'exercice des droits suit son délai dans le registre ; l'onglet **Exécution dans
+GLPI** de la demande aide à la traiter.
+
+1. Ouvrez la demande, onglet **Exécution dans GLPI**. Vérifiez l'identité de la personne, puis
+   choisissez son **Compte GLPI** et enregistrez. Si elle n'a pas de compte, il n'y a rien à faire
+   dans GLPI.
+2. Le cadre **Où la personne apparaît** compte ses données par catégorie, dans les entités de votre
+   session : fiche, tickets, suivis, documents, matériel attribué, réservations, historique, et les
+   enregistrements du plugin (accusés de lecture des politiques, formations...). Chaque lien ouvre
+   le détail.
+3. **Droit d'accès** : **Joindre le rapport (PDF)** ajoute à la demande, onglet Documents, un
+   rapport lisible de ses données ; **Télécharger les données (JSON)** donne le même contenu pour une
+   machine. Ces fichiers contiennent des données personnelles : ne les envoyez qu'à la personne, par
+   un canal sûr.
+4. **Droit à l'effacement** (demande de type « Effacement ») : **Préparer l'anonymisation
+   (aperçu)** montre ce qui sera modifié et ce qui sera gardé, avec la raison. Rien n'est fait à
+   cette étape. Si le compte vient d'un annuaire (LDAP), retirez d'abord la personne de l'annuaire.
+5. Cochez la case de confirmation, et au besoin **Passer aussi la demande à « Répondue »**, puis
+   **Anonymiser le compte**. Les tickets et le matériel gardent leurs liens ; le compte est
+   désactivé et renommé selon le modèle réglé dans **Configuration > Plugins > GRC Manager**, onglet
+   **Personnes**. Un rapport est joint à la demande et l'action est tracée dans le journal d'audit.
+
+Il faut le droit de modifier la demande ; l'anonymisation exige aussi la suppression définitive
+dans le registre RGPD et le droit de modifier le compte.

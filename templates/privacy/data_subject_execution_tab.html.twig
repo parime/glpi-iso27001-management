@@ -1,0 +1,156 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1824 : onglet « Exécution dans GLPI » d'une demande d'exercice des droits, voir
+   GlpiPlugin\\Grcmanager\\DataSubjectExecution::displayTabContentForItem(). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+{% set csrf = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
+
+<div class="alert alert-info" role="note">
+   <div class="fw-bold mb-1"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</div>
+   {{ __('Find where the person appears in GLPI, give them a copy of their data (right of access), or anonymize their account (right to erasure). Nothing is changed without a preview and your explicit confirmation, and each action is recorded in the audit log.', 'grcmanager') }}
+</div>
+
+<div class="card mb-3">
+   <div class="card-body">
+      <h2 class="h4"><i class="ti ti-user-search me-1"></i>{{ __('Person concerned in GLPI', 'grcmanager') }}</h2>
+      {% if subject_name %}
+         <p class="mb-2">
+            <i class="ti ti-user me-1"></i><a href="{{ subject_url }}">{{ subject_name }}</a>
+         </p>
+      {% elseif subject_hidden %}
+         <div class="alert alert-warning" role="status">{{ __('The account chosen on this request is no longer visible to you (deleted, or outside your entities).', 'grcmanager') }}</div>
+      {% else %}
+         <p class="text-muted">{{ __('No GLPI account chosen yet. The person may also have no account: then there is nothing to do in GLPI.', 'grcmanager') }}</p>
+      {% endif %}
+      {% if can_update %}
+         <form method="post" action="{{ form_url }}" class="row g-2 align-items-end">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+            <input type="hidden" name="id" value="{{ item.getID() }}">
+            {{ fields.dropdownField('User', 'users_id_subject', subject_id, __('GLPI account of the person', 'grcmanager'), {
+               'right': 'all',
+               'add_field_html': hints.hint(__('Check the identity of the person before choosing the account.', 'grcmanager')),
+            }) }}
+            <div class="col-12">
+               <button type="submit" name="set_subject" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ _x('button', 'Save') }}</button>
+            </div>
+         </form>
+      {% endif %}
+   </div>
+</div>
+
+{% if subject_name %}
+   <div class="card mb-3">
+      <div class="card-body">
+         <h2 class="h4"><i class="ti ti-list-search me-1"></i>{{ __('Where the person appears', 'grcmanager') }}</h2>
+         <p class="text-muted small">{{ __('Counted in the entities of your session. Open each link to check the details.', 'grcmanager') }}</p>
+         {% for group, categories in groups %}
+            <h3 class="h5 mt-3">
+               {% if group == 'glpi' %}<i class="ti ti-building me-1"></i>GLPI{% else %}<i class="ti ti-shield-check me-1"></i>{{ __('GRC Manager plugin', 'grcmanager') }}{% endif %}
+            </h3>
+            {% if categories is empty %}
+               <p class="text-muted">{{ __('No data found.', 'grcmanager') }}</p>
+            {% else %}
+               <div class="table-responsive">
+                  <table class="table table-sm table-hover align-middle">
+                     <thead>
+                        <tr>
+                           <th scope="col">{{ __('Category', 'grcmanager') }}</th>
+                           <th scope="col" class="text-end">{{ __('Number of items', 'grcmanager') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for category in categories %}
+                           <tr>
+                              <td>
+                                 <i class="{{ category.icon }} me-1" aria-hidden="true"></i>
+                                 {% if category.url %}<a href="{{ category.url }}">{{ category.label }}</a>{% else %}{{ category.label }}{% endif %}
+                              </td>
+                              <td class="text-end"><span class="badge bg-blue-subtle text-blue-emphasis">{{ category.count }}</span></td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            {% endif %}
+         {% endfor %}
+         {% if empty_count > 0 %}
+            <p class="text-muted small mb-0">{{ _n('%d other category has no data.', '%d other categories have no data.', empty_count, 'grcmanager')|format(empty_count) }}</p>
+         {% endif %}
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-body">
+         <h2 class="h4"><i class="ti ti-file-export me-1"></i>{{ __('Right of access (article 15)', 'grcmanager') }}</h2>
+         <p>{{ __('Give the person a copy of their data: a readable report in PDF, attached to this request as a document, and a JSON file for a machine (right to data portability).', 'grcmanager') }}</p>
+         {% if can_export %}
+            <form method="post" action="{{ form_url }}" class="d-inline">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+               <input type="hidden" name="id" value="{{ item.getID() }}">
+               <button type="submit" name="export_pdf" value="1" class="btn btn-outline-primary"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Attach the report (PDF)', 'grcmanager') }}</button>
+            </form>
+            <a class="btn btn-outline-secondary" href="{{ form_url }}?json={{ item.getID() }}"><i class="ti ti-braces me-1"></i>{{ __('Download the data (JSON)', 'grcmanager') }}</a>
+            <div class="form-hint">{{ __('These files contain personal data: send them only to the person, by a secure channel.', 'grcmanager') }}</div>
+         {% else %}
+            <p class="text-muted mb-0">{{ __('Exporting needs the right to update this request and to add documents.', 'grcmanager') }}</p>
+         {% endif %}
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-body">
+         <h2 class="h4"><i class="ti ti-eraser me-1"></i>{{ __('Right to erasure (article 17)', 'grcmanager') }}</h2>
+         <p>{{ __('Anonymize the account: the tickets, equipment and statistics keep their links, only the personal content changes. You first see exactly what will change and what is kept, then you confirm.', 'grcmanager') }}</p>
+         {% if erasure_blockers is empty %}
+            <a class="btn btn-outline-danger" href="{{ form_url }}?preview={{ item.getID() }}"><i class="ti ti-eye-check me-1"></i>{{ __('Prepare the anonymization (preview)', 'grcmanager') }}</a>
+         {% else %}
+            <ul class="text-muted mb-0">
+               {% for reason in erasure_blockers %}<li>{{ reason }}</li>{% endfor %}
+            </ul>
+         {% endif %}
+      </div>
+   </div>
+{% endif %}
+
+{% if executions is not empty %}
+   <div class="card mb-3">
+      <div class="card-body">
+         <h2 class="h4"><i class="ti ti-history me-1"></i>{{ __('Actions carried out', 'grcmanager') }}</h2>
+         <div class="table-responsive">
+            <table class="table table-sm align-middle">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ _n('Date', 'Dates', 1) }}</th>
+                     <th scope="col">{{ __('Action', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('By', 'grcmanager') }}</th>
+                     <th scope="col">{{ _n('Document', 'Documents', 1) }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in executions %}
+                     <tr>
+                        <td>{{ row.date }}</td>
+                        <td>{{ row.action }}</td>
+                        <td>{{ row.user }}</td>
+                        <td>{% if row.document_url %}<a href="{{ row.document_url }}"><i class="ti ti-file me-1"></i>{{ row.document_name }}</a>{% endif %}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   </div>
+{% endif %}
