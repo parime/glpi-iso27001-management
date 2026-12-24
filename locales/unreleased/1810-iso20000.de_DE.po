@@ -1,0 +1,126 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Service request management"
+msgstr "Verwaltung von Serviceanfragen"
+
+msgid "Incidents opened over the period"
+msgstr "Im Zeitraum eröffnete Störungen"
+
+msgid "Requests opened over the period"
+msgstr "Im Zeitraum eröffnete Anfragen"
+
+msgid "Solved within the time to resolve"
+msgstr "Innerhalb der Lösungszeit gelöst"
+
+msgid "Incidents of the period"
+msgstr "Störungen des Zeitraums"
+
+msgid "Requests of the period"
+msgstr "Anfragen des Zeitraums"
+
+msgid "No ticket solved over the period has a time to resolve: define SLAs to measure it."
+msgstr "Kein im Zeitraum gelöstes Ticket hat eine Lösungszeit: Definieren Sie SLAs, um sie zu messen."
+
+msgid "Problem management"
+msgstr "Problemmanagement"
+
+msgid "Problems opened over the period"
+msgstr "Im Zeitraum eröffnete Probleme"
+
+msgid "Problems in progress"
+msgstr "Laufende Probleme"
+
+msgid "Problems in progress with a documented cause"
+msgstr "Laufende Probleme mit dokumentierter Ursache"
+
+msgid "Problems of the period"
+msgstr "Probleme des Zeitraums"
+
+msgid "Changes opened over the period"
+msgstr "Im Zeitraum eröffnete Änderungen"
+
+msgid "Approved changes"
+msgstr "Genehmigte Änderungen"
+
+msgid "Changes of the period"
+msgstr "Änderungen des Zeitraums"
+
+msgid "Release and deployment management"
+msgstr "Release- und Bereitstellungsmanagement"
+
+msgid "Changes with a deployment plan and a backup plan"
+msgstr "Änderungen mit Bereitstellungsplan und Rückfallplan"
+
+msgid "GLPI has no release object of its own: changes with a deployment plan and a backup plan stand for releases."
+msgstr "GLPI hat kein eigenes Release-Objekt: Änderungen mit Bereitstellungsplan und Rückfallplan gelten als Releases."
+
+msgid "Service level management"
+msgstr "Service-Level-Management"
+
+msgid "SLAs defined"
+msgstr "Definierte SLAs"
+
+msgid "OLAs defined"
+msgstr "Definierte OLAs"
+
+msgid "Tickets of the period with a resolution SLA"
+msgstr "Tickets des Zeitraums mit Lösungs-SLA"
+
+msgid "No SLA is defined: agree the service levels with the customers, then record them in GLPI."
+msgstr "Kein SLA definiert: Vereinbaren Sie die Service-Level mit den Kunden und erfassen Sie sie dann in GLPI."
+
+msgid "Service catalogue management"
+msgstr "Servicekatalogmanagement"
+
+msgid "Categories visible in the simplified interface"
+msgstr "In der vereinfachten Oberfläche sichtbare Kategorien"
+
+msgid "Active forms"
+msgstr "Aktive Formulare"
+
+msgid "Assets in the inventory"
+msgstr "Geräte im Inventar"
+
+msgid "Linked to at least one asset"
+msgstr "Mit mindestens einem Gerät verknüpft"
+
+msgid "Not measurable"
+msgstr "Nicht messbar"
+
+msgid "ISO/IEC 20000-1: evidence drawn from GLPI"
+msgstr "ISO/IEC 20000-1: Nachweise aus GLPI"
+
+msgid "Each indicator is computed on the GLPI data of your entities, read only: nothing is written in GLPI. Follow the link to see the matching items in GLPI, then keep the result as evidence for the audit."
+msgstr "Jeder Indikator wird schreibgeschützt aus den GLPI-Daten Ihrer Einheiten berechnet: In GLPI wird nichts geschrieben. Folgen Sie dem Link, um die passenden Elemente in GLPI zu sehen, und bewahren Sie das Ergebnis als Nachweis für das Audit auf."
+
+msgid "Clauses"
+msgstr "Abschnitte"
+
+msgid "See in GLPI"
+msgstr "In GLPI ansehen"
+
+msgid "Your profile cannot read these GLPI items."
+msgstr "Ihr Profil kann diese GLPI-Elemente nicht lesen."
+
+msgid "Current state"
+msgstr "Aktueller Stand"
+
+msgid "ISO/IEC 20000-1:2018: IT service management"
+msgstr "ISO/IEC 20000-1:2018: IT-Service-Management"
+
+msgid "Requirements by clause, and by process for clause 8. The last column links to the modules of this plugin that already help meet them; the evidence drawn from GLPI follows the list."
+msgstr "Anforderungen nach Abschnitt, für Abschnitt 8 nach Prozess. Die letzte Spalte verweist auf die Module dieses Plugins, die bereits helfen, sie zu erfüllen; die Nachweise aus GLPI folgen auf die Liste."
+
+msgid "ISO/IEC 20000-1:2018 is protected by copyright: only its clause numbers are used here; summaries, grouping and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC."
+msgstr "ISO/IEC 20000-1:2018 ist urheberrechtlich geschützt: Hier werden nur die Abschnittsnummern verwendet; Zusammenfassungen, Gruppierung und die Zuordnung zu ISO 27001 Anhang A stammen von diesem Projekt, das weder mit ISO noch mit IEC verbunden ist."
+
+msgid "IT service management (SMS): ISO/IEC 20000-1 requirements by process, evidence computed from the GLPI tickets, problems, changes, service levels, catalogue and assets, and links to the audits, reviews and nonconformities. Disabled by default."
+msgstr "IT-Service-Management (SMS): Anforderungen der ISO/IEC 20000-1 nach Prozess, aus GLPI-Tickets, Problemen, Änderungen, Service-Levels, Katalog und Inventar berechnete Nachweise sowie Links zu Audits, Reviews und Nichtkonformitäten. Standardmäßig deaktiviert."
+
+msgid "Last %d month"
+msgid_plural "Last %d months"
+msgstr[0] "Letzter %d Monat"
+msgstr[1] "Letzte %d Monate"

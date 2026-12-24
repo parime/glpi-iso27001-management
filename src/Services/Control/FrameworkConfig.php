@@ -297,6 +297,13 @@ final class FrameworkConfig
                     . 'Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1810 : services IT, preuves tirées des objets ITIL de GLPI.
+            FrameworkSelection::ISO20000     => __(
+                'IT service management (SMS): ISO/IEC 20000-1 requirements by process, evidence computed from the '
+                    . 'GLPI tickets, problems, changes, service levels, catalogue and assets, and links to the '
+                    . 'audits, reviews and nonconformities. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

@@ -266,6 +266,7 @@ final class SecuredDashboardCards
             FrameworkSelection::AI_ACT, FrameworkSelection::HDS,
             FrameworkSelection::MSS, FrameworkSelection::ETSI_319401, FrameworkSelection::SCF,
             FrameworkSelection::NIS2_2690, FrameworkSelection::ISO27017, FrameworkSelection::ISO27018,
+            FrameworkSelection::ISO20000,
         ],
     ];
 

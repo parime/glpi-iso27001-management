@@ -529,6 +529,7 @@ class FrameworkAssessment extends CommonGLPI
             FrameworkSelection::MSS => 'mss', FrameworkSelection::ETSI_319401 => 'etsi-319401',
             FrameworkSelection::SCF => 'scf', FrameworkSelection::NIS2_2690 => 'nis2-2690',
             FrameworkSelection::ISO27017 => 'iso27017', FrameworkSelection::ISO27018 => 'iso27018',
+            FrameworkSelection::ISO20000 => 'iso20000',
         ];
         if (!isset($cards[$key])) {
             return '';
