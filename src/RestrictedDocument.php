@@ -247,6 +247,10 @@ class RestrictedDocument
         $source = self::sourceOf($document->getID());
         if ($source !== null && DocumentAccess::isDownloadOf($document->getID())) {
             DocumentAccess::logWhenSent($document->getID(), $source['itemtype'], $source['items_id']);
+        } elseif ($source === null) {
+            // Issue #1823 : journal facultatif des téléchargements des autres documents (désactivé
+            // par défaut, voir DocumentDownload).
+            DocumentDownload::logWhenSent($document->getID());
         }
     }
 

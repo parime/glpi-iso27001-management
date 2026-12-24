@@ -71,11 +71,25 @@ final class AccessReviewSection extends AbstractSection
         return ['access_review', 'periodic_review'];
     }
 
+    /**
+     * Onglet replié « Comptes » (hygiène et activité des comptes), voir Menu::foldTabGroups().
+     *
+     * @return array{label: string, icon: string}
+     */
+    public static function accountsTabGroup(): array
+    {
+        return ['label' => __('Accounts', 'grcmanager'), 'icon' => 'ti ti-users'];
+    }
+
     public static function pages(): array
     {
         return [
             PeriodicReview::class,
-            AccountHygiene::class,
+            // Issue #1823 : onglet replié « Comptes » avec l'activité d'un compte : 7 onglets au plus.
+            AccountHygiene::class => [
+                'tab_group'      => self::accountsTabGroup()['label'],
+                'tab_group_icon' => self::accountsTabGroup()['icon'],
+            ],
             // Issue #852 : couverture de l'authentification multifacteur par compte (A.8.5).
             MfaCoverage::class,
             // Issue #846 : droits d'accès aux partages de fichiers Windows (A.5.15, A.5.18, A.8.3).
