@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812 : compteurs des plans d'action énergie : actions ouvertes, en retard, faites dont le gain
+   reste à vérifier, gains attendus et constatés. Voir EnergyAction::showOverview(). #}
+{{ include('@grcmanager/_energy_tiles.html.twig', {
+   'section_id': 'grc-energy-actions',
+   'section_label': __('Energy action plans', 'grcmanager'),
+   'intro': __('Open actions in your entities: %d', 'grcmanager')|format(counts.open),
+   'add_url': add_url,
+   'add_label': __('Add an action', 'grcmanager'),
+   'tiles': [
+      {'count': counts.overdue, 'label': __('Overdue actions', 'grcmanager'), 'icon': 'ti-alarm', 'color': counts.overdue > 0 ? 'red' : 'green', 'url': counts.overdue > 0 ? overdue_url : ''},
+      {'count': counts.to_verify, 'label': __('Done, savings to verify', 'grcmanager'), 'icon': 'ti-zoom-check', 'color': counts.to_verify > 0 ? 'yellow' : 'green', 'url': ''},
+      {'count': expected_kwh, 'label': __('kWh per year expected from the open actions', 'grcmanager'), 'icon': 'ti-trending-down', 'color': 'blue', 'url': ''},
+      {'count': verified_kwh, 'label': __('kWh per year of savings verified', 'grcmanager'), 'icon': 'ti-circle-check', 'color': 'green', 'url': ''},
+   ],
+}) }}

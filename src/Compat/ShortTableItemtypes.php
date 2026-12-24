@@ -27,6 +27,10 @@ namespace GlpiPlugin\Grcmanager\Compat;
  * (« Class name must be a valid object or a string » dans le lien du nom) dès qu'un gabarit
  * existait, ce que l'utilisateur voyait comme « An unexpected error occurred ». On déclare donc
  * la correspondance table / classe dans le cache du cœur, dans les deux sens.
+ *
+ * Issue #1812 : même plantage pour les tables de la rubrique « Énergie » : le cœur met
+ * « energyuses » au singulier en « energyus » (règle des statuses) et ne retrouve pas EnergyUse ;
+ * les autres tables ne se résolvent que si la classe est déjà chargée (casse différente).
  */
 final class ShortTableItemtypes
 {
@@ -42,6 +46,14 @@ final class ShortTableItemtypes
             => 'PluginGrcmanagerSecurityIncidentTemplatePredefinedField',
         'glpi_plugin_grcmanager_secincidenttemplates_readonlyfields'
             => 'PluginGrcmanagerSecurityIncidentTemplateReadonlyField',
+        'glpi_plugin_grcmanager_energyuses'
+            => 'GlpiPlugin\\Grcmanager\\EnergyUse',
+        'glpi_plugin_grcmanager_energyindicators'
+            => 'GlpiPlugin\\Grcmanager\\EnergyIndicator',
+        'glpi_plugin_grcmanager_energyactions'
+            => 'GlpiPlugin\\Grcmanager\\EnergyAction',
+        'glpi_plugin_grcmanager_energyconsumptions'
+            => 'GlpiPlugin\\Grcmanager\\EnergyConsumption',
     ];
 
     public static function register(): void

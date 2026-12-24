@@ -1,0 +1,98 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812, lot 3 : fiche d'un relevé de consommation d'énergie (ISO 50001, 6.6) : période, énergie,
+   quantité et unité, équivalent en kWh, usage, lieu et élément du parc. Voir
+   EnergyConsumption::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if not is_new %}
+      <div class="col-12 mb-2 d-flex flex-wrap gap-2 align-items-center">
+         {% if kwh != '' %}
+            <span class="badge bg-blue-subtle text-blue-emphasis fs-4"><i class="ti ti-meter-cube me-1" aria-hidden="true"></i>{{ __('%s kWh', 'grcmanager')|format(kwh) }}</span>
+         {% endif %}
+         {% if days > 0 %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-calendar me-1" aria-hidden="true"></i>{{ _n('%d day', '%d days', days, 'grcmanager')|format(days) }}</span>
+         {% endif %}
+         {% if source_label %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ source_label }}</span>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-meter-cube me-1" aria-hidden="true"></i>{{ reading_label }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'add_field_html': hints.hint(__('Optional: left empty, the energy and the period are used, e.g. "Electricity, 2026-01-01 to 2026-01-31".', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField(use_fk, item.fields[use_fk], uses, use_label, {
+      'add_field_html': hints.hint(__('The energy use this reading belongs to, to follow its consumption over time.', 'grcmanager')),
+   }) }}
+   {% if use is not null %}
+      <div class="col-12 mb-2 small"><a href="{{ use.url }}"><i class="ti ti-bolt me-1" aria-hidden="true"></i>{{ use.name }}</a></div>
+   {% endif %}
+   {{ fields.dropdownArrayField('energy_type', item.fields['energy_type'], energies, __('Energy', 'grcmanager')) }}
+   {{ fields.dateField('period_start', item.fields['period_start'], __('Period start', 'grcmanager'), {
+      'required': true,
+   }) }}
+   {{ fields.dateField('period_end', item.fields['period_end'], __('Period end', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('Usually the period of the invoice or of the meter reading, one year at most.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('Quantity consumed', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('quantity', item.fields['quantity'], __('Quantity', 'grcmanager'), {
+      'required': true,
+   }) }}
+   {{ fields.dropdownArrayField('unit', item.fields['unit'], units, __('Unit', 'grcmanager')) }}
+   {{ fields.textField('kwh', item.fields['kwh'], __('Equivalent in kWh', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Calculated for kWh, MWh, GWh, Wh and GJ. For m3 of gas, litres of fuel or kg of pellets, copy the kWh shown on the invoice of the supplier.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-map-pin me-1" aria-hidden="true"></i>{{ __('Where the energy was used', 'grcmanager') }}</h4>
+   </div>
+   {% if can_locations %}
+      {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], location_label, {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('The site, building or room of GLPI where the energy is used, such as the server room.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if itemtypes is not empty %}
+      {{ fields.dropdownItemsFromItemtypes('items_id', __('Item in the GLPI inventory', 'grcmanager'), {
+         'itemtypes': itemtypes,
+         'itemtype_name': 'itemtype',
+         'items_id_name': 'items_id',
+         'default_itemtype': item.fields['itemtype'],
+         'default_items_id': item.fields['items_id'],
+         'entity_restrict': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('Optional: the server, rack, PDU or other equipment whose meter gives this reading.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if linked is not null %}
+      <div class="col-12 mb-2">
+         <a href="{{ linked.url }}"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ linked.type }} : {{ linked.name }}</a>
+      </div>
+   {% endif %}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {
+      'full_width': true,
+   }) }}
+{% endblock %}
