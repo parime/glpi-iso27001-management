@@ -66,7 +66,7 @@ final class CraAssessment extends CommonGLPI
             $count = Rules::summary(CraProduct::assessmentsOf((int) $item->getID()))['assessed'];
         }
 
-        return self::createTabEntry(self::getTypeName(1), $count, null, self::getIcon());
+        return [1 => self::createTabEntry(self::getTypeName(1), $count, null, self::getIcon())];
     }
 
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)

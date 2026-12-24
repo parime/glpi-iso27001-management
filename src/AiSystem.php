@@ -36,6 +36,7 @@ use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
+use GlpiPlugin\Grcmanager\Traits\FrameworkGatedRegisterTrait;
 use Html;
 use Log;
 use Session;
@@ -63,6 +64,8 @@ use User;
  */
 class AiSystem extends AiSystemBase
 {
+    use FrameworkGatedRegisterTrait;
+
     public const RIGHTNAME = SectionRights::REGULATION;
 
     /** Tâche automatique quotidienne : tickets de revue à l'échéance. */
@@ -108,49 +111,6 @@ class AiSystem extends AiSystemBase
     public static function isAiActEnabled(): bool
     {
         return FrameworkConfig::isEnabled(FrameworkSelection::AI_ACT);
-    }
-
-    public static function canView(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canView();
-    }
-
-    public static function canCreate(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canCreate();
-    }
-
-    public static function canUpdate(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canUpdate();
-    }
-
-    public static function canDelete(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canDelete();
-    }
-
-    public static function canPurge(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canPurge();
-    }
-
-    /**
-     * Sous-page de la rubrique « Réglementation » (AiSystemFeature), avec le droit général du plugin.
-     *
-     * @return array<string, mixed>|false
-     */
-    public static function getMenuContent()
-    {
-        if (!self::isModuleEnabled() || !self::canView()) {
-            return false;
-        }
-
-        return [
-            'title' => self::getTypeName(Session::getPluralNumber()),
-            'page'  => self::getSearchURL(false),
-            'icon'  => self::getIcon(),
-        ];
     }
 
     public function defineTabs($options = [])
@@ -335,29 +295,6 @@ class AiSystem extends AiSystemBase
         }
 
         return $input;
-    }
-
-    private static function refuse(string $message): false
-    {
-        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-
-        return false;
-    }
-
-    /**
-     * L'objet lié existe-t-il et la personne peut-elle le voir ? Un responsable doit seulement
-     * exister (choisi dans la liste des utilisateurs de GLPI).
-     *
-     * @param class-string $itemtype
-     */
-    private static function canSeeLinkedItem(string $itemtype, int $id): bool
-    {
-        if ($itemtype === User::class) {
-            return (new User())->getFromDB($id);
-        }
-        $item = getItemForItemtype($itemtype);
-
-        return $item instanceof CommonDBTM && $item->getFromDB($id) && $item->canViewItem();
     }
 
     /**

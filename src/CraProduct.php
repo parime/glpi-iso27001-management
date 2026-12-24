@@ -35,6 +35,7 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults as Catalog;
 use GlpiPlugin\Grcmanager\Services\Cra\CraRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Sbom\VexRules;
+use GlpiPlugin\Grcmanager\Traits\FrameworkGatedRegisterTrait;
 use Html;
 use Log;
 use Session;
@@ -56,6 +57,8 @@ use User;
  */
 class CraProduct extends CraProductBase
 {
+    use FrameworkGatedRegisterTrait;
+
     public const RIGHTNAME = SectionRights::REGULATION;
 
     /** Objets de GLPI liés : champ => classe (onglet « Cyber Resilience Act » de chacun). */
@@ -88,49 +91,6 @@ class CraProduct extends CraProductBase
         return FrameworkConfig::isEnabled(FrameworkSelection::CRA);
     }
 
-    public static function canView(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canView();
-    }
-
-    public static function canCreate(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canCreate();
-    }
-
-    public static function canUpdate(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canUpdate();
-    }
-
-    public static function canDelete(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canDelete();
-    }
-
-    public static function canPurge(): bool
-    {
-        return self::isModuleEnabled() && (bool) parent::canPurge();
-    }
-
-    /**
-     * Sous-page de la rubrique « Réglementations » (CraProductFeature).
-     *
-     * @return array<string, mixed>|false
-     */
-    public static function getMenuContent()
-    {
-        if (!self::isModuleEnabled() || !self::canView()) {
-            return false;
-        }
-
-        return [
-            'title' => self::getTypeName(Session::getPluralNumber()),
-            'page'  => self::getSearchURL(false),
-            'icon'  => self::getIcon(),
-        ];
-    }
-
     public function defineTabs($options = [])
     {
         $tabs = [];
@@ -147,11 +107,8 @@ class CraProduct extends CraProductBase
     public function prepareInputForAdd($input)
     {
         $input = EntityPerimeter::prepareAdd($input);
-        if ($input === false) {
-            return false;
-        }
 
-        return $this->checkInput($input, true);
+        return $input === false ? false : $this->checkInput($input, true);
     }
 
     public function prepareInputForUpdate($input)
@@ -169,17 +126,17 @@ class CraProduct extends CraProductBase
      */
     private function checkInput(array $input, bool $isAdd): array|false
     {
-        if ($isAdd || array_key_exists('name', $input)) {
-            $input['name'] = trim((string) ($input['name'] ?? ''));
-            if ($input['name'] === '') {
-                return self::refuse(__('Give the name of the product.', 'grcmanager'));
-            }
+        $lengths = ['name' => 255, 'product_version' => 100, 'vulnerability_contact' => 255, 'cvd_policy_url' => 255];
+        if ($isAdd) {
+            $input['name'] ??= '';
         }
-        $lengths = ['product_version' => 100, 'vulnerability_contact' => 255, 'cvd_policy_url' => 255];
         foreach ($lengths as $field => $max) {
             if (array_key_exists($field, $input)) {
                 $input[$field] = mb_substr(trim((string) $input[$field]), 0, $max);
             }
+        }
+        if (($input['name'] ?? null) === '') {
+            return self::refuse(__('Give the name of the product.', 'grcmanager'));
         }
         if (!Rules::isPolicyUrl((string) ($input['cvd_policy_url'] ?? ''))) {
             return self::refuse(__(
@@ -202,29 +159,6 @@ class CraProduct extends CraProductBase
         }
 
         return $input;
-    }
-
-    private static function refuse(string $message): false
-    {
-        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-
-        return false;
-    }
-
-    /**
-     * L'objet lié existe-t-il et la personne peut-elle le voir ? Un responsable doit seulement
-     * exister (choisi dans la liste des utilisateurs de GLPI).
-     *
-     * @param class-string $itemtype
-     */
-    private static function canSeeLinkedItem(string $itemtype, int $id): bool
-    {
-        if ($itemtype === User::class) {
-            return (new User())->getFromDB($id);
-        }
-        $item = getItemForItemtype($itemtype);
-
-        return $item instanceof CommonDBTM && $item->getFromDB($id) && $item->canViewItem();
     }
 
     /** Les évaluations du produit partent avec lui. */
@@ -601,18 +535,13 @@ class CraProduct extends CraProductBase
         if (!self::canView()) {
             return [];
         }
-        $rows = [];
-        foreach (
-            $DB->request([
-                'FROM'  => self::getTable(),
-                'WHERE' => array_merge($where, EntityPerimeter::criteria(self::getTable())),
-                'ORDER' => 'name',
-            ]) as $row
-        ) {
-            $rows[] = $row;
-        }
+        $iterator = $DB->request([
+            'FROM'  => self::getTable(),
+            'WHERE' => array_merge($where, EntityPerimeter::criteria(self::getTable())),
+            'ORDER' => 'name',
+        ]);
 
-        return $rows;
+        return array_values(iterator_to_array($iterator, false));
     }
 
     /**

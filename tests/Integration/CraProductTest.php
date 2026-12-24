@@ -219,4 +219,47 @@ final class CraProductTest extends GrcmanagerIntegrationTestCase
         $this->assertNotNull($detail);
         $this->assertStringContainsString('craproduct.php', $detail['manage_url']);
     }
+
+    public function testScreensRender(): void
+    {
+        $applianceId = (int) (new Appliance())->add(['name' => 'PHPUNIT-CRA-SCREENS', 'entities_id' => 0]);
+        $id = $this->product([
+            'name' => 'PHPUNIT-CRA-5', 'appliances_id' => $applianceId, 'support_end_date' => '2031-12-31',
+            'vulnerability_contact' => 'security@example.com', 'cvd_policy_url' => 'https://example.com/cvd',
+        ]);
+        $this->assertSame([], CraAssessment::save($id, [
+            'I.1'  => ['status' => 'compliant'],
+            'II.1' => ['status' => 'partial', 'justification' => 'PHPUNIT-CRA-JUSTIF'],
+        ]));
+        $product = new CraProduct();
+        $this->assertTrue($product->getFromDB($id));
+        $appliance = new Appliance();
+        $this->assertTrue($appliance->getFromDB($applianceId));
+
+        $this->assertArrayHasKey(1, (array) (new CraAssessment())->getTabNameForItem($product));
+        $this->assertSame('', (new CraAssessment())->getTabNameForItem($appliance));
+
+        ob_start();
+        $this->assertTrue($product->showForm($id));
+        $this->assertTrue(CraAssessment::displayTabContentForItem($product));
+        CraProduct::showOverview();
+        $this->assertTrue(CraProduct::displayTabContentForItem($appliance));
+        $html = (string) ob_get_clean();
+
+        $this->assertStringContainsString('PHPUNIT-CRA-5', $html);
+        $this->assertStringContainsString('PHPUNIT-CRA-JUSTIF', $html);
+        $this->assertStringContainsString('id="grc-cra-I-2-a"', $html);
+        $this->assertStringContainsString('id="grc-cra-II-8"', $html);
+        $this->assertStringContainsString('https://example.com/cvd', $html);
+        $this->assertStringContainsString('name="assessment[II.1][status]"', $html);
+        $this->assertStringContainsString(CraProduct::assessUrl($id), html_entity_decode($html));
+
+        // Sans le référentiel : ni onglet ni contenu.
+        FrameworkConfig::save(array_values(array_diff(FrameworkConfig::enabled(), [FrameworkSelection::CRA])));
+        $this->assertSame('', (new CraProduct())->getTabNameForItem($appliance));
+        ob_start();
+        $this->assertFalse(CraAssessment::displayTabContentForItem($product));
+        $this->assertFalse(CraProduct::displayTabContentForItem($appliance));
+        $this->assertSame('', (string) ob_get_clean());
+    }
 }
