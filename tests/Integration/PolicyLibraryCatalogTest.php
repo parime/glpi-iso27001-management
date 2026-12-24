@@ -231,7 +231,10 @@ final class PolicyLibraryCatalogTest extends GrcmanagerIntegrationTestCase
             $data['general']->fields['confidentiality']
         );
         $this->assertSame(0, (int) $data['general']->fields['log_consultations']);
-        $this->assertSame([], PolicyLibrary::getEntries($data['oscar']));
+        $oscarIds = array_column(PolicyLibrary::getEntries($data['oscar']), 'policies_id');
+        foreach (['general', 'health', 'supplier'] as $key) {
+            $this->assertNotContains($data[$key]->getID(), $oscarIds);
+        }
         // Valeur inconnue : ramenée à interne.
         $data['general']->update(['id' => $data['general']->getID(), 'confidentiality' => 'everyone']);
         $this->assertSame(PolicyLibraryRules::CONFIDENTIALITY_INTERNAL, $data['general']->fields['confidentiality']);

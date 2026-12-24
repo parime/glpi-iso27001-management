@@ -61,9 +61,9 @@ final class PolicyLibraryFields
     public static function confidentialityLabels(): array
     {
         return [
-            PolicyLibraryRules::CONFIDENTIALITY_PUBLIC     => __('Public', 'grcmanager'),
-            PolicyLibraryRules::CONFIDENTIALITY_INTERNAL   => __('Internal', 'grcmanager'),
-            PolicyLibraryRules::CONFIDENTIALITY_RESTRICTED => __('Restricted', 'grcmanager'),
+            PolicyLibraryRules::CONFIDENTIALITY_PUBLIC     => _x('policy confidentiality', 'Public', 'grcmanager'),
+            PolicyLibraryRules::CONFIDENTIALITY_INTERNAL   => _x('policy confidentiality', 'Internal', 'grcmanager'),
+            PolicyLibraryRules::CONFIDENTIALITY_RESTRICTED => _x('policy confidentiality', 'Restricted', 'grcmanager'),
         ];
     }
 
