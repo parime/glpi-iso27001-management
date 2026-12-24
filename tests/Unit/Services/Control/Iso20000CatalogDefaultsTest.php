@@ -20,8 +20,10 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Unit\Services\Control;
 
 use GlpiPlugin\Grcmanager\Services\Control\ControlCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Itsm\Iso20000GlpiEvidence;
+use GlpiPlugin\Grcmanager\Services\Mapping\FrameworkCodes;
 use PHPUnit\Framework\TestCase;
 
 /** Issue #1810 : catalogue ISO/IEC 20000-1 (numéros d'articles, résumés du projet, correspondances). */
@@ -29,7 +31,7 @@ final class Iso20000CatalogDefaultsTest extends TestCase
 {
     public function testEveryRequirementIsBilingualAndBelongsToItsGroup(): void
     {
-        foreach (Iso20000CatalogDefaults::REQUIREMENTS as $code => $requirement) {
+        foreach (Iso20000CatalogDefaults::requirements() as $code => $requirement) {
             self::assertArrayHasKey($requirement['group'], Iso20000CatalogDefaults::GROUPS, (string) $code);
             self::assertStringStartsWith($requirement['group'] . '.', $code . '.');
             self::assertNotSame('', trim($requirement['fr']), "$code fr");
@@ -44,18 +46,18 @@ final class Iso20000CatalogDefaultsTest extends TestCase
             ['4', '5', '6', '7', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6', '8.7', '9', '10'],
             $groups
         );
-        $used = array_unique(array_column(Iso20000CatalogDefaults::REQUIREMENTS, 'group'));
+        $used = array_unique(array_column(Iso20000CatalogDefaults::requirements(), 'group'));
         foreach ($groups as $group) {
             self::assertContains($group, array_map('strval', $used), "Groupe $group sans exigence");
         }
         foreach (['8.2.4', '8.3.3', '8.5.1', '8.5.3', '8.6.1', '8.6.2', '8.6.3', '8.7.3'] as $code) {
-            self::assertArrayHasKey($code, Iso20000CatalogDefaults::REQUIREMENTS, $code);
+            self::assertArrayHasKey($code, Iso20000CatalogDefaults::requirements(), $code);
         }
     }
 
     public function testMappingsPointToKnownControlsModulesAndIndicators(): void
     {
-        foreach (Iso20000CatalogDefaults::REQUIREMENTS as $code => $requirement) {
+        foreach (Iso20000CatalogDefaults::requirements() as $code => $requirement) {
             foreach ($requirement['annex_a'] as $annexACode) {
                 self::assertArrayHasKey($annexACode, ControlCatalogDefaults::CONTROLS, "$code -> $annexACode");
             }
@@ -77,6 +79,16 @@ final class Iso20000CatalogDefaultsTest extends TestCase
                 self::assertStringStartsWith('8.', $code, $indicator);
             }
         }
+    }
+
+    public function testTheDataFileHoldsEveryClauseOfTheCatalogue(): void
+    {
+        $codes = array_keys(Iso20000CatalogDefaults::requirements());
+        self::assertCount(45, $codes);
+        self::assertSame('4.1', (string) $codes[0]);
+        self::assertSame('10.2', (string) end($codes));
+        // Codes connus des tables de correspondance entre référentiels (catalogue lu par méthode).
+        self::assertSame(array_map('strval', $codes), FrameworkCodes::codes(FrameworkSelection::ISO20000));
     }
 
     public function testReverseMapping(): void

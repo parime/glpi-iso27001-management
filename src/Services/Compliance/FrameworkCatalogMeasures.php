@@ -102,7 +102,7 @@ final class FrameworkCatalogMeasures
             ),
             // Issue #1810 : articles d'ISO/IEC 20000-1.
             FrameworkSelection::ISO20000     => self::fromEntries(
-                Iso20000CatalogDefaults::REQUIREMENTS,
+                Iso20000CatalogDefaults::requirements(),
                 static fn (string $code): string => $code,
                 $language
             ),

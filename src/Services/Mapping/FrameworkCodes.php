@@ -81,7 +81,8 @@ final class FrameworkCodes
         FrameworkSelection::NIS2_2690    => [Nis2ImplementingCatalogDefaults::class, 'REQUIREMENTS'],
         FrameworkSelection::ISO27017     => [Iso27017CatalogDefaults::class, 'OBJECTIVES'],
         FrameworkSelection::ISO27018     => [Iso27018CatalogDefaults::class, 'OBJECTIVES'],
-        FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'REQUIREMENTS'],
+        // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
+        FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */
@@ -155,7 +156,10 @@ final class FrameworkCodes
         }
         [$class, $constant] = self::CATALOGS[$key];
         $titles = [];
-        foreach ((array) constant($class . '::' . $constant) as $code => $entry) {
+        $entries = defined($class . '::' . $constant)
+            ? constant($class . '::' . $constant)
+            : call_user_func([$class, $constant]);
+        foreach ((array) $entries as $code => $entry) {
             $titles[(string) $code] = is_array($entry) ? self::title($entry) : '';
         }
 

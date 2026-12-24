@@ -55,7 +55,7 @@ use Ticket;
  */
 final class Iso20000GlpiEvidence
 {
-    /** Indicateurs, dans l'ordre d'affichage (clés citées par Iso20000CatalogDefaults::REQUIREMENTS). */
+    /** Indicateurs, dans l'ordre d'affichage (clés citées par Iso20000CatalogDefaults::requirements()). */
     public const INDICATORS = [
         'incidents', 'requests', 'problems', 'changes', 'releases', 'service_levels', 'catalogue', 'assets',
         'configuration',

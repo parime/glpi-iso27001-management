@@ -463,7 +463,7 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1810 : ISO/IEC 20000-1, articles regroupés par processus, et preuves tirées de GLPI.
     'iso20000'        => $isEnabled(FrameworkSelection::ISO20000) ? $isoGroups(
         Iso20000CatalogDefaults::GROUPS,
-        Iso20000CatalogDefaults::REQUIREMENTS,
+        Iso20000CatalogDefaults::requirements(),
         'group',
         true,
         '8.6'
