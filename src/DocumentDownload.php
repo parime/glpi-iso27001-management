@@ -59,7 +59,7 @@ class DocumentDownload extends CommonGLPI
 
     public static function getTypeName($nb = 0)
     {
-        return _n('Document download', 'Document downloads', $nb, 'grcmanager');
+        return __('Document downloads log', 'grcmanager');
     }
 
     /**
