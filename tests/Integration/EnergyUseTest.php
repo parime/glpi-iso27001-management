@@ -316,7 +316,8 @@ final class EnergyUseTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         // Le cœur retrouve la classe depuis la table (lien du nom dans les listes des autres pages).
-        foreach ([EnergyUse::class, EnergyIndicator::class, EnergyAction::class] as $class) {
+        $classes = [EnergyUse::class, EnergyIndicator::class, EnergyAction::class, EnergyConsumption::class];
+        foreach ($classes as $class) {
             $this->assertSame($class, (new \DbUtils())->getItemTypeForTable($class::getTable()));
         }
         $ids = array_column((new EnergyUse())->rawSearchOptions(), 'id');

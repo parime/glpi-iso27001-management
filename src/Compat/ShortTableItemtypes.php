@@ -52,6 +52,8 @@ final class ShortTableItemtypes
             => 'GlpiPlugin\\Grcmanager\\EnergyIndicator',
         'glpi_plugin_grcmanager_energyactions'
             => 'GlpiPlugin\\Grcmanager\\EnergyAction',
+        'glpi_plugin_grcmanager_energyconsumptions'
+            => 'GlpiPlugin\\Grcmanager\\EnergyConsumption',
     ];
 
     public static function register(): void
