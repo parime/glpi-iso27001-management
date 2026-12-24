@@ -3,7 +3,7 @@
 # d'acces, apercu et anonymisation). Droit RGPD et entite de la demande ; l'anonymisation exige aussi la
 # suppression definitive dans le registre RGPD, la modification du compte et l'empreinte de l'apercu.
 # Aucune anonymisation reelle ici : l'empreinte envoyee est fausse ou le profil n'a pas le droit.
-# Fragment charge par tests/security/access-matrix.sh.
+# Page couverte : front/datasubjectexecution.form.php. Fragment charge par tests/security/access-matrix.sh.
 X="$P/datasubjectexecution.form.php"
 TAB_ID='GlpiPlugin%5CGrcmanager%5CDataSubjectExecution$1'
 see_a=oui; update_a=302; json_a=200
