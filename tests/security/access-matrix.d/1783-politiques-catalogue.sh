@@ -27,7 +27,8 @@ contains "Mes politiques : lien de lecture d'une politique journalisee" "policyl
 # Filtre par type : la politique publique (sante et securite) seule.
 health=$(curl -s -c "$JAR" -b "$JAR" "$P/policylibrary.php?type=health_safety")
 contains "Mes politiques : filtre par type" "Politique publique 1783" oui "$health"
-contains "Mes politiques : filtre par type, autre type absent" "Politique journalisee 1783" non "$health"
+# Les suggestions gardent tous les noms destines a la personne : l'absence se lit sur les cartes.
+contains "Mes politiques : filtre par type, autre type absent" "data-policy=\"$logged_id\"" non "$health"
 expect "Mes politiques : filtre par type en tableau ignore" 200 "$(code "$P/policylibrary.php?type%5B%5D=x")"
 case $ROLE in
   limited|admin)
