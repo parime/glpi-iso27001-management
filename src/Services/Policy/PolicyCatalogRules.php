@@ -63,26 +63,19 @@ final class PolicyCatalogRules
     }
 
     /**
-     * Liste des types : sans doublon (casse ignorée), sans entrée vide, au plus MAX_TYPES.
+     * Liste des types : sans doublon (casse ignorée), sans entrée vide, au plus MAX_TYPES. Même
+     * règle que les domaines des procédures d'exploitation (OperatingProcedureRules), réutilisée.
      *
      * @param array<mixed> $types
      * @return list<string>
      */
     public static function sanitizeTypes(array $types): array
     {
-        $clean = [];
-        foreach ($types as $type) {
-            $value = self::sanitizeType($type);
-            if ($value === '') {
-                continue;
-            }
-            $clean[mb_strtolower($value)] ??= $value;
-            if (count($clean) >= self::MAX_TYPES) {
-                break;
-            }
-        }
-
-        return array_values($clean);
+        return array_slice(
+            OperatingProcedureRules::sanitizeDomains(array_map([self::class, 'sanitizeType'], $types)),
+            0,
+            self::MAX_TYPES
+        );
     }
 
     /**
@@ -94,12 +87,9 @@ final class PolicyCatalogRules
      */
     public static function fromForm(array $checked, string $others): array
     {
-        $defaults = array_values(array_filter(
-            self::DEFAULT_TYPES,
-            static fn (string $key): bool => in_array($key, $checked, true)
-        ));
+        $ticked = array_intersect(self::DEFAULT_TYPES, array_filter($checked, 'is_string'));
 
-        return self::sanitizeTypes(array_merge($defaults, preg_split('/\R/u', $others) ?: []));
+        return self::sanitizeTypes([...array_values($ticked), ...(preg_split('/\R/u', $others) ?: [])]);
     }
 
     /**
@@ -110,10 +100,7 @@ final class PolicyCatalogRules
      */
     public static function customTypes(array $types): array
     {
-        return array_values(array_filter(
-            $types,
-            static fn (string $type): bool => !in_array($type, self::DEFAULT_TYPES, true)
-        ));
+        return array_values(array_diff($types, self::DEFAULT_TYPES));
     }
 
     /** Groupe du catalogue d'une politique : son type, sinon procédures ou « Autres ». */

@@ -274,20 +274,12 @@ class Policy extends PolicyBase
         ];
 
         // Issue #1783 (lots 2 et 3) : type du catalogue et classification de confidentialité.
-        $tab[] = [
-            'id'       => 12,
-            'table'    => $this->getTable(),
-            'field'    => 'policy_type',
-            'name'     => __('Type of policy', 'grcmanager'),
-            'datatype' => 'specific',
-        ];
-        $tab[] = [
-            'id'       => 13,
-            'table'    => $this->getTable(),
-            'field'    => 'confidentiality',
-            'name'     => __('Confidentiality', 'grcmanager'),
-            'datatype' => 'specific',
-        ];
+        $libraryOptions = [12 => ['policy_type', __('Type of policy', 'grcmanager')]];
+        $libraryOptions[13] = ['confidentiality', __('Confidentiality', 'grcmanager')];
+        foreach ($libraryOptions as $optionId => [$field, $label]) {
+            $tab[] = ['id' => $optionId, 'table' => $this->getTable(), 'field' => $field, 'name' => $label]
+                + ['datatype' => 'specific'];
+        }
 
         // Issue #1505 (lot 2) : normes rattachées (recherche, colonne et exports).
         array_push($tab, ...ItemStandardSearch::optionsFor(self::class));
