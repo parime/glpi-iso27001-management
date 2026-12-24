@@ -37,6 +37,29 @@ key pages:
 
 The violations still allowed are listed in `tests/security/a11y-baseline.json`.
 
+### Existing records and their tabs
+
+The full audit opens the forms in creation mode. A second pass opens an existing record of each
+form, then each of its plugin tabs (`A11Y_RECORDS=1`). With the data set of the test instance,
+22 records could be opened, that is 104 (record, tab) pairs. Super-administrator account,
+GLPI 12.0, December 2026:
+
+| Theme | Pairs with no detected violation, before / after | Failing nodes (contrast), before / after |
+|---|---|---|
+| Light (default palette) | 30 / 97 | 132 / 6 |
+| Dark (`darker` palette) | 29 / 97 | 147 / 0 |
+
+Fixes: record name in the header, tab headings (h2 under the page title), response phases of an
+incident, link of the deadline banner, "How is it calculated?" disclosures, "Standards" tab. The
+remaining defects come from the GLPI core (see below).
+
+### Keyboard journey
+
+`tests/security/a11y-keyboard.py` goes through the screens of the five key journeys with the
+keyboard only (Tab key) and checks, in the plugin content: visible focus, accessible name, no
+keyboard trap, main action button reached. This automated check does not replace a test with a
+screen reader.
+
 ## Known defects
 
 ### In the plugin
@@ -69,14 +92,20 @@ The continuous integration check excludes these core elements (the `CORE` list i
   landmarks (GDPR data subject request form);
 - labels of the dashboard "big number" cards below the contrast threshold;
 - dark `darker` palette: mid-grey links (#888 on #242323) and entity badges;
-- 20 px mass action check boxes without enough space around them (WCAG 2.5.8).
+- 20 px mass action check boxes without enough space around them (WCAG 2.5.8);
+- name of the item in the record header (`status` pill) below the contrast threshold, in the light
+  and dark themes: fixed by the plugin on its own records only;
+- initials of the avatars in the ticket timeline below the contrast threshold;
+- "Item not found" page: "Return to previous page" link in blue on a red background (1.5:1).
 
 ## What has not been checked
 
 - **Manual check with the keyboard only and with a screen reader (NVDA)** on the five key journeys
   of issue #663: report an incident, rate a risk, approve a SoA control, answer an evidence request,
-  approve a policy. This check needs a person and a real screen reader. It is still to be done and
-  will be recorded in the issue.
+  approve a policy. The Tab key journey is checked automatically (see above); the test with a real
+  screen reader needs a person. It is still to be done and will be recorded in the issue.
+- **Records missing from the test data set**: the pass on existing records only covered the forms
+  whose list held at least one record.
 - **Limited account**: the full December 2026 pass used the super-administrator account. The
   limited account was audited in November 2026.
 - **Documents produced by the plugin** (PDF reports, presentations, CSV exports): not evaluated.
