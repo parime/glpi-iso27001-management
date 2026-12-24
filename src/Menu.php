@@ -19,6 +19,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
 use Html;
 
@@ -265,9 +266,10 @@ class Menu extends CommonGLPI
         $page = $legacyActive ?? $active;
         $parent = Sections::locate($page)['parent'] ?? $active;
         self::showSectionTabs($page, $parent);
-        // Issue #1818 : mention « Parc limité aux statuts : ... » sur les pages filtrées du parc.
-        if ($parent === AssetSecurity::class) {
-            ActiveFleet::showNotice($page);
+        // Issue #1818 : mention propre à la rubrique sous sa barre (AbstractSection::showPageNotice()).
+        $section = Sections::sectionOf($parent);
+        if ($section !== null && is_a($section, AbstractSection::class, true)) {
+            $section::showPageNotice($page);
         }
     }
 
