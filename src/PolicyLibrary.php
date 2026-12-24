@@ -493,10 +493,12 @@ class PolicyLibrary extends CommonGLPI
             'logged'             => $entry['logged'],
             'read_url'           => self::getReadURL((int) $entry['policies_id']),
             'type_label'         => PolicyCatalog::typeLabel((string) $entry['group']),
-            'domain_label'       => $entry['domain'] !== '' ? OperatingProcedure::domainLabel((string) $entry['domain']) : '',
+            'domain_label'       => $entry['domain'] !== ''
+                ? OperatingProcedure::domainLabel((string) $entry['domain']) : '',
             'confidentiality'    => $entry['confidentiality'],
             'confidentiality_label' => PolicyLibraryFields::confidentialityLabel((string) $entry['confidentiality']),
-            'excerpt'            => $inText && $inline ? PolicyLibraryRules::excerpt((string) $entry['text'], $query) : null,
+            'excerpt'            => $inText && $inline
+                ? PolicyLibraryRules::excerpt((string) $entry['text'], $query) : null,
             'in_text'            => $inText,
             'ack_state'          => $entry['ack_state'],
             'late'               => $entry['late'],

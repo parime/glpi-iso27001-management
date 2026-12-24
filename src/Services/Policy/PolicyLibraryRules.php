@@ -137,7 +137,7 @@ final class PolicyLibraryRules
      * recherche vide rend la liste. Chaque mot doit se trouver dans le code, le nom ou le texte ;
      * les politiques dont le code ou le nom contient tous les mots passent en premier.
      *
-     * @template T of array{code: string, title: string}
+     * @template T of array{code: string, title: string, text?: string}
      * @param list<T> $entries
      * @return list<T>
      */
