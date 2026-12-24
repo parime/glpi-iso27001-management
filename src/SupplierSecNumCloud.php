@@ -171,7 +171,7 @@ class SupplierSecNumCloud extends CommonGLPI
             'not_found' => __('Supplier not found.', 'grcmanager'),
             default     => __(
                 'You are not allowed to change the SecNumCloud qualification of this supplier.',
-                'grcmanager',
+                'grcmanager'
             ),
         };
     }
