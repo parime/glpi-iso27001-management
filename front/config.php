@@ -369,6 +369,20 @@ if (isset($_POST['update_acn_entities'])) {
 
 // Issue #599 : catégorie NIS2 (importante ou essentielle) de chaque entité pour le ReCyF, qui crée son
 // registre ReCyF. Seules les entités de la session sont modifiables ; rien n'est supprimé.
+// Issue #1813 : perspective du référentiel SecNumCloud (prestataire ou client).
+if (isset($_POST['update_secnumcloud'])) {
+    Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE);
+
+    $perspective = \GlpiPlugin\Grcmanager\Services\Control\SecNumCloudConfig::save(
+        $_POST['secnumcloud_perspective'] ?? null
+    );
+    \GlpiPlugin\Grcmanager\AuditLog::record('config_change', 'Config', 0, 0, 'success', [
+        'changes' => ['secnumcloud_perspective' => $perspective],
+    ]);
+
+    Html::back();
+}
+
 if (isset($_POST['update_recyf_entities'])) {
     Session::checkRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE);
 

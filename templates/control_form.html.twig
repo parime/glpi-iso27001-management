@@ -155,6 +155,15 @@
       {% endset %}
       {% set framework_rows = framework_rows|merge({'iso27018': fields.htmlField('', iso27018_html, __('ISO 27018 privacy principles', 'grcmanager'), {'full_width': true})}) %}
    {% endif %}
+   {# Issue #1813 : sections SecNumCloud (ANSSI) ou points de contrôle du client, correspondance
+      indicative établie par ce projet. #}
+   {% if secnumcloud|default([]) is not empty %}
+      {% set secnumcloud_html %}
+         {% for c in secnumcloud %}<span class="badge bg-indigo-lt me-1">SecNumCloud {{ c }}</span>{% endfor %}
+         {{ _self.referentials_hint(__('Indicative mapping made by this project: see', 'grcmanager'), referentials_url) }}
+      {% endset %}
+      {% set framework_rows = framework_rows|merge({'secnumcloud': fields.htmlField('', secnumcloud_html, __('SecNumCloud requirements', 'grcmanager'), {'full_width': true})}) %}
+   {% endif %}
    {# Issue #379 : articles ISO 22301 (continuité), correspondance indicative établie par ce projet. #}
    {% if iso22301 is not empty %}
       {% set iso22301_html %}

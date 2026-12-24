@@ -28,6 +28,8 @@ use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudConfig;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
@@ -262,7 +264,8 @@ $moduleLinks = static function (array $keys) use ($moduleClasses): array {
  *
  * @param array<int|string, array{fr: string, en: string}> $groups
  * @param array<int|string, array{fr: string, en: string, annex_a: list<string>, modules: list<string>,
- *     points?: array<string, string>}> $items Issue #617 : `points`, point du texte par mesure de l'Annexe A
+ *     points?: array<string, string>, flag?: string}> $items Issue #617 : `points`, point du texte par mesure
+ *     de l'Annexe A ; issue #1813 : `flag`, repère affiché à côté du code
  * @return list<array{code: string, title: string, open: bool, rows: list<array<string, mixed>>}>
  */
 $isoGroups = static function (
@@ -296,6 +299,7 @@ $isoGroups = static function (
                 'text'     => CatalogLanguage::pick($item),
                 'controls' => $controls,
                 'modules'  => $moduleLinks($item['modules']),
+                'flag'     => (string) ($item['flag'] ?? ''),
             ];
         }
         $result[] = [
@@ -329,6 +333,26 @@ foreach (AiActCatalogDefaults::ARTICLES as $number => $article) {
 $hdsItems = [];
 foreach (HdsCatalogDefaults::REQUIREMENTS as $code => $requirement) {
     $hdsItems[HdsCatalogDefaults::label($code)] = $requirement;
+}
+
+// Issue #1813 : SecNumCloud, sections du prestataire ou points de contrôle du client (perspective de la
+// configuration) ; le client voit aussi les lettres du texte qui fondent chaque point, et les exigences
+// de protection vis-à-vis du droit extra-européen sont repérées.
+$secNumCloudPerspective = SecNumCloudConfig::perspective();
+$secNumCloudItems = [];
+foreach (SecNumCloudCatalogDefaults::entries($secNumCloudPerspective) as $code => $entry) {
+    $language = CatalogLanguage::resolve($entry);
+    $text = CatalogLanguage::pick($entry, '', $language);
+    if (($entry['basis'] ?? []) !== []) {
+        $text .= ' ' . sprintf(__('Basis: %s.', 'grcmanager'), implode(', ', $entry['basis']));
+    }
+    $secNumCloudItems[$code] = [
+        'chapter' => $entry['chapter'],
+        $language => $text,
+        'annex_a' => $entry['annex_a'],
+        'modules' => $entry['modules'],
+        'flag'    => !empty($entry['extra_eu']) ? __('Non-European laws', 'grcmanager') : '',
+    ];
 }
 
 // Issue #878 : MonServiceSécurisé, un thème par ligne, objet résumé suivi des identifiants de ses mesures.
@@ -494,6 +518,16 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         'smsi'
     ) : [],
     'hds_source'      => HdsCatalogDefaults::SOURCE_URL,
+    'secnumcloud'     => $isEnabled(FrameworkSelection::SECNUMCLOUD) ? $isoGroups(
+        SecNumCloudCatalogDefaults::chapters($secNumCloudPerspective),
+        $secNumCloudItems,
+        'chapter',
+        $secNumCloudPerspective === SecNumCloudCatalogDefaults::PERSPECTIVE_PROVIDER,
+        $secNumCloudPerspective === SecNumCloudCatalogDefaults::PERSPECTIVE_PROVIDER ? '19' : 'qualification'
+    ) : [],
+    'secnumcloud_source'   => SecNumCloudCatalogDefaults::SOURCE_URL,
+    'secnumcloud_customer' => $secNumCloudPerspective === SecNumCloudCatalogDefaults::PERSPECTIVE_CUSTOMER,
+    'secnumcloud_config_url' => \GlpiPlugin\Grcmanager\Config\ConfigTabs::anchorUrl('grc-secnumcloud-config'),
     // Issue #878 : catalogues facultatifs MonServiceSécurisé, ETSI EN 319 401 et SCF.
     'mss'             => $isEnabled(FrameworkSelection::MSS) ? $isoGroups(
         MonServiceSecuriseCatalogDefaults::CATEGORIES,
