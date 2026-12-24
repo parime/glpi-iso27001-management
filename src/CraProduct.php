@@ -713,7 +713,10 @@ class CraProduct extends CraProductBase
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         $field = self::linkField($item);
-        if ($field === null || !self::canView() || !$item instanceof CommonDBTM || $item->isNewItem()) {
+        if (
+            $field === null || !self::isModuleEnabled() || !self::canView()
+            || !$item instanceof CommonDBTM || $item->isNewItem()
+        ) {
             return '';
         }
         $count = $_SESSION['glpishow_count_on_tabs'] ? count(self::products([$field => $item->getID()])) : 0;
