@@ -39,5 +39,7 @@ if (!$document->getFromDB($documentsId) || !is_file(GLPI_DOC_DIR . '/' . $docume
 }
 
 \GlpiPlugin\Grcmanager\DocumentAccess::log($documentsId, \GlpiPlugin\Grcmanager\Policy::class, $policyId, $usersId);
+// Issue #1783 (lot 4) : ouverture d'un document de la politique, au journal de consultation si demandé.
+\GlpiPlugin\Grcmanager\PolicyConsultation::recordIfEnabled($policyId, $usersId);
 
 return $document->getAsResponse();

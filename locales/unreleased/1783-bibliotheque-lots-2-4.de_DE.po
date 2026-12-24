@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "policy confidentiality"
+msgid "Internal"
+msgstr "Intern"
+
+msgctxt "policy confidentiality"
+msgid "Public"
+msgstr "Öffentlich"
+
+msgctxt "policy confidentiality"
+msgid "Restricted"
+msgstr "Eingeschränkt"
+
+msgid "%1$d of %2$d policies"
+msgstr "%1$d von %2$d Richtlinien"
+
+msgid "All types (%d)"
+msgstr "Alle Arten (%d)"
+
+msgid "Back to my policies"
+msgstr "Zurück zu meinen Richtlinien"
+
+msgid "Consultation log"
+msgstr "Einsichtsprotokoll"
+
+msgid "Each opening of this policy is recorded (who and when) and can be read by the policy managers."
+msgstr "Jedes Öffnen dieser Richtlinie wird protokolliert (wer und wann) und kann von den Verwaltern der Richtlinien eingesehen werden."
+
+msgid "Each policy can be given a type on its form. In \"My policies\", the policies are grouped by type and the readers can filter on one type. Untick a type you do not use, and add your own types, one per line. A type removed from the list stays on the policies that already have it."
+msgstr "Jeder Richtlinie kann in ihrem Formular eine Art zugewiesen werden. In „Meine Richtlinien“ werden die Richtlinien nach Art gruppiert und die Leser können nach einer Art filtern. Entfernen Sie das Häkchen bei einer Art, die Sie nicht verwenden, und fügen Sie Ihre eigenen Arten hinzu, eine pro Zeile. Eine aus der Liste entfernte Art bleibt bei den Richtlinien erhalten, die sie bereits haben."
+
+msgid "For information"
+msgstr "Zur Information"
+
+msgid "Groups the policy in the catalogue of \"My policies\" (information security, health and safety, human resources...). The list of types is set in the configuration of the plugin."
+msgstr "Ordnet die Richtlinie im Katalog von „Meine Richtlinien“ ein (Informationssicherheit, Arbeitsschutz, Personalwesen...). Die Liste der Arten wird in der Konfiguration des Plugins festgelegt."
+
+msgid "Health and safety"
+msgstr "Arbeitsschutz"
+
+msgid "Human resources"
+msgstr "Personalwesen"
+
+msgid "Log consultations"
+msgstr "Einsichten protokollieren"
+
+msgid "Logging off"
+msgstr "Protokoll aus"
+
+msgid "Logging on"
+msgstr "Protokoll an"
+
+msgid "Nobody has opened this policy since the log was turned on."
+msgstr "Seit der Aktivierung des Protokolls hat niemand diese Richtlinie geöffnet."
+
+msgid "None of your policies matches this search. Check the code, try another word, or choose \"All types\"."
+msgstr "Keine Ihrer Richtlinien entspricht dieser Suche. Prüfen Sie den Code, versuchen Sie ein anderes Wort oder wählen Sie „Alle Arten“."
+
+msgid "Opening recorded"
+msgstr "Öffnen wird protokolliert"
+
+msgid "Other policies"
+msgstr "Sonstige Richtlinien"
+
+msgid "Records who opens the policy in \"My policies\", and when, in the \"Consultation log\" tab of the policy, readable by the policy managers. These are personal data: tick it only for a sensitive policy, and tell the readers. Nothing is recorded while the box is unticked."
+msgstr "Protokolliert, wer die Richtlinie in „Meine Richtlinien“ öffnet und wann, im Reiter „Einsichtsprotokoll“ der Richtlinie, lesbar für die Verwalter der Richtlinien. Dies sind personenbezogene Daten: Aktivieren Sie es nur für eine sensible Richtlinie und informieren Sie die Leser. Solange das Kästchen nicht angekreuzt ist, wird nichts protokolliert."
+
+msgid "Search by code, name or text"
+msgstr "Nach Code, Name oder Text suchen"
+
+msgid "The %1$d most recent of %2$d consultations."
+msgstr "Die %1$d neuesten von %2$d Einsichten."
+
+msgid "The approved policies your organisation has sent you or made available to you, in their version in force, grouped by type. You can come back here at any time to read them again. To confirm that you have read a policy, use \"Policies to read\"."
+msgstr "Die genehmigten Richtlinien, die Ihre Organisation Ihnen gesendet oder zur Verfügung gestellt hat, in ihrer geltenden Fassung, nach Art gruppiert. Sie können jederzeit hierher zurückkehren, um sie erneut zu lesen. Um zu bestätigen, dass Sie eine Richtlinie gelesen haben, verwenden Sie „Zu lesende Richtlinien“."
+
+msgid "The log is off for this policy: tick \"Log consultations\" on its form to record who opens it."
+msgstr "Das Protokoll ist für diese Richtlinie ausgeschaltet: Kreuzen Sie in ihrem Formular „Einsichten protokollieren“ an, um zu erfassen, wer sie öffnet."
+
+msgid "The search terms appear in the text of this policy."
+msgstr "Die Suchbegriffe kommen im Text dieser Richtlinie vor."
+
+msgid "This policy was not sent to you: no read confirmation is asked."
+msgstr "Diese Richtlinie wurde Ihnen nicht gesendet: Es wird keine Lesebestätigung verlangt."
+
+msgid "Type of policy"
+msgstr "Art der Richtlinie"
+
+msgid "Types of policies in \"My policies\""
+msgstr "Arten von Richtlinien in „Meine Richtlinien“"
+
+msgid "Visible only to its recipients and to the policy managers"
+msgstr "Nur für ihre Empfänger und die Verwalter der Richtlinien sichtbar"
+
+msgid "Visible to every person of the entity"
+msgstr "Für jede Person der Einheit sichtbar"
+
+msgid "Who can see the policy in \"My policies\". Public: every person logged in to the entity, even without a distribution. Internal: the people who received its current distribution. Restricted: those people and the policy managers (its owner and the people who can edit policies)."
+msgstr "Wer die Richtlinie in „Meine Richtlinien“ sehen kann. Öffentlich: jede an der Einheit angemeldete Person, auch ohne Verteilung. Intern: die Personen, die ihre aktuelle Verteilung erhalten haben. Eingeschränkt: diese Personen und die Verwalter der Richtlinien (ihr Verantwortlicher und die Personen, die Richtlinien bearbeiten dürfen)."
+
+msgid "Who opened this policy in \"My policies\", and when. The log is kept only while the \"Log consultations\" box of the policy is ticked; these are personal data, kept with the policy and deleted with it."
+msgstr "Wer diese Richtlinie in „Meine Richtlinien“ geöffnet hat und wann. Das Protokoll wird nur geführt, solange das Kästchen „Einsichten protokollieren“ der Richtlinie angekreuzt ist; dies sind personenbezogene Daten, die mit der Richtlinie aufbewahrt und mit ihr gelöscht werden."
+
+msgid "Your opening of this policy will be recorded."
+msgstr "Ihr Öffnen dieser Richtlinie wird protokolliert."

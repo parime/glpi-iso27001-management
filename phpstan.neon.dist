@@ -56,6 +56,8 @@ parameters:
         - src/Services/Environment
         # Issue #1509 : règles de la certification TAPA FSR d'un site, PHP pur.
         - src/Services/Physical/TapaRules.php
+        # Issue #1800 : format du fichier d'export des données et règle de la copie avant migration, PHP pur.
+        - src/Services/DataBackup
     excludePaths:
         # Issue #539 : lit les registres du plugin via le $DB global, Session et les classes
         # CommonDBTM du plugin, même raison que RiskMatrixConfig.php ci-dessous. MySpaceRules.php,

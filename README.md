@@ -455,6 +455,12 @@ php bin/console plugin:install grcmanager
 php bin/console plugin:activate grcmanager
 ```
 
+**Sauvegarde des données** : avant chaque mise à jour, les tables du plugin sont copiées (retour
+arrière possible) ; avant la désinstallation, ses données sont exportées dans
+`files/_plugins/grcmanager/backups/`, et la désinstallation est refusée si l'export échoue. Ces
+fichiers contiennent des données personnelles et suivent votre politique de conservation. Voir
+[docs/DATA_BACKUP.md](docs/DATA_BACKUP.md) (restauration, retour arrière, procédure SQL).
+
 ## Documentation
 
 Règles communes à tous les plugins de parime, à lire avant de contribuer : [charte commune des plugins](https://github.com/parime/glpi-plugin-template/blob/main/CHARTE.md).
@@ -467,6 +473,7 @@ les audits/CAPA, avec une capture d'écran réelle par étape (disponible en fra
 |---|---|
 | [docs/ROLES.md](docs/ROLES.md) | Parcours par rôle : administrateur, RSSI, propriétaire, auditeur, direction |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | Surface d'intégration en lecture seule pour les plugins tiers : classes, droits, champs et valeurs stables |
+| [docs/DATA_BACKUP.md](docs/DATA_BACKUP.md) | Sauvegarde des données avant désinstallation et mise à jour, restauration, retour arrière |
 | [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) | Déclaration d'accessibilité : niveau évalué (RGAA 4.1, WCAG 2.2 AA), défauts connus, méthode |
 | [docs/design/DEVELOPMENT_PLAN.md](docs/design/DEVELOPMENT_PLAN.md) | Plan de développement par sprints |
 | [ROADMAP.md](ROADMAP.md) | Roadmap publique par version |
