@@ -1,0 +1,179 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d computer(s) concerned"
+msgstr "%d computer(s) concerned"
+
+msgid "AI agent (acts on files or tools)"
+msgstr "AI agent (acts on files or tools)"
+
+msgid "AI assistant"
+msgstr "AI assistant"
+
+msgid "AI assistants, agents, MCP servers and local models found in the software inventory, compared with the AI systems register."
+msgstr "AI assistants, agents, MCP servers and local models found in the software inventory, compared with the AI systems register."
+
+msgid "AI tool catalogue saved."
+msgstr "AI tool catalogue saved."
+
+msgid "AI tool found on the computers: %s"
+msgstr "AI tool found on the computers: %s"
+
+msgid "AI tool"
+msgstr "AI tool"
+
+msgid "AI tools are often installed without asking: chat assistants, coding agents, MCP servers that give an assistant access to files or tools, models running on the computer. This page compares the software inventoried by GLPI with a list of known AI tools and tells, for each tool found, whether it is declared in the AI systems register or the approved applications, refused, or not declared, with the computers and users concerned."
+msgstr "AI tools are often installed without asking: chat assistants, coding agents, MCP servers that give an assistant access to files or tools, models running on the computer. This page compares the software inventoried by GLPI with a list of known AI tools and tells, for each tool found, whether it is declared in the AI systems register or the approved applications, refused, or not declared, with the computers and users concerned."
+
+msgid "AI tools found in the software inventory"
+msgstr "AI tools found in the software inventory"
+
+msgid "AI tools found on the computers: %1$d not declared, %2$d refused but still installed."
+msgstr "AI tools found on the computers: %1$d not declared, %2$d refused but still installed."
+
+msgid "AI tools looked for"
+msgstr "AI tools looked for"
+
+msgid "Add an AI tool"
+msgstr "Add an AI tool"
+
+msgid "Adds back the tools supplied with the plugin that are missing; your changes are kept."
+msgstr "Adds back the tools supplied with the plugin that are missing; your changes are kept."
+
+msgid "Another AI tool already has this name."
+msgstr "Another AI tool already has this name."
+
+msgid "Approve or refuse as an application"
+msgstr "Approve or refuse as an application"
+
+msgid "Assistant"
+msgstr "Assistant"
+
+msgid "Check with the users what the tool is used for and which data it reaches, then record it in the AI systems register (approved or refused) or have it removed. Nothing was changed automatically."
+msgstr "Check with the users what the tool is used for and which data it reaches, then record it in the AI systems register (approved or refused) or have it removed. Nothing was changed automatically."
+
+msgid "Computers: %s"
+msgstr "Computers: %s"
+
+msgid "Delete this AI tool from the catalogue? It will no longer be looked for in the inventory."
+msgstr "Delete this AI tool from the catalogue? It will no longer be looked for in the inventory."
+
+msgid "Edit the list of known AI tools"
+msgstr "Edit the list of known AI tools"
+
+msgid "First %d computers shown."
+msgstr "First %d computers shown."
+
+msgid "Give at least one software name to look for in the inventory."
+msgstr "Give at least one software name to look for in the inventory."
+
+msgid "Installed since"
+msgstr "Installed since"
+
+msgid "Known AI tools"
+msgstr "Known AI tools"
+
+msgid "Local model (runs on the computer)"
+msgstr "Local model (runs on the computer)"
+
+msgid "Local model"
+msgstr "Local model"
+
+msgid "MCP server (gives an assistant access to files or tools)"
+msgstr "MCP server (gives an assistant access to files or tools)"
+
+msgid "MCP server"
+msgstr "MCP server"
+
+msgid "No known AI tool was found in the software inventory of your entities. The list relies on the software reported by the GLPI inventory agent."
+msgstr "No known AI tool was found in the software inventory of your entities. The list relies on the software reported by the GLPI inventory agent."
+
+msgid "No ticket was opened: the tool is no longer found or a ticket is already in progress."
+msgstr "No ticket was opened: the tool is no longer found or a ticket is already in progress."
+
+msgid "One name per line"
+msgstr "One name per line"
+
+msgid "Open a ticket to follow up this AI tool?"
+msgstr "Open a ticket to follow up this AI tool?"
+
+msgid "Open the AI systems register"
+msgstr "Open the AI systems register"
+
+msgid "Open the detected AI usages"
+msgstr "Open the detected AI usages"
+
+msgid "Record in the AI systems register"
+msgstr "Record in the AI systems register"
+
+msgid "Refused but installed"
+msgstr "Refused but installed"
+
+msgid "Regulation (EU) 2024/1689, article 26; ISO/IEC 42001, Annex A.4; ISO/IEC 27001, control A.5.9"
+msgstr "Regulation (EU) 2024/1689, article 26; ISO/IEC 42001, Annex A.4; ISO/IEC 27001, control A.5.9"
+
+msgid "Restore the default catalogue"
+msgstr "Restore the default catalogue"
+
+msgid "See the computers"
+msgstr "See the computers"
+
+msgid "See the detected AI usages"
+msgstr "See the detected AI usages"
+
+msgid "Software names looked for"
+msgstr "Software names looked for"
+
+msgid "Start with the undeclared tools: record them in the AI systems register (the sheet is pre-filled), approve or refuse them as applications, or open a ticket to check their use with the users. Nothing is changed automatically and nothing is sent outside GLPI. The list of known AI tools can be completed in the plugin configuration (Assets tab)."
+msgstr "Start with the undeclared tools: record them in the AI systems register (the sheet is pre-filled), approve or refuse them as applications, or open a ticket to check their use with the users. Nothing is changed automatically and nothing is sent outside GLPI. The list of known AI tools can be completed in the plugin configuration (Assets tab)."
+
+msgid "Status in the AI systems and approved applications registers: %s."
+msgstr "Status in the AI systems and approved applications registers: %s."
+
+msgid "Status in the registers"
+msgstr "Status in the registers"
+
+msgid "The AI tool \"%1$s\" (%2$s) was found by the software inventory on %3$d computer(s)."
+msgstr "The AI tool \"%1$s\" (%2$s) was found by the software inventory on %3$d computer(s)."
+
+msgid "The catalogue is empty: no AI tool is looked for."
+msgstr "The catalogue is empty: no AI tool is looked for."
+
+msgid "The name of the AI tool is required."
+msgstr "The name of the AI tool is required."
+
+msgid "The page \"Detected AI usages\" (Regulations menu) compares the software inventoried by GLPI with this list to find AI assistants, agents, MCP servers and local models installed without being declared. For each tool, give the software names as the inventory shows them, one per line: a name matches when its words appear in the software name; start it with \"=\" to require the whole name (short or common names). Nothing is sent outside GLPI."
+msgstr "The page \"Detected AI usages\" (Regulations menu) compares the software inventoried by GLPI with this list to find AI assistants, agents, MCP servers and local models installed without being declared. For each tool, give the software names as the inventory shows them, one per line: a name matches when its words appear in the software name; start it with \"=\" to require the whole name (short or common names). Nothing is sent outside GLPI."
+
+msgid "This AI tool no longer exists."
+msgstr "This AI tool no longer exists."
+
+msgid "Ticket #%d in progress"
+msgstr "Ticket #%d in progress"
+
+msgid "Ticket #%d opened."
+msgstr "Ticket #%d opened."
+
+msgid "Undeclared AI tools"
+msgstr "Undeclared AI tools"
+
+msgid "Undeclared AI usages"
+msgstr "Undeclared AI usages"
+
+msgid "Users"
+msgstr "Users"
+
+msgid "\"Installed since\" is the oldest installation date reported by the inventory agent; \"Last inventory\" is the most recent inventory of a computer that still has the tool. Nothing is changed automatically and nothing is sent outside GLPI."
+msgstr "\"Installed since\" is the oldest installation date reported by the inventory agent; \"Last inventory\" is the most recent inventory of a computer that still has the tool. Nothing is changed automatically and nothing is sent outside GLPI."
+
+msgid "%d AI tool added from the default catalogue."
+msgid_plural "%d AI tools added from the default catalogue."
+msgstr[0] "%d AI tool added from the default catalogue."
+msgstr[1] "%d AI tools added from the default catalogue."
+
+msgid "Detected AI usage"
+msgid_plural "Detected AI usages"
+msgstr[0] "Detected AI usage"
+msgstr[1] "Detected AI usages"

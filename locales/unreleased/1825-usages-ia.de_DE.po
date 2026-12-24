@@ -1,0 +1,179 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d computer(s) concerned"
+msgstr "%d betroffene(r) Computer"
+
+msgid "AI agent (acts on files or tools)"
+msgstr "KI-Agent (handelt auf Dateien oder Werkzeuge)"
+
+msgid "AI assistant"
+msgstr "KI-Assistent"
+
+msgid "AI assistants, agents, MCP servers and local models found in the software inventory, compared with the AI systems register."
+msgstr "KI-Assistenten, Agenten, MCP-Server und lokale Modelle aus dem Software-Inventar, abgeglichen mit dem Register der KI-Systeme."
+
+msgid "AI tool catalogue saved."
+msgstr "Katalog der KI-Werkzeuge gespeichert."
+
+msgid "AI tool found on the computers: %s"
+msgstr "KI-Werkzeug auf den Computern gefunden: %s"
+
+msgid "AI tool"
+msgstr "KI-Werkzeug"
+
+msgid "AI tools are often installed without asking: chat assistants, coding agents, MCP servers that give an assistant access to files or tools, models running on the computer. This page compares the software inventoried by GLPI with a list of known AI tools and tells, for each tool found, whether it is declared in the AI systems register or the approved applications, refused, or not declared, with the computers and users concerned."
+msgstr "KI-Werkzeuge werden oft ohne Rückfrage installiert: Chat-Assistenten, Programmier-Agenten, MCP-Server, die einem Assistenten Zugriff auf Dateien oder Werkzeuge geben, Modelle, die auf dem Computer laufen. Diese Seite vergleicht die von GLPI inventarisierte Software mit einer Liste bekannter KI-Werkzeuge und zeigt für jedes gefundene Werkzeug, ob es im Register der KI-Systeme oder bei den genehmigten Anwendungen gemeldet, abgelehnt oder nicht gemeldet ist, mit den betroffenen Computern und Benutzern."
+
+msgid "AI tools found in the software inventory"
+msgstr "Im Software-Inventar gefundene KI-Werkzeuge"
+
+msgid "AI tools found on the computers: %1$d not declared, %2$d refused but still installed."
+msgstr "Auf den Computern gefundene KI-Werkzeuge: %1$d nicht gemeldet, %2$d abgelehnt, aber noch installiert."
+
+msgid "AI tools looked for"
+msgstr "Gesuchte KI-Werkzeuge"
+
+msgid "Add an AI tool"
+msgstr "KI-Werkzeug hinzufügen"
+
+msgid "Adds back the tools supplied with the plugin that are missing; your changes are kept."
+msgstr "Fügt die fehlenden mit dem Plugin gelieferten Werkzeuge wieder hinzu; Ihre Änderungen bleiben erhalten."
+
+msgid "Another AI tool already has this name."
+msgstr "Ein anderes KI-Werkzeug hat bereits diesen Namen."
+
+msgid "Approve or refuse as an application"
+msgstr "Als Anwendung genehmigen oder ablehnen"
+
+msgid "Assistant"
+msgstr "Assistent"
+
+msgid "Check with the users what the tool is used for and which data it reaches, then record it in the AI systems register (approved or refused) or have it removed. Nothing was changed automatically."
+msgstr "Klären Sie mit den Benutzern, wofür das Werkzeug verwendet wird und auf welche Daten es zugreift, und tragen Sie es dann in das Register der KI-Systeme ein (genehmigt oder abgelehnt) oder lassen Sie es entfernen. Nichts wurde automatisch geändert."
+
+msgid "Computers: %s"
+msgstr "Computer: %s"
+
+msgid "Delete this AI tool from the catalogue? It will no longer be looked for in the inventory."
+msgstr "Dieses KI-Werkzeug aus dem Katalog löschen? Es wird nicht mehr im Inventar gesucht."
+
+msgid "Edit the list of known AI tools"
+msgstr "Liste der bekannten KI-Werkzeuge bearbeiten"
+
+msgid "First %d computers shown."
+msgstr "Die ersten %d Computer werden angezeigt."
+
+msgid "Give at least one software name to look for in the inventory."
+msgstr "Geben Sie mindestens einen Softwarenamen an, der im Inventar gesucht werden soll."
+
+msgid "Installed since"
+msgstr "Installiert seit"
+
+msgid "Known AI tools"
+msgstr "Bekannte KI-Werkzeuge"
+
+msgid "Local model (runs on the computer)"
+msgstr "Lokales Modell (läuft auf dem Computer)"
+
+msgid "Local model"
+msgstr "Lokales Modell"
+
+msgid "MCP server (gives an assistant access to files or tools)"
+msgstr "MCP-Server (gibt einem Assistenten Zugriff auf Dateien oder Werkzeuge)"
+
+msgid "MCP server"
+msgstr "MCP-Server"
+
+msgid "No known AI tool was found in the software inventory of your entities. The list relies on the software reported by the GLPI inventory agent."
+msgstr "Im Software-Inventar Ihrer Einheiten wurde kein bekanntes KI-Werkzeug gefunden. Die Liste stützt sich auf die vom GLPI-Inventaragenten gemeldete Software."
+
+msgid "No ticket was opened: the tool is no longer found or a ticket is already in progress."
+msgstr "Es wurde kein Ticket eröffnet: Das Werkzeug wird nicht mehr gefunden oder ein Ticket ist bereits in Bearbeitung."
+
+msgid "One name per line"
+msgstr "Ein Name pro Zeile"
+
+msgid "Open a ticket to follow up this AI tool?"
+msgstr "Ein Ticket zur Nachverfolgung dieses KI-Werkzeugs eröffnen?"
+
+msgid "Open the AI systems register"
+msgstr "Register der KI-Systeme öffnen"
+
+msgid "Open the detected AI usages"
+msgstr "Gefundene KI-Nutzungen öffnen"
+
+msgid "Record in the AI systems register"
+msgstr "Im Register der KI-Systeme erfassen"
+
+msgid "Refused but installed"
+msgstr "Abgelehnt, aber installiert"
+
+msgid "Regulation (EU) 2024/1689, article 26; ISO/IEC 42001, Annex A.4; ISO/IEC 27001, control A.5.9"
+msgstr "Verordnung (EU) 2024/1689, Artikel 26; ISO/IEC 42001, Anhang A.4; ISO/IEC 27001, Maßnahme A.5.9"
+
+msgid "Restore the default catalogue"
+msgstr "Gelieferten Katalog wiederherstellen"
+
+msgid "See the computers"
+msgstr "Computer anzeigen"
+
+msgid "See the detected AI usages"
+msgstr "Gefundene KI-Nutzungen anzeigen"
+
+msgid "Software names looked for"
+msgstr "Gesuchte Softwarenamen"
+
+msgid "Start with the undeclared tools: record them in the AI systems register (the sheet is pre-filled), approve or refuse them as applications, or open a ticket to check their use with the users. Nothing is changed automatically and nothing is sent outside GLPI. The list of known AI tools can be completed in the plugin configuration (Assets tab)."
+msgstr "Beginnen Sie mit den nicht gemeldeten Werkzeugen: Erfassen Sie sie im Register der KI-Systeme (das Formular ist vorausgefüllt), genehmigen oder lehnen Sie sie als Anwendungen ab oder eröffnen Sie ein Ticket, um ihre Nutzung mit den Benutzern zu klären. Nichts wird automatisch geändert und nichts wird außerhalb von GLPI gesendet. Die Liste der bekannten KI-Werkzeuge lässt sich in der Plugin-Konfiguration ergänzen (Registerkarte Inventar)."
+
+msgid "Status in the AI systems and approved applications registers: %s."
+msgstr "Status in den Registern der KI-Systeme und der genehmigten Anwendungen: %s."
+
+msgid "Status in the registers"
+msgstr "Status in den Registern"
+
+msgid "The AI tool \"%1$s\" (%2$s) was found by the software inventory on %3$d computer(s)."
+msgstr "Das KI-Werkzeug „%1$s“ (%2$s) wurde vom Software-Inventar auf %3$d Computer(n) gefunden."
+
+msgid "The catalogue is empty: no AI tool is looked for."
+msgstr "Der Katalog ist leer: Es wird kein KI-Werkzeug gesucht."
+
+msgid "The name of the AI tool is required."
+msgstr "Der Name des KI-Werkzeugs ist erforderlich."
+
+msgid "The page \"Detected AI usages\" (Regulations menu) compares the software inventoried by GLPI with this list to find AI assistants, agents, MCP servers and local models installed without being declared. For each tool, give the software names as the inventory shows them, one per line: a name matches when its words appear in the software name; start it with \"=\" to require the whole name (short or common names). Nothing is sent outside GLPI."
+msgstr "Die Seite „Gefundene KI-Nutzungen“ (Menü Vorschriften) vergleicht die von GLPI inventarisierte Software mit dieser Liste, um KI-Assistenten, Agenten, MCP-Server und lokale Modelle zu finden, die ohne Meldung installiert wurden. Geben Sie für jedes Werkzeug die Softwarenamen so an, wie das Inventar sie zeigt, einen pro Zeile: Ein Name passt, wenn seine Wörter im Softwarenamen vorkommen; beginnen Sie ihn mit „=“, um den vollständigen Namen zu verlangen (kurze oder gängige Namen). Nichts wird außerhalb von GLPI gesendet."
+
+msgid "This AI tool no longer exists."
+msgstr "Dieses KI-Werkzeug existiert nicht mehr."
+
+msgid "Ticket #%d in progress"
+msgstr "Ticket Nr. %d in Bearbeitung"
+
+msgid "Ticket #%d opened."
+msgstr "Ticket Nr. %d eröffnet."
+
+msgid "Undeclared AI tools"
+msgstr "Nicht gemeldete KI-Werkzeuge"
+
+msgid "Undeclared AI usages"
+msgstr "Nicht gemeldete KI-Nutzungen"
+
+msgid "Users"
+msgstr "Benutzer"
+
+msgid "\"Installed since\" is the oldest installation date reported by the inventory agent; \"Last inventory\" is the most recent inventory of a computer that still has the tool. Nothing is changed automatically and nothing is sent outside GLPI."
+msgstr "„Installiert seit“ ist das älteste vom Inventaragenten gemeldete Installationsdatum; „Letzte Inventur“ ist die jüngste Inventur eines Computers, auf dem das Werkzeug noch vorhanden ist. Nichts wird automatisch geändert und nichts wird außerhalb von GLPI gesendet."
+
+msgid "%d AI tool added from the default catalogue."
+msgid_plural "%d AI tools added from the default catalogue."
+msgstr[0] "%d KI-Werkzeug aus dem gelieferten Katalog hinzugefügt."
+msgstr[1] "%d KI-Werkzeuge aus dem gelieferten Katalog hinzugefügt."
+
+msgid "Detected AI usage"
+msgid_plural "Detected AI usages"
+msgstr[0] "Gefundene KI-Nutzung"
+msgstr[1] "Gefundene KI-Nutzungen"

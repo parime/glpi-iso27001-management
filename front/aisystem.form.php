@@ -49,6 +49,8 @@ if (isset($_POST['add'])) {
         'softwares_id'  => (int) ($_GET['softwares_id'] ?? 0),
         'appliances_id' => (int) ($_GET['appliances_id'] ?? 0),
         'suppliers_id'  => (int) ($_GET['suppliers_id'] ?? 0),
+        // Issue #1825 : nom proposé depuis les usages d'IA repérés.
+        'name'          => is_string($_GET['name'] ?? null) ? $_GET['name'] : '',
     ]);
 
     Html::footer();
