@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$s - week %2$s"
+msgstr "%1$s - semana %2$s"
+
+#, php-format
+msgid "%d day without accident"
+msgid_plural "%d days without accident"
+msgstr[0] "%d día sin accidentes"
+msgstr[1] "%d días sin accidentes"
+
+#, php-format
+msgid "%d objectives at most per week."
+msgstr "%d objetivos como máximo por semana."
+
+#, php-format
+msgid "%d open action"
+msgid_plural "%d open actions"
+msgstr[0] "%d acción abierta"
+msgstr[1] "%d acciones abiertas"
+
+msgid "+ Accident"
+msgstr "+ Accidente"
+
+msgid "+ Dangerous situation"
+msgstr "+ Situación peligrosa"
+
+msgid "+ Near miss"
+msgstr "+ Cuasi accidente"
+
+msgid "A number; the bars of the board turn green when the value of the day meets it."
+msgstr "Un número; las barras del tablero se vuelven verdes cuando el valor del día lo alcanza."
+
+msgid "A short meeting of the team, every day or every week: safety, objectives, performance, actions, from the data already recorded."
+msgstr "La reunión breve del equipo, cada día o cada semana: seguridad, objetivos, rendimiento, acciones, a partir de los datos ya registrados."
+
+msgid "Accident"
+msgstr "Accidente"
+
+msgid "Add the action"
+msgstr "Añadir la acción"
+
+msgid "Add the objective"
+msgstr "Añadir el objetivo"
+
+msgid "Alert: incident, near miss or dangerous situation"
+msgstr "Alerta: incidente, cuasi accidente o situación peligrosa"
+
+msgid "At or above the target"
+msgstr "Igual o superior al objetivo"
+
+msgid "At or below the target"
+msgstr "Igual o inferior al objetivo"
+
+msgid "Board updated."
+msgstr "Tablero actualizado."
+
+msgid "Choose a group you can view."
+msgstr "Elija un grupo que pueda consultar."
+
+msgid "Create a team board"
+msgstr "Crear un tablero de equipo"
+
+msgid "Create one board per team: its GLPI group, and the location or work unit used in the register of accidents and incidents. Optionally choose the indicator followed every working day, with its target. Then open the board with its button."
+msgstr "Cree un tablero por equipo: su grupo de GLPI y el lugar o la unidad de trabajo usados en el registro de accidentes e incidentes. Elija si es necesario el indicador seguido cada día laborable, con su objetivo. Luego abra el tablero con su botón."
+
+msgid "Day to come"
+msgstr "Día por venir"
+
+msgid "Day to validate"
+msgstr "Día por validar"
+
+msgid "Describe the objective in a few words."
+msgstr "Describa el objetivo en pocas palabras."
+
+msgid "Describe the problem in a few words."
+msgstr "Describa el problema en pocas palabras."
+
+msgid "E.g. Warehouse morning team, Maintenance, Support level 1."
+msgstr "P. ej.: equipo de mañana del almacén, mantenimiento, soporte de nivel 1."
+
+msgid "E.g. orders shipped on time, tickets solved, rejects. Leave empty if the team does not follow an indicator."
+msgstr "P. ej.: pedidos enviados a tiempo, tickets resueltos, rechazos. Déjelo vacío si el equipo no sigue ningún indicador."
+
+msgid "E.g. tidy the loading area before Friday"
+msgstr "P. ej.: ordenar la zona de carga antes del viernes"
+
+msgid "Event recorded in the register of accidents and incidents: complete its analysis there."
+msgstr "Evento registrado en el registro de accidentes e incidentes: complete allí su análisis."
+
+msgid "Events of the month"
+msgstr "Eventos del mes"
+
+msgid "Follow"
+msgstr "Seguir"
+
+msgid "Follow an existing nonconformity"
+msgstr "Seguir una no conformidad existente"
+
+msgid "Give the location or the work unit of the team: the board shows the accidents and incidents recorded there."
+msgstr "Indique el lugar o la unidad de trabajo del equipo: el tablero muestra los accidentes e incidentes registrados allí."
+
+msgid "Gives each field team (production, logistics, maintenance, support) a board for its short daily or weekly meeting: safety, objectives of the week, performance and actions, without copying again what is already recorded elsewhere."
+msgstr "Da a cada equipo de campo (producción, logística, mantenimiento, soporte) un tablero para su reunión breve, diaria o semanal: seguridad, objetivos de la semana, rendimiento y acciones, sin volver a copiar lo ya registrado en otro lugar."
+
+msgid "ISO 45001, clause 5.4 (consultation and participation of workers); ISO 9001, clauses 9.1 and 10.3 (monitoring and continual improvement)"
+msgstr "ISO 45001, cláusula 5.4 (consulta y participación de los trabajadores); ISO 9001, cláusulas 9.1 y 10.3 (seguimiento y mejora continua)"
+
+msgid "Indicator followed"
+msgstr "Indicador seguido"
+
+#, php-format
+msgid "Last accident: %s"
+msgstr "Último accidente: %s"
+
+msgid "Linked objective"
+msgstr "Objetivo vinculado"
+
+msgid "Linked objective (optional)"
+msgstr "Objetivo vinculado (opcional)"
+
+msgid "Name the team."
+msgstr "Indique el nombre del equipo."
+
+msgid "New action"
+msgstr "Nueva acción"
+
+msgid "New objective of the week"
+msgstr "Nuevo objetivo de la semana"
+
+msgid "Next week"
+msgstr "Semana siguiente"
+
+msgid "No accident recorded"
+msgstr "Ningún accidente registrado"
+
+msgid "No action followed by this board yet."
+msgstr "Este tablero aún no sigue ninguna acción."
+
+msgid "No board yet: create one per team, with its location or work unit."
+msgstr "Aún no hay tableros: cree uno por equipo, con su lugar o su unidad de trabajo."
+
+msgid "No event recorded this month."
+msgstr "Ningún evento registrado este mes."
+
+msgid "No indicator followed yet: choose one, with its target, in the settings of the board."
+msgstr "Aún no se sigue ningún indicador: elija uno, con su objetivo, en los ajustes del tablero."
+
+msgid "No names and no health information: the event goes to the register of accidents and incidents, where it is analysed."
+msgstr "Sin nombres ni datos de salud: el evento va al registro de accidentes e incidentes, donde se analiza."
+
+msgid "No objective for this week yet: give up to three, short and concrete."
+msgstr "Aún no hay objetivos esta semana: indique hasta tres, breves y concretos."
+
+msgid "No target: give it in the settings of the board to colour the bars."
+msgstr "Sin objetivo: indíquelo en los ajustes del tablero para colorear las barras."
+
+msgid "Objectives of the week"
+msgstr "Objetivos de la semana"
+
+msgid "Only a past day or today can be validated."
+msgstr "Solo se puede validar un día pasado o hoy."
+
+msgid "Open the board of a team"
+msgstr "Abrir el tablero de un equipo"
+
+msgid "Open the board of the week"
+msgstr "Abrir el tablero de la semana"
+
+msgid "Open the register of accidents and incidents"
+msgstr "Abrir el registro de accidentes e incidentes"
+
+msgid "Performance"
+msgstr "Rendimiento"
+
+msgid "Performance indicator"
+msgstr "Indicador de rendimiento"
+
+msgid "Person in charge"
+msgstr "Responsable"
+
+msgid "Previous week"
+msgstr "Semana anterior"
+
+#, php-format
+msgid "Raised at the QRQC meeting of the team %s."
+msgstr "Planteado en la reunión QRQC del equipo %s."
+
+msgid "Record in the register"
+msgstr "Registrar en el registro"
+
+msgid "Remove this objective of the week?"
+msgstr "¿Quitar este objetivo de la semana?"
+
+msgid "Report an event"
+msgstr "Notificar un evento"
+
+msgid "Safe day"
+msgstr "Día seguro"
+
+msgid "Safety"
+msgstr "Seguridad"
+
+#, php-format
+msgid "Safety cross of %s"
+msgstr "Cruz de seguridad de %s"
+
+msgid "Same spelling as in the register of accidents and incidents. Give the location, the work unit or both."
+msgstr "Misma ortografía que en el registro de accidentes e incidentes. Indique el lugar, la unidad de trabajo o ambos."
+
+msgid "Save the values"
+msgstr "Guardar los valores"
+
+msgid "Settings of the board"
+msgstr "Ajustes del tablero"
+
+msgid "State of the objective"
+msgstr "Estado del objetivo"
+
+#, php-format
+msgid "Step %1$d of %2$d: %3$s"
+msgstr "Paso %1$d de %2$d: %3$s"
+
+msgid "Stop following"
+msgstr "Dejar de seguir"
+
+msgid "Stop following this action on the board? The nonconformity is kept."
+msgstr "¿Dejar de seguir esta acción en el tablero? La no conformidad se conserva."
+
+msgid "Target met"
+msgstr "Objetivo alcanzado"
+
+msgid "Target missed"
+msgstr "Objetivo no alcanzado"
+
+#, php-format
+msgid "Target: %1$s, %2$s"
+msgstr "Objetivo: %1$s, %2$s"
+
+msgid "Team QRQC board"
+msgid_plural "Team QRQC boards"
+msgstr[0] "Tablero QRQC de equipo"
+msgstr[1] "Tableros QRQC de equipo"
+
+msgid "Team QRQC boards"
+msgstr "Tableros QRQC de equipo"
+
+msgid "The GLPI group of the team members."
+msgstr "El grupo de GLPI de los miembros del equipo."
+
+msgid "The action is recorded as a nonconformity attached to ISO 45001, followed here until its effectiveness is verified."
+msgstr "La acción se registra como una no conformidad vinculada a ISO 45001, seguida aquí hasta verificar su eficacia."
+
+msgid "The actions of the board are nonconformities: ask for the right to read them."
+msgstr "Las acciones del tablero son no conformidades: solicite el derecho a consultarlas."
+
+msgid "The board of the team for the week, read aloud during the meeting: the safety cross of the month, the objectives of the week, the indicator of each working day and the actions still open."
+msgstr "El tablero del equipo para la semana, leído en voz alta durante la reunión: la cruz de seguridad del mes, los objetivos de la semana, el indicador de cada día laborable y las acciones aún abiertas."
+
+msgid "The measured objective of the management system that this indicator serves (quality, environment, health and safety)."
+msgstr "El objetivo medido del sistema de gestión al que sirve este indicador (calidad, medio ambiente, seguridad y salud)."
+
+msgid "The safety cross shows the accidents and incidents recorded at this location."
+msgstr "La cruz de seguridad muestra los accidentes e incidentes registrados en este lugar."
+
+msgid "This week"
+msgstr "Esta semana"
+
+msgid "Validate each safe day with one click, record an accident, a near miss or a dangerous situation without any name, give up to three objectives, enter the value of the day and follow the actions until their effectiveness is verified. Events go to the register of accidents and incidents, actions are nonconformities: nothing is entered twice."
+msgstr "Valide cada día seguro con un clic, registre un accidente, un cuasi accidente o una situación peligrosa sin ningún nombre, indique hasta tres objetivos, introduzca el valor del día y siga las acciones hasta verificar su eficacia. Los eventos van al registro de accidentes e incidentes, las acciones son no conformidades: nada se introduce dos veces."
+
+msgid "Values of the week compared with the target"
+msgstr "Valores de la semana comparados con el objetivo"
+
+#, php-format
+msgid "Week %1$s, from %2$s to %3$s"
+msgstr "Semana %1$s, del %2$s al %3$s"
+
+msgid "Weeks"
+msgstr "Semanas"
+
+msgid "What happened, in a few words"
+msgstr "Qué ocurrió, en pocas palabras"
+
+msgid "You can read this board but not change it."
+msgstr "Puede consultar este tablero pero no modificarlo."
+
+msgid "You cannot change this action."
+msgstr "No puede modificar esta acción."
+
+msgid "You cannot change this board."
+msgstr "No puede modificar este tablero."
+
+msgid "You cannot create a nonconformity."
+msgstr "No puede crear una no conformidad."
+
+msgid "You cannot read the register of accidents and incidents: the cross only shows the safe days."
+msgstr "No puede consultar el registro de accidentes e incidentes: la cruz solo muestra los días seguros."
+
+msgid "You cannot record an event in the register."
+msgstr "No puede registrar un evento en el registro."
+
+msgid "click to cancel"
+msgstr "haga clic para anular"
+
+msgid "click to validate a safe day"
+msgstr "haga clic para validar un día seguro"

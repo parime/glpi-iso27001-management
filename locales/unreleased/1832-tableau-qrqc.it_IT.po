@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$s - week %2$s"
+msgstr "%1$s - settimana %2$s"
+
+#, php-format
+msgid "%d day without accident"
+msgid_plural "%d days without accident"
+msgstr[0] "%d giorno senza infortuni"
+msgstr[1] "%d giorni senza infortuni"
+
+#, php-format
+msgid "%d objectives at most per week."
+msgstr "Al massimo %d obiettivi per settimana."
+
+#, php-format
+msgid "%d open action"
+msgid_plural "%d open actions"
+msgstr[0] "%d azione aperta"
+msgstr[1] "%d azioni aperte"
+
+msgid "+ Accident"
+msgstr "+ Infortunio"
+
+msgid "+ Dangerous situation"
+msgstr "+ Situazione pericolosa"
+
+msgid "+ Near miss"
+msgstr "+ Quasi infortunio"
+
+msgid "A number; the bars of the board turn green when the value of the day meets it."
+msgstr "Un numero; le barre della lavagna diventano verdi quando il valore del giorno lo raggiunge."
+
+msgid "A short meeting of the team, every day or every week: safety, objectives, performance, actions, from the data already recorded."
+msgstr "La riunione breve del team, ogni giorno o ogni settimana: sicurezza, obiettivi, prestazioni, azioni, dai dati già registrati."
+
+msgid "Accident"
+msgstr "Infortunio"
+
+msgid "Add the action"
+msgstr "Aggiungi l'azione"
+
+msgid "Add the objective"
+msgstr "Aggiungi l'obiettivo"
+
+msgid "Alert: incident, near miss or dangerous situation"
+msgstr "Allerta: incidente, quasi infortunio o situazione pericolosa"
+
+msgid "At or above the target"
+msgstr "Pari o superiore al target"
+
+msgid "At or below the target"
+msgstr "Pari o inferiore al target"
+
+msgid "Board updated."
+msgstr "Lavagna aggiornata."
+
+msgid "Choose a group you can view."
+msgstr "Scegli un gruppo che puoi visualizzare."
+
+msgid "Create a team board"
+msgstr "Crea una lavagna di team"
+
+msgid "Create one board per team: its GLPI group, and the location or work unit used in the register of accidents and incidents. Optionally choose the indicator followed every working day, with its target. Then open the board with its button."
+msgstr "Crea una lavagna per team: il suo gruppo GLPI e il luogo o l'unità di lavoro usati nel registro degli infortuni e degli incidenti. Scegli se serve l'indicatore seguito ogni giorno lavorativo, con il suo target. Poi apri la lavagna con il suo pulsante."
+
+msgid "Day to come"
+msgstr "Giorno a venire"
+
+msgid "Day to validate"
+msgstr "Giorno da convalidare"
+
+msgid "Describe the objective in a few words."
+msgstr "Descrivi l'obiettivo in poche parole."
+
+msgid "Describe the problem in a few words."
+msgstr "Descrivi il problema in poche parole."
+
+msgid "E.g. Warehouse morning team, Maintenance, Support level 1."
+msgstr "Ad es. squadra del mattino del magazzino, manutenzione, supporto di livello 1."
+
+msgid "E.g. orders shipped on time, tickets solved, rejects. Leave empty if the team does not follow an indicator."
+msgstr "Ad es. ordini spediti in tempo, ticket risolti, scarti. Lascia vuoto se il team non segue un indicatore."
+
+msgid "E.g. tidy the loading area before Friday"
+msgstr "Ad es. riordinare l'area di carico prima di venerdì"
+
+msgid "Event recorded in the register of accidents and incidents: complete its analysis there."
+msgstr "Evento registrato nel registro degli infortuni e degli incidenti: completa lì la sua analisi."
+
+msgid "Events of the month"
+msgstr "Eventi del mese"
+
+msgid "Follow"
+msgstr "Segui"
+
+msgid "Follow an existing nonconformity"
+msgstr "Segui una non conformità esistente"
+
+msgid "Give the location or the work unit of the team: the board shows the accidents and incidents recorded there."
+msgstr "Indica il luogo o l'unità di lavoro del team: la lavagna mostra gli infortuni e gli incidenti registrati lì."
+
+msgid "Gives each field team (production, logistics, maintenance, support) a board for its short daily or weekly meeting: safety, objectives of the week, performance and actions, without copying again what is already recorded elsewhere."
+msgstr "Dà a ogni team operativo (produzione, logistica, manutenzione, supporto) una lavagna per la sua riunione breve, quotidiana o settimanale: sicurezza, obiettivi della settimana, prestazioni e azioni, senza ricopiare ciò che è già registrato altrove."
+
+msgid "ISO 45001, clause 5.4 (consultation and participation of workers); ISO 9001, clauses 9.1 and 10.3 (monitoring and continual improvement)"
+msgstr "ISO 45001, punto 5.4 (consultazione e partecipazione dei lavoratori); ISO 9001, punti 9.1 e 10.3 (monitoraggio e miglioramento continuo)"
+
+msgid "Indicator followed"
+msgstr "Indicatore seguito"
+
+#, php-format
+msgid "Last accident: %s"
+msgstr "Ultimo infortunio: %s"
+
+msgid "Linked objective"
+msgstr "Obiettivo collegato"
+
+msgid "Linked objective (optional)"
+msgstr "Obiettivo collegato (facoltativo)"
+
+msgid "Name the team."
+msgstr "Indica il nome del team."
+
+msgid "New action"
+msgstr "Nuova azione"
+
+msgid "New objective of the week"
+msgstr "Nuovo obiettivo della settimana"
+
+msgid "Next week"
+msgstr "Settimana successiva"
+
+msgid "No accident recorded"
+msgstr "Nessun infortunio registrato"
+
+msgid "No action followed by this board yet."
+msgstr "Questa lavagna non segue ancora nessuna azione."
+
+msgid "No board yet: create one per team, with its location or work unit."
+msgstr "Ancora nessuna lavagna: creane una per team, con il suo luogo o la sua unità di lavoro."
+
+msgid "No event recorded this month."
+msgstr "Nessun evento registrato questo mese."
+
+msgid "No indicator followed yet: choose one, with its target, in the settings of the board."
+msgstr "Ancora nessun indicatore seguito: scegline uno, con il suo target, nelle impostazioni della lavagna."
+
+msgid "No names and no health information: the event goes to the register of accidents and incidents, where it is analysed."
+msgstr "Nessun nome e nessun dato sanitario: l'evento va nel registro degli infortuni e degli incidenti, dove viene analizzato."
+
+msgid "No objective for this week yet: give up to three, short and concrete."
+msgstr "Ancora nessun obiettivo per questa settimana: indicane fino a tre, brevi e concreti."
+
+msgid "No target: give it in the settings of the board to colour the bars."
+msgstr "Nessun target: indicalo nelle impostazioni della lavagna per colorare le barre."
+
+msgid "Objectives of the week"
+msgstr "Obiettivi della settimana"
+
+msgid "Only a past day or today can be validated."
+msgstr "Si può convalidare solo un giorno passato o oggi."
+
+msgid "Open the board of a team"
+msgstr "Apri la lavagna di un team"
+
+msgid "Open the board of the week"
+msgstr "Apri la lavagna della settimana"
+
+msgid "Open the register of accidents and incidents"
+msgstr "Apri il registro degli infortuni e degli incidenti"
+
+msgid "Performance"
+msgstr "Prestazioni"
+
+msgid "Performance indicator"
+msgstr "Indicatore di prestazione"
+
+msgid "Person in charge"
+msgstr "Responsabile"
+
+msgid "Previous week"
+msgstr "Settimana precedente"
+
+#, php-format
+msgid "Raised at the QRQC meeting of the team %s."
+msgstr "Sollevato durante la riunione QRQC del team %s."
+
+msgid "Record in the register"
+msgstr "Registra nel registro"
+
+msgid "Remove this objective of the week?"
+msgstr "Rimuovere questo obiettivo della settimana?"
+
+msgid "Report an event"
+msgstr "Segnala un evento"
+
+msgid "Safe day"
+msgstr "Giorno sicuro"
+
+msgid "Safety"
+msgstr "Sicurezza"
+
+#, php-format
+msgid "Safety cross of %s"
+msgstr "Croce della sicurezza di %s"
+
+msgid "Same spelling as in the register of accidents and incidents. Give the location, the work unit or both."
+msgstr "Stessa grafia del registro degli infortuni e degli incidenti. Indica il luogo, l'unità di lavoro o entrambi."
+
+msgid "Save the values"
+msgstr "Salva i valori"
+
+msgid "Settings of the board"
+msgstr "Impostazioni della lavagna"
+
+msgid "State of the objective"
+msgstr "Stato dell'obiettivo"
+
+#, php-format
+msgid "Step %1$d of %2$d: %3$s"
+msgstr "Fase %1$d di %2$d: %3$s"
+
+msgid "Stop following"
+msgstr "Non seguire più"
+
+msgid "Stop following this action on the board? The nonconformity is kept."
+msgstr "Non seguire più questa azione sulla lavagna? La non conformità viene mantenuta."
+
+msgid "Target met"
+msgstr "Target raggiunto"
+
+msgid "Target missed"
+msgstr "Target mancato"
+
+#, php-format
+msgid "Target: %1$s, %2$s"
+msgstr "Target: %1$s, %2$s"
+
+msgid "Team QRQC board"
+msgid_plural "Team QRQC boards"
+msgstr[0] "Lavagna QRQC di team"
+msgstr[1] "Lavagne QRQC di team"
+
+msgid "Team QRQC boards"
+msgstr "Lavagne QRQC di team"
+
+msgid "The GLPI group of the team members."
+msgstr "Il gruppo GLPI dei membri del team."
+
+msgid "The action is recorded as a nonconformity attached to ISO 45001, followed here until its effectiveness is verified."
+msgstr "L'azione è registrata come non conformità collegata a ISO 45001, seguita qui fino alla verifica della sua efficacia."
+
+msgid "The actions of the board are nonconformities: ask for the right to read them."
+msgstr "Le azioni della lavagna sono non conformità: chiedi il diritto di consultarle."
+
+msgid "The board of the team for the week, read aloud during the meeting: the safety cross of the month, the objectives of the week, the indicator of each working day and the actions still open."
+msgstr "La lavagna del team per la settimana, letta ad alta voce durante la riunione: la croce della sicurezza del mese, gli obiettivi della settimana, l'indicatore di ogni giorno lavorativo e le azioni ancora aperte."
+
+msgid "The measured objective of the management system that this indicator serves (quality, environment, health and safety)."
+msgstr "L'obiettivo misurato del sistema di gestione a cui serve questo indicatore (qualità, ambiente, salute e sicurezza)."
+
+msgid "The safety cross shows the accidents and incidents recorded at this location."
+msgstr "La croce della sicurezza mostra gli infortuni e gli incidenti registrati in questo luogo."
+
+msgid "This week"
+msgstr "Questa settimana"
+
+msgid "Validate each safe day with one click, record an accident, a near miss or a dangerous situation without any name, give up to three objectives, enter the value of the day and follow the actions until their effectiveness is verified. Events go to the register of accidents and incidents, actions are nonconformities: nothing is entered twice."
+msgstr "Convalida ogni giorno sicuro con un clic, registra un infortunio, un quasi infortunio o una situazione pericolosa senza alcun nome, indica fino a tre obiettivi, inserisci il valore del giorno e segui le azioni fino alla verifica della loro efficacia. Gli eventi vanno nel registro degli infortuni e degli incidenti, le azioni sono non conformità: nulla viene inserito due volte."
+
+msgid "Values of the week compared with the target"
+msgstr "Valori della settimana confrontati con il target"
+
+#, php-format
+msgid "Week %1$s, from %2$s to %3$s"
+msgstr "Settimana %1$s, dal %2$s al %3$s"
+
+msgid "Weeks"
+msgstr "Settimane"
+
+msgid "What happened, in a few words"
+msgstr "Cosa è successo, in poche parole"
+
+msgid "You can read this board but not change it."
+msgstr "Puoi consultare questa lavagna ma non modificarla."
+
+msgid "You cannot change this action."
+msgstr "Non puoi modificare questa azione."
+
+msgid "You cannot change this board."
+msgstr "Non puoi modificare questa lavagna."
+
+msgid "You cannot create a nonconformity."
+msgstr "Non puoi creare una non conformità."
+
+msgid "You cannot read the register of accidents and incidents: the cross only shows the safe days."
+msgstr "Non puoi consultare il registro degli infortuni e degli incidenti: la croce mostra solo i giorni sicuri."
+
+msgid "You cannot record an event in the register."
+msgstr "Non puoi registrare un evento nel registro."
+
+msgid "click to cancel"
+msgstr "clicca per annullare"
+
+msgid "click to validate a safe day"
+msgstr "clicca per convalidare un giorno sicuro"
