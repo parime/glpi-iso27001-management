@@ -262,13 +262,19 @@ class Menu extends CommonGLPI
      */
     public static function showSection(string $active, ?string $legacyActive = null): void
     {
+        $page = $legacyActive ?? $active;
+        $parent = Sections::locate($page)['parent'] ?? $active;
+        self::showSectionTabs($page, $parent);
+        // Issue #1818 : mention « Parc limité aux statuts : ... » sur les pages filtrées du parc.
+        if ($parent === AssetSecurity::class) {
+            ActiveFleet::showNotice($page);
+        }
+    }
+
+    private static function showSectionTabs(string $active, string $parent): void
+    {
         global $CFG_GLPI;
 
-        $fallback = $active;
-        if ($legacyActive !== null) {
-            $active = $legacyActive;
-        }
-        $parent = Sections::locate($active)['parent'] ?? $fallback;
         if (!class_exists($parent)) {
             return;
         }
