@@ -172,4 +172,14 @@ final class SupplierSecNumCloudTest extends GrcmanagerIntegrationTestCase
         FrameworkConfig::setEnabled(FrameworkSelection::SECNUMCLOUD, false);
         $this->assertSame(0, SupplierSecNumCloud::openAlertTickets('2028-06-01'), 'Référentiel désactivé.');
     }
+
+    public function testPurgedSupplierForgetsItsQualification(): void
+    {
+        $supplier = $this->createSupplier('PhpUnitDemo cloud purge');
+        $this->assertSame('', SupplierSecNumCloud::save($supplier, true, '2027-03-01', ''));
+        $this->assertNotSame([], $this->row($supplier));
+
+        $this->assertTrue((new Supplier())->delete(['id' => $supplier], true));
+        $this->assertSame([], $this->row($supplier));
+    }
 }

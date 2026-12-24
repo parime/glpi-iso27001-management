@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use CommonDBTM;
 use CommonGLPI;
 use CommonITILObject;
 use CronTask;
@@ -53,8 +54,6 @@ class SupplierSecNumCloud extends CommonGLPI
     public const RIGHTNAME = SupplierRisk::RIGHTNAME;
 
     public const CRON_NAME = 'secnumcloudexpiry';
-
-    public static $rightname = SupplierRisk::RIGHTNAME;
 
     public static function getTypeName($nb = 0)
     {
@@ -340,6 +339,20 @@ class SupplierSecNumCloud extends CommonGLPI
         }
 
         return $count;
+    }
+
+    /**
+     * Hooks::ITEM_PURGE (hook.php) : un fournisseur supprimé définitivement emporte sa qualification
+     * SecNumCloud (le ticket d'alerte éventuel reste, c'est un ticket ordinaire).
+     */
+    public static function forgetSupplier(CommonDBTM $item): void
+    {
+        global $DB;
+
+        if (!$item instanceof Supplier || !$DB->tableExists(SupplierSecNumCloudTables::QUALIFICATIONS)) {
+            return;
+        }
+        $DB->delete(SupplierSecNumCloudTables::QUALIFICATIONS, ['suppliers_id' => (int) $item->getID()]);
     }
 
     private static function ticketOpen(int $ticketId): bool
