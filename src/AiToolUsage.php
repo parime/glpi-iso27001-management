@@ -239,7 +239,7 @@ final class AiToolUsage extends CommonGLPI
         $entityWhere = array_values(array_filter(
             [
                 getEntitiesRestrictCriteria('glpi_items_softwareversions', '', '', false),
-                getEntitiesRestrictCriteria('glpi_computers', '', '', true),
+                getEntitiesRestrictCriteria('glpi_computers', '', '', false),
             ],
             static fn (array $criteria): bool => $criteria !== []
         ));
