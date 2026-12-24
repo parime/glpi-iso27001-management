@@ -134,7 +134,10 @@ class EnergyIndicator extends EnergyIndicatorBase
         }
         $merged = $input + ($isAdd ? [] : $this->fields);
         $errors = [
-            Rules::ERROR_MEASURE_FUTURE        => __('The date of the measurement cannot be in the future.', 'grcmanager'),
+            Rules::ERROR_MEASURE_FUTURE        => __(
+                'The date of the measurement cannot be in the future.',
+                'grcmanager'
+            ),
             Rules::ERROR_VALUE_WITHOUT_DATE    => __('Give the date of the measurement with its value.', 'grcmanager'),
             Rules::ERROR_DATE_WITHOUT_VALUE    => __('Give the value of the measurement with its date.', 'grcmanager'),
             Rules::ERROR_OUT_OF_RANGE          => __('This value is too large.', 'grcmanager'),
