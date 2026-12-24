@@ -464,7 +464,7 @@ class CraProduct extends CraProductBase
         return $policy === ''
             ? ['state' => 'warning', 'url' => '',
                 'label' => sprintf(__('Reporting contact: %s; no disclosure policy given', 'grcmanager'), $contact)]
-            : ['state' => 'ok', 'url' => $policy,
+            : ['state' => 'ok', 'url' => Rules::isPolicyUrl($policy) ? $policy : '',
                 'label' => sprintf(__('Reporting contact: %s; disclosure policy given', 'grcmanager'), $contact)];
     }
 
