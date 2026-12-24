@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Config\Tab\FrameworksTab;
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\FrameworkMapping;
+use GlpiPlugin\Grcmanager\Services\Control\CisoAssistantLibrary;
 use GlpiPlugin\Grcmanager\Services\Mapping\FrameworkCodes;
 use GlpiPlugin\Grcmanager\Services\Mapping\FrameworkMappingCsv;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
@@ -42,7 +43,8 @@ use Session;
  * correspondances d'une exigence et le détail d'une table sont dans la rubrique « Réglementations »
  * (front/frameworkmapping.php), la configuration ne garde que les réglages. Droits de la rubrique
  * « Réglementations » : lecture pour voir, création pour importer, suppression définitive pour
- * supprimer.
+ * supprimer. Issue #1811 : une table de correspondance CISO Assistant (YAML) est aussi acceptée
+ * (CisoAssistantLibrary::parseMapping), sa licence reprise si le champ est laissé vide.
  */
 final class FrameworkMappingBlock extends ConfigBlock
 {
@@ -135,20 +137,34 @@ final class FrameworkMappingBlock extends ConfigBlock
             default             => '',
         };
         $file = $_FILES['mapping_file'] ?? null;
+        // Issue #1811 : jusqu'à 5 Mo pour une table CISO Assistant, 2 Mo pour les autres formats.
         $uploaded = is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK
-            && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= 2 * 1024 * 1024;
-        if ($error === '' && !$uploaded) {
-            $error = __('Choose a CSV or OSCAL file of 2 MB at most.', 'grcmanager');
+            && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= CisoAssistantLibrary::MAX_SIZE;
+        $content = $uploaded && $error === '' ? (string) file_get_contents((string) $file['tmp_name']) : '';
+        $ciso = $content !== '' && CisoAssistantLibrary::looksLikeLibrary($content);
+        if ($error === '' && (!$uploaded || (!$ciso && strlen($content) > 2 * 1024 * 1024))) {
+            $error = __('Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO Assistant).', 'grcmanager');
         }
         if ($error !== '') {
             Session::addMessageAfterRedirect(htmlescape($error), false, ERROR);
             Html::redirect(self::url());
         }
-        $content = (string) file_get_contents((string) $file['tmp_name']);
         $filename = (string) ($file['name'] ?? '');
         $sourceReference = mb_substr(trim((string) ($_POST['source_reference'] ?? '')), 0, 255);
-        $oscal = OscalDocumentReader::detect($content, $filename) !== '';
-        if ($oscal) {
+        $licence = mb_substr(trim((string) ($_POST['licence'] ?? '')), 0, 255);
+        $oscal = !$ciso && OscalDocumentReader::detect($content, $filename) !== '';
+        if ($ciso) {
+            // Issue #1811 : table CISO Assistant ; exigences reconnues par leur urn ou sa fin.
+            $parsed = CisoAssistantLibrary::parseMapping(
+                $content,
+                FrameworkCodes::codes($source),
+                FrameworkCodes::codes($target),
+                FrameworkCodes::oscalIds($source),
+                FrameworkCodes::oscalIds($target)
+            );
+            $sourceReference = $sourceReference !== '' ? $sourceReference : $parsed['title'];
+            $licence = $licence !== '' ? $licence : mb_substr($parsed['copyright'], 0, 255);
+        } elseif ($oscal) {
             // Lot 3 : table publiée au format OSCAL (JSON, XML ou YAML), validée contre le schéma officiel.
             $parsed = OscalMappingImport::parse(
                 $content,
@@ -181,7 +197,7 @@ final class FrameworkMappingBlock extends ConfigBlock
             'source_framework' => $source,
             'target_framework' => $target,
             'source_reference' => $sourceReference,
-            'licence'          => mb_substr(trim((string) ($_POST['licence'] ?? '')), 0, 255),
+            'licence'          => $licence,
             'comment'          => trim((string) ($_POST['comment'] ?? '')),
         ];
         $_SESSION[self::SESSION_KEY] = [
@@ -192,6 +208,7 @@ final class FrameworkMappingBlock extends ConfigBlock
             'view'     => [
                 'token'            => $token,
                 'oscal'            => $oscal,
+                'ciso'             => $ciso,
                 'name'             => $name,
                 'source'           => $available[$source],
                 'target'           => $available[$target],
@@ -294,6 +311,18 @@ final class FrameworkMappingBlock extends ConfigBlock
             ),
             FrameworkMappingCsv::ERROR_TOO_MANY_ROWS        => sprintf(
                 __('More than %s pairs: the following lines were not read.', 'grcmanager'),
+                $detail
+            ),
+            // Issue #1811 : table CISO Assistant (motifs de lecture communs à l'import de référentiel).
+            CisoAssistantLibrary::ERROR_TOO_LARGE, CisoAssistantLibrary::ERROR_INVALID_YAML,
+            CisoAssistantLibrary::ERROR_TOO_DEEP, CisoAssistantLibrary::ERROR_NOT_LIBRARY,
+            CisoAssistantLibrary::ERROR_NO_MAPPING => CustomFramework::errorLabel($reason, $detail),
+            CisoAssistantLibrary::ERROR_NOT_RELATED => __(
+                'Relationship "not_related": the file says there is no link.',
+                'grcmanager'
+            ),
+            CisoAssistantLibrary::ERROR_UNKNOWN_RELATIONSHIP => sprintf(
+                __('Unknown relationship: %s (expected: equal, subset, superset or intersect).', 'grcmanager'),
                 $detail
             ),
             // Lot 3 : table OSCAL.

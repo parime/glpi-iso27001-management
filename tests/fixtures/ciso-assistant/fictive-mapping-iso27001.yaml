@@ -1,0 +1,42 @@
+# Table de correspondance CISO Assistant FICTIVE (issue #1811), écrite pour les tests au format v2.
+urn: urn:example:risk:library:mapping-fictive-and-iso27001-2022
+locale: en
+ref_id: mapping-fictive-and-iso27001-2022
+name: Fictive <-> ISO/IEC 27001:2022
+description: Fictive mapping written for the tests of the plugin.
+copyright: Fictive Org (test data)
+version: 1
+provider: Fictive Org
+packager: example
+objects:
+  requirement_mapping_sets:
+    - urn: urn:example:risk:req_mapping_set:fictive-and-iso27001-2022
+      ref_id: fictive-and-iso27001-2022
+      name: Fictive -> ISO/IEC 27001:2022
+      source_framework_urn: urn:example:risk:framework:fictive
+      target_framework_urn: urn:intuitem:risk:framework:iso27001-2022
+      requirement_mappings:
+        - source_requirement_urn: urn:example:risk:req_node:fictive:gov-1
+          target_requirement_urn: urn:intuitem:risk:req_node:iso27001-2022:a.5.1
+          relationship: equal
+        - source_requirement_urn: urn:example:risk:req_node:fictive:gov-1
+          target_requirement_urn: urn:intuitem:risk:req_node:iso27001-2022:5.2
+          relationship: intersect
+        - source_requirement_urn: urn:example:risk:req_node:fictive:ops-1
+          target_requirement_urn: urn:intuitem:risk:req_node:iso27001-2022:a.8.13
+          relationship: subset
+        - source_requirement_urn: urn:example:risk:req_node:fictive:ops-1
+          target_requirement_urn: urn:intuitem:risk:req_node:iso27001-2022:a.5.2
+          relationship: not_related
+    - urn: urn:example:risk:req_mapping_set:iso27001-2022-and-fictive
+      ref_id: iso27001-2022-and-fictive
+      name: ISO/IEC 27001:2022 -> Fictive
+      source_framework_urn: urn:intuitem:risk:framework:iso27001-2022
+      target_framework_urn: urn:example:risk:framework:fictive
+      requirement_mappings:
+        - source_requirement_urn: urn:intuitem:risk:req_node:iso27001-2022:a.5.1
+          target_requirement_urn: urn:example:risk:req_node:fictive:gov-1
+          relationship: equal
+        - source_requirement_urn: urn:intuitem:risk:req_node:iso27001-2022:a.8.13
+          target_requirement_urn: urn:example:risk:req_node:fictive:ops-1
+          relationship: superset
