@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
+use GlpiPlugin\Grcmanager\ActiveFleet;
 use GlpiPlugin\Grcmanager\AdSecurityAudit;
 use GlpiPlugin\Grcmanager\AssetSecurity;
 use GlpiPlugin\Grcmanager\BackupCoverage;
@@ -124,6 +125,12 @@ final class AssetSecuritySection extends AbstractSection
                 ),
             ],
         ];
+    }
+
+    /** Issue #1818 : « Parc limité aux statuts : ... » sur les pages qui comptent le parc. */
+    public static function showPageNotice(string $page): void
+    {
+        ActiveFleet::showNotice($page);
     }
 
     public static function pages(): array
