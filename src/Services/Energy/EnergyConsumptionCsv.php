@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Energy;
 
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalIndicatorRules as NumberRules;
+use GlpiPlugin\Grcmanager\Services\Export\HeaderedCsvReader;
 
 /**
  * Issue #1812, lot 3 : lecture d'un fichier CSV de relevés de consommation d'énergie, sans accès à
@@ -67,76 +68,22 @@ final class EnergyConsumptionCsv
      */
     public static function parse(string $content, string $today): array
     {
-        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content) ?? $content;
-        $lines = preg_split('/\r\n|\r|\n/', $content) ?: [];
-        $rows = [];
-        $errors = [];
-        $columns = null;
-        $delimiter = ';';
-        foreach ($lines as $index => $line) {
-            $number = $index + 1;
-            if (trim($line) === '') {
-                continue;
-            }
-            if ($columns === null) {
-                $delimiter = substr_count($line, ';') >= substr_count($line, ',') ? ';' : ',';
-                $columns = self::mapHeader(str_getcsv($line, $delimiter, '"', ''));
-                $required = ['period_start', 'period_end', 'quantity', 'unit'];
-                if (array_diff($required, $columns) !== []) {
-                    $errors[] = ['line' => $number, 'message' => 'missing_columns'];
-                    break;
-                }
-                continue;
-            }
-            $values = [];
-            foreach (str_getcsv($line, $delimiter, '"', '') as $position => $value) {
-                if (isset($columns[$position]) && $columns[$position] !== '') {
-                    $values[$columns[$position]] = trim((string) $value);
-                }
-            }
-            $row = self::buildRow($values, $number, $today);
-            if (is_string($row)) {
-                $errors[] = ['line' => $number, 'message' => $row];
-            } else {
-                $rows[] = $row;
-            }
-        }
-        if ($columns === null) {
-            $errors[] = ['line' => 1, 'message' => 'empty'];
-        }
-
-        return ['rows' => $rows, 'errors' => $errors];
+        return HeaderedCsvReader::read(
+            $content,
+            self::HEADERS,
+            ['period_start', 'period_end', 'quantity', 'unit'],
+            static fn (array $values, int $number): array|string => self::buildRow($values, $number, $today)
+        );
     }
 
     /** Énergie reconnue (clé ou écriture courante, en français ou en anglais) ; sinon « autre ». */
     public static function energy(string $value): string
     {
-        $slug = self::slug($value);
+        $slug = HeaderedCsvReader::slug($value);
 
         return in_array($slug, EnergyUseRules::ENERGIES, true)
             ? $slug
             : (self::ENERGY_ALIASES[$slug] ?? EnergyUseRules::ENERGY_OTHER);
-    }
-
-    /**
-     * @param list<?string> $header
-     * @return array<int, string> position => clé reconnue ('' si inconnue)
-     */
-    private static function mapHeader(array $header): array
-    {
-        $columns = [];
-        foreach ($header as $position => $label) {
-            $label = self::slug((string) $label);
-            $columns[$position] = '';
-            foreach (self::HEADERS as $key => $aliases) {
-                if (in_array($label, $aliases, true)) {
-                    $columns[$position] = $key;
-                    break;
-                }
-            }
-        }
-
-        return $columns;
     }
 
     /**
@@ -147,8 +94,8 @@ final class EnergyConsumptionCsv
      */
     private static function buildRow(array $values, int $number, string $today): array|string
     {
-        $start = self::parseDate($values['period_start'] ?? '');
-        $end = self::parseDate($values['period_end'] ?? '');
+        $start = HeaderedCsvReader::date($values['period_start'] ?? '');
+        $end = HeaderedCsvReader::date($values['period_end'] ?? '');
         if ($start === false || $end === false) {
             return 'invalid_date';
         }
@@ -177,36 +124,5 @@ final class EnergyConsumptionCsv
             'asset'        => mb_substr($values['asset'] ?? '', 0, 255),
             'comment'      => mb_substr($values['comment'] ?? '', 0, 2000),
         ];
-    }
-
-    /**
-     * @return string|null|false date AAAA-MM-JJ, null si vide, false si invalide
-     */
-    private static function parseDate(string $value): string|null|false
-    {
-        $value = trim($value);
-        if ($value === '') {
-            return null;
-        }
-        if (preg_match('#^(\d{4})-(\d{2})-(\d{2})$#', $value, $m) === 1) {
-            [$year, $month, $day] = [(int) $m[1], (int) $m[2], (int) $m[3]];
-        } elseif (preg_match('#^(\d{2})/(\d{2})/(\d{4})$#', $value, $m) === 1) {
-            [$year, $month, $day] = [(int) $m[3], (int) $m[2], (int) $m[1]];
-        } else {
-            return false;
-        }
-
-        return checkdate($month, $day, $year) ? sprintf('%04d-%02d-%02d', $year, $month, $day) : false;
-    }
-
-    private static function slug(string $value): string
-    {
-        $value = mb_strtolower(trim($value));
-        $value = strtr($value, [
-            'é' => 'e', 'è' => 'e', 'ê' => 'e', 'à' => 'a', 'â' => 'a', 'ô' => 'o', 'î' => 'i', 'ï' => 'i',
-            'û' => 'u', 'ù' => 'u', 'ç' => 'c',
-        ]);
-
-        return trim((string) preg_replace('/[^a-z0-9]+/', '_', $value), '_');
     }
 }

@@ -21,7 +21,6 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
 use Computer;
-use Document_Item;
 use Enclosure;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\DBAL\QuerySubQuery;
@@ -33,11 +32,12 @@ use GlpiPlugin\Grcmanager\Services\Energy\EnergyUseRules;
 use GlpiPlugin\Grcmanager\Services\Energy\Iso50001ClauseCatalog;
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalAspectRules as AspectRules;
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalIndicatorRules as NumberRules;
+use GlpiPlugin\Grcmanager\Traits\DocumentLogTabsTrait;
 use GlpiPlugin\Grcmanager\Traits\Iso50001ScopedTrait;
+use GlpiPlugin\Grcmanager\Traits\LinkedAssetTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
 use Html;
 use Location;
-use Log;
 use NetworkEquipment;
 use PassiveDCEquipment;
 use PDU;
@@ -60,7 +60,9 @@ use Rack;
  */
 class EnergyConsumption extends EnergyConsumptionBase
 {
+    use DocumentLogTabsTrait;
     use Iso50001ScopedTrait;
+    use LinkedAssetTrait;
     use QualityRegisterTrait;
 
     public const RIGHTNAME = SectionRights::ENERGY;
@@ -136,19 +138,6 @@ class EnergyConsumption extends EnergyConsumptionBase
             Rules::SOURCE_MANUAL => __('Entered by hand', 'grcmanager'),
             Rules::SOURCE_CSV    => __('CSV import', 'grcmanager'),
         ];
-    }
-
-    /**
-     * Éléments du parc que la session peut lire (choix de la fiche).
-     *
-     * @return list<string>
-     */
-    public static function readableItemtypes(): array
-    {
-        return array_values(array_filter(
-            self::ITEMTYPES,
-            static fn (string $itemtype): bool => (bool) $itemtype::canView()
-        ));
     }
 
     // ------------------------------------------------------------------
@@ -254,43 +243,6 @@ class EnergyConsumption extends EnergyConsumptionBase
         }
 
         return $input;
-    }
-
-    /**
-     * Élément du parc : gardé s'il est inchangé, sinon accepté seulement s'il est d'un type prévu et
-     * lisible par la session ; vidé autrement.
-     *
-     * @param array<string, mixed> $input
-     * @return array<string, mixed>
-     */
-    private function checkLinkedItem(array $input): array
-    {
-        if (!array_key_exists('itemtype', $input) && !array_key_exists('items_id', $input)) {
-            return $input;
-        }
-        $itemtype = (string) ($input['itemtype'] ?? $this->fields['itemtype'] ?? '');
-        $itemsId = (int) ($input['items_id'] ?? $this->fields['items_id'] ?? 0);
-        $kept = $itemtype === (string) ($this->fields['itemtype'] ?? '')
-            && $itemsId === (int) ($this->fields['items_id'] ?? 0);
-        if (!$kept && self::readableItem($itemtype, $itemsId) === null) {
-            $itemsId = 0;
-        }
-        $input['itemtype'] = $itemsId > 0 ? $itemtype : '';
-        $input['items_id'] = $itemsId;
-
-        return $input;
-    }
-
-    /** Élément du parc de la liste ITEMTYPES, lisible par la session ; null sinon. */
-    private static function readableItem(string $itemtype, int $itemsId): ?CommonDBTM
-    {
-        if (!in_array($itemtype, self::ITEMTYPES, true) || FormPreset::readableId($itemtype, $itemsId) === 0) {
-            return null;
-        }
-        $item = new $itemtype();
-        $item->getFromDB($itemsId);
-
-        return $item;
     }
 
     /**
@@ -477,16 +429,6 @@ class EnergyConsumption extends EnergyConsumptionBase
     // Fiche
     // ------------------------------------------------------------------
 
-    public function defineTabs($options = [])
-    {
-        $tabs = [];
-        $this->addDefaultFormTab($tabs)
-            ->addStandardTab(Document_Item::class, $tabs, $options)
-            ->addStandardTab(Log::class, $tabs, $options);
-
-        return $tabs;
-    }
-
     public function showForm($ID, array $options = [])
     {
         $this->initForm($ID, $options);
@@ -627,7 +569,7 @@ class EnergyConsumption extends EnergyConsumptionBase
         ])->current();
 
         return [
-            'total'        => countElementsInTable($table, $scope),
+            'total'        => EntityPerimeter::count($table),
             'recent_kwh'   => self::recentKwh([]),
             'uses_without' => self::significantUsesWithoutReading(),
             'last_end'     => (string) ($last['last_end'] ?? ''),
@@ -641,23 +583,15 @@ class EnergyConsumption extends EnergyConsumptionBase
      */
     public static function recentKwh(array $where): float
     {
-        global $DB;
-
         if (!self::canView()) {
             return 0.0;
         }
-        $table = self::getTable();
-        $row = $DB->request([
-            'SELECT' => ['SUM' => 'kwh AS total'],
-            'FROM'   => $table,
-            'WHERE'  => array_merge(
-                $where,
-                ['period_end' => ['>=', self::recentStart()]],
-                EntityPerimeter::criteria($table)
-            ),
-        ])->current();
 
-        return (float) ($row['total'] ?? 0);
+        return EntityPerimeter::sum(
+            self::getTable(),
+            'kwh',
+            array_merge($where, ['period_end' => ['>=', self::recentStart()]])
+        );
     }
 
     /** Usages significatifs lisibles sans relevé fini dans les 12 derniers mois. */
