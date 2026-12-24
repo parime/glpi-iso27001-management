@@ -273,6 +273,14 @@ class Policy extends PolicyBase
             'datatype' => 'string',
         ];
 
+        // Issue #1783 (lots 2 et 3) : type du catalogue et classification de confidentialité.
+        $libraryOptions = [12 => ['policy_type', __('Type of policy', 'grcmanager')]];
+        $libraryOptions[13] = ['confidentiality', __('Confidentiality', 'grcmanager')];
+        foreach ($libraryOptions as $optionId => [$field, $label]) {
+            $tab[] = ['id' => $optionId, 'table' => $this->getTable(), 'field' => $field, 'name' => $label]
+                + ['datatype' => 'specific'];
+        }
+
         // Issue #1505 (lot 2) : normes rattachées (recherche, colonne et exports).
         array_push($tab, ...ItemStandardSearch::optionsFor(self::class));
 
@@ -299,6 +307,12 @@ class Policy extends PolicyBase
         }
         if ($field === 'procedure_domain') {
             return htmlescape(OperatingProcedure::domainLabel((string) ($values[$field] ?? '')));
+        }
+        if ($field === 'policy_type') {
+            return htmlescape(PolicyCatalog::typeLabel((string) ($values[$field] ?? '')));
+        }
+        if ($field === 'confidentiality') {
+            return htmlescape(PolicyLibraryFields::confidentialityLabel((string) ($values[$field] ?? '')));
         }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
@@ -331,6 +345,12 @@ class Policy extends PolicyBase
                 OperatingProcedure::domainChoices((string) $options['value']),
                 $options
             );
+        }
+        if ($field === 'policy_type') {
+            return Dropdown::showFromArray($name, PolicyCatalog::typeChoices((string) $options['value']), $options);
+        }
+        if ($field === 'confidentiality') {
+            return Dropdown::showFromArray($name, PolicyLibraryFields::confidentialityLabels(), $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);
@@ -471,6 +491,8 @@ class Policy extends PolicyBase
         if (array_key_exists('approval_quorum', $input)) {
             $input['approval_quorum'] = PolicyApprovalRules::sanitizeQuorum($input['approval_quorum']);
         }
+        // Issue #1783 (lots 2 à 4) : type, classification et journal de consultation.
+        $input = PolicyLibraryFields::prepareInput($input);
         // Issue #775 : seule une procédure d'exploitation a un domaine.
         if (
             $this->isNewItem()
@@ -733,6 +755,8 @@ class Policy extends PolicyBase
         ItemStandard::forget(static::class, (int) $this->getID());
         PolicyAcknowledgement::purgePolicy($this->getID());
         PolicyVersion::purgePolicy($this->getID());
+        // Issue #1783 (lot 4) : journal de consultation (données personnelles).
+        PolicyConsultation::purgePolicy((int) $this->getID());
         // Issue #703 : plus citée par le registre NIS2 Italia - ACN.
         AcnRequirement::forgetPolicy((int) $this->getID());
         // Issues #879 et #545 : liens aux mesures de la SoA et trace de l'import d'un modèle.
@@ -768,6 +792,7 @@ class Policy extends PolicyBase
             'categories'     => self::getCategories(),
             // Issue #1783 : code court de la politique.
             'code_max_length' => PolicyLibraryRules::CODE_MAX_LENGTH,
+        ] + PolicyLibraryFields::formData($this->fields) + [
             'category'       => $category,
             'domains'        => OperatingProcedure::domainChoices($domain),
             'domain'         => $domain,

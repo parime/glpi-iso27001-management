@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1783 (lots 2 à 4) : champs de la fiche d'une politique pour « Mes politiques » : type du
+   catalogue, classification de confidentialité, journal de consultation. Inclus par policy_form. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+{{ fields.dropdownArrayField('policy_type', library_type, library_types, __('Type of policy', 'grcmanager'), {
+   'add_field_html': hints.hint(__('Groups the policy in the catalogue of "My policies" (information security, health and safety, human resources...). The list of types is set in the configuration of the plugin.', 'grcmanager')),
+}) }}
+{{ fields.dropdownArrayField('confidentiality', library_confidentiality, library_confidentialities, __('Confidentiality', 'grcmanager'), {
+   'add_field_html': hints.hint(__('Who can see the policy in "My policies". Public: every person logged in to the entity, even without a distribution. Internal: the people who received its current distribution. Restricted: those people and the policy managers (its owner and the people who can edit policies).', 'grcmanager')),
+}) }}
+{{ fields.checkboxField('log_consultations', library_log, __('Log consultations', 'grcmanager'), {
+   'add_field_html': hints.hint(__('Records who opens the policy in "My policies", and when, in the "Consultation log" tab of the policy, readable by the policy managers. These are personal data: tick it only for a sensitive policy, and tell the readers. Nothing is recorded while the box is unticked.', 'grcmanager')),
+}) }}

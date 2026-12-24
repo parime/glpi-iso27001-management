@@ -26,11 +26,19 @@ namespace GlpiPlugin\Grcmanager\Services\Policy;
  * - Code : court (POL-SI-001), lettres, chiffres, tiret, point, tiret bas et barre oblique ; vide
  *   permis (aucun code). L'unicité (par entité, sans tenir compte de la casse) est vérifiée par la
  *   politique, avec la base.
- * - Recherche : par code et par nom, sans tenir compte de la casse ni des accents. Elle ne porte
- *   QUE sur la liste déjà filtrée par public (PolicyLibrary::getEntries()) : résultats, compteurs
- *   et suggestions sont calculés sur cette liste, jamais sur l'ensemble des politiques.
+ * - Recherche : par code, par nom et (lot 2) dans le texte approuvé figé, sans tenir compte de la
+ *   casse ni des accents. Elle ne porte QUE sur la liste déjà filtrée par public
+ *   (PolicyLibrary::getEntries()) : résultats, compteurs et suggestions sont calculés sur cette
+ *   liste, jamais sur l'ensemble des politiques. Les politiques trouvées par leur code ou leur nom
+ *   passent avant celles trouvées seulement dans leur texte ; pour ces dernières, un extrait du
+ *   passage trouvé (texte brut découpé, échappé par le gabarit) montre le terme.
  * - État de l'accusé : confirmé (avec sa date), à confirmer (campagne ouverte), non confirmé
- *   (campagne close sans confirmation).
+ *   (campagne close sans confirmation) ; « pour information » quand la politique est montrée sans
+ *   avoir été diffusée à la personne (lot 3).
+ * - Classification de confidentialité (lot 3), qui décide qui voit la politique en bibliothèque :
+ *   publique (toute personne connectée de l'entité, même sans diffusion), interne (destinataires
+ *   de la diffusion en vigueur : comportement du lot 1, valeur par défaut), restreinte
+ *   (destinataires et gestionnaires de la politique).
  */
 final class PolicyLibraryRules
 {
@@ -39,9 +47,24 @@ final class PolicyLibraryRules
     public const ACK_CONFIRMED = 'confirmed';
     public const ACK_TO_CONFIRM = 'to_confirm';
     public const ACK_NOT_CONFIRMED = 'not_confirmed';
+    /** Issue #1783 (lot 3) : politique montrée sans diffusion à la personne (aucun accusé attendu). */
+    public const ACK_NOT_SENT = 'not_sent';
+
+    /** Issue #1783 (lot 3) : classification de confidentialité d'une politique. */
+    public const CONFIDENTIALITY_PUBLIC = 'public';
+    public const CONFIDENTIALITY_INTERNAL = 'internal';
+    public const CONFIDENTIALITY_RESTRICTED = 'restricted';
+
+    /** @var list<string> */
+    public const CONFIDENTIALITIES = [
+        self::CONFIDENTIALITY_PUBLIC, self::CONFIDENTIALITY_INTERNAL, self::CONFIDENTIALITY_RESTRICTED,
+    ];
 
     /** Longueur maximale de la recherche saisie (au-delà, coupée). */
     public const QUERY_MAX_LENGTH = 100;
+
+    /** Issue #1783 (lot 2) : nombre de caractères gardés de part et d'autre du terme trouvé. */
+    public const EXCERPT_RADIUS = 90;
 
     private const CODE_PATTERN = '#^[A-Za-z0-9][A-Za-z0-9._/-]*$#';
 
@@ -72,6 +95,31 @@ final class PolicyLibraryRules
         return mb_substr($query, 0, self::QUERY_MAX_LENGTH);
     }
 
+    /** Classification enregistrée : une valeur connue, interne sinon (comportement du lot 1). */
+    public static function sanitizeConfidentiality(mixed $value): string
+    {
+        return in_array($value, self::CONFIDENTIALITIES, true) ? (string) $value : self::CONFIDENTIALITY_INTERNAL;
+    }
+
+    /**
+     * Issue #1783 (lot 3) : la politique est-elle visible en bibliothèque pour cette personne ?
+     * La personne destinataire de la diffusion en vigueur la voit toujours ; sinon, seulement une
+     * politique publique (personne connectée de l'entité) ou restreinte (gestionnaire). Une politique
+     * interne reste réservée aux destinataires.
+     */
+    public static function isVisible(string $confidentiality, bool $recipient, bool $inEntity, bool $manager): bool
+    {
+        if ($recipient) {
+            return true;
+        }
+
+        return match (self::sanitizeConfidentiality($confidentiality)) {
+            self::CONFIDENTIALITY_PUBLIC     => $inEntity,
+            self::CONFIDENTIALITY_RESTRICTED => $manager,
+            default                          => false,
+        };
+    }
+
     /**
      * État de l'accusé de la personne pour la campagne en vigueur.
      */
@@ -85,33 +133,135 @@ final class PolicyLibraryRules
     }
 
     /**
-     * Filtre la liste (déjà réduite au public) par code et par nom. Une recherche vide rend la liste.
-     * Chaque mot doit se trouver dans le code ou dans le nom.
+     * Filtre la liste (déjà réduite au public) par code, par nom et par texte approuvé. Une
+     * recherche vide rend la liste. Chaque mot doit se trouver dans le code, le nom ou le texte ;
+     * les politiques dont le code ou le nom contient tous les mots passent en premier.
      *
-     * @template T of array{code: string, title: string}
+     * @template T of array{code: string, title: string, text?: string}
      * @param list<T> $entries
      * @return list<T>
      */
     public static function search(array $entries, string $query): array
     {
-        $words = array_values(array_filter(
-            explode(' ', self::fold(self::normalizeQuery($query))),
-            static fn (string $word): bool => $word !== ''
-        ));
+        $words = self::words($query);
         if ($words === []) {
             return $entries;
         }
 
-        return array_values(array_filter($entries, static function (array $entry) use ($words): bool {
-            $haystack = self::fold($entry['code'] . ' ' . $entry['title']);
-            foreach ($words as $word) {
-                if (!str_contains($haystack, $word)) {
-                    return false;
-                }
+        $byName = [];
+        $byText = [];
+        foreach ($entries as $entry) {
+            $name = self::fold($entry['code'] . "\n" . $entry['title']);
+            if (self::containsAll($name, $words)) {
+                $byName[] = $entry;
+                continue;
+            }
+            $text = self::fold($name . "\n" . (string) ($entry['text'] ?? ''));
+            if (self::containsAll($text, $words)) {
+                $byText[] = $entry;
+            }
+        }
+
+        return array_merge($byName, $byText);
+    }
+
+    /**
+     * Mots de la recherche, en minuscules sans accents.
+     *
+     * @return list<string>
+     */
+    public static function words(string $query): array
+    {
+        return array_values(array_filter(
+            explode(' ', self::fold(self::normalizeQuery($query))),
+            static fn (string $word): bool => $word !== ''
+        ));
+    }
+
+    /**
+     * Le texte contient-il un des mots de la recherche ? (sans tenir compte de la casse ni des accents)
+     */
+    public static function textMatches(string $text, string $query): bool
+    {
+        $folded = self::fold($text);
+        foreach (self::words($query) as $word) {
+            if (str_contains($folded, $word)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Issue #1783 (lot 2) : extrait du texte autour du premier mot de la recherche qui s'y trouve.
+     * Rendu en trois morceaux de texte brut (avant, terme tel qu'écrit dans le texte, après) : le
+     * gabarit les échappe et met le terme en évidence, sans aucun HTML venu du texte. Les blancs sont
+     * réduits à une espace ; un extrait coupé commence ou finit par « … ». Null si aucun mot n'est
+     * dans le texte.
+     *
+     * @return array{before: string, match: string, after: string}|null
+     */
+    public static function excerpt(string $text, string $query, int $radius = self::EXCERPT_RADIUS): ?array
+    {
+        $text = trim((string) preg_replace('/\s+/u', ' ', $text));
+        $words = self::words($query);
+        if ($text === '' || $words === []) {
+            return null;
+        }
+        $chars = mb_str_split($text);
+        // Texte replié caractère par caractère, avec la position d'origine de chaque caractère replié.
+        $folded = '';
+        $origin = [];
+        foreach ($chars as $index => $char) {
+            foreach (mb_str_split(self::fold($char)) as $part) {
+                $folded .= $part;
+                $origin[] = $index;
+            }
+        }
+        foreach ($words as $word) {
+            $position = mb_strpos($folded, $word);
+            if ($position === false) {
+                continue;
+            }
+            $start = $origin[$position];
+            $end = $origin[$position + mb_strlen($word) - 1] + 1;
+            $from = max(0, $start - $radius);
+            $to = min(count($chars), $end + $radius);
+            $before = implode('', array_slice($chars, $from, $start - $from));
+            $after = implode('', array_slice($chars, $end, $to - $end));
+            if ($from > 0) {
+                // Coupé au début : on repart au mot suivant.
+                $space = mb_strpos($before, ' ');
+                $before = '…' . ($space === false ? $before : mb_substr($before, $space + 1));
+            }
+            if ($to < count($chars)) {
+                $space = mb_strrpos($after, ' ');
+                $after = ($space === false ? $after : mb_substr($after, 0, $space)) . '…';
             }
 
-            return true;
-        }));
+            return [
+                'before' => $before,
+                'match'  => implode('', array_slice($chars, $start, $end - $start)),
+                'after'  => $after,
+            ];
+        }
+
+        return null;
+    }
+
+    /**
+     * @param list<string> $words
+     */
+    private static function containsAll(string $haystack, array $words): bool
+    {
+        foreach ($words as $word) {
+            if (!str_contains($haystack, $word)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**

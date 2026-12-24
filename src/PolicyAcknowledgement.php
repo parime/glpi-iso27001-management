@@ -938,7 +938,9 @@ class PolicyAcknowledgement extends CommonGLPI
 
     public static function canDownload(int $policyId, int $documentsId, int $usersId): bool
     {
-        if (!self::isInAudience($policyId, $usersId)) {
+        // Issue #1783 (lot 3) : aussi un lecteur de « Mes politiques » sans diffusion (politique
+        // publique de son entité, restreinte dont il est gestionnaire).
+        if (!self::isInAudience($policyId, $usersId) && !PolicyLibrary::isReadable($policyId, $usersId)) {
             return false;
         }
         // Issue #1783 : une politique retirée (archivée) n'est plus remise à son public.
