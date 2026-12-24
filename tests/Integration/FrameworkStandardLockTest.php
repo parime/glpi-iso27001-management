@@ -84,6 +84,7 @@ final class FrameworkStandardLockTest extends GrcmanagerIntegrationTestCase
                 FrameworkSelection::HDS      => StandardRules::ISO27001,
                 FrameworkSelection::ISO27017 => StandardRules::ISO27001,
                 FrameworkSelection::ISO27018 => StandardRules::ISO27001,
+                FrameworkSelection::SECNUMCLOUD => StandardRules::ISO27001,
             ],
             FrameworkConfig::lockedByStandard()
         );
