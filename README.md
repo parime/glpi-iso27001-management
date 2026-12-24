@@ -4,8 +4,8 @@
 
 <p align="center"><img src="logo.png" alt="GLPI GRC Manager" width="180"></p>
 
-> Plateforme de gouvernance, risque et conformité (GRC) et ISO 27001 générique, nativement
-> intégrée à GLPI.
+> Pilotez votre SMSI ISO 27001 et votre conformité NIS2, RGPD ou DORA directement dans GLPI :
+> risques, SoA, preuves, audits, incidents et vulnérabilités reliés à votre parc réel.
 
 🇫🇷 **Français** | [🇬🇧 English](README.en.md)
 
@@ -26,18 +26,35 @@ Pour découvrir tout le plugin écran par écran : [tutoriel](docs/TUTORIAL.md).
 
 ## Le problème
 
-GLPI sait exactement quels matériels, logiciels et systèmes composent votre organisation. Ce
-qu'il ne sait pas faire nativement, c'est répondre aux questions d'un responsable sécurité ou
-d'un auditeur ISO 27001 :
+GLPI sait exactement quels matériels, logiciels, contrats et fournisseurs composent votre
+organisation. Ce qu'il ne dit pas, c'est ce que demandent un RSSI ou un auditeur ISO 27001 :
 
-> **Quels sont les risques organisationnels (pas seulement techniques) de mon organisation, qui
-> les a acceptés et pourquoi, et suis-je conforme à l'Annexe A ?**
+> **Quels sont nos risques, pas seulement techniques, qui les a acceptés et pourquoi, quelles
+> mesures sont en place, et où est la preuve ?**
 
-**GLPI GRC Manager** couvre le risque organisationnel générique (clause 6.1.2/8.2 ISO 27001) :
-humain, processus, physique, tiers/fournisseur, avec acceptation, traitement, Déclaration
-d'Applicabilité (SoA), audits internes et actions correctives : et, depuis la v2.0, un véritable
-objet ITIL "Incident de sécurité" (absorbé du plugin jumeau glpi-security-incidents, désormais
-archivé), avec ses champs de classification ISO 27001 fusionnés dessus.
+Ces réponses vivent souvent dans des tableurs et des dossiers partagés, qui vieillissent dès le
+lendemain de l'audit. **GLPI GRC Manager** les met dans GLPI, à côté des données qui les prouvent :
+les risques sont liés aux vrais actifs, les preuves viennent des tickets et de l'inventaire, et
+chaque échéance devient un ticket ou une notification pour la bonne personne.
+
+## En bref
+
+| Vous voulez... | Le plugin vous donne |
+|---|---|
+| Décider sur des risques à jour | Registre des risques lié aux actifs GLPI, matrice réglable, cartographie, plans de traitement, études EBIOS RM, simulation Monte-Carlo, risques fournisseurs avec questionnaire par lien sécurisé |
+| Prouver votre conformité | SoA des 93 mesures de l'Annexe A approuvée et figée par la direction ; plus de 25 normes et référentiels activables : NIS2 et ses déclinaisons française (ReCyF), italienne (ACN) et portugaise, ANSSI, NIST CSF 2.0, CIS Controls v8, DORA, ISO 27701, ISO 22301, ISO 42001, PCI DSS, SOC 2, AI Act, HDS, ou vos propres référentiels (CSV, OSCAL) ; une même évaluation projetée sur plusieurs normes |
+| Tenir plusieurs normes au même endroit | ISO 9001, ISO 14001, ISO 45001, TAPA et RGPD (traitements, AIPD, demandes des personnes, violations) à côté de l'ISO 27001 |
+| Arriver serein à l'audit | Preuves datées avec rappel, demandes de preuves aux équipes, accès auditeur limité dans le temps, contrôles de cohérence, pack de preuves ZIP, export OSCAL |
+| Informer la direction | Tableaux de bord RSSI et Direction, score de maturité, dossier de revue de direction en PDF et PowerPoint |
+| Réagir vite à un incident | Incident de sécurité ITIL avec délais NIS2, RGPD, DORA et CRA, cellule de crise, exercices, rapport post-incident |
+| Réduire l'exposition du parc | CVE des logiciels installés (NVD, KEV, EPSS, CERT-FR), un ticket par logiciel, délais de correction, couverture EDR et sauvegardes, revues des accès, matrice des flux |
+| Que chacun sache quoi faire | « Mon espace GRC » liste à chaque personne ce qui l'attend, triée par échéance |
+
+Le plugin ne change jamais un statut, un droit ou une affectation de lui-même : il crée le ticket
+ou la notification, et l'équipe décide. Les référentiels et connecteurs optionnels sont désactivés
+par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisateur.
+
+<p align="center"><img src="docs/screenshots/tutorial/41-dashboard-default-isms.png" alt="Tableau de bord ISMS par défaut" width="720"></p>
 
 ## Ce que le plugin apporte (voir ROADMAP.md)
 
@@ -269,8 +286,10 @@ archivé), avec ses champs de classification ISO 27001 fusionnés dessus.
   légale, personnes et données, destinataires, transferts hors UE, conservation, mesures de sécurité), liée
   aux applications, actifs et fournisseurs GLPI et aux mesures de la SoA, avec ses écarts, une revue annuelle
   et un export PDF ou CSV pour l'autorité de contrôle. Droit dédié « Protection des données personnelles »
-  (avec la lecture du droit général pour voir l'entrée dans le menu). AIPD et demandes d'exercice des droits
-  à venir.
+  (avec la lecture du droit général pour voir l'entrée dans le menu).
+- **Analyses d'impact (AIPD, RGPD article 35)** : une par traitement, figée une fois approuvée, et
+  **demandes d'exercice des droits** (articles 15 à 22) avec leur délai de réponse ; même droit que le
+  registre des traitements.
 - **Registre des violations de données personnelles (RGPD, article 33.5)** : chaque violation est
   documentée, notifiée ou non (faits, nature, personnes et données concernées, traitements touchés,
   conséquences, mesures), avec le délai de 72 h, la décision motivée de notifier ou non l'autorité de
