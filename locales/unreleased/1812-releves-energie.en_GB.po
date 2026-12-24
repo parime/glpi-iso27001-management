@@ -1,0 +1,198 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$s, %2$s to %3$s"
+msgstr "%1$s, %2$s to %3$s"
+
+#, php-format
+msgid "%s Line skipped."
+msgstr "%s Line skipped."
+
+#, php-format
+msgid "%s kWh"
+msgstr "%s kWh"
+
+msgid "2026-01-01;2026-01-31;electricity;18.4;MWh;;Main server room;Building A > Server room;;Supplier invoice"
+msgstr "2026-01-01;2026-01-31;electricity;18.4;MWh;;Main server room;Building A > Server room;;Supplier invoice"
+
+msgid "2026-01-01;2026-01-31;natural_gas;2350;m3;24675;Heating of building A;Building A;;Gas invoice"
+msgstr "2026-01-01;2026-01-31;natural_gas;2350;m3;24675;Heating of building A;Building A;;Gas invoice"
+
+#, php-format
+msgid "A reading covers %d days at most: split longer periods."
+msgstr "A reading covers %d days at most: split longer periods."
+
+msgid "Back to the readings"
+msgstr "Back to the readings"
+
+msgid "CSV file separated by semicolons or commas, with a header line. Required columns: start and end of the period (YYYY-MM-DD or DD/MM/YYYY), quantity and unit. Optional columns: energy, kwh (required when the unit is not an energy, such as m3 or litres), use (name of an energy use), location (name of a GLPI location), asset (name of an item of the inventory) and comment. French or English column names are accepted."
+msgstr "CSV file separated by semicolons or commas, with a header line. Required columns: start and end of the period (YYYY-MM-DD or DD/MM/YYYY), quantity and unit. Optional columns: energy, kwh (required when the unit is not an energy, such as m3 or litres), use (name of an energy use), location (name of a GLPI location), asset (name of an item of the inventory) and comment. French or English column names are accepted."
+
+msgid "Calculated for kWh, MWh, GWh, Wh and GJ. For m3 of gas, litres of fuel or kg of pellets, copy the kWh shown on the invoice of the supplier."
+msgstr "Calculated for kWh, MWh, GWh, Wh and GJ. For m3 of gas, litres of fuel or kg of pellets, copy the kWh shown on the invoice of the supplier."
+
+msgid "Consumption (kWh)"
+msgstr "Consumption (kWh)"
+
+msgid "Consumption by period, entered by hand or imported from a CSV file, for a use, a location or an item of the inventory."
+msgstr "Consumption by period, entered by hand or imported from a CSV file, for a use, a location or an item of the inventory."
+
+#, php-format
+msgid "Consumption recorded in the readings of the last 12 months: %1$s kWh, about %2$s TJ."
+msgstr "Consumption recorded in the readings of the last 12 months: %1$s kWh, about %2$s TJ."
+
+msgid "Energies: electricity, natural_gas, fuel, heat_network, renewable, other (French names also accepted). Units: kWh, Wh, MWh, GWh, GJ, m3, litres, kg, tonnes. A reading already present (same period, energy, use, location and item) is not created again: importing the same file twice creates no duplicate. Readings are created in the current entity."
+msgstr "Energies: electricity, natural_gas, fuel, heat_network, renewable, other (French names also accepted). Units: kWh, Wh, MWh, GWh, GJ, m3, litres, kg, tonnes. A reading already present (same period, energy, use, location and item) is not created again: importing the same file twice creates no duplicate. Readings are created in the current entity."
+
+msgid "Energy consumption readings"
+msgstr "Energy consumption readings"
+
+msgid "Energy reading"
+msgid_plural "Energy readings"
+msgstr[0] "Energy reading"
+msgstr[1] "Energy readings"
+
+#, php-format
+msgid "Energy use \"%s\" not found: reading imported without a use."
+msgstr "Energy use \"%s\" not found: reading imported without a use."
+
+msgid "Enter a consumption reading"
+msgstr "Enter a consumption reading"
+
+msgid "Enter a reading"
+msgstr "Enter a reading"
+
+msgid "Enter each invoice or meter reading with its period, its energy and its quantity, or import them from a CSV file (export of the supplier portal or of a spreadsheet). Link the reading to its energy use and, if useful, to a GLPI location or an item such as a server room PDU. Units that are not an energy (m3, litres) need the kWh of the invoice."
+msgstr "Enter each invoice or meter reading with its period, its energy and its quantity, or import them from a CSV file (export of the supplier portal or of a spreadsheet). Link the reading to its energy use and, if useful, to a GLPI location or an item such as a server room PDU. Units that are not an energy (m3, litres) need the kWh of the invoice."
+
+msgid "Equivalent in kWh"
+msgstr "Equivalent in kWh"
+
+msgid "GJ"
+msgstr "GJ"
+
+msgid "GWh"
+msgstr "GWh"
+
+msgid "Give the quantity consumed."
+msgstr "Give the quantity consumed."
+
+msgid "Give the start and the end of the period."
+msgstr "Give the start and the end of the period."
+
+msgid "Header without the required columns: start, end, quantity and unit."
+msgstr "Header without the required columns: start, end, quantity and unit."
+
+msgid "ISO 50001, clauses 6.6 (collection of energy data) and 9.1.1 (monitoring and measurement)"
+msgstr "ISO 50001, clauses 6.6 (collection of energy data) and 9.1.1 (monitoring and measurement)"
+
+msgid "Import energy consumption readings"
+msgstr "Import energy consumption readings"
+
+#, php-format
+msgid "Import finished: %1$d readings created (%2$s kWh), %3$d already existed."
+msgstr "Import finished: %1$d readings created (%2$s kWh), %3$d already existed."
+
+msgid "Invalid date: use YYYY-MM-DD or DD/MM/YYYY."
+msgstr "Invalid date: use YYYY-MM-DD or DD/MM/YYYY."
+
+#, php-format
+msgid "Item \"%s\" not found in the GLPI inventory: reading imported without an item."
+msgstr "Item \"%s\" not found in the GLPI inventory: reading imported without an item."
+
+msgid "Keeps the energy actually consumed, period by period, to measure the indicators and to know where the organisation stands against the EU thresholds."
+msgstr "Keeps the energy actually consumed, period by period, to measure the indicators and to know where the organisation stands against the EU thresholds."
+
+msgid "Last day recorded"
+msgstr "Last day recorded"
+
+msgid "Litres (liquid fuel)"
+msgstr "Litres (liquid fuel)"
+
+#, php-format
+msgid "Location \"%s\" not found among the GLPI locations: reading imported without a location."
+msgstr "Location \"%s\" not found among the GLPI locations: reading imported without a location."
+
+msgid "MWh"
+msgstr "MWh"
+
+msgid "Optional: left empty, the energy and the period are used, e.g. \"Electricity, 2026-01-01 to 2026-01-31\"."
+msgstr "Optional: left empty, the energy and the period are used, e.g. \"Electricity, 2026-01-01 to 2026-01-31\"."
+
+msgid "Optional: the server, rack, PDU or other equipment whose meter gives this reading."
+msgstr "Optional: the server, rack, PDU or other equipment whose meter gives this reading."
+
+msgid "Period end"
+msgstr "Period end"
+
+msgid "Period start"
+msgstr "Period start"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Quantity consumed"
+msgstr "Quantity consumed"
+
+#, php-format
+msgid "Readings in your entities: %d"
+msgstr "Readings in your entities: %d"
+
+#, php-format
+msgid "Readings of the last 12 months: %s kWh"
+msgstr "Readings of the last 12 months: %s kWh"
+
+msgid "See the readings"
+msgstr "See the readings"
+
+msgid "Significant energy uses without a reading for 12 months"
+msgstr "Significant energy uses without a reading for 12 months"
+
+msgid "Significant uses without a reading for 12 months"
+msgstr "Significant uses without a reading for 12 months"
+
+#, php-format
+msgid "Simulation: %1$d readings would be created (%2$s kWh), %3$d already exist."
+msgstr "Simulation: %1$d readings would be created (%2$s kWh), %3$d already exist."
+
+msgid "TJ over the last 12 months"
+msgstr "TJ over the last 12 months"
+
+msgid "The end of the period cannot be before its start."
+msgstr "The end of the period cannot be before its start."
+
+msgid "The energy use this reading belongs to, to follow its consumption over time."
+msgstr "The energy use this reading belongs to, to follow its consumption over time."
+
+msgid "The period cannot start in the future."
+msgstr "The period cannot start in the future."
+
+msgid "This unit is not an energy: give the equivalent in kWh, shown on the invoice of the supplier."
+msgstr "This unit is not an energy: give the equivalent in kWh, shown on the invoice of the supplier."
+
+msgid "Tonnes"
+msgstr "Tonnes"
+
+msgid "Usually the period of the invoice or of the meter reading, one year at most."
+msgstr "Usually the period of the invoice or of the meter reading, one year at most."
+
+msgid "Wh"
+msgstr "Wh"
+
+msgid "Where the energy was used"
+msgstr "Where the energy was used"
+
+msgid "kWh"
+msgstr "kWh"
+
+msgid "kWh recorded over the last 12 months"
+msgstr "kWh recorded over the last 12 months"
+
+msgid "kg (wood pellets, other solid fuel)"
+msgstr "kg (wood pellets, other solid fuel)"
+
+msgid "m3 (gas)"
+msgstr "m3 (gas)"

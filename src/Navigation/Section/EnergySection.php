@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\EnergyAction;
+use GlpiPlugin\Grcmanager\EnergyConsumption;
 use GlpiPlugin\Grcmanager\EnergyIndicator;
 use GlpiPlugin\Grcmanager\EnergyUse;
 use GlpiPlugin\Grcmanager\EnvironmentalAspect;
@@ -35,8 +36,8 @@ use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
  * (ISO 14001) » : les deux normes vont souvent ensemble, mais chacune s'active seule.
  *
  * Écrans : usages énergétiques significatifs (page parente), indicateurs de performance
- * énergétique, plans d'action énergie, exigences d'ISO 50001 avec le rappel de l'obligation de la
- * directive (UE) 2023/1791.
+ * énergétique, relevés de consommation par période (lot 3), plans d'action énergie, exigences
+ * d'ISO 50001 avec le rappel de l'obligation de la directive (UE) 2023/1791.
  */
 final class EnergySection extends AbstractSection
 {
@@ -87,6 +88,13 @@ final class EnergySection extends AbstractSection
             EnergyIndicator::class     => [
                 'card_description' => __(
                     'Values measured over time, compared with the energy baseline and the target.',
+                    'grcmanager'
+                ),
+            ],
+            EnergyConsumption::class   => [
+                'card_description' => __(
+                    'Consumption by period, entered by hand or imported from a CSV file, for a use, a '
+                        . 'location or an item of the inventory.',
                     'grcmanager'
                 ),
             ],

@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Install;
 
 use GlpiPlugin\Grcmanager\EnergyAction;
+use GlpiPlugin\Grcmanager\EnergyConsumption;
 use GlpiPlugin\Grcmanager\EnergyIndicator;
 use GlpiPlugin\Grcmanager\EnergyUse;
 use Migration;
@@ -35,7 +36,9 @@ use Migration;
  *   situation de référence (valeur et période), normalisation, cible et échéance, mesures (comme
  *   les indicateurs environnementaux), objectif lié, source des données ;
  * - plans d'action énergie (6.2) : action, usage et indicateur visés, objectif, responsable,
- *   échéance, statut, gains attendus et constatés, méthode de vérification.
+ *   échéance, statut, gains attendus et constatés, méthode de vérification ;
+ * - relevés de consommation (6.6, lot 3) : période, énergie, quantité et unité, équivalent en kWh,
+ *   usage, lieu et élément du parc, origine (saisie ou import CSV).
  * Création rejouable (tables créées si absentes).
  */
 final class EnergyTables implements FeatureTables
@@ -43,6 +46,7 @@ final class EnergyTables implements FeatureTables
     public const USES = 'glpi_plugin_grcmanager_energyuses';
     public const INDICATORS = 'glpi_plugin_grcmanager_energyindicators';
     public const ACTIONS = 'glpi_plugin_grcmanager_energyactions';
+    public const CONSUMPTIONS = 'glpi_plugin_grcmanager_energyconsumptions';
 
     /** Colonnes communes de début et de fin. */
     private const HEAD = [
@@ -113,6 +117,20 @@ final class EnergyTables implements FeatureTables
         'nonconformities_id'              => "int %u NOT NULL DEFAULT 0 COMMENT 'Non-conformite liee'",
     ];
 
+    private const CONSUMPTION_COLUMNS = [
+        'energyuses_id' => "int %u NOT NULL DEFAULT 0 COMMENT 'Usage concerne'",
+        'energy_type'   => "varchar(16) NOT NULL DEFAULT 'other' COMMENT 'Energie'",
+        'period_start'  => 'date DEFAULT NULL',
+        'period_end'    => 'date DEFAULT NULL',
+        'quantity'      => "decimal(14,3) DEFAULT NULL COMMENT 'Quantite dans l''unite du releve'",
+        'unit'          => "varchar(16) NOT NULL DEFAULT 'kwh'",
+        'kwh'           => "decimal(14,3) DEFAULT NULL COMMENT 'Equivalent en kWh'",
+        'locations_id'  => "int %u NOT NULL DEFAULT 0 COMMENT 'Lieu de GLPI'",
+        'itemtype'      => "varchar(100) NOT NULL DEFAULT '' COMMENT 'Element du parc'",
+        'items_id'      => 'int %u NOT NULL DEFAULT 0',
+        'source'        => "varchar(8) NOT NULL DEFAULT 'manual' COMMENT 'manual ou csv'",
+    ];
+
     private const KEYS = [
         self::USES       => [
             'entities_id', 'is_recursive', 'energy_type', 'use_category', 'is_significant', 'next_review_date',
@@ -126,6 +144,10 @@ final class EnergyTables implements FeatureTables
             'entities_id', 'is_recursive', 'energyuses_id', 'energyindicators_id', 'plugin_grcmanager_objectives_id',
             'users_id_owner', 'due_date', 'status', 'nonconformities_id', 'users_id', 'date_mod',
         ],
+        self::CONSUMPTIONS => [
+            'entities_id', 'is_recursive', 'energyuses_id', 'energy_type', 'period_start', 'period_end',
+            'locations_id', 'items_id', 'users_id', 'date_mod',
+        ],
     ];
 
     /** @return array<string, array<string, string>> table => colonnes */
@@ -135,6 +157,7 @@ final class EnergyTables implements FeatureTables
             self::USES       => self::HEAD + self::USE_COLUMNS + self::TAIL,
             self::INDICATORS => self::HEAD + self::INDICATOR_COLUMNS + self::TAIL,
             self::ACTIONS    => self::HEAD + self::ACTION_COLUMNS + self::TAIL,
+            self::CONSUMPTIONS => self::HEAD + self::CONSUMPTION_COLUMNS + self::TAIL,
         ];
     }
 
@@ -158,6 +181,6 @@ final class EnergyTables implements FeatureTables
 
     public static function pluginClasses(): array
     {
-        return [EnergyUse::class, EnergyIndicator::class, EnergyAction::class];
+        return [EnergyUse::class, EnergyIndicator::class, EnergyAction::class, EnergyConsumption::class];
     }
 }
