@@ -108,11 +108,11 @@ final class BackupFileWriter
         $handle = $this->handle;
         $this->handle = null;
         if ($handle === null || !gzclose($handle)) {
-            @unlink($this->temporary);
+            $this->removeTemporary();
             throw new RuntimeException('Cannot close the backup file ' . $this->temporary);
         }
         if (!@rename($this->temporary, $this->path)) {
-            @unlink($this->temporary);
+            $this->removeTemporary();
             throw new RuntimeException('Cannot rename the backup file to ' . $this->path);
         }
         @chmod($this->path, 0640);
@@ -127,12 +127,23 @@ final class BackupFileWriter
             @gzclose($this->handle);
             $this->handle = null;
         }
-        @unlink($this->temporary);
+        $this->removeTemporary();
     }
 
     public function __destruct()
     {
         $this->abort();
+    }
+
+    /**
+     * Le fichier temporaire est un chemin construit par le plugin (dossier des sauvegardes et nom
+     * horodaté, suffixe « .part »), jamais une donnée saisie par un utilisateur.
+     */
+    private function removeTemporary(): void
+    {
+        if (is_file($this->temporary)) {
+            unlink($this->temporary); // nosemgrep: php.lang.security.unlink-use.unlink-use
+        }
     }
 
     public static function encodeValue(mixed $value): mixed
