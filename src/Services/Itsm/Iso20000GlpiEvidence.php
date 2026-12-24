@@ -82,13 +82,14 @@ final class Iso20000GlpiEvidence
      */
     public static function compute(int $months): array
     {
-        $since = Iso20000EvidenceRules::periodStart($months, time());
+        $now = time();
+        $since = Iso20000EvidenceRules::periodStart($months, $now);
         $relative = Iso20000EvidenceRules::relativeDate($months);
         $rows = [];
         foreach (self::INDICATORS as $key) {
             $row = match ($key) {
-                'incidents'      => self::tickets(Ticket::INCIDENT_TYPE, $since, $relative),
-                'requests'       => self::tickets(Ticket::DEMAND_TYPE, $since, $relative),
+                'incidents'      => self::tickets(Ticket::INCIDENT_TYPE, $since, $relative, $now),
+                'requests'       => self::tickets(Ticket::DEMAND_TYPE, $since, $relative, $now),
                 'problems'       => self::problems($since, $relative),
                 'changes'        => self::changes($since, $relative),
                 'releases'       => self::releases($since, $relative),
@@ -111,12 +112,12 @@ final class Iso20000GlpiEvidence
     }
 
     /**
-     * Incidents (8.6.1) ou demandes (8.6.2) ouverts sur la période, et part résolue dans le délai de
-     * résolution (tickets résolus sur la période qui ont une échéance).
+     * Incidents (8.6.1) ou demandes (8.6.2) ouverts sur la période, et part dans le délai de
+     * résolution parmi ceux qui ont une échéance.
      *
      * @return array<string, mixed>
      */
-    private static function tickets(int $type, string $since, string $relative): array
+    private static function tickets(int $type, string $since, string $relative, int $now): array
     {
         $isIncident = $type === Ticket::INCIDENT_TYPE;
         $title = $isIncident
@@ -128,16 +129,18 @@ final class Iso20000GlpiEvidence
         $table = Ticket::getTable();
         $base = ['is_deleted' => 0, 'type' => $type] + getEntitiesRestrictCriteria($table);
         $opened = countElementsInTable($table, $base + ['date' => ['>=', $since]]);
-        $withDeadline = $base + ['solvedate' => ['>=', $since], 'NOT' => ['time_to_resolve' => null]];
+        // Tickets de la période qui ont un délai de résolution ; en retard : résolus après l'échéance, ou
+        // pas encore résolus et échéance passée (comme « Temps de résolution dépassé » de GLPI).
+        $withDeadline = $base + ['date' => ['>=', $since], 'NOT' => ['time_to_resolve' => null]];
         $measured = countElementsInTable($table, $withDeadline);
-        // Deux conditions sur solvedate : regroupées sous AND (une clé ne peut pas apparaître deux fois).
-        $onTime = countElementsInTable($table, $base + [
-            'NOT' => ['time_to_resolve' => null],
-            'AND' => [
-                ['solvedate' => ['>=', $since]],
-                ['solvedate' => ['<=', new QueryExpression(self::quote($table . '.time_to_resolve'))]],
+        $deadline = new QueryExpression(self::quote($table . '.time_to_resolve'));
+        $late = countElementsInTable($table, $withDeadline + [
+            'OR' => [
+                ['solvedate' => ['>', $deadline]],
+                ['solvedate' => null, 'time_to_resolve' => ['<', date('Y-m-d H:i:s', $now)]],
             ],
         ]);
+        $onTime = $measured - $late;
         $rate = Iso20000EvidenceRules::rate($onTime, $measured);
         $search = Ticket::getSearchURL();
         $period = [self::OPT_DATE, 'morethan', $relative];
@@ -148,7 +151,7 @@ final class Iso20000GlpiEvidence
                 self::line($isIncident
                     ? __('Incidents opened over the period', 'grcmanager')
                     : __('Requests opened over the period', 'grcmanager'), (string) $opened),
-                self::rateLine(__('Solved within the time to resolve', 'grcmanager'), $onTime, $measured),
+                self::rateLine(__('Within the time to resolve', 'grcmanager'), $onTime, $measured),
             ],
             'links' => [
                 self::link(
@@ -166,7 +169,7 @@ final class Iso20000GlpiEvidence
                 ),
             ],
             'note'  => $rate === null
-                ? __('No ticket solved over the period has a time to resolve: define SLAs to measure it.', 'grcmanager')
+                ? __('No ticket of the period has a time to resolve: define SLAs to measure it.', 'grcmanager')
                 : '',
         ];
     }

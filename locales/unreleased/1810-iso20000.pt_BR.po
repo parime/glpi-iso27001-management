@@ -12,8 +12,8 @@ msgstr "Incidentes abertos no período"
 msgid "Requests opened over the period"
 msgstr "Solicitações abertas no período"
 
-msgid "Solved within the time to resolve"
-msgstr "Resolvidos dentro do tempo para resolver"
+msgid "Within the time to resolve"
+msgstr "Dentro do tempo para resolver"
 
 msgid "Incidents of the period"
 msgstr "Incidentes do período"
@@ -21,8 +21,8 @@ msgstr "Incidentes do período"
 msgid "Requests of the period"
 msgstr "Solicitações do período"
 
-msgid "No ticket solved over the period has a time to resolve: define SLAs to measure it."
-msgstr "Nenhum chamado resolvido no período tem tempo para resolver: defina SLAs para medi-lo."
+msgid "No ticket of the period has a time to resolve: define SLAs to measure it."
+msgstr "Nenhum chamado do período tem tempo para resolver: defina SLAs para medi-lo."
 
 msgid "Problem management"
 msgstr "Gestão de problemas"

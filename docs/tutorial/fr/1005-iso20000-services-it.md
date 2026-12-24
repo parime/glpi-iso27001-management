@@ -14,7 +14,7 @@ de l'article 8. Le référentiel est désactivé par défaut.
    d'ISO 27001 reliées, quand le rapprochement est évident, et les modules du plugin qui y répondent
    (audits, revues de direction, non-conformités, risques, fournisseurs).
 3. Sous la carte, **ISO/IEC 20000-1 : preuves tirées de GLPI** calcule un indicateur par processus
-   sur les données de vos entités : incidents et demandes ouverts et part résolue dans le délai de
+   sur les données de vos entités : incidents et demandes ouverts et part tenue dans le délai de
    résolution, problèmes en cours dont la cause est décrite, changements approuvés, changements avec
    un plan de déploiement et un plan de retour arrière (GLPI n'a pas d'objet propre aux mises en
    production), SLA et OLA définis, catégories et formulaires du catalogue, matériels du parc et

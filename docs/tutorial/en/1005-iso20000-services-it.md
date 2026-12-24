@@ -13,7 +13,7 @@ default.
    Each row shows the related ISO 27001 Annex A controls, when the link is obvious, and the modules of
    the plugin that help meet it (audits, management reviews, nonconformities, risks, suppliers).
 3. Below the card, **ISO/IEC 20000-1: evidence drawn from GLPI** computes one indicator per process on
-   the data of your entities: incidents and requests opened and the share solved within the time to
+   the data of your entities: incidents and requests opened and the share within the time to
    resolve, problems in progress with a documented cause, approved changes, changes with a deployment
    plan and a backup plan (GLPI has no release object of its own), SLAs and OLAs defined, catalogue
    categories and forms, assets in the inventory and applications linked to assets. Choose the

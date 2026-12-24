@@ -79,7 +79,8 @@ final class Iso20000GlpiEvidenceTest extends GrcmanagerIntegrationTestCase
     public function testTicketsAndServiceLevelsOfTheEntity(): void
     {
         $incident = ['name' => 'Iso20000 incident', 'content' => 'Test', 'type' => Ticket::INCIDENT_TYPE];
-        // Résolu dans le délai, résolu en retard, sans échéance, et un incident trop ancien.
+        // Résolu dans le délai, résolu en retard, en cours et échéance passée, sans échéance, et un
+        // incident trop ancien.
         $this->insert('glpi_tickets', $incident + [
             'date' => $this->ago('-10 days'), 'solvedate' => $this->ago('-9 days'),
             'time_to_resolve' => $this->ago('-8 days'), 'status' => CommonITILObject::SOLVED, 'slas_id_ttr' => 1,
@@ -87,6 +88,10 @@ final class Iso20000GlpiEvidenceTest extends GrcmanagerIntegrationTestCase
         $this->insert('glpi_tickets', $incident + [
             'date' => $this->ago('-10 days'), 'solvedate' => $this->ago('-5 days'),
             'time_to_resolve' => $this->ago('-8 days'), 'status' => CommonITILObject::SOLVED,
+        ]);
+        $this->insert('glpi_tickets', $incident + [
+            'date' => $this->ago('-4 days'), 'time_to_resolve' => $this->ago('-1 day'),
+            'status' => CommonITILObject::ASSIGNED,
         ]);
         $this->insert('glpi_tickets', $incident + [
             'date' => $this->ago('-3 days'), 'status' => CommonITILObject::INCOMING,
@@ -101,18 +106,18 @@ final class Iso20000GlpiEvidenceTest extends GrcmanagerIntegrationTestCase
 
         $rows = $this->rows();
         $this->assertTrue($rows['incidents']['allowed']);
-        $this->assertSame('3', $rows['incidents']['lines'][0]['value'], 'Incidents des trois derniers mois.');
-        $this->assertSame('50 % (1 / 2)', $rows['incidents']['lines'][1]['value']);
+        $this->assertSame('4', $rows['incidents']['lines'][0]['value'], 'Incidents des trois derniers mois.');
+        $this->assertSame('33 % (1 / 3)', $rows['incidents']['lines'][1]['value']);
         $this->assertSame('danger', $rows['incidents']['lines'][1]['level']);
         $this->assertSame(['8.6.1'], $rows['incidents']['clauses']);
         $this->assertSame('1', $rows['requests']['lines'][0]['value']);
         $this->assertSame('secondary', $rows['requests']['lines'][1]['level'], 'Aucune échéance : pas de taux.');
         $this->assertNotSame('', $rows['requests']['note']);
-        $this->assertSame('4', $this->rows(12)['incidents']['lines'][0]['value'], 'Douze mois : l\'ancien compte.');
+        $this->assertSame('5', $this->rows(12)['incidents']['lines'][0]['value'], 'Douze mois : l\'ancien compte.');
         $this->assertSame(
-            '25 % (1 / 4)',
+            '20 % (1 / 5)',
             $rows['service_levels']['lines'][2]['value'],
-            'Un ticket sur quatre a un SLA.'
+            'Un ticket sur cinq a un SLA.'
         );
         foreach ($rows['incidents']['links'] as $link) {
             $this->assertStringContainsString('criteria', $link['url']);
