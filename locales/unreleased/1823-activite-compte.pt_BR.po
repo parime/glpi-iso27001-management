@@ -117,6 +117,9 @@ msgstr "Mostra o que uma conta fez no GLPI num período, a partir dos rastros qu
 msgid "Sources, read as they are: the history of the GLPI items, the GLPI event log (logins, impersonations) and the downloads of the restricted documents of the plugin. The downloads of the other documents are listed only if their log is enabled in the plugin configuration (People and policies tab); it is disabled by default."
 msgstr "Fontes, lidas tal como estão: o histórico dos itens do GLPI, o log de eventos do GLPI (logins, personificações) e os downloads dos documentos restritos do plugin. Os downloads dos outros documentos só são listados se o seu log estiver ativado na configuração do plugin (aba Pessoas e políticas); ele está desativado por padrão."
 
+msgid "Successful login"
+msgstr "Login bem-sucedido"
+
 msgid "Technical accounts not recorded"
 msgstr "Contas técnicas não registradas"
 

@@ -24,6 +24,7 @@ use CommonGLPI;
 use Document;
 use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\Plugin\Hooks;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Access\AccountActivityRules as Rules;
@@ -31,6 +32,7 @@ use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
 use Html;
 use Log;
+use Plugin;
 use PluginGrcmanagerSecurityIncident;
 use Session;
 use User;
@@ -114,18 +116,66 @@ class AccountActivity extends CommonGLPI
     public static function categories(): array
     {
         return [
-            Rules::CREATE        => ['label' => __('Creation', 'grcmanager'), 'color' => 'green', 'icon' => 'ti-plus'],
-            Rules::UPDATE        => ['label' => __('Modification', 'grcmanager'), 'color' => 'blue', 'icon' => 'ti-pencil'],
-            Rules::TRASH         => ['label' => __('Moved to the trash', 'grcmanager'), 'color' => 'red', 'icon' => 'ti-trash'],
-            Rules::RESTORE       => ['label' => __('Restoration', 'grcmanager'), 'color' => 'teal', 'icon' => 'ti-restore'],
-            Rules::LINK_ADD      => ['label' => __('Link or sub-item added', 'grcmanager'), 'color' => 'cyan', 'icon' => 'ti-link'],
-            Rules::LINK_REMOVE   => ['label' => __('Link or sub-item removed', 'grcmanager'), 'color' => 'orange', 'icon' => 'ti-unlink'],
-            Rules::OTHER         => ['label' => __('Other action', 'grcmanager'), 'color' => 'secondary', 'icon' => 'ti-dots'],
-            Rules::LOGIN         => ['label' => __('Login', 'grcmanager'), 'color' => 'green', 'icon' => 'ti-login'],
-            Rules::LOGIN_FAILED  => ['label' => __('Failed login', 'grcmanager'), 'color' => 'red', 'icon' => 'ti-lock-x'],
-            Rules::LOGIN_DENIED  => ['label' => __('Login denied by the rules', 'grcmanager'), 'color' => 'red', 'icon' => 'ti-ban'],
-            Rules::IMPERSONATION => ['label' => __('Impersonation', 'grcmanager'), 'color' => 'orange', 'icon' => 'ti-masks-theater'],
-            Rules::DOWNLOAD      => ['label' => __('Document download', 'grcmanager'), 'color' => 'purple', 'icon' => 'ti-download'],
+            Rules::CREATE => [
+                'label' => __('Creation', 'grcmanager'),
+                'color' => 'green',
+                'icon'  => 'ti-plus',
+            ],
+            Rules::UPDATE => [
+                'label' => __('Modification', 'grcmanager'),
+                'color' => 'blue',
+                'icon'  => 'ti-pencil',
+            ],
+            Rules::TRASH => [
+                'label' => __('Moved to the trash', 'grcmanager'),
+                'color' => 'red',
+                'icon'  => 'ti-trash',
+            ],
+            Rules::RESTORE => [
+                'label' => __('Restoration', 'grcmanager'),
+                'color' => 'teal',
+                'icon'  => 'ti-restore',
+            ],
+            Rules::LINK_ADD => [
+                'label' => __('Link or sub-item added', 'grcmanager'),
+                'color' => 'cyan',
+                'icon'  => 'ti-link',
+            ],
+            Rules::LINK_REMOVE => [
+                'label' => __('Link or sub-item removed', 'grcmanager'),
+                'color' => 'orange',
+                'icon'  => 'ti-unlink',
+            ],
+            Rules::OTHER => [
+                'label' => __('Other action', 'grcmanager'),
+                'color' => 'secondary',
+                'icon'  => 'ti-dots',
+            ],
+            Rules::LOGIN => [
+                'label' => __('Successful login', 'grcmanager'),
+                'color' => 'green',
+                'icon'  => 'ti-login',
+            ],
+            Rules::LOGIN_FAILED => [
+                'label' => __('Failed login', 'grcmanager'),
+                'color' => 'red',
+                'icon'  => 'ti-lock-x',
+            ],
+            Rules::LOGIN_DENIED => [
+                'label' => __('Login denied by the rules', 'grcmanager'),
+                'color' => 'red',
+                'icon'  => 'ti-ban',
+            ],
+            Rules::IMPERSONATION => [
+                'label' => __('Impersonation', 'grcmanager'),
+                'color' => 'orange',
+                'icon'  => 'ti-masks-theater',
+            ],
+            Rules::DOWNLOAD => [
+                'label' => __('Document download', 'grcmanager'),
+                'color' => 'purple',
+                'icon'  => 'ti-download',
+            ],
         ];
     }
 
@@ -148,7 +198,7 @@ class AccountActivity extends CommonGLPI
     public static function account(int $usersId): ?array
     {
         $user = new User();
-        if ($usersId <= 0 || !$user->can($usersId, READ)) {
+        if ($usersId <= 0 || !self::canRead($user, $usersId)) {
             return null;
         }
 
@@ -253,7 +303,9 @@ class AccountActivity extends CommonGLPI
 
     /**
      * @param array{users_id: int, from: string, to: string, itemtype: string, action: string} $filters
-     * @param array<string, array{readable: bool, label: string, url: string, type: string, item: ?CommonDBTM}> $visibility
+     * @param array<string, array{
+     *     readable: bool, label: string, url: string, type: string, item: ?CommonDBTM
+     * }> $visibility
      * @return array{0: list<array<string, mixed>>, 1: bool}
      */
     private static function historyEntries(array $filters, int $usersId, array &$visibility, int &$hidden): array
@@ -402,7 +454,9 @@ class AccountActivity extends CommonGLPI
      * facultatif).
      *
      * @param array{users_id: int, from: string, to: string, itemtype: string, action: string} $filters
-     * @param array<string, array{readable: bool, label: string, url: string, type: string, item: ?CommonDBTM}> $visibility
+     * @param array<string, array{
+     *     readable: bool, label: string, url: string, type: string, item: ?CommonDBTM
+     * }> $visibility
      * @return array{0: list<array<string, mixed>>, 1: bool}
      */
     private static function downloadEntries(array $filters, int $usersId, array &$visibility, int &$hidden): array
@@ -485,7 +539,7 @@ class AccountActivity extends CommonGLPI
                 ]
                 : $hiddenInfo;
         }
-        if (!$item->can($itemsId, READ)) {
+        if (!self::canRead($item, $itemsId)) {
             return $hiddenInfo;
         }
         $name = trim((string) $item->getName());
@@ -497,6 +551,25 @@ class AccountActivity extends CommonGLPI
             'type'     => $type,
             'item'     => $item,
         ];
+    }
+
+    /**
+     * Lecture d'un élément comme CommonDBTM::can(READ) : contrôle des plugins (Hooks::ITEM_CAN, par
+     * exemple les documents restreints), droit sur le type et droit sur l'élément (entités). Sans la
+     * réauthentification de GLPI 12, qui protège l'ouverture de la fiche d'un utilisateur : ici seul
+     * son nom est montré, à une personne qui a déjà le droit des registres sensibles.
+     */
+    private static function canRead(CommonDBTM $item, int $itemsId): bool
+    {
+        if (!$item->getFromDB($itemsId)) {
+            return false;
+        }
+        $item->right = READ;
+        Plugin::doHook(Hooks::ITEM_CAN, $item);
+        $allowed = $item->right === READ;
+        $item->right = null;
+
+        return $allowed && (bool) $item::canView() && (bool) $item->canViewItem();
     }
 
     /**
@@ -593,7 +666,10 @@ class AccountActivity extends CommonGLPI
     /**
      * @param array{users_id: int, from: string, to: string, itemtype: string, action: string} $filters
      * @param array{id: int, login: string, name: string} $account
-     * @param array{entries: list<array<string, mixed>>, hidden: int, truncated: bool, counts: array<string, int>, connections_allowed: bool, types: array<string, string>} $result
+     * @param array{
+     *     entries: list<array<string, mixed>>, hidden: int, truncated: bool,
+     *     counts: array<string, int>, connections_allowed: bool, types: array<string, string>
+     * } $result
      */
     public static function pdf(array $filters, array $account, array $result, string $fingerprint): string
     {

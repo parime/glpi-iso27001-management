@@ -117,6 +117,9 @@ msgstr "Zeigt, was ein Konto in GLPI in einem Zeitraum getan hat, anhand der Spu
 msgid "Sources, read as they are: the history of the GLPI items, the GLPI event log (logins, impersonations) and the downloads of the restricted documents of the plugin. The downloads of the other documents are listed only if their log is enabled in the plugin configuration (People and policies tab); it is disabled by default."
 msgstr "Quellen, unverändert gelesen: die Historie der GLPI-Objekte, das Ereignisprotokoll von GLPI (Anmeldungen, Identitätsübernahmen) und die Downloads der eingeschränkten Dokumente des Plugins. Die Downloads der anderen Dokumente werden nur aufgeführt, wenn ihr Protokoll in der Plugin-Konfiguration aktiviert ist (Registerkarte Personen und Richtlinien); es ist standardmäßig deaktiviert."
 
+msgid "Successful login"
+msgstr "Erfolgreiche Anmeldung"
+
 msgid "Technical accounts not recorded"
 msgstr "Nicht erfasste technische Konten"
 

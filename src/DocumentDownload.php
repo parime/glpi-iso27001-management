@@ -191,7 +191,10 @@ class DocumentDownload extends CommonGLPI
     public static function cronInfo($name): array
     {
         return $name === self::CRON_NAME
-            ? ['description' => __('Document downloads log: delete the entries past the retention period', 'grcmanager')]
+            ? ['description' => __(
+                'Document downloads log: delete the entries past the retention period',
+                'grcmanager'
+            )]
             : [];
     }
 

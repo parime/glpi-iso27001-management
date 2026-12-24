@@ -18,8 +18,6 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\AccountActivity;
 use GlpiPlugin\Grcmanager\Compat\Csrf;
-use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\SecurityIncidentEvidence;
 use GlpiPlugin\Grcmanager\Services\Access\AccountActivityRules;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
@@ -99,9 +97,9 @@ if ($account !== null && in_array($export, ['csv', 'pdf'], true)) {
     return;
 }
 
-Menu::header(AccountActivity::class, AccountActivity::getTypeName(), $url);
-Menu::showSection(AccountActivity::class);
-PageHelp::show('accountactivity');
+\GlpiPlugin\Grcmanager\Menu::header(AccountActivity::class, AccountActivity::getTypeName(), $url);
+\GlpiPlugin\Grcmanager\Menu::showSection(AccountActivity::class);
+\GlpiPlugin\Grcmanager\PageHelp::show('accountactivity');
 
 $result = null;
 if ($account !== null) {

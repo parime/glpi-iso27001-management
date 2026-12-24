@@ -115,16 +115,20 @@ final class AccountActivityTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(1, $result['hidden']);
         $this->assertFalse($result['truncated']);
         $this->assertTrue($result['connections_allowed']);
-        $this->assertSame([
+        $counts = array_intersect_key($result['counts'], array_flip([
+            Rules::CREATE, Rules::TRASH, Rules::UPDATE, Rules::LOGIN, Rules::LOGIN_FAILED, Rules::DOWNLOAD,
+        ]));
+        ksort($counts);
+        $expected = [
             Rules::CREATE       => 1,
             Rules::TRASH        => 1,
             Rules::UPDATE       => 1,
             Rules::LOGIN        => 1,
             Rules::LOGIN_FAILED => 1,
             Rules::DOWNLOAD     => 1,
-        ], array_intersect_key($result['counts'], array_flip([
-            Rules::CREATE, Rules::TRASH, Rules::UPDATE, Rules::LOGIN, Rules::LOGIN_FAILED, Rules::DOWNLOAD,
-        ])));
+        ];
+        ksort($expected);
+        $this->assertSame($expected, $counts);
         $this->assertCount(6, $result['entries']);
         // Du plus récent au plus ancien : le téléchargement du 11, puis les connexions du 10.
         $this->assertSame(Rules::DOWNLOAD, $result['entries'][0]['category']);
