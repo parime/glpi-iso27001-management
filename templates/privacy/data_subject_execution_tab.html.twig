@@ -58,7 +58,7 @@
          <p class="text-muted small">{{ __('Counted in the entities of your session. Open each link to check the details.', 'grcmanager') }}</p>
          {% for group, categories in groups %}
             <h3 class="h5 mt-3">
-               {% if group == 'glpi' %}<i class="ti ti-building me-1"></i>{{ __('GLPI', 'grcmanager') }}{% else %}<i class="ti ti-shield-check me-1"></i>{{ __('GRC Manager plugin', 'grcmanager') }}{% endif %}
+               {% if group == 'glpi' %}<i class="ti ti-building me-1"></i>GLPI{% else %}<i class="ti ti-shield-check me-1"></i>{{ __('GRC Manager plugin', 'grcmanager') }}{% endif %}
             </h3>
             {% if categories is empty %}
                <p class="text-muted">{{ __('No data found.', 'grcmanager') }}</p>
