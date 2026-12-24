@@ -92,6 +92,9 @@ msgstr "Exporting needs the right to update this request and to add documents."
 msgid "Find where the person appears in GLPI, give them a copy of their data (right of access), or anonymize their account (right to erasure). Nothing is changed without a preview and your explicit confirmation, and each action is recorded in the audit log."
 msgstr "Find where the person appears in GLPI, give them a copy of their data (right of access), or anonymize their account (right to erasure). Nothing is changed without a preview and your explicit confirmation, and each action is recorded in the audit log."
 
+msgid "Former value"
+msgstr "Former value"
+
 msgid "GDPR, articles 17 and 5.2"
 msgstr "GDPR, articles 17 and 5.2"
 
@@ -146,6 +149,9 @@ msgstr "Model of the login"
 msgid "New login"
 msgstr "New login"
 
+msgid "New value"
+msgstr "New value"
+
 msgid "No GLPI account chosen yet. The person may also have no account: then there is nothing to do in GLPI."
 msgstr "No GLPI account chosen yet. The person may also have no account: then there is nothing to do in GLPI."
 
@@ -160,6 +166,9 @@ msgstr "No. %d"
 
 msgid "Nothing left to anonymize for this account."
 msgstr "Nothing left to anonymize for this account."
+
+msgid "Number of items"
+msgstr "Number of items"
 
 msgid "Only an erasure request (article 17) can anonymize an account."
 msgstr "Only an erasure request (article 17) can anonymize an account."

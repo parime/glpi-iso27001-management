@@ -104,7 +104,8 @@ final class PersonalDataErasureRulesTest extends TestCase
     public function testLogRowOfSomeoneElseIsKept(): void
     {
         // Autre personne, autre numéro ; numéro qui commence pareil ; prise d'identité par quelqu'un d'autre.
-        foreach (['Martin Paul (8)', 'Martin Paul (70)', 'Martin Paul (8) impersonated by Durand Jeanne (7)'] as $author) {
+        $authors = ['Martin Paul (8)', 'Martin Paul (70)', 'Martin Paul (8) impersonated by Durand Jeanne (7)'];
+        foreach ($authors as $author) {
             $changes = Rules::rewriteLogRow(['user_name' => $author], 'Dupont Jean (7)', 'X (7)', 7);
             self::assertArrayNotHasKey('user_name', $changes, $author);
         }

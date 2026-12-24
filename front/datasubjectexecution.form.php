@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\DataSubjectExecution;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
+use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataEraser;
 
 // Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
@@ -28,7 +29,8 @@ use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataEraser;
 // tout POST. L'anonymisation exige en plus le droit de supprimer définitivement dans le registre RGPD,
 // le droit de modifier le compte, la confirmation explicite et l'empreinte de l'aperçu affiché.
 $request = new DataSubjectRequest();
-$tabUrl = static fn(int $id): string => DataSubjectRequest::getFormURLWithID($id) . '&forcetab=' . rawurlencode(DataSubjectExecution::class . '$1');
+$tabUrl = static fn(int $id): string => DataSubjectRequest::getFormURLWithID($id)
+    . '&forcetab=' . rawurlencode(DataSubjectExecution::class . '$1');
 
 if (isset($_POST['set_subject'])) {
     $id = (int) ($_POST['id'] ?? 0);
@@ -79,7 +81,10 @@ if (isset($_POST['set_subject'])) {
         Html::redirect(DataSubjectExecution::getFormURL() . '?preview=' . $id);
     }
     Session::addMessageAfterRedirect(
-        htmlescape(__('The account is anonymized. The report is attached to the request (Documents tab).', 'grcmanager')),
+        htmlescape(__(
+            'The account is anonymized. The report is attached to the request (Documents tab).',
+            'grcmanager'
+        )),
         false,
         INFO
     );
@@ -116,7 +121,10 @@ if (isset($_POST['set_subject'])) {
         Html::redirect($tabUrl($id));
     }
 
-    \GlpiPlugin\Grcmanager\Menu::header(DataSubjectRequest::class, __('Anonymization of the account: preview', 'grcmanager'));
+    \GlpiPlugin\Grcmanager\Menu::header(
+        DataSubjectRequest::class,
+        __('Anonymization of the account: preview', 'grcmanager')
+    );
     \GlpiPlugin\Grcmanager\PageHelp::show('datasubjecterasure');
 
     TemplateRenderer::getInstance()->display('@grcmanager/privacy/erasure_preview.html.twig', [
@@ -129,7 +137,7 @@ if (isset($_POST['set_subject'])) {
         'plan'         => PersonalDataEraser::plan($subjectId),
         'kept'         => DataSubjectExecution::keptCategories($subjectId),
         'blockers'     => DataSubjectExecution::erasureBlockers($request, $subject),
-        'is_closed'    => \GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules::isClosed((string) $request->fields['status']),
+        'is_closed'    => DataSubjectRequestRules::isClosed((string) $request->fields['status']),
     ]);
 
     Html::footer();

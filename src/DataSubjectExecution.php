@@ -234,7 +234,8 @@ class DataSubjectExecution extends CommonGLPI
     public static function accessJson(DataSubjectRequest $request, int $usersId): string
     {
         $data = self::accessData($request, $usersId);
-        self::recordExecution($request, $usersId, self::ACTION_ACCESS_EXPORT, 0, self::countsOf($data['categories']) + ['format_json' => 1]);
+        $counts = self::countsOf($data['categories']) + ['format_json' => 1];
+        self::recordExecution($request, $usersId, self::ACTION_ACCESS_EXPORT, 0, $counts);
         AuditLog::record('export', DataSubjectRequest::class, (int) $request->getID(), 0, 'success', [
             'format' => 'json', 'users_id_subject' => $usersId,
         ]);
@@ -249,11 +250,16 @@ class DataSubjectExecution extends CommonGLPI
     public static function attachAccessReport(DataSubjectRequest $request, int $usersId): int
     {
         $data = self::accessData($request, $usersId);
-        $title = sprintf(__('Personal data of the person, request no. %1$d (%2$s)', 'grcmanager'), (int) $request->getID(), Html::convDate(date('Y-m-d')));
+        $title = sprintf(
+            __('Personal data of the person, request no. %1$d (%2$s)', 'grcmanager'),
+            (int) $request->getID(),
+            Html::convDate(date('Y-m-d'))
+        );
         $html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/personal_data_report.html.twig', [
             'data'    => $data,
             'request' => $request,
             'subject' => (string) (self::readableUser($usersId)?->getFriendlyName() ?? ''),
+            'labels'  => self::columnLabels(),
         ] + self::pdfHeader($title));
         $documentsId = self::attachPdf(
             $request,
@@ -262,7 +268,8 @@ class DataSubjectExecution extends CommonGLPI
             $title
         );
         if ($documentsId > 0) {
-            self::recordExecution($request, $usersId, self::ACTION_ACCESS_EXPORT, $documentsId, self::countsOf($data['categories']));
+            $counts = self::countsOf($data['categories']);
+            self::recordExecution($request, $usersId, self::ACTION_ACCESS_EXPORT, $documentsId, $counts);
             AuditLog::record('export', DataSubjectRequest::class, (int) $request->getID(), 0, 'success', [
                 'format' => 'pdf', 'users_id_subject' => $usersId, 'documents_id' => $documentsId,
             ]);
@@ -277,11 +284,19 @@ class DataSubjectExecution extends CommonGLPI
      *
      * @return array{done: bool, message: string, documents_id: int}
      */
-    public static function erase(DataSubjectRequest $request, int $usersId, string $fingerprint, bool $markAnswered): array
-    {
+    public static function erase(
+        DataSubjectRequest $request,
+        int $usersId,
+        string $fingerprint,
+        bool $markAnswered
+    ): array {
         $subject = self::readableUser($usersId);
         if ($subject === null || self::subjectOf((int) $request->getID()) !== $usersId) {
-            return ['done' => false, 'message' => __('The person is no longer the one designated on the request.', 'grcmanager'), 'documents_id' => 0];
+            return [
+                'done'         => false,
+                'message'      => __('The person is no longer the one designated on the request.', 'grcmanager'),
+                'documents_id' => 0,
+            ];
         }
         $blockers = self::erasureBlockers($request, $subject);
         if ($blockers !== []) {
@@ -298,12 +313,20 @@ class DataSubjectExecution extends CommonGLPI
             return [
                 'done'         => false,
                 'message'      => $result['reason'] === 'changed'
-                    ? __('The data changed since the preview: nothing was done. Check the new preview and confirm again.', 'grcmanager')
+                    ? __(
+                        'The data changed since the preview: nothing was done. Check the new preview and confirm '
+                            . 'again.',
+                        'grcmanager'
+                    )
                     : __('The anonymization failed: nothing was changed.', 'grcmanager'),
                 'documents_id' => 0,
             ];
         }
-        $title = sprintf(__('Anonymization report, request no. %1$d (%2$s)', 'grcmanager'), (int) $request->getID(), Html::convDate(date('Y-m-d')));
+        $title = sprintf(
+            __('Anonymization report, request no. %1$d (%2$s)', 'grcmanager'),
+            (int) $request->getID(),
+            Html::convDate(date('Y-m-d'))
+        );
         $html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/erasure_report.html.twig', [
             'request'    => $request,
             'users_id'   => $usersId,
@@ -339,16 +362,34 @@ class DataSubjectExecution extends CommonGLPI
     public static function keptCategories(int $usersId): array
     {
         $reasons = [
-            'itil'      => __('Kept and linked to the anonymized account. Their text is not changed: read it again if it names the person.', 'grcmanager'),
-            'documents' => __('Kept: the documents may be needed as evidence. Delete by hand those that are not.', 'grcmanager'),
-            'assets'    => __('The link is kept: assign the equipment to someone else by hand if needed.', 'grcmanager'),
-            'account'   => __('Kept with the disabled account (rights, groups, personal notes, reservations).', 'grcmanager'),
-            'grc'       => __('Kept as evidence of compliance (acknowledgements, training, audit log), linked to the anonymized account.', 'grcmanager'),
+            'itil'      => __(
+                'Kept and linked to the anonymized account. Their text is not changed: read it again if it names '
+                    . 'the person.',
+                'grcmanager'
+            ),
+            'documents' => __(
+                'Kept: the documents may be needed as evidence. Delete by hand those that are not.',
+                'grcmanager'
+            ),
+            'assets'    => __(
+                'The link is kept: assign the equipment to someone else by hand if needed.',
+                'grcmanager'
+            ),
+            'account'   => __(
+                'Kept with the disabled account (rights, groups, personal notes, reservations).',
+                'grcmanager'
+            ),
+            'grc'       => __(
+                'Kept as evidence of compliance (acknowledgements, training, audit log), linked to the anonymized '
+                    . 'account.',
+                'grcmanager'
+            ),
         ];
         $kept = [];
         foreach (PersonalDataInventory::collect($usersId) as $category) {
             $key = (string) $category['key'];
-            if ((int) $category['count'] === 0 || in_array($key, ['account', 'emails', 'history_account', 'history_author'], true)) {
+            $changed = in_array($key, ['account', 'emails', 'history_account', 'history_author'], true);
+            if ((int) $category['count'] === 0 || $changed) {
                 continue;
             }
             $reason = match (true) {
@@ -359,7 +400,11 @@ class DataSubjectExecution extends CommonGLPI
                 str_starts_with($key, 'asset_')     => $reasons['assets'],
                 default                             => $reasons['account'],
             };
-            $kept[] = ['label' => (string) $category['label'], 'count' => (int) $category['count'], 'reason' => $reason];
+            $kept[] = [
+                'label'  => (string) $category['label'],
+                'count'  => (int) $category['count'],
+                'reason' => $reason,
+            ];
         }
 
         return $kept;
@@ -391,10 +436,14 @@ class DataSubjectExecution extends CommonGLPI
             ]) as $row
         ) {
             $document = new Document();
-            $hasDocument = (int) $row['documents_id'] > 0 && $document->getFromDB((int) $row['documents_id']) && $document->canViewItem();
+            $hasDocument = (int) $row['documents_id'] > 0
+                && $document->getFromDB((int) $row['documents_id'])
+                && $document->canViewItem();
             $rows[] = [
                 'date'          => Html::convDateTime((string) $row['date']),
-                'action'        => $labels[(string) $row['action']] ?? (string) $row['action'],
+                'action'        => ($labels[(string) $row['action']] ?? (string) $row['action'])
+                    . ((string) $row['action'] === self::ACTION_ACCESS_EXPORT && (int) $row['documents_id'] === 0
+                        ? ' (JSON)' : ''),
                 'user'          => (string) getUserName((int) $row['users_id']),
                 'document_url'  => $hasDocument ? Document::getFormURLWithID((int) $row['documents_id']) : '',
                 'document_name' => $hasDocument ? (string) $document->fields['name'] : '',
@@ -419,8 +468,13 @@ class DataSubjectExecution extends CommonGLPI
     }
 
     /** @param array<string, int> $counts */
-    private static function recordExecution(DataSubjectRequest $request, int $usersId, string $action, int $documentsId, array $counts): void
-    {
+    private static function recordExecution(
+        DataSubjectRequest $request,
+        int $usersId,
+        string $action,
+        int $documentsId,
+        array $counts
+    ): void {
         global $DB;
 
         $DB->insert(Tables::EXECUTIONS, [
@@ -435,6 +489,53 @@ class DataSubjectExecution extends CommonGLPI
     }
 
     /**
+     * Libellés des colonnes du rapport du droit d'accès, lisibles par la personne (libellés du cœur).
+     *
+     * @return array<string, string>
+     */
+    public static function columnLabels(): array
+    {
+        return [
+            'id'                  => __('ID'),
+            'name'                => __('Name'),
+            'realname'            => __('Surname'),
+            'firstname'           => __('First name'),
+            'middlename'          => __('Other names', 'grcmanager'),
+            'nickname'            => __('Other names', 'grcmanager'),
+            'phone'               => __('Phone'),
+            'phone2'              => __('Phone 2'),
+            'mobile'              => __('Mobile phone'),
+            'registration_number' => __('Administrative number'),
+            'comment'             => __('Comments'),
+            'language'            => __('Language'),
+            'is_active'           => __('Active'),
+            'authtype'            => __('Authentication'),
+            'user_dn'             => __('Link to the directory (LDAP)', 'grcmanager'),
+            'begin_date'          => __('Valid since'),
+            'end_date'            => __('Valid until'),
+            'last_login'          => __('Last login'),
+            'date_creation'       => __('Creation date'),
+            'date_mod'            => __('Last update'),
+            'email'               => __('Email'),
+            'is_default'          => __('Default'),
+            'entities_id'         => __('Entity'),
+            'date'                => __('Date'),
+            'status'              => __('Status'),
+            'item'                => __('Item'),
+            'content'             => __('Description'),
+            'filename'            => __('File'),
+            'serial'              => __('Serial number'),
+            'otherserial'         => __('Inventory number'),
+            'itemtype'            => __('Item type'),
+            'items_id'            => __('Item'),
+            'begin'               => __('Start date'),
+            'end'                 => __('End date'),
+            'old_value'           => __('Former value', 'grcmanager'),
+            'new_value'           => __('New value', 'grcmanager'),
+        ];
+    }
+
+    /**
      * En-tête et pied de page communs des rapports PDF.
      *
      * @return array{report_title: string, generated_at_label: string, generated_by: string}
@@ -443,7 +544,10 @@ class DataSubjectExecution extends CommonGLPI
     {
         return [
             'report_title'       => $title,
-            'generated_at_label' => sprintf(__('Generated on %s', 'grcmanager'), Html::convDateTime(date('Y-m-d H:i:s'))),
+            'generated_at_label' => sprintf(
+                __('Generated on %s', 'grcmanager'),
+                Html::convDateTime(date('Y-m-d H:i:s'))
+            ),
             'generated_by'       => (string) getUserName((int) Session::getLoginUserID()),
         ];
     }

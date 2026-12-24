@@ -92,7 +92,9 @@ final class PersonalDataEraser
      * Aperçu : opérations avec leur nombre d'éléments et le détail des champs de la fiche, et
      * l'empreinte à confirmer. Lecture seule.
      *
-     * @return array{users_id: int, found: bool, login: string, ldap: bool, operations: list<array{key: string, label: string, count: int, details: list<string>}>, fingerprint: string, total: int}
+     * @return array{users_id: int, found: bool, login: string, ldap: bool,
+     *     operations: list<array{key: string, label: string, count: int, details: list<string>}>,
+     *     fingerprint: string, total: int}
      */
     public static function plan(int $usersId): array
     {
@@ -111,9 +113,15 @@ final class PersonalDataEraser
         $operations = [
             [
                 'key'     => self::OP_ACCOUNT,
-                'label'   => __('Account: login replaced, name replaced by a neutral label, personal fields emptied, account disabled', 'grcmanager'),
+                'label'   => __(
+                    'Account: login replaced, name replaced by a neutral label, personal fields emptied, '
+                        . 'account disabled',
+                    'grcmanager'
+                ),
                 'count'   => count($accountChanges),
-                'details' => array_values(array_unique(array_map([self::class, 'fieldLabel'], array_keys($accountChanges)))),
+                'details' => array_values(array_unique(
+                    array_map([self::class, 'fieldLabel'], array_keys($accountChanges))
+                )),
             ],
             [
                 'key'     => self::OP_EMAILS,
@@ -123,13 +131,19 @@ final class PersonalDataEraser
             ],
             [
                 'key'     => self::OP_ACTOR_EMAILS,
-                'label'   => __('Email addresses entered for the person on tickets, problems and changes emptied', 'grcmanager'),
+                'label'   => __(
+                    'Email addresses entered for the person on tickets, problems and changes emptied',
+                    'grcmanager'
+                ),
                 'count'   => self::actorEmailCount($usersId),
                 'details' => [],
             ],
             [
                 'key'     => self::OP_ACCOUNT_HISTORY,
-                'label'   => __('History of the account: old and new values emptied (dates and fields changed are kept)', 'grcmanager'),
+                'label'   => __(
+                    'History of the account: old and new values emptied (dates and fields changed are kept)',
+                    'grcmanager'
+                ),
                 'count'   => countElementsInTable('glpi_logs', self::accountHistoryCriteria($usersId)),
                 'details' => [],
             ],
@@ -184,7 +198,8 @@ final class PersonalDataEraser
         $DB->beginTransaction();
         try {
             if ($changes !== []) {
-                $DB->update('glpi_users', $changes + ['date_mod' => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s')], ['id' => $usersId]);
+                $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
+                $DB->update('glpi_users', $changes + ['date_mod' => $now], ['id' => $usersId]);
             }
             if ($counts[self::OP_EMAILS] > 0) {
                 $DB->delete('glpi_useremails', ['users_id' => $usersId]);
@@ -198,7 +213,11 @@ final class PersonalDataEraser
                 $DB->update('glpi_logs', $fields, ['id' => $logId]);
             }
             if ($counts[self::OP_ACCOUNT_HISTORY] > 0) {
-                $DB->update('glpi_logs', ['old_value' => '', 'new_value' => ''], self::accountHistoryCriteria($usersId));
+                $DB->update(
+                    'glpi_logs',
+                    ['old_value' => '', 'new_value' => ''],
+                    self::accountHistoryCriteria($usersId)
+                );
             }
             $DB->commit();
         } catch (\Throwable $e) {
@@ -295,7 +314,10 @@ final class PersonalDataEraser
             'picture'             => __('Picture'),
             'user_dn', 'user_dn_hash', 'sync_field' => __('Link to the directory (LDAP)', 'grcmanager'),
             'is_active'           => __('Active'),
-            default               => __('Connection secrets (password, tokens, two-factor authentication)', 'grcmanager'),
+            default               => __(
+                'Connection secrets (password, tokens, two-factor authentication)',
+                'grcmanager'
+            ),
         };
     }
 }

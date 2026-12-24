@@ -66,6 +66,11 @@ parameters:
         # Issue #1198 : lit le plugin ERM par sa classe CommonDBTM et la session (analysé avec GLPI
         # dans phpstan.glpi.neon) ; ErmRiskSummary.php, dans le même dossier, reste ici : PHP pur.
         - src/Services/Risk/ErmRiskProvider.php
+        # Issue #1824 : inventaire et anonymisation des données d'une personne, par le $DB global et
+        # les classes du cœur (analysés avec GLPI dans phpstan.glpi.neon) ; PersonalDataErasureRules.php,
+        # dans le même dossier, reste ici : PHP pur.
+        - src/Services/Privacy/PersonalDataInventory.php
+        - src/Services/Privacy/PersonalDataEraser.php
         # Depends on GLPI's legacy global-namespace CommonDBTM classes (PluginGrcmanager*), not
         # available for static analysis, see above. src/Install/ is entirely GLPI-dependent and
         # stays out of `paths` altogether for the same reason.

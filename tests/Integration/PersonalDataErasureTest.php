@@ -118,8 +118,9 @@ final class PersonalDataErasureTest extends GrcmanagerIntegrationTestCase
         // Une demande purgée n'oublie aucune ligne liée.
         $requestId = (int) $request->getID();
         $request->delete(['id' => $requestId], true);
-        $this->assertSame(0, countElementsInTable(DataSubjectExecutionTables::SUBJECTS, ['plugin_grcmanager_datasubjectrequests_id' => $requestId]));
-        $this->assertSame(0, countElementsInTable(DataSubjectExecutionTables::EXECUTIONS, ['plugin_grcmanager_datasubjectrequests_id' => $requestId]));
+        $linked = ['plugin_grcmanager_datasubjectrequests_id' => $requestId];
+        $this->assertSame(0, countElementsInTable(DataSubjectExecutionTables::SUBJECTS, $linked));
+        $this->assertSame(0, countElementsInTable(DataSubjectExecutionTables::EXECUTIONS, $linked));
     }
 
     public function testErasureOnlyAfterTheConfirmedPreviewAndKeepsTheLinks(): void
@@ -154,14 +155,16 @@ final class PersonalDataErasureTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($done['done'], $done['message']);
 
         $user->getFromDB($usersId);
-        $this->assertSame(PersonalDataErasureRules::login(PersonalDataEraser::pattern(), $usersId), $user->fields['name']);
+        $login = PersonalDataErasureRules::login(PersonalDataEraser::pattern(), $usersId);
+        $this->assertSame($login, $user->fields['name']);
         $this->assertSame(PersonalDataEraser::anonymizedLabel(), $user->fields['realname']);
         $this->assertEmpty($user->fields['firstname']);
         $this->assertEmpty($user->fields['phone']);
         $this->assertSame(0, (int) $user->fields['is_active']);
         $this->assertSame(0, countElementsInTable('glpi_useremails', ['users_id' => $usersId]));
         // Les liens restent : la personne est toujours demandeur du ticket, sous son compte anonymisé.
-        $this->assertSame(1, countElementsInTable('glpi_tickets_users', ['tickets_id' => $ticketId, 'users_id' => $usersId]));
+        $actor = ['tickets_id' => $ticketId, 'users_id' => $usersId];
+        $this->assertSame(1, countElementsInTable('glpi_tickets_users', $actor));
         // Plus aucune trace du nom dans l'historique.
         $this->assertSame(0, countElementsInTable('glpi_logs', [
             'OR' => [
@@ -193,7 +196,8 @@ final class PersonalDataErasureTest extends GrcmanagerIntegrationTestCase
         $access = $this->request('access');
         DataSubjectExecution::setSubject($access, $usersId);
         $this->assertNotEmpty(DataSubjectExecution::erasureBlockers($access, $user));
-        $result = DataSubjectExecution::erase($access, $usersId, PersonalDataEraser::plan($usersId)['fingerprint'], false);
+        $fingerprint = PersonalDataEraser::plan($usersId)['fingerprint'];
+        $result = DataSubjectExecution::erase($access, $usersId, $fingerprint, false);
         $this->assertFalse($result['done']);
 
         $self = new User();
@@ -201,7 +205,7 @@ final class PersonalDataErasureTest extends GrcmanagerIntegrationTestCase
         $erasure = $this->request('erasure');
         $this->assertNotEmpty(DataSubjectExecution::erasureBlockers($erasure, $self));
         // Compte non désigné sur la demande : refusé.
-        $this->assertFalse(DataSubjectExecution::erase($erasure, $usersId, PersonalDataEraser::plan($usersId)['fingerprint'], false)['done']);
+        $this->assertFalse(DataSubjectExecution::erase($erasure, $usersId, $fingerprint, false)['done']);
 
         $user->getFromDB($usersId);
         $this->assertSame('Fictif', $user->fields['realname']);

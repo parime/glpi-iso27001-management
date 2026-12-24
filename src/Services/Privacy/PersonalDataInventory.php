@@ -69,7 +69,8 @@ final class PersonalDataInventory
     /**
      * Catégories, avec compteur. Les lignes ne sont lues que si $withRows est vrai (export).
      *
-     * @return list<array{key: string, label: string, icon: string, group: string, url: string, count: int, rows: list<array<string, mixed>>, truncated: bool}>
+     * @return list<array{key: string, label: string, icon: string, group: string, url: string, count: int,
+     *     rows: list<array<string, mixed>>, truncated: bool}>
      */
     public static function collect(int $usersId, bool $withRows = false): array
     {
@@ -124,7 +125,8 @@ final class PersonalDataInventory
     }
 
     /**
-     * @return list<array{key: string, label: string, icon: string, group: string, url: string, request: array<string, mixed>, select: list<string>, order: string}>
+     * @return list<array{key: string, label: string, icon: string, group: string, url: string,
+     *     request: array<string, mixed>, select: list<string>, order: string}>
      */
     private static function definitions(int $usersId): array
     {
@@ -132,35 +134,56 @@ final class PersonalDataInventory
 
         $userUrl = User::getFormURLWithID($usersId);
         $definitions = [];
-        $add = static function (string $key, string $label, string $icon, string $url, array $request, array $select, string $order, string $group = self::GROUP_GLPI) use (&$definitions, $DB): void {
-            $table = (string) $request['FROM'];
-            if (!$DB->tableExists($table)) {
+        // Une catégorie : clé, libellé, icône, lien, requête (FROM, jointure, WHERE), colonnes et tri de
+        // l'export, groupe. Ignorée si sa table n'existe pas dans cette version de GLPI.
+        $add = static function (array $category) use (&$definitions, $DB): void {
+            if (!$DB->tableExists((string) $category['request']['FROM'])) {
                 return;
             }
-            $definitions[] = [
-                'key' => $key, 'label' => $label, 'icon' => $icon, 'group' => $group, 'url' => $url,
-                'request' => $request, 'select' => $select, 'order' => $order,
-            ];
+            $definitions[] = $category + ['group' => self::GROUP_GLPI, 'order' => 'id'];
         };
+        $join = static fn(string $from, string $fromKey, string $to): array => [
+            $to => ['ON' => [$from => $fromKey, $to => 'id']],
+        ];
 
-        $add('account', User::getTypeName(1), 'ti ti-user', $userUrl, [
-            'FROM'  => 'glpi_users',
-            'WHERE' => ['id' => $usersId],
-        ], ['glpi_users.*'], 'id');
-        $add('emails', UserEmail::getTypeName(2), 'ti ti-mail', $userUrl, [
-            'FROM'  => 'glpi_useremails',
-            'WHERE' => ['users_id' => $usersId],
-        ], ['id', 'email', 'is_default'], 'id');
-        $add('groups', Group::getTypeName(2), 'ti ti-users-group', $userUrl . '&forcetab=Group_User$1', [
-            'FROM'       => 'glpi_groups_users',
-            'INNER JOIN' => ['glpi_groups' => ['ON' => ['glpi_groups_users' => 'groups_id', 'glpi_groups' => 'id']]],
-            'WHERE'      => array_merge(['glpi_groups_users.users_id' => $usersId], self::entity('glpi_groups')),
-        ], ['glpi_groups_users.id AS id', 'glpi_groups.completename AS name'], 'glpi_groups.completename');
-        $add('profiles', Profile::getTypeName(2), 'ti ti-id-badge-2', $userUrl . '&forcetab=Profile_User$1', [
-            'FROM'       => 'glpi_profiles_users',
-            'INNER JOIN' => ['glpi_profiles' => ['ON' => ['glpi_profiles_users' => 'profiles_id', 'glpi_profiles' => 'id']]],
-            'WHERE'      => array_merge(['glpi_profiles_users.users_id' => $usersId], self::entity('glpi_profiles_users')),
-        ], ['glpi_profiles_users.id AS id', 'glpi_profiles.name AS name', 'glpi_profiles_users.entities_id AS entities_id'], 'glpi_profiles_users.id');
+        $add([
+            'key' => 'account', 'label' => User::getTypeName(1), 'icon' => 'ti ti-user', 'url' => $userUrl,
+            'request' => ['FROM' => 'glpi_users', 'WHERE' => ['id' => $usersId]],
+            'select' => ['glpi_users.*'],
+        ]);
+        $add([
+            'key' => 'emails', 'label' => UserEmail::getTypeName(2), 'icon' => 'ti ti-mail', 'url' => $userUrl,
+            'request' => ['FROM' => 'glpi_useremails', 'WHERE' => ['users_id' => $usersId]],
+            'select' => ['id', 'email', 'is_default'],
+        ]);
+        $add([
+            'key' => 'groups', 'label' => Group::getTypeName(2), 'icon' => 'ti ti-users-group',
+            'url' => $userUrl . '&forcetab=Group_User$1',
+            'request' => [
+                'FROM'       => 'glpi_groups_users',
+                'INNER JOIN' => $join('glpi_groups_users', 'groups_id', 'glpi_groups'),
+                'WHERE'      => array_merge(['glpi_groups_users.users_id' => $usersId], self::entity('glpi_groups')),
+            ],
+            'select' => ['glpi_groups_users.id AS id', 'glpi_groups.completename AS name'],
+            'order'  => 'glpi_groups.completename',
+        ]);
+        $add([
+            'key' => 'profiles', 'label' => Profile::getTypeName(2), 'icon' => 'ti ti-id-badge-2',
+            'url' => $userUrl . '&forcetab=Profile_User$1',
+            'request' => [
+                'FROM'       => 'glpi_profiles_users',
+                'INNER JOIN' => $join('glpi_profiles_users', 'profiles_id', 'glpi_profiles'),
+                'WHERE'      => array_merge(
+                    ['glpi_profiles_users.users_id' => $usersId],
+                    self::entity('glpi_profiles_users')
+                ),
+            ],
+            'select' => [
+                'glpi_profiles_users.id AS id', 'glpi_profiles.name AS name',
+                'glpi_profiles_users.entities_id AS entities_id',
+            ],
+            'order'  => 'glpi_profiles_users.id',
+        ]);
 
         $roles = [
             CommonITILActor::REQUESTER => [__('Requester'), 4, 'ti ti-user-question'],
@@ -169,36 +192,86 @@ final class PersonalDataInventory
         ];
         foreach (self::itilTypes() as $itil => [$table, $linkTable, $fk, $taskTable]) {
             $typeName = $itil::getTypeName(2);
+            $label = static fn(string $what): string => sprintf(__('%1$s: %2$s'), $typeName, $what);
             foreach ($roles as $role => [$roleLabel, $searchField, $icon]) {
-                $add($table . '_' . $role, sprintf(__('%1$s: %2$s'), $typeName, $roleLabel), $icon, self::searchUrl($itil, $searchField, $usersId), [
-                    'FROM'       => $linkTable,
-                    'INNER JOIN' => [$table => ['ON' => [$linkTable => $fk, $table => 'id']]],
-                    'WHERE'      => array_merge([$linkTable . '.users_id' => $usersId, $linkTable . '.type' => $role], self::entity($table)),
-                ], ["$table.id AS id", "$table.name AS name", "$table.date AS date", "$table.status AS status"], "$table.id");
+                $add([
+                    'key' => $table . '_' . $role, 'label' => $label($roleLabel), 'icon' => $icon,
+                    'url' => self::searchUrl($itil, $searchField, $usersId),
+                    'request' => [
+                        'FROM'       => $linkTable,
+                        'INNER JOIN' => $join($linkTable, $fk, $table),
+                        'WHERE'      => array_merge(
+                            [$linkTable . '.users_id' => $usersId, $linkTable . '.type' => $role],
+                            self::entity($table)
+                        ),
+                    ],
+                    'select' => [
+                        "$table.id AS id", "$table.name AS name", "$table.date AS date", "$table.status AS status",
+                    ],
+                    'order'  => "$table.id",
+                ]);
             }
-            $add($table . '_writer', sprintf(__('%1$s: %2$s'), $typeName, __('Writer')), 'ti ti-pencil', self::searchUrl($itil, 22, $usersId), [
-                'FROM'  => $table,
-                'WHERE' => array_merge(['users_id_recipient' => $usersId], self::entity($table)),
-            ], ['id', 'name', 'date'], 'id');
-            $add($table . '_followups', sprintf(__('%1$s: %2$s'), $typeName, ITILFollowup::getTypeName(2)), 'ti ti-message', $userUrl, [
-                'FROM'       => 'glpi_itilfollowups',
-                'INNER JOIN' => [$table => ['ON' => ['glpi_itilfollowups' => 'items_id', $table => 'id', ['AND' => ['glpi_itilfollowups.itemtype' => $itil]]]]],
-                'WHERE'      => array_merge(['glpi_itilfollowups.users_id' => $usersId], self::entity($table)),
-            ], ['glpi_itilfollowups.id AS id', 'glpi_itilfollowups.items_id AS item', 'glpi_itilfollowups.date AS date', 'glpi_itilfollowups.content AS content'], 'glpi_itilfollowups.id');
-            $taskType = getItemTypeForTable($taskTable);
-            $add($taskTable, sprintf(__('%1$s: %2$s'), $typeName, class_exists($taskType) ? $taskType::getTypeName(2) : _n('Task', 'Tasks', 2)), 'ti ti-checkbox', $userUrl, [
-                'FROM'       => $taskTable,
-                'INNER JOIN' => [$table => ['ON' => [$taskTable => $fk, $table => 'id']]],
-                'WHERE'      => array_merge([
-                    'OR' => [$taskTable . '.users_id' => $usersId, $taskTable . '.users_id_tech' => $usersId],
-                ], self::entity($table)),
-            ], ["$taskTable.id AS id", "$taskTable.$fk AS item", "$taskTable.date AS date", "$taskTable.content AS content"], "$taskTable.id");
+            $add([
+                'key' => $table . '_writer', 'label' => $label(__('Writer')), 'icon' => 'ti ti-pencil',
+                'url' => self::searchUrl($itil, 22, $usersId),
+                'request' => [
+                    'FROM'  => $table,
+                    'WHERE' => array_merge(['users_id_recipient' => $usersId], self::entity($table)),
+                ],
+                'select' => ['id', 'name', 'date'],
+            ]);
+            $add([
+                'key' => $table . '_followups', 'label' => $label(ITILFollowup::getTypeName(2)),
+                'icon' => 'ti ti-message', 'url' => $userUrl,
+                'request' => [
+                    'FROM'       => 'glpi_itilfollowups',
+                    'INNER JOIN' => [
+                        $table => [
+                            'ON' => [
+                                'glpi_itilfollowups' => 'items_id',
+                                $table               => 'id',
+                                ['AND' => ['glpi_itilfollowups.itemtype' => $itil]],
+                            ],
+                        ],
+                    ],
+                    'WHERE'      => array_merge(['glpi_itilfollowups.users_id' => $usersId], self::entity($table)),
+                ],
+                'select' => [
+                    'glpi_itilfollowups.id AS id', 'glpi_itilfollowups.items_id AS item',
+                    'glpi_itilfollowups.date AS date', 'glpi_itilfollowups.content AS content',
+                ],
+                'order'  => 'glpi_itilfollowups.id',
+            ]);
+            $taskType = (string) getItemTypeForTable($taskTable);
+            $taskLabel = $taskType !== '' && class_exists($taskType)
+                ? $taskType::getTypeName(2) : _n('Task', 'Tasks', 2);
+            $add([
+                'key' => $taskTable,
+                'label' => $label($taskLabel),
+                'icon' => 'ti ti-checkbox', 'url' => $userUrl,
+                'request' => [
+                    'FROM'       => $taskTable,
+                    'INNER JOIN' => $join($taskTable, $fk, $table),
+                    'WHERE'      => array_merge([
+                        'OR' => [$taskTable . '.users_id' => $usersId, $taskTable . '.users_id_tech' => $usersId],
+                    ], self::entity($table)),
+                ],
+                'select' => [
+                    "$taskTable.id AS id", "$taskTable.$fk AS item", "$taskTable.date AS date",
+                    "$taskTable.content AS content",
+                ],
+                'order'  => "$taskTable.id",
+            ]);
         }
 
-        $add('documents', Document::getTypeName(2), 'ti ti-files', $userUrl, [
-            'FROM'  => 'glpi_documents',
-            'WHERE' => array_merge(['users_id' => $usersId], self::entity('glpi_documents')),
-        ], ['id', 'name', 'filename', 'date_creation AS date'], 'id');
+        $add([
+            'key' => 'documents', 'label' => Document::getTypeName(2), 'icon' => 'ti ti-files', 'url' => $userUrl,
+            'request' => [
+                'FROM'  => 'glpi_documents',
+                'WHERE' => array_merge(['users_id' => $usersId], self::entity('glpi_documents')),
+            ],
+            'select' => ['id', 'name', 'filename', 'date_creation AS date'],
+        ]);
 
         foreach (self::assetTypes() as $assetType => $table) {
             $where = ['users_id' => $usersId];
@@ -211,36 +284,54 @@ final class PersonalDataInventory
                     $select[] = $field;
                 }
             }
-            $add('asset_' . $table, $assetType::getTypeName(2), $assetType::getIcon() ?: 'ti ti-device-desktop', $userUrl . '&forcetab=User$1', [
-                'FROM'  => $table,
-                'WHERE' => array_merge($where, self::entity($table)),
-            ], $select, 'id');
+            $add([
+                'key' => 'asset_' . $table, 'label' => $assetType::getTypeName(2),
+                'icon' => $assetType::getIcon() ?: 'ti ti-device-desktop', 'url' => $userUrl . '&forcetab=User$1',
+                'request' => ['FROM' => $table, 'WHERE' => array_merge($where, self::entity($table))],
+                'select' => $select,
+            ]);
         }
 
-        $add('reservations', Reservation::getTypeName(2), 'ti ti-calendar-event', $userUrl . '&forcetab=Reservation$1', [
-            'FROM'       => 'glpi_reservations',
-            'INNER JOIN' => ['glpi_reservationitems' => ['ON' => ['glpi_reservations' => 'reservationitems_id', 'glpi_reservationitems' => 'id']]],
-            'WHERE'      => array_merge(['glpi_reservations.users_id' => $usersId], self::entity('glpi_reservationitems')),
-        ], [
-            'glpi_reservations.id AS id', 'glpi_reservationitems.itemtype AS itemtype', 'glpi_reservationitems.items_id AS items_id',
-            'glpi_reservations.begin AS begin', 'glpi_reservations.end AS end',
-        ], 'glpi_reservations.id');
-        $add('reminders', Reminder::getTypeName(2), 'ti ti-note', $userUrl, [
-            'FROM'  => 'glpi_reminders',
-            'WHERE' => ['users_id' => $usersId],
-        ], ['id', 'name', 'date'], 'id');
-        $add('knowbase', KnowbaseItem::getTypeName(2), 'ti ti-lifebuoy', $userUrl, [
-            'FROM'  => 'glpi_knowbaseitems',
-            'WHERE' => ['users_id' => $usersId],
-        ], ['id', 'name', 'date_creation AS date'], 'id');
-        $add('history_account', __('History of the account', 'grcmanager'), 'ti ti-history', $userUrl . '&forcetab=Log$1', [
-            'FROM'  => 'glpi_logs',
-            'WHERE' => ['itemtype' => User::class, 'items_id' => $usersId],
-        ], ['id', 'date_mod AS date', 'old_value', 'new_value'], 'id');
-        $add('history_author', __('Changes made by the person (history)', 'grcmanager'), 'ti ti-history-toggle', '', [
-            'FROM'  => 'glpi_logs',
-            'WHERE' => ['user_name' => ['LIKE', '% (' . $usersId . ')']],
-        ], ['id', 'date_mod AS date', 'itemtype', 'items_id'], 'id');
+        $add([
+            'key' => 'reservations', 'label' => Reservation::getTypeName(2), 'icon' => 'ti ti-calendar-event',
+            'url' => $userUrl . '&forcetab=Reservation$1',
+            'request' => [
+                'FROM'       => 'glpi_reservations',
+                'INNER JOIN' => $join('glpi_reservations', 'reservationitems_id', 'glpi_reservationitems'),
+                'WHERE'      => array_merge(
+                    ['glpi_reservations.users_id' => $usersId],
+                    self::entity('glpi_reservationitems')
+                ),
+            ],
+            'select' => [
+                'glpi_reservations.id AS id', 'glpi_reservationitems.itemtype AS itemtype',
+                'glpi_reservationitems.items_id AS items_id', 'glpi_reservations.begin AS begin',
+                'glpi_reservations.end AS end',
+            ],
+            'order'  => 'glpi_reservations.id',
+        ]);
+        $add([
+            'key' => 'reminders', 'label' => Reminder::getTypeName(2), 'icon' => 'ti ti-note', 'url' => $userUrl,
+            'request' => ['FROM' => 'glpi_reminders', 'WHERE' => ['users_id' => $usersId]],
+            'select' => ['id', 'name', 'date'],
+        ]);
+        $add([
+            'key' => 'knowbase', 'label' => KnowbaseItem::getTypeName(2), 'icon' => 'ti ti-lifebuoy', 'url' => $userUrl,
+            'request' => ['FROM' => 'glpi_knowbaseitems', 'WHERE' => ['users_id' => $usersId]],
+            'select' => ['id', 'name', 'date_creation AS date'],
+        ]);
+        $add([
+            'key' => 'history_account', 'label' => __('History of the account', 'grcmanager'),
+            'icon' => 'ti ti-history', 'url' => $userUrl . '&forcetab=Log$1',
+            'request' => ['FROM' => 'glpi_logs', 'WHERE' => ['itemtype' => User::class, 'items_id' => $usersId]],
+            'select' => ['id', 'date_mod AS date', 'old_value', 'new_value'],
+        ]);
+        $add([
+            'key' => 'history_author', 'label' => __('Changes made by the person (history)', 'grcmanager'),
+            'icon' => 'ti ti-history-toggle', 'url' => '',
+            'request' => ['FROM' => 'glpi_logs', 'WHERE' => ['user_name' => ['LIKE', '% (' . $usersId . ')']]],
+            'select' => ['id', 'date_mod AS date', 'itemtype', 'items_id'],
+        ]);
 
         foreach (self::pluginTables() as $table => [$columns, $label, $icon, $url]) {
             $or = [];
@@ -253,10 +344,11 @@ final class PersonalDataInventory
                     $select[] = $table . '.' . $field . ' AS ' . $field;
                 }
             }
-            $add('grc_' . $table, $label, $icon, $url, [
-                'FROM'  => $table,
-                'WHERE' => array_merge(['OR' => $or], self::entity($table)),
-            ], $select, $table . '.id', self::GROUP_GRC);
+            $add([
+                'key' => 'grc_' . $table, 'label' => $label, 'icon' => $icon, 'url' => $url,
+                'request' => ['FROM' => $table, 'WHERE' => array_merge(['OR' => $or], self::entity($table))],
+                'select' => $select, 'order' => $table . '.id', 'group' => self::GROUP_GRC,
+            ]);
         }
 
         return $definitions;
@@ -317,11 +409,12 @@ final class PersonalDataInventory
             if ($columns === []) {
                 continue;
             }
-            $itemtype = getItemTypeForTable($table);
+            // Nul sous GLPI 12 quand la table n'a pas de classe.
+            $itemtype = (string) getItemTypeForTable($table);
             $label = $table;
             $icon = 'ti ti-shield-check';
             $url = '';
-            if (class_exists($itemtype) && is_subclass_of($itemtype, CommonDBTM::class)) {
+            if ($itemtype !== '' && class_exists($itemtype) && is_subclass_of($itemtype, CommonDBTM::class)) {
                 $label = (string) $itemtype::getTypeName(2);
                 $icon = (string) ($itemtype::getIcon() ?: $icon);
                 $url = self::pluginSearchUrl($itemtype);
@@ -383,7 +476,8 @@ final class PersonalDataInventory
             return PersonalDataErasureRules::exportedAccount($row);
         }
         if (array_key_exists('content', $row)) {
-            $row['content'] = trim(RichText::getTextFromHtml((string) ($row['content'] ?? ''), true, false, false, true, true));
+            $text = RichText::getTextFromHtml((string) ($row['content'] ?? ''), true, false, false, true, true);
+            $row['content'] = trim($text);
         }
 
         return $row;

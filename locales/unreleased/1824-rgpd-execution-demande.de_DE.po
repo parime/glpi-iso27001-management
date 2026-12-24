@@ -92,6 +92,9 @@ msgstr "Der Export erfordert das Recht, diese Anfrage zu ändern und Dokumente h
 msgid "Find where the person appears in GLPI, give them a copy of their data (right of access), or anonymize their account (right to erasure). Nothing is changed without a preview and your explicit confirmation, and each action is recorded in the audit log."
 msgstr "Finden Sie heraus, wo die Person in GLPI vorkommt, geben Sie ihr eine Kopie ihrer Daten (Auskunftsrecht) oder anonymisieren Sie ihr Konto (Recht auf Löschung). Nichts wird ohne Vorschau und Ihre ausdrückliche Bestätigung geändert, und jede Aktion wird im Prüfprotokoll erfasst."
 
+msgid "Former value"
+msgstr "Alter Wert"
+
 msgid "GDPR, articles 17 and 5.2"
 msgstr "DSGVO, Artikel 17 und 5.2"
 
@@ -146,6 +149,9 @@ msgstr "Vorlage des Anmeldenamens"
 msgid "New login"
 msgstr "Neuer Anmeldename"
 
+msgid "New value"
+msgstr "Neuer Wert"
+
 msgid "No GLPI account chosen yet. The person may also have no account: then there is nothing to do in GLPI."
 msgstr "Noch kein GLPI-Konto gewählt. Die Person hat vielleicht auch kein Konto: Dann ist in GLPI nichts zu tun."
 
@@ -160,6 +166,9 @@ msgstr "Nr. %d"
 
 msgid "Nothing left to anonymize for this account."
 msgstr "Für dieses Konto ist nichts mehr zu anonymisieren."
+
+msgid "Number of items"
+msgstr "Anzahl der Elemente"
 
 msgid "Only an erasure request (article 17) can anonymize an account."
 msgstr "Nur eine Löschanfrage (Artikel 17) kann ein Konto anonymisieren."

@@ -29,7 +29,7 @@
 
 <h2>{{ __('What was changed', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-table">
-  <thead><tr><th>{{ __('Operation', 'grcmanager') }}</th><th>{{ __('Number', 'grcmanager') }}</th></tr></thead>
+  <thead><tr><th>{{ __('Action', 'grcmanager') }}</th><th>{{ __('Number of items', 'grcmanager') }}</th></tr></thead>
   <tbody>
     {% for operation in operations %}
       <tr>
@@ -45,7 +45,7 @@
   <p>{{ __('No other data found in the entities of your session.', 'grcmanager') }}</p>
 {% else %}
   <table class="grcmanager-pdf-table">
-    <thead><tr><th>{{ __('Category', 'grcmanager') }}</th><th>{{ __('Number', 'grcmanager') }}</th><th>{{ __('Reason', 'grcmanager') }}</th></tr></thead>
+    <thead><tr><th>{{ __('Category', 'grcmanager') }}</th><th>{{ __('Number of items', 'grcmanager') }}</th><th>{{ __('Reason', 'grcmanager') }}</th></tr></thead>
     <tbody>
       {% for category in kept %}
         <tr><td>{{ category.label }}</td><td>{{ category.count }}</td><td>{{ category.reason }}</td></tr>

@@ -33,11 +33,22 @@
 
 {% for category in data.categories %}
   <h2>{{ category.label }}</h2>
-  {% if category.rows is not empty %}
+  {% if category.key == 'account' %}
+    {# Fiche : une ligne par champ renseigné, plus lisible qu'un tableau trop large. #}
+    <table class="grcmanager-pdf-table">
+      <tbody>
+        {% for field, value in category.rows|first %}
+          {% if value is not null and value != '' %}
+            <tr><th>{{ labels[field] ?? field }}</th><td class="grc-cell">{{ value }}</td></tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  {% elseif category.rows is not empty %}
     {% set columns = category.rows|first|keys %}
     <table class="grcmanager-pdf-table">
       <thead>
-        <tr>{% for column in columns %}<th>{{ column }}</th>{% endfor %}</tr>
+        <tr>{% for column in columns %}<th>{{ labels[column] ?? column }}</th>{% endfor %}</tr>
       </thead>
       <tbody>
         {% for row in category.rows %}

@@ -70,7 +70,8 @@ final class GdprAnonymizationBlock extends ConfigBlock
                 'pattern'     => PersonalDataEraser::pattern(),
                 'default'     => PersonalDataErasureRules::DEFAULT_PATTERN,
                 'max'         => PersonalDataErasureRules::MAX_PATTERN_LENGTH,
-                'can_edit'    => (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE) && DataSubjectRequest::canUpdate(),
+                'can_edit'    => (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE)
+                    && DataSubjectRequest::canUpdate(),
             ],
         ];
     }
@@ -86,7 +87,10 @@ final class GdprAnonymizationBlock extends ConfigBlock
         $pattern = $_POST['gdpr_anonymization_pattern'] ?? '';
         if (!PersonalDataErasureRules::isValidPattern($pattern)) {
             Session::addMessageAfterRedirect(
-                htmlescape(__('The model must contain {id} once, and only letters, digits, spaces and the characters . _ @ -', 'grcmanager')),
+                htmlescape(__(
+                    'The model must contain {id} once, and only letters, digits, spaces and the characters . _ @ -',
+                    'grcmanager'
+                )),
                 false,
                 ERROR
             );
