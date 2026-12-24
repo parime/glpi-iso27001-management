@@ -15,10 +15,16 @@ Usage : python3 a11y-audit.py <url GLPI> <dossier front/> <fichier JSON> <fichie
 Variable A11Y_SHARD=i/n : n'audite que la tranche i (de 1 à n) des pages, pour lancer n navigateurs
 en parallèle ; les fichiers JSON des tranches se fusionnent ensuite avec --report.
 Variable A11Y_PAGES=a.php,b.php : n'audite que ces pages (vérification d'un correctif).
+Variable A11Y_RECORDS=1 : audite les fiches existantes au lieu des pages de création. Pour chaque
+formulaire x.form.php, la première fiche liée depuis la liste x.php est ouverte, puis chacun de ses
+onglets : un résultat par onglet, sous la clé « x.form.php#Classe$n » (clé forcetab de GLPI, stable
+d'une langue à l'autre). Le contenu des onglets est chargé à la demande : la page de création ne le
+montre pas.
 """
 import hashlib
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -76,6 +82,75 @@ def pages():
     return names[int(shard) - 1::int(count or 1)]
 
 
+RECORDS = os.environ.get('A11Y_RECORDS', '') == '1'
+# Onglets du cœur de GLPI sans contenu propre au plugin : historique, documents, notes, etc.
+CORE_TABS = ('Log$', 'Document_Item$', 'Notepad$', 'KnowbaseItem_Item$', 'Item_Ticket$', 'Change_Item$',
+             'Item_Problem$', 'Infocom$', 'Contract_Item$', 'Link$', 'ManualLink$', 'Lock$', 'Impact$',
+             'Appliance_Item$', 'Certificate_Item$', 'Domain_Item$', 'Item_Project$', 'Itil_Project$')
+TAB_LINKS = '#tabspanel a.nav-link[data-glpi-ajax-content]'
+
+
+def first_record(page, name):
+    """Identifiant de la première fiche liée depuis la liste du formulaire, ou None."""
+    listing = name.replace('.form.php', '.php')
+    if not os.path.exists(os.path.join(FRONT, listing)):
+        return None
+    try:
+        resp = page.goto(BASE + '/plugins/grcmanager/front/' + listing, wait_until='load')
+    except Exception:
+        return None
+    if not resp or resp.status != 200:
+        return None
+    href = page.evaluate("""(name) => {
+      const a = [...document.querySelectorAll('a[href*="/' + name + '?id="]')]
+        .map(e => e.getAttribute('href')).find(h => /[?&]id=[1-9]/.test(h));
+      return a || null;
+    }""", name)
+    if not href:
+        return None
+    match = re.search(r'[?&]id=(\d+)', href)
+    return match.group(1) if match else None
+
+
+def audit_record(page, axe, name, results, skipped):
+    """Fiche existante : contenu principal, puis chaque onglet propre au plugin."""
+    rid = first_record(page, name)
+    if rid is None:
+        skipped[name] = 'aucune fiche'
+        return
+    resp = page.goto(BASE + '/plugins/grcmanager/front/%s?id=%s' % (name, rid), wait_until='load')
+    if not resp or resp.status != 200:
+        skipped[name] = resp.status if resp else 'absente'
+        return
+    try:
+        page.wait_for_load_state('networkidle', timeout=5000)
+    except Exception:
+        pass
+    page.add_script_tag(content=axe)
+    keys = page.evaluate("""(sel) => [...document.querySelectorAll(sel)].map(a => {
+      const m = (a.getAttribute('href') || '').match(/forcetab=([^&]+)/);
+      return m ? decodeURIComponent(m[1]) : null;
+    })""", TAB_LINKS)
+    for index, key in enumerate(keys):
+        if key is None or key.startswith(CORE_TABS):
+            continue
+        try:
+            page.locator(TAB_LINKS).nth(index).click(timeout=10000)
+            try:
+                # Certains onglets interrogent le serveur en continu : le réseau n'est jamais au repos.
+                page.wait_for_load_state('networkidle', timeout=8000)
+            except Exception:
+                pass
+            page.wait_for_timeout(500)
+            found = page.evaluate(RUN, [CORE, TAGS])
+        except Exception as exc:
+            skipped['%s#%s' % (name, key)] = type(exc).__name__
+            continue
+        results['%s#%s' % (name, key)] = {
+            v['id']: {'impact': v['impact'], 'nodes': v['count'], 'examples': v['examples']} for v in found
+        }
+
+
 def audit():
     axe = axe_source()
     results, skipped = {}, {}
@@ -93,6 +168,10 @@ def audit():
         if 'login_name' in page.content():
             raise SystemExit('::error::connexion impossible')
         for name in pages():
+            if RECORDS:
+                if name.endswith('.form.php'):
+                    audit_record(page, axe, name, results, skipped)
+                continue
             try:
                 resp = page.goto(BASE + '/plugins/grcmanager/front/' + name, wait_until='load')
             except Exception as exc:  # téléchargement déclenché, page interrompue
