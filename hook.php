@@ -960,6 +960,15 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
 }
 
 /**
+ * Issue #1826 : Hooks::ITEM_PURGE sur les utilisateurs (setup.php) : son journal de consultation des
+ * politiques est supprimé (données personnelles).
+ */
+function plugin_grcmanager_forget_user(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\PolicyConsultation::purgeUser((int) $item->getID());
+}
+
+/**
  * Issue #777 : Hooks::ITEM_PURGE sur les changements (setup.php).
  */
 function plugin_grcmanager_forget_release_validation(CommonDBTM $item): void
