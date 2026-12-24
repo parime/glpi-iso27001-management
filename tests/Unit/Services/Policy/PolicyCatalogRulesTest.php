@@ -16,7 +16,7 @@ final class PolicyCatalogRulesTest extends TestCase
 {
     public function testTypeIsShortPlainText(): void
     {
-        $this->assertSame('Qualité', PolicyCatalogRules::sanitizeType("  Qualité \n"));
+        $this->assertSame('Orion qualité 1783', PolicyCatalogRules::sanitizeType("  Orion   qualité 1783 \n"));
         $this->assertSame('Achats', PolicyCatalogRules::sanitizeType('<b>Achats</b>'));
         $this->assertSame('', PolicyCatalogRules::sanitizeType(['Achats']));
         $this->assertSame('other', PolicyCatalogRules::sanitizeType('_other'));

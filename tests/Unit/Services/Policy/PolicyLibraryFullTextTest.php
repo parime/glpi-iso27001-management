@@ -64,8 +64,8 @@ final class PolicyLibraryFullTextTest extends TestCase
 
     public function testEntriesWithoutTextStillWork(): void
     {
-        $entries = [['code' => 'A-1', 'title' => 'Titre']];
-        $this->assertSame($entries, PolicyLibraryRules::search($entries, 'titre'));
+        $entries = [['code' => 'A-1', 'title' => 'Orion1783']];
+        $this->assertSame($entries, PolicyLibraryRules::search($entries, 'orion1783'));
         $this->assertSame([], PolicyLibraryRules::search($entries, 'texte'));
     }
 
