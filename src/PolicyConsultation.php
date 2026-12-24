@@ -38,7 +38,7 @@ use Session;
  */
 class PolicyConsultation extends CommonDBTM
 {
-    public static $rightname = SectionRights::POLICY;
+    public const RIGHTNAME = SectionRights::POLICY;
 
     /** Nombre de lignes montrées dans l'onglet (les plus récentes). */
     public const TAB_LIMIT = 500;
@@ -56,6 +56,12 @@ class PolicyConsultation extends CommonDBTM
     public static function getIcon()
     {
         return 'ti ti-eye-check';
+    }
+
+    /** Lecture : gestionnaires des politiques seulement (canReadLog()). */
+    public static function canView(): bool
+    {
+        return self::canReadLog();
     }
 
     /** Aucune saisie à la main : le journal n'est écrit que par la bibliothèque. */

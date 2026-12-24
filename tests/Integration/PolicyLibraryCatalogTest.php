@@ -125,12 +125,16 @@ final class PolicyLibraryCatalogTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('data-group="health_safety"', $html);
 
         $html = $this->render($data['alice'], '', 'information_security');
-        $this->assertStringContainsString('TST-1783-PSSI', $html);
-        $this->assertStringNotContainsString('PHPUnit 1783 TST-1783-HS', $html);
+        $this->assertStringContainsString('data-policy="' . $data['general']->getID() . '"', $html);
+        // La politique santé et sécurité reste en suggestion (elle est destinée à Alice), pas en résultat.
+        $this->assertStringNotContainsString('data-policy="' . $data['health']->getID() . '"', $html);
         $this->assertStringNotContainsString('TST-1783-FRN', $html);
 
-        // Bob : deux politiques de sécurité de l'information.
-        $this->assertSame(2, self::typeCount($this->render($data['bob'], ''), 'information_security'));
+        // Bob : deux politiques de sécurité de l'information, un seul type (pas de filtre à choisir).
+        $html = $this->render($data['bob'], '');
+        $this->assertStringContainsString('data-group="information_security"', $html);
+        $this->assertSame(2, substr_count($html, 'data-policy='));
+        $this->assertStringNotContainsString('id="grc-policylibrary-type"', $html);
 
         // Un type sans politique pour la personne : aucun résultat, rien d'autre ne fuit.
         $html = $this->render($data['alice'], '', 'quality');

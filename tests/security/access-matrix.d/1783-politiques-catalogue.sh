@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # Issue #1783 (lots 2 a 4) : catalogue par type, recherche plein texte, classification de
 # confidentialite et journal de consultation de « Mes politiques »
-# (setup.d/1783-catalogue-classification.php). Le public est applique avant la recherche : un mot
+# (setup.d/1783-politiques-catalogue.php). Le public est applique avant la recherche : un mot
 # present seulement dans la politique fournisseurs (destinee a iso-lecteur) ne remonte rien pour
 # les autres, ni resultat, ni extrait, ni compteur.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).
@@ -22,13 +22,19 @@ expect "Mes politiques : page de lecture, identifiant en tableau" 403 "$(code "$
 # Journal de consultation : ni texte dans la liste, texte sur la page de lecture.
 contains "Mes politiques : texte d'une politique journalisee hors de la liste" "Texte LOG-1783" non "$library"
 contains "Mes politiques : lien de lecture d'une politique journalisee" "policylibrary.php?id=$logged_id" oui "$library"
-contains "Mes politiques : texte sur la page de lecture journalisee" "Texte LOG-1783" oui \
-  "$(curl -s -c "$JAR" -b "$JAR" "$P/policylibrary.php?id=$logged_id")"
+# La page de lecture d'une politique journalisee ecrit une ligne : ouverte seulement par les profils
+# qui passent hors du comptage des lignes (limited avant, admin apres ; none et reader n'ecrivent rien).
 # Filtre par type : la politique publique (sante et securite) seule.
 health=$(curl -s -c "$JAR" -b "$JAR" "$P/policylibrary.php?type=health_safety")
 contains "Mes politiques : filtre par type" "Politique publique 1783" oui "$health"
 contains "Mes politiques : filtre par type, autre type absent" "Politique journalisee 1783" non "$health"
 expect "Mes politiques : filtre par type en tableau ignore" 200 "$(code "$P/policylibrary.php?type%5B%5D=x")"
+case $ROLE in
+  limited|admin)
+    contains "Mes politiques : texte sur la page de lecture journalisee" "Texte LOG-1783" oui \
+      "$(curl -s -c "$JAR" -b "$JAR" "$P/policylibrary.php?id=$logged_id")"
+    ;;
+esac
 case $ROLE in
   none)
     contains "plein texte sans droit : politique non destinee" "Politique fournisseurs 1783" non "$secret_search"
@@ -57,7 +63,8 @@ case $ROLE in
       "$secret_search"
     consult=$(tab 'GlpiPlugin%5CGrcmanager%5CPolicy' 'GlpiPlugin%5CGrcmanager%5CPolicyConsultation$1' "$logged_id")
     contains "journal : onglet lisible par le gestionnaire" 'id="grc-policy-consultations"' oui "$consult"
-    contains "journal : ouvertures des autres profils notees" 'id="grc-policy-consultations-empty"' non "$consult"
+    # Ouvertures du profil limited (passe avant) et de l'admin lui-meme.
+    contains "journal : ouvertures notees" 'id="grc-policy-consultations-empty"' non "$consult"
     contains "journal : rien pour une politique sans case cochee" 'id="grc-policy-consultations-empty"' oui \
       "$(tab 'GlpiPlugin%5CGrcmanager%5CPolicy' 'GlpiPlugin%5CGrcmanager%5CPolicyConsultation$1' "$public_id")"
     ;;

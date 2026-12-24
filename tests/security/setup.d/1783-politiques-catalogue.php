@@ -3,7 +3,7 @@
 /**
  * Issue #1783 (lots 2 à 4) : catalogue par type, plein texte, classification, journal de
  * consultation de « Mes politiques ». Fragment inclus par tests/security/setup.php (jeu de données),
- * après setup.d/1783-mes-politiques.php ; lu par access-matrix.d/1783-catalogue-classification.sh.
+ * après setup.d/1783-mes-politiques.php ; lu par access-matrix.d/1783-politiques-catalogue.sh.
  *
  * - « Politique fournisseurs 1783 » (interne, diffusée au seul iso-lecteur) : son texte approuvé
  *   contient le mot Motsecret1783, absent de toute autre politique. iso-sans-droit qui le cherche
