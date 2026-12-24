@@ -17,7 +17,10 @@
 
 use GlpiPlugin\Grcmanager\Feature\FeatureRegistry;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Install\MigrationSnapshot;
+use GlpiPlugin\Grcmanager\Install\UninstallBackup;
 use GlpiPlugin\Grcmanager\Services\Dashboard\SecuredDashboardCards;
+use GlpiPlugin\Grcmanager\Services\DataBackup\SnapshotPolicy;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
 
@@ -1104,14 +1107,42 @@ function plugin_grcmanager_install(): bool
 {
     $migration = new Migration(PLUGIN_GRCMANAGER_VERSION);
 
-    return (new Installer())->install($migration);
+    // Issue #1800 : copie des tables du plugin avant la migration (MariaDB n'annule pas une
+    // modification de structure). Après un échec, la copie d'avant l'échec est gardée telle quelle.
+    $snapshot = MigrationSnapshot::beforeMigrationTables(PLUGIN_GRCMANAGER_VERSION);
+    if ($snapshot['action'] === SnapshotPolicy::ACTION_CREATE) {
+        $migration->displayMessage(sprintf(
+            __('Copy of the plugin tables made before the migration: %1$d tables, %2$d rows.', 'grcmanager'),
+            $snapshot['tables'],
+            $snapshot['rows']
+        ));
+    } elseif ($snapshot['action'] === SnapshotPolicy::ACTION_KEEP) {
+        $migration->displayMessage(__(
+            'The copy of the plugin tables made before the previous, failed migration attempt is kept unchanged.',
+            'grcmanager'
+        ));
+    }
+
+    $installed = (new Installer())->install($migration);
+    if ($installed) {
+        MigrationSnapshot::markMigrationTablesDone(PLUGIN_GRCMANAGER_VERSION);
+    }
+
+    return $installed;
 }
 
 function plugin_grcmanager_uninstall(): bool
 {
+    // Issue #1800 : export des données avant tout effacement ; une exception arrête la
+    // désinstallation si l'export échoue (GLPI ignore la valeur rendue par cette fonction).
+    UninstallBackup::exportOrRefuse();
+
     $migration = new Migration(PLUGIN_GRCMANAGER_VERSION);
     // Issue #1064 : état de la vérification de version gardé dans le cache de GLPI.
     \GlpiPlugin\Grcmanager\PluginVersion::uninstall('grcmanager');
 
-    return (new Installer())->uninstall($migration);
+    $uninstalled = (new Installer())->uninstall($migration);
+    MigrationSnapshot::dropCopyTablesAfterUninstall();
+
+    return $uninstalled;
 }
