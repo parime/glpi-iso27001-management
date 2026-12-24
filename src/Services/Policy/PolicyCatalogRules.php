@@ -144,7 +144,7 @@ final class PolicyCatalogRules
     /**
      * Garde les politiques du groupe demandé (vide : toutes).
      *
-     * @template T of array{group: string}
+     * @template T of array<string, mixed>
      * @param list<T> $entries
      * @return list<T>
      */
@@ -156,7 +156,7 @@ final class PolicyCatalogRules
 
         return array_values(array_filter(
             $entries,
-            static fn (array $entry): bool => mb_strtolower($entry['group']) === mb_strtolower($group)
+            static fn (array $entry): bool => mb_strtolower((string) ($entry['group'] ?? '')) === mb_strtolower($group)
         ));
     }
 
@@ -165,7 +165,7 @@ final class PolicyCatalogRules
      * puis les autres types par ordre alphabétique, puis les procédures, puis « Autres ». Seuls les
      * groupes présents dans la liste figurent.
      *
-     * @param list<array{group: string}> $entries
+     * @param list<array<string, mixed>> $entries
      * @param list<string> $configured
      * @return array<string, int>
      */
@@ -173,7 +173,8 @@ final class PolicyCatalogRules
     {
         $counts = [];
         foreach ($entries as $entry) {
-            $counts[$entry['group']] = ($counts[$entry['group']] ?? 0) + 1;
+            $group = (string) ($entry['group'] ?? '');
+            $counts[$group] = ($counts[$group] ?? 0) + 1;
         }
         $ordered = [];
         foreach ($configured as $type) {
@@ -198,7 +199,7 @@ final class PolicyCatalogRules
      * Regroupe la liste (déjà filtrée) par groupe, dans l'ordre du catalogue ; l'ordre des politiques
      * est gardé dans chaque groupe.
      *
-     * @template T of array{group: string}
+     * @template T of array<string, mixed>
      * @param list<T> $entries
      * @param list<string> $configured
      * @return array<string, list<T>>
@@ -207,7 +208,7 @@ final class PolicyCatalogRules
     {
         $groups = array_fill_keys(array_map('strval', array_keys(self::groupCounts($entries, $configured))), []);
         foreach ($entries as $entry) {
-            $groups[$entry['group']][] = $entry;
+            $groups[(string) ($entry['group'] ?? '')][] = $entry;
         }
 
         return $groups;

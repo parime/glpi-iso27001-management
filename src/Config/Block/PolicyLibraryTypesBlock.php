@@ -69,8 +69,6 @@ final class PolicyLibraryTypesBlock extends ConfigBlock
             (array) ($_POST['policy_library_types'] ?? []),
             is_string($_POST['policy_library_type_others'] ?? null) ? $_POST['policy_library_type_others'] : ''
         ));
-        Html::back();
-
-        return true;
+        Html::back(); // never : revient sur l'onglet
     }
 }
