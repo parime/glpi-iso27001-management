@@ -82,6 +82,18 @@ class QrqcBoard extends QrqcBoardBase
         ];
     }
 
+    /** @return array<string, string> zone du tableau => nom, dans l'ordre de la réunion */
+    public static function zoneLabels(): array
+    {
+        return [
+            'safety'      => __('Safety', 'grcmanager'),
+            'goals'       => __('Objectives of the week', 'grcmanager'),
+            'performance' => __('Performance', 'grcmanager'),
+            'actions'     => __('Actions', 'grcmanager'),
+            'mood'        => __('State of mind', 'grcmanager'),
+        ];
+    }
+
     /** Adresse du tableau de la semaine $week (semaine du jour si vide). */
     public static function boardUrl(int $id, string $week = ''): string
     {
@@ -90,6 +102,15 @@ class QrqcBoard extends QrqcBoardBase
         $query = ['id' => $id] + ($week === '' ? [] : ['week' => $week]);
 
         return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/qrqcboard.view.php?' . http_build_query($query);
+    }
+
+    /** Adresse du compte rendu de la semaine $week. */
+    public static function reportUrl(int $id, string $week): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/qrqcboard.report.php?'
+            . http_build_query(['id' => $id, 'week' => $week]);
     }
 
     // ------------------------------------------------------------------
@@ -144,6 +165,9 @@ class QrqcBoard extends QrqcBoardBase
         if (array_key_exists('perf_target', $input)) {
             $input['perf_target'] = Rules::number($input['perf_target']);
         }
+        if ($isAdd || array_key_exists('zone_minutes', $input)) {
+            $input['zone_minutes'] = implode(',', Rules::zoneMinutes($input['zone_minutes'] ?? null));
+        }
         $merged = $input + ($isAdd ? [] : $this->fields);
         if (trim((string) ($merged['name'] ?? '')) === '') {
             return self::refuse(__('Name the team.', 'grcmanager'));
@@ -177,12 +201,13 @@ class QrqcBoard extends QrqcBoardBase
         return false;
     }
 
-    /** Jours, objectifs et liens vers les actions du tableau supprimés avec lui. */
+    /** Jours, objectifs, liens vers les actions, votes et réunions du tableau supprimés avec lui. */
     public function cleanDBonPurge()
     {
         global $DB;
 
-        foreach ([QrqcTables::DAYS, QrqcTables::GOALS, QrqcTables::ACTIONS] as $table) {
+        $children = [QrqcTables::DAYS, QrqcTables::GOALS, QrqcTables::ACTIONS, QrqcTables::MOODS, QrqcTables::MEETINGS];
+        foreach ($children as $table) {
             $DB->delete($table, [QrqcTables::BOARD_FK => (int) $this->getID()]);
         }
     }
@@ -231,6 +256,10 @@ class QrqcBoard extends QrqcBoardBase
             'location_label' => Location::getTypeName(1),
             'group_label'    => Group::getTypeName(1),
             'board_url'      => $this->isNewItem() ? '' : self::boardUrl((int) $this->getID()),
+            'zones'          => array_combine(
+                array_values(self::zoneLabels()),
+                Rules::zoneMinutes($this->fields['zone_minutes'] ?? null)
+            ),
         ]);
 
         return true;

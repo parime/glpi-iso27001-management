@@ -35,7 +35,9 @@ use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalIndicatorRules as Nu
  * - objectifs de la semaine : trois au plus, à faire, en cours ou atteint ;
  * - performance : valeur du jour comparée à la cible selon le sens attendu (au-dessus ou en dessous) ;
  * - actions : étape de la non-conformité réutilisée (ouverte, en traitement, close, efficacité
- *   vérifiée) et retard.
+ *   vérifiée) et retard ;
+ * - lot 2 : état d'esprit (vote anonyme de 1 à 5, moyenne comparée à la semaine précédente), durée
+ *   de chaque zone du chronomètre, durée et nombre de présents d'une réunion clôturée.
  * Aucun texte de norme n'est repris ; rien ne change automatiquement.
  */
 final class QrqcRules
@@ -60,6 +62,23 @@ final class QrqcRules
 
     /** Étapes d'une action : statuts de la non-conformité, dans l'ordre. */
     public const ACTION_STEPS = ['open', 'in_progress', 'closed', 'verified'];
+
+    /** Zones du tableau, dans l'ordre de la réunion, et leur durée par défaut en minutes. */
+    public const ZONES = ['safety', 'goals', 'performance', 'actions', 'mood'];
+    public const DEFAULT_MINUTES = [4, 3, 3, 3, 2];
+    public const MAX_ZONE_MINUTES = 30;
+
+    /** Notes de l'état d'esprit : 1 (très mal) à 5 (très bien). */
+    public const MOOD_MIN = 1;
+    public const MOOD_MAX = 5;
+
+    public const TREND_UP = 'up';
+    public const TREND_DOWN = 'down';
+    public const TREND_SAME = 'same';
+
+    /** Bornes d'une réunion clôturée. */
+    public const MAX_MEETING_MINUTES = 240;
+    public const MAX_ATTENDEES = 500;
 
     /** Jours ouvrés de la semaine (lundi à vendredi) pour la performance. */
     public const WORKING_DAYS = 5;
@@ -273,6 +292,75 @@ final class QrqcRules
             2       => ['color' => 'blue', 'icon' => 'ti-progress'],
             default => ['color' => 'orange', 'icon' => 'ti-circle-dot'],
         };
+    }
+
+    /**
+     * Minutes de chaque zone (cinq nombres de 1 à 30), lues d'une liste ou d'un texte « 4,3,3,3,2 » ;
+     * une valeur absente ou hors bornes reprend la durée par défaut de sa zone.
+     *
+     * @return list<int>
+     */
+    public static function zoneMinutes(mixed $value): array
+    {
+        $parts = is_array($value) ? array_values($value) : explode(',', is_string($value) ? $value : '');
+        $minutes = [];
+        foreach (self::DEFAULT_MINUTES as $index => $default) {
+            $part = $parts[$index] ?? null;
+            $number = is_numeric(is_string($part) ? trim($part) : $part) ? (int) $part : 0;
+            $minutes[] = $number >= 1 && $number <= self::MAX_ZONE_MINUTES ? $number : $default;
+        }
+
+        return $minutes;
+    }
+
+    /** Note d'état d'esprit de 1 à 5, 0 si illisible. */
+    public static function mood(mixed $value): int
+    {
+        $score = is_numeric($value) ? (int) $value : 0;
+
+        return $score >= self::MOOD_MIN && $score <= self::MOOD_MAX ? $score : 0;
+    }
+
+    /**
+     * Moyenne des notes à une décimale, null sans vote.
+     *
+     * @param list<int> $scores
+     */
+    public static function moodAverage(array $scores): ?float
+    {
+        return $scores === [] ? null : round(array_sum($scores) / count($scores), 1);
+    }
+
+    /** Évolution par rapport à la semaine précédente, vide si l'une des deux n'a pas de vote. */
+    public static function moodTrend(?float $current, ?float $previous): string
+    {
+        if ($current === null || $previous === null) {
+            return '';
+        }
+
+        return match (true) {
+            $current > $previous => self::TREND_UP,
+            $current < $previous => self::TREND_DOWN,
+            default              => self::TREND_SAME,
+        };
+    }
+
+    /** @return array{color: string, icon: string} */
+    public static function moodStyle(int $score): array
+    {
+        return match ($score) {
+            1       => ['color' => 'red', 'icon' => 'ti-mood-cry'],
+            2       => ['color' => 'orange', 'icon' => 'ti-mood-sad'],
+            3       => ['color' => 'yellow', 'icon' => 'ti-mood-empty'],
+            4       => ['color' => 'lime', 'icon' => 'ti-mood-smile'],
+            default => ['color' => 'green', 'icon' => 'ti-mood-happy'],
+        };
+    }
+
+    /** Nombre entier borné entre 0 et $max (durée, présents), 0 si illisible. */
+    public static function bounded(mixed $value, int $max): int
+    {
+        return is_numeric($value) ? max(0, min($max, (int) round((float) $value))) : 0;
     }
 
     /**

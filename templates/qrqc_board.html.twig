@@ -13,7 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1832 : tableau QRQC d'une équipe pour une semaine : sécurité (vert), objectifs de la semaine (bleu),
-   performance (jaune), actions (gris). Les événements vont au registre des accidents et incidents, les actions
+   performance (jaune), actions (gris) ; lot 2 : état d'esprit (violet), animation (chronomètre par zone, signal
+   sonore, plein écran, thème clair ou sombre, clôture de la réunion) et compte rendu. Les événements vont au registre des accidents et incidents, les actions
    sont des non-conformités. Voir QrqcBoardView::data(). Zones cliquables d'au moins 44 px. #}
 {% set csrf = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
 {% macro hidden(board, week, csrf) %}
@@ -24,7 +25,7 @@
 {% import _self as qrqc %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 
-<div id="grc-qrqc-board" class="grc-qrqc mb-3">
+<div id="grc-qrqc-board" class="grc-qrqc mb-3" data-zones="{{ zones|json_encode }}">
    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
       <div class="me-auto">
          <h2 class="mb-0"><i class="ti ti-layout-board me-1" aria-hidden="true"></i>{{ board.name }}</h2>
@@ -44,10 +45,32 @@
       <div class="alert alert-info"><i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('You can read this board but not change it.', 'grcmanager') }}</div>
    {% endif %}
 
+   {# ---------------------------------------------------------------- Animation #}
+   <div class="card mb-3">
+      <div class="card-body d-flex flex-wrap align-items-center gap-2">
+         <span class="fw-bold"><i class="ti ti-alarm me-1" aria-hidden="true"></i>{{ __('Meeting', 'grcmanager') }}</span>
+         <span id="grc-qrqc-timer" class="badge bg-secondary-subtle text-secondary-emphasis fs-3 grc-qrqc-touch d-inline-flex align-items-center" role="timer" aria-live="off">
+            <span id="grc-qrqc-timer-zone">{{ zones[0].label }}</span>&nbsp;<span id="grc-qrqc-timer-time">{{ '%02d:00'|format(zones[0].seconds // 60) }}</span>
+         </span>
+         <span id="grc-qrqc-timer-status" class="visually-hidden" role="status" aria-live="polite"></span>
+         <button type="button" class="btn btn-success grc-qrqc-touch" id="grc-qrqc-start"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ __('Start the meeting', 'grcmanager') }}</button>
+         <button type="button" class="btn btn-outline-secondary grc-qrqc-touch" id="grc-qrqc-pause" disabled><i class="ti ti-player-pause me-1" aria-hidden="true"></i>{{ __('Pause', 'grcmanager') }}</button>
+         <button type="button" class="btn btn-outline-secondary grc-qrqc-touch" id="grc-qrqc-next" disabled><i class="ti ti-player-skip-forward me-1" aria-hidden="true"></i>{{ __('Next zone', 'grcmanager') }}</button>
+         <span class="ms-auto"></span>
+         <button type="button" class="btn btn-outline-secondary grc-qrqc-touch" id="grc-qrqc-fullscreen"><i class="ti ti-maximize me-1" aria-hidden="true"></i>{{ __('Full screen', 'grcmanager') }}</button>
+         <button type="button" class="btn btn-outline-secondary grc-qrqc-touch" id="grc-qrqc-theme" aria-pressed="false"><i class="ti ti-moon me-1" aria-hidden="true"></i>{{ __('Dark theme', 'grcmanager') }}</button>
+         <a class="btn btn-outline-primary grc-qrqc-touch" href="{{ report_url }}" target="_blank" rel="noopener"><i class="ti ti-file-text me-1" aria-hidden="true"></i>{{ __('Report of the week', 'grcmanager') }}</a>
+      </div>
+      <div class="card-footer small text-muted">
+         {% for zone in zones %}<span class="me-3">{{ zone.label }} : {{ _n('%d minute', '%d minutes', zone.seconds // 60, 'grcmanager')|format(zone.seconds // 60) }}</span>{% endfor %}
+         <a href="{{ board.settings }}">{{ __('Change the durations', 'grcmanager') }}</a>
+      </div>
+   </div>
+
    <div class="row row-cards">
       {# ---------------------------------------------------------------- Sécurité #}
       <div class="col-lg-6">
-         <section class="card h-100 grc-qrqc-zone" aria-labelledby="grc-qrqc-safety">
+         <section class="card h-100 grc-qrqc-zone" data-grc-zone="safety" aria-labelledby="grc-qrqc-safety">
             <div class="card-status-top bg-green"></div>
             <div class="card-header bg-green-lt">
                <h3 class="card-title" id="grc-qrqc-safety"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Safety', 'grcmanager') }}</h3>
@@ -155,7 +178,7 @@
 
       {# ---------------------------------------------------------------- Objectifs de la semaine #}
       <div class="col-lg-6">
-         <section class="card h-100 grc-qrqc-zone" aria-labelledby="grc-qrqc-goals">
+         <section class="card h-100 grc-qrqc-zone" data-grc-zone="goals" aria-labelledby="grc-qrqc-goals">
             <div class="card-status-top bg-blue"></div>
             <div class="card-header bg-blue-lt">
                <h3 class="card-title" id="grc-qrqc-goals"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ __('Objectives of the week', 'grcmanager') }}</h3>
@@ -219,7 +242,7 @@
 
       {# ---------------------------------------------------------------- Performance #}
       <div class="col-lg-5">
-         <section class="card h-100 grc-qrqc-zone" aria-labelledby="grc-qrqc-performance">
+         <section class="card h-100 grc-qrqc-zone" data-grc-zone="performance" aria-labelledby="grc-qrqc-performance">
             <div class="card-status-top bg-yellow"></div>
             <div class="card-header bg-yellow-lt">
                <h3 class="card-title" id="grc-qrqc-performance"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Performance', 'grcmanager') }}</h3>
@@ -283,7 +306,7 @@
 
       {# ---------------------------------------------------------------- Actions #}
       <div class="col-lg-7">
-         <section class="card h-100 grc-qrqc-zone" aria-labelledby="grc-qrqc-actions">
+         <section class="card h-100 grc-qrqc-zone" data-grc-zone="actions" aria-labelledby="grc-qrqc-actions">
             <div class="card-status-top bg-secondary"></div>
             <div class="card-header bg-secondary-lt">
                <h3 class="card-title" id="grc-qrqc-actions"><i class="ti ti-checklist me-1" aria-hidden="true"></i>{{ __('Actions', 'grcmanager') }}</h3>
@@ -404,6 +427,236 @@
             </div>
          </section>
       </div>
+
+      {# ---------------------------------------------------------------- État d'esprit #}
+      <div class="col-lg-6">
+         <section class="card h-100 grc-qrqc-zone" data-grc-zone="mood" aria-labelledby="grc-qrqc-mood">
+            <div class="card-status-top bg-purple"></div>
+            <div class="card-header bg-purple-lt">
+               <h3 class="card-title" id="grc-qrqc-mood"><i class="ti ti-mood-smile me-1" aria-hidden="true"></i>{{ __('State of mind', 'grcmanager') }}</h3>
+               {% if mood.average is not null %}
+                  <span class="ms-auto badge bg-{{ mood.style.color }}-subtle text-{{ mood.style.color }}-emphasis fs-4"><i class="ti {{ mood.style.icon }} me-1" aria-hidden="true"></i>{{ __('Average: %1$s out of 5 (%2$d votes)', 'grcmanager')|format(mood.average, mood.votes) }}</span>
+               {% endif %}
+            </div>
+            <div class="card-body">
+               {% if mood.average is null %}
+                  <div class="text-muted mb-2">{{ __('No vote this week.', 'grcmanager') }}</div>
+               {% endif %}
+               {% if mood.previous is not null %}
+                  <div class="mb-2">
+                     {% if mood.trend == 'up' %}
+                        <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-trending-up me-1" aria-hidden="true"></i>{{ __('Better than the previous week (%s)', 'grcmanager')|format(mood.previous) }}</span>
+                     {% elseif mood.trend == 'down' %}
+                        <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-trending-down me-1" aria-hidden="true"></i>{{ __('Worse than the previous week (%s)', 'grcmanager')|format(mood.previous) }}</span>
+                     {% elseif mood.trend == 'same' %}
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-equal me-1" aria-hidden="true"></i>{{ __('Same as the previous week (%s)', 'grcmanager')|format(mood.previous) }}</span>
+                     {% else %}
+                        <span class="text-muted">{{ __('previous week: %s', 'grcmanager')|format(mood.previous) }}</span>
+                     {% endif %}
+                  </div>
+               {% endif %}
+               {% if can_edit and mood.can_vote %}
+                  <div class="small text-muted mb-1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Anonymous vote: only the face chosen is recorded, never who voted. Several people can vote one after the other on the same screen.', 'grcmanager') }}</div>
+                  <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2">
+                     {{ qrqc.hidden(board, week, csrf) }}
+                     <input type="hidden" name="vote_mood" value="1">
+                     {% for face in mood.faces %}
+                        <button type="submit" name="score" value="{{ face.score }}" class="btn btn-outline-secondary grc-qrqc-face" title="{{ face.label }}" aria-label="{{ face.label }}">
+                           <i class="ti {{ face.style.icon }} text-{{ face.style.color }}-emphasis" aria-hidden="true"></i>
+                           <span class="small">{{ face.count }}</span>
+                        </button>
+                     {% endfor %}
+                  </form>
+               {% else %}
+                  <ul class="list-inline mb-0">
+                     {% for face in mood.faces %}
+                        <li class="list-inline-item"><span class="badge bg-{{ face.style.color }}-subtle text-{{ face.style.color }}-emphasis"><i class="ti {{ face.style.icon }} me-1" aria-hidden="true"></i>{{ face.label }} : {{ face.count }}</span></li>
+                     {% endfor %}
+                  </ul>
+               {% endif %}
+            </div>
+         </section>
+      </div>
+
+      {# ---------------------------------------------------------------- Réunions #}
+      <div class="col-lg-6">
+         <section class="card h-100" aria-labelledby="grc-qrqc-meetings">
+            <div class="card-header">
+               <h3 class="card-title" id="grc-qrqc-meetings"><i class="ti ti-calendar-check me-1" aria-hidden="true"></i>{{ __('Meetings of the week', 'grcmanager') }}</h3>
+            </div>
+            <div class="card-body">
+               {% if meetings is empty %}
+                  <div class="text-muted mb-2">{{ __('No meeting closed this week.', 'grcmanager') }}</div>
+               {% else %}
+                  <ul class="list-unstyled mb-2">
+                     {% for meeting in meetings %}
+                        <li class="mb-1"><i class="ti ti-circle-check text-green-emphasis me-1" aria-hidden="true"></i>{{ __('%1$s, %2$d min, facilitator %3$s, %4$d people present', 'grcmanager')|format(meeting.date, meeting.duration, meeting.leader, meeting.attendees) }}{% if meeting.comment %} : {{ meeting.comment }}{% endif %}</li>
+                     {% endfor %}
+                  </ul>
+               {% endif %}
+               {% if can_edit and mood.can_vote %}
+                  <details>
+                     <summary class="btn btn-primary grc-qrqc-touch"><i class="ti ti-flag-check me-1" aria-hidden="true"></i>{{ __('Close the meeting', 'grcmanager') }}</summary>
+                     <form method="post" action="{{ action }}" class="border rounded p-2 mt-1 row g-2">
+                        {{ qrqc.hidden(board, week, csrf) }}
+                        <div class="col-sm-6">
+                           <label class="form-label" for="grc-qrqc-attendees">{{ __('People present', 'grcmanager') }}</label>
+                           <input type="number" class="form-control grc-qrqc-touch" id="grc-qrqc-attendees" name="attendees" min="0" max="500" value="0" required>
+                        </div>
+                        <div class="col-sm-6">
+                           <label class="form-label" for="grc-qrqc-duration">{{ __('Duration (minutes)', 'grcmanager') }}</label>
+                           <input type="number" class="form-control grc-qrqc-touch" id="grc-qrqc-duration" name="duration_minutes" min="0" max="240" value="{{ zones|reduce((total, zone) => total + zone.seconds, 0) // 60 }}">
+                           <div class="form-hint">{{ __('Filled in by the timer when it runs.', 'grcmanager') }}</div>
+                        </div>
+                        <div class="col-12">
+                           <label class="form-label" for="grc-qrqc-meeting-comment">{{ __('Comments') }}</label>
+                           <textarea class="form-control" id="grc-qrqc-meeting-comment" name="comment" rows="2"></textarea>
+                        </div>
+                        <div class="col-12">
+                           <div class="form-hint mb-1">{{ __('The date, the time and you, as facilitator, are recorded with the meeting.', 'grcmanager') }}</div>
+                           <button type="submit" name="close_meeting" value="1" class="btn btn-primary grc-qrqc-touch"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Record the meeting', 'grcmanager') }}</button>
+                        </div>
+                     </form>
+                  </details>
+               {% endif %}
+            </div>
+         </section>
+      </div>
    </div>
 </div>
 {% include '@grcmanager/_confirm_forms.html.twig' %}
+<script>
+   (function () {
+      const board = document.getElementById('grc-qrqc-board');
+      const zones = JSON.parse(board.dataset.zones || '[]');
+      const zoneLabel = document.getElementById('grc-qrqc-timer-zone');
+      const timeLabel = document.getElementById('grc-qrqc-timer-time');
+      const status = document.getElementById('grc-qrqc-timer-status');
+      const start = document.getElementById('grc-qrqc-start');
+      const pause = document.getElementById('grc-qrqc-pause');
+      const next = document.getElementById('grc-qrqc-next');
+      const duration = document.getElementById('grc-qrqc-duration');
+      const pad = (n) => String(n).padStart(2, '0');
+      let index = 0;
+      let left = zones.length ? zones[0].seconds : 0;
+      let elapsed = 0;
+      let timer = null;
+      let audio = null;
+
+      const beep = function () {
+         try {
+            audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+            oscillator.frequency.value = 880;
+            gain.gain.value = 0.2;
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
+            oscillator.start();
+            oscillator.stop(audio.currentTime + 0.4);
+         } catch (e) {
+            // Pas de son disponible : le changement de zone reste visible.
+         }
+      };
+      const show = function () {
+         if (!zones.length) {
+            return;
+         }
+         zoneLabel.textContent = zones[index].label;
+         timeLabel.textContent = pad(Math.floor(left / 60)) + ':' + pad(left % 60);
+         board.querySelectorAll('[data-grc-zone]').forEach(function (zone) {
+            zone.classList.toggle('grc-qrqc-active', timer !== null && zone.dataset.grcZone === zones[index].key);
+         });
+      };
+      const goTo = function (newIndex) {
+         index = newIndex;
+         left = zones[index].seconds;
+         status.textContent = zones[index].label;
+         const zone = board.querySelector('[data-grc-zone="' + zones[index].key + '"]');
+         if (zone) {
+            zone.scrollIntoView({behavior: 'smooth', block: 'center'});
+         }
+         show();
+      };
+      const stop = function () {
+         window.clearInterval(timer);
+         timer = null;
+         start.disabled = false;
+         pause.disabled = true;
+         show();
+      };
+      const tick = function () {
+         elapsed++;
+         if (duration) {
+            duration.value = Math.max(1, Math.round(elapsed / 60));
+         }
+         if (left > 0) {
+            left--;
+         }
+         if (left === 0) {
+            beep();
+            if (index + 1 < zones.length) {
+               goTo(index + 1);
+            } else {
+               stop();
+               status.textContent = '{{ __('End of the meeting', 'grcmanager')|e('js') }}';
+               return;
+            }
+         }
+         show();
+      };
+      start.addEventListener('click', function () {
+         if (!zones.length || timer !== null) {
+            return;
+         }
+         if (index === zones.length - 1 && left === 0) {
+            goTo(0);
+         }
+         timer = window.setInterval(tick, 1000);
+         start.disabled = true;
+         pause.disabled = false;
+         next.disabled = false;
+         goTo(index);
+      });
+      pause.addEventListener('click', stop);
+      next.addEventListener('click', function () {
+         if (index + 1 < zones.length) {
+            beep();
+            goTo(index + 1);
+         }
+      });
+
+      const fullscreen = document.getElementById('grc-qrqc-fullscreen');
+      fullscreen.addEventListener('click', function () {
+         if (document.fullscreenElement) {
+            document.exitFullscreen();
+         } else if (board.requestFullscreen) {
+            board.requestFullscreen();
+         }
+      });
+
+      const theme = document.getElementById('grc-qrqc-theme');
+      const applyTheme = function (dark) {
+         board.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+         theme.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      };
+      let dark = false;
+      try {
+         dark = window.localStorage.getItem('grc-qrqc-theme') === 'dark';
+      } catch (e) {
+         dark = false;
+      }
+      if (dark) {
+         applyTheme(true);
+      }
+      theme.addEventListener('click', function () {
+         dark = !dark;
+         applyTheme(dark);
+         try {
+            window.localStorage.setItem('grc-qrqc-theme', dark ? 'dark' : 'light');
+         } catch (e) {
+            // Choix non gardé (stockage du navigateur indisponible).
+         }
+      });
+   })();
+</script>

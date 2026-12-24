@@ -39,7 +39,10 @@ use Toolbox;
  *   objectif du système de management ;
  * - Performance (jaune) : valeur de l'indicateur du tableau par jour ouvré, histogramme avec la cible ;
  * - Actions (gris) : non-conformités suivies par le tableau (problème, action corrective, responsable,
- *   échéance, quatre étapes jusqu'à l'efficacité vérifiée), retards signalés.
+ *   échéance, quatre étapes jusqu'à l'efficacité vérifiée), retards signalés ;
+ * - lot 2 : État d'esprit (violet) : vote anonyme en cinq visages (ni compte, ni heure enregistrés),
+ *   moyenne comparée à la semaine précédente ; animation (chronomètre par zone, réunion clôturée avec
+ *   sa durée, son animateur et le nombre de présents) ; compte rendu de la semaine (report()).
  *
  * Lecture : droit de lecture sur le tableau (rubrique, ISO 45001, entité). Écritures : droit de
  * modification du tableau, plus celui de l'objet réutilisé (création d'un événement, d'une
@@ -50,7 +53,7 @@ final class QrqcBoardView
     /** Envois reconnus par handle(). */
     private const ACTIONS = [
         'validate_day', 'declare_event', 'add_goal', 'goal_status', 'delete_goal', 'save_values', 'link_action',
-        'add_action', 'action_status', 'unlink_action',
+        'add_action', 'action_status', 'unlink_action', 'vote_mood', 'close_meeting',
     ];
 
     public static function today(): string
@@ -104,7 +107,121 @@ final class QrqcBoardView
             'goals'        => self::goals($board, $week),
             'performance'  => self::performance($board, $week, $today),
             'actions'      => self::actions($board, $today),
+            'mood'         => self::mood($board, $week),
+            'meetings'     => self::meetings($board, $week),
+            'zones'        => self::zones($board),
+            'report_url'   => QrqcBoard::reportUrl($id, $week),
         ];
+    }
+
+    /**
+     * Zones du chronomètre : clé, nom et durée en secondes.
+     *
+     * @return list<array{key: string, label: string, seconds: int}>
+     */
+    public static function zones(QrqcBoard $board): array
+    {
+        $minutes = Rules::zoneMinutes($board->fields['zone_minutes'] ?? null);
+        $zones = [];
+        foreach (array_values(Rules::ZONES) as $index => $key) {
+            $zones[] = ['key' => $key, 'label' => QrqcBoard::zoneLabels()[$key], 'seconds' => $minutes[$index] * 60];
+        }
+
+        return $zones;
+    }
+
+    /**
+     * Notes d'état d'esprit d'une semaine.
+     *
+     * @return list<int>
+     */
+    public static function moodScores(int $boardId, string $week): array
+    {
+        global $DB;
+
+        $scores = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['score'],
+                'FROM'   => QrqcTables::MOODS,
+                'WHERE'  => [QrqcTables::BOARD_FK => $boardId, 'week' => $week],
+            ]) as $row
+        ) {
+            $score = Rules::mood($row['score']);
+            if ($score > 0) {
+                $scores[] = $score;
+            }
+        }
+
+        return $scores;
+    }
+
+    /** @return array<string, string> note => nom du visage */
+    public static function moodLabels(): array
+    {
+        return [
+            1 => __('Very bad', 'grcmanager'),
+            2 => __('Bad', 'grcmanager'),
+            3 => __('So-so', 'grcmanager'),
+            4 => __('Good', 'grcmanager'),
+            5 => __('Very good', 'grcmanager'),
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private static function mood(QrqcBoard $board, string $week): array
+    {
+        $scores = self::moodScores((int) $board->getID(), $week);
+        $average = Rules::moodAverage($scores);
+        $previous = Rules::moodAverage(self::moodScores((int) $board->getID(), Rules::shift($week, -1)));
+        $faces = [];
+        foreach (self::moodLabels() as $score => $label) {
+            $faces[] = [
+                'score' => $score,
+                'label' => $label,
+                'style' => Rules::moodStyle((int) $score),
+                'count' => count(array_filter($scores, static fn (int $value): bool => $value === (int) $score)),
+            ];
+        }
+
+        return [
+            'faces'    => $faces,
+            'votes'    => count($scores),
+            'average'  => $average,
+            'previous' => $previous,
+            'trend'    => Rules::moodTrend($average, $previous),
+            'style'    => $average === null ? null : Rules::moodStyle((int) round($average)),
+            'can_vote' => $week === Rules::week(null, self::today()),
+        ];
+    }
+
+    /**
+     * Réunions clôturées de la semaine : date, durée, animateur, présents.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function meetings(QrqcBoard $board, string $week): array
+    {
+        global $DB;
+
+        $meetings = [];
+        foreach (
+            $DB->request([
+                'FROM'  => QrqcTables::MEETINGS,
+                'WHERE' => [QrqcTables::BOARD_FK => (int) $board->getID(), 'week' => $week],
+                'ORDER' => ['meeting_date ASC', 'id ASC'],
+            ]) as $row
+        ) {
+            $meetings[] = [
+                'date'      => Html::convDateTime((string) $row['meeting_date']),
+                'duration'  => (int) $row['duration_minutes'],
+                'attendees' => (int) $row['attendees'],
+                'leader'    => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
+                'comment'   => (string) ($row['comment'] ?? ''),
+            ];
+        }
+
+        return $meetings;
     }
 
     /**
@@ -520,6 +637,8 @@ final class QrqcBoardView
             'link_action'   => self::linkAction($board, $nonconformityId),
             'add_action'    => self::addAction($board, $post),
             'action_status' => self::setActionStatus($board, $post),
+            'vote_mood'     => self::voteMood($board, $week, $post),
+            'close_meeting' => self::closeMeeting($board, $week, $post),
             default         => self::unlinkAction($board, $nonconformityId),
         };
         if ($done) {
@@ -753,6 +872,84 @@ final class QrqcBoardView
         }
 
         return (bool) $nc->update(['id' => $id, 'status' => $status]);
+    }
+
+    /**
+     * Vote anonyme de la semaine en cours : seule la note est gardée, sans compte ni heure. Plusieurs
+     * personnes votent depuis le même écran d'atelier.
+     *
+     * @param array<string, mixed> $post
+     */
+    private static function voteMood(QrqcBoard $board, string $week, array $post): bool
+    {
+        global $DB;
+
+        $score = Rules::mood($post['score'] ?? null);
+        if ($score === 0 || $week !== Rules::week(null, self::today())) {
+            self::message(__('Only the current week can receive votes.', 'grcmanager'), ERROR);
+
+            return false;
+        }
+        $DB->insert(
+            QrqcTables::MOODS,
+            [QrqcTables::BOARD_FK => (int) $board->getID(), 'week' => $week, 'score' => $score]
+        );
+        self::message(__('Thank you, your vote is recorded without your name.', 'grcmanager'));
+
+        return false;
+    }
+
+    /**
+     * Réunion clôturée (semaine en cours) : date et heure, durée, animateur (la session), présents.
+     *
+     * @param array<string, mixed> $post
+     */
+    private static function closeMeeting(QrqcBoard $board, string $week, array $post): bool
+    {
+        global $DB;
+
+        if ($week !== Rules::week(null, self::today())) {
+            self::message(__('Only a meeting of the current week can be closed.', 'grcmanager'), ERROR);
+
+            return false;
+        }
+
+        return (bool) $DB->insert(QrqcTables::MEETINGS, [
+            QrqcTables::BOARD_FK => (int) $board->getID(),
+            'week'               => $week,
+            'meeting_date'       => self::now(),
+            'duration_minutes'   => Rules::bounded($post['duration_minutes'] ?? 0, Rules::MAX_MEETING_MINUTES),
+            'attendees'          => Rules::bounded($post['attendees'] ?? 0, Rules::MAX_ATTENDEES),
+            'users_id'           => (int) Session::getLoginUserID(),
+            'comment'            => trim((string) ($post['comment'] ?? '')),
+        ]);
+    }
+
+    // ------------------------------------------------------------------
+    // Compte rendu
+    // ------------------------------------------------------------------
+
+    /**
+     * Compte rendu de la semaine (page autonome, imprimable ou enregistrable en PDF par le navigateur,
+     * téléchargeable en HTML) : réunions, sécurité, objectifs, performance, actions, état d'esprit.
+     * Aucune ressource extérieure.
+     */
+    public static function report(QrqcBoard $board, mixed $week): void
+    {
+        $week = Rules::week($week, self::today());
+        $data = self::data($board, $week);
+        $weekDays = Rules::days($week);
+        $data['week_cells'] = [];
+        foreach ($data['safety']['cells'] as $cell) {
+            if (in_array($cell['date'], $weekDays, true)) {
+                $data['week_cells'][] = $cell + ['day_label' => self::dayLabel($cell['date'])];
+            }
+        }
+        $data['states'] = self::stateLabels();
+        $data['generated'] = Html::convDateTime(self::now());
+        $data['board_url'] = QrqcBoard::boardUrl((int) $board->getID(), $week);
+        $data['lang'] = substr((string) ($_SESSION['glpilanguage'] ?? 'en_GB'), 0, 2);
+        TemplateRenderer::getInstance()->display('@grcmanager/qrqc_report.html.twig', $data);
     }
 
     /** Le tableau ne suit plus la non-conformité ; elle reste dans son registre. */
