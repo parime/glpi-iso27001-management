@@ -66,13 +66,17 @@ final class DataBackupCycleTest extends TestCase
 
         // Dernière migration réussie : la suivante remplace la copie.
         MigrationSnapshot::markMigrationTablesDone(PLUGIN_GRCMANAGER_VERSION);
+        self::addRisk('Before the copy');
         $tables = DataBackup::pluginTables();
         $risks = self::rowCount(self::RISKS);
 
         $first = MigrationSnapshot::beforeMigrationTables(PLUGIN_GRCMANAGER_VERSION);
         $this->assertSame(SnapshotPolicy::ACTION_CREATE, $first['action']);
+        // Structure notée pour chaque table, contenu copié pour les tables non vides seulement.
         $this->assertSame(count($tables), $first['tables']);
-        $this->assertCount(count($tables), MigrationSnapshot::copyTables());
+        $this->assertGreaterThan(0, $first['copied']);
+        $this->assertLessThanOrEqual(count($tables), $first['copied']);
+        $this->assertCount($first['copied'], MigrationSnapshot::copyTables());
         $this->assertSame($risks, self::rowCount(SnapshotPolicy::copyName(self::RISKS)));
         $this->assertSame(SnapshotPolicy::STATUS_RUNNING, MigrationSnapshot::state()['status'] ?? null);
 

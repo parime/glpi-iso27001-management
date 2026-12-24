@@ -40,6 +40,8 @@ final class SnapshotPolicy
     public const PLUGIN_PREFIX = 'glpi_plugin_grcmanager_';
     /** Table d'état de la copie (double « _ » : aucun nom de table du plugin ne peut y conduire). */
     public const STATE_TABLE = 'grcbak__state';
+    /** Structure de chaque table du plugin (SHOW CREATE TABLE) au moment de la copie. */
+    public const SCHEMA_TABLE = 'grcbak__tables';
 
     /**
      * @param bool $pluginTablesExist faux sur une installation neuve : rien à copier
@@ -67,10 +69,16 @@ final class SnapshotPolicy
         return self::COPY_PREFIX . substr($table, strlen(self::PLUGIN_PREFIX));
     }
 
+    /** Tables de suivi de la copie (état, structures), qui ne sont pas des copies de contenu. */
+    public static function isStateTable(string $table): bool
+    {
+        return str_starts_with($table, self::COPY_PREFIX . '_');
+    }
+
     /** Table du plugin d'où vient une copie. */
     public static function originalName(string $copy): string
     {
-        if (!str_starts_with($copy, self::COPY_PREFIX) || $copy === self::STATE_TABLE) {
+        if (!str_starts_with($copy, self::COPY_PREFIX) || self::isStateTable($copy)) {
             throw new \InvalidArgumentException('Not a table copy: ' . $copy);
         }
 

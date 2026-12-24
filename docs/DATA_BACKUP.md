@@ -67,9 +67,13 @@ sont alors ignorées et signalées.
 
 ## Avant chaque migration : copie des tables
 
-Au début de chaque installation ou mise à jour, si les tables du plugin existent déjà, chacune est
-copiée (structure et contenu) dans une table `grcbak_<nom>` de la même base. L'état de la copie est
-noté dans `grcbak__state` :
+Au début de chaque installation ou mise à jour, si les tables du plugin existent déjà :
+
+- la structure de chaque table (`SHOW CREATE TABLE`) est notée dans `grcbak__tables` ;
+- le contenu de chaque table **non vide** est copié dans une table `grcbak_<nom>` de la même base,
+  par le serveur de base de données (une table vide n'a pas besoin de copie : sa structure notée
+  suffit, et cela évite des centaines de créations de tables, coûteuses) ;
+- l'état de la copie est noté dans `grcbak__state` :
 
 | État | Signification | Mise à jour suivante |
 |---|---|---|
@@ -95,7 +99,9 @@ les lignes du plugin dans les tables de GLPI (réglages, notifications) ne sont 
 ### Retour arrière en SQL, quand le plugin ne s'active plus
 
 GLPI ne propose les commandes d'un plugin que s'il est activé. Après une migration échouée, faites
-le retour arrière en SQL, **après une sauvegarde de la base** :
+le retour arrière en SQL, **après une sauvegarde de la base**. Les ordres sont générés par des
+requêtes, à écrire dans un fichier puis à relire avant de les lancer (exemple avec le client
+`mysql` ou `mariadb`, options `-N -r -B` : sans en-tête ni échappement) :
 
 1. Vérifier la copie :
 
@@ -103,32 +109,36 @@ le retour arrière en SQL, **après une sauvegarde de la base** :
    SELECT * FROM grcbak__state;
    ```
 
-2. Générer les ordres de suppression des tables créées depuis la copie (à relire avant de les lancer) :
+2. Ordres de suppression des tables créées depuis la copie :
 
    ```sql
    SELECT CONCAT('DROP TABLE `', t.table_name, '`;')
    FROM information_schema.tables t
    WHERE t.table_schema = DATABASE()
      AND t.table_name LIKE 'glpi\_plugin\_grcmanager\_%'
-     AND NOT EXISTS (
-       SELECT 1 FROM information_schema.tables c
-       WHERE c.table_schema = DATABASE()
-         AND c.table_name = CONCAT('grcbak_', SUBSTRING(t.table_name, 24))
-     );
+     AND NOT EXISTS (SELECT 1 FROM grcbak__tables b WHERE b.table_name = t.table_name);
    ```
 
-3. Générer les ordres qui remettent chaque table dans l'état de la copie, puis les lancer :
+3. Ordres qui remettent chaque table dans l'état de la copie (structure notée, puis contenu copié
+   s'il y en a un) :
 
    ```sql
    SELECT CONCAT(
-     'DROP TABLE IF EXISTS `glpi_plugin_grcmanager_', SUBSTRING(table_name, 8), '`; ',
-     'CREATE TABLE `glpi_plugin_grcmanager_', SUBSTRING(table_name, 8), '` LIKE `', table_name, '`; ',
-     'INSERT INTO `glpi_plugin_grcmanager_', SUBSTRING(table_name, 8), '` SELECT * FROM `', table_name, '`;'
+     'DROP TABLE IF EXISTS `', table_name, '`; ', create_sql, ';',
+     IF(copied = 1,
+        CONCAT(' INSERT INTO `', table_name, '` SELECT * FROM `grcbak_', SUBSTRING(table_name, 24), '`;'),
+        '')
    )
-   FROM information_schema.tables
-   WHERE table_schema = DATABASE()
-     AND table_name LIKE 'grcbak\_%'
-     AND table_name <> 'grcbak__state';
+   FROM grcbak__tables;
+   ```
+
+   Par exemple :
+
+   ```bash
+   mariadb -N -r -B glpi -e "<requête de l'étape 2>" >  retour-arriere.sql
+   mariadb -N -r -B glpi -e "<requête de l'étape 3>" >> retour-arriere.sql
+   # relire retour-arriere.sql, puis :
+   mariadb glpi < retour-arriere.sql
    ```
 
 4. Demander à GLPI de relancer la mise à jour du plugin (état 6, « à mettre à jour ») :

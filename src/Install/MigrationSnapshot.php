@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Services\DataBackup\SnapshotPolicy;
 use Plugin;
 use RuntimeException;
@@ -28,32 +29,38 @@ use RuntimeException;
  *
  * MariaDB et MySQL n'annulent pas une modification de structure (ALTER, CREATE, DROP valident
  * d'eux-mêmes) : une migration qui échoue à mi-chemin laisse un schéma à moitié migré. Avant de
- * migrer, chaque table `glpi_plugin_grcmanager_<nom>` est copiée dans `grcbak_<nom>` (structure et
- * contenu), et l'état de la copie est noté dans `grcbak__state` :
- * - « running » pendant la migration : si elle échoue, l'état reste « running » et le prochain essai
- *   garde la copie (elle seule est antérieure à l'échec) ;
- * - « done » quand la migration a réussi : la prochaine migration remplace la copie.
- * Une seule copie existe donc à la fois. Voir SnapshotPolicy pour la règle, PHP pur.
+ * migrer :
+ * - la structure de chaque table `glpi_plugin_grcmanager_<nom>` (SHOW CREATE TABLE) est notée dans
+ *   `grcbak__tables` ;
+ * - le contenu de chaque table non vide est copié dans `grcbak_<nom>` (CREATE TABLE ... SELECT, un
+ *   seul ordre par table, exécuté par le serveur). Une table vide n'a pas de copie : une création
+ *   de table coûte bien plus cher que sa structure notée, et le plugin a plusieurs centaines de
+ *   tables, vides pour la plupart ;
+ * - l'état de la copie est noté dans `grcbak__state` : « running » pendant la migration (il le
+ *   reste si elle échoue, et le prochain essai garde alors la copie, seule antérieure à l'échec),
+ *   « done » quand elle a réussi (la prochaine migration remplace la copie). Une seule copie existe
+ *   donc à la fois. Voir SnapshotPolicy pour la règle, PHP pur.
  *
- * Toutes les requêtes de cette classe sont des ordres de structure (CREATE TABLE ... LIKE, DROP
- * TABLE) ou des copies de table entière (INSERT ... SELECT), qui n'existent pas dans le
- * constructeur de requêtes de GLPI : elles relèvent de la migration, comme celles de l'Installer.
- * Les noms de tables viennent de information_schema, filtrés sur le préfixe du plugin, et sont
- * vérifiés (lettres minuscules, chiffres et « _ ») avant d'être placés dans une requête.
+ * Les requêtes brutes de cette classe sont des ordres de structure (SHOW CREATE TABLE, CREATE
+ * TABLE, DROP TABLE) ou des copies de table entière (INSERT ... SELECT), absents du constructeur de
+ * requêtes de GLPI : elles relèvent de la migration, comme celles de l'Installer. Les noms de tables
+ * viennent de information_schema, filtrés sur le préfixe du plugin, et sont vérifiés (lettres
+ * minuscules, chiffres et « _ ») avant d'être placés dans une requête ; une structure notée n'est
+ * rejouée que si elle commence par la création de la table attendue.
  */
 final class MigrationSnapshot
 {
     /**
      * Avant la migration : copie les tables, ou garde la copie d'un essai qui a échoué.
      *
-     * @return array{action: string, tables: int, rows: int, seconds: float}
+     * @return array{action: string, tables: int, copied: int, rows: int, seconds: float}
      */
     public static function beforeMigrationTables(string $toVersion): array
     {
         $start = microtime(true);
         $state = self::state();
         $action = SnapshotPolicy::decide(DataBackup::pluginTables() !== [], $state['status'] ?? null);
-        $result = ['action' => $action, 'tables' => 0, 'rows' => 0, 'seconds' => 0.0];
+        $result = ['action' => $action, 'tables' => 0, 'copied' => 0, 'rows' => 0, 'seconds' => 0.0];
         if ($action === SnapshotPolicy::ACTION_KEEP) {
             $result['tables'] = (int) ($state['table_count'] ?? 0);
             $result['rows'] = (int) ($state['row_count'] ?? 0);
@@ -67,6 +74,7 @@ final class MigrationSnapshot
         // Version d'origine : celle de la dernière migration réussie (GLPI a déjà remplacé la
         // version enregistrée du plugin par celle des fichiers avant d'appeler l'installation).
         $fromVersion = (string) ($state['to_version'] ?? '');
+        self::installStateTables();
         self::dropCopyTables();
         $copied = self::copyPluginTables();
         self::writeStateTable([
@@ -76,11 +84,14 @@ final class MigrationSnapshot
             'table_count'  => $copied['tables'],
             'row_count'    => $copied['rows'],
         ]);
-        $result['tables'] = $copied['tables'];
-        $result['rows'] = $copied['rows'];
-        $result['seconds'] = round(microtime(true) - $start, 2);
 
-        return $result;
+        return [
+            'action'  => $action,
+            'tables'  => $copied['tables'],
+            'copied'  => $copied['copied'],
+            'rows'    => $copied['rows'],
+            'seconds' => round(microtime(true) - $start, 2),
+        ];
     }
 
     /** Après une migration réussie : la prochaine migration pourra remplacer la copie. */
@@ -88,8 +99,9 @@ final class MigrationSnapshot
     {
         global $DB;
 
-        if (!self::stateTableExists()) {
+        if (!$DB->tableExists(SnapshotPolicy::STATE_TABLE, false)) {
             // Installation neuve : rien n'a été copié ; l'état sert de version d'origine à la suivante.
+            self::installStateTables();
             self::writeStateTable([
                 'status' => SnapshotPolicy::STATUS_DONE, 'from_version' => '', 'to_version' => $version,
                 'table_count' => 0, 'row_count' => 0,
@@ -108,7 +120,7 @@ final class MigrationSnapshot
     {
         global $DB;
 
-        if (!self::stateTableExists()) {
+        if (!$DB->tableExists(SnapshotPolicy::STATE_TABLE, false)) {
             return null;
         }
         $row = $DB->request(['FROM' => SnapshotPolicy::STATE_TABLE, 'WHERE' => ['id' => 1]])->current();
@@ -116,7 +128,7 @@ final class MigrationSnapshot
         return is_array($row) ? $row : null;
     }
 
-    /** @return list<string> copies présentes (sans la table d'état) */
+    /** @return list<string> copies de contenu présentes (sans les tables d'état) */
     public static function copyTables(): array
     {
         global $DB;
@@ -124,7 +136,7 @@ final class MigrationSnapshot
         $copies = [];
         foreach ($DB->listTables('grcbak\_%') as $row) {
             $name = (string) $row['TABLE_NAME'];
-            if ($name !== SnapshotPolicy::STATE_TABLE) {
+            if (!SnapshotPolicy::isStateTable($name)) {
                 $copies[] = $name;
             }
         }
@@ -134,8 +146,9 @@ final class MigrationSnapshot
     }
 
     /**
-     * Retour arrière : remet chaque table du plugin dans l'état de la copie, et supprime les tables
-     * créées depuis. Sans $apply, simulation : rien n'est modifié.
+     * Retour arrière : remet chaque table du plugin dans l'état de la copie (structure notée, puis
+     * contenu copié s'il y en a un), et supprime les tables créées depuis. Sans $apply, simulation :
+     * rien n'est modifié.
      *
      * @param bool $markPluginToUpdate après l'écriture, GLPI demande de relancer la mise à jour
      *     (le schéma est revenu à la version d'origine) ; faux dans les tests
@@ -146,14 +159,13 @@ final class MigrationSnapshot
         global $DB;
 
         $state = self::state();
-        $copies = self::copyTables();
-        if ($state === null || $copies === []) {
+        $tables = self::recordedTables();
+        if ($state === null || $tables === []) {
             throw new RuntimeException(__('No copy of the plugin tables is available.', 'grcmanager'));
         }
         $restore = [];
-        foreach ($copies as $copy) {
-            $row = $DB->request(['COUNT' => 'cpt', 'FROM' => $copy])->current();
-            $restore[SnapshotPolicy::originalName($copy)] = (int) ($row['cpt'] ?? 0);
+        foreach ($tables as $table => $record) {
+            $restore[$table] = $record['rows'];
         }
         $drop = array_values(array_diff(DataBackup::pluginTables(), array_keys($restore)));
         $report = ['state' => $state, 'restore' => $restore, 'drop' => $drop, 'applied' => false];
@@ -164,8 +176,8 @@ final class MigrationSnapshot
         foreach ($drop as $table) {
             self::dropTable($table);
         }
-        foreach (array_keys($restore) as $table) {
-            self::restoreTableFromCopy($table);
+        foreach ($tables as $table => $record) {
+            self::restoreTableFromCopy($table, $record['create_sql'], $record['copied']);
         }
         $DB->clearSchemaCache();
         if ($markPluginToUpdate) {
@@ -179,8 +191,8 @@ final class MigrationSnapshot
     }
 
     /**
-     * Après la désinstallation : supprime les copies, sauf celles d'une migration qui a échoué
-     * (seule image saine des données, gardée pour la procédure de retour arrière en SQL).
+     * Après la désinstallation : supprime la copie, sauf celle d'une migration qui a échoué (seule
+     * image saine des données, gardée pour la procédure de retour arrière en SQL).
      */
     public static function dropCopyTablesAfterUninstall(): void
     {
@@ -189,40 +201,85 @@ final class MigrationSnapshot
             return;
         }
         self::dropCopyTables();
+        self::dropTable(SnapshotPolicy::SCHEMA_TABLE);
         self::dropTable(SnapshotPolicy::STATE_TABLE);
     }
 
-    /** @return array{tables: int, rows: int} */
+    /** @return array<string, array{create_sql: string, copied: bool, rows: int}> */
+    private static function recordedTables(): array
+    {
+        global $DB;
+
+        if (!$DB->tableExists(SnapshotPolicy::SCHEMA_TABLE, false)) {
+            return [];
+        }
+        $tables = [];
+        foreach ($DB->request(['FROM' => SnapshotPolicy::SCHEMA_TABLE, 'ORDER' => 'table_name']) as $row) {
+            $tables[(string) $row['table_name']] = [
+                'create_sql' => (string) $row['create_sql'],
+                'copied'     => (bool) $row['copied'],
+                'rows'       => (int) $row['row_count'],
+            ];
+        }
+
+        return $tables;
+    }
+
+    /** @return array{tables: int, copied: int, rows: int} */
     private static function copyPluginTables(): array
     {
         global $DB;
 
-        $tables = 0;
+        $records = [];
         $rows = 0;
+        $copied = 0;
         foreach (DataBackup::pluginTables() as $table) {
-            $copy = SnapshotPolicy::copyName(self::checkedTableName($table));
-            // Structure identique (colonnes, index, moteur, interclassement) : CREATE TABLE ... LIKE.
-            $DB->doQuery('CREATE TABLE `' . $copy . '` LIKE `' . $table . '`');
-            // Contenu : copie de table entière côté serveur, sans passer par PHP.
-            $DB->doQuery('INSERT INTO `' . $copy . '` SELECT * FROM `' . $table . '`');
-            $count = $DB->request(['COUNT' => 'cpt', 'FROM' => $copy])->current();
-            $rows += (int) ($count['cpt'] ?? 0);
-            $tables++;
+            $table = self::checkedTableName($table);
+            // Structure exacte (colonnes, index, moteur, interclassement) : ordre de structure.
+            $create = $DB->doQuery('SHOW CREATE TABLE `' . $table . '`')->fetch_row();
+            $count = (int) ($DB->request(['COUNT' => 'cpt', 'FROM' => $table])->current()['cpt'] ?? 0);
+            if ($count > 0) {
+                // Contenu : création et copie en un seul ordre, exécuté par le serveur sans passer par PHP.
+                $DB->doQuery(
+                    'CREATE TABLE `' . SnapshotPolicy::copyName($table) . '` AS SELECT * FROM `' . $table . '`'
+                );
+                $copied++;
+            }
+            $records[] = [
+                'table_name' => $table,
+                'create_sql' => (string) ($create[1] ?? ''),
+                'copied'     => $count > 0 ? 1 : 0,
+                'row_count'  => $count,
+            ];
+            $rows += $count;
         }
         $DB->clearSchemaCache();
 
-        return ['tables' => $tables, 'rows' => $rows];
+        // Structures notées en une transaction (une validation au lieu d'une par table).
+        $DB->beginTransaction();
+        $DB->delete(SnapshotPolicy::SCHEMA_TABLE, [new QueryExpression('true')]);
+        foreach ($records as $record) {
+            $DB->insert(SnapshotPolicy::SCHEMA_TABLE, $record);
+        }
+        $DB->commit();
+
+        return ['tables' => count($records), 'copied' => $copied, 'rows' => $rows];
     }
 
-    private static function restoreTableFromCopy(string $table): void
+    private static function restoreTableFromCopy(string $table, string $createSql, bool $copied): void
     {
         global $DB;
 
-        $copy = SnapshotPolicy::copyName(self::checkedTableName($table));
+        $table = self::checkedTableName($table);
+        if (!str_starts_with($createSql, 'CREATE TABLE `' . $table . '` (')) {
+            throw new RuntimeException('Unexpected structure recorded for ' . $table);
+        }
         self::dropTable($table);
-        // Ordres de structure et copie de table entière, voir l'en-tête de la classe.
-        $DB->doQuery('CREATE TABLE `' . $table . '` LIKE `' . $copy . '`');
-        $DB->doQuery('INSERT INTO `' . $table . '` SELECT * FROM `' . $copy . '`');
+        // Structure notée avant la migration, puis contenu copié : voir l'en-tête de la classe.
+        $DB->doQuery($createSql);
+        if ($copied) {
+            $DB->doQuery('INSERT INTO `' . $table . '` SELECT * FROM `' . SnapshotPolicy::copyName($table) . '`');
+        }
     }
 
     private static function dropCopyTables(): void
@@ -240,13 +297,12 @@ final class MigrationSnapshot
         $DB->doQuery('DROP TABLE IF EXISTS `' . self::checkedTableName($table) . '`');
     }
 
-    /** @param array<string, string|int> $values */
-    private static function writeStateTable(array $values): void
+    /** Tables d'état et des structures notées, créées à la première migration : ordres de structure. */
+    private static function installStateTables(): void
     {
         global $DB;
 
-        if (!self::stateTableExists()) {
-            // Table d'état de la copie, créée à la première migration : ordre de structure.
+        if (!$DB->tableExists(SnapshotPolicy::STATE_TABLE, false)) {
             $DB->doQuery('CREATE TABLE `' . SnapshotPolicy::STATE_TABLE . '` (
                 `id` int unsigned NOT NULL,
                 `status` varchar(16) NOT NULL,
@@ -258,18 +314,27 @@ final class MigrationSnapshot
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`)
             ) ENGINE=InnoDB');
-            $DB->clearSchemaCache();
         }
-        $now = date('Y-m-d H:i:s');
-        $DB->delete(SnapshotPolicy::STATE_TABLE, ['id' => 1]);
-        $DB->insert(SnapshotPolicy::STATE_TABLE, ['id' => 1, 'date_creation' => $now, 'date_mod' => $now] + $values);
+        if (!$DB->tableExists(SnapshotPolicy::SCHEMA_TABLE, false)) {
+            $DB->doQuery('CREATE TABLE `' . SnapshotPolicy::SCHEMA_TABLE . '` (
+                `table_name` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                `create_sql` mediumtext NOT NULL,
+                `copied` tinyint NOT NULL DEFAULT 0,
+                `row_count` bigint unsigned NOT NULL DEFAULT 0,
+                PRIMARY KEY (`table_name`)
+            ) ENGINE=InnoDB');
+        }
+        $DB->clearSchemaCache();
     }
 
-    private static function stateTableExists(): bool
+    /** @param array<string, string|int> $values */
+    private static function writeStateTable(array $values): void
     {
         global $DB;
 
-        return $DB->tableExists(SnapshotPolicy::STATE_TABLE, false);
+        $now = date('Y-m-d H:i:s');
+        $DB->delete(SnapshotPolicy::STATE_TABLE, ['id' => 1]);
+        $DB->insert(SnapshotPolicy::STATE_TABLE, ['id' => 1, 'date_creation' => $now, 'date_mod' => $now] + $values);
     }
 
     private static function checkedTableName(string $table): string

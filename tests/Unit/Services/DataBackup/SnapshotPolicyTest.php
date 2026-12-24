@@ -61,8 +61,12 @@ final class SnapshotPolicyTest extends TestCase
         SnapshotPolicy::copyName('glpi_users');
     }
 
-    public function testStateTableIsNotACopy(): void
+    public function testStateTablesAreNotCopies(): void
     {
+        $this->assertTrue(SnapshotPolicy::isStateTable(SnapshotPolicy::STATE_TABLE));
+        $this->assertTrue(SnapshotPolicy::isStateTable(SnapshotPolicy::SCHEMA_TABLE));
+        $this->assertFalse(SnapshotPolicy::isStateTable(SnapshotPolicy::copyName('glpi_plugin_grcmanager_risks')));
+
         $this->expectException(InvalidArgumentException::class);
         SnapshotPolicy::originalName(SnapshotPolicy::STATE_TABLE);
     }
