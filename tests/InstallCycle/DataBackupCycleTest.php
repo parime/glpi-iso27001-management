@@ -48,7 +48,7 @@ final class DataBackupCycleTest extends TestCase
         $DB->insert(self::RISKS, ['title' => $title, 'date_creation' => '2026-01-01 00:00:00']);
     }
 
-    private static function count(string $table, array $where = []): int
+    private static function rowCount(string $table, array $where = []): int
     {
         global $DB;
 
@@ -67,13 +67,13 @@ final class DataBackupCycleTest extends TestCase
         // Dernière migration réussie : la suivante remplace la copie.
         MigrationSnapshot::markMigrationTablesDone(PLUGIN_GRCMANAGER_VERSION);
         $tables = DataBackup::pluginTables();
-        $risks = self::count(self::RISKS);
+        $risks = self::rowCount(self::RISKS);
 
         $first = MigrationSnapshot::beforeMigrationTables(PLUGIN_GRCMANAGER_VERSION);
         $this->assertSame(SnapshotPolicy::ACTION_CREATE, $first['action']);
         $this->assertSame(count($tables), $first['tables']);
         $this->assertCount(count($tables), MigrationSnapshot::copyTables());
-        $this->assertSame($risks, self::count(SnapshotPolicy::copyName(self::RISKS)));
+        $this->assertSame($risks, self::rowCount(SnapshotPolicy::copyName(self::RISKS)));
         $this->assertSame(SnapshotPolicy::STATUS_RUNNING, MigrationSnapshot::state()['status'] ?? null);
 
         // La migration a échoué (l'état reste « running ») et a laissé des données : le nouvel essai
@@ -81,18 +81,18 @@ final class DataBackupCycleTest extends TestCase
         self::addRisk('Written by the failed migration');
         $retry = MigrationSnapshot::beforeMigrationTables(PLUGIN_GRCMANAGER_VERSION);
         $this->assertSame(SnapshotPolicy::ACTION_KEEP, $retry['action']);
-        $this->assertSame($risks, self::count(SnapshotPolicy::copyName(self::RISKS)));
+        $this->assertSame($risks, self::rowCount(SnapshotPolicy::copyName(self::RISKS)));
 
         $simulation = MigrationSnapshot::rollbackTables(false, false);
         $this->assertFalse($simulation['applied']);
         $this->assertSame($risks, $simulation['restore'][self::RISKS]);
-        $this->assertSame($risks + 1, self::count(self::RISKS), 'The simulation must not write anything');
+        $this->assertSame($risks + 1, self::rowCount(self::RISKS), 'The simulation must not write anything');
 
         $rollback = MigrationSnapshot::rollbackTables(true, false);
         $this->assertTrue($rollback['applied']);
         $DB->clearSchemaCache();
-        $this->assertSame($risks, self::count(self::RISKS));
-        $this->assertSame(0, self::count(self::RISKS, ['title' => 'Written by the failed migration']));
+        $this->assertSame($risks, self::rowCount(self::RISKS));
+        $this->assertSame(0, self::rowCount(self::RISKS, ['title' => 'Written by the failed migration']));
         $this->assertSame($tables, DataBackup::pluginTables());
 
         // Nouvel essai réussi : la copie pourra être remplacée à la migration suivante.
@@ -121,8 +121,8 @@ final class DataBackupCycleTest extends TestCase
         global $DB;
 
         self::addRisk('Kept through uninstall');
-        $risks = self::count(self::RISKS);
-        $configs = self::count('glpi_configs', ['context' => 'plugin:grcmanager']);
+        $risks = self::rowCount(self::RISKS);
+        $configs = self::rowCount('glpi_configs', ['context' => 'plugin:grcmanager']);
         $before = glob(DataBackup::directory() . '/*.jsonl.gz') ?: [];
 
         $this->assertTrue(plugin_grcmanager_uninstall());
@@ -132,18 +132,18 @@ final class DataBackupCycleTest extends TestCase
 
         $DB->clearSchemaCache();
         $this->assertTrue(plugin_grcmanager_install());
-        $this->assertSame(0, self::count(self::RISKS, ['title' => 'Kept through uninstall']));
+        $this->assertSame(0, self::rowCount(self::RISKS, ['title' => 'Kept through uninstall']));
 
         $simulation = DataBackup::restore($files[0], false);
         $this->assertSame([], $simulation['blocking']);
         $this->assertFalse($simulation['applied']);
-        $this->assertSame(0, self::count(self::RISKS, ['title' => 'Kept through uninstall']));
+        $this->assertSame(0, self::rowCount(self::RISKS, ['title' => 'Kept through uninstall']));
 
         $restore = DataBackup::restore($files[0], true);
         $this->assertTrue($restore['applied']);
-        $this->assertSame($risks, self::count(self::RISKS));
-        $this->assertSame(1, self::count(self::RISKS, ['title' => 'Kept through uninstall']));
-        $this->assertSame($configs, self::count('glpi_configs', ['context' => 'plugin:grcmanager']));
+        $this->assertSame($risks, self::rowCount(self::RISKS));
+        $this->assertSame(1, self::rowCount(self::RISKS, ['title' => 'Kept through uninstall']));
+        $this->assertSame($configs, self::rowCount('glpi_configs', ['context' => 'plugin:grcmanager']));
 
         unlink($files[0]);
     }
