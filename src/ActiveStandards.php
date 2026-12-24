@@ -324,6 +324,16 @@ final class ActiveStandards
                 ),
                 'ti-leaf',
             ],
+            // Issue #1812 : usages énergétiques significatifs, indicateurs et plans d'action énergie.
+            StandardRules::ISO50001 => [
+                __('ISO 50001: energy', 'grcmanager'),
+                __(
+                    'Energy management system: significant energy uses, energy performance indicators with their '
+                        . 'baseline and target, and energy action plans.',
+                    'grcmanager'
+                ),
+                'ti-bolt',
+            ],
             StandardRules::ISO45001 => [
                 __('ISO 45001: occupational health and safety', 'grcmanager'),
                 __(

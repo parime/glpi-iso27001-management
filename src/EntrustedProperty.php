@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Compat\Base\EntrustedPropertyBase;
 use GlpiPlugin\Grcmanager\Install\EntrustedPropertyTables;
 use GlpiPlugin\Grcmanager\Services\Quality\EntrustedPropertyRules as Rules;
 use GlpiPlugin\Grcmanager\Traits\Iso9001ScopedTrait;
+use GlpiPlugin\Grcmanager\Traits\LinkedAssetTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRecordsTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityStatusListTrait;
@@ -64,6 +65,7 @@ use Supplier;
 class EntrustedProperty extends EntrustedPropertyBase
 {
     use Iso9001ScopedTrait;
+    use LinkedAssetTrait;
     use QualityRegisterTrait;
     use QualityStatusListTrait;
     use QualityRecordsTrait {
@@ -202,19 +204,6 @@ class EntrustedProperty extends EntrustedPropertyBase
     }
 
     /**
-     * Éléments du parc que la session peut lire (choix de la fiche).
-     *
-     * @return list<string>
-     */
-    public static function readableItemtypes(): array
-    {
-        return array_values(array_filter(
-            self::ITEMTYPES,
-            static fn (string $itemtype): bool => (bool) $itemtype::canView()
-        ));
-    }
-
-    /**
      * Normalise et vérifie la saisie : désignation, propriétaire, fournisseur, élément du parc et
      * non-conformité lisibles, dates et statut cohérents.
      *
@@ -276,43 +265,6 @@ class EntrustedProperty extends EntrustedPropertyBase
         }
 
         return $input;
-    }
-
-    /**
-     * Élément du parc : type de la liste ITEMTYPES et élément lisible, sinon aucun lien. Un lien déjà
-     * enregistré et inchangé est gardé.
-     *
-     * @param array<string, mixed> $input
-     * @return array<string, mixed>
-     */
-    private function checkLinkedItem(array $input): array
-    {
-        if (!array_key_exists('itemtype', $input) && !array_key_exists('items_id', $input)) {
-            return $input;
-        }
-        $itemtype = (string) ($input['itemtype'] ?? $this->fields['itemtype'] ?? '');
-        $itemsId = (int) ($input['items_id'] ?? $this->fields['items_id'] ?? 0);
-        $kept = $itemtype === (string) ($this->fields['itemtype'] ?? '')
-            && $itemsId === (int) ($this->fields['items_id'] ?? 0);
-        if (!$kept && self::readableItem($itemtype, $itemsId) === null) {
-            $itemsId = 0;
-        }
-        $input['itemtype'] = $itemsId > 0 ? $itemtype : '';
-        $input['items_id'] = $itemsId;
-
-        return $input;
-    }
-
-    /** Élément du parc de la liste ITEMTYPES, lisible par la session ; null sinon. */
-    private static function readableItem(string $itemtype, int $itemsId): ?CommonDBTM
-    {
-        if (!in_array($itemtype, self::ITEMTYPES, true) || FormPreset::readableId($itemtype, $itemsId) === 0) {
-            return null;
-        }
-        $item = new $itemtype();
-        $item->getFromDB($itemsId);
-
-        return $item;
     }
 
     // ------------------------------------------------------------------

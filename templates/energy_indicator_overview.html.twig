@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812 : compteurs des indicateurs de performance énergétique : mesures jamais faites ou en
+   retard, cibles non atteintes, indicateurs sans situation de référence. Voir EnergyIndicator::showOverview(). #}
+{% set due = counts.never + counts.overdue %}
+{{ include('@grcmanager/_energy_tiles.html.twig', {
+   'section_id': 'grc-energy-indicators',
+   'section_label': __('Energy performance indicators', 'grcmanager'),
+   'intro': __('Indicators followed in your entities: %d', 'grcmanager')|format(counts.total),
+   'add_url': add_url,
+   'add_label': __('Add an indicator', 'grcmanager'),
+   'tiles': [
+      {'count': due, 'label': __('Measurements never made or overdue', 'grcmanager'), 'icon': 'ti-calendar-exclamation', 'color': due > 0 ? 'red' : 'green', 'url': due_url},
+      {'count': counts.off_target, 'label': __('Targets not reached', 'grcmanager'), 'icon': 'ti-target-off', 'color': counts.off_target > 0 ? 'orange' : 'green', 'url': counts.off_target > 0 ? off_url : ''},
+      {'count': counts.no_baseline, 'label': __('Indicators without a baseline', 'grcmanager'), 'icon': 'ti-ruler-measure', 'color': counts.no_baseline > 0 ? 'yellow' : 'green', 'url': ''},
+   ],
+}) }}

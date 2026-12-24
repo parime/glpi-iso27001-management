@@ -1,0 +1,523 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$d of %2$d requirements have a screen in GRC Manager"
+msgstr "%1$d de %2$d requisitos tienen una pantalla en GRC Manager"
+
+#, php-format
+msgid "%s compared with the baseline"
+msgstr "%s respecto a la línea de base"
+
+msgid "12 months by default."
+msgstr "12 meses por defecto."
+
+msgid "A system certified to ISO 50001 is a usual way to meet the first obligation. Each Member State sets the details in its national law: check them with your advisers."
+msgstr "Un sistema certificado ISO 50001 es una forma habitual de cumplir la primera obligación. Cada Estado miembro fija los detalles en su legislación nacional: compruébelos con sus asesores."
+
+#, php-format
+msgid "About %s TJ per year."
+msgstr "Unos %s TJ al año."
+
+#, php-format
+msgid "Above %1$d TJ a year without such a system, an energy audit is required: the first one by %2$s, then at least every four years."
+msgstr "Por encima de %1$d TJ al año sin dicho sistema, se exige una auditoría energética: la primera a más tardar el %2$s y después al menos cada cuatro años."
+
+msgid "Actions to improve energy performance, with their owner, deadline and expected and verified savings."
+msgstr "Acciones para mejorar el desempeño energético, con su responsable, su plazo y los ahorros previstos y comprobados."
+
+msgid "Add an action"
+msgstr "Añadir una acción"
+
+msgid "Add an energy use"
+msgstr "Añadir un uso de la energía"
+
+msgid "An estimate is enough: invoices, meter readings or the power of the equipment multiplied by its running hours."
+msgstr "Basta una estimación: facturas, lecturas de contadores o la potencia de los equipos multiplicada por sus horas de funcionamiento."
+
+msgid "Baseline period from"
+msgstr "Periodo de referencia desde"
+
+msgid "Baseline period to"
+msgstr "Periodo de referencia hasta"
+
+#, php-format
+msgid "Baseline: %s"
+msgstr "Referencia: %s"
+
+msgid "Both"
+msgstr "Ambos"
+
+msgid "Carry out internal audits of the system"
+msgstr "Realizar auditorías internas del sistema"
+
+msgid "Carry out the energy review and find the significant energy uses"
+msgstr "Realizar la revisión energética e identificar los usos significativos de la energía"
+
+msgid "Check compliance with legal and other requirements on energy"
+msgstr "Comprobar el cumplimiento de los requisitos legales y de otro tipo sobre la energía"
+
+msgid "Choose an energy use you can view."
+msgstr "Elija un uso de la energía que pueda consultar."
+
+msgid "Choose an indicator you can view."
+msgstr "Elija un indicador que pueda consultar."
+
+msgid "Choose energy performance indicators suited to the organisation"
+msgstr "Elegir indicadores de desempeño energético adecuados a la organización"
+
+msgid "Clauses 4 to 10 summarised in our own words, the screen that answers each one, and the EU energy efficiency directive obligation."
+msgstr "Cláusulas 4 a 10 resumidas con nuestras palabras, la pantalla que responde a cada una y la obligación de la directiva europea de eficiencia energética."
+
+#, php-format
+msgid "Companies using on average more than %1$d TJ of energy a year (all energies, over the previous three years) must have an energy management system, certified by an independent body, by %2$s."
+msgstr "Las empresas que consumen de media más de %1$d TJ de energía al año (todas las energías, en los tres años anteriores) deben tener un sistema de gestión de la energía, certificado por un organismo independiente, a más tardar el %2$s."
+
+msgid "Compressed air, pumps and motors"
+msgstr "Aire comprimido, bombas y motores"
+
+msgid "Consider energy performance when buying equipment, services and energy"
+msgstr "Tener en cuenta el desempeño energético al comprar equipos, servicios y energía"
+
+msgid "Consider energy performance when designing or changing facilities and processes"
+msgstr "Tener en cuenta el desempeño energético al diseñar o modificar instalaciones y procesos"
+
+msgid "Context of the organisation"
+msgstr "Contexto de la organización"
+
+msgid "Control the documents: access, versions, retention"
+msgstr "Controlar los documentos: acceso, versiones, conservación"
+
+#, php-format
+msgid "Creates a nonconformity attached to ISO 50001 (clause %s) to follow the corrective action. Save your changes first."
+msgstr "Crea una no conformidad vinculada a ISO 50001 (cláusula %s) para seguir la acción correctiva. Guarde primero sus cambios."
+
+msgid "Data source and collection plan"
+msgstr "Fuente de datos y plan de recopilación"
+
+msgid "Decide what to communicate about energy, to whom and when"
+msgstr "Decidir qué comunicar sobre la energía, a quién y cuándo"
+
+msgid "Directive (EU) 2023/1791, Article 11, on EUR-Lex"
+msgstr "Directiva (UE) 2023/1791, artículo 11, en EUR-Lex"
+
+msgid "Done on"
+msgstr "Realizada el"
+
+msgid "Done, savings to verify"
+msgstr "Realizada, ahorro por verificar"
+
+msgid "Done, savings verified"
+msgstr "Realizada, ahorro verificado"
+
+#, php-format
+msgid "Due date: %s"
+msgstr "Fecha límite: %s"
+
+msgid "E.g. compare three months of the indicator before and after the action, at the same production level."
+msgstr "Por ejemplo: comparar tres meses del indicador antes y después de la acción, con el mismo nivel de producción."
+
+msgid "E.g. electricity of the server room per month, gas used for heating per degree day, kWh per unit produced."
+msgstr "Por ejemplo: electricidad de la sala de servidores al mes, gas de calefacción por grado-día, kWh por unidad producida."
+
+msgid "E.g. kWh, MWh, kWh per m2, kWh per unit produced. Use the same unit for the baseline, the target and every measurement."
+msgstr "Por ejemplo: kWh, MWh, kWh por m2, kWh por unidad producida. Use la misma unidad para la línea de base, el objetivo y cada medición."
+
+msgid "E.g. main server room, heating of building A, lighting of the warehouse, delivery vans."
+msgstr "Por ejemplo: sala de servidores principal, calefacción del edificio A, iluminación del almacén, furgonetas de reparto."
+
+msgid "E.g. maintenance technicians, IT operations, site managers, drivers."
+msgstr "Por ejemplo: técnicos de mantenimiento, operaciones informáticas, responsables de sede, conductores."
+
+msgid "E.g. raise the cold aisle temperature of the server room, replace the lighting with LEDs, switch off the workstations at night."
+msgstr "Por ejemplo: subir la temperatura del pasillo frío de la sala de servidores, cambiar la iluminación a LED, apagar los puestos por la noche."
+
+msgid "EU energy efficiency directive: who must have an energy management system?"
+msgstr "Directiva europea de eficiencia energética: ¿quién debe tener un sistema de gestión de la energía?"
+
+msgid "Energy (ISO 50001)"
+msgstr "Energía (ISO 50001)"
+
+msgid "Energy action"
+msgid_plural "Energy actions"
+msgstr[0] "Acción energética"
+msgstr[1] "Acciones energéticas"
+
+msgid "Energy action plans"
+msgstr "Planes de acción energética"
+
+#, php-format
+msgid "Energy action: %s"
+msgstr "Acción energética: %s"
+
+msgid "Energy baseline"
+msgstr "Línea de base energética"
+
+msgid "Energy indicators to measure"
+msgstr "Indicadores energéticos por medir"
+
+msgid "Energy management (ISO 50001): the energy review with its significant energy uses, the energy performance indicators with their baseline and target, the energy action plans, and the requirements of the standard with the screens that answer them."
+msgstr "Gestión de la energía (ISO 50001): la revisión energética con sus usos significativos de la energía, los indicadores de desempeño energético con su línea de base y su objetivo, los planes de acción energética y los requisitos de la norma con las pantallas que los cubren."
+
+msgid "Energy management system: significant energy uses, energy performance indicators with their baseline and target, and energy action plans."
+msgstr "Sistema de gestión de la energía: usos significativos de la energía, indicadores de desempeño energético con su línea de base y su objetivo, y planes de acción energética."
+
+msgid "Energy performance indicator"
+msgid_plural "Energy performance indicators"
+msgstr[0] "Indicador de desempeño energético"
+msgstr[1] "Indicadores de desempeño energético"
+
+#, php-format
+msgid "Energy performance indicator: %s"
+msgstr "Indicador de desempeño energético: %s"
+
+msgid "Energy performance indicators"
+msgstr "Indicadores de desempeño energético"
+
+msgid "Energy review"
+msgstr "Revisión energética"
+
+#, php-format
+msgid "Energy use: %s"
+msgstr "Uso de la energía: %s"
+
+#, php-format
+msgid "Energy uses recorded in your entities: %d"
+msgstr "Usos de la energía registrados en sus entidades: %d"
+
+msgid "Energy, ISO 50001 (significant energy uses, energy performance indicators, action plans)"
+msgstr "Energía, ISO 50001 (usos significativos de la energía, indicadores de desempeño energético, planes de acción)"
+
+#, php-format
+msgid "Energy: %s"
+msgstr "Energía: %s"
+
+msgid "Estimated annual consumption (kWh)"
+msgstr "Consumo anual estimado (kWh)"
+
+#, php-format
+msgid "Estimated consumption of the energy uses recorded in your entities: %1$s kWh a year, about %2$s TJ."
+msgstr "Consumo estimado de los usos de la energía registrados en sus entidades: %1$s kWh al año, unos %2$s TJ."
+
+msgid "Expected savings (kWh per year)"
+msgstr "Ahorro previsto (kWh al año)"
+
+msgid "Fill in once the action is done, from the measurements of the indicator."
+msgstr "Rellenar una vez realizada la acción, a partir de las mediciones del indicador."
+
+msgid "Follow this use with an indicator"
+msgstr "Seguir este uso con un indicador"
+
+msgid "Follows the actions planned to improve energy performance, up to the check of the savings really obtained."
+msgstr "Sigue las acciones previstas para mejorar el desempeño energético, hasta la comprobación de los ahorros realmente obtenidos."
+
+msgid "For each action, give the energy use or indicator concerned, the owner, the deadline, the expected savings and how the result will be checked. Once done, record the savings observed."
+msgstr "Para cada acción, indique el uso de la energía o el indicador afectado, el responsable, el plazo, el ahorro previsto y cómo se comprobará el resultado. Una vez realizada, anote el ahorro comprobado."
+
+msgid "For each indicator, give the energy use it follows, its unit (kWh, kWh per m2, kWh per unit produced...), the baseline value and its period, how it is normalised, the target and its date, and where the data comes from. At each measurement, replace the last value and its date: the previous value is kept for the trend."
+msgstr "Para cada indicador, indique el uso de la energía que sigue, su unidad (kWh, kWh por m2, kWh por unidad producida...), el valor de referencia y su periodo, cómo se normaliza, el objetivo y su fecha, y de dónde proceden los datos. En cada medición, sustituya el último valor y su fecha: el valor anterior se conserva para la evolución."
+
+msgid "For each use (server room, heating, lighting, process, vehicles...), give the energy, an estimate of the yearly consumption in kWh, whether it is significant and why, the variables that make it change (weather, production, occupancy), the people whose work affects it and the ideas for improvement. Review it at least once a year."
+msgstr "Para cada uso (sala de servidores, calefacción, iluminación, proceso, vehículos...), indique la energía, una estimación del consumo anual en kWh, si es significativo y por qué, las variables que lo hacen variar (clima, producción, ocupación), las personas cuyo trabajo influye en él y las ideas de mejora. Revíselo al menos una vez al año."
+
+msgid "Fuel oil and other fuels"
+msgstr "Fuelóleo y otros combustibles"
+
+msgid "Give roles and responsibilities, including an energy management team"
+msgstr "Asignar funciones y responsabilidades, incluido un equipo de gestión de la energía"
+
+msgid "Handle nonconformities and take corrective action"
+msgstr "Tratar las no conformidades y aplicar acciones correctivas"
+
+msgid "Heating or cooling network"
+msgstr "Red de calor o de frío"
+
+msgid "Heating, ventilation and air conditioning"
+msgstr "Calefacción, ventilación y aire acondicionado"
+
+msgid "High share of the consumption"
+msgstr "Parte importante del consumo"
+
+msgid "Hold management reviews, with energy performance among the inputs"
+msgstr "Realizar revisiones por la dirección, con el desempeño energético entre las entradas"
+
+msgid "How the result is checked"
+msgstr "Cómo se comprueba el resultado"
+
+msgid "How the values are adjusted so that they can be compared: per degree day, per unit produced, per occupied m2. Say also when the baseline must be revised, for example after a major change of the site."
+msgstr "Cómo se ajustan los valores para que sean comparables: por grado-día, por unidad producida, por m2 ocupado. Indique también cuándo debe revisarse la línea de base, por ejemplo tras un cambio importante en la sede."
+
+msgid "ISO 50001 requirements"
+msgstr "Requisitos de ISO 50001"
+
+msgid "ISO 50001 requirements and the EU energy efficiency obligation"
+msgstr "Requisitos de ISO 50001 y obligación europea de eficiencia energética"
+
+msgid "ISO 50001, clauses 6.2 (objectives, energy targets and action plans) and 10.2 (continual improvement)"
+msgstr "ISO 50001, cláusulas 6.2 (objetivos, metas energéticas y planes de acción) y 10.2 (mejora continua)"
+
+msgid "ISO 50001, clauses 6.3 (energy review) and 8.1 (operational control)"
+msgstr "ISO 50001, cláusulas 6.3 (revisión energética) y 8.1 (control operacional)"
+
+msgid "ISO 50001, clauses 6.4 (energy performance indicators), 6.5 (energy baseline), 6.6 (collection of energy data) and 9.1.1 (monitoring and measurement)"
+msgstr "ISO 50001, cláusulas 6.4 (indicadores de desempeño energético), 6.5 (línea de base energética), 6.6 (recopilación de datos energéticos) y 9.1.1 (seguimiento y medición)"
+
+msgid "ISO 50001: energy"
+msgstr "ISO 50001: energía"
+
+msgid "ISO 50001:2018, clauses 4 to 10 (numbers only); Directive (EU) 2023/1791, Article 11"
+msgstr "ISO 50001:2018, cláusulas 4 a 10 (solo números); Directiva (UE) 2023/1791, artículo 11"
+
+msgid "IT: server rooms, data centre, equipment"
+msgstr "Informática: salas de servidores, centro de datos, equipos"
+
+msgid "Ideas for improvement"
+msgstr "Ideas de mejora"
+
+msgid "Identify, review and approve documents"
+msgstr "Identificar, revisar y aprobar los documentos"
+
+msgid "In short"
+msgstr "En resumen"
+
+msgid "Indicators without a baseline"
+msgstr "Indicadores sin línea de base"
+
+msgid "Keep improving energy performance and the system"
+msgstr "Mejorar continuamente el desempeño energético y el sistema"
+
+msgid "Keep the documented information the system needs"
+msgstr "Mantener la información documentada que necesita el sistema"
+
+msgid "Know the interested parties, their expectations and the legal requirements on energy"
+msgstr "Conocer las partes interesadas, sus expectativas y los requisitos legales sobre la energía"
+
+msgid "Know the internal and external issues that affect energy performance"
+msgstr "Conocer las cuestiones internas y externas que afectan al desempeño energético"
+
+#, php-format
+msgid "Last value: %s"
+msgstr "Último valor: %s"
+
+msgid "Lighting"
+msgstr "Iluminación"
+
+msgid "Lists the requirements of ISO 50001 in short, in our own words, with the screen of GRC Manager that helps answer each one, and recalls the EU energy efficiency obligation."
+msgstr "Enumera brevemente los requisitos de ISO 50001, con nuestras palabras, con la pantalla de GRC Manager que ayuda a cumplir cada uno, y recuerda la obligación europea de eficiencia energética."
+
+msgid "Make people aware of the energy policy and of their impact on energy use"
+msgstr "Concienciar a las personas sobre la política energética y su influencia en el consumo"
+
+msgid "Make sure the people who influence energy performance are competent"
+msgstr "Asegurarse de que las personas que influyen en el desempeño energético son competentes"
+
+msgid "Monitor, measure and analyse energy performance and the indicators"
+msgstr "Hacer el seguimiento, medir y analizar el desempeño energético y los indicadores"
+
+msgid "Name the action."
+msgstr "Indique el nombre de la acción."
+
+msgid "Name the energy use."
+msgstr "Indique el nombre del uso de la energía."
+
+msgid "Natural gas"
+msgstr "Gas natural"
+
+#, php-format
+msgid "Next review by %s"
+msgstr "Próxima revisión antes del %s"
+
+msgid "Nothing to fill in: open the screen of a requirement to work on it. Requirements without a screen are handled with your own documents."
+msgstr "Nada que rellenar: abra la pantalla de un requisito para trabajar en él. Los requisitos sin pantalla se tratan con sus propios documentos."
+
+#, php-format
+msgid "Open actions in your entities: %d"
+msgstr "Acciones abiertas en sus entidades: %d"
+
+msgid "Other building uses"
+msgstr "Otros usos de los edificios"
+
+msgid "Overdue energy actions"
+msgstr "Acciones energéticas atrasadas"
+
+msgid "People whose work affects this use"
+msgstr "Personas cuyo trabajo influye en este uso"
+
+msgid "Plan an action for this use"
+msgstr "Planificar una acción para este uso"
+
+msgid "Plan an action to improve it"
+msgstr "Planificar una acción para mejorarlo"
+
+msgid "Plan how to handle risks and opportunities for the system and energy performance"
+msgstr "Planificar cómo abordar los riesgos y oportunidades para el sistema y el desempeño energético"
+
+msgid "Plan which energy data to collect, how and how often"
+msgstr "Planificar qué datos energéticos recopilar, cómo y con qué frecuencia"
+
+msgid "Production process and machines"
+msgstr "Proceso de producción y máquinas"
+
+msgid "Provide the resources the system needs"
+msgstr "Proporcionar los recursos que necesita el sistema"
+
+msgid "Records the energy review: where energy is used, how much, and which uses are significant because they weigh heavily in the consumption or can be clearly improved."
+msgstr "Registra la revisión energética: dónde se usa la energía, cuánta y qué usos son significativos porque pesan mucho en el consumo o pueden mejorarse claramente."
+
+msgid "Relevant variables"
+msgstr "Variables pertinentes"
+
+msgid "Relevant variables and normalisation"
+msgstr "Variables pertinentes y normalización"
+
+msgid "Renewable energy produced on site"
+msgstr "Energía renovable producida in situ"
+
+msgid "Responsible for the action"
+msgstr "Responsable de la acción"
+
+msgid "Responsible for the energy use"
+msgstr "Responsable del uso de la energía"
+
+msgid "Run and maintain the significant energy uses under set criteria"
+msgstr "Operar y mantener los usos significativos de la energía según criterios definidos"
+
+msgid "Savings"
+msgstr "Ahorros"
+
+msgid "Say why this energy use is significant."
+msgstr "Indique por qué este uso de la energía es significativo."
+
+msgid "See the energy uses"
+msgstr "Ver los usos de la energía"
+
+msgid "Set energy objectives and targets, and plan the actions to reach them"
+msgstr "Fijar objetivos y metas energéticas y planificar las acciones para alcanzarlos"
+
+msgid "Set the boundaries and the scope of the energy management system"
+msgstr "Definir los límites y el alcance del sistema de gestión de la energía"
+
+msgid "Set the energy baseline the progress is measured from"
+msgstr "Establecer la línea de base energética desde la que se mide el progreso"
+
+msgid "Set up, run and keep improving the energy management system"
+msgstr "Implantar, mantener y mejorar el sistema de gestión de la energía"
+
+msgid "Short summaries written by GRC Manager, not the text of the standard: refer to your copy of ISO 50001:2018 for the exact requirements."
+msgstr "Resúmenes breves redactados por GRC Manager, no el texto de la norma: consulte su ejemplar de ISO 50001:2018 para los requisitos exactos."
+
+msgid "Shows with figures whether energy performance improves: each indicator is compared with its baseline and its target."
+msgstr "Muestra con cifras si el desempeño energético mejora: cada indicador se compara con su línea de base y su objetivo."
+
+msgid "Significant energy use"
+msgstr "Uso significativo de la energía"
+
+msgid "Significant energy uses"
+msgstr "Usos significativos de la energía"
+
+msgid "Significant uses never reviewed or review overdue"
+msgstr "Usos significativos nunca revisados o con revisión atrasada"
+
+msgid "Significant uses without an indicator"
+msgstr "Usos significativos sin indicador"
+
+msgid "Significant, never reviewed"
+msgstr "Significativo, nunca revisado"
+
+msgid "Significant, review overdue"
+msgstr "Significativo, revisión atrasada"
+
+msgid "Significant, reviewed"
+msgstr "Significativo, revisado"
+
+msgid "Strong potential for improvement"
+msgstr "Gran potencial de mejora"
+
+#, php-format
+msgid "Target: %s"
+msgstr "Objetivo: %s"
+
+msgid "The baseline period cannot be in the future."
+msgstr "El periodo de referencia no puede estar en el futuro."
+
+msgid "The baseline period must start before it ends."
+msgstr "El periodo de referencia debe empezar antes de terminar."
+
+msgid "The consumption cannot be negative."
+msgstr "El consumo no puede ser negativo."
+
+msgid "The energy objective that this action helps to reach."
+msgstr "El objetivo energético que esta acción ayuda a alcanzar."
+
+msgid "The energy objective that this indicator measures. Each new value is also added to the measurements of the objective when you can modify it."
+msgstr "El objetivo energético que mide este indicador. Cada nuevo valor se añade también a las mediciones del objetivo cuando puede modificarlo."
+
+msgid "The energy review: where energy goes, which uses are significant and who influences them."
+msgstr "La revisión energética: adónde va la energía, qué usos son significativos y quién influye en ellos."
+
+msgid "The energy use that this indicator follows, usually a significant one."
+msgstr "El uso de la energía que sigue este indicador, normalmente uno significativo."
+
+msgid "The indicator that will show whether the action works."
+msgstr "El indicador que mostrará si la acción funciona."
+
+msgid "The reference the progress is measured from, usually a full year of data."
+msgstr "La referencia desde la que se mide el progreso, normalmente un año completo de datos."
+
+msgid "The savings cannot be negative."
+msgstr "El ahorro no puede ser negativo."
+
+msgid "The site, building or room of GLPI where the energy is used, such as the server room."
+msgstr "La sede, edificio o sala de GLPI donde se usa la energía, como la sala de servidores."
+
+msgid "Top management commits to energy performance and supports the system"
+msgstr "La alta dirección se compromete con el desempeño energético y apoya el sistema"
+
+msgid "Type of use"
+msgstr "Tipo de uso"
+
+msgid "Use of energy"
+msgid_plural "Uses of energy"
+msgstr[0] "Uso de la energía"
+msgstr[1] "Usos de la energía"
+
+msgid "Values measured over time, compared with the energy baseline and the target."
+msgstr "Valores medidos a lo largo del tiempo, comparados con la línea de base y el objetivo."
+
+msgid "Vehicles and transport"
+msgstr "Vehículos y transporte"
+
+msgid "Verified savings (kWh per year)"
+msgstr "Ahorro comprobado (kWh al año)"
+
+msgid "What makes the consumption change: outside temperature, production volume, occupancy, opening hours, number of servers."
+msgstr "Lo que hace variar el consumo: temperatura exterior, volumen de producción, ocupación, horario de apertura, número de servidores."
+
+msgid "Where to work on it"
+msgstr "Dónde trabajarlo"
+
+msgid "Which meter, invoice or supervision tool gives the figures, how often they are read and by whom, so that the next person measures the same way."
+msgstr "Qué contador, factura o herramienta de supervisión da las cifras, con qué frecuencia y quién las lee, para que la siguiente persona mida de la misma forma."
+
+msgid "Why significant"
+msgstr "Por qué es significativo"
+
+msgid "Write, approve and share an energy policy"
+msgstr "Redactar, aprobar y difundir una política energética"
+
+msgid "Your organisation decides, with its own criteria, which uses are significant: usually those that weigh heavily in the consumption or that can be clearly improved."
+msgstr "Su organización decide, con sus propios criterios, qué usos son significativos: normalmente los que pesan mucho en el consumo o pueden mejorarse claramente."
+
+msgid "Your own documents"
+msgstr "Sus propios documentos"
+
+msgid "kWh per year estimated for the significant uses"
+msgstr "kWh al año estimados para los usos significativos"
+
+msgid "kWh per year expected from the open actions"
+msgstr "kWh al año previstos de las acciones abiertas"
+
+msgid "kWh per year of savings verified"
+msgstr "kWh al año de ahorros comprobados"

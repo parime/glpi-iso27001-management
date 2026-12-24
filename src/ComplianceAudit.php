@@ -419,8 +419,11 @@ class ComplianceAudit extends CommonGLPI
                     'locations_id',
                 ],
                 'FROM'   => Computer::getTable(),
-                'WHERE'  => $where
-                    + ($entityCriteria ?? getEntitiesRestrictCriteria(Computer::getTable(), '', '', true)),
+                // Issue #1818 : parc actif (statuts réglés dans l'onglet Parc de la configuration).
+                'WHERE'  => ActiveFleet::restrict(
+                    $where + ($entityCriteria ?? getEntitiesRestrictCriteria(Computer::getTable(), '', '', true)),
+                    Computer::getTable()
+                ),
                 'ORDER'  => 'name',
             ]) as $row
         ) {
