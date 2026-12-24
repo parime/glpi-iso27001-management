@@ -4,10 +4,6 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #, php-format
-msgid "%1$s - week %2$s"
-msgstr "%1$s - tydzień %2$s"
-
-#, php-format
 msgid "%d day without accident"
 msgid_plural "%d days without accident"
 msgstr[0] "%d dzień bez wypadku"
@@ -208,8 +204,8 @@ msgid "Safety"
 msgstr "Bezpieczeństwo"
 
 #, php-format
-msgid "Safety cross of %s"
-msgstr "Krzyż bezpieczeństwa %s"
+msgid "Safety cross: %s"
+msgstr "Krzyż bezpieczeństwa: %s"
 
 msgid "Same spelling as in the register of accidents and incidents. Give the location, the work unit or both."
 msgstr "Ta sama pisownia co w rejestrze wypadków i incydentów. Podaj lokalizację, jednostkę pracy lub obie."
@@ -280,8 +276,8 @@ msgid "Values of the week compared with the target"
 msgstr "Wartości tygodnia w porównaniu z celem"
 
 #, php-format
-msgid "Week %1$s, from %2$s to %3$s"
-msgstr "Tydzień %1$s, od %2$s do %3$s"
+msgid "Week %1$d of %2$d, from %3$s to %4$s"
+msgstr "Tydzień %1$d roku %2$d, od %3$s do %4$s"
 
 msgid "Weeks"
 msgstr "Tygodnie"

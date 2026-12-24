@@ -321,10 +321,4 @@ class QrqcBoard extends QrqcBoardBase
             'add_url' => self::canCreate() ? self::getFormURL() : '',
         ]);
     }
-
-    /** Titre de la page du tableau : équipe et semaine. */
-    public function boardTitle(string $week): string
-    {
-        return sprintf(__('%1$s - week %2$s', 'grcmanager'), (string) $this->fields['name'], $week);
-    }
 }

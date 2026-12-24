@@ -32,7 +32,7 @@
       </div>
       <nav class="btn-group" aria-label="{{ __('Weeks', 'grcmanager') }}">
          <a class="btn btn-outline-secondary grc-qrqc-touch" href="{{ previous_url }}"><i class="ti ti-chevron-left me-1" aria-hidden="true"></i>{{ __('Previous week', 'grcmanager') }}</a>
-         <span class="btn btn-secondary grc-qrqc-touch" aria-current="page"><i class="ti ti-calendar-week me-1" aria-hidden="true"></i>{{ __('Week %1$s, from %2$s to %3$s', 'grcmanager')|format(week, week_start, week_end) }}</span>
+         <span class="btn btn-secondary grc-qrqc-touch" aria-current="page"><i class="ti ti-calendar-week me-1" aria-hidden="true"></i>{{ __('Week %1$d of %2$d, from %3$s to %4$s', 'grcmanager')|format(week_number, week_year, week_start, week_end) }}</span>
          <a class="btn btn-outline-secondary grc-qrqc-touch" href="{{ next_url }}">{{ __('Next week', 'grcmanager') }}<i class="ti ti-chevron-right ms-1" aria-hidden="true"></i></a>
       </nav>
       {% if not is_current %}
@@ -66,8 +66,8 @@
                {% endif %}
                <div class="d-flex flex-wrap gap-3">
                   <div>
-                     <div class="fw-bold mb-1">{{ __('Safety cross of %s', 'grcmanager')|format(safety.month) }}</div>
-                     <div class="grc-qrqc-cross" role="list" aria-label="{{ __('Safety cross of %s', 'grcmanager')|format(safety.month) }}">
+                     <div class="fw-bold mb-1">{{ __('Safety cross: %s', 'grcmanager')|format(safety.month) }}</div>
+                     <div class="grc-qrqc-cross" role="list" aria-label="{{ __('Safety cross: %s', 'grcmanager')|format(safety.month) }}">
                         {% for cell in safety.cells %}
                            {% set clickable = can_edit and cell.state in ['safe', 'to_validate'] %}
                            <div role="listitem" class="grc-qrqc-r{{ cell.row }} grc-qrqc-c{{ cell.col }}">

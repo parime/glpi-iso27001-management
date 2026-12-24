@@ -90,6 +90,8 @@ final class QrqcBoardView
                 'settings' => QrqcBoard::getFormURLWithID($id),
             ],
             'week'         => $week,
+            'week_number'  => (int) substr($week, -2),
+            'week_year'    => (int) substr($week, 0, 4),
             'week_start'   => Html::convDate(Rules::monday($week)),
             'week_end'     => Html::convDate(Rules::days($week)[6]),
             'previous_url' => QrqcBoard::boardUrl($id, Rules::shift($week, -1)),
@@ -277,6 +279,15 @@ final class QrqcBoardView
         return sprintf('%s %s', $names[(int) $number] ?? $number, $year);
     }
 
+    /** Jour de la semaine et numéro du jour, dans la langue de la session (« Lundi 21 »). */
+    public static function dayLabel(string $day): string
+    {
+        $time = strtotime($day);
+        $names = Toolbox::getDaysOfWeekArray();
+
+        return $time === false ? $day : sprintf('%s %d', $names[(int) date('w', $time)] ?? '', (int) date('j', $time));
+    }
+
     /** @return array<string, string> */
     public static function stateLabels(): array
     {
@@ -369,7 +380,7 @@ final class QrqcBoardView
         $chart = Rules::chart($values, $target, $direction);
         $bars = [];
         foreach ($chart['bars'] as $day => $bar) {
-            $bars[] = $bar + ['date' => $day, 'label' => Html::convDate($day), 'editable' => $day <= $today];
+            $bars[] = $bar + ['date' => $day, 'label' => self::dayLabel($day), 'editable' => $day <= $today];
         }
 
         return [
