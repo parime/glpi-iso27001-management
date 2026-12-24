@@ -1,0 +1,134 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1825 : usages d'IA repérés sur le parc, rapprochés du registre des systèmes d'IA (AiToolUsage). #}
+{% set i = indicators %}
+<div class="container-fluid" id="grc-ai-tool-usages">
+   <div class="row row-cards mb-3">
+      <div class="col-sm-6 col-lg-3">
+         <div class="card card-sm"><div class="card-body">
+            <div class="text-muted"><i class="ti ti-alert-triangle me-1"></i>{{ __('Undeclared AI tools', 'grcmanager') }}</div>
+            <div class="h1 mb-0 {{ i.undeclared > 0 ? 'text-warning-emphasis' : 'text-success' }}" id="grc-ai-usage-undeclared">{{ i.undeclared }}</div>
+            <div class="small text-muted">{{ __('%d computer(s) concerned', 'grcmanager')|format(i.undeclared_computers) }}</div>
+         </div></div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+         <div class="card card-sm"><div class="card-body">
+            <div class="text-muted"><i class="ti ti-ban me-1"></i>{{ __('Refused but installed', 'grcmanager') }}</div>
+            <div class="h1 mb-0 {{ i.refused > 0 ? 'text-danger' : 'text-success' }}" id="grc-ai-usage-refused">{{ i.refused }}</div>
+         </div></div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+         <div class="card card-sm"><div class="card-body">
+            <div class="text-muted"><i class="ti ti-circle-check me-1"></i>{{ __('Declared AI tools', 'grcmanager') }}</div>
+            <div class="h1 mb-0">{{ i.declared }}</div>
+         </div></div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+         <div class="card card-sm"><div class="card-body">
+            <div class="text-muted"><i class="ti ti-list-search me-1"></i>{{ __('AI tools looked for', 'grcmanager') }}</div>
+            <div class="h1 mb-0">{{ catalog_count }}</div>
+            {% if catalog_url %}<div class="small"><a href="{{ catalog_url }}"><i class="ti ti-settings me-1"></i>{{ __('Edit the list of known AI tools', 'grcmanager') }}</a></div>{% endif %}
+         </div></div>
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-header">
+         <h2 class="card-title"><i class="ti ti-radar-2 me-1"></i>{{ __('AI tools found in the software inventory', 'grcmanager') }}</h2>
+         <div class="card-actions"><a href="{{ register_url }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-robot me-1"></i>{{ __('Open the AI systems register', 'grcmanager') }}</a></div>
+      </div>
+      {% if rows is empty %}
+         <div class="card-body text-muted">{{ __('No known AI tool was found in the software inventory of your entities. The list relies on the software reported by the GLPI inventory agent.', 'grcmanager') }}</div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped" id="grc-ai-usage-list">
+               <thead>
+                  <tr>
+                     <th>{{ __('AI tool', 'grcmanager') }}</th>
+                     <th>{{ __('Type') }}</th>
+                     <th>{{ __('Status in the registers', 'grcmanager') }}</th>
+                     <th class="text-end">{{ __('Computers', 'grcmanager') }}</th>
+                     <th class="text-end">{{ __('Users', 'grcmanager') }}</th>
+                     <th>{{ __('Installed since', 'grcmanager') }}</th>
+                     <th>{{ __('Last inventory', 'grcmanager') }}</th>
+                     <th>{{ __('Proposed actions', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in rows %}
+                     {% set kind = kind_badges[row.kind] %}
+                     {% set reg = register_badges[row.register] %}
+                     <tr>
+                        <td>
+                           <strong>{{ row.name }}</strong>{% if row.vendor %} <span class="small text-muted">{{ row.vendor }}</span>{% endif %}
+                           <div class="small">
+                              {% for software in row.softwares %}
+                                 <a href="{{ software.url }}"><i class="ti ti-apps me-1"></i>{{ software.name }}</a>{% if not loop.last %}, {% endif %}
+                              {% endfor %}
+                           </div>
+                        </td>
+                        <td><span class="badge {{ kind.class }}"><i class="ti {{ kind.icon }} me-1"></i>{{ kind.label }}</span></td>
+                        <td>
+                           <span class="badge {{ reg.class }}"><i class="ti {{ reg.icon }} me-1"></i>{{ reg.label }}</span>
+                           {% for sheet in row.sheets %}
+                              <div class="small"><a href="{{ sheet.url }}">{{ sheet.name }}</a></div>
+                           {% endfor %}
+                        </td>
+                        <td class="text-end">
+                           {{ row.computers }}
+                           {% if see_computers and row.computer_list is not empty %}
+                              <details class="small text-start"><summary>{{ __('See the computers', 'grcmanager') }}</summary>
+                                 <ul class="list-unstyled mb-0">
+                                    {% for computer in row.computer_list %}<li><a href="{{ computer.url }}"><i class="ti ti-device-laptop me-1"></i>{{ computer.name }}</a></li>{% endfor %}
+                                 </ul>
+                                 {% if row.computers > names_limit %}<div class="text-muted">{{ __('First %d computers shown.', 'grcmanager')|format(names_limit) }}</div>{% endif %}
+                              </details>
+                           {% endif %}
+                        </td>
+                        <td class="text-end">
+                           {{ row.users }}
+                           {% if see_computers and row.user_list is not empty %}
+                              <div class="small text-muted text-start">{{ row.user_list|join(', ') }}</div>
+                           {% endif %}
+                        </td>
+                        <td>{{ row.first_seen ?: '-' }}</td>
+                        <td>{{ row.last_seen ?: '-' }}</td>
+                        <td class="text-nowrap">
+                           {% if row.register == 'undeclared' and can_create %}
+                              <a class="btn btn-sm btn-outline-primary mb-1" href="{{ add_system_url }}?{{ {'softwares_id': row.software_id, 'name': row.name}|url_encode }}"><i class="ti ti-robot me-1"></i>{{ __('Record in the AI systems register', 'grcmanager') }}</a><br>
+                           {% endif %}
+                           {% if show_apps and row.register == 'undeclared' %}
+                              <a class="btn btn-sm btn-outline-secondary mb-1" href="{{ apps_url }}"><i class="ti ti-cloud-check me-1"></i>{{ __('Approve or refuse as an application', 'grcmanager') }}</a><br>
+                           {% endif %}
+                           {% if row.ticket %}
+                              <a href="{{ row.ticket.url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket #%d in progress', 'grcmanager')|format(row.ticket.id) }}</a>
+                           {% elseif can_ticket and row.register != 'declared' %}
+                              <form method="post" action="{{ page_url }}" class="d-inline">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                                 <input type="hidden" name="ai_tool_id" value="{{ row.id }}">
+                                 <button type="submit" name="open_ai_tool_ticket" class="btn btn-sm btn-outline-warning"
+                                         onclick="return confirm('{{ __('Open a ticket to follow up this AI tool?', 'grcmanager')|e('js') }}');"><i class="ti ti-ticket me-1"></i>{{ __('Open a ticket', 'grcmanager') }}</button>
+                              </form>
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+   <p class="small text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('"Installed since" is the oldest installation date reported by the inventory agent; "Last inventory" is the most recent inventory of a computer that still has the tool. Nothing is changed automatically and nothing is sent outside GLPI.', 'grcmanager') }}</p>
+</div>

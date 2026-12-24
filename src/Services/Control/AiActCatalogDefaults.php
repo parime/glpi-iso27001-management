@@ -61,6 +61,7 @@ final class AiActCatalogDefaults
     /** Modules du plugin qu'un article peut citer (liens résolus par front/referentiels.php). */
     public const MODULES = [
         'trainings', 'riskcatalog', 'risks', 'processing', 'dpia', 'incidents', 'suppliers', 'policies',
+        'aitools',
     ];
 
     /**
@@ -148,7 +149,7 @@ final class AiActCatalogDefaults
                 . 'persone competenti, monitorarne il funzionamento, conservare i log per almeno sei mesi.',
             'applies'  => '2027-12-02',
             'annex_a'  => ['A.5.10', 'A.6.3', 'A.8.15', 'A.8.16'],
-            'modules'  => ['trainings', 'suppliers'],
+            'modules'  => ['trainings', 'suppliers', 'aitools'],
         ],
         '27' => [
             'role'     => 'deployer',

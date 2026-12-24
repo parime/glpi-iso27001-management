@@ -405,6 +405,12 @@ class AiSystem extends AiSystemBase
                     $this->fields[$field] = $preset;
                 }
             }
+            // Issue #1825 : nom proposé par la liste des usages d'IA repérés (texte libre, échappé à
+            // l'affichage), seulement s'il n'est pas déjà saisi.
+            $presetName = mb_substr(trim((string) ($options['name'] ?? '')), 0, 255);
+            if ($presetName !== '' && trim((string) ($this->fields['name'] ?? '')) === '') {
+                $this->fields['name'] = $presetName;
+            }
         }
         $showProcessing = (bool) ProcessingActivity::canView();
         $showRisks = (bool) Risk::canView();
@@ -710,6 +716,8 @@ class AiSystem extends AiSystemBase
                 + self::categoryBadge((string) $category);
         }
         TemplateRenderer::getInstance()->display('@grcmanager/ai_system_overview.html.twig', [
+            // Issue #1825 : outils d'IA repérés sur le parc hors registre.
+            'detected'    => AiToolUsage::overview(),
             'indicators'  => $indicators,
             'by_category' => $byCategory,
             'attention'   => $attention,
