@@ -19,12 +19,14 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\InstallCycle;
 
+use GlpiPlugin\Grcmanager\Console\BackupRollbackCommand;
 use GlpiPlugin\Grcmanager\Install\DataBackup;
 use GlpiPlugin\Grcmanager\Install\MigrationSnapshot;
 use GlpiPlugin\Grcmanager\Install\UninstallBackup;
 use GlpiPlugin\Grcmanager\Services\DataBackup\SnapshotPolicy;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Symfony\Component\Console\Tester\CommandTester;
 
 /**
  * Issue #1800 : copie des tables avant migration (gardée après un échec, retour arrière), refus de
@@ -92,8 +94,25 @@ final class DataBackupCycleTest extends TestCase
         $this->assertSame($risks, $simulation['restore'][self::RISKS]);
         $this->assertSame($risks + 1, self::rowCount(self::RISKS), 'The simulation must not write anything');
 
-        $rollback = MigrationSnapshot::rollbackTables(true, false);
-        $this->assertTrue($rollback['applied']);
+        // Même chose par la commande console : simulation, puis écriture.
+        $command = new CommandTester(new BackupRollbackCommand());
+        $command->execute([]);
+        $this->assertSame(0, $command->getStatusCode());
+        $this->assertStringContainsString(self::RISKS, $command->getDisplay());
+        $this->assertSame($risks + 1, self::rowCount(self::RISKS), 'The simulation must not write anything');
+
+        $pluginState = $DB->request([
+            'SELECT' => ['state'],
+            'FROM'   => 'glpi_plugins',
+            'WHERE'  => ['directory' => 'grcmanager'],
+        ])->current()['state'] ?? null;
+        $command = new CommandTester(new BackupRollbackCommand());
+        $command->execute(['--apply' => true]);
+        $this->assertSame(0, $command->getStatusCode());
+        // La commande passe le plugin « à mettre à jour » : état d'origine remis pour la suite.
+        if ($pluginState !== null) {
+            $DB->update('glpi_plugins', ['state' => $pluginState], ['directory' => 'grcmanager']);
+        }
         $DB->clearSchemaCache();
         $this->assertSame($risks, self::rowCount(self::RISKS));
         $this->assertSame(0, self::rowCount(self::RISKS, ['title' => 'Written by the failed migration']));
