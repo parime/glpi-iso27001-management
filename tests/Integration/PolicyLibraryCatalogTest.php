@@ -173,7 +173,11 @@ final class PolicyLibraryCatalogTest extends GrcmanagerIntegrationTestCase
             array_column($found, 'policies_id')
         );
 
-        $trap = $this->policy('TST-1783-XSS', 'Avant <img src=x onerror=alert(1)> motpiege1783 après', [$data['alice']]);
+        $trap = $this->policy(
+            'TST-1783-XSS',
+            'Avant <img src=x onerror=alert(1)> motpiege1783 après',
+            [$data['alice']]
+        );
         $html = $this->render($data['alice'], 'motpiege1783');
         $this->assertStringContainsString('data-policy="' . $trap->getID() . '"', $html);
         $this->assertStringContainsString('<mark>motpiege1783</mark>', $html);
@@ -216,7 +220,8 @@ final class PolicyLibraryCatalogTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse(PolicyLibrary::isReadable($restricted->getID(), $oscar));
 
         // Destinataire d'une politique restreinte : il la voit.
-        $this->assertContains($data['supplier']->getID(), array_column(PolicyLibrary::getEntries($data['bob']), 'policies_id'));
+        $bobIds = array_column(PolicyLibrary::getEntries($data['bob']), 'policies_id');
+        $this->assertContains($data['supplier']->getID(), $bobIds);
 
         // Retirée : plus visible, même publique.
         $public->update(['id' => $public->getID(), 'status' => PolicyLifecycle::STATUS_ARCHIVED]);

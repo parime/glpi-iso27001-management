@@ -12,7 +12,8 @@ $update('policies', [
     'approved_text'     => 'Avant ' . $canary . ' xsscherche1783 ' . $canary . ' apres',
     'confidentiality'   => 'restricted',
 ], (int) $out['policy']);
-if (countElementsInTable('glpi_plugin_grcmanager_policyconsultations', ['plugin_grcmanager_policies_id' => (int) $out['policy']]) === 0) {
+$consultations = ['plugin_grcmanager_policies_id' => (int) $out['policy']];
+if (countElementsInTable('glpi_plugin_grcmanager_policyconsultations', $consultations) === 0) {
     $insert('policyconsultations', [
         'plugin_grcmanager_policies_id' => (int) $out['policy'],
         'users_id'                      => 2,

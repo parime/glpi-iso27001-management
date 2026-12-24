@@ -23,7 +23,8 @@ final class PolicyLibraryFullTextTest extends TestCase
             [
                 'code'  => 'POL-SI-004',
                 'title' => 'Politique de cryptographie et de gestion des clés',
-                'text'  => "Objectif : définir où et comment l'information est chiffrée.\nAu repos : CHIFFREMENT du disque.",
+                'text'  => "Objectif : définir où et comment l'information est chiffrée.\n"
+                    . 'Au repos : CHIFFREMENT du disque.',
             ],
             [
                 'code'  => 'POL-SH-001',

@@ -54,7 +54,10 @@ final class PolicyCatalogRulesTest extends TestCase
             PolicyCatalogRules::groupOf(OperatingProcedureRules::CATEGORY_PROCEDURE, '')
         );
         // Un type choisi l'emporte, même pour une procédure.
-        $this->assertSame('quality', PolicyCatalogRules::groupOf(OperatingProcedureRules::CATEGORY_PROCEDURE, 'quality'));
+        $this->assertSame(
+            'quality',
+            PolicyCatalogRules::groupOf(OperatingProcedureRules::CATEGORY_PROCEDURE, 'quality')
+        );
     }
 
     public function testFilterAndCountsInCatalogueOrder(): void
@@ -92,7 +95,8 @@ final class PolicyCatalogRulesTest extends TestCase
     public function testRequestedGroupIsSanitized(): void
     {
         $this->assertSame('', PolicyCatalogRules::sanitizeGroup(['quality']));
-        $this->assertSame(PolicyCatalogRules::GROUP_OTHER, PolicyCatalogRules::sanitizeGroup(PolicyCatalogRules::GROUP_OTHER));
+        $other = PolicyCatalogRules::GROUP_OTHER;
+        $this->assertSame($other, PolicyCatalogRules::sanitizeGroup($other));
         $this->assertSame('quality', PolicyCatalogRules::sanitizeGroup(' quality '));
         $this->assertSame('x', PolicyCatalogRules::sanitizeGroup('<i>x</i>'));
     }

@@ -84,7 +84,9 @@ final class PolicyLibraryFields
         return [
             'library_type'             => $type,
             'library_types'            => PolicyCatalog::typeChoices($type),
-            'library_confidentiality'  => PolicyLibraryRules::sanitizeConfidentiality($fields['confidentiality'] ?? null),
+            'library_confidentiality'  => PolicyLibraryRules::sanitizeConfidentiality(
+                $fields['confidentiality'] ?? null
+            ),
             'library_confidentialities' => self::confidentialityLabels(),
             'library_log'              => (int) !empty($fields['log_consultations']),
         ];
