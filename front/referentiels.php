@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
@@ -216,6 +217,9 @@ foreach (AnssiHygieneCatalogDefaults::THEMES as $themeCode => $themeTitle) {
     }
     $anssi[] = ['code' => $themeCode, 'title' => CatalogLanguage::pick($themeTitle), 'measures' => $measures];
 }
+
+// Issue #1810 : période des preuves ISO/IEC 20000-1 (en mois), limitée aux valeurs proposées.
+$iso20000Period = \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000EvidenceRules::period($_GET['iso20000_period'] ?? null);
 
 // Issue #379 : modules du plugin cités par ISO 27701, 22301, 42001, PCI DSS et SOC 2, liés si l'utilisateur
 // peut les ouvrir.
@@ -456,6 +460,19 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         '8'
     ) : [],
     'iso22301_source' => Iso22301CatalogDefaults::SOURCE_URL,
+    // Issue #1810 : ISO/IEC 20000-1, articles regroupés par processus, et preuves tirées de GLPI.
+    'iso20000'        => $isEnabled(FrameworkSelection::ISO20000) ? $isoGroups(
+        Iso20000CatalogDefaults::GROUPS,
+        Iso20000CatalogDefaults::requirements(),
+        'group',
+        true,
+        '8.6'
+    ) : [],
+    'iso20000_source'   => Iso20000CatalogDefaults::SOURCE_URL,
+    'iso20000_evidence' => $isEnabled(FrameworkSelection::ISO20000)
+        ? \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000GlpiEvidence::compute($iso20000Period) : [],
+    'iso20000_period'   => $iso20000Period,
+    'iso20000_periods'  => \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000EvidenceRules::PERIODS,
     'iso42001'        => $isEnabled(FrameworkSelection::ISO42001) ? $isoGroups(
         Iso42001CatalogDefaults::THEMES,
         Iso42001CatalogDefaults::OBJECTIVES,
