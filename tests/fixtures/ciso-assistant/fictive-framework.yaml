@@ -1,0 +1,82 @@
+# Bibliothèque CISO Assistant FICTIVE (issue #1811), écrite pour les tests au format v2 publié :
+# https://github.com/intuitem/ciso-assistant-community/blob/main/tools/README.md
+# Aucun texte n'est repris d'une bibliothèque réelle.
+urn: urn:example:risk:library:fictive-framework
+locale: en
+ref_id: FICTIVE-FRAMEWORK
+name: Fictive security framework
+description: Fictive framework written for the tests of the plugin.
+copyright: Fictive Org, licence CC BY 4.0 (test data)
+version: 3
+publication_date: 2026-11-30
+provider: Fictive Org
+packager: example
+translations:
+  fr:
+    name: Référentiel de sécurité fictif
+    description: Référentiel fictif écrit pour les tests du plugin.
+objects:
+  reference_controls:
+    - urn: urn:example:risk:function:fictive:rc-1
+      ref_id: RC-1
+      name: Fictive reference control
+  threats:
+    - urn: urn:example:risk:threat:fictive:t-1
+      ref_id: T-1
+      name: Fictive threat
+    - urn: urn:example:risk:threat:fictive:t-2
+      ref_id: T-2
+      name: Second fictive threat
+  framework:
+    urn: urn:example:risk:framework:fictive
+    ref_id: FICTIVE
+    name: Fictive framework
+    description: Fictive framework.
+    implementation_groups_definition:
+      - ref_id: basic
+        name: Basic
+    requirement_nodes:
+      - urn: urn:example:risk:req_node:fictive:gov
+        assessable: false
+        depth: 1
+        ref_id: GOV
+        name: Governance
+        description: Governance section.
+        translations:
+          fr:
+            name: Gouvernance
+      - urn: urn:example:risk:req_node:fictive:gov-1
+        assessable: true
+        depth: 2
+        parent_urn: urn:example:risk:req_node:fictive:gov
+        ref_id: GOV.1
+        name: Zeta fictive alpha
+        description: A security policy is approved.
+        annotation: Review it every year.
+        threats:
+          - urn:example:risk:threat:fictive:t-1
+        translations:
+          fr:
+            name: Politique fictive approuvée
+            description: Une politique de sécurité est approuvée.
+      - urn: urn:example:risk:req_node:fictive:gov-1-a
+        assessable: true
+        depth: 3
+        parent_urn: urn:example:risk:req_node:fictive:gov-1
+        ref_id: GOV.1.a
+        name: Policy published
+        questions:
+          urn:example:risk:req_node:fictive:gov-1-a:question:1:
+            type: unique_choice
+            text: Is the policy published?
+      - urn: urn:example:risk:req_node:fictive:ops
+        assessable: false
+        depth: 1
+        ref_id: OPS
+        name: Operations
+      - urn: urn:example:risk:req_node:fictive:ops-1
+        assessable: true
+        depth: 2
+        parent_urn: urn:example:risk:req_node:fictive:ops
+        name: Backups are tested
+        description: Restoration of backups is tested.

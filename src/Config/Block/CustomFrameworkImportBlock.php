@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Config\Tab\FrameworksTab;
 use GlpiPlugin\Grcmanager\CustomFramework;
+use GlpiPlugin\Grcmanager\Services\Control\CisoAssistantLibrary;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
@@ -41,7 +42,10 @@ use Session;
  * l'issue #1432) est accepté comme
  * second format, validé contre le schéma du NIST avant toute lecture (OscalCatalogImport). Droits
  * d'origine : lecture du plugin pour voir, création pour un nouveau référentiel, modification pour
- * une nouvelle version.
+ * une nouvelle version. Issue #1811 : une bibliothèque CISO Assistant (YAML) fournie par
+ * l'utilisateur est un troisième format (CisoAssistantLibrary), avec sa licence affichée dans
+ * l'aperçu et gardée sur le référentiel, et en option une table de correspondance de la même
+ * bibliothèque vers ISO/IEC 27001:2022 pour relier les exigences à l'Annexe A.
  *
  * L'auto-évaluation des exigences (front/customframework.form.php) et l'évaluation par référentiel
  * restent dans la rubrique « Réglementations ».
@@ -120,6 +124,7 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'can_update'   => (bool) Session::haveRight(CustomFramework::RIGHTNAME, UPDATE),
             'max_rows'     => CustomFrameworkCsv::MAX_ROWS,
             'oscal_version' => OscalBuilder::OSCAL_VERSION,
+            'ciso_max_mb'  => intdiv(CisoAssistantLibrary::MAX_SIZE, 1024 * 1024),
         ]];
     }
 
@@ -166,20 +171,31 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         Session::checkRight(CustomFramework::RIGHTNAME, $target > 0 ? UPDATE : CREATE);
         unset($_SESSION[self::SESSION_KEY]);
         $file = $_FILES['csv_file'] ?? null;
+        // Issue #1811 : jusqu'à 5 Mo pour une bibliothèque CISO Assistant, 2 Mo pour les autres formats.
         $uploaded = is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK
-            && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= 2 * 1024 * 1024;
+            && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= CisoAssistantLibrary::MAX_SIZE;
+        $content = $uploaded ? (string) file_get_contents((string) $file['tmp_name']) : '';
+        $ciso = $uploaded && CisoAssistantLibrary::looksLikeLibrary($content);
         $name = trim((string) ($_POST['name'] ?? ''));
-        if (!$uploaded) {
-            $message = __('Choose a CSV or OSCAL (JSON, XML or YAML) file of 2 MB at most.', 'grcmanager');
+        if (!$uploaded || (!$ciso && strlen($content) > 2 * 1024 * 1024)) {
+            $message = __(
+                'Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO Assistant).',
+                'grcmanager'
+            );
             Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
             Html::redirect(self::url($target));
         }
-        $content = (string) file_get_contents((string) $file['tmp_name']);
         // Issue #1432 : catalogue OSCAL en JSON, XML ou YAML, reconnu au contenu puis à l'extension.
         $fileName = (string) ($file['name'] ?? '');
-        $oscal = OscalCatalogImport::looksLikeOscal($content, $fileName);
+        $oscal = !$ciso && OscalCatalogImport::looksLikeOscal($content, $fileName);
         $version = trim((string) ($_POST['version'] ?? ''));
-        if ($oscal) {
+        $library = null;
+        if ($ciso) {
+            // Issue #1811 : bibliothèque CISO Assistant, et en option sa table vers ISO 27001:2022.
+            [$parsed, $library] = self::parseLibrary($content);
+            $name = $name !== '' ? $name : $parsed['title'];
+            $version = $version !== '' ? $version : $parsed['version'];
+        } elseif ($oscal) {
             // Catalogue OSCAL : validé contre le schéma du NIST, puis lu ; invalide = aucune ligne.
             $parsed = OscalCatalogImport::parse($content, CustomFramework::annexACodes(), $fileName);
             $name = $name !== '' ? $name : $parsed['title'];
@@ -208,13 +224,18 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         foreach ($parsed['errors'] as $error) {
             $errors[] = $error + ['message' => CustomFramework::errorLabel($error['reason'], $error['detail'])];
         }
+        $source = trim((string) ($_POST['source'] ?? ''));
+        if ($source === '' && $library !== null) {
+            $source = $library['provider'];
+        }
         $_SESSION[self::SESSION_KEY] = [
             'token'    => $token,
             'target'   => $target,
             'name'     => mb_substr($name, 0, 255),
             'version'  => mb_substr($version, 0, 255),
-            'format'   => $oscal ? 'oscal' : 'csv',
-            'source'   => mb_substr(trim((string) ($_POST['source'] ?? '')), 0, 255),
+            'format'   => $ciso ? 'ciso_assistant' : ($oscal ? 'oscal' : 'csv'),
+            'source'   => mb_substr($source, 0, 255),
+            'copyright' => $library['copyright'] ?? '',
             'rows'     => $parsed['rows'],
             'rejected' => count($parsed['errors']),
             'view'     => [
@@ -226,6 +247,7 @@ final class CustomFrameworkImportBlock extends ConfigBlock
                 'errors'  => $errors,
                 'steps'   => self::steps($plan),
                 'summary' => CustomFrameworkSync::summary($plan),
+                'library' => $library,
             ],
         ];
         Html::redirect(self::url($target));
@@ -252,6 +274,9 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         $info = [
             'version'     => (string) $pending['version'],
             'source'      => (string) $pending['source'],
+            // Issue #1811 : licence de la bibliothèque CISO Assistant ; vide pour un CSV ou un OSCAL
+            // (une nouvelle version garde alors la licence déjà enregistrée).
+            'copyright'   => (string) ($pending['copyright'] ?? ''),
             'users_id'    => Session::getLoginUserID(),
             'date_import' => $_SESSION['glpi_currenttime'],
         ];
@@ -300,6 +325,79 @@ final class CustomFrameworkImportBlock extends ConfigBlock
     }
 
     /**
+     * Issue #1811 : lecture d'une bibliothèque CISO Assistant et, si elle est fournie, de sa table de
+     * correspondance vers ISO/IEC 27001:2022 (liens vers l'Annexe A). Rien n'est enregistré.
+     *
+     * @return array{0: array<string, mixed>, 1: array<string, mixed>} lignes lues, puis en-tête de la
+     *     bibliothèque pour l'aperçu (licence, éléments ignorés, correspondance)
+     */
+    private static function parseLibrary(string $content): array
+    {
+        $language = substr((string) ($_SESSION['glpilanguage'] ?? ''), 0, 2);
+        $annexA = null;
+        $mapping = $_FILES['mapping_file'] ?? null;
+        if (
+            is_array($mapping) && ($mapping['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK
+            && is_uploaded_file((string) $mapping['tmp_name'])
+            && (int) $mapping['size'] <= CisoAssistantLibrary::MAX_SIZE
+        ) {
+            // Premier passage pour connaître l'urn du référentiel, puis lecture de la table.
+            $framework = CisoAssistantLibrary::parseFramework($content, [], $language);
+            $annexA = CisoAssistantLibrary::annexALinks(
+                (string) file_get_contents((string) $mapping['tmp_name']),
+                $framework['framework_urn'],
+                CustomFramework::annexACodes()
+            );
+        }
+        $parsed = CisoAssistantLibrary::parseFramework(
+            $content,
+            CustomFramework::annexACodes(),
+            $language,
+            $annexA['links'] ?? []
+        );
+        $skipped = [];
+        foreach ($parsed['skipped'] as $kind => $count) {
+            $skipped[] = ['label' => self::skippedLabel((string) $kind), 'count' => (int) $count];
+        }
+        $linked = 0;
+        foreach ($parsed['rows'] as $row) {
+            $linked += $row['annex_a'] !== [] ? 1 : 0;
+        }
+        $library = $parsed['library'] + [
+            'urn'      => $parsed['urn'],
+            'sections' => $parsed['sections'],
+            'skipped'  => $skipped,
+            'mapping'  => $annexA === null ? null : [
+                'title'     => $annexA['title'],
+                'copyright' => $annexA['copyright'],
+                'pairs'     => $annexA['pairs'],
+                'linked'    => $linked,
+                'error'     => $annexA['error'] !== '' ? CustomFramework::errorLabel($annexA['error'], '') : '',
+            ],
+        ];
+
+        return [$parsed, $library];
+    }
+
+    /** Nature d'un élément de bibliothèque ignoré, dans la langue de l'utilisateur. */
+    private static function skippedLabel(string $kind): string
+    {
+        return match ($kind) {
+            CisoAssistantLibrary::SKIPPED_RISK_MATRICES         => __('Risk matrices', 'grcmanager'),
+            CisoAssistantLibrary::SKIPPED_THREATS               => __('Threats', 'grcmanager'),
+            CisoAssistantLibrary::SKIPPED_REFERENCE_CONTROLS    => __('Reference controls', 'grcmanager'),
+            CisoAssistantLibrary::SKIPPED_IMPLEMENTATION_GROUPS => __('Implementation groups', 'grcmanager'),
+            CisoAssistantLibrary::SKIPPED_QUESTIONS             => __('Questions', 'grcmanager'),
+            CisoAssistantLibrary::SKIPPED_SCORES                => __('Score scales', 'grcmanager'),
+            CisoAssistantLibrary::SKIPPED_FRAMEWORKS            => __(
+                'Other frameworks of the library (only the first one is imported)',
+                'grcmanager'
+            ),
+            default                                             => __('Other objects', 'grcmanager'),
+        };
+    }
+
+    /**
      * Lignes de l'aperçu : action, badge et champs modifiés.
      *
      * @param list<array<string, mixed>> $plan
@@ -341,7 +439,8 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'annex_a'     => __('Annex A', 'grcmanager'),
             'code'        => __('Code'),
             // Issue #1382 : identifiants gardés pour appliquer un profil OSCAL.
-            'oscal_id'     => __('OSCAL identifier', 'grcmanager'),
+            // Issue #1811 : la même colonne garde l'urn d'une exigence CISO Assistant.
+            'oscal_id'     => __('Source identifier', 'grcmanager'),
             'oscal_parent' => __('OSCAL identifier', 'grcmanager'),
             'oscal_params' => __('OSCAL parameters', 'grcmanager'),
             // Issue #1509 : niveaux auxquels s'applique l'exigence (colonne facultative).
