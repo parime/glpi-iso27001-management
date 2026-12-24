@@ -1,0 +1,275 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+msgid "%d other category has no data."
+msgid_plural "%d other categories have no data."
+msgstr[0] "%d inna kategoria nie ma danych."
+msgstr[1] "%d inne kategorie nie mają danych."
+msgstr[2] "%d innych kategorii nie ma danych."
+
+msgid "Access: export of the data"
+msgstr "Dostęp: eksport danych"
+
+msgid "Account to anonymize"
+msgstr "Konto do anonimizacji"
+
+msgid "Account: login replaced, name replaced by a neutral label, personal fields emptied, account disabled"
+msgstr "Konto: login zastąpiony, nazwisko zastąpione neutralną etykietą, pola osobowe wyczyszczone, konto wyłączone"
+
+msgid "Actions carried out"
+msgstr "Wykonane działania"
+
+msgid "Also set the request to \"Answered\""
+msgstr "Ustaw też żądanie jako „Udzielono odpowiedzi”"
+
+msgid "Anonymization of the account: preview"
+msgstr "Anonimizacja konta: podgląd"
+
+msgid "Anonymization report, request no. %1$d (%2$s)"
+msgstr "Raport z anonimizacji, żądanie nr %1$d (%2$s)"
+
+msgid "Anonymize the account"
+msgstr "Anonimizuj konto"
+
+msgid "Anonymize the account: the tickets, equipment and statistics keep their links, only the personal content changes. You first see exactly what will change and what is kept, then you confirm."
+msgstr "Anonimizacja konta: zgłoszenia, sprzęt i statystyki zachowują powiązania, zmienia się tylko treść osobowa. Najpierw widzisz dokładnie, co się zmieni i co zostanie zachowane, a potem potwierdzasz."
+
+msgid "Anonymized user"
+msgstr "Użytkownik zanonimizowany"
+
+msgid "Attach the report (PDF)"
+msgstr "Dołącz raport (PDF)"
+
+msgid "Back to the request"
+msgstr "Powrót do żądania"
+
+msgid "Carried out by"
+msgstr "Wykonane przez"
+
+msgid "Carried out on"
+msgstr "Wykonane dnia"
+
+msgid "Changes made by the person (history)"
+msgstr "Zmiany wprowadzone przez osobę (historia)"
+
+msgid "Check the identity of the person before choosing the account."
+msgstr "Sprawdź tożsamość osoby przed wyborem konta."
+
+msgid "Choose first the GLPI account of the person on the request."
+msgstr "Najpierw wybierz konto GLPI osoby w żądaniu."
+
+msgid "Connection secrets (password, tokens, two-factor authentication)"
+msgstr "Sekrety logowania (hasło, tokeny, uwierzytelnianie dwuskładnikowe)"
+
+msgid "Counted in the entities of your session. Open each link to check the details."
+msgstr "Liczone w jednostkach Twojej sesji. Otwórz każdy link, aby sprawdzić szczegóły."
+
+msgid "Data found in GLPI in the entities of the person who exported it. At most %d lines per category; the full count is given above."
+msgstr "Dane znalezione w GLPI w jednostkach osoby, która je wyeksportowała. Najwyżej %d wierszy na kategorię; łączna liczba podana jest powyżej."
+
+msgid "Default: %s. Changing it does not rename the accounts already anonymized."
+msgstr "Domyślnie: %s. Zmiana nie zmienia nazw kont już zanonimizowanych."
+
+msgid "Download the data (JSON)"
+msgstr "Pobierz dane (JSON)"
+
+msgid "Email addresses entered for the person on tickets, problems and changes emptied"
+msgstr "Adresy e-mail wpisane dla osoby w zgłoszeniach, problemach i zmianach wyczyszczone"
+
+msgid "Email addresses of the account deleted"
+msgstr "Adresy e-mail konta usunięte"
+
+msgid "Erasure: anonymization of the account"
+msgstr "Usunięcie: anonimizacja konta"
+
+msgid "Execution in GLPI"
+msgstr "Wykonanie w GLPI"
+
+msgid "Exporting needs the right to update this request and to add documents."
+msgstr "Eksport wymaga prawa do modyfikacji tego żądania i dodawania dokumentów."
+
+msgid "Find where the person appears in GLPI, give them a copy of their data (right of access), or anonymize their account (right to erasure). Nothing is changed without a preview and your explicit confirmation, and each action is recorded in the audit log."
+msgstr "Znajdź, gdzie osoba pojawia się w GLPI, przekaż jej kopię jej danych (prawo dostępu) lub zanonimizuj jej konto (prawo do usunięcia). Nic nie jest zmieniane bez podglądu i Twojego wyraźnego potwierdzenia, a każde działanie jest zapisywane w dzienniku audytu."
+
+msgid "GDPR, articles 17 and 5.2"
+msgstr "RODO, art. 17 i 5.2"
+
+msgid "GDPR: login of an anonymized account"
+msgstr "RODO: login zanonimizowanego konta"
+
+msgid "GLPI account"
+msgstr "Konto GLPI"
+
+msgid "GLPI account of the person"
+msgstr "Konto GLPI osoby"
+
+msgid "GRC Manager plugin"
+msgstr "Wtyczka GRC Manager"
+
+msgid "Give the person a copy of their data: a readable report in PDF, attached to this request as a document, and a JSON file for a machine (right to data portability)."
+msgstr "Przekaż osobie kopię jej danych: czytelny raport PDF, dołączony do tego żądania jako dokument, oraz plik JSON dla maszyny (prawo do przenoszenia danych)."
+
+msgid "History of GLPI: name of the person replaced by the neutral label"
+msgstr "Historia GLPI: nazwisko osoby zastąpione neutralną etykietą"
+
+msgid "History of the account"
+msgstr "Historia konta"
+
+msgid "History of the account: old and new values emptied (dates and fields changed are kept)"
+msgstr "Historia konta: stare i nowe wartości wyczyszczone (daty i zmienione pola pozostają)"
+
+msgid "I have checked the identity of the person and I confirm the anonymization of this account. It cannot be undone."
+msgstr "Sprawdziłem tożsamość osoby i potwierdzam anonimizację tego konta. Nie można jej cofnąć."
+
+msgid "Kept and linked to the anonymized account. Their text is not changed: read it again if it names the person."
+msgstr "Zachowane i powiązane z zanonimizowanym kontem. Ich tekst nie jest zmieniany: przeczytaj go ponownie, jeśli wymienia osobę."
+
+msgid "Kept as evidence of compliance (acknowledgements, training, audit log), linked to the anonymized account."
+msgstr "Zachowane jako dowód zgodności (potwierdzenia zapoznania, szkolenia, dziennik audytu), powiązane z zanonimizowanym kontem."
+
+msgid "Kept with the disabled account (rights, groups, personal notes, reservations)."
+msgstr "Zachowane z wyłączonym kontem (uprawnienia, grupy, notatki osobiste, rezerwacje)."
+
+msgid "Kept: the documents may be needed as evidence. Delete by hand those that are not."
+msgstr "Zachowane: dokumenty mogą służyć jako dowód. Usuń ręcznie te, które nie są potrzebne."
+
+msgid "Link to the directory (LDAP)"
+msgstr "Powiązanie z katalogiem (LDAP)"
+
+msgid "Model of the anonymized login saved."
+msgstr "Wzór zanonimizowanego loginu zapisany."
+
+msgid "Model of the login"
+msgstr "Wzór loginu"
+
+msgid "New login"
+msgstr "Nowy login"
+
+msgid "No GLPI account chosen yet. The person may also have no account: then there is nothing to do in GLPI."
+msgstr "Nie wybrano jeszcze konta GLPI. Osoba może też nie mieć konta: wtedy w GLPI nie ma nic do zrobienia."
+
+msgid "No data found."
+msgstr "Nie znaleziono danych."
+
+msgid "No other data found in the entities of your session."
+msgstr "Nie znaleziono innych danych w jednostkach Twojej sesji."
+
+msgid "No. %d"
+msgstr "Nr %d"
+
+msgid "Nothing left to anonymize for this account."
+msgstr "Dla tego konta nie ma już nic do anonimizacji."
+
+msgid "Only an erasure request (article 17) can anonymize an account."
+msgstr "Tylko żądanie usunięcia (art. 17) może zanonimizować konto."
+
+msgid "Only the first %1$d of %2$d lines are listed."
+msgstr "Wymieniono tylko pierwsze %1$d z %2$d wierszy."
+
+msgid "Other names"
+msgstr "Inne imiona i nazwy"
+
+msgid "Person concerned"
+msgstr "Osoba, której dotyczą dane"
+
+msgid "Person concerned in GLPI"
+msgstr "Osoba, której dotyczą dane, w GLPI"
+
+msgid "Personal data erased (GDPR)"
+msgstr "Dane osobowe usunięte (RODO)"
+
+msgid "Personal data of the person, request no. %1$d (%2$s)"
+msgstr "Dane osobowe osoby, żądanie nr %1$d (%2$s)"
+
+msgid "Prepare the anonymization (preview)"
+msgstr "Przygotuj anonimizację (podgląd)"
+
+msgid "Read the two lists, remove the person from your directory first if the account comes from it, then tick the confirmation box and click the button. The account is anonymized, a report is attached to the request and the action is recorded in the audit log. If the data changed in the meantime, nothing is done and a new preview is shown."
+msgstr "Przeczytaj obie listy, najpierw usuń osobę z katalogu, jeśli konto z niego pochodzi, a następnie zaznacz pole potwierdzenia i kliknij przycisk. Konto zostaje zanonimizowane, raport jest dołączany do żądania, a działanie zapisywane w dzienniku audytu. Jeśli dane w międzyczasie się zmieniły, nic nie jest wykonywane i wyświetlany jest nowy podgląd."
+
+msgid "Right of access (article 15)"
+msgstr "Prawo dostępu (art. 15)"
+
+msgid "Right to erasure (article 17)"
+msgstr "Prawo do usunięcia danych (art. 17)"
+
+msgid "Shows what the anonymization of the account of the person will change in GLPI and what it will keep, with the reason. This page changes nothing."
+msgstr "Pokazuje, co anonimizacja konta osoby zmieni w GLPI, a co zachowa, wraz z uzasadnieniem. Ta strona niczego nie zmienia."
+
+msgid "The account chosen on this request is no longer visible to you (deleted, or outside your entities)."
+msgstr "Konto wybrane w tym żądaniu nie jest już dla Ciebie widoczne (usunięte lub poza Twoimi jednostkami)."
+
+msgid "The account is anonymized. The report is attached to the request (Documents tab)."
+msgstr "Konto zostało zanonimizowane. Raport jest dołączony do żądania (karta Dokumenty)."
+
+msgid "The anonymization failed: nothing was changed."
+msgstr "Anonimizacja nie powiodła się: niczego nie zmieniono."
+
+msgid "The anonymization was confirmed explicitly after a preview. Only the operations below were carried out."
+msgstr "Anonimizacja została wyraźnie potwierdzona po podglądzie. Wykonano tylko poniższe operacje."
+
+msgid "The data changed since the preview: nothing was done. Check the new preview and confirm again."
+msgstr "Dane zmieniły się od podglądu: nic nie zostało zrobione. Sprawdź nowy podgląd i potwierdź ponownie."
+
+msgid "The link is kept: assign the equipment to someone else by hand if needed."
+msgstr "Powiązanie jest zachowane: w razie potrzeby przypisz sprzęt ręcznie komuś innemu."
+
+msgid "The model must contain {id} once, and only letters, digits, spaces and the characters . _ @ -"
+msgstr "Wzór musi zawierać {id} jeden raz oraz tylko litery, cyfry, spacje i znaki . _ @ -"
+
+msgid "The person is no longer the one designated on the request."
+msgstr "Osoba nie jest już tą wskazaną w żądaniu."
+
+msgid "The report could not be created."
+msgstr "Nie udało się utworzyć raportu."
+
+msgid "The report of the personal data is attached to the request (Documents tab)."
+msgstr "Raport danych osobowych jest dołączony do żądania (karta Dokumenty)."
+
+msgid "The request itself (name of the requester, dates, answer) stays in the register: it proves that the request was handled."
+msgstr "Samo żądanie (nazwisko wnioskodawcy, daty, odpowiedź) pozostaje w rejestrze: dowodzi, że żądanie zostało rozpatrzone."
+
+msgid "The request was refused."
+msgstr "Żądanie zostało odrzucone."
+
+msgid "These files contain personal data: send them only to the person, by a secure channel."
+msgstr "Te pliki zawierają dane osobowe: wysyłaj je tylko tej osobie, bezpiecznym kanałem."
+
+msgid "This account comes from a directory (LDAP or other external authentication). Remove the person from the directory first: otherwise the next synchronization can create the account again with their identity."
+msgstr "To konto pochodzi z katalogu (LDAP lub inne uwierzytelnianie zewnętrzne). Najpierw usuń osobę z katalogu: w przeciwnym razie następna synchronizacja może odtworzyć konto z jej tożsamością."
+
+msgid "This user account cannot be chosen."
+msgstr "Tego konta użytkownika nie można wybrać."
+
+msgid "Tick the confirmation box to anonymize the account."
+msgstr "Zaznacz pole potwierdzenia, aby zanonimizować konto."
+
+msgid "What was changed"
+msgstr "Co zostało zmienione"
+
+msgid "What was kept, and why"
+msgstr "Co zostało zachowane i dlaczego"
+
+msgid "What will be changed"
+msgstr "Co zostanie zmienione"
+
+msgid "What will be kept, and why"
+msgstr "Co zostanie zachowane i dlaczego"
+
+msgid "When an erasure request is carried out from the \"Execution in GLPI\" tab of the request, the account of the person is disabled and its login is replaced according to this model. {id} is replaced by the number of the account, which keeps the login unique."
+msgstr "Gdy żądanie usunięcia jest wykonywane z karty „Wykonanie w GLPI” żądania, konto osoby zostaje wyłączone, a jej login zastąpiony według tego wzoru. {id} jest zastępowane numerem konta, dzięki czemu login pozostaje unikalny."
+
+msgid "Where the person appears"
+msgstr "Gdzie pojawia się osoba"
+
+msgid "You cannot anonymize your own account."
+msgstr "Nie możesz zanonimizować własnego konta."
+
+msgid "Your profile cannot permanently delete in the GDPR registers."
+msgstr "Twój profil nie może trwale usuwać w rejestrach RODO."
+
+msgid "Your profile cannot update this user account."
+msgstr "Twój profil nie może modyfikować tego konta użytkownika."
