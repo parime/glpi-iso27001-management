@@ -123,3 +123,6 @@ msgstr "Unknown relationship: %s (expected: equal, subset, superset or intersect
 
 msgid "You must be entitled to use this content. Some libraries reproduce the text of protected standards (ISO, IEC...): importing it is your responsibility. The licence is kept on the imported framework."
 msgstr "You must be entitled to use this content. Some libraries reproduce the text of protected standards (ISO, IEC...): importing it is your responsibility. The licence is kept on the imported framework."
+
+msgid "Published by"
+msgstr "Published by"

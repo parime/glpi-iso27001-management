@@ -193,7 +193,12 @@ final class CisoAssistantLibrary
         $data = $read['data'];
         $result['library'] = self::meta($data, $language);
         $result['urn'] = self::text($data['urn'], 255);
-        $result['version'] = self::scalar($data['version'] ?? '', 255);
+        // Version affichée : date de publication de la bibliothèque (« version » n'est que son
+        // numéro de révision chez CISO Assistant, sans lien avec l'édition du référentiel).
+        $result['version'] = self::date($data['publication_date'] ?? '');
+        if ($result['version'] === '') {
+            $result['version'] = self::scalar($data['version'] ?? '', 255);
+        }
         $objects = $data['objects'];
         $frameworks = self::listOf($objects, self::FRAMEWORK_KEYS);
         if ($frameworks === []) {
@@ -518,6 +523,10 @@ final class CisoAssistantLibrary
             $description = self::translated($node, 'description', $language, false);
             $annotation = self::translated($node, 'annotation', $language, false);
             $title = self::text(self::translated($node, 'name', $language), 255);
+            if ($title !== '' && self::text($description, 255) === $title) {
+                // Description identique à l'intitulé (fréquent) : pas de répétition.
+                $description = '';
+            }
             $result['rows'][] = [
                 'line'         => $position,
                 'code'         => $code,

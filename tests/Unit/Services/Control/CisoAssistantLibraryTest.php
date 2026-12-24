@@ -71,7 +71,8 @@ final class CisoAssistantLibraryTest extends TestCase
 
         $this->assertSame([], $parsed['errors']);
         $this->assertSame('Fictive framework', $parsed['title']);
-        $this->assertSame('3', $parsed['version']);
+        // Version : date de publication de la bibliothèque, pas son numéro de révision.
+        $this->assertSame('2026-11-30', $parsed['version']);
         $this->assertSame('urn:example:risk:framework:fictive', $parsed['framework_urn']);
         $this->assertSame(2, $parsed['sections']);
         $this->assertSame(['GOV.1', 'GOV.1.a', 'ops-1'], array_column($parsed['rows'], 'code'));
@@ -304,6 +305,17 @@ final class CisoAssistantLibraryTest extends TestCase
             CustomFrameworkCsv::ERROR_DUPLICATE_CODE,
             CustomFrameworkCsv::ERROR_CODE_TOO_LONG,
         ], array_column($parsed['errors'], 'reason'));
+    }
+
+    public function testDescriptionIdenticalToTheNameIsNotRepeated(): void
+    {
+        $nodes = "      - urn: urn:example:risk:req_node:test:d\n        assessable: true\n        ref_id: D-1\n"
+            . "        name: Zeta fictive outcome\n        description: Zeta fictive outcome\n"
+            . "        annotation: Zeta fictive example\n";
+
+        $parsed = CisoAssistantLibrary::parseFramework(self::library($nodes), self::annexA());
+
+        $this->assertSame('Zeta fictive example', $parsed['rows'][0]['description']);
     }
 
     public function testMarkupIsKeptAsTextNeverInterpreted(): void
