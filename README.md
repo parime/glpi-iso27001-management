@@ -1,6 +1,6 @@
 # GLPI GRC Manager
 
-[![Licence: GPLv3](https://img.shields.io/badge/licence-GPLv3-blue)](LICENSE) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)](composer.json) [![GLPI 11 | 12](https://img.shields.io/badge/GLPI-11%20%7C%2012-green)](setup.php) [![CI](https://img.shields.io/github/actions/workflow/status/parime/glpi-iso27001-management/ci.yml?branch=dev&label=CI)](https://github.com/parime/glpi-iso27001-management/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/release/parime/glpi-iso27001-management?label=version)](https://github.com/parime/glpi-iso27001-management/releases/latest) [![Téléchargements](https://img.shields.io/github/downloads/parime/glpi-iso27001-management/total?label=t%C3%A9l%C3%A9chargements)](https://github.com/parime/glpi-iso27001-management/releases) [![Barrière qualité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Couverture](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Sécurité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Fiabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Maintenabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Traduction](https://hosted.weblate.org/widget/glpi-iso27001-management/svg-badge.svg)](https://hosted.weblate.org/engage/glpi-iso27001-management/)
+[![Licence: GPLv3](https://img.shields.io/badge/licence-GPLv3-blue)](LICENSE) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)](composer.json) [![GLPI 11 | 12](https://img.shields.io/badge/GLPI-11%20%7C%2012-green)](setup.php) [![CI](https://img.shields.io/github/actions/workflow/status/parime/glpi-iso27001-management/ci.yml?branch=dev&label=CI)](https://github.com/parime/glpi-iso27001-management/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/release/parime/glpi-iso27001-management?label=version)](https://github.com/parime/glpi-iso27001-management/releases/latest) [![Téléchargements](https://img.shields.io/github/downloads/parime/glpi-iso27001-management/total?label=t%C3%A9l%C3%A9chargements)](https://github.com/parime/glpi-iso27001-management/releases) [![Barrière qualité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Couverture](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Sécurité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Fiabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Maintenabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management)
 
 <p align="center"><img src="logo.png" alt="GLPI GRC Manager" width="180"></p>
 
@@ -455,6 +455,12 @@ php bin/console plugin:install grcmanager
 php bin/console plugin:activate grcmanager
 ```
 
+**Sauvegarde des données** : avant chaque mise à jour, les tables du plugin sont copiées (retour
+arrière possible) ; avant la désinstallation, ses données sont exportées dans
+`files/_plugins/grcmanager/backups/`, et la désinstallation est refusée si l'export échoue. Ces
+fichiers contiennent des données personnelles et suivent votre politique de conservation. Voir
+[docs/DATA_BACKUP.md](docs/DATA_BACKUP.md) (restauration, retour arrière, procédure SQL).
+
 ## Documentation
 
 Règles communes à tous les plugins de parime, à lire avant de contribuer : [charte commune des plugins](https://github.com/parime/glpi-plugin-template/blob/main/CHARTE.md).
@@ -467,6 +473,7 @@ les audits/CAPA, avec une capture d'écran réelle par étape (disponible en fra
 |---|---|
 | [docs/ROLES.md](docs/ROLES.md) | Parcours par rôle : administrateur, RSSI, propriétaire, auditeur, direction |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | Surface d'intégration en lecture seule pour les plugins tiers : classes, droits, champs et valeurs stables |
+| [docs/DATA_BACKUP.md](docs/DATA_BACKUP.md) | Sauvegarde des données avant désinstallation et mise à jour, restauration, retour arrière |
 | [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) | Déclaration d'accessibilité : niveau évalué (RGAA 4.1, WCAG 2.2 AA), défauts connus, méthode |
 | [docs/design/DEVELOPMENT_PLAN.md](docs/design/DEVELOPMENT_PLAN.md) | Plan de développement par sprints |
 | [ROADMAP.md](ROADMAP.md) | Roadmap publique par version |
@@ -603,8 +610,6 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   l'[ISO](https://www.iso.org/standard/27090) ou de l'organisme national de normalisation.
 
 ## Traductions
-
-[![État de la traduction](https://hosted.weblate.org/widget/glpi-iso27001-management/svg-badge.svg)](https://hosted.weblate.org/engage/glpi-iso27001-management/)
 
 Le plugin est traduit en français, anglais, allemand, espagnol, italien, polonais et portugais
 (Brésil). **Les contributions de traduction sont bienvenues sur [Hosted Weblate](https://hosted.weblate.org/engage/glpi-iso27001-management/)** :

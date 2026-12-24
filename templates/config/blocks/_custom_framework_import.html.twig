@@ -15,7 +15,9 @@
 {# Issue #1047 : création et import des référentiels personnalisés (issue #537), venus de
    front/customframework.php (CustomFrameworkImportBlock). Modèle de fichier, analyse, puis import
    confirmé ; l'auto-évaluation des exigences reste dans la rubrique Réglementations.
-   Issue #1369 : un catalogue OSCAL 1.2.3 (JSON) est accepté comme second format. #}
+   Issue #1369 : un catalogue OSCAL 1.2.3 (JSON) est accepté comme second format.
+   Issue #1811 : une bibliothèque CISO Assistant (YAML) fournie par l'utilisateur, avec sa licence
+   affichée dans l'aperçu ; tous les textes du fichier sont échappés par Twig. #}
 {% set ci = custom_import %}
 <div class="card mb-3 grcmanager-controls" id="grc-custom-framework-import">
   <div class="card-header">
@@ -46,6 +48,49 @@
               <span class="badge bg-orange-subtle text-orange-emphasis">{{ __('%1$s: %2$d', 'grcmanager')|format(__('Removed', 'grcmanager'), analysis.summary.remove) }}</span>
             {% endif %}
           </div>
+
+          {% if analysis.library ?? null %}
+            {% set lib = analysis.library %}
+            <div class="card mb-3 border-purple">
+              <div class="card-header">
+                <h4 class="card-title mb-0"><i class="ti ti-books me-1"></i>{{ __('CISO Assistant library', 'grcmanager') }}{% if lib.name %} : {{ lib.name }}{% endif %}</h4>
+              </div>
+              <div class="card-body">
+                <dl class="row mb-2 small">
+                  {% if lib.provider %}<dt class="col-sm-3">{{ __('Published by', 'grcmanager') }}</dt><dd class="col-sm-9">{{ lib.provider }}</dd>{% endif %}
+                  {% if lib.packager %}<dt class="col-sm-3">{{ __('Packaged by', 'grcmanager') }}</dt><dd class="col-sm-9">{{ lib.packager }}</dd>{% endif %}
+                  {% if lib.publication_date %}<dt class="col-sm-3">{{ __('Publication date', 'grcmanager') }}</dt><dd class="col-sm-9">{{ lib.publication_date }}</dd>{% endif %}
+                  {% if lib.urn %}<dt class="col-sm-3">{{ __('Identifier', 'grcmanager') }}</dt><dd class="col-sm-9"><code>{{ lib.urn }}</code></dd>{% endif %}
+                  {% if lib.description %}<dt class="col-sm-3">{{ __('Description') }}</dt><dd class="col-sm-9">{{ lib.description }}</dd>{% endif %}
+                </dl>
+                <div class="alert alert-warning d-block mb-2" id="grc-cf-licence">
+                  <h5 class="alert-title"><i class="ti ti-license me-1"></i>{{ __('Licence and copyright of the library', 'grcmanager') }}</h5>
+                  <div class="text-break">{{ lib.copyright ?: __('The library does not state its licence: check it with its publisher before importing it.', 'grcmanager') }}</div>
+                  <div class="text-secondary mt-1">{{ __('You must be entitled to use this content. Some libraries reproduce the text of protected standards (ISO, IEC...): importing it is your responsibility. The licence is kept on the imported framework.', 'grcmanager') }}</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-folders me-1"></i>{{ __('%d sections used as themes', 'grcmanager')|format(lib.sections) }}</span>
+                  {% for item in lib.skipped %}
+                    <span class="badge bg-orange-subtle text-orange-emphasis" title="{{ __('Not imported: no equivalent in the plugin', 'grcmanager') }}"><i class="ti ti-eye-off me-1"></i>{{ __('%1$s: %2$d', 'grcmanager')|format(item.label, item.count) }}</span>
+                  {% endfor %}
+                </div>
+                {% if lib.skipped is not empty %}
+                  <div class="form-hint mt-1"><i class="ti ti-info-circle me-1"></i>{{ __('These elements have no equivalent in the plugin and are not imported.', 'grcmanager') }}</div>
+                {% endif %}
+                {% if lib.mapping %}
+                  <div class="mt-2 small">
+                    {% if lib.mapping.error %}
+                      <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-link-off me-1"></i>{{ lib.mapping.error }}</span>
+                    {% else %}
+                      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-link me-1"></i>{{ __('Mapping to ISO/IEC 27001:2022: %1$d links to Annex A, on %2$d requirements', 'grcmanager')|format(lib.mapping.pairs, lib.mapping.linked) }}</span>
+                      {% if lib.mapping.title %}<span class="text-secondary ms-1">{{ lib.mapping.title }}</span>{% endif %}
+                      {% if lib.mapping.copyright %}<div class="text-secondary mt-1"><i class="ti ti-license me-1"></i>{{ lib.mapping.copyright }}</div>{% endif %}
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
 
           {% if analysis.errors is not empty %}
             <div class="alert alert-warning d-block">
@@ -116,6 +161,11 @@
             <div>{{ __('A catalog in the NIST OSCAL %s format is also accepted: it is checked against the official schema before anything is read. Each group gives the theme, each control a requirement (its label or identifier as code, its title, its statement as description); links to ISO 27001 Annex A controls are kept. The framework name and version are taken from the catalog if you leave them empty. Importing the same catalog again updates the requirements by code, without duplicates.', 'grcmanager')|format(ci.oscal_version) }}</div>
             <div class="mt-1"><span class="badge bg-blue-subtle text-blue-emphasis me-1">JSON</span><span class="badge bg-teal-subtle text-teal-emphasis me-1">XML</span><span class="badge bg-purple-subtle text-purple-emphasis me-1">YAML</span>{{ __('The three official OSCAL formats are accepted, recognised from the content of the file.', 'grcmanager') }}</div>
           </div>
+          <div class="text-secondary small mt-2">
+            <strong><i class="ti ti-books me-1"></i>{{ __('CISO Assistant library (YAML)', 'grcmanager') }}</strong>
+            <div>{{ __('A framework library file of the open source CISO Assistant tool is also accepted (%d MB at most). Each assessable requirement becomes a requirement of the framework (its reference as code, its name, its description), grouped under its nearest section. Risk matrices, threats, reference controls and questions have no equivalent and are listed as not imported. Add the mapping file of the same library to ISO/IEC 27001:2022 to link the requirements to Annex A.', 'grcmanager')|format(ci.ciso_max_mb) }}</div>
+            <div class="alert alert-warning d-block mt-1 mb-0 py-2"><i class="ti ti-license me-1"></i>{{ __('The plugin downloads and ships no library: you import a file you have obtained yourself. Each library carries its own licence, shown before the import. Some reproduce the text of protected standards (ISO, IEC...): you must be entitled to use that content.', 'grcmanager') }}</div>
+          </div>
         </div>
         <div class="col-md-5 d-flex align-items-start">
           <a href="{{ ci.template_url }}" class="btn btn-outline-primary"><i class="ti ti-download me-1"></i>{{ __('Download the template', 'grcmanager') }}</a>
@@ -140,8 +190,13 @@
             <input type="text" class="form-control" id="grc-cf-source" name="source" maxlength="255" placeholder="{{ __('Issuer or document', 'grcmanager') }}">
           </div>
           <div class="col-md-3">
-            <label class="form-label required" for="grc-cf-file">{{ __('CSV or OSCAL file', 'grcmanager') }}</label>
+            <label class="form-label required" for="grc-cf-file">{{ __('CSV, OSCAL or CISO Assistant file', 'grcmanager') }}</label>
             <input type="file" class="form-control" id="grc-cf-file" name="csv_file" accept=".csv,text/csv,.txt,.json,application/json,.xml,application/xml,text/xml,.yaml,.yml,application/yaml" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="grc-cf-mapping">{{ __('CISO Assistant mapping to ISO/IEC 27001:2022 (optional)', 'grcmanager') }}</label>
+            <input type="file" class="form-control" id="grc-cf-mapping" name="mapping_file" accept=".yaml,.yml,application/yaml" aria-describedby="grc-cf-mapping-hint">
+            <div class="form-hint" id="grc-cf-mapping-hint">{{ __('Only with a CISO Assistant library: its links to ISO/IEC 27001:2022 Annex A controls fill the Annex A column, which gives the compliance rate.', 'grcmanager') }}</div>
           </div>
         </div>
         <div class="d-flex gap-2 mt-3">

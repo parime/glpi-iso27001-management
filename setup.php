@@ -563,6 +563,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyAcknowledgement::class, ['addtabon' => [Preference::class]]);
     // Issue #1783 : « Mes politiques », juste après « Politiques à lire » (lecture seule, sans droit).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyLibrary::class, ['addtabon' => [Preference::class]]);
+    // Issue #1783 (lot 4) : journal de consultation d'une politique, lu par les gestionnaires.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyConsultation::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Policy::class],
+    ]);
     // Issue #879 : onglets « Mesures couvertes » d'une politique et « Textes de référence » d'une mesure.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyCoverage::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Policy::class, \GlpiPlugin\Grcmanager\Control::class],
@@ -676,6 +680,9 @@ function plugin_init_grcmanager(): void
         'Contract'                              => 'plugin_grcmanager_forget_dora_item',
         // Issue #777 : un changement supprimé définitivement emporte sa validation de mise en production.
         'Change'                                => 'plugin_grcmanager_forget_release_validation',
+        // Issue #1826 : un utilisateur supprimé définitivement emporte son journal de consultation
+        // des politiques (données personnelles).
+        'User'                                  => 'plugin_grcmanager_forget_user',
     ];
     // Issue #1200 : un projet supprimé définitivement quitte les plans de traitement des risques
     // (les textes de la bibliothèque passent par Policy::cleanDBonPurge()).

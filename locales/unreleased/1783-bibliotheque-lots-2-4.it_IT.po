@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "policy confidentiality"
+msgid "Internal"
+msgstr "Interna"
+
+msgctxt "policy confidentiality"
+msgid "Public"
+msgstr "Pubblica"
+
+msgctxt "policy confidentiality"
+msgid "Restricted"
+msgstr "Riservata"
+
+msgid "%1$d of %2$d policies"
+msgstr "%1$d politiche su %2$d"
+
+msgid "All types (%d)"
+msgstr "Tutti i tipi (%d)"
+
+msgid "Back to my policies"
+msgstr "Torna alle mie politiche"
+
+msgid "Consultation log"
+msgstr "Registro delle consultazioni"
+
+msgid "Each opening of this policy is recorded (who and when) and can be read by the policy managers."
+msgstr "Ogni apertura di questa politica viene registrata (chi e quando) e può essere letta dai gestori delle politiche."
+
+msgid "Each policy can be given a type on its form. In \"My policies\", the policies are grouped by type and the readers can filter on one type. Untick a type you do not use, and add your own types, one per line. A type removed from the list stays on the policies that already have it."
+msgstr "A ogni politica può essere assegnato un tipo nella sua scheda. In «Le mie politiche» le politiche sono raggruppate per tipo e i lettori possono filtrare su un tipo. Deselezionate un tipo che non usate e aggiungete i vostri tipi, uno per riga. Un tipo tolto dall'elenco resta sulle politiche che lo hanno già."
+
+msgid "For information"
+msgstr "Per informazione"
+
+msgid "Groups the policy in the catalogue of \"My policies\" (information security, health and safety, human resources...). The list of types is set in the configuration of the plugin."
+msgstr "Classifica la politica nel catalogo di «Le mie politiche» (sicurezza delle informazioni, salute e sicurezza, risorse umane...). L'elenco dei tipi si imposta nella configurazione del plugin."
+
+msgid "Health and safety"
+msgstr "Salute e sicurezza sul lavoro"
+
+msgid "Human resources"
+msgstr "Risorse umane"
+
+msgid "Log consultations"
+msgstr "Registra le consultazioni"
+
+msgid "Logging off"
+msgstr "Registro disattivato"
+
+msgid "Logging on"
+msgstr "Registro attivato"
+
+msgid "Nobody has opened this policy since the log was turned on."
+msgstr "Nessuno ha aperto questa politica da quando il registro è stato attivato."
+
+msgid "None of your policies matches this search. Check the code, try another word, or choose \"All types\"."
+msgstr "Nessuna delle vostre politiche corrisponde a questa ricerca. Controllate il codice, provate un'altra parola o scegliete «Tutti i tipi»."
+
+msgid "Opening recorded"
+msgstr "Apertura registrata"
+
+msgid "Other policies"
+msgstr "Altre politiche"
+
+msgid "Records who opens the policy in \"My policies\", and when, in the \"Consultation log\" tab of the policy, readable by the policy managers. These are personal data: tick it only for a sensitive policy, and tell the readers. Nothing is recorded while the box is unticked."
+msgstr "Registra chi apre la politica in «Le mie politiche», e quando, nella scheda «Registro delle consultazioni» della politica, leggibile dai gestori delle politiche. Si tratta di dati personali: selezionatela solo per una politica sensibile e informatene i lettori. Nulla viene registrato finché la casella non è selezionata."
+
+msgid "Search by code, name or text"
+msgstr "Cerca per codice, nome o testo"
+
+msgid "The %1$d most recent of %2$d consultations."
+msgstr "Le %1$d consultazioni più recenti su %2$d."
+
+msgid "The approved policies your organisation has sent you or made available to you, in their version in force, grouped by type. You can come back here at any time to read them again. To confirm that you have read a policy, use \"Policies to read\"."
+msgstr "Le politiche approvate che la vostra organizzazione vi ha inviato o messo a disposizione, nella versione in vigore, raggruppate per tipo. Potete tornare qui in qualsiasi momento per rileggerle. Per confermare di aver letto una politica, usate «Politiche da leggere»."
+
+msgid "The log is off for this policy: tick \"Log consultations\" on its form to record who opens it."
+msgstr "Il registro è disattivato per questa politica: selezionate «Registra le consultazioni» nella sua scheda per registrare chi la apre."
+
+msgid "The search terms appear in the text of this policy."
+msgstr "I termini cercati compaiono nel testo di questa politica."
+
+msgid "This policy was not sent to you: no read confirmation is asked."
+msgstr "Questa politica non vi è stata inviata: non è richiesta alcuna conferma di lettura."
+
+msgid "Type of policy"
+msgstr "Tipo di politica"
+
+msgid "Types of policies in \"My policies\""
+msgstr "Tipi di politiche in «Le mie politiche»"
+
+msgid "Visible only to its recipients and to the policy managers"
+msgstr "Visibile solo ai suoi destinatari e ai gestori delle politiche"
+
+msgid "Visible to every person of the entity"
+msgstr "Visibile a ogni persona dell'entità"
+
+msgid "Who can see the policy in \"My policies\". Public: every person logged in to the entity, even without a distribution. Internal: the people who received its current distribution. Restricted: those people and the policy managers (its owner and the people who can edit policies)."
+msgstr "Chi può vedere la politica in «Le mie politiche». Pubblica: ogni persona connessa all'entità, anche senza diffusione. Interna: le persone che hanno ricevuto la sua diffusione in vigore. Riservata: queste persone e i gestori delle politiche (il suo responsabile e le persone che possono modificare le politiche)."
+
+msgid "Who opened this policy in \"My policies\", and when. The log is kept only while the \"Log consultations\" box of the policy is ticked; these are personal data, kept with the policy and deleted with it."
+msgstr "Chi ha aperto questa politica in «Le mie politiche», e quando. Il registro è tenuto solo finché la casella «Registra le consultazioni» della politica è selezionata; si tratta di dati personali, conservati con la politica ed eliminati con essa."
+
+msgid "Your opening of this policy will be recorded."
+msgstr "La vostra apertura di questa politica sarà registrata."
