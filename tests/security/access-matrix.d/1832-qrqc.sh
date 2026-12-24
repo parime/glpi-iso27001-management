@@ -39,6 +39,7 @@ case $ROLE in
     expect "qrqc : nouvelle fiche, super-admin" 200 "$(code "$QRQC_FORM")"
     expect "qrqc : fiche de A, super-admin" 200 "$(code "$QRQC_FORM?id=$(id qrqc_board_A)")"
     expect "qrqc : tableau de A, super-admin" 200 "$(code "$QRQC_VIEW?id=$(id qrqc_board_A)")"
+    expect "qrqc : tableau sans numero, renvoi a la liste" 302 "$(code "$QRQC_VIEW")"
     expect "qrqc : semaine illisible, super-admin" 200 "$(code "$QRQC_VIEW?id=$(id qrqc_board_A)&week=x")"
     view=$(body "$QRQC_VIEW?id=$(id qrqc_board_A)&week=2020-W01")
     contains "qrqc : croix de securite" "grc-qrqc-cross" oui "$view"

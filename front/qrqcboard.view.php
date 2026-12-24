@@ -25,8 +25,13 @@ use GlpiPlugin\Grcmanager\QrqcBoardView;
 \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(QrqcBoard::class);
 Session::checkRight(QrqcBoard::RIGHTNAME, READ);
 
+// Sans tableau désigné : la liste des tableaux, d'où chacun s'ouvre.
+$boardId = (int) ($_POST['id'] ?? $_GET['id'] ?? 0);
+if ($boardId <= 0) {
+    Html::redirect(QrqcBoard::getSearchURL());
+}
 $board = new QrqcBoard();
-$board->check((int) ($_POST['id'] ?? $_GET['id'] ?? 0), READ);
+$board->check($boardId, READ);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     Html::redirect(QrqcBoardView::handle($board, $_POST));
