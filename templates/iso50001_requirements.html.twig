@@ -1,0 +1,74 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812 : exigences d'ISO 50001 (articles 4 à 10, résumés avec nos mots) et écran qui aide à
+   répondre à chacune ; rappel de la directive (UE) 2023/1791, article 11, avec la consommation estimée
+   des usages enregistrés. Lecture seule. Voir Iso50001Requirements::data(). #}
+<div class="container-fluid my-2" id="grc-iso50001-requirements">
+   <div class="alert alert-info d-flex gap-3" role="note">
+      <i class="ti ti-building-factory-2 fs-1" aria-hidden="true"></i>
+      <div>
+         <h3 class="alert-title">{{ __('EU energy efficiency directive: who must have an energy management system?', 'grcmanager') }}</h3>
+         <ul class="mb-2">
+            <li>{{ __('Companies using on average more than %1$d TJ of energy a year (all energies, over the previous three years) must have an energy management system, certified by an independent body, by %2$s.', 'grcmanager')|format(ems_threshold, ems_deadline) }}</li>
+            <li>{{ __('Above %1$d TJ a year without such a system, an energy audit is required: the first one by %2$s, then at least every four years.', 'grcmanager')|format(audit_threshold, audit_deadline) }}</li>
+            <li>{{ __('A system certified to ISO 50001 is a usual way to meet the first obligation. Each Member State sets the details in its national law: check them with your advisers.', 'grcmanager') }}</li>
+         </ul>
+         {% if recorded_tj != '' %}
+            <p class="mb-2"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('Estimated consumption of the energy uses recorded in your entities: %1$s kWh a year, about %2$s TJ.', 'grcmanager')|format(recorded_kwh, recorded_tj) }}
+               <a href="{{ uses_url }}">{{ __('See the energy uses', 'grcmanager') }}</a></p>
+         {% endif %}
+         <a href="{{ directive_url }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Directive (EU) 2023/1791, Article 11, on EUR-Lex', 'grcmanager') }}</a>
+      </div>
+   </div>
+
+   <p class="text-muted">
+      <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Short summaries written by GRC Manager, not the text of the standard: refer to your copy of ISO 50001:2018 for the exact requirements.', 'grcmanager') }}
+      <span class="badge bg-blue-subtle text-blue-emphasis ms-1">{{ __('%1$d of %2$d requirements have a screen in GRC Manager', 'grcmanager')|format(covered, total) }}</span>
+   </p>
+
+   {% for clause in clauses %}
+      <section class="card mb-3" aria-labelledby="grc-iso50001-clause-{{ clause.code }}">
+         <div class="card-header">
+            <h3 class="card-title" id="grc-iso50001-clause-{{ clause.code }}">{{ clause.code }}. {{ clause.title }}</h3>
+         </div>
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table mb-0">
+               <thead>
+                  <tr>
+                     <th scope="col" class="w-1">{{ __('Clause', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('In short', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Where to work on it', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in clause.rows %}
+                     <tr>
+                        <td class="text-nowrap fw-semibold">{{ row.code }}</td>
+                        <td>{{ row.title }}</td>
+                        <td>
+                           {% if row.screen is not null %}
+                              <a href="{{ row.screen.url }}"><i class="ti {{ row.screen.own ? 'ti-bolt' : 'ti-arrow-right' }} me-1" aria-hidden="true"></i>{{ row.screen.name }}</a>
+                           {% else %}
+                              <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Your own documents', 'grcmanager') }}</span>
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </section>
+   {% endfor %}
+</div>
