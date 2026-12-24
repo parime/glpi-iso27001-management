@@ -570,7 +570,10 @@ final class QrqcBoardView
         if ((int) $event->add($input) <= 0) {
             return false;
         }
-        self::message(__('Event recorded in the register of accidents and incidents: complete its analysis there.', 'grcmanager'));
+        self::message(__(
+            'Event recorded in the register of accidents and incidents: complete its analysis there.',
+            'grcmanager'
+        ));
 
         return false;
     }

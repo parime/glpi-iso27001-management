@@ -150,7 +150,8 @@ class QrqcBoard extends QrqcBoardBase
         }
         if ((int) ($merged['locations_id'] ?? 0) === 0 && trim((string) ($merged['work_unit'] ?? '')) === '') {
             return self::refuse(__(
-                'Give the location or the work unit of the team: the board shows the accidents and incidents recorded there.',
+                'Give the location or the work unit of the team: the board shows the accidents and incidents '
+                    . 'recorded there.',
                 'grcmanager'
             ));
         }
@@ -293,13 +294,18 @@ class QrqcBoard extends QrqcBoardBase
                 'LIMIT'  => 200,
             ]) as $row
         ) {
-            $place = (int) $row['locations_id'] > 0
-                ? Dropdown::getDropdownName('glpi_locations', (int) $row['locations_id'])
-                : '';
+            $places = array_filter([
+                (int) $row['locations_id'] > 0
+                    ? Dropdown::getDropdownName('glpi_locations', (int) $row['locations_id'])
+                    : '',
+                (string) $row['work_unit'],
+            ], static fn (string $part): bool => $part !== '');
             $boards[] = [
                 'name'  => (string) $row['name'],
-                'team'  => (int) $row['groups_id'] > 0 ? Dropdown::getDropdownName('glpi_groups', (int) $row['groups_id']) : '',
-                'place' => trim($place . ((string) $row['work_unit'] !== '' && $place !== '' ? ' - ' : '') . $row['work_unit']),
+                'team'  => (int) $row['groups_id'] > 0
+                    ? Dropdown::getDropdownName('glpi_groups', (int) $row['groups_id'])
+                    : '',
+                'place' => implode(' - ', $places),
                 'url'   => self::boardUrl((int) $row['id']),
             ];
         }

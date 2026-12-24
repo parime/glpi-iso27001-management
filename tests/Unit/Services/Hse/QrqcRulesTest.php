@@ -82,11 +82,12 @@ final class QrqcRulesTest extends TestCase
 
     public function testDayStates(): void
     {
+        $nearMiss = WorkIncidentRules::TYPE_NEAR_MISS;
         $this->assertSame(
             Rules::STATE_ACCIDENT,
-            Rules::dayState('2026-12-02', self::TODAY, [WorkIncidentRules::TYPE_NEAR_MISS, WorkIncidentRules::TYPE_LOST_TIME], true)
+            Rules::dayState('2026-12-02', self::TODAY, [$nearMiss, WorkIncidentRules::TYPE_LOST_TIME], true)
         );
-        $this->assertSame(Rules::STATE_ALERT, Rules::dayState('2026-12-02', self::TODAY, [WorkIncidentRules::TYPE_NEAR_MISS], true));
+        $this->assertSame(Rules::STATE_ALERT, Rules::dayState('2026-12-02', self::TODAY, [$nearMiss], true));
         $this->assertSame(Rules::STATE_SAFE, Rules::dayState('2026-12-02', self::TODAY, [], true));
         $this->assertSame(Rules::STATE_TO_VALIDATE, Rules::dayState('2026-12-02', self::TODAY, [], false));
         $this->assertSame(Rules::STATE_TO_VALIDATE, Rules::dayState(self::TODAY, self::TODAY, [], false));
@@ -127,7 +128,8 @@ final class QrqcRulesTest extends TestCase
         $this->assertNull(Rules::onTarget(null, 3.0, Rules::DIRECTION_BELOW));
         $this->assertNull(Rules::onTarget(4.0, null, Rules::DIRECTION_BELOW));
 
-        $chart = Rules::chart(['2026-12-21' => 50.0, '2026-12-22' => 100.0, '2026-12-23' => null], 80.0, Rules::DIRECTION_ABOVE);
+        $values = ['2026-12-21' => 50.0, '2026-12-22' => 100.0, '2026-12-23' => null];
+        $chart = Rules::chart($values, 80.0, Rules::DIRECTION_ABOVE);
         $this->assertSame(80, $chart['target']);
         $this->assertSame(['value' => 50.0, 'height' => 50, 'color' => 'red'], $chart['bars']['2026-12-21']);
         $this->assertSame(['value' => 100.0, 'height' => 100, 'color' => 'green'], $chart['bars']['2026-12-22']);

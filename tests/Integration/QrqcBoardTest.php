@@ -182,13 +182,23 @@ final class QrqcBoardTest extends GrcmanagerIntegrationTestCase
 
     public function testSafetyCrossUsesTheRegisterOfTheBoardOnly(): void
     {
-        $location = (int) (new Location())->add(['name' => 'Lieu fictif 1832 ' . bin2hex(random_bytes(3)), 'entities_id' => 0]);
+        $location = (int) (new Location())->add([
+            'name' => 'Lieu fictif 1832 ' . bin2hex(random_bytes(3)), 'entities_id' => 0,
+        ]);
         $this->assertGreaterThan(0, $location);
         $board = $this->newBoard(['locations_id' => $location]);
         $unit = (string) $board->fields['work_unit'];
-        $this->newEvent(['event_type' => WorkIncidentRules::TYPE_NEAR_MISS, 'event_date' => '2026-12-03', 'work_unit' => $unit]);
-        $this->newEvent(['event_type' => WorkIncidentRules::TYPE_NO_LOST_TIME, 'event_date' => '2026-12-10', 'locations_id' => $location]);
-        $this->newEvent(['event_type' => WorkIncidentRules::TYPE_LOST_TIME, 'event_date' => '2026-12-20', 'work_unit' => 'Autre fictif']);
+        $this->newEvent([
+            'event_type' => WorkIncidentRules::TYPE_NEAR_MISS, 'event_date' => '2026-12-03', 'work_unit' => $unit,
+        ]);
+        $this->newEvent([
+            'event_type' => WorkIncidentRules::TYPE_NO_LOST_TIME, 'event_date' => '2026-12-10',
+            'locations_id' => $location,
+        ]);
+        $this->newEvent([
+            'event_type' => WorkIncidentRules::TYPE_LOST_TIME, 'event_date' => '2026-12-20',
+            'work_unit' => 'Autre fictif',
+        ]);
 
         $data = QrqcBoardView::data($board, self::WEEK);
         $states = array_column($data['safety']['cells'], 'state', 'date');
@@ -241,7 +251,9 @@ final class QrqcBoardTest extends GrcmanagerIntegrationTestCase
         $other = $this->newBoard();
         $objectiveId = (int) (new Objective())->add(['title' => 'Objectif fictif 1832', 'entities_id' => 0]);
         $this->assertGreaterThan(0, $objectiveId);
-        $this->post($board, ['add_goal' => 1, 'name' => 'Ranger le quai fictif', QrqcBoard::OBJECTIVE_FK => $objectiveId]);
+        $this->post($board, [
+            'add_goal' => 1, 'name' => 'Ranger le quai fictif', QrqcBoard::OBJECTIVE_FK => $objectiveId,
+        ]);
         $this->post($board, ['add_goal' => 1, 'name' => ' ']);
         $this->post($board, ['add_goal' => 1, 'name' => 'Deuxieme fictif']);
         $this->post($board, ['add_goal' => 1, 'name' => 'Troisieme fictif']);
@@ -266,12 +278,15 @@ final class QrqcBoardTest extends GrcmanagerIntegrationTestCase
 
         // Objectif purgé : l'objectif de la semaine reste, sans lien.
         $this->assertTrue((new Objective())->delete(['id' => $objectiveId], true));
-        $this->assertSame(0, (int) QrqcBoardView::weekGoals((int) $board->getID(), self::WEEK)[0][QrqcBoard::OBJECTIVE_FK]);
+        $goals = QrqcBoardView::weekGoals((int) $board->getID(), self::WEEK);
+        $this->assertSame(0, (int) $goals[0][QrqcBoard::OBJECTIVE_FK]);
     }
 
     public function testPerformanceValues(): void
     {
-        $board = $this->newBoard(['perf_name' => 'Commandes fictives', 'perf_target' => 90, 'perf_direction' => 'above']);
+        $board = $this->newBoard([
+            'perf_name' => 'Commandes fictives', 'perf_target' => 90, 'perf_direction' => 'above',
+        ]);
         $this->post($board, ['save_values' => 1, 'values' => [
             '2026-12-21' => '95', '2026-12-22' => '80,5', '2026-12-25' => '100', '2026-12-26' => '1',
         ]]);
@@ -297,7 +312,8 @@ final class QrqcBoardTest extends GrcmanagerIntegrationTestCase
     {
         $board = $this->newBoard();
         $this->post($board, [
-            'add_action' => 1, 'title' => 'Eclairage fictif insuffisant', 'corrective_action' => 'Changer les tubes fictifs',
+            'add_action' => 1, 'title' => 'Eclairage fictif insuffisant',
+            'corrective_action' => 'Changer les tubes fictifs',
             'due_date' => '2026-12-20',
         ]);
         $this->post($board, ['add_action' => 1, 'title' => ' ']);
