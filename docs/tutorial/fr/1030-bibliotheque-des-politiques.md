@@ -18,6 +18,13 @@ qui lui sont destinées, dans leur version en vigueur, sans aucun droit sur le p
    alors notée (qui, quand, quelle version) dans l'onglet **Journal de consultation** de la
    politique. Ce sont des données personnelles : informez-en les lecteurs ; la page de lecture le
    leur rappelle.
+5. Réglez la **durée de conservation** de ce journal dans le même bloc de la configuration
+   (365 jours par défaut, 0 pour sans limite, 3650 jours au plus). Chaque jour, l'action
+   automatique **policyconsultationretention** supprime les entrées plus anciennes, et les entrées
+   d'un utilisateur purgé de GLPI disparaissent avec lui. Inscrivez ce traitement dans votre
+   registre des traitements : finalité « prouver que les lecteurs ont eu accès aux politiques
+   sensibles », personnes concernées « lecteurs des politiques », données « identifiant, date et
+   version consultée », destinataires « gestionnaires des politiques », durée « celle réglée ici ».
 
 Dans « Mes politiques », les lecteurs cherchent par code, par nom ou par un mot du texte (sans
 tenir compte des majuscules ni des accents) et filtrent par type. Un extrait montre le passage

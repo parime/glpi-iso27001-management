@@ -110,14 +110,14 @@ final class DiskEncryptionRulesTest extends TestCase
     public function testBreakdownAndSummary(): void
     {
         $rows = [
-            ['status' => R::STATUS_ENCRYPTED, 'entity' => 'Siège'],
-            ['status' => R::STATUS_ENCRYPTED, 'entity' => 'Siège'],
-            ['status' => R::STATUS_CLEAR, 'entity' => 'Siège'],
+            ['status' => R::STATUS_ENCRYPTED, 'entity' => 'Site Paris'],
+            ['status' => R::STATUS_ENCRYPTED, 'entity' => 'Site Paris'],
+            ['status' => R::STATUS_CLEAR, 'entity' => 'Site Paris'],
             ['status' => R::STATUS_UNKNOWN, 'entity' => 'Agence'],
             ['status' => R::STATUS_PARTIAL, 'entity' => 'agence 2'],
         ];
         $groups = R::breakdown($rows, 'entity');
-        $this->assertSame(['Agence', 'agence 2', 'Siège'], array_column($groups, 'label'));
+        $this->assertSame(['Agence', 'agence 2', 'Site Paris'], array_column($groups, 'label'));
         $this->assertNull($groups[0]['rate'], 'Aucun état connu.');
         $this->assertSame(0, $groups[1]['rate']);
         $this->assertSame(66, $groups[2]['rate'], 'Arrondi par défaut : jamais 100 % avec un écart.');
