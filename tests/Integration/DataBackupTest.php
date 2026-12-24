@@ -135,7 +135,10 @@ final class DataBackupTest extends GrcmanagerIntegrationTestCase
     {
         $path = $this->dir . '/forged.jsonl.gz';
         mkdir($this->dir);
-        $writer = new BackupFileWriter($path, ['plugin' => 'grcmanager', 'plugin_version' => PLUGIN_GRCMANAGER_VERSION]);
+        $writer = new BackupFileWriter($path, [
+            'plugin'         => 'grcmanager',
+            'plugin_version' => PLUGIN_GRCMANAGER_VERSION,
+        ]);
         $writer->beginTable('glpi_users', 'replace', ['id', 'name']);
         $writer->row([999999, 'forged']);
         $writer->finish();
