@@ -88,8 +88,12 @@ final class Iso20000GlpiEvidenceTest extends GrcmanagerIntegrationTestCase
             'date' => $this->ago('-10 days'), 'solvedate' => $this->ago('-5 days'),
             'time_to_resolve' => $this->ago('-8 days'), 'status' => CommonITILObject::SOLVED,
         ]);
-        $this->insert('glpi_tickets', $incident + ['date' => $this->ago('-3 days'), 'status' => CommonITILObject::INCOMING]);
-        $this->insert('glpi_tickets', $incident + ['date' => $this->ago('-200 days'), 'status' => CommonITILObject::CLOSED]);
+        $this->insert('glpi_tickets', $incident + [
+            'date' => $this->ago('-3 days'), 'status' => CommonITILObject::INCOMING,
+        ]);
+        $this->insert('glpi_tickets', $incident + [
+            'date' => $this->ago('-200 days'), 'status' => CommonITILObject::CLOSED,
+        ]);
         $this->insert('glpi_tickets', [
             'name' => 'Iso20000 request', 'content' => 'Test', 'type' => Ticket::DEMAND_TYPE,
             'date' => $this->ago('-2 days'), 'status' => CommonITILObject::INCOMING,
@@ -105,7 +109,11 @@ final class Iso20000GlpiEvidenceTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('secondary', $rows['requests']['lines'][1]['level'], 'Aucune échéance : pas de taux.');
         $this->assertNotSame('', $rows['requests']['note']);
         $this->assertSame('4', $this->rows(12)['incidents']['lines'][0]['value'], 'Douze mois : l\'ancien compte.');
-        $this->assertSame('25 % (1 / 4)', $rows['service_levels']['lines'][2]['value'], 'Un ticket sur quatre a un SLA.');
+        $this->assertSame(
+            '25 % (1 / 4)',
+            $rows['service_levels']['lines'][2]['value'],
+            'Un ticket sur quatre a un SLA.'
+        );
         foreach ($rows['incidents']['links'] as $link) {
             $this->assertStringContainsString('criteria', $link['url']);
             $this->assertStringContainsString('-3MONTH', urldecode($link['url']));

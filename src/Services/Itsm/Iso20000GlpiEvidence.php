@@ -152,7 +152,9 @@ final class Iso20000GlpiEvidence
             ],
             'links' => [
                 self::link(
-                    $isIncident ? __('Incidents of the period', 'grcmanager') : __('Requests of the period', 'grcmanager'),
+                    $isIncident
+                        ? __('Incidents of the period', 'grcmanager')
+                        : __('Requests of the period', 'grcmanager'),
                     Iso20000EvidenceRules::searchUrl($search, [[self::OPT_TYPE, 'equals', $type], $period])
                 ),
                 self::link(
@@ -194,7 +196,11 @@ final class Iso20000GlpiEvidence
             'lines' => [
                 self::line(__('Problems opened over the period', 'grcmanager'), (string) $opened),
                 self::line(__('Problems in progress', 'grcmanager'), (string) $openCount),
-                self::rateLine(__('Problems in progress with a documented cause', 'grcmanager'), $withCause, $openCount),
+                self::rateLine(
+                    __('Problems in progress with a documented cause', 'grcmanager'),
+                    $withCause,
+                    $openCount
+                ),
             ],
             'links' => [
                 self::link(
@@ -320,7 +326,10 @@ final class Iso20000GlpiEvidence
             'lines' => $lines,
             'links' => [self::link(SLM::getTypeName(Session::getPluralNumber()), SLM::getSearchURL())],
             'note'  => $slas === 0
-                ? __('No SLA is defined: agree the service levels with the customers, then record them in GLPI.', 'grcmanager')
+                ? __(
+                    'No SLA is defined: agree the service levels with the customers, then record them in GLPI.',
+                    'grcmanager'
+                )
                 : '',
         ];
     }
@@ -457,7 +466,9 @@ final class Iso20000GlpiEvidence
 
         return [
             'label' => $label,
-            'value' => $rate === null ? __('Not measurable', 'grcmanager') : sprintf('%d %% (%d / %d)', $rate, $part, $total),
+            'value' => $rate === null
+                ? __('Not measurable', 'grcmanager')
+                : sprintf('%d %% (%d / %d)', $rate, $part, $total),
             'level' => Iso20000EvidenceRules::level($rate),
         ];
     }
