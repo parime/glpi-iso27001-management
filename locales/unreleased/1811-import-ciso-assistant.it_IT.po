@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%d sections used as themes"
+msgstr "%d sezioni usate come temi"
+
+#, php-format
+msgid "A framework library file of the open source CISO Assistant tool is also accepted (%d MB at most). Each assessable requirement becomes a requirement of the framework (its reference as code, its name, its description), grouped under its nearest section. Risk matrices, threats, reference controls and questions have no equivalent and are listed as not imported. Add the mapping file of the same library to ISO/IEC 27001:2022 to link the requirements to Annex A."
+msgstr "È accettato anche un file di libreria di framework dello strumento open source CISO Assistant (%d MB al massimo). Ogni requisito valutabile diventa un requisito del framework (il suo riferimento come codice, il suo nome, la sua descrizione), raggruppato sotto la sezione più vicina. Matrici di rischio, minacce, controlli di riferimento e domande non hanno equivalente e sono elencati come non importati. Aggiungere il file di corrispondenza della stessa libreria verso ISO/IEC 27001:2022 per collegare i requisiti all'Allegato A."
+
+msgid "A mapping file of the CISO Assistant libraries is also accepted (5 MB at most). Requirements are recognised by their identifier when the framework was imported from a CISO Assistant library, otherwise by the end of their identifier (for example a.5.1 for A.5.1). Of the tables in the file (often both directions), the one that matches the two frameworks chosen above best is kept. If the licence field is empty, the copyright of the file is used."
+msgstr "È accettato anche un file di corrispondenza delle librerie CISO Assistant (5 MB al massimo). I requisiti sono riconosciuti dal loro identificativo quando il framework è stato importato da una libreria CISO Assistant, altrimenti dalla fine del loro identificativo (per esempio a.5.1 per A.5.1). Tra le tabelle del file (spesso in entrambi i sensi), viene mantenuta quella che corrisponde meglio ai due framework scelti sopra. Se il campo della licenza è vuoto, viene usato il copyright del file."
+
+msgid "CISO Assistant library"
+msgstr "Libreria CISO Assistant"
+
+msgid "CISO Assistant library (YAML)"
+msgstr "Libreria CISO Assistant (YAML)"
+
+msgid "CISO Assistant mapping (YAML)"
+msgstr "Corrispondenza CISO Assistant (YAML)"
+
+msgid "CISO Assistant mapping to ISO/IEC 27001:2022 (optional)"
+msgstr "Corrispondenza CISO Assistant verso ISO/IEC 27001:2022 (facoltativa)"
+
+msgid "CSV, OSCAL or CISO Assistant file"
+msgstr "File CSV, OSCAL o CISO Assistant"
+
+msgid "Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO Assistant)."
+msgstr "Scegliere un file CSV, OSCAL o CISO Assistant di 2 MB al massimo (5 MB per CISO Assistant)."
+
+msgid "Identifier"
+msgstr "Identificativo"
+
+msgid "Implementation groups"
+msgstr "Gruppi di implementazione"
+
+msgid "Licence and copyright"
+msgstr "Licenza e copyright"
+
+msgid "Licence and copyright of the library"
+msgstr "Licenza e copyright della libreria"
+
+#, php-format
+msgid "Mapping to ISO/IEC 27001:2022: %1$d links to Annex A, on %2$d requirements"
+msgstr "Corrispondenza verso ISO/IEC 27001:2022: %1$d collegamenti all'Allegato A, su %2$d requisiti"
+
+#, php-format
+msgid "More than %s requirement nodes: the file is refused."
+msgstr "Più di %s nodi di requisiti: il file è rifiutato."
+
+msgid "Not imported: no equivalent in the plugin"
+msgstr "Non importato: nessun equivalente nel plugin"
+
+msgid "Only with a CISO Assistant library: its links to ISO/IEC 27001:2022 Annex A controls fill the Annex A column, which gives the compliance rate."
+msgstr "Solo con una libreria CISO Assistant: i suoi collegamenti ai controlli dell'Allegato A di ISO/IEC 27001:2022 riempiono la colonna Allegato A, che dà il tasso di conformità."
+
+msgid "Other frameworks of the library (only the first one is imported)"
+msgstr "Altri framework della libreria (viene importato solo il primo)"
+
+msgid "Other objects"
+msgstr "Altri oggetti"
+
+msgid "Packaged by"
+msgstr "Confezionato da"
+
+msgid "Publication date"
+msgstr "Data di pubblicazione"
+
+msgid "Reference controls"
+msgstr "Controlli di riferimento"
+
+msgid "Relationship \"not_related\": the file says there is no link."
+msgstr "Relazione \"not_related\": il file indica che non c'è alcun collegamento."
+
+msgid "Requirement without an \"urn\" field."
+msgstr "Requisito senza campo \"urn\"."
+
+msgid "Risk matrices"
+msgstr "Matrici di rischio"
+
+msgid "Score scales"
+msgstr "Scale di punteggio"
+
+msgid "Source identifier"
+msgstr "Identificativo della fonte"
+
+msgid "The file is nested too deeply or contains too many values."
+msgstr "Il file è annidato troppo profondamente o contiene troppi valori."
+
+msgid "The file is not a CISO Assistant library: the \"urn\" and \"objects\" fields are missing."
+msgstr "Il file non è una libreria CISO Assistant: mancano i campi \"urn\" e \"objects\"."
+
+msgid "The file is not valid YAML, or uses tags that are refused (PHP objects, custom tags)."
+msgstr "Il file non è un YAML valido, o usa tag rifiutati (oggetti PHP, tag personalizzati)."
+
+msgid "The library does not state its licence: check it with its publisher before importing it."
+msgstr "La libreria non indica la sua licenza: verificarla con l'editore prima di importarla."
+
+msgid "The plugin downloads and ships no library: you import a file you have obtained yourself. Each library carries its own licence, shown before the import. Some reproduce the text of protected standards (ISO, IEC...): you must be entitled to use that content."
+msgstr "Il plugin non scarica né include alcuna libreria: si importa un file ottenuto autonomamente. Ogni libreria ha la propria licenza, mostrata prima dell'importazione. Alcune riproducono il testo di norme protette (ISO, IEC...): occorre avere il diritto di usare tale contenuto."
+
+msgid "These elements have no equivalent in the plugin and are not imported."
+msgstr "Questi elementi non hanno equivalente nel plugin e non sono importati."
+
+msgid "This CISO Assistant library contains no framework (risk matrix, threats or controls only)."
+msgstr "Questa libreria CISO Assistant non contiene alcun framework (solo matrice di rischio, minacce o controlli)."
+
+msgid "This CISO Assistant library contains no mapping between frameworks."
+msgstr "Questa libreria CISO Assistant non contiene alcuna corrispondenza tra framework."
+
+msgid "This is a CISO Assistant mapping file: import it in \"Correspondences between frameworks\"."
+msgstr "È un file di corrispondenza CISO Assistant: importarlo in \"Corrispondenze tra framework\"."
+
+msgid "This mapping file does not link this framework to ISO/IEC 27001:2022."
+msgstr "Questo file di corrispondenza non collega questo framework a ISO/IEC 27001:2022."
+
+#, php-format
+msgid "Unknown relationship: %s (expected: equal, subset, superset or intersect)."
+msgstr "Relazione sconosciuta: %s (atteso: equal, subset, superset o intersect)."
+
+msgid "You must be entitled to use this content. Some libraries reproduce the text of protected standards (ISO, IEC...): importing it is your responsibility. The licence is kept on the imported framework."
+msgstr "Occorre avere il diritto di usare questo contenuto. Alcune librerie riproducono il testo di norme protette (ISO, IEC...): l'importazione è sotto la propria responsabilità. La licenza è conservata sul framework importato."
+
+msgid "Published by"
+msgstr "Pubblicato da"
