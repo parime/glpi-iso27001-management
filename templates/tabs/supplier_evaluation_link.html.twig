@@ -23,7 +23,7 @@
 } %}
 <div class="card" id="grc-evaluation-link">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-link me-1"></i>{{ __('Answer by secure link, without a GLPI account', 'grcmanager') }}</h3>
+      <h2 class="card-title h3"><i class="ti ti-link me-1"></i>{{ __('Answer by secure link, without a GLPI account', 'grcmanager') }}</h2>
       {% if enabled %}
          <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-plug-connected me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
       {% else %}
@@ -32,12 +32,12 @@
    </div>
    <div class="card-body">
       <div class="alert alert-info">
-         <h4 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</h4>
+         <h3 class="alert-title h4"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</h3>
          <div class="text-secondary">{{ __('Send the supplier a personal link to a page served by GLPI, where it answers the questions of this evaluation and attaches its documents, without a GLPI account. The page shows only these questions. The link expires, can be used a limited number of times and can be revoked at any time. The answers received stay pending until you review and save them.', 'grcmanager') }}</div>
       </div>
 
       {% if drafts is not empty %}
-         <h4><span class="badge bg-orange-subtle text-orange-emphasis me-1"><i class="ti ti-inbox"></i></span>{{ __('Answers to review', 'grcmanager') }}</h4>
+         <h3 class="h4"><span class="badge bg-orange-subtle text-orange-emphasis me-1"><i class="ti ti-inbox"></i></span>{{ __('Answers to review', 'grcmanager') }}</h3>
          <div class="table-responsive mb-3">
             <table class="table table-sm table-vcenter card-table" id="grc-link-drafts">
                <thead><tr><th>{{ __('Received on', 'grcmanager') }}</th><th>{{ __('Answers', 'grcmanager') }}</th><th>{{ __('Documents', 'grcmanager') }}</th><th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th></tr></thead>
@@ -61,7 +61,7 @@
 
       {% if new_url %}
          <div class="alert alert-success" id="grc-link-new">
-            <h4 class="alert-title"><i class="ti ti-copy me-1"></i>{{ __('Link to send to the supplier', 'grcmanager') }}</h4>
+            <h3 class="alert-title h4"><i class="ti ti-copy me-1"></i>{{ __('Link to send to the supplier', 'grcmanager') }}</h3>
             <input type="text" class="form-control font-monospace" readonly value="{{ new_url }}" id="grc-link-url" aria-label="{{ __('Link to send to the supplier', 'grcmanager') }}">
             <div class="form-hint">{{ __('Copy it now: it is shown only once (GLPI keeps only a fingerprint of it). Send it by the means of your choice.', 'grcmanager') }}</div>
          </div>

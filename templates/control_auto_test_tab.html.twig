@@ -38,7 +38,7 @@
   {% for test in tests %}
     <div class="card mb-3" id="grc-auto-test-{{ test.id }}">
       <div class="card-header d-flex flex-wrap align-items-center gap-2">
-        <h3 class="card-title mb-0"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ test.label }}</h3>
+        <h2 class="card-title h3 mb-0"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ test.label }}</h2>
         {% if test.last_result %}
           <span class="badge {{ test.last_result.class }}" data-grc-auto-test-result="{{ test.is_failed ? 'failed' : 'other' }}"><i class="ti {{ test.last_result.icon }} me-1" aria-hidden="true"></i>{{ test.last_result.label }}</span>
         {% endif %}
@@ -203,7 +203,7 @@
 
   {% if can_edit %}
     <div class="card mb-3" id="grc-auto-test-add">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add an automated test', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add an automated test', 'grcmanager') }}</h2></div>
       <div class="card-body">
         {% if kri_choices is empty %}
           <p class="mb-2">{{ __('No indicator you can see in the entity of this control. An automated test reads a risk indicator (KRI): create one first, from a saved search, a connector or values entered by hand.', 'grcmanager') }}</p>

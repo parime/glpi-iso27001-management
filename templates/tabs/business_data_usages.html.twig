@@ -26,20 +26,20 @@
 
 {% if show_ebios %}
   <section class="mb-4" aria-labelledby="grc-usages-ebios">
-    <h3 id="grc-usages-ebios" class="d-flex align-items-center gap-2">
+    <h2 id="grc-usages-ebios" class="h3 d-flex align-items-center gap-2">
       <i class="ti ti-sitemap"></i>{{ _n('EBIOS RM study', 'EBIOS RM studies', 2, 'grcmanager') }}
       <span class="badge bg-blue-subtle text-blue-emphasis">{{ analysis.values|length }}</span>
-    </h3>
+    </h2>
     {% include '@grcmanager/tabs/business_data_ebios.html.twig' with {analysis: analysis, studies_url: studies_url} only %}
   </section>
 {% endif %}
 
 {% if show_gdpr %}
   <section class="mb-2" aria-labelledby="grc-usages-gdpr">
-    <h3 id="grc-usages-gdpr" class="d-flex align-items-center gap-2">
+    <h2 id="grc-usages-gdpr" class="h3 d-flex align-items-center gap-2">
       <i class="ti ti-user-shield"></i>{{ __('Record of processing activities', 'grcmanager') }}
       <span class="badge bg-purple-subtle text-purple-emphasis">{{ gdpr.activities|length }}</span>
-    </h3>
+    </h2>
     {% include '@grcmanager/processing_activity_tab.html.twig' with gdpr only %}
   </section>
 {% endif %}

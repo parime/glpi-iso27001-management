@@ -68,7 +68,7 @@
    </div>
 
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2" aria-hidden="true"></i>{{ __('Quality evaluations', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-history me-2" aria-hidden="true"></i>{{ __('Quality evaluations', 'grcmanager') }}</h2></div>
       {% if evaluations is empty %}
          <div class="card-body"><p class="text-muted mb-0">{{ __('This supplier has not been evaluated on quality yet.', 'grcmanager') }}</p></div>
       {% else %}
@@ -117,7 +117,7 @@
 
    {% if can_edit %}
       <div class="card" id="grc-supplier-quality-form">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-plus me-2" aria-hidden="true"></i>{{ __('Evaluate this supplier on quality', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-plus me-2" aria-hidden="true"></i>{{ __('Evaluate this supplier on quality', 'grcmanager') }}</h2></div>
          <div class="card-body">
             <form method="post" action="{{ action }}">
                {{ _self.hidden(suppliers_id) }}

@@ -76,7 +76,7 @@
 
    {# Issue #1447 : constats ouverts des analyses d'infrastructure as code importées pour cette application. #}
    {% if iac_total > 0 %}
-      <h3 class="h4 mt-3" id="grc-code-security-iac-alerts"><i class="ti ti-building-cog me-1"></i>{{ __('Open infrastructure as code findings: %d', 'grcmanager')|format(iac_total) }}</h3>
+      <h2 class="h4 mt-3" id="grc-code-security-iac-alerts"><i class="ti ti-building-cog me-1"></i>{{ __('Open infrastructure as code findings: %d', 'grcmanager')|format(iac_total) }}</h2>
       {% if iac_total > iac_alerts|length %}
          <p class="small">{{ __('%1$d alerts: the first %2$d are shown, priorities first.', 'grcmanager')|format(iac_total, iac_alerts|length) }}</p>
       {% endif %}

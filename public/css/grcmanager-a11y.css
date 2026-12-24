@@ -1276,3 +1276,47 @@ html:not([data-glpi-theme-dark="1"]) #grc-active-standards-config .form-selectgr
     background-color: var(--tblr-bg-surface, #fff);
     opacity: 1;
 }
+
+/*
+ * 14. Issue #663, fiches existantes et leurs onglets (audit axe-core des fiches ouvertes avec un
+ *     identifiant, onglet par onglet) :
+ *     - nom de la fiche dans l'en-tête de navigation (h1 de la page, pastille « status » du cœur) :
+ *       gris secondaire sur fond gris pâle, 4,1:1 en clair et 3,2:1 en sombre ; écrit dans la
+ *       couleur du texte sur les fiches du plugin (WCAG 1.4.3, RGAA 3.2) ;
+ *     - onglet « Normes » d'un objet : choix des normes comme ceux de la configuration ;
+ *     - texte « primaire » des dépliants (« Comment est-ce calculé ? ») assombri en clair, éclairci
+ *       en sombre ;
+ *     - lien du bandeau d'échéance d'un incident en retard : rouge sur rouge pâle, écrit dans la
+ *       couleur de l'alerte et souligné.
+ */
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) #navigationheader .status {
+    color: var(--tblr-body-color);
+}
+
+#grc-item-standards .form-selectgroup-label,
+#grc-item-standards .form-selectgroup-label strong {
+    color: var(--tblr-body-color);
+}
+
+html:not([data-glpi-theme-dark="1"]) #grc-item-standards .form-selectgroup-input:checked + .form-selectgroup-label :is(strong, span) {
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+}
+
+[data-glpi-theme-dark="1"] #grc-item-standards .form-selectgroup-input:checked + .form-selectgroup-label :is(strong, span) {
+    color: #fff;
+}
+
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    .text-primary:not(.badge, .badge *, .btn, [class*="bg-"]) {
+    color: var(--grcmanager-dark-primary) !important;
+}
+
+html:not([data-glpi-theme-dark="1"]) main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    summary.text-primary {
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000) !important;
+}
+
+.alert .grcmanager-banner-link {
+    color: inherit;
+    text-decoration: underline;
+}

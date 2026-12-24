@@ -20,12 +20,12 @@
   {% else %}
     <div class="card mb-3">
       <div class="card-body">
-        <h3 class="card-title d-flex align-items-center flex-wrap gap-2">
+        <h2 class="card-title h3 d-flex align-items-center flex-wrap gap-2">
           <i class="ti ti-school"></i>{{ __('Awareness progress', 'grcmanager') }}
           {% if data.status %}
             <span class="badge bg-{{ data.status.color }}-subtle text-{{ data.status.color }}-emphasis"><i class="{{ data.status.icon }} me-1"></i>{{ data.status.label }}</span>
           {% endif %}
-        </h3>
+        </h2>
         {% if data.subscribed is not null %}
           <div class="d-flex flex-wrap gap-2 mb-2">
             <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-list-check me-1"></i>{{ __('Assigned lessons completed: %1$d / %2$d', 'grcmanager')|format(data.completed_subscribed, data.subscribed) }}</span>
@@ -45,7 +45,7 @@
 
     <div class="card mb-3">
       <div class="card-body">
-        <h3 class="card-title"><i class="ti ti-books me-1"></i>{{ __('Lessons', 'grcmanager') }}</h3>
+        <h2 class="card-title h3"><i class="ti ti-books me-1"></i>{{ __('Lessons', 'grcmanager') }}</h2>
         {% if data.lessons is empty %}
           <p class="text-muted mb-0">{{ __('No lesson assigned.', 'grcmanager') }}</p>
         {% else %}
@@ -74,7 +74,7 @@
     {% if data.can_detail %}
       <div class="card mb-3">
         <div class="card-body">
-          <h3 class="card-title"><i class="ti ti-fish-hook me-1"></i>{{ __('Phishing simulations', 'grcmanager') }}</h3>
+          <h2 class="card-title h3"><i class="ti ti-fish-hook me-1"></i>{{ __('Phishing simulations', 'grcmanager') }}</h2>
           {% if data.simulations is empty %}
             <p class="text-muted mb-0">{{ __('No phishing simulation received.', 'grcmanager') }}</p>
           {% else %}

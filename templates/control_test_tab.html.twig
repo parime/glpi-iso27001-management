@@ -31,7 +31,7 @@
 </div>
 
 <div class="card mb-3">
-  <div class="card-header"><h3 class="card-title"><i class="ti ti-calendar-repeat me-1"></i>{{ __('Test plan', 'grcmanager') }}</h3></div>
+  <div class="card-header"><h2 class="card-title h3"><i class="ti ti-calendar-repeat me-1"></i>{{ __('Test plan', 'grcmanager') }}</h2></div>
   <div class="card-body">
     {% if can_edit %}
       <form method="post" action="{{ form_url }}" class="row g-2 align-items-end">
@@ -71,7 +71,7 @@
 
 {% if can_edit and technical_checks is not empty %}
 <div class="card mb-3">
-  <div class="card-header"><h3 class="card-title"><i class="ti ti-checklist me-1"></i>{{ __('Automated technical checks', 'grcmanager') }}</h3></div>
+  <div class="card-header"><h2 class="card-title h3"><i class="ti ti-checklist me-1"></i>{{ __('Automated technical checks', 'grcmanager') }}</h2></div>
   <div class="card-body">
     {% for check in technical_checks %}
       <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
@@ -102,7 +102,7 @@
 {% if can_edit %}
 {# Issue #607 : échantillon tiré au hasard dans GLPI (population des entités actives, graine conservée). #}
 <div class="card mb-3" id="grc-sample-draw">
-  <div class="card-header"><h3 class="card-title"><i class="ti ti-arrows-shuffle me-1"></i>{{ __('Draw a sample in GLPI', 'grcmanager') }}</h3></div>
+  <div class="card-header"><h2 class="card-title h3"><i class="ti ti-arrows-shuffle me-1"></i>{{ __('Draw a sample in GLPI', 'grcmanager') }}</h2></div>
   <div class="card-body">
     <p class="text-muted">{{ __('The items are drawn at random from what you can see in GLPI (your active entities and rights). The population, the criteria, the size, the seed, the date and the author are kept with the sample: the same draw can be checked again by the auditor.', 'grcmanager') }}</p>
     <form method="post" action="{{ sample_url }}" class="row g-2">
@@ -178,7 +178,7 @@
 
 {% if open_samples is not empty %}
 <div class="card mb-3" id="grc-open-samples">
-  <div class="card-header"><h3 class="card-title"><i class="ti ti-list-check me-1"></i>{{ __('Samples in progress', 'grcmanager') }}</h3></div>
+  <div class="card-header"><h2 class="card-title h3"><i class="ti ti-list-check me-1"></i>{{ __('Samples in progress', 'grcmanager') }}</h2></div>
   <div class="list-group list-group-flush">
     {% for sample in open_samples %}
       <a href="{{ sample.url }}" class="list-group-item list-group-item-action d-flex flex-wrap align-items-center gap-2">
@@ -196,7 +196,7 @@
 <form method="post" action="{{ form_url }}" class="card card-body mb-3" enctype="multipart/form-data">
   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="plugin_grcmanager_controls_id" value="{{ controls_id }}">
-  <h3 class="card-title"><i class="ti ti-plus me-1"></i>{{ __('Record a test', 'grcmanager') }}</h3>
+  <h2 class="card-title h3"><i class="ti ti-plus me-1"></i>{{ __('Record a test', 'grcmanager') }}</h2>
   <div class="row g-2">
     <div class="col-md-3">
       <label class="form-label" for="grc-test-date">{{ __('Test date', 'grcmanager') }}</label>

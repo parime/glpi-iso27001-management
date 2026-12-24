@@ -16,21 +16,21 @@
    (CSV), puis import du fichier retourné avec aperçu avant enregistrement. #}
 <div class="card" id="grc-evaluation-file">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Answer by file, outside GLPI', 'grcmanager') }}</h3>
+      <h2 class="card-title h3"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Answer by file, outside GLPI', 'grcmanager') }}</h2>
    </div>
    <div class="card-body">
       <div class="alert alert-info">
-         <h4 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</h4>
+         <h3 class="alert-title h4"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</h3>
          <div class="text-secondary">{{ __('When the supplier has no access to GLPI, send the questionnaire as a file: the supplier fills in the columns "Supplier answer", "Comment" and, for each document provided, "Evidence file name", in any spreadsheet. You then import the returned file here: the answers are shown for review and nothing is saved before your confirmation.', 'grcmanager') }}</div>
       </div>
       <div class="row g-3">
          <div class="col-md-6">
-            <h4><span class="badge bg-blue-subtle text-blue-emphasis me-1">1</span>{{ __('Send the questionnaire', 'grcmanager') }}</h4>
+            <h3 class="h4"><span class="badge bg-blue-subtle text-blue-emphasis me-1">1</span>{{ __('Send the questionnaire', 'grcmanager') }}</h3>
             <p class="text-muted small">{{ __('CSV file (separator ";", UTF-8), one line per question. Its first line identifies the evaluation and its questions: it must stay unchanged. Send it by the means of your choice (email, exchange platform).', 'grcmanager') }}</p>
             <a href="{{ action }}?id={{ evaluation_id }}&amp;export=1" class="btn btn-outline-primary" id="grc-evaluation-export"><i class="ti ti-download me-1"></i>{{ __('Download the questionnaire to fill in', 'grcmanager') }}</a>
          </div>
          <div class="col-md-6">
-            <h4><span class="badge bg-blue-subtle text-blue-emphasis me-1">2</span>{{ __('Import the returned file', 'grcmanager') }}</h4>
+            <h3 class="h4"><span class="badge bg-blue-subtle text-blue-emphasis me-1">2</span>{{ __('Import the returned file', 'grcmanager') }}</h3>
             {% if can_import %}
                <form method="post" action="{{ action }}" enctype="multipart/form-data" id="grc-evaluation-import-form">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

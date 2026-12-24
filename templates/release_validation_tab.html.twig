@@ -35,7 +35,7 @@
    {% endif %}
 
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-checklist me-1"></i>{{ __('Security checklist before release', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-checklist me-1"></i>{{ __('Security checklist before release', 'grcmanager') }}</h2></div>
       <div class="card-body">
          {% if can_edit %}
             <form method="post" action="{{ action }}">
@@ -65,7 +65,7 @@
    </div>
 
    <div class="card">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-gavel me-1"></i>{{ __('Decision of the CIO or the CISO', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-gavel me-1"></i>{{ __('Decision of the CIO or the CISO', 'grcmanager') }}</h2></div>
       <div class="card-body">
          {% if decided %}
             <p id="grc-release-decision">

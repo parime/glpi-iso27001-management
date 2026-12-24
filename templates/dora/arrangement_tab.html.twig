@@ -20,7 +20,7 @@
 {% if not in_register %}
    <div class="card">
       <div class="card-body">
-         <h3 class="card-title"><i class="ti ti-building-bank me-2"></i>{{ __('DORA register of information', 'grcmanager') }}</h3>
+         <h2 class="card-title h3"><i class="ti ti-building-bank me-2"></i>{{ __('DORA register of information', 'grcmanager') }}</h2>
          <p>{{ __('Financial entities must keep a register of all their contracts for ICT services (DORA, article 28). Add this contract if it covers an ICT service: its number, dates, duration, notice and costs are taken from GLPI; you only add what is specific to DORA.', 'grcmanager') }}</p>
          <span class="badge bg-secondary-lt mb-3" id="grc-dora-not-in-register"><i class="ti ti-minus me-1"></i>{{ __('Not in the register', 'grcmanager') }}</span>
          {% if can_edit %}
@@ -58,7 +58,7 @@
 
       {# ------------------------------------------------------------ Accord #}
       <div class="card mb-3">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-file-certificate me-2"></i>{{ __('Contractual arrangement', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-file-certificate me-2"></i>{{ __('Contractual arrangement', 'grcmanager') }}</h2></div>
          <div class="card-body row g-3">
             <div class="col-12 col-md-4">
                {{ m.label('grc-dora-reference', __('Contract reference number', 'grcmanager'), 'B_02.01.0010', issues, true) }}
@@ -137,7 +137,7 @@
       {# ------------------------------------------------------------ Préavis, droit et données #}
       <div class="card mb-3">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-world me-2"></i>{{ __('Notice, law and data', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-world me-2"></i>{{ __('Notice, law and data', 'grcmanager') }}</h2>
             {% if is_critical %}<span class="card-actions badge bg-red-lt">{{ __('Required: critical or important function', 'grcmanager') }}</span>{% endif %}
          </div>
          <div class="card-body row g-3">
@@ -190,7 +190,7 @@
       {# ------------------------------------------------------------ Dépendance et sortie #}
       <div class="card mb-3">
          <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-arrows-exchange me-2"></i>{{ __('Reliance, substitutability and exit', 'grcmanager') }}</h3>
+            <h2 class="card-title h3"><i class="ti ti-arrows-exchange me-2"></i>{{ __('Reliance, substitutability and exit', 'grcmanager') }}</h2>
             {% if is_critical %}<span class="card-actions badge bg-red-lt">{{ __('Required: critical or important function', 'grcmanager') }}</span>{% endif %}
          </div>
          <div class="card-body row g-3">
@@ -245,7 +245,7 @@
       {# ------------------------------------------------------------ Fonctions soutenues #}
       <div class="col-12 col-xl-6">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-briefcase me-2"></i>{{ __('Supported functions', 'grcmanager') }} <span class="badge bg-secondary-lt fw-normal">B_02.02.0050</span></h3></div>
+            <div class="card-header"><h2 class="card-title h3"><i class="ti ti-briefcase me-2"></i>{{ __('Supported functions', 'grcmanager') }} <span class="badge bg-secondary-lt fw-normal">B_02.02.0050</span></h2></div>
             <div class="card-body">
                <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('The business processes that rely on this contract. Whether a function is critical or important is set on the process, in its "DORA function" tab.', 'grcmanager') }}</p>
                {% if functions is empty %}
@@ -299,7 +299,7 @@
       {# ------------------------------------------------------------ Sous-traitance #}
       <div class="col-12 col-xl-6">
          <div class="card h-100">
-            <div class="card-header"><h3 class="card-title"><i class="ti ti-hierarchy-2 me-2"></i>{{ __('Subcontracting chain', 'grcmanager') }} <span class="badge bg-secondary-lt fw-normal">B_05.02</span></h3></div>
+            <div class="card-header"><h2 class="card-title h3"><i class="ti ti-hierarchy-2 me-2"></i>{{ __('Subcontracting chain', 'grcmanager') }} <span class="badge bg-secondary-lt fw-normal">B_05.02</span></h2></div>
             <div class="card-body">
                <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('The subcontractors that effectively provide part of the service, and for whom they work. The rank is computed: 1 for the direct provider, 2 for its subcontractors, and so on.', 'grcmanager') }}</p>
                {% if chain is empty %}

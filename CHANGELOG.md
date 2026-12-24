@@ -7,6 +7,22 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+### Fixed
+
+- **Accessibilité des fiches existantes et de leurs onglets** (issue #663). Le titre de la fiche
+  dans l'en-tête (nom de l'objet) est écrit dans la couleur du texte : il passait sous le contraste
+  demandé, en clair comme en sombre, sur toutes les fiches du plugin. Les onglets des fiches
+  commencent par un titre de niveau 2 sous le titre de la page, sans saut de niveau (53 gabarits),
+  avec la même taille qu'avant. Contrastes corrigés dans la frise des phases d'un incident, le lien
+  du bandeau d'échéance, les dépliants « Comment est-ce calculé ? » et l'onglet « Normes ».
+
+### Added
+
+- **Contrôles d'accessibilité** (issue #663) : `tests/security/a11y-audit.py` audite, avec
+  `A11Y_RECORDS=1`, une fiche existante de chaque formulaire, onglet par onglet ;
+  `tests/security/a11y-keyboard.py` parcourt au clavier seul les écrans des cinq parcours clés
+  (focus visible, nom accessible, piège au clavier, bouton d'action atteint).
+
 ## [2.119.0] - 2026-12-23
 
 ### Added
