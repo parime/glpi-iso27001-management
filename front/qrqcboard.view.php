@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 \GlpiPlugin\Grcmanager\Menu::header(QrqcBoard::class, (string) $board->fields['name']);
 \GlpiPlugin\Grcmanager\Menu::showSection(QrqcBoard::class);
-\GlpiPlugin\Grcmanager\PageHelp::show('qrqcboard_view');
+\GlpiPlugin\Grcmanager\PageHelp::show('qrqcboard.view');
 QrqcBoardView::show($board, $_GET['week'] ?? null);
 
 Html::footer();
