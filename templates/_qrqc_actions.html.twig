@@ -1,0 +1,117 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1832 (lot 1) : zone Actions du tableau QRQC. Non-conformités liées au tableau : problème, action,
+   responsable, échéance, avancement en quatre états (camembert), retard signalé. Voir QrqcActions::data(). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<section id="grc-qrqc-zone-actions" class="grc-qrqc-zone grc-qrqc-actions" data-zone="actions" aria-labelledby="grc-qrqc-actions-title">
+   <h2 id="grc-qrqc-actions-title" class="grc-qrqc-zone-title"><i class="ti ti-checklist me-1" aria-hidden="true"></i>{{ __('Actions', 'grcmanager') }}
+      {% if actions.overdue > 0 %}<span class="grc-qrqc-pill is-late">{{ _n('%d late', '%d late', actions.overdue, 'grcmanager')|format(actions.overdue) }}</span>{% endif %}
+   </h2>
+   {% if not actions.allowed %}
+      <p class="grc-qrqc-note">{{ __('Your profile cannot view the nonconformities, which hold the actions of the team.', 'grcmanager') }}</p>
+   {% else %}
+      {% if actions.items is empty %}
+         <p class="grc-qrqc-note">{{ __('No open action this week.', 'grcmanager') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="grc-qrqc-table">
+               <caption class="visually-hidden">{{ __('Actions of the team', 'grcmanager') }}</caption>
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Problem', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Action', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Who', 'grcmanager') }}</th>
+                     <th scope="col">{{ _x('QRQC action', 'By', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Progress', 'grcmanager') }}</th>
+                     {% if actions.can_link %}<th scope="col"><span class="visually-hidden">{{ __('Remove from the board', 'grcmanager') }}</span></th>{% endif %}
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for item in actions.items %}
+                     <tr class="{{ item.overdue ? 'is-late' : '' }}">
+                        <td data-label="{{ __('Problem', 'grcmanager') }}"><a href="{{ item.url }}">{{ item.problem }}</a></td>
+                        <td data-label="{{ __('Action', 'grcmanager') }}">{{ item.action }}</td>
+                        <td data-label="{{ __('Who', 'grcmanager') }}">{{ item.owner }}</td>
+                        <td data-label="{{ _x('QRQC action', 'By', 'grcmanager') }}">{{ item.due }}{% if item.overdue %} <span class="grc-qrqc-pill is-late">{{ __('Late', 'grcmanager') }}</span>{% endif %}</td>
+                        <td>
+                           <form method="post" action="{{ action }}" class="grc-qrqc-progress">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                              <input type="hidden" name="week" value="{{ week.monday }}">
+                              <input type="hidden" name="nonconformities_id" value="{{ item.id }}">
+                              <svg class="grc-qrqc-pie is-q{{ item.quarters }}" viewBox="0 0 20 20" width="32" height="32" aria-hidden="true" focusable="false">
+                                 <circle cx="10" cy="10" r="9" class="grc-qrqc-pie-bg"></circle>
+                                 <circle cx="10" cy="10" r="4.5" class="grc-qrqc-pie-fill" stroke-dasharray="{{ (item.quarters * 7.0686)|round(4) }} 28.2743" transform="rotate(-90 10 10)"></circle>
+                              </svg>
+                              <span>{{ item.label }}</span>
+                              {% if item.can_update and item.next %}
+                                 <button type="submit" name="action_status" value="{{ item.next }}" class="grc-qrqc-btn grc-qrqc-btn-small" aria-label="{{ __('Move %1$s to: %2$s', 'grcmanager')|format(item.problem, item.next_label) }}"><i class="ti ti-arrow-right" aria-hidden="true"></i>{{ item.next_label }}</button>
+                              {% endif %}
+                           </form>
+                        </td>
+                        {% if actions.can_link %}
+                           <td>
+                              <form method="post" action="{{ action }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                                 <input type="hidden" name="week" value="{{ week.monday }}">
+                                 <input type="hidden" name="nonconformities_id" value="{{ item.id }}">
+                                 <button type="submit" name="unlink_action" value="1" class="grc-qrqc-btn grc-qrqc-btn-icon" aria-label="{{ __('Remove %s from the board', 'grcmanager')|format(item.problem) }}"><i class="ti ti-x" aria-hidden="true"></i></button>
+                              </form>
+                           </td>
+                        {% endif %}
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+
+      {% if actions.can_create %}
+         <details class="grc-qrqc-add">
+            <summary class="grc-qrqc-btn">{{ __('Add an action', 'grcmanager') }}</summary>
+            <form method="post" action="{{ action }}" class="grc-qrqc-add-form">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+               <input type="hidden" name="week" value="{{ week.monday }}">
+               <label for="grc-qrqc-problem">{{ __('Problem', 'grcmanager') }}</label>
+               <input type="text" id="grc-qrqc-problem" name="problem" maxlength="255" required class="form-control">
+               <label for="grc-qrqc-action">{{ __('Action', 'grcmanager') }}</label>
+               <input type="text" id="grc-qrqc-action" name="corrective_action" maxlength="2000" required class="form-control">
+               <label for="grc-qrqc-due">{{ _x('QRQC action', 'By', 'grcmanager') }}</label>
+               <input type="date" id="grc-qrqc-due" name="due_date" class="form-control">
+               <div class="grc-qrqc-owner">
+                  {{ fields.dropdownField('User', 'users_id', 0, __('Who', 'grcmanager'), {
+                     'right': 'all',
+                     'entity': board.entity,
+                     'full_width': true,
+                  }) }}
+               </div>
+               <button type="submit" name="add_action" value="1" class="grc-qrqc-btn grc-qrqc-btn-primary">{{ __('Add', 'grcmanager') }}</button>
+            </form>
+         </details>
+      {% endif %}
+      {% if actions.can_link and actions.choices is not empty %}
+         <form method="post" action="{{ action }}" class="grc-qrqc-link">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+            <input type="hidden" name="week" value="{{ week.monday }}">
+            <label for="grc-qrqc-link-nc">{{ __('Follow an existing nonconformity', 'grcmanager') }}</label>
+            <select id="grc-qrqc-link-nc" name="nonconformities_id" class="form-select">
+               {% for id, label in actions.choices %}
+                  <option value="{{ id }}">{{ label }}</option>
+               {% endfor %}
+            </select>
+            <button type="submit" name="link_action" value="1" class="grc-qrqc-btn">{{ __('Follow', 'grcmanager') }}</button>
+         </form>
+      {% endif %}
+   {% endif %}
+</section>

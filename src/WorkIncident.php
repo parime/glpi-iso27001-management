@@ -496,6 +496,12 @@ class WorkIncident extends WorkIncidentBase
     // Purge
     // ------------------------------------------------------------------
 
+    /** Issue #1832 : fiche purgée, elle ne figure plus sur les tableaux QRQC. */
+    public function cleanDBonPurge()
+    {
+        QrqcBoard::forgetItem($this);
+    }
+
     /**
      * Hooks::ITEM_PURGE sur un risque professionnel : l'événement reste au registre, sans lien.
      */

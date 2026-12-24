@@ -267,6 +267,8 @@ class Nonconformity extends NonconformityBase
     {
         // Issue #1529 : rattachements aux normes.
         ItemStandard::forget(static::class, (int) $this->getID());
+        // Issue #1832 : l'action ne figure plus sur les tableaux QRQC.
+        QrqcBoard::forgetItem($this);
         AuditChecklist::unlinkFinding($this->getID());
         PhysicalSecurityCheck::unlinkFinding($this->getID());
         MaturityAssessment::unlinkFinding($this->getID());

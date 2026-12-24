@@ -1,0 +1,38 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1832 : liens d'ouverture des tableaux QRQC lisibles, au-dessus de la liste. Voir
+   QrqcBoard::showBoardLinks(). #}
+<section id="grc-qrqc-boards" class="mb-3" aria-labelledby="grc-qrqc-boards-title">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <h2 id="grc-qrqc-boards-title" class="h3 mb-0"><i class="ti ti-layout-board me-1" aria-hidden="true"></i>{{ __('Open a board', 'grcmanager') }}</h2>
+      {% if add_url %}
+         <a class="btn btn-primary ms-auto" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Create a board', 'grcmanager') }}</a>
+      {% endif %}
+   </div>
+   {% if boards is empty %}
+      <p class="text-muted mb-0">{{ __('No board yet: create one for each team.', 'grcmanager') }}</p>
+   {% else %}
+      <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+         {% for board in boards %}
+            <li>
+               <a class="btn btn-outline-secondary grc-qrqc-open" href="{{ board.url }}">
+                  <i class="ti ti-layout-board me-1" aria-hidden="true"></i>{{ board.name }}
+                  {% if board.team %}<span class="ms-1 text-muted small">{{ board.team }}</span>{% endif %}
+               </a>
+            </li>
+         {% endfor %}
+      </ul>
+   {% endif %}
+</section>

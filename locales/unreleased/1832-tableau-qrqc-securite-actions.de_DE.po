@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s reported on the QRQC board: %2$s"
+msgstr "%1$s an der QRQC-Tafel gemeldet: %2$s"
+
+msgid "%d late"
+msgid_plural "%d late"
+msgstr[0] "%d überfällig"
+msgstr[1] "%d überfällig"
+
+msgid "A short weekly meeting of each team in front of one board: safety cross, actions and their progress, fed by the existing registers."
+msgstr "Eine kurze wöchentliche Besprechung jedes Teams vor einer einzigen Tafel: Sicherheitskreuz, Maßnahmen und ihr Fortschritt, gespeist aus den vorhandenen Registern."
+
+msgid "Accident"
+msgstr "Unfall"
+
+msgid "Action decided at the QRQC board: %s"
+msgstr "An der QRQC-Tafel beschlossene Maßnahme: %s"
+
+msgid "Actions of the team"
+msgstr "Maßnahmen des Teams"
+
+msgid "Add an action"
+msgstr "Maßnahme hinzufügen"
+
+msgid "Alert: incident, near miss or dangerous situation"
+msgstr "Warnung: Vorfall, Beinaheunfall oder gefährliche Situation"
+
+msgid "Choose a group of your entities."
+msgstr "Wählen Sie eine Gruppe Ihrer Einheiten."
+
+msgid "Choose a location of your entities."
+msgstr "Wählen Sie einen Standort Ihrer Einheiten."
+
+msgid "Complete the record"
+msgstr "Datensatz vervollständigen"
+
+msgid "Create a board"
+msgstr "Tafel anlegen"
+
+msgid "Create one board per team, for a GLPI group or a location. On the board, validate each safe day in one click, and report an accident, a near miss or a dangerous situation: it is recorded in the register of work accidents and incidents, without any name, to be completed there. Follow the actions of the team (nonconformities) up to the verification of their effectiveness. Nothing is changed automatically."
+msgstr "Legen Sie eine Tafel pro Team an, für eine GLPI-Gruppe oder einen Standort. Bestätigen Sie auf der Tafel jeden sicheren Tag mit einem Klick und melden Sie einen Unfall, einen Beinaheunfall oder eine gefährliche Situation: Das Ereignis wird ohne Namen im Register der Arbeitsunfälle und Vorfälle erfasst und dort vervollständigt. Verfolgen Sie die Maßnahmen des Teams (Abweichungen) bis zur Prüfung ihrer Wirksamkeit. Nichts wird automatisch geändert."
+
+msgid "Dangerous situation"
+msgstr "Gefährliche Situation"
+
+msgid "Day"
+msgstr "Tag"
+
+msgid "Day to come"
+msgstr "Kommender Tag"
+
+msgid "E.g. Assembly line 2, Warehouse, Maintenance."
+msgstr "Z. B. Montagelinie 2, Lager, Instandhaltung."
+
+msgid "Follow"
+msgstr "Verfolgen"
+
+msgid "Follow an existing nonconformity"
+msgstr "Bestehende Abweichung verfolgen"
+
+msgid "Give the name of the team."
+msgstr "Geben Sie den Namen des Teams an."
+
+msgid "Give the problem and the action."
+msgstr "Geben Sie das Problem und die Maßnahme an."
+
+msgid "Gives each field team (production, logistics, maintenance, support) one board for its short QRQC meeting: safety, then the open actions, week after week, without copying data onto paper or into a separate file."
+msgstr "Gibt jedem Team vor Ort (Produktion, Logistik, Instandhaltung, Support) eine Tafel für seine kurze QRQC-Besprechung: Sicherheit, dann die offenen Maßnahmen, Woche für Woche, ohne Daten auf Papier oder in eine separate Datei abzuschreiben."
+
+msgid "ISO 45001, clauses 5.4 (consultation and participation of workers) and 10.2 (incident, nonconformity and corrective action)"
+msgstr "ISO 45001, Abschnitte 5.4 (Konsultation und Beteiligung der Beschäftigten) und 10.2 (Vorfall, Nichtkonformität und Korrekturmaßnahme)"
+
+msgid "Move %1$s to: %2$s"
+msgstr "%1$s setzen auf: %2$s"
+
+msgid "Next week"
+msgstr "Nächste Woche"
+
+msgid "No board yet: create one for each team."
+msgstr "Noch keine Tafel: Legen Sie eine pro Team an."
+
+msgid "No open action this week."
+msgstr "Keine offene Maßnahme in dieser Woche."
+
+msgid "Only a past day or today can be validated."
+msgstr "Nur ein vergangener Tag oder heute kann bestätigt werden."
+
+msgid "Open a board"
+msgstr "Tafel öffnen"
+
+msgid "Open the board"
+msgstr "Die Tafel öffnen"
+
+msgid "Open the register of accidents and incidents"
+msgstr "Register der Unfälle und Vorfälle öffnen"
+
+msgid "Previous week"
+msgstr "Vorherige Woche"
+
+msgid "QRQC board"
+msgid_plural "QRQC boards"
+msgstr[0] "QRQC-Tafel"
+msgstr[1] "QRQC-Tafeln"
+
+msgid "Remove %s from the board"
+msgstr "%s von der Tafel entfernen"
+
+msgid "Remove from the board"
+msgstr "Von der Tafel entfernen"
+
+msgid "Safe day"
+msgstr "Sicherer Tag"
+
+msgid "Safety"
+msgstr "Sicherheit"
+
+msgid "Safety cross of %s"
+msgstr "Sicherheitskreuz %s"
+
+msgid "Settings of the board"
+msgstr "Einstellungen der Tafel"
+
+msgid "Start of the days without accident"
+msgstr "Beginn der unfallfreien Tage"
+
+msgid "Team QRQC boards"
+msgstr "QRQC-Teamtafeln"
+
+msgid "The GLPI group of the team, or leave empty and choose a location."
+msgstr "Die GLPI-Gruppe des Teams, oder leer lassen und einen Standort wählen."
+
+msgid "The accidents and incidents of the register at this location appear on the board."
+msgstr "Die Unfälle und Vorfälle des Registers an diesem Standort erscheinen auf der Tafel."
+
+msgid "The event is recorded in the register."
+msgstr "Das Ereignis ist im Register erfasst."
+
+msgid "This week"
+msgstr "Diese Woche"
+
+msgid "To start"
+msgstr "Zu starten"
+
+msgid "To validate"
+msgstr "Zu bestätigen"
+
+msgid "Used until a first accident is recorded; by default, the creation date of the board."
+msgstr "Gilt, bis ein erster Unfall erfasst ist; standardmäßig das Erstellungsdatum der Tafel."
+
+msgid "Week %1$d · %2$s to %3$s"
+msgstr "Woche %1$d · %2$s bis %3$s"
+
+msgid "Weeks"
+msgstr "Wochen"
+
+msgid "What happened, without any name"
+msgstr "Was passiert ist, ohne Namen"
+
+msgid "Who"
+msgstr "Wer"
+
+msgid "Your profile cannot view the nonconformities, which hold the actions of the team."
+msgstr "Ihr Profil kann die Abweichungen nicht sehen, die die Maßnahmen des Teams enthalten."
+
+msgid "day without accident"
+msgid_plural "days without accident"
+msgstr[0] "Tag ohne Unfall"
+msgstr[1] "Tage ohne Unfall"
+
+msgid "since the last accident, on %s"
+msgstr "seit dem letzten Unfall am %s"
+
+msgid "validate as a safe day"
+msgstr "als sicheren Tag bestätigen"
+
+msgctxt "QRQC action"
+msgid "By"
+msgstr "Bis"

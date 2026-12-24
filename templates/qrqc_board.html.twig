@@ -1,0 +1,44 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1832 : tableau QRQC d'une équipe, semaine par semaine. Bandeau (équipe, semaine, navigation), puis
+   les zones colorées. Aucune ressource externe : feuille de style du plugin, police de GLPI. Chaque formulaire
+   porte son jeton CSRF ; le serveur revérifie tous les droits. Voir QrqcBoard::showBoard(). #}
+{% set csrf = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
+<link rel="stylesheet" href="{{ css }}">
+<div id="grc-qrqc" class="grc-qrqc">
+   <header class="grc-qrqc-band">
+      <div class="grc-qrqc-band-title">
+         <h2 class="grc-qrqc-name">{{ board.name }}</h2>
+         {% if board.team %}<span class="grc-qrqc-team">{{ board.team }}</span>{% endif %}
+      </div>
+      <nav class="grc-qrqc-weeks" aria-label="{{ __('Weeks', 'grcmanager') }}">
+         <a class="grc-qrqc-btn grc-qrqc-btn-icon" href="{{ url.previous }}" aria-label="{{ __('Previous week', 'grcmanager') }}"><i class="ti ti-chevron-left" aria-hidden="true"></i></a>
+         <span class="grc-qrqc-week" aria-current="{{ week.is_current ? 'date' : 'false' }}">{{ __('Week %1$d · %2$s to %3$s', 'grcmanager')|format(week.number, week.from, week.to) }}</span>
+         <a class="grc-qrqc-btn grc-qrqc-btn-icon" href="{{ url.next }}" aria-label="{{ __('Next week', 'grcmanager') }}"><i class="ti ti-chevron-right" aria-hidden="true"></i></a>
+         {% if not week.is_current %}
+            <a class="grc-qrqc-btn" href="{{ url.current }}">{{ __('This week', 'grcmanager') }}</a>
+         {% endif %}
+      </nav>
+      {% block band_tools %}{% endblock %}
+      {% if board.can_edit %}
+         <a class="grc-qrqc-btn grc-qrqc-btn-icon" href="{{ board.form_url }}" aria-label="{{ __('Settings of the board', 'grcmanager') }}"><i class="ti ti-settings" aria-hidden="true"></i></a>
+      {% endif %}
+   </header>
+
+   <div class="grc-qrqc-grid">
+      {% include '@grcmanager/_qrqc_safety.html.twig' %}
+      {% include '@grcmanager/_qrqc_actions.html.twig' %}
+   </div>
+</div>

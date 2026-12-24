@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s reported on the QRQC board: %2$s"
+msgstr "%1$s reported on the QRQC board: %2$s"
+
+msgid "%d late"
+msgid_plural "%d late"
+msgstr[0] "%d late"
+msgstr[1] "%d late"
+
+msgid "A short weekly meeting of each team in front of one board: safety cross, actions and their progress, fed by the existing registers."
+msgstr "A short weekly meeting of each team in front of one board: safety cross, actions and their progress, fed by the existing registers."
+
+msgid "Accident"
+msgstr "Accident"
+
+msgid "Action decided at the QRQC board: %s"
+msgstr "Action decided at the QRQC board: %s"
+
+msgid "Actions of the team"
+msgstr "Actions of the team"
+
+msgid "Add an action"
+msgstr "Add an action"
+
+msgid "Alert: incident, near miss or dangerous situation"
+msgstr "Alert: incident, near miss or dangerous situation"
+
+msgid "Choose a group of your entities."
+msgstr "Choose a group of your entities."
+
+msgid "Choose a location of your entities."
+msgstr "Choose a location of your entities."
+
+msgid "Complete the record"
+msgstr "Complete the record"
+
+msgid "Create a board"
+msgstr "Create a board"
+
+msgid "Create one board per team, for a GLPI group or a location. On the board, validate each safe day in one click, and report an accident, a near miss or a dangerous situation: it is recorded in the register of work accidents and incidents, without any name, to be completed there. Follow the actions of the team (nonconformities) up to the verification of their effectiveness. Nothing is changed automatically."
+msgstr "Create one board per team, for a GLPI group or a location. On the board, validate each safe day in one click, and report an accident, a near miss or a dangerous situation: it is recorded in the register of work accidents and incidents, without any name, to be completed there. Follow the actions of the team (nonconformities) up to the verification of their effectiveness. Nothing is changed automatically."
+
+msgid "Dangerous situation"
+msgstr "Dangerous situation"
+
+msgid "Day"
+msgstr "Day"
+
+msgid "Day to come"
+msgstr "Day to come"
+
+msgid "E.g. Assembly line 2, Warehouse, Maintenance."
+msgstr "E.g. Assembly line 2, Warehouse, Maintenance."
+
+msgid "Follow"
+msgstr "Follow"
+
+msgid "Follow an existing nonconformity"
+msgstr "Follow an existing nonconformity"
+
+msgid "Give the name of the team."
+msgstr "Give the name of the team."
+
+msgid "Give the problem and the action."
+msgstr "Give the problem and the action."
+
+msgid "Gives each field team (production, logistics, maintenance, support) one board for its short QRQC meeting: safety, then the open actions, week after week, without copying data onto paper or into a separate file."
+msgstr "Gives each field team (production, logistics, maintenance, support) one board for its short QRQC meeting: safety, then the open actions, week after week, without copying data onto paper or into a separate file."
+
+msgid "ISO 45001, clauses 5.4 (consultation and participation of workers) and 10.2 (incident, nonconformity and corrective action)"
+msgstr "ISO 45001, clauses 5.4 (consultation and participation of workers) and 10.2 (incident, nonconformity and corrective action)"
+
+msgid "Move %1$s to: %2$s"
+msgstr "Move %1$s to: %2$s"
+
+msgid "Next week"
+msgstr "Next week"
+
+msgid "No board yet: create one for each team."
+msgstr "No board yet: create one for each team."
+
+msgid "No open action this week."
+msgstr "No open action this week."
+
+msgid "Only a past day or today can be validated."
+msgstr "Only a past day or today can be validated."
+
+msgid "Open a board"
+msgstr "Open a board"
+
+msgid "Open the board"
+msgstr "Open the board"
+
+msgid "Open the register of accidents and incidents"
+msgstr "Open the register of accidents and incidents"
+
+msgid "Previous week"
+msgstr "Previous week"
+
+msgid "QRQC board"
+msgid_plural "QRQC boards"
+msgstr[0] "QRQC board"
+msgstr[1] "QRQC boards"
+
+msgid "Remove %s from the board"
+msgstr "Remove %s from the board"
+
+msgid "Remove from the board"
+msgstr "Remove from the board"
+
+msgid "Safe day"
+msgstr "Safe day"
+
+msgid "Safety"
+msgstr "Safety"
+
+msgid "Safety cross of %s"
+msgstr "Safety cross of %s"
+
+msgid "Settings of the board"
+msgstr "Settings of the board"
+
+msgid "Start of the days without accident"
+msgstr "Start of the days without accident"
+
+msgid "Team QRQC boards"
+msgstr "Team QRQC boards"
+
+msgid "The GLPI group of the team, or leave empty and choose a location."
+msgstr "The GLPI group of the team, or leave empty and choose a location."
+
+msgid "The accidents and incidents of the register at this location appear on the board."
+msgstr "The accidents and incidents of the register at this location appear on the board."
+
+msgid "The event is recorded in the register."
+msgstr "The event is recorded in the register."
+
+msgid "This week"
+msgstr "This week"
+
+msgid "To start"
+msgstr "To start"
+
+msgid "To validate"
+msgstr "To validate"
+
+msgid "Used until a first accident is recorded; by default, the creation date of the board."
+msgstr "Used until a first accident is recorded; by default, the creation date of the board."
+
+msgid "Week %1$d · %2$s to %3$s"
+msgstr "Week %1$d · %2$s to %3$s"
+
+msgid "Weeks"
+msgstr "Weeks"
+
+msgid "What happened, without any name"
+msgstr "What happened, without any name"
+
+msgid "Who"
+msgstr "Who"
+
+msgid "Your profile cannot view the nonconformities, which hold the actions of the team."
+msgstr "Your profile cannot view the nonconformities, which hold the actions of the team."
+
+msgid "day without accident"
+msgid_plural "days without accident"
+msgstr[0] "day without accident"
+msgstr[1] "days without accident"
+
+msgid "since the last accident, on %s"
+msgstr "since the last accident, on %s"
+
+msgid "validate as a safe day"
+msgstr "validate as a safe day"
+
+msgctxt "QRQC action"
+msgid "By"
+msgstr "By"

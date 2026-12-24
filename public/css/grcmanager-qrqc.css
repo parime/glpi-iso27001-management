@@ -1,0 +1,524 @@
+/*
+ * -------------------------------------------------------------------------
+ * GLPI GRC Manager plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-grc-manager
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ *
+ * Issue #1832 : tableau QRQC d'équipe. Chargée par la page du tableau seulement. Police de GLPI, aucune
+ * ressource externe. Couleurs des zones : sécurité verte, objectifs bleus, performance jaune (texte
+ * sombre), actions gris anthracite, état d'esprit violet ; contrastes du texte d'au moins 4,5:1. Cibles
+ * tactiles de 44 px, mouvements réduits si le système le demande, une colonne sur téléphone.
+ */
+
+.grc-qrqc {
+    --qrqc-band: #1d2329;
+    --qrqc-safety: #007a38;
+    --qrqc-objectives: #0a5aac;
+    --qrqc-performance: #ffc20e;
+    --qrqc-actions: #30363d;
+    --qrqc-mood: #6a3d9a;
+    --qrqc-alert: #ffa31a;
+    --qrqc-accident: #d1231b;
+    --qrqc-ink: #1a1a1a;
+    --qrqc-radius: 10px;
+    --qrqc-target: 44px;
+    margin-bottom: 1rem;
+}
+
+/* Bandeau */
+.grc-qrqc-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--qrqc-radius);
+    background: var(--qrqc-band);
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.grc-qrqc-band-title {
+    display: flex;
+    flex-direction: column;
+    margin-right: auto;
+}
+
+.grc-qrqc-name {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+.grc-qrqc-team {
+    color: #d5dbe1;
+    font-size: 0.9rem;
+}
+
+.grc-qrqc-weeks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.grc-qrqc-week {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+/* Boutons du tableau (cibles de 44 px) */
+.grc-qrqc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: var(--qrqc-target);
+    min-width: var(--qrqc-target);
+    padding: 0.4rem 0.9rem;
+    border: 2px solid currentcolor;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.grc-qrqc-btn:hover,
+.grc-qrqc-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+    color: inherit;
+}
+
+.grc-qrqc-btn:focus-visible,
+.grc-qrqc-day:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--qrqc-ink);
+}
+
+.grc-qrqc-btn-icon {
+    padding: 0.4rem;
+}
+
+.grc-qrqc-btn-small {
+    min-height: var(--qrqc-target);
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+.grc-qrqc-btn-primary {
+    background: #fff;
+    color: var(--qrqc-ink);
+    border-color: #fff;
+}
+
+.grc-qrqc-btn-accident {
+    background: var(--qrqc-accident);
+    border-color: #fff;
+    color: #fff;
+}
+
+.grc-qrqc-btn-alert {
+    background: var(--qrqc-alert);
+    border-color: var(--qrqc-alert);
+    color: var(--qrqc-ink);
+}
+
+.grc-qrqc-btn-accident:hover,
+.grc-qrqc-btn-accident:focus-visible {
+    background: #a81b15;
+    color: #fff;
+}
+
+.grc-qrqc-btn-alert:hover,
+.grc-qrqc-btn-alert:focus-visible {
+    background: #ffb84d;
+    color: var(--qrqc-ink);
+}
+
+/* Grille des zones */
+.grc-qrqc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas: "safety actions";
+    gap: 1rem;
+    align-items: start;
+}
+
+.grc-qrqc-zone {
+    border-radius: var(--qrqc-radius);
+    padding: 1rem;
+    color: #fff;
+    min-width: 0;
+    scroll-margin-top: 5rem;
+}
+
+.grc-qrqc-zone.is-active {
+    outline: 5px solid #fff;
+    box-shadow: 0 0 0 9px var(--qrqc-band);
+}
+
+.grc-qrqc-zone-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+    color: inherit;
+}
+
+.grc-qrqc-zone-sub {
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.grc-qrqc-note {
+    margin: 0.75rem 0 0;
+}
+
+.grc-qrqc-zone a:not(.grc-qrqc-btn) {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.grc-qrqc-safety {
+    grid-area: safety;
+    background: var(--qrqc-safety);
+}
+
+.grc-qrqc-actions {
+    grid-area: actions;
+    background: var(--qrqc-actions);
+}
+
+/* Jours sans accident */
+.grc-qrqc-streak {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+}
+
+.grc-qrqc-streak-number {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.grc-qrqc-streak-since {
+    font-size: 0.9rem;
+}
+
+/* Croix de sécurité : 7 colonnes, lignes de 3, 3, 7, 7, 7, 3 et 1 jour */
+.grc-qrqc-cross {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(var(--qrqc-target), 3.4rem));
+    gap: 4px;
+    justify-content: center;
+    margin: 0 auto 0.75rem;
+}
+
+.grc-qrqc-cell {
+    aspect-ratio: 1;
+    min-height: var(--qrqc-target);
+}
+
+.grc-qrqc-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+    padding: 0;
+}
+
+button.grc-qrqc-day {
+    cursor: pointer;
+}
+
+.grc-qrqc-day.is-safe,
+.grc-qrqc-swatch.is-safe {
+    background: #fff;
+    color: var(--qrqc-ink);
+}
+
+.grc-qrqc-day.is-alert,
+.grc-qrqc-swatch.is-alert {
+    background: var(--qrqc-alert);
+    color: var(--qrqc-ink);
+}
+
+.grc-qrqc-day.is-accident,
+.grc-qrqc-swatch.is-accident {
+    background: var(--qrqc-accident);
+    color: #fff;
+}
+
+.grc-qrqc-day.is-open {
+    background: #005c2a;
+    color: #fff;
+    border: 2px dashed #fff;
+}
+
+.grc-qrqc-day.is-future {
+    background: #00682f;
+    color: #fff;
+    border: 2px dotted rgba(255, 255, 255, 0.55);
+    cursor: not-allowed;
+}
+
+.grc-qrqc-day.is-today {
+    box-shadow: 0 0 0 3px var(--qrqc-ink), 0 0 0 6px #fff;
+}
+
+.grc-qrqc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.75rem;
+}
+
+.grc-qrqc-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.grc-qrqc-swatch {
+    display: inline-block;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 3px;
+    border: 1px solid #fff;
+}
+
+.grc-qrqc-report {
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    padding-top: 0.75rem;
+}
+
+.grc-qrqc-report-fields {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.4rem 0.75rem;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.grc-qrqc-report-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.grc-qrqc-zone .form-control,
+.grc-qrqc-zone .form-select {
+    min-height: var(--qrqc-target);
+}
+
+/* Actions */
+.grc-qrqc-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: inherit;
+}
+
+.grc-qrqc-table th,
+.grc-qrqc-table td {
+    padding: 0.45rem 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    vertical-align: middle;
+    text-align: left;
+}
+
+.grc-qrqc-table th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.grc-qrqc-table tr.is-late td:first-child {
+    box-shadow: inset 4px 0 0 var(--qrqc-accident);
+}
+
+.grc-qrqc-progress {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.grc-qrqc-pie-bg {
+    fill: rgba(255, 255, 255, 0.18);
+    stroke: #fff;
+    stroke-width: 1;
+}
+
+.grc-qrqc-pie-fill {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 9;
+}
+
+.grc-qrqc-pill {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.grc-qrqc-pill.is-late {
+    background: var(--qrqc-accident);
+    color: #fff;
+}
+
+.grc-qrqc-add {
+    margin-top: 0.75rem;
+}
+
+.grc-qrqc-add summary {
+    list-style: none;
+}
+
+.grc-qrqc-add summary::-webkit-details-marker {
+    display: none;
+}
+
+.grc-qrqc-add-form,
+.grc-qrqc-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.4rem 0.75rem;
+    align-items: center;
+    margin-top: 0.6rem;
+}
+
+.grc-qrqc-owner {
+    grid-column: 1 / -1;
+}
+
+.grc-qrqc-owner .form-label,
+.grc-qrqc-owner label {
+    color: #fff;
+}
+
+.grc-qrqc-add-form > button,
+.grc-qrqc-link > button {
+    grid-column: 2;
+    justify-self: start;
+}
+
+/* Thème sombre de GLPI : bandeau et zones gardent leurs couleurs, la bordure les détache du fond. */
+[data-glpi-theme-dark="1"] .grc-qrqc-band,
+[data-glpi-theme-dark="1"] .grc-qrqc-zone {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+[data-glpi-theme-dark="1"] .grc-qrqc {
+    --qrqc-band: #11161b;
+}
+
+/* Tablette et téléphone : une colonne */
+@media (max-width: 991.98px) {
+    .grc-qrqc-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "safety" "actions";
+    }
+}
+
+@media (max-width: 575.98px) {
+    .grc-qrqc-zone {
+        padding: 0.75rem;
+    }
+
+    .grc-qrqc-cross {
+        grid-template-columns: repeat(7, minmax(var(--qrqc-target), 1fr));
+        gap: 3px;
+    }
+
+    .grc-qrqc-report-fields,
+    .grc-qrqc-add-form,
+    .grc-qrqc-link {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grc-qrqc-add-form > button,
+    .grc-qrqc-link > button {
+        grid-column: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .grc-qrqc-btn,
+    .grc-qrqc-day {
+        transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .grc-qrqc {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Téléphone : semaine sur une ligne, actions en cartes (libellé de colonne devant chaque valeur). */
+@media (max-width: 575.98px) {
+    .grc-qrqc-weeks {
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .grc-qrqc-week {
+        flex: 1;
+        text-align: center;
+        font-size: 0.95rem;
+    }
+
+    .grc-qrqc-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .grc-qrqc-table,
+    .grc-qrqc-table tbody,
+    .grc-qrqc-table tr,
+    .grc-qrqc-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .grc-qrqc-table tr {
+        padding: 0.5rem 0 0.5rem 0.6rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .grc-qrqc-table td {
+        border: 0;
+        padding: 0.2rem 0;
+    }
+
+    .grc-qrqc-table td[data-label]::before {
+        content: attr(data-label) " : ";
+        font-weight: 700;
+    }
+}

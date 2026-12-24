@@ -1,0 +1,43 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1832 : fiche d'un tableau QRQC d'équipe : nom, groupe GLPI ou lieu, date de départ des jours sans
+   accident. Voir QrqcBoard::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if board_url %}
+      <div class="col-12 mb-3">
+         <a class="btn btn-primary" href="{{ board_url }}"><i class="ti ti-layout-board me-1" aria-hidden="true"></i>{{ __('Open the board', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+   {{ fields.textField('name', item.fields['name'], __('Team', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. Assembly line 2, Warehouse, Maintenance.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('Group', 'groups_id', item.fields['groups_id'], _n('Group', 'Groups', 1), {
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(__('The GLPI group of the team, or leave empty and choose a location.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], _n('Location', 'Locations', 1), {
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(__('The accidents and incidents of the register at this location appear on the board.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('start_date', item.fields['start_date'], __('Start of the days without accident', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Used until a first accident is recorded; by default, the creation date of the board.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
+{% endblock %}

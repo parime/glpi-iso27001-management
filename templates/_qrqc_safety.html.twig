@@ -1,0 +1,80 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1832 (lot 1) : zone Sécurité du tableau QRQC. Croix du mois (jour sûr, alerte, accident, à valider,
+   futur), jours sans accident, et boutons qui créent une fiche du registre des accidents du travail, sans
+   aucun nom. Voir QrqcSafety::data(). #}
+{% set day_labels = {
+   'safe': __('Safe day', 'grcmanager'),
+   'alert': __('Alert: incident, near miss or dangerous situation', 'grcmanager'),
+   'accident': __('Accident', 'grcmanager'),
+   'open': __('To validate', 'grcmanager'),
+   'future': __('Day to come', 'grcmanager'),
+} %}
+<section id="grc-qrqc-zone-safety" class="grc-qrqc-zone grc-qrqc-safety" data-zone="safety" aria-labelledby="grc-qrqc-safety-title">
+   <h2 id="grc-qrqc-safety-title" class="grc-qrqc-zone-title"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Safety', 'grcmanager') }} <span class="grc-qrqc-zone-sub">{{ safety.month }}</span></h2>
+
+   {% if safety.streak is not null %}
+      <p class="grc-qrqc-streak">
+         <span class="grc-qrqc-streak-number">{{ safety.streak.days }}</span>
+         <span>{{ _n('day without accident', 'days without accident', safety.streak.days, 'grcmanager') }}<br>
+         <span class="grc-qrqc-streak-since">{{ (safety.streak.accident ? __('since the last accident, on %s', 'grcmanager') : __('since %s', 'grcmanager'))|format(safety.streak.since_label) }}</span></span>
+      </p>
+   {% endif %}
+
+   <form method="post" action="{{ action }}" class="grc-qrqc-cross-form">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+      <input type="hidden" name="week" value="{{ week.monday }}">
+      <div class="grc-qrqc-cross" role="group" aria-label="{{ __('Safety cross of %s', 'grcmanager')|format(safety.month) }}">
+         {% for row in safety.rows %}
+            {% for cell in row %}
+               {% if cell is null %}
+                  <span class="grc-qrqc-cell" aria-hidden="true"></span>
+               {% elseif safety.can_validate and cell.state in ['open', 'safe'] %}
+                  <button type="submit" name="safe_day" value="{{ cell.date }}" class="grc-qrqc-cell grc-qrqc-day is-{{ cell.state }}{{ cell.today ? ' is-today' : '' }}" aria-pressed="{{ cell.state == 'safe' ? 'true' : 'false' }}" aria-label="{{ cell.day }} : {{ day_labels[cell.state] }}{{ cell.state == 'open' ? ' (' ~ __('validate as a safe day', 'grcmanager') ~ ')' : '' }}" title="{{ day_labels[cell.state] }}">{{ cell.day }}</button>
+               {% else %}
+                  <span class="grc-qrqc-cell grc-qrqc-day is-{{ cell.state }}{{ cell.today ? ' is-today' : '' }}" title="{{ day_labels[cell.state] }}">{{ cell.day }}<span class="visually-hidden"> : {{ day_labels[cell.state] }}</span></span>
+               {% endif %}
+            {% endfor %}
+         {% endfor %}
+      </div>
+   </form>
+
+   <ul class="grc-qrqc-legend">
+      {% for state in ['safe', 'alert', 'accident'] %}
+         <li><span class="grc-qrqc-swatch is-{{ state }}" aria-hidden="true"></span>{{ day_labels[state] }} <strong>{{ safety.counts[state] }}</strong></li>
+      {% endfor %}
+   </ul>
+
+   {% if safety.can_report %}
+      <form method="post" action="{{ action }}" class="grc-qrqc-report">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+         <input type="hidden" name="week" value="{{ week.monday }}">
+         <div class="grc-qrqc-report-fields">
+            <label for="grc-qrqc-event-day">{{ __('Day', 'grcmanager') }}</label>
+            <input type="date" id="grc-qrqc-event-day" name="event_day" value="{{ safety.default_day }}" min="{{ safety.min_day }}" max="{{ safety.max_day }}" class="form-control">
+            <label for="grc-qrqc-event-name">{{ __('What happened, without any name', 'grcmanager') }}</label>
+            <input type="text" id="grc-qrqc-event-name" name="event_name" maxlength="255" class="form-control">
+         </div>
+         <div class="grc-qrqc-report-buttons">
+            <button type="submit" name="event" value="accident" class="grc-qrqc-btn grc-qrqc-btn-accident"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Accident', 'grcmanager') }}</button>
+            <button type="submit" name="event" value="near_miss" class="grc-qrqc-btn grc-qrqc-btn-alert"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Near miss', 'grcmanager') }}</button>
+            <button type="submit" name="event" value="dangerous" class="grc-qrqc-btn grc-qrqc-btn-alert"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Dangerous situation', 'grcmanager') }}</button>
+         </div>
+      </form>
+   {% endif %}
+   {% if safety.register_url %}
+      <p class="grc-qrqc-note"><a href="{{ safety.register_url }}">{{ __('Open the register of accidents and incidents', 'grcmanager') }}</a></p>
+   {% endif %}
+</section>
