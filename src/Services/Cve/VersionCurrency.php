@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Cve;
 
 use Config;
+use GlpiPlugin\Grcmanager\ActiveFleet;
 use GlpiPlugin\Grcmanager\CanonicalProduct;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Install\ParkCveSourcesTables as Tables;
@@ -349,7 +350,8 @@ final class VersionCurrency
                             ['AND' => ['glpi_items_softwareversions.itemtype' => \Computer::class]],
                         ]],
                     ],
-                    'WHERE'      => array_merge([
+                    // Issue #1818 : postes du parc actif seulement.
+                    'WHERE'      => ActiveFleet::restrict(array_merge([
                         'glpi_softwares.name'                          => $aliases,
                         'glpi_softwareversions.name'                   => $names,
                         'glpi_softwares.is_deleted'                    => 0,
@@ -358,7 +360,7 @@ final class VersionCurrency
                         'glpi_items_softwareversions.is_template_item' => 0,
                         'glpi_computers.is_deleted'                    => 0,
                         'glpi_computers.is_template'                   => 0,
-                    ], $entityWhere),
+                    ], $entityWhere), 'glpi_computers'),
                 ]) as $computer
             ) {
                 $name = trim((string) $computer['name']);

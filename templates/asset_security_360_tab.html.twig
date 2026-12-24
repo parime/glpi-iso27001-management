@@ -26,6 +26,19 @@
       </div>
    </div>
 
+   {% if outside_active_fleet is not null %}
+      {# Issue #1818 : actif hors des statuts du parc actif ; la vue reste complète, mais il n'est pas compté ailleurs. #}
+      <div class="alert alert-warning d-flex align-items-start gap-2" role="status" data-grc-active-fleet>
+         <i class="ti ti-filter-off fs-2" aria-hidden="true"></i>
+         <div>
+            {{ __('This asset is outside the active fleet (statuses: %s): it is not counted on the Asset security pages and in their indicators.', 'grcmanager')|format(outside_active_fleet.states|join(', ')) }}
+            {% if outside_active_fleet.url is not empty %}
+               <a href="{{ outside_active_fleet.url }}">{{ __('Change the active statuses', 'grcmanager') }}</a>
+            {% endif %}
+         </div>
+      </div>
+   {% endif %}
+
    <div class="card mb-3">
       <div class="card-body d-flex flex-wrap align-items-center gap-3">
          <span class="badge bg-{{ level.color }}-subtle text-{{ level.color }}-emphasis fs-3 px-3 py-2">

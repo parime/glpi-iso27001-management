@@ -180,15 +180,22 @@ final class ActiveFleet
      * glpi_items_softwareversions : les éléments d'un type sans statut ne sont pas filtrés.
      *
      * @param array<mixed> $where
-     * @param list<mixed> $itemtypes types d'actifs liés possibles
+     * @param list<mixed>|null $itemtypes types d'actifs liés possibles ; null : types qui portent des
+     *     logiciels ($CFG_GLPI['software_types'])
      * @return array<mixed>
      */
-    public static function restrictLinks(array $where, string $linkTable, array $itemtypes): array
-    {
+    public static function restrictLinks(
+        array $where,
+        string $linkTable = 'glpi_items_softwareversions',
+        ?array $itemtypes = null
+    ): array {
+        global $CFG_GLPI;
+
         $allowed = self::allowedStates();
         if ($allowed === null) {
             return $where;
         }
+        $itemtypes ??= (array) ($CFG_GLPI['software_types'] ?? []);
         $or = [];
         $filtered = [];
         foreach ($itemtypes as $itemtype) {

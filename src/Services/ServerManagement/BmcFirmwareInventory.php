@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\ServerManagement;
 
 use Computer;
+use GlpiPlugin\Grcmanager\ActiveFleet;
 use GlpiPlugin\Grcmanager\Install\ServerManagementTables as Tables;
 use GlpiPlugin\Grcmanager\ServerManagement;
 
@@ -192,7 +193,11 @@ final class BmcFirmwareInventory
             $DB->request([
                 'SELECT' => ['id', 'name', 'serial', 'entities_id'],
                 'FROM'   => Computer::getTable(),
-                'WHERE'  => ['is_deleted' => 0, 'is_template' => 0, 'OR' => $or],
+                // Issue #1818 : parc actif.
+                'WHERE'  => ActiveFleet::restrict(
+                    ['is_deleted' => 0, 'is_template' => 0, 'OR' => $or],
+                    Computer::getTable()
+                ),
             ]) as $row
         ) {
             $computer = [
