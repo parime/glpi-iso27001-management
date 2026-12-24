@@ -16,7 +16,7 @@
    front/config.php, jeton CSRF), réservée à qui peut créer des profils et a lui-même ces droits. #}
 <div class="card mb-3" id="grc-risk-profiles-config">
   <div class="card-body">
-    <h4><i class="ti ti-users-group me-1"></i>{{ __('Ready-made risk management profiles', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-users-group me-1"></i>{{ __('Ready-made risk management profiles', 'grcmanager') }}</h2>
     <p class="text-muted">{{ __('Create the GLPI profiles below in one click, then assign them to people from their user record (Administration > Users, Authorizations tab). Each profile only gets what its role needs; none of them gives access to the assets. Segregation of duties does not depend on the profile: the owner of a risk can never sign its acceptance.', 'grcmanager') }}</p>
     <div class="table-responsive">
       <table class="table table-sm table-vcenter" id="grc-risk-profiles">
@@ -25,7 +25,7 @@
             <th>{{ __('Profile') }}</th>
             <th>{{ __('Role', 'grcmanager') }}</th>
             <th>{{ __('Rights given', 'grcmanager') }}</th>
-            <th></th>
+            <th scope="col"><span class="visually-hidden">{{ __('Actions') }}</span></th>
           </tr>
         </thead>
         <tbody>

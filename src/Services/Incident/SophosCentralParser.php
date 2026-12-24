@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrValues;
+
 /**
  * Issue #850 : lecture des réponses des API de Sophos Central (Sophos Fusion APIs). Fonctions
  * pures, sans base ni réseau : chaque objet est ramené à un tableau de chaînes bornées ; un objet
@@ -41,7 +43,7 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
 final class SophosCentralParser
 {
     /** Longueur maximale gardée pour un champ texte. */
-    public const MAX_LENGTH = 1000;
+    public const MAX_LENGTH = EdrValues::MAX_LENGTH;
 
     /**
      * Catégories d'alertes proposées comme incidents de sécurité. La documentation donne la liste
@@ -90,15 +92,15 @@ final class SophosCentralParser
         if (!is_array($json)) {
             return null;
         }
-        $id = self::str($json, 'id');
+        $id = EdrValues::scalar($json, 'id');
         if ($id === '') {
             return null;
         }
 
         return [
             'id'          => $id,
-            'type'        => self::str($json, 'idType'),
-            'data_region' => self::str(self::arr($json, 'apiHosts'), 'dataRegion'),
+            'type'        => EdrValues::scalar($json, 'idType'),
+            'data_region' => EdrValues::scalar(EdrValues::arr($json, 'apiHosts'), 'dataRegion'),
         ];
     }
 
@@ -134,7 +136,7 @@ final class SophosCentralParser
         if (!is_array($json) || !isset($json['items']) || !is_array($json['items'])) {
             return null;
         }
-        $pages = self::arr($json, 'pages');
+        $pages = EdrValues::arr($json, 'pages');
         $next = $pages['nextKey'] ?? null;
         $total = $pages['items'] ?? null;
 
@@ -158,19 +160,19 @@ final class SophosCentralParser
      */
     public static function endpoint(array $item): ?array
     {
-        $id = self::str($item, 'id');
+        $id = EdrValues::scalar($item, 'id');
         if ($id === '') {
             return null;
         }
-        $health = self::arr($item, 'health');
+        $health = EdrValues::arr($item, 'health');
         $products = [];
         $agentVersion = '';
-        foreach (self::list($item, 'assignedProducts') as $product) {
+        foreach (EdrValues::items($item, 'assignedProducts') as $product) {
             if (!is_array($product)) {
                 continue;
             }
-            $code = self::str($product, 'code');
-            $version = self::str($product, 'version');
+            $code = EdrValues::scalar($product, 'code');
+            $version = EdrValues::scalar($product, 'version');
             if ($code === '') {
                 continue;
             }
@@ -183,17 +185,17 @@ final class SophosCentralParser
 
         return [
             'endpoint_id'       => mb_substr($id, 0, 64),
-            'computer_name'     => mb_substr(self::str($item, 'hostname'), 0, 255),
-            'serial'            => mb_substr(self::str($item, 'serialNumber'), 0, 255),
-            'os'                => mb_substr(self::str(self::arr($item, 'os'), 'name'), 0, 255),
-            'type'              => mb_substr(self::str($item, 'type'), 0, 16),
-            'health'            => self::health(self::str($health, 'overall')),
-            'threats_health'    => self::health(self::str(self::arr($health, 'threats'), 'status')),
-            'services_health'   => self::health(self::str(self::arr($health, 'services'), 'status')),
+            'computer_name'     => mb_substr(EdrValues::scalar($item, 'hostname'), 0, 255),
+            'serial'            => mb_substr(EdrValues::scalar($item, 'serialNumber'), 0, 255),
+            'os'                => mb_substr(EdrValues::scalar(EdrValues::arr($item, 'os'), 'name'), 0, 255),
+            'type'              => mb_substr(EdrValues::scalar($item, 'type'), 0, 16),
+            'health'            => self::health(EdrValues::scalar($health, 'overall')),
+            'threats_health'    => self::health(EdrValues::scalar(EdrValues::arr($health, 'threats'), 'status')),
+            'services_health'   => self::health(EdrValues::scalar(EdrValues::arr($health, 'services'), 'status')),
             'tamper_protection' => is_bool($tamper) ? $tamper : null,
             'agent_version'     => mb_substr($agentVersion, 0, 64),
             'products'          => mb_substr(implode(', ', $products), 0, 255),
-            'last_seen'         => self::str($item, 'lastSeenAt'),
+            'last_seen'         => EdrValues::scalar($item, 'lastSeenAt'),
         ];
     }
 
@@ -211,24 +213,24 @@ final class SophosCentralParser
      */
     public static function alert(array $item): ?array
     {
-        $id = self::str($item, 'id');
-        $category = self::str($item, 'category');
+        $id = EdrValues::scalar($item, 'id');
+        $category = EdrValues::scalar($item, 'category');
         if ($id === '' || !in_array($category, self::INCIDENT_CATEGORIES, true)) {
             return null;
         }
-        $agent = self::arr($item, 'managedAgent');
-        $person = self::arr($item, 'person');
-        $severity = strtolower(self::str($item, 'severity'));
+        $agent = EdrValues::arr($item, 'managedAgent');
+        $person = EdrValues::arr($item, 'person');
+        $severity = strtolower(EdrValues::scalar($item, 'severity'));
 
-        return self::bounded([
+        return EdrValues::bounded([
             'kind'           => 'alert',
             'alert_id'       => $id,
-            'detected_at'    => self::str($item, 'raisedAt'),
-            'title'          => self::str($item, 'description') ?: self::str($item, 'type'),
+            'detected_at'    => EdrValues::scalar($item, 'raisedAt'),
+            'title'          => EdrValues::scalar($item, 'description') ?: EdrValues::scalar($item, 'type'),
             'classification' => $category,
-            'hostname'       => self::str($agent, 'name'),
-            'agent_id'       => self::str($agent, 'id'),
-            'username'       => self::str($person, 'name'),
+            'hostname'       => EdrValues::scalar($agent, 'name'),
+            'agent_id'       => EdrValues::scalar($agent, 'id'),
+            'username'       => EdrValues::scalar($person, 'name'),
             'severity'       => in_array($severity, self::SEVERITIES, true) ? $severity : '',
             'tactic'         => '',
             'technique'      => '',
@@ -263,46 +265,5 @@ final class SophosCentralParser
     private static function health(string $value): string
     {
         return in_array($value, self::HEALTH_VALUES, true) ? $value : 'unknown';
-    }
-
-    /**
-     * @param array<string, string> $values
-     * @return array<string, string>
-     */
-    private static function bounded(array $values): array
-    {
-        return array_map(static fn (string $value): string => mb_substr($value, 0, self::MAX_LENGTH), $values);
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     * @return array<string, mixed>
-     */
-    private static function arr(array $data, string $key): array
-    {
-        $value = $data[$key] ?? null;
-
-        return is_array($value) ? $value : [];
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     * @return list<mixed>
-     */
-    private static function list(array $data, string $key): array
-    {
-        $value = $data[$key] ?? null;
-
-        return is_array($value) ? array_values($value) : [];
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     */
-    private static function str(array $data, string $key): string
-    {
-        $value = $data[$key] ?? null;
-
-        return is_scalar($value) ? trim((string) $value) : '';
     }
 }

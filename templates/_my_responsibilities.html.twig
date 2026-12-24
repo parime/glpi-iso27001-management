@@ -20,7 +20,7 @@
 {% set pending = mine.status != 'acknowledged' %}
 <div class="card mt-3 {{ pending ? 'border-warning' : 'border-success' }}" id="grc-my-responsibilities" data-status="{{ mine.status }}">
    <div class="card-header d-flex flex-wrap gap-2 align-items-center">
-      <h4 class="card-title me-auto"><i class="ti ti-users-group me-1"></i>{{ isms ? __('My responsibilities in the ISMS', 'grcmanager') : __('My responsibilities in the management system', 'grcmanager') }}</h4>
+      <h3 class="card-title me-auto"><i class="ti ti-users-group me-1"></i>{{ isms ? __('My responsibilities in the ISMS', 'grcmanager') : __('My responsibilities in the management system', 'grcmanager') }}</h3>
       {% if mine.status == 'acknowledged' %}
          <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Acknowledged on %s', 'grcmanager')|format(mine.last_date) }}</span>
       {% elseif mine.status == 'changed' %}

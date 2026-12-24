@@ -29,6 +29,11 @@
       </div>
    {% endif %}
    {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true, 'readonly': content_locked}) }}
+   {# Issue #1783 : code court, cherché par les lecteurs dans « Mes politiques ». #}
+   {{ fields.textField('code', item.fields['code'] ?? '', __('Code', 'grcmanager'), {
+      'additional_attributes': {'maxlength': code_max_length, 'placeholder': 'POL-SI-001'},
+      'add_field_html': hints.hint(__('Optional short reference, unique, for example POL-SI-001. The people who receive the policy can find it by this code in "My policies".', 'grcmanager')),
+   }) }}
    {# Issue #775 : procédure d'exploitation (A.5.37), classée par domaine. #}
    {{ fields.dropdownArrayField('category', category, categories, __('Category', 'grcmanager'), {
       'add_field_html': hints.hint(__('Choose "Operating procedure" for a documented procedure (backup, restore, updates...): it then appears in the register of operating procedures, with its domain.', 'grcmanager')),

@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Add a SentinelOne connection"
+msgstr "Ajouter une connexion SentinelOne"
+
+msgid "Add one connection per site or console that has its own API key: each one is read in turn, and a connection that fails does not stop the others."
+msgstr "Ajoutez une connexion par site ou par console qui a sa propre clé d'API : chacune est lue à son tour, et une connexion en échec n'arrête pas les autres."
+
+msgid "All the sites"
+msgstr "Tous les sites"
+
+msgid "Connection \"%1$s\": %2$s"
+msgstr "Connexion « %1$s » : %2$s"
+
+msgid "Delete the connection %s with its agents and vulnerabilities? The alerts already proposed stay to review. Nothing is changed in SentinelOne."
+msgstr "Supprimer la connexion %s avec ses agents et ses vulnérabilités ? Les alertes déjà proposées restent à vérifier. Rien n'est modifié dans SentinelOne."
+
+msgid "Free name shown on the vulnerabilities and in the messages of this connection. Empty: the console address."
+msgstr "Nom libre affiché sur les vulnérabilités et dans les messages de cette connexion. Vide : l'adresse de la console."
+
+msgid "Head office"
+msgstr "Siège"
+
+msgid "Never read yet"
+msgstr "Jamais lue"
+
+msgid "New SentinelOne connection"
+msgstr "Nouvelle connexion SentinelOne"
+
+msgid "No SentinelOne connection yet: add the first one below."
+msgstr "Aucune connexion SentinelOne pour l'instant : ajoutez la première ci-dessous."
+
+msgid "Only the vulnerabilities reported by this site are listed; the computers seen by other tools only are hidden."
+msgstr "Seules les vulnérabilités signalées par ce site sont listées ; les ordinateurs vus seulement par d'autres outils sont masqués."
+
+msgid "Read this connection automatically"
+msgstr "Lire cette connexion automatiquement"
+
+msgid "Read with errors"
+msgstr "Lue avec des erreurs"
+
+msgid "Rights checked for this connection"
+msgstr "Droits vérifiés pour cette connexion"
+
+msgid "SentinelOne connection deleted."
+msgstr "Connexion SentinelOne supprimée."
+
+msgid "SentinelOne site"
+msgstr "Site SentinelOne"
+
+msgid "Settings common to all the connections"
+msgstr "Réglages communs à toutes les connexions"
+
+msgid "Site name"
+msgstr "Nom du site"
+
+msgid "The automatic action reads every enabled connection every hour. A disabled connection keeps what was already read."
+msgstr "L'action automatique lit chaque connexion activée toutes les heures. Une connexion désactivée garde ce qui a déjà été lu."
+
+msgid "This connection no longer exists."
+msgstr "Cette connexion n'existe plus."
+
+msgid "Add a SentinelOne connection with its console address and API key, and turn it on, first."
+msgstr "Ajoutez d'abord une connexion SentinelOne avec l'adresse de sa console et sa clé d'API, puis activez-la."

@@ -20,10 +20,10 @@
 {% set action = config('root_doc') ~ '/plugins/grcmanager/front/config.php' %}
 <div class="card mb-3" id="grc-logapi-config">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-file-search"></i>{{ __('Read the log platforms directly (Graylog, Elastic / OpenSearch, Splunk)', 'grcmanager') }}
       <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
-    </h4>
+    </h2>
     <p class="small mb-2">
       <span class="text-secondary"><i class="ti ti-arrow-right me-1"></i>{{ __('Results in the menu: %s', 'grcmanager')|format(l.page_path) }}</span>
     </p>
@@ -52,7 +52,7 @@
     {% for p in l.platforms %}
       {% set f = 'logapi_' ~ p.platform %}
       <div class="border rounded p-3 mb-3" id="grc-logapi-{{ p.platform }}">
-        <h5 class="d-flex align-items-center flex-wrap gap-2">
+        <h3 class="h5 d-flex align-items-center flex-wrap gap-2">
           {{ p.label }}
           {% if p.configured %}
             <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-plug-connected me-1"></i>{{ __('Configured', 'grcmanager') }}</span>
@@ -66,7 +66,7 @@
               <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Last reading: %s', 'grcmanager')|format(p.last_read) }}</span>
             {% endif %}
           {% endif %}
-        </h5>
+        </h3>
         {% if p.last_error %}<p class="small text-danger mb-2"><i class="ti ti-alert-triangle me-1"></i>{{ p.last_error }}</p>{% endif %}
         <form method="post" action="{{ action }}" class="row g-2 align-items-end">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

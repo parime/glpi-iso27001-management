@@ -207,6 +207,8 @@ class MySpace extends CommonGLPI
             'horizon_days' => MySpaceRules::HORIZON_DAYS,
             // Issue #872 : signaler un risque (issue #1511 : avec le droit de signalement seulement).
             'report_url'   => ReportedRisk::canReportRisk() ? ReportedRisk::getMineURL() : '',
+            // Issue #1783 : « Mes politiques », bibliothèque des politiques reçues (toute session).
+            'library_url'  => PolicyLibrary::getSearchURL(),
             // Issue #618 : absences en cours où la personne décide pour le compte d'un titulaire.
             'delegations'  => Delegation::activeFor($usersId),
             // Issue #1414 : activités et rôles de la personne dans la matrice, à confirmer.

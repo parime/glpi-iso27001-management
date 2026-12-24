@@ -18,7 +18,7 @@
    au premier upgrade). #}
 <div class="card mb-3" id="grc-nvd-config">
   <div class="card-body">
-    <h4>{{ __('CVE enrichment (NVD)', 'grcmanager') }}</h4>
+    <h2 class="h4">{{ __('CVE enrichment (NVD)', 'grcmanager') }}</h2>
     <p class="text-muted">
       {{ __('Automatically retrieves the CVSS score, severity, description and patch links for each tracked CVE, from the public NVD (National Vulnerability Database). No data is ever invented: if the NVD hasn\'t analyzed a CVE yet, nothing is shown until it has.', 'grcmanager') }}
     </p>
@@ -38,7 +38,7 @@
       </div>
 
       {# Issue #160, phase 2 : tickets automatiques des vulnérabilités du parc. #}
-      <h5 class="mt-3">{{ __('Fleet vulnerability tickets', 'grcmanager') }}</h5>
+      <h3 class="h5 mt-3">{{ __('Fleet vulnerability tickets', 'grcmanager') }}</h3>
       <div class="form-check form-switch mb-2">
         <input class="form-check-input" type="checkbox" role="switch" id="park_tickets_enabled" name="park_tickets_enabled" value="1" {{ park_thresholds.enabled ? 'checked' : '' }}>
         <label class="form-check-label" for="park_tickets_enabled">{{ __('Automatically create a ticket for each vulnerability above a threshold', 'grcmanager') }}</label>
@@ -66,10 +66,16 @@
         </select>
         <div class="form-hint">{{ __('Per vulnerability: one ticket per CVE and per software, with the machines affected by that CVE only. A vulnerability already in an open ticket of its software gets no second ticket; open tickets keep their followups when the grouping changes.', 'grcmanager') }}</div>
       </div>
+      {# Issue #1794 : nombre maximal d'éléments (machines) liés à un ticket. #}
+      <div class="mb-2" style="max-width: 320px;">
+        <label class="form-label" for="park_ticket_max_items"><i class="ti ti-link me-1"></i>{{ __('Machines linked to a ticket, at most', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="park_ticket_max_items" name="park_ticket_max_items" min="1" max="{{ max_items_bound }}" step="1" value="{{ max_items }}" required>
+        <div class="form-hint">{{ __('Between 1 and %1$d, %2$d by default. The ticket always states the total number of affected machines; beyond this number, the other machines are listed on the Fleet vulnerabilities page only. Machines added by hand count too.', 'grcmanager')|format(max_items_bound, default_max_items) }}</div>
+      </div>
       <div class="form-hint mb-2">{{ __('A single open ticket per software, detailing its vulnerabilities and linked to the affected machines. At most %d tickets are created per run, most severe first. A followup is added when a new vulnerability exceeds the thresholds, when more machines are affected, when a vulnerability becomes actively exploited, or when no machine is vulnerable anymore. The ticket is never closed and its priority never changed automatically.', 'grcmanager')|format(max_tickets) }}</div>
 
       {# Issue #601 : délais de correction des vulnérabilités du parc, par niveau. #}
-      <h5 class="mt-4" id="grc-remediation-settings"><i class="ti ti-calendar-time me-1"></i>{{ __('Vulnerability remediation deadlines', 'grcmanager') }}</h5>
+      <h3 class="h5 mt-4" id="grc-remediation-settings"><i class="ti ti-calendar-time me-1"></i>{{ __('Vulnerability remediation deadlines', 'grcmanager') }}</h3>
       <p class="text-muted mb-2">{{ __('How many days the team has to fix a vulnerability of the fleet, by level (ISO 27001 A.8.8). The fleet vulnerabilities page, the dashboard cards and the report by email then show the due dates, the overdue vulnerabilities and the share fixed on time.', 'grcmanager') }}</p>
       <div class="form-check form-switch mb-2">
         <input class="form-check-input" type="checkbox" role="switch" id="park_sla_enabled" name="park_sla_enabled" value="1" {{ remediation_settings.enabled ? 'checked' : '' }}>
@@ -100,7 +106,7 @@
       <div class="form-hint mb-2">{{ __('The deadline runs from the first detection of the vulnerability. A vulnerability covered by an approved waiver in progress follows the end date of the waiver, and becomes overdue again when it expires. Tickets show the due date, but their priority and status are never changed.', 'grcmanager') }}</div>
 
       {# Issue #485 : rapport des vulnérabilités du parc par e-mail. #}
-      <h5 class="mt-4"><i class="ti ti-mail-bolt me-1"></i>{{ __('Fleet vulnerability report by email', 'grcmanager') }}</h5>
+      <h3 class="h5 mt-4"><i class="ti ti-mail-bolt me-1"></i>{{ __('Fleet vulnerability report by email', 'grcmanager') }}</h3>
       <p class="text-muted mb-2">{{ __('A regular email listing the vulnerabilities of the fleet that are exploited, likely to be exploited, critical or high. Its subject shows the urgency at a glance, for instance "[URGENT] 2 actively exploited vulnerabilities, 14 machines exposed".', 'grcmanager') }}</p>
       <div class="d-flex flex-wrap gap-3 mb-2">
         <div style="max-width: 260px;">

@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Machines linked to a ticket, at most"
+msgstr "Máquinas vinculadas a um chamado, no máximo"
+
+msgid "Between 1 and %1$d, %2$d by default. The ticket always states the total number of affected machines; beyond this number, the other machines are listed on the Fleet vulnerabilities page only. Machines added by hand count too."
+msgstr "Entre 1 e %1$d, %2$d por padrão. O chamado sempre informa o número total de máquinas afetadas; acima desse número, as demais máquinas aparecem apenas na página Vulnerabilidades do parque. As máquinas adicionadas manualmente também contam."
+
+msgid "Ticket opened by the fleet vulnerability watch. Affected machines are linked to the ticket (%d at most); the full list is on"
+msgstr "Chamado aberto pela vigilância de vulnerabilidades do parque. As máquinas afetadas estão vinculadas ao chamado (%d no máximo); a lista completa está em"

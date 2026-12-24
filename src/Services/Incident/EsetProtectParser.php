@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrValues;
+
 /**
  * Issue #850 : lecture des réponses d'ESET Connect (ESET PROTECT). Fonctions pures, sans base ni
  * réseau : chaque objet est ramené à un tableau de chaînes bornées ; un objet sans identifiant est
@@ -42,7 +44,7 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
 final class EsetProtectParser
 {
     /** Longueur maximale gardée pour un champ texte. */
-    public const MAX_LENGTH = 1000;
+    public const MAX_LENGTH = EdrValues::MAX_LENGTH;
 
     /** Clé de la liste dans la réponse de chaque lecture. */
     public const LIST_KEYS = ['devices' => 'devices', 'detections' => 'detections'];
@@ -133,31 +135,31 @@ final class EsetProtectParser
      */
     public static function device(array $item): ?array
     {
-        $uuid = self::str($item, 'uuid');
+        $uuid = EdrValues::scalar($item, 'uuid');
         if ($uuid === '') {
             return null;
         }
         $serial = '';
-        foreach (self::list($item, 'hardwareProfiles') as $profile) {
+        foreach (EdrValues::items($item, 'hardwareProfiles') as $profile) {
             if (is_array($profile)) {
-                $serial = self::str(self::arr($profile, 'bios'), 'serialNumber');
+                $serial = EdrValues::scalar(EdrValues::arr($profile, 'bios'), 'serialNumber');
                 if ($serial !== '') {
                     break;
                 }
             }
         }
         $components = [];
-        foreach (self::list($item, 'deployedComponents') as $component) {
+        foreach (EdrValues::items($item, 'deployedComponents') as $component) {
             if (!is_array($component)) {
                 continue;
             }
-            $name = self::str($component, 'displayName') ?: self::str($component, 'name');
+            $name = EdrValues::scalar($component, 'displayName') ?: EdrValues::scalar($component, 'name');
             if ($name !== '') {
-                $components[] = trim($name . ' ' . self::str(self::arr($component, 'version'), 'name'));
+                $components[] = trim($name . ' ' . EdrValues::scalar(EdrValues::arr($component, 'version'), 'name'));
             }
         }
-        $displayName = self::str($item, 'displayName');
-        $hostname = self::str($item, 'systemHostname');
+        $displayName = EdrValues::scalar($item, 'displayName');
+        $hostname = EdrValues::scalar($item, 'systemHostname');
         $problems = $item['functionalityProblemCount'] ?? 0;
 
         return [
@@ -165,14 +167,18 @@ final class EsetProtectParser
             'computer_name' => mb_substr($hostname !== '' ? $hostname : $displayName, 0, 255),
             'display_name'  => mb_substr($displayName, 0, 255),
             'serial'        => mb_substr($serial, 0, 255),
-            'os'            => mb_substr(self::str(self::arr($item, 'operatingSystem'), 'displayName'), 0, 255),
-            'functionality' => self::FUNCTIONALITY[self::str($item, 'functionalityStatus')] ?? 'unknown',
+            'os'            => mb_substr(
+                EdrValues::scalar(EdrValues::arr($item, 'operatingSystem'), 'displayName'),
+                0,
+                255
+            ),
+            'functionality' => self::FUNCTIONALITY[EdrValues::scalar($item, 'functionalityStatus')] ?? 'unknown',
             'problems'      => is_int($problems) || (is_string($problems) && ctype_digit($problems))
                 ? max(0, (int) $problems) : 0,
-            'enrollment'    => self::ENROLLMENT[self::str($item, 'enrollmentStatus')] ?? 'unknown',
+            'enrollment'    => self::ENROLLMENT[EdrValues::scalar($item, 'enrollmentStatus')] ?? 'unknown',
             'muted'         => ($item['isMuted'] ?? false) === true,
             'components'    => mb_substr(implode(', ', $components), 0, 255),
-            'last_sync'     => self::str($item, 'lastSyncTime'),
+            'last_sync'     => EdrValues::scalar($item, 'lastSyncTime'),
         ];
     }
 
@@ -189,9 +195,9 @@ final class EsetProtectParser
      */
     public static function detection(array $item): ?array
     {
-        $uuid = self::str($item, 'uuid');
-        $category = self::str($item, 'category');
-        $severity = self::str($item, 'severityLevel');
+        $uuid = EdrValues::scalar($item, 'uuid');
+        $category = EdrValues::scalar($item, 'category');
+        $severity = EdrValues::scalar($item, 'severityLevel');
         if (
             $uuid === ''
             || in_array($severity, self::IGNORED_SEVERITIES, true)
@@ -199,35 +205,35 @@ final class EsetProtectParser
         ) {
             return null;
         }
-        $context = self::arr($item, 'context');
-        $network = self::arr($item, 'networkCommunication');
+        $context = EdrValues::arr($item, 'context');
+        $network = EdrValues::arr($item, 'networkCommunication');
         $shortCategory = str_starts_with($category, self::CATEGORY_PREFIX)
             ? strtolower(substr($category, strlen(self::CATEGORY_PREFIX))) : '';
-        $typeName = self::str($item, 'typeName');
-        $displayName = self::str($item, 'displayName');
-        $object = self::str($item, 'objectName');
+        $typeName = EdrValues::scalar($item, 'typeName');
+        $displayName = EdrValues::scalar($item, 'displayName');
+        $object = EdrValues::scalar($item, 'objectName');
 
-        return self::bounded([
+        return EdrValues::bounded([
             'kind'           => 'alert',
             'alert_id'       => $uuid,
-            'detected_at'    => self::str($item, 'occurTime'),
+            'detected_at'    => EdrValues::scalar($item, 'occurTime'),
             'title'          => trim($displayName . ($object !== '' && $displayName !== '' ? ' : ' . $object : ''))
                 ?: ($typeName !== '' ? $typeName : $uuid),
             'classification' => $shortCategory !== '' && $shortCategory !== 'unspecified'
                 ? $shortCategory : $typeName,
             'hostname'       => '',
-            'agent_id'       => self::str($context, 'deviceUuid'),
-            'username'       => self::str($context, 'userName'),
+            'agent_id'       => EdrValues::scalar($context, 'deviceUuid'),
+            'username'       => EdrValues::scalar($context, 'userName'),
             'severity'       => self::SEVERITIES[$severity] ?? '',
             'tactic'         => '',
             'technique'      => '',
             'command_line'   => '',
-            'sha256'         => self::str($item, 'objectHashSha256'),
+            'sha256'         => EdrValues::scalar($item, 'objectHashSha256'),
             'md5'            => '',
-            'file_name'      => self::str(self::arr($context, 'process'), 'path') ?: $object,
-            'ip'             => self::str($network, 'remoteIpAddress'),
+            'file_name'      => EdrValues::scalar(EdrValues::arr($context, 'process'), 'path') ?: $object,
+            'ip'             => EdrValues::scalar($network, 'remoteIpAddress'),
             'domain'         => '',
-            'url'            => self::str($item, 'objectUrl'),
+            'url'            => EdrValues::scalar($item, 'objectUrl'),
             'console_url'    => '',
             'status'         => '',
         ]);
@@ -238,53 +244,6 @@ final class EsetProtectParser
      */
     public static function apiDate(string $date): string
     {
-        try {
-            $value = new \DateTimeImmutable($date, new \DateTimeZone('UTC'));
-        } catch (\Exception) {
-            $value = new \DateTimeImmutable('@0');
-        }
-
-        return $value->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z');
-    }
-
-    /**
-     * @param array<string, string> $values
-     * @return array<string, string>
-     */
-    private static function bounded(array $values): array
-    {
-        return array_map(static fn (string $value): string => mb_substr($value, 0, self::MAX_LENGTH), $values);
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     * @return array<string, mixed>
-     */
-    private static function arr(array $data, string $key): array
-    {
-        $value = $data[$key] ?? null;
-
-        return is_array($value) ? $value : [];
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     * @return list<mixed>
-     */
-    private static function list(array $data, string $key): array
-    {
-        $value = $data[$key] ?? null;
-
-        return is_array($value) ? array_values($value) : [];
-    }
-
-    /**
-     * @param array<string, mixed> $data
-     */
-    private static function str(array $data, string $key): string
-    {
-        $value = $data[$key] ?? null;
-
-        return is_scalar($value) ? trim((string) $value) : '';
+        return EdrValues::utc($date);
     }
 }

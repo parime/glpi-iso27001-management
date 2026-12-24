@@ -75,4 +75,27 @@ final class PolicyLifecycle
     {
         return self::requiresApprovalDate($status) && trim((string) $approvalDate) === '';
     }
+
+    /**
+     * Issue #1783 : politique retirée (archivée). Elle n'est plus à lire ni remise à son public ; les
+     * confirmations déjà données restent en historique.
+     */
+    public static function isWithdrawn(?string $status): bool
+    {
+        return $status === self::STATUS_ARCHIVED;
+    }
+
+    /**
+     * Issue #1783 : une version approuvée est-elle en vigueur ? Approuvée, ou brouillon d'une nouvelle
+     * version qui garde le texte figé de la dernière approbation. Jamais une politique retirée, jamais
+     * un premier brouillon.
+     */
+    public static function hasApprovedVersion(?string $status, ?string $approvedText): bool
+    {
+        if (self::isWithdrawn($status)) {
+            return false;
+        }
+
+        return $status === self::STATUS_APPROVED || $approvedText !== null;
+    }
 }

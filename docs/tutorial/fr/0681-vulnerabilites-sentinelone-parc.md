@@ -24,3 +24,9 @@ logiciels. Sans connecteur, rien de ce qui suit n'apparaît.
 7. Quand SentinelOne ne signale plus la vulnérabilité, la ligne passe corrigée et quitte la liste ;
    le résumé compte les corrections des 90 derniers jours. Si elle revient, la ligne est rouverte
    avec sa date de première détection d'origine.
+8. **Plusieurs sites** (issue #1797) : si chaque site a sa propre clé d'API SentinelOne, cliquez
+   sur **Ajouter une connexion SentinelOne** dans la carte du connecteur, pour chaque site : nom du
+   site, adresse de la console, clé d'API, entité GLPI des alertes sans ordinateur reconnu, puis
+   **Tester la connexion**. Chaque connexion montre la date et l'état de sa dernière lecture ; une
+   connexion en échec n'empêche pas la lecture des autres. Dès deux connexions, le cadre ci-dessus
+   propose un filtre **Site SentinelOne**.

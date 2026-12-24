@@ -17,7 +17,7 @@
    se règle dans la page « Appétence et tolérance au risque ». #}
 <div class="card mb-3" id="grc-risk-taxonomy-config">
   <div class="card-body">
-    <h4><i class="ti ti-sitemap me-1"></i>{{ __('Risk taxonomy', 'grcmanager') }}</h4>
+    <h2 class="h4"><i class="ti ti-sitemap me-1"></i>{{ __('Risk taxonomy', 'grcmanager') }}</h2>
     <p class="text-muted">
       {{ __('Organise the risk register as a tree: the built-in families, the families you add (strategic, financial, compliance, fraud, reputation...) and their sub-categories, on up to %d levels. Appetite and tolerance are then set for each category, and inherited by its sub-categories.', 'grcmanager')|format(taxonomy_max_depth) }}
       <i class="ti ti-gauge ms-1 me-1" aria-hidden="true"></i>{{ __('The appetite of each category is set in the Risks menu, page "Risk appetite and tolerance".', 'grcmanager') }}

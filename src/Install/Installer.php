@@ -1586,6 +1586,9 @@ final class Installer
         $this->installAcnTables($keySign, $charset, $collation);
         $this->installParkRemediationTables($keySign, $charset, $collation);
         $this->installSentinelOneTables($keySign, $charset, $collation);
+        // Issue #1797 : connexions SentinelOne (une par site), après les tables qu'elles rattachent.
+        SentinelOneConnectionTables::install($keySign, $charset, $collation);
+        SentinelOneConnectionTables::migrate($migration);
         $this->installEndOfLifeTables($keySign, $charset, $collation);
         $this->installManagementReviewDossierTables($keySign, $charset, $collation);
         // Issue #776 : scénarios de crise sécurité de l'information (ajoutés à la demande, par entité).
@@ -5139,6 +5142,7 @@ final class Installer
                 `computers_id` int {$keySign} NOT NULL DEFAULT 0,
                 `entities_id` int {$keySign} NOT NULL DEFAULT 0,
                 `is_recursive` tinyint NOT NULL DEFAULT 0,
+                `plugin_grcmanager_sentineloneconnections_id` int {$keySign} NOT NULL DEFAULT 0,
                 `data` longtext COMMENT 'Champs lus dans l API (JSON), jamais modifies',
                 `status` varchar(10) NOT NULL DEFAULT 'pending' COMMENT 'pending, imported, ignored',
                 `plugin_grcmanager_securityincidents_id` int {$keySign} NOT NULL DEFAULT 0,
@@ -5149,7 +5153,8 @@ final class Installer
                 UNIQUE KEY `external_id` (`external_id`),
                 KEY `status` (`status`),
                 KEY `entities_id` (`entities_id`),
-                KEY `computers_id` (`computers_id`)
+                KEY `computers_id` (`computers_id`),
+                KEY `plugin_grcmanager_sentineloneconnections_id` (`plugin_grcmanager_sentineloneconnections_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
         if (!$DB->tableExists(self::SENTINELONE_AGENTS_TABLE)) {
@@ -5164,10 +5169,12 @@ final class Installer
                 `last_active` timestamp NULL DEFAULT NULL,
                 `computers_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Par numero de serie ou nom exact',
                 `entities_id` int {$keySign} NOT NULL DEFAULT 0,
+                `plugin_grcmanager_sentineloneconnections_id` int {$keySign} NOT NULL DEFAULT 0,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `agent_id` (`agent_id`),
-                KEY `computers_id` (`computers_id`)
+                KEY `computers_id` (`computers_id`),
+                KEY `plugin_grcmanager_sentineloneconnections_id` (`plugin_grcmanager_sentineloneconnections_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
         if (!$DB->tableExists(self::SENTINELONE_VULNERABILITIES_TABLE)) {
@@ -5182,11 +5189,13 @@ final class Installer
                 `score` decimal(3,1) DEFAULT NULL,
                 `severity` varchar(20) NOT NULL DEFAULT '',
                 `computers_id` int {$keySign} NOT NULL DEFAULT 0,
+                `plugin_grcmanager_sentineloneconnections_id` int {$keySign} NOT NULL DEFAULT 0,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `unicity` (`unicity`),
                 KEY `cve_id` (`cve_id`),
-                KEY `computers_id` (`computers_id`)
+                KEY `computers_id` (`computers_id`),
+                KEY `plugin_grcmanager_sentineloneconnections_id` (`plugin_grcmanager_sentineloneconnections_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
     }
@@ -5209,6 +5218,13 @@ final class Installer
                 `date_level` date DEFAULT NULL COMMENT 'Niveau actuel constate depuis',
                 `previous_due` date DEFAULT NULL COMMENT 'Echeance connue avant le dernier changement de niveau',
                 `entities` text COMMENT 'Entites des machines touchees (JSON)',
+                `date_observed` timestamp NULL DEFAULT NULL COMMENT 'Dernier constat (date et heure)',
+                `scope` mediumtext COMMENT 'Versions, systemes et machines du dernier constat (JSON)',
+                `fix_confirmed` tinyint NOT NULL DEFAULT 0 COMMENT 'Correction confirmee par l inventaire',
+                `date_gone` date DEFAULT NULL COMMENT 'Disparue, correction non confirmee depuis',
+                `date_closed` date DEFAULT NULL COMMENT 'Close : la source ne vise plus la version',
+                `regressions` int NOT NULL DEFAULT 0,
+                `date_regression` date DEFAULT NULL,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -6460,6 +6476,7 @@ final class Installer
         $migration->dropTable(self::SENTINELONE_ALERTS_TABLE);
         $migration->dropTable(self::SENTINELONE_AGENTS_TABLE);
         $migration->dropTable(self::SENTINELONE_VULNERABILITIES_TABLE);
+        SentinelOneConnectionTables::uninstall($migration);
         $migration->dropTable(self::SECURITY_INCIDENT_TEAMS_TABLE);
         $migration->dropTable(self::SECURITY_INCIDENT_TASKS_TABLE);
         $migration->dropTable(self::SECURITY_INCIDENTS_TICKETS_TABLE);

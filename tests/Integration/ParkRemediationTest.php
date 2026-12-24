@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\Install\ParkRemediationConfirmationTables;
 use GlpiPlugin\Grcmanager\NotificationTargetVulnerabilityDigest;
 use GlpiPlugin\Grcmanager\ParkRemediation;
 use GlpiPlugin\Grcmanager\ParkVulnerability;
@@ -53,6 +54,8 @@ final class ParkRemediationTest extends GrcmanagerIntegrationTestCase
 
     private int $productId = 0;
 
+    private int $softwareId = 0;
+
     /** @var list<int> */
     private array $computers = [];
 
@@ -86,7 +89,8 @@ final class ParkRemediationTest extends GrcmanagerIntegrationTestCase
 
         $this->entityId = $this->createTestEntity(0, 'PhpUnit remediation ' . random_int(1000, 9999));
         $name = 'PhpUnitRemediation Viewer ' . random_int(1000, 9999);
-        $softwareId = (int) (new \Software())->add(['name' => $name, 'entities_id' => $this->entityId]);
+        $this->softwareId = (int) (new \Software())->add(['name' => $name, 'entities_id' => $this->entityId]);
+        $softwareId = $this->softwareId;
         $versionId = (int) (new \SoftwareVersion())->add([
             'name' => '4.0', 'softwares_id' => $softwareId, 'entities_id' => $this->entityId,
         ]);
@@ -114,6 +118,40 @@ final class ParkRemediationTest extends GrcmanagerIntegrationTestCase
         ParkVulnerabilitySync::storeKev([
             self::KEV => ['date_added' => '2026-10-01', 'due_date' => '2026-10-22', 'ransomware' => false],
         ]);
+    }
+
+    /**
+     * Les deux machines passent à une autre version du logiciel, qui porte les CVE données.
+     *
+     * @param list<string> $cves
+     */
+    private function moveFleetTo(string $version, array $cves): void
+    {
+        global $DB;
+
+        $versionId = (int) (new \SoftwareVersion())->add([
+            'name' => $version, 'softwares_id' => $this->softwareId, 'entities_id' => $this->entityId,
+        ]);
+        $DB->update(
+            'glpi_items_softwareversions',
+            ['softwareversions_id' => $versionId],
+            ['itemtype' => \Computer::class, 'items_id' => $this->computers]
+        );
+        ParkVulnerabilitySync::replaceParkCves($this->productId, $version, $cves);
+    }
+
+    /**
+     * Les machines deviennent inventoriées par un agent, avec ce dernier inventaire.
+     */
+    private function inventoryFleet(string $lastInventory): void
+    {
+        global $DB;
+
+        $DB->update(
+            'glpi_computers',
+            ['is_dynamic' => 1, 'last_inventory_update' => $lastInventory],
+            ['id' => $this->computers]
+        );
     }
 
     private function classifyFirstComputerHigh(): void
@@ -226,10 +264,12 @@ final class ParkRemediationTest extends GrcmanagerIntegrationTestCase
         $this->assertNotSame('', $rows[self::KEV]['remediation']['badge']['label']);
         $this->assertSame('bg-red text-white', $rows[self::KEV]['remediation']['badge']['class']);
 
-        // La version corrigée ne porte plus la CVE élevée : corrigée le 25, dans les délais.
-        ParkVulnerabilitySync::replaceParkCves($this->productId, '4.0', [self::KEV, self::CRITICAL, self::LOW]);
+        // Les machines passent à une version qui ne porte plus la CVE élevée : corrigée le 25, dans
+        // les délais (machines saisies à la main : la donnée de GLPI suffit à la confirmer).
+        $this->moveFleetTo('4.1', [self::KEV, self::CRITICAL, self::LOW]);
         ParkRemediation::sync('2026-10-25');
         $this->assertSame('2026-10-25', $this->ourRecords()[self::HIGH]['date_fixed']);
+        $this->assertSame(1, $this->ourRecords()[self::HIGH]['fix_confirmed']);
         $this->assertArrayNotHasKey(self::HIGH, $this->ourRows('2026-10-25'));
 
         $indicators = $this->ourIndicators('2026-10-25');
@@ -251,6 +291,95 @@ final class ParkRemediationTest extends GrcmanagerIntegrationTestCase
         } finally {
             $_SESSION['glpiactiveentities'] = $active;
         }
+    }
+
+    public function testConfirmationColumnsMigrationIsReplayable(): void
+    {
+        global $DB;
+
+        $columns = [
+            'date_observed', 'scope', 'fix_confirmed', 'date_gone', 'date_closed', 'regressions', 'date_regression',
+        ];
+        ParkRemediationConfirmationTables::migrate(new \Migration(PLUGIN_GRCMANAGER_VERSION));
+        foreach ($columns as $column) {
+            $this->assertTrue($DB->fieldExists(ParkRemediationConfirmationTables::TABLE, $column), $column);
+        }
+    }
+
+    public function testSourceNoLongerListingTheInstalledVersionClosesWithoutFix(): void
+    {
+        $this->fleet();
+        ParkRemediation::sync('2026-10-01');
+
+        // La version 4.0 est toujours installée, mais la source ne lui associe plus la CVE élevée.
+        ParkVulnerabilitySync::replaceParkCves($this->productId, '4.0', [self::KEV, self::CRITICAL, self::LOW]);
+        ParkRemediation::sync('2026-10-05');
+        $record = $this->ourRecords()[self::HIGH];
+        $this->assertSame('2026-10-05', $record['date_closed']);
+        $this->assertNull($record['date_fixed'], 'Rien n\'a été corrigé.');
+
+        $indicators = $this->ourIndicators('2026-10-05');
+        $this->assertSame(3, $indicators['open']);
+        $this->assertSame(0, $indicators['fixed']);
+        $this->assertSame(0, $indicators['unconfirmed']);
+    }
+
+    public function testAgentInventoryConfirmsTheFixThenARegressionIsFlagged(): void
+    {
+        $today = date('Y-m-d');
+        $this->fleet();
+        $this->inventoryFleet(date('Y-m-d H:i:s', time() - DAY_TIMESTAMP));
+        ParkRemediation::sync($today);
+
+        // Plus trouvée, mais aucun inventaire des machines depuis le constat : à confirmer.
+        $this->moveFleetTo('4.1', [self::KEV, self::CRITICAL, self::LOW]);
+        ParkRemediation::sync($today);
+        $record = $this->ourRecords()[self::HIGH];
+        $this->assertNull($record['date_fixed']);
+        $this->assertSame($today, $record['date_gone']);
+        $indicators = $this->ourIndicators($today);
+        $this->assertSame(4, $indicators['open'], 'Toujours ouverte tant que rien ne le confirme.');
+        $this->assertSame(1, $indicators['unconfirmed']);
+
+        // Les agents remontent un inventaire après le constat : correction confirmée.
+        $this->inventoryFleet(date('Y-m-d H:i:s', time() + MINUTE_TIMESTAMP));
+        ParkRemediation::sync($today);
+        $record = $this->ourRecords()[self::HIGH];
+        $this->assertSame($today, $record['date_fixed']);
+        $this->assertSame(1, $record['fix_confirmed']);
+        $this->assertNull($record['date_gone']);
+        $this->assertSame(0, $this->ourIndicators($today)['unconfirmed']);
+
+        // La version vulnérable revient : régression.
+        $this->moveFleetTo('4.2', self::ALL);
+        ParkRemediation::sync($today);
+        $record = $this->ourRecords()[self::HIGH];
+        $this->assertNull($record['date_fixed']);
+        $this->assertSame(1, $record['regressions']);
+        $this->assertSame($today, $record['date_regression']);
+        $this->assertSame($today, $this->ourRows($today)[self::HIGH]['remediation']['regression']);
+        $this->assertSame(1, $this->ourIndicators($today)['regressions']);
+    }
+
+    public function testCsvExportHasEveryRowWithItsRemediationState(): void
+    {
+        $this->fleet();
+        ParkRemediation::sync('2026-10-01');
+
+        $rows = array_values($this->ourRows('2026-10-20'));
+        $csv = ParkVulnerability::csvRows($rows);
+        $this->assertCount(count($rows) + 1, $csv, 'En-tête puis une ligne par vulnérabilité.');
+        $width = count($csv[0]);
+        $byCve = [];
+        foreach (array_slice($csv, 1) as $line) {
+            $this->assertCount($width, $line);
+            $byCve[$line[0]] = $line;
+        }
+        $this->assertSame(self::ALL, array_values(array_intersect(self::ALL, array_keys($byCve))));
+        $this->assertSame(2, $byCve[self::KEV][3], 'Deux machines.');
+        $this->assertSame('2026-10-08', $byCve[self::KEV][16], 'Échéance.');
+        $this->assertSame('2026-10-01', $byCve[self::KEV][17], 'Première détection.');
+        $this->assertNotSame('', $byCve[self::KEV][15], 'État de la correction.');
     }
 
     public function testCriticalAssetsGetAShorterDeadline(): void

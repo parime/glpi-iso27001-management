@@ -126,8 +126,9 @@ final class ParkCveTicket
     /**
      * Ticket d'une CVE pour un produit du catalogue : la CVE (description, CVSS, EPSS, KEV, liens
      * de correctif), les versions qu'elle touche, l'échéance (#601) et les machines liées
-     * (MAX_TICKET_ITEMS au plus, de l'entité du ticket seulement, #702). Création uniquement :
-     * l'urgence est calculée une fois, le ticket n'est jamais fermé automatiquement.
+     * (ParkVulnerability::getTicketItemLimit() au plus, de l'entité du ticket seulement, #702 et
+     * #1794). Création uniquement : l'urgence est calculée une fois, le ticket n'est jamais fermé
+     * automatiquement.
      *
      * @param array<string, mixed> $row Ligne de ParkVulnerability::getVulnerabilityRows().
      * @param array<string, mixed>|null $entityCriteria Null pour la tâche planifiée (tout le parc) ;
@@ -179,6 +180,8 @@ final class ParkCveTicket
             'product'     => $row['product'],
             'versions'    => $versions,
             'machines'    => count($machines),
+            // Issue #1794 : nombre maximal d'éléments liés, réglable.
+            'max_items'   => ParkVulnerability::getTicketItemLimit(),
             'description' => (string) ($row['description'] ?? ''),
             'cves'        => [$row],
             'others'      => 0,

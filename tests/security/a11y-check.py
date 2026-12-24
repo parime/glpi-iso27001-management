@@ -32,9 +32,20 @@ contraste est vérifié sur tout le contenu du plugin (repère grcmanager-pilota
 
 Un lot qui corrige une nouvelle règle l'ajoute à RULES ; une nouvelle page clé, à PAGES.
 
+Issue #663, cliquet : sur chaque page, toutes les règles axe-core des WCAG 2.0, 2.1 et 2.2 (A et AA) et
+les bonnes pratiques sont aussi lancées, hors éléments de GLPI (CORE). Chaque couple (page, règle) en
+défaut doit figurer dans tests/security/a11y-baseline.json pour le thème : une violation d'une règle
+nouvelle sur une page échoue, quelle que soit sa gravité. Le cliquet compte des couples et non des
+nœuds, qui varient avec les données. Un couple qui ne se produit pas est signalé : s'il ne se produit
+plus ni sous GLPI 11 ni sous GLPI 12, retirez-le du fichier pour que le plafond baisse. Sans entrée pour le thème dans le fichier, les couples observés
+sont seulement affichés (ligne A11Y-BASELINE), pour constituer le fichier. Le fichier réunit les
+couples observés sous GLPI 11 et sous GLPI 12 : le même contrôle tourne sur les deux.
+
 Usage : python3 a11y-check.py <url GLPI> <nom du thème> [identifiant] [mot de passe]
 """
 import hashlib
+import json
+import os
 import sys
 import urllib.request
 
@@ -77,11 +88,12 @@ RULES = [
 ]
 
 # Éléments de GLPI exclus de l'analyse (barre d'outils des tableaux de bord comprise ; badges et
-# titres des cartes des tableaux de bord et des listes du cœur pour le contraste).
+# titres des cartes des tableaux de bord et des listes du cœur pour le contraste ; notifications
+# « toast » de GLPI, dont l'en-tête manque de contraste et qui sont hors des repères de page).
 CORE = [
     'header', 'aside', '.navbar', '.search-pager', '.select2-container', '.flatpickr-calendar',
     '.flatpickr-input', '.debug-card', '[id^="comment_link_"]', '.dashboard .toolbar', '.glpi-badge',
-    '.dashboard .main-label',
+    '.dashboard .main-label', '.toast-container',
 ]
 # Contraste : badges du plugin et encadré d'aide, où qu'ils soient dans la page.
 # Issue #1067 : rubrique « Mon espace », tout le contenu des cartes (lignes en retard comprises).
@@ -186,7 +198,7 @@ HEADING_PAGES += [
 PARC_PAGES = [
     'assetsecurity.php', 'parkvulnerability.php', 'parkmachines.php', 'softwarewatch.php', 'scannerimport.php',
     'hardwaremodeleol.php', 'patchcompliance.php', 'softwarelicensecompliance.php', 'complianceaudit.php',
-    'configcompliance.php', 'cloudsecurity.php', 'endpointcompliance.php', 'logcoverage.php',
+    'configcompliance.php', 'cloudsecurity.php', 'endpointcompliance.php', 'logcoverage.php', 'edrcoverage.php',
     'zabbixmonitoring.php', 'uptimekuma.php', 'virtualization.php', 'servermanagement.php', 'backupcoverage.php',
     'maildomainsecurity.php', 'attacksurface.php', 'networkflow.matrix.php', 'networkflow.import.php',
     'securedevelopment.php', 'codesecurity.php', 'productsbom.php', 'securityincidentedrimport.php',
@@ -214,6 +226,43 @@ CONTRAST_SCOPE += ['main#page:has(.grcmanager-assistance) :is(.container-fluid, 
 # Ordre des titres (règle « moderate » pour axe-core) : pas sur les formulaires génériques, dont l'en-tête
 # et les titres de section viennent du cœur de GLPI 11.
 HEADING_PAGES += [page for page in ASSISTANCE_PAGES if page not in HEADING_PAGES]
+
+
+BASELINE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'a11y-baseline.json')
+RATCHET_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
+RATCHET_RUN = """async ([core, tags]) => {
+  const r = await axe.run({exclude: core.map(s => [s])}, {
+    runOnly: {type: 'tag', values: tags}, resultTypes: ['violations']});
+  return r.violations.map(v => ({id: v.id, impact: v.impact,
+    nodes: v.nodes.slice(0, 3).map(n => n.target.join(' ') + ' : ' + n.html.slice(0, 160))}));
+}"""
+
+
+def baseline():
+    """Couples (page, règle) admis pour le thème, ou None si le fichier n'a pas encore ce thème."""
+    try:
+        with open(BASELINE_FILE, encoding='utf-8') as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        return None
+    themes = data.get('themes', {})
+    if THEME not in themes:
+        return None
+    return {page: set(rules) for page, rules in themes[THEME].items()}
+
+
+def ratchet(observed, allowed, failures):
+    """Compare les couples observés au fichier de référence ; renvoie les couples devenus inutiles."""
+    if allowed is None:
+        print('A11Y-BASELINE %s %s' % (THEME, json.dumps(
+            {page: sorted(rules) for page, (rules, _) in sorted(observed.items()) if rules}, sort_keys=True)))
+        return []
+    for page, (rules, details) in observed.items():
+        for rule in sorted(rules - allowed.get(page, set())):
+            failures.append('%s : %s (%s) nouvelle violation, absente de a11y-baseline.json %s' % (
+                page, rule, details[rule]['impact'], ' | '.join(details[rule]['nodes'])))
+    return sorted('%s : %s' % (page, rule) for page, rules in allowed.items() if page in observed
+                  for rule in rules - observed[page][0])
 
 
 def axe_source():
@@ -252,6 +301,8 @@ RUN = """async ([core, rules, scope, extra, scoped]) => {
 def main():
     axe = axe_source()
     failures, checked = [], 0
+    allowed = baseline()
+    observed = {}
     with sync_playwright() as p:
         browser = p.chromium.launch()
         context = browser.new_context(viewport={'width': 1440, 'height': 1000})
@@ -280,11 +331,18 @@ def main():
             for v in page.evaluate(RUN, [CORE, RULES, scope, extra, SCOPED_RULES]):
                 failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
             checked += 1
+            # Issue #663 : cliquet sur toutes les règles (couples page, règle).
+            found = {v['id']: v for v in page.evaluate(RATCHET_RUN, [CORE, RATCHET_TAGS])}
+            observed[name] = (set(found), found)
             # Issue #1072 : ordre des titres sur les pages de la rubrique « Réglementaire et vie privée ».
             if name in HEADING_PAGES_1072:
                 for v in page.evaluate(HEADINGS_RUN, CORE):
                     failures.append('%s : %s (%s) %s' % (name, v['id'], v['impact'], ' | '.join(v['nodes'])))
         browser.close()
+    gone = ratchet(observed, allowed, failures)
+    for line in gone:
+        print('::notice::accessibilité, thème %s : %s ne se produit pas sur cette version de GLPI ; s\'il '
+              'ne se produit pas non plus sur l\'autre (GLPI 11 et 12), retirez-le de a11y-baseline.json' % (THEME, line))
     for line in failures:
         print('::error::accessibilité, thème %s : %s' % (THEME, line))
     print('%s  %d pages, thème %s, %d violation(s) « serious » ou « critical » sur les règles corrigées'

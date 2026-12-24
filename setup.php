@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.118.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.119.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -382,7 +382,9 @@ function plugin_init_grcmanager(): void
     // commande de changement de clé de GLPI le rechiffre. Ajouté aux colonnes déjà déclarées.
     $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] = array_merge(
         (array) ($PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['grcmanager'] ?? []),
-        \GlpiPlugin\Grcmanager\ServerManagement::SECURED_FIELDS
+        \GlpiPlugin\Grcmanager\ServerManagement::SECURED_FIELDS,
+        // Issue #1797 : clé d'API de chaque connexion SentinelOne (rechiffrée par security:change_key).
+        \GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConnections::SECURED_FIELDS
     );
     // Issue #840 : onglet « Virtualisation » des ordinateurs (VM lues dans Proxmox VE et vCenter, hôte),
     // lecture seule, affiché quand un hyperviseur est configuré.
@@ -559,6 +561,8 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\TrainingQuiz::class, ['addtabon' => [Preference::class]]);
     // Issue #535 : « Politiques à lire », dans les préférences de chaque utilisateur.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyAcknowledgement::class, ['addtabon' => [Preference::class]]);
+    // Issue #1783 : « Mes politiques », juste après « Politiques à lire » (lecture seule, sans droit).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyLibrary::class, ['addtabon' => [Preference::class]]);
     // Issue #879 : onglets « Mesures couvertes » d'une politique et « Textes de référence » d'une mesure.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyCoverage::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Policy::class, \GlpiPlugin\Grcmanager\Control::class],

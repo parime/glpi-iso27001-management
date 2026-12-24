@@ -20,7 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
 use Closure;
-use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrHttpCaller;
 
 /**
  * Issue #850 : client en LECTURE SEULE des API de Sophos Central (Sophos Fusion APIs). Seule
@@ -93,15 +93,15 @@ final class SophosCentralClient
      */
     public const PAGE_SIZE = ['alerts' => 100];
 
-    public const ERROR_UNAUTHORIZED = 'unauthorized';
-    public const ERROR_FORBIDDEN = 'forbidden';
-    public const ERROR_NOT_FOUND = 'not_found';
-    public const ERROR_RATE_LIMITED = 'rate_limited';
-    public const ERROR_UNREACHABLE = 'unreachable';
+    public const ERROR_UNAUTHORIZED = EdrHttpCaller::ERROR_UNAUTHORIZED;
+    public const ERROR_FORBIDDEN = EdrHttpCaller::ERROR_FORBIDDEN;
+    public const ERROR_NOT_FOUND = EdrHttpCaller::ERROR_NOT_FOUND;
+    public const ERROR_RATE_LIMITED = EdrHttpCaller::ERROR_RATE_LIMITED;
+    public const ERROR_UNREACHABLE = EdrHttpCaller::ERROR_UNREACHABLE;
     /** Adresse interne refusée par Http::send(). */
-    public const ERROR_INTERNAL = 'internal_address';
+    public const ERROR_INTERNAL = EdrHttpCaller::ERROR_INTERNAL;
     public const ERROR_INVALID = 'invalid_response';
-    public const ERROR_STATUS = 'http_error';
+    public const ERROR_STATUS = EdrHttpCaller::ERROR_STATUS;
     /** Identifiants d'un partenaire, d'une organisation ou d'un distributeur, pas d'un tenant. */
     public const ERROR_NOT_TENANT = 'not_tenant';
     /** Hôte régional absent ou d'une forme inattendue. */
@@ -117,18 +117,13 @@ final class SophosCentralClient
     public const MIN_TIMEOUT = 5;
     public const MAX_TIMEOUT = 300;
 
-    /** @var Transport */
-    private Closure $transport;
-
-    /** @var Closure(int): void */
-    private Closure $sleeper;
+    private readonly EdrHttpCaller $http;
 
     private readonly int $timeout;
 
     private ?string $accessToken = null;
     private string $tenantId = '';
     private string $dataRegion = '';
-    private float $lastCall = 0.0;
 
     /**
      * @param Transport|null $transport Transport HTTP (Http::send() par défaut)
@@ -142,21 +137,7 @@ final class SophosCentralClient
         ?Closure $sleeper = null
     ) {
         $this->timeout = self::normalizeTimeout($timeout);
-        $seconds = $this->timeout;
-        $this->transport = $transport ?? static function (
-            string $method,
-            string $url,
-            array $headers,
-            ?string $body
-        ) use ($seconds): array {
-            $error = null;
-            $response = Http::send($method, $url, $headers, $error, $seconds, $body);
-
-            return $response + ['error' => (string) $error];
-        };
-        $this->sleeper = $sleeper ?? static function (int $microseconds): void {
-            usleep($microseconds);
-        };
+        $this->http = new EdrHttpCaller($this->timeout, $transport, $sleeper, self::MIN_INTERVAL_US);
     }
 
     public function timeout(): int
@@ -353,15 +334,15 @@ final class SophosCentralClient
 
     public static function errorOf(int $status): string
     {
-        return match (true) {
-            $status >= 200 && $status < 300 => '',
-            $status === 0                   => self::ERROR_UNREACHABLE,
-            $status === 401                 => self::ERROR_UNAUTHORIZED,
-            $status === 403                 => self::ERROR_FORBIDDEN,
-            $status === 404                 => self::ERROR_NOT_FOUND,
-            $status === 429                 => self::ERROR_RATE_LIMITED,
-            default                         => self::ERROR_STATUS,
-        };
+        return self::withoutUnavailable(EdrHttpCaller::statusError($status));
+    }
+
+    /**
+     * Sophos Central n'a pas de message propre aux codes 5xx : ils restent une erreur HTTP.
+     */
+    private static function withoutUnavailable(string $error): string
+    {
+        return $error === EdrHttpCaller::ERROR_UNAVAILABLE ? self::ERROR_STATUS : $error;
     }
 
     /**
@@ -369,19 +350,7 @@ final class SophosCentralClient
      */
     private function errorOfResult(array $result): string
     {
-        $error = self::errorOf($result['status']);
-        $transportError = (string) ($result['error'] ?? '');
-        if (
-            $result['status'] === 0
-            && (
-                str_starts_with($transportError, Http::ERROR_INTERNAL)
-                || str_starts_with($transportError, Http::ERROR_GLPI_CONTEXT)
-            )
-        ) {
-            return self::ERROR_INTERNAL;
-        }
-
-        return $error;
+        return self::withoutUnavailable(EdrHttpCaller::resultError($result));
     }
 
     /**
@@ -392,12 +361,6 @@ final class SophosCentralClient
      */
     private function call(string $method, string $url, array $headers, ?string $body): array
     {
-        $elapsed = (int) ((microtime(true) - $this->lastCall) * 1000000);
-        if ($this->lastCall > 0 && $elapsed < self::MIN_INTERVAL_US) {
-            ($this->sleeper)(self::MIN_INTERVAL_US - $elapsed);
-        }
-        $this->lastCall = microtime(true);
-
-        return ($this->transport)($method, $url, $headers, $body);
+        return $this->http->call($method, $url, $headers, $body);
     }
 }

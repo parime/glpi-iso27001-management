@@ -50,6 +50,10 @@ parameters:
         - src/Services/Backup/VeeamClient.php
         # Issue #547 : règles des dossiers d'homologation (RGS, PSSIE), PHP pur.
         - src/Services/Accreditation
+        # Issue #1508 : règles du registre des risques professionnels (ISO 45001), PHP pur.
+        - src/Services/Hse
+        # Issue #1506 : règles du registre des aspects environnementaux (ISO 14001), PHP pur.
+        - src/Services/Environment
         # Issue #1509 : règles de la certification TAPA FSR d'un site, PHP pur.
         - src/Services/Physical/TapaRules.php
     excludePaths:
@@ -138,6 +142,8 @@ parameters:
         - src/Services/Incident/CraReportingConfig.php
         # Issue #707 : Config et GLPIKey du cœur (jeton chiffré), même raison que CraReportingConfig.
         - src/Services/Incident/SentinelOneConfig.php
+        # Issue #1797 : connexions SentinelOne (table du plugin, GLPIKey, Config, Dropdown), même raison.
+        - src/Services/Incident/SentinelOneConnections.php
         # Issue #850 : réglages du connecteur Sophos Central (Config, GLPIKey), même raison.
         - src/Services/Incident/SophosCentralConfig.php
         # Issue #850 : réglages du connecteur ESET PROTECT (Config, GLPIKey), même raison.

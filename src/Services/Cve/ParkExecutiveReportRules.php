@@ -226,7 +226,8 @@ final class ParkExecutiveReportRules
      * Historique mensuel du suivi des corrections : vulnérabilités détectées et corrigées dans le
      * mois, et encore ouvertes à la fin du mois (ou à ce jour pour le mois en cours).
      *
-     * @param iterable<array{date_first_seen: string, date_fixed: ?string, entities: list<int>}> $records
+     * @param iterable<array{date_first_seen: string, date_fixed: ?string, entities: list<int>,
+     *     date_closed?: ?string}> $records
      * @param list<int> $activeEntities Entités visibles ; vide : tout le parc.
      * @return list<array{month: string, detected: int, fixed: int, open: int}>
      */
@@ -241,6 +242,10 @@ final class ParkExecutiveReportRules
             $history[$month] = ['month' => $month, 'detected' => 0, 'fixed' => 0, 'open' => 0, 'end' => $end];
         }
         foreach ($records as $record) {
+            // Close : la source ne vise plus la version installée, ni ouverte ni corrigée.
+            if (($record['date_closed'] ?? null) !== null) {
+                continue;
+            }
             if ($activeEntities !== [] && array_intersect($record['entities'], $activeEntities) === []) {
                 continue;
             }

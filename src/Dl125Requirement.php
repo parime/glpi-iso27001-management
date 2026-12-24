@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
-use Document_Item;
 use Dropdown;
 use Entity;
 use Glpi\Application\View\TemplateRenderer;
@@ -30,8 +29,8 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Dl125\Dl125CatalogDefaults as Catalog;
 use GlpiPlugin\Grcmanager\Services\Dl125\Dl125Rules as Rules;
-use GlpiPlugin\Grcmanager\Services\Perimeter\PerimeterRules;
-use Log;
+use GlpiPlugin\Grcmanager\Traits\NationalCodeRegisterTrait;
+use GlpiPlugin\Grcmanager\Traits\NationalRegisterTrait;
 use Session;
 
 /**
@@ -53,12 +52,12 @@ use Session;
  */
 class Dl125Requirement extends Dl125RequirementBase
 {
+    use NationalRegisterTrait;
+    use NationalCodeRegisterTrait;
+
     public const RIGHTNAME = SectionRights::REGULATION;
 
     public const ENTITIES_TABLE = Dl125Tables::ENTITIES;
-
-    /** @var array<int, string>|null entité => catégorie, lu une fois par requête */
-    private static ?array $categories = null;
 
     public static function getTable($classname = null)
     {
@@ -143,290 +142,22 @@ class Dl125Requirement extends Dl125RequirementBase
     }
 
     // ------------------------------------------------------------------
-    // Catégorie par entité et création des fiches
+    // Catégorie par entité, saisie et fiches : NationalRegisterTrait, NationalCodeRegisterTrait
     // ------------------------------------------------------------------
 
-    /**
-     * Catégorie réglée par entité.
-     *
-     * @return array<int, string>
-     */
-    public static function categories(): array
+    protected static function registerRules(): string
     {
-        global $DB;
-
-        if (self::$categories === null) {
-            self::$categories = [];
-            if ($DB->tableExists(self::ENTITIES_TABLE)) {
-                foreach ($DB->request(['FROM' => self::ENTITIES_TABLE]) as $row) {
-                    $category = Rules::normalizeCategory($row['category']);
-                    if ($category !== '') {
-                        self::$categories[(int) $row['entities_id']] = $category;
-                    }
-                }
-            }
-        }
-
-        return self::$categories;
+        return Rules::class;
     }
 
-    public static function resetCategories(): void
+    protected static function missingRegisterCodes(array $existing): array
     {
-        self::$categories = null;
+        return Rules::missingCodes($existing);
     }
 
-    public static function categoryOf(int $entityId): string
+    protected static function justificationRequiredMessage(): string
     {
-        return self::categories()[$entityId] ?? '';
-    }
-
-    /**
-     * Règle la catégorie d'une entité ('' la retire) et crée les fiches qui lui manquent. Retirer la
-     * catégorie ne supprime aucune fiche : le registre réapparaît tel quel si elle est remise.
-     *
-     * @return int nombre de fiches créées
-     */
-    public static function setCategory(int $entityId, string $category): int
-    {
-        global $DB;
-
-        $category = Rules::normalizeCategory($category);
-        $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
-        $existing = $DB->request(['FROM' => self::ENTITIES_TABLE, 'WHERE' => ['entities_id' => $entityId]])->current();
-        if ($category === '') {
-            if ($existing !== null) {
-                $DB->delete(self::ENTITIES_TABLE, ['entities_id' => $entityId]);
-            }
-            self::resetCategories();
-
-            return 0;
-        }
-        if ($existing === null) {
-            $DB->insert(self::ENTITIES_TABLE, [
-                'entities_id' => $entityId, 'category' => $category, 'date_creation' => $now, 'date_mod' => $now,
-            ]);
-        } elseif ((string) $existing['category'] !== $category) {
-            $DB->update(
-                self::ENTITIES_TABLE,
-                ['category' => $category, 'date_mod' => $now],
-                ['entities_id' => $entityId]
-            );
-        }
-        self::resetCategories();
-
-        return self::seed($entityId);
-    }
-
-    /**
-     * Crée les fiches absentes du registre de l'entité (tout le catalogue). Rejouable.
-     *
-     * @return int nombre de fiches créées
-     */
-    public static function seed(int $entityId): int
-    {
-        global $DB;
-
-        $existing = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['code'],
-                'FROM'   => self::getTable(),
-                'WHERE'  => ['entities_id' => $entityId],
-            ]) as $row
-        ) {
-            $existing[] = (string) $row['code'];
-        }
-        $created = 0;
-        foreach (Rules::missingCodes($existing) as $code) {
-            $requirement = new self();
-            if (
-                $requirement->add([
-                    'entities_id'           => $entityId,
-                    'code'                  => $code,
-                    'applicability'         => 'yes',
-                    'implementation_status' => 'not_started',
-                    '_no_history'           => true,
-                ])
-            ) {
-                $created++;
-            }
-        }
-
-        return $created;
-    }
-
-    /**
-     * Entité dont le registre s'applique à $entityId (par défaut l'entité active), null sans
-     * registre.
-     */
-    public static function registerEntity(?int $entityId = null): ?int
-    {
-        return Rules::registerEntity(
-            PerimeterRules::chain($entityId ?? EntityPerimeter::activeEntity(), EntityPerimeter::parents()),
-            self::categories()
-        );
-    }
-
-    /**
-     * Registres que la personne peut ouvrir : celui de l'entité active, puis ceux des entités actives
-     * de la session qui ont une catégorie (vue arborescente).
-     *
-     * @return array<int, array{name: string, category: string}>
-     */
-    public static function availableRegisters(): array
-    {
-        $registers = [];
-        $own = self::registerEntity();
-        $candidates = $own !== null ? [$own] : [];
-        foreach ((array) ($_SESSION['glpiactiveentities'] ?? []) as $entityId) {
-            if (self::categoryOf((int) $entityId) !== '') {
-                $candidates[] = (int) $entityId;
-            }
-        }
-        foreach (array_unique($candidates) as $entityId) {
-            if (Session::haveAccessToEntity($entityId, true)) {
-                $registers[$entityId] = [
-                    'name'     => Dropdown::getDropdownName(Entity::getTable(), $entityId),
-                    'category' => self::categoryOf($entityId),
-                ];
-            }
-        }
-
-        return $registers;
-    }
-
-    /**
-     * Registre ouvert : celui demandé s'il fait partie des registres accessibles, sinon celui de
-     * l'entité active, sinon le premier accessible ; null sans aucun registre.
-     *
-     * @param array<int, array{name: string, category: string}> $registers voir availableRegisters()
-     */
-    public static function selectedRegister(array $registers, mixed $requested): ?int
-    {
-        if (is_numeric($requested) && isset($registers[(int) $requested])) {
-            return (int) $requested;
-        }
-        $own = self::registerEntity();
-        if ($own !== null && isset($registers[$own])) {
-            return $own;
-        }
-        $first = array_key_first($registers);
-
-        return $first === null ? null : (int) $first;
-    }
-
-    /**
-     * Entités proposées dans la configuration : celles de la session, avec leur catégorie.
-     *
-     * @return list<array{id: int, name: string, category: string}>
-     */
-    public static function configRows(): array
-    {
-        $rows = [];
-        foreach ((array) ($_SESSION['glpiactiveentities'] ?? [0]) as $entityId) {
-            $entityId = (int) $entityId;
-            $rows[] = [
-                'id'       => $entityId,
-                'name'     => Dropdown::getDropdownName(Entity::getTable(), $entityId),
-                'category' => self::categoryOf($entityId),
-            ];
-        }
-        usort($rows, static fn (array $a, array $b): int => strcasecmp($a['name'], $b['name']));
-
-        return array_slice($rows, 0, 500);
-    }
-
-    // ------------------------------------------------------------------
-    // Saisie
-    // ------------------------------------------------------------------
-
-    public function defineTabs($options = [])
-    {
-        $tabs = [];
-        $this->addDefaultFormTab($tabs)
-            ->addStandardTab(Document_Item::class, $tabs, $options)
-            ->addStandardTab(Log::class, $tabs, $options);
-
-        return $tabs;
-    }
-
-    public function prepareInputForAdd($input)
-    {
-        $input['entities_id']  = (int) ($input['entities_id'] ?? EntityPerimeter::activeEntity());
-        $input['is_recursive'] = 1;
-        if (!isset(Catalog::MEASURES[(string) ($input['code'] ?? '')])) {
-            return false;
-        }
-
-        return $this->normalizeInput($input, []);
-    }
-
-    public function prepareInputForUpdate($input)
-    {
-        // Le code identifie l'exigence dans le catalogue et dans le registre de son entité.
-        unset($input['code'], $input['entities_id'], $input['is_recursive']);
-
-        return $this->normalizeInput($input, $this->fields);
-    }
-
-    /**
-     * @param array<string, mixed> $input
-     * @param array<string, mixed> $current
-     * @return array<string, mixed>|false
-     */
-    private function normalizeInput(array $input, array $current)
-    {
-        if (array_key_exists('applicability', $input)) {
-            $input['applicability'] = AcnRules::normalizeApplicability($input['applicability']);
-        }
-        if (array_key_exists('implementation_status', $input)) {
-            $input['implementation_status'] = AcnRules::normalizeStatus($input['implementation_status']);
-        }
-        if (array_key_exists('users_id', $input)) {
-            $input['users_id'] = max(0, (int) $input['users_id']);
-        }
-        if (array_key_exists('due_date', $input) && in_array($input['due_date'], ['', null, 'NULL'], true)) {
-            $input['due_date'] = 'NULL';
-        }
-        if (AcnRules::errors(array_merge($current, $input)) !== []) {
-            Session::addMessageAfterRedirect(
-                htmlescape(__(
-                    'A justification is required whenever a requirement is not fully applicable.',
-                    'grcmanager'
-                )),
-                false,
-                ERROR
-            );
-
-            return false;
-        }
-
-        return $input;
-    }
-
-    // ------------------------------------------------------------------
-    // Registre, synthèse et exports
-    // ------------------------------------------------------------------
-
-    /**
-     * Fiches du registre d'une entité, dans le catalogue de sa catégorie.
-     *
-     * @return list<array<string, mixed>>
-     */
-    public static function registerRows(int $entityId): array
-    {
-        global $DB;
-
-        $category = self::categoryOf($entityId);
-        if ($category === '') {
-            return [];
-        }
-        $rows = iterator_to_array($DB->request([
-            'FROM'  => self::getTable(),
-            'WHERE' => ['entities_id' => $entityId],
-        ]), false);
-
-        return Rules::inCatalog($rows, $category);
+        return __('A justification is required whenever a requirement is not fully applicable.', 'grcmanager');
     }
 
     /**

@@ -13,12 +13,14 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #707 : connecteur SentinelOne en lecture seule (voir front/config.php, SentinelOneAlert).
-   Le jeton n'est jamais renvoyé au navigateur : le champ reste vide, un texte indique s'il est enregistré. #}
-{% import 'components/form/fields_macros.html.twig' as fields %}
+   La clé d'API n'est jamais renvoyée au navigateur : le champ reste vide, un badge indique si elle est enregistrée.
+   Issue #1797 : plusieurs connexions (une par site), chacune avec son test, son état et sa dernière lecture ;
+   les réglages communs (criticité minimale, délai d'attente) sont en bas. #}
 {% set s1 = sentinelone %}
+{% set disabled = can_edit_config ? '' : 'disabled' %}
 <div class="card mb-3" id="grc-sentinelone">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-shield-search"></i>{{ __('SentinelOne connector', 'grcmanager') }}
       <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
       {% if s1.enabled %}
@@ -26,9 +28,11 @@
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h4>
+      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-plug me-1"></i>{{ __('%d connection(s)', 'grcmanager')|format(s1.connections|length) }}</span>
+    </h2>
     <p class="text-muted">
       {{ __('Every hour, the threats and alerts detected by SentinelOne are fetched and proposed as security incidents on the EDR import screen: nothing is created without your validation. The agents are matched with the GLPI computers (serial number, then exact name) and the application vulnerabilities join the fleet vulnerabilities. Nothing is ever sent to SentinelOne (no isolation, no resolution).', 'grcmanager') }}
+      {{ __('Add one connection per site or console that has its own API key: each one is read in turn, and a connection that fails does not stop the others.', 'grcmanager') }}
     </p>
     {# Issue #1084 : droits exigés par chaque lecture, d'après la spécification de l'API publiée par
        SentinelOne (x-s1-required-permissions ; sources dans SentinelOneClient). #}
@@ -44,57 +48,98 @@
       'alerts': __('Propose the alerts of the detection rules (STAR) as security incidents', 'grcmanager'),
       'vulnerabilities': __('Follow the vulnerabilities of the installed applications', 'grcmanager'),
     } %}
-    <div class="table-responsive mb-3">
-      {# Issue #850 : tableau des prérequis commun aux connecteurs EDR. #}
-      {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
-        checks: s1.checks,
-        check_labels: check_labels,
-        hint_id: 'grc-s1-checks-hint',
-        permission_header: __('Right of the SentinelOne role', 'grcmanager'),
-        missing_label: __('Right missing: add it to the role of the service user', 'grcmanager'),
-        unavailable_label: __('Not offered by this console: check your SentinelOne contract', 'grcmanager'),
-      }, with_context = false) }}
-      <p class="form-hint mb-0">{{ __('The alerts read this way do not carry any MITRE ATT&CK tactic or technique (SentinelOne does not provide them in this list): add them on the incident if needed. The threats do carry them.', 'grcmanager') }}</p>
-    </div>
+
+    {% if s1.connections is empty %}
+      <div class="alert alert-secondary small py-2" id="grc-s1-no-connection">
+        <i class="ti ti-plug-x me-1"></i>{{ __('No SentinelOne connection yet: add the first one below.', 'grcmanager') }}
+      </div>
+      <div class="table-responsive mb-3">
+        {# Issue #850 : tableau des prérequis commun aux connecteurs EDR. #}
+        {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
+          checks: s1.new_checks,
+          check_labels: check_labels,
+          hint_id: 'grc-s1-checks-hint',
+          permission_header: __('Right of the SentinelOne role', 'grcmanager'),
+          missing_label: __('Right missing: add it to the role of the service user', 'grcmanager'),
+          unavailable_label: __('Not offered by this console: check your SentinelOne contract', 'grcmanager'),
+        }, with_context = false) }}
+      </div>
+    {% endif %}
+
+    {% for conn in s1.connections %}
+      <div class="border rounded p-3 mb-3" id="grc-s1-connection-{{ conn.id }}">
+        <h3 class="h5 d-flex align-items-center flex-wrap gap-2">
+          <i class="ti ti-building"></i>{{ conn.name }}
+          {% if conn.is_active %}
+            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
+          {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
+          {% endif %}
+          {% if not conn.configured %}
+            <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-plug-x me-1"></i>{{ __('Not configured', 'grcmanager') }}</span>
+          {% endif %}
+          {% if conn.entity_name %}
+            <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-sitemap me-1"></i>{{ conn.entity_name }}</span>
+          {% endif %}
+        </h3>
+        {# Issue #1797 : état et date de la dernière lecture de cette connexion. #}
+        <p class="small mb-2" id="grc-s1-status-{{ conn.id }}">
+          {% if conn.last_run %}
+            <i class="ti ti-history me-1"></i>{{ __('Last read: %s', 'grcmanager')|format(conn.last_run.date) }}
+            {% if conn.last_status == 'ok' %}
+              <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('No error', 'grcmanager') }}</span>
+            {% else %}
+              <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Read with errors', 'grcmanager') }}</span>
+            {% endif %}
+          {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-clock me-1"></i>{{ __('Never read yet', 'grcmanager') }}</span>
+          {% endif %}
+        </p>
+        {% if conn.last_run and conn.last_status != 'ok' %}
+          <ul class="list-unstyled small mb-2">
+            {# Les listes non lues (« skipped ») suivent l'erreur bloquante : seule celle-ci est affichée. #}
+            {% for key, step in conn.last_run.steps|filter(step => step.error is not empty and step.error != 'skipped') %}
+              <li class="mb-1">
+                <strong>{{ s1.step_labels[key] ?? key }}</strong> :
+                <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ s1.error_labels[step.error] ?? step.error }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <details class="mb-2 small">
+          <summary class="text-primary"><i class="ti ti-list-check me-1"></i>{{ __('Rights checked for this connection', 'grcmanager') }}</summary>
+          <div class="table-responsive mt-2">
+            {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
+              checks: conn.checks,
+              check_labels: check_labels,
+              hint_id: 'grc-s1-checks-hint-' ~ conn.id,
+              permission_header: __('Right of the SentinelOne role', 'grcmanager'),
+              missing_label: __('Right missing: add it to the role of the service user', 'grcmanager'),
+              unavailable_label: __('Not offered by this console: check your SentinelOne contract', 'grcmanager'),
+            }, with_context = false) }}
+          </div>
+        </details>
+        {% include '@grcmanager/config/_sentinelone_connection_form.html.twig' with {conn: conn} %}
+      </div>
+    {% endfor %}
+    <p class="form-hint">{{ __('The alerts read this way do not carry any MITRE ATT&CK tactic or technique (SentinelOne does not provide them in this list): add them on the incident if needed. The threats do carry them.', 'grcmanager') }}</p>
+
+    {% if can_edit_config %}
+      <button type="button" class="btn btn-outline-primary mb-2" data-bs-toggle="collapse" data-bs-target="#grc-s1-add" aria-expanded="{{ s1.connections is empty ? 'true' : 'false' }}" aria-controls="grc-s1-add"><i class="ti ti-plus me-1"></i>{{ __('Add a SentinelOne connection', 'grcmanager') }}</button>
+      <div class="collapse {{ s1.connections is empty ? 'show' }} border rounded p-3 mb-3" id="grc-s1-add">
+        <h3 class="h5"><i class="ti ti-building me-1"></i>{{ __('New SentinelOne connection', 'grcmanager') }}</h3>
+        {% include '@grcmanager/config/_sentinelone_connection_form.html.twig' with {conn: {id: 0, name: '', url_parts: {host: '', port: '', http: false}, has_token: false, entities_id: 0, is_active: true, configured: false}} %}
+      </div>
+    {% endif %}
+
+    {# Réglages communs à toutes les connexions. #}
+    <h3 class="h5 mt-3"><i class="ti ti-adjustments me-1"></i>{{ __('Settings common to all the connections', 'grcmanager') }}</h3>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-      <div class="form-check form-switch mb-2">
-        <input type="hidden" name="sentinelone_enabled" value="0">
-        <input type="checkbox" class="form-check-input" role="switch" id="grc-s1-enabled" name="sentinelone_enabled" value="1" {{ s1.enabled ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
-        <label class="form-check-label" for="grc-s1-enabled">{{ __('Fetch automatically from SentinelOne', 'grcmanager') }}</label>
-        <div class="form-hint">{{ __('Turns on the automatic action that reads SentinelOne every hour. Off by default.', 'grcmanager') }}</div>
-      </div>
-      <div class="row g-2">
-        <div class="col-md-6">
-          <label class="form-label" for="grc-s1-url">{{ __('Console address', 'grcmanager') }}</label>
-          {% include '@grcmanager/config/_connector_address.html.twig' with {field: 'sentinelone_url', id: 'grc-s1-url', parts: s1.url_parts, placeholder: 'euce1-100.sentinelone.net', allow_http: s1.allow_private, disabled: can_edit_config ? '' : 'disabled', hint: __('The address you use to open the SentinelOne console, in HTTPS.', 'grcmanager')} only %}
-        </div>
-        <div class="col-md-6">
-          <label class="form-label" for="grc-s1-token">{{ __('API token', 'grcmanager') }}</label>
-          <input type="password" class="form-control" id="grc-s1-token" name="sentinelone_api_token" value="" autocomplete="new-password" placeholder="{{ s1.has_token ? __('Token saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ can_edit_config ? '' : 'disabled' }}>
-          <div class="form-hint">
-            {% if s1.has_token %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Token saved', 'grcmanager') }}</span>{% endif %}
-            {{ __('Token of a service user with the Viewer role only. Encrypted with the GLPI key, never displayed again nor logged.', 'grcmanager') }}
-          </div>
-          {% if s1.has_token %}
-            <div class="form-check mt-1">
-              <input type="checkbox" class="form-check-input" id="grc-s1-clear" name="sentinelone_clear_token" value="1" {{ can_edit_config ? '' : 'disabled' }}>
-              <label class="form-check-label" for="grc-s1-clear">{{ __('Delete the saved token', 'grcmanager') }}</label>
-            </div>
-          {% endif %}
-        </div>
-      </div>
-      <div class="mt-2" style="max-width: 32rem">
-        {{ fields.dropdownField('Entity', 'sentinelone_entities_id', s1.entities_id, __('Entity of the alerts whose computer is not found in GLPI', 'grcmanager'), {
-          'field_class': 'col-12',
-          'label_class': 'col-12',
-          'input_class': 'col-12',
-        }) }}
-      </div>
       {# Issue #1160 : criticité minimale des vulnérabilités applicatives, appliquée avant l'enregistrement. #}
       <div class="mt-2" style="max-width: 32rem">
         <label class="form-label" for="grc-s1-min-severity"><i class="ti ti-filter me-1"></i>{{ __('Minimum severity of the imported vulnerabilities', 'grcmanager') }}</label>
-        <select class="form-select" id="grc-s1-min-severity" name="sentinelone_vuln_min_severity" {{ can_edit_config ? '' : 'disabled' }}>
+        <select class="form-select" id="grc-s1-min-severity" name="sentinelone_vuln_min_severity" {{ disabled }}>
           {% for value, label in s1.min_severity_labels %}
             <option value="{{ value }}" {{ value == s1.min_severity ? 'selected' }}>{{ label }}</option>
           {% endfor %}
@@ -107,7 +152,7 @@
       {# Issue #1206 : délai d'attente des requêtes vers la console, borné. #}
       <div class="mt-2" style="max-width: 32rem">
         <label class="form-label" for="grc-s1-timeout"><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Request timeout (seconds)', 'grcmanager') }}</label>
-        <input type="number" class="form-control" id="grc-s1-timeout" name="sentinelone_timeout" value="{{ s1.timeout }}" min="{{ s1.timeout_min }}" max="{{ s1.timeout_max }}" step="1" required {{ can_edit_config ? '' : 'disabled' }}>
+        <input type="number" class="form-control" id="grc-s1-timeout" name="sentinelone_timeout" value="{{ s1.timeout }}" min="{{ s1.timeout_min }}" max="{{ s1.timeout_max }}" step="1" required {{ disabled }}>
         <div class="form-hint">
           {{ __('How long to wait for each answer of the console before giving up (%1$d seconds by default, from %2$d to %3$d). Increase it if the readings fail because the console answers slowly.', 'grcmanager')|format(s1.timeout_default, s1.timeout_min, s1.timeout_max) }}
         </div>
@@ -115,9 +160,6 @@
       {% if can_edit_config %}
         <div class="d-flex flex-wrap gap-2 mt-2">
           <button type="submit" name="update_sentinelone_config" class="btn btn-primary">{{ __('Save') }}</button>
-          {% if s1.configured %}
-            <button type="submit" name="test_sentinelone_config" class="btn btn-outline-secondary"><i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'grcmanager') }}</button>
-          {% endif %}
         </div>
       {% endif %}
     </form>
@@ -137,25 +179,6 @@
     {# Issue #1041 : la lecture à la demande, le détail des lectures, les agents sans ordinateur et
        la revue des alertes sont sur la page d'exploitation (Assistance > Incidents de sécurité >
        Import des alertes EDR). Ici, seulement l'état du connecteur. #}
-    {% if s1.last_run %}
-      {% set s1_errors = s1.last_run.steps|filter(step => step.error is not empty) %}
-      <p class="mt-3 mb-1">
-        <i class="ti ti-history me-1"></i>{{ __('Last read: %s', 'grcmanager')|format(s1.last_run.date) }}
-        {% if s1_errors is empty %}
-          <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('No error', 'grcmanager') }}</span>
-        {% endif %}
-      </p>
-      {% if s1_errors is not empty %}
-        <ul class="list-unstyled mb-2">
-          {% for key, step in s1_errors %}
-            <li class="mb-1">
-              <strong>{{ s1.step_labels[key] ?? key }}</strong> :
-              <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ s1.error_labels[step.error] ?? step.error }}</span>
-            </li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-    {% endif %}
     <p class="form-hint mt-2 mb-0">
       <i class="ti ti-info-circle me-1"></i>{{ __('The alerts read from SentinelOne are reviewed, and a reading can be started at any time, in Assistance > Security incidents > EDR alerts import.', 'grcmanager') }}
     </p>
