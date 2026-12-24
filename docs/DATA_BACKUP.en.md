@@ -82,6 +82,9 @@ So there is only one copy at a time. It is removed on uninstall, except after a 
 
 ### Rollback, plugin enabled
 
+If the plugin is still enabled, or can be enabled again (`php bin/console plugin:activate grcmanager`),
+the following command puts the plugin tables back as they were before the migration:
+
 ```bash
 # Simulation: tables put back, tables created since the copy that would be dropped
 php bin/console plugins:grcmanager:backup:rollback
@@ -163,6 +166,20 @@ results**. They follow the same rules as the GLPI database:
 
 ## Measured durations
 
-Large test database (see the pull request of issue #1800 for the detailed figures): the export and
-the copy take from a few seconds to a few tens of seconds for hundreds of thousands of rows; the
-copy runs on the database server, without going through PHP.
+Figures from issue #1800 (GLPI 11.0.13, MariaDB 11.8, 372 tables, 154,234 rows including 50,000
+risks and 100,000 history lines):
+
+| Operation | Duration |
+| --- | --- |
+| Full export (1.1 MB file) | 1.3 s |
+| Copy before migration (213 non-empty tables, 51,833 rows) | 0.8 to 1.2 s |
+| Update from the published 2.119.0, copy included | 9 s (same as the install alone) |
+| Restore simulation | 2 s |
+| Restore after reinstallation (154,179 rows written) | 33 s |
+| Rollback with the command, simulation and write | 2 s |
+| Rollback with the SQL procedure (6,701 statements) | 2 s |
+
+The copy runs on the database server, without going through PHP; its duration mostly depends on how
+long the server takes to create a table. On a slow disk (Docker Desktop on Windows, one to six
+seconds per `CREATE TABLE`), the first copy of 213 tables took about 6 minutes, the next ones, which
+reuse the existing copy tables, about 34 seconds.

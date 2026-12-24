@@ -85,6 +85,9 @@ migration échouée (état `running`), où elle reste la seule image saine des d
 
 ### Retour arrière, plugin activé
 
+Si le plugin est encore activé, ou s'active de nouveau (`php bin/console plugin:activate grcmanager`),
+la commande suivante remet les tables du plugin telles qu'elles étaient avant la migration :
+
 ```bash
 # Simulation : tables remises, tables créées depuis la copie qui seraient supprimées
 php bin/console plugins:grcmanager:backup:rollback
@@ -166,6 +169,20 @@ signalements, résultats de formation**. Ils relèvent des mêmes règles que la
 
 ## Durées mesurées
 
-Base de test volumineuse (voir la PR de l'issue #1800 pour le détail des mesures) : l'export et la
-copie restent de l'ordre de quelques secondes à quelques dizaines de secondes pour des centaines de
-milliers de lignes ; la copie se fait sur le serveur de base de données, sans passer par PHP.
+Mesures de l'issue #1800 (GLPI 11.0.13, MariaDB 11.8, 372 tables, 154 234 lignes dont 50 000 risques
+et 100 000 lignes d'historique) :
+
+| Opération | Durée |
+| --- | --- |
+| Export complet (fichier de 1,1 Mo) | 1,3 s |
+| Copie avant migration (213 tables non vides, 51 833 lignes) | 0,8 à 1,2 s |
+| Mise à jour depuis la version publiée 2.119.0, copie comprise | 9 s (comme l'installation seule) |
+| Simulation de restauration | 2 s |
+| Restauration après réinstallation (154 179 lignes écrites) | 33 s |
+| Retour arrière par la commande, simulation et écriture | 2 s |
+| Retour arrière par la procédure SQL (6 701 ordres) | 2 s |
+
+La copie se fait sur le serveur de base de données, sans passer par PHP ; sa durée dépend surtout du
+temps de création d'une table par le serveur. Sur un disque lent (Docker Desktop sous Windows, une à
+six secondes par `CREATE TABLE`), la première copie de 213 tables a pris environ 6 minutes, les
+suivantes, qui réutilisent les tables de copie existantes, environ 34 secondes.
