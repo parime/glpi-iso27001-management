@@ -136,6 +136,9 @@ final class Iso50001Requirements
             $clauses[] = ['code' => $clause, 'title' => $clauseTitles[$clause] ?? '', 'rows' => $rows];
         }
         $kwh = self::recordedConsumption();
+        $measured = EnergyConsumption::canView() && EnergyConsumption::indicators()['total'] > 0
+            ? EnergyConsumption::recentKwh([])
+            : null;
 
         return [
             'clauses'        => $clauses,
@@ -149,6 +152,12 @@ final class Iso50001Requirements
             'recorded_tj'    => $kwh === null ? '' : EnvironmentalIndicator::formatNumber(Catalog::kwhToTj($kwh)),
             'recorded_kwh'   => $kwh === null ? '' : EnvironmentalIndicator::formatNumber($kwh),
             'uses_url'       => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/energyuse.php',
+            // Lot 3 : consommation relevée sur les 12 derniers mois, plus fiable que l'estimation.
+            'measured_kwh'   => $measured === null ? '' : EnvironmentalIndicator::formatNumber($measured),
+            'measured_tj'    => $measured === null
+                ? ''
+                : EnvironmentalIndicator::formatNumber(Catalog::kwhToTj($measured)),
+            'readings_url'   => EnergyConsumption::canView() ? EnergyConsumption::recentUrl() : '',
         ];
     }
 
@@ -162,7 +171,11 @@ final class Iso50001Requirements
         if ($module === null || !is_a($module, CommonDBTM::class, true) || !(bool) $module::canView()) {
             return null;
         }
-        $own = in_array($module, [EnergyUse::class, EnergyIndicator::class, EnergyAction::class], true);
+        $own = in_array(
+            $module,
+            [EnergyUse::class, EnergyIndicator::class, EnergyAction::class, EnergyConsumption::class],
+            true
+        );
 
         return ['name' => (string) $module::getMenuName(), 'url' => $module::getSearchURL(), 'own' => $own];
     }

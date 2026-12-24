@@ -26,3 +26,7 @@ $update('energyactions', [
     'verification_method' => $canary,
     'comment'             => $canary,
 ], (int) $ids['energy_action_A']);
+$update('energyconsumptions', [
+    'name'    => mb_substr($canary, 0, 255),
+    'comment' => $canary,
+], (int) $ids['energy_consumption_A']);

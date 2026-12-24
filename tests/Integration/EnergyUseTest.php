@@ -110,11 +110,13 @@ final class EnergyUseTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(EnergyAction::canView());
         $cards = EnergyFeature::dashboardCards();
         $expected = [
-            'grcmanager_energy_significant_uses', 'grcmanager_energy_measures_due', 'grcmanager_energy_actions_overdue',
+            'grcmanager_energy_significant_uses', 'grcmanager_energy_measures_due',
+            'grcmanager_energy_uses_without_reading', 'grcmanager_energy_actions_overdue',
         ];
         $this->assertSame($expected, array_keys($cards));
         $this->assertGreaterThanOrEqual(1, EnergyUse::significantCard()['number']);
-        foreach (['energyuse', 'energyindicator', 'energyaction', 'iso50001requirement'] as $page) {
+        $pages = ['energyuse', 'energyindicator', 'energyconsumption', 'energyaction', 'iso50001requirement'];
+        foreach ($pages as $page) {
             $this->assertArrayHasKey($page, EnergyFeature::pageHelp());
         }
         ActiveStandards::checkFor(EnergyUse::class);

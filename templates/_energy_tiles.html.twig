@@ -13,13 +13,16 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1812 : compteurs d'une page de la rubrique « Énergie (ISO 50001) » : intro, bouton d'ajout et
-   tuiles (nombre, libellé, icône, couleur, lien facultatif). Inclus par les encadrés des usages, des
-   indicateurs et des plans d'action énergie. #}
+   tuiles (nombre, libellé, icône, couleur, lien facultatif), bouton d'import facultatif. Inclus par les
+   encadrés des usages, des indicateurs, des relevés et des plans d'action énergie. #}
 <section id="{{ section_id }}" class="mb-3" aria-label="{{ section_label }}">
    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <span class="text-muted">{{ intro }}</span>
+      {% if import_url ?? '' %}
+         <a class="btn btn-outline-primary ms-auto" href="{{ import_url }}"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ import_label }}</a>
+      {% endif %}
       {% if add_url %}
-         <a class="btn btn-primary ms-auto" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ add_label }}</a>
+         <a class="btn btn-primary {{ (import_url ?? '') ? '' : 'ms-auto' }}" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ add_label }}</a>
       {% endif %}
    </div>
    <div class="row row-cards">
