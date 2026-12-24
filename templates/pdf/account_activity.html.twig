@@ -1,0 +1,85 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1823 : extrait figé de l'activité d'un compte, joint à un incident de sécurité, voir
+   GlpiPlugin\\Grcmanager\\AccountActivityExtract::renderHtml(). #}
+{% set generated_at_label = __('Generated on %1$s by %2$s', 'grcmanager')|format(generated_at, generated_by) %}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Account', 'grcmanager') }}</td><td>{{ account }}</td></tr>
+  <tr><td>{{ __('Incident', 'grcmanager') }}</td><td>{{ incident }}</td></tr>
+  <tr><td>{{ __('Period', 'grcmanager') }}</td><td>{{ filters.from }} - {{ filters.to }}</td></tr>
+  <tr><td>{{ __('Item type', 'grcmanager') }}</td><td>{{ itemtype ?: __('All', 'grcmanager') }}</td></tr>
+  <tr><td>{{ __('Action', 'grcmanager') }}</td><td>{{ action ?: __('All', 'grcmanager') }}</td></tr>
+  {% for source, part in extract %}
+    <tr><td>{{ sources[source] }}</td><td>
+      {{ __('%d line(s)', 'grcmanager')|format(part.total) }}
+      {% if part.hidden > 0 %}, {{ __('%d line(s) about items you cannot read, not detailed', 'grcmanager')|format(part.hidden) }}{% endif %}
+      {% if part.truncated %}, {{ __('%1$d line(s) in total, only the %2$d most recent are in this extract', 'grcmanager')|format(part.total, max) }}{% endif %}
+    </td></tr>
+  {% endfor %}
+</table>
+
+{% for source, part in extract %}
+  <h2>{{ sources[source] }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th>{{ __('Date', 'grcmanager') }}</th>
+        <th>{{ __('Action', 'grcmanager') }}</th>
+        {% if source == 'items' %}
+          <th>{{ __('Item', 'grcmanager') }}</th>
+          <th>{{ __('Field', 'grcmanager') }}</th>
+          <th>{{ __('Old value', 'grcmanager') }}</th>
+          <th>{{ __('New value', 'grcmanager') }}</th>
+          <th>{{ __('Recorded as', 'grcmanager') }}</th>
+        {% elseif source == 'events' %}
+          <th>{{ __('Message', 'grcmanager') }}</th>
+        {% else %}
+          <th>{{ __('Document', 'grcmanager') }}</th>
+          <th>{{ __('Restricted to the readers of', 'grcmanager') }}</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in part.rows %}
+        <tr>
+          <td>{{ row.date }}</td>
+          <td>{{ row.action }}</td>
+          {% if source == 'items' %}
+            <td>{{ row.type }} : {{ row.name }}</td>
+            <td>{{ row.field }}</td>
+            <td>{{ row.old }}</td>
+            <td>{{ row.new }}</td>
+            <td>{{ row.account }}</td>
+          {% elseif source == 'events' %}
+            <td>{{ row.message }}</td>
+          {% else %}
+            <td>{{ row.name }}</td>
+            <td>{{ row.restricted_source }}</td>
+          {% endif %}
+        </tr>
+      {% else %}
+        <tr><td colspan="{{ source == 'items' ? 7 : (source == 'events' ? 3 : 4) }}">{{ __('Nothing over this period.', 'grcmanager') }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+
+<p class="grcmanager-pdf-meta">
+  {{ __('Fingerprint of the CSV extract (SHA-256)', 'grcmanager') }} : {{ hash }}<br>
+  {{ __('The CSV file attached with this report carries the same lines. Both files are sealed in the evidence register of the incident.', 'grcmanager') }}
+</p>

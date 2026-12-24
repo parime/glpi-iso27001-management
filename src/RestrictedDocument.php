@@ -248,6 +248,8 @@ class RestrictedDocument
         if ($source !== null && DocumentAccess::isDownloadOf($document->getID())) {
             DocumentAccess::logWhenSent($document->getID(), $source['itemtype'], $source['items_id']);
         }
+        // Issue #1823 : téléchargement des autres documents, noté si l'option facultative est cochée.
+        DocumentDownloadLog::onDocumentCan($document);
     }
 
     /**

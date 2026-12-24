@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Account activity: document downloads"
+msgstr "Activité d'un compte : téléchargements de documents"
+
+msgid "GLPI does not record who opens a document. The plugin already records the downloads of its restricted documents (audit reports, incident reports). When this option is ticked, the download of every other document is recorded too (who, when, which document) and shown in the Account activity view. These are personal data: a daily automatic action deletes the entries older than the retention period, and the entries of a user are deleted when the user is purged from GLPI. Write this purpose and this period in your record of processing activities and in the information given to employees."
+msgstr "GLPI ne note pas qui ouvre un document. Le plugin note déjà les téléchargements de ses documents restreints (rapports d'audit, rapports d'incident). Quand cette option est cochée, le téléchargement de tous les autres documents est noté aussi (qui, quand, quel document) et apparaît dans la vue « Activité d'un compte ». Ce sont des données personnelles : une action automatique quotidienne supprime les entrées plus anciennes que la durée de conservation, et les entrées d'un utilisateur sont supprimées quand il est purgé de GLPI. Reportez cette finalité et cette durée dans votre registre des traitements et dans l'information donnée aux salariés."
+
+msgid "Record the download of every document"
+msgstr "Noter le téléchargement de tous les documents"
+
+msgid "Technical accounts not recorded"
+msgstr "Comptes techniques non notés"
+
+msgid "One login per line, for example the inventory agent or a log collector."
+msgstr "Un identifiant par ligne, par exemple l'agent d'inventaire ou un collecteur de journaux."
+
+msgid "Changing these settings needs the right to update the plugin configuration and the sensitive registers."
+msgstr "Modifier ces réglages exige le droit de modifier la configuration du plugin et les registres sensibles."
+
+msgid "Item type"
+msgstr "Type d'élément"
+
+msgid "%d line(s)"
+msgstr "%d ligne(s)"
+
+msgid "%d line(s) about items you cannot read, not detailed"
+msgstr "%d ligne(s) sur des éléments que vous ne pouvez pas lire, non détaillée(s)"
+
+msgid "%1$d line(s) in total, only the %2$d most recent are in this extract"
+msgstr "%1$d ligne(s) au total, seules les %2$d plus récentes sont dans cet extrait"
+
+msgid "Old value"
+msgstr "Ancienne valeur"
+
+msgid "Recorded as"
+msgstr "Inscrit sous le nom"
+
+msgid "Restricted to the readers of"
+msgstr "Réservé aux lecteurs de"
+
+msgid "Nothing over this period."
+msgstr "Rien sur cette période."
+
+msgid "Fingerprint of the CSV extract (SHA-256)"
+msgstr "Empreinte de l'extrait CSV (SHA-256)"
+
+msgid "The CSV file attached with this report carries the same lines. Both files are sealed in the evidence register of the incident."
+msgstr "Le fichier CSV joint avec ce rapport porte les mêmes lignes. Les deux fichiers sont scellés dans le registre des preuves de l'incident."
+
+msgid "Period of %d days at most; 30 days by default."
+msgstr "Période de %d jours au plus ; 30 jours par défaut."
+
+msgid "Choose an account to see its activity."
+msgstr "Choisissez un compte pour voir son activité."
+
+msgid "Activity of %1$s from %2$s to %3$s"
+msgstr "Activité de %1$s du %2$s au %3$s"
+
+msgid "%d line(s) of this page about items you cannot read, not detailed"
+msgstr "%d ligne(s) de cette page sur des éléments que vous ne pouvez pas lire, non détaillée(s)"
+
+msgid "Details need the GLPI right to read the history (Administration > Profiles > Administration > Historical)."
+msgstr "Le détail exige le droit GLPI de lire l'historique (Administration > Profils > Administration > Historique)."
+
+msgid "Details need the GLPI right to read the system logs (Administration > Profiles > Administration > System logs)."
+msgstr "Le détail exige le droit GLPI de lire les journaux du système (Administration > Profils > Administration > Journaux du système)."
+
+msgid "No line of this page can be detailed."
+msgstr "Aucune ligne de cette page ne peut être détaillée."
+
+msgid "Pages: %s"
+msgstr "Pages : %s"
+
+msgid "Attach to the incident"
+msgstr "Joindre à l'incident"
+
+msgid "Freezes this extract (same account, period and filters, %d lines at most per source) as a CSV file and a PDF report carrying the SHA-256 fingerprint of the CSV, then attaches both to the security incident: they are sealed with its other evidence and can only be read by the readers of the incident."
+msgstr "Fige cet extrait (même compte, même période, mêmes filtres, %d lignes au plus par source) en un fichier CSV et un rapport PDF portant l'empreinte SHA-256 du CSV, puis joint les deux à l'incident de sécurité : ils sont scellés avec ses autres preuves et ne se lisent que par les lecteurs de l'incident."
+
+msgid "No security incident that you can update."
+msgstr "Aucun incident de sécurité que vous pouvez modifier."
+
+msgid "GLPI history, login events and recorded downloads are read as they are, never copied. Each consultation of this view is written to the security audit log."
+msgstr "L'historique de GLPI, les événements de connexion et les téléchargements notés sont lus tels quels, jamais copiés. Chaque consultation de cette vue est inscrite au journal d'audit de sécurité."
+
+msgid "Document downloads"
+msgstr "Téléchargements de documents"
+
+msgid "Document downloads: delete the entries past the retention period"
+msgstr "Téléchargements de documents : supprime les entrées au-delà de la durée de conservation"
+
+msgid "Shows what one account did in GLPI over a period: items created, modified or deleted, logins (successful or refused), impersonations, and recorded document downloads. Use it for an investigation (security incident, compromised account, contentious departure) or to audit logging."
+msgstr "Montre ce qu'un compte a fait dans GLPI sur une période : éléments créés, modifiés ou supprimés, connexions (réussies ou refusées), prises d'identité et téléchargements de documents notés. Elle sert à une enquête (incident de sécurité, compte compromis, départ conflictuel) ou à l'audit de la journalisation."
+
+msgid "Choose the account and the period (30 days by default), then narrow by item type or by action. Only the lines you are allowed to read are detailed; the others are counted. Attach the extract to the security incident: it is frozen as CSV and PDF with its SHA-256 fingerprint and sealed with the other evidence. Each consultation is written to the security audit log."
+msgstr "Choisissez le compte et la période (30 jours par défaut), puis affinez par type d'élément ou par action. Seules les lignes que vous avez le droit de lire sont détaillées ; les autres sont comptées. Joignez l'extrait à l'incident de sécurité : il est figé en CSV et en PDF avec son empreinte SHA-256 et scellé avec les autres preuves. Chaque consultation est inscrite au journal d'audit de sécurité."
+
+msgid "ISO/IEC 27001, controls A.8.15 and A.5.28"
+msgstr "ISO/IEC 27001, mesures A.8.15 et A.5.28"
+
+msgid "Account activity: %s"
+msgstr "Activité du compte : %s"
+
+msgid "Account activity extract - %1$s (%2$s to %3$s)"
+msgstr "Extrait d'activité du compte - %1$s (du %2$s au %3$s)"
+
+msgid "Account activity extract of %1$s attached (SHA-256 %2$s)"
+msgstr "Extrait d'activité du compte %1$s joint (SHA-256 %2$s)"
+
+msgid "Account activity"
+msgstr "Activité d'un compte"
+
+msgid "Document downloaded"
+msgstr "Document téléchargé"
+
+msgid "Deletion or trash"
+msgstr "Suppression ou corbeille"
+
+msgid "Link added or removed"
+msgstr "Lien ajouté ou retiré"
+
+msgid "Other action"
+msgstr "Autre action"
+
+msgid "Logins"
+msgstr "Connexions"
+
+msgid "Successful login"
+msgstr "Connexion réussie"
+
+msgid "Refused login"
+msgstr "Connexion refusée"
+
+msgid "Login event"
+msgstr "Événement de connexion"
+
+msgid "Actions on items"
+msgstr "Actions sur les éléments"
+
+msgid "Logins and impersonations"
+msgstr "Connexions et prises d'identité"
+
+msgid "Field modified"
+msgstr "Champ modifié"
+
+msgid "The extract could not be attached to the incident."
+msgstr "L'extrait n'a pas pu être joint à l'incident."
+
+msgid "Extract attached to the incident as evidence (SHA-256 %s)."
+msgstr "Extrait joint à l'incident comme preuve (SHA-256 %s)."

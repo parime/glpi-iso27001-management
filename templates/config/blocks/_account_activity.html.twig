@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1823 : traçabilité facultative du téléchargement de tous les documents, lue par la vue
+   « Activité d'un compte » (désactivée par défaut). #}
+{% set aa = account_activity %}
+{% set can_save = can_edit_config and can_edit_sensitive %}
+<div class="card mb-3" id="grc-account-activity-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-file-download me-1"></i>{{ __('Account activity: document downloads', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('GLPI does not record who opens a document. The plugin already records the downloads of its restricted documents (audit reports, incident reports). When this option is ticked, the download of every other document is recorded too (who, when, which document) and shown in the Account activity view. These are personal data: a daily automatic action deletes the entries older than the retention period, and the entries of a user are deleted when the user is purged from GLPI. Write this purpose and this period in your record of processing activities and in the information given to employees.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" id="grc-account-activity-form">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-3">
+        <input type="checkbox" class="form-check-input" role="switch" id="grc-account-activity-enabled" name="account_activity_log_all_downloads" value="1" {{ aa.enabled ? 'checked' }} {{ can_save ? '' : 'disabled' }}>
+        <label class="form-check-label" for="grc-account-activity-enabled">{{ __('Record the download of every document', 'grcmanager') }}</label>
+      </div>
+      <label class="form-label" for="grc-account-activity-retention">{{ __('Retention period (days)', 'grcmanager') }}</label>
+      <input type="number" class="form-control" style="max-width: 10rem;" id="grc-account-activity-retention" name="account_activity_download_retention_days"
+             min="0" max="{{ aa.max }}" value="{{ aa.retention_days }}" {{ can_save ? '' : 'disabled' }} aria-describedby="grc-account-activity-retention-hint">
+      <div class="form-hint" id="grc-account-activity-retention-hint">{{ __('Between 0 and %1$d days. Default: %2$d days. 0: no limit.', 'grcmanager')|format(aa.max, aa.default) }}</div>
+      <label class="form-label mt-3" for="grc-account-activity-excluded">{{ __('Technical accounts not recorded', 'grcmanager') }}</label>
+      <textarea class="form-control" rows="3" id="grc-account-activity-excluded" name="account_activity_excluded_accounts" {{ can_save ? '' : 'disabled' }} aria-describedby="grc-account-activity-excluded-hint">{{ aa.excluded|join("\n") }}</textarea>
+      <div class="form-hint" id="grc-account-activity-excluded-hint">{{ __('One login per line, for example the inventory agent or a log collector.', 'grcmanager') }}</div>
+      {% if can_save %}
+        <button type="submit" name="update_account_activity" class="btn btn-primary mt-3"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+      {% else %}
+        <div class="form-hint mt-2">{{ __('Changing these settings needs the right to update the plugin configuration and the sensitive registers.', 'grcmanager') }}</div>
+      {% endif %}
+    </form>
+  </div>
+</div>

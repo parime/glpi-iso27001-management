@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Account activity: document downloads"
+msgstr "Account activity: document downloads"
+
+msgid "GLPI does not record who opens a document. The plugin already records the downloads of its restricted documents (audit reports, incident reports). When this option is ticked, the download of every other document is recorded too (who, when, which document) and shown in the Account activity view. These are personal data: a daily automatic action deletes the entries older than the retention period, and the entries of a user are deleted when the user is purged from GLPI. Write this purpose and this period in your record of processing activities and in the information given to employees."
+msgstr "GLPI does not record who opens a document. The plugin already records the downloads of its restricted documents (audit reports, incident reports). When this option is ticked, the download of every other document is recorded too (who, when, which document) and shown in the Account activity view. These are personal data: a daily automatic action deletes the entries older than the retention period, and the entries of a user are deleted when the user is purged from GLPI. Write this purpose and this period in your record of processing activities and in the information given to employees."
+
+msgid "Record the download of every document"
+msgstr "Record the download of every document"
+
+msgid "Technical accounts not recorded"
+msgstr "Technical accounts not recorded"
+
+msgid "One login per line, for example the inventory agent or a log collector."
+msgstr "One login per line, for example the inventory agent or a log collector."
+
+msgid "Changing these settings needs the right to update the plugin configuration and the sensitive registers."
+msgstr "Changing these settings needs the right to update the plugin configuration and the sensitive registers."
+
+msgid "Item type"
+msgstr "Item type"
+
+msgid "%d line(s)"
+msgstr "%d line(s)"
+
+msgid "%d line(s) about items you cannot read, not detailed"
+msgstr "%d line(s) about items you cannot read, not detailed"
+
+msgid "%1$d line(s) in total, only the %2$d most recent are in this extract"
+msgstr "%1$d line(s) in total, only the %2$d most recent are in this extract"
+
+msgid "Old value"
+msgstr "Old value"
+
+msgid "Recorded as"
+msgstr "Recorded as"
+
+msgid "Restricted to the readers of"
+msgstr "Restricted to the readers of"
+
+msgid "Nothing over this period."
+msgstr "Nothing over this period."
+
+msgid "Fingerprint of the CSV extract (SHA-256)"
+msgstr "Fingerprint of the CSV extract (SHA-256)"
+
+msgid "The CSV file attached with this report carries the same lines. Both files are sealed in the evidence register of the incident."
+msgstr "The CSV file attached with this report carries the same lines. Both files are sealed in the evidence register of the incident."
+
+msgid "Period of %d days at most; 30 days by default."
+msgstr "Period of %d days at most; 30 days by default."
+
+msgid "Choose an account to see its activity."
+msgstr "Choose an account to see its activity."
+
+msgid "Activity of %1$s from %2$s to %3$s"
+msgstr "Activity of %1$s from %2$s to %3$s"
+
+msgid "%d line(s) of this page about items you cannot read, not detailed"
+msgstr "%d line(s) of this page about items you cannot read, not detailed"
+
+msgid "Details need the GLPI right to read the history (Administration > Profiles > Administration > Historical)."
+msgstr "Details need the GLPI right to read the history (Administration > Profiles > Administration > Historical)."
+
+msgid "Details need the GLPI right to read the system logs (Administration > Profiles > Administration > System logs)."
+msgstr "Details need the GLPI right to read the system logs (Administration > Profiles > Administration > System logs)."
+
+msgid "No line of this page can be detailed."
+msgstr "No line of this page can be detailed."
+
+msgid "Pages: %s"
+msgstr "Pages: %s"
+
+msgid "Attach to the incident"
+msgstr "Attach to the incident"
+
+msgid "Freezes this extract (same account, period and filters, %d lines at most per source) as a CSV file and a PDF report carrying the SHA-256 fingerprint of the CSV, then attaches both to the security incident: they are sealed with its other evidence and can only be read by the readers of the incident."
+msgstr "Freezes this extract (same account, period and filters, %d lines at most per source) as a CSV file and a PDF report carrying the SHA-256 fingerprint of the CSV, then attaches both to the security incident: they are sealed with its other evidence and can only be read by the readers of the incident."
+
+msgid "No security incident that you can update."
+msgstr "No security incident that you can update."
+
+msgid "GLPI history, login events and recorded downloads are read as they are, never copied. Each consultation of this view is written to the security audit log."
+msgstr "GLPI history, login events and recorded downloads are read as they are, never copied. Each consultation of this view is written to the security audit log."
+
+msgid "Document downloads"
+msgstr "Document downloads"
+
+msgid "Document downloads: delete the entries past the retention period"
+msgstr "Document downloads: delete the entries past the retention period"
+
+msgid "Shows what one account did in GLPI over a period: items created, modified or deleted, logins (successful or refused), impersonations, and recorded document downloads. Use it for an investigation (security incident, compromised account, contentious departure) or to audit logging."
+msgstr "Shows what one account did in GLPI over a period: items created, modified or deleted, logins (successful or refused), impersonations, and recorded document downloads. Use it for an investigation (security incident, compromised account, contentious departure) or to audit logging."
+
+msgid "Choose the account and the period (30 days by default), then narrow by item type or by action. Only the lines you are allowed to read are detailed; the others are counted. Attach the extract to the security incident: it is frozen as CSV and PDF with its SHA-256 fingerprint and sealed with the other evidence. Each consultation is written to the security audit log."
+msgstr "Choose the account and the period (30 days by default), then narrow by item type or by action. Only the lines you are allowed to read are detailed; the others are counted. Attach the extract to the security incident: it is frozen as CSV and PDF with its SHA-256 fingerprint and sealed with the other evidence. Each consultation is written to the security audit log."
+
+msgid "ISO/IEC 27001, controls A.8.15 and A.5.28"
+msgstr "ISO/IEC 27001, controls A.8.15 and A.5.28"
+
+msgid "Account activity: %s"
+msgstr "Account activity: %s"
+
+msgid "Account activity extract - %1$s (%2$s to %3$s)"
+msgstr "Account activity extract - %1$s (%2$s to %3$s)"
+
+msgid "Account activity extract of %1$s attached (SHA-256 %2$s)"
+msgstr "Account activity extract of %1$s attached (SHA-256 %2$s)"
+
+msgid "Account activity"
+msgstr "Account activity"
+
+msgid "Document downloaded"
+msgstr "Document downloaded"
+
+msgid "Deletion or trash"
+msgstr "Deletion or trash"
+
+msgid "Link added or removed"
+msgstr "Link added or removed"
+
+msgid "Other action"
+msgstr "Other action"
+
+msgid "Logins"
+msgstr "Logins"
+
+msgid "Successful login"
+msgstr "Successful login"
+
+msgid "Refused login"
+msgstr "Refused login"
+
+msgid "Login event"
+msgstr "Login event"
+
+msgid "Actions on items"
+msgstr "Actions on items"
+
+msgid "Logins and impersonations"
+msgstr "Logins and impersonations"
+
+msgid "Field modified"
+msgstr "Field modified"
+
+msgid "The extract could not be attached to the incident."
+msgstr "The extract could not be attached to the incident."
+
+msgid "Extract attached to the incident as evidence (SHA-256 %s)."
+msgstr "Extract attached to the incident as evidence (SHA-256 %s)."

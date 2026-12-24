@@ -969,6 +969,8 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
 function plugin_grcmanager_forget_user(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\PolicyConsultation::purgeUser((int) $item->getID());
+    // Issue #1823 : ses téléchargements notés par l'option « tous les documents ».
+    \GlpiPlugin\Grcmanager\DocumentDownloadLog::purgeUser((int) $item->getID());
 }
 
 /**
