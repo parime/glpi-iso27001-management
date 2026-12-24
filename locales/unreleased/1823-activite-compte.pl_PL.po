@@ -54,6 +54,9 @@ msgstr "Wpisy"
 msgid "Entries on items you cannot read: %d"
 msgstr "Wpisy dotyczące elementów, których nie możesz odczytać: %d"
 
+msgid "Export (PDF)"
+msgstr "Eksport (PDF)"
+
 msgid "Failed login"
 msgstr "Nieudane logowanie"
 

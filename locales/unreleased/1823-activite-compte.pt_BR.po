@@ -54,6 +54,9 @@ msgstr "Entradas"
 msgid "Entries on items you cannot read: %d"
 msgstr "Entradas sobre itens que você não pode ler: %d"
 
+msgid "Export (PDF)"
+msgstr "Exportar (PDF)"
+
 msgid "Failed login"
 msgstr "Falha de login"
 

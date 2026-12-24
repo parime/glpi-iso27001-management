@@ -601,6 +601,14 @@ class AccountActivity extends CommonGLPI
         if ((bool) Document::canView()) {
             $types[Document::class] = (string) Document::getTypeName(1);
         }
+        // Deux types au même nom (plusieurs sortes de règles, de gabarits...) : le nom de la classe
+        // les distingue.
+        $counts = array_count_values($types);
+        foreach ($types as $itemtype => $label) {
+            if ($counts[$label] > 1) {
+                $types[$itemtype] = $label . ' (' . substr((string) strrchr('\\' . $itemtype, '\\'), 1) . ')';
+            }
+        }
         asort($types, SORT_NATURAL | SORT_FLAG_CASE);
 
         return $types;

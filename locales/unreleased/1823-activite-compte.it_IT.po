@@ -54,6 +54,9 @@ msgstr "Voci"
 msgid "Entries on items you cannot read: %d"
 msgstr "Voci su elementi che non si possono leggere: %d"
 
+msgid "Export (PDF)"
+msgstr "Esporta (PDF)"
+
 msgid "Failed login"
 msgstr "Accesso non riuscito"
 

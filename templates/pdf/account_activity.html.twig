@@ -27,7 +27,7 @@
     <tr><td>{{ categories[key].label }}</td><td>{{ count }}</td></tr>
   {% endfor %}
   {% if result.hidden > 0 %}
-    <tr><td>{{ __('Entries on items you cannot read: %d', 'grcmanager')|format(result.hidden) }}</td><td>{{ result.hidden }}</td></tr>
+    <tr><td colspan="2">{{ __('Entries on items you cannot read: %d', 'grcmanager')|format(result.hidden) }}</td></tr>
   {% endif %}
 </table>
 {% if result.truncated %}
@@ -52,7 +52,7 @@
   <tbody>
     {% for e in result.entries %}
       <tr>
-        <td>{{ e.date|formatted_datetime }}</td>
+        <td style="white-space: nowrap;">{{ e.date|formatted_datetime }}</td>
         <td>{{ categories[e.category].label }}</td>
         <td>{{ e.type }}</td>
         <td>{{ e.item }}</td>
