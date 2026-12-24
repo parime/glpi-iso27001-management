@@ -263,12 +263,15 @@ class EnergyUse extends EnergyUseBase
         return $input;
     }
 
-    /** Usage supprimé : les indicateurs et les plans d'action qui le citaient ne le citent plus. */
+    /**
+     * Usage supprimé : les indicateurs, les plans d'action et les relevés qui le citaient ne le citent
+     * plus (les relevés restent, sans usage).
+     */
     public function cleanDBonPurge()
     {
         global $DB;
 
-        foreach ([EnergyTables::INDICATORS, EnergyTables::ACTIONS] as $table) {
+        foreach ([EnergyTables::INDICATORS, EnergyTables::ACTIONS, EnergyTables::CONSUMPTIONS] as $table) {
             $DB->update($table, [self::FK => 0], [self::FK => (int) $this->getID()]);
         }
     }
@@ -368,6 +371,13 @@ class EnergyUse extends EnergyUseBase
                 : '',
             'action_url'      => !$isNew && EnergyAction::canCreate()
                 ? EnergyAction::getFormURL() . '?' . http_build_query($query)
+                : '',
+            // Lot 3 : relevés de consommation de l'usage.
+            'reading_url'     => !$isNew && EnergyConsumption::canCreate()
+                ? EnergyConsumption::getFormURL() . '?' . http_build_query($query)
+                : '',
+            'recent_kwh'      => !$isNew && EnergyConsumption::canView()
+                ? EnvironmentalIndicator::formatNumber(EnergyConsumption::recentKwh([self::FK => (int) $this->getID()]))
                 : '',
         ]);
 

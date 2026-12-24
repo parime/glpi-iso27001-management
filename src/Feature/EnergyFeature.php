@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Feature;
 
 use GlpiPlugin\Grcmanager\EnergyAction;
+use GlpiPlugin\Grcmanager\EnergyConsumption;
 use GlpiPlugin\Grcmanager\EnergyIndicator;
 use GlpiPlugin\Grcmanager\EnergyUse;
 
@@ -64,6 +65,24 @@ final class EnergyFeature implements PageHelpProvider, DashboardCardsProvider
                 'reference' => __(
                     'ISO 50001, clauses 6.4 (energy performance indicators), 6.5 (energy baseline), 6.6 '
                         . '(collection of energy data) and 9.1.1 (monitoring and measurement)',
+                    'grcmanager'
+                ),
+            ],
+            'energyconsumption'   => [
+                'purpose'   => __(
+                    'Keeps the energy actually consumed, period by period, to measure the indicators and to know '
+                        . 'where the organisation stands against the EU thresholds.',
+                    'grcmanager'
+                ),
+                'expected'  => __(
+                    'Enter each invoice or meter reading with its period, its energy and its quantity, or import '
+                        . 'them from a CSV file (export of the supplier portal or of a spreadsheet). Link the '
+                        . 'reading to its energy use and, if useful, to a GLPI location or an item such as a '
+                        . 'server room PDU. Units that are not an energy (m3, litres) need the kWh of the invoice.',
+                    'grcmanager'
+                ),
+                'reference' => __(
+                    'ISO 50001, clauses 6.6 (collection of energy data) and 9.1.1 (monitoring and measurement)',
                     'grcmanager'
                 ),
             ],
@@ -119,6 +138,13 @@ final class EnergyFeature implements PageHelpProvider, DashboardCardsProvider
                 'widgettype' => ['bigNumber'],
                 'label'      => __('Energy indicators to measure', 'grcmanager'),
                 'provider'   => EnergyIndicator::class . '::measuresDueCard',
+            ];
+        }
+        if (EnergyConsumption::canView()) {
+            $cards['grcmanager_energy_uses_without_reading'] = [
+                'widgettype' => ['bigNumber'],
+                'label'      => __('Significant energy uses without a reading for 12 months', 'grcmanager'),
+                'provider'   => EnergyConsumption::class . '::missingReadingsCard',
             ];
         }
         if (EnergyAction::canView()) {

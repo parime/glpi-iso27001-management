@@ -76,6 +76,11 @@ final class FrameworkSelection
      */
     public const ISO27017 = 'iso27017';
     public const ISO27018 = 'iso27018';
+    /**
+     * Issue #1809 : Cyber Resilience Act (règlement (UE) 2024/2847), exigences de l'Annexe I évaluées
+     * par produit (CraProduct).
+     */
+    public const CRA = 'cra';
 
     /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
@@ -84,7 +89,7 @@ final class FrameworkSelection
     public const OPTIONAL = [
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
         self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
-        self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018,
+        self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA,
     ];
 
     /**
@@ -117,6 +122,7 @@ final class FrameworkSelection
         self::MITRE_ATLAS  => 'MITRE ATLAS',
         self::ISO27017     => 'ISO/IEC 27017:2026',
         self::ISO27018     => 'ISO/IEC 27018:2025',
+        self::CRA          => 'Cyber Resilience Act (UE 2024/2847)',
     ];
 
     /**

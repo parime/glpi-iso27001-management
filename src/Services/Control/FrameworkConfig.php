@@ -236,6 +236,13 @@ final class FrameworkConfig
                     . 'application date, references on the controls. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1809 : Cyber Resilience Act, évalué produit par produit.
+            FrameworkSelection::CRA          => __(
+                'Cyber Resilience Act (Regulation (EU) 2024/2847), for manufacturers of products with digital '
+                    . 'elements: the Annex I requirements assessed product by product, with their evidence, SBOM and '
+                    . 'VEX, and the deadlines. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::HDS          => __(
                 'French health data hosting certification (HDS v2.0): requirements on the ISMS, the customer '
                     . 'contract and data sovereignty, references on the controls. Disabled by default.',

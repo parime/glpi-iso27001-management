@@ -198,6 +198,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
+    // Issue #1809 : preuves d'un produit du Cyber Resilience Act (analyse de risque, tests, politique).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CraProduct::class;
     // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
     // Issue #547 : dossier d'homologation figé, décision signée sur papier, pièces du dossier.
@@ -601,6 +603,10 @@ function plugin_init_grcmanager(): void
     // Issue #621 : onglet « Systèmes d'IA » des logiciels, applications et fournisseurs.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\AiSystem::class, [
         'addtabon' => array_values(\GlpiPlugin\Grcmanager\AiSystem::ASSET_FIELDS),
+    ]);
+    // Issue #1809 : onglet « Cyber Resilience Act » des applications et des logiciels.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\CraProduct::class, [
+        'addtabon' => array_values(\GlpiPlugin\Grcmanager\CraProduct::ASSET_FIELDS),
     ]);
     // Issue #544 : onglet « Questionnaires clients » (historique) des fournisseurs et des entités.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CustomerQuestionnaire::class, [
