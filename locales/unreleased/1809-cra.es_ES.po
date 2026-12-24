@@ -1,0 +1,236 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$d SBOM, latest: version %2$s of %3$s"
+msgid_plural "%1$d SBOMs, latest: version %2$s of %3$s"
+msgstr[0] "%1$d SBOM, la última: versión %2$s del %3$s"
+msgstr[1] "%1$d SBOM, la última: versión %2$s del %3$s"
+
+#, php-format
+msgid "%1$d VEX statements, %2$d affected or under investigation"
+msgstr "Declaraciones VEX: %1$d, de las cuales %2$d afectadas o en investigación"
+
+#, php-format
+msgid "%1$d of %2$d requirements assessed"
+msgstr "%1$d de %2$d requisitos evaluados"
+
+#, php-format
+msgid "%s: choose a document attached to the product."
+msgstr "%s: elija un documento adjunto al producto."
+
+#, php-format
+msgid "%s: give the justification from the risk assessment of the product before marking it not applicable."
+msgstr "%s: indique la justificación de la evaluación de riesgos del producto antes de marcarlo como no aplicable."
+
+#, php-format
+msgid "%s: this requirement always applies and cannot be marked not applicable."
+msgstr "%s: este requisito se aplica siempre y no puede marcarse como no aplicable."
+
+#, php-format
+msgid "%s: unknown status."
+msgstr "%s: estado desconocido."
+
+msgid "Add a product"
+msgstr "Añadir un producto"
+
+msgid "Add each product and link it to its appliance (where its SBOM and VEX statements are imported), give the end of its support period and the vulnerability reporting contact, attach the evidence in the Documents tab, then assess each requirement in the \"Annex I assessment\" tab. Nothing is changed automatically."
+msgstr "Añada cada producto y vincúlelo a su aplicación (donde se importan sus SBOM y declaraciones VEX), indique el fin de su periodo de soporte y el contacto para notificar vulnerabilidades, adjunte las evidencias en la pestaña Documentos y evalúe cada requisito en la pestaña «Evaluación del anexo I». Nada se modifica automáticamente."
+
+msgid "Address of the published policy, starting with https://."
+msgstr "Dirección de la política publicada, que empieza por https://."
+
+msgid "Address where anyone can report a vulnerability of the product, e.g. security@example.com or a web form."
+msgstr "Dirección donde cualquiera puede notificar una vulnerabilidad del producto, p. ej. security@example.com o un formulario web."
+
+msgid "Always applies."
+msgstr "Se aplica siempre."
+
+msgid "Annex I assessment"
+msgstr "Evaluación del anexo I"
+
+msgid "Annex I compliance"
+msgstr "Conformidad con el anexo I"
+
+msgid "Annex I compliance by product"
+msgstr "Conformidad con el anexo I por producto"
+
+#, php-format
+msgid "Annex I compliance: %s %%"
+msgstr "Conformidad con el anexo I: %s %%"
+
+msgid "Annex I not assessed yet"
+msgstr "Anexo I aún no evaluado"
+
+#, php-format
+msgid "Annex I: %d requirements"
+msgstr "Anexo I: %d requisitos"
+
+msgid "Assess the Annex I requirements"
+msgstr "Evaluar los requisitos del anexo I"
+
+msgid "Assess the products"
+msgstr "Evaluar los productos"
+
+msgid "Assessed"
+msgstr "Evaluados"
+
+msgid "Assessment saved."
+msgstr "Evaluación guardada."
+
+msgid "Attach documents to the product"
+msgstr "Adjuntar documentos al producto"
+
+#, php-format
+msgid "Average compliance of the assessed products: %s %%"
+msgstr "Conformidad media de los productos evaluados: %s %%"
+
+msgid "CRA product"
+msgid_plural "CRA products"
+msgstr[0] "Producto CRA"
+msgstr[1] "Productos CRA"
+
+msgid "CRA products linked to this item"
+msgstr "Productos CRA vinculados a este elemento"
+
+msgid "Coordinated disclosure policy"
+msgstr "Política de divulgación coordinada"
+
+msgid "Cyber Resilience Act"
+msgstr "Cyber Resilience Act"
+
+msgid "Cyber Resilience Act (Regulation (EU) 2024/2847), for manufacturers of products with digital elements: the Annex I requirements assessed product by product, with their evidence, SBOM and VEX, and the deadlines. Disabled by default."
+msgstr "Cyber Resilience Act (Reglamento (UE) 2024/2847), para fabricantes de productos con elementos digitales: los requisitos del anexo I evaluados producto por producto, con sus evidencias, SBOM y VEX, y los plazos. Desactivado por defecto."
+
+msgid "Cyber Resilience Act deadlines"
+msgstr "Plazos del Cyber Resilience Act"
+
+msgid "Cyber Resilience Act: Regulation (EU) 2024/2847"
+msgstr "Cyber Resilience Act: Reglamento (UE) 2024/2847"
+
+msgid "Date until which users receive security updates, as announced to them."
+msgstr "Fecha hasta la que los usuarios reciben actualizaciones de seguridad, tal como se les anunció."
+
+msgid "Deadlines"
+msgstr "Plazos"
+
+msgid "End of the support period"
+msgstr "Fin del periodo de soporte"
+
+msgid "Essential cybersecurity requirements for manufacturers of products with digital elements (software, connected devices). Each product is assessed against Annex I: security properties of the product (part I) and vulnerability handling (part II), with its evidence. The SBOM and VEX statements of the linked appliance are shown next to the requirements they prove."
+msgstr "Requisitos esenciales de ciberseguridad para los fabricantes de productos con elementos digitales (software, dispositivos conectados). Cada producto se evalúa frente al anexo I: propiedades de seguridad del producto (parte I) y gestión de vulnerabilidades (parte II), con sus evidencias. Los SBOM y las declaraciones VEX de la aplicación vinculada aparecen junto a los requisitos que prueban."
+
+msgid "Essential requirements of Annex I"
+msgstr "Requisitos esenciales del anexo I"
+
+msgid "Evidence already in GRC"
+msgstr "Evidencias ya presentes en GRC"
+
+msgid "For each requirement, choose its status and attach the evidence. A requirement of part I, point 2, may be not applicable when the risk assessment of the product shows it: give the justification. The evidence is chosen among the documents attached to the product."
+msgstr "Para cada requisito, elija su estado y adjunte la evidencia. Un requisito de la parte I, punto 2, puede no ser aplicable cuando la evaluación de riesgos del producto lo muestra: indique la justificación. La evidencia se elige entre los documentos adjuntos al producto."
+
+msgid "General application: every obligation, including the Annex I requirements"
+msgstr "Aplicación general: todas las obligaciones, incluidos los requisitos del anexo I"
+
+msgid "Give the name of the product."
+msgstr "Indique el nombre del producto."
+
+msgid "Its \"SBOM and VEX\" tab holds the software bill of materials and the VEX statements used as evidence."
+msgstr "Su pestaña «SBOM y VEX» contiene la lista de materiales de software y las declaraciones VEX usadas como evidencia."
+
+msgid "Justification or notes"
+msgstr "Justificación o notas"
+
+msgid "Link an appliance to import its SBOM"
+msgstr "Vincule una aplicación para importar su SBOM"
+
+msgid "Lists the products with digital elements that the organisation manufactures and places on the EU market (software, connected devices, applications), with their compliance with the essential requirements of Annex I of the Cyber Resilience Act and the deadlines of the regulation."
+msgstr "Enumera los productos con elementos digitales que la organización fabrica y comercializa en el mercado de la UE (software, dispositivos conectados, aplicaciones), con su conformidad con los requisitos esenciales del anexo I del Cyber Resilience Act y los plazos del reglamento."
+
+msgid "No CRA product is linked to this item."
+msgstr "Ningún producto CRA está vinculado a este elemento."
+
+msgid "No SBOM imported for the linked appliance"
+msgstr "Ningún SBOM importado para la aplicación vinculada"
+
+#, php-format
+msgid "No SBOM of your own; %d SBOM received from suppliers for the linked software"
+msgid_plural "No SBOM of your own; %d SBOMs received from suppliers for the linked software"
+msgstr[0] "Ningún SBOM propio; %d SBOM recibido de proveedores para el software vinculado"
+msgstr[1] "Ningún SBOM propio; %d SBOM recibidos de proveedores para el software vinculado"
+
+msgid "No VEX statement for the linked appliance"
+msgstr "Ninguna declaración VEX para la aplicación vinculada"
+
+msgid "No product yet. Add each product with digital elements you place on the EU market, then assess it against Annex I."
+msgstr "Aún no hay productos. Añada cada producto con elementos digitales que comercializa en el mercado de la UE y evalúelo frente al anexo I."
+
+msgid "No vulnerability reporting contact given"
+msgstr "No se indicó ningún contacto para notificar vulnerabilidades"
+
+#, php-format
+msgid "Products in the register: %d"
+msgstr "Productos en el registro: %d"
+
+msgid "Regulation (EU) 2024/2847 on EUR-Lex"
+msgstr "Reglamento (UE) 2024/2847 en EUR-Lex"
+
+msgid "Regulation (EU) 2024/2847, Annex I parts I and II, articles 13, 14 and 71"
+msgstr "Reglamento (UE) 2024/2847, anexo I partes I y II, artículos 13, 14 y 71"
+
+#, php-format
+msgid "Reporting contact: %s; disclosure policy given"
+msgstr "Contacto de notificación: %s; política de divulgación indicada"
+
+#, php-format
+msgid "Reporting contact: %s; no disclosure policy given"
+msgstr "Contacto de notificación: %s; no se indicó política de divulgación"
+
+msgid "Reporting of actively exploited vulnerabilities and severe incidents (article 14)"
+msgstr "Notificación de vulnerabilidades explotadas activamente e incidentes graves (artículo 14)"
+
+msgid "Requirements summarised by this project; only the text published in the Official Journal of the EU is authentic."
+msgstr "Requisitos resumidos por este proyecto; solo el texto publicado en el Diario Oficial de la UE es auténtico."
+
+msgid "Rules on notified bodies (chapter IV)"
+msgstr "Normas sobre los organismos notificados (capítulo IV)"
+
+msgid "Save the assessment"
+msgstr "Guardar la evaluación"
+
+msgid "Source: Regulation (EU) 2024/2847, © European Union, EUR-Lex. Point numbers are the official ones; requirements are summarised and the mapping to ISO 27001 Annex A is indicative, both made by this project. Only the version published in the Official Journal of the EU is authentic."
+msgstr "Fuente: Reglamento (UE) 2024/2847, © Unión Europea, EUR-Lex. Los números de los puntos son los oficiales; los requisitos están resumidos y la correspondencia con el anexo A de ISO 27001 es indicativa, ambas realizadas por este proyecto. Solo la versión publicada en el Diario Oficial de la UE es auténtica."
+
+#, php-format
+msgid "Support ended on %s"
+msgstr "Soporte finalizado el %s"
+
+msgid "Support period"
+msgstr "Periodo de soporte"
+
+msgid "Support period not given"
+msgstr "Periodo de soporte no indicado"
+
+#, php-format
+msgid "Supported until %s"
+msgstr "Con soporte hasta el %s"
+
+msgid "The address of the disclosure policy must start with https:// or http://."
+msgstr "La dirección de la política de divulgación debe empezar por https:// o http://."
+
+msgid "The product you place on the EU market: software, connected device, mobile application..."
+msgstr "El producto que comercializa en el mercado de la UE: software, dispositivo conectado, aplicación móvil..."
+
+msgid "The products with digital elements you place on the EU market, assessed against the essential requirements of the Cyber Resilience Act."
+msgstr "Los productos con elementos digitales que comercializa en el mercado de la UE, evaluados frente a los requisitos esenciales del Cyber Resilience Act."
+
+msgid "Version placed on the market, as in its SBOM."
+msgstr "Versión comercializada, como en su SBOM."
+
+msgid "Vulnerability handling"
+msgstr "Gestión de vulnerabilidades"
+
+msgid "Vulnerability reporting contact"
+msgstr "Contacto para notificar vulnerabilidades"

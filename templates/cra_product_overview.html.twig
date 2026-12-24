@@ -1,0 +1,50 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1809 : en tête du registre des produits du Cyber Resilience Act : échéances du règlement,
+   puis taux de conformité à l'Annexe I de chaque produit. #}
+{% import '@grcmanager/_cra_deadlines.html.twig' as cra %}
+<div class="row g-3 mb-3">
+   <div class="col-lg-5">
+      <div class="card h-100" id="grc-cra-overview-deadlines">
+         <div class="card-header">
+            <h2 class="card-title"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ __('Cyber Resilience Act deadlines', 'grcmanager') }}</h2>
+         </div>
+         <div class="card-body">
+            {{ cra.list(deadlines) }}
+            <p class="small text-muted mt-2 mb-0">
+               <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Regulation (EU) 2024/2847 on EUR-Lex', 'grcmanager') }}</a>
+            </p>
+         </div>
+      </div>
+   </div>
+   <div class="col-lg-7">
+      <div class="card h-100" id="grc-cra-overview-products">
+         <div class="card-header">
+            <h2 class="card-title"><i class="ti ti-package me-1" aria-hidden="true"></i>{{ __('Annex I compliance by product', 'grcmanager') }}</h2>
+            {% if can_create %}
+               <div class="card-actions">
+                  <a class="btn btn-sm btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a product', 'grcmanager') }}</a>
+               </div>
+            {% endif %}
+         </div>
+         <div class="card-body">
+            {% if rows is empty %}
+               <p class="text-muted mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No product yet. Add each product with digital elements you place on the EU market, then assess it against Annex I.', 'grcmanager') }}</p>
+            {% else %}
+               {{ include('@grcmanager/_cra_product_rows.html.twig', {rows: rows}) }}
+            {% endif %}
+         </div>
+      </div>
+   </div>
+</div>
