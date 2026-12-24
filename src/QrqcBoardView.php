@@ -123,7 +123,7 @@ final class QrqcBoardView
     {
         $minutes = Rules::zoneMinutes($board->fields['zone_minutes'] ?? null);
         $zones = [];
-        foreach (array_values(Rules::ZONES) as $index => $key) {
+        foreach (Rules::ZONES as $index => $key) {
             $zones[] = ['key' => $key, 'label' => QrqcBoard::zoneLabels()[$key], 'seconds' => $minutes[$index] * 60];
         }
 
@@ -156,7 +156,7 @@ final class QrqcBoardView
         return $scores;
     }
 
-    /** @return array<string, string> note => nom du visage */
+    /** @return array<int, string> note => nom du visage */
     public static function moodLabels(): array
     {
         return [
