@@ -92,4 +92,12 @@ abstract class AbstractSection implements MenuSection
     {
         return [];
     }
+
+    /**
+     * Mention facultative affichée sous la barre d'onglets de la rubrique, page par page (issue #1818 :
+     * filtre du parc actif dans Sécurité du parc). Rien par défaut.
+     */
+    public static function showPageNotice(string $page): void
+    {
+    }
 }

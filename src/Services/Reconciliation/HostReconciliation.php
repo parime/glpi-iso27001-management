@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Reconciliation;
 use Computer;
 use ComputerType;
 use Dropdown;
+use GlpiPlugin\Grcmanager\ActiveFleet;
 use GlpiPlugin\Grcmanager\AssetClassification;
 use GlpiPlugin\Grcmanager\ComplianceAudit;
 use GlpiPlugin\Grcmanager\NetworkFlow;
@@ -70,6 +71,8 @@ final class HostReconciliation
             if ($excluded !== []) {
                 $where[] = ['NOT' => ['states_id' => $excluded]];
             }
+            // Issue #1818 : parc actif (supervision, journalisation, sauvegardes).
+            $where = ActiveFleet::restrict($where, $table);
             $select = ['id', 'name', 'serial', 'entities_id'];
             if ($itemtype === Computer::class) {
                 $select[] = 'computertypes_id';

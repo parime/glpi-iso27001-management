@@ -565,6 +565,8 @@ class EndpointCompliance extends CommonGLPI
         if ($excluded !== []) {
             $where[] = ['NOT' => ['states_id' => $excluded]];
         }
+        // Issue #1818 : parc actif.
+        $where = ActiveFleet::restrict($where, $table);
         $computers = [];
         foreach (
             $DB->request([
