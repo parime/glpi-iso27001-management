@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\EnergyAction;
+use GlpiPlugin\Grcmanager\EnergyConsumption;
 use GlpiPlugin\Grcmanager\EnergyIndicator;
 use GlpiPlugin\Grcmanager\EnergyUse;
 use GlpiPlugin\Grcmanager\Feature\EnergyFeature;
@@ -110,11 +111,13 @@ final class EnergyUseTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(EnergyAction::canView());
         $cards = EnergyFeature::dashboardCards();
         $expected = [
-            'grcmanager_energy_significant_uses', 'grcmanager_energy_measures_due', 'grcmanager_energy_actions_overdue',
+            'grcmanager_energy_significant_uses', 'grcmanager_energy_measures_due',
+            'grcmanager_energy_uses_without_reading', 'grcmanager_energy_actions_overdue',
         ];
         $this->assertSame($expected, array_keys($cards));
         $this->assertGreaterThanOrEqual(1, EnergyUse::significantCard()['number']);
-        foreach (['energyuse', 'energyindicator', 'energyaction', 'iso50001requirement'] as $page) {
+        $pages = ['energyuse', 'energyindicator', 'energyconsumption', 'energyaction', 'iso50001requirement'];
+        foreach ($pages as $page) {
             $this->assertArrayHasKey($page, EnergyFeature::pageHelp());
         }
         ActiveStandards::checkFor(EnergyUse::class);
@@ -313,7 +316,8 @@ final class EnergyUseTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         // Le cœur retrouve la classe depuis la table (lien du nom dans les listes des autres pages).
-        foreach ([EnergyUse::class, EnergyIndicator::class, EnergyAction::class] as $class) {
+        $classes = [EnergyUse::class, EnergyIndicator::class, EnergyAction::class, EnergyConsumption::class];
+        foreach ($classes as $class) {
             $this->assertSame($class, (new \DbUtils())->getItemTypeForTable($class::getTable()));
         }
         $ids = array_column((new EnergyUse())->rawSearchOptions(), 'id');
@@ -326,13 +330,14 @@ final class EnergyUseTest extends GrcmanagerIntegrationTestCase
         $this->assertCount(count(Rules::ENERGIES), EnergyUse::energyLabels());
         $this->assertCount(count(Rules::USES), EnergyUse::useLabels());
 
-        foreach ([EnergyTables::USES, EnergyTables::INDICATORS, EnergyTables::ACTIONS] as $table) {
+        $tables = [EnergyTables::USES, EnergyTables::INDICATORS, EnergyTables::ACTIONS, EnergyTables::CONSUMPTIONS];
+        foreach ($tables as $table) {
             $this->assertTrue($DB->tableExists($table), $table);
         }
         EnergyTables::install('unsigned', 'utf8mb4', 'utf8mb4_unicode_ci');
         $this->assertTrue($DB->fieldExists(EnergyTables::USES, 'next_review_date'));
         $this->assertSame(
-            [EnergyUse::class, EnergyIndicator::class, EnergyAction::class],
+            [EnergyUse::class, EnergyIndicator::class, EnergyAction::class, EnergyConsumption::class],
             EnergyTables::pluginClasses()
         );
     }

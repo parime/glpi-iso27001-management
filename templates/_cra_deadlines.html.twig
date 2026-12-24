@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1809 : échéances du Cyber Resilience Act (article 71, paragraphe 2), sur la page Référentiels
+   et en tête du registre des produits. #}
+{% macro list(deadlines) %}
+   <ul class="list-unstyled mb-0" id="grc-cra-deadlines">
+      {% for deadline in deadlines %}
+         <li class="mb-1 d-flex flex-wrap align-items-center gap-2">
+            <span class="badge {{ deadline.class }}"><i class="ti {{ deadline.icon }} me-1" aria-hidden="true"></i>{{ deadline.date_label }}</span>
+            <span>{{ deadline.label }}</span>
+            <span class="small text-muted">{{ deadline.state_label }}</span>
+         </li>
+      {% endfor %}
+   </ul>
+{% endmacro %}

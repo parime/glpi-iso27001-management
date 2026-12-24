@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # Fragment charge par tests/security/xss-check.sh (memes fonctions et variables).
-# Issue #1812 : usage energetique, indicateur et action energie pieges : listes, fiches, fiches
+# Issue #1812 : usage energetique, indicateur, action energie et releve (lot 3) pieges : listes, fiches, fiches
 # preremplies depuis l'usage et l'indicateur, page des exigences. La norme ISO 50001 est activee le
 # temps des controles (super-admin), puis les normes du jeu (SMSI et RGPD) sont remises.
 xss_standards_1812() {
@@ -21,5 +21,9 @@ check "front/energyaction.php" "$P/energyaction.php"
 check "fiche d'une action energie" "$P/energyaction.form.php?id=$(id energy_action_A)"
 check "nouvelle action preremplie depuis l'indicateur" \
   "$P/energyaction.form.php?energyindicators_id=$(id energy_indicator_A)"
+check "front/energyconsumption.php" "$P/energyconsumption.php"
+check "fiche d'un releve de consommation" "$P/energyconsumption.form.php?id=$(id energy_consumption_A)"
+check "nouveau releve prerempli depuis l'usage" "$P/energyconsumption.form.php?energyuses_id=$(id energy_use_A)"
+check "import des releves" "$P/energyconsumption.import.php"
 check "exigences d'ISO 50001" "$P/iso50001requirement.php"
 xss_standards_1812 iso27001 gdpr

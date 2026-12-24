@@ -33,6 +33,12 @@
          {% if action_url %}
             <a class="btn btn-outline-primary btn-sm" href="{{ action_url }}"><i class="ti ti-checklist me-1" aria-hidden="true"></i>{{ __('Plan an action for this use', 'grcmanager') }}</a>
          {% endif %}
+         {% if reading_url %}
+            <a class="btn btn-outline-primary btn-sm" href="{{ reading_url }}"><i class="ti ti-meter-cube me-1" aria-hidden="true"></i>{{ __('Enter a consumption reading', 'grcmanager') }}</a>
+         {% endif %}
+         {% if recent_kwh != '' %}
+            <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-meter-cube me-1" aria-hidden="true"></i>{{ __('Readings of the last 12 months: %s kWh', 'grcmanager')|format(recent_kwh) }}</span>
+         {% endif %}
       </div>
    {% endif %}
 

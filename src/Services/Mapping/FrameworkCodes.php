@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
@@ -80,6 +81,8 @@ final class FrameworkCodes
         FrameworkSelection::NIS2_2690    => [Nis2ImplementingCatalogDefaults::class, 'REQUIREMENTS'],
         FrameworkSelection::ISO27017     => [Iso27017CatalogDefaults::class, 'OBJECTIVES'],
         FrameworkSelection::ISO27018     => [Iso27018CatalogDefaults::class, 'OBJECTIVES'],
+        // Issue #1809 : exigences de l'Annexe I du Cyber Resilience Act.
+        FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */

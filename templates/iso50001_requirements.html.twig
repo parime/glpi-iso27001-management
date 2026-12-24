@@ -29,6 +29,10 @@
             <p class="mb-2"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('Estimated consumption of the energy uses recorded in your entities: %1$s kWh a year, about %2$s TJ.', 'grcmanager')|format(recorded_kwh, recorded_tj) }}
                <a href="{{ uses_url }}">{{ __('See the energy uses', 'grcmanager') }}</a></p>
          {% endif %}
+         {% if measured_tj != '' %}
+            <p class="mb-2"><i class="ti ti-meter-cube me-1" aria-hidden="true"></i>{{ __('Consumption recorded in the readings of the last 12 months: %1$s kWh, about %2$s TJ.', 'grcmanager')|format(measured_kwh, measured_tj) }}
+               {% if readings_url %}<a href="{{ readings_url }}">{{ __('See the readings', 'grcmanager') }}</a>{% endif %}</p>
+         {% endif %}
          <a href="{{ directive_url }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Directive (EU) 2023/1791, Article 11, on EUR-Lex', 'grcmanager') }}</a>
       </div>
    </div>

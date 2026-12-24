@@ -53,7 +53,7 @@ final class Iso50001ClauseCatalog
         '6.3'   => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\EnergyUse'],
         '6.4'   => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\EnergyIndicator'],
         '6.5'   => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\EnergyIndicator'],
-        '6.6'   => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\EnergyIndicator'],
+        '6.6'   => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\EnergyConsumption'],
         '7.1'   => ['clause' => '7', 'module' => null],
         '7.2'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Training'],
         '7.3'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Training'],

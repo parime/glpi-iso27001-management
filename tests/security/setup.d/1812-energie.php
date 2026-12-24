@@ -57,6 +57,19 @@ foreach (['A' => $a, 'B' => $b] as $suffixEnergy1812 => $entityEnergy1812) {
         'status'              => 'planned',
         'expected_savings'    => 5000,
     ]);
+    // Lot 3 : relevé de consommation de l'usage.
+    $ids['energy_consumption_' . $suffixEnergy1812] = $insertOnce(EnergyTables::CONSUMPTIONS, [
+        'entities_id'   => $entityEnergy1812,
+        'name'          => 'Releve energie ' . $suffixEnergy1812,
+        'energyuses_id' => (int) $ids['energy_use_' . $suffixEnergy1812],
+        'energy_type'   => 'electricity',
+        'period_start'  => '2026-01-01',
+        'period_end'    => '2026-01-31',
+        'quantity'      => 10,
+        'unit'          => 'mwh',
+        'kwh'           => 10000,
+        'source'        => 'manual',
+    ]);
 }
 
 $energyRights1812 = static function (array $granted): array {
