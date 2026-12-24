@@ -177,7 +177,7 @@ final class MigrationSnapshot
             self::dropTable($table);
         }
         foreach ($tables as $table => $record) {
-            self::restoreTableFromCopy($table, $record['create_sql'], $record['copied']);
+            self::restoreTableFromCopy($table, $record['definition'], $record['copied']);
         }
         $DB->clearSchemaCache();
         if ($markPluginToUpdate) {
@@ -205,7 +205,7 @@ final class MigrationSnapshot
         self::dropTable(SnapshotPolicy::STATE_TABLE);
     }
 
-    /** @return array<string, array{create_sql: string, copied: bool, rows: int}> */
+    /** @return array<string, array{definition: string, copied: bool, rows: int}> */
     private static function recordedTables(): array
     {
         global $DB;
@@ -216,7 +216,7 @@ final class MigrationSnapshot
         $tables = [];
         foreach ($DB->request(['FROM' => SnapshotPolicy::SCHEMA_TABLE, 'ORDER' => 'table_name']) as $row) {
             $tables[(string) $row['table_name']] = [
-                'create_sql' => (string) $row['create_sql'],
+                'definition' => (string) $row['definition'],
                 'copied'     => (bool) $row['copied'],
                 'rows'       => (int) $row['row_count'],
             ];
@@ -265,7 +265,7 @@ final class MigrationSnapshot
             }
             $records[] = [
                 'table_name' => $table,
-                'create_sql' => (string) ($create[1] ?? ''),
+                'definition' => self::definitionOf($table, (string) ($create[1] ?? '')),
                 'copied'     => $hasCopy ? 1 : 0,
                 'row_count'  => $count,
             ];
@@ -326,17 +326,41 @@ final class MigrationSnapshot
         return $shape($table) === $shape($copy);
     }
 
-    private static function restoreTableFromCopy(string $table, string $createSql, bool $copied): void
+    /**
+     * Structure notée sans « CREATE TABLE » : GLPI cherche ces mots dans toute requête, valeurs
+     * comprises, et signalerait les anciennes clés signées en enregistrant la structure.
+     */
+    private static function definitionOf(string $table, string $createSql): string
+    {
+        $prefix = 'CREATE TABLE ';
+        if (!str_starts_with($createSql, $prefix . '`' . $table . '` (')) {
+            throw new RuntimeException('Unexpected structure for ' . $table);
+        }
+
+        return substr($createSql, strlen($prefix));
+    }
+
+    private static function restoreTableFromCopy(string $table, string $definition, bool $copied): void
     {
         global $DB;
 
         $table = self::checkedTableName($table);
-        if (!str_starts_with($createSql, 'CREATE TABLE `' . $table . '` (')) {
+        if (!str_starts_with($definition, '`' . $table . '` (')) {
             throw new RuntimeException('Unexpected structure recorded for ' . $table);
         }
         self::dropTable($table);
-        // Structure notée avant la migration, puis contenu copié : voir l'en-tête de la classe.
-        $DB->doQuery($createSql);
+        // Structure notée avant la migration, rejouée telle quelle (anciennes clés signées ou
+        // colonnes datetime comprises, que GLPI signale sur une création), puis contenu copié.
+        $signed = $DB->allow_signed_keys;
+        $datetime = $DB->allow_datetime;
+        $DB->allow_signed_keys = true;
+        $DB->allow_datetime = true;
+        try {
+            $DB->doQuery('CREATE TABLE ' . $definition);
+        } finally {
+            $DB->allow_signed_keys = $signed;
+            $DB->allow_datetime = $datetime;
+        }
         if ($copied) {
             $DB->doQuery('INSERT INTO `' . $table . '` SELECT * FROM `' . SnapshotPolicy::copyName($table) . '`');
         }
@@ -378,7 +402,7 @@ final class MigrationSnapshot
         if (!self::copyTableExists(SnapshotPolicy::SCHEMA_TABLE)) {
             $DB->doQuery('CREATE TABLE `' . SnapshotPolicy::SCHEMA_TABLE . '` (
                 `table_name` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-                `create_sql` mediumtext NOT NULL,
+                `definition` mediumtext NOT NULL,
                 `copied` tinyint NOT NULL DEFAULT 0,
                 `row_count` bigint unsigned NOT NULL DEFAULT 0,
                 PRIMARY KEY (`table_name`)

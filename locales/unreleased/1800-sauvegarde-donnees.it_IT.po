@@ -9,12 +9,12 @@ msgstr "Accettare un file scritto da un'altra versione del plugin"
 msgid "Add missing rows"
 msgstr "Aggiungere le righe mancanti"
 
+msgid "Already there or id taken (skipped)"
+msgstr "Già presenti o id occupato (saltate)"
+
 #, php-format
 msgid "Blocking problem: %s"
 msgstr "Problema bloccante: %s"
-
-msgid "Conflicts (ignored)"
-msgstr "Conflitti (ignorati)"
 
 #, php-format
 msgid "Copy made on %1$s, before the migration from version %2$s to %3$s (state: %4$s)."
@@ -89,9 +89,6 @@ msgstr "Righe scritte"
 msgid "Simulation only: nothing was written. Run again with --apply to write."
 msgstr "Solo simulazione: non è stato scritto nulla. Rilanciare con --apply per scrivere."
 
-msgid "Table"
-msgstr "Tabella"
-
 #, php-format
 msgid "Table %1$s: columns unknown to the installed version, ignored: %2$s."
 msgstr "Tabella %1$s: colonne sconosciute alla versione installata, ignorate: %2$s."
@@ -103,6 +100,9 @@ msgstr "La tabella %s non esiste nella versione installata: saltata."
 #, php-format
 msgid "Table %s is not part of the plugin data: file refused."
 msgstr "La tabella %s non fa parte dei dati del plugin: file rifiutato."
+
+msgid "Table"
+msgstr "Tabella"
 
 #, php-format
 msgid "Tables created since the copy, to delete: %s"

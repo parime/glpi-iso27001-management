@@ -70,7 +70,7 @@ final class BackupRestoreCommand extends AbstractCommand
             __('Mode', 'grcmanager'),
             __('Rows in the file', 'grcmanager'),
             __('Rows replaced', 'grcmanager'),
-            __('Conflicts (ignored)', 'grcmanager'),
+            __('Already there or id taken (skipped)', 'grcmanager'),
             __('Rows written', 'grcmanager'),
         ]);
         $written = 0;

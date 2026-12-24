@@ -58,7 +58,7 @@ fichier ; les journaux gardés par la désinstallation (journal d'audit des inci
 preuves) ne reçoivent que les lignes absentes. Dans les tables de GLPI, les réglages, droits et
 règles du plugin sont remplacés ; notes, liens, suivis et historique sont ajoutés s'ils manquent.
 Une ligne dont l'identifiant est déjà pris par une autre donnée est ignorée et comptée dans la
-colonne « Conflits ».
+colonne « Déjà présentes ou identifiant pris ».
 
 Un fichier d'une autre version est refusé : installez la version du fichier, restaurez, puis mettez à
 jour le plugin (les migrations transforment alors les données). L'option
@@ -124,7 +124,7 @@ requêtes, à écrire dans un fichier puis à relire avant de les lancer (exempl
 
    ```sql
    SELECT CONCAT(
-     'DROP TABLE IF EXISTS `', table_name, '`; ', create_sql, ';',
+     'DROP TABLE IF EXISTS `', table_name, '`; CREATE TABLE ', definition, ';',
      IF(copied = 1,
         CONCAT(' INSERT INTO `', table_name, '` SELECT * FROM `grcbak_', SUBSTRING(table_name, 24), '`;'),
         '')

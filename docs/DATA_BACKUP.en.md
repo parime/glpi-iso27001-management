@@ -56,7 +56,7 @@ Writing happens in one transaction: all or nothing. Each plugin table gets the c
 the logs kept by the uninstallation (security incident audit log, evidence fingerprints) only get
 the missing rows. In GLPI tables, the plugin settings, rights and rules are replaced; notes, links,
 followups and history are added when missing. A row whose id is already used by other data is
-skipped and counted in the "Conflicts" column.
+skipped and counted in the "Already there or id taken" column.
 
 A file from another version is refused: install the version of the file, restore, then update the
 plugin (the migrations then transform the data). The `--allow-version-mismatch` option forces the
@@ -121,7 +121,7 @@ no header, no escaping):
 
    ```sql
    SELECT CONCAT(
-     'DROP TABLE IF EXISTS `', table_name, '`; ', create_sql, ';',
+     'DROP TABLE IF EXISTS `', table_name, '`; CREATE TABLE ', definition, ';',
      IF(copied = 1,
         CONCAT(' INSERT INTO `', table_name, '` SELECT * FROM `grcbak_', SUBSTRING(table_name, 24), '`;'),
         '')
