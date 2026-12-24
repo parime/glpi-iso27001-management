@@ -162,6 +162,15 @@ msgstr "Nicht gemeldete KI-Werkzeuge"
 msgid "Undeclared AI usages"
 msgstr "Nicht gemeldete KI-Nutzungen"
 
+msgid "Not in any register"
+msgstr "In keinem Register"
+
+msgid "In a register"
+msgstr "In einem Register erfasst"
+
+msgid "Declared AI tools"
+msgstr "Gemeldete KI-Werkzeuge"
+
 msgid "Users"
 msgstr "Benutzer"
 

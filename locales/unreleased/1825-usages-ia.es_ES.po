@@ -162,6 +162,15 @@ msgstr "Herramientas de IA no declaradas"
 msgid "Undeclared AI usages"
 msgstr "Usos de IA no declarados"
 
+msgid "Not in any register"
+msgstr "Ausente de los registros"
+
+msgid "In a register"
+msgstr "Inscrita en un registro"
+
+msgid "Declared AI tools"
+msgstr "Herramientas de IA declaradas"
+
 msgid "Users"
 msgstr "Usuarios"
 

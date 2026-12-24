@@ -37,6 +37,9 @@ use Session;
  */
 final class AiToolCatalogBlock extends ConfigBlock
 {
+    /** Identifiant HTML du cadre (lien depuis la page des usages d'IA repérés). */
+    public const ANCHOR = 'grc-ai-tool-catalog';
+
     /** Bouton envoyé => action. */
     private const ACTIONS = ['add_ai_tool', 'update_ai_tool', 'delete_ai_tool', 'restore_ai_tool_catalog'];
 
@@ -57,7 +60,7 @@ final class AiToolCatalogBlock extends ConfigBlock
 
     public static function anchors(): array
     {
-        return [AiToolUsage::CATALOG_ANCHOR];
+        return [self::ANCHOR];
     }
 
     public static function canView(): bool
@@ -105,7 +108,7 @@ final class AiToolCatalogBlock extends ConfigBlock
             throw new \Glpi\Exception\Http\AccessDeniedHttpException();
         }
         self::apply($action, $_POST);
-        Html::redirect(ConfigTabs::url('assets', AiToolUsage::CATALOG_ANCHOR));
+        Html::redirect(ConfigTabs::url('assets', self::ANCHOR));
     }
 
     /**

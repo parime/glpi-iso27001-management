@@ -23,6 +23,8 @@ use CommonGLPI;
 use CommonITILObject;
 use Computer;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Config\Block\AiToolCatalogBlock;
+use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\AiToolUsageTables;
 use GlpiPlugin\Grcmanager\Services\AiSystem\AiToolCatalogStore;
 use GlpiPlugin\Grcmanager\Services\AiSystem\AiToolUsageRules as Rules;
@@ -151,7 +153,7 @@ final class AiToolUsage extends CommonGLPI
     {
         return [
             Rules::REGISTER_UNDECLARED => [
-                'label' => __('Not declared', 'grcmanager'),
+                'label' => __('Not in any register', 'grcmanager'),
                 'class' => 'bg-warning-subtle text-warning-emphasis',
                 'icon'  => 'ti-alert-triangle',
             ],
@@ -161,7 +163,7 @@ final class AiToolUsage extends CommonGLPI
                 'icon'  => 'ti-ban',
             ],
             Rules::REGISTER_DECLARED   => [
-                'label' => __('Declared', 'grcmanager'),
+                'label' => __('In a register', 'grcmanager'),
                 'class' => 'bg-success-subtle text-success-emphasis',
                 'icon'  => 'ti-circle-check',
             ],
@@ -598,14 +600,11 @@ final class AiToolUsage extends CommonGLPI
             'page_url'         => self::getSearchURL(),
             'catalog_count'    => count(AiToolCatalogStore::all(true)),
             'catalog_url'      => self::canManageCatalog()
-                ? \GlpiPlugin\Grcmanager\Config\ConfigTabs::anchorUrl(self::CATALOG_ANCHOR)
+                ? ConfigTabs::anchorUrl(AiToolCatalogBlock::ANCHOR)
                 : '',
             'names_limit'      => self::NAMES_LIMIT,
         ]);
     }
-
-    /** Ancre du catalogue dans la configuration du plugin. */
-    public const CATALOG_ANCHOR = 'grc-ai-tool-catalog';
 
     /** Modifier le catalogue : modification de la rubrique Réglementations. */
     public static function canManageCatalog(): bool

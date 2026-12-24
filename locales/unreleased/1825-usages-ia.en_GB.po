@@ -162,6 +162,15 @@ msgstr "Undeclared AI tools"
 msgid "Undeclared AI usages"
 msgstr "Undeclared AI usages"
 
+msgid "Not in any register"
+msgstr "Not in any register"
+
+msgid "In a register"
+msgstr "In a register"
+
+msgid "Declared AI tools"
+msgstr "Declared AI tools"
+
 msgid "Users"
 msgstr "Users"
 

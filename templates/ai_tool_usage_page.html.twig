@@ -31,7 +31,7 @@
       </div>
       <div class="col-sm-6 col-lg-3">
          <div class="card card-sm"><div class="card-body">
-            <div class="text-muted"><i class="ti ti-circle-check me-1"></i>{{ __('Declared', 'grcmanager') }}</div>
+            <div class="text-muted"><i class="ti ti-circle-check me-1"></i>{{ __('Declared AI tools', 'grcmanager') }}</div>
             <div class="h1 mb-0">{{ i.declared }}</div>
          </div></div>
       </div>
@@ -106,7 +106,7 @@
                         <td>{{ row.first_seen ?: '-' }}</td>
                         <td>{{ row.last_seen ?: '-' }}</td>
                         <td class="text-nowrap">
-                           {% if row.register != 'declared' and can_create %}
+                           {% if row.register == 'undeclared' and can_create %}
                               <a class="btn btn-sm btn-outline-primary mb-1" href="{{ add_system_url }}?{{ {'softwares_id': row.software_id, 'name': row.name}|url_encode }}"><i class="ti ti-robot me-1"></i>{{ __('Record in the AI systems register', 'grcmanager') }}</a><br>
                            {% endif %}
                            {% if show_apps and row.register == 'undeclared' %}
