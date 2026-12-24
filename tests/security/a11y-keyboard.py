@@ -92,6 +92,7 @@ PROBE = """(core) => {
     path: path(el), tag: el.tagName.toLowerCase(), core: !!el.closest(core), visible,
     name: name.slice(0, 60), focused: look(style), id: window.__a11yIds.get(el), key: el.outerHTML.slice(0, 200),
     plugin: !!el.closest('main, #page, .page-body') && !el.closest(core),
+    segments: el.tagName === 'INPUT' && ['date', 'datetime-local', 'time', 'month', 'week'].includes(el.type),
   };
 }"""
 
@@ -138,9 +139,11 @@ def walk(page, url, action):
         page.keyboard.press('Tab')
         info = page.evaluate(PROBE, CORE)
         before = page.evaluate(PREVIOUS)
-        if pending is not None and before == pending['focused']:
-            problems.append(('aucun indicateur de focus visible', pending))
-        pending = None
+        moved = info is None or pending is None or info['id'] != pending['id']
+        if moved:
+            if pending is not None and before == pending['focused']:
+                problems.append(('aucun indicateur de focus visible', pending))
+            pending = None
         if info is None:
             if order:
                 break
@@ -149,9 +152,10 @@ def walk(page, url, action):
             reached = page.evaluate('(sel) => document.activeElement.matches(sel)', action)
         if info['id'] == last:
             # Tab ne déplace plus le focus : piège, sauf dans un composant du cœur (éditeur TinyMCE
-            # dans une iframe, où Tab avance à l'intérieur du cadre).
+            # dans une iframe, où Tab avance à l'intérieur du cadre). Dans un champ de date ou
+            # d'heure, Tab passe d'abord d'une partie à l'autre (jour, mois, année, heure...).
             stuck += 1
-            if stuck >= 5:
+            if stuck >= (15 if info['core'] else 8 if info['segments'] else 3):
                 if not info['core']:
                     problems.append(('piège au clavier', info))
                 break
