@@ -970,14 +970,14 @@ msgid ""
 "One CSV file per template of the implementing regulation, with the official "
 "column codes (c0010...), as in an xBRL-CSV report package. Closed lists are "
 "written with their official English wording: your reporting tool converts "
-"them into the codes of the EBA taxonomy and adds the package files (report."
-"json, parameters, filing indicators)."
+"them into the codes of the EBA taxonomy and adds the package files "
+"(report.json, parameters, filing indicators)."
 msgstr ""
 "One CSV file per template of the implementing regulation, with the official "
 "column codes (c0010...), as in an xBRL-CSV report package. Closed lists are "
 "written with their official English wording: your reporting tool converts "
-"them into the codes of the EBA taxonomy and adds the package files (report."
-"json, parameters, filing indicators)."
+"them into the codes of the EBA taxonomy and adds the package files "
+"(report.json, parameters, filing indicators)."
 
 #: templates/dora/register.html.twig
 msgid "Template"
@@ -7315,11 +7315,11 @@ msgstr ""
 
 #: templates/tabs/incident_evidence.html.twig
 msgid ""
-"Useful evidence formats (to allow in the GLPI document types): .log, .evtx, ."
-"json, .pcap, .eml, .csv, .zip."
+"Useful evidence formats (to allow in the GLPI document "
+"types): .log, .evtx, .json, .pcap, .eml, .csv, .zip."
 msgstr ""
-"Useful evidence formats (to allow in the GLPI document types): .log, .evtx, ."
-"json, .pcap, .eml, .csv, .zip."
+"Useful evidence formats (to allow in the GLPI document "
+"types): .log, .evtx, .json, .pcap, .eml, .csv, .zip."
 
 #: templates/tabs/_access_review_rows.html.twig
 msgid "Profiles and groups"
@@ -13936,13 +13936,13 @@ msgstr "CPE identifiers"
 
 #: src/CanonicalProduct.php:187
 msgid ""
-"A CPE identifier as reported by the NVD for this product (e.g. \"cpe:2.3:a:"
-"apache:log4j:*:*:*:*:*:*:*:*\"). Several identifiers can point to the same "
-"product."
+"A CPE identifier as reported by the NVD for this product (e.g. "
+"\"cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*\"). Several identifiers can point "
+"to the same product."
 msgstr ""
-"A CPE identifier as reported by the NVD for this product (e.g. \"cpe:2.3:a:"
-"apache:log4j:*:*:*:*:*:*:*:*\"). Several identifiers can point to the same "
-"product."
+"A CPE identifier as reported by the NVD for this product (e.g. "
+"\"cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*\"). Several identifiers can point "
+"to the same product."
 
 #: src/CanonicalProduct.php:196
 msgid "No CPE identifier yet."
@@ -13984,12 +13984,12 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI also refuses internal addresses for this plugin: add %s to the constant "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
 msgstr ""
 "GLPI also refuses internal addresses for this plugin: add %s to the constant "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
 
 #: src/ComplianceAudit.php:100
 msgid "Technical security"
@@ -22055,12 +22055,12 @@ msgstr "Settings and links"
 
 msgid ""
 "Not enabled: the plugin can show which software, operating systems and "
-"firmwares no longer receive security fixes, from the public site endoflife."
-"date."
+"firmwares no longer receive security fixes, from the public site "
+"endoflife.date."
 msgstr ""
 "Not enabled: the plugin can show which software, operating systems and "
-"firmwares no longer receive security fixes, from the public site endoflife."
-"date."
+"firmwares no longer receive security fixes, from the public site "
+"endoflife.date."
 
 msgid "Enable it in the configuration"
 msgstr "Enable it in the configuration"
@@ -22195,14 +22195,14 @@ msgid ""
 "Well-known names are linked automatically (for instance \"Debian GNU/Linux\" "
 "or \"Mozilla Firefox\"). For any other name, add a link: type the name "
 "exactly as GLPI shows it, and the product identifier found in the address of "
-"its page on endoflife.date (for instance \"fortios\" for https://endoflife."
-"date/fortios). Leave the product empty to stop following a name."
+"its page on endoflife.date (for instance \"fortios\" for https://"
+"endoflife.date/fortios). Leave the product empty to stop following a name."
 msgstr ""
 "Well-known names are linked automatically (for instance \"Debian GNU/Linux\" "
 "or \"Mozilla Firefox\"). For any other name, add a link: type the name "
 "exactly as GLPI shows it, and the product identifier found in the address of "
-"its page on endoflife.date (for instance \"fortios\" for https://endoflife."
-"date/fortios). Leave the product empty to stop following a name."
+"its page on endoflife.date (for instance \"fortios\" for https://"
+"endoflife.date/fortios). Leave the product empty to stop following a name."
 
 msgid "Kind of item"
 msgstr "Kind of item"
@@ -24594,13 +24594,13 @@ msgid "Justification of a different result"
 msgstr "Justification of a different result"
 
 msgid ""
-"Each item of the population is ranked by the SHA-256 fingerprint of \"seed:"
-"identifier\"; the first items of this ranking form the sample. The same "
-"population and the same seed always give the same sample."
+"Each item of the population is ranked by the SHA-256 fingerprint of "
+"\"seed:identifier\"; the first items of this ranking form the sample. The "
+"same population and the same seed always give the same sample."
 msgstr ""
-"Each item of the population is ranked by the SHA-256 fingerprint of \"seed:"
-"identifier\"; the first items of this ranking form the sample. The same "
-"population and the same seed always give the same sample."
+"Each item of the population is ranked by the SHA-256 fingerprint of "
+"\"seed:identifier\"; the first items of this ranking form the sample. The "
+"same population and the same seed always give the same sample."
 
 #, php-format
 msgid "Back to the tests of %s"
@@ -33817,11 +33817,11 @@ msgstr ""
 "%1$d machine(s) imported: %2$d matched with a GLPI asset, %3$d not matched."
 
 msgid ""
-"Not saved: the address must start with https:// (for example https://veeam."
-"example.test:9419) and contain no user name or password."
+"Not saved: the address must start with https:// (for example https://"
+"veeam.example.test:9419) and contain no user name or password."
 msgstr ""
-"Not saved: the address must start with https:// (for example https://veeam."
-"example.test:9419) and contain no user name or password."
+"Not saved: the address must start with https:// (for example https://"
+"veeam.example.test:9419) and contain no user name or password."
 
 msgid "Veeam settings saved."
 msgstr "Veeam settings saved."
@@ -35582,11 +35582,13 @@ msgid "Imports and changes over time"
 msgstr "Imports and changes over time"
 
 msgid ""
-"In PowerShell, run for example: ./Export-GrcShareAccess.ps1 -Depth 2 -"
-"OutFile shares.csv (Depth: how many folder levels under each share are read)."
+"In PowerShell, run for example: ./Export-GrcShareAccess.ps1 -Depth 2 "
+"-OutFile shares.csv (Depth: how many folder levels under each share are "
+"read)."
 msgstr ""
-"In PowerShell, run for example: ./Export-GrcShareAccess.ps1 -Depth 2 -"
-"OutFile shares.csv (Depth: how many folder levels under each share are read)."
+"In PowerShell, run for example: ./Export-GrcShareAccess.ps1 -Depth 2 "
+"-OutFile shares.csv (Depth: how many folder levels under each share are "
+"read)."
 
 msgid "New rights"
 msgstr "New rights"
@@ -35946,11 +35948,11 @@ msgstr ""
 "output folder."
 
 msgid ""
-"Run the health check (--healthcheck option), then import the ad_hc_[domain]."
-"xml file (not the HTML file)."
+"Run the health check (--healthcheck option), then import the "
+"ad_hc_[domain].xml file (not the HTML file)."
 msgstr ""
-"Run the health check (--healthcheck option), then import the ad_hc_[domain]."
-"xml file (not the HTML file)."
+"Run the health check (--healthcheck option), then import the "
+"ad_hc_[domain].xml file (not the HTML file)."
 
 msgid "The MFA coverage of each account is followed on its own page:"
 msgstr "The MFA coverage of each account is followed on its own page:"
@@ -36473,12 +36475,12 @@ msgstr ""
 
 msgid ""
 "Users > User roles: create a role of type User with API access limited to "
-"the methods host.get, problem.get, event.get, service.get, sla.get and sla."
-"getsli."
+"the methods host.get, problem.get, event.get, service.get, sla.get and "
+"sla.getsli."
 msgstr ""
 "Users > User roles: create a role of type User with API access limited to "
-"the methods host.get, problem.get, event.get, service.get, sla.get and sla."
-"getsli."
+"the methods host.get, problem.get, event.get, service.get, sla.get and "
+"sla.getsli."
 
 msgid ""
 "Users > Users: create a user with this role, in a user group with read "
@@ -37110,11 +37112,11 @@ msgstr ""
 
 #: templates/share_access.html.twig
 msgid ""
-"Application permissions to grant, with admin consent (read only): Sites.Read."
-"All, Files.Read.All, User.Read.All and GroupMember.Read.All."
+"Application permissions to grant, with admin consent (read only): "
+"Sites.Read.All, Files.Read.All, User.Read.All and GroupMember.Read.All."
 msgstr ""
-"Application permissions to grant, with admin consent (read only): Sites.Read."
-"All, Files.Read.All, User.Read.All and GroupMember.Read.All."
+"Application permissions to grant, with admin consent (read only): "
+"Sites.Read.All, Files.Read.All, User.Read.All and GroupMember.Read.All."
 
 #: templates/share_access.html.twig
 msgid "Microsoft Graph connected"
@@ -41983,11 +41985,11 @@ msgstr ""
 "automatically."
 
 msgid ""
-"For the sharing rights, also grant Sites.Read.All, Files.Read.All, User.Read."
-"All and GroupMember.Read.All."
+"For the sharing rights, also grant Sites.Read.All, Files.Read.All, "
+"User.Read.All and GroupMember.Read.All."
 msgstr ""
-"For the sharing rights, also grant Sites.Read.All, Files.Read.All, User.Read."
-"All and GroupMember.Read.All."
+"For the sharing rights, also grant Sites.Read.All, Files.Read.All, "
+"User.Read.All and GroupMember.Read.All."
 
 msgid ""
 "The tenant, the application ID and the client secret are entered in the "
@@ -48463,11 +48465,11 @@ msgid "Automatic import enabled"
 msgstr "Automatic import enabled"
 
 msgid ""
-"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-report."
-"dat or lynis.log of Lynis."
+"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-"
+"report.dat or lynis.log of Lynis."
 msgstr ""
-"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-report."
-"dat or lynis.log of Lynis."
+"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-"
+"report.dat or lynis.log of Lynis."
 
 msgid "Computers with a high severity configuration rule failed"
 msgstr "Computers with a high severity configuration rule failed"
@@ -48961,18 +48963,18 @@ msgid ""
 "Sources: the split into loss event frequency and loss magnitude, with "
 "calibrated minimum, most likely and maximum estimates, follows the FAIR "
 "method (The Open Group, Risk Analysis standard O-RA); the return on security "
-"investment follows ENISA, \"Introduction to Return on Security "
-"Investment\" (2012); ISO/IEC 27005 accepts quantitative estimates of "
-"likelihood and consequences. These are estimates to support decisions, not "
-"accounting figures."
+"investment follows ENISA, \"Introduction to Return on Security Investment\" "
+"(2012); ISO/IEC 27005 accepts quantitative estimates of likelihood and "
+"consequences. These are estimates to support decisions, not accounting "
+"figures."
 msgstr ""
 "Sources: the split into loss event frequency and loss magnitude, with "
 "calibrated minimum, most likely and maximum estimates, follows the FAIR "
 "method (The Open Group, Risk Analysis standard O-RA); the return on security "
-"investment follows ENISA, \"Introduction to Return on Security "
-"Investment\" (2012); ISO/IEC 27005 accepts quantitative estimates of "
-"likelihood and consequences. These are estimates to support decisions, not "
-"accounting figures."
+"investment follows ENISA, \"Introduction to Return on Security Investment\" "
+"(2012); ISO/IEC 27005 accepts quantitative estimates of likelihood and "
+"consequences. These are estimates to support decisions, not accounting "
+"figures."
 
 msgid ""
 "The actual losses are higher than the estimate after treatment: check the "
@@ -49534,11 +49536,13 @@ msgstr ""
 "scanner."
 
 msgid ""
-"Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus ."
-"nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV export."
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV "
+"export."
 msgstr ""
-"Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus ."
-"nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV export."
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV "
+"export."
 
 msgid ""
 "Export the report of a finished scan from your scanner, then import the file "
@@ -50042,11 +50046,11 @@ msgid "Wildcard certificate"
 msgstr "Wildcard certificate"
 
 msgid ""
-"data file of the website or of the \"shodan download\" command (.json or ."
-"json.gz, one banner per line)."
+"data file of the website or of the \"shodan download\" command (.json "
+"or .json.gz, one banner per line)."
 msgstr ""
-"data file of the website or of the \"shodan download\" command (.json or ."
-"json.gz, one banner per line)."
+"data file of the website or of the \"shodan download\" command (.json "
+"or .json.gz, one banner per line)."
 
 msgid "%1$d open cloud findings, %2$d of them critical or high."
 msgstr "%1$d open cloud findings, %2$d of them critical or high."
@@ -50155,11 +50159,11 @@ msgid "Import a cloud report"
 msgstr "Import a cloud report"
 
 msgid ""
-"Import the file scoutsuite-report/scoutsuite-results/scoutsuite_results_*."
-"js. It is read as data only: nothing in it is run."
+"Import the file scoutsuite-report/scoutsuite-results/"
+"scoutsuite_results_*.js. It is read as data only: nothing in it is run."
 msgstr ""
-"Import the file scoutsuite-report/scoutsuite-results/scoutsuite_results_*."
-"js. It is read as data only: nothing in it is run."
+"Import the file scoutsuite-report/scoutsuite-results/"
+"scoutsuite_results_*.js. It is read as data only: nothing in it is run."
 
 msgid ""
 "JSON or JS file, %d MB at most. The file itself is not kept: only the failed "
@@ -55065,13 +55069,13 @@ msgstr ""
 "API, with admin consent."
 
 msgid ""
-"Access refused by Microsoft Graph: grant the DeviceManagementManagedDevices."
-"Read.All application permission with admin consent; the tenant also needs an "
-"active Intune licence."
+"Access refused by Microsoft Graph: grant the "
+"DeviceManagementManagedDevices.Read.All application permission with admin "
+"consent; the tenant also needs an active Intune licence."
 msgstr ""
-"Access refused by Microsoft Graph: grant the DeviceManagementManagedDevices."
-"Read.All application permission with admin consent; the tenant also needs an "
-"active Intune licence."
+"Access refused by Microsoft Graph: grant the "
+"DeviceManagementManagedDevices.Read.All application permission with admin "
+"consent; the tenant also needs an active Intune licence."
 
 msgid "All devices read"
 msgstr "All devices read"
@@ -57861,15 +57865,15 @@ msgstr ""
 "code review. It follows the same deadlines and can be closed by a retest."
 
 msgid ""
-"Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus ."
-"nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV export, a ZAP "
-"JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a Burp Suite "
-"XML issues export or the generic CSV file of the plugin."
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV "
+"export, a ZAP JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a "
+"Burp Suite XML issues export or the generic CSV file of the plugin."
 msgstr ""
-"Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus ."
-"nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV export, a ZAP "
-"JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a Burp Suite "
-"XML issues export or the generic CSV file of the plugin."
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV "
+"export, a ZAP JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a "
+"Burp Suite XML issues export or the generic CSV file of the plugin."
 
 msgid "GLPI never runs a scan: it only reads the files you import."
 msgstr "GLPI never runs a scan: it only reads the files you import."
@@ -57984,11 +57988,11 @@ msgstr ""
 "the example file)."
 
 msgid ""
-"generate the \"Traditional JSON Report\" or \"Traditional XML "
-"Report\" (Report menu, or the -J or -x option of the packaged scans)."
+"generate the \"Traditional JSON Report\" or \"Traditional XML Report\" "
+"(Report menu, or the -J or -x option of the packaged scans)."
 msgstr ""
-"generate the \"Traditional JSON Report\" or \"Traditional XML "
-"Report\" (Report menu, or the -J or -x option of the packaged scans)."
+"generate the \"Traditional JSON Report\" or \"Traditional XML Report\" "
+"(Report menu, or the -J or -x option of the packaged scans)."
 
 msgid ""
 "run the scan with the -jsonl -o results.jsonl options (or -json-export "
@@ -59435,11 +59439,11 @@ msgid "The library or the folder cannot be found on this SharePoint site."
 msgstr "The library or the folder cannot be found on this SharePoint site."
 
 msgid ""
-"Microsoft Graph refused the reading: check the Sites.Read.All and Files.Read."
-"All application permissions."
+"Microsoft Graph refused the reading: check the Sites.Read.All and "
+"Files.Read.All application permissions."
 msgstr ""
-"Microsoft Graph refused the reading: check the Sites.Read.All and Files.Read."
-"All application permissions."
+"Microsoft Graph refused the reading: check the Sites.Read.All and "
+"Files.Read.All application permissions."
 
 msgid "The SharePoint site cannot be found."
 msgstr "The SharePoint site cannot be found."
@@ -60716,16 +60720,16 @@ msgstr ""
 
 msgid ""
 "Send the CNIL record template you filled in (file \"registre-traitement-"
-"simplifie.ods\"), or a file exported with \"Export in the CNIL format "
-"(ODS)\". Nothing is changed when the file is sent: each processing activity "
-"is shown first, and only the lines you tick are applied. A field left empty "
-"in the file never empties a record."
+"simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)"
+"\". Nothing is changed when the file is sent: each processing activity is "
+"shown first, and only the lines you tick are applied. A field left empty in "
+"the file never empties a record."
 msgstr ""
 "Send the CNIL record template you filled in (file \"registre-traitement-"
-"simplifie.ods\"), or a file exported with \"Export in the CNIL format "
-"(ODS)\". Nothing is changed when the file is sent: each processing activity "
-"is shown first, and only the lines you tick are applied. A field left empty "
-"in the file never empties a record."
+"simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)"
+"\". Nothing is changed when the file is sent: each processing activity is "
+"shown first, and only the lines you tick are applied. A field left empty in "
+"the file never empties a record."
 
 msgid "The file is not an OpenDocument spreadsheet (.ods)."
 msgstr "The file is not an OpenDocument spreadsheet (.ods)."
@@ -63618,11 +63622,11 @@ msgstr ""
 "related)."
 
 msgid ""
-"code of the requirement in the source framework, required (for example 21.2."
-"a for NIS2)"
+"code of the requirement in the source framework, required (for example "
+"21.2.a for NIS2)"
 msgstr ""
-"code of the requirement in the source framework, required (for example 21.2."
-"a for NIS2)"
+"code of the requirement in the source framework, required (for example "
+"21.2.a for NIS2)"
 
 msgid ""
 "code of the requirement in the target framework, required; one pair per line"
@@ -68507,6 +68511,802 @@ msgstr "Last seen by the console"
 msgid "%1$d computers listed out of %2$d."
 msgstr "%1$d computers listed out of %2$d."
 
+#, php-format
+msgid "%d offline copy"
+msgid_plural "%d offline copies"
+msgstr[0] "%d offline copy"
+msgstr[1] "%d offline copies"
+
+msgid "All assets"
+msgstr "All assets"
+
+msgid ""
+"An offline copy (tape, disconnected media) is the copy that ransomware "
+"cannot encrypt. It is imported with the optional CSV column kind and "
+"followed apart: it never changes the state or the date of the main backup."
+msgstr ""
+"An offline copy (tape, disconnected media) is the copy that ransomware "
+"cannot encrypt. It is imported with the optional CSV column kind and "
+"followed apart: it never changes the state or the date of the main backup."
+
+#, php-format
+msgid "Critical assets with a recent offline copy: %1$d / %2$d"
+msgstr "Critical assets with a recent offline copy: %1$d / %2$d"
+
+#, php-format
+msgid "Last offline copy: %s"
+msgstr "Last offline copy: %s"
+
+msgid "Maximum age of an offline copy (days, 0 = off)"
+msgstr "Maximum age of an offline copy (days, 0 = off)"
+
+msgid "No offline copy"
+msgstr "No offline copy"
+
+msgid "Offline copy"
+msgstr "Offline copy"
+
+msgid "Offline copy indicator off"
+msgstr "Offline copy indicator off"
+
+msgid "Offline copy too old"
+msgstr "Offline copy too old"
+
+#, php-format
+msgid "Offline copy: maximum age %d day"
+msgid_plural "Offline copy: maximum age %d days"
+msgstr[0] "Offline copy: maximum age %d day"
+msgstr[1] "Offline copy: maximum age %d days"
+
+msgid ""
+"Optional column kind (or type, copy): tape, offline or hors ligne marks an "
+"offline copy, followed apart without changing the state of the main backup. "
+"An import only replaces the lines of the kinds it contains."
+msgstr ""
+"Optional column kind (or type, copy): tape, offline or hors ligne marks an "
+"offline copy, followed apart without changing the state of the main backup. "
+"An import only replaces the lines of the kinds it contains."
+
+msgid "Recent offline copy"
+msgstr "Recent offline copy"
+
+msgid "Without a recent offline copy"
+msgstr "Without a recent offline copy"
+
+msgctxt "policy confidentiality"
+msgid "Internal"
+msgstr "Internal"
+
+msgctxt "policy confidentiality"
+msgid "Public"
+msgstr "Public"
+
+msgctxt "policy confidentiality"
+msgid "Restricted"
+msgstr "Restricted"
+
+msgid "%1$d of %2$d policies"
+msgstr "%1$d of %2$d policies"
+
+msgid "All types (%d)"
+msgstr "All types (%d)"
+
+msgid "Back to my policies"
+msgstr "Back to my policies"
+
+msgid "Consultation log"
+msgstr "Consultation log"
+
+msgid ""
+"Each opening of this policy is recorded (who and when) and can be read by "
+"the policy managers."
+msgstr ""
+"Each opening of this policy is recorded (who and when) and can be read by "
+"the policy managers."
+
+msgid ""
+"Each policy can be given a type on its form. In \"My policies\", the "
+"policies are grouped by type and the readers can filter on one type. Untick "
+"a type you do not use, and add your own types, one per line. A type removed "
+"from the list stays on the policies that already have it."
+msgstr ""
+"Each policy can be given a type on its form. In \"My policies\", the "
+"policies are grouped by type and the readers can filter on one type. Untick "
+"a type you do not use, and add your own types, one per line. A type removed "
+"from the list stays on the policies that already have it."
+
+msgid "For information"
+msgstr "For information"
+
+msgid ""
+"Groups the policy in the catalogue of \"My policies\" (information security, "
+"health and safety, human resources...). The list of types is set in the "
+"configuration of the plugin."
+msgstr ""
+"Groups the policy in the catalogue of \"My policies\" (information security, "
+"health and safety, human resources...). The list of types is set in the "
+"configuration of the plugin."
+
+msgid "Health and safety"
+msgstr "Health and safety"
+
+msgid "Human resources"
+msgstr "Human resources"
+
+msgid "Log consultations"
+msgstr "Log consultations"
+
+msgid "Logging off"
+msgstr "Logging off"
+
+msgid "Logging on"
+msgstr "Logging on"
+
+msgid "Nobody has opened this policy since the log was turned on."
+msgstr "Nobody has opened this policy since the log was turned on."
+
+msgid ""
+"None of your policies matches this search. Check the code, try another word, "
+"or choose \"All types\"."
+msgstr ""
+"None of your policies matches this search. Check the code, try another word, "
+"or choose \"All types\"."
+
+msgid "Opening recorded"
+msgstr "Opening recorded"
+
+msgid "Other policies"
+msgstr "Other policies"
+
+msgid ""
+"Records who opens the policy in \"My policies\", and when, in the "
+"\"Consultation log\" tab of the policy, readable by the policy managers. "
+"These are personal data: tick it only for a sensitive policy, and tell the "
+"readers. Nothing is recorded while the box is unticked."
+msgstr ""
+"Records who opens the policy in \"My policies\", and when, in the "
+"\"Consultation log\" tab of the policy, readable by the policy managers. "
+"These are personal data: tick it only for a sensitive policy, and tell the "
+"readers. Nothing is recorded while the box is unticked."
+
+msgid "Search by code, name or text"
+msgstr "Search by code, name or text"
+
+msgid "The %1$d most recent of %2$d consultations."
+msgstr "The %1$d most recent of %2$d consultations."
+
+msgid ""
+"The approved policies your organisation has sent you or made available to "
+"you, in their version in force, grouped by type. You can come back here at "
+"any time to read them again. To confirm that you have read a policy, use "
+"\"Policies to read\"."
+msgstr ""
+"The approved policies your organisation has sent you or made available to "
+"you, in their version in force, grouped by type. You can come back here at "
+"any time to read them again. To confirm that you have read a policy, use "
+"\"Policies to read\"."
+
+msgid ""
+"The log is off for this policy: tick \"Log consultations\" on its form to "
+"record who opens it."
+msgstr ""
+"The log is off for this policy: tick \"Log consultations\" on its form to "
+"record who opens it."
+
+msgid "The search terms appear in the text of this policy."
+msgstr "The search terms appear in the text of this policy."
+
+msgid "This policy was not sent to you: no read confirmation is asked."
+msgstr "This policy was not sent to you: no read confirmation is asked."
+
+msgid "Type of policy"
+msgstr "Type of policy"
+
+msgid "Types of policies in \"My policies\""
+msgstr "Types of policies in \"My policies\""
+
+msgid "Visible only to its recipients and to the policy managers"
+msgstr "Visible only to its recipients and to the policy managers"
+
+msgid "Visible to every person of the entity"
+msgstr "Visible to every person of the entity"
+
+msgid ""
+"Who can see the policy in \"My policies\". Public: every person logged in to "
+"the entity, even without a distribution. Internal: the people who received "
+"its current distribution. Restricted: those people and the policy managers "
+"(its owner and the people who can edit policies)."
+msgstr ""
+"Who can see the policy in \"My policies\". Public: every person logged in to "
+"the entity, even without a distribution. Internal: the people who received "
+"its current distribution. Restricted: those people and the policy managers "
+"(its owner and the people who can edit policies)."
+
+msgid ""
+"Who opened this policy in \"My policies\", and when. The log is kept only "
+"while the \"Log consultations\" box of the policy is ticked; these are "
+"personal data, kept with the policy and deleted with it."
+msgstr ""
+"Who opened this policy in \"My policies\", and when. The log is kept only "
+"while the \"Log consultations\" box of the policy is ticked; these are "
+"personal data, kept with the policy and deleted with it."
+
+msgid "Your opening of this policy will be recorded."
+msgstr "Your opening of this policy will be recorded."
+
+msgid "Machines linked to a ticket, at most"
+msgstr "Machines linked to a ticket, at most"
+
+msgid ""
+"Between 1 and %1$d, %2$d by default. The ticket always states the total "
+"number of affected machines; beyond this number, the other machines are "
+"listed on the Fleet vulnerabilities page only. Machines added by hand count "
+"too."
+msgstr ""
+"Between 1 and %1$d, %2$d by default. The ticket always states the total "
+"number of affected machines; beyond this number, the other machines are "
+"listed on the Fleet vulnerabilities page only. Machines added by hand count "
+"too."
+
+msgid ""
+"Ticket opened by the fleet vulnerability watch. Affected machines are linked "
+"to the ticket (%d at most); the full list is on"
+msgstr ""
+"Ticket opened by the fleet vulnerability watch. Affected machines are linked "
+"to the ticket (%d at most); the full list is on"
+
+msgid "Add a SentinelOne connection"
+msgstr "Add a SentinelOne connection"
+
+msgid ""
+"Add one connection per site or console that has its own API key: each one is "
+"read in turn, and a connection that fails does not stop the others."
+msgstr ""
+"Add one connection per site or console that has its own API key: each one is "
+"read in turn, and a connection that fails does not stop the others."
+
+msgid "All the sites"
+msgstr "All the sites"
+
+msgid "Connection \"%1$s\": %2$s"
+msgstr "Connection \"%1$s\": %2$s"
+
+msgid ""
+"Delete the connection %s with its agents and vulnerabilities? The alerts "
+"already proposed stay to review. Nothing is changed in SentinelOne."
+msgstr ""
+"Delete the connection %s with its agents and vulnerabilities? The alerts "
+"already proposed stay to review. Nothing is changed in SentinelOne."
+
+msgid ""
+"Free name shown on the vulnerabilities and in the messages of this "
+"connection. Empty: the console address."
+msgstr ""
+"Free name shown on the vulnerabilities and in the messages of this "
+"connection. Empty: the console address."
+
+msgid "Head office"
+msgstr "Head office"
+
+msgid "Never read yet"
+msgstr "Never read yet"
+
+msgid "New SentinelOne connection"
+msgstr "New SentinelOne connection"
+
+msgid "No SentinelOne connection yet: add the first one below."
+msgstr "No SentinelOne connection yet: add the first one below."
+
+msgid ""
+"Only the vulnerabilities reported by this site are listed; the computers "
+"seen by other tools only are hidden."
+msgstr ""
+"Only the vulnerabilities reported by this site are listed; the computers "
+"seen by other tools only are hidden."
+
+msgid "Read this connection automatically"
+msgstr "Read this connection automatically"
+
+msgid "Read with errors"
+msgstr "Read with errors"
+
+msgid "Rights checked for this connection"
+msgstr "Rights checked for this connection"
+
+msgid "SentinelOne connection deleted."
+msgstr "SentinelOne connection deleted."
+
+msgid "SentinelOne site"
+msgstr "SentinelOne site"
+
+msgid "Settings common to all the connections"
+msgstr "Settings common to all the connections"
+
+msgid "Site name"
+msgstr "Site name"
+
+msgid ""
+"The automatic action reads every enabled connection every hour. A disabled "
+"connection keeps what was already read."
+msgstr ""
+"The automatic action reads every enabled connection every hour. A disabled "
+"connection keeps what was already read."
+
+msgid "This connection no longer exists."
+msgstr "This connection no longer exists."
+
+msgid ""
+"Add a SentinelOne connection with its console address and API key, and turn "
+"it on, first."
+msgstr ""
+"Add a SentinelOne connection with its console address and API key, and turn "
+"it on, first."
+
+msgid "Accept a file written by another version of the plugin"
+msgstr "Accept a file written by another version of the plugin"
+
+msgid "Add missing rows"
+msgstr "Add missing rows"
+
+msgid "Already there or id taken (skipped)"
+msgstr "Already there or id taken (skipped)"
+
+#, php-format
+msgid "Blocking problem: %s"
+msgstr "Blocking problem: %s"
+
+#, php-format
+msgid ""
+"Copy made on %1$s, before the migration from version %2$s to %3$s (state: "
+"%4$s)."
+msgstr ""
+"Copy made on %1$s, before the migration from version %2$s to %3$s (state: "
+"%4$s)."
+
+#, php-format
+msgid ""
+"Copy of the plugin tables made before the migration: %1$d tables, %2$d rows."
+msgstr ""
+"Copy of the plugin tables made before the migration: %1$d tables, %2$d rows."
+
+#, php-format
+msgid "Data exported: %1$d tables, %2$d rows, %3$s bytes in %4$s s."
+msgstr "Data exported: %1$d tables, %2$d rows, %3$s bytes in %4$s s."
+
+msgid "Export file (.jsonl.gz)"
+msgstr "Export file (.jsonl.gz)"
+
+msgid ""
+"Export the plugin data to a file (also done automatically before "
+"uninstalling)"
+msgstr ""
+"Export the plugin data to a file (also done automatically before "
+"uninstalling)"
+
+#, php-format
+msgid "File: %s"
+msgstr "File: %s"
+
+msgid "Folder of the file (default: files/_plugins/grcmanager/backups)"
+msgstr "Folder of the file (default: files/_plugins/grcmanager/backups)"
+
+msgid ""
+"Install the same version first, restore, then update; or use --allow-version-"
+"mismatch."
+msgstr ""
+"Install the same version first, restore, then update; or use --allow-version-"
+"mismatch."
+
+msgid "Mode"
+msgstr "Mode"
+
+msgid "No copy of the plugin tables is available."
+msgstr "No copy of the plugin tables is available."
+
+#, php-format
+msgid ""
+"Nothing was deleted. Free disk space or make this folder writable, then try "
+"again: %s"
+msgstr ""
+"Nothing was deleted. Free disk space or make this folder writable, then try "
+"again: %s"
+
+msgid "Nothing was written."
+msgstr "Nothing was written."
+
+msgid ""
+"Put the plugin tables back as they were before the last migration "
+"(simulation unless --apply)"
+msgstr ""
+"Put the plugin tables back as they were before the last migration "
+"(simulation unless --apply)"
+
+msgid "Replace"
+msgstr "Replace"
+
+msgid "Restore a plugin data export (simulation unless --apply)"
+msgstr "Restore a plugin data export (simulation unless --apply)"
+
+#, php-format
+msgid "Restore done: %d rows written."
+msgstr "Restore done: %d rows written."
+
+#, php-format
+msgid ""
+"Rollback done. GLPI now asks to update the plugin: update it, or put back "
+"the files of version %s."
+msgstr ""
+"Rollback done. GLPI now asks to update the plugin: update it, or put back "
+"the files of version %s."
+
+msgid "Rows in the copy"
+msgstr "Rows in the copy"
+
+msgid "Rows in the file"
+msgstr "Rows in the file"
+
+msgid "Rows replaced"
+msgstr "Rows replaced"
+
+msgid "Rows written"
+msgstr "Rows written"
+
+msgid "Simulation only: nothing was written. Run again with --apply to write."
+msgstr "Simulation only: nothing was written. Run again with --apply to write."
+
+#, php-format
+msgid "Table %1$s: columns unknown to the installed version, ignored: %2$s."
+msgstr "Table %1$s: columns unknown to the installed version, ignored: %2$s."
+
+#, php-format
+msgid "Table %s does not exist in the installed version: skipped."
+msgstr "Table %s does not exist in the installed version: skipped."
+
+#, php-format
+msgid "Table %s is not part of the plugin data: file refused."
+msgstr "Table %s is not part of the plugin data: file refused."
+
+msgid "Table"
+msgstr "Table"
+
+#, php-format
+msgid "Tables created since the copy, to delete: %s"
+msgstr "Tables created since the copy, to delete: %s"
+
+msgid ""
+"The copy of the plugin tables made before the previous, failed migration "
+"attempt is kept unchanged."
+msgstr ""
+"The copy of the plugin tables made before the previous, failed migration "
+"attempt is kept unchanged."
+
+#, php-format
+msgid ""
+"The file comes from version %1$s and the installed plugin is version %2$s."
+msgstr ""
+"The file comes from version %1$s and the installed plugin is version %2$s."
+
+#, php-format
+msgid "The plugin data was exported before uninstalling to %s."
+msgstr "The plugin data was exported before uninstalling to %s."
+
+msgid ""
+"The plugin is not installed: install it (and activate it) before restoring."
+msgstr ""
+"The plugin is not installed: install it (and activate it) before restoring."
+
+msgid "This file was not written by the GRC Manager plugin."
+msgstr "This file was not written by the GRC Manager plugin."
+
+#, php-format
+msgid "To restore it after reinstalling the plugin: %s"
+msgstr "To restore it after reinstalling the plugin: %s"
+
+#, php-format
+msgid "Uninstallation refused: the plugin data could not be exported (%s)."
+msgstr "Uninstallation refused: the plugin data could not be exported (%s)."
+
+#, php-format
+msgid "Warning: %s"
+msgstr "Warning: %s"
+
+msgid "Write the data (without this option, only a simulation is made)"
+msgstr "Write the data (without this option, only a simulation is made)"
+
+#, php-format
+msgid "%d sections used as themes"
+msgstr "%d sections used as themes"
+
+#, php-format
+msgid ""
+"A framework library file of the open source CISO Assistant tool is also "
+"accepted (%d MB at most). Each assessable requirement becomes a requirement "
+"of the framework (its reference as code, its name, its description), grouped "
+"under its nearest section. Risk matrices, threats, reference controls and "
+"questions have no equivalent and are listed as not imported. Add the mapping "
+"file of the same library to ISO/IEC 27001:2022 to link the requirements to "
+"Annex A."
+msgstr ""
+"A framework library file of the open source CISO Assistant tool is also "
+"accepted (%d MB at most). Each assessable requirement becomes a requirement "
+"of the framework (its reference as code, its name, its description), grouped "
+"under its nearest section. Risk matrices, threats, reference controls and "
+"questions have no equivalent and are listed as not imported. Add the mapping "
+"file of the same library to ISO/IEC 27001:2022 to link the requirements to "
+"Annex A."
+
+msgid ""
+"A mapping file of the CISO Assistant libraries is also accepted (5 MB at "
+"most). Requirements are recognised by their identifier when the framework "
+"was imported from a CISO Assistant library, otherwise by the end of their "
+"identifier (for example a.5.1 for A.5.1). Of the tables in the file (often "
+"both directions), the one that matches the two frameworks chosen above best "
+"is kept. If the licence field is empty, the copyright of the file is used."
+msgstr ""
+"A mapping file of the CISO Assistant libraries is also accepted (5 MB at "
+"most). Requirements are recognised by their identifier when the framework "
+"was imported from a CISO Assistant library, otherwise by the end of their "
+"identifier (for example a.5.1 for A.5.1). Of the tables in the file (often "
+"both directions), the one that matches the two frameworks chosen above best "
+"is kept. If the licence field is empty, the copyright of the file is used."
+
+msgid "CISO Assistant library"
+msgstr "CISO Assistant library"
+
+msgid "CISO Assistant library (YAML)"
+msgstr "CISO Assistant library (YAML)"
+
+msgid "CISO Assistant mapping (YAML)"
+msgstr "CISO Assistant mapping (YAML)"
+
+msgid "CISO Assistant mapping to ISO/IEC 27001:2022 (optional)"
+msgstr "CISO Assistant mapping to ISO/IEC 27001:2022 (optional)"
+
+msgid "CSV, OSCAL or CISO Assistant file"
+msgstr "CSV, OSCAL or CISO Assistant file"
+
+msgid ""
+"Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO "
+"Assistant)."
+msgstr ""
+"Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO "
+"Assistant)."
+
+msgid "Identifier"
+msgstr "Identifier"
+
+msgid "Implementation groups"
+msgstr "Implementation groups"
+
+msgid "Licence and copyright"
+msgstr "Licence and copyright"
+
+msgid "Licence and copyright of the library"
+msgstr "Licence and copyright of the library"
+
+#, php-format
+msgid ""
+"Mapping to ISO/IEC 27001:2022: %1$d links to Annex A, on %2$d requirements"
+msgstr ""
+"Mapping to ISO/IEC 27001:2022: %1$d links to Annex A, on %2$d requirements"
+
+#, php-format
+msgid "More than %s requirement nodes: the file is refused."
+msgstr "More than %s requirement nodes: the file is refused."
+
+msgid "Not imported: no equivalent in the plugin"
+msgstr "Not imported: no equivalent in the plugin"
+
+msgid ""
+"Only with a CISO Assistant library: its links to ISO/IEC 27001:2022 Annex A "
+"controls fill the Annex A column, which gives the compliance rate."
+msgstr ""
+"Only with a CISO Assistant library: its links to ISO/IEC 27001:2022 Annex A "
+"controls fill the Annex A column, which gives the compliance rate."
+
+msgid "Other frameworks of the library (only the first one is imported)"
+msgstr "Other frameworks of the library (only the first one is imported)"
+
+msgid "Other objects"
+msgstr "Other objects"
+
+msgid "Packaged by"
+msgstr "Packaged by"
+
+msgid "Publication date"
+msgstr "Publication date"
+
+msgid "Reference controls"
+msgstr "Reference controls"
+
+msgid "Relationship \"not_related\": the file says there is no link."
+msgstr "Relationship \"not_related\": the file says there is no link."
+
+msgid "Requirement without an \"urn\" field."
+msgstr "Requirement without an \"urn\" field."
+
+msgid "Risk matrices"
+msgstr "Risk matrices"
+
+msgid "Score scales"
+msgstr "Score scales"
+
+msgid "Source identifier"
+msgstr "Source identifier"
+
+msgid "The file is nested too deeply or contains too many values."
+msgstr "The file is nested too deeply or contains too many values."
+
+msgid ""
+"The file is not a CISO Assistant library: the \"urn\" and \"objects\" fields "
+"are missing."
+msgstr ""
+"The file is not a CISO Assistant library: the \"urn\" and \"objects\" fields "
+"are missing."
+
+msgid ""
+"The file is not valid YAML, or uses tags that are refused (PHP objects, "
+"custom tags)."
+msgstr ""
+"The file is not valid YAML, or uses tags that are refused (PHP objects, "
+"custom tags)."
+
+msgid ""
+"The library does not state its licence: check it with its publisher before "
+"importing it."
+msgstr ""
+"The library does not state its licence: check it with its publisher before "
+"importing it."
+
+msgid ""
+"The plugin downloads and ships no library: you import a file you have "
+"obtained yourself. Each library carries its own licence, shown before the "
+"import. Some reproduce the text of protected standards (ISO, IEC...): you "
+"must be entitled to use that content."
+msgstr ""
+"The plugin downloads and ships no library: you import a file you have "
+"obtained yourself. Each library carries its own licence, shown before the "
+"import. Some reproduce the text of protected standards (ISO, IEC...): you "
+"must be entitled to use that content."
+
+msgid "These elements have no equivalent in the plugin and are not imported."
+msgstr "These elements have no equivalent in the plugin and are not imported."
+
+msgid ""
+"This CISO Assistant library contains no framework (risk matrix, threats or "
+"controls only)."
+msgstr ""
+"This CISO Assistant library contains no framework (risk matrix, threats or "
+"controls only)."
+
+msgid "This CISO Assistant library contains no mapping between frameworks."
+msgstr "This CISO Assistant library contains no mapping between frameworks."
+
+msgid ""
+"This is a CISO Assistant mapping file: import it in \"Correspondences "
+"between frameworks\"."
+msgstr ""
+"This is a CISO Assistant mapping file: import it in \"Correspondences "
+"between frameworks\"."
+
+msgid "This mapping file does not link this framework to ISO/IEC 27001:2022."
+msgstr "This mapping file does not link this framework to ISO/IEC 27001:2022."
+
+#, php-format
+msgid ""
+"Unknown relationship: %s (expected: equal, subset, superset or intersect)."
+msgstr ""
+"Unknown relationship: %s (expected: equal, subset, superset or intersect)."
+
+msgid ""
+"You must be entitled to use this content. Some libraries reproduce the text "
+"of protected standards (ISO, IEC...): importing it is your responsibility. "
+"The licence is kept on the imported framework."
+msgstr ""
+"You must be entitled to use this content. Some libraries reproduce the text "
+"of protected standards (ISO, IEC...): importing it is your responsibility. "
+"The licence is kept on the imported framework."
+
+msgid "Published by"
+msgstr "Published by"
+
+msgid "Active equipment statuses saved."
+msgstr "Active equipment statuses saved."
+
+msgid "Active equipment"
+msgstr "Active equipment"
+
+msgid ""
+"Choose the GLPI statuses of the equipment actually in service (for example "
+"\"In use\"). The Asset security pages and their indicators then count only "
+"this equipment: equipment in stock, retired or lost is left out. A parent "
+"status includes all its sub-statuses. Without any status selected, the whole "
+"inventory counts, as before."
+msgstr ""
+"Choose the GLPI statuses of the equipment actually in service (for example "
+"\"In use\"). The Asset security pages and their indicators then count only "
+"this equipment: equipment in stock, retired or lost is left out. A parent "
+"status includes all its sub-statuses. Without any status selected, the whole "
+"inventory counts, as before."
+
+msgid "Current setting"
+msgstr "Current setting"
+
+msgid "Whole inventory (no status filter)."
+msgstr "Whole inventory (no status filter)."
+
+msgid "Limited to the statuses: %s"
+msgstr "Limited to the statuses: %s"
+
+msgid "Equipment without status included"
+msgstr "Equipment without status included"
+
+msgid "Equipment without status left out"
+msgstr "Equipment without status left out"
+
+msgid "Statuses of the active equipment"
+msgstr "Statuses of the active equipment"
+
+msgid ""
+"Leave empty to count the whole inventory. Choosing a parent status also "
+"selects its sub-statuses, including those created later."
+msgstr ""
+"Leave empty to count the whole inventory. Choosing a parent status also "
+"selects its sub-statuses, including those created later."
+
+msgid "Also count equipment without status"
+msgstr "Also count equipment without status"
+
+msgid ""
+"Recommended: a newly inventoried machine often has no status yet and should "
+"stay visible in the security views."
+msgstr ""
+"Recommended: a newly inventoried machine often has no status yet and should "
+"stay visible in the security views."
+
+msgid "Fleet limited to the statuses: %s"
+msgstr "Fleet limited to the statuses: %s"
+
+msgid "(equipment without status included)"
+msgstr "(equipment without status included)"
+
+msgid "Change the active statuses"
+msgstr "Change the active statuses"
+
+msgid ""
+"This asset is outside the active fleet (statuses kept: %s): it is not "
+"counted on the Asset security pages and in their indicators."
+msgstr ""
+"This asset is outside the active fleet (statuses kept: %s): it is not "
+"counted on the Asset security pages and in their indicators."
+
+msgid "Between 0 and %1$d days. Default: %2$d days. 0: no limit."
+msgstr "Between 0 and %1$d days. Default: %2$d days. 0: no limit."
+
+msgid "Consultation log: retention period"
+msgstr "Consultation log: retention period"
+
+msgid "Policy consultation log: delete the entries past the retention period"
+msgstr "Policy consultation log: delete the entries past the retention period"
+
+msgid "Retention period (days)"
+msgstr "Retention period (days)"
+
+msgid ""
+"When \"Log consultations\" is ticked on a policy, each opening is recorded "
+"(who, when, which version) to prove that the readers had access to it. These "
+"are personal data: a daily automatic action deletes the entries older than "
+"this number of days, and the entries of a user are deleted when the user is "
+"purged from GLPI. 0 keeps them until the policy is purged. Write this period "
+"in your record of processing activities."
+msgstr ""
+"When \"Log consultations\" is ticked on a policy, each opening is recorded "
+"(who, when, which version) to prove that the readers had access to it. These "
+"are personal data: a daily automatic action deletes the entries older than "
+"this number of days, and the entries of a user are deleted when the user is "
+"purged from GLPI. 0 keeps them until the policy is purged. Write this period "
+"in your record of processing activities."
+
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
 
@@ -69468,11 +70268,11 @@ msgstr "%1$d computers listed out of %2$d."
 
 #, php-format
 #~ msgid ""
-#~ "%1$s asks you to approve version %2$s of the security policy "
-#~ "\"%3$s\" (%4$s)."
+#~ "%1$s asks you to approve version %2$s of the security policy \"%3$s\" "
+#~ "(%4$s)."
 #~ msgstr ""
-#~ "%1$s asks you to approve version %2$s of the security policy "
-#~ "\"%3$s\" (%4$s)."
+#~ "%1$s asks you to approve version %2$s of the security policy \"%3$s\" "
+#~ "(%4$s)."
 
 #~ msgid ""
 #~ "If the version is rejected, the policy stays in draft: take the comments "

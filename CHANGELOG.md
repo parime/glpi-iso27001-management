@@ -7,6 +7,177 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.120.0] - 2026-12-24
+
+### Added
+
+- **Couverture des sauvegardes : indicateur « dernière copie hors ligne »** (issue #1618, règle
+  3-2-1). Colonne facultative `kind` (ou `type`, `copy`) dans les exports CSV et le dossier surveillé :
+  `tape`, `bande`, `offline` ou `hors ligne` désignent une copie hors ligne (bande, support
+  déconnecté), toute autre valeur une sauvegarde principale. Les copies hors ligne sont suivies à
+  part et ne changent jamais l'état ni la date de la sauvegarde principale, le KRI « Actifs critiques
+  sans sauvegarde récente », l'alerte des sauvegardes en retard, l'état de la vue Sécurité 360° ni
+  l'historique des exécutions (qui reste celui des sauvegardes principales). Nouveau réglage
+  « ancienneté maximale d'une copie hors ligne » (30 jours par défaut, `0` = désactivé) dans l'onglet
+  Parc de la configuration. Dès qu'une copie hors ligne a été importée : colonne « Copie hors ligne » et filtre
+  « Sans copie hors ligne récente » sur la page, badge « Actifs critiques avec une copie hors ligne
+  récente : X / Y » dans la preuve des mesures A.8.13 et A.5.30, date de la dernière copie hors ligne
+  dans la vue 360°. Les profils de sauvegarde attendus sont toujours calculés sur tous les actifs,
+  filtre ou non. Le connecteur Veeam reste limité aux sauvegardes principales.
+
+- **« Mes politiques » : catalogue par type** (issue #1783, mesure A.5.1). Chaque politique reçoit
+  un type sur sa fiche (sécurité de l'information, protection des données personnelles, santé et
+  sécurité au travail, ressources humaines, qualité, environnement, gouvernance). La liste se règle
+  dans la configuration du plugin, onglet Personnes : types par défaut à cocher, plus vos propres
+  types, un par ligne. Dans « Mes politiques », les politiques sont regroupées par type, avec un
+  filtre « Type de politique » qui indique le nombre de politiques de chaque type. Une procédure
+  d'exploitation sans type rejoint le groupe des procédures, avec son domaine.
+- **« Mes politiques » : recherche dans le texte** (issue #1783). La recherche porte aussi sur le
+  texte approuvé en vigueur, sans tenir compte des majuscules ni des accents. Les politiques
+  trouvées par leur code ou leur nom passent en premier ; pour les autres, un extrait montre le
+  passage trouvé, le terme surligné. Le public est toujours appliqué avant la recherche : une
+  politique qui ne vous est pas destinée n'apparaît ni dans les résultats, ni dans les compteurs,
+  ni dans les suggestions, même en cherchant un mot de son texte.
+- **Classification de confidentialité des politiques** (issue #1783, mesure A.5.12). Sur la fiche :
+  publique (visible dans « Mes politiques » par toute personne connectée de l'entité, même sans
+  diffusion, avec la mention « Pour information »), interne (destinataires de la diffusion en
+  vigueur) ou restreinte (destinataires, responsable de la politique et personnes qui peuvent
+  modifier les politiques). Toutes les politiques existantes sont internes : rien ne change tant
+  que vous ne modifiez pas ce réglage. Les documents de la politique suivent la même règle.
+- **Journal de consultation facultatif** (issue #1783). Case « Journaliser les consultations » sur
+  la fiche d'une politique, décochée par défaut. Cochée, la politique s'ouvre dans « Mes
+  politiques » par sa propre page de lecture, qui enregistre qui l'a ouverte, quand et quelle
+  version (ainsi que le téléchargement de ses documents) ; le lecteur en est prévenu. Le journal se
+  lit dans l'onglet « Journal de consultation » de la politique, réservé aux personnes qui peuvent
+  modifier les politiques. Ce sont des données personnelles : rien n'est enregistré tant que la
+  case est décochée, et le journal est supprimé avec la politique.
+
+- **Connecteur SentinelOne : plusieurs sites** (issue #1797, mesures A.8.7, A.8.8 et A.8.16).
+  L'onglet Connecteurs de la configuration accepte plusieurs connexions SentinelOne, chacune avec
+  le nom du site, l'adresse de sa console, sa propre clé d'API (chiffrée avec la clé de GLPI, jamais
+  réaffichée ni journalisée), l'entité GLPI de ses alertes sans ordinateur reconnu et son
+  interrupteur. Chaque connexion a son bouton « Tester la connexion », l'état de ses droits, la date
+  et l'état de sa dernière lecture, et peut être modifiée ou supprimée. La tâche automatique lit
+  chaque connexion active à son tour : une connexion en échec (clé refusée, console injoignable,
+  erreur inattendue) est notée dans son bilan et n'empêche pas la lecture des autres. Agents,
+  vulnérabilités et alertes gardent leur site : une liste complète d'un site ne retire que ses
+  propres lignes. Dans Vulnérabilités du parc, un filtre « Site SentinelOne » apparaît dès deux
+  connexions. La criticité minimale et le délai d'attente restent communs à toutes les connexions.
+
+- **Sauvegarde des données avant la désinstallation et avant chaque mise à jour, avec
+  restauration** (issue #1800). Avant la désinstallation, toutes les tables du plugin et ses lignes
+  dans les tables de GLPI (réglages, droits des profils, notes, liens, historique, règles) sont
+  exportées dans `files/_plugins/grcmanager/backups/` (JSON Lines compressé) ; si l'export échoue,
+  la désinstallation est refusée avec un message et rien n'est effacé. Avant chaque migration, la
+  structure de chaque table du plugin est notée et le contenu des tables non vides est copié dans
+  des tables `grcbak_*` ; une seule copie est gardée, jamais écrasée par un nouvel essai après un
+  échec. Nouvelles commandes console, en simulation par
+  défaut (`--apply` pour écrire) : `plugins:grcmanager:backup:export`,
+  `plugins:grcmanager:backup:restore` et `plugins:grcmanager:backup:rollback`. Les secrets chiffrés
+  par la clé de GLPI restent chiffrés dans l'export. Procédure SQL de retour arrière quand le plugin
+  ne s'active plus, données personnelles et conservation : `docs/DATA_BACKUP.md`.
+
+- **Import des bibliothèques CISO Assistant** (issue #1811). Dans **Configuration > Référentiels >
+  Créer ou importer un référentiel personnalisé**, un fichier de bibliothèque CISO Assistant (YAML,
+  format v2, jusqu'à 5 Mo) fourni par l'utilisateur devient un référentiel personnalisé : chaque
+  nœud évaluable donne une exigence (référence, intitulé, description et annotation), rangée sous
+  la section la plus proche, dans la langue de l'utilisateur quand la bibliothèque la traduit.
+  L'aperçu affiche la licence et le copyright de la bibliothèque, son éditeur, et compte ce qui
+  n'est pas importé (matrices de risque, menaces, mesures de référence, groupes de mise en œuvre,
+  questions, échelles de score). La licence reste affichée sur la fiche du référentiel importé. En
+  option, la table de correspondance de la même bibliothèque vers ISO/IEC 27001:2022 relie les
+  exigences aux mesures de l'Annexe A (taux de conformité). Le plugin ne télécharge et n'embarque
+  aucune bibliothèque : l'écran rappelle que l'utilisateur doit avoir le droit d'utiliser le contenu
+  (certaines reprennent des normes protégées).
+- **Tables de correspondance CISO Assistant** (issue #1811) : le cadre **Correspondances entre
+  référentiels** accepte aussi un fichier de correspondance CISO Assistant entre deux référentiels
+  du plugin. Les exigences sont reconnues par leur urn (référentiel importé de CISO Assistant) ou par
+  la fin de leur urn (« a.5.1 » pour A.5.1) ; la table du fichier qui correspond le mieux aux deux
+  référentiels choisis est retenue, au besoin dans l'autre sens. Relations equal, subset, superset et
+  intersect reprises, « not_related » refusée ; le copyright du fichier sert de licence si le champ
+  est vide.
+
+- **Sécurité du parc limitée au matériel actif** (issue #1818, demande d'utilisateur). Nouveau cadre
+  « Matériel actif » dans l'onglet Parc de la configuration : un ou plusieurs statuts GLPI du
+  matériel réellement en service. Les pages de Parc > Sécurité du parc qui comptent le parc et leurs
+  indicateurs ne retiennent alors que ce matériel : vulnérabilités du parc et machines les plus
+  exposées, logiciels à surveiller, fin de vie et garanties, contrôles techniques, chiffrement,
+  correctifs, journalisation, supervision (Zabbix, Uptime Kuma), contrôleurs de gestion, sauvegardes,
+  couverture EDR, conformité des postes, virtualisation. Un statut parent englobe ses sous-statuts
+  (y compris ceux créés plus tard), comme la recherche « sous » de GLPI. Le matériel sans statut
+  reste compté par défaut (case à décocher). Ces pages affichent « Parc limité aux statuts : ... »
+  avec un lien vers le réglage pour qui peut le modifier ; l'onglet Sécurité 360° d'un matériel hors
+  du parc actif le signale. Sans statut réglé, rien ne change.
+
+- **Journal de consultation des politiques : conservation limitée** (issue #1826, RGPD). Les
+  entrées d'un utilisateur sont supprimées quand il est purgé de GLPI. Une durée de conservation,
+  réglable dans la configuration du plugin (onglet Personnes, bloc des types de politiques de
+  « Mes politiques »), vaut 365 jours par défaut, entre 0 (sans limite) et 3650 jours ; la tâche
+  automatique quotidienne `policyconsultationretention` supprime les entrées plus anciennes.
+
+### Changed
+
+- **Couverture des sauvegardes : un import ne remplace que les lignes des natures qu'il contient**
+  (issue #1618). L'export des copies sur bande d'un outil n'efface plus ses sauvegardes principales,
+  et inversement ; un fichier sans colonne `kind` remplace, comme avant, les sauvegardes principales
+  de l'outil dans l'entité.
+
+- **Vulnérabilités du parc : nombre maximal de machines liées à un ticket réglable** (demande d'un
+  utilisateur, mesure A.8.8). Nouveau champ « Machines liées à un ticket, au plus » dans le bloc
+  « Vulnérabilités du parc » de la configuration, à côté des seuils des tickets automatiques :
+  50 par défaut (comportement inchangé), de 1 à 500. Le ticket indique toujours le nombre total de
+  machines touchées ; au-delà de la limite, les autres machines restent sur la page Vulnérabilités
+  du parc. Un ancien envoi du formulaire sans le champ garde la valeur enregistrée. Les machines
+  corrigées restent liées au ticket.
+
+- **SentinelOne : reprise de la configuration actuelle** (issue #1797). À la mise à jour, la
+  console, le jeton, l'entité, l'interrupteur et la reprise des lectures déjà enregistrés deviennent
+  la première connexion, et les agents, vulnérabilités et alertes déjà lus lui sont rattachés.
+  Rien n'est à ressaisir ; l'ancien jeton n'est plus gardé qu'à un seul endroit.
+
+- **CI : contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80). Le badge Weblate
+  sort du jeu commun de badges du README et donne un avertissement s'il revient.
+
+- **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security
+  v1.15.6). README et autres `.md` de la racine, `.md` et captures de `docs/`, fragments de
+  CHANGELOG, formulaires d'issue et fiche du catalogue (`grcmanager.xml`) : installations réelles
+  sur GLPI 11 et 12, PHPUnit, qualité PHP, parcours des pages, mise à jour et tests d'intégration
+  sont sautés (« skipped », accepté pour un contrôle exigé). `docs/INTEGRATION*.md` et
+  `docs/tutorial/`, lus par les tests, et tout autre fichier, même inconnu, lancent tout ; push,
+  nuit et lancement manuel aussi. Les contrôles légers (hygiène du dépôt, fiche du catalogue par
+  xmllint, charte, archive, secrets, Semgrep, CodeQL) et l'analyse SonarQube Cloud tournent
+  toujours.
+
+### Security
+
+- **Lecture sûre du YAML des bibliothèques** (issue #1811) : symfony/yaml sans objets PHP, balises
+  personnalisées, constantes ni énumérations (refusées), taille du fichier bornée à 5 Mo, profondeur
+  et nombre de valeurs bornés (alias YAML imbriqués refusés), nombre de nœuds et d'exigences bornés ;
+  aucune adresse du fichier n'est ouverte, tous les textes sont échappés à l'affichage.
+
+### Documentation
+
+- **Présentation du plugin revue** (issue #1806, catalogue des plugins GLPI et README) : description courte
+  orientée bénéfice, description longue en sections avec de vraies listes Markdown (une ligne vide
+  avant chaque liste, plus d'indentation lue comme du code), mise à jour avec les ajouts récents
+  (ISO 9001, ISO 14001, ISO 45001, TAPA, connecteurs EDR et Veeam, « Mes politiques », AIPD et
+  demandes des personnes), mots-clés du catalogue complétés et alignés entre français et anglais
+  (NIS2, RGPD, DORA, EBIOS RM, vulnérabilités, plan de continuité...). README : accroche et tableau
+  « En bref » ; la mention « AIPD et demandes d'exercice des droits à venir », périmée, est corrigée.
+
+- **Fiche du catalogue : section « Avec nos autres plugins »** (PR #1822, `grcmanager.xml`) : ce que
+  GRC Manager reprend d'AssetSign (fiches signées et taux de signature de la charte comme preuves,
+  départs dans les revues des accès, chaîne de possession sur les incidents) et de l'Inventaire
+  Docker (images vulnérables, durcissement, comptes Portainer et Kubernetes, routes exposées), ce
+  que Configuration GLPI Auto prépare (groupe RSSI, revues périodiques, catalogue de risques,
+  catégories « Sécurité SI »), et FinOps en complément. Le paragraphe « Logiciel libre (GPL),
+  auto-hébergé, en français et en anglais, sans abonnement par utilisateur. » est retiré : il
+  n'apprenait rien.
+
+- **Badge de traduction retiré des README** : le badge Weblate s'affichait cassé en tête de
+  `README.md` et `README.en.md`. Il quitte la ligne des badges et la section des traductions, qui
+  garde son lien texte vers Hosted Weblate.
+
 ## [2.119.0] - 2026-12-23
 
 ### Added
