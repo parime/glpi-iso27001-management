@@ -69,7 +69,7 @@ final class QrqcFeature implements MenuPagesProvider, PageHelpProvider
                 ),
                 'reference' => $reference,
             ],
-            'qrqcboard_view' => [
+            'qrqcboard.view' => [
                 'purpose'   => __(
                     'The board of the team for the week, read aloud during the meeting: the safety cross of the '
                         . 'month, the objectives of the week, the indicator of each working day and the actions '

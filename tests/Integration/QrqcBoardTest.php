@@ -126,7 +126,7 @@ final class QrqcBoardTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(QrqcBoard::canView());
         $this->assertArrayHasKey(QrqcBoard::class, QrqcFeature::menuPages()[OccupationalRisk::class]);
         $this->assertArrayHasKey('qrqcboard', QrqcFeature::pageHelp());
-        $this->assertArrayHasKey('qrqcboard_view', QrqcFeature::pageHelp());
+        $this->assertArrayHasKey('qrqcboard.view', QrqcFeature::pageHelp());
         $menu = OccupationalRisk::getMenuContent();
         $this->assertIsArray($menu);
         $this->assertArrayHasKey(QrqcBoard::class, $menu['options']);
