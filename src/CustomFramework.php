@@ -521,7 +521,7 @@ class CustomFramework extends CustomFrameworkBase
                 'grcmanager'
             ),
             CisoAssistantLibrary::ERROR_IS_MAPPING     => __(
-                'This is a CISO Assistant mapping file: import it in the "Correspondences between frameworks" block, or with its framework below.',
+                'This is a CISO Assistant mapping file: import it in "Correspondences between frameworks".',
                 'grcmanager'
             ),
             CisoAssistantLibrary::ERROR_NO_MAPPING     => __(

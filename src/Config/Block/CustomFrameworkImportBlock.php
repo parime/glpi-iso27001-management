@@ -179,7 +179,7 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         $name = trim((string) ($_POST['name'] ?? ''));
         if (!$uploaded || (!$ciso && strlen($content) > 2 * 1024 * 1024)) {
             $message = __(
-                'Choose a CSV, OSCAL (JSON, XML or YAML) or CISO Assistant (YAML) file: 2 MB at most, 5 MB for a CISO Assistant library.',
+                'Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO Assistant).',
                 'grcmanager'
             );
             Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);

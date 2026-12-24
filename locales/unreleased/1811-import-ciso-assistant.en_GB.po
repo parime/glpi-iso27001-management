@@ -1,0 +1,125 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%d sections used as themes"
+msgstr "%d sections used as themes"
+
+#, php-format
+msgid "A framework library file of the open source CISO Assistant tool is also accepted (%d MB at most). Each assessable requirement becomes a requirement of the framework (its reference as code, its name, its description), grouped under its nearest section. Risk matrices, threats, reference controls and questions have no equivalent and are listed as not imported. Add the mapping file of the same library to ISO/IEC 27001:2022 to link the requirements to Annex A."
+msgstr "A framework library file of the open source CISO Assistant tool is also accepted (%d MB at most). Each assessable requirement becomes a requirement of the framework (its reference as code, its name, its description), grouped under its nearest section. Risk matrices, threats, reference controls and questions have no equivalent and are listed as not imported. Add the mapping file of the same library to ISO/IEC 27001:2022 to link the requirements to Annex A."
+
+msgid "A mapping file of the CISO Assistant libraries is also accepted (5 MB at most). Requirements are recognised by their identifier when the framework was imported from a CISO Assistant library, otherwise by the end of their identifier (for example a.5.1 for A.5.1). Of the tables in the file (often both directions), the one that matches the two frameworks chosen above best is kept. If the licence field is empty, the copyright of the file is used."
+msgstr "A mapping file of the CISO Assistant libraries is also accepted (5 MB at most). Requirements are recognised by their identifier when the framework was imported from a CISO Assistant library, otherwise by the end of their identifier (for example a.5.1 for A.5.1). Of the tables in the file (often both directions), the one that matches the two frameworks chosen above best is kept. If the licence field is empty, the copyright of the file is used."
+
+msgid "CISO Assistant library"
+msgstr "CISO Assistant library"
+
+msgid "CISO Assistant library (YAML)"
+msgstr "CISO Assistant library (YAML)"
+
+msgid "CISO Assistant mapping (YAML)"
+msgstr "CISO Assistant mapping (YAML)"
+
+msgid "CISO Assistant mapping to ISO/IEC 27001:2022 (optional)"
+msgstr "CISO Assistant mapping to ISO/IEC 27001:2022 (optional)"
+
+msgid "CSV, OSCAL or CISO Assistant file"
+msgstr "CSV, OSCAL or CISO Assistant file"
+
+msgid "Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO Assistant)."
+msgstr "Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO Assistant)."
+
+msgid "Identifier"
+msgstr "Identifier"
+
+msgid "Implementation groups"
+msgstr "Implementation groups"
+
+msgid "Licence and copyright"
+msgstr "Licence and copyright"
+
+msgid "Licence and copyright of the library"
+msgstr "Licence and copyright of the library"
+
+#, php-format
+msgid "Mapping to ISO/IEC 27001:2022: %1$d links to Annex A, on %2$d requirements"
+msgstr "Mapping to ISO/IEC 27001:2022: %1$d links to Annex A, on %2$d requirements"
+
+#, php-format
+msgid "More than %s requirement nodes: the file is refused."
+msgstr "More than %s requirement nodes: the file is refused."
+
+msgid "Not imported: no equivalent in the plugin"
+msgstr "Not imported: no equivalent in the plugin"
+
+msgid "Only with a CISO Assistant library: its links to ISO/IEC 27001:2022 Annex A controls fill the Annex A column, which gives the compliance rate."
+msgstr "Only with a CISO Assistant library: its links to ISO/IEC 27001:2022 Annex A controls fill the Annex A column, which gives the compliance rate."
+
+msgid "Other frameworks of the library (only the first one is imported)"
+msgstr "Other frameworks of the library (only the first one is imported)"
+
+msgid "Other objects"
+msgstr "Other objects"
+
+msgid "Packaged by"
+msgstr "Packaged by"
+
+msgid "Publication date"
+msgstr "Publication date"
+
+msgid "Reference controls"
+msgstr "Reference controls"
+
+msgid "Relationship \"not_related\": the file says there is no link."
+msgstr "Relationship \"not_related\": the file says there is no link."
+
+msgid "Requirement without an \"urn\" field."
+msgstr "Requirement without an \"urn\" field."
+
+msgid "Risk matrices"
+msgstr "Risk matrices"
+
+msgid "Score scales"
+msgstr "Score scales"
+
+msgid "Source identifier"
+msgstr "Source identifier"
+
+msgid "The file is nested too deeply or contains too many values."
+msgstr "The file is nested too deeply or contains too many values."
+
+msgid "The file is not a CISO Assistant library: the \"urn\" and \"objects\" fields are missing."
+msgstr "The file is not a CISO Assistant library: the \"urn\" and \"objects\" fields are missing."
+
+msgid "The file is not valid YAML, or uses tags that are refused (PHP objects, custom tags)."
+msgstr "The file is not valid YAML, or uses tags that are refused (PHP objects, custom tags)."
+
+msgid "The library does not state its licence: check it with its publisher before importing it."
+msgstr "The library does not state its licence: check it with its publisher before importing it."
+
+msgid "The plugin downloads and ships no library: you import a file you have obtained yourself. Each library carries its own licence, shown before the import. Some reproduce the text of protected standards (ISO, IEC...): you must be entitled to use that content."
+msgstr "The plugin downloads and ships no library: you import a file you have obtained yourself. Each library carries its own licence, shown before the import. Some reproduce the text of protected standards (ISO, IEC...): you must be entitled to use that content."
+
+msgid "These elements have no equivalent in the plugin and are not imported."
+msgstr "These elements have no equivalent in the plugin and are not imported."
+
+msgid "This CISO Assistant library contains no framework (risk matrix, threats or controls only)."
+msgstr "This CISO Assistant library contains no framework (risk matrix, threats or controls only)."
+
+msgid "This CISO Assistant library contains no mapping between frameworks."
+msgstr "This CISO Assistant library contains no mapping between frameworks."
+
+msgid "This is a CISO Assistant mapping file: import it in \"Correspondences between frameworks\"."
+msgstr "This is a CISO Assistant mapping file: import it in \"Correspondences between frameworks\"."
+
+msgid "This mapping file does not link this framework to ISO/IEC 27001:2022."
+msgstr "This mapping file does not link this framework to ISO/IEC 27001:2022."
+
+#, php-format
+msgid "Unknown relationship: %s (expected: equal, subset, superset or intersect)."
+msgstr "Unknown relationship: %s (expected: equal, subset, superset or intersect)."
+
+msgid "You must be entitled to use this content. Some libraries reproduce the text of protected standards (ISO, IEC...): importing it is your responsibility. The licence is kept on the imported framework."
+msgstr "You must be entitled to use this content. Some libraries reproduce the text of protected standards (ISO, IEC...): importing it is your responsibility. The licence is kept on the imported framework."

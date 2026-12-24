@@ -213,8 +213,11 @@ final class CisoAssistantLibrary
             self::translated($framework, 'name', $language) ?: $result['library']['name'],
             255
         );
-        foreach (['implementation_groups_definition' => self::SKIPPED_IMPLEMENTATION_GROUPS,
-            'scores_definition' => self::SKIPPED_SCORES] as $key => $kind) {
+        $definitions = [
+            'implementation_groups_definition' => self::SKIPPED_IMPLEMENTATION_GROUPS,
+            'scores_definition'                => self::SKIPPED_SCORES,
+        ];
+        foreach ($definitions as $key => $kind) {
             if (is_array($framework[$key] ?? null) && $framework[$key] !== []) {
                 $result['skipped'][$kind] = ($result['skipped'][$kind] ?? 0) + count($framework[$key]);
             }

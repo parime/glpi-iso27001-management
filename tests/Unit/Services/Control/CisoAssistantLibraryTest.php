@@ -279,7 +279,10 @@ final class CisoAssistantLibraryTest extends TestCase
         $this->assertCount(CustomFrameworkCsv::MAX_ROWS, $parsed['rows']);
         $this->assertSame(CustomFrameworkCsv::ERROR_TOO_MANY_ROWS, $parsed['errors'][0]['reason']);
 
-        $nodes = str_repeat("      - urn: urn:x\n        assessable: false\n", CisoAssistantLibrary::MAX_REQUIREMENT_NODES + 1);
+        $nodes = str_repeat(
+            "      - urn: urn:x\n        assessable: false\n",
+            CisoAssistantLibrary::MAX_REQUIREMENT_NODES + 1
+        );
         $parsed = CisoAssistantLibrary::parseFramework(self::library($nodes), self::annexA());
         $this->assertSame([], $parsed['rows']);
         $this->assertSame(CisoAssistantLibrary::ERROR_TOO_MANY_NODES, $parsed['errors'][0]['reason']);

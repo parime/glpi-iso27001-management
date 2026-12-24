@@ -143,7 +143,10 @@ final class FrameworkMappingBlock extends ConfigBlock
         $content = $uploaded && $error === '' ? (string) file_get_contents((string) $file['tmp_name']) : '';
         $ciso = $content !== '' && CisoAssistantLibrary::looksLikeLibrary($content);
         if ($error === '' && (!$uploaded || (!$ciso && strlen($content) > 2 * 1024 * 1024))) {
-            $error = __('Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO Assistant).', 'grcmanager');
+            $error = __(
+                'Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO Assistant).',
+                'grcmanager'
+            );
         }
         if ($error !== '') {
             Session::addMessageAfterRedirect(htmlescape($error), false, ERROR);
