@@ -1,0 +1,57 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1783 (lot 4) : journal de consultation d'une politique, lu par les gestionnaires. #}
+<div class="card mb-3" id="grc-policy-consultations">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-eye-check me-2"></i>{{ __('Consultation log', 'grcmanager') }}</h3>
+      <div class="card-actions">
+         {% if enabled %}
+            <span class="badge bg-green-subtle text-green-emphasis" id="grc-policy-consultations-state"><i class="ti ti-player-record me-1"></i>{{ __('Logging on', 'grcmanager') }}</span>
+         {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis" id="grc-policy-consultations-state"><i class="ti ti-player-pause me-1"></i>{{ __('Logging off', 'grcmanager') }}</span>
+         {% endif %}
+      </div>
+   </div>
+   <div class="card-body">
+      <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('Who opened this policy in "My policies", and when. The log is kept only while the "Log consultations" box of the policy is ticked; these are personal data, kept with the policy and deleted with it.', 'grcmanager') }}</p>
+      {% if rows is empty %}
+         <div class="alert alert-info mb-0" id="grc-policy-consultations-empty">
+            <i class="ti ti-info-circle me-1"></i>{{ enabled ? __('Nobody has opened this policy since the log was turned on.', 'grcmanager') : __('The log is off for this policy: tick "Log consultations" on its form to record who opens it.', 'grcmanager') }}
+         </div>
+      {% else %}
+         {% if total > rows|length %}
+            <p class="small text-muted"><i class="ti ti-list-numbers me-1"></i>{{ __('The %1$d most recent of %2$d consultations.', 'grcmanager')|format(rows|length, total) }}</p>
+         {% endif %}
+         <table class="table table-sm table-hover mb-0">
+            <thead>
+               <tr>
+                  <th>{{ __('Date') }}</th>
+                  <th>{{ __('User') }}</th>
+                  <th>{{ __('Version', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td><i class="ti ti-calendar-event text-muted me-1"></i>{{ row.date }}</td>
+                     <td><i class="ti ti-user text-muted me-1"></i>{{ row.user }}</td>
+                     <td><span class="badge bg-purple-subtle text-purple-emphasis">{{ row.version }}</span></td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      {% endif %}
+   </div>
+</div>

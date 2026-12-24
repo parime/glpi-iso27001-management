@@ -1,0 +1,43 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1783 (lot 2) : types de politique du catalogue de « Mes politiques ». #}
+<div class="card mb-3" id="grc-policy-library-types-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-books me-1"></i>{{ __('Types of policies in "My policies"', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('Each policy can be given a type on its form. In "My policies", the policies are grouped by type and the readers can filter on one type. Untick a type you do not use, and add your own types, one per line. A type removed from the list stays on the policies that already have it.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="row g-2 mb-2">
+        {% for type in policy_library_types.defaults %}
+          <div class="col-md-4">
+            <label class="form-check">
+              <input type="checkbox" class="form-check-input" name="policy_library_types[]" value="{{ type.key }}" {{ type.checked ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+              <span class="form-check-label">{{ type.label }}</span>
+            </label>
+          </div>
+        {% endfor %}
+      </div>
+      <label class="form-label" for="grc-policy-library-type-others">{{ __('Other types (one per line)', 'grcmanager') }}</label>
+      <textarea class="form-control" id="grc-policy-library-type-others" name="policy_library_type_others" rows="3" {{ can_edit_config ? '' : 'disabled' }}>{{ policy_library_types.others }}</textarea>
+      {% if can_edit_config %}
+        <div class="d-flex gap-2 mt-2">
+          <button type="submit" name="update_policy_library_types" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
