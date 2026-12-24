@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
-use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\DBAL\QuerySubQuery;
@@ -29,11 +28,11 @@ use GlpiPlugin\Grcmanager\Services\Energy\EnergyUseRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Energy\Iso50001ClauseCatalog;
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalAspectRules as AspectRules;
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalIndicatorRules as NumberRules;
+use GlpiPlugin\Grcmanager\Traits\DocumentLogTabsTrait;
 use GlpiPlugin\Grcmanager\Traits\Iso50001ScopedTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
 use Html;
 use Location;
-use Log;
 
 /**
  * Issue #1812 : usages énergétiques et revue énergétique (ISO 50001:2018, exigence 6.3), page parente
@@ -51,6 +50,7 @@ use Log;
  */
 class EnergyUse extends EnergyUseBase
 {
+    use DocumentLogTabsTrait;
     use Iso50001ScopedTrait;
     use QualityRegisterTrait;
 
@@ -176,6 +176,23 @@ class EnergyUse extends EnergyUseBase
         ];
     }
 
+    /** @return array<string, string> erreur de saisie (EnergyUseRules) => message */
+    private static function errorMessages(): array
+    {
+        return [
+            Rules::ERROR_NEGATIVE                   => __('The consumption cannot be negative.', 'grcmanager'),
+            Rules::ERROR_OUT_OF_RANGE               => __('This value is too large.', 'grcmanager'),
+            Rules::ERROR_REVIEW_FUTURE              => __(
+                'The date of the last review cannot be in the future.',
+                'grcmanager'
+            ),
+            Rules::ERROR_SIGNIFICANT_WITHOUT_REASON => __(
+                'Say why this energy use is significant.',
+                'grcmanager'
+            ),
+        ];
+    }
+
     /**
      * Normalise et vérifie la saisie, puis recalcule la prochaine revue.
      *
@@ -189,20 +206,8 @@ class EnergyUse extends EnergyUseBase
             return self::refuse(__('Name the energy use.', 'grcmanager'));
         }
         $merged = $input + ($isAdd ? [] : $this->fields);
-        $errors = [
-            Rules::ERROR_NEGATIVE                   => __('The consumption cannot be negative.', 'grcmanager'),
-            Rules::ERROR_OUT_OF_RANGE               => __('This value is too large.', 'grcmanager'),
-            Rules::ERROR_REVIEW_FUTURE              => __(
-                'The date of the last review cannot be in the future.',
-                'grcmanager'
-            ),
-            Rules::ERROR_SIGNIFICANT_WITHOUT_REASON => __(
-                'Say why this energy use is significant.',
-                'grcmanager'
-            ),
-        ];
         $error = Rules::error($merged, CalibrationPlan::today());
-        $message = $error !== '' ? $errors[$error] : $this->unreadableLinkMessage($input, [
+        $message = $error !== '' ? self::errorMessages()[$error] : $this->unreadableLinkMessage($input, [
             'locations_id'       => [Location::class, __('Choose a location you can view.', 'grcmanager')],
             'nonconformities_id' => [Nonconformity::class, __('Choose a nonconformity you can view.', 'grcmanager')],
         ]);
@@ -276,36 +281,15 @@ class EnergyUse extends EnergyUseBase
     // ------------------------------------------------------------------
 
     /**
-     * Fiches de $itemtype que la session peut lire (entités), avec celle déjà liée.
+     * Fiches de $itemtype que la session peut lire (entités), avec celle déjà liée : même choix que
+     * les registres environnementaux.
      *
      * @param class-string<EnergyUse|EnergyIndicator> $itemtype
      * @return array<int, string>
      */
     public static function linkChoices(string $itemtype, int $current = 0): array
     {
-        global $DB;
-
-        $choices = [0 => Dropdown::EMPTY_VALUE];
-        if (!$itemtype::canView()) {
-            return $choices;
-        }
-        $table = $itemtype::getTable();
-        $criteria = [
-            'SELECT' => ['id', 'name'],
-            'FROM'   => $table,
-            'WHERE'  => EntityPerimeter::criteria($table),
-            'ORDER'  => ['name ASC'],
-            'LIMIT'  => 500,
-        ];
-        foreach ($DB->request($criteria) as $row) {
-            $choices[(int) $row['id']] = (string) $row['name'];
-        }
-        $linked = self::linked($itemtype, $current);
-        if ($linked !== null) {
-            $choices[$current] = $linked['name'];
-        }
-
-        return $choices;
+        return EnvironmentalEmergency::linkChoices($itemtype, $current);
     }
 
     /**
@@ -316,13 +300,7 @@ class EnergyUse extends EnergyUseBase
      */
     public static function linked(string $itemtype, int $id): ?array
     {
-        if (FormPreset::readableId($itemtype, $id) === 0) {
-            return null;
-        }
-        $item = new $itemtype();
-        $item->getFromDB($id);
-
-        return ['name' => (string) $item->fields['name'], 'url' => $itemtype::getFormURLWithID($id)];
+        return EnvironmentalEmergency::linked($itemtype, $id);
     }
 
     /**
@@ -353,16 +331,6 @@ class EnergyUse extends EnergyUseBase
     // ------------------------------------------------------------------
     // Fiche
     // ------------------------------------------------------------------
-
-    public function defineTabs($options = [])
-    {
-        $tabs = [];
-        $this->addDefaultFormTab($tabs)
-            ->addStandardTab(Document_Item::class, $tabs, $options)
-            ->addStandardTab(Log::class, $tabs, $options);
-
-        return $tabs;
-    }
 
     public function showForm($ID, array $options = [])
     {
@@ -517,30 +485,13 @@ class EnergyUse extends EnergyUseBase
     /** @param array<int|string, mixed> $where */
     private static function countIn(array $where): int
     {
-        global $DB;
-
-        $table = self::getTable();
-        $row = $DB->request([
-            'COUNT' => 'cpt',
-            'FROM'  => $table,
-            'WHERE' => array_merge($where, EntityPerimeter::criteria($table)),
-        ])->current();
-
-        return (int) ($row['cpt'] ?? 0);
+        return EntityPerimeter::count(self::getTable(), $where);
     }
 
     /** @param array<int|string, mixed> $where */
     private static function sumIn(string $table, array $where): float
     {
-        global $DB;
-
-        $row = $DB->request([
-            'SELECT' => ['SUM' => 'annual_consumption AS total'],
-            'FROM'   => $table,
-            'WHERE'  => array_merge($where, EntityPerimeter::criteria($table)),
-        ])->current();
-
-        return (float) ($row['total'] ?? 0);
+        return EntityPerimeter::sum($table, 'annual_consumption', $where);
     }
 
     /** Liste filtrée sur une option de recherche. */

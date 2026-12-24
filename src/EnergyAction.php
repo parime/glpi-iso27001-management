@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
-use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\EnergyActionBase;
 use GlpiPlugin\Grcmanager\Install\EnergyTables;
@@ -27,10 +26,10 @@ use GlpiPlugin\Grcmanager\Services\Energy\EnergyActionRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalAspectRules as AspectRules;
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalIndicatorRules as NumberRules;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
+use GlpiPlugin\Grcmanager\Traits\DocumentLogTabsTrait;
 use GlpiPlugin\Grcmanager\Traits\Iso50001ScopedTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
 use Html;
-use Log;
 
 /**
  * Issue #1812 : plans d'action énergie (ISO 50001:2018, exigences 6.2 et 10.2), page de la rubrique
@@ -47,6 +46,7 @@ use Log;
  */
 class EnergyAction extends EnergyActionBase
 {
+    use DocumentLogTabsTrait;
     use Iso50001ScopedTrait;
     use QualityRegisterTrait;
 
@@ -112,6 +112,15 @@ class EnergyAction extends EnergyActionBase
         return ['status' => self::statusLabels()];
     }
 
+    /** @return array<string, string> erreur de saisie (EnergyActionRules) => message */
+    private static function errorMessages(): array
+    {
+        return [
+            Rules::ERROR_NEGATIVE     => __('The savings cannot be negative.', 'grcmanager'),
+            Rules::ERROR_OUT_OF_RANGE => __('This value is too large.', 'grcmanager'),
+        ];
+    }
+
     /**
      * Normalise et vérifie la saisie ; pose la date de réalisation au passage à « Fait ».
      *
@@ -125,12 +134,8 @@ class EnergyAction extends EnergyActionBase
             return self::refuse(__('Name the action.', 'grcmanager'));
         }
         $merged = $input + ($isAdd ? [] : $this->fields);
-        $errors = [
-            Rules::ERROR_NEGATIVE     => __('The savings cannot be negative.', 'grcmanager'),
-            Rules::ERROR_OUT_OF_RANGE => __('This value is too large.', 'grcmanager'),
-        ];
         $error = Rules::error($merged);
-        $message = $error !== '' ? $errors[$error] : $this->unreadableLinkMessage($input, [
+        $message = $error !== '' ? self::errorMessages()[$error] : $this->unreadableLinkMessage($input, [
             EnergyUse::FK        => [EnergyUse::class, __('Choose an energy use you can view.', 'grcmanager')],
             EnergyIndicator::FK  => [EnergyIndicator::class, __('Choose an indicator you can view.', 'grcmanager')],
             self::OBJECTIVE_FK   => [Objective::class, __('Choose an objective you can view.', 'grcmanager')],
@@ -210,16 +215,6 @@ class EnergyAction extends EnergyActionBase
     // ------------------------------------------------------------------
     // Fiche
     // ------------------------------------------------------------------
-
-    public function defineTabs($options = [])
-    {
-        $tabs = [];
-        $this->addDefaultFormTab($tabs)
-            ->addStandardTab(Document_Item::class, $tabs, $options)
-            ->addStandardTab(Log::class, $tabs, $options);
-
-        return $tabs;
-    }
 
     public function showForm($ID, array $options = [])
     {
@@ -365,31 +360,13 @@ class EnergyAction extends EnergyActionBase
     /** @param array<int|string, mixed> $where */
     private static function countIn(array $where): int
     {
-        global $DB;
-
-        $table = self::getTable();
-        $row = $DB->request([
-            'COUNT' => 'cpt',
-            'FROM'  => $table,
-            'WHERE' => array_merge($where, EntityPerimeter::criteria($table)),
-        ])->current();
-
-        return (int) ($row['cpt'] ?? 0);
+        return EntityPerimeter::count(self::getTable(), $where);
     }
 
     /** @param array<int|string, mixed> $where */
     private static function sumIn(string $field, array $where): float
     {
-        global $DB;
-
-        $table = self::getTable();
-        $row = $DB->request([
-            'SELECT' => ['SUM' => $field . ' AS total'],
-            'FROM'   => $table,
-            'WHERE'  => array_merge($where, EntityPerimeter::criteria($table)),
-        ])->current();
-
-        return (float) ($row['total'] ?? 0);
+        return EntityPerimeter::sum(self::getTable(), $field, $where);
     }
 
     /** Liste filtrée : actions ouvertes en retard. */

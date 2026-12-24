@@ -18,17 +18,21 @@ energy_standards_1812() {
   code -d "$data" "$P/config.php"
 }
 
-ENERGY_REQ="$P/iso50001requirement.php"
-ENERGY_IMPORT="$P/energyconsumption.import.php"
-# Pages de la rubrique : « liste fiche cle-du-jeu marqueur-des-compteurs », chemins ecrits en entier.
-ENERGY_PAGES_1812="$P/energyuse.php $P/energyuse.form.php energy_use grc-energy-uses
-$P/energyindicator.php $P/energyindicator.form.php energy_indicator grc-energy-indicators
-$P/energyaction.php $P/energyaction.form.php energy_action grc-energy-actions
-$P/energyconsumption.php $P/energyconsumption.form.php energy_consumption grc-energy-readings"
+# Chemins ecrits en entier depuis la racine du plugin (front/...), lus par le controle de couverture.
+ENERGY_ROOT="$BASE/plugins/grcmanager"
+ENERGY_REQ="$ENERGY_ROOT/front/iso50001requirement.php"
+ENERGY_IMPORT="$ENERGY_ROOT/front/energyconsumption.import.php"
+# Pages de la rubrique : « liste fiche cle-du-jeu marqueur-des-compteurs ».
+ENERGY_PAGES_1812="front/energyuse.php front/energyuse.form.php energy_use grc-energy-uses
+front/energyindicator.php front/energyindicator.form.php energy_indicator grc-energy-indicators
+front/energyaction.php front/energyaction.form.php energy_action grc-energy-actions
+front/energyconsumption.php front/energyconsumption.form.php energy_consumption grc-energy-readings"
 
 energy_refused_1812() {
   local list form key marker
   while read -r list form key marker; do
+    list="$ENERGY_ROOT/$list"
+    form="$ENERGY_ROOT/$form"
     expect "energie, $1 : liste ${list##*/} refusee" 403 "$(code "$list")"
     expect "energie, $1 : fiche ${form##*/} refusee" 403 "$(code "$form?id=$(id "${key}_A")")"
   done <<< "$ENERGY_PAGES_1812"
@@ -45,6 +49,8 @@ case $ROLE in
 
     expect "energie : normes actives SMSI, ISO 50001 et RGPD" 302 "$(energy_standards_1812 iso27001 iso50001 gdpr)"
     while read -r list form key marker; do
+      list="$ENERGY_ROOT/$list"
+      form="$ENERGY_ROOT/$form"
       expect "energie : liste ${list##*/}, super-admin" 200 "$(code "$list")"
       contains "energie : compteurs ${list##*/}, super-admin" "$marker" oui "$(body "$list")"
       expect "energie : nouvelle fiche ${form##*/}, super-admin" 200 "$(code "$form")"
@@ -72,6 +78,8 @@ case $ROLE in
     contains "energie, profil energie : releve de A" "Releve energie A" oui "$list"
     contains "energie, profil energie : pas de releve de B" "Releve energie B" non "$list"
     while read -r list form key marker; do
+      list="$ENERGY_ROOT/$list"
+      form="$ENERGY_ROOT/$form"
       expect "energie, profil energie : liste ${list##*/}" 200 "$(code "$list")"
       expect "energie, profil energie : fiche ${form##*/} de A" 200 "$(code "$form?id=$(id "${key}_A")")"
       expect "energie, profil energie : fiche ${form##*/} de B refusee" 403 "$(code "$form?id=$(id "${key}_B")")"
