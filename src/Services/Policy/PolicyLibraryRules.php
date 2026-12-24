@@ -66,7 +66,45 @@ final class PolicyLibraryRules
     /** Issue #1783 (lot 2) : nombre de caractères gardés de part et d'autre du terme trouvé. */
     public const EXCERPT_RADIUS = 90;
 
+    /**
+     * Issue #1826 : durée de conservation du journal de consultation, en jours. 0 : sans limite.
+     * Bornée pour qu'une saisie aberrante ne vide pas le journal ni ne le garde indéfiniment par
+     * erreur de frappe (dix ans au plus).
+     */
+    public const CONSULTATION_RETENTION_DEFAULT_DAYS = 365;
+    public const CONSULTATION_RETENTION_MAX_DAYS = 3650;
+
     private const CODE_PATTERN = '#^[A-Za-z0-9][A-Za-z0-9._/-]*$#';
+
+    /**
+     * Issue #1826 : durée saisie ou enregistrée, bornée entre 0 (sans limite) et le maximum. Une
+     * valeur absente ou non numérique donne la durée par défaut (365 jours).
+     */
+    public static function normalizeConsultationRetention(mixed $days): int
+    {
+        if (is_string($days)) {
+            $days = trim($days);
+        }
+        if (!is_numeric($days)) {
+            return self::CONSULTATION_RETENTION_DEFAULT_DAYS;
+        }
+
+        return max(0, min(self::CONSULTATION_RETENTION_MAX_DAYS, (int) $days));
+    }
+
+    /**
+     * Issue #1826 : instant (Y-m-d H:i:s) avant lequel une consultation a dépassé la durée de
+     * conservation ; null sans limite (0) ou si l'instant courant est illisible.
+     */
+    public static function consultationRetentionLimit(int $days, string $now): ?string
+    {
+        $days = self::normalizeConsultationRetention($days);
+        if ($days === 0 || strtotime($now) === false) {
+            return null;
+        }
+
+        return (new \DateTimeImmutable($now))->modify('-' . $days . ' days')->format('Y-m-d H:i:s');
+    }
 
     /** Code saisi, normalisé : espaces retirés aux bords ; chaîne vide pour « aucun code ». */
     public static function normalizeCode(mixed $value): string
