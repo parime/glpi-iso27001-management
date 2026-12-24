@@ -31,7 +31,7 @@
       <div class="alert alert-warning d-flex align-items-start gap-2" role="status" data-grc-active-fleet>
          <i class="ti ti-filter-off fs-2" aria-hidden="true"></i>
          <div>
-            {{ __('This asset is outside the active fleet (statuses: %s): it is not counted on the Asset security pages and in their indicators.', 'grcmanager')|format(outside_active_fleet.states|join(', ')) }}
+            {{ __('This asset is outside the active fleet (statuses kept: %s): it is not counted on the Asset security pages and in their indicators.', 'grcmanager')|format(outside_active_fleet.states|join(', ')) }}
             {% if outside_active_fleet.url is not empty %}
                <a href="{{ outside_active_fleet.url }}">{{ __('Change the active statuses', 'grcmanager') }}</a>
             {% endif %}

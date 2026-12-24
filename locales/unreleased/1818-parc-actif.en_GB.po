@@ -47,5 +47,5 @@ msgstr "(equipment without status included)"
 msgid "Change the active statuses"
 msgstr "Change the active statuses"
 
-msgid "This asset is outside the active fleet (statuses: %s): it is not counted on the Asset security pages and in their indicators."
-msgstr "This asset is outside the active fleet (statuses: %s): it is not counted on the Asset security pages and in their indicators."
+msgid "This asset is outside the active fleet (statuses kept: %s): it is not counted on the Asset security pages and in their indicators."
+msgstr "This asset is outside the active fleet (statuses kept: %s): it is not counted on the Asset security pages and in their indicators."
