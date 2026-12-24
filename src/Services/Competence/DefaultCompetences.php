@@ -100,6 +100,8 @@ final class DefaultCompetences
         'dpo'            => [StandardRules::GDPR],
         'system_manager' => [
             StandardRules::ISO9001, StandardRules::ISO14001, StandardRules::ISO45001, StandardRules::TAPA,
+            // Issue #1812 : management de l'énergie.
+            StandardRules::ISO50001,
         ],
     ];
 

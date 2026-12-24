@@ -351,6 +351,7 @@ final class CertificationReadinessRules
         StandardRules::ISO27001,
         StandardRules::ISO9001,
         StandardRules::ISO14001,
+        StandardRules::ISO50001,
         StandardRules::ISO45001,
         StandardRules::TAPA,
     ];

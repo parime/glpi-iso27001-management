@@ -1,0 +1,43 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812 : compteurs d'une page de la rubrique « Énergie (ISO 50001) » : intro, bouton d'ajout et
+   tuiles (nombre, libellé, icône, couleur, lien facultatif). Inclus par les encadrés des usages, des
+   indicateurs et des plans d'action énergie. #}
+<section id="{{ section_id }}" class="mb-3" aria-label="{{ section_label }}">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <span class="text-muted">{{ intro }}</span>
+      {% if add_url %}
+         <a class="btn btn-primary ms-auto" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ add_label }}</a>
+      {% endif %}
+   </div>
+   <div class="row row-cards">
+      {% for tile in tiles %}
+         <div class="col-sm-6 col-lg-3">
+            {% set body %}
+               <span class="avatar bg-{{ tile.color }}-lt me-3"><i class="ti {{ tile.icon }}" aria-hidden="true"></i></span>
+               <span>
+                  <span class="d-block fw-bold fs-3">{{ tile.count }}</span>
+                  <span class="d-block small">{{ tile.label }}</span>
+               </span>
+            {% endset %}
+            {% if tile.url %}
+               <a class="card card-sm card-link text-reset h-100" href="{{ tile.url }}"><span class="card-body d-flex align-items-center">{{ body }}</span></a>
+            {% else %}
+               <div class="card card-sm h-100"><div class="card-body d-flex align-items-center">{{ body }}</div></div>
+            {% endif %}
+         </div>
+      {% endfor %}
+   </div>
+</section>

@@ -1,0 +1,126 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812 : fiche d'un indicateur de performance énergétique (ISO 50001, 6.4, 6.5, 6.6 et 9.1.1) :
+   indicateur et usage suivi, situation de référence et normalisation, objectif et cible, mesure,
+   non-conformité liée. Voir EnergyIndicator::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if not is_new %}
+      <div class="col-12 mb-2 d-flex flex-wrap gap-2 align-items-center">
+         <span class="badge bg-{{ state_style.color }}-subtle text-{{ state_style.color }}-emphasis fs-4"><i class="ti {{ state_style.icon }} me-1" aria-hidden="true"></i>{{ state_label }}</span>
+         {% if trend_label %}
+            <span class="badge bg-{{ trend_style.color }}-subtle text-{{ trend_style.color }}-emphasis"><i class="ti {{ trend_style.icon }} me-1" aria-hidden="true"></i>{{ trend_label }}</span>
+         {% endif %}
+         {% if change %}
+            <span class="badge bg-{{ change_style }}-subtle text-{{ change_style }}-emphasis"><i class="ti ti-ruler-measure me-1" aria-hidden="true"></i>{{ __('%s compared with the baseline', 'grcmanager')|format(change) }}</span>
+         {% endif %}
+         {% if previous_value != '' %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Previous value: %s', 'grcmanager')|format(previous_value ~ ' ' ~ item.fields['unit']) }}</span>
+         {% endif %}
+         {% if next_measure %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Next measurement by %s', 'grcmanager')|format(next_measure) }}</span>
+         {% endif %}
+         {% if action_url %}
+            <a class="btn btn-outline-primary btn-sm" href="{{ action_url }}"><i class="ti ti-checklist me-1" aria-hidden="true"></i>{{ __('Plan an action to improve it', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-chart-line me-1" aria-hidden="true"></i>{{ __('Indicator', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Indicator', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. electricity of the server room per month, gas used for heating per degree day, kWh per unit produced.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField(use_fk, item.fields[use_fk], uses, use_label, {
+      'add_field_html': hints.hint(__('The energy use that this indicator follows, usually a significant one.', 'grcmanager')),
+   }) }}
+   {% if use is not null %}
+      <div class="col-12 mb-2 small"><a href="{{ use.url }}"><i class="ti ti-bolt me-1" aria-hidden="true"></i>{{ use.name }}</a></div>
+   {% endif %}
+   {{ fields.textField('unit', item.fields['unit'], __('Unit', 'grcmanager'), {
+      'add_field_html': hints.hint(__('E.g. kWh, MWh, kWh per m2, kWh per unit produced. Use the same unit for the baseline, the target and every measurement.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('direction', item.fields['direction'], directions, __('Expected direction', 'grcmanager')) }}
+   {% if can_locations %}
+      {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], location_label, {
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+   {{ fields.textareaField('data_source', item.fields['data_source'], __('Data source and collection plan', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Which meter, invoice or supervision tool gives the figures, how often they are read and by whom, so that the next person measures the same way.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Responsible for the measurement', 'grcmanager'), {
+      'right': 'all',
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-ruler-measure me-1" aria-hidden="true"></i>{{ __('Energy baseline', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('baseline_value', item.fields['baseline_value'], __('Baseline value', 'grcmanager'), {
+      'add_field_html': hints.hint(__('The reference the progress is measured from, usually a full year of data.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('baseline_start', item.fields['baseline_start'], __('Baseline period from', 'grcmanager')) }}
+   {{ fields.dateField('baseline_end', item.fields['baseline_end'], __('Baseline period to', 'grcmanager')) }}
+   {{ fields.textareaField('normalisation', item.fields['normalisation'], __('Relevant variables and normalisation', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('How the values are adjusted so that they can be compared: per degree day, per unit produced, per occupied m2. Say also when the baseline must be revised, for example after a major change of the site.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ __('Objective and target', 'grcmanager') }}</h4>
+   </div>
+   {% if can_objectives %}
+      {{ fields.dropdownArrayField(objective_fk, item.fields[objective_fk], objectives, objective_label, {
+         'add_field_html': hints.hint(__('The energy objective that this indicator measures. Each new value is also added to the measurements of the objective when you can modify it.', 'grcmanager')),
+      }) }}
+      {% if objective is not null %}
+         <div class="col-12 mb-2 small">
+            <a href="{{ objective.url }}"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ objective.name }}</a>
+            {% if objective.target %}<span class="text-muted ms-2">{{ __('Target of the objective: %s', 'grcmanager')|format(objective.target) }}</span>{% endif %}
+         </div>
+      {% endif %}
+   {% endif %}
+   {{ fields.textField('target_value', item.fields['target_value'], __('Target value', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Reached when the last value is at or below the target (lower is better) or at or above it (higher is better).', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('target_date', item.fields['target_date'], __('Target date', 'grcmanager')) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('Measurement', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.numberField('measure_months', item.fields['measure_months'], __('Measure every (months)', 'grcmanager'), {
+      'min': 1,
+      'max': max_months,
+      'add_field_html': hints.hint(__('3 months by default, 12 at most.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('last_value', item.fields['last_value'], __('Last value', 'grcmanager'), {
+      'add_field_html': hints.hint(__('To record a new measurement, replace the value and its date: the previous value is kept to show the trend.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('last_measure_date', item.fields['last_measure_date'], __('Measured on', 'grcmanager')) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {
+      'full_width': true,
+   }) }}
+
+   {% if not is_new %}
+      {{ include('@grcmanager/_energy_nonconformity.html.twig', {'clause': '9.1.1'}) }}
+   {% endif %}
+{% endblock %}
