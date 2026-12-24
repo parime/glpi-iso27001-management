@@ -68,19 +68,19 @@ final class PolicyLibraryTypesBlock extends ConfigBlock
 
     public static function handle(): bool
     {
-        if (isset($_POST['update_policy_consultation_retention'])) {
-            Session::checkRight(Installer::RIGHT_NAME, UPDATE);
-            PolicyConsultation::saveRetention($_POST['policy_consultation_retention_days'] ?? null);
-            Html::back(); // never : revient sur l'onglet
-        }
-        if (!isset($_POST['update_policy_library_types'])) {
+        if (!isset($_POST['update_policy_library_types']) && !isset($_POST['update_policy_consultation_retention'])) {
             return false;
         }
         Session::checkRight(Installer::RIGHT_NAME, UPDATE);
-        PolicyCatalog::saveTypes(PolicyCatalogRules::fromForm(
-            (array) ($_POST['policy_library_types'] ?? []),
-            is_string($_POST['policy_library_type_others'] ?? null) ? $_POST['policy_library_type_others'] : ''
-        ));
+        if (isset($_POST['update_policy_consultation_retention'])) {
+            // Issue #1826 : durée de conservation du journal de consultation.
+            PolicyConsultation::saveRetention($_POST['policy_consultation_retention_days'] ?? null);
+        } else {
+            PolicyCatalog::saveTypes(PolicyCatalogRules::fromForm(
+                (array) ($_POST['policy_library_types'] ?? []),
+                is_string($_POST['policy_library_type_others'] ?? null) ? $_POST['policy_library_type_others'] : ''
+            ));
+        }
         Html::back(); // never : revient sur l'onglet
     }
 }
