@@ -99,7 +99,7 @@ final class MigrationSnapshot
     {
         global $DB;
 
-        if (!$DB->tableExists(SnapshotPolicy::STATE_TABLE, false)) {
+        if (!self::copyTableExists(SnapshotPolicy::STATE_TABLE)) {
             // Installation neuve : rien n'a été copié ; l'état sert de version d'origine à la suivante.
             self::installStateTables();
             self::writeStateTable([
@@ -120,7 +120,7 @@ final class MigrationSnapshot
     {
         global $DB;
 
-        if (!$DB->tableExists(SnapshotPolicy::STATE_TABLE, false)) {
+        if (!self::copyTableExists(SnapshotPolicy::STATE_TABLE)) {
             return null;
         }
         $row = $DB->request(['FROM' => SnapshotPolicy::STATE_TABLE, 'WHERE' => ['id' => 1]])->current();
@@ -210,7 +210,7 @@ final class MigrationSnapshot
     {
         global $DB;
 
-        if (!$DB->tableExists(SnapshotPolicy::SCHEMA_TABLE, false)) {
+        if (!self::copyTableExists(SnapshotPolicy::SCHEMA_TABLE)) {
             return [];
         }
         $tables = [];
@@ -302,7 +302,7 @@ final class MigrationSnapshot
     {
         global $DB;
 
-        if (!$DB->tableExists(SnapshotPolicy::STATE_TABLE, false)) {
+        if (!self::copyTableExists(SnapshotPolicy::STATE_TABLE)) {
             $DB->doQuery('CREATE TABLE `' . SnapshotPolicy::STATE_TABLE . '` (
                 `id` int unsigned NOT NULL,
                 `status` varchar(16) NOT NULL,
@@ -315,7 +315,7 @@ final class MigrationSnapshot
                 PRIMARY KEY (`id`)
             ) ENGINE=InnoDB');
         }
-        if (!$DB->tableExists(SnapshotPolicy::SCHEMA_TABLE, false)) {
+        if (!self::copyTableExists(SnapshotPolicy::SCHEMA_TABLE)) {
             $DB->doQuery('CREATE TABLE `' . SnapshotPolicy::SCHEMA_TABLE . '` (
                 `table_name` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
                 `create_sql` mediumtext NOT NULL,
@@ -335,6 +335,23 @@ final class MigrationSnapshot
         $now = date('Y-m-d H:i:s');
         $DB->delete(SnapshotPolicy::STATE_TABLE, ['id' => 1]);
         $DB->insert(SnapshotPolicy::STATE_TABLE, ['id' => 1, 'date_creation' => $now, 'date_mod' => $now] + $values);
+    }
+
+    /**
+     * DBmysql::tableExists() ne voit pas ces tables quand son cache est vide : il ne liste alors que
+     * les tables `glpi_*`. Recherche exacte dans information_schema (« _ » échappé dans le LIKE).
+     */
+    private static function copyTableExists(string $table): bool
+    {
+        global $DB;
+
+        foreach ($DB->listTables(str_replace('_', '\\_', $table)) as $row) {
+            if ((string) $row['TABLE_NAME'] === $table) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static function checkedTableName(string $table): string
