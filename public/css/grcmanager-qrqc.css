@@ -1,0 +1,117 @@
+/*
+ * -------------------------------------------------------------------------
+ * GRC Manager plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-iso27001-management
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+/* Issue #1832 : tableau QRQC d'équipe. Zones d'au moins 44 px (usage au doigt sur un écran d'atelier),
+   croix de sécurité de 7 x 7 cases, histogramme de la performance (couleurs du thème, clair ou sombre). */
+.grc-qrqc-touch {
+    min-height: 44px;
+}
+
+.grc-qrqc-cross {
+    display: grid;
+    grid-template-columns: repeat(7, 44px);
+    grid-template-rows: repeat(7, 44px);
+    gap: 3px;
+}
+
+.grc-qrqc-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid currentcolor;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: default;
+}
+
+button.grc-qrqc-day {
+    cursor: pointer;
+}
+
+button.grc-qrqc-day:focus-visible {
+    outline: 3px solid var(--tblr-primary, #206bc4);
+    outline-offset: 2px;
+}
+
+.grc-qrqc-future {
+    border-style: dashed;
+    color: var(--tblr-body-color, #1d273b);
+}
+
+.grc-qrqc-week {
+    box-shadow: inset 0 0 0 3px var(--tblr-body-color, #1d273b);
+}
+
+.grc-qrqc-r1 { grid-row: 1; }
+.grc-qrqc-r2 { grid-row: 2; }
+.grc-qrqc-r3 { grid-row: 3; }
+.grc-qrqc-r4 { grid-row: 4; }
+.grc-qrqc-r5 { grid-row: 5; }
+.grc-qrqc-r6 { grid-row: 6; }
+.grc-qrqc-r7 { grid-row: 7; }
+.grc-qrqc-c1 { grid-column: 1; }
+.grc-qrqc-c2 { grid-column: 2; }
+.grc-qrqc-c3 { grid-column: 3; }
+.grc-qrqc-c4 { grid-column: 4; }
+.grc-qrqc-c5 { grid-column: 5; }
+.grc-qrqc-c6 { grid-column: 6; }
+.grc-qrqc-c7 { grid-column: 7; }
+
+.grc-qrqc details > summary {
+    list-style: none;
+}
+
+.grc-qrqc details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.grc-qrqc-chart {
+    max-height: 260px;
+}
+
+.grc-qrqc-chart text {
+    fill: var(--tblr-body-color, #1d273b);
+    font-size: 14px;
+}
+
+.grc-qrqc-axis {
+    stroke: var(--tblr-border-color, #dce1e7);
+    stroke-width: 2;
+}
+
+.grc-qrqc-target {
+    stroke: var(--tblr-body-color, #1d273b);
+    stroke-width: 2;
+    stroke-dasharray: 8 6;
+}
+
+.grc-qrqc-bar-green { fill: var(--tblr-green, #2fb344); }
+.grc-qrqc-bar-red { fill: var(--tblr-red, #d63939); }
+.grc-qrqc-bar-secondary { fill: var(--tblr-secondary, #616876); }
+
+.grc-qrqc-steps {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 4px;
+}
+
+.grc-qrqc-steps span {
+    display: inline-block;
+    width: 22px;
+    height: 8px;
+    border-radius: 2px;
+}

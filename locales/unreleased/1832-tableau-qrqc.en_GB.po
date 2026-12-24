@@ -1,0 +1,307 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%d day without accident"
+msgid_plural "%d days without accident"
+msgstr[0] "%d day without accident"
+msgstr[1] "%d days without accident"
+
+#, php-format
+msgid "%d objectives at most per week."
+msgstr "%d objectives at most per week."
+
+#, php-format
+msgid "%d open action"
+msgid_plural "%d open actions"
+msgstr[0] "%d open action"
+msgstr[1] "%d open actions"
+
+msgid "+ Accident"
+msgstr "+ Accident"
+
+msgid "+ Dangerous situation"
+msgstr "+ Dangerous situation"
+
+msgid "+ Near miss"
+msgstr "+ Near miss"
+
+msgid "A number; the bars of the board turn green when the value of the day meets it."
+msgstr "A number; the bars of the board turn green when the value of the day meets it."
+
+msgid "A short meeting of the team, every day or every week: safety, objectives, performance, actions, from the data already recorded."
+msgstr "A short meeting of the team, every day or every week: safety, objectives, performance, actions, from the data already recorded."
+
+msgid "Accident"
+msgstr "Accident"
+
+msgid "Add the action"
+msgstr "Add the action"
+
+msgid "Add the objective"
+msgstr "Add the objective"
+
+msgid "Alert: incident, near miss or dangerous situation"
+msgstr "Alert: incident, near miss or dangerous situation"
+
+msgid "At or above the target"
+msgstr "At or above the target"
+
+msgid "At or below the target"
+msgstr "At or below the target"
+
+msgid "Board updated."
+msgstr "Board updated."
+
+msgid "Choose a group you can view."
+msgstr "Choose a group you can view."
+
+msgid "Create a team board"
+msgstr "Create a team board"
+
+msgid "Create one board per team: its GLPI group, and the location or work unit used in the register of accidents and incidents. Optionally choose the indicator followed every working day, with its target. Then open the board with its button."
+msgstr "Create one board per team: its GLPI group, and the location or work unit used in the register of accidents and incidents. Optionally choose the indicator followed every working day, with its target. Then open the board with its button."
+
+msgid "Day to come"
+msgstr "Day to come"
+
+msgid "Day to validate"
+msgstr "Day to validate"
+
+msgid "Describe the objective in a few words."
+msgstr "Describe the objective in a few words."
+
+msgid "Describe the problem in a few words."
+msgstr "Describe the problem in a few words."
+
+msgid "E.g. Warehouse morning team, Maintenance, Support level 1."
+msgstr "E.g. Warehouse morning team, Maintenance, Support level 1."
+
+msgid "E.g. orders shipped on time, tickets solved, rejects. Leave empty if the team does not follow an indicator."
+msgstr "E.g. orders shipped on time, tickets solved, rejects. Leave empty if the team does not follow an indicator."
+
+msgid "E.g. tidy the loading area before Friday"
+msgstr "E.g. tidy the loading area before Friday"
+
+msgid "Event recorded in the register of accidents and incidents: complete its analysis there."
+msgstr "Event recorded in the register of accidents and incidents: complete its analysis there."
+
+msgid "Events of the month"
+msgstr "Events of the month"
+
+msgid "Follow"
+msgstr "Follow"
+
+msgid "Follow an existing nonconformity"
+msgstr "Follow an existing nonconformity"
+
+msgid "Give the location or the work unit of the team: the board shows the accidents and incidents recorded there."
+msgstr "Give the location or the work unit of the team: the board shows the accidents and incidents recorded there."
+
+msgid "Gives each field team (production, logistics, maintenance, support) a board for its short daily or weekly meeting: safety, objectives of the week, performance and actions, without copying again what is already recorded elsewhere."
+msgstr "Gives each field team (production, logistics, maintenance, support) a board for its short daily or weekly meeting: safety, objectives of the week, performance and actions, without copying again what is already recorded elsewhere."
+
+msgid "ISO 45001, clause 5.4 (consultation and participation of workers); ISO 9001, clauses 9.1 and 10.3 (monitoring and continual improvement)"
+msgstr "ISO 45001, clause 5.4 (consultation and participation of workers); ISO 9001, clauses 9.1 and 10.3 (monitoring and continual improvement)"
+
+msgid "Indicator followed"
+msgstr "Indicator followed"
+
+#, php-format
+msgid "Last accident: %s"
+msgstr "Last accident: %s"
+
+msgid "Linked objective"
+msgstr "Linked objective"
+
+msgid "Linked objective (optional)"
+msgstr "Linked objective (optional)"
+
+msgid "Name the team."
+msgstr "Name the team."
+
+msgid "New action"
+msgstr "New action"
+
+msgid "New objective of the week"
+msgstr "New objective of the week"
+
+msgid "Next week"
+msgstr "Next week"
+
+msgid "No accident recorded"
+msgstr "No accident recorded"
+
+msgid "No action followed by this board yet."
+msgstr "No action followed by this board yet."
+
+msgid "No board yet: create one per team, with its location or work unit."
+msgstr "No board yet: create one per team, with its location or work unit."
+
+msgid "No event recorded this month."
+msgstr "No event recorded this month."
+
+msgid "No indicator followed yet: choose one, with its target, in the settings of the board."
+msgstr "No indicator followed yet: choose one, with its target, in the settings of the board."
+
+msgid "No names and no health information: the event goes to the register of accidents and incidents, where it is analysed."
+msgstr "No names and no health information: the event goes to the register of accidents and incidents, where it is analysed."
+
+msgid "No objective for this week yet: give up to three, short and concrete."
+msgstr "No objective for this week yet: give up to three, short and concrete."
+
+msgid "No target: give it in the settings of the board to colour the bars."
+msgstr "No target: give it in the settings of the board to colour the bars."
+
+msgid "Objectives of the week"
+msgstr "Objectives of the week"
+
+msgid "Only a past day or today can be validated."
+msgstr "Only a past day or today can be validated."
+
+msgid "Open the board of a team"
+msgstr "Open the board of a team"
+
+msgid "Open the board of the week"
+msgstr "Open the board of the week"
+
+msgid "Open the register of accidents and incidents"
+msgstr "Open the register of accidents and incidents"
+
+msgid "Performance"
+msgstr "Performance"
+
+msgid "Performance indicator"
+msgstr "Performance indicator"
+
+msgid "Person in charge"
+msgstr "Person in charge"
+
+msgid "Previous week"
+msgstr "Previous week"
+
+#, php-format
+msgid "Raised at the QRQC meeting of the team %s."
+msgstr "Raised at the QRQC meeting of the team %s."
+
+msgid "Record in the register"
+msgstr "Record in the register"
+
+msgid "Remove this objective of the week?"
+msgstr "Remove this objective of the week?"
+
+msgid "Report an event"
+msgstr "Report an event"
+
+msgid "Safe day"
+msgstr "Safe day"
+
+msgid "Safety"
+msgstr "Safety"
+
+#, php-format
+msgid "Safety cross: %s"
+msgstr "Safety cross: %s"
+
+msgid "Same spelling as in the register of accidents and incidents. Give the location, the work unit or both."
+msgstr "Same spelling as in the register of accidents and incidents. Give the location, the work unit or both."
+
+msgid "Save the values"
+msgstr "Save the values"
+
+msgid "Settings of the board"
+msgstr "Settings of the board"
+
+msgid "State of the objective"
+msgstr "State of the objective"
+
+#, php-format
+msgid "Step %1$d of %2$d: %3$s"
+msgstr "Step %1$d of %2$d: %3$s"
+
+msgid "Stop following"
+msgstr "Stop following"
+
+msgid "Stop following this action on the board? The nonconformity is kept."
+msgstr "Stop following this action on the board? The nonconformity is kept."
+
+msgid "Target met"
+msgstr "Target met"
+
+msgid "Target missed"
+msgstr "Target missed"
+
+#, php-format
+msgid "Target: %1$s, %2$s"
+msgstr "Target: %1$s, %2$s"
+
+msgid "Team QRQC board"
+msgid_plural "Team QRQC boards"
+msgstr[0] "Team QRQC board"
+msgstr[1] "Team QRQC boards"
+
+msgid "Team QRQC boards"
+msgstr "Team QRQC boards"
+
+msgid "The GLPI group of the team members."
+msgstr "The GLPI group of the team members."
+
+msgid "The action is recorded as a nonconformity attached to ISO 45001, followed here until its effectiveness is verified."
+msgstr "The action is recorded as a nonconformity attached to ISO 45001, followed here until its effectiveness is verified."
+
+msgid "The actions of the board are nonconformities: ask for the right to read them."
+msgstr "The actions of the board are nonconformities: ask for the right to read them."
+
+msgid "The board of the team for the week, read aloud during the meeting: the safety cross of the month, the objectives of the week, the indicator of each working day and the actions still open."
+msgstr "The board of the team for the week, read aloud during the meeting: the safety cross of the month, the objectives of the week, the indicator of each working day and the actions still open."
+
+msgid "The measured objective of the management system that this indicator serves (quality, environment, health and safety)."
+msgstr "The measured objective of the management system that this indicator serves (quality, environment, health and safety)."
+
+msgid "The safety cross shows the accidents and incidents recorded at this location."
+msgstr "The safety cross shows the accidents and incidents recorded at this location."
+
+msgid "This week"
+msgstr "This week"
+
+msgid "Validate each safe day with one click, record an accident, a near miss or a dangerous situation without any name, give up to three objectives, enter the value of the day and follow the actions until their effectiveness is verified. Events go to the register of accidents and incidents, actions are nonconformities: nothing is entered twice."
+msgstr "Validate each safe day with one click, record an accident, a near miss or a dangerous situation without any name, give up to three objectives, enter the value of the day and follow the actions until their effectiveness is verified. Events go to the register of accidents and incidents, actions are nonconformities: nothing is entered twice."
+
+msgid "Values of the week compared with the target"
+msgstr "Values of the week compared with the target"
+
+#, php-format
+msgid "Week %1$d of %2$d, from %3$s to %4$s"
+msgstr "Week %1$d of %2$d, from %3$s to %4$s"
+
+msgid "Weeks"
+msgstr "Weeks"
+
+msgid "What happened, in a few words"
+msgstr "What happened, in a few words"
+
+msgid "You can read this board but not change it."
+msgstr "You can read this board but not change it."
+
+msgid "You cannot change this action."
+msgstr "You cannot change this action."
+
+msgid "You cannot change this board."
+msgstr "You cannot change this board."
+
+msgid "You cannot create a nonconformity."
+msgstr "You cannot create a nonconformity."
+
+msgid "You cannot read the register of accidents and incidents: the cross only shows the safe days."
+msgstr "You cannot read the register of accidents and incidents: the cross only shows the safe days."
+
+msgid "You cannot record an event in the register."
+msgstr "You cannot record an event in the register."
+
+msgid "click to cancel"
+msgstr "click to cancel"
+
+msgid "click to validate a safe day"
+msgstr "click to validate a safe day"
