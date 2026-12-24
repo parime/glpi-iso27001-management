@@ -92,13 +92,16 @@ final class Iso50001ClauseCatalog
     /**
      * Exigences groupées par article, dans l'ordre.
      *
-     * @return array<string, list<string>> article => numéros
+     * @return array<int, list<string>> article (clé entière, PHP convertit '4' en 4) => numéros
      */
     public static function grouped(): array
     {
-        $groups = array_fill_keys(self::CLAUSES, []);
+        $groups = [];
+        foreach (self::CLAUSES as $clause) {
+            $groups[(int) $clause] = [];
+        }
         foreach (self::SUBCLAUSES as $code => $row) {
-            $groups[$row['clause']][] = (string) $code;
+            $groups[(int) $row['clause']][] = (string) $code;
         }
 
         return $groups;

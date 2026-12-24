@@ -130,8 +130,8 @@ final class EnergyRulesTest extends TestCase
         $this->assertCount(29, Catalog::SUBCLAUSES);
         $grouped = Catalog::grouped();
         $this->assertSame(Catalog::CLAUSES, array_map('strval', array_keys($grouped)));
-        $this->assertSame(['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'], $grouped['6']);
-        $this->assertSame(['10.1', '10.2'], $grouped['10']);
+        $this->assertSame(['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'], $grouped[6]);
+        $this->assertSame(['10.1', '10.2'], $grouped[10]);
         foreach (Catalog::SUBCLAUSES as $code => $row) {
             $this->assertStringStartsWith($row['clause'] . '.', (string) $code);
         }
