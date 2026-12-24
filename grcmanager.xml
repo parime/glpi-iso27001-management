@@ -45,9 +45,14 @@ Compatible GLPI 11 et 12.
 - Revues des accès par les responsables, hygiène des comptes, matrice des flux (import Stormshield et pfSense).
 - Formations notées, campagnes d’hameçonnage importées, canal de signalement anonyme, page de confiance pour vos clients.
 
-Chaque écran explique à quoi il sert et ce qui est attendu. Les référentiels et connecteurs optionnels sont désactivés par défaut : vous n’affichez que ce qui vous concerne. Le plugin ne change jamais un statut, un droit ou une affectation de lui-même : il crée un ticket ou une notification, et respecte les droits natifs de GLPI.
+**Avec nos autres plugins**
 
-Logiciel libre (GPL), auto-hébergé, en français et en anglais, sans abonnement par utilisateur.
+- AssetSign : fiches de remise et de restitution signées et taux de signature de la charte repris comme preuves (A.5.9, A.5.10, A.5.11, A.6.3), départs signalés aux revues des accès, chaîne de possession d’un matériel saisi sur les incidents de sécurité.
+- Inventaire Docker : images vulnérables, durcissement des conteneurs, comptes Portainer et Kubernetes et routes exposées repris dans les vulnérabilités, les contrôles de configuration, les revues des accès et la surface d’attaque.
+- Configuration GLPI Auto : groupe RSSI, revues périodiques et catalogue de risques préparés par son assistant, catégories « Sécurité SI » reprises pour les incidents de sécurité.
+- FinOps : les coûts du cloud et de la virtualisation rattachés aux mêmes actifs GLPI.
+
+Chaque écran explique à quoi il sert et ce qui est attendu. Les référentiels et connecteurs optionnels sont désactivés par défaut : vous n’affichez que ce qui vous concerne. Le plugin ne change jamais un statut, un droit ou une affectation de lui-même : il crée un ticket ou une notification, et respecte les droits natifs de GLPI.
             </fr>
             <en>
 GLPI already knows your workstations, servers, software, contracts and suppliers. GLPI GRC Manager builds on that data to run your management system in the same place as operations: risks are linked to real assets, evidence comes from tickets and the inventory, and every deadline becomes a ticket or a notification for the right person. No more spreadsheet that goes stale the day after the audit.
@@ -84,9 +89,14 @@ Compatible with GLPI 11 and 12.
 - Access reviews by managers, account hygiene, network flow matrix (Stormshield and pfSense import).
 - Scored trainings, imported phishing campaigns, anonymous reporting channel, trust page for your customers.
 
-Every screen explains what it is for and what is expected. Optional frameworks and connectors are disabled by default: you only show what concerns you. The plugin never changes a status, a right or an assignment on its own: it creates a ticket or a notification, and follows the native GLPI rights.
+**With our other plugins**
 
-Free software (GPL), self-hosted, in English and French, with no per-user subscription.
+- AssetSign: signed handover and return sheets and the charter signature rate used as evidence (A.5.9, A.5.10, A.5.11, A.6.3), departures flagged in access reviews, chain of custody of seized equipment on security incidents.
+- Docker Inventory: vulnerable images, container hardening, Portainer and Kubernetes accounts and exposed routes used in vulnerabilities, configuration checks, access reviews and the attack surface.
+- Configuration GLPI Auto: CISO group, periodic reviews and risk catalogue prepared by its wizard, “IT security” categories reused for security incidents.
+- FinOps: cloud and virtualisation costs tied to the same GLPI assets.
+
+Every screen explains what it is for and what is expected. Optional frameworks and connectors are disabled by default: you only show what concerns you. The plugin never changes a status, a right or an assignment on its own: it creates a ticket or a notification, and follows the native GLPI rights.
             </en>
         </long>
     </description>
