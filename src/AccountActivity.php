@@ -234,7 +234,7 @@ class AccountActivity extends CommonGLPI
         if (Rules::wantsHistory($filters['action'])) {
             [$rows, $more] = self::historyEntries($filters, $account['id'], $visibility, $hidden);
             $entries = array_merge($entries, $rows);
-            $truncated = $truncated || $more;
+            $truncated = $more;
         }
         $connectionsAllowed = self::canReadConnections();
         if ($connectionsAllowed && $filters['itemtype'] === '' && Rules::wantsEvents($filters['action'])) {
@@ -564,12 +564,23 @@ class AccountActivity extends CommonGLPI
         if (!$item->getFromDB($itemsId)) {
             return false;
         }
-        $item->right = READ;
-        Plugin::doHook(Hooks::ITEM_CAN, $item);
-        $allowed = $item->right === READ;
-        $item->right = null;
+        $allowed = self::rightAfterPlugins($item, READ) === READ;
 
         return $allowed && (bool) $item::canView() && (bool) $item->canViewItem();
+    }
+
+    /**
+     * Droit laissé par les plugins (Hooks::ITEM_CAN) sur un élément : un plugin peut le retirer, par
+     * exemple sur un document restreint.
+     */
+    private static function rightAfterPlugins(CommonDBTM $item, int $right): mixed
+    {
+        $item->right = $right;
+        Plugin::doHook(Hooks::ITEM_CAN, $item);
+        $granted = $item->right;
+        $item->right = null;
+
+        return $granted;
     }
 
     /**

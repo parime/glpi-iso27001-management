@@ -286,8 +286,9 @@ final class AccountActivityRules
     /**
      * Tri du plus récent au plus ancien, puis par source et identifiant pour un ordre stable.
      *
-     * @param list<array{date: string, source: string, id: int}&array<string, mixed>> $entries
-     * @return list<array{date: string, source: string, id: int}&array<string, mixed>>
+     * @template T of array<string, mixed>
+     * @param list<T> $entries
+     * @return list<T>
      */
     public static function sortEntries(array $entries): array
     {
