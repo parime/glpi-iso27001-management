@@ -1,0 +1,56 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1824 : rapport d'exécution de l'anonymisation d'un compte (droit à l'effacement, RGPD article
+   17), joint à la demande comme preuve. Il ne reprend jamais l'identité effacée : le compte est désigné
+   par son numéro. Voir DataSubjectExecution::erase(). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Request', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ request.fields['name'] }}</td></tr>
+  <tr><td>{{ __('GLPI account', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ __('No. %d', 'grcmanager')|format(users_id) }}</td></tr>
+  <tr><td>{{ __('New login', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ login }}</td></tr>
+  <tr><td>{{ __('Carried out on', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ date }}</td></tr>
+  <tr><td>{{ __('Carried out by', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ executor }}</td></tr>
+</table>
+<p>{{ __('The anonymization was confirmed explicitly after a preview. Only the operations below were carried out.', 'grcmanager') }}</p>
+
+<h2>{{ __('What was changed', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <thead><tr><th>{{ __('Operation', 'grcmanager') }}</th><th>{{ __('Number', 'grcmanager') }}</th></tr></thead>
+  <tbody>
+    {% for operation in operations %}
+      <tr>
+        <td>{{ operation.label }}{% if operation.details is not empty %}<br><span class="grcmanager-pdf-meta">{{ operation.details|join(', ') }}</span>{% endif %}</td>
+        <td>{{ operation.count }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>{{ __('What was kept, and why', 'grcmanager') }}</h2>
+{% if kept is empty %}
+  <p>{{ __('No other data found in the entities of your session.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table">
+    <thead><tr><th>{{ __('Category', 'grcmanager') }}</th><th>{{ __('Number', 'grcmanager') }}</th><th>{{ __('Reason', 'grcmanager') }}</th></tr></thead>
+    <tbody>
+      {% for category in kept %}
+        <tr><td>{{ category.label }}</td><td>{{ category.count }}</td><td>{{ category.reason }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+<p>{{ __('The request itself (name of the requester, dates, answer) stays in the register: it proves that the request was handled.', 'grcmanager') }}</p>

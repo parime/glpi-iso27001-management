@@ -1,0 +1,127 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1824 : aperçu de l'anonymisation d'un compte GLPI et confirmation explicite, voir
+   front/datasubjectexecution.form.php. Rien n'est fait à l'affichage de cette page. #}
+<div class="container-fluid">
+   <div class="mb-3">
+      <a href="{{ request_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the request', 'grcmanager') }} : {{ request.fields['name'] }}</a>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-body">
+         <h2 class="h4"><i class="ti ti-user me-1"></i>{{ __('Account to anonymize', 'grcmanager') }}</h2>
+         <p class="mb-1"><a href="{{ subject_url }}">{{ subject_name }}</a></p>
+         <p class="text-muted mb-0">{{ __('New login', 'grcmanager') }} : <code>{{ plan.login }}</code></p>
+         {% if plan.ldap %}
+            <div class="alert alert-warning mt-2 mb-0" role="status">
+               <i class="ti ti-alert-triangle me-1"></i>{{ __('This account comes from a directory (LDAP or other external authentication). Remove the person from the directory first: otherwise the next synchronization can create the account again with their identity.', 'grcmanager') }}
+            </div>
+         {% endif %}
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-body">
+         <h2 class="h4"><i class="ti ti-eraser me-1"></i>{{ __('What will be changed', 'grcmanager') }}</h2>
+         <div class="table-responsive">
+            <table class="table table-sm align-middle">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Operation', 'grcmanager') }}</th>
+                     <th scope="col" class="text-end">{{ __('Number', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for operation in plan.operations %}
+                     <tr>
+                        <td>
+                           {{ operation.label }}
+                           {% if operation.details is not empty %}
+                              <div class="text-muted small">{{ operation.details|join(', ') }}</div>
+                           {% endif %}
+                        </td>
+                        <td class="text-end">
+                           <span class="badge {{ operation.count > 0 ? 'bg-orange-subtle text-orange-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ operation.count }}</span>
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-body">
+         <h2 class="h4"><i class="ti ti-lock me-1"></i>{{ __('What will be kept, and why', 'grcmanager') }}</h2>
+         {% if kept is empty %}
+            <p class="text-muted mb-0">{{ __('No other data found in the entities of your session.', 'grcmanager') }}</p>
+         {% else %}
+            <div class="table-responsive">
+               <table class="table table-sm align-middle">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Category', 'grcmanager') }}</th>
+                        <th scope="col" class="text-end">{{ __('Number', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Reason', 'grcmanager') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for category in kept %}
+                        <tr>
+                           <td>{{ category.label }}</td>
+                           <td class="text-end"><span class="badge bg-green-subtle text-green-emphasis">{{ category.count }}</span></td>
+                           <td class="small">{{ category.reason }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         {% endif %}
+         <p class="text-muted small mt-2 mb-0">{{ __('The request itself (name of the requester, dates, answer) stays in the register: it proves that the request was handled.', 'grcmanager') }}</p>
+      </div>
+   </div>
+
+   {% if blockers is not empty %}
+      <div class="alert alert-danger" role="alert">
+         <ul class="mb-0">
+            {% for reason in blockers %}<li>{{ reason }}</li>{% endfor %}
+         </ul>
+      </div>
+   {% elseif plan.total == 0 %}
+      <div class="alert alert-success" role="status">{{ __('Nothing left to anonymize for this account.', 'grcmanager') }}</div>
+   {% else %}
+      <form method="post" action="{{ form_url }}" class="card card-body border-danger">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="id" value="{{ request.getID() }}">
+         <input type="hidden" name="users_id_subject" value="{{ subject_id }}">
+         <input type="hidden" name="fingerprint" value="{{ plan.fingerprint }}">
+         <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" name="confirm" value="1" id="grc-erasure-confirm" required>
+            <label class="form-check-label" for="grc-erasure-confirm">{{ __('I have checked the identity of the person and I confirm the anonymization of this account. It cannot be undone.', 'grcmanager') }}</label>
+         </div>
+         {% if not is_closed %}
+            <div class="form-check mb-3">
+               <input class="form-check-input" type="checkbox" name="mark_answered" value="1" id="grc-erasure-answered">
+               <label class="form-check-label" for="grc-erasure-answered">{{ __('Also set the request to "Answered"', 'grcmanager') }}</label>
+            </div>
+         {% endif %}
+         <div>
+            <button type="submit" name="erase" value="1" class="btn btn-danger"><i class="ti ti-eraser me-1"></i>{{ __('Anonymize the account', 'grcmanager') }}</button>
+            <a href="{{ request_url }}" class="btn btn-link">{{ __('Cancel') }}</a>
+         </div>
+      </form>
+   {% endif %}
+</div>
