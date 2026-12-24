@@ -188,7 +188,7 @@ class CraProduct extends CraProductBase
             ));
         }
         if (array_key_exists('support_end_date', $input)) {
-            $input['support_end_date'] = Rules::sanitizeDate($input['support_end_date']) ?? 'NULL';
+            $input['support_end_date'] = Rules::sanitizeDate($input['support_end_date']);
         }
         $links = self::ASSET_FIELDS + ['users_id_owner' => User::class];
         foreach ($links as $field => $itemtype) {
