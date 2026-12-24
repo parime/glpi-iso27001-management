@@ -17,7 +17,7 @@
    évaluation à partir d'un modèle. #}
 <div class="card" id="grc-supplier-evaluations">
    <div class="card-header d-flex flex-wrap align-items-center gap-2">
-      <h3 class="card-title mb-0"><i class="ti ti-checklist me-1"></i>{{ __('Questionnaires', 'grcmanager') }}</h3>
+      <h2 class="card-title h3 mb-0"><i class="ti ti-checklist me-1"></i>{{ __('Questionnaires', 'grcmanager') }}</h2>
       {% for domain, delta in trends %}
          <span class="badge {{ delta > 0 ? 'bg-green-subtle text-green-emphasis' : (delta < 0 ? 'bg-red-subtle text-red-emphasis' : 'bg-secondary-subtle text-secondary-emphasis') }} grc-evaluation-trend"
                title="{{ __('Change between the last two completed evaluations', 'grcmanager') }}">
