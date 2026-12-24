@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\AccessReview;
+use GlpiPlugin\Grcmanager\AccountActivity;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\BusinessData;
 use GlpiPlugin\Grcmanager\BusinessProcess;
@@ -58,7 +59,10 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
     public function testSecurityIncidentToolsAreTabsOfTheirSection(): void
     {
         $pages = array_keys(Sections::pages(PluginGrcmanagerSecurityIncident::class));
-        $this->assertSame([Playbook::class, SecurityIncidentEdrImport::class, AuditLog::class], $pages);
+        $this->assertSame(
+            [Playbook::class, SecurityIncidentEdrImport::class, AuditLog::class, AccountActivity::class],
+            $pages
+        );
         foreach ($pages as $page) {
             $this->assertSame(
                 ['helpdesk', PluginGrcmanagerSecurityIncident::class, $page],

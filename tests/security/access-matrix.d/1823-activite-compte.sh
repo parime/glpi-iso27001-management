@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # Issue #1823 : « Activite d'un compte » (setup.d/1823-activite-compte.php). Fragment charge par
-# tests/security/access-matrix.sh (memes fonctions et variables).
+# tests/security/access-matrix.sh (memes fonctions et variables). Page : front/accountactivity.php.
 # - droit des registres sensibles exige (none et general : 403), lecture du compte vise exigee
 #   (compte de l'entite B : 403 hors super-admin) ;
 # - une ligne d'historique n'est detaillee qu'avec le droit du coeur « Historique » et la lecture de

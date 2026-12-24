@@ -1710,7 +1710,8 @@ final class Installer
                 PRIMARY KEY (`id`),
                 KEY `item` (`itemtype`, `items_id`),
                 KEY `documents_id` (`documents_id`),
-                KEY `users_id` (`users_id`)
+                KEY `users_id` (`users_id`),
+                KEY `users_id_date_access` (`users_id`, `date_access`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
 
             $DB->doQuery($query);

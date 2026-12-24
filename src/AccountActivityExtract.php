@@ -273,7 +273,8 @@ final class AccountActivityExtract
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
         if ($documentsId <= 0) {
             if (is_file(GLPI_TMP_DIR . '/' . $fileName)) {
-                unlink(GLPI_TMP_DIR . '/' . $fileName);
+                // Nom construit ici (slug, dates, empreinte), jamais issu de la requete.
+                unlink(GLPI_TMP_DIR . '/' . $fileName); // nosemgrep: php.lang.security.unlink-use.unlink-use
             }
 
             return 0;
