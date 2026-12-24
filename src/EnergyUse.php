@@ -73,7 +73,7 @@ class EnergyUse extends EnergyUseBase
 
     public static function getTypeName($nb = 0)
     {
-        return _n('Energy use', 'Energy uses', $nb, 'grcmanager');
+        return _n('Use of energy', 'Uses of energy', $nb, 'grcmanager');
     }
 
     /** Onglet de la rubrique et menu : le nom de la page. */
@@ -379,6 +379,7 @@ class EnergyUse extends EnergyUseBase
         TemplateRenderer::getInstance()->display('@grcmanager/energy_use_form.html.twig', [
             'item'            => $this,
             'params'          => $options,
+            'use_label'       => self::getTypeName(1),
             'energies'        => self::energyLabels(),
             'uses'            => self::useLabels(),
             'reasons'         => self::reasonLabels(),

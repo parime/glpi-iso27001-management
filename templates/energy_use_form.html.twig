@@ -37,9 +37,9 @@
    {% endif %}
 
    <div class="col-12 mt-2 mb-2">
-      <h4 class="mb-0"><i class="ti ti-bolt me-1" aria-hidden="true"></i>{{ __('Energy use', 'grcmanager') }}</h4>
+      <h4 class="mb-0"><i class="ti ti-bolt me-1" aria-hidden="true"></i>{{ use_label }}</h4>
    </div>
-   {{ fields.textField('name', item.fields['name'], __('Energy use', 'grcmanager'), {
+   {{ fields.textField('name', item.fields['name'], use_label, {
       'required': true,
       'add_field_html': hints.hint(__('E.g. main server room, heating of building A, lighting of the warehouse, delivery vans.', 'grcmanager')),
    }) }}
