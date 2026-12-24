@@ -35,7 +35,8 @@ use RuntimeException;
  * - le contenu de chaque table non vide est copié dans `grcbak_<nom>` (CREATE TABLE ... SELECT, un
  *   seul ordre par table, exécuté par le serveur). Une table vide n'a pas de copie : une création
  *   de table coûte bien plus cher que sa structure notée, et le plugin a plusieurs centaines de
- *   tables, vides pour la plupart ;
+ *   tables, vides pour la plupart. À la migration suivante, une copie de mêmes colonnes est
+ *   réutilisée (vidée puis remplie, ordres de données) au lieu d'être recréée ;
  * - l'état de la copie est noté dans `grcbak__state` : « running » pendant la migration (il le
  *   reste si elle échoue, et le prochain essai garde alors la copie, seule antérieure à l'échec),
  *   « done » quand elle a réussi (la prochaine migration remplace la copie). Une seule copie existe
@@ -75,7 +76,6 @@ final class MigrationSnapshot
         // version enregistrée du plugin par celle des fichiers avant d'appeler l'installation).
         $fromVersion = (string) ($state['to_version'] ?? '');
         self::installStateTables();
-        self::dropCopyTables();
         $copied = self::copyPluginTables();
         self::writeStateTable([
             'status'       => SnapshotPolicy::STATUS_RUNNING,
@@ -225,45 +225,105 @@ final class MigrationSnapshot
         return $tables;
     }
 
-    /** @return array{tables: int, copied: int, rows: int} */
+    /**
+     * Copie du contenu. Une copie laissée par la migration précédente et de mêmes colonnes est
+     * réutilisée : vidée puis remplie (ordres de données, dans une seule transaction), sans
+     * création de table. Seules les tables nouvelles ou modifiées depuis sont recréées, et une
+     * copie dont la table a disparu est supprimée.
+     *
+     * @return array{tables: int, copied: int, rows: int}
+     */
     private static function copyPluginTables(): array
     {
         global $DB;
 
+        $previous = array_flip(self::copyTables());
         $records = [];
+        $refill = [];
         $rows = 0;
-        $copied = 0;
         foreach (DataBackup::pluginTables() as $table) {
             $table = self::checkedTableName($table);
+            $copy = SnapshotPolicy::copyName($table);
             // Structure exacte (colonnes, index, moteur, interclassement) : ordre de structure.
             $create = $DB->doQuery('SHOW CREATE TABLE `' . $table . '`')->fetch_row();
             $count = (int) ($DB->request(['COUNT' => 'cpt', 'FROM' => $table])->current()['cpt'] ?? 0);
-            if ($count > 0) {
-                // Contenu : création et copie en un seul ordre, exécuté par le serveur sans passer par PHP.
-                $DB->doQuery(
-                    'CREATE TABLE `' . SnapshotPolicy::copyName($table) . '` AS SELECT * FROM `' . $table . '`'
-                );
-                $copied++;
+            $hasCopy = isset($previous[$copy]);
+            unset($previous[$copy]);
+            if ($hasCopy && self::sameColumnsTable($table, $copy)) {
+                $refill[] = $table;
+            } else {
+                if ($hasCopy) {
+                    self::dropTable($copy);
+                }
+                if ($count > 0) {
+                    // Création et copie en un seul ordre, exécuté par le serveur sans passer par PHP.
+                    $DB->doQuery('CREATE TABLE `' . $copy . '` AS SELECT * FROM `' . $table . '`');
+                    $hasCopy = true;
+                } else {
+                    $hasCopy = false;
+                }
             }
             $records[] = [
                 'table_name' => $table,
                 'create_sql' => (string) ($create[1] ?? ''),
-                'copied'     => $count > 0 ? 1 : 0,
+                'copied'     => $hasCopy ? 1 : 0,
                 'row_count'  => $count,
             ];
             $rows += $count;
         }
+        foreach (array_keys($previous) as $orphan) {
+            self::dropTable($orphan);
+        }
         $DB->clearSchemaCache();
 
-        // Structures notées en une transaction (une validation au lieu d'une par table).
+        // Copies réutilisées et structures notées : une seule transaction, une seule validation.
         $DB->beginTransaction();
-        $DB->delete(SnapshotPolicy::SCHEMA_TABLE, [new QueryExpression('true')]);
-        foreach ($records as $record) {
-            $DB->insert(SnapshotPolicy::SCHEMA_TABLE, $record);
+        try {
+            foreach ($refill as $table) {
+                self::refillCopyTable($table);
+            }
+            $DB->delete(SnapshotPolicy::SCHEMA_TABLE, [new QueryExpression('true')]);
+            foreach ($records as $record) {
+                $DB->insert(SnapshotPolicy::SCHEMA_TABLE, $record);
+            }
+            $DB->commit();
+        } catch (\Throwable $e) {
+            $DB->rollBack();
+            throw $e;
         }
-        $DB->commit();
 
-        return ['tables' => count($records), 'copied' => $copied, 'rows' => $rows];
+        return [
+            'tables' => count($records),
+            'copied' => count(array_filter($records, static fn (array $r): bool => $r['copied'] === 1)),
+            'rows'   => $rows,
+        ];
+    }
+
+    /** Vide une copie existante et la remplit de nouveau (ordres de données, copie de table entière). */
+    private static function refillCopyTable(string $table): void
+    {
+        global $DB;
+
+        $copy = SnapshotPolicy::copyName(self::checkedTableName($table));
+        $DB->delete($copy, [new QueryExpression('true')]);
+        $DB->doQuery('INSERT INTO `' . $copy . '` SELECT * FROM `' . $table . '`');
+    }
+
+    /** Mêmes colonnes, dans le même ordre et de mêmes types : la copie peut être réutilisée. */
+    private static function sameColumnsTable(string $table, string $copy): bool
+    {
+        global $DB;
+
+        $shape = static function (string $name) use ($DB): array {
+            $columns = [];
+            foreach ($DB->listFields($name, false) as $field => $definition) {
+                $columns[] = $field . ' ' . strtolower((string) ($definition['Type'] ?? ''));
+            }
+
+            return $columns;
+        };
+
+        return $shape($table) === $shape($copy);
     }
 
     private static function restoreTableFromCopy(string $table, string $createSql, bool $copied): void
