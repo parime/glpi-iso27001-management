@@ -1,0 +1,2 @@
+# Issue #1813 : qualification SecNumCloud des fournisseurs.
+crawl orphan front/suppliersecnumcloud.php : point d'envoi sans écran (case qualifié, date de fin, service), cible du formulaire du cadre Qualification SecNumCloud de l'onglet Sécurité de la fiche Fournisseur, affiché seulement quand le référentiel SecNumCloud est activé (désactivé par défaut, donc absent du parcours) ; un accès direct renvoie à la liste des fournisseurs

@@ -1001,6 +1001,8 @@ function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\NonconformingOutput::forgetItem($item);
     // Issue #1507 (lot 7) : et les évaluations qualité d'un fournisseur.
     \GlpiPlugin\Grcmanager\SupplierQualityEvaluation::forgetSupplier($item);
+    // Issue #1813 : et sa qualification SecNumCloud.
+    \GlpiPlugin\Grcmanager\SupplierSecNumCloud::forgetSupplier($item);
     // Issue #1691 : un bien confié reste au registre, sans lien vers l'élément ou le fournisseur.
     \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
 }

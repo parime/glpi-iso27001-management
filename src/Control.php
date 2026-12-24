@@ -40,6 +40,8 @@ use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudConfig;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
@@ -1561,6 +1563,8 @@ class Control extends ControlBase
         // Issue #1689 : compléments cloud d'ISO 27001.
         $showIso27017 = FrameworkConfig::isEnabled(FrameworkSelection::ISO27017);
         $showIso27018 = FrameworkConfig::isEnabled(FrameworkSelection::ISO27018);
+        // Issue #1813 : SecNumCloud, dans la perspective choisie (prestataire ou client).
+        $showSecNumCloud = FrameworkConfig::isEnabled(FrameworkSelection::SECNUMCLOUD);
         $showIso22301 = FrameworkConfig::isEnabled(FrameworkSelection::ISO22301);
         $showIso42001 = FrameworkConfig::isEnabled(FrameworkSelection::ISO42001);
         $showPciDss = FrameworkConfig::isEnabled(FrameworkSelection::PCI_DSS);
@@ -1691,6 +1695,10 @@ class Control extends ControlBase
             'iso27701'                => $showIso27701 ? Iso27701CatalogDefaults::objectivesForControl($code) : [],
             'iso27017'                => $showIso27017 ? Iso27017CatalogDefaults::objectivesForControl($code) : [],
             'iso27018'                => $showIso27018 ? Iso27018CatalogDefaults::objectivesForControl($code) : [],
+            'secnumcloud'             => $showSecNumCloud ? SecNumCloudCatalogDefaults::requirementsForControl(
+                $code,
+                SecNumCloudConfig::perspective()
+            ) : [],
             'iso22301'                => $showIso22301 ? Iso22301CatalogDefaults::requirementsForControl($code) : [],
             'iso42001'                => $showIso42001 ? Iso42001CatalogDefaults::objectivesForControl($code) : [],
             'pci_dss'                 => $showPciDss ? PciDssCatalogDefaults::requirementsForControl($code) : [],

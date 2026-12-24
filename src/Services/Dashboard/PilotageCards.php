@@ -33,6 +33,7 @@ use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
@@ -145,6 +146,12 @@ final class PilotageCards
                 => Iso27017CatalogDefaults::objectivesForControl($code) !== []],
             'ISO 27018'    => [FrameworkSelection::ISO27018, static fn (string $code): bool
                 => Iso27018CatalogDefaults::objectivesForControl($code) !== []],
+            // Issue #1813 : mesures de l'Annexe A reliées aux exigences du prestataire (toutes les sections).
+            'SecNumCloud'  => [FrameworkSelection::SECNUMCLOUD, static fn (string $code): bool
+                => SecNumCloudCatalogDefaults::requirementsForControl(
+                    $code,
+                    SecNumCloudCatalogDefaults::PERSPECTIVE_PROVIDER
+                ) !== []],
         ];
     }
 

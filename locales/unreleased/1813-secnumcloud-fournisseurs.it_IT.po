@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "SecNumCloud qualification"
+msgstr "Qualificazione SecNumCloud"
+
+msgid "Not SecNumCloud qualified"
+msgstr "Non qualificato SecNumCloud"
+
+msgid "Qualified, end date missing"
+msgstr "Qualificato, data di fine mancante"
+
+msgid "Qualification valid"
+msgstr "Qualificazione valida"
+
+msgid "Qualification ending soon"
+msgstr "Qualificazione in scadenza"
+
+msgid "Qualification expired"
+msgstr "Qualificazione scaduta"
+
+msgid "You are not allowed to change the SecNumCloud qualification of this supplier."
+msgstr "Non è consentito modificare la qualificazione SecNumCloud di questo fornitore."
+
+msgid "The end date of the qualification is not a valid date."
+msgstr "La data di fine della qualificazione non è una data valida."
+
+msgid "SecNumCloud qualification of suppliers: ticket before the end date"
+msgstr "Qualificazione SecNumCloud dei fornitori: ticket prima della data di fine"
+
+#, php-format
+msgid "SecNumCloud qualification of %1$s ends on %2$s"
+msgstr "La qualificazione SecNumCloud di %1$s termina il %2$s"
+
+#, php-format
+msgid "The SecNumCloud qualification of supplier %1$s ends on %2$s."
+msgstr "La qualificazione SecNumCloud del fornitore %1$s termina il %2$s."
+
+msgid "Check on the ANSSI list of qualified providers that the qualification is renewed, then update its end date on the supplier. If it is lost, the service agreement allows termination without penalty (SecNumCloud 19.1 g)."
+msgstr "Verificate sull’elenco ANSSI dei fornitori qualificati che la qualificazione venga rinnovata, poi aggiornate la data di fine sul fornitore. In caso di perdita, l’accordo di servizio consente la risoluzione senza penali (SecNumCloud 19.1 g)."
+
+msgid "Open the supplier"
+msgstr "Apri il fornitore"
+
+msgid "SecNumCloud qualification of the supplier saved."
+msgstr "Qualificazione SecNumCloud del fornitore salvata."
+
+#, php-format
+msgid "Until %s"
+msgstr "Fino al %s"
+
+#, php-format
+msgid "Record whether this cloud provider holds the SecNumCloud qualification of ANSSI for the service you use, and until when. Check it on the ANSSI list of qualified providers and in the service agreement, which must state that the service is qualified. A ticket is opened %d days before the end date so you can check the renewal in time."
+msgstr "Indicate se questo fornitore cloud possiede la qualificazione SecNumCloud dell’ANSSI per il servizio che utilizzate, e fino a quando. Verificatela sull’elenco ANSSI dei fornitori qualificati e nell’accordo di servizio, che deve indicare che il servizio è qualificato. Un ticket viene aperto %d giorni prima della data di fine per verificare il rinnovo in tempo."
+
+#, php-format
+msgid "The qualification ended %d days ago: check whether it was renewed, or plan the exit (reversibility)."
+msgstr "La qualificazione è terminata %d giorni fa: verificate se è stata rinnovata o pianificate l’uscita (reversibilità)."
+
+#, php-format
+msgid "The qualification ends in %d days: check that it is being renewed."
+msgstr "La qualificazione termina tra %d giorni: verificate che sia in fase di rinnovo."
+
+msgid "Open the alert ticket"
+msgstr "Apri il ticket di avviso"
+
+msgid "SecNumCloud qualified provider"
+msgstr "Fornitore qualificato SecNumCloud"
+
+msgid "End of the qualification"
+msgstr "Fine della qualificazione"
+
+msgid "Qualified service"
+msgstr "Servizio qualificato"
+
+msgid "For example: IaaS offer name"
+msgstr "Ad esempio: nome dell’offerta IaaS"
+
+msgid "The end date and the service are kept only when the box is ticked."
+msgstr "La data di fine e il servizio sono conservati solo se la casella è selezionata."
+
+#, php-format
+msgid "Qualified service: %s"
+msgstr "Servizio qualificato: %s"
+
+msgid "Points to check at a qualified provider"
+msgstr "Punti da verificare presso un fornitore qualificato"
+
+msgid "SecNumCloud framework (cyber.gouv.fr)"
+msgstr "Referenziale SecNumCloud (cyber.gouv.fr)"
