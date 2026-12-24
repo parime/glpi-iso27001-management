@@ -1,0 +1,71 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1823 : extrait PDF de l'activité d'un compte, voir GlpiPlugin\\Grcmanager\\AccountActivity::pdf().
+   Porte l'empreinte SHA-256 du CSV produit au même instant. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Account', 'grcmanager') }}</td><td>{{ account.name }} ({{ account.login }})</td></tr>
+  <tr><td>{{ __('Period', 'grcmanager') }}</td><td>{{ __('From %1$s to %2$s', 'grcmanager')|format(filters.from|formatted_date, filters.to|formatted_date) }}</td></tr>
+  {% if type_label %}<tr><td>{{ __('Item type', 'grcmanager') }}</td><td>{{ type_label }}</td></tr>{% endif %}
+  {% if action_label %}<tr><td>{{ __('Type of action', 'grcmanager') }}</td><td>{{ action_label }}</td></tr>{% endif %}
+  <tr><td>{{ __('Entries', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ result.entries|length }}</td></tr>
+  {% for key, count in result.counts %}
+    <tr><td>{{ categories[key].label }}</td><td>{{ count }}</td></tr>
+  {% endfor %}
+  {% if result.hidden > 0 %}
+    <tr><td>{{ __('Entries on items you cannot read: %d', 'grcmanager')|format(result.hidden) }}</td><td>{{ result.hidden }}</td></tr>
+  {% endif %}
+</table>
+{% if result.truncated %}
+  <p>{{ __('Only the %d most recent entries are shown: shorten the period or add a filter to see the others.', 'grcmanager')|format(result.entries|length) }}</p>
+{% endif %}
+{% if not result.connections_allowed %}
+  <p>{{ __('Logins are not shown: your profile does not have the right to read the GLPI event log (Administration > Profiles > Administration tab > Logs).', 'grcmanager') }}</p>
+{% endif %}
+
+<h2>{{ __('Activity', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <thead>
+    <tr>
+      <th>{{ __('Date', 'grcmanager') }}</th>
+      <th>{{ __('Action', 'grcmanager') }}</th>
+      <th>{{ __('Item type', 'grcmanager') }}</th>
+      <th>{{ __('Item', 'grcmanager') }}</th>
+      <th>{{ __('Detail', 'grcmanager') }}</th>
+      <th>{{ __('IP address', 'grcmanager') }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in result.entries %}
+      <tr>
+        <td>{{ e.date|formatted_datetime }}</td>
+        <td>{{ categories[e.category].label }}</td>
+        <td>{{ e.type }}</td>
+        <td>{{ e.item }}</td>
+        <td>{{ e.detail }}{% if e.role %}<br>{{ roles[e.role] }} ({{ e.author }}){% endif %}</td>
+        <td>{{ e.ip }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">{{ __('No activity for this account over this period and these filters.', 'grcmanager') }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p class="grcmanager-pdf-meta">
+  {{ __('Content fingerprint (SHA-256)', 'grcmanager') }} : {{ fingerprint }}<br>
+  {{ __('Fingerprint of the CSV file produced at the same time as this PDF: recompute it on the CSV to check that the extract was not altered.', 'grcmanager') }}
+</p>
