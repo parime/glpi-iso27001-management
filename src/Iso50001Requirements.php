@@ -46,9 +46,9 @@ final class Iso50001Requirements
     }
 
     /**
-     * Titres des articles.
+     * Titres des articles, par numéro d'article (clés entières, comme Iso50001ClauseCatalog::grouped()).
      *
-     * @return array<string, string>
+     * @return array<int, string>
      */
     public static function clauseTitles(): array
     {
