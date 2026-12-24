@@ -150,8 +150,8 @@
       <p class="muted">{{ __('No vote this week.', 'grcmanager') }}</p>
    {% else %}
       <p>
-         {{ __('Average: %1$s out of 5 (%2$d votes)', 'grcmanager')|format(mood.average, mood.votes) }}
-         {% if mood.previous is not null %} - {{ __('previous week: %s', 'grcmanager')|format(mood.previous) }}{% endif %}
+         {{ __('Average: %1$s out of 5 (%2$d votes)', 'grcmanager')|format(mood.average_text, mood.votes) }}
+         {% if mood.previous is not null %} - {{ __('previous week: %s', 'grcmanager')|format(mood.previous_text) }}{% endif %}
       </p>
    {% endif %}
 

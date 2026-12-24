@@ -435,7 +435,7 @@
             <div class="card-header bg-purple-lt">
                <h3 class="card-title" id="grc-qrqc-mood"><i class="ti ti-mood-smile me-1" aria-hidden="true"></i>{{ __('State of mind', 'grcmanager') }}</h3>
                {% if mood.average is not null %}
-                  <span class="ms-auto badge bg-{{ mood.style.color }}-subtle text-{{ mood.style.color }}-emphasis fs-4"><i class="ti {{ mood.style.icon }} me-1" aria-hidden="true"></i>{{ __('Average: %1$s out of 5 (%2$d votes)', 'grcmanager')|format(mood.average, mood.votes) }}</span>
+                  <span class="ms-auto badge bg-{{ mood.style.color }}-subtle text-{{ mood.style.color }}-emphasis fs-4"><i class="ti {{ mood.style.icon }} me-1" aria-hidden="true"></i>{{ __('Average: %1$s out of 5 (%2$d votes)', 'grcmanager')|format(mood.average_text, mood.votes) }}</span>
                {% endif %}
             </div>
             <div class="card-body">
@@ -445,13 +445,13 @@
                {% if mood.previous is not null %}
                   <div class="mb-2">
                      {% if mood.trend == 'up' %}
-                        <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-trending-up me-1" aria-hidden="true"></i>{{ __('Better than the previous week (%s)', 'grcmanager')|format(mood.previous) }}</span>
+                        <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-trending-up me-1" aria-hidden="true"></i>{{ __('Better than the previous week (%s)', 'grcmanager')|format(mood.previous_text) }}</span>
                      {% elseif mood.trend == 'down' %}
-                        <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-trending-down me-1" aria-hidden="true"></i>{{ __('Worse than the previous week (%s)', 'grcmanager')|format(mood.previous) }}</span>
+                        <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-trending-down me-1" aria-hidden="true"></i>{{ __('Worse than the previous week (%s)', 'grcmanager')|format(mood.previous_text) }}</span>
                      {% elseif mood.trend == 'same' %}
-                        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-equal me-1" aria-hidden="true"></i>{{ __('Same as the previous week (%s)', 'grcmanager')|format(mood.previous) }}</span>
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-equal me-1" aria-hidden="true"></i>{{ __('Same as the previous week (%s)', 'grcmanager')|format(mood.previous_text) }}</span>
                      {% else %}
-                        <span class="text-muted">{{ __('previous week: %s', 'grcmanager')|format(mood.previous) }}</span>
+                        <span class="text-muted">{{ __('previous week: %s', 'grcmanager')|format(mood.previous_text) }}</span>
                      {% endif %}
                   </div>
                {% endif %}

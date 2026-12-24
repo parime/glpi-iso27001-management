@@ -185,13 +185,16 @@ final class QrqcBoardView
         }
 
         return [
-            'faces'    => $faces,
-            'votes'    => count($scores),
-            'average'  => $average,
-            'previous' => $previous,
-            'trend'    => Rules::moodTrend($average, $previous),
-            'style'    => $average === null ? null : Rules::moodStyle((int) round($average)),
-            'can_vote' => $week === Rules::week(null, self::today()),
+            'faces'         => $faces,
+            'votes'         => count($scores),
+            'average'       => $average,
+            'previous'      => $previous,
+            // Nombres écrits selon la langue de la session (3,5 en français).
+            'average_text'  => $average === null ? '' : Html::formatNumber($average, false, 1),
+            'previous_text' => $previous === null ? '' : Html::formatNumber($previous, false, 1),
+            'trend'         => Rules::moodTrend($average, $previous),
+            'style'         => $average === null ? null : Rules::moodStyle((int) round($average)),
+            'can_vote'      => $week === Rules::week(null, self::today()),
         ];
     }
 

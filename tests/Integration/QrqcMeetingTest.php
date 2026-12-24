@@ -166,7 +166,7 @@ final class QrqcMeetingTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('Point fictif', $html);
         $this->assertStringNotContainsString('<link', $html, 'No external resource.');
         $this->assertStringNotContainsString('src="http', $html);
-        $this->assertStringContainsString(QrqcBoard::boardUrl($boardId, self::WEEK), $html);
+        $this->assertStringContainsString(htmlspecialchars(QrqcBoard::boardUrl($boardId, self::WEEK)), $html);
 
         // Purge : votes et réunions supprimés avec le tableau.
         $this->assertTrue($board->delete(['id' => $boardId], true));
