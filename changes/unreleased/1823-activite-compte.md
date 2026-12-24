@@ -1,7 +1,7 @@
 ### Added
 
 - **Activité d'un compte** (issue #1823, ISO/IEC 27001 A.8.15 et A.5.28) : nouvel onglet
-  **Accès et comptes > Activité d'un compte** pour une enquête (incident de sécurité, compte
+  **Accès et comptes > Comptes > Activité d'un compte** (onglet replié avec l'hygiène des comptes) pour une enquête (incident de sécurité, compte
   compromis, départ conflictuel) ou un audit de la journalisation. Il lit tels quels, sans copie,
   l'historique natif des éléments (créations, modifications, mises à la corbeille, liens, y compris
   sous une identité prise), le journal des événements du cœur (connexions réussies, échouées,

@@ -22,11 +22,12 @@ namespace GlpiPlugin\Grcmanager\Feature;
 use GlpiPlugin\Grcmanager\AccessReview;
 use GlpiPlugin\Grcmanager\AccountActivity;
 use GlpiPlugin\Grcmanager\AccountHygiene;
+use GlpiPlugin\Grcmanager\Navigation\Section\AccessReviewSection;
 
 /**
- * Issue #1823 : activité d'un compte dans GLPI. Onglet de la rubrique « Accès et comptes », juste
- * après l'hygiène des comptes, et aide de la page, déclarés ici plutôt que dans les listes communes
- * (voir FeatureRegistry).
+ * Issue #1823 : activité d'un compte dans GLPI. Onglet de la rubrique « Accès et comptes », replié
+ * avec l'hygiène des comptes sous « Comptes », et aide de la page, déclarés ici plutôt que dans les
+ * listes communes (voir FeatureRegistry).
  */
 final class AccountActivityFeature implements MenuPagesProvider, PageHelpProvider
 {
@@ -36,6 +37,9 @@ final class AccountActivityFeature implements MenuPagesProvider, PageHelpProvide
             AccessReview::class => [
                 AccountActivity::class => [
                     'after'            => AccountHygiene::class,
+                    // Onglet replié « Comptes » avec l'hygiène des comptes : 7 onglets au plus.
+                    'tab_group'        => AccessReviewSection::accountsTabGroup()['label'],
+                    'tab_group_icon'   => AccessReviewSection::accountsTabGroup()['icon'],
                     'card_title'       => AccountActivity::getTypeName(),
                     'card_description' => __(
                         'What an account did in GLPI over a period: items created, modified or deleted, logins and '

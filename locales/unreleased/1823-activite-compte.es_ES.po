@@ -15,6 +15,9 @@ msgstr "Actividad de %1$s del %2$s al %3$s"
 msgid "Account activity: %s"
 msgstr "Actividad de la cuenta: %s"
 
+msgid "Accounts"
+msgstr "Cuentas"
+
 msgid "Attach to the incident"
 msgstr "Adjuntar al incidente"
 

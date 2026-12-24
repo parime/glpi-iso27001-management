@@ -1,6 +1,6 @@
 ### Voir l'activité d'un compte
 
-**GRC & Conformité > Accès et comptes > Activité d'un compte** montre ce qu'un compte a fait dans GLPI
+**GRC & Conformité > Accès et comptes > Comptes > Activité d'un compte** montre ce qu'un compte a fait dans GLPI
 sur une période, à partir des traces que GLPI garde déjà : éléments créés, modifiés, mis à la
 corbeille ou liés (historique de chaque élément), connexions réussies, échouées ou refusées et prises
 d'identité (journal des événements), documents téléchargés. Utile pour un incident de sécurité, un

@@ -1,6 +1,6 @@
 ### See the activity of an account
 
-**GRC & Compliance > Access and accounts > Account activity** shows what an account did in GLPI over
+**GRC & Compliance > Access and accounts > Accounts > Account activity** shows what an account did in GLPI over
 a period, from the traces GLPI already keeps: items created, modified, moved to the trash or linked
 (history of each item), successful, failed or denied logins and impersonations (event log),
 downloaded documents. Useful for a security incident, a compromised account, a contentious
