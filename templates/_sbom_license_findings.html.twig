@@ -17,10 +17,10 @@
    (application, ou fournisseur depuis #1679). #}
 {% set lr = sbom.license %}
 <div class="mt-3 grc-sbom-licenses">
-   <h5 class="d-flex flex-wrap align-items-center gap-2">
+   <h2 class="h5 d-flex flex-wrap align-items-center gap-2">
       <span><i class="ti ti-license me-1"></i>{{ __('Licences of the components', 'grcmanager') }}</span>
       {% if license.settings_url %}<a class="small fw-normal" href="{{ license.settings_url }}"><i class="ti ti-adjustments me-1"></i>{{ __('Licence rules', 'grcmanager') }}</a>{% endif %}
-   </h5>
+   </h2>
    {% if lr.issues is empty %}
       <p class="text-muted mb-2">{{ __('Every component has a licence allowed by your rules.', 'grcmanager') }}</p>
    {% else %}

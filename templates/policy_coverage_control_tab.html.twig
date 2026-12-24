@@ -18,7 +18,7 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 <div class="card" id="grc-control-policies-tab">
    <div class="card-header d-flex flex-wrap align-items-center gap-2">
-      <h3 class="card-title mb-0"><i class="ti ti-file-check me-2"></i>{{ __('Texts that cover this control', 'grcmanager') }}</h3>
+      <h2 class="card-title h3 mb-0"><i class="ti ti-file-check me-2"></i>{{ __('Texts that cover this control', 'grcmanager') }}</h2>
       {% if status is not null %}
          {% set s = statuses[status] %}
          <span class="badge {{ s.class }}" id="grc-control-coverage-status" data-status="{{ status }}"><i class="ti {{ s.icon }} me-1"></i>{{ s.label }}</span>
@@ -74,7 +74,7 @@
          <form method="post" action="{{ form_url }}" class="border rounded p-3" id="grc-control-coverage-add">
             <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <input type="hidden" name="controls_id[]" value="{{ control_id }}">
-            <h4 class="mb-2"><i class="ti ti-link-plus me-1"></i>{{ __('Link texts', 'grcmanager') }}</h4>
+            <h3 class="h4 mb-2"><i class="ti ti-link-plus me-1"></i>{{ __('Link texts', 'grcmanager') }}</h3>
             <div class="row">
                {{ fields.dropdownArrayField('policies_id', null, choices, __('Policies', 'grcmanager'), {
                   'field_class': 'col-md-7', 'multiple': true, 'values': [], 'rand': 'grcctlcov',

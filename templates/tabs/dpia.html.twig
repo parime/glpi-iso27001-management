@@ -57,7 +57,7 @@
   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="{{ fk }}" value="{{ activity.getID() }}">
 
-  <h3><i class="ti ti-list-check me-1"></i>{{ __('Is a DPIA needed?', 'grcmanager') }}</h3>
+  <h2 class="h3"><i class="ti ti-list-check me-1"></i>{{ __('Is a DPIA needed?', 'grcmanager') }}</h2>
   <p class="text-muted">{{ __('European guidelines (WP248) list nine criteria. From two criteria met, a DPIA is required in principle. The final decision remains yours, after the opinion of the DPO.', 'grcmanager') }}</p>
   <div class="row mb-2">
     {% for key, label in criteria_labels %}
@@ -74,7 +74,7 @@
     <span class="ms-1">{{ is_required ? __('A DPIA is required in principle.', 'grcmanager') : __('Below the threshold: a DPIA is not required in principle.', 'grcmanager') }}</span>
   </p>
 
-  <h3 class="mt-4"><i class="ti ti-file-description me-1"></i>{{ __('Description and proportionality', 'grcmanager') }}</h3>
+  <h2 class="h3 mt-4"><i class="ti ti-file-description me-1"></i>{{ __('Description and proportionality', 'grcmanager') }}</h2>
   <div class="mb-3">
     <label class="form-label" for="grc-dpia-description">{{ __('Description of the processing', 'grcmanager') }}</label>
     <textarea id="grc-dpia-description" name="description" class="form-control" rows="2" {{ off }} placeholder="{{ __('What the record does not say: how data flows, who accesses it, in which tools', 'grcmanager') }}">{{ dpia.description|default('') }}</textarea>
@@ -84,7 +84,7 @@
     <textarea id="grc-dpia-necessity" name="necessity" class="form-control" rows="3" {{ off }} placeholder="{{ __('Why this data, why this duration, could the same goal be reached with less?', 'grcmanager') }}">{{ dpia.necessity|default('') }}</textarea>
   </div>
 
-  <h3 class="mt-4"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Risks for the people concerned', 'grcmanager') }}</h3>
+  <h2 class="h3 mt-4"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Risks for the people concerned', 'grcmanager') }}</h2>
   <p class="text-muted">{{ __('Rate each risk from the point of view of the people concerned, not of the organisation, before and after the planned measures.', 'grcmanager') }}</p>
   <div class="table-responsive mb-3">
     <table class="table table-sm table-vcenter card-table">
@@ -120,7 +120,7 @@
     <textarea id="grc-dpia-measures" name="measures" class="form-control" rows="3" {{ off }} placeholder="{{ __('Encryption, access limited to..., shorter retention, information of the people...', 'grcmanager') }}">{{ dpia.measures|default('') }}</textarea>
   </div>
 
-  <h3 class="mt-4"><i class="ti ti-gavel me-1"></i>{{ __('Opinions', 'grcmanager') }}</h3>
+  <h2 class="h3 mt-4"><i class="ti ti-gavel me-1"></i>{{ __('Opinions', 'grcmanager') }}</h2>
   <div class="row g-2">
     <div class="col-md-4">
       {{ fields.dropdownField('User', 'users_id_dpo', dpia.users_id_dpo|default(0), __('DPO', 'grcmanager'), {
@@ -150,7 +150,7 @@
 
 {% if can_edit and exists %}
   <hr>
-  <h3><i class="ti ti-circle-check me-1"></i>{{ __('Approval by the data controller', 'grcmanager') }}</h3>
+  <h2 class="h3"><i class="ti ti-circle-check me-1"></i>{{ __('Approval by the data controller', 'grcmanager') }}</h2>
   {% if not is_approved and missing is not empty %}
     <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Still missing before approval:', 'grcmanager') }} {{ missing|join(', ') }}</p>
   {% endif %}

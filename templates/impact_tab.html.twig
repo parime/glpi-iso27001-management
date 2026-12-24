@@ -57,7 +57,7 @@
       {% include '@grcmanager/_impact_graph.html.twig' with {'elements': analysis.graph} %}
    {% endif %}
 
-   <h4 class="mt-3">{{ __('Items affected by a failure', 'grcmanager') }}</h4>
+   <h2 class="h4 mt-3">{{ __('Items affected by a failure', 'grcmanager') }}</h2>
    {% if analysis.downstream is empty %}
       <div class="text-muted mb-3">{{ __('No item depends on this one.', 'grcmanager') }}</div>
    {% else %}
@@ -76,7 +76,7 @@
       </table>
    {% endif %}
 
-   <h4>{{ __('Related risks', 'grcmanager') }}</h4>
+   <h2 class="h4">{{ __('Related risks', 'grcmanager') }}</h2>
    {% if analysis.risks is empty %}
       <div class="text-muted">{{ __('No register risk is linked to this item or to what depends on it.', 'grcmanager') }}</div>
    {% else %}

@@ -18,7 +18,7 @@
 {% set dt = dtrack %}
 <div class="card mb-3" id="grc-dependency-track">
    <div class="card-header">
-      <h4 class="card-title mb-0"><i class="ti ti-radar-2 me-1"></i>{{ __('Dependency-Track analysis', 'grcmanager') }}</h4>
+      <h2 class="card-title h4 mb-0"><i class="ti ti-radar-2 me-1"></i>{{ __('Dependency-Track analysis', 'grcmanager') }}</h2>
       <div class="card-actions d-flex align-items-center gap-2">
          <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
          {% if dt.last_run %}<span class="small text-muted">{{ __('Last read: %s', 'grcmanager')|format(dt.last_run) }}</span>{% endif %}
@@ -84,7 +84,7 @@
    {% if dt.projects is not empty %}
       {% if dt.rules is not empty %}
          <div class="card-body border-top">
-            <h5 class="mb-2"><i class="ti ti-gavel me-1"></i>{{ __('Broken policies', 'grcmanager') }}</h5>
+            <h3 class="h5 mb-2"><i class="ti ti-gavel me-1"></i>{{ __('Broken policies', 'grcmanager') }}</h3>
             <ul class="list-unstyled mb-0">
                {% for r in dt.rules %}
                   {% set rc = dt.labels.rule_colors[r.state] ?? 'secondary' %}

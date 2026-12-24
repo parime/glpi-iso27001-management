@@ -150,7 +150,7 @@
                </div>
             {% endfor %}
          </div>
-         <h4 class="mt-2"><i class="ti ti-list-check me-1"></i>{{ __('Requirements and architecture (A.8.26, A.8.27)', 'grcmanager') }}</h4>
+         <h2 class="h4 mt-2"><i class="ti ti-list-check me-1"></i>{{ __('Requirements and architecture (A.8.26, A.8.27)', 'grcmanager') }}</h2>
          <div class="row">
             {{ fields.textareaField('security_requirements', profile.security_requirements|default(''), __('Security requirements of the application', 'grcmanager'), {
                'rows': 3,
@@ -161,7 +161,7 @@
                'add_field_html': hints.hint(__('Principles applied to the design: least privilege, defence in depth, secure defaults, or a link to the architecture document.', 'grcmanager')),
             }) }}
          </div>
-         <h4 class="mt-2"><i class="ti ti-building-store me-1"></i>{{ __('Outsourced development (A.8.30)', 'grcmanager') }}</h4>
+         <h2 class="h4 mt-2"><i class="ti ti-building-store me-1"></i>{{ __('Outsourced development (A.8.30)', 'grcmanager') }}</h2>
          <div class="row">
             <div class="col-md-4 mb-2">
                <label class="form-check">

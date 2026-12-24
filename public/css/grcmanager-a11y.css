@@ -1284,8 +1284,10 @@ html:not([data-glpi-theme-dark="1"]) #grc-active-standards-config .form-selectgr
  *       gris secondaire sur fond gris pâle, 4,1:1 en clair et 3,2:1 en sombre ; écrit dans la
  *       couleur du texte sur les fiches du plugin (WCAG 1.4.3, RGAA 3.2) ;
  *     - onglet « Normes » d'un objet : choix des normes comme ceux de la configuration ;
- *     - thème sombre : texte « primaire » (dépliants « Comment est-ce calculé ? ») éclairci, lien du
- *       bandeau d'échéance d'un incident en retard écrit dans la couleur de l'alerte, souligné.
+ *     - texte « primaire » des dépliants (« Comment est-ce calculé ? ») assombri en clair, éclairci
+ *       en sombre ;
+ *     - lien du bandeau d'échéance d'un incident en retard : rouge sur rouge pâle, écrit dans la
+ *       couleur de l'alerte et souligné.
  */
 main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) #navigationheader .status {
     color: var(--tblr-body-color);
@@ -1309,7 +1311,12 @@ html:not([data-glpi-theme-dark="1"]) #grc-item-standards .form-selectgroup-input
     color: var(--grcmanager-dark-primary) !important;
 }
 
-[data-glpi-theme-dark="1"] .grcmanager-banner-link {
+html:not([data-glpi-theme-dark="1"]) main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    summary.text-primary {
+    color: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000) !important;
+}
+
+.alert .grcmanager-banner-link {
     color: inherit;
     text-decoration: underline;
 }

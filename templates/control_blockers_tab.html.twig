@@ -15,7 +15,7 @@
 {# Issue #867 : onglet « Ce qui bloque cette mesure » de la fiche d'une mesure. Lecture seule. #}
 <div class="card" id="grc-control-blockers-tab">
    <div class="card-header d-flex flex-wrap align-items-center gap-2">
-      <h3 class="card-title mb-0"><i class="ti ti-barrier-block me-2"></i>{{ __('What blocks this control', 'grcmanager') }}</h3>
+      <h2 class="card-title h3 mb-0"><i class="ti ti-barrier-block me-2"></i>{{ __('What blocks this control', 'grcmanager') }}</h2>
       {% if summary.total == 0 %}
          <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Nothing blocks this control', 'grcmanager') }}</span>
       {% else %}
