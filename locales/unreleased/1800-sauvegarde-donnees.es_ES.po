@@ -1,0 +1,141 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Accept a file written by another version of the plugin"
+msgstr "Aceptar un archivo escrito por otra versión del plugin"
+
+msgid "Add missing rows"
+msgstr "Añadir las filas que faltan"
+
+msgid "Already there or id taken (skipped)"
+msgstr "Ya presentes o id ocupado (omitidas)"
+
+#, php-format
+msgid "Blocking problem: %s"
+msgstr "Problema bloqueante: %s"
+
+#, php-format
+msgid "Copy made on %1$s, before the migration from version %2$s to %3$s (state: %4$s)."
+msgstr "Copia hecha el %1$s, antes de la migración de la versión %2$s a la %3$s (estado: %4$s)."
+
+#, php-format
+msgid "Copy of the plugin tables made before the migration: %1$d tables, %2$d rows."
+msgstr "Copia de las tablas del plugin hecha antes de la migración: %1$d tablas, %2$d filas."
+
+#, php-format
+msgid "Data exported: %1$d tables, %2$d rows, %3$s bytes in %4$s s."
+msgstr "Datos exportados: %1$d tablas, %2$d filas, %3$s bytes en %4$s s."
+
+msgid "Export file (.jsonl.gz)"
+msgstr "Archivo de exportación (.jsonl.gz)"
+
+msgid "Export the plugin data to a file (also done automatically before uninstalling)"
+msgstr "Exportar los datos del plugin a un archivo (también se hace automáticamente antes de desinstalar)"
+
+#, php-format
+msgid "File: %s"
+msgstr "Archivo: %s"
+
+msgid "Folder of the file (default: files/_plugins/grcmanager/backups)"
+msgstr "Carpeta del archivo (por defecto: files/_plugins/grcmanager/backups)"
+
+msgid "Install the same version first, restore, then update; or use --allow-version-mismatch."
+msgstr "Instale primero la misma versión, restaure y luego actualice; o use --allow-version-mismatch."
+
+msgid "Mode"
+msgstr "Modo"
+
+msgid "No copy of the plugin tables is available."
+msgstr "No hay ninguna copia de las tablas del plugin disponible."
+
+#, php-format
+msgid "Nothing was deleted. Free disk space or make this folder writable, then try again: %s"
+msgstr "No se ha eliminado nada. Libere espacio en disco o haga que esta carpeta sea escribible y vuelva a intentarlo: %s"
+
+msgid "Nothing was written."
+msgstr "No se ha escrito nada."
+
+msgid "Put the plugin tables back as they were before the last migration (simulation unless --apply)"
+msgstr "Devolver las tablas del plugin a su estado anterior a la última migración (simulación sin --apply)"
+
+msgid "Replace"
+msgstr "Reemplazar"
+
+msgid "Restore a plugin data export (simulation unless --apply)"
+msgstr "Restaurar una exportación de los datos del plugin (simulación sin --apply)"
+
+#, php-format
+msgid "Restore done: %d rows written."
+msgstr "Restauración realizada: %d filas escritas."
+
+#, php-format
+msgid "Rollback done. GLPI now asks to update the plugin: update it, or put back the files of version %s."
+msgstr "Vuelta atrás realizada. GLPI pide ahora actualizar el plugin: actualícelo o vuelva a poner los archivos de la versión %s."
+
+msgid "Rows in the copy"
+msgstr "Filas en la copia"
+
+msgid "Rows in the file"
+msgstr "Filas en el archivo"
+
+msgid "Rows replaced"
+msgstr "Filas reemplazadas"
+
+msgid "Rows written"
+msgstr "Filas escritas"
+
+msgid "Simulation only: nothing was written. Run again with --apply to write."
+msgstr "Solo simulación: no se ha escrito nada. Vuelva a ejecutar con --apply para escribir."
+
+#, php-format
+msgid "Table %1$s: columns unknown to the installed version, ignored: %2$s."
+msgstr "Tabla %1$s: columnas desconocidas para la versión instalada, ignoradas: %2$s."
+
+#, php-format
+msgid "Table %s does not exist in the installed version: skipped."
+msgstr "La tabla %s no existe en la versión instalada: omitida."
+
+#, php-format
+msgid "Table %s is not part of the plugin data: file refused."
+msgstr "La tabla %s no forma parte de los datos del plugin: archivo rechazado."
+
+msgid "Table"
+msgstr "Tabla"
+
+#, php-format
+msgid "Tables created since the copy, to delete: %s"
+msgstr "Tablas creadas desde la copia, a eliminar: %s"
+
+msgid "The copy of the plugin tables made before the previous, failed migration attempt is kept unchanged."
+msgstr "La copia de las tablas del plugin hecha antes del intento de migración anterior, que falló, se conserva sin cambios."
+
+#, php-format
+msgid "The file comes from version %1$s and the installed plugin is version %2$s."
+msgstr "El archivo procede de la versión %1$s y el plugin instalado es la versión %2$s."
+
+#, php-format
+msgid "The plugin data was exported before uninstalling to %s."
+msgstr "Los datos del plugin se exportaron antes de la desinstalación a %s."
+
+msgid "The plugin is not installed: install it (and activate it) before restoring."
+msgstr "El plugin no está instalado: instálelo (y actívelo) antes de restaurar."
+
+msgid "This file was not written by the GRC Manager plugin."
+msgstr "Este archivo no fue escrito por el plugin GRC Manager."
+
+#, php-format
+msgid "To restore it after reinstalling the plugin: %s"
+msgstr "Para restaurarlos tras reinstalar el plugin: %s"
+
+#, php-format
+msgid "Uninstallation refused: the plugin data could not be exported (%s)."
+msgstr "Desinstalación rechazada: no se pudieron exportar los datos del plugin (%s)."
+
+#, php-format
+msgid "Warning: %s"
+msgstr "Aviso: %s"
+
+msgid "Write the data (without this option, only a simulation is made)"
+msgstr "Escribir los datos (sin esta opción, solo se hace una simulación)"
