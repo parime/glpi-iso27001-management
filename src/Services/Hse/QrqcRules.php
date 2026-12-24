@@ -203,7 +203,7 @@ final class QrqcRules
             self::STATE_ALERT       => ['color' => 'orange', 'icon' => 'ti-alert-triangle'],
             self::STATE_SAFE        => ['color' => 'green', 'icon' => 'ti-circle-check'],
             self::STATE_TO_VALIDATE => ['color' => 'secondary', 'icon' => 'ti-help-circle'],
-            default                 => ['color' => 'light', 'icon' => ''],
+            default                 => ['color' => 'secondary', 'icon' => 'ti-calendar'],
         };
     }
 

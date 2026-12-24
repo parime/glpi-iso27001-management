@@ -32,7 +32,7 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 0;
+    border: 2px solid currentcolor;
     border-radius: 4px;
     font-weight: 700;
     cursor: default;
@@ -45,6 +45,11 @@ button.grc-qrqc-day {
 button.grc-qrqc-day:focus-visible {
     outline: 3px solid var(--tblr-primary, #206bc4);
     outline-offset: 2px;
+}
+
+.grc-qrqc-future {
+    border-style: dashed;
+    color: var(--tblr-body-color, #1d273b);
 }
 
 .grc-qrqc-week {

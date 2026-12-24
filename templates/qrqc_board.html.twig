@@ -77,12 +77,12 @@
                                     <input type="hidden" name="day" value="{{ cell.date }}">
                                     <input type="hidden" name="is_safe" value="{{ cell.state == 'safe' ? 0 : 1 }}">
                                     <button type="submit" name="validate_day" value="1"
-                                       class="grc-qrqc-day bg-{{ cell.style.color }} text-white{{ cell.in_week ? ' grc-qrqc-week' : '' }}"
+                                       class="grc-qrqc-day bg-{{ cell.style.color }}-subtle text-{{ cell.style.color }}-emphasis{{ cell.in_week ? ' grc-qrqc-week' : '' }}"
                                        title="{{ cell.label }} - {{ cell.state == 'safe' ? __('click to cancel', 'grcmanager') : __('click to validate a safe day', 'grcmanager') }}"
                                        aria-label="{{ cell.label }} - {{ cell.state == 'safe' ? __('click to cancel', 'grcmanager') : __('click to validate a safe day', 'grcmanager') }}">{{ cell.day }}</button>
                                  </form>
                               {% else %}
-                                 <span class="grc-qrqc-day bg-{{ cell.style.color }}{{ cell.state in ['future'] ? ' text-muted' : ' text-white' }}{{ cell.in_week ? ' grc-qrqc-week' : '' }}" title="{{ cell.label }}" aria-label="{{ cell.label }}">{{ cell.day }}</span>
+                                 <span class="grc-qrqc-day {{ cell.state == 'future' ? 'grc-qrqc-future' : 'bg-' ~ cell.style.color ~ '-subtle text-' ~ cell.style.color ~ '-emphasis' }}{{ cell.in_week ? ' grc-qrqc-week' : '' }}" title="{{ cell.label }}" aria-label="{{ cell.label }}">{{ cell.day }}</span>
                               {% endif %}
                            </div>
                         {% endfor %}
