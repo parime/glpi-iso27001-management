@@ -56,7 +56,8 @@ final class SecNumCloudCatalogDefaults
     public const PERSPECTIVES = [self::PERSPECTIVE_PROVIDER, self::PERSPECTIVE_CUSTOMER];
 
     /**
-     * @var array<string, array{fr: string, en: string}> Chapitre du référentiel => intitulé résumé.
+     * @var array<int|string, array{fr: string, en: string}> Chapitre du référentiel => intitulé résumé
+     *     (clés numériques, donc int en PHP).
      */
     public const CHAPTERS = [
         '5' => [
@@ -1162,7 +1163,7 @@ final class SecNumCloudCatalogDefaults
     /**
      * Regroupements de la perspective.
      *
-     * @return array<string, array{fr: string, en: string}>
+     * @return array<int|string, array{fr: string, en: string}>
      */
     public static function chapters(string $perspective): array
     {
