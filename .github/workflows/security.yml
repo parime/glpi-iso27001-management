@@ -25,13 +25,15 @@ concurrency:
 
 jobs:
   security:
-    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@v1.15.5
+    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@v1.15.6
     with:
       plugin-key: grcmanager
       # Contrôles lourds (vrai GLPI : onglets et notifications, intégration en français, mise à
-      # jour, parcours des pages) seulement si la PR touche autre chose que la documentation ; tout
-      # tourne sur les push (main, dev) et les publications. Même liste que le job detect de ci.yml.
-      heavy-paths: '* !docs/* !changes/* !*.md !*.png !*.jpg !*.jpeg !*.gif !*.svg !*.webp'
+      # jour, parcours des pages) seulement si la PR touche autre chose que la documentation : liste
+      # blanche commune @documentation (.md de la racine, docs/, captures, fragments de CHANGELOG,
+      # fiche du catalogue grcmanager.xml), sauf docs/INTEGRATION*.md et docs/tutorial/ que les tests
+      # lisent. Tout autre fichier, push, lancement manuel : tout tourne. Même liste que ci.yml.
+      heavy-paths: '@documentation docs/INTEGRATION*.md docs/tutorial/'
       # Charte commune bloquante : licence, en-têtes, documentation et langues conformes (#655, #660).
       charter-mode: error
       seed-command: php plugins/grcmanager/tests/security/setup.php
