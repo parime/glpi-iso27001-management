@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Lifecycle;
 
+use GlpiPlugin\Grcmanager\ActiveFleet;
 use GlpiPlugin\Grcmanager\Services\Cve\FirmwareInventory;
 use GlpiPlugin\Grcmanager\Services\ServerManagement\BmcFirmwareInventory;
 
@@ -332,6 +333,9 @@ final class EndOfLifeInventory
         }
         if ($only !== null) {
             $criteria["{$itemTable}.id"] = $only[1];
+        } else {
+            // Issue #1818 : parc actif ; la vue Sécurité 360° d'un seul actif n'est pas filtrée.
+            $criteria = ActiveFleet::restrict($criteria, $itemTable);
         }
 
         return $criteria;
