@@ -23,3 +23,14 @@ n'est saisi deux fois.
 7. **Actions** (gris) : **Nouvelle action** crée une non-conformité rattachée à ISO 45001 (problème,
    action, responsable, échéance) ; **Suivre** une non-conformité existante l'ajoute au tableau. Chaque
    action avance en quatre étapes jusqu'à l'**efficacité vérifiée** ; les retards sont signalés.
+8. **État d'esprit** (violet) : à la fin de la réunion, chacun touche un des cinq visages, l'un après
+   l'autre sur le même écran. Le vote est **anonyme** : seul le visage est gardé. La moyenne de la
+   semaine est comparée à celle de la semaine précédente.
+9. **Animer la réunion** : **Démarrer la réunion** lance le chronomètre ; la zone en cours est
+   encadrée, le tableau passe seul à la suivante avec un signal sonore (4, 3, 3, 3 et 2 minutes, à
+   changer dans les réglages du tableau). **Plein écran** et **Thème sombre** facilitent l'affichage
+   sur un grand écran d'atelier.
+10. **Clôturer la réunion** enregistre la date, la durée (remplie par le chronomètre), l'animateur
+    et le nombre de présents. **Compte rendu de la semaine** ouvre une page à imprimer, à enregistrer
+    en PDF ou à télécharger en HTML : c'est la trace de la consultation et de la participation des
+    travailleurs (ISO 45001, 5.4) et du suivi des actions.
