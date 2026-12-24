@@ -50,14 +50,14 @@ objects:
         depth: 2
         parent_urn: urn:example:risk:req_node:fictive:gov
         ref_id: GOV.1
-        name: Security policy
+        name: Zeta fictive alpha
         description: A security policy is approved.
         annotation: Review it every year.
         threats:
           - urn:example:risk:threat:fictive:t-1
         translations:
           fr:
-            name: Politique de sécurité
+            name: Politique fictive approuvée
             description: Une politique de sécurité est approuvée.
       - urn: urn:example:risk:req_node:fictive:gov-1-a
         assessable: true

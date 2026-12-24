@@ -78,7 +78,7 @@ final class CisoAssistantLibraryTest extends TestCase
 
         $policy = $parsed['rows'][0];
         $this->assertSame('GOV Governance', $policy['theme']);
-        $this->assertSame('Security policy', $policy['title']);
+        $this->assertSame('Zeta fictive alpha', $policy['title']);
         $this->assertSame("A security policy is approved.\n\nReview it every year.", $policy['description']);
         $this->assertSame('urn:example:risk:req_node:fictive:gov-1', $policy['oscal_id']);
         $this->assertSame([], $policy['annex_a']);
@@ -113,7 +113,7 @@ final class CisoAssistantLibraryTest extends TestCase
         $parsed = CisoAssistantLibrary::parseFramework(self::fixture('fictive-framework.yaml'), self::annexA(), 'fr');
 
         $this->assertSame('Référentiel de sécurité fictif', $parsed['library']['name']);
-        $this->assertSame('Politique de sécurité', $parsed['rows'][0]['title']);
+        $this->assertSame('Politique fictive approuvée', $parsed['rows'][0]['title']);
         $this->assertSame('GOV Gouvernance', $parsed['rows'][0]['theme']);
         // Le copyright d'origine fait foi : jamais remplacé par une traduction.
         $this->assertSame('Fictive Org, licence CC BY 4.0 (test data)', $parsed['library']['copyright']);
