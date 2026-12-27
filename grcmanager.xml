@@ -950,12 +950,13 @@ Every screen explains what it is for and what is expected. Optional frameworks a
         </fr>
     </tags>
     <screenshots>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/08-risk-list-with-badges.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/10-control-list.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/19-audit-saved.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/25-nonconformity-closed.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/33-supplierrisk-list-with-badges.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/37-training-completion-recorded.png</screenshot>
-        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/tutorial/41-dashboard-default-isms.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/catalogue/01-tableau-de-bord-rssi.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/catalogue/02-cartographie-des-risques.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/catalogue/03-declaration-applicabilite.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/catalogue/04-normes-et-referentiels.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/catalogue/05-incident-de-securite-delais.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/catalogue/06-vulnerabilites-du-parc.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/catalogue/07-mes-politiques.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/parime/glpi-iso27001-management/main/docs/screenshots/catalogue/08-connecteur-sentinelone-multi-sites.png</screenshot>
     </screenshots>
 </root>

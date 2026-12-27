@@ -34,7 +34,7 @@
       <div class="row g-3 mb-3">
          <div class="col-md-6">
             <div class="border rounded p-3 h-100">
-               <h5 class="mb-2"><i class="ti ti-chart-dots me-1"></i>{{ __('Likelihood', 'grcmanager') }}</h5>
+               <h2 class="h5 mb-2"><i class="ti ti-chart-dots me-1"></i>{{ __('Likelihood', 'grcmanager') }}</h2>
                <div class="mb-1">
                   <span class="badge bg-red-subtle text-red-emphasis me-1">{{ __('Losses: %d', 'grcmanager')|format(assessment.losses) }}</span>
                   <span class="badge bg-orange-subtle text-orange-emphasis me-1">{{ __('Near misses: %d', 'grcmanager')|format(assessment.near_misses) }}</span>
@@ -52,7 +52,7 @@
          </div>
          <div class="col-md-6">
             <div class="border rounded p-3 h-100">
-               <h5 class="mb-2"><i class="ti ti-coin me-1"></i>{{ __('Impact', 'grcmanager') }}</h5>
+               <h2 class="h5 mb-2"><i class="ti ti-coin me-1"></i>{{ __('Impact', 'grcmanager') }}</h2>
                <div class="mb-1">
                   <span class="badge bg-red-subtle text-red-emphasis me-1">{{ __('Largest loss: %s', 'grcmanager')|format(assessment.max_loss_text) }}</span>
                   <span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ __('Total losses: %s', 'grcmanager')|format(assessment.total_loss_text) }}</span>
@@ -76,7 +76,7 @@
       </div>
 
       <div class="border rounded p-3 mb-3" id="grc-loss-event-ale">
-         <h5 class="mb-2"><i class="ti ti-calculator me-1"></i>{{ __('Annual loss expectancy', 'grcmanager') }}</h5>
+         <h2 class="h5 mb-2"><i class="ti ti-calculator me-1"></i>{{ __('Annual loss expectancy', 'grcmanager') }}</h2>
          {% if assessment.ale_text is not empty %}
             <div class="mb-1">
                <span class="badge bg-red-subtle text-red-emphasis fs-4">{{ __('%s per year', 'grcmanager')|format(assessment.ale_text) }}</span>

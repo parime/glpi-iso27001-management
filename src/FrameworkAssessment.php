@@ -28,6 +28,8 @@ use GlpiPlugin\Grcmanager\Services\Compliance\FrameworkCatalogMeasures;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Cra\CraRules;
 use GlpiPlugin\Grcmanager\Services\Dashboard\PilotageCards;
 use GlpiPlugin\Grcmanager\Services\Dl125\Dl125CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Recyf\RecyfCatalogDefaults;
@@ -240,7 +242,54 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($dl125);
         }
 
+        // Issue #1809 : Cyber Resilience Act, exigences de l'Annexe I évaluées pour chaque produit.
+        $cra = self::craMeasures();
+        if ($cra !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::CRA]] = [
+                'key'   => FrameworkSelection::CRA,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($cra);
+        }
+
         return $builtin + $custom;
+    }
+
+    /**
+     * Issue #1809 : exigences de l'Annexe I du CRA de chaque produit du registre visible, une mesure
+     * par couple (produit, exigence) : conforme = mise en œuvre, partiel = en cours ; preuve = un
+     * document joint au produit choisi pour l'exigence. Null quand le référentiel est désactivé, que
+     * le droit manque ou qu'aucun produit n'est enregistré.
+     *
+     * @return list<array<string, mixed>>|null
+     */
+    private static function craMeasures(): ?array
+    {
+        $products = CraProduct::products();
+        if ($products === []) {
+            return null;
+        }
+        $labels = CraAssessment::statusLabels();
+        $measures = [];
+        foreach ($products as $product) {
+            $productId = (int) $product['id'];
+            $assessments = CraProduct::assessmentsOf($productId);
+            foreach (CraCatalogDefaults::codes() as $code) {
+                $status = CraRules::sanitizeStatus($assessments[$code]['status'] ?? '');
+                $measures[] = [
+                    'code'                  => $code,
+                    'id'                    => $productId,
+                    'title'                 => $product['name'] . ' - ' . CraCatalogDefaults::title($code),
+                    'url'                   => CraProduct::assessUrl($productId),
+                    'status_label'          => $labels[$status],
+                    'applicable'            => $status !== CraRules::STATUS_NOT_APPLICABLE,
+                    'implementation_status' => CraRules::implementationStatus($status),
+                    'evidence'              => (int) ($assessments[$code]['documents_id'] ?? 0) > 0
+                        ? FrameworkAssessmentRules::EVIDENCE_PROVEN : FrameworkAssessmentRules::EVIDENCE_NONE,
+                ];
+            }
+        }
+
+        return $measures;
     }
 
     /**
@@ -517,6 +566,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::DL125_PT) {
             return Dl125Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::CRA) {
+            return CraProduct::getSearchURL();
         }
         // Référentiel intégré : sa carte sur la page Référentiels (catalogue et correspondance).
         $cards = [

@@ -31,6 +31,8 @@ final class StandardRules
     public const ISO9001 = 'iso9001';
     public const ISO14001 = 'iso14001';
     public const ISO45001 = 'iso45001';
+    /** Issue #1812 : management de l'énergie. */
+    public const ISO50001 = 'iso50001';
     public const TAPA = 'tapa';
     public const GDPR = 'gdpr';
 
@@ -39,6 +41,7 @@ final class StandardRules
         self::ISO27001,
         self::ISO9001,
         self::ISO14001,
+        self::ISO50001,
         self::ISO45001,
         self::TAPA,
         self::GDPR,

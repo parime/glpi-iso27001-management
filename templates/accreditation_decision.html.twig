@@ -17,7 +17,7 @@
    enregistrée avec le document joint), puis trace de la décision. #}
 <div class="card mb-3" id="grc-accreditation-decision">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ __('Accreditation decision', 'grcmanager') }}</h3>
+      <h2 class="card-title h3"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ __('Accreditation decision', 'grcmanager') }}</h2>
       <div class="card-actions">
          <span class="badge {{ state.class }}"><i class="ti {{ state.icon }} me-1" aria-hidden="true"></i>{{ state.label }}</span>
       </div>
@@ -31,7 +31,7 @@
 
       {# 1. Soumission #}
       {% if can_submit %}
-         <h4><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Submit the dossier to the authority', 'grcmanager') }}</h4>
+         <h3 class="h4"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Submit the dossier to the authority', 'grcmanager') }}</h3>
          {% if gaps is not empty %}
             <div class="alert alert-warning" role="status">
                <i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('To complete before submitting the dossier:', 'grcmanager') }}
@@ -48,7 +48,7 @@
       {% endif %}
 
       {% if date_submitted %}
-         <h4><i class="ti ti-file-certificate me-1" aria-hidden="true"></i>{{ __('Submitted dossier', 'grcmanager') }}</h4>
+         <h3 class="h4"><i class="ti ti-file-certificate me-1" aria-hidden="true"></i>{{ __('Submitted dossier', 'grcmanager') }}</h3>
          <ul class="mb-3">
             <li>{{ __('Submitted on %1$s by %2$s', 'grcmanager')|format(date_submitted, people.submitter) }}</li>
             <li>{{ __('Accreditation authority', 'grcmanager') }} : {{ people.authority }}{% if item.authority_title %} ({{ item.authority_title }}){% endif %}</li>
@@ -63,7 +63,7 @@
 
       {# 2. Décision #}
       {% if can_decide %}
-         <h4><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Record the decision', 'grcmanager') }}</h4>
+         <h3 class="h4"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Record the decision', 'grcmanager') }}</h3>
          {% if is_authority %}
             <div class="alert alert-info" role="status"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('You are the accreditation authority: your decision is signed with your GLPI account, with the date and the fingerprint of the frozen dossier.', 'grcmanager') }}</div>
          {% else %}
@@ -105,7 +105,7 @@
 
       {# 3. Trace de la décision #}
       {% if decided %}
-         <h4><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Decision taken', 'grcmanager') }}</h4>
+         <h3 class="h4"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Decision taken', 'grcmanager') }}</h3>
          <ul class="mb-0">
             <li>{{ status_label }}, {{ __('on %s', 'grcmanager')|format(decision_date) }}</li>
             {% if expiry %}<li>{{ __('Valid until %s', 'grcmanager')|format(expiry) }} ({{ _n('%d month', '%d months', item.validity_months, 'grcmanager')|format(item.validity_months) }})</li>{% endif %}

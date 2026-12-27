@@ -35,7 +35,7 @@
 
 {% if pending is not null and pending.is_approver %}
    <div class="card mb-3 border-primary" id="grc-continuity-plan-answer">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-signature me-2" aria-hidden="true"></i>{{ __('Your decision', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-signature me-2" aria-hidden="true"></i>{{ __('Your decision', 'grcmanager') }}</h2></div>
       <div class="card-body">
          <p>{{ __('Version %s awaits your decision. Read the plan (Plan tab or PDF) before answering.', 'grcmanager')|format(pending.version) }}</p>
          <form method="post" action="{{ action }}">
@@ -54,7 +54,7 @@
 <div class="row g-3 mb-3">
    <div class="col-lg-6">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-users me-2" aria-hidden="true"></i>{{ __('Approvers', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-users me-2" aria-hidden="true"></i>{{ __('Approvers', 'grcmanager') }}</h2></div>
          <div class="card-body">
             {% if approvers is empty %}
                <p class="text-danger mb-2"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ __('No approver: choose one on the plan, or set the default approvers of policies in the configuration.', 'grcmanager') }}</p>
@@ -76,7 +76,7 @@
    </div>
    <div class="col-lg-6">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-send me-2" aria-hidden="true"></i>{{ __('Have this plan approved', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-send me-2" aria-hidden="true"></i>{{ __('Have this plan approved', 'grcmanager') }}</h2></div>
          <div class="card-body">
             {% if can_submit %}
                <p class="text-muted">{{ __('Freezes version %s (content and SHA-256 fingerprint, kept in the history and printable) and sends it to the approvers. The content can no longer be changed until their decision.', 'grcmanager')|format(version) }}</p>
@@ -115,7 +115,7 @@
 
 <div class="card">
    <div class="card-header d-flex align-items-center">
-      <h3 class="card-title"><i class="ti ti-history me-2" aria-hidden="true"></i>{{ __('History of versions', 'grcmanager') }}</h3>
+      <h2 class="card-title h3"><i class="ti ti-history me-2" aria-hidden="true"></i>{{ __('History of versions', 'grcmanager') }}</h2>
       <a href="{{ export_url }}" class="btn btn-outline-secondary btn-sm ms-auto"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Print the current plan (PDF)', 'grcmanager') }}</a>
    </div>
    <div class="card-body p-0">

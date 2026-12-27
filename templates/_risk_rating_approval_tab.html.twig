@@ -93,7 +93,7 @@
       <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('A change to the probability or the impact of this risk (initial or residual) is applied only once each validation step has approved it. Until then, the current rating stays in force.', 'grcmanager') }}
     </p>
 
-    <h5 class="mb-2"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Rating change in progress', 'grcmanager') }}</h5>
+    <h2 class="h5 mb-2"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Rating change in progress', 'grcmanager') }}</h2>
     {% if pending %}
       <div class="border rounded p-3 mb-3" id="grc-risk-rating-pending">
         <div class="mb-2">
@@ -155,7 +155,7 @@
       </p>
     {% endif %}
 
-    <h5 class="mb-2"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('History of the rating changes', 'grcmanager') }}</h5>
+    <h2 class="h5 mb-2"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('History of the rating changes', 'grcmanager') }}</h2>
     {% if history is empty %}
       <p class="text-muted mb-0">{{ __('No closed request yet.', 'grcmanager') }}</p>
     {% else %}

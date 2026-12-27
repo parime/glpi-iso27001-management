@@ -28,7 +28,7 @@
       {% if coverage.uncovered is empty %}
          <div class="text-muted"><i class="ti ti-circle-check text-green me-1"></i>{{ __('All assets have the required document.', 'grcmanager') }}</div>
       {% else %}
-         <h4>{{ __('Assets without the required document', 'grcmanager') }}</h4>
+         <h2 class="h4">{{ __('Assets without the required document', 'grcmanager') }}</h2>
          <p class="text-muted small">{{ __('Each link opens the asset\'s Documents tab, to attach the document.', 'grcmanager') }}</p>
          <ul class="list-inline">
             {% for asset in coverage.uncovered %}<li class="list-inline-item mb-1"><a class="badge bg-red-lt" href="{{ asset.url }}">{{ asset.name }}</a></li>{% endfor %}
