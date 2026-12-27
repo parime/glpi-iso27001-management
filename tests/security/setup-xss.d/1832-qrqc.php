@@ -2,7 +2,8 @@
 
 /**
  * Issue #1832 : tableau QRQC piégé (équipe, unité de travail, indicateur, unité, commentaire) et objectif de
- * la semaine piégé, sur la liste, la fiche et le tableau de la semaine du 1er janvier 2020.
+ * la semaine et commentaire de réunion piégés, sur la liste, la fiche, le tableau de la semaine du
+ * 1er janvier 2020 et son compte rendu.
  */
 
 $update('qrqcboards', [
@@ -13,3 +14,4 @@ $update('qrqcboards', [
     'comment'   => $canary,
 ], (int) $ids['qrqc_board_A']);
 $update('qrqcgoals', ['name' => mb_substr($canary, 0, 255)], (int) $ids['qrqc_goal_A']);
+$update('qrqcmeetings', ['comment' => $canary], (int) $ids['qrqc_meeting_A']);

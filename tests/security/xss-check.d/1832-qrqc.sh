@@ -19,4 +19,6 @@ check "front/qrqcboard.php" "$BASE/plugins/grcmanager/front/qrqcboard.php"
 check "fiche d'un tableau QRQC" "$BASE/plugins/grcmanager/front/qrqcboard.form.php?id=$(id qrqc_board_A)"
 check "tableau QRQC de la semaine" \
   "$BASE/plugins/grcmanager/front/qrqcboard.view.php?id=$(id qrqc_board_A)&week=2020-W01"
+check "compte rendu QRQC de la semaine" \
+  "$BASE/plugins/grcmanager/front/qrqcboard.report.php?id=$(id qrqc_board_A)&week=2020-W01"
 xss_standards_1508 iso27001 gdpr

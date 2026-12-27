@@ -70,5 +70,12 @@
          </div>
       {% endif %}
    {% endif %}
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-alarm me-1" aria-hidden="true"></i>{{ __('Meeting timer', 'grcmanager') }}</h4>
+      <div class="form-hint">{{ __('Minutes given to each zone during the meeting (1 to 30). The timer moves to the next zone by itself and rings at the end of each one.', 'grcmanager') }}</div>
+   </div>
+   {% for label, minutes in zones %}
+      {{ fields.numberField('zone_minutes[' ~ loop.index0 ~ ']', minutes, label, {'min': 1, 'max': 30}) }}
+   {% endfor %}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
 {% endblock %}

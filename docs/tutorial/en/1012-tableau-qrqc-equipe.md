@@ -22,3 +22,14 @@ board uses what the plugin already knows: nothing is entered twice.
 7. **Actions** (grey): **New action** creates a nonconformity attached to ISO 45001 (problem, action,
    person in charge, due date); **Follow** adds an existing nonconformity to the board. Each action
    moves through four steps up to **effectiveness verified**; late actions are flagged.
+8. **State of mind** (purple): at the end of the meeting, everyone taps one of the five faces, one
+   after the other on the same screen. The vote is **anonymous**: only the face is kept. The average
+   of the week is compared with the previous week.
+9. **Run the meeting**: **Start the meeting** starts the timer; the current zone is outlined and the
+   board moves to the next one by itself with a sound signal (4, 3, 3, 3 and 2 minutes, to change in
+   the settings of the board). **Full screen** and **Dark theme** help on a large screen on the shop
+   floor.
+10. **Close the meeting** records the date, the duration (filled in by the timer), the facilitator and
+    the number of people present. **Report of the week** opens a page to print, save as PDF or
+    download as HTML: it is the evidence of the consultation and participation of workers
+    (ISO 45001, 5.4) and of the follow-up of actions.
