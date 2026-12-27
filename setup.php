@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.119.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.120.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -247,7 +247,12 @@ function plugin_init_grcmanager(): void
     // Issue #1026 : classes bg-X-subtle / text-X-emphasis des couleurs nommées de Tabler (orange,
     // blue, green...), absentes de GLPI et de Tabler. Chargée sur toutes les pages, car les badges
     // GRC apparaissent aussi dans les onglets des fiches du cœur (tickets, actifs...).
-    $PLUGIN_HOOKS[Hooks::ADD_CSS]['grcmanager'] = ['css/grcmanager.css', 'css/grcmanager-a11y.css'];
+    // Issue #1832 : croix de sécurité et histogramme du tableau QRQC d'équipe.
+    $PLUGIN_HOOKS[Hooks::ADD_CSS]['grcmanager'] = [
+        'css/grcmanager.css',
+        'css/grcmanager-a11y.css',
+        'css/grcmanager-qrqc.css',
+    ];
     // Issue #1076 : messages annoncés aux lecteurs d'écran (zones role=status et role=alert, filtres
     // des listes), sur toutes les pages pour les onglets GRC des fiches du cœur.
     $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js'];

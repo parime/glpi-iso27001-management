@@ -64,6 +64,7 @@ final class PilotageCardsTest extends TestCase
                 'SOC 2' => null, 'AI Act' => null, 'HDS' => null,
                 'MonServiceSécurisé' => null, 'ETSI EN 319 401' => null, 'SCF' => null,
                 'NIS2 2024/2690' => null, 'ISO 27017' => null, 'ISO 27018' => null,
+                'ISO 20000-1' => null,
             ],
             PilotageCards::frameworkRates([])
         );

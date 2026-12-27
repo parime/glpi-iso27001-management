@@ -1,0 +1,63 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1824 : rapport des données d'une personne dans GLPI (droit d'accès, RGPD article 15), joint à
+   la demande d'exercice des droits. Voir DataSubjectExecution::attachAccessReport(). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+<style>
+  .grc-muted { color: #6c757d; font-size: 8px; }
+  .grc-cell { word-break: break-word; }
+</style>
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Person concerned', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ subject }}</td></tr>
+  <tr><td>{{ __('Request', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ request.fields['name'] }}</td></tr>
+  <tr><td>{{ __('Exported by', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ generated_by }}</td></tr>
+  {% for category in data.categories %}
+    <tr><td>{{ category.label }}</td><td class="grcmanager-pdf-summary-number">{{ category.count }}</td></tr>
+  {% endfor %}
+</table>
+<p class="grc-muted">{{ __('Data found in GLPI in the entities of the person who exported it. At most %d lines per category; the full count is given above.', 'grcmanager')|format(data.limit) }}</p>
+
+{% for category in data.categories %}
+  <h2>{{ category.label }}</h2>
+  {% if category.key == 'account' %}
+    {# Fiche : une ligne par champ renseigné, plus lisible qu'un tableau trop large. #}
+    <table class="grcmanager-pdf-table">
+      <tbody>
+        {% for field, value in category.rows|first %}
+          {% if value is not null and value != '' %}
+            <tr><th>{{ labels[field] ?? field }}</th><td class="grc-cell">{{ value }}</td></tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  {% elseif category.rows is not empty %}
+    {% set columns = category.rows|first|keys %}
+    <table class="grcmanager-pdf-table">
+      <thead>
+        <tr>{% for column in columns %}<th>{{ labels[column] ?? column }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in category.rows %}
+          <tr>{% for column in columns %}<td class="grc-cell">{{ row[column] is iterable ? row[column]|json_encode : row[column] }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if category.truncated %}
+      <p class="grc-muted">{{ __('Only the first %1$d of %2$d lines are listed.', 'grcmanager')|format(category.rows|length, category.count) }}</p>
+    {% endif %}
+  {% endif %}
+{% endfor %}
