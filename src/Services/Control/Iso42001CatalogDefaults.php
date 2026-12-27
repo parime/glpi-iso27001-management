@@ -44,7 +44,7 @@ final class Iso42001CatalogDefaults
     ];
 
     /** Modules du plugin qu'un groupe peut citer (liens résolus par front/referentiels.php). */
-    public const MODULES = ['riskcatalog', 'risks', 'dpia', 'processing', 'incidents', 'suppliers'];
+    public const MODULES = ['riskcatalog', 'risks', 'dpia', 'processing', 'incidents', 'suppliers', 'aitools'];
 
     /**
      * Groupe de l'Annexe A => thème, objet résumé par ce projet (fr, en), mesures de l'Annexe A
@@ -76,7 +76,7 @@ final class Iso42001CatalogDefaults
                 . 'et compétences.',
             'en'      => 'List the resources of each AI system: data, tools, computing power and skills.',
             'annex_a' => ['A.5.9', 'A.6.3'],
-            'modules' => [],
+            'modules' => ['aitools'],
         ],
         'A.5' => [
             'theme'   => 'system',
