@@ -1,0 +1,83 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1809 : fiche d'un produit du Cyber Resilience Act : synthèse de l'évaluation, champs, puis
+   preuves déjà tenues par le plugin (SBOM et VEX de l'application liée, signalement, support). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if summary %}
+      <div class="col-12 mb-3" id="grc-cra-product-summary">
+         <span class="badge {{ summary.rate_class }} me-1"><i class="ti ti-gauge me-1" aria-hidden="true"></i>
+            {% if summary.assessed > 0 %}{{ __('Annex I compliance: %s %%', 'grcmanager')|format(summary.rate) }}{% else %}{{ __('Annex I not assessed yet', 'grcmanager') }}{% endif %}</span>
+         <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('%1$d of %2$d requirements assessed', 'grcmanager')|format(summary.assessed, summary.total) }}</span>
+         <span class="badge {{ summary.support.class }} me-1"><i class="ti {{ summary.support.icon }} me-1" aria-hidden="true"></i>{{ summary.support.label }}</span>
+         <a class="small ms-1" href="{{ assess_url }}"><i class="ti ti-arrow-right me-1" aria-hidden="true"></i>{{ __('Assess the Annex I requirements', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': true,
+      'add_field_html': hints.hint(__('The product you place on the EU market: software, connected device, mobile application...', 'grcmanager')),
+   }) }}
+   {{ fields.textField('product_version', item.fields['product_version'], __('Version'), {
+      'add_field_html': hints.hint(__('Version placed on the market, as in its SBOM.', 'grcmanager')),
+   }) }}
+   {% if show_appliances %}
+      {{ fields.dropdownField('Appliance', 'appliances_id', item.fields['appliances_id'], _n('Appliance', 'Appliances', 1), {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('Its "SBOM and VEX" tab holds the software bill of materials and the VEX statements used as evidence.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if show_software %}
+      {{ fields.dropdownField('Software', 'softwares_id', item.fields['softwares_id'], _n('Software', 'Software', 1), {
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Owner', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-bug me-1" aria-hidden="true"></i>{{ __('Vulnerability handling', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dateField('support_end_date', item.fields['support_end_date'], __('End of the support period', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Date until which users receive security updates, as announced to them.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('vulnerability_contact', item.fields['vulnerability_contact'], __('Vulnerability reporting contact', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Address where anyone can report a vulnerability of the product, e.g. security@example.com or a web form.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('cvd_policy_url', item.fields['cvd_policy_url'], __('Coordinated disclosure policy', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Address of the published policy, starting with https://.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
+
+   {% if evidence is not empty %}
+      <div class="col-12 mt-3" id="grc-cra-product-evidence">
+         <h4 class="mb-2"><i class="ti ti-file-certificate me-1" aria-hidden="true"></i>{{ __('Evidence already in GRC', 'grcmanager') }}</h4>
+         <ul class="list-unstyled mb-0">
+            {% for key, link in evidence %}
+               <li class="mb-1">
+                  {% if link.state == 'ok' %}<i class="ti ti-circle-check text-success me-1" aria-hidden="true"></i>
+                  {% elseif link.state == 'warning' %}<i class="ti ti-alert-triangle text-warning me-1" aria-hidden="true"></i>
+                  {% else %}<i class="ti ti-circle-x text-danger me-1" aria-hidden="true"></i>{% endif %}
+                  {% if link.url %}<a href="{{ link.url }}">{{ link.label }}</a>{% else %}{{ link.label }}{% endif %}
+               </li>
+            {% endfor %}
+         </ul>
+      </div>
+   {% endif %}
+{% endblock %}

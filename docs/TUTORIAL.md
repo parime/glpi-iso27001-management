@@ -5954,32 +5954,38 @@ l'organisme par rapport aux seuils de la directive européenne.
 La carte **Usages énergétiques significatifs sans relevé depuis 12 mois** peut être ajoutée au
 tableau de bord.
 
-### Étape 195 : Exécuter une demande d'accès ou d'effacement (RGPD) dans GLPI
+### Étape 195 : Évaluer ses produits au regard du Cyber Resilience Act
 
-Une demande d'exercice des droits suit son délai dans le registre ; l'onglet **Exécution dans
-GLPI** de la demande aide à la traiter.
+Le Cyber Resilience Act (règlement (UE) 2024/2847) s'applique aux fabricants de produits comportant
+des éléments numériques : logiciels, objets connectés, applications vendues dans l'Union européenne.
+Le signalement des vulnérabilités activement exploitées et des incidents graves s'applique depuis le
+11 septembre 2026 ; toutes les autres obligations, dont les exigences essentielles de l'Annexe I,
+s'appliquent à partir du 11 décembre 2027.
 
-1. Ouvrez la demande, onglet **Exécution dans GLPI**. Vérifiez l'identité de la personne, puis
-   choisissez son **Compte GLPI** et enregistrez. Si elle n'a pas de compte, il n'y a rien à faire
-   dans GLPI.
-2. Le cadre **Où la personne apparaît** compte ses données par catégorie, dans les entités de votre
-   session : fiche, tickets, suivis, documents, matériel attribué, réservations, historique, et les
-   enregistrements du plugin (accusés de lecture des politiques, formations...). Chaque lien ouvre
-   le détail.
-3. **Droit d'accès** : **Joindre le rapport (PDF)** ajoute à la demande, onglet Documents, un
-   rapport lisible de ses données ; **Télécharger les données (JSON)** donne le même contenu pour une
-   machine. Ces fichiers contiennent des données personnelles : ne les envoyez qu'à la personne, par
-   un canal sûr.
-4. **Droit à l'effacement** (demande de type « Effacement ») : **Préparer l'anonymisation
-   (aperçu)** montre ce qui sera modifié et ce qui sera gardé, avec la raison. Rien n'est fait à
-   cette étape. Si le compte vient d'un annuaire (LDAP), retirez d'abord la personne de l'annuaire.
-5. Cochez la case de confirmation, et au besoin **Passer aussi la demande à « Répondue »**, puis
-   **Anonymiser le compte**. Les tickets et le matériel gardent leurs liens ; le compte est
-   désactivé et renommé selon le modèle réglé dans **Configuration > Plugins > GRC Manager**, onglet
-   **Personnes**. Un rapport est joint à la demande et l'action est tracée dans le journal d'audit.
+1. Dans la configuration du plugin, onglet **Référentiels**, ouvrez la famille **Réglementations
+   européennes**, cochez **Cyber Resilience Act (UE 2024/2847)**, puis cliquez sur **Enregistrer**.
+2. Ouvrez la page **Référentiels** : la carte du Cyber Resilience Act affiche les échéances (avec
+   le nombre de jours restants) et les 22 exigences de l'Annexe I, avec les mesures de l'Annexe A
+   d'ISO 27001 reliées. Cliquez sur **Évaluer les produits**.
+3. Dans **Réglementations > Produits CRA**, cliquez sur **Ajouter un produit**. Donnez son nom et sa
+   version, liez-le à son **application** de GLPI (celle où vous importez son SBOM et ses
+   déclarations VEX, voir 63), indiquez la fin de sa
+   période de support, l'adresse de signalement des vulnérabilités et l'adresse de la politique de
+   divulgation coordonnée. Vous pouvez aussi partir de l'onglet **Cyber Resilience Act** de
+   l'application ou du logiciel.
+4. Dans l'onglet **Documents** du produit, joignez vos preuves : analyse de risque, rapports de
+   tests de sécurité, politique de divulgation, avis de sécurité publiés.
+5. Dans l'onglet **Évaluation de l'Annexe I**, choisissez pour chaque exigence son statut et la
+   preuve parmi les documents du produit, puis cliquez sur **Enregistrer l'évaluation**. Une
+   exigence des points 2 a) à m) de la partie I peut être **non applicable** si l'analyse de risque
+   du produit le montre : la justification est alors obligatoire. Les exigences de la partie II
+   affichent ce que GRC sait déjà : SBOM importés, déclarations VEX encore « affecté », adresse de
+   signalement et période de support.
+6. Le taux de conformité de chaque produit apparaît dans le registre et l'onglet ; le taux global
+   apparaît dans **Réglementations > Évaluation par référentiel**.
 
-Il faut le droit de modifier la demande ; l'anonymisation exige aussi la suppression définitive
-dans le registre RGPD et le droit de modifier le compte.
+Les exigences sont résumées par ce projet ; seul le texte publié au Journal officiel de l'Union
+européenne fait foi. La correspondance avec l'Annexe A est indicative.
 
 ## 🇬🇧 English
 
@@ -11650,26 +11656,32 @@ organisation stands against the thresholds of the EU directive.
 
 The **Significant energy uses without a reading for 12 months** card can be added to the dashboard.
 
-### Step 195: Carry out an access or erasure request (GDPR) in GLPI
+### Step 195: Assess your products against the Cyber Resilience Act
 
-A data subject request follows its deadline in the register; the **Execution in GLPI** tab of the
-request helps to handle it.
+The Cyber Resilience Act (Regulation (EU) 2024/2847) applies to manufacturers of products with
+digital elements: software, connected devices, applications sold in the European Union. Reporting
+actively exploited vulnerabilities and severe incidents has applied since 11 September 2026; every
+other obligation, including the essential requirements of Annex I, applies from 11 December 2027.
 
-1. Open the request, **Execution in GLPI** tab. Check the identity of the person, then choose their
-   **GLPI account** and save. If they have no account, there is nothing to do in GLPI.
-2. The **Where the person appears** frame counts their data by category, in the entities of your
-   session: account, tickets, followups, documents, assigned equipment, reservations, history, and
-   the records of the plugin (policy acknowledgements, training...). Each link opens the details.
-3. **Right of access**: **Attach the report (PDF)** adds to the request, Documents tab, a readable
-   report of their data; **Download the data (JSON)** gives the same content for a machine. These
-   files contain personal data: send them only to the person, by a secure channel.
-4. **Right to erasure** (request of type "Erasure"): **Prepare the anonymization (preview)** shows
-   what will be changed and what will be kept, with the reason. Nothing is done at this step. If the
-   account comes from a directory (LDAP), remove the person from the directory first.
-5. Tick the confirmation box, and if needed **Also set the request to "Answered"**, then
-   **Anonymize the account**. The tickets and the equipment keep their links; the account is
-   disabled and renamed according to the model set in **Setup > Plugins > GRC Manager**, **People**
-   tab. A report is attached to the request and the action is recorded in the audit log.
+1. In the plugin configuration, **Frameworks** tab, open the **European regulations** family, tick
+   **Cyber Resilience Act (UE 2024/2847)**, then click **Save**.
+2. Open the **Reference frameworks** page: the Cyber Resilience Act card shows the deadlines (with
+   the number of days left) and the 22 requirements of Annex I, with the linked ISO 27001 Annex A
+   controls. Click **Assess the products**.
+3. In **Regulations > CRA products**, click **Add a product**. Give its name and version, link it to
+   its GLPI **appliance** (the one where you import its SBOM and VEX statements, see
+   63), give the end of its support period, the
+   vulnerability reporting contact and the address of the coordinated disclosure policy. You can
+   also start from the **Cyber Resilience Act** tab of the appliance or the software.
+4. In the **Documents** tab of the product, attach your evidence: risk assessment, security test
+   reports, disclosure policy, published security advisories.
+5. In the **Annex I assessment** tab, choose the status of each requirement and its evidence among
+   the documents of the product, then click **Save the assessment**. A requirement of part I,
+   points 2 (a) to (m), may be **not applicable** when the risk assessment of the product shows it:
+   the justification is then required. The requirements of part II show what GRC already knows:
+   imported SBOMs, VEX statements still "affected", reporting contact and support period.
+6. The compliance rate of each product appears in the register and the tab; the overall rate appears
+   in **Regulations > Assessment by framework**.
 
-You need the right to update the request; the anonymization also needs the right to permanently
-delete in the GDPR register and the right to update the account.
+The requirements are summarised by this project; only the text published in the Official Journal of
+the European Union is authentic. The mapping to Annex A is indicative.

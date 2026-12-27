@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Services\Control\CisControlsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ControlCrosswalkDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
@@ -93,6 +94,13 @@ final class FrameworkCatalogMeasures
                 Iso27018CatalogDefaults::OBJECTIVES,
                 static fn (string $code): string => $code,
                 $language
+            ),
+            // Issue #1809 : exigences de l'Annexe I du Cyber Resilience Act (export OSCAL, correspondances).
+            FrameworkSelection::CRA          => self::fromEntries(
+                CraCatalogDefaults::REQUIREMENTS,
+                static fn (string $code): string => $code,
+                $language,
+                'title_'
             ),
             FrameworkSelection::ISO22301     => self::fromEntries(
                 Iso22301CatalogDefaults::REQUIREMENTS,
