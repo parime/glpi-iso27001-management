@@ -216,7 +216,7 @@ class EnvironmentalEmergency extends EnvironmentalEmergencyBase
     /**
      * Choix d'un objet lisible du registre $itemtype (entités de la session), avec l'objet déjà lié.
      *
-     * @param class-string<EnvironmentalAspect|CrisisScenario> $itemtype
+     * @param class-string<\CommonDBTM> $itemtype registre lié (Issue #1812 : aussi ceux de l'énergie)
      * @return array<int, string>
      */
     public static function linkChoices(string $itemtype, int $current = 0): array
@@ -249,7 +249,7 @@ class EnvironmentalEmergency extends EnvironmentalEmergencyBase
     /**
      * Nom et adresse d'un objet lié que la session peut lire, null sinon.
      *
-     * @param class-string<EnvironmentalAspect|CrisisScenario> $itemtype
+     * @param class-string<\CommonDBTM> $itemtype registre lié (Issue #1812 : aussi ceux de l'énergie)
      * @return array{name: string, url: string}|null
      */
     public static function linked(string $itemtype, int $id): ?array

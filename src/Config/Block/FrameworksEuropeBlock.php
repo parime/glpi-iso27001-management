@@ -57,6 +57,8 @@ final class FrameworksEuropeBlock extends FrameworkFamilyBlock
             FrameworkSelection::NIS2_2690,
             FrameworkSelection::DORA,
             FrameworkSelection::AI_ACT,
+            // Issue #1809 : Cyber Resilience Act, évalué par produit.
+            FrameworkSelection::CRA,
         ];
     }
 

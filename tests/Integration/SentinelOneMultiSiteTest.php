@@ -112,7 +112,7 @@ final class SentinelOneMultiSiteTest extends GrcmanagerIntegrationTestCase
 
     public function testEachSiteKeepsItsRowsAndAFailingSiteDoesNotStopTheOthers(): void
     {
-        $head = $this->connection('Siège', self::BASE, MockSentinelOne::VIEWER_TOKEN);
+        $head = $this->connection('Site Paris', self::BASE, MockSentinelOne::VIEWER_TOKEN);
         $branch = $this->connection('Agence', self::BASE2, MockSentinelOne::SITE2_TOKEN);
         $refused = $this->connection('Refusé', 'https://refuse.example.test', 'refused');
         $broken = $this->connection('En panne', 'https://panne.example.test', 'exception');
@@ -165,7 +165,7 @@ final class SentinelOneMultiSiteTest extends GrcmanagerIntegrationTestCase
     {
         $entityA = $this->createTestEntity(0, 'PHPU-1797 site A ' . random_int(1000, 9999));
         $entityB = $this->createTestEntity(0, 'PHPU-1797 site B ' . random_int(1000, 9999));
-        $head = $this->connection('Siège', self::BASE, MockSentinelOne::VIEWER_TOKEN, $entityA);
+        $head = $this->connection('Site Paris', self::BASE, MockSentinelOne::VIEWER_TOKEN, $entityA);
         $branch = $this->connection('Agence', self::BASE2, MockSentinelOne::SITE2_TOKEN, $entityB);
 
         SentinelOneAlert::synchronizeAll($this->clients());
@@ -197,10 +197,10 @@ final class SentinelOneMultiSiteTest extends GrcmanagerIntegrationTestCase
         self::assertStringNotContainsString($row['api_token'], $encoded);
 
         // Clé vide : gardée. Case d'effacement : effacée, et la connexion n'est plus prête.
-        $saved = SentinelOneConnections::save($id, 'Siège', self::BASE, '', false, 0, true);
+        $saved = SentinelOneConnections::save($id, 'Site Paris', self::BASE, '', false, 0, true);
         self::assertSame([], array_intersect_key($saved['changes'], ['api_token' => 0]));
         self::assertTrue(SentinelOneConnections::isConfigured((array) SentinelOneConnections::find($id)));
-        $saved = SentinelOneConnections::save($id, 'Siège', self::BASE, '', true, 0, true);
+        $saved = SentinelOneConnections::save($id, 'Site Paris', self::BASE, '', true, 0, true);
         self::assertSame('changed', $saved['changes']['api_token']);
         self::assertFalse(SentinelOneConnections::isConfigured((array) SentinelOneConnections::find($id)));
         self::assertFalse(SentinelOneConfig::isEnabled());
@@ -270,7 +270,7 @@ final class SentinelOneMultiSiteTest extends GrcmanagerIntegrationTestCase
         $branchComputer = (int) (new Computer())->add([
             'name' => 'PC-AGENCE-' . $suffix, 'serial' => 'SN-FICTIF-AG-01', 'entities_id' => 0,
         ]);
-        $head = $this->connection('Siège', self::BASE, MockSentinelOne::VIEWER_TOKEN);
+        $head = $this->connection('Site Paris', self::BASE, MockSentinelOne::VIEWER_TOKEN);
         $branch = $this->connection('Agence', self::BASE2, MockSentinelOne::SITE2_TOKEN);
         SentinelOneAlert::synchronizeAll($this->clients());
 
@@ -279,7 +279,7 @@ final class SentinelOneMultiSiteTest extends GrcmanagerIntegrationTestCase
         ));
         $all = EndpointVulnerability::pageData(false, false, []);
         self::assertNotNull($all);
-        self::assertSame([$branch => 'Agence', $head => 'Siège'], $all['sites']);
+        self::assertSame([$branch => 'Agence', $head => 'Site Paris'], $all['sites']);
         self::assertSame(0, $all['site']);
         self::assertContains($headComputer, $computers($all));
         self::assertContains($branchComputer, $computers($all));

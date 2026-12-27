@@ -28,11 +28,11 @@ use GlpiPlugin\Grcmanager\Install\EnvironmentalIndicatorTables;
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalAspectRules as AspectRules;
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalIndicatorRules as Rules;
 use GlpiPlugin\Grcmanager\Traits\Iso14001ScopedTrait;
+use GlpiPlugin\Grcmanager\Traits\MeasuredIndicatorTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
 use Html;
 use Location;
 use Log;
-use Session;
 
 /**
  * Issue #1506 (lot 3) : indicateurs de performance environnementale rattachés aux objectifs
@@ -53,6 +53,7 @@ use Session;
 class EnvironmentalIndicator extends EnvironmentalIndicatorBase
 {
     use Iso14001ScopedTrait;
+    use MeasuredIndicatorTrait;
     use QualityRegisterTrait;
 
     public const RIGHTNAME = SectionRights::ENVIRONMENT;
@@ -70,9 +71,6 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
 
     /** Plus grande valeur reprise dans les mesures d'un objectif (colonne decimal(10,2)). */
     private const OBJECTIVE_MAX = 99999999.99;
-
-    /** Nouvelle valeur datée apportée par le dernier ajout ou la dernière modification. */
-    private bool $newMeasure = false;
 
     public static function getTable($classname = null)
     {
@@ -186,14 +184,8 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
             return self::refuse(__('Name the indicator.', 'grcmanager'));
         }
         $merged = $input + ($isAdd ? [] : $this->fields);
-        $errors = [
-            Rules::ERROR_MEASURE_FUTURE     => __('The date of the measurement cannot be in the future.', 'grcmanager'),
-            Rules::ERROR_VALUE_WITHOUT_DATE => __('Give the date of the measurement with its value.', 'grcmanager'),
-            Rules::ERROR_DATE_WITHOUT_VALUE => __('Give the value of the measurement with its date.', 'grcmanager'),
-            Rules::ERROR_OUT_OF_RANGE       => __('This value is too large.', 'grcmanager'),
-        ];
         $error = Rules::error($merged, CalibrationPlan::today());
-        $message = $error !== '' ? $errors[$error] : $this->unreadableLinkMessage($input, [
+        $message = $error !== '' ? self::measurementErrors()[$error] : $this->unreadableLinkMessage($input, [
             self::ASPECT_FK      => [
                 EnvironmentalAspect::class,
                 __('Choose an environmental aspect you can view.', 'grcmanager'),
@@ -205,39 +197,7 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
         if ($message !== '') {
             return self::refuse($message);
         }
-        $this->newMeasure = $this->isNewMeasure($merged, $isAdd);
-        if ($this->newMeasure && !$isAdd) {
-            $input['previous_value'] = Rules::number($this->fields['last_value'] ?? null);
-        }
-        $input['next_measure_date'] = Rules::nextMeasure(
-            Rules::date($merged['last_measure_date'] ?? null),
-            Rules::months($merged['measure_months'] ?? null)
-        );
-        $input['target_reached'] = Rules::targetReached($merged);
-
-        return $input;
-    }
-
-    /**
-     * Une valeur datée arrive-t-elle (ajout avec une valeur, ou valeur ou date changée) ?
-     *
-     * @param array<string, mixed> $merged
-     */
-    private function isNewMeasure(array $merged, bool $isAdd): bool
-    {
-        $value = Rules::number($merged['last_value'] ?? null);
-        $date = Rules::date($merged['last_measure_date'] ?? null);
-        if ($value === null || $date === null) {
-            return false;
-        }
-        if ($isAdd) {
-            return true;
-        }
-        $before = Rules::number($this->fields['last_value'] ?? null);
-
-        return $date !== Rules::date($this->fields['last_measure_date'] ?? null)
-            || $before === null
-            || abs($before - $value) >= 0.0005;
+        return $this->withMeasure($input, $merged, $isAdd);
     }
 
     /**
@@ -248,84 +208,12 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
      */
     private static function cleanInput(array $input, bool $isAdd): array
     {
-        foreach (['name' => 255, 'unit' => 64] as $field => $length) {
-            if (array_key_exists($field, $input)) {
-                $input[$field] = mb_substr(trim((string) $input[$field]), 0, $length);
-            }
-        }
         if ($isAdd || array_key_exists('area', $input)) {
             $input['area'] = Rules::area($input['area'] ?? '');
         }
-        if ($isAdd || array_key_exists('direction', $input)) {
-            $input['direction'] = Rules::direction($input['direction'] ?? '');
-        }
-        if ($isAdd || array_key_exists('measure_months', $input)) {
-            $input['measure_months'] = Rules::months($input['measure_months'] ?? null);
-        }
-        foreach (['baseline_value', 'target_value', 'last_value'] as $field) {
-            if (array_key_exists($field, $input)) {
-                $input[$field] = Rules::number($input[$field]);
-            }
-        }
-        foreach (['baseline_date', 'last_measure_date'] as $field) {
-            if (array_key_exists($field, $input)) {
-                $input[$field] = Rules::date($input[$field]);
-            }
-        }
         $links = [self::ASPECT_FK, self::OBJECTIVE_FK, 'locations_id', 'users_id_owner', 'nonconformities_id'];
-        foreach (array_intersect($links, array_keys($input)) as $field) {
-            $input[$field] = AspectRules::id($input[$field]);
-        }
-        // Calculés à chaque enregistrement, jamais saisis.
-        unset($input['previous_value'], $input['next_measure_date'], $input['target_reached']);
 
-        return $input;
-    }
-
-    public function post_addItem()
-    {
-        $this->addObjectiveMeasurement();
-    }
-
-    public function post_updateItem($history = true)
-    {
-        $this->addObjectiveMeasurement();
-    }
-
-    /**
-     * Nouvelle valeur : ajoutée aux mesures de l'objectif lié si la session peut modifier cet objectif
-     * (mêmes contrôles que la saisie d'une mesure depuis l'objectif).
-     */
-    private function addObjectiveMeasurement(): void
-    {
-        if (!$this->newMeasure) {
-            return;
-        }
-        $this->newMeasure = false;
-        $objectiveId = (int) ($this->fields[self::OBJECTIVE_FK] ?? 0);
-        $value = Rules::number($this->fields['last_value'] ?? null);
-        $objective = new Objective();
-        if (
-            $objectiveId <= 0 || $value === null || abs($value) > self::OBJECTIVE_MAX
-            || !$objective->getFromDB($objectiveId) || !$objective->can($objectiveId, UPDATE)
-        ) {
-            return;
-        }
-        $added = (new ObjectiveMeasurement())->add([
-            'plugin_grcmanager_objectives_id' => $objectiveId,
-            'measurement_date'                => (string) $this->fields['last_measure_date'],
-            'value'                           => round($value, 2),
-            'comment'                         => sprintf(
-                __('Environmental indicator: %s', 'grcmanager'),
-                (string) $this->fields['name']
-            ),
-        ]);
-        if ($added) {
-            Session::addMessageAfterRedirect(htmlescape(sprintf(
-                __('Measurement added to the objective %s.', 'grcmanager'),
-                (string) $objective->fields['title']
-            )));
-        }
+        return self::cleanMeasureInput($input, $isAdd, ['baseline_date', 'last_measure_date'], $links);
     }
 
     // ------------------------------------------------------------------
@@ -585,19 +473,12 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
     public static function getSpecificValueToDisplay($field, $values, array $options = [])
     {
         $value = is_array($values) ? ($values[$field] ?? '') : $values;
-        if ($field === 'target_reached') {
-            if ($value === null || $value === '') {
-                return '';
-            }
-            $state = (int) $value === 1 ? Rules::STATE_ON_TARGET : Rules::STATE_OFF_TARGET;
-
-            return self::badge(self::stateLabels()[$state], Rules::stateStyle($state));
+        $shown = self::measureValueToDisplay((string) $field, $value);
+        if ($shown !== null) {
+            return $shown;
         }
         if ($field === 'area') {
             return htmlescape(self::areaLabels()[Rules::area($value)]);
-        }
-        if ($field === 'direction') {
-            return htmlescape(self::directionLabels()[Rules::direction($value)]);
         }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
@@ -617,14 +498,7 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
             return array_fill_keys($keys, 0);
         }
         $table = self::getTable();
-        $today = CalibrationPlan::today();
-        $counts = [
-            'total'        => self::countIn($table, []),
-            'never'        => self::countIn($table, ['last_measure_date' => null]),
-            'overdue'      => self::countIn($table, ['next_measure_date' => ['<', $today]]),
-            'off_target'   => self::countIn($table, ['target_reached' => 0, 'next_measure_date' => ['>=', $today]]),
-            'no_objective' => self::countIn($table, [self::OBJECTIVE_FK => 0]),
-        ];
+        $counts = self::measureCounts() + ['no_objective' => self::countIn($table, [self::OBJECTIVE_FK => 0])];
         $aspects = EnvironmentalAspect::getTable();
         $counts['uncovered'] = EnvironmentalAspect::canView() ? self::countIn($aspects, [
             'is_significant' => 1,
@@ -638,20 +512,6 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
         ]) : 0;
 
         return $counts;
-    }
-
-    /** @param array<int|string, mixed> $where */
-    private static function countIn(string $table, array $where): int
-    {
-        global $DB;
-
-        $row = $DB->request([
-            'COUNT' => 'cpt',
-            'FROM'  => $table,
-            'WHERE' => array_merge($where, EntityPerimeter::criteria($table)),
-        ])->current();
-
-        return (int) ($row['cpt'] ?? 0);
     }
 
     /** Encadré de la liste : mesures à faire, cibles non atteintes, sans objectif, aspects non suivis. */
@@ -669,37 +529,13 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
         ]);
     }
 
-    /** Liste des indicateurs jamais mesurés (pas de prochaine mesure) ou en retard. */
-    public static function dueUrl(): string
+    protected static function objectiveMeasurementComment(): string
     {
-        return self::getSearchURL() . '?' . http_build_query([
-            'reset'    => 'reset',
-            'criteria' => [
-                ['field' => self::SEARCH_NEXT, 'searchtype' => 'contains', 'value' => 'NULL'],
-                [
-                    'link'  => 'OR', 'field' => self::SEARCH_NEXT, 'searchtype' => 'lessthan',
-                    'value' => CalibrationPlan::today(),
-                ],
-            ],
-        ]);
+        return __('Environmental indicator: %s', 'grcmanager');
     }
 
-    /**
-     * Carte « Indicateurs environnementaux à mesurer » : jamais mesurés ou en retard. Vide sans le
-     * droit de la rubrique, l'accès à ISO 14001 ou la norme active.
-     *
-     * @param array<string, mixed> $params
-     * @return array<string, mixed>
-     */
-    public static function measuresDueCard(array $params = []): array
+    protected static function measuresDueLabel(): string
     {
-        $counts = self::indicators();
-
-        return [
-            'number' => $counts['never'] + $counts['overdue'],
-            'url'    => self::canView() ? self::dueUrl() : '',
-            'label'  => $params['label'] ?? __('Environmental indicators to measure', 'grcmanager'),
-            'icon'   => 'ti ti-chart-line',
-        ];
+        return __('Environmental indicators to measure', 'grcmanager');
     }
 }

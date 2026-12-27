@@ -376,6 +376,10 @@
     footer: __('Source: Regulation (EU) 2024/1689 as amended, © European Union, EUR-Lex. Article titles are the official ones; obligations are summarised and the mapping to ISO 27001 Annex A is indicative, both made by this project. Only the version published in the Official Journal of the EU is authentic.', 'grcmanager'),
   }) }}
 {% endif %}
+{# Issue #1809 : Cyber Resilience Act, échéances et exigences de l'Annexe I évaluées par produit. #}
+{% if cra is not null %}
+  {{ include('@grcmanager/referentiels_cra_card.html.twig', {cra: cra}) }}
+{% endif %}
 {# Issue #599 : ReCyF de l'ANSSI, mesures de la transposition française de NIS2. #}
 {% if recyf is not null %}
   {{ include('@grcmanager/referentiels_recyf_card.html.twig', {recyf: recyf}) }}
