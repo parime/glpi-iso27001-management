@@ -15,6 +15,16 @@
 {# Issue #621 : en tête du registre des systèmes d'IA : nombre par catégorie de risque (liens vers la
    liste filtrée), non approuvés, revues en retard, puis systèmes à revoir ou à compléter. #}
 {% set i = indicators %}
+{# Issue #1825 : outils d'IA repérés sur le parc et absents du registre ou refusés. #}
+{% if detected and (detected.undeclared > 0 or detected.refused > 0) %}
+   <div class="alert alert-warning d-flex align-items-center mb-3" role="status" id="grc-ai-system-detected">
+      <i class="ti ti-radar-2 me-2" aria-hidden="true"></i>
+      <div>
+         {{ __('AI tools found on the computers: %1$d not declared, %2$d refused but still installed.', 'grcmanager')|format(detected.undeclared, detected.refused) }}
+         <a href="{{ detected.url }}" class="ms-1">{{ __('See the detected AI usages', 'grcmanager') }}</a>
+      </div>
+   </div>
+{% endif %}
 <div class="row g-3 mb-3">
    <div class="col-lg-6">
       <div class="card h-100" id="grc-ai-system-categories">

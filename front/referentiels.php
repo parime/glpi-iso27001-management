@@ -239,6 +239,8 @@ $moduleClasses = [
     'accessreviews'    => AccessReview::class,
     'policies'         => Policy::class,
     'trainings'        => Training::class,
+    // Issue #1825 : usages d'IA repérés sur le parc (AI Act art. 26, ISO/IEC 42001 A.4).
+    'aitools'          => \GlpiPlugin\Grcmanager\AiToolUsage::class,
 ];
 /**
  * @param list<string> $keys
