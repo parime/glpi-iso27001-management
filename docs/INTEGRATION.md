@@ -66,7 +66,7 @@ Lus dans `$item->fields` après le contrôle de droit sur l'objet.
 |---|---|
 | `Risk` | `id`, `entities_id`, `title`, `users_id`, `risk_level`, `residual_level` |
 | `SupplierRisk` | `id`, `entities_id`, `title`, `suppliers_id`, `risk_level`, `users_id` |
-| `Control` | `id`, `code` |
+| `Control` | `id`, `code`, `applicability`, `implementation_status` |
 | `ControlTest` | `id`, `plugin_grcmanager_controls_id`, `test_date`, `result` |
 | `BusinessProcess` | `id`, `entities_id`, `name`, `users_id`, `groups_id`, `businesscriticities_id`, `plugin_grcmanager_businessprocesscategories_id`, `mtpd_hours`, `rto_hours`, `rpo_hours` |
 | `BusinessProcessCategory` | `id`, `name`, `comment` |
@@ -91,6 +91,48 @@ Seules les clés sont stables. Les libellés sont traduits et peuvent changer : 
   `Risk::getRiskLevels()`. `residual_level` est vide tant que le risque résiduel n'est pas évalué.
 - **Résultats de test** (`result` de `ControlTest`) : `effective`, `partial`, `ineffective`.
   Source : `Services\Control\ControlTestRules::RESULTS` et les clés de `ControlTest::getResults()`.
+- **Applicabilité d'une mesure** (`applicability` de `Control`, depuis l'issue #1848) :
+  `yes`, `no`, `partial`. Source : les clés de `Control::getApplicabilities()`.
+- **État de mise en œuvre d'une mesure** (`implementation_status` de `Control`, depuis l'issue #1848) :
+  `not_started`, `in_progress`, `implemented`, `verified`. Source : les clés de
+  `Control::getImplementationStatuses()`.
+
+## Applicabilité et mise en œuvre d'une mesure (SoA)
+
+Après `$control->can($id, READ)` sur un `Control` (qui charge la mesure, comme
+`$control->getFromDB($id)`), deux champs de `$control->fields` décrivent la ligne de la déclaration
+d'applicabilité. Pour une liste, vérifiez `Control::canView()`, lisez les mesures avec les méthodes
+de la classe (`find()`), puis gardez seulement celles pour lesquelles `can($id, READ)` est vrai.
+
+`applicability` : la mesure est-elle retenue ?
+
+| Valeur | Signification |
+|---|---|
+| `yes` | applicable : la mesure est retenue en entier (valeur par défaut d'une mesure jamais revue) |
+| `partial` | partiellement applicable : une partie de la mesure est exclue, avec une justification |
+| `no` | non applicable : la mesure est exclue de la SoA, avec une justification |
+
+Une justification est obligatoire pour `partial` et `no` : la classe refuse l'enregistrement sans
+elle. Ces deux valeurs comptent comme des exclusions (`Services\Control\SoaSelectionRules::isExclusion()`).
+
+`implementation_status` : où en est la mise en œuvre ?
+
+| Valeur | Signification |
+|---|---|
+| `not_started` | non commencée (valeur par défaut) |
+| `in_progress` | en cours de mise en œuvre |
+| `implemented` | mise en œuvre, sans preuve d'efficacité à jour |
+| `verified` | mise en œuvre et vérifiée par le dernier test d'efficacité (`ControlTest`) |
+
+GRC Manager fait évoluer seul `implemented` et `verified` : un test `effective` (validé s'il attend
+une relecture) fait passer une mesure `implemented` à `verified` ; un test `partial` ou `ineffective`,
+ou un test suivant en retard, la ramène à `implemented`. Une mesure `not_started` ou `in_progress`
+ne change jamais d'état par un test.
+
+Ainsi, une mesure `no` est « non applicable », alors qu'une mesure `yes` ou `partial` encore
+`not_started` est applicable mais « non couverte ». Les deux champs sont indépendants : lisez
+toujours les deux. Comme le reste de la page, tout changement de ces champs ou de ces valeurs est
+annoncé dans le `CHANGELOG.md`.
 
 ## Continuité d'activité : RTO, RPO et DMIA d'un processus
 
