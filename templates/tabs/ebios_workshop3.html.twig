@@ -30,7 +30,7 @@
 
 <p class="text-muted">{{ __('Attackers often go through a supplier or a partner. Rate your stakeholders to see which ones are the most exposed, then describe how each retained risk source could reach a feared event.', 'grcmanager') }}</p>
 
-<h3><i class="ti ti-topology-star-3 me-1"></i>{{ __('Stakeholders of the ecosystem', 'grcmanager') }}</h3>
+<h2 class="h3"><i class="ti ti-topology-star-3 me-1"></i>{{ __('Stakeholders of the ecosystem', 'grcmanager') }}</h2>
 
 {% if can_edit %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3">
@@ -152,7 +152,7 @@
   </div>
 {% endif %}
 
-<h3><i class="ti ti-route me-1"></i>{{ __('Strategic scenarios', 'grcmanager') }}</h3>
+<h2 class="h3"><i class="ti ti-route me-1"></i>{{ __('Strategic scenarios', 'grcmanager') }}</h2>
 
 {% if sources is empty or events is empty %}
   <div class="alert alert-info">

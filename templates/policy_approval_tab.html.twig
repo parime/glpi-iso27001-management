@@ -60,7 +60,7 @@
 <div class="row g-3 mb-3">
    <div class="col-lg-6">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-users me-2"></i>{{ __('Designated approvers', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-users me-2"></i>{{ __('Designated approvers', 'grcmanager') }}</h2></div>
          <div class="card-body">
             {% if approvers is empty %}
                <p class="text-danger mb-2"><i class="ti ti-alert-circle me-1"></i>{{ __('No approver designated: choose them below or in the configuration.', 'grcmanager') }}</p>
@@ -106,7 +106,7 @@
    </div>
    <div class="col-lg-6">
       <div class="card h-100">
-         <div class="card-header"><h3 class="card-title"><i class="ti ti-send me-2"></i>{{ __('Have this policy approved', 'grcmanager') }}</h3></div>
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-send me-2"></i>{{ __('Have this policy approved', 'grcmanager') }}</h2></div>
          <div class="card-body">
             {% if can_submit %}
                <p class="text-muted">{{ __('Freezes version %s into a dated PDF (kept in GLPI documents with its SHA-256 fingerprint) and sends it to the approvers. The content can no longer be modified until their decision; the policy becomes "Approved" only once the rule is met.', 'grcmanager')|format(version) }}</p>
@@ -149,7 +149,7 @@
 
 <div class="card">
    <div class="card-header d-flex align-items-center">
-      <h3 class="card-title"><i class="ti ti-history me-2"></i>{{ __('Approval history', 'grcmanager') }}</h3>
+      <h2 class="card-title h3"><i class="ti ti-history me-2"></i>{{ __('Approval history', 'grcmanager') }}</h2>
       {% if history is not empty %}
          <a href="{{ export_url }}" class="btn btn-outline-secondary btn-sm ms-auto"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Export the history (PDF)', 'grcmanager') }}</a>
       {% endif %}

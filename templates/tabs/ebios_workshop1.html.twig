@@ -59,7 +59,7 @@
   <div class="card mb-3">
     <div class="card-header py-2 d-flex align-items-center gap-2">
       <i class="ti ti-diamond text-blue"></i>
-      <h3 class="card-title mb-0">{{ value.name }}</h3>
+      <h2 class="card-title h3 mb-0">{{ value.name }}</h2>
       {% if processes[value.plugin_grcmanager_businessprocesses_id] is defined and value.plugin_grcmanager_businessprocesses_id %}
         <span class="badge bg-secondary-lt">{{ processes[value.plugin_grcmanager_businessprocesses_id] }}</span>
       {% endif %}
@@ -76,7 +76,7 @@
       {% if value.description %}<p class="text-muted">{{ value.description }}</p>{% endif %}
       <div class="row g-3">
         <div class="col-lg-7">
-          <h4><i class="ti ti-alert-triangle me-1"></i>{{ __('Feared events', 'grcmanager') }}</h4>
+          <h3 class="h4"><i class="ti ti-alert-triangle me-1"></i>{{ __('Feared events', 'grcmanager') }}</h3>
           {% for event in value.events %}
             <div class="d-flex align-items-start gap-2 mb-2">
               <span class="badge {{ severity_classes[event.severity]|default('bg-secondary-lt') }}">{{ severities[event.severity]|default(event.severity) }}</span>
@@ -114,7 +114,7 @@
           {% endif %}
         </div>
         <div class="col-lg-5">
-          <h4><i class="ti ti-server me-1"></i>{{ __('Supporting assets', 'grcmanager') }}</h4>
+          <h3 class="h4"><i class="ti ti-server me-1"></i>{{ __('Supporting assets', 'grcmanager') }}</h3>
           {% for support in value.supports %}
             <div class="d-flex align-items-center gap-2 mb-1">
               <i class="ti {{ support.itemtype ? 'ti-link' : 'ti-tag' }} text-muted"></i>
@@ -156,7 +156,7 @@
         {# Issue #1372 : données métier que recouvre la valeur (registre de la continuité). #}
         {% set bd = value.business_data %}
         <div class="border-top pt-3 mt-3">
-          <h4><i class="ti ti-file-database me-1"></i>{{ _n('Business data', 'Business data', 2, 'grcmanager') }}</h4>
+          <h3 class="h4"><i class="ti ti-file-database me-1"></i>{{ _n('Business data', 'Business data', 2, 'grcmanager') }}</h3>
           <div class="d-flex flex-wrap gap-2 mb-2">
             {% for data in bd.data %}
               <span class="badge bg-azure-lt d-inline-flex align-items-center gap-1 py-1">
