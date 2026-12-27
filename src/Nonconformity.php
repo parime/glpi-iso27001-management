@@ -271,6 +271,8 @@ class Nonconformity extends NonconformityBase
         PhysicalSecurityCheck::unlinkFinding($this->getID());
         MaturityAssessment::unlinkFinding($this->getID());
         AdSecurityAudit::unlinkFinding($this->getID());
+        // Issue #1832 : plus suivie par les tableaux QRQC d'équipe.
+        QrqcBoard::forgetNonconformity((int) $this->getID());
     }
 
     /**
