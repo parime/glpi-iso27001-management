@@ -1,0 +1,98 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812 : fiche d'un usage énergétique (ISO 50001, 6.3) : usage, énergie et consommation
+   estimée, significativité et raison, variables et personnes, revue énergétique, non-conformité liée.
+   Voir EnergyUse::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if not is_new %}
+      <div class="col-12 mb-2 d-flex flex-wrap gap-2 align-items-center">
+         <span class="badge bg-{{ state_style.color }}-subtle text-{{ state_style.color }}-emphasis fs-4"><i class="ti {{ state_style.icon }} me-1" aria-hidden="true"></i>{{ state_label }}</span>
+         {% if next_review %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-calendar me-1" aria-hidden="true"></i>{{ __('Next review by %s', 'grcmanager')|format(next_review) }}</span>
+         {% endif %}
+         {% if indicator_url %}
+            <a class="btn btn-outline-primary btn-sm" href="{{ indicator_url }}"><i class="ti ti-chart-line me-1" aria-hidden="true"></i>{{ __('Follow this use with an indicator', 'grcmanager') }}</a>
+         {% endif %}
+         {% if action_url %}
+            <a class="btn btn-outline-primary btn-sm" href="{{ action_url }}"><i class="ti ti-checklist me-1" aria-hidden="true"></i>{{ __('Plan an action for this use', 'grcmanager') }}</a>
+         {% endif %}
+         {% if reading_url %}
+            <a class="btn btn-outline-primary btn-sm" href="{{ reading_url }}"><i class="ti ti-meter-cube me-1" aria-hidden="true"></i>{{ __('Enter a consumption reading', 'grcmanager') }}</a>
+         {% endif %}
+         {% if recent_kwh != '' %}
+            <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-meter-cube me-1" aria-hidden="true"></i>{{ __('Readings of the last 12 months: %s kWh', 'grcmanager')|format(recent_kwh) }}</span>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-bolt me-1" aria-hidden="true"></i>{{ use_label }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], use_label, {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. main server room, heating of building A, lighting of the warehouse, delivery vans.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('energy_type', item.fields['energy_type'], energies, __('Energy', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('use_category', item.fields['use_category'], uses, __('Type of use', 'grcmanager')) }}
+   {{ fields.textField('annual_consumption', item.fields['annual_consumption'], __('Estimated annual consumption (kWh)', 'grcmanager'), {
+      'add_field_html': hints.hint(consumption_tj != '' ? __('About %s TJ per year.', 'grcmanager')|format(consumption_tj) : __('An estimate is enough: invoices, meter readings or the power of the equipment multiplied by its running hours.', 'grcmanager')),
+   }) }}
+   {% if can_locations %}
+      {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], location_label, {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('The site, building or room of GLPI where the energy is used, such as the server room.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Responsible for the energy use', 'grcmanager'), {
+      'right': 'all',
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-zoom-check me-1" aria-hidden="true"></i>{{ __('Energy review', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.checkboxField('is_significant', item.fields['is_significant'], __('Significant energy use', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Your organisation decides, with its own criteria, which uses are significant: usually those that weigh heavily in the consumption or that can be clearly improved.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('significance_reason', item.fields['significance_reason'], reasons, __('Why significant', 'grcmanager')) }}
+   {{ fields.textareaField('relevant_variables', item.fields['relevant_variables'], __('Relevant variables', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What makes the consumption change: outside temperature, production volume, occupancy, opening hours, number of servers.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('people_involved', item.fields['people_involved'], __('People whose work affects this use', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('E.g. maintenance technicians, IT operations, site managers, drivers.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('improvement_opportunities', item.fields['improvement_opportunities'], __('Ideas for improvement', 'grcmanager'), {
+      'full_width': true,
+   }) }}
+   {{ fields.dateField('last_review_date', item.fields['last_review_date'], __('Last review', 'grcmanager')) }}
+   {{ fields.numberField('review_months', item.fields['review_months'], __('Review every (months)', 'grcmanager'), {
+      'min': 1,
+      'max': max_months,
+      'add_field_html': hints.hint(__('12 months by default.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {
+      'full_width': true,
+   }) }}
+
+   {% if not is_new %}
+      {{ include('@grcmanager/_energy_nonconformity.html.twig', {'clause': '6.3'}) }}
+   {% endif %}
+{% endblock %}

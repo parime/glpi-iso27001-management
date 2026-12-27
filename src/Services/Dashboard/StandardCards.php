@@ -53,6 +53,7 @@ final class StandardCards
     public const SCOPED = [
         StandardRules::ISO9001,
         StandardRules::ISO14001,
+        StandardRules::ISO50001,
         StandardRules::ISO45001,
         StandardRules::TAPA,
         StandardRules::GDPR,
