@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$s, %2$d min, facilitator %3$s, %4$d people present"
+msgstr "%1$s, %2$d min, facilitator %3$s, %4$d people present"
+
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minute"
+msgstr[1] "%d minutes"
+
+msgid "Anonymous vote: only the face chosen is recorded, never who voted. Several people can vote one after the other on the same screen."
+msgstr "Anonymous vote: only the face chosen is recorded, never who voted. Several people can vote one after the other on the same screen."
+
+#, php-format
+msgid "Average: %1$s out of 5 (%2$d votes)"
+msgstr "Average: %1$s out of 5 (%2$d votes)"
+
+msgid "Back to the board"
+msgstr "Back to the board"
+
+msgid "Bad"
+msgstr "Bad"
+
+#, php-format
+msgid "Better than the previous week (%s)"
+msgstr "Better than the previous week (%s)"
+
+msgid "Change the durations"
+msgstr "Change the durations"
+
+msgid "Close the meeting"
+msgstr "Close the meeting"
+
+msgid "Dark theme"
+msgstr "Dark theme"
+
+msgid "Download (HTML)"
+msgstr "Download (HTML)"
+
+msgid "Duration (minutes)"
+msgstr "Duration (minutes)"
+
+msgid "End of the meeting"
+msgstr "End of the meeting"
+
+msgid "Evidence of the consultation and participation of workers (ISO 45001, clause 5.4) and of monitoring and improvement (ISO 9001, clauses 9.1 and 10.3)."
+msgstr "Evidence of the consultation and participation of workers (ISO 45001, clause 5.4) and of monitoring and improvement (ISO 9001, clauses 9.1 and 10.3)."
+
+msgid "Facilitator"
+msgstr "Facilitator"
+
+msgid "Filled in by the timer when it runs."
+msgstr "Filled in by the timer when it runs."
+
+msgid "Full screen"
+msgstr "Full screen"
+
+msgid "Meeting"
+msgstr "Meeting"
+
+msgid "Meeting timer"
+msgstr "Meeting timer"
+
+msgid "Meetings"
+msgstr "Meetings"
+
+msgid "Meetings of the week"
+msgstr "Meetings of the week"
+
+msgid "Minutes given to each zone during the meeting (1 to 30). The timer moves to the next zone by itself and rings at the end of each one."
+msgstr "Minutes given to each zone during the meeting (1 to 30). The timer moves to the next zone by itself and rings at the end of each one."
+
+msgid "Next zone"
+msgstr "Next zone"
+
+msgid "No indicator followed."
+msgstr "No indicator followed."
+
+msgid "No meeting closed this week."
+msgstr "No meeting closed this week."
+
+msgid "No objective this week."
+msgstr "No objective this week."
+
+msgid "No vote this week."
+msgstr "No vote this week."
+
+msgid "Only a meeting of the current week can be closed."
+msgstr "Only a meeting of the current week can be closed."
+
+msgid "Only the current week can receive votes."
+msgstr "Only the current week can receive votes."
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "People present"
+msgstr "People present"
+
+msgid "Print or save as PDF"
+msgstr "Print or save as PDF"
+
+msgid "QRQC report"
+msgstr "QRQC report"
+
+msgid "Record the meeting"
+msgstr "Record the meeting"
+
+#, php-format
+msgid "Report generated on %s."
+msgstr "Report generated on %s."
+
+msgid "Report of the week"
+msgstr "Report of the week"
+
+#, php-format
+msgid "Same as the previous week (%s)"
+msgstr "Same as the previous week (%s)"
+
+msgid "So-so"
+msgstr "So-so"
+
+msgid "Start the meeting"
+msgstr "Start the meeting"
+
+msgid "State of mind"
+msgstr "State of mind"
+
+msgid "Thank you, your vote is recorded without your name."
+msgstr "Thank you, your vote is recorded without your name."
+
+msgid "The date, the time and you, as facilitator, are recorded with the meeting."
+msgstr "The date, the time and you, as facilitator, are recorded with the meeting."
+
+msgid "Very bad"
+msgstr "Very bad"
+
+msgid "Very good"
+msgstr "Very good"
+
+#, php-format
+msgid "Week %1$d of %2$d"
+msgstr "Week %1$d of %2$d"
+
+#, php-format
+msgid "Worse than the previous week (%s)"
+msgstr "Worse than the previous week (%s)"
+
+#, php-format
+msgid "previous week: %s"
+msgstr "previous week: %s"
