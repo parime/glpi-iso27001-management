@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
@@ -145,6 +146,9 @@ final class PilotageCards
                 => Iso27017CatalogDefaults::objectivesForControl($code) !== []],
             'ISO 27018'    => [FrameworkSelection::ISO27018, static fn (string $code): bool
                 => Iso27018CatalogDefaults::objectivesForControl($code) !== []],
+            // Issue #1810 : services IT, correspondance indicative de ce projet.
+            'ISO 20000-1'  => [FrameworkSelection::ISO20000, static fn (string $code): bool
+                => Iso20000CatalogDefaults::requirementsForControl($code) !== []],
         ];
     }
 
