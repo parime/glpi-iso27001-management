@@ -1395,9 +1395,9 @@ msgstr ""
 "per la corrispondenza."
 
 msgid ""
-"A CPE identifier as reported by the NVD for this product (e.g. \"cpe:2.3:a:"
-"apache:log4j:*:*:*:*:*:*:*:*\"). Several identifiers can point to the same "
-"product."
+"A CPE identifier as reported by the NVD for this product (e.g. "
+"\"cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*\"). Several identifiers can point "
+"to the same product."
 msgstr ""
 "Un identificatore CPE così come riportato dal NVD per questo prodotto (es. "
 "\"cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*\"). Più identificatori possono "
@@ -3464,8 +3464,8 @@ msgstr "Versioni verificate per esecuzione"
 
 msgid "Pick a suggestion or enter a valid CPE 2.3 (cpe:2.3:a:vendor:product)."
 msgstr ""
-"Scegliere un suggerimento o inserire un CPE 2.3 valido (cpe:2.3:a:fornitore:"
-"prodotto)."
+"Scegliere un suggerimento o inserire un CPE 2.3 valido "
+"(cpe:2.3:a:fornitore:prodotto)."
 
 #, php-format
 msgid "\"%s\" is now watched."
@@ -8356,11 +8356,11 @@ msgstr ""
 "riferimento qui sopra:"
 
 msgid ""
-"Useful evidence formats (to allow in the GLPI document types): .log, .evtx, ."
-"json, .pcap, .eml, .csv, .zip."
+"Useful evidence formats (to allow in the GLPI document "
+"types): .log, .evtx, .json, .pcap, .eml, .csv, .zip."
 msgstr ""
-"Formati di prova utili (da consentire nei tipi di documento di GLPI): .log, ."
-"evtx, .json, .pcap, .eml, .csv, .zip."
+"Formati di prova utili (da consentire nei tipi di documento di "
+"GLPI): .log, .evtx, .json, .pcap, .eml, .csv, .zip."
 
 #, php-format
 msgid "%d evidence(s) checked: all intact."
@@ -14980,8 +14980,8 @@ msgid ""
 "One CSV file per template of the implementing regulation, with the official "
 "column codes (c0010...), as in an xBRL-CSV report package. Closed lists are "
 "written with their official English wording: your reporting tool converts "
-"them into the codes of the EBA taxonomy and adds the package files (report."
-"json, parameters, filing indicators)."
+"them into the codes of the EBA taxonomy and adds the package files "
+"(report.json, parameters, filing indicators)."
 msgstr ""
 "Un file CSV per modello del regolamento di esecuzione, con i codici di "
 "colonna ufficiali (c0010...), come in un pacchetto di segnalazione xBRL-CSV. "
@@ -17207,8 +17207,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI also refuses internal addresses for this plugin: add %s to the constant "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
 msgstr ""
 "Anche GLPI rifiuta gli indirizzi interni per questo plugin: aggiungi %s alla "
 "costante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
@@ -17637,9 +17637,6 @@ msgstr "Valore attuale"
 
 msgid "Risks using it"
 msgstr "Rischi che lo usano"
-
-msgid "New value"
-msgstr "Nuovo valore"
 
 msgid ""
 "The new values that no current value goes to stay available for the next "
@@ -18255,8 +18252,8 @@ msgstr "Impostazioni e corrispondenze"
 
 msgid ""
 "Not enabled: the plugin can show which software, operating systems and "
-"firmwares no longer receive security fixes, from the public site endoflife."
-"date."
+"firmwares no longer receive security fixes, from the public site "
+"endoflife.date."
 msgstr ""
 "Non attivato: il plugin può indicare quali software, sistemi operativi e "
 "firmware non ricevono più correzioni di sicurezza, secondo il sito pubblico "
@@ -18399,8 +18396,8 @@ msgid ""
 "Well-known names are linked automatically (for instance \"Debian GNU/Linux\" "
 "or \"Mozilla Firefox\"). For any other name, add a link: type the name "
 "exactly as GLPI shows it, and the product identifier found in the address of "
-"its page on endoflife.date (for instance \"fortios\" for https://endoflife."
-"date/fortios). Leave the product empty to stop following a name."
+"its page on endoflife.date (for instance \"fortios\" for https://"
+"endoflife.date/fortios). Leave the product empty to stop following a name."
 msgstr ""
 "I nomi noti sono collegati automaticamente (ad esempio «Debian GNU/Linux» o "
 "«Mozilla Firefox»). Per ogni altro nome, aggiungi una corrispondenza: digita "
@@ -20834,9 +20831,9 @@ msgid "Justification of a different result"
 msgstr "Giustificazione di un risultato diverso"
 
 msgid ""
-"Each item of the population is ranked by the SHA-256 fingerprint of \"seed:"
-"identifier\"; the first items of this ranking form the sample. The same "
-"population and the same seed always give the same sample."
+"Each item of the population is ranked by the SHA-256 fingerprint of "
+"\"seed:identifier\"; the first items of this ranking form the sample. The "
+"same population and the same seed always give the same sample."
 msgstr ""
 "Ogni elemento della popolazione è ordinato secondo l'impronta SHA-256 di "
 "«seme:identificativo»; i primi elementi di questa classifica formano il "
@@ -22198,9 +22195,6 @@ msgstr "Tutti gli audit di certificazione"
 
 msgid "Only findings not lifted"
 msgstr "Solo i rilievi non chiusi"
-
-msgid "Export (PDF)"
-msgstr "Esporta (PDF)"
 
 msgid ""
 "No certification audit recorded yet. Create an audit and choose its type "
@@ -30233,8 +30227,8 @@ msgstr ""
 "associata/e."
 
 msgid ""
-"Not saved: the address must start with https:// (for example https://veeam."
-"example.test:9419) and contain no user name or password."
+"Not saved: the address must start with https:// (for example https://"
+"veeam.example.test:9419) and contain no user name or password."
 msgstr ""
 "Non salvato: l'indirizzo deve iniziare con https:// (ad esempio https://"
 "veeam.example.test:9419) e non contenere nome utente né password."
@@ -31252,8 +31246,8 @@ msgstr ""
 "della cartella di output."
 
 msgid ""
-"Run the health check (--healthcheck option), then import the ad_hc_[domain]."
-"xml file (not the HTML file)."
+"Run the health check (--healthcheck option), then import the "
+"ad_hc_[domain].xml file (not the HTML file)."
 msgstr ""
 "Eseguire il controllo di salute (opzione --healthcheck), poi importare il "
 "file ad_hc_[domain].xml (non il file HTML)."
@@ -31536,11 +31530,12 @@ msgid "Imports and changes over time"
 msgstr "Importazioni e cambiamenti nel tempo"
 
 msgid ""
-"In PowerShell, run for example: ./Export-GrcShareAccess.ps1 -Depth 2 -"
-"OutFile shares.csv (Depth: how many folder levels under each share are read)."
+"In PowerShell, run for example: ./Export-GrcShareAccess.ps1 -Depth 2 "
+"-OutFile shares.csv (Depth: how many folder levels under each share are "
+"read)."
 msgstr ""
-"In PowerShell, eseguite ad esempio: ./Export-GrcShareAccess.ps1 -Depth 2 -"
-"OutFile shares.csv (Depth: quanti livelli di cartelle vengono letti sotto "
+"In PowerShell, eseguite ad esempio: ./Export-GrcShareAccess.ps1 -Depth 2 "
+"-OutFile shares.csv (Depth: quanti livelli di cartelle vengono letti sotto "
 "ogni condivisione)."
 
 msgid "New rights"
@@ -32940,8 +32935,8 @@ msgstr ""
 
 msgid ""
 "Users > User roles: create a role of type User with API access limited to "
-"the methods host.get, problem.get, event.get, service.get, sla.get and sla."
-"getsli."
+"the methods host.get, problem.get, event.get, service.get, sla.get and "
+"sla.getsli."
 msgstr ""
 "Utenti > Ruoli utente: creare un ruolo di tipo Utente con accesso all'API "
 "limitato ai metodi host.get, problem.get, event.get, service.get, sla.get e "
@@ -33593,12 +33588,12 @@ msgstr ""
 
 #: templates/share_access.html.twig
 msgid ""
-"Application permissions to grant, with admin consent (read only): Sites.Read."
-"All, Files.Read.All, User.Read.All and GroupMember.Read.All."
+"Application permissions to grant, with admin consent (read only): "
+"Sites.Read.All, Files.Read.All, User.Read.All and GroupMember.Read.All."
 msgstr ""
 "Autorizzazioni dell'applicazione da concedere, con il consenso "
-"dell'amministratore (sola lettura): Sites.Read.All, Files.Read.All, User."
-"Read.All e GroupMember.Read.All."
+"dell'amministratore (sola lettura): Sites.Read.All, Files.Read.All, "
+"User.Read.All e GroupMember.Read.All."
 
 #: templates/share_access.html.twig
 msgid "Microsoft Graph connected"
@@ -38574,11 +38569,11 @@ msgstr ""
 "365 e nulla viene eseguito automaticamente."
 
 msgid ""
-"For the sharing rights, also grant Sites.Read.All, Files.Read.All, User.Read."
-"All and GroupMember.Read.All."
+"For the sharing rights, also grant Sites.Read.All, Files.Read.All, "
+"User.Read.All and GroupMember.Read.All."
 msgstr ""
-"Per i diritti di condivisione, concedere anche Sites.Read.All, Files.Read."
-"All, User.Read.All e GroupMember.Read.All."
+"Per i diritti di condivisione, concedere anche Sites.Read.All, "
+"Files.Read.All, User.Read.All e GroupMember.Read.All."
 
 msgid ""
 "The tenant, the application ID and the client secret are entered in the "
@@ -45188,8 +45183,8 @@ msgid "Automatic import enabled"
 msgstr "Importazione automatica attivata"
 
 msgid ""
-"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-report."
-"dat or lynis.log of Lynis."
+"Choose a results file: XML file of OpenSCAP (XCCDF or ARF), or lynis-"
+"report.dat or lynis.log of Lynis."
 msgstr ""
 "Scegliere un file di risultati: file XML di OpenSCAP (XCCDF o ARF), oppure "
 "lynis-report.dat o lynis.log di Lynis."
@@ -45696,10 +45691,10 @@ msgid ""
 "Sources: the split into loss event frequency and loss magnitude, with "
 "calibrated minimum, most likely and maximum estimates, follows the FAIR "
 "method (The Open Group, Risk Analysis standard O-RA); the return on security "
-"investment follows ENISA, \"Introduction to Return on Security "
-"Investment\" (2012); ISO/IEC 27005 accepts quantitative estimates of "
-"likelihood and consequences. These are estimates to support decisions, not "
-"accounting figures."
+"investment follows ENISA, \"Introduction to Return on Security Investment\" "
+"(2012); ISO/IEC 27005 accepts quantitative estimates of likelihood and "
+"consequences. These are estimates to support decisions, not accounting "
+"figures."
 msgstr ""
 "Fonti: la suddivisione in frequenza degli eventi di perdita e ampiezza della "
 "perdita, con stime calibrate di minimo, più probabile e massimo, segue il "
@@ -46280,8 +46275,9 @@ msgstr ""
 "scanner."
 
 msgid ""
-"Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus ."
-"nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV export."
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report or a Rapid7 InsightVM CSV "
+"export."
 msgstr ""
 "Formato non riconosciuto: importi un rapporto XML di Greenbone (OpenVAS), un "
 "file .nessus di Nessus, un rapporto di scansione XML di Qualys o "
@@ -46799,8 +46795,8 @@ msgid "Wildcard certificate"
 msgstr "Certificato wildcard"
 
 msgid ""
-"data file of the website or of the \"shodan download\" command (.json or ."
-"json.gz, one banner per line)."
+"data file of the website or of the \"shodan download\" command (.json "
+"or .json.gz, one banner per line)."
 msgstr ""
 "file di dati del sito web o del comando «shodan download» (.json o .json.gz, "
 "un banner per riga)."
@@ -46825,8 +46821,8 @@ msgid ""
 "Also azure, gcp or m365 instead of aws. Import the file ending in .ocsf.json "
 "from the output folder."
 msgstr ""
-"Anche azure, gcp o m365 al posto di aws. Importate il file che termina con ."
-"ocsf.json dalla cartella output."
+"Anche azure, gcp o m365 al posto di aws. Importate il file che termina "
+"con .ocsf.json dalla cartella output."
 
 msgid "Back to the cloud findings"
 msgstr "Torna ai rilievi cloud"
@@ -46912,11 +46908,12 @@ msgid "Import a cloud report"
 msgstr "Importa un report cloud"
 
 msgid ""
-"Import the file scoutsuite-report/scoutsuite-results/scoutsuite_results_*."
-"js. It is read as data only: nothing in it is run."
+"Import the file scoutsuite-report/scoutsuite-results/"
+"scoutsuite_results_*.js. It is read as data only: nothing in it is run."
 msgstr ""
-"Importate il file scoutsuite-report/scoutsuite-results/scoutsuite_results_*."
-"js. Viene letto solo come dati: nulla di ciò che contiene viene eseguito."
+"Importate il file scoutsuite-report/scoutsuite-results/"
+"scoutsuite_results_*.js. Viene letto solo come dati: nulla di ciò che "
+"contiene viene eseguito."
 
 msgid ""
 "JSON or JS file, %d MB at most. The file itself is not kept: only the failed "
@@ -47285,8 +47282,8 @@ msgstr "Connessione a Google Workspace riuscita."
 msgid ""
 "Not saved: the Okta domain must be a domain name such as example.okta.com."
 msgstr ""
-"Non salvato: il dominio Okta deve essere un nome di dominio come example."
-"okta.com."
+"Non salvato: il dominio Okta deve essere un nome di dominio come "
+"example.okta.com."
 
 msgid "Okta settings saved."
 msgstr "Impostazioni di Okta salvate."
@@ -47346,8 +47343,8 @@ msgid ""
 "and the administrator address."
 msgstr ""
 "Google ha rifiutato l'account di servizio: verificare la chiave, la delega a "
-"livello di dominio del suo ID client con l'ambito admin.directory.user."
-"readonly e l'indirizzo dell'amministratore."
+"livello di dominio del suo ID client con l'ambito "
+"admin.directory.user.readonly e l'indirizzo dell'amministratore."
 
 msgid ""
 "Access refused by Okta: the API token must belong to an administrator "
@@ -47640,9 +47637,9 @@ msgid ""
 "*). The host field must be a keyword field (host.name in the ECS schema, or "
 "host.keyword)."
 msgstr ""
-"Indici separati da virgole, caratteri jolly consentiti (ad esempio logs-*,"
-"filebeat-*). Il campo dell'host deve essere di tipo keyword (host.name nello "
-"schema ECS, o host.keyword)."
+"Indici separati da virgole, caratteri jolly consentiti (ad esempio logs-"
+"*,filebeat-*). Il campo dell'host deve essere di tipo keyword (host.name "
+"nello schema ECS, o host.keyword)."
 
 msgid ""
 "GLPI runs the search \"| metadata type=hosts index=...\" on these indices "
@@ -51949,9 +51946,9 @@ msgstr ""
 "WindowsDefenderATP, con il consenso dell'amministratore."
 
 msgid ""
-"Access refused by Microsoft Graph: grant the DeviceManagementManagedDevices."
-"Read.All application permission with admin consent; the tenant also needs an "
-"active Intune licence."
+"Access refused by Microsoft Graph: grant the "
+"DeviceManagementManagedDevices.Read.All application permission with admin "
+"consent; the tenant also needs an active Intune licence."
 msgstr ""
 "Accesso negato da Microsoft Graph: concedere l'autorizzazione "
 "dell'applicazione DeviceManagementManagedDevices.Read.All con il consenso "
@@ -53853,9 +53850,9 @@ msgid ""
 "trainings\"."
 msgstr ""
 "Il punteggio e il risultato di ogni partecipante sono mostrati solo ai "
-"profili con il diritto «Leggere i risultati per persona "
-"(formazioni)» (Amministrazione > Profili > scheda GRC Manager). Ognuno vede "
-"sempre i propri risultati in «Le mie formazioni»."
+"profili con il diritto «Leggere i risultati per persona (formazioni)» "
+"(Amministrazione > Profili > scheda GRC Manager). Ognuno vede sempre i "
+"propri risultati in «Le mie formazioni»."
 
 msgid "Training pass rate, all sessions: %s"
 msgstr "Tasso di superamento della formazione, tutte le sessioni: %s"
@@ -54817,10 +54814,10 @@ msgstr ""
 "da un nuovo test."
 
 msgid ""
-"Format not recognised: import a Greenbone (OpenVAS) XML report, a Nessus ."
-"nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV export, a ZAP "
-"JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a Burp Suite "
-"XML issues export or the generic CSV file of the plugin."
+"Format not recognised: import a Greenbone (OpenVAS) XML report, a "
+"Nessus .nessus file, a Qualys XML scan report, a Rapid7 InsightVM CSV "
+"export, a ZAP JSON or XML report, a Nuclei JSONL file, an Nmap XML output, a "
+"Burp Suite XML issues export or the generic CSV file of the plugin."
 msgstr ""
 "Formato non riconosciuto: importate un report XML di Greenbone (OpenVAS), un "
 "file .nessus di Nessus, un report di scansione XML di Qualys, "
@@ -54943,11 +54940,11 @@ msgstr ""
 "date (vedere il file di esempio)."
 
 msgid ""
-"generate the \"Traditional JSON Report\" or \"Traditional XML "
-"Report\" (Report menu, or the -J or -x option of the packaged scans)."
+"generate the \"Traditional JSON Report\" or \"Traditional XML Report\" "
+"(Report menu, or the -J or -x option of the packaged scans)."
 msgstr ""
-"generate il report «Traditional JSON Report» o «Traditional XML "
-"Report» (menu Report, oppure opzione -J o -x delle scansioni pronte)."
+"generate il report «Traditional JSON Report» o «Traditional XML Report» "
+"(menu Report, oppure opzione -J o -x delle scansioni pronte)."
 
 msgid ""
 "run the scan with the -jsonl -o results.jsonl options (or -json-export "
@@ -56427,8 +56424,8 @@ msgstr ""
 "La raccolta o la cartella non è stata trovata su questo sito SharePoint."
 
 msgid ""
-"Microsoft Graph refused the reading: check the Sites.Read.All and Files.Read."
-"All application permissions."
+"Microsoft Graph refused the reading: check the Sites.Read.All and "
+"Files.Read.All application permissions."
 msgstr ""
 "Microsoft Graph ha rifiutato la lettura: verificare le autorizzazioni "
 "dell'applicazione Sites.Read.All e Files.Read.All."
@@ -57741,10 +57738,10 @@ msgstr ""
 
 msgid ""
 "Send the CNIL record template you filled in (file \"registre-traitement-"
-"simplifie.ods\"), or a file exported with \"Export in the CNIL format "
-"(ODS)\". Nothing is changed when the file is sent: each processing activity "
-"is shown first, and only the lines you tick are applied. A field left empty "
-"in the file never empties a record."
+"simplifie.ods\"), or a file exported with \"Export in the CNIL format (ODS)"
+"\". Nothing is changed when the file is sent: each processing activity is "
+"shown first, and only the lines you tick are applied. A field left empty in "
+"the file never empties a record."
 msgstr ""
 "Inviate il modello di registro della CNIL compilato (file \"registre-"
 "traitement-simplifie.ods\") oppure un file esportato con \"Esporta nel "
@@ -59517,8 +59514,8 @@ msgid ""
 "whatever the rights of your profile. Ask an administrator to add you to this "
 "group."
 msgstr ""
-"Il modulo degli incidenti di sicurezza è riservato ai membri del gruppo "
-"«%s» (configurazione di GRC Manager, impostazione «Gruppo sicurezza "
+"Il modulo degli incidenti di sicurezza è riservato ai membri del gruppo «%s» "
+"(configurazione di GRC Manager, impostazione «Gruppo sicurezza "
 "(facoltativo)»), qualunque siano i diritti del suo profilo. Chieda a un "
 "amministratore di aggiungerla a questo gruppo."
 
@@ -59538,9 +59535,9 @@ msgid ""
 "configuration, \"Security group (optional)\" setting): for the other users, "
 "the boxes ticked here are not enough."
 msgstr ""
-"Gli incidenti di sicurezza sono riservati ai membri del gruppo "
-"«%s» (configurazione del plugin, impostazione «Gruppo sicurezza "
-"(facoltativo)»): per gli altri utenti, le caselle spuntate qui non bastano."
+"Gli incidenti di sicurezza sono riservati ai membri del gruppo «%s» "
+"(configurazione del plugin, impostazione «Gruppo sicurezza (facoltativo)»): "
+"per gli altri utenti, le caselle spuntate qui non bastano."
 
 #, php-format
 msgid "%d connection(s)"
@@ -60700,11 +60697,11 @@ msgstr ""
 "related)."
 
 msgid ""
-"code of the requirement in the source framework, required (for example 21.2."
-"a for NIS2)"
+"code of the requirement in the source framework, required (for example "
+"21.2.a for NIS2)"
 msgstr ""
-"codice del requisito nel framework di origine, obbligatorio (ad esempio 21.2."
-"a per NIS2)"
+"codice del requisito nel framework di origine, obbligatorio (ad esempio "
+"21.2.a per NIS2)"
 
 msgid ""
 "code of the requirement in the target framework, required; one pair per line"
@@ -65662,3 +65659,3596 @@ msgstr "Visto l'ultima volta dalla console"
 
 msgid "%1$d computers listed out of %2$d."
 msgstr "%1$d computer elencati su %2$d."
+
+#, php-format
+msgid "%d offline copy"
+msgid_plural "%d offline copies"
+msgstr[0] "%d copia offline"
+msgstr[1] "%d copie offline"
+
+msgid "All assets"
+msgstr "Tutti gli asset"
+
+msgid ""
+"An offline copy (tape, disconnected media) is the copy that ransomware "
+"cannot encrypt. It is imported with the optional CSV column kind and "
+"followed apart: it never changes the state or the date of the main backup."
+msgstr ""
+"Una copia offline (nastro, supporto scollegato) è la copia che un ransomware "
+"non può cifrare. Si importa con la colonna CSV facoltativa kind e si segue a "
+"parte: non cambia mai lo stato né la data del backup principale."
+
+#, php-format
+msgid "Critical assets with a recent offline copy: %1$d / %2$d"
+msgstr "Asset critici con una copia offline recente: %1$d / %2$d"
+
+#, php-format
+msgid "Last offline copy: %s"
+msgstr "Ultima copia offline: %s"
+
+msgid "Maximum age of an offline copy (days, 0 = off)"
+msgstr "Età massima di una copia offline (giorni, 0 = disattivato)"
+
+msgid "No offline copy"
+msgstr "Nessuna copia offline"
+
+msgid "Offline copy"
+msgstr "Copia offline"
+
+msgid "Offline copy indicator off"
+msgstr "Indicatore delle copie offline disattivato"
+
+msgid "Offline copy too old"
+msgstr "Copia offline troppo vecchia"
+
+#, php-format
+msgid "Offline copy: maximum age %d day"
+msgid_plural "Offline copy: maximum age %d days"
+msgstr[0] "Copia offline: età massima %d giorno"
+msgstr[1] "Copia offline: età massima %d giorni"
+
+msgid ""
+"Optional column kind (or type, copy): tape, offline or hors ligne marks an "
+"offline copy, followed apart without changing the state of the main backup. "
+"An import only replaces the lines of the kinds it contains."
+msgstr ""
+"Colonna facoltativa kind (o type, copy): tape, offline o hors ligne indica "
+"una copia offline, seguita a parte senza cambiare lo stato del backup "
+"principale. Un'importazione sostituisce solo le righe dei tipi che contiene."
+
+msgid "Recent offline copy"
+msgstr "Copia offline recente"
+
+msgid "Without a recent offline copy"
+msgstr "Senza copia offline recente"
+
+msgctxt "policy confidentiality"
+msgid "Internal"
+msgstr "Interna"
+
+msgctxt "policy confidentiality"
+msgid "Public"
+msgstr "Pubblica"
+
+msgctxt "policy confidentiality"
+msgid "Restricted"
+msgstr "Riservata"
+
+msgid "%1$d of %2$d policies"
+msgstr "%1$d politiche su %2$d"
+
+msgid "All types (%d)"
+msgstr "Tutti i tipi (%d)"
+
+msgid "Back to my policies"
+msgstr "Torna alle mie politiche"
+
+msgid "Consultation log"
+msgstr "Registro delle consultazioni"
+
+msgid ""
+"Each opening of this policy is recorded (who and when) and can be read by "
+"the policy managers."
+msgstr ""
+"Ogni apertura di questa politica viene registrata (chi e quando) e può "
+"essere letta dai gestori delle politiche."
+
+msgid ""
+"Each policy can be given a type on its form. In \"My policies\", the "
+"policies are grouped by type and the readers can filter on one type. Untick "
+"a type you do not use, and add your own types, one per line. A type removed "
+"from the list stays on the policies that already have it."
+msgstr ""
+"A ogni politica può essere assegnato un tipo nella sua scheda. In «Le mie "
+"politiche» le politiche sono raggruppate per tipo e i lettori possono "
+"filtrare su un tipo. Deselezionate un tipo che non usate e aggiungete i "
+"vostri tipi, uno per riga. Un tipo tolto dall'elenco resta sulle politiche "
+"che lo hanno già."
+
+msgid "For information"
+msgstr "Per informazione"
+
+msgid ""
+"Groups the policy in the catalogue of \"My policies\" (information security, "
+"health and safety, human resources...). The list of types is set in the "
+"configuration of the plugin."
+msgstr ""
+"Classifica la politica nel catalogo di «Le mie politiche» (sicurezza delle "
+"informazioni, salute e sicurezza, risorse umane...). L'elenco dei tipi si "
+"imposta nella configurazione del plugin."
+
+msgid "Health and safety"
+msgstr "Salute e sicurezza sul lavoro"
+
+msgid "Human resources"
+msgstr "Risorse umane"
+
+msgid "Log consultations"
+msgstr "Registra le consultazioni"
+
+msgid "Logging off"
+msgstr "Registro disattivato"
+
+msgid "Logging on"
+msgstr "Registro attivato"
+
+msgid "Nobody has opened this policy since the log was turned on."
+msgstr ""
+"Nessuno ha aperto questa politica da quando il registro è stato attivato."
+
+msgid ""
+"None of your policies matches this search. Check the code, try another word, "
+"or choose \"All types\"."
+msgstr ""
+"Nessuna delle vostre politiche corrisponde a questa ricerca. Controllate il "
+"codice, provate un'altra parola o scegliete «Tutti i tipi»."
+
+msgid "Opening recorded"
+msgstr "Apertura registrata"
+
+msgid "Other policies"
+msgstr "Altre politiche"
+
+msgid ""
+"Records who opens the policy in \"My policies\", and when, in the "
+"\"Consultation log\" tab of the policy, readable by the policy managers. "
+"These are personal data: tick it only for a sensitive policy, and tell the "
+"readers. Nothing is recorded while the box is unticked."
+msgstr ""
+"Registra chi apre la politica in «Le mie politiche», e quando, nella scheda "
+"«Registro delle consultazioni» della politica, leggibile dai gestori delle "
+"politiche. Si tratta di dati personali: selezionatela solo per una politica "
+"sensibile e informatene i lettori. Nulla viene registrato finché la casella "
+"non è selezionata."
+
+msgid "Search by code, name or text"
+msgstr "Cerca per codice, nome o testo"
+
+msgid "The %1$d most recent of %2$d consultations."
+msgstr "Le %1$d consultazioni più recenti su %2$d."
+
+msgid ""
+"The approved policies your organisation has sent you or made available to "
+"you, in their version in force, grouped by type. You can come back here at "
+"any time to read them again. To confirm that you have read a policy, use "
+"\"Policies to read\"."
+msgstr ""
+"Le politiche approvate che la vostra organizzazione vi ha inviato o messo a "
+"disposizione, nella versione in vigore, raggruppate per tipo. Potete tornare "
+"qui in qualsiasi momento per rileggerle. Per confermare di aver letto una "
+"politica, usate «Politiche da leggere»."
+
+msgid ""
+"The log is off for this policy: tick \"Log consultations\" on its form to "
+"record who opens it."
+msgstr ""
+"Il registro è disattivato per questa politica: selezionate «Registra le "
+"consultazioni» nella sua scheda per registrare chi la apre."
+
+msgid "The search terms appear in the text of this policy."
+msgstr "I termini cercati compaiono nel testo di questa politica."
+
+msgid "This policy was not sent to you: no read confirmation is asked."
+msgstr ""
+"Questa politica non vi è stata inviata: non è richiesta alcuna conferma di "
+"lettura."
+
+msgid "Type of policy"
+msgstr "Tipo di politica"
+
+msgid "Types of policies in \"My policies\""
+msgstr "Tipi di politiche in «Le mie politiche»"
+
+msgid "Visible only to its recipients and to the policy managers"
+msgstr "Visibile solo ai suoi destinatari e ai gestori delle politiche"
+
+msgid "Visible to every person of the entity"
+msgstr "Visibile a ogni persona dell'entità"
+
+msgid ""
+"Who can see the policy in \"My policies\". Public: every person logged in to "
+"the entity, even without a distribution. Internal: the people who received "
+"its current distribution. Restricted: those people and the policy managers "
+"(its owner and the people who can edit policies)."
+msgstr ""
+"Chi può vedere la politica in «Le mie politiche». Pubblica: ogni persona "
+"connessa all'entità, anche senza diffusione. Interna: le persone che hanno "
+"ricevuto la sua diffusione in vigore. Riservata: queste persone e i gestori "
+"delle politiche (il suo responsabile e le persone che possono modificare le "
+"politiche)."
+
+msgid ""
+"Who opened this policy in \"My policies\", and when. The log is kept only "
+"while the \"Log consultations\" box of the policy is ticked; these are "
+"personal data, kept with the policy and deleted with it."
+msgstr ""
+"Chi ha aperto questa politica in «Le mie politiche», e quando. Il registro è "
+"tenuto solo finché la casella «Registra le consultazioni» della politica è "
+"selezionata; si tratta di dati personali, conservati con la politica ed "
+"eliminati con essa."
+
+msgid "Your opening of this policy will be recorded."
+msgstr "La vostra apertura di questa politica sarà registrata."
+
+msgid "Machines linked to a ticket, at most"
+msgstr "Macchine collegate a un ticket, al massimo"
+
+msgid ""
+"Between 1 and %1$d, %2$d by default. The ticket always states the total "
+"number of affected machines; beyond this number, the other machines are "
+"listed on the Fleet vulnerabilities page only. Machines added by hand count "
+"too."
+msgstr ""
+"Tra 1 e %1$d, %2$d per impostazione predefinita. Il ticket indica sempre il "
+"numero totale di macchine interessate; oltre questo numero, le altre "
+"macchine compaiono solo nella pagina Vulnerabilità del parco. Contano anche "
+"le macchine aggiunte a mano."
+
+msgid ""
+"Ticket opened by the fleet vulnerability watch. Affected machines are linked "
+"to the ticket (%d at most); the full list is on"
+msgstr ""
+"Ticket aperto dalla sorveglianza delle vulnerabilità del parco. Le macchine "
+"interessate sono collegate al ticket (%d al massimo); l'elenco completo è su"
+
+msgid "Add a SentinelOne connection"
+msgstr "Aggiungi una connessione SentinelOne"
+
+msgid ""
+"Add one connection per site or console that has its own API key: each one is "
+"read in turn, and a connection that fails does not stop the others."
+msgstr ""
+"Aggiungi una connessione per sito o console con la propria chiave API: "
+"ciascuna viene letta a turno, e una connessione in errore non blocca le "
+"altre."
+
+msgid "All the sites"
+msgstr "Tutti i siti"
+
+msgid "Connection \"%1$s\": %2$s"
+msgstr "Connessione «%1$s»: %2$s"
+
+msgid ""
+"Delete the connection %s with its agents and vulnerabilities? The alerts "
+"already proposed stay to review. Nothing is changed in SentinelOne."
+msgstr ""
+"Eliminare la connessione %s con i suoi agenti e le sue vulnerabilità? Gli "
+"avvisi già proposti restano da verificare. Nulla viene modificato in "
+"SentinelOne."
+
+msgid ""
+"Free name shown on the vulnerabilities and in the messages of this "
+"connection. Empty: the console address."
+msgstr ""
+"Nome libero mostrato sulle vulnerabilità e nei messaggi di questa "
+"connessione. Vuoto: l'indirizzo della console."
+
+msgid "Head office"
+msgstr "Sede centrale"
+
+msgid "Never read yet"
+msgstr "Mai letta"
+
+msgid "New SentinelOne connection"
+msgstr "Nuova connessione SentinelOne"
+
+msgid "No SentinelOne connection yet: add the first one below."
+msgstr "Ancora nessuna connessione SentinelOne: aggiungi la prima qui sotto."
+
+msgid ""
+"Only the vulnerabilities reported by this site are listed; the computers "
+"seen by other tools only are hidden."
+msgstr ""
+"Sono elencate solo le vulnerabilità segnalate da questo sito; i computer "
+"visti solo da altri strumenti sono nascosti."
+
+msgid "Read this connection automatically"
+msgstr "Leggi questa connessione automaticamente"
+
+msgid "Read with errors"
+msgstr "Letta con errori"
+
+msgid "Rights checked for this connection"
+msgstr "Diritti verificati per questa connessione"
+
+msgid "SentinelOne connection deleted."
+msgstr "Connessione SentinelOne eliminata."
+
+msgid "SentinelOne site"
+msgstr "Sito SentinelOne"
+
+msgid "Settings common to all the connections"
+msgstr "Impostazioni comuni a tutte le connessioni"
+
+msgid "Site name"
+msgstr "Nome del sito"
+
+msgid ""
+"The automatic action reads every enabled connection every hour. A disabled "
+"connection keeps what was already read."
+msgstr ""
+"L'azione automatica legge ogni ora ciascuna connessione attivata. Una "
+"connessione disattivata conserva ciò che è già stato letto."
+
+msgid "This connection no longer exists."
+msgstr "Questa connessione non esiste più."
+
+msgid ""
+"Add a SentinelOne connection with its console address and API key, and turn "
+"it on, first."
+msgstr ""
+"Aggiungi prima una connessione SentinelOne con l'indirizzo della sua console "
+"e la sua chiave API, poi attivala."
+
+msgid "Accept a file written by another version of the plugin"
+msgstr "Accettare un file scritto da un'altra versione del plugin"
+
+msgid "Add missing rows"
+msgstr "Aggiungere le righe mancanti"
+
+msgid "Already there or id taken (skipped)"
+msgstr "Già presenti o id occupato (saltate)"
+
+#, php-format
+msgid "Blocking problem: %s"
+msgstr "Problema bloccante: %s"
+
+#, php-format
+msgid ""
+"Copy made on %1$s, before the migration from version %2$s to %3$s (state: "
+"%4$s)."
+msgstr ""
+"Copia fatta il %1$s, prima della migrazione dalla versione %2$s alla %3$s "
+"(stato: %4$s)."
+
+#, php-format
+msgid ""
+"Copy of the plugin tables made before the migration: %1$d tables, %2$d rows."
+msgstr ""
+"Copia delle tabelle del plugin fatta prima della migrazione: %1$d tabelle, "
+"%2$d righe."
+
+#, php-format
+msgid "Data exported: %1$d tables, %2$d rows, %3$s bytes in %4$s s."
+msgstr "Dati esportati: %1$d tabelle, %2$d righe, %3$s byte in %4$s s."
+
+msgid "Export file (.jsonl.gz)"
+msgstr "File di esportazione (.jsonl.gz)"
+
+msgid ""
+"Export the plugin data to a file (also done automatically before "
+"uninstalling)"
+msgstr ""
+"Esportare i dati del plugin in un file (fatto anche automaticamente prima "
+"della disinstallazione)"
+
+#, php-format
+msgid "File: %s"
+msgstr "File: %s"
+
+msgid "Folder of the file (default: files/_plugins/grcmanager/backups)"
+msgstr "Cartella del file (predefinita: files/_plugins/grcmanager/backups)"
+
+msgid ""
+"Install the same version first, restore, then update; or use --allow-version-"
+"mismatch."
+msgstr ""
+"Installare prima la stessa versione, ripristinare, poi aggiornare; oppure "
+"usare --allow-version-mismatch."
+
+msgid "Mode"
+msgstr "Modalità"
+
+msgid "No copy of the plugin tables is available."
+msgstr "Nessuna copia delle tabelle del plugin disponibile."
+
+#, php-format
+msgid ""
+"Nothing was deleted. Free disk space or make this folder writable, then try "
+"again: %s"
+msgstr ""
+"Non è stato eliminato nulla. Liberare spazio su disco o rendere questa "
+"cartella scrivibile, poi riprovare: %s"
+
+msgid "Nothing was written."
+msgstr "Non è stato scritto nulla."
+
+msgid ""
+"Put the plugin tables back as they were before the last migration "
+"(simulation unless --apply)"
+msgstr ""
+"Riportare le tabelle del plugin allo stato precedente all'ultima migrazione "
+"(simulazione senza --apply)"
+
+msgid "Replace"
+msgstr "Sostituire"
+
+msgid "Restore a plugin data export (simulation unless --apply)"
+msgstr ""
+"Ripristinare un'esportazione dei dati del plugin (simulazione senza --apply)"
+
+#, php-format
+msgid "Restore done: %d rows written."
+msgstr "Ripristino eseguito: %d righe scritte."
+
+#, php-format
+msgid ""
+"Rollback done. GLPI now asks to update the plugin: update it, or put back "
+"the files of version %s."
+msgstr ""
+"Ripristino della copia eseguito. GLPI chiede ora di aggiornare il plugin: "
+"aggiornarlo, o rimettere i file della versione %s."
+
+msgid "Rows in the copy"
+msgstr "Righe nella copia"
+
+msgid "Rows in the file"
+msgstr "Righe nel file"
+
+msgid "Rows replaced"
+msgstr "Righe sostituite"
+
+msgid "Rows written"
+msgstr "Righe scritte"
+
+msgid "Simulation only: nothing was written. Run again with --apply to write."
+msgstr ""
+"Solo simulazione: non è stato scritto nulla. Rilanciare con --apply per "
+"scrivere."
+
+#, php-format
+msgid "Table %1$s: columns unknown to the installed version, ignored: %2$s."
+msgstr ""
+"Tabella %1$s: colonne sconosciute alla versione installata, ignorate: %2$s."
+
+#, php-format
+msgid "Table %s does not exist in the installed version: skipped."
+msgstr "La tabella %s non esiste nella versione installata: saltata."
+
+#, php-format
+msgid "Table %s is not part of the plugin data: file refused."
+msgstr "La tabella %s non fa parte dei dati del plugin: file rifiutato."
+
+msgid "Table"
+msgstr "Tabella"
+
+#, php-format
+msgid "Tables created since the copy, to delete: %s"
+msgstr "Tabelle create dopo la copia, da eliminare: %s"
+
+msgid ""
+"The copy of the plugin tables made before the previous, failed migration "
+"attempt is kept unchanged."
+msgstr ""
+"La copia delle tabelle del plugin fatta prima del precedente tentativo di "
+"migrazione, non riuscito, viene conservata invariata."
+
+#, php-format
+msgid ""
+"The file comes from version %1$s and the installed plugin is version %2$s."
+msgstr ""
+"Il file proviene dalla versione %1$s e il plugin installato è la versione "
+"%2$s."
+
+#, php-format
+msgid "The plugin data was exported before uninstalling to %s."
+msgstr ""
+"I dati del plugin sono stati esportati prima della disinstallazione in %s."
+
+msgid ""
+"The plugin is not installed: install it (and activate it) before restoring."
+msgstr ""
+"Il plugin non è installato: installarlo (e attivarlo) prima del ripristino."
+
+msgid "This file was not written by the GRC Manager plugin."
+msgstr "Questo file non è stato scritto dal plugin GRC Manager."
+
+#, php-format
+msgid "To restore it after reinstalling the plugin: %s"
+msgstr "Per ripristinarli dopo aver reinstallato il plugin: %s"
+
+#, php-format
+msgid "Uninstallation refused: the plugin data could not be exported (%s)."
+msgstr ""
+"Disinstallazione rifiutata: non è stato possibile esportare i dati del "
+"plugin (%s)."
+
+#, php-format
+msgid "Warning: %s"
+msgstr "Avviso: %s"
+
+msgid "Write the data (without this option, only a simulation is made)"
+msgstr ""
+"Scrivere i dati (senza questa opzione viene fatta solo una simulazione)"
+
+#, php-format
+msgid "%1$d SBOM, latest: version %2$s of %3$s"
+msgid_plural "%1$d SBOMs, latest: version %2$s of %3$s"
+msgstr[0] "%1$d SBOM, l'ultima: versione %2$s del %3$s"
+msgstr[1] "%1$d SBOM, l'ultima: versione %2$s del %3$s"
+
+#, php-format
+msgid "%1$d VEX statements, %2$d affected or under investigation"
+msgstr "Dichiarazioni VEX: %1$d, di cui %2$d interessate o in analisi"
+
+#, php-format
+msgid "%1$d of %2$d requirements assessed"
+msgstr "%1$d requisiti valutati su %2$d"
+
+#, php-format
+msgid "%s: choose a document attached to the product."
+msgstr "%s: scegliete un documento allegato al prodotto."
+
+#, php-format
+msgid ""
+"%s: give the justification from the risk assessment of the product before "
+"marking it not applicable."
+msgstr ""
+"%s: indicate la giustificazione tratta dalla valutazione dei rischi del "
+"prodotto prima di segnarlo come non applicabile."
+
+#, php-format
+msgid ""
+"%s: this requirement always applies and cannot be marked not applicable."
+msgstr ""
+"%s: questo requisito si applica sempre e non può essere segnato come non "
+"applicabile."
+
+#, php-format
+msgid "%s: unknown status."
+msgstr "%s: stato sconosciuto."
+
+msgid "Add a product"
+msgstr "Aggiungi un prodotto"
+
+msgid ""
+"Add each product and link it to its appliance (where its SBOM and VEX "
+"statements are imported), give the end of its support period and the "
+"vulnerability reporting contact, attach the evidence in the Documents tab, "
+"then assess each requirement in the \"Annex I assessment\" tab. Nothing is "
+"changed automatically."
+msgstr ""
+"Aggiungete ogni prodotto e collegatelo alla sua applicazione (dove si "
+"importano le sue SBOM e dichiarazioni VEX), indicate la fine del periodo di "
+"assistenza e il contatto per la segnalazione delle vulnerabilità, allegate "
+"le prove nella scheda Documenti, poi valutate ogni requisito nella scheda "
+"«Valutazione dell'allegato I». Nulla viene modificato automaticamente."
+
+msgid "Address of the published policy, starting with https://."
+msgstr "Indirizzo della politica pubblicata, che inizia con https://."
+
+msgid ""
+"Address where anyone can report a vulnerability of the product, e.g. "
+"security@example.com or a web form."
+msgstr ""
+"Indirizzo a cui chiunque può segnalare una vulnerabilità del prodotto, ad "
+"es. security@example.com o un modulo web."
+
+msgid "Always applies."
+msgstr "Si applica sempre."
+
+msgid "Annex I assessment"
+msgstr "Valutazione dell'allegato I"
+
+msgid "Annex I compliance"
+msgstr "Conformità all'allegato I"
+
+msgid "Annex I compliance by product"
+msgstr "Conformità all'allegato I per prodotto"
+
+#, php-format
+msgid "Annex I compliance: %s %%"
+msgstr "Conformità all'allegato I: %s %%"
+
+msgid "Annex I not assessed yet"
+msgstr "Allegato I non ancora valutato"
+
+#, php-format
+msgid "Annex I: %d requirements"
+msgstr "Allegato I: %d requisiti"
+
+msgid "Assess the Annex I requirements"
+msgstr "Valutare i requisiti dell'allegato I"
+
+msgid "Assess the products"
+msgstr "Valutare i prodotti"
+
+msgid "Assessed"
+msgstr "Valutati"
+
+msgid "Assessment saved."
+msgstr "Valutazione salvata."
+
+msgid "Attach documents to the product"
+msgstr "Allegare documenti al prodotto"
+
+#, php-format
+msgid "Average compliance of the assessed products: %s %%"
+msgstr "Conformità media dei prodotti valutati: %s %%"
+
+msgid "CRA product"
+msgid_plural "CRA products"
+msgstr[0] "Prodotto CRA"
+msgstr[1] "Prodotti CRA"
+
+msgid "CRA products linked to this item"
+msgstr "Prodotti CRA collegati a questo elemento"
+
+msgid "Coordinated disclosure policy"
+msgstr "Politica di divulgazione coordinata"
+
+msgid "Cyber Resilience Act"
+msgstr "Cyber Resilience Act"
+
+msgid ""
+"Cyber Resilience Act (Regulation (EU) 2024/2847), for manufacturers of "
+"products with digital elements: the Annex I requirements assessed product by "
+"product, with their evidence, SBOM and VEX, and the deadlines. Disabled by "
+"default."
+msgstr ""
+"Cyber Resilience Act (regolamento (UE) 2024/2847), per i fabbricanti di "
+"prodotti con elementi digitali: i requisiti dell'allegato I valutati "
+"prodotto per prodotto, con le loro prove, SBOM e VEX, e le scadenze. "
+"Disattivato per impostazione predefinita."
+
+msgid "Cyber Resilience Act deadlines"
+msgstr "Scadenze del Cyber Resilience Act"
+
+msgid "Cyber Resilience Act: Regulation (EU) 2024/2847"
+msgstr "Cyber Resilience Act: regolamento (UE) 2024/2847"
+
+msgid "Date until which users receive security updates, as announced to them."
+msgstr ""
+"Data fino alla quale gli utenti ricevono gli aggiornamenti di sicurezza, "
+"come annunciato."
+
+msgid "Deadlines"
+msgstr "Scadenze"
+
+msgid "End of the support period"
+msgstr "Fine del periodo di assistenza"
+
+msgid ""
+"Essential cybersecurity requirements for manufacturers of products with "
+"digital elements (software, connected devices). Each product is assessed "
+"against Annex I: security properties of the product (part I) and "
+"vulnerability handling (part II), with its evidence. The SBOM and VEX "
+"statements of the linked appliance are shown next to the requirements they "
+"prove."
+msgstr ""
+"Requisiti essenziali di cibersicurezza per i fabbricanti di prodotti con "
+"elementi digitali (software, dispositivi connessi). Ogni prodotto è valutato "
+"rispetto all'allegato I: proprietà di sicurezza del prodotto (parte I) e "
+"gestione delle vulnerabilità (parte II), con le sue prove. Le SBOM e le "
+"dichiarazioni VEX dell'applicazione collegata compaiono accanto ai requisiti "
+"che dimostrano."
+
+msgid "Essential requirements of Annex I"
+msgstr "Requisiti essenziali dell'allegato I"
+
+msgid "Evidence already in GRC"
+msgstr "Prove già presenti in GRC"
+
+msgid ""
+"For each requirement, choose its status and attach the evidence. A "
+"requirement of part I, point 2, may be not applicable when the risk "
+"assessment of the product shows it: give the justification. The evidence is "
+"chosen among the documents attached to the product."
+msgstr ""
+"Per ogni requisito, scegliete il suo stato e allegate la prova. Un requisito "
+"della parte I, punto 2, può essere non applicabile quando la valutazione dei "
+"rischi del prodotto lo mostra: indicate la giustificazione. La prova si "
+"sceglie tra i documenti allegati al prodotto."
+
+msgid ""
+"General application: every obligation, including the Annex I requirements"
+msgstr ""
+"Applicazione generale: tutti gli obblighi, compresi i requisiti "
+"dell'allegato I"
+
+msgid "Give the name of the product."
+msgstr "Indicate il nome del prodotto."
+
+msgid ""
+"Its \"SBOM and VEX\" tab holds the software bill of materials and the VEX "
+"statements used as evidence."
+msgstr ""
+"La sua scheda «SBOM e VEX» contiene la distinta base del software e le "
+"dichiarazioni VEX usate come prova."
+
+msgid "Justification or notes"
+msgstr "Giustificazione o note"
+
+msgid "Link an appliance to import its SBOM"
+msgstr "Collegate un'applicazione per importarne la SBOM"
+
+msgid ""
+"Lists the products with digital elements that the organisation manufactures "
+"and places on the EU market (software, connected devices, applications), "
+"with their compliance with the essential requirements of Annex I of the "
+"Cyber Resilience Act and the deadlines of the regulation."
+msgstr ""
+"Elenca i prodotti con elementi digitali che l'organizzazione fabbrica e "
+"immette sul mercato dell'UE (software, dispositivi connessi, applicazioni), "
+"con la loro conformità ai requisiti essenziali dell'allegato I del Cyber "
+"Resilience Act e le scadenze del regolamento."
+
+msgid "No CRA product is linked to this item."
+msgstr "Nessun prodotto CRA è collegato a questo elemento."
+
+msgid "No SBOM imported for the linked appliance"
+msgstr "Nessuna SBOM importata per l'applicazione collegata"
+
+#, php-format
+msgid ""
+"No SBOM of your own; %d SBOM received from suppliers for the linked software"
+msgid_plural ""
+"No SBOM of your own; %d SBOMs received from suppliers for the linked software"
+msgstr[0] ""
+"Nessuna SBOM propria; %d SBOM ricevuta dai fornitori per il software "
+"collegato"
+msgstr[1] ""
+"Nessuna SBOM propria; %d SBOM ricevute dai fornitori per il software "
+"collegato"
+
+msgid "No VEX statement for the linked appliance"
+msgstr "Nessuna dichiarazione VEX per l'applicazione collegata"
+
+msgid ""
+"No product yet. Add each product with digital elements you place on the EU "
+"market, then assess it against Annex I."
+msgstr ""
+"Nessun prodotto per ora. Aggiungete ogni prodotto con elementi digitali che "
+"immettete sul mercato dell'UE, poi valutatelo rispetto all'allegato I."
+
+msgid "No vulnerability reporting contact given"
+msgstr "Nessun contatto per la segnalazione delle vulnerabilità indicato"
+
+#, php-format
+msgid "Products in the register: %d"
+msgstr "Prodotti nel registro: %d"
+
+msgid "Regulation (EU) 2024/2847 on EUR-Lex"
+msgstr "Regolamento (UE) 2024/2847 su EUR-Lex"
+
+msgid ""
+"Regulation (EU) 2024/2847, Annex I parts I and II, articles 13, 14 and 71"
+msgstr ""
+"Regolamento (UE) 2024/2847, allegato I parti I e II, articoli 13, 14 e 71"
+
+#, php-format
+msgid "Reporting contact: %s; disclosure policy given"
+msgstr "Contatto di segnalazione: %s; politica di divulgazione indicata"
+
+#, php-format
+msgid "Reporting contact: %s; no disclosure policy given"
+msgstr ""
+"Contatto di segnalazione: %s; nessuna politica di divulgazione indicata"
+
+msgid ""
+"Reporting of actively exploited vulnerabilities and severe incidents "
+"(article 14)"
+msgstr ""
+"Segnalazione delle vulnerabilità attivamente sfruttate e degli incidenti "
+"gravi (articolo 14)"
+
+msgid ""
+"Requirements summarised by this project; only the text published in the "
+"Official Journal of the EU is authentic."
+msgstr ""
+"Requisiti riassunti da questo progetto; fa fede solo il testo pubblicato "
+"nella Gazzetta ufficiale dell'UE."
+
+msgid "Rules on notified bodies (chapter IV)"
+msgstr "Norme sugli organismi notificati (capo IV)"
+
+msgid "Save the assessment"
+msgstr "Salva la valutazione"
+
+msgid ""
+"Source: Regulation (EU) 2024/2847, © European Union, EUR-Lex. Point numbers "
+"are the official ones; requirements are summarised and the mapping to ISO "
+"27001 Annex A is indicative, both made by this project. Only the version "
+"published in the Official Journal of the EU is authentic."
+msgstr ""
+"Fonte: regolamento (UE) 2024/2847, © Unione europea, EUR-Lex. I numeri dei "
+"punti sono quelli ufficiali; i requisiti sono riassunti e la corrispondenza "
+"con l'allegato A della ISO 27001 è indicativa, entrambi a cura di questo "
+"progetto. Fa fede solo la versione pubblicata nella Gazzetta ufficiale "
+"dell'UE."
+
+#, php-format
+msgid "Support ended on %s"
+msgstr "Assistenza terminata il %s"
+
+msgid "Support period"
+msgstr "Periodo di assistenza"
+
+msgid "Support period not given"
+msgstr "Periodo di assistenza non indicato"
+
+#, php-format
+msgid "Supported until %s"
+msgstr "Assistenza fino al %s"
+
+msgid ""
+"The address of the disclosure policy must start with https:// or http://."
+msgstr ""
+"L'indirizzo della politica di divulgazione deve iniziare con https:// o "
+"http://."
+
+msgid ""
+"The product you place on the EU market: software, connected device, mobile "
+"application..."
+msgstr ""
+"Il prodotto che immettete sul mercato dell'UE: software, dispositivo "
+"connesso, applicazione mobile..."
+
+msgid ""
+"The products with digital elements you place on the EU market, assessed "
+"against the essential requirements of the Cyber Resilience Act."
+msgstr ""
+"I prodotti con elementi digitali che immettete sul mercato dell'UE, valutati "
+"rispetto ai requisiti essenziali del Cyber Resilience Act."
+
+msgid "Version placed on the market, as in its SBOM."
+msgstr "Versione immessa sul mercato, come nella sua SBOM."
+
+msgid "Vulnerability handling"
+msgstr "Gestione delle vulnerabilità"
+
+msgid "Vulnerability reporting contact"
+msgstr "Contatto per la segnalazione delle vulnerabilità"
+
+msgid "Service request management"
+msgstr "Gestione delle richieste di servizio"
+
+msgid "Incidents opened over the period"
+msgstr "Incidenti aperti nel periodo"
+
+msgid "Requests opened over the period"
+msgstr "Richieste aperte nel periodo"
+
+msgid "Within the time to resolve"
+msgstr "Entro il tempo di risoluzione"
+
+msgid "Incidents of the period"
+msgstr "Incidenti del periodo"
+
+msgid "Requests of the period"
+msgstr "Richieste del periodo"
+
+msgid ""
+"No ticket of the period has a time to resolve: define SLAs to measure it."
+msgstr ""
+"Nessun ticket del periodo ha un tempo di risoluzione: definite degli SLA per "
+"misurarlo."
+
+msgid "Problem management"
+msgstr "Gestione dei problemi"
+
+msgid "Problems opened over the period"
+msgstr "Problemi aperti nel periodo"
+
+msgid "Problems in progress"
+msgstr "Problemi in corso"
+
+msgid "Problems in progress with a documented cause"
+msgstr "Problemi in corso con causa documentata"
+
+msgid "Problems of the period"
+msgstr "Problemi del periodo"
+
+msgid "Changes opened over the period"
+msgstr "Modifiche aperte nel periodo"
+
+msgid "Approved changes"
+msgstr "Modifiche approvate"
+
+msgid "Changes of the period"
+msgstr "Modifiche del periodo"
+
+msgid "Release and deployment management"
+msgstr "Gestione dei rilasci e dei deployment"
+
+msgid "Changes with a deployment plan and a backup plan"
+msgstr "Modifiche con piano di deployment e piano di ripristino"
+
+msgid ""
+"GLPI has no release object of its own: changes with a deployment plan and a "
+"backup plan stand for releases."
+msgstr ""
+"GLPI non ha un oggetto proprio per i rilasci: le modifiche con piano di "
+"deployment e piano di ripristino ne fanno le veci."
+
+msgid "Service level management"
+msgstr "Gestione dei livelli di servizio"
+
+msgid "SLAs defined"
+msgstr "SLA definiti"
+
+msgid "OLAs defined"
+msgstr "OLA definiti"
+
+msgid "Tickets of the period with a resolution SLA"
+msgstr "Ticket del periodo con SLA di risoluzione"
+
+msgid ""
+"No SLA is defined: agree the service levels with the customers, then record "
+"them in GLPI."
+msgstr ""
+"Nessuno SLA definito: concordate i livelli di servizio con i clienti, poi "
+"registrateli in GLPI."
+
+msgid "Service catalogue management"
+msgstr "Gestione del catalogo dei servizi"
+
+msgid "Categories visible in the simplified interface"
+msgstr "Categorie visibili nell'interfaccia semplificata"
+
+msgid "Active forms"
+msgstr "Moduli attivi"
+
+msgid "Assets in the inventory"
+msgstr "Asset dell'inventario"
+
+msgid "Linked to at least one asset"
+msgstr "Collegati ad almeno un asset"
+
+msgid "Not measurable"
+msgstr "Non misurabile"
+
+msgid "ISO/IEC 20000-1: evidence drawn from GLPI"
+msgstr "ISO/IEC 20000-1: evidenze tratte da GLPI"
+
+msgid ""
+"Each indicator is computed on the GLPI data of your entities, read only: "
+"nothing is written in GLPI. Follow the link to see the matching items in "
+"GLPI, then keep the result as evidence for the audit."
+msgstr ""
+"Ogni indicatore è calcolato, in sola lettura, sui dati GLPI delle vostre "
+"entità: nulla viene scritto in GLPI. Seguite il link per vedere gli elementi "
+"corrispondenti in GLPI, poi conservate il risultato come evidenza per "
+"l'audit."
+
+msgid "Clauses"
+msgstr "Clausole"
+
+msgid "See in GLPI"
+msgstr "Vedi in GLPI"
+
+msgid "Your profile cannot read these GLPI items."
+msgstr "Il vostro profilo non può leggere questi elementi di GLPI."
+
+msgid "Current state"
+msgstr "Stato attuale"
+
+msgid "ISO/IEC 20000-1:2018: IT service management"
+msgstr "ISO/IEC 20000-1:2018: gestione dei servizi IT"
+
+msgid ""
+"Requirements by clause, and by process for clause 8. The last column links "
+"to the modules of this plugin that already help meet them; the evidence "
+"drawn from GLPI follows the list."
+msgstr ""
+"Requisiti per clausola, e per processo per la clausola 8. L'ultima colonna "
+"rimanda ai moduli di questo plugin che aiutano già a soddisfarli; le "
+"evidenze tratte da GLPI seguono l'elenco."
+
+msgid ""
+"ISO/IEC 20000-1:2018 is protected by copyright: only its clause numbers are "
+"used here; summaries, grouping and the mapping to ISO 27001 Annex A are "
+"written by this project, which is not affiliated with ISO or IEC."
+msgstr ""
+"ISO/IEC 20000-1:2018 è protetta dal diritto d'autore: qui sono ripresi solo "
+"i numeri delle clausole; i riassunti, il raggruppamento e la corrispondenza "
+"con l'Allegato A della ISO 27001 sono redatti da questo progetto, che non è "
+"affiliato né a ISO né a IEC."
+
+msgid ""
+"IT service management (SMS): ISO/IEC 20000-1 requirements by process, "
+"evidence computed from the GLPI tickets, problems, changes, service levels, "
+"catalogue and assets, and links to the audits, reviews and nonconformities. "
+"Disabled by default."
+msgstr ""
+"Gestione dei servizi IT (SMS): requisiti della ISO/IEC 20000-1 per processo, "
+"evidenze calcolate da ticket, problemi, modifiche, livelli di servizio, "
+"catalogo e inventario di GLPI, e link ad audit, riesami e non conformità. "
+"Disattivato per impostazione predefinita."
+
+msgid "Last %d month"
+msgid_plural "Last %d months"
+msgstr[0] "Ultimo %d mese"
+msgstr[1] "Ultimi %d mesi"
+
+#, php-format
+msgid "%d sections used as themes"
+msgstr "%d sezioni usate come temi"
+
+#, php-format
+msgid ""
+"A framework library file of the open source CISO Assistant tool is also "
+"accepted (%d MB at most). Each assessable requirement becomes a requirement "
+"of the framework (its reference as code, its name, its description), grouped "
+"under its nearest section. Risk matrices, threats, reference controls and "
+"questions have no equivalent and are listed as not imported. Add the mapping "
+"file of the same library to ISO/IEC 27001:2022 to link the requirements to "
+"Annex A."
+msgstr ""
+"È accettato anche un file di libreria di framework dello strumento open "
+"source CISO Assistant (%d MB al massimo). Ogni requisito valutabile diventa "
+"un requisito del framework (il suo riferimento come codice, il suo nome, la "
+"sua descrizione), raggruppato sotto la sezione più vicina. Matrici di "
+"rischio, minacce, controlli di riferimento e domande non hanno equivalente e "
+"sono elencati come non importati. Aggiungere il file di corrispondenza della "
+"stessa libreria verso ISO/IEC 27001:2022 per collegare i requisiti "
+"all'Allegato A."
+
+msgid ""
+"A mapping file of the CISO Assistant libraries is also accepted (5 MB at "
+"most). Requirements are recognised by their identifier when the framework "
+"was imported from a CISO Assistant library, otherwise by the end of their "
+"identifier (for example a.5.1 for A.5.1). Of the tables in the file (often "
+"both directions), the one that matches the two frameworks chosen above best "
+"is kept. If the licence field is empty, the copyright of the file is used."
+msgstr ""
+"È accettato anche un file di corrispondenza delle librerie CISO Assistant (5 "
+"MB al massimo). I requisiti sono riconosciuti dal loro identificativo quando "
+"il framework è stato importato da una libreria CISO Assistant, altrimenti "
+"dalla fine del loro identificativo (per esempio a.5.1 per A.5.1). Tra le "
+"tabelle del file (spesso in entrambi i sensi), viene mantenuta quella che "
+"corrisponde meglio ai due framework scelti sopra. Se il campo della licenza "
+"è vuoto, viene usato il copyright del file."
+
+msgid "CISO Assistant library"
+msgstr "Libreria CISO Assistant"
+
+msgid "CISO Assistant library (YAML)"
+msgstr "Libreria CISO Assistant (YAML)"
+
+msgid "CISO Assistant mapping (YAML)"
+msgstr "Corrispondenza CISO Assistant (YAML)"
+
+msgid "CISO Assistant mapping to ISO/IEC 27001:2022 (optional)"
+msgstr "Corrispondenza CISO Assistant verso ISO/IEC 27001:2022 (facoltativa)"
+
+msgid "CSV, OSCAL or CISO Assistant file"
+msgstr "File CSV, OSCAL o CISO Assistant"
+
+msgid ""
+"Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO "
+"Assistant)."
+msgstr ""
+"Scegliere un file CSV, OSCAL o CISO Assistant di 2 MB al massimo (5 MB per "
+"CISO Assistant)."
+
+msgid "Identifier"
+msgstr "Identificativo"
+
+msgid "Implementation groups"
+msgstr "Gruppi di implementazione"
+
+msgid "Licence and copyright"
+msgstr "Licenza e copyright"
+
+msgid "Licence and copyright of the library"
+msgstr "Licenza e copyright della libreria"
+
+#, php-format
+msgid ""
+"Mapping to ISO/IEC 27001:2022: %1$d links to Annex A, on %2$d requirements"
+msgstr ""
+"Corrispondenza verso ISO/IEC 27001:2022: %1$d collegamenti all'Allegato A, "
+"su %2$d requisiti"
+
+#, php-format
+msgid "More than %s requirement nodes: the file is refused."
+msgstr "Più di %s nodi di requisiti: il file è rifiutato."
+
+msgid "Not imported: no equivalent in the plugin"
+msgstr "Non importato: nessun equivalente nel plugin"
+
+msgid ""
+"Only with a CISO Assistant library: its links to ISO/IEC 27001:2022 Annex A "
+"controls fill the Annex A column, which gives the compliance rate."
+msgstr ""
+"Solo con una libreria CISO Assistant: i suoi collegamenti ai controlli "
+"dell'Allegato A di ISO/IEC 27001:2022 riempiono la colonna Allegato A, che "
+"dà il tasso di conformità."
+
+msgid "Other frameworks of the library (only the first one is imported)"
+msgstr "Altri framework della libreria (viene importato solo il primo)"
+
+msgid "Other objects"
+msgstr "Altri oggetti"
+
+msgid "Packaged by"
+msgstr "Confezionato da"
+
+msgid "Publication date"
+msgstr "Data di pubblicazione"
+
+msgid "Reference controls"
+msgstr "Controlli di riferimento"
+
+msgid "Relationship \"not_related\": the file says there is no link."
+msgstr ""
+"Relazione \"not_related\": il file indica che non c'è alcun collegamento."
+
+msgid "Requirement without an \"urn\" field."
+msgstr "Requisito senza campo \"urn\"."
+
+msgid "Risk matrices"
+msgstr "Matrici di rischio"
+
+msgid "Score scales"
+msgstr "Scale di punteggio"
+
+msgid "Source identifier"
+msgstr "Identificativo della fonte"
+
+msgid "The file is nested too deeply or contains too many values."
+msgstr "Il file è annidato troppo profondamente o contiene troppi valori."
+
+msgid ""
+"The file is not a CISO Assistant library: the \"urn\" and \"objects\" fields "
+"are missing."
+msgstr ""
+"Il file non è una libreria CISO Assistant: mancano i campi \"urn\" e "
+"\"objects\"."
+
+msgid ""
+"The file is not valid YAML, or uses tags that are refused (PHP objects, "
+"custom tags)."
+msgstr ""
+"Il file non è un YAML valido, o usa tag rifiutati (oggetti PHP, tag "
+"personalizzati)."
+
+msgid ""
+"The library does not state its licence: check it with its publisher before "
+"importing it."
+msgstr ""
+"La libreria non indica la sua licenza: verificarla con l'editore prima di "
+"importarla."
+
+msgid ""
+"The plugin downloads and ships no library: you import a file you have "
+"obtained yourself. Each library carries its own licence, shown before the "
+"import. Some reproduce the text of protected standards (ISO, IEC...): you "
+"must be entitled to use that content."
+msgstr ""
+"Il plugin non scarica né include alcuna libreria: si importa un file "
+"ottenuto autonomamente. Ogni libreria ha la propria licenza, mostrata prima "
+"dell'importazione. Alcune riproducono il testo di norme protette (ISO, "
+"IEC...): occorre avere il diritto di usare tale contenuto."
+
+msgid "These elements have no equivalent in the plugin and are not imported."
+msgstr "Questi elementi non hanno equivalente nel plugin e non sono importati."
+
+msgid ""
+"This CISO Assistant library contains no framework (risk matrix, threats or "
+"controls only)."
+msgstr ""
+"Questa libreria CISO Assistant non contiene alcun framework (solo matrice di "
+"rischio, minacce o controlli)."
+
+msgid "This CISO Assistant library contains no mapping between frameworks."
+msgstr ""
+"Questa libreria CISO Assistant non contiene alcuna corrispondenza tra "
+"framework."
+
+msgid ""
+"This is a CISO Assistant mapping file: import it in \"Correspondences "
+"between frameworks\"."
+msgstr ""
+"È un file di corrispondenza CISO Assistant: importarlo in \"Corrispondenze "
+"tra framework\"."
+
+msgid "This mapping file does not link this framework to ISO/IEC 27001:2022."
+msgstr ""
+"Questo file di corrispondenza non collega questo framework a ISO/IEC "
+"27001:2022."
+
+#, php-format
+msgid ""
+"Unknown relationship: %s (expected: equal, subset, superset or intersect)."
+msgstr ""
+"Relazione sconosciuta: %s (atteso: equal, subset, superset o intersect)."
+
+msgid ""
+"You must be entitled to use this content. Some libraries reproduce the text "
+"of protected standards (ISO, IEC...): importing it is your responsibility. "
+"The licence is kept on the imported framework."
+msgstr ""
+"Occorre avere il diritto di usare questo contenuto. Alcune librerie "
+"riproducono il testo di norme protette (ISO, IEC...): l'importazione è sotto "
+"la propria responsabilità. La licenza è conservata sul framework importato."
+
+msgid "Published by"
+msgstr "Pubblicato da"
+
+#, php-format
+msgid "%1$d of %2$d requirements have a screen in GRC Manager"
+msgstr "%1$d requisiti su %2$d hanno una schermata in GRC Manager"
+
+#, php-format
+msgid "%s compared with the baseline"
+msgstr "%s rispetto alla baseline"
+
+msgid "12 months by default."
+msgstr "12 mesi per impostazione predefinita."
+
+msgid ""
+"A system certified to ISO 50001 is a usual way to meet the first obligation. "
+"Each Member State sets the details in its national law: check them with your "
+"advisers."
+msgstr ""
+"Un sistema certificato ISO 50001 è un modo consueto per soddisfare il primo "
+"obbligo. Ogni Stato membro ne fissa i dettagli nel proprio diritto "
+"nazionale: verificarli con i propri consulenti."
+
+#, php-format
+msgid "About %s TJ per year."
+msgstr "Circa %s TJ all'anno."
+
+#, php-format
+msgid ""
+"Above %1$d TJ a year without such a system, an energy audit is required: the "
+"first one by %2$s, then at least every four years."
+msgstr ""
+"Oltre %1$d TJ all'anno senza un tale sistema è richiesto un audit "
+"energetico: il primo entro il %2$s, poi almeno ogni quattro anni."
+
+msgid ""
+"Actions to improve energy performance, with their owner, deadline and "
+"expected and verified savings."
+msgstr ""
+"Azioni per migliorare la prestazione energetica, con responsabile, scadenza "
+"e risparmi attesi e verificati."
+
+msgid "Add an action"
+msgstr "Aggiungi un'azione"
+
+msgid "Add an energy use"
+msgstr "Aggiungi un uso dell'energia"
+
+msgid ""
+"An estimate is enough: invoices, meter readings or the power of the "
+"equipment multiplied by its running hours."
+msgstr ""
+"Basta una stima: fatture, letture dei contatori o la potenza delle "
+"apparecchiature moltiplicata per le ore di funzionamento."
+
+msgid "Baseline period from"
+msgstr "Periodo di riferimento dal"
+
+msgid "Baseline period to"
+msgstr "Periodo di riferimento al"
+
+#, php-format
+msgid "Baseline: %s"
+msgstr "Riferimento: %s"
+
+msgid "Both"
+msgstr "Entrambi"
+
+msgid "Carry out internal audits of the system"
+msgstr "Svolgere audit interni del sistema"
+
+msgid "Carry out the energy review and find the significant energy uses"
+msgstr ""
+"Svolgere l'analisi energetica e individuare gli usi significativi "
+"dell'energia"
+
+msgid "Check compliance with legal and other requirements on energy"
+msgstr ""
+"Verificare il rispetto dei requisiti legali e di altro tipo sull'energia"
+
+msgid "Choose an energy use you can view."
+msgstr "Scegliere un uso dell'energia che si può consultare."
+
+msgid "Choose an indicator you can view."
+msgstr "Scegliere un indicatore che si può consultare."
+
+msgid "Choose energy performance indicators suited to the organisation"
+msgstr ""
+"Scegliere indicatori di prestazione energetica adatti all'organizzazione"
+
+msgid ""
+"Clauses 4 to 10 summarised in our own words, the screen that answers each "
+"one, and the EU energy efficiency directive obligation."
+msgstr ""
+"Punti da 4 a 10 riassunti con parole nostre, la schermata che risponde a "
+"ciascuno e l'obbligo della direttiva europea sull'efficienza energetica."
+
+#, php-format
+msgid ""
+"Companies using on average more than %1$d TJ of energy a year (all energies, "
+"over the previous three years) must have an energy management system, "
+"certified by an independent body, by %2$s."
+msgstr ""
+"Le imprese che consumano in media più di %1$d TJ di energia all'anno (tutte "
+"le energie, nei tre anni precedenti) devono avere un sistema di gestione "
+"dell'energia, certificato da un organismo indipendente, entro il %2$s."
+
+msgid "Compressed air, pumps and motors"
+msgstr "Aria compressa, pompe e motori"
+
+msgid "Consider energy performance when buying equipment, services and energy"
+msgstr ""
+"Tenere conto della prestazione energetica nell'acquisto di apparecchiature, "
+"servizi ed energia"
+
+msgid ""
+"Consider energy performance when designing or changing facilities and "
+"processes"
+msgstr ""
+"Tenere conto della prestazione energetica nella progettazione o modifica di "
+"impianti e processi"
+
+msgid "Context of the organisation"
+msgstr "Contesto dell'organizzazione"
+
+msgid "Control the documents: access, versions, retention"
+msgstr "Tenere sotto controllo i documenti: accesso, versioni, conservazione"
+
+#, php-format
+msgid ""
+"Creates a nonconformity attached to ISO 50001 (clause %s) to follow the "
+"corrective action. Save your changes first."
+msgstr ""
+"Crea una non conformità collegata alla ISO 50001 (punto %s) per seguire "
+"l'azione correttiva. Salvare prima le modifiche."
+
+msgid "Data source and collection plan"
+msgstr "Fonte dei dati e piano di raccolta"
+
+msgid "Decide what to communicate about energy, to whom and when"
+msgstr "Decidere cosa comunicare sull'energia, a chi e quando"
+
+msgid "Directive (EU) 2023/1791, Article 11, on EUR-Lex"
+msgstr "Direttiva (UE) 2023/1791, articolo 11, su EUR-Lex"
+
+msgid "Done on"
+msgstr "Completata il"
+
+msgid "Done, savings to verify"
+msgstr "Completata, risparmio da verificare"
+
+msgid "Done, savings verified"
+msgstr "Completata, risparmio verificato"
+
+#, php-format
+msgid "Due date: %s"
+msgstr "Scadenza: %s"
+
+msgid ""
+"E.g. compare three months of the indicator before and after the action, at "
+"the same production level."
+msgstr ""
+"Ad esempio: confrontare tre mesi dell'indicatore prima e dopo l'azione, a "
+"parità di produzione."
+
+msgid ""
+"E.g. electricity of the server room per month, gas used for heating per "
+"degree day, kWh per unit produced."
+msgstr ""
+"Ad esempio: elettricità della sala server al mese, gas per il riscaldamento "
+"per grado giorno, kWh per unità prodotta."
+
+msgid ""
+"E.g. kWh, MWh, kWh per m2, kWh per unit produced. Use the same unit for the "
+"baseline, the target and every measurement."
+msgstr ""
+"Ad esempio: kWh, MWh, kWh per m2, kWh per unità prodotta. Usare la stessa "
+"unità per la baseline, l'obiettivo e ogni misurazione."
+
+msgid ""
+"E.g. main server room, heating of building A, lighting of the warehouse, "
+"delivery vans."
+msgstr ""
+"Ad esempio: sala server principale, riscaldamento dell'edificio A, "
+"illuminazione del magazzino, furgoni per le consegne."
+
+msgid "E.g. maintenance technicians, IT operations, site managers, drivers."
+msgstr ""
+"Ad esempio: tecnici della manutenzione, gestione IT, responsabili di sito, "
+"autisti."
+
+msgid ""
+"E.g. raise the cold aisle temperature of the server room, replace the "
+"lighting with LEDs, switch off the workstations at night."
+msgstr ""
+"Ad esempio: alzare la temperatura del corridoio freddo della sala server, "
+"passare all'illuminazione LED, spegnere le postazioni di notte."
+
+msgid ""
+"EU energy efficiency directive: who must have an energy management system?"
+msgstr ""
+"Direttiva europea sull'efficienza energetica: chi deve avere un sistema di "
+"gestione dell'energia?"
+
+msgid "Energy (ISO 50001)"
+msgstr "Energia (ISO 50001)"
+
+msgid "Energy action"
+msgid_plural "Energy actions"
+msgstr[0] "Azione energetica"
+msgstr[1] "Azioni energetiche"
+
+msgid "Energy action plans"
+msgstr "Piani d'azione energetici"
+
+#, php-format
+msgid "Energy action: %s"
+msgstr "Azione energetica: %s"
+
+msgid "Energy baseline"
+msgstr "Baseline energetica"
+
+msgid "Energy indicators to measure"
+msgstr "Indicatori energetici da misurare"
+
+msgid ""
+"Energy management (ISO 50001): the energy review with its significant energy "
+"uses, the energy performance indicators with their baseline and target, the "
+"energy action plans, and the requirements of the standard with the screens "
+"that answer them."
+msgstr ""
+"Gestione dell'energia (ISO 50001): l'analisi energetica con i suoi usi "
+"significativi dell'energia, gli indicatori di prestazione energetica con "
+"baseline e obiettivo, i piani d'azione energetici e i requisiti della norma "
+"con le schermate che vi rispondono."
+
+msgid ""
+"Energy management system: significant energy uses, energy performance "
+"indicators with their baseline and target, and energy action plans."
+msgstr ""
+"Sistema di gestione dell'energia: usi significativi dell'energia, indicatori "
+"di prestazione energetica con baseline e obiettivo e piani d'azione "
+"energetici."
+
+msgid "Energy performance indicator"
+msgid_plural "Energy performance indicators"
+msgstr[0] "Indicatore di prestazione energetica"
+msgstr[1] "Indicatori di prestazione energetica"
+
+#, php-format
+msgid "Energy performance indicator: %s"
+msgstr "Indicatore di prestazione energetica: %s"
+
+msgid "Energy performance indicators"
+msgstr "Indicatori di prestazione energetica"
+
+msgid "Energy review"
+msgstr "Analisi energetica"
+
+#, php-format
+msgid "Energy use: %s"
+msgstr "Uso dell'energia: %s"
+
+#, php-format
+msgid "Energy uses recorded in your entities: %d"
+msgstr "Usi dell'energia registrati nelle proprie entità: %d"
+
+msgid ""
+"Energy, ISO 50001 (significant energy uses, energy performance indicators, "
+"action plans)"
+msgstr ""
+"Energia, ISO 50001 (usi significativi dell'energia, indicatori di "
+"prestazione energetica, piani d'azione)"
+
+#, php-format
+msgid "Energy: %s"
+msgstr "Energia: %s"
+
+msgid "Estimated annual consumption (kWh)"
+msgstr "Consumo annuo stimato (kWh)"
+
+#, php-format
+msgid ""
+"Estimated consumption of the energy uses recorded in your entities: %1$s kWh "
+"a year, about %2$s TJ."
+msgstr ""
+"Consumo stimato degli usi dell'energia registrati nelle proprie entità: %1$s "
+"kWh all'anno, circa %2$s TJ."
+
+msgid "Expected savings (kWh per year)"
+msgstr "Risparmio atteso (kWh all'anno)"
+
+msgid ""
+"Fill in once the action is done, from the measurements of the indicator."
+msgstr ""
+"Compilare una volta completata l'azione, in base alle misurazioni "
+"dell'indicatore."
+
+msgid "Follow this use with an indicator"
+msgstr "Seguire questo uso con un indicatore"
+
+msgid ""
+"Follows the actions planned to improve energy performance, up to the check "
+"of the savings really obtained."
+msgstr ""
+"Segue le azioni previste per migliorare la prestazione energetica, fino alla "
+"verifica dei risparmi realmente ottenuti."
+
+msgid ""
+"For each action, give the energy use or indicator concerned, the owner, the "
+"deadline, the expected savings and how the result will be checked. Once "
+"done, record the savings observed."
+msgstr ""
+"Per ogni azione indicare l'uso dell'energia o l'indicatore interessato, il "
+"responsabile, la scadenza, il risparmio atteso e come verrà verificato il "
+"risultato. Una volta completata, registrare il risparmio constatato."
+
+msgid ""
+"For each indicator, give the energy use it follows, its unit (kWh, kWh per "
+"m2, kWh per unit produced...), the baseline value and its period, how it is "
+"normalised, the target and its date, and where the data comes from. At each "
+"measurement, replace the last value and its date: the previous value is kept "
+"for the trend."
+msgstr ""
+"Per ogni indicatore indicare l'uso dell'energia seguito, l'unità (kWh, kWh "
+"per m2, kWh per unità prodotta...), il valore di riferimento e il suo "
+"periodo, come viene normalizzato, l'obiettivo e la sua data e la provenienza "
+"dei dati. A ogni misurazione sostituire l'ultimo valore e la sua data: il "
+"valore precedente è conservato per l'andamento."
+
+msgid ""
+"For each use (server room, heating, lighting, process, vehicles...), give "
+"the energy, an estimate of the yearly consumption in kWh, whether it is "
+"significant and why, the variables that make it change (weather, production, "
+"occupancy), the people whose work affects it and the ideas for improvement. "
+"Review it at least once a year."
+msgstr ""
+"Per ogni uso (sala server, riscaldamento, illuminazione, processo, "
+"veicoli...) indicare l'energia, una stima del consumo annuo in kWh, se è "
+"significativo e perché, le variabili che lo fanno variare (meteo, "
+"produzione, occupazione), le persone il cui lavoro vi influisce e le idee di "
+"miglioramento. Riesaminarlo almeno una volta all'anno."
+
+msgid "Fuel oil and other fuels"
+msgstr "Gasolio e altri combustibili"
+
+msgid "Give roles and responsibilities, including an energy management team"
+msgstr ""
+"Assegnare ruoli e responsabilità, compreso un gruppo di gestione dell'energia"
+
+msgid "Handle nonconformities and take corrective action"
+msgstr "Gestire le non conformità e adottare azioni correttive"
+
+msgid "Heating or cooling network"
+msgstr "Teleriscaldamento o teleraffreddamento"
+
+msgid "Heating, ventilation and air conditioning"
+msgstr "Riscaldamento, ventilazione e condizionamento"
+
+msgid "High share of the consumption"
+msgstr "Quota elevata del consumo"
+
+msgid "Hold management reviews, with energy performance among the inputs"
+msgstr ""
+"Svolgere riesami della direzione, con la prestazione energetica tra gli "
+"elementi in ingresso"
+
+msgid "How the result is checked"
+msgstr "Come si verifica il risultato"
+
+msgid ""
+"How the values are adjusted so that they can be compared: per degree day, "
+"per unit produced, per occupied m2. Say also when the baseline must be "
+"revised, for example after a major change of the site."
+msgstr ""
+"Come i valori sono corretti per essere confrontabili: per grado giorno, per "
+"unità prodotta, per m2 occupato. Indicare anche quando la baseline va "
+"rivista, ad esempio dopo una modifica importante del sito."
+
+msgid "ISO 50001 requirements"
+msgstr "Requisiti della ISO 50001"
+
+msgid "ISO 50001 requirements and the EU energy efficiency obligation"
+msgstr "Requisiti della ISO 50001 e obbligo europeo di efficienza energetica"
+
+msgid ""
+"ISO 50001, clauses 6.2 (objectives, energy targets and action plans) and "
+"10.2 (continual improvement)"
+msgstr ""
+"ISO 50001, punti 6.2 (obiettivi, traguardi energetici e piani d'azione) e "
+"10.2 (miglioramento continuo)"
+
+msgid "ISO 50001, clauses 6.3 (energy review) and 8.1 (operational control)"
+msgstr "ISO 50001, punti 6.3 (analisi energetica) e 8.1 (controllo operativo)"
+
+msgid ""
+"ISO 50001, clauses 6.4 (energy performance indicators), 6.5 (energy "
+"baseline), 6.6 (collection of energy data) and 9.1.1 (monitoring and "
+"measurement)"
+msgstr ""
+"ISO 50001, punti 6.4 (indicatori di prestazione energetica), 6.5 (baseline "
+"energetica), 6.6 (raccolta dei dati energetici) e 9.1.1 (monitoraggio e "
+"misurazione)"
+
+msgid "ISO 50001: energy"
+msgstr "ISO 50001: energia"
+
+msgid ""
+"ISO 50001:2018, clauses 4 to 10 (numbers only); Directive (EU) 2023/1791, "
+"Article 11"
+msgstr ""
+"ISO 50001:2018, punti da 4 a 10 (solo numeri); Direttiva (UE) 2023/1791, "
+"articolo 11"
+
+msgid "IT: server rooms, data centre, equipment"
+msgstr "Informatica: sale server, data center, apparecchiature"
+
+msgid "Ideas for improvement"
+msgstr "Idee di miglioramento"
+
+msgid "Identify, review and approve documents"
+msgstr "Identificare, riesaminare e approvare i documenti"
+
+msgid "In short"
+msgstr "In breve"
+
+msgid "Indicators without a baseline"
+msgstr "Indicatori senza baseline"
+
+msgid "Keep improving energy performance and the system"
+msgstr "Migliorare continuamente la prestazione energetica e il sistema"
+
+msgid "Keep the documented information the system needs"
+msgstr "Mantenere le informazioni documentate necessarie al sistema"
+
+msgid ""
+"Know the interested parties, their expectations and the legal requirements "
+"on energy"
+msgstr ""
+"Conoscere le parti interessate, le loro aspettative e i requisiti legali "
+"sull'energia"
+
+msgid "Know the internal and external issues that affect energy performance"
+msgstr ""
+"Conoscere i fattori interni ed esterni che incidono sulla prestazione "
+"energetica"
+
+#, php-format
+msgid "Last value: %s"
+msgstr "Ultimo valore: %s"
+
+msgid "Lighting"
+msgstr "Illuminazione"
+
+msgid ""
+"Lists the requirements of ISO 50001 in short, in our own words, with the "
+"screen of GRC Manager that helps answer each one, and recalls the EU energy "
+"efficiency obligation."
+msgstr ""
+"Elenca in breve i requisiti della ISO 50001, con parole nostre, con la "
+"schermata di GRC Manager che aiuta a rispondere a ciascuno, e ricorda "
+"l'obbligo europeo di efficienza energetica."
+
+msgid ""
+"Make people aware of the energy policy and of their impact on energy use"
+msgstr ""
+"Sensibilizzare le persone sulla politica energetica e sulla loro influenza "
+"sui consumi"
+
+msgid "Make sure the people who influence energy performance are competent"
+msgstr ""
+"Assicurarsi che le persone che influiscono sulla prestazione energetica "
+"siano competenti"
+
+msgid "Monitor, measure and analyse energy performance and the indicators"
+msgstr ""
+"Monitorare, misurare e analizzare la prestazione energetica e gli indicatori"
+
+msgid "Name the action."
+msgstr "Indicare il nome dell'azione."
+
+msgid "Name the energy use."
+msgstr "Indicare il nome dell'uso dell'energia."
+
+msgid "Natural gas"
+msgstr "Gas naturale"
+
+#, php-format
+msgid "Next review by %s"
+msgstr "Prossimo riesame entro il %s"
+
+msgid ""
+"Nothing to fill in: open the screen of a requirement to work on it. "
+"Requirements without a screen are handled with your own documents."
+msgstr ""
+"Niente da compilare: aprire la schermata di un requisito per lavorarci. I "
+"requisiti senza schermata si gestiscono con i propri documenti."
+
+#, php-format
+msgid "Open actions in your entities: %d"
+msgstr "Azioni aperte nelle proprie entità: %d"
+
+msgid "Other building uses"
+msgstr "Altri usi degli edifici"
+
+msgid "Overdue energy actions"
+msgstr "Azioni energetiche in ritardo"
+
+msgid "People whose work affects this use"
+msgstr "Persone il cui lavoro influisce su questo uso"
+
+msgid "Plan an action for this use"
+msgstr "Pianificare un'azione per questo uso"
+
+msgid "Plan an action to improve it"
+msgstr "Pianificare un'azione per migliorarlo"
+
+msgid ""
+"Plan how to handle risks and opportunities for the system and energy "
+"performance"
+msgstr ""
+"Pianificare come affrontare rischi e opportunità per il sistema e la "
+"prestazione energetica"
+
+msgid "Plan which energy data to collect, how and how often"
+msgstr ""
+"Pianificare quali dati energetici raccogliere, come e con quale frequenza"
+
+msgid "Production process and machines"
+msgstr "Processo produttivo e macchine"
+
+msgid "Provide the resources the system needs"
+msgstr "Fornire le risorse necessarie al sistema"
+
+msgid ""
+"Records the energy review: where energy is used, how much, and which uses "
+"are significant because they weigh heavily in the consumption or can be "
+"clearly improved."
+msgstr ""
+"Registra l'analisi energetica: dove si usa l'energia, quanta e quali usi "
+"sono significativi perché pesano molto sui consumi o possono essere "
+"migliorati nettamente."
+
+msgid "Relevant variables"
+msgstr "Variabili pertinenti"
+
+msgid "Relevant variables and normalisation"
+msgstr "Variabili pertinenti e normalizzazione"
+
+msgid "Renewable energy produced on site"
+msgstr "Energia rinnovabile prodotta in loco"
+
+msgid "Responsible for the action"
+msgstr "Responsabile dell'azione"
+
+msgid "Responsible for the energy use"
+msgstr "Responsabile dell'uso dell'energia"
+
+msgid "Run and maintain the significant energy uses under set criteria"
+msgstr ""
+"Gestire e mantenere gli usi significativi dell'energia secondo criteri "
+"definiti"
+
+msgid "Savings"
+msgstr "Risparmi"
+
+msgid "Say why this energy use is significant."
+msgstr "Indicare perché questo uso dell'energia è significativo."
+
+msgid "See the energy uses"
+msgstr "Vedere gli usi dell'energia"
+
+msgid "Set energy objectives and targets, and plan the actions to reach them"
+msgstr ""
+"Fissare obiettivi e traguardi energetici e pianificare le azioni per "
+"raggiungerli"
+
+msgid "Set the boundaries and the scope of the energy management system"
+msgstr ""
+"Definire i confini e il campo di applicazione del sistema di gestione "
+"dell'energia"
+
+msgid "Set the energy baseline the progress is measured from"
+msgstr "Stabilire la baseline energetica da cui si misurano i progressi"
+
+msgid "Set up, run and keep improving the energy management system"
+msgstr "Attuare, mantenere e migliorare il sistema di gestione dell'energia"
+
+msgid ""
+"Short summaries written by GRC Manager, not the text of the standard: refer "
+"to your copy of ISO 50001:2018 for the exact requirements."
+msgstr ""
+"Brevi riassunti scritti da GRC Manager, non il testo della norma: per i "
+"requisiti esatti consultare la propria copia della ISO 50001:2018."
+
+msgid ""
+"Shows with figures whether energy performance improves: each indicator is "
+"compared with its baseline and its target."
+msgstr ""
+"Mostra con le cifre se la prestazione energetica migliora: ogni indicatore è "
+"confrontato con la sua baseline e il suo obiettivo."
+
+msgid "Significant energy use"
+msgstr "Uso significativo dell'energia"
+
+msgid "Significant energy uses"
+msgstr "Usi significativi dell'energia"
+
+msgid "Significant uses never reviewed or review overdue"
+msgstr "Usi significativi mai riesaminati o con riesame in ritardo"
+
+msgid "Significant uses without an indicator"
+msgstr "Usi significativi senza indicatore"
+
+msgid "Significant, never reviewed"
+msgstr "Significativo, mai riesaminato"
+
+msgid "Significant, review overdue"
+msgstr "Significativo, riesame in ritardo"
+
+msgid "Significant, reviewed"
+msgstr "Significativo, riesaminato"
+
+msgid "Strong potential for improvement"
+msgstr "Forte potenziale di miglioramento"
+
+#, php-format
+msgid "Target: %s"
+msgstr "Obiettivo: %s"
+
+msgid "The baseline period cannot be in the future."
+msgstr "Il periodo di riferimento non può essere nel futuro."
+
+msgid "The baseline period must start before it ends."
+msgstr "Il periodo di riferimento deve iniziare prima della sua fine."
+
+msgid "The consumption cannot be negative."
+msgstr "Il consumo non può essere negativo."
+
+msgid "The energy objective that this action helps to reach."
+msgstr "L'obiettivo energetico che questa azione aiuta a raggiungere."
+
+msgid ""
+"The energy objective that this indicator measures. Each new value is also "
+"added to the measurements of the objective when you can modify it."
+msgstr ""
+"L'obiettivo energetico misurato da questo indicatore. Ogni nuovo valore "
+"viene aggiunto anche alle misurazioni dell'obiettivo quando lo si può "
+"modificare."
+
+msgid ""
+"The energy review: where energy goes, which uses are significant and who "
+"influences them."
+msgstr ""
+"L'analisi energetica: dove va l'energia, quali usi sono significativi e chi "
+"vi influisce."
+
+msgid "The energy use that this indicator follows, usually a significant one."
+msgstr ""
+"L'uso dell'energia seguito da questo indicatore, di solito uno significativo."
+
+msgid "The indicator that will show whether the action works."
+msgstr "L'indicatore che mostrerà se l'azione funziona."
+
+msgid ""
+"The reference the progress is measured from, usually a full year of data."
+msgstr ""
+"Il riferimento da cui si misurano i progressi, di solito un anno intero di "
+"dati."
+
+msgid "The savings cannot be negative."
+msgstr "Il risparmio non può essere negativo."
+
+msgid ""
+"The site, building or room of GLPI where the energy is used, such as the "
+"server room."
+msgstr ""
+"Il sito, edificio o locale di GLPI in cui si usa l'energia, come la sala "
+"server."
+
+msgid "Top management commits to energy performance and supports the system"
+msgstr ""
+"L'alta direzione si impegna per la prestazione energetica e sostiene il "
+"sistema"
+
+msgid "Type of use"
+msgstr "Tipo di uso"
+
+msgid "Use of energy"
+msgid_plural "Uses of energy"
+msgstr[0] "Uso dell'energia"
+msgstr[1] "Usi dell'energia"
+
+msgid ""
+"Values measured over time, compared with the energy baseline and the target."
+msgstr "Valori misurati nel tempo, confrontati con la baseline e l'obiettivo."
+
+msgid "Vehicles and transport"
+msgstr "Veicoli e trasporti"
+
+msgid "Verified savings (kWh per year)"
+msgstr "Risparmio verificato (kWh all'anno)"
+
+msgid ""
+"What makes the consumption change: outside temperature, production volume, "
+"occupancy, opening hours, number of servers."
+msgstr ""
+"Ciò che fa variare il consumo: temperatura esterna, volume di produzione, "
+"occupazione, orari di apertura, numero di server."
+
+msgid "Where to work on it"
+msgstr "Dove lavorarci"
+
+msgid ""
+"Which meter, invoice or supervision tool gives the figures, how often they "
+"are read and by whom, so that the next person measures the same way."
+msgstr ""
+"Quale contatore, fattura o strumento di supervisione fornisce le cifre, con "
+"quale frequenza e da chi sono rilevate, perché la persona successiva misuri "
+"allo stesso modo."
+
+msgid "Why significant"
+msgstr "Perché significativo"
+
+msgid "Write, approve and share an energy policy"
+msgstr "Redigere, approvare e diffondere una politica energetica"
+
+msgid ""
+"Your organisation decides, with its own criteria, which uses are "
+"significant: usually those that weigh heavily in the consumption or that can "
+"be clearly improved."
+msgstr ""
+"La propria organizzazione decide, con i suoi criteri, quali usi sono "
+"significativi: di solito quelli che pesano molto sui consumi o possono "
+"essere migliorati nettamente."
+
+msgid "Your own documents"
+msgstr "I propri documenti"
+
+msgid "kWh per year estimated for the significant uses"
+msgstr "kWh all'anno stimati per gli usi significativi"
+
+msgid "kWh per year expected from the open actions"
+msgstr "kWh all'anno attesi dalle azioni aperte"
+
+msgid "kWh per year of savings verified"
+msgstr "kWh all'anno di risparmi verificati"
+
+#, php-format
+msgid "%1$s, %2$s to %3$s"
+msgstr "%1$s, dal %2$s al %3$s"
+
+#, php-format
+msgid "%s Line skipped."
+msgstr "%s Riga ignorata."
+
+#, php-format
+msgid "%s kWh"
+msgstr "%s kWh"
+
+msgid ""
+"2026-01-01;2026-01-31;electricity;18.4;MWh;;Main server room;Building A > "
+"Server room;;Supplier invoice"
+msgstr ""
+"2026-01-01;2026-01-31;electricity;18,4;MWh;;Sala server principale;Edificio "
+"A > Sala server;;Fattura del fornitore"
+
+msgid ""
+"2026-01-01;2026-01-31;natural_gas;2350;m3;24675;Heating of building "
+"A;Building A;;Gas invoice"
+msgstr ""
+"2026-01-01;2026-01-31;natural_gas;2350;m3;24675;Riscaldamento dell'edificio "
+"A;Edificio A;;Fattura del gas"
+
+#, php-format
+msgid "A reading covers %d days at most: split longer periods."
+msgstr ""
+"Una lettura copre al massimo %d giorni: suddividere i periodi più lunghi."
+
+msgid "Back to the readings"
+msgstr "Torna alle letture"
+
+msgid ""
+"CSV file separated by semicolons or commas, with a header line. Required "
+"columns: start and end of the period (YYYY-MM-DD or DD/MM/YYYY), quantity "
+"and unit. Optional columns: energy, kwh (required when the unit is not an "
+"energy, such as m3 or litres), use (name of an energy use), location (name "
+"of a GLPI location), asset (name of an item of the inventory) and comment. "
+"French or English column names are accepted."
+msgstr ""
+"File CSV separato da punti e virgola o virgole, con una riga di "
+"intestazione. Colonne obbligatorie: start e end del periodo (AAAA-MM-GG o GG/"
+"MM/AAAA), quantity e unit. Colonne facoltative: energy, kwh (obbligatoria "
+"quando l'unità non è un'energia, come m3 o litri), use (nome di un uso "
+"dell'energia), location (nome di un luogo GLPI), asset (nome di un elemento "
+"dell'inventario) e comment. Sono accettati nomi di colonna in francese o in "
+"inglese."
+
+msgid ""
+"Calculated for kWh, MWh, GWh, Wh and GJ. For m3 of gas, litres of fuel or kg "
+"of pellets, copy the kWh shown on the invoice of the supplier."
+msgstr ""
+"Calcolato per kWh, MWh, GWh, Wh e GJ. Per m3 di gas, litri di gasolio o kg "
+"di pellet, copiare i kWh indicati nella fattura del fornitore."
+
+msgid "Consumption (kWh)"
+msgstr "Consumo (kWh)"
+
+msgid ""
+"Consumption by period, entered by hand or imported from a CSV file, for a "
+"use, a location or an item of the inventory."
+msgstr ""
+"Consumo per periodo, inserito a mano o importato da un file CSV, per un uso, "
+"un luogo o un elemento dell'inventario."
+
+#, php-format
+msgid ""
+"Consumption recorded in the readings of the last 12 months: %1$s kWh, about "
+"%2$s TJ."
+msgstr ""
+"Consumo registrato nelle letture degli ultimi 12 mesi: %1$s kWh, circa %2$s "
+"TJ."
+
+msgid ""
+"Energies: electricity, natural_gas, fuel, heat_network, renewable, other "
+"(French names also accepted). Units: kWh, Wh, MWh, GWh, GJ, m3, litres, kg, "
+"tonnes. A reading already present (same period, energy, use, location and "
+"item) is not created again: importing the same file twice creates no "
+"duplicate. Readings are created in the current entity."
+msgstr ""
+"Energie: electricity, natural_gas, fuel, heat_network, renewable, other "
+"(accettati anche i nomi francesi). Unità: kWh, Wh, MWh, GWh, GJ, m3, litri, "
+"kg, tonnellate. Una lettura già presente (stesso periodo, energia, uso, "
+"luogo ed elemento) non viene ricreata: importare due volte lo stesso file "
+"non crea duplicati. Le letture sono create nell'entità corrente."
+
+msgid "Energy consumption readings"
+msgstr "Letture dei consumi di energia"
+
+msgid "Energy reading"
+msgid_plural "Energy readings"
+msgstr[0] "Lettura dell'energia"
+msgstr[1] "Letture dell'energia"
+
+#, php-format
+msgid "Energy use \"%s\" not found: reading imported without a use."
+msgstr "Uso dell'energia «%s» non trovato: lettura importata senza uso."
+
+msgid "Enter a consumption reading"
+msgstr "Inserire una lettura dei consumi"
+
+msgid "Enter a reading"
+msgstr "Inserire una lettura"
+
+msgid ""
+"Enter each invoice or meter reading with its period, its energy and its "
+"quantity, or import them from a CSV file (export of the supplier portal or "
+"of a spreadsheet). Link the reading to its energy use and, if useful, to a "
+"GLPI location or an item such as a server room PDU. Units that are not an "
+"energy (m3, litres) need the kWh of the invoice."
+msgstr ""
+"Inserire ogni fattura o lettura del contatore con periodo, energia e "
+"quantità, oppure importarle da un file CSV (esportazione del portale del "
+"fornitore o di un foglio di calcolo). Collegare la lettura al suo uso "
+"dell'energia e, se utile, a un luogo GLPI o a un elemento come la PDU di una "
+"sala server. Le unità che non sono un'energia (m3, litri) richiedono i kWh "
+"della fattura."
+
+msgid "Equivalent in kWh"
+msgstr "Equivalente in kWh"
+
+msgid "GJ"
+msgstr "GJ"
+
+msgid "GWh"
+msgstr "GWh"
+
+msgid "Give the quantity consumed."
+msgstr "Indicare la quantità consumata."
+
+msgid "Give the start and the end of the period."
+msgstr "Indicare l'inizio e la fine del periodo."
+
+msgid "Header without the required columns: start, end, quantity and unit."
+msgstr ""
+"Intestazione senza le colonne obbligatorie: start, end, quantity e unit."
+
+msgid ""
+"ISO 50001, clauses 6.6 (collection of energy data) and 9.1.1 (monitoring and "
+"measurement)"
+msgstr ""
+"ISO 50001, punti 6.6 (raccolta dei dati energetici) e 9.1.1 (monitoraggio e "
+"misurazione)"
+
+msgid "Import energy consumption readings"
+msgstr "Importare letture dei consumi di energia"
+
+#, php-format
+msgid ""
+"Import finished: %1$d readings created (%2$s kWh), %3$d already existed."
+msgstr ""
+"Importazione terminata: %1$d letture create (%2$s kWh), %3$d esistevano già."
+
+msgid "Invalid date: use YYYY-MM-DD or DD/MM/YYYY."
+msgstr "Data non valida: usare AAAA-MM-GG o GG/MM/AAAA."
+
+#, php-format
+msgid ""
+"Item \"%s\" not found in the GLPI inventory: reading imported without an "
+"item."
+msgstr ""
+"Elemento «%s» non trovato nell'inventario GLPI: lettura importata senza "
+"elemento."
+
+msgid ""
+"Keeps the energy actually consumed, period by period, to measure the "
+"indicators and to know where the organisation stands against the EU "
+"thresholds."
+msgstr ""
+"Conserva l'energia realmente consumata, periodo per periodo, per misurare "
+"gli indicatori e sapere dove si colloca l'organizzazione rispetto alle "
+"soglie europee."
+
+msgid "Last day recorded"
+msgstr "Ultimo giorno registrato"
+
+msgid "Litres (liquid fuel)"
+msgstr "Litri (combustibile liquido)"
+
+#, php-format
+msgid ""
+"Location \"%s\" not found among the GLPI locations: reading imported without "
+"a location."
+msgstr ""
+"Luogo «%s» non trovato tra i luoghi GLPI: lettura importata senza luogo."
+
+msgid "MWh"
+msgstr "MWh"
+
+msgid ""
+"Optional: left empty, the energy and the period are used, e.g. "
+"\"Electricity, 2026-01-01 to 2026-01-31\"."
+msgstr ""
+"Facoltativo: se lasciato vuoto, si usano l'energia e il periodo, ad esempio "
+"«Elettricità, dal 2026-01-01 al 2026-01-31»."
+
+msgid ""
+"Optional: the server, rack, PDU or other equipment whose meter gives this "
+"reading."
+msgstr ""
+"Facoltativo: il server, il rack, la PDU o un'altra apparecchiatura il cui "
+"contatore fornisce questa lettura."
+
+msgid "Period end"
+msgstr "Fine del periodo"
+
+msgid "Period start"
+msgstr "Inizio del periodo"
+
+msgid "Quantity"
+msgstr "Quantità"
+
+msgid "Quantity consumed"
+msgstr "Quantità consumata"
+
+#, php-format
+msgid "Readings in your entities: %d"
+msgstr "Letture nelle proprie entità: %d"
+
+#, php-format
+msgid "Readings of the last 12 months: %s kWh"
+msgstr "Letture degli ultimi 12 mesi: %s kWh"
+
+msgid "See the readings"
+msgstr "Vedere le letture"
+
+msgid "Significant energy uses without a reading for 12 months"
+msgstr "Usi significativi dell'energia senza lettura da 12 mesi"
+
+msgid "Significant uses without a reading for 12 months"
+msgstr "Usi significativi senza lettura da 12 mesi"
+
+#, php-format
+msgid ""
+"Simulation: %1$d readings would be created (%2$s kWh), %3$d already exist."
+msgstr ""
+"Simulazione: verrebbero create %1$d letture (%2$s kWh), %3$d esistono già."
+
+msgid "TJ over the last 12 months"
+msgstr "TJ negli ultimi 12 mesi"
+
+msgid "The end of the period cannot be before its start."
+msgstr "La fine del periodo non può precederne l'inizio."
+
+msgid ""
+"The energy use this reading belongs to, to follow its consumption over time."
+msgstr ""
+"L'uso dell'energia a cui appartiene questa lettura, per seguirne il consumo "
+"nel tempo."
+
+msgid "The period cannot start in the future."
+msgstr "Il periodo non può iniziare nel futuro."
+
+msgid ""
+"This unit is not an energy: give the equivalent in kWh, shown on the invoice "
+"of the supplier."
+msgstr ""
+"Questa unità non è un'energia: indicare l'equivalente in kWh riportato nella "
+"fattura del fornitore."
+
+msgid "Tonnes"
+msgstr "Tonnellate"
+
+msgid ""
+"Usually the period of the invoice or of the meter reading, one year at most."
+msgstr ""
+"Di solito il periodo della fattura o della lettura del contatore, al massimo "
+"un anno."
+
+msgid "Wh"
+msgstr "Wh"
+
+msgid "Where the energy was used"
+msgstr "Dove è stata usata l'energia"
+
+msgid "kWh"
+msgstr "kWh"
+
+msgid "kWh recorded over the last 12 months"
+msgstr "kWh registrati negli ultimi 12 mesi"
+
+msgid "kg (wood pellets, other solid fuel)"
+msgstr "kg (pellet di legno, altro combustibile solido)"
+
+msgid "m3 (gas)"
+msgstr "m3 (gas)"
+
+msgid "Active equipment statuses saved."
+msgstr "Stati delle apparecchiature attive salvati."
+
+msgid "Active equipment"
+msgstr "Apparecchiature attive"
+
+msgid ""
+"Choose the GLPI statuses of the equipment actually in service (for example "
+"\"In use\"). The Asset security pages and their indicators then count only "
+"this equipment: equipment in stock, retired or lost is left out. A parent "
+"status includes all its sub-statuses. Without any status selected, the whole "
+"inventory counts, as before."
+msgstr ""
+"Scegliete gli stati GLPI delle apparecchiature realmente in servizio (per "
+"esempio «In uso»). Le pagine Sicurezza del parco e i loro indicatori contano "
+"allora solo queste apparecchiature: quelle in magazzino, dismesse o perse "
+"sono escluse. Uno stato padre include tutti i suoi sottostati. Senza alcuno "
+"stato scelto, conta tutto l'inventario, come prima."
+
+msgid "Current setting"
+msgstr "Impostazione attuale"
+
+msgid "Whole inventory (no status filter)."
+msgstr "Tutto l'inventario (nessun filtro di stato)."
+
+msgid "Limited to the statuses: %s"
+msgstr "Limitato agli stati: %s"
+
+msgid "Equipment without status included"
+msgstr "Apparecchiature senza stato incluse"
+
+msgid "Equipment without status left out"
+msgstr "Apparecchiature senza stato escluse"
+
+msgid "Statuses of the active equipment"
+msgstr "Stati delle apparecchiature attive"
+
+msgid ""
+"Leave empty to count the whole inventory. Choosing a parent status also "
+"selects its sub-statuses, including those created later."
+msgstr ""
+"Lasciate vuoto per contare tutto l'inventario. Scegliere uno stato padre "
+"seleziona anche i suoi sottostati, compresi quelli creati in seguito."
+
+msgid "Also count equipment without status"
+msgstr "Contare anche le apparecchiature senza stato"
+
+msgid ""
+"Recommended: a newly inventoried machine often has no status yet and should "
+"stay visible in the security views."
+msgstr ""
+"Consigliato: una macchina appena inventariata spesso non ha ancora uno stato "
+"e deve restare visibile nelle viste di sicurezza."
+
+msgid "Fleet limited to the statuses: %s"
+msgstr "Parco limitato agli stati: %s"
+
+msgid "(equipment without status included)"
+msgstr "(apparecchiature senza stato incluse)"
+
+msgid "Change the active statuses"
+msgstr "Modificare gli stati attivi"
+
+msgid ""
+"This asset is outside the active fleet (statuses kept: %s): it is not "
+"counted on the Asset security pages and in their indicators."
+msgstr ""
+"Questo asset è fuori dal parco attivo (stati considerati: %s): non è contato "
+"nelle pagine Sicurezza del parco né nei loro indicatori."
+
+msgid "#%d (deleted)"
+msgstr "#%d (eliminato)"
+
+msgid "Account activity"
+msgstr "Attività di un account"
+
+msgid "Account activity of %1$s from %2$s to %3$s"
+msgstr "Attività di %1$s dal %2$s al %3$s"
+
+msgid "Account activity: %s"
+msgstr "Attività dell'account: %s"
+
+msgid "Accounts"
+msgstr "Account"
+
+msgid "Attach to the incident"
+msgstr "Allega all'incidente"
+
+msgid "Between %1$d and %2$d days. Default: %3$d days."
+msgstr "Tra %1$d e %2$d giorni. Predefinito: %3$d giorni."
+
+msgid "Choose an account to see its activity"
+msgstr "Scegliere un account per vederne l'attività"
+
+msgid "Choose an open incident"
+msgstr "Scegliere un incidente aperto"
+
+msgid "Choose an open incident that you can modify."
+msgstr "Scegliere un incidente aperto che si può modificare."
+
+msgid ""
+"Choose the account and the period, filter by type of item or of action if "
+"needed, then export the list (CSV or PDF) or attach it to a security "
+"incident as sealed evidence. Only the items you can read are detailed; the "
+"others are only counted. Each consultation is recorded in the security audit "
+"log. The downloads of all documents are recorded only if you enable it in "
+"the plugin configuration (People and policies tab). Nothing is changed."
+msgstr ""
+"Scegliere l'account e il periodo, filtrare se necessario per tipo di "
+"elemento o di azione, poi esportare l'elenco (CSV o PDF) o allegarlo a un "
+"incidente di sicurezza come prova sigillata. Solo gli elementi che si "
+"possono leggere sono dettagliati; gli altri sono solo contati. Ogni "
+"consultazione è registrata nel registro di audit di sicurezza. I download di "
+"tutti i documenti sono registrati solo se lo si attiva nella configurazione "
+"del plugin (scheda Persone e politiche). Nulla viene modificato."
+
+msgid "Document download"
+msgstr "Download di documento"
+
+msgid "Document downloads log"
+msgstr "Registro dei download di documenti"
+
+msgid "Document downloads log: delete the entries past the retention period"
+msgstr ""
+"Registro dei download di documenti: elimina le voci oltre il periodo di "
+"conservazione"
+
+msgid "Done by another person who took the identity of this account"
+msgstr ""
+"Eseguito da un'altra persona che ha assunto l'identità di questo account"
+
+msgid "Done by this account while impersonating another account"
+msgstr "Eseguito da questo account assumendo l'identità di un altro account"
+
+msgid "Entries"
+msgstr "Voci"
+
+msgid "Entries on items you cannot read: %d"
+msgstr "Voci su elementi che non si possono leggere: %d"
+
+msgid "Failed login"
+msgstr "Accesso non riuscito"
+
+msgid ""
+"Fingerprint of the CSV file produced at the same time as this PDF: recompute "
+"it on the CSV to check that the extract was not altered."
+msgstr ""
+"Impronta del file CSV prodotto insieme a questo PDF: ricalcolarla sul CSV "
+"per verificare che l'estratto non sia stato alterato."
+
+msgid ""
+"For example the inventory agent or a collector account, which download "
+"documents automatically."
+msgstr ""
+"Per esempio l'agente di inventario o un account di raccolta, che scaricano "
+"documenti automaticamente."
+
+msgid ""
+"GLPI does not record who opens a document. The downloads of the restricted "
+"documents of the plugin (audits, reports) are always recorded. When this "
+"option is enabled, the downloads of all the other documents are also "
+"recorded (document, account, IP address, date), to answer \"who downloaded "
+"this file?\" during an investigation. They are listed in Access and accounts "
+"> Account activity."
+msgstr ""
+"GLPI non registra chi apre un documento. I download dei documenti riservati "
+"del plugin (audit, rapporti) sono sempre registrati. Quando questa opzione è "
+"attiva, sono registrati anche i download di tutti gli altri documenti "
+"(documento, account, indirizzo IP, data), per rispondere a «chi ha scaricato "
+"questo file?» durante un'indagine. Sono elencati in Accessi e account > "
+"Attività di un account."
+
+msgid "ISO/IEC 27001, controls A.8.15 and A.5.28"
+msgstr "ISO/IEC 27001, controlli A.8.15 e A.5.28"
+
+msgid "Identity"
+msgstr "Identità"
+
+msgid "Item type"
+msgstr "Tipo di elemento"
+
+msgid "Link or sub-item added"
+msgstr "Collegamento o sottoelemento aggiunto"
+
+msgid "Link or sub-item removed"
+msgstr "Collegamento o sottoelemento rimosso"
+
+msgid "Log the downloads of all documents"
+msgstr "Registrare i download di tutti i documenti"
+
+msgid "Login denied by the rules"
+msgstr "Accesso negato dalle regole"
+
+msgid ""
+"Logins are not shown: your profile does not have the right to read the GLPI "
+"event log (Administration > Profiles > Administration tab > Logs)."
+msgstr ""
+"Gli accessi non sono mostrati: il profilo non ha il diritto di leggere il "
+"registro degli eventi di GLPI (Amministrazione > Profili > scheda "
+"Amministrazione > Log)."
+
+msgid "No activity for this account over this period and these filters."
+msgstr ""
+"Nessuna attività di questo account in questo periodo con questi filtri."
+
+msgid ""
+"Only the %d most recent entries are shown: shorten the period or add a "
+"filter to see the others."
+msgstr ""
+"Sono mostrate solo le %d voci più recenti: accorciare il periodo o "
+"aggiungere un filtro per vedere le altre."
+
+msgid "Other action"
+msgstr "Altra azione"
+
+msgid ""
+"Pick the account and the period, then click \"Show the activity\". The items "
+"created, modified or deleted by the account, its logins and the documents it "
+"downloaded are listed from the most recent."
+msgstr ""
+"Scegliere l'account e il periodo, poi fare clic su «Mostra l'attività». Gli "
+"elementi creati, modificati o eliminati dall'account, i suoi accessi e i "
+"documenti scaricati sono elencati dal più recente."
+
+msgid "Record the downloads of all documents"
+msgstr "Memorizzare i download di tutti i documenti"
+
+msgid "Restricted document"
+msgstr "Documento riservato"
+
+msgid "Show the activity"
+msgstr "Mostra l'attività"
+
+msgid ""
+"Shows what an account did in GLPI over a period, from the traces GLPI "
+"already keeps: the history of the items (created, modified, moved to the "
+"trash, links), the logins (successful, failed, denied) and the "
+"impersonations of the GLPI event log, and the downloaded documents. Useful "
+"for a security incident, a compromised account, a contentious departure, or "
+"to check that the logging works."
+msgstr ""
+"Mostra cosa ha fatto un account in GLPI in un periodo, a partire dalle "
+"tracce che GLPI già conserva: la cronologia degli elementi (creati, "
+"modificati, spostati nel cestino, collegamenti), gli accessi (riusciti, non "
+"riusciti, negati) e le assunzioni di identità del registro degli eventi di "
+"GLPI, e i documenti scaricati. Utile per un incidente di sicurezza, un "
+"account compromesso, un'uscita conflittuale o per verificare che la "
+"registrazione funzioni."
+
+msgid ""
+"Sources, read as they are: the history of the GLPI items, the GLPI event log "
+"(logins, impersonations) and the downloads of the restricted documents of "
+"the plugin. The downloads of the other documents are listed only if their "
+"log is enabled in the plugin configuration (People and policies tab); it is "
+"disabled by default."
+msgstr ""
+"Fonti, lette così come sono: la cronologia degli elementi di GLPI, il "
+"registro degli eventi di GLPI (accessi, assunzioni di identità) e i download "
+"dei documenti riservati del plugin. I download degli altri documenti sono "
+"elencati solo se il loro registro è attivato nella configurazione del plugin "
+"(scheda Persone e politiche); è disattivato per impostazione predefinita."
+
+msgid "Successful login"
+msgstr "Accesso riuscito"
+
+msgid "Technical accounts not recorded"
+msgstr "Account tecnici non registrati"
+
+msgid ""
+"The extract of this list, frozen now, is attached to the incident as a CSV "
+"file and a PDF that carries the fingerprint of the CSV. Both are sealed in "
+"the register of evidence of the incident and can be read only by those who "
+"read the incident."
+msgstr ""
+"L'estratto di questo elenco, congelato ora, viene allegato all'incidente "
+"come file CSV e come PDF che riporta l'impronta del CSV. Entrambi sono "
+"sigillati nel registro delle prove dell'incidente e leggibili solo da chi "
+"legge l'incidente."
+
+msgid ""
+"These are personal data: a daily automatic action deletes the entries older "
+"than the retention period, and the entries of a user are deleted when the "
+"user is purged from GLPI. Write this processing in your record of processing "
+"activities and inform the users."
+msgstr ""
+"Sono dati personali: un'azione automatica giornaliera elimina le voci più "
+"vecchie del periodo di conservazione, e le voci di un utente sono eliminate "
+"quando viene eliminato definitivamente da GLPI. Iscrivere questo trattamento "
+"nel registro delle attività di trattamento e informare gli utenti."
+
+msgid "This account does not exist or is outside your entities."
+msgstr "Questo account non esiste o è fuori dalle proprie entità."
+
+msgid ""
+"This consultation is recorded in the security audit log, with the account "
+"and the period consulted."
+msgstr ""
+"Questa consultazione è registrata nel registro di audit di sicurezza, con "
+"l'account e il periodo consultati."
+
+msgid "Type of action"
+msgstr "Tipo di azione"
+
+msgid ""
+"What an account did in GLPI over a period: items created, modified or "
+"deleted, logins and downloaded documents, for an investigation or a review "
+"of the logs."
+msgstr ""
+"Cosa ha fatto un account in GLPI in un periodo: elementi creati, modificati "
+"o eliminati, accessi e documenti scaricati, per un'indagine o una revisione "
+"dei registri."
+
+msgid ""
+"%d document attached to the incident and sealed in its register of evidence."
+msgid_plural ""
+"%d documents attached to the incident and sealed in its register of evidence."
+msgstr[0] ""
+"%d documento allegato all'incidente e sigillato nel suo registro delle prove."
+msgstr[1] ""
+"%d documenti allegati all'incidente e sigillati nel suo registro delle prove."
+
+msgid "%d other category has no data."
+msgid_plural "%d other categories have no data."
+msgstr[0] "%d altra categoria non ha dati."
+msgstr[1] "%d altre categorie non hanno dati."
+
+msgid "Access: export of the data"
+msgstr "Accesso: esportazione dei dati"
+
+msgid "Account to anonymize"
+msgstr "Account da anonimizzare"
+
+msgid ""
+"Account: login replaced, name replaced by a neutral label, personal fields "
+"emptied, account disabled"
+msgstr ""
+"Account: login sostituito, nome sostituito da un'etichetta neutra, campi "
+"personali svuotati, account disattivato"
+
+msgid "Actions carried out"
+msgstr "Azioni eseguite"
+
+msgid "Also set the request to \"Answered\""
+msgstr "Impostare anche la richiesta su «Risposta»"
+
+msgid "Anonymization of the account: preview"
+msgstr "Anonimizzazione dell'account: anteprima"
+
+msgid "Anonymization report, request no. %1$d (%2$s)"
+msgstr "Rapporto di anonimizzazione, richiesta n. %1$d (%2$s)"
+
+msgid "Anonymize the account"
+msgstr "Anonimizza l'account"
+
+msgid ""
+"Anonymize the account: the tickets, equipment and statistics keep their "
+"links, only the personal content changes. You first see exactly what will "
+"change and what is kept, then you confirm."
+msgstr ""
+"Anonimizzare l'account: i ticket, le apparecchiature e le statistiche "
+"mantengono i loro collegamenti, cambia solo il contenuto personale. Vedete "
+"prima esattamente cosa cambierà e cosa sarà conservato, poi confermate."
+
+msgid "Anonymized user"
+msgstr "Utente anonimizzato"
+
+msgid "Attach the report (PDF)"
+msgstr "Allega il rapporto (PDF)"
+
+msgid "Back to the request"
+msgstr "Torna alla richiesta"
+
+msgid "Carried out by"
+msgstr "Eseguito da"
+
+msgid "Carried out on"
+msgstr "Eseguito il"
+
+msgid "Changes made by the person (history)"
+msgstr "Modifiche fatte dalla persona (cronologia)"
+
+msgid "Check the identity of the person before choosing the account."
+msgstr "Verificate l'identità della persona prima di scegliere l'account."
+
+msgid "Choose first the GLPI account of the person on the request."
+msgstr "Scegliete prima l'account GLPI della persona nella richiesta."
+
+msgid "Connection secrets (password, tokens, two-factor authentication)"
+msgstr "Segreti di accesso (password, token, autenticazione a due fattori)"
+
+msgid ""
+"Counted in the entities of your session. Open each link to check the details."
+msgstr ""
+"Conteggiato nelle entità della vostra sessione. Aprite ogni collegamento per "
+"verificare il dettaglio."
+
+msgid ""
+"Data found in GLPI in the entities of the person who exported it. At most %d "
+"lines per category; the full count is given above."
+msgstr ""
+"Dati trovati in GLPI nelle entità della persona che li ha esportati. Al "
+"massimo %d righe per categoria; il totale è indicato sopra."
+
+msgid ""
+"Default: %s. Changing it does not rename the accounts already anonymized."
+msgstr ""
+"Predefinito: %s. Modificarlo non rinomina gli account già anonimizzati."
+
+msgid "Download the data (JSON)"
+msgstr "Scarica i dati (JSON)"
+
+msgid ""
+"Email addresses entered for the person on tickets, problems and changes "
+"emptied"
+msgstr ""
+"Indirizzi e-mail inseriti per la persona su ticket, problemi e modifiche "
+"svuotati"
+
+msgid "Email addresses of the account deleted"
+msgstr "Indirizzi e-mail dell'account eliminati"
+
+msgid "Erasure: anonymization of the account"
+msgstr "Cancellazione: anonimizzazione dell'account"
+
+msgid "Execution in GLPI"
+msgstr "Esecuzione in GLPI"
+
+msgid "Exporting needs the right to update this request and to add documents."
+msgstr ""
+"L'esportazione richiede il diritto di modificare questa richiesta e di "
+"aggiungere documenti."
+
+msgid ""
+"Find where the person appears in GLPI, give them a copy of their data (right "
+"of access), or anonymize their account (right to erasure). Nothing is "
+"changed without a preview and your explicit confirmation, and each action is "
+"recorded in the audit log."
+msgstr ""
+"Trovate dove compare la persona in GLPI, consegnatele una copia dei suoi "
+"dati (diritto di accesso) o anonimizzate il suo account (diritto alla "
+"cancellazione). Nulla viene modificato senza anteprima e senza la vostra "
+"conferma esplicita, e ogni azione è registrata nel registro di audit."
+
+msgid "Former value"
+msgstr "Valore precedente"
+
+msgid "GDPR, articles 17 and 5.2"
+msgstr "GDPR, articoli 17 e 5.2"
+
+msgid "GDPR: login of an anonymized account"
+msgstr "GDPR: login di un account anonimizzato"
+
+msgid "GLPI account"
+msgstr "Account GLPI"
+
+msgid "GLPI account of the person"
+msgstr "Account GLPI della persona"
+
+msgid "GRC Manager plugin"
+msgstr "Plugin GRC Manager"
+
+msgid ""
+"Give the person a copy of their data: a readable report in PDF, attached to "
+"this request as a document, and a JSON file for a machine (right to data "
+"portability)."
+msgstr ""
+"Consegnate alla persona una copia dei suoi dati: un rapporto leggibile in "
+"PDF, allegato a questa richiesta come documento, e un file JSON per una "
+"macchina (diritto alla portabilità)."
+
+msgid "History of GLPI: name of the person replaced by the neutral label"
+msgstr ""
+"Cronologia di GLPI: nome della persona sostituito dall'etichetta neutra"
+
+msgid "History of the account"
+msgstr "Cronologia dell'account"
+
+msgid ""
+"History of the account: old and new values emptied (dates and fields changed "
+"are kept)"
+msgstr ""
+"Cronologia dell'account: valori vecchi e nuovi svuotati (date e campi "
+"modificati restano)"
+
+msgid ""
+"I have checked the identity of the person and I confirm the anonymization of "
+"this account. It cannot be undone."
+msgstr ""
+"Ho verificato l'identità della persona e confermo l'anonimizzazione di "
+"questo account. Non può essere annullata."
+
+msgid ""
+"Kept and linked to the anonymized account. Their text is not changed: read "
+"it again if it names the person."
+msgstr ""
+"Conservati e collegati all'account anonimizzato. Il loro testo non viene "
+"modificato: rileggetelo se nomina la persona."
+
+msgid ""
+"Kept as evidence of compliance (acknowledgements, training, audit log), "
+"linked to the anonymized account."
+msgstr ""
+"Conservati come prova di conformità (conferme di lettura, formazione, "
+"registro di audit), collegati all'account anonimizzato."
+
+msgid ""
+"Kept with the disabled account (rights, groups, personal notes, "
+"reservations)."
+msgstr ""
+"Conservati con l'account disattivato (autorizzazioni, gruppi, note "
+"personali, prenotazioni)."
+
+msgid ""
+"Kept: the documents may be needed as evidence. Delete by hand those that are "
+"not."
+msgstr ""
+"Conservati: i documenti possono servire come prova. Eliminate a mano quelli "
+"che non servono."
+
+msgid "Link to the directory (LDAP)"
+msgstr "Collegamento alla directory (LDAP)"
+
+msgid "Model of the anonymized login saved."
+msgstr "Modello del login anonimizzato salvato."
+
+msgid "Model of the login"
+msgstr "Modello del login"
+
+msgid "New login"
+msgstr "Nuovo login"
+
+msgid ""
+"No GLPI account chosen yet. The person may also have no account: then there "
+"is nothing to do in GLPI."
+msgstr ""
+"Nessun account GLPI ancora scelto. La persona potrebbe anche non avere un "
+"account: in tal caso non c'è nulla da fare in GLPI."
+
+msgid "No data found."
+msgstr "Nessun dato trovato."
+
+msgid "No other data found in the entities of your session."
+msgstr "Nessun altro dato trovato nelle entità della vostra sessione."
+
+msgid "No. %d"
+msgstr "N. %d"
+
+msgid "Nothing left to anonymize for this account."
+msgstr "Non resta nulla da anonimizzare per questo account."
+
+msgid "Number of items"
+msgstr "Numero di elementi"
+
+msgid "Only an erasure request (article 17) can anonymize an account."
+msgstr ""
+"Solo una richiesta di cancellazione (articolo 17) può anonimizzare un "
+"account."
+
+msgid "Only the first %1$d of %2$d lines are listed."
+msgstr "Sono elencate solo le prime %1$d righe su %2$d."
+
+msgid "Other names"
+msgstr "Altri nomi"
+
+msgid "Person concerned"
+msgstr "Persona interessata"
+
+msgid "Person concerned in GLPI"
+msgstr "Persona interessata in GLPI"
+
+msgid "Personal data erased (GDPR)"
+msgstr "Dati personali cancellati (GDPR)"
+
+msgid "Personal data of the person, request no. %1$d (%2$s)"
+msgstr "Dati personali della persona, richiesta n. %1$d (%2$s)"
+
+msgid "Prepare the anonymization (preview)"
+msgstr "Prepara l'anonimizzazione (anteprima)"
+
+msgid ""
+"Read the two lists, remove the person from your directory first if the "
+"account comes from it, then tick the confirmation box and click the button. "
+"The account is anonymized, a report is attached to the request and the "
+"action is recorded in the audit log. If the data changed in the meantime, "
+"nothing is done and a new preview is shown."
+msgstr ""
+"Leggete le due liste, rimuovete prima la persona dalla vostra directory se "
+"l'account proviene da essa, poi spuntate la casella di conferma e fate clic "
+"sul pulsante. L'account è anonimizzato, un rapporto è allegato alla "
+"richiesta e l'azione è registrata nel registro di audit. Se nel frattempo i "
+"dati sono cambiati, non viene fatto nulla e viene mostrata una nuova "
+"anteprima."
+
+msgid "Right of access (article 15)"
+msgstr "Diritto di accesso (articolo 15)"
+
+msgid "Right to erasure (article 17)"
+msgstr "Diritto alla cancellazione (articolo 17)"
+
+msgid ""
+"Shows what the anonymization of the account of the person will change in "
+"GLPI and what it will keep, with the reason. This page changes nothing."
+msgstr ""
+"Mostra cosa cambierà in GLPI l'anonimizzazione dell'account della persona e "
+"cosa conserverà, con il motivo. Questa pagina non modifica nulla."
+
+msgid ""
+"The account chosen on this request is no longer visible to you (deleted, or "
+"outside your entities)."
+msgstr ""
+"L'account scelto in questa richiesta non vi è più visibile (eliminato o "
+"fuori dalle vostre entità)."
+
+msgid ""
+"The account is anonymized. The report is attached to the request (Documents "
+"tab)."
+msgstr ""
+"L'account è anonimizzato. Il rapporto è allegato alla richiesta (scheda "
+"Documenti)."
+
+msgid "The anonymization failed: nothing was changed."
+msgstr "L'anonimizzazione non è riuscita: non è stato modificato nulla."
+
+msgid ""
+"The anonymization was confirmed explicitly after a preview. Only the "
+"operations below were carried out."
+msgstr ""
+"L'anonimizzazione è stata confermata esplicitamente dopo un'anteprima. Sono "
+"state eseguite solo le operazioni seguenti."
+
+msgid ""
+"The data changed since the preview: nothing was done. Check the new preview "
+"and confirm again."
+msgstr ""
+"I dati sono cambiati dopo l'anteprima: non è stato fatto nulla. Verificate "
+"la nuova anteprima e confermate di nuovo."
+
+msgid ""
+"The link is kept: assign the equipment to someone else by hand if needed."
+msgstr ""
+"Il collegamento è conservato: assegnate a mano l'apparecchiatura a qualcun "
+"altro se necessario."
+
+msgid ""
+"The model must contain {id} once, and only letters, digits, spaces and the "
+"characters . _ @ -"
+msgstr ""
+"Il modello deve contenere {id} una volta, e solo lettere, cifre, spazi e i "
+"caratteri . _ @ -"
+
+msgid "The person is no longer the one designated on the request."
+msgstr "La persona non è più quella indicata nella richiesta."
+
+msgid "The report could not be created."
+msgstr "Non è stato possibile creare il rapporto."
+
+msgid ""
+"The report of the personal data is attached to the request (Documents tab)."
+msgstr ""
+"Il rapporto dei dati personali è allegato alla richiesta (scheda Documenti)."
+
+msgid ""
+"The request itself (name of the requester, dates, answer) stays in the "
+"register: it proves that the request was handled."
+msgstr ""
+"La richiesta stessa (nome del richiedente, date, risposta) resta nel "
+"registro: dimostra che la richiesta è stata trattata."
+
+msgid "The request was refused."
+msgstr "La richiesta è stata rifiutata."
+
+msgid ""
+"These files contain personal data: send them only to the person, by a secure "
+"channel."
+msgstr ""
+"Questi file contengono dati personali: inviateli solo alla persona, tramite "
+"un canale sicuro."
+
+msgid ""
+"This account comes from a directory (LDAP or other external authentication). "
+"Remove the person from the directory first: otherwise the next "
+"synchronization can create the account again with their identity."
+msgstr ""
+"Questo account proviene da una directory (LDAP o altra autenticazione "
+"esterna). Rimuovete prima la persona dalla directory: altrimenti la prossima "
+"sincronizzazione può ricreare l'account con la sua identità."
+
+msgid "This user account cannot be chosen."
+msgstr "Questo account utente non può essere scelto."
+
+msgid "Tick the confirmation box to anonymize the account."
+msgstr "Spuntate la casella di conferma per anonimizzare l'account."
+
+msgid "What was changed"
+msgstr "Cosa è stato modificato"
+
+msgid "What was kept, and why"
+msgstr "Cosa è stato conservato e perché"
+
+msgid "What will be changed"
+msgstr "Cosa sarà modificato"
+
+msgid "What will be kept, and why"
+msgstr "Cosa sarà conservato e perché"
+
+msgid ""
+"When an erasure request is carried out from the \"Execution in GLPI\" tab of "
+"the request, the account of the person is disabled and its login is replaced "
+"according to this model. {id} is replaced by the number of the account, "
+"which keeps the login unique."
+msgstr ""
+"Quando una richiesta di cancellazione viene eseguita dalla scheda "
+"«Esecuzione in GLPI» della richiesta, l'account della persona viene "
+"disattivato e il suo login sostituito secondo questo modello. {id} è "
+"sostituito dal numero dell'account, il che mantiene il login univoco."
+
+msgid "Where the person appears"
+msgstr "Dove compare la persona"
+
+msgid "You cannot anonymize your own account."
+msgstr "Non potete anonimizzare il vostro account."
+
+msgid "Your profile cannot permanently delete in the GDPR registers."
+msgstr "Il vostro profilo non può eliminare definitivamente nei registri GDPR."
+
+msgid "Your profile cannot update this user account."
+msgstr "Il vostro profilo non può modificare questo account utente."
+
+msgid "Between 0 and %1$d days. Default: %2$d days. 0: no limit."
+msgstr "Tra 0 e %1$d giorni. Predefinito: %2$d giorni. 0: nessun limite."
+
+msgid "Consultation log: retention period"
+msgstr "Registro delle consultazioni: durata di conservazione"
+
+msgid "Policy consultation log: delete the entries past the retention period"
+msgstr ""
+"Registro delle consultazioni delle politiche: elimina le voci oltre la "
+"durata di conservazione"
+
+msgid "Retention period (days)"
+msgstr "Durata di conservazione (giorni)"
+
+msgid ""
+"When \"Log consultations\" is ticked on a policy, each opening is recorded "
+"(who, when, which version) to prove that the readers had access to it. These "
+"are personal data: a daily automatic action deletes the entries older than "
+"this number of days, and the entries of a user are deleted when the user is "
+"purged from GLPI. 0 keeps them until the policy is purged. Write this period "
+"in your record of processing activities."
+msgstr ""
+"Quando la casella « Registra le consultazioni » è selezionata su una "
+"politica, ogni apertura viene registrata (chi, quando, quale versione) per "
+"dimostrare che i lettori vi hanno avuto accesso. Si tratta di dati "
+"personali: un'azione automatica giornaliera elimina le voci più vecchie di "
+"questo numero di giorni, e le voci di un utente vengono eliminate quando "
+"viene eliminato definitivamente da GLPI. 0 le conserva fino all'eliminazione "
+"definitiva della politica. Riportate questa durata nel vostro registro dei "
+"trattamenti."
+
+#, php-format
+msgid "%1$s, %2$d min, facilitator %3$s, %4$d people present"
+msgstr "%1$s, %2$d min, facilitatore %3$s, %4$d persone presenti"
+
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minuto"
+msgstr[1] "%d minuti"
+
+msgid ""
+"Anonymous vote: only the face chosen is recorded, never who voted. Several "
+"people can vote one after the other on the same screen."
+msgstr ""
+"Voto anonimo: viene registrato solo il volto scelto, mai chi ha votato. Più "
+"persone possono votare una dopo l'altra sullo stesso schermo."
+
+#, php-format
+msgid "Average: %1$s out of 5 (%2$d votes)"
+msgstr "Media: %1$s su 5 (%2$d voti)"
+
+msgid "Back to the board"
+msgstr "Torna alla bacheca"
+
+msgid "Bad"
+msgstr "Male"
+
+#, php-format
+msgid "Better than the previous week (%s)"
+msgstr "Meglio della settimana precedente (%s)"
+
+msgid "Change the durations"
+msgstr "Modifica le durate"
+
+msgid "Close the meeting"
+msgstr "Chiudi la riunione"
+
+msgid "Dark theme"
+msgstr "Tema scuro"
+
+msgid "Download (HTML)"
+msgstr "Scarica (HTML)"
+
+msgid "Duration (minutes)"
+msgstr "Durata (minuti)"
+
+msgid "End of the meeting"
+msgstr "Fine della riunione"
+
+msgid ""
+"Evidence of the consultation and participation of workers (ISO 45001, clause "
+"5.4) and of monitoring and improvement (ISO 9001, clauses 9.1 and 10.3)."
+msgstr ""
+"Evidenza della consultazione e partecipazione dei lavoratori (ISO 45001, "
+"punto 5.4) e del monitoraggio e del miglioramento (ISO 9001, punti 9.1 e "
+"10.3)."
+
+msgid "Facilitator"
+msgstr "Facilitatore"
+
+msgid "Filled in by the timer when it runs."
+msgstr "Compilato dal cronometro quando è in funzione."
+
+msgid "Full screen"
+msgstr "Schermo intero"
+
+msgid "Meeting"
+msgstr "Riunione"
+
+msgid "Meeting timer"
+msgstr "Cronometro della riunione"
+
+msgid "Meetings"
+msgstr "Riunioni"
+
+msgid "Meetings of the week"
+msgstr "Riunioni della settimana"
+
+msgid ""
+"Minutes given to each zone during the meeting (1 to 30). The timer moves to "
+"the next zone by itself and rings at the end of each one."
+msgstr ""
+"Minuti dedicati a ogni zona durante la riunione (da 1 a 30). Il cronometro "
+"passa da solo alla zona successiva e suona alla fine di ciascuna."
+
+msgid "Next zone"
+msgstr "Zona successiva"
+
+msgid "No indicator followed."
+msgstr "Nessun indicatore seguito."
+
+msgid "No meeting closed this week."
+msgstr "Nessuna riunione chiusa questa settimana."
+
+msgid "No objective this week."
+msgstr "Nessun obiettivo questa settimana."
+
+msgid "No vote this week."
+msgstr "Nessun voto questa settimana."
+
+msgid "Only a meeting of the current week can be closed."
+msgstr "Si può chiudere solo una riunione della settimana corrente."
+
+msgid "Only the current week can receive votes."
+msgstr "Solo la settimana corrente può ricevere voti."
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "People present"
+msgstr "Persone presenti"
+
+msgid "Print or save as PDF"
+msgstr "Stampa o salva come PDF"
+
+msgid "QRQC report"
+msgstr "Resoconto QRQC"
+
+msgid "Record the meeting"
+msgstr "Registra la riunione"
+
+#, php-format
+msgid "Report generated on %s."
+msgstr "Resoconto generato il %s."
+
+msgid "Report of the week"
+msgstr "Resoconto della settimana"
+
+#, php-format
+msgid "Same as the previous week (%s)"
+msgstr "Come la settimana precedente (%s)"
+
+msgid "So-so"
+msgstr "Così così"
+
+msgid "Start the meeting"
+msgstr "Avvia la riunione"
+
+msgid "State of mind"
+msgstr "Stato d'animo"
+
+msgid "Thank you, your vote is recorded without your name."
+msgstr "Grazie, il tuo voto è registrato senza il tuo nome."
+
+msgid ""
+"The date, the time and you, as facilitator, are recorded with the meeting."
+msgstr ""
+"La data, l'ora e tu, come facilitatore, sono registrati con la riunione."
+
+msgid "Very bad"
+msgstr "Molto male"
+
+msgid "Very good"
+msgstr "Molto bene"
+
+#, php-format
+msgid "Week %1$d of %2$d"
+msgstr "Settimana %1$d del %2$d"
+
+#, php-format
+msgid "Worse than the previous week (%s)"
+msgstr "Peggio della settimana precedente (%s)"
+
+#, php-format
+msgid "previous week: %s"
+msgstr "settimana precedente: %s"
+
+#, php-format
+msgid "%d day without accident"
+msgid_plural "%d days without accident"
+msgstr[0] "%d giorno senza infortuni"
+msgstr[1] "%d giorni senza infortuni"
+
+#, php-format
+msgid "%d objectives at most per week."
+msgstr "Al massimo %d obiettivi per settimana."
+
+#, php-format
+msgid "%d open action"
+msgid_plural "%d open actions"
+msgstr[0] "%d azione aperta"
+msgstr[1] "%d azioni aperte"
+
+msgid "+ Accident"
+msgstr "+ Infortunio"
+
+msgid "+ Dangerous situation"
+msgstr "+ Situazione pericolosa"
+
+msgid "+ Near miss"
+msgstr "+ Quasi infortunio"
+
+msgid ""
+"A number; the bars of the board turn green when the value of the day meets "
+"it."
+msgstr ""
+"Un numero; le barre della lavagna diventano verdi quando il valore del "
+"giorno lo raggiunge."
+
+msgid ""
+"A short meeting of the team, every day or every week: safety, objectives, "
+"performance, actions, from the data already recorded."
+msgstr ""
+"La riunione breve del team, ogni giorno o ogni settimana: sicurezza, "
+"obiettivi, prestazioni, azioni, dai dati già registrati."
+
+msgid "Accident"
+msgstr "Infortunio"
+
+msgid "Add the action"
+msgstr "Aggiungi l'azione"
+
+msgid "Add the objective"
+msgstr "Aggiungi l'obiettivo"
+
+msgid "Alert: incident, near miss or dangerous situation"
+msgstr "Allerta: incidente, quasi infortunio o situazione pericolosa"
+
+msgid "At or above the target"
+msgstr "Pari o superiore al target"
+
+msgid "At or below the target"
+msgstr "Pari o inferiore al target"
+
+msgid "Board updated."
+msgstr "Lavagna aggiornata."
+
+msgid "Choose a group you can view."
+msgstr "Scegli un gruppo che puoi visualizzare."
+
+msgid "Create a team board"
+msgstr "Crea una lavagna di team"
+
+msgid ""
+"Create one board per team: its GLPI group, and the location or work unit "
+"used in the register of accidents and incidents. Optionally choose the "
+"indicator followed every working day, with its target. Then open the board "
+"with its button."
+msgstr ""
+"Crea una lavagna per team: il suo gruppo GLPI e il luogo o l'unità di lavoro "
+"usati nel registro degli infortuni e degli incidenti. Scegli se serve "
+"l'indicatore seguito ogni giorno lavorativo, con il suo target. Poi apri la "
+"lavagna con il suo pulsante."
+
+msgid "Day to come"
+msgstr "Giorno a venire"
+
+msgid "Day to validate"
+msgstr "Giorno da convalidare"
+
+msgid "Describe the objective in a few words."
+msgstr "Descrivi l'obiettivo in poche parole."
+
+msgid "Describe the problem in a few words."
+msgstr "Descrivi il problema in poche parole."
+
+msgid "E.g. Warehouse morning team, Maintenance, Support level 1."
+msgstr ""
+"Ad es. squadra del mattino del magazzino, manutenzione, supporto di livello "
+"1."
+
+msgid ""
+"E.g. orders shipped on time, tickets solved, rejects. Leave empty if the "
+"team does not follow an indicator."
+msgstr ""
+"Ad es. ordini spediti in tempo, ticket risolti, scarti. Lascia vuoto se il "
+"team non segue un indicatore."
+
+msgid "E.g. tidy the loading area before Friday"
+msgstr "Ad es. riordinare l'area di carico prima di venerdì"
+
+msgid ""
+"Event recorded in the register of accidents and incidents: complete its "
+"analysis there."
+msgstr ""
+"Evento registrato nel registro degli infortuni e degli incidenti: completa "
+"lì la sua analisi."
+
+msgid "Events of the month"
+msgstr "Eventi del mese"
+
+msgid "Follow"
+msgstr "Segui"
+
+msgid "Follow an existing nonconformity"
+msgstr "Segui una non conformità esistente"
+
+msgid ""
+"Give the location or the work unit of the team: the board shows the "
+"accidents and incidents recorded there."
+msgstr ""
+"Indica il luogo o l'unità di lavoro del team: la lavagna mostra gli "
+"infortuni e gli incidenti registrati lì."
+
+msgid ""
+"Gives each field team (production, logistics, maintenance, support) a board "
+"for its short daily or weekly meeting: safety, objectives of the week, "
+"performance and actions, without copying again what is already recorded "
+"elsewhere."
+msgstr ""
+"Dà a ogni team operativo (produzione, logistica, manutenzione, supporto) una "
+"lavagna per la sua riunione breve, quotidiana o settimanale: sicurezza, "
+"obiettivi della settimana, prestazioni e azioni, senza ricopiare ciò che è "
+"già registrato altrove."
+
+msgid ""
+"ISO 45001, clause 5.4 (consultation and participation of workers); ISO 9001, "
+"clauses 9.1 and 10.3 (monitoring and continual improvement)"
+msgstr ""
+"ISO 45001, punto 5.4 (consultazione e partecipazione dei lavoratori); ISO "
+"9001, punti 9.1 e 10.3 (monitoraggio e miglioramento continuo)"
+
+msgid "Indicator followed"
+msgstr "Indicatore seguito"
+
+#, php-format
+msgid "Last accident: %s"
+msgstr "Ultimo infortunio: %s"
+
+msgid "Linked objective"
+msgstr "Obiettivo collegato"
+
+msgid "Linked objective (optional)"
+msgstr "Obiettivo collegato (facoltativo)"
+
+msgid "Name the team."
+msgstr "Indica il nome del team."
+
+msgid "New action"
+msgstr "Nuova azione"
+
+msgid "New objective of the week"
+msgstr "Nuovo obiettivo della settimana"
+
+msgid "Next week"
+msgstr "Settimana successiva"
+
+msgid "No accident recorded"
+msgstr "Nessun infortunio registrato"
+
+msgid "No action followed by this board yet."
+msgstr "Questa lavagna non segue ancora nessuna azione."
+
+msgid "No board yet: create one per team, with its location or work unit."
+msgstr ""
+"Ancora nessuna lavagna: creane una per team, con il suo luogo o la sua unità "
+"di lavoro."
+
+msgid "No event recorded this month."
+msgstr "Nessun evento registrato questo mese."
+
+msgid ""
+"No indicator followed yet: choose one, with its target, in the settings of "
+"the board."
+msgstr ""
+"Ancora nessun indicatore seguito: scegline uno, con il suo target, nelle "
+"impostazioni della lavagna."
+
+msgid ""
+"No names and no health information: the event goes to the register of "
+"accidents and incidents, where it is analysed."
+msgstr ""
+"Nessun nome e nessun dato sanitario: l'evento va nel registro degli "
+"infortuni e degli incidenti, dove viene analizzato."
+
+msgid "No objective for this week yet: give up to three, short and concrete."
+msgstr ""
+"Ancora nessun obiettivo per questa settimana: indicane fino a tre, brevi e "
+"concreti."
+
+msgid "No target: give it in the settings of the board to colour the bars."
+msgstr ""
+"Nessun target: indicalo nelle impostazioni della lavagna per colorare le "
+"barre."
+
+msgid "Objectives of the week"
+msgstr "Obiettivi della settimana"
+
+msgid "Only a past day or today can be validated."
+msgstr "Si può convalidare solo un giorno passato o oggi."
+
+msgid "Open the board of a team"
+msgstr "Apri la lavagna di un team"
+
+msgid "Open the board of the week"
+msgstr "Apri la lavagna della settimana"
+
+msgid "Open the register of accidents and incidents"
+msgstr "Apri il registro degli infortuni e degli incidenti"
+
+msgid "Performance"
+msgstr "Prestazioni"
+
+msgid "Performance indicator"
+msgstr "Indicatore di prestazione"
+
+msgid "Person in charge"
+msgstr "Responsabile"
+
+msgid "Previous week"
+msgstr "Settimana precedente"
+
+#, php-format
+msgid "Raised at the QRQC meeting of the team %s."
+msgstr "Sollevato durante la riunione QRQC del team %s."
+
+msgid "Record in the register"
+msgstr "Registra nel registro"
+
+msgid "Remove this objective of the week?"
+msgstr "Rimuovere questo obiettivo della settimana?"
+
+msgid "Report an event"
+msgstr "Segnala un evento"
+
+msgid "Safe day"
+msgstr "Giorno sicuro"
+
+msgid "Safety"
+msgstr "Sicurezza"
+
+#, php-format
+msgid "Safety cross: %s"
+msgstr "Croce della sicurezza: %s"
+
+msgid ""
+"Same spelling as in the register of accidents and incidents. Give the "
+"location, the work unit or both."
+msgstr ""
+"Stessa grafia del registro degli infortuni e degli incidenti. Indica il "
+"luogo, l'unità di lavoro o entrambi."
+
+msgid "Save the values"
+msgstr "Salva i valori"
+
+msgid "Settings of the board"
+msgstr "Impostazioni della lavagna"
+
+msgid "State of the objective"
+msgstr "Stato dell'obiettivo"
+
+#, php-format
+msgid "Step %1$d of %2$d: %3$s"
+msgstr "Fase %1$d di %2$d: %3$s"
+
+msgid "Stop following"
+msgstr "Non seguire più"
+
+msgid "Stop following this action on the board? The nonconformity is kept."
+msgstr ""
+"Non seguire più questa azione sulla lavagna? La non conformità viene "
+"mantenuta."
+
+msgid "Target met"
+msgstr "Target raggiunto"
+
+msgid "Target missed"
+msgstr "Target mancato"
+
+#, php-format
+msgid "Target: %1$s, %2$s"
+msgstr "Target: %1$s, %2$s"
+
+msgid "Team QRQC board"
+msgid_plural "Team QRQC boards"
+msgstr[0] "Lavagna QRQC di team"
+msgstr[1] "Lavagne QRQC di team"
+
+msgid "Team QRQC boards"
+msgstr "Lavagne QRQC di team"
+
+msgid "The GLPI group of the team members."
+msgstr "Il gruppo GLPI dei membri del team."
+
+msgid ""
+"The action is recorded as a nonconformity attached to ISO 45001, followed "
+"here until its effectiveness is verified."
+msgstr ""
+"L'azione è registrata come non conformità collegata a ISO 45001, seguita qui "
+"fino alla verifica della sua efficacia."
+
+msgid ""
+"The actions of the board are nonconformities: ask for the right to read them."
+msgstr ""
+"Le azioni della lavagna sono non conformità: chiedi il diritto di "
+"consultarle."
+
+msgid ""
+"The board of the team for the week, read aloud during the meeting: the "
+"safety cross of the month, the objectives of the week, the indicator of each "
+"working day and the actions still open."
+msgstr ""
+"La lavagna del team per la settimana, letta ad alta voce durante la "
+"riunione: la croce della sicurezza del mese, gli obiettivi della settimana, "
+"l'indicatore di ogni giorno lavorativo e le azioni ancora aperte."
+
+msgid ""
+"The measured objective of the management system that this indicator serves "
+"(quality, environment, health and safety)."
+msgstr ""
+"L'obiettivo misurato del sistema di gestione a cui serve questo indicatore "
+"(qualità, ambiente, salute e sicurezza)."
+
+msgid ""
+"The safety cross shows the accidents and incidents recorded at this location."
+msgstr ""
+"La croce della sicurezza mostra gli infortuni e gli incidenti registrati in "
+"questo luogo."
+
+msgid "This week"
+msgstr "Questa settimana"
+
+msgid ""
+"Validate each safe day with one click, record an accident, a near miss or a "
+"dangerous situation without any name, give up to three objectives, enter the "
+"value of the day and follow the actions until their effectiveness is "
+"verified. Events go to the register of accidents and incidents, actions are "
+"nonconformities: nothing is entered twice."
+msgstr ""
+"Convalida ogni giorno sicuro con un clic, registra un infortunio, un quasi "
+"infortunio o una situazione pericolosa senza alcun nome, indica fino a tre "
+"obiettivi, inserisci il valore del giorno e segui le azioni fino alla "
+"verifica della loro efficacia. Gli eventi vanno nel registro degli infortuni "
+"e degli incidenti, le azioni sono non conformità: nulla viene inserito due "
+"volte."
+
+msgid "Values of the week compared with the target"
+msgstr "Valori della settimana confrontati con il target"
+
+#, php-format
+msgid "Week %1$d of %2$d, from %3$s to %4$s"
+msgstr "Settimana %1$d del %2$d, dal %3$s al %4$s"
+
+msgid "Weeks"
+msgstr "Settimane"
+
+msgid "What happened, in a few words"
+msgstr "Cosa è successo, in poche parole"
+
+msgid "You can read this board but not change it."
+msgstr "Puoi consultare questa lavagna ma non modificarla."
+
+msgid "You cannot change this action."
+msgstr "Non puoi modificare questa azione."
+
+msgid "You cannot change this board."
+msgstr "Non puoi modificare questa lavagna."
+
+msgid "You cannot create a nonconformity."
+msgstr "Non puoi creare una non conformità."
+
+msgid ""
+"You cannot read the register of accidents and incidents: the cross only "
+"shows the safe days."
+msgstr ""
+"Non puoi consultare il registro degli infortuni e degli incidenti: la croce "
+"mostra solo i giorni sicuri."
+
+msgid "You cannot record an event in the register."
+msgstr "Non puoi registrare un evento nel registro."
+
+msgid "click to cancel"
+msgstr "clicca per annullare"
+
+msgid "click to validate a safe day"
+msgstr "clicca per convalidare un giorno sicuro"
+
+msgid "Export (PDF)"
+msgstr "Esporta (PDF)"
+
+msgid "New value"
+msgstr "Nuovo valore"
