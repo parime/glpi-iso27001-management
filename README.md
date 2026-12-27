@@ -54,7 +54,7 @@ Le plugin ne change jamais un statut, un droit ou une affectation de lui-même :
 ou la notification, et l'équipe décide. Les référentiels et connecteurs optionnels sont désactivés
 par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisateur.
 
-<p align="center"><img src="docs/screenshots/tutorial/41-dashboard-default-isms.png" alt="Tableau de bord ISMS par défaut" width="720"></p>
+<p align="center"><img src="docs/screenshots/catalogue/01-tableau-de-bord-rssi.png" alt="Tableau de bord du RSSI : risques, mesures, incidents et échéances" width="720"></p>
 
 ## Ce que le plugin apporte (voir ROADMAP.md)
 
