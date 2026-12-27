@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use GlpiPlugin\Grcmanager\Compat\Base\CustomFrameworkBase;
+use GlpiPlugin\Grcmanager\Services\Control\CisoAssistantLibrary;
 use GlpiPlugin\Grcmanager\Services\Control\ControlCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
@@ -106,6 +107,14 @@ class CustomFramework extends CustomFrameworkBase
             if (array_key_exists($field, $input)) {
                 $input[$field] = mb_substr(trim((string) $input[$field]), 0, 255);
             }
+        }
+        // Issue #1811 : licence de la bibliothèque importée, texte borné.
+        if (array_key_exists('copyright', $input)) {
+            $input['copyright'] = mb_substr(
+                trim((string) $input['copyright']),
+                0,
+                CisoAssistantLibrary::MAX_COPYRIGHT_LENGTH
+            );
         }
         if (array_key_exists('name', $input) && $input['name'] === '') {
             Session::addMessageAfterRedirect(htmlescape(__('Give the framework a name.', 'grcmanager')), false, ERROR);
@@ -488,6 +497,44 @@ class CustomFramework extends CustomFrameworkBase
                     'Several profiles are imported by no other one (%s): send only one profile and those it imports.',
                     'grcmanager'
                 ),
+                $detail
+            ),
+            // Issue #1811 : bibliothèque CISO Assistant.
+            CisoAssistantLibrary::ERROR_TOO_LARGE      => sprintf(
+                __('The file is larger than %d MB.', 'grcmanager'),
+                intdiv(CisoAssistantLibrary::MAX_SIZE, 1024 * 1024)
+            ),
+            CisoAssistantLibrary::ERROR_INVALID_YAML   => __(
+                'The file is not valid YAML, or uses tags that are refused (PHP objects, custom tags).',
+                'grcmanager'
+            ),
+            CisoAssistantLibrary::ERROR_TOO_DEEP       => __(
+                'The file is nested too deeply or contains too many values.',
+                'grcmanager'
+            ),
+            CisoAssistantLibrary::ERROR_NOT_LIBRARY    => __(
+                'The file is not a CISO Assistant library: the "urn" and "objects" fields are missing.',
+                'grcmanager'
+            ),
+            CisoAssistantLibrary::ERROR_NO_FRAMEWORK   => __(
+                'This CISO Assistant library contains no framework (risk matrix, threats or controls only).',
+                'grcmanager'
+            ),
+            CisoAssistantLibrary::ERROR_IS_MAPPING     => __(
+                'This is a CISO Assistant mapping file: import it in "Correspondences between frameworks".',
+                'grcmanager'
+            ),
+            CisoAssistantLibrary::ERROR_NO_MAPPING     => __(
+                'This CISO Assistant library contains no mapping between frameworks.',
+                'grcmanager'
+            ),
+            CisoAssistantLibrary::ERROR_MAPPING_OTHER_FRAMEWORK => __(
+                'This mapping file does not link this framework to ISO/IEC 27001:2022.',
+                'grcmanager'
+            ),
+            CisoAssistantLibrary::ERROR_INVALID_NODE   => __('Requirement without an "urn" field.', 'grcmanager'),
+            CisoAssistantLibrary::ERROR_TOO_MANY_NODES => sprintf(
+                __('More than %s requirement nodes: the file is refused.', 'grcmanager'),
                 $detail
             ),
             default                                   => $reason,

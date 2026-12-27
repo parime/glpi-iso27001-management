@@ -24,7 +24,7 @@
 } %}
 <div class="card" id="grc-supplier-report-tab">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-speakerphone me-1"></i>{{ __('Risk and incident reports from this supplier', 'grcmanager') }}</h3>
+      <h2 class="card-title h3"><i class="ti ti-speakerphone me-1"></i>{{ __('Risk and incident reports from this supplier', 'grcmanager') }}</h2>
       <div class="card-actions">
          <a class="btn btn-sm btn-outline-primary" href="{{ queue_url }}" id="grc-supplier-report-queue-link"><i class="ti ti-list-check me-1"></i>{{ __('Triage the reports', 'grcmanager') }}
             {% if summary.new > 0 %}<span class="badge bg-warning text-warning-fg ms-1">{{ summary.new }}</span>{% endif %}</a>
@@ -32,13 +32,13 @@
    </div>
    <div class="card-body">
       <div class="alert alert-info">
-         <h4 class="alert-title"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</h4>
+         <h3 class="alert-title h4"><i class="ti ti-help-circle me-1"></i>{{ __('What is this tab for?', 'grcmanager') }}</h3>
          <div class="text-secondary">{{ __('Send this supplier a personal link to a page served by GLPI, where it can report a risk or an incident that concerns you, without a GLPI account. The page is tied to this supplier only and shows nothing about you. The link expires, can be used a limited number of times and can be revoked at any time. Each report waits for your triage: you turn it into a supplier risk or a security incident, link it to an existing risk, or reject it.', 'grcmanager') }}</div>
       </div>
 
       {% if new_url %}
          <div class="alert alert-success" id="grc-supplier-report-new">
-            <h4 class="alert-title"><i class="ti ti-copy me-1"></i>{{ __('Link to send to the supplier', 'grcmanager') }}</h4>
+            <h3 class="alert-title h4"><i class="ti ti-copy me-1"></i>{{ __('Link to send to the supplier', 'grcmanager') }}</h3>
             <input type="text" class="form-control font-monospace" readonly value="{{ new_url }}" id="grc-supplier-report-url" aria-label="{{ __('Link to send to the supplier', 'grcmanager') }}">
             <div class="form-hint">{{ __('Copy it now: it is shown only once (GLPI keeps only a fingerprint of it). Send it by the means of your choice.', 'grcmanager') }}</div>
          </div>
@@ -63,7 +63,7 @@
       {% endif %}
 
       {% if links is not empty %}
-         <h4><i class="ti ti-link me-1"></i>{{ __('Links sent to this supplier', 'grcmanager') }}</h4>
+         <h3 class="h4"><i class="ti ti-link me-1"></i>{{ __('Links sent to this supplier', 'grcmanager') }}</h3>
          <div class="table-responsive mb-3">
             <table class="table table-sm table-vcenter card-table" id="grc-supplier-report-links">
                <thead><tr>
@@ -96,7 +96,7 @@
          </div>
       {% endif %}
 
-      <h4><i class="ti ti-inbox me-1"></i>{{ __('Latest reports received', 'grcmanager') }}</h4>
+      <h3 class="h4"><i class="ti ti-inbox me-1"></i>{{ __('Latest reports received', 'grcmanager') }}</h3>
       {% if reports is empty %}
          <p class="text-muted" id="grc-supplier-report-none"><i class="ti ti-circle-check me-1"></i>{{ __('No report received from this supplier.', 'grcmanager') }}</p>
       {% else %}

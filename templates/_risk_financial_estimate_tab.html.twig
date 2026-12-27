@@ -24,7 +24,7 @@
     <div class="row g-3 mb-3">
       <div class="col-lg-7">
         <div class="border rounded p-3 h-100" id="grc-financial-estimate-result">
-          <h5 class="mb-2"><i class="ti ti-calculator me-1"></i>{{ __('From the estimate entered below', 'grcmanager') }}</h5>
+          <h2 class="h5 mb-2"><i class="ti ti-calculator me-1"></i>{{ __('From the estimate entered below', 'grcmanager') }}</h2>
           {% if estimated %}
             <div class="d-flex flex-wrap gap-3 mb-2">
               <div>
@@ -58,7 +58,7 @@
       </div>
       <div class="col-lg-5">
         <div class="border rounded p-3 h-100" id="grc-financial-estimate-references">
-          <h5 class="mb-2"><i class="ti ti-history me-1"></i>{{ __('References', 'grcmanager') }}</h5>
+          <h2 class="h5 mb-2"><i class="ti ti-history me-1"></i>{{ __('References', 'grcmanager') }}</h2>
           <div class="mb-2">
             <div class="text-muted small">{{ __('Annual loss expectancy from the loss events of the last %d years (actual losses, not this estimate)', 'grcmanager')|format(history_years) }}</div>
             {% if history %}
@@ -85,7 +85,7 @@
     <form method="post" action="{{ form_action }}">
       <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="id" value="{{ risk_id }}">
-      <h5><i class="ti ti-pencil me-1"></i>{{ __('Estimate', 'grcmanager') }}</h5>
+      <h2 class="h5"><i class="ti ti-pencil me-1"></i>{{ __('Estimate', 'grcmanager') }}</h2>
       <table class="table table-sm table-vcenter mb-1">
         <thead>
           <tr>
@@ -114,7 +114,7 @@
         {{ __('0.5 events per year means about once every two years. An empty minimum or maximum takes the most likely loss. After treatment, an empty value keeps the value before treatment; leave the whole column empty if the treatment is not estimated.', 'grcmanager') }}
       </div>
 
-      <h5><i class="ti ti-list-check me-1"></i>{{ __('Return on investment of the treatment actions', 'grcmanager') }}</h5>
+      <h2 class="h5"><i class="ti ti-list-check me-1"></i>{{ __('Return on investment of the treatment actions', 'grcmanager') }}</h2>
       {% if actions is empty %}
         <p class="text-muted">
           {% if plan_relevant %}

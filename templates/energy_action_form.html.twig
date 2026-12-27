@@ -1,0 +1,89 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812 : fiche d'une action énergie (ISO 50001, 6.2 et 10.2) : action, usage et indicateur
+   visés, objectif, responsable, échéance et statut, gains attendus et constatés, vérification,
+   non-conformité liée. Voir EnergyAction::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if not is_new %}
+      <div class="col-12 mb-2 d-flex flex-wrap gap-2 align-items-center">
+         <span class="badge bg-{{ state_style.color }}-subtle text-{{ state_style.color }}-emphasis fs-4"><i class="ti {{ state_style.icon }} me-1" aria-hidden="true"></i>{{ state_label }}</span>
+         {% if done_date %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-calendar-check me-1" aria-hidden="true"></i>{{ __('Done on %s', 'grcmanager')|format(done_date) }}</span>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-checklist me-1" aria-hidden="true"></i>{{ __('Action', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Action', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. raise the cold aisle temperature of the server room, replace the lighting with LEDs, switch off the workstations at night.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('description', item.fields['description'], __('Description'), {
+      'full_width': true,
+   }) }}
+   {{ fields.dropdownArrayField(use_fk, item.fields[use_fk], uses, use_label) }}
+   {% if use is not null %}
+      <div class="col-12 mb-2 small"><a href="{{ use.url }}"><i class="ti ti-bolt me-1" aria-hidden="true"></i>{{ use.name }}</a></div>
+   {% endif %}
+   {{ fields.dropdownArrayField(indicator_fk, item.fields[indicator_fk], indicators, indicator_label, {
+      'add_field_html': hints.hint(__('The indicator that will show whether the action works.', 'grcmanager')),
+   }) }}
+   {% if indicator is not null %}
+      <div class="col-12 mb-2 small"><a href="{{ indicator.url }}"><i class="ti ti-chart-line me-1" aria-hidden="true"></i>{{ indicator.name }}</a></div>
+   {% endif %}
+   {% if can_objectives %}
+      {{ fields.dropdownArrayField(objective_fk, item.fields[objective_fk], objectives, objective_label, {
+         'add_field_html': hints.hint(__('The energy objective that this action helps to reach.', 'grcmanager')),
+      }) }}
+      {% if objective is not null %}
+         <div class="col-12 mb-2 small"><a href="{{ objective.url }}"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ objective.name }}</a></div>
+      {% endif %}
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ __('Follow-up', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Responsible for the action', 'grcmanager'), {
+      'right': 'all',
+   }) }}
+   {{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status')) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-trending-down me-1" aria-hidden="true"></i>{{ __('Savings', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('expected_savings', item.fields['expected_savings'], __('Expected savings (kWh per year)', 'grcmanager')) }}
+   {{ fields.textField('verified_savings', item.fields['verified_savings'], __('Verified savings (kWh per year)', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Fill in once the action is done, from the measurements of the indicator.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('verification_method', item.fields['verification_method'], __('How the result is checked', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('E.g. compare three months of the indicator before and after the action, at the same production level.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {
+      'full_width': true,
+   }) }}
+
+   {% if not is_new %}
+      {{ include('@grcmanager/_energy_nonconformity.html.twig', {'clause': '6.2'}) }}
+   {% endif %}
+{% endblock %}

@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Cve;
 
+use GlpiPlugin\Grcmanager\ActiveFleet;
+
 /**
  * Issue #780 : systèmes d'exploitation du parc, troisième source du rapprochement des CVE après
  * les logiciels installés et les firmwares (#705). Schéma vérifié sur GLPI 11 :
@@ -263,7 +265,8 @@ final class OperatingSystemInventory
         $wanted = array_fill_keys($names, true);
         $links = [];
         foreach (self::itemtypes() as $itemtype) {
-            $criteria = self::assetCriteria($itemtype) + $entityCriteria;
+            // Issue #1818 : parc actif.
+            $criteria = ActiveFleet::restrict(self::assetCriteria($itemtype) + $entityCriteria, $itemtype::getTable());
             foreach (self::query($itemtype, [self::LINK_TABLE . '.entities_id'], $criteria) as $row) {
                 $identity = self::identity($row);
                 if ($wanted !== [] && !isset($wanted[$identity['os_name']])) {

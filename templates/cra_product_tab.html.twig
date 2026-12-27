@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1809 : onglet « Cyber Resilience Act » d'une application ou d'un logiciel de GLPI : produits
+   du registre qui y sont liés, ajout d'un produit déjà relié à l'objet. #}
+<div class="card" id="grc-cra-product-tab">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-package me-1" aria-hidden="true"></i>{{ __('CRA products linked to this item', 'grcmanager') }}</h3>
+      <div class="card-actions">
+         {% if can_create %}
+            <a class="btn btn-sm btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a product', 'grcmanager') }}</a>
+         {% endif %}
+         <a class="btn btn-sm btn-outline-secondary" href="{{ list_url }}"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Open the register', 'grcmanager') }}</a>
+      </div>
+   </div>
+   <div class="card-body">
+      {% if rows is empty %}
+         <p class="text-muted mb-0">{{ __('No CRA product is linked to this item.', 'grcmanager') }}</p>
+      {% else %}
+         {{ include('@grcmanager/_cra_product_rows.html.twig', {rows: rows}) }}
+      {% endif %}
+   </div>
+</div>

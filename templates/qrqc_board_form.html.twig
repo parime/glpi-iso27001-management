@@ -1,0 +1,81 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1832 : réglages d'un tableau QRQC d'équipe : équipe, lieu et unité de travail (ceux du registre des
+   accidents et incidents), indicateur de performance suivi chaque jour ouvré. Voir QrqcBoard::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if board_url %}
+      <div class="col-12 mb-3">
+         <a class="btn btn-primary btn-lg" href="{{ board_url }}"><i class="ti ti-layout-board me-1" aria-hidden="true"></i>{{ __('Open the board of the week', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Team', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Team', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. Warehouse morning team, Maintenance, Support level 1.', 'grcmanager')),
+   }) }}
+   {% if can_groups %}
+      {{ fields.dropdownField('Group', 'groups_id', item.fields['groups_id'], group_label, {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('The GLPI group of the team members.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if can_locations %}
+      {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], location_label, {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('The safety cross shows the accidents and incidents recorded at this location.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.textField('work_unit', item.fields['work_unit'], __('Work unit', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Same spelling as in the register of accidents and incidents. Give the location, the work unit or both.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Performance indicator', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('perf_name', item.fields['perf_name'], __('Indicator followed', 'grcmanager'), {
+      'add_field_html': hints.hint(__('E.g. orders shipped on time, tickets solved, rejects. Leave empty if the team does not follow an indicator.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('perf_unit', item.fields['perf_unit'], __('Unit', 'grcmanager')) }}
+   {{ fields.textField('perf_target', item.fields['perf_target'], __('Target', 'grcmanager'), {
+      'add_field_html': hints.hint(__('A number; the bars of the board turn green when the value of the day meets it.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('perf_direction', item.fields['perf_direction'], directions, __('Expected direction', 'grcmanager')) }}
+   {% if can_objectives %}
+      {{ fields.dropdownArrayField(objective_fk, item.fields[objective_fk], objectives, __('Linked objective', 'grcmanager'), {
+         'add_field_html': hints.hint(__('The measured objective of the management system that this indicator serves (quality, environment, health and safety).', 'grcmanager')),
+      }) }}
+      {% if objective is not null %}
+         <div class="col-12 mb-2">
+            <a href="{{ objective.url }}"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ objective.name }}</a>
+            {% if objective.target %}<span class="text-muted ms-2">{{ __('Target of the objective: %s', 'grcmanager')|format(objective.target) }}</span>{% endif %}
+         </div>
+      {% endif %}
+   {% endif %}
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-alarm me-1" aria-hidden="true"></i>{{ __('Meeting timer', 'grcmanager') }}</h4>
+      <div class="form-hint">{{ __('Minutes given to each zone during the meeting (1 to 30). The timer moves to the next zone by itself and rings at the end of each one.', 'grcmanager') }}</div>
+   </div>
+   {% for label, minutes in zones %}
+      {{ fields.numberField('zone_minutes[' ~ loop.index0 ~ ']', minutes, label, {'min': 1, 'max': 30}) }}
+   {% endfor %}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
+{% endblock %}

@@ -113,6 +113,11 @@
             <div>{{ __('A table published in the OSCAL Control Mapping format (JSON, XML or YAML file, "mapping-collection" object) is also accepted. It is checked against the official NIST schema; its relationships equal-to and equivalent-to, subset-of, superset-of and intersects-with are kept. Controls imported from an OSCAL catalog are recognised by their OSCAL identifier. The addresses of the catalogs named in the file are never opened: choose the two frameworks above.', 'grcmanager') }}</div>
             <a href="https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/mapping/json-outline/" target="_blank" rel="noopener noreferrer" class="d-inline-block py-1"><i class="ti ti-external-link me-1"></i>{{ __('OSCAL Control Mapping model (NIST reference)', 'grcmanager') }}</a>
           </div>
+          <div class="mt-2">
+            {# Issue #1811 : table de correspondance d'une bibliothèque CISO Assistant. #}
+            <strong><i class="ti ti-books me-1"></i>{{ __('CISO Assistant mapping (YAML)', 'grcmanager') }}</strong>
+            <div>{{ __('A mapping file of the CISO Assistant libraries is also accepted (5 MB at most). Requirements are recognised by their identifier when the framework was imported from a CISO Assistant library, otherwise by the end of their identifier (for example a.5.1 for A.5.1). Of the tables in the file (often both directions), the one that matches the two frameworks chosen above best is kept. If the licence field is empty, the copyright of the file is used.', 'grcmanager') }}</div>
+          </div>
         </div>
         <form method="post" enctype="multipart/form-data" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
@@ -144,7 +149,7 @@
               <input type="text" class="form-control" id="grc-fm-licence" name="licence" maxlength="255" placeholder="{{ __('For example: CC BY 4.0, internal document', 'grcmanager') }}">
             </div>
             <div class="col-md-4">
-              <label class="form-label required" for="grc-fm-file">{{ __('CSV or OSCAL file', 'grcmanager') }}</label>
+              <label class="form-label required" for="grc-fm-file">{{ __('CSV, OSCAL or CISO Assistant file', 'grcmanager') }}</label>
               <input type="file" class="form-control" id="grc-fm-file" name="mapping_file" accept=".csv,text/csv,.txt,.json,.xml,.yaml,.yml" required>
             </div>
             <div class="col-12">

@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812, lot 3 : compteurs des relevés de consommation : kWh relevés sur les 12 derniers mois
+   (et TJ, pour le seuil de la directive européenne), usages significatifs sans relevé, dernier jour
+   relevé ; boutons de saisie et d'import. Voir EnergyConsumption::showOverview(). #}
+{{ include('@grcmanager/_energy_tiles.html.twig', {
+   'section_id': 'grc-energy-readings',
+   'section_label': __('Energy consumption readings', 'grcmanager'),
+   'intro': __('Readings in your entities: %d', 'grcmanager')|format(counts.total),
+   'add_url': add_url,
+   'add_label': __('Enter a reading', 'grcmanager'),
+   'import_url': import_url,
+   'import_label': __('Import a CSV file', 'grcmanager'),
+   'tiles': [
+      {'count': recent_kwh, 'label': __('kWh recorded over the last 12 months', 'grcmanager'), 'icon': 'ti-meter-cube', 'color': 'blue', 'url': recent_url},
+      {'count': recent_tj, 'label': __('TJ over the last 12 months', 'grcmanager'), 'icon': 'ti-building-factory-2', 'color': 'blue', 'url': ''},
+      {'count': counts.uses_without, 'label': __('Significant uses without a reading for 12 months', 'grcmanager'), 'icon': 'ti-zoom-question', 'color': counts.uses_without > 0 ? 'yellow' : 'green', 'url': counts.uses_without > 0 ? uses_url : ''},
+      {'count': last_end != '' ? last_end : '-', 'label': __('Last day recorded', 'grcmanager'), 'icon': 'ti-calendar', 'color': 'secondary', 'url': ''},
+   ],
+}) }}

@@ -12,22 +12,30 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #1783 (lot 1) : « Mes politiques », bibliothèque en lecture des politiques reçues par
-   diffusion. La liste, les compteurs et les suggestions ne contiennent que les politiques destinées
-   à la personne : la recherche porte sur cette liste. Aucun formulaire d'écriture ici. #}
+{# Issue #1783 : « Mes politiques », bibliothèque en lecture des politiques destinées à la personne
+   (diffusion ; publiques et restreintes selon la classification, lot 3). La liste, les compteurs par
+   type, les extraits et les suggestions ne contiennent que ces politiques : la recherche (code, nom,
+   texte approuvé, lot 2) porte sur cette liste. Aucun formulaire d'écriture ici. L'extrait est rendu
+   en trois morceaux de texte échappés, le terme dans <mark> : aucun HTML venu du texte. #}
 <div class="card mb-3" id="grc-policylibrary">
    <div class="card-header">
       <h3 class="card-title"><i class="ti ti-books me-2"></i>{{ __('My policies', 'grcmanager') }}</h3>
       <div class="card-actions">
-         <span class="badge bg-blue-subtle text-blue-emphasis" id="grc-policylibrary-total"><i class="ti ti-shield-lock me-1"></i>{{ _n('%d policy', '%d policies', total, 'grcmanager')|format(total) }}</span>
+         {% if single %}
+            <a class="btn btn-sm btn-outline-secondary" href="{{ action }}" id="grc-policylibrary-back"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to my policies', 'grcmanager') }}</a>
+         {% else %}
+            <span class="badge bg-blue-subtle text-blue-emphasis" id="grc-policylibrary-total"><i class="ti ti-shield-lock me-1"></i>{{ _n('%d policy', '%d policies', total, 'grcmanager')|format(total) }}</span>
+         {% endif %}
       </div>
    </div>
    <div class="card-body">
-      <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('The approved policies your organisation has sent you, in their version in force. You can come back here at any time to read them again. To confirm that you have read a policy, use "Policies to read".', 'grcmanager') }}</p>
-      {% if total > 0 %}
+      {% if not single %}
+         <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('The approved policies your organisation has sent you or made available to you, in their version in force, grouped by type. You can come back here at any time to read them again. To confirm that you have read a policy, use "Policies to read".', 'grcmanager') }}</p>
+      {% endif %}
+      {% if total > 0 and not single %}
          <form method="get" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-2 mb-3" role="search" id="grc-policylibrary-search">
             <div class="flex-grow-1" style="min-width: 16rem;">
-               <label class="form-label" for="grc-policylibrary-query">{{ __('Search by code or name', 'grcmanager') }}</label>
+               <label class="form-label" for="grc-policylibrary-query">{{ __('Search by code, name or text', 'grcmanager') }}</label>
                <input type="search" class="form-control" id="grc-policylibrary-query" name="search" value="{{ query }}"
                   maxlength="{{ max_length }}" list="grc-policylibrary-suggestions" autocomplete="off"
                   placeholder="{{ __('For example: POL-SI-001 or encryption', 'grcmanager') }}">
@@ -37,8 +45,19 @@
                   {% endfor %}
                </datalist>
             </div>
+            {% if group_counts|length > 1 or group is not empty %}
+               <div style="min-width: 14rem;">
+                  <label class="form-label" for="grc-policylibrary-type">{{ __('Type of policy', 'grcmanager') }}</label>
+                  <select class="form-select" id="grc-policylibrary-type" name="type">
+                     <option value="">{{ __('All types (%d)', 'grcmanager')|format(found) }}</option>
+                     {% for g in group_counts %}
+                        <option value="{{ g.key }}" {{ g.key == group ? 'selected' }}>{{ g.label }} ({{ g.count }})</option>
+                     {% endfor %}
+                  </select>
+               </div>
+            {% endif %}
             <button type="submit" class="btn btn-primary"><i class="ti ti-search me-1"></i>{{ __('Search') }}</button>
-            {% if query is not empty %}
+            {% if query is not empty or group is not empty %}
                <a class="btn btn-outline-secondary" href="{{ action }}"><i class="ti ti-x me-1"></i>{{ __('Show all my policies', 'grcmanager') }}</a>
             {% endif %}
          </form>
@@ -50,27 +69,46 @@
             <a class="ms-1" href="{{ to_read_url }}"><i class="ti ti-file-check me-1"></i>{{ __('Policies to read', 'grcmanager') }}</a>
          </div>
       {% else %}
-         {% if query is not empty %}
+         {% if query is not empty or group is not empty %}
             <p class="mb-3" id="grc-policylibrary-count" role="status">
-               <span class="badge {{ results is empty ? 'bg-orange-subtle text-orange-emphasis' : 'bg-green-subtle text-green-emphasis' }}">
-                  <i class="ti ti-filter me-1"></i>{{ __('%1$d of %2$d policies match "%3$s"', 'grcmanager')|format(results|length, total, query) }}
+               <span class="badge {{ results == 0 ? 'bg-orange-subtle text-orange-emphasis' : 'bg-green-subtle text-green-emphasis' }}">
+                  <i class="ti ti-filter me-1"></i>{% if query is not empty %}{{ __('%1$d of %2$d policies match "%3$s"', 'grcmanager')|format(results, total, query) }}{% else %}{{ __('%1$d of %2$d policies', 'grcmanager')|format(results, total) }}{% endif %}
                </span>
             </p>
          {% endif %}
-         {% if results is empty %}
+         {% if results == 0 %}
             <div class="alert alert-warning mb-0" id="grc-policylibrary-noresult">
-               <i class="ti ti-search-off me-1"></i>{{ __('None of your policies matches this search. Check the code or try another word of the name.', 'grcmanager') }}
+               <i class="ti ti-search-off me-1"></i>{{ __('None of your policies matches this search. Check the code, try another word, or choose "All types".', 'grcmanager') }}
             </div>
          {% else %}
-            {% for row in results %}
-               <div class="card card-sm mb-2 grc-policylibrary-entry">
+            {% for g in groups %}
+               <section class="mb-3 grc-policylibrary-group" data-group="{{ g.key }}">
+               {% if g.heading %}
+                  <h4 class="h5 mb-2 grc-policylibrary-group-title"><i class="ti ti-folder me-1 text-muted"></i>{{ g.label }} <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ g.rows|length }}</span></h4>
+               {% endif %}
+               {% for row in g.rows %}
+               <div class="card card-sm mb-2 grc-policylibrary-entry" data-policy="{{ row.policies_id }}">
                   <div class="card-body">
                      <div class="d-flex flex-wrap align-items-center gap-2">
                         {% if row.code is not empty %}
                            <span class="badge bg-secondary-subtle text-secondary-emphasis font-monospace grc-policylibrary-code"><i class="ti ti-hash me-1"></i>{{ row.code }}</span>
                         {% endif %}
                         <h4 class="mb-0 flex-grow-1 grc-policylibrary-title"><i class="ti ti-shield-lock me-1"></i>{{ row.title }}</h4>
-                        <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-versions me-1"></i>{{ __('Version %s', 'grcmanager')|format(row.version) }}</span>
+                        {# Type en badge seulement hors des titres de groupe (filtre ou page de lecture). #}
+                        {% if not g.heading %}
+                           <span class="badge bg-azure-subtle text-azure-emphasis grc-policylibrary-type"><i class="ti ti-folder me-1"></i>{{ row.type_label }}</span>
+                        {% endif %}
+                        {% if row.domain_label is not empty %}
+                           <span class="badge bg-cyan-subtle text-cyan-emphasis"><i class="ti ti-list-check me-1"></i>{{ row.domain_label }}</span>
+                        {% endif %}
+                        {% if row.confidentiality == confidentiality.public %}
+                           <span class="badge bg-green-subtle text-green-emphasis grc-policylibrary-classification" data-classification="{{ row.confidentiality }}" title="{{ __('Visible to every person of the entity', 'grcmanager') }}"><i class="ti ti-world me-1"></i>{{ row.confidentiality_label }}</span>
+                        {% elseif row.confidentiality == confidentiality.restricted %}
+                           <span class="badge bg-red-subtle text-red-emphasis grc-policylibrary-classification" data-classification="{{ row.confidentiality }}" title="{{ __('Visible only to its recipients and to the policy managers', 'grcmanager') }}"><i class="ti ti-lock me-1"></i>{{ row.confidentiality_label }}</span>
+                        {% endif %}
+                        {% if row.version is not empty %}
+                           <span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-versions me-1"></i>{{ __('Version %s', 'grcmanager')|format(row.version) }}</span>
+                        {% endif %}
                         {% if row.approval_text is not empty %}
                            <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-rosette-discount-check me-1"></i>{{ __('Approved on %s', 'grcmanager')|format(row.approval_text) }}</span>
                         {% endif %}
@@ -79,11 +117,22 @@
                         {% elseif row.ack_state == states.to_confirm %}
                            <a class="badge {{ row.late ? 'bg-red-subtle text-red-emphasis' : 'bg-orange-subtle text-orange-emphasis' }} grc-policylibrary-ack" data-state="{{ row.ack_state }}" href="{{ to_read_url }}"
                               title="{{ __('Open "Policies to read" to confirm', 'grcmanager') }}"><i class="ti {{ row.late ? 'ti-alarm' : 'ti-clock' }} me-1"></i>{{ __('To confirm by %s', 'grcmanager')|format(row.due_text) }}</a>
+                        {% elseif row.ack_state == states.not_sent %}
+                           <span class="badge bg-secondary-subtle text-secondary-emphasis grc-policylibrary-ack" data-state="{{ row.ack_state }}" title="{{ __('This policy was not sent to you: no read confirmation is asked.', 'grcmanager') }}"><i class="ti ti-info-circle me-1"></i>{{ __('For information', 'grcmanager') }}</span>
                         {% else %}
                            <span class="badge bg-secondary-subtle text-secondary-emphasis grc-policylibrary-ack" data-state="{{ row.ack_state }}"><i class="ti ti-circle-dashed me-1"></i>{{ __('Not confirmed', 'grcmanager') }}</span>
                         {% endif %}
+                        {% if row.logged %}
+                           <span class="badge bg-yellow-subtle text-yellow-emphasis grc-policylibrary-logged" title="{{ __('Each opening of this policy is recorded (who and when) and can be read by the policy managers.', 'grcmanager') }}"><i class="ti ti-eye-check me-1"></i>{{ __('Opening recorded', 'grcmanager') }}</span>
+                        {% endif %}
                      </div>
-                     <details class="mt-2">
+                     {% if row.excerpt %}
+                        <p class="small text-body-secondary mt-2 mb-0 grc-policylibrary-excerpt"><i class="ti ti-text-scan-2 me-1"></i>{{ row.excerpt.before }}<mark>{{ row.excerpt.match }}</mark>{{ row.excerpt.after }}</p>
+                     {% elseif row.in_text %}
+                        <p class="small text-body-secondary mt-2 mb-0 grc-policylibrary-intext"><i class="ti ti-text-scan-2 me-1"></i>{{ __('The search terms appear in the text of this policy.', 'grcmanager') }}</p>
+                     {% endif %}
+                     {% if row.inline %}
+                     <details class="mt-2" {{ row.opened ? 'open' }}>
                         <summary class="text-primary"><i class="ti ti-book-2 me-1"></i>{{ __('Read the policy', 'grcmanager') }}</summary>
                         <div class="mt-2">
                            {% if row.text is not empty %}
@@ -107,8 +156,16 @@
                            {% endif %}
                         </div>
                      </details>
+                     {% else %}
+                        <div class="mt-2 d-flex flex-wrap align-items-center gap-2">
+                           <a class="btn btn-sm btn-outline-primary grc-policylibrary-read" href="{{ row.read_url }}"><i class="ti ti-book-2 me-1"></i>{{ __('Read the policy', 'grcmanager') }}</a>
+                           <span class="small text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Your opening of this policy will be recorded.', 'grcmanager') }}</span>
+                        </div>
+                     {% endif %}
                   </div>
                </div>
+               {% endfor %}
+               </section>
             {% endfor %}
          {% endif %}
       {% endif %}

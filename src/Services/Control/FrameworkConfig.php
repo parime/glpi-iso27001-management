@@ -236,6 +236,13 @@ final class FrameworkConfig
                     . 'application date, references on the controls. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1809 : Cyber Resilience Act, évalué produit par produit.
+            FrameworkSelection::CRA          => __(
+                'Cyber Resilience Act (Regulation (EU) 2024/2847), for manufacturers of products with digital '
+                    . 'elements: the Annex I requirements assessed product by product, with their evidence, SBOM and '
+                    . 'VEX, and the deadlines. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::HDS          => __(
                 'French health data hosting certification (HDS v2.0): requirements on the ISMS, the customer '
                     . 'contract and data sovereignty, references on the controls. Disabled by default.',
@@ -295,6 +302,13 @@ final class FrameworkConfig
                 'Personal data in the public cloud: the ISO/IEC 27018 privacy principles for processors, their '
                     . 'references on the controls and their state deduced from Annex A. Requires ISO 27001. '
                     . 'Disabled by default.',
+                'grcmanager'
+            ),
+            // Issue #1810 : services IT, preuves tirées des objets ITIL de GLPI.
+            FrameworkSelection::ISO20000     => __(
+                'IT service management (SMS): ISO/IEC 20000-1 requirements by process, evidence computed from the '
+                    . 'GLPI tickets, problems, changes, service levels, catalogue and assets, and links to the '
+                    . 'audits, reviews and nonconformities. Disabled by default.',
                 'grcmanager'
             ),
             FrameworkSelection::SCF          => __(

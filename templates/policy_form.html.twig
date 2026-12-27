@@ -41,6 +41,8 @@
    {{ fields.dropdownArrayField('procedure_domain', domain, domains, __('Procedure domain', 'grcmanager'), {
       'add_field_html': hints.hint(__('Operating procedures only. The list of expected domains is set in the configuration of the plugin.', 'grcmanager')),
    }) }}
+   {# Issue #1783 (lots 2 à 4) : type du catalogue, confidentialité, journal de consultation. #}
+   {% include '@grcmanager/_policy_library_fields.html.twig' %}
    {{ fields.textField('version', item.fields['version'] ?: '1.0', __('Version', 'grcmanager'), {'readonly': content_locked}) }}
    {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], _x('owner', 'Owner', 'grcmanager'), {'right': 'all'}) }}
    {% if approval_workflow %}

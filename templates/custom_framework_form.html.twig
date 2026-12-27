@@ -34,6 +34,10 @@
         {% if framework.source %}<i class="ti ti-building me-1"></i>{{ framework.source }} · {% endif %}
         {% if imported %}<i class="ti ti-clock me-1"></i>{{ imported_by ? __('Last import on %1$s by %2$s', 'grcmanager')|format(imported, imported_by) : __('Last import on %s', 'grcmanager')|format(imported) }}{% endif %}
       </div>
+      {% if framework.copyright ?? '' %}
+        {# Issue #1811 : licence de la bibliothèque CISO Assistant importée, texte échappé. #}
+        <div class="small mt-1 text-break" id="grc-cf-copyright"><span class="badge bg-yellow-subtle text-yellow-emphasis"><i class="ti ti-license me-1"></i>{{ __('Licence and copyright', 'grcmanager') }}</span> <span class="text-secondary">{{ framework.copyright }}</span></div>
+      {% endif %}
       {% if framework.profile_title ?? '' %}
         <div class="small mt-1"><span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-filter-check me-1"></i>{{ __('OSCAL profile applied: %s', 'grcmanager')|format(framework.profile_title) }}</span>{% if profile_applied %} <span class="text-secondary">{{ profile_applied }}</span>{% endif %}</div>
       {% endif %}

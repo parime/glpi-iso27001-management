@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.119.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.120.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -198,6 +198,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
+    // Issue #1809 : preuves d'un produit du Cyber Resilience Act (analyse de risque, tests, politique).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CraProduct::class;
     // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
     // Issue #547 : dossier d'homologation figé, décision signée sur papier, pièces du dossier.
@@ -245,7 +247,12 @@ function plugin_init_grcmanager(): void
     // Issue #1026 : classes bg-X-subtle / text-X-emphasis des couleurs nommées de Tabler (orange,
     // blue, green...), absentes de GLPI et de Tabler. Chargée sur toutes les pages, car les badges
     // GRC apparaissent aussi dans les onglets des fiches du cœur (tickets, actifs...).
-    $PLUGIN_HOOKS[Hooks::ADD_CSS]['grcmanager'] = ['css/grcmanager.css', 'css/grcmanager-a11y.css'];
+    // Issue #1832 : croix de sécurité et histogramme du tableau QRQC d'équipe.
+    $PLUGIN_HOOKS[Hooks::ADD_CSS]['grcmanager'] = [
+        'css/grcmanager.css',
+        'css/grcmanager-a11y.css',
+        'css/grcmanager-qrqc.css',
+    ];
     // Issue #1076 : messages annoncés aux lecteurs d'écran (zones role=status et role=alert, filtres
     // des listes), sur toutes les pages pour les onglets GRC des fiches du cœur.
     $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js'];
@@ -563,6 +570,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyAcknowledgement::class, ['addtabon' => [Preference::class]]);
     // Issue #1783 : « Mes politiques », juste après « Politiques à lire » (lecture seule, sans droit).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyLibrary::class, ['addtabon' => [Preference::class]]);
+    // Issue #1783 (lot 4) : journal de consultation d'une politique, lu par les gestionnaires.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyConsultation::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Policy::class],
+    ]);
     // Issue #879 : onglets « Mesures couvertes » d'une politique et « Textes de référence » d'une mesure.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\PolicyCoverage::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Policy::class, \GlpiPlugin\Grcmanager\Control::class],
@@ -592,6 +603,10 @@ function plugin_init_grcmanager(): void
     // Issue #621 : onglet « Systèmes d'IA » des logiciels, applications et fournisseurs.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\AiSystem::class, [
         'addtabon' => array_values(\GlpiPlugin\Grcmanager\AiSystem::ASSET_FIELDS),
+    ]);
+    // Issue #1809 : onglet « Cyber Resilience Act » des applications et des logiciels.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\CraProduct::class, [
+        'addtabon' => array_values(\GlpiPlugin\Grcmanager\CraProduct::ASSET_FIELDS),
     ]);
     // Issue #544 : onglet « Questionnaires clients » (historique) des fournisseurs et des entités.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CustomerQuestionnaire::class, [
@@ -676,6 +691,9 @@ function plugin_init_grcmanager(): void
         'Contract'                              => 'plugin_grcmanager_forget_dora_item',
         // Issue #777 : un changement supprimé définitivement emporte sa validation de mise en production.
         'Change'                                => 'plugin_grcmanager_forget_release_validation',
+        // Issue #1826 : un utilisateur supprimé définitivement emporte son journal de consultation
+        // des politiques (données personnelles).
+        'User'                                  => 'plugin_grcmanager_forget_user',
     ];
     // Issue #1200 : un projet supprimé définitivement quitte les plans de traitement des risques
     // (les textes de la bibliothèque passent par Policy::cleanDBonPurge()).

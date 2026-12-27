@@ -1,0 +1,35 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812 : bloc « Non-conformité et action corrective » des fiches de la rubrique « Énergie
+   (ISO 50001) » : non-conformité liée, liste des non-conformités lisibles, bouton de création rattachée
+   à ISO 50001 avec l'exigence de la fiche (clause). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+<div class="col-12 mt-3 mb-2">
+   <h4 class="mb-0"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Nonconformity and corrective action', 'grcmanager') }}</h4>
+</div>
+{% if nc is not null %}
+   <div class="col-12 mb-2">
+      <a href="{{ nc.url }}" class="fw-bold"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ nc.name }}</a>
+      {% if nc.status %}<span class="badge bg-blue-subtle text-blue-emphasis ms-2">{{ nc.status }}</span>{% endif %}
+   </div>
+{% endif %}
+{{ fields.dropdownArrayField('nonconformities_id', item.fields['nonconformities_id'], nonconformities, __('Linked nonconformity', 'grcmanager')) }}
+{% if can_create_nc %}
+   <div class="col-12 mb-2">
+      <button type="submit" name="create_nonconformity" value="1" class="btn btn-outline-warning"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Create the nonconformity', 'grcmanager') }}</button>
+      <div class="form-hint">{{ __('Creates a nonconformity attached to ISO 50001 (clause %s) to follow the corrective action. Save your changes first.', 'grcmanager')|format(clause) }}</div>
+   </div>
+{% endif %}

@@ -18,7 +18,7 @@
 {% set d = dossier %}
 <div class="card mb-3" id="grc-accreditation-contents">
    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-files me-1" aria-hidden="true"></i>{{ __('Contents of the dossier', 'grcmanager') }}</h3>
+      <h2 class="card-title h3"><i class="ti ti-files me-1" aria-hidden="true"></i>{{ __('Contents of the dossier', 'grcmanager') }}</h2>
       <div class="card-actions">
          <a class="btn btn-sm btn-primary" href="{{ pdf_url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Download the dossier (PDF)', 'grcmanager') }}</a>
       </div>
@@ -29,7 +29,7 @@
          <div class="alert alert-warning" role="status"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ _n('%d item of the dossier is not shown to you (rights or entity).', '%d items of the dossier are not shown to you (rights or entity).', d.hidden, 'grcmanager')|format(d.hidden) }}</div>
       {% endif %}
 
-      <h4><i class="ti ti-apps me-1" aria-hidden="true"></i>{{ __('System to accredit', 'grcmanager') }}</h4>
+      <h3 class="h4"><i class="ti ti-apps me-1" aria-hidden="true"></i>{{ __('System to accredit', 'grcmanager') }}</h3>
       <ul class="mb-3">
          <li>{{ _n('Appliance', 'Appliances', 1) }} :
             {% if d.appliance %}<a href="{{ d.appliance.url }}">{{ d.appliance.name }}</a>{% if d.appliance.tech %} ({{ __('technical owner: %s', 'grcmanager')|format(d.appliance.tech) }}){% endif %}{% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}</li>
@@ -37,7 +37,7 @@
             {% if d.process %}<a href="{{ d.process.url }}">{{ d.process.name }}</a>{% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}</li>
       </ul>
 
-      <h4><i class="ti ti-sitemap me-1" aria-hidden="true"></i>{{ __('EBIOS RM study', 'grcmanager') }}</h4>
+      <h3 class="h4"><i class="ti ti-sitemap me-1" aria-hidden="true"></i>{{ __('EBIOS RM study', 'grcmanager') }}</h3>
       {% if d.study %}
          <p><a href="{{ d.study.url }}">{{ d.study.name }}</a>
             <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ d.study.status }}</span>
@@ -68,7 +68,7 @@
          <p class="text-muted">{{ __('No EBIOS RM study chosen.', 'grcmanager') }}</p>
       {% endif %}
 
-      <h4><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Risks of the system', 'grcmanager') }}</h4>
+      <h3 class="h4"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Risks of the system', 'grcmanager') }}</h3>
       {% if not risk_readable %}
          <p class="text-muted">{{ __('You cannot read the risk register: the risks of the dossier are not shown.', 'grcmanager') }}</p>
       {% elseif d.risks is empty %}
@@ -96,7 +96,7 @@
          </table>
       {% endif %}
 
-      <h4><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Security measures', 'grcmanager') }}</h4>
+      <h3 class="h4"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Security measures', 'grcmanager') }}</h3>
       {% if d.measures is empty %}
          <p class="text-muted">{{ __('No Annex A control is linked to the risks of the dossier.', 'grcmanager') }}</p>
       {% else %}
@@ -118,7 +118,7 @@
          </table>
       {% endif %}
 
-      <h4><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Accepted residual risks', 'grcmanager') }}</h4>
+      <h3 class="h4"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Accepted residual risks', 'grcmanager') }}</h3>
       {% if d.accepted is empty %}
          <p class="text-muted">{{ __('No accepted risk in the dossier.', 'grcmanager') }}</p>
       {% else %}
@@ -129,7 +129,7 @@
          </ul>
       {% endif %}
 
-      <h4><i class="ti ti-file-alert me-1" aria-hidden="true"></i>{{ __('Waivers', 'grcmanager') }}</h4>
+      <h3 class="h4"><i class="ti ti-file-alert me-1" aria-hidden="true"></i>{{ __('Waivers', 'grcmanager') }}</h3>
       {% if d.waivers is empty %}
          <p class="text-muted mb-0">{{ __('No waiver in the dossier.', 'grcmanager') }}</p>
       {% else %}

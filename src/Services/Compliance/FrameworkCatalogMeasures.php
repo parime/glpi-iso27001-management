@@ -26,11 +26,13 @@ use GlpiPlugin\Grcmanager\Services\Control\CisControlsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ControlCrosswalkDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
@@ -94,8 +96,21 @@ final class FrameworkCatalogMeasures
                 static fn (string $code): string => $code,
                 $language
             ),
+            // Issue #1809 : exigences de l'Annexe I du Cyber Resilience Act (export OSCAL, correspondances).
+            FrameworkSelection::CRA          => self::fromEntries(
+                CraCatalogDefaults::REQUIREMENTS,
+                static fn (string $code): string => $code,
+                $language,
+                'title_'
+            ),
             FrameworkSelection::ISO22301     => self::fromEntries(
                 Iso22301CatalogDefaults::REQUIREMENTS,
+                static fn (string $code): string => $code,
+                $language
+            ),
+            // Issue #1810 : articles d'ISO/IEC 20000-1.
+            FrameworkSelection::ISO20000     => self::fromEntries(
+                Iso20000CatalogDefaults::requirements(),
                 static fn (string $code): string => $code,
                 $language
             ),

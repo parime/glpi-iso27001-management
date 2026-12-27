@@ -159,6 +159,8 @@ class AssetSecurity360 extends CommonGLPI
             'levels'    => self::levelInfos(),
             'good_from' => Rules::GOOD_FROM,
             'fair_from' => Rules::FAIR_FROM,
+            // Issue #1818 : actif hors du parc actif (statut non retenu), null sinon.
+            'outside_active_fleet' => ActiveFleet::isActiveItem($item) ? null : ActiveFleet::notice(),
         ];
     }
 

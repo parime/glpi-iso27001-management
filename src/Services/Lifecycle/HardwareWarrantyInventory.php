@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Lifecycle;
 
 use CommonDBTM;
+use GlpiPlugin\Grcmanager\ActiveFleet;
 
 /**
  * Issue #782 : matériels du parc et leur garantie, lus dans les informations financières natives de
@@ -136,6 +137,8 @@ final class HardwareWarrantyInventory
             // Actifs personnalisés : une seule table pour toutes les définitions.
             $criteria['WHERE'] += self::definitionCriteria($itemtype, $table);
         }
+        // Issue #1818 : parc actif.
+        $criteria['WHERE'] = ActiveFleet::restrict($criteria['WHERE'], $table);
         $item = new $itemtype();
         $model = $item->getModelClass();
         if ($model !== null && $DB->fieldExists($table, $model::getForeignKeyField())) {

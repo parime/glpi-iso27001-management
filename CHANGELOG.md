@@ -7,6 +7,347 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.120.0] - 2026-12-27
+
+### Fixed
+
+- **Accessibilité des fiches existantes et de leurs onglets** (issue #663). Le titre de la fiche
+  dans l'en-tête (nom de l'objet) est écrit dans la couleur du texte : il passait sous le contraste
+  demandé, en clair comme en sombre, sur toutes les fiches du plugin. Les onglets des fiches
+  commencent par un titre de niveau 2 sous le titre de la page, sans saut de niveau (53 gabarits),
+  avec la même taille qu'avant. Contrastes corrigés dans la frise des phases d'un incident, le lien
+  du bandeau d'échéance, les dépliants « Comment est-ce calculé ? » et l'onglet « Normes ».
+
+### Added
+
+- **Contrôles d'accessibilité** (issue #663) : `tests/security/a11y-audit.py` audite, avec
+  `A11Y_RECORDS=1`, une fiche existante de chaque formulaire, onglet par onglet ;
+  `tests/security/a11y-keyboard.py` parcourt au clavier seul les écrans des cinq parcours clés
+  (focus visible, nom accessible, piège au clavier, bouton d'action atteint).
+
+- **Couverture des sauvegardes : indicateur « dernière copie hors ligne »** (issue #1618, règle
+  3-2-1). Colonne facultative `kind` (ou `type`, `copy`) dans les exports CSV et le dossier surveillé :
+  `tape`, `bande`, `offline` ou `hors ligne` désignent une copie hors ligne (bande, support
+  déconnecté), toute autre valeur une sauvegarde principale. Les copies hors ligne sont suivies à
+  part et ne changent jamais l'état ni la date de la sauvegarde principale, le KRI « Actifs critiques
+  sans sauvegarde récente », l'alerte des sauvegardes en retard, l'état de la vue Sécurité 360° ni
+  l'historique des exécutions (qui reste celui des sauvegardes principales). Nouveau réglage
+  « ancienneté maximale d'une copie hors ligne » (30 jours par défaut, `0` = désactivé) dans l'onglet
+  Parc de la configuration. Dès qu'une copie hors ligne a été importée : colonne « Copie hors ligne » et filtre
+  « Sans copie hors ligne récente » sur la page, badge « Actifs critiques avec une copie hors ligne
+  récente : X / Y » dans la preuve des mesures A.8.13 et A.5.30, date de la dernière copie hors ligne
+  dans la vue 360°. Les profils de sauvegarde attendus sont toujours calculés sur tous les actifs,
+  filtre ou non. Le connecteur Veeam reste limité aux sauvegardes principales.
+
+- **« Mes politiques » : catalogue par type** (issue #1783, mesure A.5.1). Chaque politique reçoit
+  un type sur sa fiche (sécurité de l'information, protection des données personnelles, santé et
+  sécurité au travail, ressources humaines, qualité, environnement, gouvernance). La liste se règle
+  dans la configuration du plugin, onglet Personnes : types par défaut à cocher, plus vos propres
+  types, un par ligne. Dans « Mes politiques », les politiques sont regroupées par type, avec un
+  filtre « Type de politique » qui indique le nombre de politiques de chaque type. Une procédure
+  d'exploitation sans type rejoint le groupe des procédures, avec son domaine.
+- **« Mes politiques » : recherche dans le texte** (issue #1783). La recherche porte aussi sur le
+  texte approuvé en vigueur, sans tenir compte des majuscules ni des accents. Les politiques
+  trouvées par leur code ou leur nom passent en premier ; pour les autres, un extrait montre le
+  passage trouvé, le terme surligné. Le public est toujours appliqué avant la recherche : une
+  politique qui ne vous est pas destinée n'apparaît ni dans les résultats, ni dans les compteurs,
+  ni dans les suggestions, même en cherchant un mot de son texte.
+- **Classification de confidentialité des politiques** (issue #1783, mesure A.5.12). Sur la fiche :
+  publique (visible dans « Mes politiques » par toute personne connectée de l'entité, même sans
+  diffusion, avec la mention « Pour information »), interne (destinataires de la diffusion en
+  vigueur) ou restreinte (destinataires, responsable de la politique et personnes qui peuvent
+  modifier les politiques). Toutes les politiques existantes sont internes : rien ne change tant
+  que vous ne modifiez pas ce réglage. Les documents de la politique suivent la même règle.
+- **Journal de consultation facultatif** (issue #1783). Case « Journaliser les consultations » sur
+  la fiche d'une politique, décochée par défaut. Cochée, la politique s'ouvre dans « Mes
+  politiques » par sa propre page de lecture, qui enregistre qui l'a ouverte, quand et quelle
+  version (ainsi que le téléchargement de ses documents) ; le lecteur en est prévenu. Le journal se
+  lit dans l'onglet « Journal de consultation » de la politique, réservé aux personnes qui peuvent
+  modifier les politiques. Ce sont des données personnelles : rien n'est enregistré tant que la
+  case est décochée, et le journal est supprimé avec la politique.
+
+- **Connecteur SentinelOne : plusieurs sites** (issue #1797, mesures A.8.7, A.8.8 et A.8.16).
+  L'onglet Connecteurs de la configuration accepte plusieurs connexions SentinelOne, chacune avec
+  le nom du site, l'adresse de sa console, sa propre clé d'API (chiffrée avec la clé de GLPI, jamais
+  réaffichée ni journalisée), l'entité GLPI de ses alertes sans ordinateur reconnu et son
+  interrupteur. Chaque connexion a son bouton « Tester la connexion », l'état de ses droits, la date
+  et l'état de sa dernière lecture, et peut être modifiée ou supprimée. La tâche automatique lit
+  chaque connexion active à son tour : une connexion en échec (clé refusée, console injoignable,
+  erreur inattendue) est notée dans son bilan et n'empêche pas la lecture des autres. Agents,
+  vulnérabilités et alertes gardent leur site : une liste complète d'un site ne retire que ses
+  propres lignes. Dans Vulnérabilités du parc, un filtre « Site SentinelOne » apparaît dès deux
+  connexions. La criticité minimale et le délai d'attente restent communs à toutes les connexions.
+
+- **Sauvegarde des données avant la désinstallation et avant chaque mise à jour, avec
+  restauration** (issue #1800). Avant la désinstallation, toutes les tables du plugin et ses lignes
+  dans les tables de GLPI (réglages, droits des profils, notes, liens, historique, règles) sont
+  exportées dans `files/_plugins/grcmanager/backups/` (JSON Lines compressé) ; si l'export échoue,
+  la désinstallation est refusée avec un message et rien n'est effacé. Avant chaque migration, la
+  structure de chaque table du plugin est notée et le contenu des tables non vides est copié dans
+  des tables `grcbak_*` ; une seule copie est gardée, jamais écrasée par un nouvel essai après un
+  échec. Nouvelles commandes console, en simulation par
+  défaut (`--apply` pour écrire) : `plugins:grcmanager:backup:export`,
+  `plugins:grcmanager:backup:restore` et `plugins:grcmanager:backup:rollback`. Les secrets chiffrés
+  par la clé de GLPI restent chiffrés dans l'export. Procédure SQL de retour arrière quand le plugin
+  ne s'active plus, données personnelles et conservation : `docs/DATA_BACKUP.md`.
+
+- **Référentiel Cyber Resilience Act** (issue #1809, règlement (UE) 2024/2847). Nouveau référentiel
+  facultatif, désactivé par défaut, dans la famille **Réglementations européennes** : les 22 exigences
+  essentielles de l'Annexe I (partie I, points 1 et 2 a) à m) ; partie II, points 1 à 8),
+  résumées par ce projet, avec une correspondance indicative vers l'Annexe A d'ISO 27001. La page
+  **Référentiels** affiche les échéances de l'article 71 (signalement depuis le 11/09/2026,
+  application générale le 11/12/2027) avec le nombre de jours restants.
+- **Produits CRA et évaluation de l'Annexe I par produit** (issue #1809). Nouvelle sous-page
+  **Réglementations > Produits CRA** et onglet **Cyber Resilience Act** des applications et des
+  logiciels : une fiche par produit comportant des éléments numériques (version, application et
+  logiciel de GLPI, responsable, fin de la période de support, adresse de signalement des
+  vulnérabilités, politique de divulgation coordonnée, documents). L'onglet **Évaluation de
+  l'Annexe I** donne à chaque exigence un statut (conforme, partiellement conforme, non conforme,
+  non applicable avec justification, réservé aux points 2 a) à m) de la partie I) et une preuve
+  choisie parmi les documents du produit. Les exigences de gestion des vulnérabilités montrent les
+  preuves déjà tenues par GRC : SBOM et déclarations VEX de l'application liée (dont celles encore
+  « affecté »), SBOM reçus des fournisseurs pour le logiciel lié, adresse de signalement et période
+  de support. Taux de conformité par produit (registre, onglet) et global dans l'**évaluation par
+  référentiel**.
+
+- **ISO/IEC 20000-1:2018, gestion des services informatiques** (issue #1810). Nouveau référentiel de
+  la famille **Normes ISO**, désactivé par défaut : exigences des articles 4 à 10 résumées avec les
+  mots du projet (seuls les numéros d'articles sont repris), celles de l'article 8 regroupées par
+  processus (8.1 à 8.7), liens vers les audits, revues de direction, non-conformités, risques,
+  fournisseurs, politiques et formations du plugin. Correspondance indicative vers l'Annexe A d'ISO
+  27001 limitée aux rapprochements évidents (changements et mises en production A.8.32, actifs A.5.9,
+  configuration A.8.9, capacité A.8.6, fournisseurs A.5.19 à A.5.22, problèmes A.5.27, continuité
+  A.5.29 et A.5.30...) : taux de conformité dans l'évaluation par référentiel et le tableau de bord.
+- **Preuves ISO/IEC 20000-1 tirées de GLPI** (issue #1810). Sur la page **Référentiels**, un tableau
+  calcule pour chaque processus de l'article 8, dans les entités de la session et sur 1, 3 ou 12 mois :
+  incidents et demandes ouverts et part tenue dans le délai de résolution (8.6.1, 8.6.2), problèmes
+  en cours dont la cause est décrite (8.6.3), changements approuvés (8.5.1), changements avec plan de
+  déploiement et plan de retour arrière (8.5.3), SLA et OLA définis et tickets couverts par un SLA
+  (8.3.3), catégories et formulaires du catalogue (8.2.4), matériels du parc (8.2.5) et applications
+  reliées au parc (8.2.6). Chaque ligne donne sa période et un lien vers la recherche GLPI
+  correspondante. Lecture seule ; une ligne dont le profil ne peut pas lire les objets n'est pas
+  calculée.
+
+- **Import des bibliothèques CISO Assistant** (issue #1811). Dans **Configuration > Référentiels >
+  Créer ou importer un référentiel personnalisé**, un fichier de bibliothèque CISO Assistant (YAML,
+  format v2, jusqu'à 5 Mo) fourni par l'utilisateur devient un référentiel personnalisé : chaque
+  nœud évaluable donne une exigence (référence, intitulé, description et annotation), rangée sous
+  la section la plus proche, dans la langue de l'utilisateur quand la bibliothèque la traduit.
+  L'aperçu affiche la licence et le copyright de la bibliothèque, son éditeur, et compte ce qui
+  n'est pas importé (matrices de risque, menaces, mesures de référence, groupes de mise en œuvre,
+  questions, échelles de score). La licence reste affichée sur la fiche du référentiel importé. En
+  option, la table de correspondance de la même bibliothèque vers ISO/IEC 27001:2022 relie les
+  exigences aux mesures de l'Annexe A (taux de conformité). Le plugin ne télécharge et n'embarque
+  aucune bibliothèque : l'écran rappelle que l'utilisateur doit avoir le droit d'utiliser le contenu
+  (certaines reprennent des normes protégées).
+- **Tables de correspondance CISO Assistant** (issue #1811) : le cadre **Correspondances entre
+  référentiels** accepte aussi un fichier de correspondance CISO Assistant entre deux référentiels
+  du plugin. Les exigences sont reconnues par leur urn (référentiel importé de CISO Assistant) ou par
+  la fin de leur urn (« a.5.1 » pour A.5.1) ; la table du fichier qui correspond le mieux aux deux
+  référentiels choisis est retenue, au besoin dans l'autre sens. Relations equal, subset, superset et
+  intersect reprises, « not_related » refusée ; le copyright du fichier sert de licence si le champ
+  est vide.
+
+- **Norme ISO 50001 : management de l'énergie** (issue #1812). Nouvelle norme « ISO 50001 : énergie »
+  dans l'encadré « Normes actives » (configuration du plugin, onglet Général), désactivée par défaut,
+  avec son accès dans l'onglet GRC Manager des profils. Elle rejoint les normes certifiables
+  (préparation à la certification, cartes par norme du tableau de bord, responsable du système de
+  management, rattachement des objectifs, audits, non-conformités et revues de direction).
+- **Rubrique « Énergie (ISO 50001) »** du menu GRC, sous son propre droit (seul le Super-Admin le
+  reçoit à la mise à jour), visible quand la norme est active :
+  - **Usages énergétiques significatifs** (revue énergétique, exigence 6.3) : énergie, famille
+    d'usage (informatique et salles serveurs, chauffage et climatisation, éclairage, procédés...),
+    consommation annuelle estimée en kWh (et son équivalent en TJ), significatif ou non et pourquoi,
+    variables pertinentes, personnes dont le travail influe sur l'usage, pistes d'amélioration, lieu
+    de GLPI, revue périodique (12 mois par défaut) ;
+  - **Indicateurs de performance énergétique** (exigences 6.4, 6.5, 6.6 et 9.1.1) : usage suivi,
+    situation énergétique de référence (valeur et période), normalisation, cible et échéance,
+    mesures avec évolution et écart à la référence en pourcentage ; chaque nouvelle valeur s'ajoute
+    aux mesures de l'objectif lié, comme pour les indicateurs environnementaux d'ISO 14001 ;
+  - **Plans d'action énergie** (exigences 6.2 et 10.2) : usage et indicateur visés, objectif,
+    responsable, échéance, mêmes statuts que les autres plans d'action du plugin, gains attendus et
+    constatés en kWh par an, méthode de vérification ;
+  - **Exigences d'ISO 50001** : articles 4 à 10 résumés avec nos mots (aucun texte de la norme), l'écran
+    qui aide à répondre à chacune, et le rappel de la directive (UE) 2023/1791, article 11 (système de
+    management de l'énergie au-delà de 85 TJ par an au plus tard le 11 octobre 2027, audit
+    énergétique au-delà de 10 TJ), avec la consommation estimée des usages enregistrés en TJ.
+  Chaque fiche peut créer sa non-conformité rattachée à ISO 50001. Trois cartes du tableau de bord :
+  usages énergétiques significatifs, indicateurs énergétiques à mesurer, actions énergie en retard.
+
+- **Relevés de consommation d'énergie** (issue #1812, lot 3), nouvelle page de la rubrique
+  « Énergie (ISO 50001) » (collecte des données énergétiques, exigences 6.6 et 9.1.1) : période,
+  énergie, quantité et unité, équivalent en kWh (calculé pour les kWh, MWh, GWh, Wh et GJ, repris de
+  la facture pour les m3, litres ou kg), usage énergétique, lieu de GLPI et élément du parc (serveur,
+  baie, PDU...). Saisie à la main depuis la liste ou la fiche d'un usage (**Saisir un relevé de
+  consommation**), ou **import d'un fichier CSV** (en-têtes français ou anglais, simulation d'abord,
+  sans doublon, noms inconnus signalés par ligne). Aucun connecteur payant.
+- Compteurs de la liste : kWh et TJ des 12 derniers mois, usages significatifs sans relevé, dernier
+  jour relevé ; consommation relevée affichée sur la fiche de l'usage et à côté du rappel de la
+  directive (UE) 2023/1791 sur la page des exigences ; nouvelle carte du tableau de bord « Usages
+  énergétiques significatifs sans relevé depuis 12 mois ».
+
+- **Sécurité du parc limitée au matériel actif** (issue #1818, demande d'utilisateur). Nouveau cadre
+  « Matériel actif » dans l'onglet Parc de la configuration : un ou plusieurs statuts GLPI du
+  matériel réellement en service. Les pages de Parc > Sécurité du parc qui comptent le parc et leurs
+  indicateurs ne retiennent alors que ce matériel : vulnérabilités du parc et machines les plus
+  exposées, logiciels à surveiller, fin de vie et garanties, contrôles techniques, chiffrement,
+  correctifs, journalisation, supervision (Zabbix, Uptime Kuma), contrôleurs de gestion, sauvegardes,
+  couverture EDR, conformité des postes, virtualisation. Un statut parent englobe ses sous-statuts
+  (y compris ceux créés plus tard), comme la recherche « sous » de GLPI. Le matériel sans statut
+  reste compté par défaut (case à décocher). Ces pages affichent « Parc limité aux statuts : ... »
+  avec un lien vers le réglage pour qui peut le modifier ; l'onglet Sécurité 360° d'un matériel hors
+  du parc actif le signale. Sans statut réglé, rien ne change.
+
+- **Activité d'un compte** (issue #1823, ISO/IEC 27001 A.8.15 et A.5.28) : nouvel onglet
+  **Accès et comptes > Comptes > Activité d'un compte** (onglet replié avec l'hygiène des comptes) pour une enquête (incident de sécurité, compte
+  compromis, départ conflictuel) ou un audit de la journalisation. Il lit tels quels, sans copie,
+  l'historique natif des éléments (créations, modifications, mises à la corbeille, liens, y compris
+  sous une identité prise), le journal des événements du cœur (connexions réussies, échouées,
+  refusées, prises d'identité ; avec le droit natif de lire les journaux) et les téléchargements de
+  documents. Filtres par compte, période, type d'élément et type d'action ; seuls les éléments que
+  la personne qui consulte peut lire sont détaillés, les autres sont comptés sans être nommés.
+  Exports CSV et PDF (avec l'empreinte SHA-256 du CSV) et bouton **Joindre à l'incident** : l'extrait
+  figé devient une preuve scellée de l'incident de sécurité, réservée à ses lecteurs. Réservé au
+  droit des registres sensibles avec la lecture des utilisateurs ; chaque consultation, chaque
+  export et chaque refus est inscrit au journal d'audit de sécurité.
+- **Journal des téléchargements de tous les documents** (issue #1823), facultatif et désactivé par
+  défaut (configuration du plugin, onglet Personnes et politiques) : document, compte, adresse IP et
+  date ; durée de conservation de 1 à 1095 jours (180 par défaut), comptes techniques exclus, tâche
+  quotidienne `documentdownloadretention`, lignes d'un utilisateur supprimées à sa purge.
+
+- **RGPD : exécuter une demande d'accès ou d'effacement dans GLPI** (issue #1824, articles 15 et
+  17). Nouvel onglet **Exécution dans GLPI** sur la demande d'exercice des droits : on y choisit le
+  compte GLPI de la personne concernée et l'on voit où elle apparaît, par catégorie avec un compteur
+  et un lien (fiche, adresses, groupes et habilitations, tickets, problèmes et changements comme
+  demandeur, technicien, observateur ou rédacteur, suivis et tâches, documents, matériel attribué,
+  réservations, notes, articles, historique, enregistrements du plugin GRC), dans les entités de la
+  session.
+  - Droit d'accès : rapport PDF des données joint à la demande (document lisible seulement avec le
+    droit RGPD et l'entité de la demande) et export JSON téléchargé à la demande, sans mot de passe
+    ni jeton.
+  - Droit à l'effacement : page d'aperçu de l'anonymisation (ce qui sera modifié, avec le nombre
+    d'éléments, et ce qui sera gardé, avec la raison), puis exécution après confirmation explicite
+    seulement si les données n'ont pas changé depuis l'aperçu. Les liens restent (tickets, matériel,
+    statistiques) : le compte est désactivé, son identifiant remplacé selon un modèle réglable
+    (Configuration > Plugins > GRC Manager, onglet Personnes), son nom remplacé par un libellé
+    neutre, prénom, coordonnées, photo, lien à l'annuaire et secrets de connexion vidés ; ses
+    adresses de courriel sont supprimées et son nom est remplacé dans l'historique de GLPI. Un
+    rapport horodaté, sans l'identité effacée, est joint à la demande, qui peut passer à « Répondue ».
+  - Exige le droit de modifier la demande ; l'anonymisation exige en plus la suppression définitive
+    dans le registre RGPD et le droit de modifier le compte. Chaque export et chaque anonymisation
+    est tracé dans le journal d'audit et dans la liste des actions de la demande. Aucune tâche
+    automatique.
+
+- **Journal de consultation des politiques : conservation limitée** (issue #1826, RGPD). Les
+  entrées d'un utilisateur sont supprimées quand il est purgé de GLPI. Une durée de conservation,
+  réglable dans la configuration du plugin (onglet Personnes, bloc des types de politiques de
+  « Mes politiques »), vaut 365 jours par défaut, entre 0 (sans limite) et 3650 jours ; la tâche
+  automatique quotidienne `policyconsultationretention` supprime les entrées plus anciennes.
+
+- **Tableau QRQC d'équipe, animation et compte rendu** (issue #1832, second lot) :
+  - **État d'esprit** (violet) : vote anonyme en cinq visages (seul le visage est enregistré, ni la
+    personne ni l'heure), moyenne de la semaine comparée à la semaine précédente ;
+  - **Animation** : chronomètre par zone (4, 3, 3, 3 et 2 minutes, réglables sur la fiche du
+    tableau), passage automatique à la zone suivante avec un signal sonore, zone en cours encadrée,
+    plein écran, thème clair ou sombre gardé par le navigateur ;
+  - **Clôturer la réunion** : date et heure, durée (remplie par le chronomètre), animateur et
+    nombre de présents, commentaire ; liste des réunions de la semaine ;
+  - **Compte rendu de la semaine** : page autonome, sans ressource extérieure, à imprimer, à
+    enregistrer en PDF ou à télécharger en HTML (réunions, sécurité, objectifs, performance, actions,
+    état d'esprit), trace de la consultation des travailleurs (ISO 45001, 5.4) et du suivi
+    (ISO 9001, 9.1 et 10.3).
+
+- **Tableau QRQC d'équipe** (issue #1832, premier lot) : nouvelle page « Tableaux QRQC d'équipe » de
+  la rubrique « Santé et sécurité au travail (ISO 45001) », pour la réunion courte des équipes de
+  terrain, chaque jour ou chaque semaine. Un tableau par équipe (groupe de GLPI), relié au lieu ou à
+  l'unité de travail du registre des accidents, avec navigation par semaine. Il réutilise les données
+  du plugin au lieu de les recopier :
+  - **Sécurité** (vert) : croix de sécurité du mois alimentée par le registre des accidents,
+    incidents et presque-accidents (accident, alerte, jour sûr, jour à valider), jours sans accident
+    depuis le dernier, boutons « + Accident », « + Presque-accident » et « + Situation dangereuse »
+    qui enregistrent l'événement dans le registre (sans nom), jour sûr validé en un clic ;
+  - **Objectifs de la semaine** (bleu) : trois au plus, à faire, en cours ou atteint, reliés au
+    besoin à un objectif du système de management ;
+  - **Performance** (jaune) : indicateur choisi dans les réglages du tableau (cible, sens attendu,
+    objectif mesuré lié), valeur saisie par jour ouvré, histogramme avec la ligne de la cible, barres
+    vertes ou rouges ;
+  - **Actions** (gris) : non-conformités suivies par le tableau (problème, action, responsable,
+    échéance), en quatre étapes jusqu'à l'efficacité vérifiée, retards signalés ; une action décidée
+    en réunion crée une non-conformité rattachée à ISO 45001.
+  Droits de la rubrique, accès à ISO 45001 et entités respectés ; zones d'au moins 44 px, utilisables
+  au doigt, en thème clair ou sombre.
+
+### Changed
+
+- **Couverture des sauvegardes : un import ne remplace que les lignes des natures qu'il contient**
+  (issue #1618). L'export des copies sur bande d'un outil n'efface plus ses sauvegardes principales,
+  et inversement ; un fichier sans colonne `kind` remplace, comme avant, les sauvegardes principales
+  de l'outil dans l'entité.
+
+- **Vulnérabilités du parc : nombre maximal de machines liées à un ticket réglable** (demande d'un
+  utilisateur, mesure A.8.8). Nouveau champ « Machines liées à un ticket, au plus » dans le bloc
+  « Vulnérabilités du parc » de la configuration, à côté des seuils des tickets automatiques :
+  50 par défaut (comportement inchangé), de 1 à 500. Le ticket indique toujours le nombre total de
+  machines touchées ; au-delà de la limite, les autres machines restent sur la page Vulnérabilités
+  du parc. Un ancien envoi du formulaire sans le champ garde la valeur enregistrée. Les machines
+  corrigées restent liées au ticket.
+
+- **SentinelOne : reprise de la configuration actuelle** (issue #1797). À la mise à jour, la
+  console, le jeton, l'entité, l'interrupteur et la reprise des lectures déjà enregistrés deviennent
+  la première connexion, et les agents, vulnérabilités et alertes déjà lus lui sont rattachés.
+  Rien n'est à ressaisir ; l'ancien jeton n'est plus gardé qu'à un seul endroit.
+
+- **CI : contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80). Le badge Weblate
+  sort du jeu commun de badges du README et donne un avertissement s'il revient.
+
+- **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security
+  v1.15.6). README et autres `.md` de la racine, `.md` et captures de `docs/`, fragments de
+  CHANGELOG, formulaires d'issue et fiche du catalogue (`grcmanager.xml`) : installations réelles
+  sur GLPI 11 et 12, PHPUnit, qualité PHP, parcours des pages, mise à jour et tests d'intégration
+  sont sautés (« skipped », accepté pour un contrôle exigé). `docs/INTEGRATION*.md` et
+  `docs/tutorial/`, lus par les tests, et tout autre fichier, même inconnu, lancent tout ; push,
+  nuit et lancement manuel aussi. Les contrôles légers (hygiène du dépôt, fiche du catalogue par
+  xmllint, charte, archive, secrets, Semgrep, CodeQL) et l'analyse SonarQube Cloud tournent
+  toujours.
+
+### Security
+
+- **Lecture sûre du YAML des bibliothèques** (issue #1811) : symfony/yaml sans objets PHP, balises
+  personnalisées, constantes ni énumérations (refusées), taille du fichier bornée à 5 Mo, profondeur
+  et nombre de valeurs bornés (alias YAML imbriqués refusés), nombre de nœuds et d'exigences bornés ;
+  aucune adresse du fichier n'est ouverte, tous les textes sont échappés à l'affichage.
+
+### Documentation
+
+- **Captures d'écran du catalogue refaites** (suite de l'issue #1806, catalogue des plugins GLPI et
+  README) : huit vues actuelles sur une société fictive, au lieu des captures du premier tutoriel.
+  Tableau de bord du RSSI, cartographie et trajectoire des risques, Déclaration d'applicabilité,
+  choix des normes gérées (ISO 27001, ISO 9001, ISO 14001, ISO 45001, RGPD), incident de sécurité
+  avec ses délais NIS2 et RGPD, vulnérabilités du parc et délais de correction, « Mes politiques »,
+  connecteur SentinelOne à plusieurs sites. Le README montre le nouveau tableau de bord ; les
+  captures du tutoriel restent en place.
+
+- **Présentation du plugin revue** (issue #1806, catalogue des plugins GLPI et README) : description courte
+  orientée bénéfice, description longue en sections avec de vraies listes Markdown (une ligne vide
+  avant chaque liste, plus d'indentation lue comme du code), mise à jour avec les ajouts récents
+  (ISO 9001, ISO 14001, ISO 45001, TAPA, connecteurs EDR et Veeam, « Mes politiques », AIPD et
+  demandes des personnes), mots-clés du catalogue complétés et alignés entre français et anglais
+  (NIS2, RGPD, DORA, EBIOS RM, vulnérabilités, plan de continuité...). README : accroche et tableau
+  « En bref » ; la mention « AIPD et demandes d'exercice des droits à venir », périmée, est corrigée.
+
+- **Fiche du catalogue : section « Avec nos autres plugins »** (PR #1822, `grcmanager.xml`) : ce que
+  GRC Manager reprend d'AssetSign (fiches signées et taux de signature de la charte comme preuves,
+  départs dans les revues des accès, chaîne de possession sur les incidents) et de l'Inventaire
+  Docker (images vulnérables, durcissement, comptes Portainer et Kubernetes, routes exposées), ce
+  que Configuration GLPI Auto prépare (groupe RSSI, revues périodiques, catalogue de risques,
+  catégories « Sécurité SI »), et FinOps en complément. Le paragraphe « Logiciel libre (GPL),
+  auto-hébergé, en français et en anglais, sans abonnement par utilisateur. » est retiré : il
+  n'apprenait rien.
+
+- **Badge de traduction retiré des README** : le badge Weblate s'affichait cassé en tête de
+  `README.md` et `README.en.md`. Il quitte la ligne des badges et la section des traductions, qui
+  garde son lien texte vers Hosted Weblate.
+
 ## [2.119.0] - 2026-12-23
 
 ### Added

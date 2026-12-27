@@ -414,6 +414,10 @@ class UptimeKumaMonitoring extends CommonGLPI
             if ($excluded !== []) {
                 $where[] = ['NOT' => ['states_id' => $excluded]];
             }
+            if ($itemtype !== Appliance::class) {
+                // Issue #1818 : parc actif, pour le matériel (les applications n'en font pas partie).
+                $where = ActiveFleet::restrict($where, $table);
+            }
             $request = ['SELECT' => ['id', 'name', 'entities_id'], 'FROM' => $table, 'WHERE' => $where];
             foreach ($DB->request($request) as $row) {
                 $id = (int) $row['id'];

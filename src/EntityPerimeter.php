@@ -84,6 +84,43 @@ final class EntityPerimeter
     }
 
     /**
+     * Issue #1812 : nombre de lignes de $table répondant à $where, dans les entités de la session.
+     *
+     * @param array<int|string, mixed> $where
+     */
+    public static function count(string $table, array $where = []): int
+    {
+        global $DB;
+
+        $row = $DB->request([
+            'COUNT' => 'cpt',
+            'FROM'  => $table,
+            'WHERE' => array_merge($where, self::criteria($table)),
+        ])->current();
+
+        return (int) ($row['cpt'] ?? 0);
+    }
+
+    /**
+     * Issue #1812 : somme de la colonne $field de $table répondant à $where, dans les entités de la
+     * session (0 sans ligne).
+     *
+     * @param array<int|string, mixed> $where
+     */
+    public static function sum(string $table, string $field, array $where = []): float
+    {
+        global $DB;
+
+        $row = $DB->request([
+            'SELECT' => ['SUM' => $field . ' AS total'],
+            'FROM'   => $table,
+            'WHERE'  => array_merge($where, self::criteria($table)),
+        ])->current();
+
+        return (float) ($row['total'] ?? 0);
+    }
+
+    /**
      * Une personne a-t-elle un profil dans l'entité de l'élément (ou au-dessous, s'il est visible
      * des sous-entités) ? Sert aux personnes désignées sur un audit : un auditeur limité à une
      * entité ne reçoit rien d'une autre.

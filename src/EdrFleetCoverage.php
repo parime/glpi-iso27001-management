@@ -339,6 +339,8 @@ class EdrFleetCoverage extends CommonGLPI
         $where = ['is_deleted' => 0, 'is_template' => 0] + ($entities === null
             ? getEntitiesRestrictCriteria(Computer::getTable(), '', '', true)
             : ['entities_id' => $entities]);
+        // Issue #1818 : parc actif.
+        $where = ActiveFleet::restrict($where, Computer::getTable());
         $ids = [];
         foreach ($DB->request(['SELECT' => ['id'], 'FROM' => Computer::getTable(), 'WHERE' => $where]) as $row) {
             $ids[(int) $row['id']] = true;

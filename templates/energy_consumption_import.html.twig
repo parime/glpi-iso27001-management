@@ -1,0 +1,63 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812, lot 3 : import CSV de relevés de consommation d'énergie, simulation d'abord, sans
+   doublon. Voir front/energyconsumption.import.php et EnergyConsumption::importCsv(). #}
+<div class="card mb-3" id="grc-energy-import"><div class="card-body">
+   <h2 class="card-title h3"><i class="ti ti-file-import me-1" aria-hidden="true"></i>{{ title }}</h2>
+   <p>{{ __('CSV file separated by semicolons or commas, with a header line. Required columns: start and end of the period (YYYY-MM-DD or DD/MM/YYYY), quantity and unit. Optional columns: energy, kwh (required when the unit is not an energy, such as m3 or litres), use (name of an energy use), location (name of a GLPI location), asset (name of an item of the inventory) and comment. French or English column names are accepted.', 'grcmanager') }}</p>
+   <pre class="bg-light p-2 small mb-3" tabindex="0">{{ example }}</pre>
+   <p class="text-muted small">{{ __('Energies: electricity, natural_gas, fuel, heat_network, renewable, other (French names also accepted). Units: kWh, Wh, MWh, GWh, GJ, m3, litres, kg, tonnes. A reading already present (same period, energy, use, location and item) is not created again: importing the same file twice creates no duplicate. Readings are created in the current entity.', 'grcmanager') }}</p>
+   <form method="post" enctype="multipart/form-data" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-3">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+      <input type="file" name="csv_file" accept=".csv,text/csv" class="form-control" style="max-width: 420px;" required aria-label="{{ __('CSV file', 'grcmanager') }}">
+      <label class="form-check mb-0"><input type="checkbox" class="form-check-input" name="simulate" value="1" {{ simulate ? 'checked' }}><span class="form-check-label">{{ __('Simulation (nothing is saved)', 'grcmanager') }}</span></label>
+      <button type="submit" name="import" value="1" class="btn btn-primary"><i class="ti ti-upload me-1" aria-hidden="true"></i>{{ __('Analyse the file', 'grcmanager') }}</button>
+      <a href="{{ list_url }}" class="btn btn-outline-secondary">{{ __('Back to the readings', 'grcmanager') }}</a>
+   </form>
+</div></div>
+
+{% if result %}
+   <div class="card"><div class="card-body">
+      <div class="alert {{ simulate ? 'alert-info' : 'alert-success' }}">
+         {{ (simulate ? __('Simulation: %1$d readings would be created (%2$s kWh), %3$d already exist.', 'grcmanager') : __('Import finished: %1$d readings created (%2$s kWh), %3$d already existed.', 'grcmanager'))|format(result.created, total_kwh, result.skipped) }}
+         {% if simulate and result.created > 0 %}<br>{{ __('Untick "Simulation" and analyse the file again to import it.', 'grcmanager') }}{% endif %}
+      </div>
+      {% if result.errors is not empty %}
+         <div class="alert alert-warning"><ul class="mb-0">
+            {% for error in result.errors %}<li>{{ __('Line %1$d: %2$s', 'grcmanager')|format(error.line, error.message) }}</li>{% endfor %}
+         </ul></div>
+      {% endif %}
+      {% if rows is not empty %}
+         <div class="table-responsive">
+            <table class="table table-sm align-middle">
+               <thead><tr><th scope="col">{{ __('Line', 'grcmanager') }}</th><th scope="col">{{ __('Period', 'grcmanager') }}</th><th scope="col">{{ __('Energy', 'grcmanager') }}</th><th scope="col">{{ __('Quantity', 'grcmanager') }}</th><th scope="col">{{ __('Consumption (kWh)', 'grcmanager') }}</th><th scope="col">{{ use_header }}</th><th scope="col">{{ __('Status') }}</th></tr></thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr>
+                        <td>{{ row.line }}</td>
+                        <td>{{ row.period }}</td>
+                        <td>{{ row.energy }}</td>
+                        <td>{{ row.quantity }}</td>
+                        <td>{{ row.kwh }}</td>
+                        <td>{{ row.use }}</td>
+                        <td><span class="badge {{ row.state_class }}">{{ row.state_label }}</span></td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div></div>
+{% endif %}

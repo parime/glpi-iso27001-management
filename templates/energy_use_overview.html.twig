@@ -1,0 +1,31 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1812 : compteurs des usages énergétiques au-dessus de la liste : usages significatifs et leur
+   consommation estimée, revues à faire, usages significatifs sans indicateur, et lien vers les exigences
+   d'ISO 50001 (rappel de la directive européenne). Voir EnergyUse::showOverview(). #}
+{{ include('@grcmanager/_energy_tiles.html.twig', {
+   'section_id': 'grc-energy-uses',
+   'section_label': __('Significant energy uses', 'grcmanager'),
+   'intro': __('Energy uses recorded in your entities: %d', 'grcmanager')|format(counts.total),
+   'add_url': add_url,
+   'add_label': __('Add an energy use', 'grcmanager'),
+   'tiles': [
+      {'count': counts.significant, 'label': __('Significant energy uses', 'grcmanager'), 'icon': 'ti-bolt', 'color': 'blue', 'url': counts.significant > 0 ? significant_url : ''},
+      {'count': significant_kwh, 'label': __('kWh per year estimated for the significant uses', 'grcmanager'), 'icon': 'ti-gauge', 'color': 'azure', 'url': ''},
+      {'count': counts.review_due, 'label': __('Significant uses never reviewed or review overdue', 'grcmanager'), 'icon': 'ti-calendar-exclamation', 'color': counts.review_due > 0 ? 'orange' : 'green', 'url': ''},
+      {'count': counts.uncovered, 'label': __('Significant uses without an indicator', 'grcmanager'), 'icon': 'ti-chart-line', 'color': counts.uncovered > 0 ? 'yellow' : 'green', 'url': ''},
+   ],
+}) }}
+<p class="small mb-3"><a href="{{ requirements_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('ISO 50001 requirements and the EU energy efficiency obligation', 'grcmanager') }}</a></p>

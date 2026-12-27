@@ -19,6 +19,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
 use Html;
 
@@ -262,13 +263,20 @@ class Menu extends CommonGLPI
      */
     public static function showSection(string $active, ?string $legacyActive = null): void
     {
+        $page = $legacyActive ?? $active;
+        $parent = Sections::locate($page)['parent'] ?? $active;
+        self::showSectionTabs($page, $parent);
+        // Issue #1818 : mention propre à la rubrique sous sa barre (AbstractSection::showPageNotice()).
+        $section = Sections::sectionOf($parent);
+        if ($section !== null && is_a($section, AbstractSection::class, true)) {
+            $section::showPageNotice($page);
+        }
+    }
+
+    private static function showSectionTabs(string $active, string $parent): void
+    {
         global $CFG_GLPI;
 
-        $fallback = $active;
-        if ($legacyActive !== null) {
-            $active = $legacyActive;
-        }
-        $parent = Sections::locate($active)['parent'] ?? $fallback;
         if (!class_exists($parent)) {
             return;
         }

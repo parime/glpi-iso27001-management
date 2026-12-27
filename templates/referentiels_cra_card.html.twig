@@ -1,0 +1,62 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1809 : carte Cyber Resilience Act de la page Référentiels : échéances, exigences de
+   l'Annexe I par partie et accès au registre des produits. #}
+{% import '@grcmanager/_cra_deadlines.html.twig' as deadlines %}
+<div class="card mb-3" id="grcmanager-cra">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="card-title mb-0"><i class="ti ti-package me-1" aria-hidden="true"></i>{{ __('Cyber Resilience Act: Regulation (EU) 2024/2847', 'grcmanager') }}</h2>
+    {% if cra.can_view %}
+      <a class="btn btn-primary btn-sm" href="{{ cra.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Assess the products', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+  <div class="card-body" id="grcmanager-cra-body">
+    <p class="text-muted mb-2">
+      {{ __('Essential cybersecurity requirements for manufacturers of products with digital elements (software, connected devices). Each product is assessed against Annex I: security properties of the product (part I) and vulnerability handling (part II), with its evidence. The SBOM and VEX statements of the linked appliance are shown next to the requirements they prove.', 'grcmanager') }}
+    </p>
+    <h3 class="h4 mb-2"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ __('Deadlines', 'grcmanager') }}</h3>
+    {{ deadlines.list(cra.deadlines) }}
+    <div class="d-flex flex-wrap gap-2 my-3">
+      <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Annex I: %d requirements', 'grcmanager')|format(cra.count) }}</span>
+      {% if cra.can_view %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-package me-1" aria-hidden="true"></i>{{ __('Products in the register: %d', 'grcmanager')|format(cra.products) }}</span>
+        {% if cra.average is not null %}
+          <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('Average compliance of the assessed products: %s %%', 'grcmanager')|format(cra.average) }}</span>
+        {% endif %}
+      {% endif %}
+    </div>
+    {% for part in cra.parts %}
+      <details class="mb-2">
+        <summary class="fw-bold">{{ part.title }} <span class="text-muted fw-normal">({{ part.requirements|length }})</span></summary>
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter mb-0">
+            <tbody>
+              {% for req in part.requirements %}
+                <tr>
+                  <td class="text-nowrap"><span class="badge bg-blue-subtle text-blue-emphasis">{{ part.part }}.{{ req.point }}</span></td>
+                  <td><strong>{{ req.title }}</strong><div class="small text-muted">{{ req.summary }}</div></td>
+                  <td class="text-nowrap">{% for code in req.annex_a %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ code }}</span>{% endfor %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+  <div class="card-footer text-muted small">
+    {{ __('Source: Regulation (EU) 2024/2847, © European Union, EUR-Lex. Point numbers are the official ones; requirements are summarised and the mapping to ISO 27001 Annex A is indicative, both made by this project. Only the version published in the Official Journal of the EU is authentic.', 'grcmanager') }}
+    <a href="{{ cra.source_url }}" target="_blank" rel="noopener noreferrer">eur-lex.europa.eu</a>
+  </div>
+</div>

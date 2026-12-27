@@ -3598,6 +3598,18 @@ final class Installer
             ]
         );
 
+        // Issue #1826 : suppression quotidienne des consultations de politiques plus anciennes que la
+        // durée de conservation réglée (365 jours par défaut ; sans effet si elle vaut 0).
+        CronTask::Register(
+            \GlpiPlugin\Grcmanager\PolicyConsultation::class,
+            \GlpiPlugin\Grcmanager\PolicyConsultation::CRON_NAME,
+            DAY_TIMESTAMP,
+            [
+                'comment' => 'Supprime les consultations de politiques au-dela de la duree de conservation',
+                'mode'    => CronTask::MODE_EXTERNAL,
+            ]
+        );
+
         // Issue #546 : prévient chaque responsable des écarts de conformité de ses collaborateurs.
         // Désactivée à l'installation : l'administrateur l'active une fois les fiches renseignées,
         // pour ne pas envoyer d'un coup une notification par personne encore sans fiche.
