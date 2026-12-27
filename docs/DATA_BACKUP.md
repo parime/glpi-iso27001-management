@@ -38,6 +38,25 @@ php bin/console plugins:grcmanager:backup:export
 php bin/console plugins:grcmanager:backup:export --dir=/chemin/vers/un/dossier
 ```
 
+L'en-tête du fichier porte la **version des données** exportées (`data_version`) et la version du
+plugin qui l'a écrit (`plugin_version`). Elles diffèrent si les fichiers du plugin ont été remplacés
+sans lancer la mise à jour ; la version des données est vide si la dernière migration a échoué
+(schéma à moitié migré). Le nom du fichier porte la version du plugin.
+
+### Lister les sauvegardes
+
+```bash
+php bin/console plugins:grcmanager:backup:list
+```
+
+La commande n'écrit rien. Elle affiche la version des données installées, puis les fichiers d'export
+du dossier des sauvegardes et la copie des tables faite avant la dernière migration, avec deux
+colonnes : **Version des données** (version des données sauvegardées) et **Avant la mise à jour
+vers** (version cible de la migration, pour la copie). GLPI inscrit la nouvelle version du plugin
+dès que ses fichiers changent, avant la migration : le plugin garde donc lui-même la version de ses
+données (réglage `data_version` du contexte réservé `plugin:grcmanager:backup`, noté à la fin de
+chaque installation, après une restauration et après un retour arrière, retiré à la désinstallation).
+
 ### Restaurer après réinstallation
 
 1. Réinstaller **la même version** du plugin, puis l'activer.
@@ -60,7 +79,9 @@ règles du plugin sont remplacés ; notes, liens, suivis et historique sont ajou
 Une ligne dont l'identifiant est déjà pris par une autre donnée est ignorée et comptée dans la
 colonne « Déjà présentes ou identifiant pris ».
 
-Un fichier d'une autre version est refusé : installez la version du fichier, restaurez, puis mettez à
+Un fichier dont la version des données diffère de la version installée (ou est inconnue) est
+refusé ; pour un fichier écrit avant la version 2.121.0, sans version des données, c'est la version
+du plugin qui l'a écrit qui compte. Dans ce cas : installez la version du fichier, restaurez, puis mettez à
 jour le plugin (les migrations transforment alors les données). L'option
 `--allow-version-mismatch` force la restauration ; les colonnes inconnues de la version installée
 sont alors ignorées et signalées.
@@ -79,6 +100,7 @@ Au début de chaque installation ou mise à jour, si les tables du plugin existe
 |---|---|---|
 | `running` | migration en cours, ou **échouée** | la copie est **gardée telle quelle** : elle seule date d'avant l'échec |
 | `done` | migration réussie | la copie est remplacée par une nouvelle |
+| `rolledback` | tables remises dans l'état de la copie (retour arrière) | la copie est remplacée par une nouvelle (les données y sont identiques) |
 
 Une seule copie existe donc à la fois. Elle est supprimée à la désinstallation, sauf après une
 migration échouée (état `running`), où elle reste la seule image saine des données.
@@ -96,7 +118,8 @@ php bin/console plugins:grcmanager:backup:rollback --apply
 ```
 
 Après le retour arrière, GLPI affiche le plugin « à mettre à jour » : relancez la mise à jour, ou
-remettez les fichiers de la version d'origine. Seules les tables du plugin reviennent en arrière ;
+remettez les fichiers de la version d'origine. La version des données redevient celle d'avant la
+migration : la mise à jour suivante part de cette version. Seules les tables du plugin reviennent en arrière ;
 les lignes du plugin dans les tables de GLPI (réglages, notifications) ne sont pas concernées.
 
 ### Retour arrière en SQL, quand le plugin ne s'active plus

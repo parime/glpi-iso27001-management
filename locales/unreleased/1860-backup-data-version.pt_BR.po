@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "List the plugin data backups and the version of their data"
+msgstr "Listar os backups dos dados do plugin e a versão de seus dados"
+
+msgid "Version of the installed data: %s"
+msgstr "Versão dos dados instalados: %s"
+
+msgid "Data version"
+msgstr "Versão dos dados"
+
+msgid "Before the update to"
+msgstr "Antes da atualização para"
+
+msgid "Unreadable file"
+msgstr "Arquivo ilegível"
+
+msgid "Copy of the tables before the migration (%1$d tables, %2$d rows)"
+msgstr "Cópia das tabelas antes da migração (%1$d tabelas, %2$d linhas)"
+
+msgid "No backup is available."
+msgstr "Nenhum backup disponível."
+
+msgid "Migration in progress or failed"
+msgstr "Migração em andamento ou com falha"
+
+msgid "Migration finished"
+msgstr "Migração concluída"
+
+msgid "Tables put back as in the copy"
+msgstr "Tabelas restauradas como na cópia"
