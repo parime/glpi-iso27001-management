@@ -31,6 +31,8 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
      */
     private const TAB_HELPS = [
         'suppliersbom' => 'src/ProductSbom.php',
+        // Aperçu de l'anonymisation RGPD, ouvert depuis le formulaire de l'onglet (#1824).
+        'datasubjecterasure' => 'front/datasubjectexecution.form.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void

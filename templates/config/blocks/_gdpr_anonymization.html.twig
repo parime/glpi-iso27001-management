@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1824 : modèle du nouvel identifiant d'un compte anonymisé (droit à l'effacement, RGPD). #}
+<div class="card mb-3" id="grc-gdpr-anonymization-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-eraser me-1"></i>{{ __('GDPR: login of an anonymized account', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('When an erasure request is carried out from the "Execution in GLPI" tab of the request, the account of the person is disabled and its login is replaced according to this model. {id} is replaced by the number of the account, which keeps the login unique.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <label class="form-label" for="grc-gdpr-anonymization-pattern">{{ __('Model of the login', 'grcmanager') }}</label>
+      <input type="text" class="form-control" style="max-width: 24rem;" id="grc-gdpr-anonymization-pattern" name="gdpr_anonymization_pattern"
+             maxlength="{{ gdpr_anonymization.max }}" value="{{ gdpr_anonymization.pattern }}" {{ gdpr_anonymization.can_edit ? '' : 'disabled' }}>
+      <div class="form-hint">{{ __('Default: %s. Changing it does not rename the accounts already anonymized.', 'grcmanager')|format(gdpr_anonymization.default) }}</div>
+      {% if gdpr_anonymization.can_edit %}
+        <button type="submit" name="update_gdpr_anonymization" class="btn btn-primary mt-2">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
