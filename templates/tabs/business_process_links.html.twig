@@ -40,7 +40,7 @@
 </form>
 {% endif %}
 
-<h3 class="h4">{{ __('Processes this process depends on', 'grcmanager') }}</h3>
+<h2 class="h4">{{ __('Processes this process depends on', 'grcmanager') }}</h2>
 <p class="text-muted">{{ __('Each of them must recover at least as fast as this process (RTO) and lose no more data (RPO).', 'grcmanager') }}</p>
 {% if analysis.upstream is empty %}
   <p class="text-muted">{{ __('This process depends on no other process you can see.', 'grcmanager') }}</p>
@@ -101,7 +101,7 @@
   </div>
 {% endif %}
 
-<h3 class="h4 mt-4">{{ __('Processes that depend on this process', 'grcmanager') }}</h3>
+<h2 class="h4 mt-4">{{ __('Processes that depend on this process', 'grcmanager') }}</h2>
 {% if analysis.downstream is empty %}
   <p class="text-muted">{{ __('No process you can see depends on this process.', 'grcmanager') }}</p>
 {% else %}

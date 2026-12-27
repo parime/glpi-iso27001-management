@@ -1,0 +1,150 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{# Issue #1823 : activité d'un compte (historique natif, connexions, téléchargements), voir
+   front/accountactivity.php et GlpiPlugin\\Grcmanager\\AccountActivity. Lecture seule. #}
+<form method="get" action="{{ url }}" class="card card-body mb-3" id="grc-account-activity-filters">
+  <div class="row g-2 align-items-end">
+    <div class="col-12 col-md-3">
+      {{ fields.dropdownField('User', 'users_id', filters.users_id, __('Account', 'grcmanager'), {'right': 'all', 'display_emptychoice': true, 'is_horizontal': false, 'full_width': true, 'rand': 'grcaccountactivity'}) }}
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label" for="grc-activity-from">{{ __('From', 'grcmanager') }}</label>
+      <input type="date" id="grc-activity-from" name="from" value="{{ filters.from }}" class="form-control">
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label" for="grc-activity-to">{{ __('To', 'grcmanager') }}</label>
+      <input type="date" id="grc-activity-to" name="to" value="{{ filters.to }}" class="form-control">
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label" for="grc-activity-itemtype">{{ __('Item type', 'grcmanager') }}</label>
+      <select id="grc-activity-itemtype" name="itemtype" class="form-select">
+        <option value="">{{ __('All', 'grcmanager') }}</option>
+        {% for key, label in types %}<option value="{{ key }}" {{ filters.itemtype == key ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label" for="grc-activity-action">{{ __('Type of action', 'grcmanager') }}</label>
+      <select id="grc-activity-action" name="action" class="form-select">
+        <option value="">{{ __('All', 'grcmanager') }}</option>
+        {% for key, category in categories %}<option value="{{ key }}" {{ filters.action == key ? 'selected' : '' }}>{{ category.label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-12 col-md-auto d-flex gap-1">
+      <button type="submit" class="btn btn-primary"><i class="ti ti-search me-1"></i>{{ __('Show the activity', 'grcmanager') }}</button>
+      <a href="{{ url }}" class="btn btn-ghost-secondary" title="{{ __('Reset', 'grcmanager') }}" aria-label="{{ __('Reset', 'grcmanager') }}"><i class="ti ti-x"></i></a>
+    </div>
+  </div>
+</form>
+
+{% if account is null %}
+  <div class="alert alert-info d-flex gap-2 align-items-start" role="status">
+    <i class="ti ti-info-circle fs-2"></i>
+    <div>
+      <div class="fw-bold">{{ __('Choose an account to see its activity', 'grcmanager') }}</div>
+      <div>{{ __('Pick the account and the period, then click "Show the activity". The items created, modified or deleted by the account, its logins and the documents it downloaded are listed from the most recent.', 'grcmanager') }}</div>
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-secondary d-flex gap-2 align-items-start" role="note">
+    <i class="ti ti-eye-check fs-2"></i>
+    <div>{{ __('This consultation is recorded in the security audit log, with the account and the period consulted.', 'grcmanager') }}</div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+    <h2 class="h3 mb-0 me-2"><i class="ti ti-user me-1"></i>{{ account.name }}</h2>
+    <span class="text-muted">{{ __('From %1$s to %2$s', 'grcmanager')|format(filters.from|formatted_date, filters.to|formatted_date) }}</span>
+    <a class="btn btn-outline-secondary ms-md-auto" id="grc-activity-export-csv" href="{{ csv_url }}"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export (CSV)', 'grcmanager') }}</a>
+    <a class="btn btn-outline-secondary" id="grc-activity-export-pdf" href="{{ pdf_url }}"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Export (PDF)', 'grcmanager') }}</a>
+  </div>
+
+  {# Compteurs par type d'action. #}
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <span class="badge bg-primary-subtle text-primary-emphasis fs-5"><i class="ti ti-list me-1"></i>{{ __('%d entries', 'grcmanager')|format(result.entries|length) }}</span>
+    {% for key, count in result.counts %}
+      <span class="badge bg-{{ categories[key].color }}-subtle text-{{ categories[key].color }}-emphasis fs-5"><i class="ti {{ categories[key].icon }} me-1"></i>{{ categories[key].label }} : {{ count }}</span>
+    {% endfor %}
+    {% if result.hidden > 0 %}
+      <span class="badge bg-secondary-subtle text-secondary-emphasis fs-5" id="grc-activity-hidden"><i class="ti ti-eye-off me-1"></i>{{ __('Entries on items you cannot read: %d', 'grcmanager')|format(result.hidden) }}</span>
+    {% endif %}
+  </div>
+
+  {% if result.truncated %}
+    <div class="alert alert-warning" role="status"><i class="ti ti-alert-triangle me-1"></i>{{ __('Only the %d most recent entries are shown: shorten the period or add a filter to see the others.', 'grcmanager')|format(max_rows) }}</div>
+  {% endif %}
+  {% if not result.connections_allowed %}
+    <div class="alert alert-info" role="status"><i class="ti ti-info-circle me-1"></i>{{ __('Logins are not shown: your profile does not have the right to read the GLPI event log (Administration > Profiles > Administration tab > Logs).', 'grcmanager') }}</div>
+  {% endif %}
+
+  <div class="table-responsive card">
+    <table class="table table-sm table-vcenter card-table" id="grc-activity-table">
+      <thead>
+        <tr>
+          <th>{{ __('Date', 'grcmanager') }}</th>
+          <th>{{ __('Action', 'grcmanager') }}</th>
+          <th>{{ __('Item', 'grcmanager') }}</th>
+          <th>{{ __('Detail', 'grcmanager') }}</th>
+          <th>{{ __('IP address', 'grcmanager') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in result.entries %}
+          {% set category = categories[e.category] %}
+          <tr>
+            <td class="text-nowrap small">{{ e.date|formatted_datetime }}</td>
+            <td class="text-nowrap"><span class="badge bg-{{ category.color }}-subtle text-{{ category.color }}-emphasis"><i class="ti {{ category.icon }} me-1"></i>{{ category.label }}</span></td>
+            <td>
+              {% if e.type %}<span class="text-muted small d-block">{{ e.type }}</span>{% endif %}
+              {% if e.url %}<a href="{{ e.url }}">{{ e.item }}</a>{% else %}{{ e.item }}{% endif %}
+            </td>
+            <td class="small">
+              {{ e.detail }}
+              {% if e.role %}
+                <div><span class="badge bg-orange-subtle text-orange-emphasis mt-1" title="{{ e.author }}"><i class="ti ti-masks-theater me-1"></i>{{ roles[e.role] }}</span> <span class="text-muted">{{ e.author }}</span></div>
+              {% endif %}
+            </td>
+            <td class="small text-muted">{{ e.ip }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-muted">{{ __('No activity for this account over this period and these filters.', 'grcmanager') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if incidents is not empty %}
+    <form method="post" action="{{ url }}" class="card card-body mt-3" id="grc-activity-attach">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      {% for key in ['users_id', 'from', 'to', 'itemtype', 'action'] %}<input type="hidden" name="{{ key }}" value="{{ filters[key] }}">{% endfor %}
+      <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-6">
+          <label class="form-label" for="grc-activity-incident"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Security incident', 'grcmanager') }}</label>
+          <select id="grc-activity-incident" name="incidents_id" class="form-select" required>
+            <option value="">{{ __('Choose an open incident', 'grcmanager') }}</option>
+            {% for id, label in incidents %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-12 col-md-auto">
+          <button type="submit" name="attach_to_incident" value="1" class="btn btn-outline-success"><i class="ti ti-paperclip me-1"></i>{{ __('Attach to the incident', 'grcmanager') }}</button>
+        </div>
+      </div>
+      <div class="form-hint mt-2">{{ __('The extract of this list, frozen now, is attached to the incident as a CSV file and a PDF that carries the fingerprint of the CSV. Both are sealed in the register of evidence of the incident and can be read only by those who read the incident.', 'grcmanager') }}</div>
+    </form>
+  {% endif %}
+{% endif %}
+
+<p class="text-muted small mt-3">
+  <i class="ti ti-info-circle me-1"></i>{{ __('Sources, read as they are: the history of the GLPI items, the GLPI event log (logins, impersonations) and the downloads of the restricted documents of the plugin. The downloads of the other documents are listed only if their log is enabled in the plugin configuration (People and policies tab); it is disabled by default.', 'grcmanager') }}
+</p>

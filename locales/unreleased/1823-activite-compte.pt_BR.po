@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "#%d (deleted)"
+msgstr "#%d (excluído)"
+
+msgid "Account activity"
+msgstr "Atividade de uma conta"
+
+msgid "Account activity of %1$s from %2$s to %3$s"
+msgstr "Atividade de %1$s de %2$s a %3$s"
+
+msgid "Account activity: %s"
+msgstr "Atividade da conta: %s"
+
+msgid "Accounts"
+msgstr "Contas"
+
+msgid "Attach to the incident"
+msgstr "Anexar ao incidente"
+
+msgid "Between %1$d and %2$d days. Default: %3$d days."
+msgstr "Entre %1$d e %2$d dias. Padrão: %3$d dias."
+
+msgid "Choose an account to see its activity"
+msgstr "Escolha uma conta para ver a sua atividade"
+
+msgid "Choose an open incident"
+msgstr "Escolha um incidente aberto"
+
+msgid "Choose an open incident that you can modify."
+msgstr "Escolha um incidente aberto que possa modificar."
+
+msgid "Choose the account and the period, filter by type of item or of action if needed, then export the list (CSV or PDF) or attach it to a security incident as sealed evidence. Only the items you can read are detailed; the others are only counted. Each consultation is recorded in the security audit log. The downloads of all documents are recorded only if you enable it in the plugin configuration (People and policies tab). Nothing is changed."
+msgstr "Escolha a conta e o período, filtre se necessário por tipo de item ou de ação e depois exporte a lista (CSV ou PDF) ou anexe-a a um incidente de segurança como evidência selada. Apenas os itens que você pode ler são detalhados; os outros são apenas contados. Cada consulta é registrada no log de auditoria de segurança. Os downloads de todos os documentos só são registrados se você ativar isso na configuração do plugin (aba Pessoas e políticas). Nada é alterado."
+
+msgid "Document download"
+msgstr "Download de documento"
+
+msgid "Document downloads log"
+msgstr "Log de downloads de documentos"
+
+msgid "Document downloads log: delete the entries past the retention period"
+msgstr "Log de downloads de documentos: exclui as entradas além do período de retenção"
+
+msgid "Done by another person who took the identity of this account"
+msgstr "Feito por outra pessoa que assumiu a identidade desta conta"
+
+msgid "Done by this account while impersonating another account"
+msgstr "Feito por esta conta assumindo a identidade de outra conta"
+
+msgid "Entries"
+msgstr "Entradas"
+
+msgid "Entries on items you cannot read: %d"
+msgstr "Entradas sobre itens que você não pode ler: %d"
+
+msgid "Export (PDF)"
+msgstr "Exportar (PDF)"
+
+msgid "Failed login"
+msgstr "Falha de login"
+
+msgid "Fingerprint of the CSV file produced at the same time as this PDF: recompute it on the CSV to check that the extract was not altered."
+msgstr "Impressão digital do arquivo CSV gerado ao mesmo tempo que este PDF: recalcule-a no CSV para verificar que o extrato não foi alterado."
+
+msgid "For example the inventory agent or a collector account, which download documents automatically."
+msgstr "Por exemplo, o agente de inventário ou uma conta de coletor, que baixam documentos automaticamente."
+
+msgid "GLPI does not record who opens a document. The downloads of the restricted documents of the plugin (audits, reports) are always recorded. When this option is enabled, the downloads of all the other documents are also recorded (document, account, IP address, date), to answer \"who downloaded this file?\" during an investigation. They are listed in Access and accounts > Account activity."
+msgstr "O GLPI não registra quem abre um documento. Os downloads dos documentos restritos do plugin (auditorias, relatórios) são sempre registrados. Quando esta opção está ativada, os downloads de todos os outros documentos também são registrados (documento, conta, endereço IP, data), para responder a \"quem baixou este arquivo?\" durante uma investigação. Eles são listados em Acessos e contas > Atividade de uma conta."
+
+msgid "ISO/IEC 27001, controls A.8.15 and A.5.28"
+msgstr "ISO/IEC 27001, controles A.8.15 e A.5.28"
+
+msgid "Identity"
+msgstr "Identidade"
+
+msgid "Item type"
+msgstr "Tipo de item"
+
+msgid "Link or sub-item added"
+msgstr "Vínculo ou subitem adicionado"
+
+msgid "Link or sub-item removed"
+msgstr "Vínculo ou subitem removido"
+
+msgid "Log the downloads of all documents"
+msgstr "Registrar os downloads de todos os documentos"
+
+msgid "Login denied by the rules"
+msgstr "Login negado pelas regras"
+
+msgid "Logins are not shown: your profile does not have the right to read the GLPI event log (Administration > Profiles > Administration tab > Logs)."
+msgstr "Os logins não são mostrados: o seu perfil não tem o direito de ler o log de eventos do GLPI (Administração > Perfis > aba Administração > Logs)."
+
+msgid "No activity for this account over this period and these filters."
+msgstr "Nenhuma atividade desta conta neste período com estes filtros."
+
+msgid "Only the %d most recent entries are shown: shorten the period or add a filter to see the others."
+msgstr "Apenas as %d entradas mais recentes são mostradas: encurte o período ou adicione um filtro para ver as outras."
+
+msgid "Other action"
+msgstr "Outra ação"
+
+msgid "Pick the account and the period, then click \"Show the activity\". The items created, modified or deleted by the account, its logins and the documents it downloaded are listed from the most recent."
+msgstr "Escolha a conta e o período e clique em \"Mostrar a atividade\". Os itens criados, modificados ou excluídos pela conta, os seus logins e os documentos que ela baixou são listados do mais recente ao mais antigo."
+
+msgid "Record the downloads of all documents"
+msgstr "Guardar os downloads de todos os documentos"
+
+msgid "Restricted document"
+msgstr "Documento restrito"
+
+msgid "Show the activity"
+msgstr "Mostrar a atividade"
+
+msgid "Shows what an account did in GLPI over a period, from the traces GLPI already keeps: the history of the items (created, modified, moved to the trash, links), the logins (successful, failed, denied) and the impersonations of the GLPI event log, and the downloaded documents. Useful for a security incident, a compromised account, a contentious departure, or to check that the logging works."
+msgstr "Mostra o que uma conta fez no GLPI num período, a partir dos rastros que o GLPI já guarda: o histórico dos itens (criados, modificados, enviados para a lixeira, vínculos), os logins (bem-sucedidos, falhados, negados) e as personificações do log de eventos do GLPI, e os documentos baixados. Útil para um incidente de segurança, uma conta comprometida, uma saída conflituosa ou para verificar que o registro funciona."
+
+msgid "Sources, read as they are: the history of the GLPI items, the GLPI event log (logins, impersonations) and the downloads of the restricted documents of the plugin. The downloads of the other documents are listed only if their log is enabled in the plugin configuration (People and policies tab); it is disabled by default."
+msgstr "Fontes, lidas tal como estão: o histórico dos itens do GLPI, o log de eventos do GLPI (logins, personificações) e os downloads dos documentos restritos do plugin. Os downloads dos outros documentos só são listados se o seu log estiver ativado na configuração do plugin (aba Pessoas e políticas); ele está desativado por padrão."
+
+msgid "Successful login"
+msgstr "Login bem-sucedido"
+
+msgid "Technical accounts not recorded"
+msgstr "Contas técnicas não registradas"
+
+msgid "The extract of this list, frozen now, is attached to the incident as a CSV file and a PDF that carries the fingerprint of the CSV. Both are sealed in the register of evidence of the incident and can be read only by those who read the incident."
+msgstr "O extrato desta lista, congelado agora, é anexado ao incidente como arquivo CSV e como PDF que traz a impressão digital do CSV. Ambos são selados no registro de evidências do incidente e só podem ser lidos por quem lê o incidente."
+
+msgid "These are personal data: a daily automatic action deletes the entries older than the retention period, and the entries of a user are deleted when the user is purged from GLPI. Write this processing in your record of processing activities and inform the users."
+msgstr "São dados pessoais: uma ação automática diária exclui as entradas mais antigas que o período de retenção, e as entradas de um usuário são excluídas quando ele é eliminado do GLPI. Inscreva este tratamento no seu registro das atividades de tratamento e informe os usuários."
+
+msgid "This account does not exist or is outside your entities."
+msgstr "Esta conta não existe ou está fora das suas entidades."
+
+msgid "This consultation is recorded in the security audit log, with the account and the period consulted."
+msgstr "Esta consulta é registrada no log de auditoria de segurança, com a conta e o período consultados."
+
+msgid "Type of action"
+msgstr "Tipo de ação"
+
+msgid "What an account did in GLPI over a period: items created, modified or deleted, logins and downloaded documents, for an investigation or a review of the logs."
+msgstr "O que uma conta fez no GLPI num período: itens criados, modificados ou excluídos, logins e documentos baixados, para uma investigação ou uma revisão dos logs."
+
+msgid "%d document attached to the incident and sealed in its register of evidence."
+msgid_plural "%d documents attached to the incident and sealed in its register of evidence."
+msgstr[0] "%d documento anexado ao incidente e selado no seu registro de evidências."
+msgstr[1] "%d documentos anexados ao incidente e selados no seu registro de evidências."

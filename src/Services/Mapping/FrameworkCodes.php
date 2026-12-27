@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
@@ -84,6 +85,8 @@ final class FrameworkCodes
         FrameworkSelection::ISO27018     => [Iso27018CatalogDefaults::class, 'OBJECTIVES'],
         // Issue #1809 : exigences de l'Annexe I du Cyber Resilience Act.
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
+        // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
+        FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */
@@ -164,7 +167,10 @@ final class FrameworkCodes
         }
         [$class, $constant] = self::CATALOGS[$key];
         $titles = [];
-        foreach ((array) constant($class . '::' . $constant) as $code => $entry) {
+        $entries = defined($class . '::' . $constant)
+            ? constant($class . '::' . $constant)
+            : call_user_func([$class, $constant]);
+        foreach ((array) $entries as $code => $entry) {
             $titles[(string) $code] = is_array($entry) ? self::title($entry) : '';
         }
 

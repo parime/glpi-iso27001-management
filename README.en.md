@@ -53,7 +53,7 @@ The plugin never changes a status, a right or an assignment on its own: it creat
 the notification, and the team decides. Optional frameworks and connectors are disabled by
 default. Free software (GPL), self-hosted, with no per-user subscription.
 
-<p align="center"><img src="docs/screenshots/tutorial/41-dashboard-default-isms.png" alt="Default ISMS dashboard" width="720"></p>
+<p align="center"><img src="docs/screenshots/catalogue/01-tableau-de-bord-rssi.png" alt="CISO dashboard: risks, controls, incidents and deadlines" width="720"></p>
 
 ## What the plugin brings (see ROADMAP.md)
 

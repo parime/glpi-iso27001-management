@@ -26,7 +26,7 @@
 </div>
 
 <div class="card mb-3">
-   <div class="card-header"><h3 class="card-title"><i class="ti ti-test-pipe me-2" aria-hidden="true"></i>{{ _n('Plan test', 'Plan tests', 2, 'grcmanager') }}</h3></div>
+   <div class="card-header"><h2 class="card-title h3"><i class="ti ti-test-pipe me-2" aria-hidden="true"></i>{{ _n('Plan test', 'Plan tests', 2, 'grcmanager') }}</h2></div>
    <div class="card-body p-0">
       {% if tests is empty %}
          <p class="text-muted p-3 mb-0">{{ __('No test recorded yet.', 'grcmanager') }}</p>
@@ -90,7 +90,7 @@
 
 {% if can_update %}
    <div class="card mb-3" id="grc-continuity-plan-test-form">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-plus me-2" aria-hidden="true"></i>{{ __('Record a test of the plan', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-plus me-2" aria-hidden="true"></i>{{ __('Record a test of the plan', 'grcmanager') }}</h2></div>
       <div class="card-body">
          <form method="post" action="{{ action }}">
             <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
@@ -137,7 +137,7 @@
 
 {% if processes is not empty %}
    <div class="card">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-lifebuoy me-2" aria-hidden="true"></i>{{ __('Recovery tests of the covered processes', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-lifebuoy me-2" aria-hidden="true"></i>{{ __('Recovery tests of the covered processes', 'grcmanager') }}</h2></div>
       <div class="card-body p-0">
          <div class="table-responsive">
             <table class="table table-vcenter mb-0">

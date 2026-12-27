@@ -17,7 +17,7 @@
    « can_edit », « itemtype » et « items_id ». #}
 {% set es = evidence_sources %}
 {% set can_configure = es.folder_available or es.libraries is not empty %}
-<h3 class="h4 mt-4 d-flex align-items-center gap-2"><i class="ti ti-folder-search"></i>{{ __('Renewal from a watched source', 'grcmanager') }}</h3>
+<h2 class="h4 mt-4 d-flex align-items-center gap-2"><i class="ti ti-folder-search"></i>{{ __('Renewal from a watched source', 'grcmanager') }}</h2>
 <div class="mb-2 text-muted small">{{ __('Link an evidence to a folder of the server or to a SharePoint library: when a newer file is dropped there, a renewal of the validity date is proposed here (file date + validity duration). Nothing changes until you accept it, and each decision is kept in the audit log.', 'grcmanager') }}</div>
 
 {% if es.sources is empty %}
