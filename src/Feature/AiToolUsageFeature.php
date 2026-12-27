@@ -37,6 +37,8 @@ final class AiToolUsageFeature implements MenuPagesProvider, PageHelpProvider, D
             Referentials::class => [
                 AiToolUsage::class => [
                     'after'            => AiSystem::class,
+                    'tab_group'        => AiSystemFeature::aiGroup()['label'],
+                    'tab_group_icon'   => AiSystemFeature::aiGroup()['icon'],
                     'card_title'       => AiToolUsage::getTypeName(2),
                     'card_description' => __(
                         'AI assistants, agents, MCP servers and local models found in the software inventory, '
