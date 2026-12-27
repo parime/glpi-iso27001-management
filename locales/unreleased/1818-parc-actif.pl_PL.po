@@ -1,0 +1,51 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Active equipment statuses saved."
+msgstr "Zapisano statusy aktywnego sprzętu."
+
+msgid "Active equipment"
+msgstr "Aktywny sprzęt"
+
+msgid "Choose the GLPI statuses of the equipment actually in service (for example \"In use\"). The Asset security pages and their indicators then count only this equipment: equipment in stock, retired or lost is left out. A parent status includes all its sub-statuses. Without any status selected, the whole inventory counts, as before."
+msgstr "Wybierz statusy GLPI sprzętu faktycznie używanego (na przykład „W użyciu”). Strony Bezpieczeństwa zasobów i ich wskaźniki liczą wtedy tylko ten sprzęt: sprzęt w magazynie, wycofany lub utracony jest pomijany. Status nadrzędny obejmuje wszystkie swoje podstatusy. Bez wybranego statusu liczy się cały inwentarz, jak dotąd."
+
+msgid "Current setting"
+msgstr "Bieżące ustawienie"
+
+msgid "Whole inventory (no status filter)."
+msgstr "Cały inwentarz (bez filtra statusu)."
+
+msgid "Limited to the statuses: %s"
+msgstr "Ograniczono do statusów: %s"
+
+msgid "Equipment without status included"
+msgstr "Sprzęt bez statusu uwzględniony"
+
+msgid "Equipment without status left out"
+msgstr "Sprzęt bez statusu pominięty"
+
+msgid "Statuses of the active equipment"
+msgstr "Statusy aktywnego sprzętu"
+
+msgid "Leave empty to count the whole inventory. Choosing a parent status also selects its sub-statuses, including those created later."
+msgstr "Pozostaw puste, aby liczyć cały inwentarz. Wybranie statusu nadrzędnego wybiera też jego podstatusy, również utworzone później."
+
+msgid "Also count equipment without status"
+msgstr "Licz także sprzęt bez statusu"
+
+msgid "Recommended: a newly inventoried machine often has no status yet and should stay visible in the security views."
+msgstr "Zalecane: świeżo zinwentaryzowana maszyna często nie ma jeszcze statusu i powinna pozostać widoczna w widokach bezpieczeństwa."
+
+msgid "Fleet limited to the statuses: %s"
+msgstr "Zasoby ograniczone do statusów: %s"
+
+msgid "(equipment without status included)"
+msgstr "(sprzęt bez statusu uwzględniony)"
+
+msgid "Change the active statuses"
+msgstr "Zmień aktywne statusy"
+
+msgid "This asset is outside the active fleet (statuses kept: %s): it is not counted on the Asset security pages and in their indicators."
+msgstr "Ten zasób jest poza aktywnymi zasobami (uwzględnione statusy: %s): nie jest liczony na stronach Bezpieczeństwa zasobów ani w ich wskaźnikach."

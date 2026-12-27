@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Cve;
 
+use GlpiPlugin\Grcmanager\ActiveFleet;
+
 /**
  * Issue #705 : firmwares du parc, seconde source du rapprochement des CVE après les logiciels
  * installés. GLPI range la version d'un commutateur, d'un routeur, d'une imprimante ou le BIOS
@@ -196,7 +198,8 @@ final class FirmwareInventory
     {
         $links = [];
         foreach (self::itemtypes() as $itemtype) {
-            $criteria = self::assetCriteria($itemtype) + $entityCriteria;
+            // Issue #1818 : parc actif.
+            $criteria = ActiveFleet::restrict(self::assetCriteria($itemtype) + $entityCriteria, $itemtype::getTable());
             if ($names !== []) {
                 $criteria[self::FIRMWARE_TABLE . '.designation'] = $names;
             }

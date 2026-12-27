@@ -166,6 +166,14 @@ final class SectionRights
     public const ENVIRONMENT = 'plugin_grcmanager_environment';
 
     /**
+     * Issue #1812 : rubrique « Énergie (ISO 50001) » : usages énergétiques significatifs (6.3),
+     * indicateurs de performance énergétique et situation de référence (6.4, 6.5), plans d'action
+     * énergie (6.2). Registres nouveaux : seul le Super-Admin le reçoit à sa création. Un écran de la
+     * rubrique exige aussi l'accès à la norme ISO 50001, active (standard()).
+     */
+    public const ENERGY = 'plugin_grcmanager_energy';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -242,6 +250,10 @@ final class SectionRights
             ),
             self::HSE => __('Health and safety, ISO 45001 (occupational hazards and risks)', 'grcmanager'),
             self::ENVIRONMENT => __('Environment, ISO 14001 (environmental aspects and impacts)', 'grcmanager'),
+            self::ENERGY => __(
+                'Energy, ISO 50001 (significant energy uses, energy performance indicators, action plans)',
+                'grcmanager'
+            ),
         ];
     }
 
@@ -255,7 +267,7 @@ final class SectionRights
         return [
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
             self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET, self::ORGANISATION,
-            self::PILOTAGE, self::CRISIS_TEMPLATE, self::QUALITY, self::HSE, self::ENVIRONMENT,
+            self::PILOTAGE, self::CRISIS_TEMPLATE, self::QUALITY, self::HSE, self::ENVIRONMENT, self::ENERGY,
         ];
     }
 
@@ -268,9 +280,9 @@ final class SectionRights
     {
         return match ($right) {
             self::RISK, self::SUPPLIER                  => Installer::SENSITIVE_RIGHT,
-            // Issues #1506, #1507 et #1508 : registres nouveaux, rien à reprendre (Super-Admin seulement).
-            self::QUALITY, self::HSE, self::ENVIRONMENT => '',
-            default                                     => Installer::RIGHT_NAME,
+            // Issues #1506, #1507, #1508 et #1812 : registres nouveaux, rien à reprendre (Super-Admin seulement).
+            self::QUALITY, self::HSE, self::ENVIRONMENT, self::ENERGY => '',
+            default                                                   => Installer::RIGHT_NAME,
         };
     }
 
@@ -287,6 +299,8 @@ final class SectionRights
             self::HSE         => StandardRules::ISO45001,
             // Issue #1506 : environnement.
             self::ENVIRONMENT => StandardRules::ISO14001,
+            // Issue #1812 : énergie.
+            self::ENERGY      => StandardRules::ISO50001,
             default           => '',
         };
     }

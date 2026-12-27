@@ -83,7 +83,7 @@ final class StandardRightsTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(StandardRights::ISO27001, StandardRights::rightOf(StandardRules::ISO27001));
         $this->assertSame(Installer::GDPR_RIGHT, StandardRights::rightOf(StandardRules::GDPR));
         $this->assertSame('', StandardRights::rightOf('unknown'));
-        $this->assertCount(5, StandardRights::names());
+        $this->assertCount(6, StandardRights::names());
         $this->assertNotContains(Installer::GDPR_RIGHT, StandardRights::names());
         foreach (StandardRules::KNOWN as $standard) {
             $this->assertNotSame('', StandardRights::rightOf($standard), $standard);
@@ -120,7 +120,8 @@ final class StandardRightsTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(READ, $this->rightOf($profiles['section'], StandardRights::ISO27001));
         $this->assertSame(0, $this->rightOf($profiles['none'], StandardRights::ISO27001));
         $this->assertSame(READ, $this->rightOf($profiles['none'], StandardRights::ISO9001));
-        foreach ([StandardRights::ISO9001, StandardRights::ISO14001, StandardRights::TAPA] as $right) {
+        $others = [StandardRights::ISO9001, StandardRights::ISO14001, StandardRights::TAPA, StandardRights::ISO50001];
+        foreach ($others as $right) {
             $this->assertSame(0, $this->rightOf($profiles['common'], $right), $right);
         }
         $superAdmin = new GlpiProfile();

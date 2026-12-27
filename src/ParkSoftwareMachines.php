@@ -107,6 +107,8 @@ final class ParkSoftwareMachines
         if ($versions !== []) {
             $where['glpi_softwareversions.name'] = $versions;
         }
+        // Issue #1818 : postes du parc actif seulement.
+        $where = ActiveFleet::restrict($where, 'glpi_computers');
         // Entités : celles de l'installation et celles de l'ordinateur (comme l'inventaire Ansible).
         $entityWhere = array_values(array_filter(
             [

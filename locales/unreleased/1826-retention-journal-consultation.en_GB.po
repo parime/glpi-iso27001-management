@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Between 0 and %1$d days. Default: %2$d days. 0: no limit."
+msgstr "Between 0 and %1$d days. Default: %2$d days. 0: no limit."
+
+msgid "Consultation log: retention period"
+msgstr "Consultation log: retention period"
+
+msgid "Policy consultation log: delete the entries past the retention period"
+msgstr "Policy consultation log: delete the entries past the retention period"
+
+msgid "Retention period (days)"
+msgstr "Retention period (days)"
+
+msgid "When \"Log consultations\" is ticked on a policy, each opening is recorded (who, when, which version) to prove that the readers had access to it. These are personal data: a daily automatic action deletes the entries older than this number of days, and the entries of a user are deleted when the user is purged from GLPI. 0 keeps them until the policy is purged. Write this period in your record of processing activities."
+msgstr "When \"Log consultations\" is ticked on a policy, each opening is recorded (who, when, which version) to prove that the readers had access to it. These are personal data: a daily automatic action deletes the entries older than this number of days, and the entries of a user are deleted when the user is purged from GLPI. 0 keeps them until the policy is purged. Write this period in your record of processing activities."
