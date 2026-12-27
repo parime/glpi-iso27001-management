@@ -26,7 +26,7 @@
             <a href="{{ config_url }}">{{ __('Configuration', 'grcmanager') }}</a></div>
       {% endif %}
 
-      <h4 class="mt-2"><i class="ti ti-alert-octagon me-1"></i>{{ __('CERT-FR advisories and alerts (last %d days)', 'grcmanager')|format(days) }}</h4>
+      <h2 class="h4 mt-2"><i class="ti ti-alert-octagon me-1"></i>{{ __('CERT-FR advisories and alerts (last %d days)', 'grcmanager')|format(days) }}</h2>
       {% if notices is empty %}
          <p class="text-muted"><i class="ti ti-circle-check text-green me-1"></i>{{ __('No advisory mentions this supplier.', 'grcmanager') }}
             {% if last_refresh %}{{ __('Last CERT-FR check: %s.', 'grcmanager')|format(last_refresh|formatted_datetime) }}{% endif %}</p>
@@ -48,7 +48,7 @@
          </table>
       {% endif %}
 
-      <h4 class="mt-3"><i class="ti ti-bug me-1"></i>{{ __('Vulnerabilities of its software in the fleet', 'grcmanager') }}</h4>
+      <h2 class="h4 mt-3"><i class="ti ti-bug me-1"></i>{{ __('Vulnerabilities of its software in the fleet', 'grcmanager') }}</h2>
       {% if park is empty %}
          <p class="text-muted">{{ __('No watched software from this supplier has a known vulnerability.', 'grcmanager') }}</p>
       {% else %}
