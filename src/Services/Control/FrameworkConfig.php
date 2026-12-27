@@ -306,6 +306,13 @@ final class FrameworkConfig
                     . 'Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1810 : services IT, preuves tirées des objets ITIL de GLPI.
+            FrameworkSelection::ISO20000     => __(
+                'IT service management (SMS): ISO/IEC 20000-1 requirements by process, evidence computed from the '
+                    . 'GLPI tickets, problems, changes, service levels, catalogue and assets, and links to the '
+                    . 'audits, reviews and nonconformities. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #1813 : SecNumCloud, prestataire ou client.
             FrameworkSelection::SECNUMCLOUD  => __(
                 'Cloud services qualified by ANSSI: either all the SecNumCloud requirements (cloud provider) or the '

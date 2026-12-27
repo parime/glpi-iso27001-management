@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$s, %2$d min, facilitator %3$s, %4$d people present"
+msgstr "%1$s, %2$d Min., Moderation %3$s, %4$d Anwesende"
+
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d Minute"
+msgstr[1] "%d Minuten"
+
+msgid "Anonymous vote: only the face chosen is recorded, never who voted. Several people can vote one after the other on the same screen."
+msgstr "Anonyme Abstimmung: Gespeichert wird nur das gewählte Gesicht, nie wer abgestimmt hat. Mehrere Personen können nacheinander am selben Bildschirm abstimmen."
+
+#, php-format
+msgid "Average: %1$s out of 5 (%2$d votes)"
+msgstr "Durchschnitt: %1$s von 5 (%2$d Stimmen)"
+
+msgid "Back to the board"
+msgstr "Zurück zur Tafel"
+
+msgid "Bad"
+msgstr "Schlecht"
+
+#, php-format
+msgid "Better than the previous week (%s)"
+msgstr "Besser als in der Vorwoche (%s)"
+
+msgid "Change the durations"
+msgstr "Dauern ändern"
+
+msgid "Close the meeting"
+msgstr "Besprechung abschließen"
+
+msgid "Dark theme"
+msgstr "Dunkles Design"
+
+msgid "Download (HTML)"
+msgstr "Herunterladen (HTML)"
+
+msgid "Duration (minutes)"
+msgstr "Dauer (Minuten)"
+
+msgid "End of the meeting"
+msgstr "Ende der Besprechung"
+
+msgid "Evidence of the consultation and participation of workers (ISO 45001, clause 5.4) and of monitoring and improvement (ISO 9001, clauses 9.1 and 10.3)."
+msgstr "Nachweis der Konsultation und Beteiligung der Beschäftigten (ISO 45001, Abschnitt 5.4) sowie der Überwachung und Verbesserung (ISO 9001, Abschnitte 9.1 und 10.3)."
+
+msgid "Facilitator"
+msgstr "Moderation"
+
+msgid "Filled in by the timer when it runs."
+msgstr "Wird von der Stoppuhr ausgefüllt, wenn sie läuft."
+
+msgid "Full screen"
+msgstr "Vollbild"
+
+msgid "Meeting"
+msgstr "Besprechung"
+
+msgid "Meeting timer"
+msgstr "Stoppuhr der Besprechung"
+
+msgid "Meetings"
+msgstr "Besprechungen"
+
+msgid "Meetings of the week"
+msgstr "Besprechungen der Woche"
+
+msgid "Minutes given to each zone during the meeting (1 to 30). The timer moves to the next zone by itself and rings at the end of each one."
+msgstr "Minuten pro Bereich während der Besprechung (1 bis 30). Die Stoppuhr wechselt selbst zum nächsten Bereich und klingelt am Ende jedes Bereichs."
+
+msgid "Next zone"
+msgstr "Nächster Bereich"
+
+msgid "No indicator followed."
+msgstr "Kein Indikator verfolgt."
+
+msgid "No meeting closed this week."
+msgstr "Diese Woche wurde keine Besprechung abgeschlossen."
+
+msgid "No objective this week."
+msgstr "Keine Ziele in dieser Woche."
+
+msgid "No vote this week."
+msgstr "Keine Stimmen in dieser Woche."
+
+msgid "Only a meeting of the current week can be closed."
+msgstr "Nur eine Besprechung der laufenden Woche kann abgeschlossen werden."
+
+msgid "Only the current week can receive votes."
+msgstr "Nur für die laufende Woche kann abgestimmt werden."
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "People present"
+msgstr "Anwesende Personen"
+
+msgid "Print or save as PDF"
+msgstr "Drucken oder als PDF speichern"
+
+msgid "QRQC report"
+msgstr "QRQC-Bericht"
+
+msgid "Record the meeting"
+msgstr "Besprechung speichern"
+
+#, php-format
+msgid "Report generated on %s."
+msgstr "Bericht erstellt am %s."
+
+msgid "Report of the week"
+msgstr "Bericht der Woche"
+
+#, php-format
+msgid "Same as the previous week (%s)"
+msgstr "Wie in der Vorwoche (%s)"
+
+msgid "So-so"
+msgstr "Mittelmäßig"
+
+msgid "Start the meeting"
+msgstr "Besprechung starten"
+
+msgid "State of mind"
+msgstr "Stimmung"
+
+msgid "Thank you, your vote is recorded without your name."
+msgstr "Danke, Ihre Stimme wurde ohne Ihren Namen gespeichert."
+
+msgid "The date, the time and you, as facilitator, are recorded with the meeting."
+msgstr "Datum, Uhrzeit und Sie als Moderation werden mit der Besprechung gespeichert."
+
+msgid "Very bad"
+msgstr "Sehr schlecht"
+
+msgid "Very good"
+msgstr "Sehr gut"
+
+#, php-format
+msgid "Week %1$d of %2$d"
+msgstr "Woche %1$d von %2$d"
+
+#, php-format
+msgid "Worse than the previous week (%s)"
+msgstr "Schlechter als in der Vorwoche (%s)"
+
+#, php-format
+msgid "previous week: %s"
+msgstr "Vorwoche: %s"

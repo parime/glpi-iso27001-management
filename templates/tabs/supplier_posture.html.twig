@@ -20,11 +20,11 @@
 {% set worst = p.severities[p.worst] ?? p.severities['secondary'] %}
 <div class="card mt-3" id="grc-supplier-posture">
   <div class="card-body">
-    <h4 class="d-flex align-items-center flex-wrap gap-2">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
       <i class="ti ti-world-search" aria-hidden="true"></i>{{ __('External posture', 'grcmanager') }}
       {% if p.domain %}<span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-world me-1" aria-hidden="true"></i>{{ p.domain }}</span>{% endif %}
       <span class="badge bg-{{ p.worst }}-subtle text-{{ p.worst }}-emphasis"><i class="{{ worst.icon }} me-1" aria-hidden="true"></i>{{ worst.label }}</span>
-    </h4>
+    </h2>
     <div class="alert alert-info d-flex gap-2">
       <i class="ti ti-info-circle fs-2" aria-hidden="true"></i>
       <div>
@@ -84,7 +84,7 @@
         </table>
       </div>
       {% if p.findings is not empty %}
-        <h5>{{ __('Gaps found', 'grcmanager') }}</h5>
+        <h3 class="h5">{{ __('Gaps found', 'grcmanager') }}</h3>
         <ul class="list-unstyled mb-0">
           {% for f in p.findings %}
             {% set sev = p.severities[f.severity] %}

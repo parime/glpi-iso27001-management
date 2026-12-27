@@ -33,6 +33,7 @@ use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
@@ -115,6 +116,12 @@ final class FrameworkCatalogMeasures
             ),
             FrameworkSelection::ISO22301     => self::fromEntries(
                 Iso22301CatalogDefaults::REQUIREMENTS,
+                static fn (string $code): string => $code,
+                $language
+            ),
+            // Issue #1810 : articles d'ISO/IEC 20000-1.
+            FrameworkSelection::ISO20000     => self::fromEntries(
+                Iso20000CatalogDefaults::requirements(),
                 static fn (string $code): string => $code,
                 $language
             ),

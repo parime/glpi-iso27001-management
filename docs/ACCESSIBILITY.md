@@ -40,6 +40,29 @@ clés :
 
 Les violations encore admises sont listées dans `tests/security/a11y-baseline.json`.
 
+### Fiches existantes et leurs onglets
+
+L'audit complet ouvre les formulaires en création. Une seconde passe ouvre une fiche existante de
+chaque formulaire, puis chacun de ses onglets propres au plugin (`A11Y_RECORDS=1`). Sur le jeu de
+données de l'instance de test, 22 fiches ont pu être ouvertes, soit 104 couples (fiche, onglet).
+Compte super-administrateur, GLPI 12.0, décembre 2026 :
+
+| Thème | Couples sans violation détectée, avant / après | Nœuds en défaut (contraste), avant / après |
+|---|---|---|
+| Clair (palette par défaut) | 30 / 97 | 132 / 6 |
+| Sombre (palette `darker`) | 29 / 97 | 147 / 0 |
+
+Corrections : nom de la fiche dans l'en-tête, titres des onglets (h2 sous le titre de la page),
+frise des phases d'un incident, lien du bandeau d'échéance, dépliants « Comment est-ce calculé ? »,
+onglet « Normes ». Les défauts restants viennent du cœur de GLPI (voir plus bas).
+
+### Parcours au clavier
+
+`tests/security/a11y-keyboard.py` parcourt au clavier seul (touche Tab) les écrans des cinq
+parcours clés et vérifie, dans le contenu du plugin : focus visible, nom accessible, absence de
+piège au clavier, bouton d'action principal atteint. Ce contrôle automatique ne remplace pas
+l'essai avec un lecteur d'écran.
+
 ## Défauts connus
 
 ### Dans le plugin
@@ -72,14 +95,22 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
   hors des régions de la page (formulaire d'exercice des droits RGPD) ;
 - libellés des cartes « grand nombre » du tableau de bord sous le seuil de contraste ;
 - palette sombre `darker` : liens gris moyen (#888 sur #242323) et badges d'entité ;
-- cases à cocher des actions de masse de 20 px, sans espace suffisant autour (WCAG 2.5.8).
+- cases à cocher des actions de masse de 20 px, sans espace suffisant autour (WCAG 2.5.8) ;
+- nom de l'objet dans l'en-tête des fiches (pastille `status`) sous le seuil de contraste, en clair
+  et en sombre : corrigé par le plugin sur ses propres fiches seulement ;
+- initiales des avatars de la chronologie des tickets sous le seuil de contraste ;
+- page « Élément introuvable » : lien « Revenir à la page précédente » bleu sur fond rouge
+  (1,5:1).
 
 ## Ce qui n'a pas été vérifié
 
 - **Vérification manuelle au clavier seul et au lecteur d'écran (NVDA)** sur les cinq parcours
   clés de l'issue #663 : déclarer un incident, coter un risque, valider une mesure de la SoA,
-  répondre à une demande de preuve, approuver une politique. Cette vérification demande une
-  personne et un lecteur d'écran réel. Elle reste à faire et sera consignée dans l'issue.
+  répondre à une demande de preuve, approuver une politique. Le parcours à la touche Tab est
+  contrôlé automatiquement (voir plus haut) ; l'essai avec un lecteur d'écran réel demande une
+  personne. Il reste à faire et sera consigné dans l'issue.
+- **Fiches sans exemple dans le jeu de test** : la passe des fiches existantes n'a couvert que les
+  formulaires dont la liste contenait au moins une fiche.
 - **Compte limité** : la passe complète de décembre 2026 a utilisé le compte super-administrateur.
   Le compte limité a été audité en novembre 2026.
 - **Documents produits par le plugin** (rapports PDF, présentations, exports CSV) : non évalués.

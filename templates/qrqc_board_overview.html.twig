@@ -1,0 +1,44 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1832 : au-dessus de la liste des tableaux QRQC, un bouton par tableau pour l'ouvrir sur la semaine en
+   cours, et la création d'un tableau. Voir QrqcBoard::showOverview(). #}
+<div id="grc-qrqc-boards" class="mb-3">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <h3 class="mb-0"><i class="ti ti-layout-board me-1" aria-hidden="true"></i>{{ __('Open the board of a team', 'grcmanager') }}</h3>
+      {% if add_url %}
+         <a class="btn btn-primary ms-auto" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Create a team board', 'grcmanager') }}</a>
+      {% endif %}
+   </div>
+   {% if boards is empty %}
+      <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No board yet: create one per team, with its location or work unit.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="row row-cards">
+         {% for board in boards %}
+            <div class="col-sm-6 col-lg-3">
+               <a class="card card-sm card-link text-reset h-100" href="{{ board.url }}">
+                  <div class="card-body d-flex align-items-center">
+                     <span class="badge bg-green-subtle text-green-emphasis me-2 fs-3"><i class="ti ti-layout-board" aria-hidden="true"></i></span>
+                     <div>
+                        <div class="fw-bold">{{ board.name }}</div>
+                        {% if board.team %}<div class="small"><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ board.team }}</div>{% endif %}
+                        {% if board.place %}<div class="small text-muted"><i class="ti ti-map-pin me-1" aria-hidden="true"></i>{{ board.place }}</div>{% endif %}
+                     </div>
+                  </div>
+               </a>
+            </div>
+         {% endfor %}
+      </div>
+   {% endif %}
+</div>

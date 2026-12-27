@@ -1,0 +1,282 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d other category has no data."
+msgid_plural "%d other categories have no data."
+msgstr[0] "%d other category has no data."
+msgstr[1] "%d other categories have no data."
+
+msgid "Access: export of the data"
+msgstr "Access: export of the data"
+
+msgid "Account to anonymize"
+msgstr "Account to anonymize"
+
+msgid "Account: login replaced, name replaced by a neutral label, personal fields emptied, account disabled"
+msgstr "Account: login replaced, name replaced by a neutral label, personal fields emptied, account disabled"
+
+msgid "Actions carried out"
+msgstr "Actions carried out"
+
+msgid "Also set the request to \"Answered\""
+msgstr "Also set the request to \"Answered\""
+
+msgid "Anonymization of the account: preview"
+msgstr "Anonymization of the account: preview"
+
+msgid "Anonymization report, request no. %1$d (%2$s)"
+msgstr "Anonymization report, request no. %1$d (%2$s)"
+
+msgid "Anonymize the account"
+msgstr "Anonymize the account"
+
+msgid "Anonymize the account: the tickets, equipment and statistics keep their links, only the personal content changes. You first see exactly what will change and what is kept, then you confirm."
+msgstr "Anonymize the account: the tickets, equipment and statistics keep their links, only the personal content changes. You first see exactly what will change and what is kept, then you confirm."
+
+msgid "Anonymized user"
+msgstr "Anonymized user"
+
+msgid "Attach the report (PDF)"
+msgstr "Attach the report (PDF)"
+
+msgid "Back to the request"
+msgstr "Back to the request"
+
+msgid "Carried out by"
+msgstr "Carried out by"
+
+msgid "Carried out on"
+msgstr "Carried out on"
+
+msgid "Changes made by the person (history)"
+msgstr "Changes made by the person (history)"
+
+msgid "Check the identity of the person before choosing the account."
+msgstr "Check the identity of the person before choosing the account."
+
+msgid "Choose first the GLPI account of the person on the request."
+msgstr "Choose first the GLPI account of the person on the request."
+
+msgid "Connection secrets (password, tokens, two-factor authentication)"
+msgstr "Connection secrets (password, tokens, two-factor authentication)"
+
+msgid "Counted in the entities of your session. Open each link to check the details."
+msgstr "Counted in the entities of your session. Open each link to check the details."
+
+msgid "Data found in GLPI in the entities of the person who exported it. At most %d lines per category; the full count is given above."
+msgstr "Data found in GLPI in the entities of the person who exported it. At most %d lines per category; the full count is given above."
+
+msgid "Default: %s. Changing it does not rename the accounts already anonymized."
+msgstr "Default: %s. Changing it does not rename the accounts already anonymized."
+
+msgid "Download the data (JSON)"
+msgstr "Download the data (JSON)"
+
+msgid "Email addresses entered for the person on tickets, problems and changes emptied"
+msgstr "Email addresses entered for the person on tickets, problems and changes emptied"
+
+msgid "Email addresses of the account deleted"
+msgstr "Email addresses of the account deleted"
+
+msgid "Erasure: anonymization of the account"
+msgstr "Erasure: anonymization of the account"
+
+msgid "Execution in GLPI"
+msgstr "Execution in GLPI"
+
+msgid "Exporting needs the right to update this request and to add documents."
+msgstr "Exporting needs the right to update this request and to add documents."
+
+msgid "Find where the person appears in GLPI, give them a copy of their data (right of access), or anonymize their account (right to erasure). Nothing is changed without a preview and your explicit confirmation, and each action is recorded in the audit log."
+msgstr "Find where the person appears in GLPI, give them a copy of their data (right of access), or anonymize their account (right to erasure). Nothing is changed without a preview and your explicit confirmation, and each action is recorded in the audit log."
+
+msgid "Former value"
+msgstr "Former value"
+
+msgid "GDPR, articles 17 and 5.2"
+msgstr "GDPR, articles 17 and 5.2"
+
+msgid "GDPR: login of an anonymized account"
+msgstr "GDPR: login of an anonymized account"
+
+msgid "GLPI account"
+msgstr "GLPI account"
+
+msgid "GLPI account of the person"
+msgstr "GLPI account of the person"
+
+msgid "GRC Manager plugin"
+msgstr "GRC Manager plugin"
+
+msgid "Give the person a copy of their data: a readable report in PDF, attached to this request as a document, and a JSON file for a machine (right to data portability)."
+msgstr "Give the person a copy of their data: a readable report in PDF, attached to this request as a document, and a JSON file for a machine (right to data portability)."
+
+msgid "History of GLPI: name of the person replaced by the neutral label"
+msgstr "History of GLPI: name of the person replaced by the neutral label"
+
+msgid "History of the account"
+msgstr "History of the account"
+
+msgid "History of the account: old and new values emptied (dates and fields changed are kept)"
+msgstr "History of the account: old and new values emptied (dates and fields changed are kept)"
+
+msgid "I have checked the identity of the person and I confirm the anonymization of this account. It cannot be undone."
+msgstr "I have checked the identity of the person and I confirm the anonymization of this account. It cannot be undone."
+
+msgid "Kept and linked to the anonymized account. Their text is not changed: read it again if it names the person."
+msgstr "Kept and linked to the anonymized account. Their text is not changed: read it again if it names the person."
+
+msgid "Kept as evidence of compliance (acknowledgements, training, audit log), linked to the anonymized account."
+msgstr "Kept as evidence of compliance (acknowledgements, training, audit log), linked to the anonymized account."
+
+msgid "Kept with the disabled account (rights, groups, personal notes, reservations)."
+msgstr "Kept with the disabled account (rights, groups, personal notes, reservations)."
+
+msgid "Kept: the documents may be needed as evidence. Delete by hand those that are not."
+msgstr "Kept: the documents may be needed as evidence. Delete by hand those that are not."
+
+msgid "Link to the directory (LDAP)"
+msgstr "Link to the directory (LDAP)"
+
+msgid "Model of the anonymized login saved."
+msgstr "Model of the anonymized login saved."
+
+msgid "Model of the login"
+msgstr "Model of the login"
+
+msgid "New login"
+msgstr "New login"
+
+msgid "New value"
+msgstr "New value"
+
+msgid "No GLPI account chosen yet. The person may also have no account: then there is nothing to do in GLPI."
+msgstr "No GLPI account chosen yet. The person may also have no account: then there is nothing to do in GLPI."
+
+msgid "No data found."
+msgstr "No data found."
+
+msgid "No other data found in the entities of your session."
+msgstr "No other data found in the entities of your session."
+
+msgid "No. %d"
+msgstr "No. %d"
+
+msgid "Nothing left to anonymize for this account."
+msgstr "Nothing left to anonymize for this account."
+
+msgid "Number of items"
+msgstr "Number of items"
+
+msgid "Only an erasure request (article 17) can anonymize an account."
+msgstr "Only an erasure request (article 17) can anonymize an account."
+
+msgid "Only the first %1$d of %2$d lines are listed."
+msgstr "Only the first %1$d of %2$d lines are listed."
+
+msgid "Other names"
+msgstr "Other names"
+
+msgid "Person concerned"
+msgstr "Person concerned"
+
+msgid "Person concerned in GLPI"
+msgstr "Person concerned in GLPI"
+
+msgid "Personal data erased (GDPR)"
+msgstr "Personal data erased (GDPR)"
+
+msgid "Personal data of the person, request no. %1$d (%2$s)"
+msgstr "Personal data of the person, request no. %1$d (%2$s)"
+
+msgid "Prepare the anonymization (preview)"
+msgstr "Prepare the anonymization (preview)"
+
+msgid "Read the two lists, remove the person from your directory first if the account comes from it, then tick the confirmation box and click the button. The account is anonymized, a report is attached to the request and the action is recorded in the audit log. If the data changed in the meantime, nothing is done and a new preview is shown."
+msgstr "Read the two lists, remove the person from your directory first if the account comes from it, then tick the confirmation box and click the button. The account is anonymized, a report is attached to the request and the action is recorded in the audit log. If the data changed in the meantime, nothing is done and a new preview is shown."
+
+msgid "Right of access (article 15)"
+msgstr "Right of access (article 15)"
+
+msgid "Right to erasure (article 17)"
+msgstr "Right to erasure (article 17)"
+
+msgid "Shows what the anonymization of the account of the person will change in GLPI and what it will keep, with the reason. This page changes nothing."
+msgstr "Shows what the anonymization of the account of the person will change in GLPI and what it will keep, with the reason. This page changes nothing."
+
+msgid "The account chosen on this request is no longer visible to you (deleted, or outside your entities)."
+msgstr "The account chosen on this request is no longer visible to you (deleted, or outside your entities)."
+
+msgid "The account is anonymized. The report is attached to the request (Documents tab)."
+msgstr "The account is anonymized. The report is attached to the request (Documents tab)."
+
+msgid "The anonymization failed: nothing was changed."
+msgstr "The anonymization failed: nothing was changed."
+
+msgid "The anonymization was confirmed explicitly after a preview. Only the operations below were carried out."
+msgstr "The anonymization was confirmed explicitly after a preview. Only the operations below were carried out."
+
+msgid "The data changed since the preview: nothing was done. Check the new preview and confirm again."
+msgstr "The data changed since the preview: nothing was done. Check the new preview and confirm again."
+
+msgid "The link is kept: assign the equipment to someone else by hand if needed."
+msgstr "The link is kept: assign the equipment to someone else by hand if needed."
+
+msgid "The model must contain {id} once, and only letters, digits, spaces and the characters . _ @ -"
+msgstr "The model must contain {id} once, and only letters, digits, spaces and the characters . _ @ -"
+
+msgid "The person is no longer the one designated on the request."
+msgstr "The person is no longer the one designated on the request."
+
+msgid "The report could not be created."
+msgstr "The report could not be created."
+
+msgid "The report of the personal data is attached to the request (Documents tab)."
+msgstr "The report of the personal data is attached to the request (Documents tab)."
+
+msgid "The request itself (name of the requester, dates, answer) stays in the register: it proves that the request was handled."
+msgstr "The request itself (name of the requester, dates, answer) stays in the register: it proves that the request was handled."
+
+msgid "The request was refused."
+msgstr "The request was refused."
+
+msgid "These files contain personal data: send them only to the person, by a secure channel."
+msgstr "These files contain personal data: send them only to the person, by a secure channel."
+
+msgid "This account comes from a directory (LDAP or other external authentication). Remove the person from the directory first: otherwise the next synchronization can create the account again with their identity."
+msgstr "This account comes from a directory (LDAP or other external authentication). Remove the person from the directory first: otherwise the next synchronization can create the account again with their identity."
+
+msgid "This user account cannot be chosen."
+msgstr "This user account cannot be chosen."
+
+msgid "Tick the confirmation box to anonymize the account."
+msgstr "Tick the confirmation box to anonymize the account."
+
+msgid "What was changed"
+msgstr "What was changed"
+
+msgid "What was kept, and why"
+msgstr "What was kept, and why"
+
+msgid "What will be changed"
+msgstr "What will be changed"
+
+msgid "What will be kept, and why"
+msgstr "What will be kept, and why"
+
+msgid "When an erasure request is carried out from the \"Execution in GLPI\" tab of the request, the account of the person is disabled and its login is replaced according to this model. {id} is replaced by the number of the account, which keeps the login unique."
+msgstr "When an erasure request is carried out from the \"Execution in GLPI\" tab of the request, the account of the person is disabled and its login is replaced according to this model. {id} is replaced by the number of the account, which keeps the login unique."
+
+msgid "Where the person appears"
+msgstr "Where the person appears"
+
+msgid "You cannot anonymize your own account."
+msgstr "You cannot anonymize your own account."
+
+msgid "Your profile cannot permanently delete in the GDPR registers."
+msgstr "Your profile cannot permanently delete in the GDPR registers."
+
+msgid "Your profile cannot update this user account."
+msgstr "Your profile cannot update this user account."

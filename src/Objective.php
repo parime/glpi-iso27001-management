@@ -65,11 +65,13 @@ class Objective extends ObjectiveBase
      * Issue #1506 (lot 3) : un objectif supprimé n'est plus cité par les indicateurs environnementaux
      * qui y étaient rattachés ; puis les rattachements aux normes (StandardFilteredTrait).
      * Issue #1812 : de même pour les indicateurs et les plans d'action énergie.
+     * Issue #1832 : de même pour les tableaux QRQC d'équipe et leurs objectifs de la semaine.
      */
     public function cleanDBonPurge()
     {
         EnvironmentalIndicator::forgetObjective((int) $this->getID());
         EnergyIndicator::forgetObjective((int) $this->getID());
+        QrqcBoard::forgetObjective((int) $this->getID());
         $this->purgeStandardLinks();
     }
 

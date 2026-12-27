@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#, php-format
+msgid "%1$s, %2$d min, facilitator %3$s, %4$d people present"
+msgstr "%1$s, %2$d min, facilitador %3$s, %4$d pessoas presentes"
+
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minuto"
+msgstr[1] "%d minutos"
+
+msgid "Anonymous vote: only the face chosen is recorded, never who voted. Several people can vote one after the other on the same screen."
+msgstr "Voto anônimo: só o rosto escolhido é registrado, nunca quem votou. Várias pessoas podem votar uma após a outra na mesma tela."
+
+#, php-format
+msgid "Average: %1$s out of 5 (%2$d votes)"
+msgstr "Média: %1$s de 5 (%2$d votos)"
+
+msgid "Back to the board"
+msgstr "Voltar ao quadro"
+
+msgid "Bad"
+msgstr "Ruim"
+
+#, php-format
+msgid "Better than the previous week (%s)"
+msgstr "Melhor que a semana anterior (%s)"
+
+msgid "Change the durations"
+msgstr "Alterar as durações"
+
+msgid "Close the meeting"
+msgstr "Encerrar a reunião"
+
+msgid "Dark theme"
+msgstr "Tema escuro"
+
+msgid "Download (HTML)"
+msgstr "Baixar (HTML)"
+
+msgid "Duration (minutes)"
+msgstr "Duração (minutos)"
+
+msgid "End of the meeting"
+msgstr "Fim da reunião"
+
+msgid "Evidence of the consultation and participation of workers (ISO 45001, clause 5.4) and of monitoring and improvement (ISO 9001, clauses 9.1 and 10.3)."
+msgstr "Evidência da consulta e participação dos trabalhadores (ISO 45001, seção 5.4) e do monitoramento e da melhoria (ISO 9001, seções 9.1 e 10.3)."
+
+msgid "Facilitator"
+msgstr "Facilitador"
+
+msgid "Filled in by the timer when it runs."
+msgstr "Preenchido pelo cronômetro quando está em funcionamento."
+
+msgid "Full screen"
+msgstr "Tela cheia"
+
+msgid "Meeting"
+msgstr "Reunião"
+
+msgid "Meeting timer"
+msgstr "Cronômetro da reunião"
+
+msgid "Meetings"
+msgstr "Reuniões"
+
+msgid "Meetings of the week"
+msgstr "Reuniões da semana"
+
+msgid "Minutes given to each zone during the meeting (1 to 30). The timer moves to the next zone by itself and rings at the end of each one."
+msgstr "Minutos dedicados a cada zona durante a reunião (1 a 30). O cronômetro passa sozinho para a zona seguinte e toca no fim de cada uma."
+
+msgid "Next zone"
+msgstr "Próxima zona"
+
+msgid "No indicator followed."
+msgstr "Nenhum indicador acompanhado."
+
+msgid "No meeting closed this week."
+msgstr "Nenhuma reunião encerrada nesta semana."
+
+msgid "No objective this week."
+msgstr "Nenhum objetivo nesta semana."
+
+msgid "No vote this week."
+msgstr "Nenhum voto nesta semana."
+
+msgid "Only a meeting of the current week can be closed."
+msgstr "Só é possível encerrar uma reunião da semana atual."
+
+msgid "Only the current week can receive votes."
+msgstr "Só a semana atual pode receber votos."
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "People present"
+msgstr "Pessoas presentes"
+
+msgid "Print or save as PDF"
+msgstr "Imprimir ou salvar como PDF"
+
+msgid "QRQC report"
+msgstr "Relatório QRQC"
+
+msgid "Record the meeting"
+msgstr "Registrar a reunião"
+
+#, php-format
+msgid "Report generated on %s."
+msgstr "Relatório gerado em %s."
+
+msgid "Report of the week"
+msgstr "Relatório da semana"
+
+#, php-format
+msgid "Same as the previous week (%s)"
+msgstr "Igual à semana anterior (%s)"
+
+msgid "So-so"
+msgstr "Mais ou menos"
+
+msgid "Start the meeting"
+msgstr "Iniciar a reunião"
+
+msgid "State of mind"
+msgstr "Estado de espírito"
+
+msgid "Thank you, your vote is recorded without your name."
+msgstr "Obrigado, seu voto foi registrado sem seu nome."
+
+msgid "The date, the time and you, as facilitator, are recorded with the meeting."
+msgstr "A data, a hora e você, como facilitador, são registrados com a reunião."
+
+msgid "Very bad"
+msgstr "Muito ruim"
+
+msgid "Very good"
+msgstr "Muito bom"
+
+#, php-format
+msgid "Week %1$d of %2$d"
+msgstr "Semana %1$d de %2$d"
+
+#, php-format
+msgid "Worse than the previous week (%s)"
+msgstr "Pior que a semana anterior (%s)"
+
+#, php-format
+msgid "previous week: %s"
+msgstr "semana anterior: %s"
