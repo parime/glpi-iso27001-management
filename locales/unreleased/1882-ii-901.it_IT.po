@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Language: it_IT\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "Profile saved; %d rule record(s) created."
+msgstr "Profilo salvato; %d schede di regola create."
+
+#, php-format
+msgid "%d rule updated."
+msgid_plural "%d rules updated."
+msgstr[0] "%d regola aggiornata."
+msgstr[1] "%d regole aggiornate."
+
+msgid "The French rules for systems that handle sensitive or Restricted information, followed for each accredited system."
+msgstr "Le regole francesi per i sistemi che trattano informazioni sensibili o a diffusione ristretta, seguite per ogni sistema omologato."
+
+msgid "Follows, system by system, the rules of French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) information systems. Never enter Restricted information here unless this GLPI instance is itself accredited for it."
+msgstr "Segue, sistema per sistema, le regole dell'istruzione francese n. 901 sui sistemi informativi sensibili e a diffusione ristretta (Diffusion Restreinte). Non inserire mai qui informazioni a diffusione ristretta, salvo che questa istanza GLPI sia essa stessa omologata a tal fine."
+
+msgid "Choose the accreditation dossier of the system and its profile, choose a status for each rule and save. Click a code to name an owner, set a due date, justify an exclusion or attach evidence that is not Restricted. The accreditation itself is decided in its dossier."
+msgstr "Scegliere il fascicolo di omologazione del sistema e il suo profilo, scegliere uno stato per ogni regola e salvare. Fare clic su un codice per nominare un responsabile, fissare una scadenza, giustificare un'esclusione o allegare una prova non a diffusione ristretta. L'omologazione stessa si decide nel suo fascicolo."
+
+msgid "Instruction no. 901/SGDSN/ANSSI of 28 January 2015, articles 4 to 19 and annex 1"
+msgstr "Istruzione n. 901/SGDSN/ANSSI del 28 gennaio 2015, articoli da 4 a 19 e allegato 1"
+
+msgid "II 901: implementation rate (%)"
+msgstr "II 901: tasso di attuazione (%)"
+
+msgid "II 901 rule"
+msgid_plural "II 901 rules"
+msgstr[0] "Regola II 901"
+msgstr[1] "Regole II 901"
+
+msgid "Restricted information, outside the State"
+msgstr "Diffusione ristretta, fuori dallo Stato"
+
+msgid "Sensitive information, outside the State"
+msgstr "Informazioni sensibili, fuori dallo Stato"
+
+msgid "Restricted information, State administration"
+msgstr "Diffusione ristretta, amministrazione dello Stato"
+
+msgid "A justification is required whenever a rule is not fully applicable."
+msgstr "È richiesta una giustificazione quando una regola non è pienamente applicabile."
+
+msgid "System"
+msgstr "Sistema"
+
+#, php-format
+msgid "Status of the rules of %s"
+msgstr "Stato delle regole di %s"
+
+msgid "Indicative mapping made by this project: these statuses do not change the one of this control."
+msgstr "Corrispondenza indicativa fatta da questo progetto: questi stati non cambiano quello di questo controllo."
+
+msgid "Open the II 901 register"
+msgstr "Apri il registro II 901"
+
+#, php-format
+msgid "Only the article numbers and rule codes come from the %1$s of %2$s. Titles and mappings are written by this project, which is neither affiliated with ANSSI nor endorsed by it: the official text prevails."
+msgstr "Solo i numeri di articolo e i codici delle regole provengono dalla %1$s del %2$s. Titoli e corrispondenze sono redatti da questo progetto, che non è affiliato all'ANSSI né approvato da essa: fa fede il testo ufficiale."
+
+msgid "Official text (PDF, in French)"
+msgstr "Testo ufficiale (PDF, in francese)"
+
+msgid "Never enter Restricted information here."
+msgstr "Non inserire mai qui informazioni a diffusione ristretta."
+
+msgid "No information marked Diffusion Restreinte may be typed or attached in GLPI unless this GLPI instance is itself accredited to process it. Describe the measure in general terms and give the reference of the document kept on the accredited system."
+msgstr "Nessuna informazione contrassegnata Diffusion Restreinte può essere inserita o allegata in GLPI, salvo che questa istanza GLPI sia essa stessa omologata per trattarla. Descrivere la misura in termini generali e indicare il riferimento del documento conservato sul sistema omologato."
+
+msgid "II 901 register: sensitive and Restricted systems"
+msgstr "Registro II 901: sistemi sensibili e a diffusione ristretta"
+
+msgid "No system is followed yet. A system is an accreditation dossier: choose one below, then its profile. If the list is empty, first create the dossier in Security accreditations."
+msgstr "Nessun sistema è ancora seguito. Un sistema è un fascicolo di omologazione: sceglierne uno qui sotto, poi il suo profilo. Se la lista è vuota, creare prima il fascicolo in Omologazioni di sicurezza."
+
+msgid "Follow another system"
+msgstr "Segui un altro sistema"
+
+msgid "Accreditation dossier"
+msgstr "Fascicolo di omologazione"
+
+msgid "Follow this system"
+msgstr "Segui questo sistema"
+
+msgid "The profile decides which parts of the text apply (article 4). A State administration also applies the PSSIE, which is a separate text not covered here."
+msgstr "Il profilo decide quali parti del testo si applicano (articolo 4). Un'amministrazione dello Stato applica anche la PSSIE, un testo distinto non trattato qui."
+
+msgid "This rate only follows your own entries. It proves neither compliance nor accreditation: only the accreditation authority decides."
+msgstr "Questo tasso segue solo i vostri inserimenti. Non prova né conformità né omologazione: decide solo l'autorità di omologazione."
+
+msgid "Stop following (entries are kept)"
+msgstr "Non seguire più (gli inserimenti sono conservati)"
+
+#, php-format
+msgid "%1$d of %2$d implemented"
+msgstr "%1$d su %2$d attuate"
+
+#, php-format
+msgid "Status of rule %s"
+msgstr "Stato della regola %s"
+
+msgid "Save all the rules"
+msgstr "Salva tutte le regole"
+
+#, php-format
+msgid "annex 1, objective %d"
+msgstr "allegato 1, obiettivo %d"
+
+msgid "This rule does not apply to the current profile of the system. What was entered is kept in case the profile changes."
+msgstr "Questa regola non si applica al profilo attuale del sistema. Quanto inserito è conservato nel caso in cui il profilo cambi."
+
+msgid "Required when the rule is not fully applicable. For a Restricted system, a waiver is granted by the senior defence and security official of the ministry (article 19): record it in the waivers of the plugin and give its reference here."
+msgstr "Obbligatoria quando la regola non è pienamente applicabile. Per un sistema a diffusione ristretta, la deroga è concessa dall'alto funzionario di difesa e sicurezza del ministero (articolo 19): registrarla nelle deroghe del plugin e indicarne qui il riferimento."
+
+msgid "Evidence goes in the Documents tab, only if it is not Restricted. Otherwise, write its reference here."
+msgstr "Le prove vanno nella scheda Documenti, solo se non sono a diffusione ristretta. Altrimenti, scriverne qui il riferimento."
+
+msgid "Related controls"
+msgstr "Controlli correlati"
+
+msgid "Indicative mapping made by this project: nothing is filled in or deduced from it."
+msgstr "Corrispondenza indicativa fatta da questo progetto: non se ne compila né deduce nulla."
+
+msgid "Back to the II 901 register"
+msgstr "Torna al registro II 901"
+
+msgid "II 901: sensitive and Restricted information systems (France)"
+msgstr "II 901: sistemi informativi sensibili e a diffusione ristretta (Francia)"
+
+msgid "French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) systems: a register of the rules for each accredited system. Never enter Restricted information in a GLPI instance that is not itself accredited for it. Disabled by default."
+msgstr "Istruzione francese n. 901 sui sistemi sensibili e a diffusione ristretta (Diffusion Restreinte): un registro delle regole per ogni sistema omologato. Non inserire mai informazioni a diffusione ristretta in un'istanza GLPI non omologata a tal fine. Disattivato per impostazione predefinita."
+
+msgid "Open the II 901 rules of this system"
+msgstr "Apri le regole II 901 di questo sistema"
+
+msgid "Follow the II 901 rules for this system"
+msgstr "Segui le regole II 901 per questo sistema"

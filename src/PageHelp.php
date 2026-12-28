@@ -774,6 +774,11 @@ class PageHelp
                     'Plan the year\'s audits, enter the report and the findings; each nonconformity opens an action '
                         . 'plan.',
                     'grcmanager'
+                ) . ' ' . __(
+                    // Issue #1905 : relecture des feuilles de travail.
+                    'In the "Audit checklist" tab, each line filled in is a worksheet: another auditor of the team '
+                        . 'reviews it, never the person who prepared it.',
+                    'grcmanager'
                 ),
                 'reference' => IsmsWording::helpAuditReference(),
             ],
@@ -1048,7 +1053,7 @@ class PageHelp
                     'Filter the entries, export them for an audit or a court, and check the integrity regularly: '
                         . 'each entry is sealed with the previous one.',
                     'grcmanager'
-                ),
+                ) . ' ' . AuditLog::exportNotice(),
             ],
             'securityincidentedrimport' => [
                 'purpose'  => __(
@@ -1224,6 +1229,10 @@ class PageHelp
                 'expected'  => __(
                     'Declare the incident, qualify it, follow up the actions and meet the notification deadlines '
                         . 'shown on the record.',
+                    'grcmanager'
+                ) . ' ' . __(
+                    'If a GLPI webhook on followups or solutions is active, GLPI shows an error message when one is '
+                        . 'added to an incident: it is saved, only the webhook is not sent.',
                     'grcmanager'
                 ),
                 'reference' => __('ISO 27001, Annex A 5.24 to 5.28', 'grcmanager'),

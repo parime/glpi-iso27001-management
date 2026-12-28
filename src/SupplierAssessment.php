@@ -168,7 +168,11 @@ class SupplierAssessment extends CommonGLPI
         }
         $entityId = (int) ($risk->fields['entities_id'] ?? 0);
         $canCreate = $risk->can($risk->getID(), UPDATE) && SupplierEvaluation::canCreate();
+        // Issue #1867 : modèle proposé par le niveau de criticité du fournisseur, au choix de l'évaluateur.
+        $requirements = SupplierCriticality::requirementsOf((int) $risk->fields['suppliers_id']);
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/supplier_questionnaire.html.twig', [
+            'tier_template' => $requirements['template'] ?? 0,
+            'tier'          => SupplierCriticality::tierInfos()[$requirements['tier'] ?? ''] ?? null,
             'risk'          => $risk,
             'evaluations'   => $rows,
             'trends'        => $trends,

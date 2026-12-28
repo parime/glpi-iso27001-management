@@ -200,6 +200,8 @@ class BusinessProcess extends BusinessProcessBase
         ContinuityPlan::forgetItem(self::class, (int) $this->getID());
         // Issue #1329 : il n'utilise plus aucune donnée métier.
         BusinessDataProcess::forgetProcess((int) $this->getID());
+        // Issue #1896 : paliers et ressources de reprise.
+        RecoveryResource::forgetProcess((int) $this->getID());
     }
 
     /**
@@ -478,6 +480,7 @@ class BusinessProcess extends BusinessProcessBase
             $codes
         );
         $sheets = [];
+        $needsContext = RecoveryNeeds::context();
         foreach ($processes as $process) {
             $fields = $process->fields;
             $analysis = self::analyze($process);
@@ -527,6 +530,8 @@ class BusinessProcess extends BusinessProcessBase
             $strategy['issues'] = $label(array_values(array_diff($strategy['issues'], $analysis['issues'])));
             $sheets[] = [
                 'strategy'     => $strategy,
+                // Issue #1896 : niveau minimal d'activité et ressources de reprise.
+                'needs'        => RecoveryNeeds::report($process, $needsContext),
                 'name'         => (string) $fields['name'],
                 'category'     => $categories[(int) ($fields[BusinessProcessCategory::PROCESS_FIELD] ?? 0)] ?? '',
                 'entity'       => (string) Dropdown::getDropdownName('glpi_entities', (int) $fields['entities_id']),

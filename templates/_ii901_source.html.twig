@@ -1,0 +1,18 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1882 : origine du catalogue II 901. Variables : law, version_date, source_url. #}
+{{ __('Only the article numbers and rule codes come from the %1$s of %2$s. Titles and mappings are written by this project, which is neither affiliated with ANSSI nor endorsed by it: the official text prevails.', 'grcmanager')|format(law, version_date) }}
+<a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Official text (PDF, in French)', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>

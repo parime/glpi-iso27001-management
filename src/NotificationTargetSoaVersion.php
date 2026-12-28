@@ -31,6 +31,7 @@ use User;
 class NotificationTargetSoaVersion extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     /** Identifiant de la cible « Approbateurs désignés » (hors plage des constantes de Notification). */
     public const APPROVERS_TARGET = 1120;
@@ -52,6 +53,7 @@ class NotificationTargetSoaVersion extends NotificationTarget
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addChannelRecipient($data);
         if ((int) ($data['items_id'] ?? 0) !== self::APPROVERS_TARGET) {
             return;
         }
@@ -70,6 +72,15 @@ class NotificationTargetSoaVersion extends NotificationTarget
                 'language' => (string) ($user->fields['language'] ?? ''),
             ]);
         }
+    }
+
+    /** Issue #1906 : le canal d'équipe n'a pas de compte GLPI, il suit ses propres règles. */
+    #[Override]
+    public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
+    {
+        return $this->isChannelRecipient($infos)
+            ? $this->channelAccepts((string) $event)
+            : parent::validateSendTo($event, $infos, $notify_me, $emitter);
     }
 
     #[Override]

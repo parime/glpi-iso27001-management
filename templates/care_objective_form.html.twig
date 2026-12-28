@@ -1,0 +1,100 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1883 : fiche d'un objectif CaRE. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {{ fields.smallTitle(__('Objective', 'grcmanager'), 'ti ti-heartbeat') }}
+   {% set header_html %}
+      <div><span class="fw-bold">{{ code }}</span> {{ title }}</div>
+      <div class="text-muted">{{ domain.name }}</div>
+   {% endset %}
+   {{ fields.htmlField('', header_html, __('Objective', 'grcmanager'), {'full_width': true}) }}
+   {{ fields.htmlField('', expected|escape, __('Evidence to gather', 'grcmanager'), {'full_width': true}) }}
+   {% if modules is not empty %}
+      {% set modules_html %}
+         {% for module in modules %}
+            <div><a class="text-decoration-underline" href="{{ module.url }}"><i class="{{ module.icon }} me-1" aria-hidden="true"></i>{{ module.label }}</a>{% if module.fact %}: {{ module.fact }}{% endif %}</div>
+         {% endfor %}
+      {% endset %}
+      {{ fields.htmlField('', modules_html, __('Already in the plugin', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('Take the evidence from these pages instead of entering it again. The status below stays your decision.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% set domain_html %}
+      {{ include('@grcmanager/_care_domain.html.twig', {domain: domain}, with_context: false) }}
+      <div class="small">{{ include('@grcmanager/_care_source.html.twig') }}</div>
+   {% endset %}
+   {{ fields.htmlField('', domain_html, __('Official reference', 'grcmanager'), {'full_width': true}) }}
+   {% if not in_scope %}
+      <div class="col-12">
+         <div class="alert alert-warning">
+            {{ __('This objective is not requested for the kind of facility and the domains chosen for this entity. It is kept in case the choice changes.', 'grcmanager') }}
+         </div>
+      </div>
+   {% endif %}
+
+   {{ fields.smallTitle(__('Compliance', 'grcmanager'), 'ti ti-list-check') }}
+   {{ fields.dropdownArrayField('applicability', item.fields['applicability'] ?: 'yes', applicabilities, __('Applicability', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('implementation_status', item.fields['implementation_status'] ?: 'not_started', statuses, __('Implementation status', 'grcmanager')) }}
+   {% if is_measured %}
+      {# Champ écrit ici : la macro du cœur remplace une valeur vide par 0, qui passerait pour une mesure. #}
+      {% set value_html %}
+         <input type="number" class="form-control" name="achieved" min="0" step="0.01" value="{{ achieved }}" aria-label="{{ __('Value reached', 'grcmanager') }}">
+         <div class="form-hint">
+            {% if target %}<strong>{{ __('Target: %s', 'grcmanager')|format(target) }}</strong>{% endif %}
+            {{ measure }}
+         </div>
+         {% if value_state == 'missed' %}
+            <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Below the target', 'grcmanager') }}</span>
+         {% elseif value_state == 'met' and target %}
+            <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Target reached', 'grcmanager') }}</span>
+         {% endif %}
+      {% endset %}
+      {{ fields.htmlField('', value_html, __('Value reached', 'grcmanager')) }}
+      {{ fields.dateField('measured_on', item.fields['measured_on'], __('Measured on', 'grcmanager')) }}
+   {% endif %}
+   {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required when the objective is not fully applicable, for example because there is no Active Directory.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {'right': 'all'}) }}
+   {{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Notes', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Reports, certificates and minutes go in the Documents tab: they are counted as evidence in the assessment by framework.', 'grcmanager')),
+   }) }}
+
+   {% if annex_a is not empty or related is not empty %}
+      {{ fields.smallTitle(__('Related references', 'grcmanager'), 'ti ti-arrows-exchange') }}
+      {% set related_html %}
+         {% for control in annex_a %}
+            <div>{% if control.url %}<a class="text-decoration-underline" href="{{ control.url }}">{{ control.code }}</a>{% else %}{{ control.code }}{% endif %} {{ control.title }}</div>
+         {% endfor %}
+         {% for name, references in related %}<div>{{ name }}: {{ references|join(', ') }}</div>{% endfor %}
+      {% endset %}
+      {{ fields.htmlField('', related_html, __('Related references', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('Indicative mapping made by this project.', 'grcmanager')),
+      }) }}
+   {% endif %}
+
+   {% set back_html %}<a class="text-decoration-underline" href="{{ register_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the CaRE register', 'grcmanager') }}</a>{% endset %}
+   {{ fields.htmlField('', back_html, '', {'full_width': true}) }}
+{% endblock %}

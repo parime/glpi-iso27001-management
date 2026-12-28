@@ -1,0 +1,17 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1876 : droits et adresse de l'éditeur. Variable : sources. #}
+{{ __('Clause numbers only: the wording and the grouping by theme are written by this project. ISO/IEC 27036 is protected by copyright, get it from its publisher:', 'grcmanager') }}
+{% for name, url in sources %}<a href="{{ url }}" class="text-decoration-underline" target="_blank" rel="noopener noreferrer">{{ name }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>{% endfor %}

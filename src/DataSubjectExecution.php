@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataEraser;
 use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataInventory;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
 use Html;
 use Session;
 use User;
@@ -191,6 +192,13 @@ class DataSubjectExecution extends CommonGLPI
         }
         if ((string) ($request->fields['status'] ?? '') === 'refused') {
             $blockers[] = __('The request was refused.', 'grcmanager');
+        }
+        // Issue #1907 : contentieux, gel légal ou obligation légale en cours sur ce compte.
+        if (RetentionExceptions::isActive('User', (int) $subject->getID())) {
+            $blockers[] = __(
+                'A retention exception is in progress for this account: end it first if it no longer applies.',
+                'grcmanager'
+            );
         }
         if ((int) $subject->getID() === (int) Session::getLoginUserID()) {
             $blockers[] = __('You cannot anonymize your own account.', 'grcmanager');

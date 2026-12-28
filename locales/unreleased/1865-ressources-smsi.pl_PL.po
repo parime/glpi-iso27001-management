@@ -1,0 +1,250 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%1$s days available a year (%2$d days per FTE)"
+msgstr "%1$s dni dostępnych w roku (%2$d dni na etat)"
+
+msgid "%d%% of the budget is spent or committed."
+msgstr "%d%% budżetu wydano lub zaangażowano."
+
+msgid "Actual cost"
+msgstr "Koszt rzeczywisty"
+
+msgid "Actual costs recorded"
+msgstr "Zarejestrowane koszty rzeczywiste"
+
+msgid "Available"
+msgstr "Dostępne"
+
+msgid "Awaiting funding"
+msgstr "Oczekuje na finansowanie"
+
+msgid "Budget - spent - committed"
+msgstr "Budżet - wydane - zaangażowane"
+
+msgid "Budget and staff by entity"
+msgstr "Budżet i personel według jednostki"
+
+msgid "Budget and staff granted for the year, and what the treatment actions and the controls need."
+msgstr "Budżet i personel przyznane na rok oraz potrzeby działań postępowania z ryzykiem i zabezpieczeń."
+
+msgid "Budget and staff granted"
+msgstr "Przyznany budżet i personel"
+
+msgid "Budget and staff saved."
+msgstr "Zapisano budżet i personel."
+
+msgid "Budget exceeded"
+msgstr "Budżet przekroczony"
+
+msgid "Budget granted"
+msgstr "Przyznany budżet"
+
+msgid "Budget year"
+msgstr "Rok budżetowy"
+
+msgid "Budget year: %s"
+msgstr "Rok budżetowy: %s"
+
+msgid "By Annex A domain"
+msgstr "Według obszaru Załącznika A"
+
+msgid "By control"
+msgstr "Według zabezpieczenia"
+
+msgid "Choose the budget year."
+msgstr "Wybierz rok budżetowy."
+
+msgid "Committed"
+msgstr "Zaangażowane"
+
+msgid "Contractors (FTE)"
+msgstr "Wykonawcy zewnętrzni (etaty)"
+
+msgid "Cost missing"
+msgstr "Brak kosztu"
+
+msgid "Cost per point gained"
+msgstr "Koszt zyskanego punktu"
+
+msgid "Cost per point gained: cost of the actions of the year divided by the drop of the risk score they aim at; the lowest is the best value for money. \"Proposed\": no residual rating is entered, the one proposed from the controls and the actions is used."
+msgstr "Koszt zyskanego punktu: koszt działań w danym roku podzielony przez zakładany spadek oceny ryzyka; najniższy oznacza najlepszy stosunek kosztu do efektu. „Proponowane”: nie wpisano oceny ryzyka szczątkowego, użyto oceny proponowanej na podstawie zabezpieczeń i działań."
+
+msgid "Costed actions or controls whose funding is not granted"
+msgstr "Wycenione działania lub zabezpieczenia bez przyznanego finansowania"
+
+msgid "Costs of the GLPI project"
+msgstr "Koszty projektu GLPI"
+
+msgid "Each year, enter the budget and the staff granted by management. Then give the cost, the effort and the budget year of each action in the \"Resources\" tab of its risk, and the running cost of each control in the \"Resources\" tab of the control. Costs recorded in a linked GLPI project are read from the project. Amounts are only shown to people with the \"ISMS budget\" right."
+msgstr "Co roku wpisz budżet i personel przyznane przez kierownictwo. Następnie podaj koszt, nakład pracy i rok budżetowy każdego działania na karcie „Zasoby” jego ryzyka oraz koszt utrzymania każdego zabezpieczenia na jego karcie „Zasoby”. Koszty zapisane w powiązanym projekcie GLPI są odczytywane z projektu. Kwoty widzą tylko osoby z uprawnieniem „Budżet SZBI”."
+
+msgid "Effort (days)"
+msgstr "Nakład pracy (dni)"
+
+msgid "Enter positive numbers only, for example 12500 or 1.5."
+msgstr "Wpisz tylko liczby dodatnie, na przykład 12500 lub 1.5."
+
+msgid "Enter the staff to compare"
+msgstr "Wpisz personel, aby porównać"
+
+msgid "Every open action has a cost, a funding and a budget year."
+msgstr "Każde otwarte działanie ma koszt, finansowanie i rok budżetowy."
+
+msgid "External people who work for the ISMS."
+msgstr "Osoby zewnętrzne pracujące na rzecz SZBI."
+
+msgid "First month of the budget year"
+msgstr "Pierwszy miesiąc roku budżetowego"
+
+msgid "Fits in what is available"
+msgstr "Mieści się w dostępnych środkach"
+
+msgid "For example, the decision of management that grants these means."
+msgstr "Na przykład decyzja kierownictwa przyznająca te środki."
+
+msgid "Full-time equivalents: 0.5 for one person half of the time."
+msgstr "Ekwiwalent pełnego czasu pracy: 0,5 dla jednej osoby na pół etatu."
+
+msgid "Funded, not spent yet"
+msgstr "Sfinansowane, jeszcze niewydane"
+
+msgid "Funding granted"
+msgstr "Finansowanie przyznane"
+
+msgid "ISMS budget (amounts of the budget, actions and controls)"
+msgstr "Budżet SZBI (kwoty budżetu, działań i zabezpieczeń)"
+
+msgid "ISMS resources"
+msgstr "Zasoby SZBI"
+
+msgid "ISO 27001, clause 7.1"
+msgstr "ISO 27001, punkt 7.1"
+
+msgid "If ticked, only people with the \"ISMS budget\" right can open the PDF."
+msgstr "Po zaznaczeniu PDF otworzą tylko osoby z uprawnieniem „Budżet SZBI”."
+
+msgid "Include the amounts of the ISMS budget"
+msgstr "Uwzględnij kwoty budżetu SZBI"
+
+msgid "Internal staff (FTE)"
+msgstr "Personel wewnętrzny (etaty)"
+
+msgid "Last change on %1$s by %2$s"
+msgstr "Ostatnia zmiana: %1$s, %2$s"
+
+msgid "More than what is available"
+msgstr "Więcej niż dostępne środki"
+
+msgid "New line"
+msgstr "Nowy wiersz"
+
+msgid "No budget entered"
+msgstr "Nie wpisano budżetu"
+
+msgid "No budget year"
+msgstr "Brak roku budżetowego"
+
+msgid "No control has a cost or an effort for this budget year. Enter them in the \"Resources\" tab of a control."
+msgstr "Żadne zabezpieczenie nie ma kosztu ani nakładu pracy w tym roku budżetowym. Wpisz je na karcie „Zasoby” zabezpieczenia."
+
+msgid "No cost or effort entered for this control."
+msgstr "Nie wpisano kosztu ani nakładu pracy dla tego zabezpieczenia."
+
+msgid "No treatment action for this budget year. An action belongs to the year of its due date, unless another year is chosen in the \"Resources\" tab of its risk."
+msgstr "Brak działań postępowania z ryzykiem w tym roku budżetowym. Działanie należy do roku swojego terminu, chyba że na karcie „Zasoby” jego ryzyka wybrano inny rok."
+
+msgid "Not enough staff for the planned effort"
+msgstr "Za mało personelu na planowany nakład pracy"
+
+msgid "Not funded"
+msgstr "Bez finansowania"
+
+msgid "Open actions or controls without any cost"
+msgstr "Otwarte działania lub zabezpieczenia bez kosztu"
+
+msgid "Planned cost"
+msgstr "Koszt planowany"
+
+msgid "Planned effort (days)"
+msgstr "Planowany nakład pracy (dni)"
+
+msgid "Remove this line"
+msgstr "Usuń ten wiersz"
+
+msgid "Resources saved."
+msgstr "Zapisano zasoby."
+
+msgid "Risk score, before and after"
+msgstr "Ocena ryzyka, przed i po"
+
+msgid "Set it before entering budgets: the years already entered are not moved."
+msgstr "Ustaw przed wpisaniem budżetów: wpisane już lata nie są przesuwane."
+
+msgid "Share of the budget spent or committed"
+msgstr "Część budżetu wydana lub zaangażowana"
+
+msgid "Shows whether the means granted to the ISMS cover the work to do: the yearly budget and staff of the entity, what is spent, committed and still available, and which risk treatment actions have no cost or no funding yet."
+msgstr "Pokazuje, czy środki przyznane SZBI wystarczą na planowaną pracę: roczny budżet i personel jednostki, co wydano, zaangażowano i co jest jeszcze dostępne oraz które działania postępowania z ryzykiem nie mają jeszcze kosztu lub finansowania."
+
+msgid "Spent"
+msgstr "Wydane"
+
+msgid "The amounts are not included in this file."
+msgstr "Kwoty nie są zawarte w tej dokumentacji."
+
+msgid "The amounts are only shown to people with the \"ISMS budget\" right."
+msgstr "Kwoty widzą tylko osoby z uprawnieniem „Budżet SZBI”."
+
+msgid "The first %d lines are shown."
+msgstr "Wyświetlono pierwsze wiersze: %d."
+
+msgid "This control already has a line for this budget year: change that line."
+msgstr "To zabezpieczenie ma już wiersz dla tego roku budżetowego: zmień ten wiersz."
+
+msgid "Three-letter ISO 4217 code. Also used by the financial estimate of the risks; the amounts already entered are not converted."
+msgstr "Trzyliterowy kod ISO 4217. Używany także w szacunku finansowym ryzyk; wpisane już kwoty nie są przeliczane."
+
+msgid "Treatment actions to complete"
+msgstr "Działania postępowania z ryzykiem do uzupełnienia"
+
+msgid "Turns the staff (FTE) into available days, to compare with the planned effort."
+msgstr "Przelicza personel (etaty) na dostępne dni, aby porównać je z planowanym nakładem pracy."
+
+msgid "Used to sort the budget, the costs and the effort by budget year (ISMS organisation, ISMS resources)."
+msgstr "Służy do przypisania budżetu, kosztów i nakładu pracy do lat budżetowych (Organizacja SZBI, Zasoby SZBI)."
+
+msgid "What each treatment action needs. The planned cost is the same as in the \"Financial estimate\" tab. An action counts in the budget year of its due date, unless you choose another one."
+msgstr "Czego wymaga każde działanie postępowania z ryzykiem. Koszt planowany jest taki sam jak na karcie „Szacunek finansowy”. Działanie liczy się w roku budżetowym swojego terminu, chyba że wybierzesz inny."
+
+msgid "What this control costs to set up and to run, one line per budget year. Do not enter again the cost of a treatment action: it is already counted with its risk."
+msgstr "Ile kosztuje wdrożenie i utrzymanie tego zabezpieczenia, jeden wiersz na rok budżetowy. Nie wpisuj ponownie kosztu działania postępowania z ryzykiem: jest już liczony przy swoim ryzyku."
+
+msgid "Where the year stands"
+msgstr "Stan roku budżetowego"
+
+msgid "Working days a year for one person"
+msgstr "Dni robocze w roku na osobę"
+
+msgid "By due date (%s)"
+msgstr "Według terminu (%s)"
+
+msgid "By due date (none)"
+msgstr "Według terminu (brak)"
+
+msgid "Yearly amount approved by management for the ISMS."
+msgstr "Roczna kwota zatwierdzona przez kierownictwo dla SZBI."
+
+msgid "proposed"
+msgstr "proponowane"
+
+msgid "Requirements and scope"
+msgstr "Wymagania i zakres"
+
+msgid "%d finished line has a planned cost but no actual cost: it is not counted as spent."
+msgid_plural "%d finished lines have a planned cost but no actual cost: they are not counted as spent."
+msgstr[0] "%d zakończony wiersz ma koszt planowany, ale nie ma rzeczywistego: nie jest liczony jako wydany."
+msgstr[1] "%d zakończone wiersze mają koszt planowany, ale nie mają rzeczywistego: nie są liczone jako wydane."
+msgstr[2] "%d zakończonych wierszy ma koszt planowany, ale nie ma rzeczywistego: nie są liczone jako wydane."

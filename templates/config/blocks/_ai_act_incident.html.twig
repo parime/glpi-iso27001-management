@@ -1,0 +1,40 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1888 : incidents graves de l'AI Act dans les notifications réglementaires des incidents. #}
+<div class="card mb-3" id="grc-ai-act-incident-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-robot me-1"></i>{{ __('Serious incidents of AI systems (AI Act)', 'grcmanager') }}</h2>
+    <p class="text-muted">{{ __('Adds the notifications of the European AI regulation to security incidents: report to the authority when you are the provider of a high-risk AI system, information of the provider when you use it. Your team decides whether an incident is concerned; nothing is sent automatically.', 'grcmanager') }}</p>
+    {% if not ai_act_incident.framework %}
+      <div class="alert alert-info mb-3" data-ai-act-framework-off>
+        <i class="ti ti-info-circle me-1"></i>{{ __('The AI Act framework is disabled: nothing is shown on incidents. Enable it in the Frameworks tab.', 'grcmanager') }}
+        <a href="{{ config('root_doc') }}/plugins/grcmanager/front/config.php?tab=frameworks" class="ms-1">{{ __('Open the Frameworks tab', 'grcmanager') }}</a>
+      </div>
+    {% elseif not ai_act_incident.module %}
+      <div class="alert alert-info mb-3"><i class="ti ti-info-circle me-1"></i>{{ __('The security incidents module is disabled: enable it in the frame above first.', 'grcmanager') }}</div>
+    {% endif %}
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" role="switch" id="ai_act_incident_reporting" name="ai_act_incident_reporting" {{ ai_act_incident.option ? 'checked' : '' }} {{ can_edit_config ? '' : 'disabled' }}>
+        <label class="form-check-label" for="ai_act_incident_reporting">{{ __('Show the AI Act notifications on security incidents', 'grcmanager') }}</label>
+        <div class="form-hint">{{ __('Unticking hides them without deleting anything already entered.', 'grcmanager') }}</div>
+      </div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_ai_act_incident" value="1" class="btn btn-primary">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>

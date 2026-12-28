@@ -1,0 +1,409 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+msgid "AI dataset"
+msgid_plural "AI datasets"
+msgstr[0] "Zbiór danych AI"
+msgstr[1] "Zbiory danych AI"
+msgstr[2] "Zbiorów danych AI"
+
+msgid "Not stated yet"
+msgstr "Jeszcze nie podano"
+
+msgid "Provenance not described"
+msgstr "Pochodzenie nieopisane"
+
+msgid "Personal data: not stated"
+msgstr "Dane osobowe: nie podano"
+
+msgid "Personal data without a processing activity"
+msgstr "Dane osobowe bez powiązanej czynności przetwarzania"
+
+msgid "No dated quality check"
+msgstr "Brak kontroli jakości z datą"
+
+msgid "No dated bias check"
+msgstr "Brak kontroli stronniczości z datą"
+
+msgid "Provenance"
+msgstr "Pochodzenie danych"
+
+msgid "Last quality check"
+msgstr "Ostatnia kontrola jakości"
+
+msgid "Last bias check"
+msgstr "Ostatnia kontrola stronniczości"
+
+msgid "Quality checks done"
+msgstr "Wykonane kontrole jakości"
+
+msgid "Bias checks done"
+msgstr "Wykonane kontrole stronniczości"
+
+msgid "Datasets to complete"
+msgstr "Zbiory danych do uzupełnienia"
+
+#, php-format
+msgid "Datasets: %d"
+msgstr "Zbiory danych: %d"
+
+#, php-format
+msgid "With personal data: %d"
+msgstr "Z danymi osobowymi: %d"
+
+msgid "Every dataset is documented and checked."
+msgstr "Wszystkie zbiory danych są udokumentowane i sprawdzone."
+
+msgid "Add a dataset"
+msgstr "Dodaj zbiór danych"
+
+msgid "AI model"
+msgid_plural "AI models"
+msgstr[0] "Model AI"
+msgstr[1] "Modele AI"
+msgstr[2] "Modeli AI"
+
+msgid "Bought or subscribed from a supplier"
+msgstr "Kupiony lub subskrybowany od dostawcy"
+
+msgid "Developed or trained by the organisation"
+msgstr "Opracowany lub wytrenowany przez organizację"
+
+msgid "Published by a third party (open weights or open source)"
+msgstr "Opublikowany przez stronę trzecią (otwarte wagi lub otwarty kod)"
+
+msgid "This model has recorded verifications or validations: they are kept. Give its versions an end of use date instead of deleting it."
+msgstr "Ten model ma zapisane weryfikacje lub walidacje: są one zachowywane. Zamiast go usuwać, podaj datę zakończenia używania jego wersji."
+
+msgid "Licence or terms of use"
+msgstr "Licencja lub warunki użytkowania"
+
+msgid "Versions to validate"
+msgstr "Wersje do walidacji"
+
+#, php-format
+msgid "Models: %d"
+msgstr "Modele: %d"
+
+#, php-format
+msgid "Versions in production: %d"
+msgstr "Wersje produkcyjne: %d"
+
+msgid "No version is waiting for a validation."
+msgstr "Żadna wersja nie czeka na walidację."
+
+msgid "Add a model"
+msgstr "Dodaj model"
+
+msgid "Versions and validations"
+msgstr "Wersje i walidacje"
+
+msgid "Validation: fits the intended use"
+msgstr "Walidacja: nadaje się do zamierzonego użycia"
+
+msgid "Verification: matches the requirements"
+msgstr "Weryfikacja: zgodny z wymaganiami"
+
+msgid "Favourable"
+msgstr "Pozytywny"
+
+msgid "Favourable with reservations"
+msgstr "Pozytywny z zastrzeżeniami"
+
+msgid "Unfavourable"
+msgstr "Negatywny"
+
+msgid "Validated with reservations"
+msgstr "Zwalidowana z zastrzeżeniami"
+
+msgid "Unfavourable result"
+msgstr "Wynik negatywny"
+
+msgid "Not validated"
+msgstr "Niezwalidowana"
+
+msgid "In production"
+msgstr "W produkcji"
+
+msgid "Give the name or number of the version."
+msgstr "Podaj nazwę lub numer wersji."
+
+msgid "This model already has this version."
+msgstr "Ten model ma już tę wersję."
+
+msgid "Give a valid date. A result cannot be dated in the future."
+msgstr "Podaj prawidłową datę. Wynik nie może mieć daty przyszłej."
+
+msgid "The end of use cannot come before the start of production."
+msgstr "Zakończenie używania nie może poprzedzać uruchomienia produkcyjnego."
+
+msgid "Say what was checked: the criteria are required."
+msgstr "Podaj, co sprawdzono: kryteria są wymagane."
+
+msgid "Explain the reservations or the unfavourable result."
+msgstr "Wyjaśnij zastrzeżenia lub negatywny wynik."
+
+msgid "Choose the type and the result."
+msgstr "Wybierz typ i wynik."
+
+msgid "This version no longer exists."
+msgstr "Ta wersja już nie istnieje."
+
+#, php-format
+msgid "Version %1$s: in production from %2$s, end of use %3$s"
+msgstr "Wersja %1$s: w produkcji od %2$s, koniec używania %3$s"
+
+msgid "This version has recorded verifications or validations: they are kept. Give it an end of use date instead."
+msgstr "Ta wersja ma zapisane weryfikacje lub walidacje: są one zachowywane. Podaj zamiast tego datę zakończenia używania."
+
+#, php-format
+msgid "Version %s deleted"
+msgstr "Usunięto wersję %s"
+
+msgid "Choose a document attached to this model."
+msgstr "Wybierz dokument dołączony do tego modelu."
+
+#, php-format
+msgid "Version %1$s: %2$s, %3$s"
+msgstr "Wersja %1$s: %2$s, %3$s"
+
+msgid "AI models and datasets"
+msgstr "Modele i zbiory danych AI"
+
+msgid "No model linked"
+msgstr "Brak powiązanego modelu"
+
+msgid "Version of the model not stated"
+msgstr "Nie podano wersji modelu"
+
+msgid "Version of the model not validated"
+msgstr "Wersja modelu niezwalidowana"
+
+#, php-format
+msgid "%s, version not known"
+msgstr "%s, wersja nieznana"
+
+msgid "Nothing was changed: choose an item you can read that is not already linked."
+msgstr "Nic nie zmieniono: wybierz element, który możesz odczytać i który nie jest jeszcze powiązany."
+
+msgid "AI model added"
+msgstr "Dodano model AI"
+
+msgid "AI dataset added"
+msgstr "Dodano zbiór danych AI"
+
+msgid "AI model removed"
+msgstr "Usunięto model AI"
+
+msgid "AI dataset removed"
+msgstr "Usunięto zbiór danych AI"
+
+msgid "Approved AI systems without a validated model version"
+msgstr "Zatwierdzone systemy AI bez zwalidowanej wersji modelu"
+
+msgid "Open the AI system, \"AI models and datasets\" section: link the model and the version in use, then record its validation on the sheet of the model."
+msgstr "Otwórz system AI, sekcja „Modele i zbiory danych AI”: powiąż model i używaną wersję, a następnie zapisz jej walidację w karcie modelu."
+
+msgid "AI datasets with personal data and no processing activity"
+msgstr "Zbiory danych AI z danymi osobowymi i bez czynności przetwarzania"
+
+msgid "Open the dataset and link it to its activity in the record of processing, or create the activity first."
+msgstr "Otwórz zbiór danych i powiąż go z czynnością w rejestrze czynności przetwarzania albo najpierw utwórz tę czynność."
+
+msgid "The models behind your AI systems: origin, licence, versions, verification and validation."
+msgstr "Modele stojące za Twoimi systemami AI: pochodzenie, licencja, wersje, weryfikacja i walidacja."
+
+msgid "The data your AI systems learn from or work on: provenance, personal data, quality and bias checks."
+msgstr "Dane, na których Twoje systemy AI się uczą lub pracują: pochodzenie, dane osobowe, kontrole jakości i stronniczości."
+
+msgid "Lists the models behind your AI systems: bought, developed in house or published by a third party. The same model can serve several systems. The box at the top shows the versions that have no favourable validation yet."
+msgstr "Zawiera modele stojące za Twoimi systemami AI: kupione, opracowane wewnętrznie lub opublikowane przez stronę trzecią. Ten sam model może służyć wielu systemom. Ramka u góry pokazuje wersje bez pozytywnej walidacji."
+
+msgid "Add each model with its origin and licence, attach its documents, then record its versions and their validation in the \"Versions and validations\" tab. Link it to a system from the sheet of the AI system."
+msgstr "Dodaj każdy model z jego pochodzeniem i licencją, dołącz jego dokumenty, a następnie zapisz jego wersje i ich walidację w zakładce „Wersje i walidacje”. Powiąż go z systemem w karcie systemu AI."
+
+msgid "Keeps the versions of the model and the proof that each one was checked. A verification compares the model with what was asked; a validation says whether it fits the intended use."
+msgstr "Przechowuje wersje modelu i dowód, że każdą z nich sprawdzono. Weryfikacja porównuje model z wymaganiami; walidacja mówi, czy nadaje się on do zamierzonego użycia."
+
+msgid "Add a version, then record its verification and its validation with the criteria and the result. A result is signed with your name and can no longer be changed or deleted: to correct it, record a new one, the most recent counts."
+msgstr "Dodaj wersję, a następnie zapisz jej weryfikację i walidację wraz z kryteriami i wynikiem. Wynik jest podpisany Twoim nazwiskiem i nie można go już zmienić ani usunąć: aby go poprawić, zapisz nowy, liczy się najnowszy."
+
+msgid "Lists the data used to train, test or run your AI systems: where it comes from, whether it contains personal data, and the quality and bias checks done. The same dataset can serve several systems."
+msgstr "Zawiera dane używane do trenowania, testowania lub działania Twoich systemów AI: skąd pochodzą, czy zawierają dane osobowe oraz jakie kontrole jakości i stronniczości wykonano. Ten sam zbiór danych może służyć wielu systemom."
+
+msgid "Add each dataset, describe its provenance and write down only the checks really done, with their date. With personal data, link it to the record of processing, which holds the legal basis. Link it to a system from the sheet of the AI system."
+msgstr "Dodaj każdy zbiór danych, opisz jego pochodzenie i zapisz tylko naprawdę wykonane kontrole wraz z datą. W przypadku danych osobowych powiąż go z rejestrem czynności przetwarzania, który zawiera podstawę prawną. Powiąż go z systemem w karcie systemu AI."
+
+msgid "Collected or produced by the organisation"
+msgstr "Zebrane lub wytworzone przez organizację"
+
+msgid "Given or sold by a supplier"
+msgstr "Przekazane lub sprzedane przez dostawcę"
+
+msgid "Given by a customer"
+msgstr "Przekazane przez klienta"
+
+msgid "Public or open data"
+msgstr "Dane publiczne lub otwarte"
+
+msgid "Generated (synthetic data)"
+msgstr "Wygenerowane (dane syntetyczne)"
+
+msgid "Training of the model"
+msgstr "Trenowanie modelu"
+
+msgid "Validation of the model"
+msgstr "Walidacja modelu"
+
+msgid "Test of the model"
+msgstr "Test modelu"
+
+msgid "Operation (data given to the system in use)"
+msgstr "Eksploatacja (dane przekazywane działającemu systemowi)"
+
+#, php-format
+msgid "Link changed: %s"
+msgstr "Zmieniono powiązanie: %s"
+
+#, php-format
+msgid "Versions in production validated: %1$d of %2$d"
+msgstr "Zwalidowane wersje produkcyjne: %1$d z %2$d"
+
+#, php-format
+msgid "Datasets documented and checked: %1$d of %2$d"
+msgstr "Udokumentowane i sprawdzone zbiory danych: %1$d z %2$d"
+
+msgid "AI systems that use it"
+msgstr "Systemy AI, które z tego korzystają"
+
+msgid "No AI system you can read uses it. Link it from the sheet of the AI system."
+msgstr "Nie korzysta z tego żaden system AI, który możesz odczytać. Powiąż element w karcie systemu AI."
+
+#, php-format
+msgid "Remove %s from this system"
+msgstr "Usuń %s z tego systemu"
+
+msgid "Other items are linked to this system, but you do not have the right to see them."
+msgstr "Z tym systemem powiązane są inne elementy, ale nie masz prawa ich zobaczyć."
+
+#, php-format
+msgid "Version %1$s: %2$s"
+msgstr "Wersja %1$s: %2$s"
+
+msgid "Version not known"
+msgstr "Wersja nieznana"
+
+msgid "None shown."
+msgstr "Brak elementów do wyświetlenia."
+
+msgid "Model and version used"
+msgstr "Używany model i wersja"
+
+msgid "Used for"
+msgstr "Zastosowanie"
+
+msgid "Number or date of the extract. Its changes are kept in the history."
+msgstr "Numer lub data wyciągu. Zmiany pozostają w historii."
+
+msgid "Where the data comes from, when it was collected, what was changed since (cleaning, sorting, labelling) and by whom."
+msgstr "Skąd pochodzą dane, kiedy je zebrano, co od tego czasu zmieniono (czyszczenie, selekcja, etykietowanie) i kto to zrobił."
+
+msgid "The legal basis is read from this activity, never entered twice."
+msgstr "Podstawa prawna jest odczytywana z tej czynności, nigdy nie wpisuje się jej dwa razy."
+
+msgid "Checks done"
+msgstr "Wykonane kontrole"
+
+msgid "Write down only what was really checked, with its date. Attach the reports in the Documents tab."
+msgstr "Zapisz tylko to, co naprawdę sprawdzono, wraz z datą. Dołącz raporty w zakładce Dokumenty."
+
+msgid "E.g. duplicates, missing values, wrong labels, data out of date: method and result."
+msgstr "Np. duplikaty, brakujące wartości, błędne etykiety, nieaktualne dane: metoda i wynik."
+
+msgid "Which groups or cases are missing or over-represented, and what was done about it."
+msgstr "Których grup lub przypadków brakuje albo jest zbyt wiele i co z tym zrobiono."
+
+msgid "No version recorded yet."
+msgstr "Nie zapisano jeszcze żadnej wersji."
+
+msgid "Name given by its publisher or by your team, without the version."
+msgstr "Nazwa nadana przez wydawcę lub Twój zespół, bez wersji."
+
+msgid "E.g. commercial contract, Apache 2.0, community licence with restrictions."
+msgstr "Np. umowa handlowa, Apache 2.0, licencja społecznościowa z ograniczeniami."
+
+msgid "What the model does, its known limits and the uses to avoid."
+msgstr "Co robi model, jego znane ograniczenia i zastosowania, których należy unikać."
+
+msgid "Lists of the AI datasets"
+msgstr "Listy zbiorów danych AI"
+
+msgid "Your own values, one per line, are offered in addition to those of the plugin. A value you remove stays on the datasets that already use it."
+msgstr "Twoje własne wartości, po jednej w wierszu, uzupełniają wartości wtyczki. Usunięta wartość pozostaje w zbiorach danych, które już jej używają."
+
+msgid "Other origins (one per line)"
+msgstr "Inne pochodzenie (po jednym w wierszu)"
+
+msgid "Other uses (one per line)"
+msgstr "Inne zastosowania (po jednym w wierszu)"
+
+msgid "In production from"
+msgstr "W produkcji od"
+
+msgid "What changes in this version"
+msgstr "Co zmienia się w tej wersji"
+
+msgid "This version is in production without a favourable validation."
+msgstr "Ta wersja jest w produkcji bez pozytywnej walidacji."
+
+msgid "No verification or validation recorded yet."
+msgstr "Nie zapisano jeszcze żadnej weryfikacji ani walidacji."
+
+msgid "Criteria checked"
+msgstr "Sprawdzone kryteria"
+
+msgid "Supporting document"
+msgstr "Dokument potwierdzający"
+
+#, php-format
+msgid "Recorded on %s"
+msgstr "Zapisano %s"
+
+msgid "Document deleted since"
+msgstr "Dokument został później usunięty"
+
+msgid "You do not have the right to see it"
+msgstr "Nie masz prawa go zobaczyć"
+
+msgid "File replaced since this result"
+msgstr "Plik zastąpiono po tym wyniku"
+
+msgid "Record a verification or a validation"
+msgstr "Zapisz weryfikację lub walidację"
+
+msgid "Choose a result"
+msgstr "Wybierz wynik"
+
+msgid "What was tested, on which data, and the level expected."
+msgstr "Co przetestowano, na jakich danych i jaki jest oczekiwany poziom."
+
+msgid "Required with reservations or an unfavourable result."
+msgstr "Wymagane przy zastrzeżeniach lub negatywnym wyniku."
+
+msgid "Attach it to the model first"
+msgstr "Najpierw dołącz go do modelu"
+
+msgid "Recorded under your name. It can no longer be changed or deleted, and the name of the version is then locked."
+msgstr "Zapisywane pod Twoim nazwiskiem. Nie będzie można tego zmienić ani usunąć, a nazwa wersji zostanie zablokowana."
+
+msgid "Record this result"
+msgstr "Zapisz ten wynik"
+
+msgid "Edit this version"
+msgstr "Edytuj tę wersję"
+
+msgid "Add a version"
+msgstr "Dodaj wersję"

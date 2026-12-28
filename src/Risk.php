@@ -65,6 +65,9 @@ class Risk extends RiskBase
         getCategories as private traitCategories;
     }
 
+    /** Issue #1906 : objet créé depuis un signalement, jamais envoyé au canal d'équipe à sa création. */
+    public bool $channelRestricted = false;
+
     // Issue #1481 : droit de la rubrique « Risques » (repris du droit des registres sensibles).
     public const RIGHTNAME = SectionRights::RISK;
 
@@ -1037,7 +1040,9 @@ class Risk extends RiskBase
             // Issue #885 : modification de cotation soumise à validation.
             + RiskRatingRequest::formData($this, $isNew)
             // Issue #1444 : cotation résiduelle proposée et alerte « mesure en échec ».
-            + RiskResidualSuggestion::formData($this, $isNew));
+            + RiskResidualSuggestion::formData($this, $isNew)
+            // Issue #1904 : dernier calcul par une méthode de cotation (CVSS, OWASP, DREAD).
+            + RiskScoringMethod::formData($this, $isNew));
 
         // Issue #31 : le plan de traitement est un vrai enfant (ajout, statut, suppression par
         // ligne) qui poste vers front/risktreatmentaction.form.php, donc hors du formulaire du risque.
@@ -1605,6 +1610,9 @@ class Risk extends RiskBase
     {
         parent::post_addItem();
         $this->syncLinkedAssetsFromInput();
+        if (!$this->channelRestricted) {
+            ChannelNotification::riskPositionSaved((int) $this->getID(), '');
+        }
     }
 
     public function post_updateItem($history = true)
@@ -1617,6 +1625,13 @@ class Risk extends RiskBase
                 $this->getID(),
                 (int) $this->fields['entities_id'],
                 (int) $this->fields['is_recursive']
+            );
+        }
+        // Issue #1906 : passage au-dessus de l'appétence.
+        if (in_array('appetite_position', $this->updates, true)) {
+            ChannelNotification::riskPositionSaved(
+                (int) $this->getID(),
+                (string) ($this->oldvalues['appetite_position'] ?? '')
             );
         }
     }
@@ -1641,6 +1656,11 @@ class Risk extends RiskBase
         // existe déjà pour ITEMS_LINK_TABLE ci-dessus, le coût marginal d'un second $DB->delete()
         // est nul, et une action de traitement orpheline ne serait, elle, plus jamais visible ni
         // supprimable (aucun menu, aucun écran de recherche propre à cet itemtype).
+        // Issue #1865 : ni les ressources (coût réel, charge, financement) saisies sur ces actions.
+        IsmsResourceTab::forget(RiskTreatmentAction::class, array_map(
+            'intval',
+            array_column(RiskTreatmentAction::getActionsForRisk((int) $this->fields['id']), 'id')
+        ));
         $DB->delete(
             RiskTreatmentAction::getTable(),
             ['plugin_grcmanager_risks_id' => $this->fields['id']]
@@ -1651,6 +1671,10 @@ class Risk extends RiskBase
         RiskReview::forgetRisk((int) $this->fields['id']);
         // Issue #885 : ni ses demandes de modification de cotation.
         RiskRatingRequest::forgetRisk((int) $this->fields['id']);
+        // Issue #1904 : ni ses calculs par une méthode de cotation.
+        RiskScoringMethod::forgetRisk((int) $this->fields['id']);
+        // Issue #1878 : ni par la grille d'un système d'IA.
+        AiSystemRisk::forgetRisk((int) $this->fields['id']);
         // Issue #608 : ni cité par le contexte de l'organisation.
         ContextItem::forgetLinkedItem($this);
     }

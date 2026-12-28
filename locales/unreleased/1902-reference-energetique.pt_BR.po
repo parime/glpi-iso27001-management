@@ -1,0 +1,380 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "\"%s\" can be deduced from the other variables: keep only one of them."
+msgstr "\"%s\" pode ser deduzida das outras variáveis: mantenha apenas uma delas."
+
+msgid "\"%s\" has the same value every month: its effect cannot be measured."
+msgstr "\"%s\" tem o mesmo valor todos os meses: seu efeito não pode ser medido."
+
+msgid "\"%s\" varies almost like the other variables: their effects cannot be told apart."
+msgstr "\"%s\" varia quase como as outras variáveis: seus efeitos não podem ser distinguidos."
+
+msgid "%1$s: %2$s kWh for each extra unit (%3$s), p: %4$s, observed from %5$s to %6$s"
+msgstr "%1$s: %2$s kWh por unidade adicional (%3$s), p: %4$s, valores observados de %5$s a %6$s"
+
+msgid "%d other line skipped."
+msgid_plural "%d other lines skipped."
+msgstr[0] "Mais %d linha ignorada."
+msgstr[1] "Mais %d linhas ignoradas."
+
+msgid "%d reading of this energy use belongs to another entity and is not counted."
+msgid_plural "%d readings of this energy use belong to another entity and are not counted."
+msgstr[0] "%d leitura deste uso de energia pertence a outra entidade e não é contada."
+msgstr[1] "%d leituras deste uso de energia pertencem a outra entidade e não são contadas."
+
+msgid "%d%% by default, the value of the public measurement protocol of the Superior Energy Performance programme (United States Department of Energy)."
+msgstr "%d %% por padrão, o valor do protocolo público de medição do programa Superior Energy Performance (Departamento de Energia dos Estados Unidos)."
+
+msgid "1. Relevant variables and their monthly values"
+msgstr "1. Variáveis relevantes e seus valores mensais"
+
+msgid "2. Calculated baselines"
+msgstr "2. Linhas de base calculadas"
+
+msgid "A calculated baseline is shown as fragile when its variables explain too little of the consumption (R²). Baselines already validated keep the threshold of their validation."
+msgstr "Uma linha de base calculada é indicada como frágil quando suas variáveis explicam muito pouco do consumo (R²). As linhas de base já validadas mantêm o limite da sua validação."
+
+msgid "A major change was reported since this baseline."
+msgstr "Uma mudança importante foi informada depois desta linha de base."
+
+msgid "Add at least one relevant variable below, for example degree days or production."
+msgstr "Adicione abaixo pelo menos uma variável relevante, por exemplo graus-dia ou produção."
+
+msgid "Add one to three variables, enter or import their monthly values, read the calculated equations and validate the one that makes sense for the site. A validated baseline is frozen: a new validation creates a new version. The simple baseline of the indicator stays as it is."
+msgstr "Adicione de uma a três variáveis, informe ou importe seus valores mensais, leia as equações calculadas e valide a que faz sentido para o local. Uma linha de base validada fica congelada: uma nova validação cria uma nova versão. A linha de base simples do indicador não muda."
+
+msgid "Add the variable"
+msgstr "Adicionar a variável"
+
+msgid "An indicator has %d variables at most."
+msgstr "Um indicador tem no máximo %d variáveis."
+
+msgid "At least %d of the last 12 months are outside the range observed during the baseline period."
+msgstr "Pelo menos %d dos últimos 12 meses estão fora do intervalo observado no período de referência."
+
+msgid "Baseline in force: version %d"
+msgstr "Linha de base em vigor: versão %d"
+
+msgid "Baseline period"
+msgstr "Período de referência"
+
+msgid "Before the calculation:"
+msgstr "Antes do cálculo:"
+
+msgid "Best adjusted"
+msgstr "Melhor ajuste"
+
+msgid "Cannot be calculated"
+msgstr "Cálculo impossível"
+
+msgid "Choose a month that is not in the future."
+msgstr "Escolha um mês que não esteja no futuro."
+
+msgid "Choose the energy use followed by the indicator: its readings give the consumption."
+msgstr "Escolha o uso de energia acompanhado pelo indicador: suas leituras fornecem o consumo."
+
+msgid "Comment on the validation (optional)"
+msgstr "Comentário da validação (opcional)"
+
+msgid "Data of each month"
+msgstr "Dados de cada mês"
+
+msgid "Date of the change"
+msgstr "Data da mudança"
+
+msgid "Days or a meter without a reading"
+msgstr "Dias ou um medidor sem leitura"
+
+msgid "Energy baseline settings saved."
+msgstr "Configurações das linhas de base energéticas salvas."
+
+msgid "Enter a month"
+msgstr "Informar um mês"
+
+msgid "Every combination of the variables is calculated on the %1$d months of the baseline period, the most reliable first. Fragile below %2$s %% of R². Validate the one that makes sense for the site: a good R² does not prove a cause."
+msgstr "Cada combinação de variáveis é calculada com os %1$d meses do período de referência, a mais confiável primeiro. Frágil abaixo de %2$s %% de R². Valide a que faz sentido para o local: um bom R² não prova uma causa."
+
+msgid "Expected"
+msgstr "Esperado"
+
+msgid "Expected (kWh)"
+msgstr "Esperado (kWh)"
+
+msgid "Expected consumption (kWh a month) = %s"
+msgstr "Consumo esperado (kWh por mês) = %s"
+
+msgid "Explain why you accept this fragile result."
+msgstr "Explique por que você aceita este resultado frágil."
+
+msgid "Fragile"
+msgstr "Frágil"
+
+msgid "Give the baseline period of the indicator: whole months, %d at most."
+msgstr "Informe o período de referência do indicador: meses inteiros, no máximo %d."
+
+msgid "Give the date of the change, not in the future, and describe it."
+msgstr "Informe a data da mudança, não futura, e descreva-a."
+
+msgid "Give the value of at least one variable."
+msgstr "Informe o valor de pelo menos uma variável."
+
+msgid "Give the variable a name with letters or digits, other than \"month\" or \"date\"."
+msgstr "Dê à variável um nome com letras ou números, diferente de \"month\" ou \"date\"."
+
+msgid "Header without a \"month\" column."
+msgstr "Cabeçalho sem coluna \"month\"."
+
+msgid "Heating degree days"
+msgstr "Graus-dia de aquecimento"
+
+msgid "ISO 50001, clauses 6.4, 6.5 and 9.1.1"
+msgstr "ISO 50001, seções 6.4, 6.5 e 9.1.1"
+
+msgid "Import finished: %1$d values added, %2$d replaced, %3$d unchanged."
+msgstr "Importação concluída: %1$d valores adicionados, %2$d substituídos, %3$d sem alteração."
+
+msgid "Improvement (kWh)"
+msgstr "Melhoria (kWh)"
+
+msgid "Improvement = expected consumption minus measured consumption. Only the comparable months are added up; the others are listed with the reason."
+msgstr "Melhoria = consumo esperado menos consumo medido. Somente os meses comparáveis são somados; os outros são listados com o motivo."
+
+msgid "Improvement compared with the baseline"
+msgstr "Melhoria em relação à linha de base"
+
+msgid "In the baseline in force"
+msgstr "Na linha de base em vigor"
+
+msgid "Indicators with a validated normalised baseline: %1$d of %2$d."
+msgstr "Indicadores com uma linha de base normalizada validada: %1$d de %2$d."
+
+msgid "Less than %d months: the seasons are not all covered."
+msgstr "Menos de %d meses: nem todas as estações são cobertas."
+
+msgid "Lowest accepted R² (%)"
+msgstr "R² mínimo aceito (%)"
+
+msgid "Major change on %1$s, baseline version %2$d to review"
+msgstr "Mudança importante em %1$s, versão %2$d da linha de base a revisar"
+
+msgid "Major change on %s:"
+msgstr "Mudança importante em %s:"
+
+msgid "Mark the baseline to be reviewed"
+msgstr "Marcar a linha de base para revisão"
+
+msgid "Measured"
+msgstr "Medido"
+
+msgid "Measured (kWh)"
+msgstr "Medido (kWh)"
+
+msgid "Measured and expected consumption, month by month"
+msgstr "Consumo medido e esperado, mês a mês"
+
+msgid "Missing value: %s"
+msgstr "Valor ausente: %s"
+
+msgid "Month by month"
+msgstr "Mês a mês"
+
+msgid "Months compared"
+msgstr "Meses comparados"
+
+msgid "Months left out"
+msgstr "Meses descartados"
+
+msgid "Months used: %d"
+msgstr "Meses utilizados: %d"
+
+msgid "Name of the variable"
+msgstr "Nome da variável"
+
+msgid "New building, new equipment, new activity: the baseline is then marked to be reviewed. Its figures do not change."
+msgstr "Novo prédio, novo equipamento, nova atividade: a linha de base é então marcada para revisão. Seus números não mudam."
+
+msgid "No reading"
+msgstr "Nenhuma leitura"
+
+msgid "No value for a variable of this indicator: check the names of the columns."
+msgstr "Nenhum valor para uma variável deste indicador: verifique os nomes das colunas."
+
+msgid "No variable has a clear effect."
+msgstr "Nenhuma variável tem um efeito claro."
+
+msgid "No variable yet. Choose what really makes the consumption change: heating degree days, units produced, occupied days."
+msgstr "Nenhuma variável ainda. Escolha o que realmente faz o consumo variar: graus-dia de aquecimento, unidades produzidas, dias de ocupação."
+
+msgid "No whole month has ended since the baseline period."
+msgstr "Nenhum mês inteiro terminou desde o período de referência."
+
+msgid "Normalised baseline"
+msgstr "Linha de base normalizada"
+
+msgid "Normalised baseline validated: version %1$d, %2$s"
+msgstr "Linha de base normalizada validada: versão %1$d, %2$s"
+
+msgid "Normalised baseline validated: version %d."
+msgstr "Linha de base normalizada validada: versão %d."
+
+msgid "Normalised baseline: version %d"
+msgstr "Linha de base normalizada: versão %d"
+
+msgid "Normalised baseline: version %d, to review"
+msgstr "Linha de base normalizada: versão %d, a revisar"
+
+msgid "Normalised energy baselines (ISO 50001)"
+msgstr "Linhas de base energéticas normalizadas (ISO 50001)"
+
+msgid "One line per month, separated by semicolons or commas: a \"month\" column (YYYY-MM or MM/YYYY), then one column per variable, with its exact name. An empty cell changes nothing; a different value replaces the one already recorded."
+msgstr "Uma linha por mês, separada por ponto e vírgula ou vírgulas: uma coluna \"month\" (AAAA-MM ou MM/AAAA) e depois uma coluna por variável, com seu nome exato. Uma célula vazia não altera nada; um valor diferente substitui o já registrado."
+
+msgid "Only %1$d complete months: at least %2$d are needed with these variables."
+msgstr "Apenas %1$d meses completos: são necessários pelo menos %2$d com estas variáveis."
+
+msgid "Outside the range observed during the baseline period: %s"
+msgstr "Fora do intervalo observado no período de referência: %s"
+
+msgid "Overlapping readings"
+msgstr "Leituras sobrepostas"
+
+msgid "Period from %1$s to %2$s, validated on %3$s by %4$s"
+msgstr "Período de %1$s a %2$s, validado em %3$s por %4$s"
+
+msgid "Probability of such a fit if the variables had no effect (p): %s"
+msgstr "Probabilidade de um ajuste assim se as variáveis não tivessem efeito (p): %s"
+
+msgid "Reading over several months: split it"
+msgstr "Leitura de vários meses: divida-a"
+
+msgid "Readings come from a meter (energy, location or item) that the baseline did not include."
+msgstr "Há leituras de um medidor (energia, localização ou item) que a linha de base não incluía."
+
+msgid "Readings or variable values of the baseline period were changed after the validation."
+msgstr "Leituras ou valores de variáveis do período de referência mudaram após a validação."
+
+msgid "Record the consumption readings of the energy use, in the entity of the indicator."
+msgstr "Registre as leituras de consumo do uso de energia, na entidade do indicador."
+
+msgid "Relevant variable added: %s"
+msgstr "Variável relevante adicionada: %s"
+
+msgid "Relevant variable removed: %s"
+msgstr "Variável relevante removida: %s"
+
+msgid "Reliable"
+msgstr "Confiável"
+
+msgid "Remove %s"
+msgstr "Remover %s"
+
+msgid "Remove the variable values of %s"
+msgstr "Remover os valores das variáveis de %s"
+
+msgid "Remove this variable and all its values?"
+msgstr "Remover esta variável e todos os seus valores?"
+
+msgid "Report a major change of the site"
+msgstr "Informar uma mudança importante do local"
+
+msgid "R²: %s %%"
+msgstr "R²: %s %%"
+
+msgid "Save the month"
+msgstr "Salvar o mês"
+
+msgid "Simulation: %1$d values would be added, %2$d replaced, %3$d unchanged."
+msgstr "Simulação: %1$d valores seriam adicionados, %2$d substituídos, %3$d sem alteração."
+
+msgid "Some months of the baseline period are incomplete and were left out."
+msgstr "Alguns meses do período de referência estão incompletos e foram descartados."
+
+msgid "Tells a real improvement from a mild winter or a drop in activity: the consumption of each month is compared with the one expected from the weather, the production or any other variable that makes it change."
+msgstr "Distingue uma melhoria real de um inverno ameno ou de uma queda de atividade: o consumo de cada mês é comparado com o esperado conforme o clima, a produção ou qualquer outra variável que o faça mudar."
+
+msgid "The baseline in force uses this variable: validate another baseline without it first."
+msgstr "A linha de base em vigor usa esta variável: valide antes outra linha de base sem ela."
+
+msgid "The baseline period of the indicator was changed."
+msgstr "O período de referência do indicador foi alterado."
+
+msgid "The calculation is not possible with these data."
+msgstr "O cálculo não é possível com estes dados."
+
+msgid "The consumption comes from the readings of the energy use, in the entity of the indicator. A month counts only when its readings cover all its days, without overlap and without running over another month."
+msgstr "O consumo vem das leituras do uso de energia, na entidade do indicador. Um mês só conta se suas leituras cobrirem todos os seus dias, sem sobreposição e sem avançar para outro mês."
+
+msgid "The consumption is the same every month: there is nothing to explain."
+msgstr "O consumo é o mesmo todos os meses: não há nada a explicar."
+
+msgid "The data changed since the calculation was displayed: read the new result before validating it."
+msgstr "Os dados mudaram desde que o cálculo foi exibido: leia o novo resultado antes de validá-lo."
+
+msgid "The effect of \"%s\" could be due to chance: try without it."
+msgstr "O efeito de \"%s\" pode ser devido ao acaso: tente sem esta variável."
+
+msgid "The equation gives a consumption that makes no sense for this month."
+msgstr "A equação dá um consumo que não faz sentido para este mês."
+
+msgid "The indicator now follows another energy use."
+msgstr "O indicador agora acompanha outro uso de energia."
+
+msgid "The result could be due to chance."
+msgstr "O resultado pode ser devido ao acaso."
+
+msgid "The variables explain too little of the consumption: R² is under the threshold."
+msgstr "As variáveis explicam muito pouco do consumo: o R² está abaixo do limite."
+
+msgid "These variables explain %1$s %% of the changes in consumption over %2$d months."
+msgstr "Estas variáveis explicam %1$s %% das variações do consumo em %2$d meses."
+
+msgid "This baseline cannot be calculated: nothing was validated."
+msgstr "Esta linha de base não pode ser calculada: nada foi validado."
+
+msgid "This baseline must be reviewed"
+msgstr "Esta linha de base deve ser revisada"
+
+msgid "This indicator already has a variable with this name."
+msgstr "Este indicador já tem uma variável com este nome."
+
+msgid "This month is in the future."
+msgstr "Este mês está no futuro."
+
+msgid "This value is not a number, or it is too large."
+msgstr "Este valor não é um número ou é grande demais."
+
+msgid "To review after a major change: %d."
+msgstr "A revisar após uma mudança importante: %d."
+
+msgid "Unreadable month: use YYYY-MM or MM/YYYY."
+msgstr "Mês ilegível: use AAAA-MM ou MM/AAAA."
+
+msgid "Validate and freeze this baseline"
+msgstr "Validar e congelar esta linha de base"
+
+msgid "Validated versions"
+msgstr "Versões validadas"
+
+msgid "Variable values removed for %s"
+msgstr "Valores das variáveis removidos para %s"
+
+msgid "Variable values: %1$d added, %2$d replaced"
+msgstr "Valores das variáveis: %1$d adicionados, %2$d substituídos"
+
+msgid "Version %1$d, validated on %2$s by %3$s"
+msgstr "Versão %1$d, validada em %2$s por %3$s"
+
+msgid "What changed"
+msgstr "O que mudou"
+
+msgid "Why this month is left out"
+msgstr "Por que este mês é descartado"
+
+msgid "Why you accept this fragile result (required)"
+msgstr "Por que você aceita este resultado frágil (obrigatório)"
+
+msgid "Year"
+msgstr "Ano"

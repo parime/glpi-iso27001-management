@@ -1,0 +1,516 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%d child entity left out: it belongs to another service agreement."
+msgid_plural "%d child entities left out: they belong to other service agreements."
+msgstr[0] "%d subentidade excluída: pertence a outro acordo de serviço."
+msgstr[1] "%d subentidades excluídas: pertencem a outros acordos de serviço."
+
+msgid "%d entities counted."
+msgstr "%d entidades contadas."
+
+msgid "%d incident(s) of major priority opened during the period."
+msgstr "%d incidente(s) de prioridade máxima aberto(s) durante o período."
+
+msgid "%s %% of tickets in time"
+msgstr "%s %% dos chamados no prazo"
+
+msgid "0: no report is scheduled."
+msgstr "0: nenhum relatório é programado."
+
+msgid "0: no review is scheduled."
+msgstr "0: nenhuma revisão é programada."
+
+msgid "A GLPI entity (figures measured automatically)"
+msgstr "Uma entidade GLPI (números medidos automaticamente)"
+
+msgid "A company of the supplier list"
+msgstr "Uma empresa da lista de fornecedores"
+
+msgid "A contact"
+msgstr "Um contato"
+
+msgid "A contract is linked, but you cannot view it."
+msgstr "Há um contrato vinculado, mas você não pode consultá-lo."
+
+msgid "A future date plans the review."
+msgstr "Uma data futura programa a revisão."
+
+msgid "A report covers a period. It stays a draft until you issue it; an issued report can no longer change."
+msgstr "Um relatório cobre um período. Continua rascunho até você emiti-lo; um relatório emitido não pode mais mudar."
+
+msgid "A report every (months)"
+msgstr "Um relatório a cada (meses)"
+
+msgid "A review every (months)"
+msgstr "Uma revisão a cada (meses)"
+
+msgid "A review is the meeting held with the customer. Plan it, write the minutes, then close it; closed minutes can no longer change."
+msgstr "Uma revisão é a reunião com o cliente. Planeje-a, escreva a ata e encerre-a; uma ata encerrada não pode mais mudar."
+
+msgid "Add the actions decided in the next tab first. The signed minutes can still be attached in the Documents tab afterwards."
+msgstr "Adicione primeiro as ações decididas na próxima aba. A ata assinada ainda pode ser anexada depois na aba Documentos."
+
+msgid "Add the service"
+msgstr "Adicionar o serviço"
+
+msgid "Add the service level"
+msgstr "Adicionar o nível de serviço"
+
+msgid "Added to the agreement: %1$s %2$d"
+msgstr "Adicionado ao acordo: %1$s %2$d"
+
+msgid "Agreement"
+msgstr "Acordo"
+
+msgid "Agreements in force with at least one SLA"
+msgstr "Acordos em vigor com pelo menos um SLA"
+
+msgid "Agreements whose report is overdue"
+msgstr "Acordos com relatório atrasado"
+
+msgid "Agreements whose review is overdue"
+msgstr "Acordos com revisão atrasada"
+
+msgid "Analysis and trends"
+msgstr "Análise e tendências"
+
+msgid "Average satisfaction out of 5"
+msgstr "Satisfação média de 5"
+
+msgid "Changes completed"
+msgstr "Mudanças concluídas"
+
+msgid "Changes open at the end of the period"
+msgstr "Mudanças abertas no fim do período"
+
+msgid "Changes opened"
+msgstr "Mudanças abertas"
+
+msgid "Choose a contract you can view, which belongs to this customer."
+msgstr "Escolha um contrato que você possa consultar e que seja deste cliente."
+
+msgid "Choose a customer you can view."
+msgstr "Escolha um cliente que você possa consultar."
+
+msgid "Choose a nonconformity you can view, which belongs to this customer."
+msgstr "Escolha uma não conformidade que você possa consultar e que seja deste cliente."
+
+msgid "Choose a report of the same agreement."
+msgstr "Escolha um relatório do mesmo acordo."
+
+msgid "Choose a service agreement you can change."
+msgstr "Escolha um acordo de serviço que você possa alterar."
+
+msgid "Choose an item you can view, which belongs to this customer."
+msgstr "Escolha um item que você possa consultar e que seja deste cliente."
+
+msgid "Choose the customer."
+msgstr "Escolha o cliente."
+
+msgid "Close this review? Its minutes can no longer be changed afterwards."
+msgstr "Encerrar esta revisão? Depois a ata não poderá mais ser alterada."
+
+msgid "Closed on %1$s by %2$s. These minutes can no longer change."
+msgstr "Encerrada em %1$s por %2$s. Esta ata não pode mais mudar."
+
+msgid "Complaints of the period not closed"
+msgstr "Reclamações do período não encerradas"
+
+msgid "Compliance with the agreed service levels"
+msgstr "Cumprimento dos níveis de serviço combinados"
+
+msgid "Count the child entities"
+msgstr "Contar as subentidades"
+
+msgid "Create a report from the Reports tab of an agreement, read the figures, write your analysis, then issue it. An issued report can no longer change. Nothing is sent to the customer: download the PDF and send it yourself. A figure that cannot be measured is shown as unknown."
+msgstr "Crie um relatório na aba Relatórios de um acordo, leia os números, escreva sua análise e emita-o. Um relatório emitido não muda mais. Nada é enviado ao cliente: baixe o PDF e envie-o você mesmo. Um número que não pode ser medido aparece como desconhecido."
+
+msgid "Create a service agreement first."
+msgstr "Crie primeiro um acordo de serviço."
+
+msgid "Create one agreement per customer, then add the services and the SLAs in its second tab. Choose the GLPI entity of the customer whenever it has one: the figures of the reports come from the tickets of that entity."
+msgstr "Crie um acordo por cliente e adicione os serviços e os SLA na segunda aba. Escolha a entidade GLPI do cliente sempre que ele tiver uma: os números dos relatórios vêm dos chamados dessa entidade."
+
+msgid "Create or change the SLAs in GLPI"
+msgstr "Criar ou alterar os SLA no GLPI"
+
+msgid "Customer contacts"
+msgstr "Contatos do cliente"
+
+msgid "Customer feedback and complaints"
+msgstr "Retornos e reclamações de clientes"
+
+msgid "Customer feedback received"
+msgstr "Retornos de clientes recebidos"
+
+msgid "Customer not visible to you"
+msgstr "Cliente não visível para você"
+
+msgid "DRAFT: these figures may still change."
+msgstr "RASCUNHO: estes números ainda podem mudar."
+
+msgid "DRAFT: these minutes may still change."
+msgstr "RASCUNHO: esta ata ainda pode mudar."
+
+msgid "Date of the review"
+msgstr "Data da revisão"
+
+msgid "Describe the action in a few words."
+msgstr "Descreva a ação em poucas palavras."
+
+msgid "Download the PDF"
+msgstr "Baixar o PDF"
+
+msgid "Each action decided with the customer is followed as a nonconformity, with an owner and a corrective action."
+msgstr "Cada ação decidida com o cliente é acompanhada como não conformidade, com um responsável e uma ação corretiva."
+
+msgid "End of the period"
+msgstr "Fim do período"
+
+msgid "Existing nonconformity"
+msgstr "Não conformidade existente"
+
+msgid "Explain the results to the customer: what went well, what did not, what you will do about it."
+msgstr "Explique os resultados ao cliente: o que foi bem, o que não foi e o que você fará a respeito."
+
+msgid "Figures computed now, with your own rights. They are frozen when you issue the report."
+msgstr "Números calculados agora, com suas próprias permissões. São congelados na emissão do relatório."
+
+msgid "Findings and decisions"
+msgstr "Constatações e decisões"
+
+msgid "For a customer that is a GLPI entity. Child entities that have their own service agreement are left out."
+msgstr "Para um cliente que é uma entidade GLPI. As subentidades com acordo de serviço próprio são excluídas."
+
+msgid "For example: IT support and hosting, 2027."
+msgstr "Por exemplo: suporte de TI e hospedagem, 2027."
+
+msgid "Give a target between 0 and 100 percent, or leave it empty."
+msgstr "Informe uma meta entre 0 e 100 por cento ou deixe em branco."
+
+msgid "Give the date of the review."
+msgstr "Informe a data da revisão."
+
+msgid "Give the first and the last day of the period."
+msgstr "Informe o primeiro e o último dia do período."
+
+msgid "Give the participants and the decisions before closing the review."
+msgstr "Informe os participantes e as decisões antes de encerrar a revisão."
+
+msgid "ISO/IEC 20000-1, clauses 8.3.2, 8.3.3 and 9.4"
+msgstr "ISO/IEC 20000-1, seções 8.3.2, 8.3.3 e 9.4"
+
+msgid "In time"
+msgstr "No prazo"
+
+msgid "Incidents opened"
+msgstr "Incidentes abertos"
+
+msgid "Issue this report? It can no longer be changed afterwards."
+msgstr "Emitir este relatório? Depois ele não poderá mais ser alterado."
+
+msgid "Issued"
+msgstr "Emitido"
+
+msgid "Issued on"
+msgstr "Emitido em"
+
+msgid "Issued on %1$s by %2$s. This report can no longer change."
+msgstr "Emitido em %1$s por %2$s. Este relatório não pode mais mudar."
+
+msgid "Item not visible to you"
+msgstr "Item não visível para você"
+
+msgid "Left empty: named after the date."
+msgstr "Em branco: nome baseado na data."
+
+msgid "Left empty: named after the period."
+msgstr "Em branco: nome baseado no período."
+
+msgid "Left empty: no target is suggested."
+msgstr "Em branco: nenhuma meta é sugerida."
+
+msgid "Link it to the review"
+msgstr "Vinculá-la à revisão"
+
+msgid "Lists the service reports: for a customer and a period, tickets, compliance with the agreed SLAs, major incidents, changes, satisfaction and complaints."
+msgstr "Lista os relatórios de serviço: para um cliente e um período, os chamados, o cumprimento dos SLA combinados, os incidentes graves, as mudanças, a satisfação e as reclamações."
+
+msgid "Lists the service reviews held with the customers: participants, performance, complaints, upcoming changes, decisions and the actions that follow."
+msgstr "Lista as revisões de serviço feitas com os clientes: participantes, desempenho, reclamações, próximas mudanças, decisões e ações decorrentes."
+
+msgid "Lists what has been agreed with each customer: the services covered, the service levels promised (SLAs of GLPI), the contacts, the contract and how often you report and meet."
+msgstr "Lista o que foi combinado com cada cliente: os serviços cobertos, os níveis de serviço prometidos (SLA do GLPI), os contatos, o contrato e a frequência dos relatórios e das reuniões."
+
+msgid "Major incidents"
+msgstr "Incidentes graves"
+
+msgid "Measured"
+msgstr "Medido"
+
+msgid "Name the agreement."
+msgstr "Dê um nome ao acordo."
+
+msgid "Next service report"
+msgstr "Próximo relatório de serviço"
+
+msgid "Next service review"
+msgstr "Próxima revisão de serviço"
+
+msgid "No SLA in the agreement: compliance is unknown."
+msgstr "Nenhum SLA no acordo: o cumprimento é desconhecido."
+
+msgid "No SLA yet: the reports cannot say whether the promises are kept."
+msgstr "Nenhum SLA ainda: os relatórios não podem dizer se as promessas são cumpridas."
+
+msgid "No action recorded."
+msgstr "Nenhuma ação registrada."
+
+msgid "No incident of major priority opened during the period."
+msgstr "Nenhum incidente de prioridade máxima aberto durante o período."
+
+msgid "No service listed in the agreement."
+msgstr "Nenhum serviço indicado no acordo."
+
+msgid "No service report yet."
+msgstr "Nenhum relatório de serviço ainda."
+
+msgid "No service review yet."
+msgstr "Nenhuma revisão de serviço ainda."
+
+msgid "No service yet."
+msgstr "Nenhum serviço ainda."
+
+msgid "Not met"
+msgstr "Não cumprido"
+
+msgid "Not solved"
+msgstr "Não solucionado"
+
+msgid "Of which complaints"
+msgstr "Dos quais reclamações"
+
+msgid "Only the first %d are listed."
+msgstr "Somente os primeiros %d são listados."
+
+msgid "Performance and trends"
+msgstr "Desempenho e tendências"
+
+msgid "Plan a review"
+msgstr "Planejar uma revisão"
+
+msgid "Plan a review from the Reviews tab of an agreement, fill in the minutes, create a nonconformity for each action to follow, then close the review. Closed minutes can no longer change."
+msgstr "Planeje uma revisão na aba Revisões de um acordo, preencha a ata, crie uma não conformidade para cada ação a acompanhar e encerre a revisão. Uma ata encerrada não muda mais."
+
+msgid "Possible once the period is over. Nothing is sent to the customer."
+msgstr "Possível depois que o período terminar. Nada é enviado ao cliente."
+
+msgid "Prepare a report"
+msgstr "Preparar um relatório"
+
+msgid "Reminded in My GRC space of the reports and reviews that are due."
+msgstr "Avisado em Meu espaço GRC sobre os relatórios e revisões pendentes."
+
+msgid "Remove from the agreement"
+msgstr "Remover do acordo"
+
+msgid "Remove from the review"
+msgstr "Remover da revisão"
+
+msgid "Removed from the agreement: %1$s %2$d"
+msgstr "Removido do acordo: %1$s %2$d"
+
+msgid "Report examined"
+msgstr "Relatório examinado"
+
+msgid "Report issued. Download the PDF to give it to the customer."
+msgstr "Relatório emitido. Baixe o PDF para entregá-lo ao cliente."
+
+msgid "Reports and reviews are only scheduled for an agreement in force."
+msgstr "Relatórios e revisões só são programados para um acordo em vigor."
+
+msgid "Requests opened"
+msgstr "Requisições abertas"
+
+msgid "Satisfaction and complaints"
+msgstr "Satisfação e reclamações"
+
+msgid "Satisfaction surveys"
+msgstr "Pesquisas de satisfação"
+
+msgid "Satisfaction surveys sent"
+msgstr "Pesquisas de satisfação enviadas"
+
+msgid "Save and close the review"
+msgstr "Salvar e encerrar a revisão"
+
+msgid "Save and issue the report"
+msgstr "Salvar e emitir o relatório"
+
+msgid "Service agreement"
+msgid_plural "Service agreements"
+msgstr[0] "Acordo de serviço"
+msgstr[1] "Acordos de serviço"
+
+msgid "Service agreement not found."
+msgstr "Acordo de serviço não encontrado."
+
+msgid "Service agreements in force"
+msgstr "Acordos de serviço em vigor"
+
+msgid "Service agreements with customers"
+msgstr "Acordos de serviço com os clientes"
+
+msgid "Service agreements: suggested values"
+msgstr "Acordos de serviço: valores sugeridos"
+
+msgid "Service hours, limits, what is not covered, what the customer must provide."
+msgstr "Horário de serviço, limites, o que não é coberto, o que o cliente deve fornecer."
+
+msgid "Service levels promised"
+msgstr "Níveis de serviço prometidos"
+
+msgid "Service report"
+msgid_plural "Service reports"
+msgstr[0] "Relatório de serviço"
+msgstr[1] "Relatórios de serviço"
+
+msgid "Service report from %1$s to %2$s"
+msgstr "Relatório de serviço de %1$s a %2$s"
+
+msgid "Service report to produce"
+msgstr "Relatório de serviço a produzir"
+
+msgid "Service reporting"
+msgstr "Relatórios sobre os serviços"
+
+msgid "Service reports issued over the period"
+msgstr "Relatórios de serviço emitidos no período"
+
+msgid "Service review"
+msgid_plural "Service reviews"
+msgstr[0] "Revisão de serviço"
+msgstr[1] "Revisões de serviço"
+
+msgid "Service review of %s"
+msgstr "Revisão de serviço de %s"
+
+msgid "Service review to hold"
+msgstr "Revisão de serviço a realizar"
+
+msgid "Service reviews closed over the period"
+msgstr "Revisões de serviço encerradas no período"
+
+msgid "Service reviews with customers"
+msgstr "Revisões de serviço com os clientes"
+
+msgid "Services and service levels"
+msgstr "Serviços e níveis de serviço"
+
+msgid "Services covered"
+msgstr "Serviços cobertos"
+
+msgid "Solved on"
+msgstr "Solucionado em"
+
+msgid "Start of the period"
+msgstr "Início do período"
+
+msgid "Status of the actions on the day the review was closed. Open a nonconformity to see where it stands today."
+msgstr "Situação das ações no dia em que a revisão foi encerrada. Abra uma não conformidade para ver como ela está hoje."
+
+msgid "Surveys answered"
+msgstr "Pesquisas respondidas"
+
+msgid "Terms and exclusions"
+msgstr "Condições e exclusões"
+
+msgid "The customer cannot be changed afterwards. Prefer the GLPI entity: it separates the tickets of each customer and feeds the reports."
+msgstr "O cliente não pode ser alterado depois. Prefira a entidade GLPI: ela separa os chamados de cada cliente e alimenta os relatórios."
+
+msgid "The customer is"
+msgstr "O cliente é"
+
+msgid "The end date cannot precede the start date."
+msgstr "A data de término não pode ser anterior à de início."
+
+msgid "The end of the period cannot precede its start."
+msgstr "O fim do período não pode ser anterior ao início."
+
+msgid "The figures of the reports will be unknown: GLPI cannot tell the tickets of this customer apart."
+msgstr "Os números dos relatórios serão desconhecidos: o GLPI não consegue distinguir os chamados deste cliente."
+
+msgid "The figures of this report are unknown."
+msgstr "Os números deste relatório são desconhecidos."
+
+msgid "The first report and the first review are scheduled from this date."
+msgstr "O primeiro relatório e a primeira revisão são programados a partir desta data."
+
+msgid "The period is not over yet: issue the report from the day after its last day."
+msgstr "O período ainda não terminou: emita o relatório a partir do dia seguinte ao último dia."
+
+msgid "The review has not taken place yet: close it from the day it is held."
+msgstr "A revisão ainda não ocorreu: encerre-a a partir do dia em que for realizada."
+
+msgid "This agreement has an issued report or a closed review: set its status to Ended instead of deleting it."
+msgstr "Este acordo tem um relatório emitido ou uma revisão encerrada: mude o status para Encerrado em vez de excluí-lo."
+
+msgid "This document is final: it can no longer be changed or deleted."
+msgstr "Este documento é definitivo: não pode mais ser alterado nem excluído."
+
+msgid "This item is already in the agreement."
+msgstr "Este item já está no acordo."
+
+msgid "This report cannot be issued."
+msgstr "Este relatório não pode ser emitido."
+
+msgid "This review cannot be closed."
+msgstr "Esta revisão não pode ser encerrada."
+
+msgid "Tickets in time (%)"
+msgstr "Chamados no prazo (%)"
+
+msgid "Tickets of the period"
+msgstr "Chamados do período"
+
+msgid "Tickets open at the end of the period"
+msgstr "Chamados abertos no fim do período"
+
+msgid "Tickets opened during the period. Tickets still open within their time limit, or pending, are in progress and are not counted as met. Unknown: the ticket has no deadline or no date to compare. The result is only given when the unknown tickets cannot change it."
+msgstr "Chamados abertos durante o período. Os chamados ainda abertos dentro do prazo, ou pendentes, estão em andamento e não contam como cumpridos. Desconhecido: o chamado não tem prazo ou data para comparar. O resultado só é dado quando os chamados desconhecidos não podem mudá-lo."
+
+msgid "Tickets solved"
+msgstr "Chamados solucionados"
+
+msgid "Unknown: %s."
+msgstr "Desconhecido: %s."
+
+msgid "Upcoming changes and new needs"
+msgstr "Próximas mudanças e novas necessidades"
+
+msgid "Used to fill in a new agreement. Existing agreements do not change."
+msgstr "Usados para preencher um novo acordo. Os acordos existentes não mudam."
+
+msgid "What the customer gets: the services, described as GLPI appliances, and the promises, described as GLPI SLAs with the share of tickets to handle in time."
+msgstr "O que o cliente recebe: os serviços, descritos como aplicações do GLPI, e as promessas, descritas como SLA do GLPI com a parcela de chamados a tratar no prazo."
+
+msgid "Who to call, who receives the reports and who attends the reviews."
+msgstr "Para quem ligar, quem recebe os relatórios e quem participa das revisões."
+
+msgid "You cannot create a nonconformity from this review."
+msgstr "Você não pode criar uma não conformidade a partir desta revisão."
+
+msgid "not scheduled"
+msgstr "não programado"
+
+msgid "the customer is not a GLPI entity, so its tickets cannot be told apart"
+msgstr "o cliente não é uma entidade GLPI, portanto seus chamados não podem ser distinguidos"
+
+msgid "the person who computed the report cannot read these items"
+msgstr "a pessoa que calculou o relatório não pode ler esses itens"
+
+msgid "the person who computed the report cannot see all the entities of the customer"
+msgstr "a pessoa que calculou o relatório não vê todas as entidades do cliente"

@@ -39,6 +39,8 @@
       {{ fields.htmlField('', risk_level_badge, __('Risk level', 'grcmanager')) }}
       {{ fields.htmlField('', item.fields['computed_score']|default('0')|e, _x('score', 'Score', 'grcmanager')) }}
    {% endif %}
+   {# Issue #1904 : méthode de cotation (CVSS, OWASP, DREAD). #}
+   {{ include('@grcmanager/_risk_scoring_method_fields.html.twig') }}
    {# Issue #378 : risque résiduel, une fois le traitement appliqué. #}
    {{ fields.dropdownArrayField('residual_probability', item.fields['residual_probability']|default(''), residual_probabilities, __('Residual probability', 'grcmanager'), {
       'add_field_html': hints.hint(__('After the treatment. Leave "To be assessed" until the treatment is defined: the initial risk is then compared to the appetite.', 'grcmanager')),

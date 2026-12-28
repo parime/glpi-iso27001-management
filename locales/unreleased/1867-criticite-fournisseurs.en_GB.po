@@ -1,0 +1,379 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\"%1$s\" of supplier %2$s is valid until %3$s."
+msgstr "\"%1$s\" of supplier %2$s is valid until %3$s."
+
+msgid "%1$d of %2$d supplier(s) classified"
+msgstr "%1$d of %2$d supplier(s) classified"
+
+msgid "%d overdue reassessment(s)"
+msgstr "%d overdue reassessment(s)"
+
+msgid "%d reassessment date(s) updated."
+msgstr "%d reassessment date(s) updated."
+
+msgid "%d supplier(s) with documents to request"
+msgstr "%d supplier(s) with documents to request"
+
+msgid "A ticket is opened %d days before this date. A new date allows a new reminder."
+msgstr "A ticket is opened %d days before this date. A new date allows a new reminder."
+
+msgid "Access to the information system"
+msgstr "Access to the information system"
+
+msgid "Add a document"
+msgstr "Add a document"
+
+msgid "Administrator access or hosting of the system"
+msgstr "Administrator access or hosting of the system"
+
+msgid "Answer every criterion that no register provides."
+msgstr "Answer every criterion that no register provides."
+
+msgid "Apply to the ticked risks"
+msgstr "Apply to the ticked risks"
+
+msgid "As written on the document: sites, activities and services covered."
+msgstr "As written on the document: sites, activities and services covered."
+
+msgid "Ask the supplier for the new document, check that its scope still covers the service you buy, then record it with its new validity date."
+msgstr "Ask the supplier for the new document, check that its scope still covers the service you buy, then record it with its new validity date."
+
+msgid "Calculated from the answers"
+msgstr "Calculated from the answers"
+
+msgid "Calculated score"
+msgstr "Calculated score"
+
+msgid "Calculated tier: %s"
+msgstr "Calculated tier: %s"
+
+msgid "Certificate or report number"
+msgstr "Certificate or report number"
+
+msgid "Certificates, SOC 2 report, security assurance plan and insurance of this supplier. Check that their scope covers the service you buy. A ticket is opened %d days before a document expires."
+msgstr "Certificates, SOC 2 report, security assurance plan and insurance of this supplier. Check that their scope covers the service you buy. A ticket is opened %d days before a document expires."
+
+msgid "Certification body, auditor or insurer."
+msgstr "Certification body, auditor or insurer."
+
+msgid "Certifications and security documents"
+msgstr "Certifications and security documents"
+
+msgid "Change the answers or the tier"
+msgstr "Change the answers or the tier"
+
+msgid "Choose an answer"
+msgstr "Choose an answer"
+
+msgid "Choose the type of document."
+msgstr "Choose the type of document."
+
+msgid "Classify the suppliers not classified yet from their Security tab, then handle the overdue reassessments and the documents to request. No date and no tier changes without your action."
+msgstr "Classify the suppliers not classified yet from their Security tab, then handle the overdue reassessments and the documents to request. No date and no tier changes without your action."
+
+msgid "Classify this supplier"
+msgstr "Classify this supplier"
+
+msgid "Compare the scope with the service you buy: a scope that does not cover it is reported as a gap."
+msgstr "Compare the scope with the service you buy: a scope that does not cover it is reported as a gap."
+
+msgid "Confidential or personal data"
+msgstr "Confidential or personal data"
+
+msgid "Country with an adequacy decision"
+msgstr "Country with an adequacy decision"
+
+msgid "Coverage of the service"
+msgstr "Coverage of the service"
+
+msgid "Criticality of the business processes supported"
+msgstr "Criticality of the business processes supported"
+
+msgid "Criticality of the supplier saved."
+msgstr "Criticality of the supplier saved."
+
+msgid "Data entrusted to the supplier"
+msgstr "Data entrusted to the supplier"
+
+msgid "Documents to request"
+msgstr "Documents to request"
+
+msgid "Ease of replacing the supplier"
+msgstr "Ease of replacing the supplier"
+
+msgid "Easily replaced"
+msgstr "Easily replaced"
+
+msgid "European Economic Area only"
+msgstr "European Economic Area only"
+
+msgid "From a score of (%)"
+msgstr "From a score of (%)"
+
+msgid "From the register: %s"
+msgstr "From the register: %s"
+
+msgid "From the register: nothing recorded"
+msgstr "From the register: nothing recorded"
+
+msgid "Give the name of the certification."
+msgstr "Give the name of the certification."
+
+msgid "Give the reason for the manually set tier."
+msgstr "Give the reason for the manually set tier."
+
+msgid "HDS (French health data hosting)"
+msgstr "HDS (French health data hosting)"
+
+msgid "Inherent criticality"
+msgstr "Inherent criticality"
+
+msgid "Inherent criticality of suppliers"
+msgstr "Inherent criticality of suppliers"
+
+msgid "Insurance certificate"
+msgstr "Insurance certificate"
+
+msgid "Internal data or business contact details"
+msgstr "Internal data or business contact details"
+
+msgid "Interruption with critical impact"
+msgstr "Interruption with critical impact"
+
+msgid "Interruption with limited impact"
+msgstr "Interruption with limited impact"
+
+msgid "Interruption with negligible impact"
+msgstr "Interruption with negligible impact"
+
+msgid "Interruption with serious impact"
+msgstr "Interruption with serious impact"
+
+msgid "Issue date"
+msgstr "Issue date"
+
+msgid "Issuer"
+msgstr "Issuer"
+
+msgid "Location of the data and processing"
+msgstr "Location of the data and processing"
+
+msgid "Long and costly to replace"
+msgstr "Long and costly to replace"
+
+msgid "Long or poorly known chain"
+msgstr "Long or poorly known chain"
+
+msgid "Managed in the SecNumCloud qualification box"
+msgstr "Managed in the SecNumCloud qualification box"
+
+msgid "Next reassessment"
+msgstr "Next reassessment"
+
+msgid "No access"
+msgstr "No access"
+
+msgid "No confidential or personal data"
+msgstr "No confidential or personal data"
+
+msgid "No document recorded for this supplier yet."
+msgstr "No document recorded for this supplier yet."
+
+msgid "No file attached"
+msgstr "No file attached"
+
+msgid "No realistic alternative"
+msgstr "No realistic alternative"
+
+msgid "No sub-processor"
+msgstr "No sub-processor"
+
+msgid "No supplier classified yet"
+msgstr "No supplier classified yet"
+
+msgid "No supplier here yet. Open a supplier, then its Security tab, to classify it."
+msgstr "No supplier here yet. Open a supplier, then its Security tab, to classify it."
+
+msgid "Occasional, supervised access"
+msgstr "Occasional, supervised access"
+
+msgid "Once saved, attach the file in the Documents tab."
+msgstr "Once saved, attach the file in the Documents tab."
+
+msgid "One known sub-processor"
+msgstr "One known sub-processor"
+
+msgid "One of the dates is not valid."
+msgstr "One of the dates is not valid."
+
+msgid "Open the document record"
+msgstr "Open the document record"
+
+msgid "Open the list"
+msgstr "Open the list"
+
+msgid "Other certification"
+msgstr "Other certification"
+
+msgid "Outside the EEA, strictly limited transfers"
+msgstr "Outside the EEA, strictly limited transfers"
+
+msgid "Outside the EEA, without an adequacy decision"
+msgstr "Outside the EEA, without an adequacy decision"
+
+msgid "Overdue reassessments"
+msgstr "Overdue reassessments"
+
+msgid "Permanent user access"
+msgstr "Permanent user access"
+
+msgid "Proposed for the tier \"%s\" of this supplier; you can choose another one."
+msgstr "Proposed for the tier \"%s\" of this supplier; you can choose another one."
+
+msgid "Proposed questionnaire"
+msgstr "Proposed questionnaire"
+
+msgid "Purchased service"
+msgstr "Purchased service"
+
+msgid "Purchased service: %s"
+msgstr "Purchased service: %s"
+
+msgid "Ranks your suppliers by inherent criticality: what they could cost you before any evaluation. The tier sets the questionnaire, the documents to ask for and how often to reassess."
+msgstr "Ranks your suppliers by inherent criticality: what they could cost you before any evaluation. The tier sets the questionnaire, the documents to ask for and how often to reassess."
+
+msgid "Reason for the manual tier"
+msgstr "Reason for the manual tier"
+
+msgid "Reason for the manual tier:"
+msgstr "Reason for the manual tier:"
+
+msgid "Reassess every (months)"
+msgstr "Reassess every (months)"
+
+msgid "Reassessment dates proposed by the tier. The current dates stay until you apply them."
+msgstr "Reassessment dates proposed by the tier. The current dates stay until you apply them."
+
+msgid "Reassessment frequency"
+msgstr "Reassessment frequency"
+
+msgid "Renew \"%1$s\" of supplier %2$s"
+msgstr "Renew \"%1$s\" of supplier %2$s"
+
+msgid "Replaced within a few months"
+msgstr "Replaced within a few months"
+
+msgid "Required documents"
+msgstr "Required documents"
+
+msgid "Required for a tier set manually. Your name and the date are recorded."
+msgstr "Required for a tier set manually. Your name and the date are recorded."
+
+msgid "Required for another certification, optional otherwise."
+msgstr "Required for another certification, optional otherwise."
+
+msgid "Requirements of each tier"
+msgstr "Requirements of each tier"
+
+msgid "SOC 2 report"
+msgstr "SOC 2 report"
+
+msgid "Scope gap"
+msgstr "Scope gap"
+
+msgid "Scope to be checked"
+msgstr "Scope to be checked"
+
+msgid "Security assurance plan"
+msgstr "Security assurance plan"
+
+msgid "Security certificate"
+msgstr "Security certificate"
+
+msgid "Sensitive data (health, bank details...) or large volumes"
+msgstr "Sensitive data (health, bank details...) or large volumes"
+
+msgid "Set manually"
+msgstr "Set manually"
+
+msgid "Set manually: %s"
+msgstr "Set manually: %s"
+
+msgid "Set the rubric"
+msgstr "Set the rubric"
+
+msgid "Settings not saved: the thresholds must decrease from Critical to Medium."
+msgstr "Settings not saved: the thresholds must decrease from Critical to Medium."
+
+msgid "Several known sub-processors"
+msgstr "Several known sub-processors"
+
+msgid "Sub-processing"
+msgstr "Sub-processing"
+
+msgid "Suppliers by tier"
+msgstr "Suppliers by tier"
+
+msgid "Suppliers ranked by inherent criticality, overdue reassessments and documents to request."
+msgstr "Suppliers ranked by inherent criticality, overdue reassessments and documents to request."
+
+msgid "Taken from the business impact analysis of the processes linked to this supplier."
+msgstr "Taken from the business impact analysis of the processes linked to this supplier."
+
+msgid "Taken from the sub-processors of this supplier."
+msgstr "Taken from the sub-processors of this supplier."
+
+msgid "The end of validity must come after the issue date."
+msgstr "The end of validity must come after the issue date."
+
+msgid "The rubric or a register has changed: the calculated tier would now be \"%s\". Nothing changes until you save."
+msgstr "The rubric or a register has changed: the calculated tier would now be \"%s\". Nothing changes until you save."
+
+msgid "The scope covers only part of the service"
+msgstr "The scope covers only part of the service"
+
+msgid "The scope covers the purchased service"
+msgstr "The scope covers the purchased service"
+
+msgid "The scope does not cover the service"
+msgstr "The scope does not cover the service"
+
+msgid "Tier"
+msgstr "Tier"
+
+msgid "To recalculate"
+msgstr "To recalculate"
+
+msgid "Type of document"
+msgstr "Type of document"
+
+msgid "Unknown: left out of the calculation. Choose an answer for a reliable tier."
+msgstr "Unknown: left out of the calculation. Choose an answer for a reliable tier."
+
+msgid "Weight of each criterion (0 = ignored)"
+msgstr "Weight of each criterion (0 = ignored)"
+
+msgid "Weights of the criteria, thresholds of the tiers and requirements of each tier. Changing them does not reclassify any supplier and does not move any date: the Security tab of each supplier shows the new tier, to be saved."
+msgstr "Weights of the criteria, thresholds of the tiers and requirements of each tier. Changing them does not reclassify any supplier and does not move any date: the Security tab of each supplier shows the new tier, to be saved."
+
+msgid "What this supplier could cost you, before any evaluation. The tier sets the questionnaire to send, the documents to ask for and how often to reassess."
+msgstr "What this supplier could cost you, before any evaluation. The tier sets the questionnaire to send, the documents to ask for and how often to reassess."
+
+msgid "Your choice"
+msgstr "Your choice"
+
+msgid "no date"
+msgstr "no date"
+
+msgid "Supplier certification"
+msgid_plural "Supplier certifications"
+msgstr[0] "Supplier certification"
+msgstr[1] "Supplier certifications"
+
+msgctxt "supplier document"
+msgid "Missing"
+msgstr "Missing"

@@ -268,6 +268,7 @@ final class SecuredDashboardCards
             FrameworkSelection::NIS2_2690, FrameworkSelection::ISO27017, FrameworkSelection::ISO27018,
             FrameworkSelection::ISO20000,
             FrameworkSelection::SECNUMCLOUD,
+            FrameworkSelection::ISO23894,
         ],
     ];
 

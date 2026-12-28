@@ -353,6 +353,7 @@ final class CertificationReadinessRules
         StandardRules::ISO14001,
         StandardRules::ISO50001,
         StandardRules::ISO45001,
+        StandardRules::ISO37301,
         StandardRules::TAPA,
     ];
 

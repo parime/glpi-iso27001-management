@@ -34,6 +34,7 @@
             <h2 class="card-title"><i class="ti ti-list-details me-2"></i>{{ __('Audit checklist', 'grcmanager') }}</h2>
             <div class="card-actions d-flex flex-wrap gap-1 align-items-center">
                <span class="badge bg-blue-subtle text-blue-emphasis" id="grc-checklist-progress" title="{{ __('Lines with a result', 'grcmanager') }}"><i class="ti ti-chart-pie me-1"></i>{{ __('%1$d of %2$d audited', 'grcmanager')|format(summary.audited, summary.total) }}</span>
+               {% if summary.total > 0 %}<span class="badge bg-{{ reviewed_count == summary.total ? 'green' : 'secondary' }}-subtle text-{{ reviewed_count == summary.total ? 'green' : 'secondary' }}-emphasis" id="grc-checklist-reviewed"><i class="ti ti-eye-check me-1" aria-hidden="true"></i>{{ __('%1$d of %2$d reviewed', 'grcmanager')|format(reviewed_count, summary.total) }}</span>{% endif %}
                {% for key, result in results %}
                   {% if summary.counts[key] > 0 %}
                      <span class="badge {{ result[1] }}"><i class="ti {{ result[2] }} me-1"></i>{{ __('%1$s: %2$d', 'grcmanager')|format(result[0], summary.counts[key]) }}</span>
@@ -46,6 +47,10 @@
          <div class="card-body">
             <p class="text-muted small mb-2">
                <i class="ti ti-info-circle me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::checklistHelp') }}
+            </p>
+            <p class="text-muted small mb-2" id="grc-checklist-review-help">
+               <i class="ti ti-eye-check me-1" aria-hidden="true"></i>{{ __('Review: another auditor of the team marks each line filled in as reviewed. Whoever filled in the line, even in part, cannot review it. A reviewed line is frozen; reopening it requires a reason, which is logged.', 'grcmanager') }}
+               {% if closure_needs_review %}<strong>{{ __('This audit can only be completed once every line is reviewed.', 'grcmanager') }}</strong>{% endif %}
             </p>
             {% if is_closed %}
                <div class="alert alert-secondary" id="grc-checklist-closed"><i class="ti ti-lock me-1"></i>{{ __('This audit is completed or cancelled: its checklist is read only. Set the audit back to "In progress" to change it.', 'grcmanager') }}</div>
@@ -73,6 +78,7 @@
                      <th>{{ __('Evidence examined', 'grcmanager') }}</th>
                      <th>{{ __('Result', 'grcmanager') }}</th>
                      <th>{{ __('Finding', 'grcmanager') }}</th>
+                     <th>{{ __('Worksheet review', 'grcmanager') }}</th>
                   </tr>
                </thead>
                <tbody>
@@ -98,7 +104,7 @@
                      <td>
                         {% if row.finding_id %}
                            <a href="{{ row.finding_url }}" class="grc-checklist-finding"><i class="ti ti-alert-hexagon me-1"></i>{{ row.finding_title }}</a>
-                        {% elseif row.can_raise and can_create_finding %}
+                        {% elseif row.can_raise and can_create_finding and not row.review.reviewed %}
                            <a href="{{ finding_url }}?audit={{ audit_id }}&amp;checklistitem={{ row.id }}" class="btn btn-sm btn-outline-danger grc-checklist-raise"><i class="ti ti-alert-hexagon me-1"></i>{{ __('Create the finding', 'grcmanager') }}</a>
                         {% elseif row.can_raise %}
                            <span class="badge bg-yellow-subtle text-yellow-emphasis"><i class="ti ti-hourglass me-1"></i>{{ __('No finding yet', 'grcmanager') }}</span>
@@ -106,10 +112,11 @@
                            <span class="text-muted small">-</span>
                         {% endif %}
                      </td>
+                     <td>{{ include('@grcmanager/_audit_worksheet_review.html.twig', {'row': row, 'action': action, 'audit_id': audit_id, 'reopen_min_length': reopen_min_length}, with_context = false) }}</td>
                   </tr>
-                  {% if can_edit %}
+                  {% if can_edit and not row.review.reviewed %}
                   <tr class="grc-checklist-edit-row">
-                     <td colspan="6" class="border-top-0 pt-0">
+                     <td colspan="7" class="border-top-0 pt-0">
                         <details class="grc-checklist-edit"{% if row.result == 'not_audited' and loop.first and summary.audited == 0 %} open{% endif %}>
                            <summary class="btn btn-sm btn-ghost-secondary"><i class="ti ti-pencil me-1"></i>{{ __('Fill in', 'grcmanager') }}</summary>
                            <form method="post" action="{{ action }}" class="row g-2 mt-1">

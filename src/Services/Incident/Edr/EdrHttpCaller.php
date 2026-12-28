@@ -115,6 +115,21 @@ final class EdrHttpCaller
         return $this->withHeaders ? $result + ['headers' => $responseHeaders] : $result;
     }
 
+    /**
+     * Délai saisi ramené entre $min et $max ; vide ou non numérique : $default.
+     */
+    public static function boundedTimeout(mixed $value, int $default, int $min, int $max): int
+    {
+        if (is_string($value)) {
+            $value = trim($value);
+        }
+        if (!is_int($value) && !(is_string($value) && preg_match('/^\d+$/', $value) === 1)) {
+            return $default;
+        }
+
+        return max($min, min($max, (int) $value));
+    }
+
     /** Code d'erreur d'un statut HTTP ('' pour 2xx). */
     public static function statusError(int $status): string
     {

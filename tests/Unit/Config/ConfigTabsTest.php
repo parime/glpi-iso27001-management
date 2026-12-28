@@ -103,17 +103,28 @@ final class ConfigTabsTest extends TestCase
                 // Issue #1183 : simulation de Monte-Carlo, après l'estimation financière.
                 // Issue #885 : validation des modifications de cotation, juste après la matrice.
                 // Issue #1444 : cotation résiduelle proposée, après la validation.
-                'RiskMatrix', 'RiskRatingApproval', 'RiskResidualSuggestion', 'LossCriteria', 'FinancialEstimate',
-                'MonteCarlo',
+                'RiskMatrix', 'RiskRatingApproval', 'RiskResidualSuggestion',
+                // Issue #1904 : méthodes de cotation, après la cotation résiduelle proposée.
+                'RiskScoringMethod', 'LossCriteria', 'FinancialEstimate', 'MonteCarlo',
                 'RiskAppetite', 'RiskTaxonomy',
                 'KriAlert',
+                // Issue #1867 : criticité inhérente des fournisseurs.
+                'SupplierCriticality',
                 'ConsistencyRules',
                 'SecurityIncidents',
+                // Issue #1888 : incidents graves de l'AI Act, après les incidents de sécurité.
+                'AiActIncident',
+                // Issue #1894 : seuils internes du classement DORA, à la suite.
+                'DoraClassification',
                 'ContinuityPlan',
                 // Issue #862 : état des services, après les plans de continuité.
                 'ServiceStatus',
+                // Issue #1897 : alertes de crise, après l'état des services.
+                'CrisisAlert',
                 // Issue #1644 : catégories de processus métier, après les plans de continuité.
                 'BusinessProcessCategory',
+                // Issue #1896 : paliers des besoins de reprise.
+                'RecoveryNeeds',
                 // Issue #1182 : profils prêts à attribuer.
                 'RiskProfiles',
             ],

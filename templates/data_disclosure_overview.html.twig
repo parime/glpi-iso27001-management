@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1899 : communications dont la durée de conservation est passée, au-dessus du registre. #}
+{% if expired is not empty %}
+   <div class="alert alert-warning" id="grc-data-disclosure-expired" role="note">
+      <i class="ti ti-calendar-off me-1" aria-hidden="true"></i>
+      <div>
+         <strong>{{ _n('%d entry is past its retention period', '%d entries are past their retention period', expired|length, 'grcmanager')|format(expired|length) }}</strong>
+         {{ _n('(%d year). Nothing is deleted automatically: open each entry, then delete it if it is no longer needed.', '(%d years). Nothing is deleted automatically: open each entry, then delete it if it is no longer needed.', years, 'grcmanager')|format(years) }}
+         <ul class="mb-0 mt-1">
+            {% for row in expired|slice(0, 20) %}
+               <li><a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a></li>
+            {% endfor %}
+            {% if expired|length > 20 %}
+               <li>{{ __('and %d more', 'grcmanager')|format(expired|length - 20) }}</li>
+            {% endif %}
+         </ul>
+      </div>
+   </div>
+{% endif %}

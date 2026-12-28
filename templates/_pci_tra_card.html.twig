@@ -1,0 +1,21 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1903 : couverture des analyses de risque ciblées, sous la carte PCI DSS de la page
+   Référentiels. #}
+<div class="alert alert-info d-flex flex-wrap align-items-center gap-2 mb-3" id="grcmanager-pci-tra">
+  <i class="ti ti-credit-card" aria-hidden="true"></i>
+  <span>{{ __('Targeted risk analyses: %1$d of %2$d requirements up to date.', 'grcmanager')|format(pci_tra.covered, pci_tra.total) }}</span>
+  <a class="text-decoration-underline" href="{{ pci_tra.url }}">{{ __('Open the targeted risk analyses', 'grcmanager') }}</a>
+</div>

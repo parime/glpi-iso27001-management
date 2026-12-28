@@ -77,8 +77,9 @@
     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
     <button type="submit" name="verify" class="btn btn-outline-success"><i class="ti ti-shield-check me-1"></i>{{ __('Check integrity', 'grcmanager') }}</button>
   </form>
-  <a href="{{ csv_url }}" class="btn btn-outline-secondary"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export (CSV)', 'grcmanager') }}</a>
+  <a href="{{ csv_url }}" class="btn btn-outline-secondary" aria-describedby="grc-audit-export-notice"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export (CSV)', 'grcmanager') }}</a>
 </div>
+<p class="text-muted small mb-2" id="grc-audit-export-notice"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ export_notice }}</p>
 
 <div class="table-responsive">
   <table class="table table-sm table-vcenter card-table">

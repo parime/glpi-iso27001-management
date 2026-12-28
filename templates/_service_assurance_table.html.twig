@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1900 : services suivis lisibles par la personne. Variables : services, infos, month, topic
+   (« availability », « capacity » ou vide pour les deux). #}
+{% set topic = topic|default('') %}
+<div class="table-responsive">
+   <table class="table table-sm table-vcenter mb-0">
+      <thead><tr>
+         <th scope="col">{{ __('Service', 'grcmanager') }}</th>
+         {% if topic != 'capacity' %}
+            <th scope="col">{{ __('Target', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Availability in %s', 'grcmanager')|format(month) }}</th>
+         {% endif %}
+         {% if topic != 'availability' %}
+            <th scope="col">{{ __('Capacity', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Last review of the plan', 'grcmanager') }}</th>
+         {% endif %}
+      </tr></thead>
+      <tbody>
+         {% for s in services %}
+            {% set state = s.state %}{% set info = infos[state] %}
+            <tr data-grc-service="{{ s.id }}">
+               <td><a class="text-decoration-underline" href="{{ s.url }}">{{ s.name }}</a></td>
+               {% if topic != 'capacity' %}
+                  <td>{{ s.target ?: '-' }}</td>
+                  <td><span class="badge {{ info.class }}" data-grc-state="{{ state }}"><i class="ti {{ info.icon }} me-1" aria-hidden="true"></i>{{ info.label }}</span> {{ s.rate }}</td>
+               {% endif %}
+               {% if topic != 'availability' %}
+                  <td>
+                     {% if s.resources == 0 %}<span class="text-muted">{{ __('No resource followed', 'grcmanager') }}</span>
+                     {% else %}
+                        {{ _n('%d resource', '%d resources', s.resources, 'grcmanager')|format(s.resources) }}
+                        {% if s.to_plan > 0 %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('close to saturation: %d', 'grcmanager')|format(s.to_plan) }}</span>{% endif %}
+                        {% if s.unmeasured > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-help-circle me-1" aria-hidden="true"></i>{{ __('without a recent measure: %d', 'grcmanager')|format(s.unmeasured) }}</span>{% endif %}
+                     {% endif %}
+                  </td>
+                  <td>{{ s.review_last ? s.review_last|formatted_date : '-' }}{% if s.review_due %} <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-clock-exclamation me-1" aria-hidden="true"></i>{{ __('To review', 'grcmanager') }}</span>{% endif %}</td>
+               {% endif %}
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+</div>

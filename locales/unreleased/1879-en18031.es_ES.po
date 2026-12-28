@@ -1,0 +1,256 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%d day left before the next date."
+msgid_plural "%d days left before the next date."
+msgstr[0] "Queda %d día hasta la próxima fecha."
+msgstr[1] "Quedan %d días hasta la próxima fecha."
+
+msgid "1. Which rules apply to the product?"
+msgstr "1. ¿Qué reglas se aplican al producto?"
+
+msgid "2. Official restrictions of the standards"
+msgstr "2. Restricciones oficiales de las normas"
+
+msgid "3. Requirements of the standards"
+msgstr "3. Requisitos de las normas"
+
+msgid "4. Your conclusion"
+msgstr "4. Su conclusión"
+
+msgid "5. Approval"
+msgstr "5. Aprobación"
+
+#, php-format
+msgid "Applies to equipment placed on the EU market from %1$s; replaced by the Cyber Resilience Act on %2$s."
+msgstr "Se aplica a los equipos introducidos en el mercado de la UE a partir del %1$s; sustituido por el Cyber Resilience Act el %2$s."
+
+msgid "Applying a harmonised standard normally gives a presumption of conformity (Directive 2014/53/EU, article 16). Decision (EU) 2025/138 sets limits to it:"
+msgstr "Aplicar una norma armonizada da normalmente una presunción de conformidad (Directiva 2014/53/UE, artículo 16). La Decisión (UE) 2025/138 le pone límites:"
+
+msgid "Approve this assessment"
+msgstr "Aprobar esta evaluación"
+
+#, php-format
+msgid "Approved version %d"
+msgstr "Versión aprobada %d"
+
+msgid "Approving keeps a copy of the assessment that can no longer be changed, with its fingerprint. It is not an electronic signature nor the EU declaration of conformity."
+msgstr "La aprobación guarda una copia de la evaluación que ya no se puede modificar, con su huella. No es una firma electrónica ni la declaración UE de conformidad."
+
+msgid "Before approving:"
+msgstr "Antes de aprobar:"
+
+#, php-format
+msgid "CRA Annex I, point %s:"
+msgstr "Anexo I del CRA, punto %s:"
+
+msgid "Conclusion and reasons"
+msgstr "Conclusión y motivos"
+
+msgid "Conformity assessment procedure"
+msgstr "Procedimiento de evaluación de la conformidad"
+
+msgid "Connected radio equipment (Wi-Fi, Bluetooth, mobile network...), for its makers: essential requirements of the RED directive and EN 18031 standards, assessed product by product in the register of CRA products. Requires the Cyber Resilience Act. Disabled by default."
+msgstr "Equipos radioeléctricos conectados (wifi, Bluetooth, red móvil...), para sus fabricantes: requisitos esenciales de la Directiva RED y normas EN 18031, evaluados producto por producto en el registro de productos CRA. Requiere el Cyber Resilience Act. Desactivado por defecto."
+
+#, php-format
+msgid "Directive 2014/53/EU, article 3(3)(%1$s); Regulation (EU) 2022/30, articles 1 and 2; standard EN 18031-%2$s."
+msgstr "Directiva 2014/53/UE, artículo 3, apartado 3, letra %1$s); Reglamento (UE) 2022/30, artículos 1 y 2; norma EN 18031-%2$s."
+
+msgid "Directive 2014/53/EU, articles 3(3), 16 and 17; Delegated Regulations (EU) 2022/30 and 2026/339; Implementing Decision (EU) 2025/138"
+msgstr "Directiva 2014/53/UE, artículos 3 (apartado 3), 16 y 17; Reglamentos Delegados (UE) 2022/30 y 2026/339; Decisión de Ejecución (UE) 2025/138"
+
+msgid "Does it apply?"
+msgstr "¿Se aplica?"
+
+msgid "EN 18031 is protected by copyright (CEN, CENELEC): only codes and clause numbers are used here. Links to ISO 27001 and to the CRA are indicative."
+msgstr "La norma EN 18031 está protegida por derechos de autor (CEN, CENELEC): aquí solo figuran códigos y números de apartado. Los vínculos con ISO 27001 y el CRA son orientativos."
+
+#, php-format
+msgid "EN 18031-%1$s: %2$s"
+msgstr "EN 18031-%1$s: %2$s"
+
+msgid "EU-type examination, then conformity to type (Annex III)"
+msgstr "Examen UE de tipo y conformidad con el tipo (anexo III)"
+
+msgid "Equipment placed on the market while the rules applied can still be checked by the authorities afterwards."
+msgstr "Las autoridades pueden seguir controlando después los equipos introducidos en el mercado durante el período de aplicación."
+
+msgid "For makers of connected radio equipment (Wi-Fi, Bluetooth, mobile network...): checks a product against the EU cybersecurity rules for radio equipment, with the EN 18031 standards."
+msgstr "Para fabricantes de equipos radioeléctricos conectados (wifi, Bluetooth, red móvil...): comprueba un producto frente a las reglas europeas de ciberseguridad de los equipos radioeléctricos, con las normas EN 18031."
+
+msgid "Full quality assurance (Annex IV)"
+msgstr "Pleno aseguramiento de la calidad (anexo IV)"
+
+msgid "Harmonised standard applied in full"
+msgstr "Norma armonizada aplicada por completo"
+
+msgid "Harmonised standard applied only in part"
+msgstr "Norma armonizada aplicada solo en parte"
+
+msgid "Harmonised standard not applied"
+msgstr "Norma armonizada no aplicada"
+
+msgid "How is the standard applied?"
+msgstr "¿Cómo se aplica la norma?"
+
+msgid "Internal production control (Annex II)"
+msgstr "Control interno de la producción (anexo II)"
+
+msgid "Internet-connected radio equipment that lets its user transfer money, monetary value or virtual currency."
+msgstr "Equipo radioeléctrico conectado a internet que permite a su usuario transferir dinero, valor monetario o moneda virtual."
+
+msgid "No presumption of conformity if the user may choose not to set and use any password. Is it the case?"
+msgstr "No hay presunción de conformidad si el usuario puede optar por no definir ni usar ninguna contraseña. ¿Es el caso?"
+
+msgid "No product yet: add the products you make in the register, then assess those with a radio function here."
+msgstr "Ningún producto: añada al registro los productos que fabrica y evalúe aquí los que tienen función de radio."
+
+msgid "Not concerned"
+msgstr "No afectado"
+
+msgid "Not for medical devices (Regulations (EU) 2017/745 and 2017/746), nor for equipment covered by the EU rules on civil aviation (2018/1139), vehicles (2019/2144) or road tolls (2019/520)."
+msgstr "Salvo productos sanitarios (Reglamentos (UE) 2017/745 y 2017/746) y equipos cubiertos por las reglas de la UE sobre aviación civil (2018/1139), vehículos (2019/2144) o telepeaje (2019/520)."
+
+msgid "Not for medical devices (Regulations (EU) 2017/745 and 2017/746)."
+msgstr "Salvo productos sanitarios (Reglamentos (UE) 2017/745 y 2017/746)."
+
+msgid "Not in force yet"
+msgstr "Aún no en vigor"
+
+msgid "Nothing to assess: no rule is marked as applying to the product."
+msgstr "Nada que evaluar: ninguna regla está marcada como aplicable al producto."
+
+msgid "Official texts:"
+msgstr "Textos oficiales:"
+
+msgid "Open the radio equipment assessment"
+msgstr "Abrir la evaluación del equipo radioeléctrico"
+
+msgid "Protect from fraud"
+msgstr "Proteger contra el fraude"
+
+msgid "Protect personal data and privacy"
+msgstr "Proteger los datos personales y la privacidad"
+
+msgid "Protect the network"
+msgstr "Proteger la red"
+
+#, php-format
+msgid "RED assessment approved, version %d"
+msgstr "Evaluación RED aprobada, versión %d"
+
+msgid "RED assessment reopened"
+msgstr "Evaluación RED reabierta"
+
+msgid "RED directive (EN 18031)"
+msgstr "Directiva RED (EN 18031)"
+
+msgid "Radio equipment"
+msgstr "Equipos radioeléctricos"
+
+msgid "Radio equipment (RED, EN 18031)"
+msgstr "Equipos radioeléctricos (RED, EN 18031)"
+
+msgid "Radio equipment able to process personal, traffic or location data, if it is connected to the internet, made for childcare, a toy, or worn on the body or clothing."
+msgstr "Equipo radioeléctrico capaz de tratar datos personales, de tráfico o de localización, si está conectado a internet, destinado al cuidado de niños, es un juguete o se lleva en el cuerpo o la ropa."
+
+msgid "Radio equipment assessments to approve"
+msgstr "Evaluaciones de equipos radioeléctricos por aprobar"
+
+msgid "Radio equipment that can communicate over the internet, directly or through another device."
+msgstr "Equipo radioeléctrico capaz de comunicarse por internet, directamente o a través de otro dispositivo."
+
+msgid "Register of products"
+msgstr "Registro de productos"
+
+msgid "Reopen to change it"
+msgstr "Reabrir para modificar"
+
+msgid "Replaced by the CRA"
+msgstr "Sustituido por el CRA"
+
+msgid "Rule (Directive 2014/53/EU, article 17): with harmonised standards applied, the maker chooses between Annexes II, III and IV. If they are not applied, or only in part, the choice is between Annexes III and IV, which involve a notified body. Decide with your quality or legal team."
+msgstr "Regla (Directiva 2014/53/UE, artículo 17): si se aplican normas armonizadas, el fabricante elige entre los anexos II, III y IV. Si no se aplican, o solo en parte, la elección es entre los anexos III y IV, en los que interviene un organismo notificado. Decida con su equipo de calidad o jurídico."
+
+msgid "Rules for makers of digital products. Radio equipment is assessed on the same register of products."
+msgstr "Reglas para fabricantes de productos digitales. Los equipos radioeléctricos se evalúan en el mismo registro de productos."
+
+msgid "Save the conclusion"
+msgstr "Guardar la conclusión"
+
+msgid "Say which rules apply to the product, answer the official restrictions and the requirements with your copy of the standard at hand, write your conclusion, then approve. The page shows the rules and their source: you decide, nothing is concluded for you."
+msgstr "Indique qué reglas se aplican al producto, responda a las restricciones oficiales y a los requisitos con su ejemplar de la norma a mano, escriba su conclusión y apruebe. La página muestra las reglas y su fuente: usted decide, nada se concluye en su lugar."
+
+msgid "The \"rationale\" and \"guidance\" sections of the standard give no presumption of conformity. Do you rely on one of them to show conformity?"
+msgstr "Las secciones «rationale» y «guidance» de la norma no dan presunción de conformidad. ¿Se apoya en alguna para demostrar la conformidad?"
+
+msgid "The assessment cannot be approved yet: complete the points listed on the page."
+msgstr "La evaluación aún no se puede aprobar: complete los puntos indicados en la página."
+
+msgid "The assessment changed since you opened it: read it again before approving it."
+msgstr "La evaluación ha cambiado desde que la abrió: vuelva a leerla antes de aprobarla."
+
+msgid "The assessment criteria of the standard for secure updates give no presumption of conformity. Do you rely on them to show conformity?"
+msgstr "Los criterios de evaluación de la norma para las actualizaciones seguras no dan presunción de conformidad. ¿Se apoya en ellos para demostrar la conformidad?"
+
+msgid "The content of this version no longer matches its fingerprint: do not rely on it."
+msgstr "El contenido de esta versión ya no coincide con su huella: no se fíe de ella."
+
+msgid "The product is in this case"
+msgstr "El producto está en este caso"
+
+msgid "The product is not in this case"
+msgstr "El producto no está en este caso"
+
+msgid "The product or its evidence changed since the approval: check the assessment, then reopen and approve it again if needed."
+msgstr "El producto o sus pruebas han cambiado desde la aprobación: compruebe la evaluación y, si hace falta, reábrala y apruébela de nuevo."
+
+msgid "The questions are written by this project and do not replace the standard: answer with your copy at hand, follow its decision trees and note the path taken. If the answer differs between parts, choose the least favourable one and say so."
+msgstr "Las preguntas están redactadas por este proyecto y no sustituyen a la norma: responda con su ejemplar a mano, siga sus árboles de decisión y anote el camino seguido. Si la respuesta varía entre las partes, elija la menos favorable e indíquelo."
+
+msgid "This assessment is approved: reopen it before changing it."
+msgstr "Esta evaluación está aprobada: reábrala antes de modificarla."
+
+msgid "To decide"
+msgstr "Por decidir"
+
+msgid "Toys and childcare equipment: no presumption of conformity if access control by a parent or guardian is not ensured. Is it the case?"
+msgstr "Juguetes y equipos para el cuidado de niños: no hay presunción de conformidad si no se garantiza el control de acceso por un padre o tutor. ¿Es el caso?"
+
+msgid "Why? (required if it does not apply)"
+msgstr "¿Por qué? (obligatorio si no se aplica)"
+
+msgid "You answered that the product is in the case of these restrictions."
+msgstr "Ha respondido que el producto está en el caso de estas restricciones."
+
+msgid "answer every requirement and restriction, since the standard is applied in full"
+msgstr "responda a cada requisito y restricción, ya que la norma se aplica por completo"
+
+msgid "choose a document attached to the product."
+msgstr "elija un documento adjunto al producto."
+
+msgid "choose the assessment procedure"
+msgstr "elija el procedimiento de evaluación"
+
+msgid "say how the standard is applied"
+msgstr "indique cómo se aplica la norma"
+
+msgid "say whether it applies"
+msgstr "indique si la regla se aplica"
+
+msgid "say why in the justification."
+msgstr "indique el motivo en la justificación."
+
+msgid "say why it does not apply"
+msgstr "indique por qué la regla no se aplica"
+
+msgid "unknown answer."
+msgstr "respuesta desconocida."
+
+msgid "write your conclusion"
+msgstr "escriba su conclusión"

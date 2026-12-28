@@ -1,0 +1,514 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A CVSS base score measures the severity of a vulnerability, not a risk: it knows nothing about your business, your exposure or the probability of an attack. It is used here for the impact only; the likelihood is proposed only when the vector gives the exploit maturity (metric E)."
+msgstr "Un punteggio CVSS di base misura la gravità di una vulnerabilità, non un rischio: non sa nulla della vostra attività, della vostra esposizione né della probabilità di un attacco. Qui serve solo per l'impatto; la probabilità è proposta solo se il vettore indica la maturità dell'exploit (metrica E)."
+
+msgid "A beginner"
+msgstr "Un principiante"
+
+msgid "A few main services, or many secondary ones"
+msgstr "Alcuni servizi principali, o molti secondari"
+
+msgid "A few secondary services"
+msgstr "Alcuni servizi secondari"
+
+msgid "A few"
+msgstr "Alcune"
+
+msgid "A little critical data, or a lot that is not sensitive"
+msgstr "Pochi dati critici, o molti non sensibili"
+
+msgid "A little, not sensitive"
+msgstr "Pochi, non sensibili"
+
+msgid "A little, seriously"
+msgstr "Pochi, gravemente"
+
+msgid "A little, slightly"
+msgstr "Pochi, lievemente"
+
+msgid "A lot of critical data"
+msgstr "Molti dati critici"
+
+msgid "A lot, seriously"
+msgstr "Molti, gravemente"
+
+msgid "A lot, slightly"
+msgstr "Molti, lievemente"
+
+msgid "A rating change is already awaiting validation: the proposal can be applied once it is closed."
+msgstr "Una modifica della valutazione è già in attesa di convalida: la proposta potrà essere applicata una volta chiusa."
+
+msgid "A simple method created at Microsoft for the threats of an application. One of its authors acknowledges that it has no scientific basis and that its total can mislead: use it to compare threats with each other, not as an exact measure."
+msgstr "Un metodo semplice creato in Microsoft per le minacce di un'applicazione. Uno dei suoi autori riconosce che non ha basi scientifiche e che il totale può ingannare: usatelo per confrontare le minacce tra loro, non come misura esatta."
+
+msgid "A skilled person"
+msgstr "Una persona competente"
+
+msgid "Access and means needed"
+msgstr "Accesso e mezzi necessari"
+
+msgid "Affected users"
+msgstr "Utenti colpiti"
+
+msgid "All the data"
+msgstr "Tutti i dati"
+
+msgid "All the data, unusable"
+msgstr "Tutti i dati, inutilizzabili"
+
+msgid "All the services"
+msgstr "Tutti i servizi"
+
+msgid "All, or the most important ones"
+msgstr "Tutti, o i più importanti"
+
+msgid "Almost impossible"
+msgstr "Quasi impossibile"
+
+msgid "Anyone on the Internet"
+msgstr "Chiunque su Internet"
+
+msgid "Applied"
+msgstr "Applicato"
+
+msgid "Apply to the risk"
+msgstr "Applica al rischio"
+
+msgid "Brand durably harmed"
+msgstr "Marchio danneggiato in modo duraturo"
+
+msgid "Breach of obligations"
+msgstr "Violazione degli obblighi"
+
+msgid "Business impact (preferred when known)"
+msgstr "Impatto sull'attività (prioritario se noto)"
+
+msgid "CVSS %1$s (%2$s): %3$s, severity: %4$s"
+msgstr "CVSS %1$s (%2$s): %3$s, gravità: %4$s"
+
+msgid "CVSS 3.1 or 4.0"
+msgstr "CVSS 3.1 o 4.0"
+
+msgid "CVSS is owned by FIRST and used by permission."
+msgstr "CVSS è di proprietà di FIRST ed è usato con il suo permesso."
+
+msgid "CVSS vector"
+msgstr "Vettore CVSS"
+
+msgid "CVSS: impact, from the severity score (0 to 10)"
+msgstr "CVSS: impatto, dal punteggio di gravità (da 0 a 10)"
+
+msgid "CVSS: likelihood"
+msgstr "CVSS: probabilità"
+
+msgid "CVSS: likelihood, from the exploit maturity (metric E)"
+msgstr "CVSS: probabilità, dalla maturità dell'exploit (metrica E)"
+
+msgid "Calculate"
+msgstr "Calcola"
+
+msgid "Calculation recorded. The rating of the risk has not changed: apply the proposal below."
+msgstr "Calcolo registrato. La valutazione del rischio non è cambiata: applicate la proposta qui sotto."
+
+msgid "Choose a method, fill in the vector or the factors, then calculate. Read the explanation, change the levels if your context requires it (with a reason) and apply them. Nothing changes on the risk before that, and every calculation stays in the history."
+msgstr "Scegliete un metodo, inserite il vettore o i fattori, poi calcolate. Leggete la spiegazione, modificate i livelli se il vostro contesto lo richiede (con un motivo) e applicateli. Prima di allora nulla cambia sul rischio, e ogni calcolo resta nello storico."
+
+msgid "Classic matrix"
+msgstr "Matrice classica"
+
+msgid "Clear"
+msgstr "Evidente"
+
+msgid "Complete access or costly means"
+msgstr "Accesso completo o mezzi costosi"
+
+msgid "Copied from the vulnerability notice or from the FIRST calculator:"
+msgstr "Copiato dall'avviso di vulnerabilità o dal calcolatore di FIRST:"
+
+msgid "Correspondence with the levels of the matrix"
+msgstr "Corrispondenza con i livelli della matrice"
+
+msgid "Current rating"
+msgstr "Valutazione attuale"
+
+msgid "DREAD"
+msgstr "DREAD"
+
+msgid "DREAD: impact, from damage, reproducibility and affected users (1 to 3)"
+msgstr "DREAD: impatto, da danno, riproducibilità e utenti colpiti (da 1 a 3)"
+
+msgid "DREAD: likelihood, from exploitability and discoverability (1 to 3)"
+msgstr "DREAD: probabilità, da sfruttabilità e facilità di scoperta (da 1 a 3)"
+
+msgid "Damage: what the attacker obtains"
+msgstr "Danno: ciò che ottiene l'attaccante"
+
+msgid "Data altered"
+msgstr "Dati alterati"
+
+msgid "Data disclosed"
+msgstr "Dati divulgati"
+
+msgid "Description of the method"
+msgstr "Descrizione del metodo"
+
+msgid "Detected by the application"
+msgstr "Rilevato dall'applicazione"
+
+msgid "Detection of an attack"
+msgstr "Rilevamento di un attacco"
+
+msgid "Developers or administrators"
+msgstr "Sviluppatori o amministratori"
+
+msgid "Discoverability: finding the flaw"
+msgstr "Facilità di scoperta: trovare la falla"
+
+msgid "Every time"
+msgstr "Ogni volta"
+
+msgid "Experienced computer user"
+msgstr "Utente esperto"
+
+msgid "Exploitability: who can do it"
+msgstr "Sfruttabilità: chi può farlo"
+
+msgid "Exploiting the vulnerability"
+msgstr "Sfruttare la vulnerabilità"
+
+msgid "Financial loss"
+msgstr "Perdita finanziaria"
+
+msgid "Finding the vulnerability"
+msgstr "Trovare la vulnerabilità"
+
+msgid "For application risks. The ratings are estimates: when in doubt, choose the worst case. The business impact, when it is known, replaces the technical impact."
+msgstr "Per i rischi di un'applicazione. I punteggi sono stime: nel dubbio, scegliete il caso peggiore. L'impatto sull'attività, quando è noto, sostituisce l'impatto tecnico."
+
+msgid "Full control of the application"
+msgstr "Controllo totale dell'applicazione"
+
+msgid "Go back to the default correspondence"
+msgstr "Torna alla corrispondenza predefinita"
+
+msgid "Hard"
+msgstr "Difficile"
+
+msgid "Harm to the reputation"
+msgstr "Danno alla reputazione"
+
+msgid "Hundreds"
+msgstr "Centinaia"
+
+msgid "ISO/IEC 27001, clauses 6.1.2 and 8.2"
+msgstr "ISO/IEC 27001, punti 6.1.2 e 8.2"
+
+msgid "Impact: value %1$s on a scale from %2$s to %3$s, level \"%4$s\" (next level from: %5$s)."
+msgstr "Impatto: valore %1$s su una scala da %2$s a %3$s, livello «%4$s» (livello successivo da: %5$s)."
+
+msgid "Impossible"
+msgstr "Impossibile"
+
+msgid "In theory only"
+msgstr "Solo in teoria"
+
+msgid "Information of little value"
+msgstr "Informazioni di scarso valore"
+
+msgid "Internal network users"
+msgstr "Utenti della rete interna"
+
+msgid "Intrusion specialist"
+msgstr "Specialista di intrusioni"
+
+msgid "Knowledge of the vulnerability"
+msgstr "Conoscenza della vulnerabilità"
+
+msgid "Known attacks or working exploit"
+msgstr "Attacchi noti o exploit funzionante"
+
+msgid "Large gain"
+msgstr "Grande guadagno"
+
+msgid "Large part of the annual profit"
+msgstr "Gran parte dell'utile annuo"
+
+msgid "Likelihood %1$s, impact %2$s, severity: %3$s"
+msgstr "Probabilità %1$s, impatto %2$s, gravità: %3$s"
+
+msgid "Likelihood: attacker and vulnerability"
+msgstr "Probabilità: attaccante e vulnerabilità"
+
+msgid "Likelihood: average %1$s on a scale from %2$s to %3$s, level \"%4$s\" (next level from: %5$s)."
+msgstr "Probabilità: media %1$s su una scala da %2$s a %3$s, livello «%4$s» (livello successivo da: %5$s)."
+
+msgid "Likelihood: exploit maturity \"%1$s\", level \"%2$s\"."
+msgstr "Probabilità: maturità dell'exploit «%1$s», livello «%2$s»."
+
+msgid "Likelihood: the vector does not give the exploit maturity (metric E), so nothing is proposed. The current level of the risk is kept: judge it yourself."
+msgstr "Probabilità: il vettore non indica la maturità dell'exploit (metrica E), quindi non è proposto nulla. Resta il livello attuale del rischio: valutatelo voi stessi."
+
+msgid "Limited access or means"
+msgstr "Accesso o mezzi limitati"
+
+msgid "Little or nothing to gain"
+msgstr "Poco o nulla da guadagnare"
+
+msgid "Logs kept and read"
+msgstr "Log conservati e controllati"
+
+msgid "Logs kept but not read"
+msgstr "Log conservati ma non controllati"
+
+msgid "Lower than the cost of the fix"
+msgstr "Inferiore al costo della correzione"
+
+msgid "Major customers lost"
+msgstr "Clienti importanti persi"
+
+msgid "Many main services"
+msgstr "Molti servizi principali"
+
+msgid "Millions"
+msgstr "Milioni"
+
+msgid "Motivation of the attackers"
+msgstr "Motivazione degli attaccanti"
+
+msgid "Network and programming"
+msgstr "Reti e programmazione"
+
+msgid "New calculation"
+msgstr "Nuovo calcolo"
+
+msgid "No CVSS 3.1 or 4.0 vector is known here for this CVE: paste it below."
+msgstr "Qui non è noto alcun vettore CVSS 3.1 o 4.0 per questa CVE: incollatelo qui sotto."
+
+msgid "No calculation yet: this risk is rated with the classic matrix."
+msgstr "Ancora nessun calcolo: questo rischio è valutato con la matrice classica."
+
+msgid "No known exploit"
+msgstr "Nessun exploit noto"
+
+msgid "No log"
+msgstr "Nessun log"
+
+msgid "No rating method is enabled. An administrator chooses them in the plugin configuration (tab \"Risks\")."
+msgstr "Nessun metodo di valutazione è attivo. Un amministratore li sceglie nella configurazione del plugin (scheda «Rischi»)."
+
+msgid "None needed"
+msgstr "Nessuno"
+
+msgid "Not applied"
+msgstr "Non applicato"
+
+msgid "OWASP Risk Rating"
+msgstr "OWASP Risk Rating"
+
+msgid "OWASP: impact (0 to 9)"
+msgstr "OWASP: impatto (da 0 a 9)"
+
+msgid "OWASP: likelihood (0 to 9)"
+msgstr "OWASP: probabilità (da 0 a 9)"
+
+msgid "Obvious or already published"
+msgstr "Evidente o già pubblicato"
+
+msgid "One person"
+msgstr "Una persona"
+
+msgid "Only CVSS versions 3.1 and 4.0 are supported."
+msgstr "Sono supportate solo le versioni 3.1 e 4.0 di CVSS."
+
+msgid "Only an expert"
+msgstr "Solo un esperto"
+
+msgid "Optional methods for technical and application risks, opened from the risk form. Their result is only a proposal of probability and impact on your matrix: the ratings already recorded never change by themselves."
+msgstr "Metodi facoltativi per i rischi tecnici e applicativi, aperti dalla scheda del rischio. Il risultato è solo una proposta di probabilità e impatto sulla vostra matrice: le valutazioni già registrate non cambiano mai da sole."
+
+msgid "Partners"
+msgstr "Partner"
+
+msgid "People whose personal data is disclosed"
+msgstr "Persone i cui dati personali sono divulgati"
+
+msgid "Perhaps possible"
+msgstr "Forse possibile"
+
+msgid "Possible gain"
+msgstr "Guadagno possibile"
+
+msgid "Possible with some thought"
+msgstr "Possibile con un po' di riflessione"
+
+msgid "Previous calculations"
+msgstr "Calcoli precedenti"
+
+msgid "Privileged access or specific means"
+msgstr "Accesso privilegiato o mezzi specifici"
+
+msgid "Proof of concept"
+msgstr "Prova di concetto"
+
+msgid "Rarely, even for an expert"
+msgstr "Raramente, anche per un esperto"
+
+msgid "Rate every factor. For OWASP, at least one of the two groups of impact must be complete."
+msgstr "Valutate ogni fattore. Per OWASP, almeno uno dei due gruppi di impatto deve essere completo."
+
+msgid "Rate this risk with a method (CVSS, OWASP, DREAD)"
+msgstr "Valuta questo rischio con un metodo (CVSS, OWASP, DREAD)"
+
+msgid "Rates a technical or application risk with a recognised method (CVSS, OWASP Risk Rating or DREAD), then proposes a probability and an impact on the scale of your organisation, with the explanation of the calculation."
+msgstr "Valuta un rischio tecnico o applicativo con un metodo riconosciuto (CVSS, OWASP Risk Rating o DREAD), poi propone una probabilità e un impatto sulla scala della vostra organizzazione, con la spiegazione del calcolo."
+
+msgid "Rating method settings saved."
+msgstr "Impostazioni dei metodi di valutazione salvate."
+
+msgid "Rating method"
+msgstr "Metodo di valutazione"
+
+msgid "Rating method: %s."
+msgstr "Metodo di valutazione: %s."
+
+msgid "Rating methods"
+msgstr "Metodi di valutazione"
+
+msgid "Reason (required if you change the proposal)"
+msgstr "Motivo (obbligatorio se modificate la proposta)"
+
+msgid "Reproducibility: the attack works again"
+msgstr "Riproducibilità: l'attacco funziona di nuovo"
+
+msgid "Sensitive information"
+msgstr "Informazioni sensibili"
+
+msgid "Sent for validation"
+msgstr "Inviato in convalida"
+
+msgid "Serious and public"
+msgstr "Grave e pubblico"
+
+msgid "Services interrupted"
+msgstr "Servizi interrotti"
+
+msgid "Small part of the annual profit"
+msgstr "Piccola parte dell'utile annuo"
+
+msgid "Some of them"
+msgstr "Una parte di essi"
+
+msgid "Start from a known vulnerability (CVE)"
+msgstr "Partire da una vulnerabilità nota (CVE)"
+
+msgid "Technical impact"
+msgstr "Impatto tecnico"
+
+msgid "Technical skills of the attackers"
+msgstr "Competenze tecniche degli attaccanti"
+
+msgid "The CVSS vector contains an unknown metric or value."
+msgstr "Il vettore CVSS contiene una metrica o un valore sconosciuto."
+
+msgid "The CVSS vector does not give all the base metrics."
+msgstr "Il vettore CVSS non indica tutte le metriche di base."
+
+msgid "The CVSS vector gives the same metric twice."
+msgstr "Il vettore CVSS indica due volte la stessa metrica."
+
+msgid "The five DREAD factors"
+msgstr "I cinque fattori di DREAD"
+
+msgid "The impact is the average of the business factors."
+msgstr "L'impatto è la media dei fattori relativi all'attività."
+
+msgid "The impact is the average of the technical factors: the business impact is not rated."
+msgstr "L'impatto è la media dei fattori tecnici: l'impatto sull'attività non è valutato."
+
+msgid "The impact uses the severity without the threat metrics, so that the exploit maturity does not count twice."
+msgstr "L'impatto usa la gravità senza le metriche di minaccia, perché la maturità dell'exploit non conti due volte."
+
+msgid "The levels chosen differ from the proposal: give the reason, it is kept in the history."
+msgstr "I livelli scelti differiscono dalla proposta: indicate il motivo, resta nello storico."
+
+msgid "The metrics of a CVSS 4.0 vector must follow the order of the specification."
+msgstr "Le metriche di un vettore CVSS 4.0 devono seguire l'ordine della specifica."
+
+msgid "The probability and the impact of the risk will be replaced, and the change recorded in its history."
+msgstr "La probabilità e l'impatto del rischio saranno sostituiti e la modifica registrata nel suo storico."
+
+msgid "The rating of the risk does not change at this step."
+msgstr "La valutazione del rischio non cambia in questa fase."
+
+msgid "The rating of the risk is up to date."
+msgstr "La valutazione del rischio è aggiornata."
+
+msgid "The rating of the risk was not changed."
+msgstr "La valutazione del rischio non è stata modificata."
+
+msgid "This calculation is no longer the latest one: check the page again."
+msgstr "Questo calcolo non è più l'ultimo: ricontrollate la pagina."
+
+msgid "This is not a CVSS vector. It starts with CVSS:3.1/ or CVSS:4.0/."
+msgstr "Non è un vettore CVSS. Inizia con CVSS:3.1/ o CVSS:4.0/."
+
+msgid "This rating method is not enabled."
+msgstr "Questo metodo di valutazione non è attivo."
+
+msgid "Thousands"
+msgstr "Migliaia"
+
+msgid "Threat to the survival of the organisation"
+msgstr "Minaccia per la sopravvivenza dell'organizzazione"
+
+msgid "Threats linked to this risk"
+msgstr "Minacce collegate a questo rischio"
+
+msgid "Tools do it automatically"
+msgstr "Alcuni strumenti lo fanno automaticamente"
+
+msgid "Total %1$d out of 15, severity: %2$s"
+msgstr "Totale %1$d su 15, gravità: %2$s"
+
+msgid "Tracing the attacker"
+msgstr "Risalire all'attaccante"
+
+msgid "Trust lost"
+msgstr "Fiducia persa"
+
+msgid "Under certain conditions"
+msgstr "A determinate condizioni"
+
+msgid "Unlikely"
+msgstr "Improbabile"
+
+msgid "Use its vector"
+msgstr "Usa il suo vettore"
+
+msgid "Users with an account"
+msgstr "Utenti con un account"
+
+msgid "Value from which each level applies, for the current size of the matrix. By default: official CVSS severity limits, and equal parts of the scale for OWASP and DREAD."
+msgstr "Valore a partire dal quale si applica ogni livello, per la dimensione attuale della matrice. Predefinito: limiti ufficiali di gravità CVSS e parti uguali della scala per OWASP e DREAD."
+
+msgid "Values not saved, they must increase and stay within the scale: %s"
+msgstr "Valori non salvati, devono aumentare e restare entro la scala: %s"
+
+msgid "Very few"
+msgstr "Pochissimi"
+
+msgid "Very small"
+msgstr "Molto piccolo"
+
+msgid "Visible"
+msgstr "Visibile"
+
+msgid "Who can attack"
+msgstr "Chi può attaccare"
+
+msgid "not proposed"
+msgstr "non proposta"

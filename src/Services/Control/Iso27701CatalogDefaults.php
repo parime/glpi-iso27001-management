@@ -47,7 +47,7 @@ final class Iso27701CatalogDefaults
     ];
 
     /** Modules du plugin qu'un objectif peut citer (liens résolus par front/referentiels.php). */
-    public const MODULES = ['processing', 'dpia', 'requests', 'incidents', 'suppliers'];
+    public const MODULES = ['processing', 'dpia', 'requests', 'incidents', 'suppliers', 'disclosures'];
 
     /**
      * Objectif => table, objet résumé par ce projet (fr, en), mesures de l'Annexe A ISO 27001
@@ -92,7 +92,7 @@ final class Iso27701CatalogDefaults
             'en'      => 'Control sharing and transfers: basis for transfers outside the jurisdiction, known '
                 . 'destination countries and a trace of disclosures to third parties.',
             'annex_a' => ['A.5.14', 'A.5.19', 'A.5.34'],
-            'modules' => ['processing', 'suppliers'],
+            'modules' => ['processing', 'suppliers', 'disclosures'],
         ],
         'A.2.2' => [
             'table'   => 'A.2',
@@ -127,7 +127,7 @@ final class Iso27701CatalogDefaults
             'en'      => 'Frame transfers and sub-processing: known countries, disclosure requests reported to '
                 . 'the customer, sub-processors declared and changes announced.',
             'annex_a' => ['A.5.14', 'A.5.19', 'A.5.20', 'A.5.21'],
-            'modules' => ['suppliers'],
+            'modules' => ['suppliers', 'disclosures'],
         ],
         'A.3' => [
             'table'   => 'A.3',

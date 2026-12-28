@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1896 : paliers de temps des besoins de reprise. #}
+<div class="card mb-3" id="grc-recovery-needs-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-stairs-up me-1" aria-hidden="true"></i>{{ __('Steps of the recovery needs', 'grcmanager') }}</h2>
+    <p class="text-muted">{{ __('Times after the disruption at which each business process states its minimum activity level (Recovery resources tab). Up to %d steps; with none ticked, the default steps apply. Removing a step does not erase what is already filled in.', 'grcmanager')|format(recovery_needs.max) }}</p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      {% for hours, label in recovery_needs.durations %}
+        <label class="form-check form-check-inline">
+          <input type="checkbox" class="form-check-input" name="recovery_needs_steps[]" value="{{ hours }}" {{ hours in recovery_needs.steps ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+          <span class="form-check-label">{{ label }}</span>
+        </label>
+      {% endfor %}
+      {% if can_edit_config %}
+        <div class="mt-2"><button type="submit" name="save_recovery_needs_steps" value="1" class="btn btn-primary">{{ __('Save') }}</button></div>
+      {% endif %}
+    </form>
+  </div>
+</div>

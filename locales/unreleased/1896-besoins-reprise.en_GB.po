@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d other process you cannot see is not counted."
+msgid_plural "%d other processes you cannot see are not counted."
+msgstr[0] "%d other process you cannot see is not counted."
+msgstr[1] "%d other processes you cannot see are not counted."
+
+msgid "A minimum activity level is expected, but no staff, workstation or resource is set to reach it."
+msgstr "A minimum activity level is expected, but no staff, workstation or resource is set to reach it."
+
+msgid "Account disabled or deleted"
+msgstr "Account disabled or deleted"
+
+msgid "After the MTPD"
+msgstr "After the MTPD"
+
+msgid "Also used by: %s"
+msgstr "Also used by: %s"
+
+msgid "Business data used"
+msgstr "Business data used"
+
+msgid "Capacity (people)"
+msgstr "Capacity (people)"
+
+msgid "Capacity not set"
+msgstr "Capacity not set"
+
+msgid "Capacity of fallback site #%1$d: %2$s"
+msgstr "Capacity of fallback site #%1$d: %2$s"
+
+msgid "Choose a resource you can see."
+msgstr "Choose a resource you can see."
+
+msgid "Chosen among the dependencies already linked to the process."
+msgstr "Chosen among the dependencies already linked to the process."
+
+msgid "Critical processes with a minimum activity level: %1$d / %2$d"
+msgstr "Critical processes with a minimum activity level: %1$d / %2$d"
+
+msgid "Critical processes with recovery resources: %1$d / %2$d"
+msgstr "Critical processes with recovery resources: %1$d / %2$d"
+
+msgid "Essential items and suppliers"
+msgstr "Essential items and suppliers"
+
+msgid "Fallback sites"
+msgstr "Fallback sites"
+
+msgid "For each step, give the share of the usual activity to restore and the minimum staff. Then list the resources and the step from which each one is needed. Inconsistencies are shown, never corrected for you."
+msgstr "For each step, give the share of the usual activity to restore and the minimum staff. Then list the resources and the step from which each one is needed. Inconsistencies are shown, never corrected for you."
+
+msgid "ISO 22301, clauses 8.2.2 and 8.3; ISO/IEC 27001, control A.5.30"
+msgstr "ISO 22301, clauses 8.2.2 and 8.3; ISO/IEC 27001, control A.5.30"
+
+msgid "Key people"
+msgstr "Key people"
+
+msgid "Key teams"
+msgstr "Key teams"
+
+msgid "Minimum activity (%)"
+msgstr "Minimum activity (%)"
+
+msgid "Minimum activity level (MBCO)"
+msgstr "Minimum activity level (MBCO)"
+
+msgid "Minimum activity levels and recovery resources"
+msgstr "Minimum activity levels and recovery resources"
+
+msgid "Minimum activity levels updated"
+msgstr "Minimum activity levels updated"
+
+msgid "Minimum staff"
+msgstr "Minimum staff"
+
+msgid "Minimum workstations"
+msgstr "Minimum workstations"
+
+msgid "Needed after the maximum tolerable period of disruption"
+msgstr "Needed after the maximum tolerable period of disruption"
+
+msgid "Needed from"
+msgstr "Needed from"
+
+msgid "No business process you can see depends on the affected items."
+msgstr "No business process you can see depends on the affected items."
+
+msgid "No completed assessment you can see"
+msgstr "No completed assessment you can see"
+
+msgid "No minimum activity level or resource set."
+msgstr "No minimum activity level or resource set."
+
+msgid "No minimum activity level set yet."
+msgstr "No minimum activity level set yet."
+
+msgid "None listed yet."
+msgstr "None listed yet."
+
+msgid "Not covered by a continuity plan you can see"
+msgstr "Not covered by a continuity plan you can see"
+
+msgid "Only key person of several critical processes"
+msgstr "Only key person of several critical processes"
+
+msgid "People whose skills are needed to restart. Give the skill or the role in the comment."
+msgstr "People whose skills are needed to restart. Give the skill or the role in the comment."
+
+msgid "Procedures, contracts or records without which the process cannot restart."
+msgstr "Procedures, contracts or records without which the process cannot restart."
+
+msgid "Processes with inconsistencies to review:"
+msgstr "Processes with inconsistencies to review:"
+
+msgid "Recovers after the process needs it (RTO)"
+msgstr "Recovers after the process needs it (RTO)"
+
+msgid "Recovery resource"
+msgid_plural "Recovery resources"
+msgstr[0] "Recovery resource"
+msgstr[1] "Recovery resources"
+
+msgid "Resources to mobilise"
+msgstr "Resources to mobilise"
+
+msgid "Share of the usual activity to restore at each step after the disruption. Leave empty what is not defined; 0 means that no activity is expected yet."
+msgstr "Share of the usual activity to restore at each step after the disruption. Leave empty what is not defined; 0 means that no activity is expected yet."
+
+msgid "Staff expected"
+msgstr "Staff expected"
+
+msgid "Steps of the recovery needs"
+msgstr "Steps of the recovery needs"
+
+msgid "Teams that can take over: with a team, the process no longer relies on a single person."
+msgstr "Teams that can take over: with a team, the process no longer relies on a single person."
+
+msgid "The capacity is shared by all the processes that fall back to the same site. The whole minimum staff of each process is counted on each of its sites."
+msgstr "The capacity is shared by all the processes that fall back to the same site. The whole minimum staff of each process is counted on each of its sites."
+
+msgid "The first minimum activity level is expected after the maximum tolerable period of disruption."
+msgstr "The first minimum activity level is expected after the maximum tolerable period of disruption."
+
+msgid "The minimum activity level decreases while the disruption lasts: check the steps."
+msgstr "The minimum activity level decreases while the disruption lasts: check the steps."
+
+msgid "This resource is already listed for the process."
+msgstr "This resource is already listed for the process."
+
+msgid "Times after the disruption at which each business process states its minimum activity level (Recovery resources tab). Up to %d steps; with none ticked, the default steps apply. Removing a step does not erase what is already filled in."
+msgstr "Times after the disruption at which each business process states its minimum activity level (Recovery resources tab). Up to %d steps; with none ticked, the default steps apply. Removing a step does not erase what is already filled in."
+
+msgid "Too small for the processes that fall back to it"
+msgstr "Too small for the processes that fall back to it"
+
+msgid "Values out of range were not saved."
+msgstr "Values out of range were not saved."
+
+msgid "Vital documents"
+msgstr "Vital documents"
+
+msgid "What must work"
+msgstr "What must work"
+
+msgid "What the process must still be able to do during a disruption (minimum business continuity objective, MBCO), step by step, and what it needs to restart: people, teams, fallback site, items, suppliers and documents."
+msgstr "What the process must still be able to do during a disruption (minimum business continuity objective, MBCO), step by step, and what it needs to restart: people, teams, fallback site, items, suppliers and documents."

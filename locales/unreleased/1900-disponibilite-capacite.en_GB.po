@@ -1,0 +1,521 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s used out of %2$s %3$s (%4$s) on %5$s. Alert threshold: %6$d%%."
+msgstr "%1$s used out of %2$s %3$s (%4$s) on %5$s. Alert threshold: %6$d%%."
+
+msgid "%d resource"
+msgid_plural "%d resources"
+msgstr[0] "%d resource"
+msgstr[1] "%d resources"
+
+msgid "(in progress)"
+msgstr "(in progress)"
+
+msgid "1. Target and service hours"
+msgstr "1. Target and service hours"
+
+msgid "2. Availability by month"
+msgstr "2. Availability by month"
+
+msgid "3. Outages"
+msgstr "3. Outages"
+
+msgid "4. Capacity plan"
+msgstr "4. Capacity plan"
+
+msgid "A measure is too old after (months)"
+msgstr "A measure is too old after (months)"
+
+msgid "A month is unknown until someone confirms it: no recorded outage does not prove that there was none."
+msgstr "A month is unknown until someone confirms it: no recorded outage does not prove that there was none."
+
+msgid "A service is a GLPI appliance. Its target, its outages and its capacity plan are in the \"Availability and capacity\" tab of the appliance."
+msgstr "A service is a GLPI appliance. Its target, its outages and its capacity plan are in the \"Availability and capacity\" tab of the appliance."
+
+msgid "Action expected on"
+msgstr "Action expected on"
+
+msgid "Action to plan"
+msgstr "Action to plan"
+
+msgid "Add a resource"
+msgstr "Add a resource"
+
+msgid "Add this measure"
+msgstr "Add this measure"
+
+msgid "Agreed service time"
+msgstr "Agreed service time"
+
+msgid "Agreed service time: the service hours of the month, minus the planned outages that fall in them."
+msgstr "Agreed service time: the service hours of the month, minus the planned outages that fall in them."
+
+msgid "Alert threshold (%)"
+msgstr "Alert threshold (%)"
+
+msgid "Alert threshold reached"
+msgstr "Alert threshold reached"
+
+msgid "Alert when saturation is expected within (months)"
+msgstr "Alert when saturation is expected within (months)"
+
+msgid "All day, every day (24/7)"
+msgstr "All day, every day (24/7)"
+
+msgid "An outage longer than two years is not accepted: check the dates."
+msgstr "An outage longer than two years is not accepted: check the dates."
+
+msgid "An outage outside the service hours does not count. Overlapping outages count once."
+msgstr "An outage outside the service hours does not count. Overlapping outages count once."
+
+msgid "Availability (%)"
+msgstr "Availability (%)"
+
+msgid "Availability = (agreed service time - unplanned outages) / agreed service time x 100"
+msgstr "Availability = (agreed service time - unplanned outages) / agreed service time x 100"
+
+msgid "Availability and capacity"
+msgstr "Availability and capacity"
+
+msgid "Availability and capacity of the services"
+msgstr "Availability and capacity of the services"
+
+msgid "Availability in %s"
+msgstr "Availability in %s"
+
+msgid "Availability of %1$s confirmed: %2$s"
+msgstr "Availability of %1$s confirmed: %2$s"
+
+msgid "Availability target (%)"
+msgstr "Availability target (%)"
+
+msgid "Availability target: %s"
+msgstr "Availability target: %s"
+
+msgid "Available capacity"
+msgstr "Available capacity"
+
+msgid "Better than the previous confirmed month"
+msgstr "Better than the previous confirmed month"
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Capacity"
+msgstr "Capacity"
+
+msgid "Capacity plan of a service to review"
+msgstr "Capacity plan of a service to review"
+
+msgid "Capacity plan reviewed: %s"
+msgstr "Capacity plan reviewed: %s"
+
+msgid "Capacity plan, %1$s: %2$s used out of %3$s"
+msgstr "Capacity plan, %1$s: %2$s used out of %3$s"
+
+msgid "Capacity plan, %1$s: measure of %2$s deleted"
+msgstr "Capacity plan, %1$s: measure of %2$s deleted"
+
+msgid "Capacity plan, resource deleted: %s"
+msgstr "Capacity plan, resource deleted: %s"
+
+msgid "Capacity plan, resource saved: %s"
+msgstr "Capacity plan, resource saved: %s"
+
+msgid "Capacity plans to review"
+msgstr "Capacity plans to review"
+
+msgid "Capacity reached"
+msgstr "Capacity reached"
+
+msgid "Capacity: %1$s %2$s. No measure yet."
+msgstr "Capacity: %1$s %2$s. No measure yet."
+
+msgid "Cause or reason"
+msgstr "Cause or reason"
+
+msgid "Change of this appliance"
+msgstr "Change of this appliance"
+
+msgid "Choose a calendar of the entity of the service."
+msgstr "Choose a calendar of the entity of the service."
+
+msgid "Choose a change linked to this appliance that you can view, and an existing person."
+msgstr "Choose a change linked to this appliance that you can view, and an existing person."
+
+msgid "Choose a license of the entity of the service that you can view."
+msgstr "Choose a license of the entity of the service that you can view."
+
+msgid "Choose a ticket or a change linked to this appliance that you can view."
+msgstr "Choose a ticket or a change linked to this appliance that you can view."
+
+msgid "Computing power and memory"
+msgstr "Computing power and memory"
+
+msgid "Conclusion of the review"
+msgstr "Conclusion of the review"
+
+msgid "Confirmed by %1$s on %2$s"
+msgstr "Confirmed by %1$s on %2$s"
+
+msgid "Current calendar, not visible to you"
+msgstr "Current calendar, not visible to you"
+
+msgid "Default alert threshold of a resource (%)"
+msgstr "Default alert threshold of a resource (%)"
+
+msgid "Default time between two reviews of the plan (months)"
+msgstr "Default time between two reviews of the plan (months)"
+
+msgid "Default values of the \"Availability and capacity\" tab of the appliances. A change here never rewrites a month already confirmed."
+msgstr "Default values of the \"Availability and capacity\" tab of the appliances. A change here never rewrites a month already confirmed."
+
+msgid "Delete the measure of %s"
+msgstr "Delete the measure of %s"
+
+msgid "Delete the resource and its measures"
+msgstr "Delete the resource and its measures"
+
+msgid "Edit the resource and the planned action"
+msgstr "Edit the resource and the planned action"
+
+msgid "End (empty: in progress)"
+msgstr "End (empty: in progress)"
+
+msgid "Enter the availability read in a monitoring tool"
+msgstr "Enter the availability read in a monitoring tool"
+
+msgid "Expected demand"
+msgstr "Expected demand"
+
+msgid "Expected saturation: %s"
+msgstr "Expected saturation: %s"
+
+msgid "Expected saturation: the trend line of the measures of the last twelve months, extended to the available capacity. It needs at least 3 measures over at least 30 days."
+msgstr "Expected saturation: the trend line of the measures of the last twelve months, extended to the available capacity. It needs at least 3 measures over at least 30 days."
+
+msgid "Follows one service, that is this appliance: its availability target, its outages, the availability of each month and the resources it needs to keep working."
+msgstr "Follows one service, that is this appliance: its availability target, its outages, the availability of each month and the resources it needs to keep working."
+
+msgid "For example: mailbox storage"
+msgstr "For example: mailbox storage"
+
+msgid "GLPI calendar: its time ranges are the service hours and its close times are excluded."
+msgstr "GLPI calendar: its time ranges are the service hours and its close times are excluded."
+
+msgid "GLPI license to read"
+msgstr "GLPI license to read"
+
+msgid "Gap: %s"
+msgstr "Gap: %s"
+
+msgid "Give the available capacity: a number above 0."
+msgstr "Give the available capacity: a number above 0."
+
+msgid "Give the date of the measure, today at the latest."
+msgstr "Give the date of the measure, today at the latest."
+
+msgid "Give the end of the planned outage."
+msgstr "Give the end of the planned outage."
+
+msgid "Give the quantity used: a number, 0 or more."
+msgstr "Give the quantity used: a number, 0 or more."
+
+msgid "Give the resource a name."
+msgstr "Give the resource a name."
+
+msgid "Give the start of the outage, or choose a ticket to use its dates."
+msgstr "Give the start of the outage, or choose a ticket to use its dates."
+
+msgid "Growth, seasonal peaks, projects to come"
+msgstr "Growth, seasonal peaks, projects to come"
+
+msgid "How availability is measured"
+msgstr "How availability is measured"
+
+msgid "I confirm that the outages of this month are all recorded."
+msgstr "I confirm that the outages of this month are all recorded."
+
+msgid "ISO/IEC 20000-1, clauses 8.4.3 and 8.7.1"
+msgstr "ISO/IEC 20000-1, clauses 8.4.3 and 8.7.1"
+
+msgid "Incident ticket of this appliance"
+msgstr "Incident ticket of this appliance"
+
+msgid "Its number of seats becomes the capacity when the capacity is empty."
+msgstr "Its number of seats becomes the capacity when the capacity is empty."
+
+msgid "Last measure too old"
+msgstr "Last measure too old"
+
+msgid "Last readings of Uptime Kuma for this service, to help you (not a calendar month):"
+msgstr "Last readings of Uptime Kuma for this service, to help you (not a calendar month):"
+
+msgid "Last review of the plan"
+msgstr "Last review of the plan"
+
+msgid "Last review on %1$s by %2$s. Next one: %3$s."
+msgstr "Last review on %1$s by %2$s. Next one: %3$s."
+
+msgid "Latest measures"
+msgstr "Latest measures"
+
+msgid "Leave empty to measure without a target."
+msgstr "Leave empty to measure without a target."
+
+msgid "Leave the dates empty to use the opening and resolution dates of the ticket. Changing an outage of a confirmed month asks to confirm this month again."
+msgstr "Leave the dates empty to use the opening and resolution dates of the ticket. Changing an outage of a confirmed month asks to confirm this month again."
+
+msgid "Linked item that you cannot view"
+msgstr "Linked item that you cannot view"
+
+msgid "Measure deleted."
+msgstr "Measure deleted."
+
+msgid "Measure saved."
+msgstr "Measure saved."
+
+msgid "Measured, no target"
+msgstr "Measured, no target"
+
+msgid "Month confirmed."
+msgstr "Month confirmed."
+
+msgid "Month in progress"
+msgstr "Month in progress"
+
+msgid "Months shown in the tab"
+msgstr "Months shown in the tab"
+
+msgid "Network bandwidth"
+msgstr "Network bandwidth"
+
+msgid "No availability target is defined for this service yet."
+msgstr "No availability target is defined for this service yet."
+
+msgid "No outage recorded."
+msgstr "No outage recorded."
+
+msgid "No resource followed"
+msgstr "No resource followed"
+
+msgid "No resource in the capacity plan yet."
+msgstr "No resource in the capacity plan yet."
+
+msgid "No saturation expected within five years."
+msgstr "No saturation expected within five years."
+
+msgid "No service hours"
+msgstr "No service hours"
+
+msgid "No service is followed yet: open an appliance and set its availability target."
+msgstr "No service is followed yet: open an appliance and set its availability target."
+
+msgid "Not enough measures to estimate a date."
+msgstr "Not enough measures to estimate a date."
+
+msgid "Only a finished month of the last two years can be confirmed."
+msgstr "Only a finished month of the last two years can be confirmed."
+
+msgid "Only a planned outage can be in the future."
+msgstr "Only a planned outage can be in the future."
+
+msgid "Open the appliances"
+msgstr "Open the appliances"
+
+msgid "Other resource"
+msgstr "Other resource"
+
+msgid "Outage deleted."
+msgstr "Outage deleted."
+
+msgid "Outage of %s deleted"
+msgstr "Outage of %s deleted"
+
+msgid "Outage recorded, from %1$s to %2$s"
+msgstr "Outage recorded, from %1$s to %2$s"
+
+msgid "Outage saved."
+msgstr "Outage saved."
+
+msgid "Outages complete: confirm"
+msgstr "Outages complete: confirm"
+
+msgid "People (support team, skills)"
+msgstr "People (support team, skills)"
+
+msgid "Person in charge of the action"
+msgstr "Person in charge of the action"
+
+msgid "Person in charge of the service"
+msgstr "Person in charge of the service"
+
+msgid "Planned action"
+msgstr "Planned action"
+
+msgid "Planned outage, announced in advance"
+msgstr "Planned outage, announced in advance"
+
+msgid "Planned outages"
+msgstr "Planned outages"
+
+msgid "Quantity used"
+msgstr "Quantity used"
+
+msgid "Read in: %s"
+msgstr "Read in: %s"
+
+msgid "Read the GLPI license now"
+msgstr "Read the GLPI license now"
+
+msgid "Record an outage"
+msgstr "Record an outage"
+
+msgid "Record the review today"
+msgstr "Record the review today"
+
+msgid "Resource deleted."
+msgstr "Resource deleted."
+
+msgid "Resource saved."
+msgstr "Resource saved."
+
+msgid "Resources close to saturation"
+msgstr "Resources close to saturation"
+
+msgid "Resources in the capacity plans"
+msgstr "Resources in the capacity plans"
+
+msgid "Resources without a recent measure"
+msgstr "Resources without a recent measure"
+
+msgid "Review of the plan"
+msgstr "Review of the plan"
+
+msgid "Review the capacity plan every (months)"
+msgstr "Review the capacity plan every (months)"
+
+msgid "Save the target and the service hours first."
+msgstr "Save the target and the service hours first."
+
+msgid "Save this first part: the outages, the monthly availability and the capacity plan then appear here."
+msgstr "Save this first part: the outages, the monthly availability and the capacity plan then appear here."
+
+msgid "Say where the value comes from: tool and report."
+msgstr "Say where the value comes from: tool and report."
+
+msgid "Service availability management"
+msgstr "Service availability management"
+
+msgid "Service hours"
+msgstr "Service hours"
+
+msgid "Service resources close to saturation"
+msgstr "Service resources close to saturation"
+
+msgid "Services below their availability target"
+msgstr "Services below their availability target"
+
+msgid "Services followed"
+msgstr "Services followed"
+
+msgid "Services that met their target last month"
+msgstr "Services that met their target last month"
+
+msgid "Services with an unknown last month"
+msgstr "Services with an unknown last month"
+
+msgid "Set the target and the service hours once. Record the outages, planned or not, and confirm each finished month: a month that nobody confirmed stays unknown. For the capacity, list the resources, enter their use regularly, plan an action before saturation and review the plan."
+msgstr "Set the target and the service hours once. Record the outages, planned or not, and confirm each finished month: a month that nobody confirmed stays unknown. For the capacity, list the resources, enter their use regularly, plan an action before saturation and review the plan."
+
+msgid "Storage"
+msgstr "Storage"
+
+msgid "Sufficient"
+msgstr "Sufficient"
+
+msgid "Target and service hours saved."
+msgstr "Target and service hours saved."
+
+msgid "Target proposed for a new service (%)"
+msgstr "Target proposed for a new service (%)"
+
+msgid "The availability is a percentage from 0 to 100, for example 99.95."
+msgstr "The availability is a percentage from 0 to 100, for example 99.95."
+
+msgid "The capacity is already reached."
+msgstr "The capacity is already reached."
+
+msgid "The changes could not be saved."
+msgstr "The changes could not be saved."
+
+msgid "The date is not valid."
+msgstr "The date is not valid."
+
+msgid "The end of the outage is not a valid date."
+msgstr "The end of the outage is not a valid date."
+
+msgid "The outage must end after it starts."
+msgstr "The outage must end after it starts."
+
+msgid "The target is a percentage above 0 and up to 100, for example 99.5."
+msgstr "The target is a percentage above 0 and up to 100, for example 99.5."
+
+msgid "This license cannot be read, or its number of seats is unlimited."
+msgstr "This license cannot be read, or its number of seats is unlimited."
+
+msgid "This line does not exist any more."
+msgstr "This line does not exist any more."
+
+msgid "This person does not exist."
+msgstr "This person does not exist."
+
+msgid "This plan has never been reviewed."
+msgstr "This plan has never been reviewed."
+
+msgid "To confirm again"
+msgstr "To confirm again"
+
+msgid "Tool and report"
+msgstr "Tool and report"
+
+msgid "Unplanned"
+msgstr "Unplanned"
+
+msgid "Unplanned outages"
+msgstr "Unplanned outages"
+
+msgid "Use is stable or going down: no saturation expected."
+msgstr "Use is stable or going down: no saturation expected."
+
+msgid "Worse than the previous confirmed month"
+msgstr "Worse than the previous confirmed month"
+
+msgid "Write the conclusion of the review."
+msgstr "Write the conclusion of the review."
+
+msgid "at most %s"
+msgstr "at most %s"
+
+msgid "close to saturation: %d"
+msgstr "close to saturation: %d"
+
+msgid "last %d day"
+msgid_plural "last %d days"
+msgstr[0] "last %d day"
+msgstr[1] "last %d days"
+
+msgid "no service hours"
+msgstr "no service hours"
+
+msgid "none"
+msgstr "none"
+
+msgid "read in GLPI"
+msgstr "read in GLPI"
+
+msgid "without a recent measure: %d"
+msgstr "without a recent measure: %d"

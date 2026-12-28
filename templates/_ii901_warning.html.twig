@@ -1,0 +1,20 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1882 : avertissement affiché sur chaque écran et document du registre II 901. #}
+<div class="alert alert-warning" role="note" data-ii901-warning>
+  <strong>{{ __('Never enter Restricted information here.', 'grcmanager') }}</strong>
+  {{ __('No information marked Diffusion Restreinte may be typed or attached in GLPI unless this GLPI instance is itself accredited to process it. Describe the measure in general terms and give the reference of the document kept on the accredited system.', 'grcmanager') }}
+</div>

@@ -1,0 +1,328 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d communication is inactive: no reminder is sent for it. Choose who communicates and the first due date, then activate it, or delete it."
+msgid_plural "%d communications are inactive: no reminder is sent for them. Choose who communicates and the first due date, then activate them, or delete them."
+msgstr[0] "%d communication is inactive: no reminder is sent for it. Choose who communicates and the first due date, then activate it, or delete it."
+msgstr[1] "%d communications are inactive: no reminder is sent for them. Choose who communicates and the first due date, then activate them, or delete them."
+
+msgid "A file is required to record a communication as made"
+msgstr "A file is required to record a communication as made"
+
+msgid "Active communications: %d"
+msgstr "Active communications: %d"
+
+msgid "Add a communication outside the rhythm"
+msgstr "Add a communication outside the rhythm"
+
+msgid "Attach a file that shows the communication took place: minutes, email, presentation..."
+msgstr "Attach a file that shows the communication took place: minutes, email, presentation..."
+
+msgid "Attached files"
+msgstr "Attached files"
+
+msgid "By whom and when"
+msgstr "By whom and when"
+
+msgid "Channel"
+msgstr "Channel"
+
+msgid "Choose the person who communicates before activating this communication."
+msgstr "Choose the person who communicates before activating this communication."
+
+msgid "Communicate with your usual tools (meeting, email, intranet), then record here the date on which it really took place and attach a file that shows it: minutes, email sent, presentation."
+msgstr "Communicate with your usual tools (meeting, email, intranet), then record here the date on which it really took place and attach a file that shows it: minutes, email sent, presentation."
+
+msgid "Communication and contacts"
+msgstr "Communication and contacts"
+
+msgid "Communication plan reminders"
+msgstr "Communication plan reminders"
+
+msgid "Communication recorded. Thank you."
+msgstr "Communication recorded. Thank you."
+
+msgid "Communication to make"
+msgid_plural "Communications to make"
+msgstr[0] "Communication to make"
+msgstr[1] "Communications to make"
+
+msgid "Creates the communications to make from the communication plan"
+msgstr "Creates the communications to make from the communication plan"
+
+msgid "Customers, suppliers and authorities concerned"
+msgstr "Customers, suppliers and authorities concerned"
+
+msgid "Date on which it took place"
+msgstr "Date on which it took place"
+
+msgid "Days of notice before the due date"
+msgstr "Days of notice before the due date"
+
+msgid "Decides on what to communicate about security, to whom, by which channel, who does it and how often: security committee, management report, awareness, publication of the policies, information of customers and authorities. The plan comes prefilled with usual communications, inactive until you complete them."
+msgstr "Decides on what to communicate about security, to whom, by which channel, who does it and how often: security committee, management report, awareness, publication of the policies, information of customers and authorities. The plan comes prefilled with usual communications, inactive until you complete them."
+
+msgid "E.g. 3 with \"months\" for once a quarter."
+msgstr "E.g. 3 with \"months\" for once a quarter."
+
+msgid "E.g. number of people reached, questions asked, decisions taken."
+msgstr "E.g. number of people reached, questions asked, decisions taken."
+
+msgid "E.g. security committee, awareness campaign, information of customers."
+msgstr "E.g. security committee, awareness campaign, information of customers."
+
+msgid "Each planned communication appears in \"My GRC space\" of the person who communicates, and in their personal digest if they receive it. Nothing is ever sent to the audience."
+msgstr "Each planned communication appears in \"My GRC space\" of the person who communicates, and in their personal digest if they receive it. Nothing is ever sent to the audience."
+
+msgid "Email or newsletter"
+msgstr "Email or newsletter"
+
+msgid "Every %1$d %2$s"
+msgstr "Every %1$d %2$s"
+
+msgid "Everything is filled in: set \"Active\" to Yes at the bottom of the form, then save."
+msgstr "Everything is filled in: set \"Active\" to Yes at the bottom of the form, then save."
+
+msgid "File that shows it"
+msgstr "File that shows it"
+
+msgid "From the organisation context: customers, authorities, partners."
+msgstr "From the organisation context: customers, authorities, partners."
+
+msgid "Give the date of the communication."
+msgstr "Give the date of the communication."
+
+msgid "Give the date on which the communication really took place."
+msgstr "Give the date on which the communication really took place."
+
+msgid "Give the first due date before activating a recurring communication."
+msgstr "Give the first due date before activating a recurring communication."
+
+msgid "Good practices, current threats, how to report an incident."
+msgstr "Good practices, current threats, how to report an incident."
+
+msgid "Groups"
+msgstr "Groups"
+
+msgid "ISO/IEC 27001, clause 7.4; ISO 9001, clause 7.4"
+msgstr "ISO/IEC 27001, clause 7.4; ISO 9001, clause 7.4"
+
+msgid "In your own words, e.g. all staff. Complete it below with items already in GLPI if you wish."
+msgstr "In your own words, e.g. all staff. Complete it below with items already in GLPI if you wish."
+
+msgid "Inactive: no reminder"
+msgstr "Inactive: no reminder"
+
+msgid "Information of the interested parties"
+msgstr "Information of the interested parties"
+
+msgid "Interested parties and official contacts"
+msgstr "Interested parties and official contacts"
+
+msgid "Internal and external"
+msgstr "Internal and external"
+
+msgid "Intranet or display"
+msgstr "Intranet or display"
+
+msgid "It will not take place"
+msgstr "It will not take place"
+
+msgid "Made late"
+msgstr "Made late"
+
+msgid "Made on time"
+msgstr "Made on time"
+
+msgid "Made on time over 12 months: %d%%"
+msgstr "Made on time over 12 months: %d%%"
+
+msgid "Made on time: %d%%"
+msgstr "Made on time: %d%%"
+
+msgid "Made over 12 months: %d"
+msgstr "Made over 12 months: %d"
+
+msgid "Made without a file: %d"
+msgstr "Made without a file: %d"
+
+msgid "Made: %d"
+msgstr "Made: %d"
+
+msgid "Management review and security report"
+msgstr "Management review and security report"
+
+msgid "Meeting or committee"
+msgstr "Meeting or committee"
+
+msgid "Members of the security committee"
+msgstr "Members of the security committee"
+
+msgid "Minutes, email sent, presentation, screenshot... %d MB at most."
+msgstr "Minutes, email sent, presentation, screenshot... %d MB at most."
+
+msgid "Next communication to make"
+msgstr "Next communication to make"
+
+msgid "Next communications to make"
+msgstr "Next communications to make"
+
+msgid "Next due date: %s"
+msgstr "Next due date: %s"
+
+msgid "Nothing to make for now: the next communication will appear here before its due date."
+msgstr "Nothing to make for now: the next communication will appear here before its due date."
+
+msgid "Official letter"
+msgstr "Official letter"
+
+msgid "Once, or when needed"
+msgstr "Once, or when needed"
+
+msgid "One communication of the plan to make by its due date, then its proof."
+msgstr "One communication of the plan to make by its due date, then its proof."
+
+msgid "Open each communication, choose the person who communicates and the first due date, then activate it, or delete it if it does not concern you. At each due date, that person finds the communication to make in \"My GRC space\", then records the real date and attaches a proof. GRC Manager sends nothing to the audience."
+msgstr "Open each communication, choose the person who communicates and the first due date, then activate it, or delete it if it does not concern you. At each due date, that person finds the communication to make in \"My GRC space\", then records the real date and attaches a proof. GRC Manager sends nothing to the audience."
+
+msgid "Open the communication in the plan"
+msgstr "Open the communication in the plan"
+
+msgid "Person who communicates"
+msgstr "Person who communicates"
+
+msgid "Plan a communication"
+msgstr "Plan a communication"
+
+msgid "Planned communication"
+msgid_plural "Communication plan"
+msgstr[0] "Planned communication"
+msgstr[1] "Communication plan"
+
+msgid "Planned communications overdue"
+msgstr "Planned communications overdue"
+
+msgid "Progress of the action plan, incidents, risks to decide on."
+msgstr "Progress of the action plan, incidents, risks to decide on."
+
+msgid "Publication of the policies"
+msgstr "Publication of the policies"
+
+msgid "Record that it will not take place"
+msgstr "Record that it will not take place"
+
+msgid "Record the communication"
+msgstr "Record the communication"
+
+msgid "Reminded in \"My GRC space\", then records the date and the proof. No other right is needed."
+msgstr "Reminded in \"My GRC space\", then records the date and the proof. No other right is needed."
+
+msgid "Reopen to correct"
+msgstr "Reopen to correct"
+
+msgid "Repeat every"
+msgstr "Repeat every"
+
+msgid "Results of the management system, resources needed, decisions expected from management."
+msgstr "Results of the management system, resources needed, decisions expected from management."
+
+msgid "Rhythm"
+msgstr "Rhythm"
+
+msgid "Say what the communication is about."
+msgstr "Say what the communication is about."
+
+msgid "Say why this communication will not take place."
+msgstr "Say why this communication will not take place."
+
+msgid "Security awareness campaign"
+msgstr "Security awareness campaign"
+
+msgid "Security commitments, contact in case of incident, changes that concern them."
+msgstr "Security commitments, contact in case of incident, changes that concern them."
+
+msgid "Security committee"
+msgstr "Security committee"
+
+msgid "Show the inactive communications"
+msgstr "Show the inactive communications"
+
+msgid "The communication appears this many days before its due date."
+msgstr "The communication appears this many days before its due date."
+
+msgid "The communication cannot have taken place in the future."
+msgstr "The communication cannot have taken place in the future."
+
+msgid "The communication took place"
+msgstr "The communication took place"
+
+msgid "The following ones are counted from this date."
+msgstr "The following ones are counted from this date."
+
+msgid "The main messages, so that the person who communicates knows what to say."
+msgstr "The main messages, so that the person who communicates knows what to say."
+
+msgid "This communication already has an entry on this date."
+msgstr "This communication already has an entry on this date."
+
+msgid "This communication is not active yet."
+msgstr "This communication is not active yet."
+
+msgid "This communication is not active: no due date is created. Activate it on its form."
+msgstr "This communication is not active: no due date is created. Activate it on its form."
+
+msgid "This person has no profile in the entity of the communication."
+msgstr "This person has no profile in the entity of the communication."
+
+msgid "To make"
+msgstr "To make"
+
+msgid "To make soon: %d"
+msgstr "To make soon: %d"
+
+msgid "To whom and how"
+msgstr "To whom and how"
+
+msgid "Topic"
+msgstr "Topic"
+
+msgid "Training or awareness session"
+msgstr "Training or awareness session"
+
+msgid "Unit of the rhythm"
+msgstr "Unit of the rhythm"
+
+msgid "View the communications to make and made"
+msgstr "View the communications to make and made"
+
+msgid "Website or online portal"
+msgstr "Website or online portal"
+
+msgid "What is communicated"
+msgstr "What is communicated"
+
+msgid "What is communicated about security, to whom, how, by whom and when, with the proof of each communication."
+msgstr "What is communicated about security, to whom, how, by whom and when, with the proof of each communication."
+
+msgid "What to communicate"
+msgstr "What to communicate"
+
+msgid "When active, each communication to make appears %d days before its due date."
+msgstr "When active, each communication to make appears %d days before its due date."
+
+msgid "Where to find the policies in force, what changed, what everyone must apply."
+msgstr "Where to find the policies in force, what changed, what everyone must apply."
+
+msgid "Will not take place"
+msgstr "Will not take place"
+
+msgid "Without a file, only the date and the name of the person show that the communication took place."
+msgstr "Without a file, only the date and the name of the person show that the communication took place."
+
+msgid "Written report"
+msgstr "Written report"
+
+msgid "outside the rhythm"
+msgstr "outside the rhythm"

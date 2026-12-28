@@ -253,6 +253,12 @@
       </details>
     {% endfor %}
   </div>
+  {# Issue #1893 : preuves calculées des tests de résilience (articles 24 à 27). #}
+  {% if dora_testing and (dora_testing.programme or dora_testing.tlpt) %}
+    <div class="card-body border-top">
+      {{ include('@grcmanager/dora/_testing_evidence.html.twig', {evidence: dora_testing}, with_context = false) }}
+    </div>
+  {% endif %}
   {# Mention de source exigée pour la réutilisation des textes EUR-Lex (décision 2011/833/UE). #}
   <div class="card-footer text-muted small">
     <i class="ti ti-license me-1"></i>
@@ -349,6 +355,10 @@
     footer: __('ISO 22301:2019 is protected by copyright: only its clause numbers are used here; summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO.', 'grcmanager'),
   }) }}
 {% endif %}
+{# Issue #1877 : ISO/IEC 27035, gestion des incidents de sécurité. #}
+{% if iso27035 is not null %}
+  {{ include('@grcmanager/referentiels_iso27035_card.html.twig', {card: iso27035}, with_context: false) }}
+{% endif %}
 {# Issue #1810 : ISO/IEC 20000-1, mêmes règles de droits (voir le docblock d'Iso20000CatalogDefaults),
    suivie des preuves calculées sur les objets ITIL de GLPI. #}
 {% if iso20000 is not empty %}
@@ -361,6 +371,14 @@
   {{ include('@grcmanager/_iso20000_glpi_evidence.html.twig', {
     rows: iso20000_evidence, period: iso20000_period, periods: iso20000_periods,
   }) }}
+  {# Issue #1900 : services suivis (disponibilité et capacité) que la personne peut lire. #}
+  {% if service_assurance is not null %}
+    {{ include('@grcmanager/_service_assurance_overview.html.twig', {overview: service_assurance, appliances_url: appliances_url}) }}
+  {% endif %}
+{% endif %}
+{# Issue #1876 : ISO/IEC 27036, relations avec les fournisseurs. #}
+{% if iso27036 is not null %}
+  {{ include('@grcmanager/referentiels_iso27036_card.html.twig', {card: iso27036}, with_context: false) }}
 {% endif %}
 {% if pci_dss is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
@@ -370,6 +388,9 @@
     intro: __('The twelve principal requirements, gathered by objective by this project. The last column links to the modules of this plugin that already help meet them.', 'grcmanager'),
     footer: __('PCI DSS is protected by copyright (PCI Security Standards Council): only its requirement numbers are used here; summaries, grouping and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with the PCI SSC.', 'grcmanager'),
   }) }}
+  {% if pci_tra %}
+    {{ include('@grcmanager/_pci_tra_card.html.twig', {pci_tra: pci_tra}) }}
+  {% endif %}
 {% endif %}
 {% if soc2 is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
@@ -393,6 +414,10 @@
 {% if cra is not null %}
   {{ include('@grcmanager/referentiels_cra_card.html.twig', {cra: cra}) }}
 {% endif %}
+{# Issue #1879 : équipements radio (RED, EN 18031). #}
+{% if red is not null %}
+  {{ include('@grcmanager/referentiels_red_card.html.twig', {red: red}) }}
+{% endif %}
 {# Issue #599 : ReCyF de l'ANSSI, mesures de la transposition française de NIS2. #}
 {% if recyf is not null %}
   {{ include('@grcmanager/referentiels_recyf_card.html.twig', {recyf: recyf}) }}
@@ -408,6 +433,26 @@
 {# Issue #1871 : IEC 62443 (systèmes industriels). #}
 {% if iec62443 is not null %}
   {{ include('@grcmanager/referentiels_iec62443_card.html.twig', {iec62443: iec62443}) }}
+{% endif %}
+{# Issue #1872 : BSI C5 (cloud, Allemagne). #}
+{% if c5 is not null %}
+  {{ include('@grcmanager/referentiels_c5_card.html.twig', {c5: c5}) }}
+{% endif %}
+{# Issue #1874 : ENS (Espagne). #}
+{% if ens is not null %}
+  {{ include('@grcmanager/referentiels_ens_card.html.twig', {ens: ens}) }}
+{% endif %}
+{# Issue #1883 : programme CaRE (établissements de santé). #}
+{% if care is not null %}
+  {{ include('@grcmanager/referentiels_care_card.html.twig', {care: care}) }}
+{% endif %}
+{# Issue #1882 : II 901. #}
+{% if ii901 is not null %}
+  {{ include('@grcmanager/referentiels_ii901_card.html.twig', {ii901: ii901}) }}
+{% endif %}
+{# Issue #1870 : TISAX / VDA ISA (automobile). #}
+{% if tisax is not null %}
+  {{ include('@grcmanager/referentiels_tisax_card.html.twig', {tisax: tisax}) }}
 {% endif %}
 {% if hds is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
@@ -470,6 +515,15 @@
     title: __('ISO/IEC 42001:2023: Artificial intelligence management', 'grcmanager'),
     intro: __('Control groups of Annex A, gathered by theme by this project. The security of AI systems is detailed by ISO/IEC 27090 below. The last column links to the modules of this plugin that already help meet them.', 'grcmanager'),
     footer: __('ISO/IEC 42001:2023 is protected by copyright: only its Annex A group numbers are used here; themes, summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC.', 'grcmanager'),
+  }) }}
+{% endif %}
+{# Issue #1878 : gestion des risques liés à l'IA, mêmes règles de droits (docblock d'Iso23894CatalogDefaults). #}
+{% if iso23894 is not empty %}
+  {{ include('@grcmanager/referentiels_iso_card.html.twig', {
+    card_id: 'iso23894', groups: iso23894, source: iso23894_source, badge_class: 'bg-green-lt',
+    title: __('ISO/IEC 23894:2023: Managing the risks of AI', 'grcmanager'),
+    intro: __('Guidance, not certifiable: a method to assess the risks that ISO/IEC 42001 asks you to manage. The risks of each AI system are linked in the AI risk grid; they stay in the risk register.', 'grcmanager'),
+    footer: __('ISO/IEC 23894:2023 is protected by copyright: only its clause and annex numbers are used here; themes, summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC.', 'grcmanager'),
   }) }}
 {% endif %}
 

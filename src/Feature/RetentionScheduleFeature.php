@@ -1,0 +1,82 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * GLPI GRC Manager plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-grc-manager
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+declare(strict_types=1);
+
+namespace GlpiPlugin\Grcmanager\Feature;
+
+use GlpiPlugin\Grcmanager\DataSubjectRequest;
+use GlpiPlugin\Grcmanager\ProcessingActivity;
+use GlpiPlugin\Grcmanager\RetentionRule;
+
+/**
+ * Issue #1907 : durées de conservation et données GLPI à échéance, sous-page de la rubrique « Vie privée
+ * (RGPD) », aide de la page et cadre de preuve sur la mesure A.5.34.
+ */
+final class RetentionScheduleFeature implements MenuPagesProvider, PageHelpProvider, ControlEvidenceProvider
+{
+    public static function menuPages(): array
+    {
+        return [
+            ProcessingActivity::class => [
+                RetentionRule::class => [
+                    'after'            => DataSubjectRequest::class,
+                    'card_title'       => _n('Data retention period', 'Data retention periods', 2, 'grcmanager'),
+                    'card_description' => __(
+                        'How long each category of data is kept and why, and the GLPI data past its retention period.',
+                        'grcmanager'
+                    ),
+                ],
+            ],
+        ];
+    }
+
+    public static function pageHelp(): array
+    {
+        return [
+            'retentionrule' => [
+                'purpose'   => __(
+                    'Shows how long each category of personal data is kept, the text that justifies it, and the GLPI '
+                        . 'data past this period: closed tickets, disabled accounts, documents of a heading.',
+                    'grcmanager'
+                ),
+                'expected'  => __(
+                    'Set and validate the periods in the plugin configuration, link them to the processing '
+                        . 'activities, then open the list of each line. Record an exception for the data you must '
+                        . 'keep longer. This page is read-only: it never deletes or anonymizes GLPI data.',
+                    'grcmanager'
+                ),
+                'reference' => __('GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34', 'grcmanager'),
+            ],
+        ];
+    }
+
+    public static function controlEvidenceTitle(): string
+    {
+        return _n('Data retention period', 'Data retention periods', 2, 'grcmanager');
+    }
+
+    public static function controlEvidenceTemplate(): string
+    {
+        return '@grcmanager/_retention_evidence.html.twig';
+    }
+
+    public static function controlEvidence(string $code): ?array
+    {
+        return RetentionRule::evidence($code);
+    }
+}

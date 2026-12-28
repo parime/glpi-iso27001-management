@@ -180,6 +180,14 @@
       {% endset %}
       {% set framework_rows = framework_rows|merge({'iso42001': fields.htmlField('', iso42001_html, __('ISO 42001 control groups', 'grcmanager'), {'full_width': true})}) %}
    {% endif %}
+   {# Issue #1878 : articles ISO/IEC 23894 (risques liés à l'IA), correspondance indicative établie par ce projet. #}
+   {% if iso23894|default([]) is not empty %}
+      {% set iso23894_html %}
+         {% for c in iso23894 %}<span class="badge bg-green-lt me-1">ISO 23894 {{ c }}</span>{% endfor %}
+         {{ _self.referentials_hint(__('Indicative mapping made by this project: see', 'grcmanager'), referentials_url) }}
+      {% endset %}
+      {% set framework_rows = framework_rows|merge({'iso23894': fields.htmlField('', iso23894_html, __('ISO 23894 clauses (AI risks)', 'grcmanager'), {'full_width': true})}) %}
+   {% endif %}
    {# Issue #379 : exigences PCI DSS, correspondance indicative établie par ce projet. #}
    {% if pci_dss is not empty %}
       {% set pci_dss_html %}

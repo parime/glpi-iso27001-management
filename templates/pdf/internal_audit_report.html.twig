@@ -120,7 +120,7 @@
 {% if checklist is defined and checklist.rows is not empty %}
   <h2>{{ __('Audit checklist', 'grcmanager') }}</h2>
   <p>{{ __('%1$d of %2$d audited', 'grcmanager')|format(checklist.summary.audited, checklist.summary.total) }}
-    {% for key, label in checklist_results %}{% if checklist.summary.counts[key] > 0 %} | {{ __('%1$s: %2$d', 'grcmanager')|format(label, checklist.summary.counts[key]) }}{% endif %}{% endfor %}</p>
+    {% for key, label in checklist_results %}{% if checklist.summary.counts[key] > 0 %} | {{ __('%1$s: %2$d', 'grcmanager')|format(label, checklist.summary.counts[key]) }}{% endif %}{% endfor %} | {{ __('%1$d of %2$d reviewed', 'grcmanager')|format(checklist.reviewed, checklist.summary.total) }}</p>
   <table class="grcmanager-pdf-table">
     <thead>
       <tr>
@@ -131,6 +131,7 @@
         <th>{{ __('Result', 'grcmanager') }}</th>
         <th>{{ __('Comment', 'grcmanager') }}</th>
         <th>{{ __('Finding', 'grcmanager') }}</th>
+        <th>{{ __('Prepared and reviewed by', 'grcmanager') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -143,6 +144,7 @@
           <td>{{ line.result_label }}</td>
           <td>{{ line.comment|nl2br }}</td>
           <td>{{ line.finding_title }}</td>
+          <td>{% if line.review.preparer %}{{ __('Prepared by %s', 'grcmanager')|format(line.review.preparer) }}{% endif %}{% if line.review.others is not empty %}<br>{{ __('Also filled in by %s', 'grcmanager')|format(line.review.others|join(', ')) }}{% endif %}<br>{% if line.review.reviewed %}{{ __('Reviewed by %1$s on %2$s', 'grcmanager')|format(line.review.reviewer, line.review.date) }}{% else %}{{ __('Not reviewed', 'grcmanager') }}{% endif %}</td>
         </tr>
       {% endfor %}
     </tbody>

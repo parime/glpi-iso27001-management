@@ -1,0 +1,127 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1900 : plan de capacité du service : ressources, mesures, prévision et revue. #}
+<div class="card mb-3" id="grc-service-capacity">
+   <div class="card-header"><h2 class="card-title h3 mb-0"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('4. Capacity plan', 'grcmanager') }}</h2></div>
+   <div class="card-body">
+      <p class="text-muted">{{ __('Expected saturation: the trend line of the measures of the last twelve months, extended to the available capacity. It needs at least 3 measures over at least 30 days.', 'grcmanager') }}</p>
+      {% if can_edit %}
+         <details class="mb-3" {{ resources is empty ? 'open' : '' }}>
+            <summary>{{ __('Add a resource', 'grcmanager') }}</summary>
+            {{ include('@grcmanager/tabs/_service_resource_form.html.twig', {resource: null}) }}
+         </details>
+      {% endif %}
+      {% for r in resources %}
+         {% set state = r.state %}{% set info = capacity_infos[state] %}
+         <section class="border rounded p-3 mb-3" data-grc-resource="{{ r.id }}">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+               <h3 class="h4 mb-0">{{ r.name }}</h3>
+               <span class="text-muted">{{ kinds[r.kind] }}</span>
+               <span class="badge {{ info.class }}" data-grc-state="{{ state }}"><i class="ti {{ info.icon }} me-1" aria-hidden="true"></i>{{ info.label }}</span>
+               {% if r.needs_action and not r.action_text %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Action to plan', 'grcmanager') }}</span>{% endif %}
+            </div>
+            <p class="mb-1">
+               {% if r.used is null %}
+                  {{ __('Capacity: %1$s %2$s. No measure yet.', 'grcmanager')|format(r.capacity_label, r.unit) }}
+               {% else %}
+                  {{ __('%1$s used out of %2$s %3$s (%4$s) on %5$s. Alert threshold: %6$d%%.', 'grcmanager')|format(r.used_label, r.capacity_label, r.unit, r.usage_label, r.measured_on|formatted_date, r.threshold) }}
+               {% endif %}
+            </p>
+            <p class="mb-1"><i class="ti ti-chart-line me-1" aria-hidden="true"></i>
+               {% if r.forecast.status == 'date' %}<strong>{{ __('Expected saturation: %s', 'grcmanager')|format(r.forecast.date|formatted_date) }}</strong>
+               {% elseif r.forecast.status == 'reached' %}<strong>{{ __('The capacity is already reached.', 'grcmanager') }}</strong>
+               {% elseif r.forecast.status == 'stable' %}{{ __('Use is stable or going down: no saturation expected.', 'grcmanager') }}
+               {% elseif r.forecast.status == 'far' %}{{ __('No saturation expected within five years.', 'grcmanager') }}
+               {% else %}<span class="text-muted">{{ __('Not enough measures to estimate a date.', 'grcmanager') }}</span>{% endif %}
+            </p>
+            {% if r.action_text or r.action_date or r.owner %}
+               <p class="mb-1"><strong>{{ __('Planned action', 'grcmanager') }} :</strong> {{ r.action_text|nl2br }}{% if r.action_date %} ({{ r.action_date|formatted_date }}){% endif %}{% if r.owner %} - {{ r.owner }}{% endif %}</p>
+            {% endif %}
+            {{ include('@grcmanager/_service_linked_item.html.twig', {link: r.change, icon: 'ti-clipboard-check'}) }}
+            {{ include('@grcmanager/_service_linked_item.html.twig', {link: r.license, icon: 'ti-license'}) }}
+            {% if can_edit %}
+               <div class="d-flex flex-wrap align-items-end gap-2 mt-2">
+                  <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-2">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                     <input type="hidden" name="id" value="{{ r.id }}">
+                     <div>
+                        <label class="form-label" for="grc-sa-mdate-{{ r.id }}">{{ __('Measured on', 'grcmanager') }}</label>
+                        <input type="date" class="form-control" id="grc-sa-mdate-{{ r.id }}" name="date_measure" value="{{ today }}" max="{{ today }}" required>
+                     </div>
+                     <div>
+                        <label class="form-label" for="grc-sa-used-{{ r.id }}">{{ __('Quantity used', 'grcmanager') }}</label>
+                        <input type="text" inputmode="decimal" class="form-control" id="grc-sa-used-{{ r.id }}" name="used" maxlength="16" required>
+                     </div>
+                     <button type="submit" name="add_measure" value="1" class="btn btn-outline-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add this measure', 'grcmanager') }}</button>
+                  </form>
+                  {% if r.license.name %}
+                     <form method="post" action="{{ action }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                        <input type="hidden" name="id" value="{{ r.id }}">
+                        <button type="submit" name="read_license" value="1" class="btn btn-outline-secondary"><i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ __('Read the GLPI license now', 'grcmanager') }}</button>
+                     </form>
+                  {% endif %}
+               </div>
+            {% endif %}
+            {% if r.measures is not empty %}
+               <details class="mt-2">
+                  <summary>{{ __('Latest measures', 'grcmanager') }}</summary>
+                  <form method="post" action="{{ action }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                     <ul class="mb-0">
+                        {% for m in r.measures %}
+                           <li>{{ m.date|formatted_date }} : {{ m.used }} / {{ m.capacity }}{% if m.automatic %} <span class="text-muted">({{ __('read in GLPI', 'grcmanager') }})</span>{% endif %}
+                              {% if can_purge %}<button type="submit" name="delete_measure" value="{{ m.id }}" class="btn btn-sm btn-ghost-danger" aria-label="{{ __('Delete the measure of %s', 'grcmanager')|format(m.date|formatted_date) }}"><i class="ti ti-trash" aria-hidden="true"></i></button>{% endif %}
+                           </li>
+                        {% endfor %}
+                     </ul>
+                  </form>
+               </details>
+            {% endif %}
+            {% if can_edit %}
+               <details class="mt-2">
+                  <summary>{{ __('Edit the resource and the planned action', 'grcmanager') }}</summary>
+                  {{ include('@grcmanager/tabs/_service_resource_form.html.twig', {resource: r}) }}
+               </details>
+            {% endif %}
+            {% if can_purge %}
+               <form method="post" action="{{ action }}" class="mt-2">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                  <input type="hidden" name="id" value="{{ r.id }}">
+                  <button type="submit" name="delete_capacity" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Delete the resource and its measures', 'grcmanager') }}</button>
+               </form>
+            {% endif %}
+         </section>
+      {% else %}
+         <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No resource in the capacity plan yet.', 'grcmanager') }}</p>
+      {% endfor %}
+      <h3 class="h4"><i class="ti ti-calendar-check me-1" aria-hidden="true"></i>{{ __('Review of the plan', 'grcmanager') }}</h3>
+      {% if review.last %}
+         <p class="mb-1">{{ __('Last review on %1$s by %2$s. Next one: %3$s.', 'grcmanager')|format(review.last|formatted_date, review.author, review.next|formatted_date) }}
+            {% if review.overdue %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-clock-exclamation me-1" aria-hidden="true"></i>{{ __('Overdue', 'grcmanager') }}</span>{% endif %}</p>
+         <p class="mb-2">{{ review.comment|nl2br }}</p>
+      {% else %}
+         <p class="text-muted mb-2">{{ __('This plan has never been reviewed.', 'grcmanager') }}</p>
+      {% endif %}
+      {% if can_edit %}
+         <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+            <label class="form-label" for="grc-sa-review-comment">{{ __('Conclusion of the review', 'grcmanager') }}</label>
+            <textarea class="form-control" id="grc-sa-review-comment" name="review_comment" rows="2" required></textarea>
+            <button type="submit" name="record_review" value="1" class="btn btn-primary mt-2"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Record the review today', 'grcmanager') }}</button>
+         </form>
+      {% endif %}
+   </div>
+</div>

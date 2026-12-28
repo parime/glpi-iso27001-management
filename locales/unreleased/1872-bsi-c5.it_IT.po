@@ -1,0 +1,149 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "BSI C5 criterion"
+msgid_plural "BSI C5 criteria"
+msgstr[0] "Criterio BSI C5"
+msgstr[1] "Criteri BSI C5"
+
+#, php-format
+msgid "%d criterion updated."
+msgid_plural "%d criteria updated."
+msgstr[0] "%d criterio aggiornato."
+msgstr[1] "%d criteri aggiornati."
+
+msgid "Cloud provider: basic criteria"
+msgstr "Fornitore cloud: criteri di base"
+
+msgid "Cloud provider: basic and additional criteria"
+msgstr "Fornitore cloud: criteri di base e aggiuntivi"
+
+msgid "Customer of a cloud service"
+msgstr "Cliente di un servizio cloud"
+
+msgid "Additional criterion"
+msgstr "Criterio aggiuntivo"
+
+msgid "Basic criterion"
+msgstr "Criterio di base"
+
+msgid "Customer side"
+msgstr "Lato cliente"
+
+msgid "A justification is required whenever a criterion is not fully applicable."
+msgstr "È richiesta una giustificazione quando un criterio non è pienamente applicabile."
+
+msgid "Criterion"
+msgstr "Criterio"
+
+msgid "Sub-criteria"
+msgstr "Sottocriteri"
+
+msgid "BSI C5:2026 statement of applicability"
+msgstr "Dichiarazione di applicabilità BSI C5:2026"
+
+#, php-format
+msgid "Role saved; %d criterion record(s) created."
+msgstr "Ruolo salvato; %d scheda/e di criterio create."
+
+msgid "The German reference for secure cloud services: follow each criterion as a provider, or what remains for you to do as a customer."
+msgstr "Il riferimento tedesco per servizi cloud sicuri: segua ogni criterio come fornitore, o ciò che le resta da fare come cliente."
+
+msgid "Follows the BSI C5:2026 criteria for secure cloud services, expected by many customers in Germany. A provider follows the basic criteria, and the additional ones if it chose to; a customer follows what stays on its side."
+msgstr "Segue i criteri BSI C5:2026 per servizi cloud sicuri, attesi da molti clienti in Germania. Un fornitore segue i criteri di base, e quelli aggiuntivi se lo ha scelto; un cliente segue ciò che resta a suo carico."
+
+msgid "Open the official catalogue next to this page: it holds the full criteria. Choose a status for each line and save. Click a number to name an owner, set a due date, attach the evidence or justify that the criterion does not apply."
+msgstr "Apra il catalogo ufficiale accanto a questa pagina: contiene i criteri completi. Scelga uno stato per ogni riga e salvi. Faccia clic su un numero per nominare un responsabile, fissare una scadenza, allegare le prove o giustificare che il criterio non si applica."
+
+msgid "BSI, criteria catalogue C5:2026"
+msgstr "BSI, catalogo di criteri C5:2026"
+
+msgid "BSI C5: implementation rate (%)"
+msgstr "BSI C5: tasso di attuazione (%)"
+
+msgid "Open the BSI C5 register"
+msgstr "Aprire il registro BSI C5"
+
+#, php-format
+msgid "Only the criterion numbers come from the BSI catalogue (C5:2026, version %s). Titles and mappings are written by this project, which is not affiliated with the BSI; only the official text is authentic."
+msgstr "Solo i numeri dei criteri provengono dal catalogo del BSI (C5:2026, versione %s). Titoli e corrispondenze sono scritti da questo progetto, che non è affiliato al BSI; fa fede solo il testo ufficiale."
+
+msgid "Official catalogue"
+msgstr "Catalogo ufficiale"
+
+msgid "BSI C5:2026 register"
+msgstr "Registro BSI C5:2026"
+
+msgid "Choose the role of the entities"
+msgstr "Scegliere il ruolo delle entità"
+
+msgid "No entity has a BSI C5 register yet. In the plugin configuration, say which entities provide or use a cloud service: their register is then created."
+msgstr "Nessuna entità ha ancora un registro BSI C5. Nella configurazione del plugin, indichi quali entità forniscono o usano un servizio cloud: il loro registro viene allora creato."
+
+msgid "Statement of applicability (PDF)"
+msgstr "Dichiarazione di applicabilità (PDF)"
+
+msgid "This follow-up prepares an audit; only an independent auditor can issue a C5 report."
+msgstr "Questo monitoraggio prepara un audit; solo un auditor indipendente può rilasciare un rapporto C5."
+
+#, php-format
+msgid "%1$d of %2$d implemented"
+msgstr "%1$d di %2$d attuati"
+
+#, php-format
+msgid "Status of criterion %s"
+msgstr "Stato del criterio %s"
+
+msgid "Save all the statuses"
+msgstr "Salvare tutti gli stati"
+
+#, php-format
+msgid "Read in the official catalogue: %s"
+msgstr "Da leggere nel catalogo ufficiale: %s"
+
+#, php-format
+msgid "Read in the official catalogue: %s, information for the customer"
+msgstr "Da leggere nel catalogo ufficiale: %s, informazioni per il cliente"
+
+#, php-format
+msgid "This criterion is not followed with the current role of the entity (%s). It is kept in case the role changes."
+msgstr "Questo criterio non è seguito con il ruolo attuale dell’entità (%s). È conservato nel caso in cui il ruolo cambi."
+
+msgid "Required when the criterion is not fully applicable. It appears in the statement of applicability."
+msgstr "Obbligatoria quando il criterio non è pienamente applicabile. Compare nella dichiarazione di applicabilità."
+
+msgid "Related controls"
+msgstr "Controlli correlati"
+
+msgid "Back to the BSI C5 register"
+msgstr "Torna al registro BSI C5"
+
+msgid "BSI C5: role of each entity"
+msgstr "BSI C5: ruolo di ogni entità"
+
+msgid "Choose whether each GLPI entity provides a cloud service or uses one. Its register is created right away; sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered."
+msgstr "Scelga se ogni entità GLPI fornisce un servizio cloud o ne usa uno. Il suo registro viene creato subito; le sottoentità senza scelta seguono l’entità superiore. Cambiare o togliere una scelta non cancella mai quanto inserito."
+
+msgid "Provider: the basic criteria are the minimum. Add the additional criteria if your customers need more protection."
+msgstr "Fornitore: i criteri di base sono il minimo. Aggiunga i criteri aggiuntivi se i suoi clienti hanno bisogno di maggiore protezione."
+
+msgid "Customer: only what stays on your side when your provider follows C5."
+msgstr "Cliente: solo ciò che resta a suo carico quando il fornitore segue C5."
+
+msgid "Not followed (or follows its parent)"
+msgstr "Non seguito (o segue l’entità superiore)"
+
+msgid "BSI C5:2026: security of cloud services (Germany)"
+msgstr "BSI C5:2026: sicurezza dei servizi cloud (Germania)"
+
+msgid "Each criterion has its own record in the register of the entity. The controls on the right are an indicative mapping to ISO 27001 Annex A."
+msgstr "Ogni criterio ha la propria scheda nel registro dell’entità. I controlli a destra sono una corrispondenza indicativa con l’Allegato A della ISO 27001."
+
+#, php-format
+msgid "%1$s: %2$d records"
+msgstr "%1$s: %2$d schede"
+
+msgid "Cloud services on the German market (BSI criteria catalogue): a register with one record per criterion, for the GLPI entities that provide or use cloud services, chosen below. Disabled by default."
+msgstr "Servizi cloud sul mercato tedesco (catalogo di criteri del BSI): un registro con una scheda per criterio, per le entità GLPI che forniscono o usano servizi cloud, scelte più in basso. Disattivato per impostazione predefinita."

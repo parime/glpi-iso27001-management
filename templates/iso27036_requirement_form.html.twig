@@ -1,0 +1,66 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1876 : fiche d'un point ISO/IEC 27036 (Iso27036Requirement::showForm()). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+  {% set wide = {'full_width': true} %}
+  {% set point_html %}
+    <span class="badge bg-blue-subtle text-blue-emphasis">{{ reference }}</span>
+    <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ theme }}</span>
+    <strong>{{ title }}</strong>
+    <div class="mt-1"><a href="{{ register_url }}" class="text-decoration-underline"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the register', 'grcmanager') }}</a></div>
+  {% endset %}
+  {{ fields.htmlField('', point_html, __('Point to follow', 'grcmanager'), wide) }}
+  {% if suppliers is not null %}
+    {% set suppliers_html %}
+      <div id="grc-iso27036-step-totals">{{ __('In place for %1$d of %2$d suppliers followed, not applicable for %3$d.', 'grcmanager')|format(suppliers.met, suppliers.total, suppliers.na) }}
+        <a href="{{ register_url }}#grc-iso27036-suppliers" class="text-decoration-underline">{{ __('Where each supplier stands', 'grcmanager') }}</a></div>
+    {% endset %}
+    {{ fields.htmlField('', suppliers_html, __('Suppliers', 'grcmanager'), wide) }}
+  {% endif %}
+  {% if screens is not empty %}
+    {% set screens_html %}
+      {% for screen in screens %}<a href="{{ screen.url }}" class="btn btn-sm btn-outline-secondary me-1 mb-1">{{ screen.label }}</a>{% endfor %}
+    {% endset %}
+    {{ fields.htmlField('', screens_html, __('Where to work on it', 'grcmanager'), wide) }}
+  {% endif %}
+
+  {{ fields.dropdownArrayField('applicability', item.fields['applicability'], applicabilities, __('Applicability', 'grcmanager')) }}
+  {{ fields.dropdownArrayField('implementation_status', item.fields['implementation_status'], statuses, __('Implementation status', 'grcmanager')) }}
+  {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), wide|merge({
+    'add_field_html': hints.hint(__('Required when the point does not fully apply.', 'grcmanager')),
+  })) }}
+  {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {'right': 'all'}) }}
+  {{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+  {{ fields.textareaField('comment', item.fields['comment'], __('Notes', 'grcmanager'), wide|merge({
+    'add_field_html': hints.hint(__('Attach your evidence in the Documents tab: the assessment by framework counts it.', 'grcmanager')),
+  })) }}
+
+  {% if related is not empty %}
+    {% set related_html %}
+      {% for reference in related %}
+        <div>{% if reference.url %}<a href="{{ reference.url }}" class="text-decoration-underline">{{ reference.label }}</a>{% else %}{{ reference.label }}{% endif %}</div>
+      {% endfor %}
+    {% endset %}
+    {{ fields.htmlField('', related_html, __('Related references', 'grcmanager'), wide|merge({
+      'add_field_html': hints.hint(__('Indicative mapping made by this project.', 'grcmanager')),
+    })) }}
+  {% endif %}
+  {% set source_html %}<span class="text-muted small">{{ include('@grcmanager/_iso27036_source.html.twig', {sources: sources}, with_context: false) }}</span>{% endset %}
+  {{ fields.htmlField('', source_html, __('Official reference', 'grcmanager'), wide) }}
+{% endblock %}

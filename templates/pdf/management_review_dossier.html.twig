@@ -115,6 +115,34 @@
       <td><span class="num">{{ d.climate ? __('Yes', 'grcmanager') : __('No', 'grcmanager') }}</span>{{ __('Climate change question answered', 'grcmanager') }}</td>
     </tr></table>
 
+  {% elseif s.key == 'regulatory_watch' %}
+    {# Issue #1869 : veille réglementaire (mesure A.5.31, exigence 4.2). #}
+    <table class="kpis"><tr>
+      <td><span class="num">{{ d.summary.total }}</span>{{ __('Recorded during the period', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.summary.applicable }}</span>{{ __('Applicable', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.summary.on_time_rate is null ? '-' : d.summary.on_time_rate ~ ' %' }}</span>{{ __('Qualified in time', 'grcmanager') }}</td>
+      <td><span class="num {{ d.summary.overdue > 0 ? 'num-bad' }}">{{ d.summary.to_qualify }}</span>{{ __('To qualify', 'grcmanager') }}</td>
+      <td><span class="num {{ d.summary.late_tasks > 0 ? 'num-bad' }}">{{ d.summary.open_tasks }}</span>{{ __('Open actions', 'grcmanager') }}</td>
+    </tr></table>
+    {% if d.changes is empty %}
+      <p class="muted">{{ __('No regulatory change was recorded during the period or is still in progress.', 'grcmanager') }}</p>
+    {% else %}
+      <table class="grcmanager-pdf-table">
+        <thead><tr><th>{{ _n('Regulatory change', 'Regulatory changes', 1, 'grcmanager') }}</th><th>{{ __('Text concerned', 'grcmanager') }}</th><th>{{ __('Applies from', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th><th>{{ __('Open actions', 'grcmanager') }}</th></tr></thead>
+        <tbody>
+          {% for c in d.changes %}
+            <tr>
+              <td>{{ c.name }}</td>
+              <td>{{ c.reference ?: '-' }}</td>
+              <td class="nowrap">{{ c.application ?: '-' }}</td>
+              <td>{{ c.status }}{% if c.overdue %}<br>{{ m.pill(__('Overdue', 'grcmanager'), 'bad') }}{% endif %}</td>
+              <td>{{ c.tasks_open }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+
   {% elseif s.key == 'isms_changes' %}
     {# Issue #1864 : modifications du SMSI (exigence 6.3). #}
     <table class="kpis"><tr>
@@ -282,6 +310,32 @@
         {% if d.review_state == 'overdue' %}{{ m.pill(__('Review overdue', 'grcmanager'), 'bad') }}{% elseif d.review_state == 'soon' %}{{ m.pill(__('Review soon', 'grcmanager'), 'warn') }}{% endif %}
       </p>
     {% endif %}
+
+  {% elseif s.key == 'resources' %}
+    {# Issue #1865 : ressources du SMSI (exigence 7.1). #}
+    <p>{{ __('Budget year: %s', 'grcmanager')|format(d.year_label) }}
+      {% if d.budget_defined %}{{ m.pill(__('Budget granted', 'grcmanager'), 'ok') }}{% else %}{{ m.pill(__('No budget entered', 'grcmanager'), 'warn') }}{% endif %}
+      {% if d.overload %}{{ m.pill(__('Not enough staff for the planned effort', 'grcmanager'), 'bad') }}{% endif %}
+      {% if d.amounts and d.amounts.overrun %}{{ m.pill(__('Budget exceeded', 'grcmanager'), 'bad') }}{% endif %}
+    </p>
+    {% if d.amounts %}
+      <table class="kpis"><tr>
+        <td><span class="num">{{ d.amounts.budget ?: '-' }}</span>{{ __('Budget granted', 'grcmanager') }}</td>
+        <td><span class="num">{{ d.amounts.spent }}</span>{{ __('Spent', 'grcmanager') }}</td>
+        <td><span class="num">{{ d.amounts.committed }}</span>{{ __('Committed', 'grcmanager') }}</td>
+        <td><span class="num {{ d.amounts.overrun ? 'num-bad' }}">{{ d.amounts.remaining ?: '-' }}</span>{{ __('Available', 'grcmanager') }}</td>
+        <td><span class="num">{{ d.amounts.requested }}</span>{{ __('Awaiting funding', 'grcmanager') }}</td>
+      </tr></table>
+    {% else %}
+      <p class="muted">{{ __('The amounts are not included in this file.', 'grcmanager') }}</p>
+    {% endif %}
+    <table class="kpis"><tr>
+      <td><span class="num">{{ d.internal ?: '-' }}</span>{{ __('Internal staff (FTE)', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.contractor ?: '-' }}</span>{{ __('Contractors (FTE)', 'grcmanager') }}</td>
+      <td><span class="num {{ d.overload ? 'num-bad' }}">{{ d.effort }}{{ d.capacity_days ? ' / ' ~ d.capacity_days }}</span>{{ __('Planned effort (days)', 'grcmanager') }}</td>
+      <td><span class="num {{ d.unfunded > 0 ? 'num-bad' }}">{{ d.unfunded }}</span>{{ __('Not funded', 'grcmanager') }}</td>
+      <td><span class="num {{ d.uncosted > 0 ? 'num-bad' }}">{{ d.uncosted }}</span>{{ __('Cost missing', 'grcmanager') }}</td>
+    </tr></table>
 
   {% elseif s.key == 'improvement' %}
     <table class="kpis"><tr>

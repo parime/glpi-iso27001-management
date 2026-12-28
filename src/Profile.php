@@ -253,6 +253,16 @@ class Profile extends CommonGLPI
                 'field'    => TrainingResultsPrivacy::RIGHT,
             ],
             [
+                // Issue #1865 : montants du SMSI (budget, coûts des actions et des mesures). Sans ce
+                // droit, la page des ressources ne montre que les effectifs, la charge et les états.
+                'rights'   => [
+                    READ   => __('Read'),
+                    UPDATE => __('Update'),
+                ],
+                'label'    => __('ISMS budget (amounts of the budget, actions and controls)', 'grcmanager'),
+                'field'    => IsmsResources::BUDGET_RIGHT,
+            ],
+            [
                 // Issue #1441 : registre du canal d'alerte anonyme. Accordé à aucun profil par défaut,
                 // Super-Admin compris : seulement aux personnes chargées de traiter les signalements.
                 'rights'   => [
@@ -263,6 +273,18 @@ class Profile extends CommonGLPI
                 'label'    => __('Alert channel reports (anonymous whistleblowing)', 'grcmanager'),
                 'field'    => WhistleblowReport::RIGHTNAME,
             ],
+            // Issue #1893 : TLPT (DORA), à la seule équipe chargée du contrôle. Le droit n'existe qu'une fois
+            // l'établissement déclaré désigné (configuration du plugin, onglet Référentiels).
+            ...(DoraTestingConfig::tlptEnabled() ? [[
+                'rights'   => [
+                    READ   => __('Read'),
+                    UPDATE => __('Update'),
+                    CREATE => __('Create'),
+                    PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
+                ],
+                'label'    => __('Threat-led penetration tests (DORA), confidential', 'grcmanager'),
+                'field'    => DoraTlpt::RIGHTNAME,
+            ]] : []),
             [
                 'itemtype' => PluginGrcmanagerSecurityIncident::class,
                 'label'    => PluginGrcmanagerSecurityIncident::getTypeName(Session::getPluralNumber()),

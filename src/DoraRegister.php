@@ -851,6 +851,8 @@ class DoraRegister extends CommonGLPI
     {
         global $DB;
 
+        // Issue #1893 : fonctions testées et prestataires des tests de résilience.
+        DoraTestLinks::forget($item);
         $id = (int) $item->getID();
         if ($item instanceof Contract && $DB->tableExists(DoraArrangement::getTable())) {
             DoraArrangement::exclude($id);

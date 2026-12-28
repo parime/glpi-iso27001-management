@@ -194,14 +194,43 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AcnRequirement::class;
     // Issue #599 : documents et preuves d'une mesure du ReCyF (procédures, plans, comptes rendus).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RecyfRequirement::class;
+    // Issue #1874 : preuves d'une mesure ENS (Espagne).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\EnsRequirement::class;
+    // Issue #1882 : preuves (non Diffusion Restreinte) d'une règle II 901.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Ii901Requirement::class;
     // Issue #1255 : documents et preuves d'une exigence NIS2 Portugal (DL n.º 125/2025).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
     // Issue #1871 : preuves d'une exigence IEC 62443.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Iec62443Requirement::class;
+    // Issue #1872 : preuves d'un critère BSI C5.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\C5Requirement::class;
+    // Issue #1883 : preuves d'un objectif du programme CaRE (rapports, attestations, comptes rendus).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CareObjective::class;
+    // Issue #1870 : preuves d'une question TISAX / VDA ISA.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\TisaxRequirement::class;
+    // Issue #1877 : preuves d'un point ISO/IEC 27035.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Iso27035Requirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
+    // Issue #1892 : preuves d'un modèle (rapport de validation, licence) et d'un jeu de données d'IA.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiModel::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiDataset::class;
+    // Issue #1867 : certificat, rapport ou attestation joint à une pièce de sécurité d'un fournisseur.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\SupplierCertification::class;
     // Issue #1809 : preuves d'un produit du Cyber Resilience Act (analyse de risque, tests, politique).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CraProduct::class;
+    // Issue #1903 : preuves d'une analyse de risque ciblée de PCI DSS (matrice de contrôle, tests, analyse signée).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\PciTra::class;
+    // Issue #1876 : preuves d'un point ISO/IEC 27036.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Iso27036Requirement::class;
+    // Issue #1893 : rapports des tests de résilience (DORA), attestation d'un TLPT ; réservés aux lecteurs de
+    // la fiche (RestrictedDocument::onDocumentItemAdd()).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\DoraTest::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\DoraTlpt::class;
+    // Issue #1901 : accord signé, pièces d'un rapport de service, compte rendu signé d'une revue.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\ServiceAgreement::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\ServiceReport::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\ServiceReview::class;
     // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
     // Issue #547 : dossier d'homologation figé, décision signée sur papier, pièces du dossier.
@@ -213,6 +242,8 @@ function plugin_init_grcmanager(): void
     // Issue #140 : pièces d'un audit interne et de ses constats.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Audit::class;
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Nonconformity::class;
+    // Issue #1866 : preuves d'une communication réalisée (compte rendu, courriel, support).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsCommunicationOccurrence::class;
     // Issue #1864 : pièces d'une modification du SMSI (étude, décision, plan de transition).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsChange::class;
     // Issue #113 : preuves des exigences du SMSI, même mécanisme.
@@ -237,6 +268,9 @@ function plugin_init_grcmanager(): void
     // réservées au droit du registre des traitements (RestrictedDocument::onDocumentItemAdd()).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\TransferAssessment::class;
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\SubProcessor::class;
+    // Issue #1899 : pièces d'une communication de données (demande de l'autorité, accusé de réception),
+    // réservées au même droit (RestrictedDocument::onDocumentItemAdd()).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\DataDisclosure::class;
     // Echeances de conformite dans le planning GLPI de chaque responsable (lecture seule).
     $CFG_GLPI['planning_types'][] = \GlpiPlugin\Grcmanager\ComplianceEvent::class;
 
@@ -310,6 +344,8 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ApprovedApplication::class, [
         'addtabon' => [Appliance::class, Preference::class],
     ]);
+    // Issue #1900 : onglet « Disponibilité et capacité » des applications (services, ISO/IEC 20000-1).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ServiceAssurance::class, ['addtabon' => [Appliance::class]]);
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ReleaseValidation::class, ['addtabon' => [Change::class]]);
 
     // Issue #145 : onglet « Validités des preuves » sur les éléments dont les documents prouvent
@@ -349,6 +385,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig::SECURED,
         // Issue #850 : secret du client d'API de CrowdStrike Falcon.
         \GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig::SECURED,
+        // Issue #1918 : clé d'API de Trend Vision One.
+        \GlpiPlugin\Grcmanager\Services\Incident\TrendVisionOneConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,
@@ -384,6 +422,10 @@ function plugin_init_grcmanager(): void
 
     // Issue #169 : onglet « Rapport post-incident » sur les incidents de sécurité.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SecurityIncidentPostMortem::class, [
+        'addtabon' => [PluginGrcmanagerSecurityIncident::class],
+    ]);
+    // Issue #1894 : onglet « Classification DORA » sur les incidents de sécurité (référentiel DORA activé).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\DoraClassification::class, [
         'addtabon' => [PluginGrcmanagerSecurityIncident::class],
     ]);
     // Issue #843 : onglet « Contrôleur de gestion » sur les ordinateurs (iLO, iDRAC, XClarity, IPMI),
@@ -443,6 +485,11 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\DataBreach::class, [
         'addtabon' => [PluginGrcmanagerSecurityIncident::class],
     ]);
+    // Issue #1899 : onglet « Communications de données » du ticket (demande d'une autorité), pour les
+    // seuls profils qui ont le droit « Protection des données personnelles ».
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\DataDisclosure::class, [
+        'addtabon' => ['Ticket'],
+    ]);
     // Issue #771 : onglet « Contacts officiels » des incidents et des violations de données.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\OfficialContact::class, [
         'addtabon' => [PluginGrcmanagerSecurityIncident::class, \GlpiPlugin\Grcmanager\DataBreach::class],
@@ -463,6 +510,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ContinuityPlan::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\BusinessProcess::class],
     ]);
+    // Issue #1897 : onglet « Alertes de crise » des plans de continuité.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\CrisisAlert::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\ContinuityPlan::class],
+    ]);
     // Issue #185 : onglet « Cellule de crise » de l'incident.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CrisisExercise::class, [
         'addtabon' => [PluginGrcmanagerSecurityIncident::class],
@@ -481,6 +532,11 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTreatmentItem::class, [
         'addtabon' => ['Project', \GlpiPlugin\Grcmanager\Policy::class],
     ]);
+    // Issue #1869 : onglet « Veille réglementaire » d'une obligation ; pièces d'une évolution réglementaire.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RegulatoryChange::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\ComplianceObligation::class],
+    ]);
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RegulatoryChange::class;
     // Issue #1868 : onglet « Sécurité » de la fiche Projet (mesure A.5.8).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ProjectSecurity::class, ['addtabon' => ['Project']]);
 
@@ -503,6 +559,11 @@ function plugin_init_grcmanager(): void
     ]);
     Plugin::registerClass(\GlpiPlugin\Grcmanager\BusinessDataItem::class, [
         'addtabon' => \GlpiPlugin\Grcmanager\BusinessDataItem::getItemtypes(),
+    ]);
+
+    // Issue #1896 : onglet « Ressources de reprise » du processus (niveau minimal d'activité, ressources).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RecoveryResource::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\BusinessProcess::class],
     ]);
 
     // Issue #540 : onglet « Registre DORA » des fournisseurs (prestataires TIC), des contrats (accords
@@ -629,6 +690,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskFinancialEstimate::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
+    // Issue #1865 : onglet « Ressources » du risque (coût et charge de ses actions) et de la mesure.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\IsmsResourceTab::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, \GlpiPlugin\Grcmanager\Control::class],
+    ]);
     // Issue #880 : onglet « MITRE ATLAS » du risque (affiché si le catalogue est activé).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskAtlasTechnique::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
@@ -695,12 +760,18 @@ function plugin_init_grcmanager(): void
         // Issue #540 : un contrat supprimé définitivement quitte le registre DORA (les fournisseurs
         // passent par les rappels ci-dessous, qui oublient aussi leurs champs DORA).
         'Contract'                              => 'plugin_grcmanager_forget_dora_item',
+        // Issue #1889 : un système d'IA supprimé définitivement emporte ses évaluations d'impact.
+        \GlpiPlugin\Grcmanager\AiSystem::class  => 'plugin_grcmanager_forget_ai_system',
         // Issue #777 : un changement supprimé définitivement emporte sa validation de mise en production.
         'Change'                                => 'plugin_grcmanager_forget_release_validation',
         // Issue #1826 : un utilisateur supprimé définitivement emporte son journal de consultation
         // des politiques (données personnelles).
         'User'                                  => 'plugin_grcmanager_forget_user',
     ];
+    // Issue #1878 : la grille des risques part avec son système d'IA. Rappel AVANT suppression : le rappel
+    // ITEM_PURGE n'accepte qu'une fonction par type d'objet.
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_PURGE]['grcmanager'][\GlpiPlugin\Grcmanager\AiSystem::class]
+        = 'plugin_grcmanager_forget_ai_system_risks';
     // Issue #1200 : un projet supprimé définitivement quitte les plans de traitement des risques
     // (les textes de la bibliothèque passent par Policy::cleanDBonPurge()).
     $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager']['Project'] = 'plugin_grcmanager_forget_treatment_item';
@@ -735,6 +806,11 @@ function plugin_init_grcmanager(): void
     // celui des documents, qui oublie lui-même le lien).
     foreach (\GlpiPlugin\Grcmanager\EntrustedProperty::ITEMTYPES as $entrustedItemtype) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$entrustedItemtype] ??= 'plugin_grcmanager_forget_quality_item';
+    }
+    // Issue #1896 : une équipe ou un site de repli supprimé définitivement n'est plus une ressource de reprise.
+    foreach (['Group', 'Location'] as $recoveryItemtype) {
+        $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$recoveryItemtype]
+            ??= 'plugin_grcmanager_forget_recovery_resource';
     }
     // Rapports générés (audit, revue des accès, post-incident, cellule de crise) : lisibles par
     // les seules personnes qui lisent leur objet source, voir \GlpiPlugin\Grcmanager\RestrictedDocument.

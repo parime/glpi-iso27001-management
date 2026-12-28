@@ -61,10 +61,11 @@ final class IsmsClauseCatalog
         '6.2'   => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\Objective'],
         // Issue #1864 : registre des modifications du SMSI (planification, analyse d'impact).
         '6.3'   => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\IsmsChange'],
-        '7.1'   => ['clause' => '7', 'module' => null],
+        '7.1'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\IsmsResources'],
         '7.2'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Training'],
         '7.3'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Training'],
-        '7.4'   => ['clause' => '7', 'module' => null],
+        // Issue #1866 : plan de communication.
+        '7.4'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\IsmsCommunication'],
         '7.5.1' => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Policy'],
         '7.5.2' => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Policy'],
         '7.5.3' => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Policy'],

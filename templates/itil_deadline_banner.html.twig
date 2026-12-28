@@ -51,13 +51,15 @@
 {# Bandeaux : bleu, puis orange quand moins d'un quart du délai reste, puis rouge une fois
    dépassée ; lien vers la section « Notifications réglementaires » où se saisit la date. #}
 {% for d in banners %}
-  <div class="alert {{ d.status == 'overdue' ? 'alert-danger' : (d.status == 'due_soon' ? 'alert-warning' : 'alert-info') }} d-flex align-items-start gap-2 py-2 px-3 mb-2" role="status">
+  <div class="alert {{ d.status in ['overdue', 'immediate'] ? 'alert-danger' : (d.status == 'due_soon' ? 'alert-warning' : 'alert-info') }} d-flex align-items-start gap-2 py-2 px-3 mb-2" role="status">
     <i class="ti {{ d.status == 'overdue' ? 'ti-alarm-off' : 'ti-alarm' }} fs-3"></i>
     <div class="flex-grow-1">
       <div class="fw-bold">{{ d.label }}</div>
       <div class="small">
         {% if d.status == 'overdue' %}
           {{ __('Overdue since %s', 'grcmanager')|format(d.due|formatted_datetime) }}
+        {% elseif d.status == 'immediate' %}
+          {{ __('To do immediately (detected on %s)', 'grcmanager')|format(d.due|formatted_datetime) }}
         {% else %}
           {{ __('Due no later than %1$s (%2$d h left)', 'grcmanager')|format(d.due|formatted_datetime, d.hours_left) }}
         {% endif %}

@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1877 : points ISO/IEC 27035 reliés à une mesure de l'Annexe A. Reçoit « evidence »
+   (Iso27035Requirement::evidence()), affiché par control_form.html.twig. #}
+<div id="grc-iso27035-evidence">
+   <ul class="list-unstyled mb-2">
+      {% for line in evidence.lines %}
+         <li class="mb-1">
+            <a href="{{ line.url }}" class="fw-bold me-1">{{ line.reference }}</a>{{ line.title }}
+            {{ include('@grcmanager/_iso27035_status.html.twig', {line: line}, with_context: false) }}
+         </li>
+      {% endfor %}
+   </ul>
+   <a href="{{ evidence.url }}">{{ __('Open the ISO/IEC 27035 register', 'grcmanager') }}</a>
+</div>

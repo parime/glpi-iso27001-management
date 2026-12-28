@@ -60,8 +60,9 @@ final class AiActCatalogDefaults
 
     /** Modules du plugin qu'un article peut citer (liens résolus par front/referentiels.php). */
     public const MODULES = [
+        'aiimpact',
         'trainings', 'riskcatalog', 'risks', 'processing', 'dpia', 'incidents', 'suppliers', 'policies',
-        'aitools',
+        'aitools', 'ailiteracy',
     ];
 
     /**
@@ -87,7 +88,7 @@ final class AiActCatalogDefaults
                 . 'dal 2026).',
             'applies'  => '2025-02-02',
             'annex_a'  => ['A.6.3', 'A.5.2'],
-            'modules'  => ['trainings'],
+            'modules'  => ['trainings', 'ailiteracy'],
         ],
         '5' => [
             'role'     => 'all',
@@ -165,7 +166,7 @@ final class AiActCatalogDefaults
                 . 'sui diritti fondamentali prima della messa in servizio (completa la DPIA).',
             'applies'  => '2027-12-02',
             'annex_a'  => ['A.5.34'],
-            'modules'  => ['dpia'],
+            'modules'  => ['aiimpact', 'dpia'],
         ],
         '9' => [
             'role'     => 'provider',

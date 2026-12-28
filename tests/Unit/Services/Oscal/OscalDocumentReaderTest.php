@@ -75,8 +75,9 @@ final class OscalDocumentReaderTest extends TestCase
         );
         self::assertSame(['ac-9', 'ac-9.1', 'ac-12', 'ac-12.2'], array_keys($rows));
         self::assertSame('ac-9', $rows['ac-9.1']['oscal_parent']);
-        // Paramètre inséré dans le texte : même écriture qu'en JSON.
-        self::assertStringContainsString('{{ insert: param,', $rows['ac-12']['description']);
+        // Issue #1873 : paramètre inséré dans le texte, remplacé par son libellé (aucune valeur fixée).
+        self::assertStringNotContainsString('{{', $rows['ac-12']['description']);
+        self::assertStringContainsString('[conditions or trigger events]', $rows['ac-12']['description']);
     }
 
     /**

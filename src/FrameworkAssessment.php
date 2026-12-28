@@ -225,8 +225,13 @@ class FrameworkAssessment extends CommonGLPI
                     + FrameworkAssessmentRules::assessMeasures([]);
                 continue;
             }
+            $measures = self::mappedMeasures($catalog, $controls);
+            if ($key === FrameworkSelection::AI_ACT) {
+                // Issue #1890 : obligations suivies sur la fiche de chaque système d'IA à haut risque.
+                $measures = array_merge($measures, AiSystemObligation::measures($today));
+            }
             $builtin[$label] = ['key' => $key, 'basis' => self::BASIS_MAPPED, 'measures' => count($catalog)]
-                + FrameworkAssessmentRules::assessMeasures(self::mappedMeasures($catalog, $controls));
+                + FrameworkAssessmentRules::assessMeasures($measures);
         }
         $acn = self::acnMeasures($today);
         if ($acn !== null) {
@@ -242,6 +247,45 @@ class FrameworkAssessment extends CommonGLPI
                 'key'   => FrameworkSelection::DL125_PT,
                 'basis' => self::BASIS_OWN,
             ] + FrameworkAssessmentRules::assessMeasures($dl125);
+        }
+
+        // Issue #1872 : registre BSI C5, évalué sur ses propres critères.
+        $c5Documents = self::documentValidities(C5Requirement::class);
+        $c5 = C5Requirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($c5Documents[$id] ?? [], $today)
+        );
+        if ($c5 !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::BSI_C5]] = [
+                'key'   => FrameworkSelection::BSI_C5,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($c5);
+        }
+
+        // Issue #1870 : registre TISAX / VDA ISA, évalué sur ses propres questions.
+        $tisaxDocuments = self::documentValidities(TisaxRequirement::class);
+        $tisax = TisaxRequirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($tisaxDocuments[$id] ?? [], $today)
+        );
+        if ($tisax !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::TISAX]] = [
+                'key'   => FrameworkSelection::TISAX,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($tisax);
+        }
+
+        // Issue #1877 : registre ISO/IEC 27035, évalué sur ses propres points.
+        $incidentDocuments = self::documentValidities(Iso27035Requirement::class);
+        $iso27035 = Iso27035Requirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus(
+                $incidentDocuments[$id] ?? [],
+                $today
+            )
+        );
+        if ($iso27035 !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::ISO27035]] = [
+                'key'   => FrameworkSelection::ISO27035,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($iso27035);
         }
 
         // Issue #1809 : Cyber Resilience Act, exigences de l'Annexe I évaluées pour chaque produit.
@@ -263,6 +307,62 @@ class FrameworkAssessment extends CommonGLPI
                 'key'   => FrameworkSelection::IEC62443,
                 'basis' => self::BASIS_OWN,
             ] + FrameworkAssessmentRules::assessMeasures($iec);
+        }
+
+        // Issue #1874 : registre ENS (Espagne), évalué sur ses propres mesures.
+        $ensDocuments = self::documentValidities(EnsRequirement::class);
+        $ens = EnsRequirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($ensDocuments[$id] ?? [], $today)
+        );
+        if ($ens !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::ENS_ES]] = [
+                'key'   => FrameworkSelection::ENS_ES,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($ens);
+        }
+
+        // Issue #1883 : registre du programme CaRE, évalué sur ses propres objectifs.
+        $careDocuments = self::documentValidities(CareObjective::class);
+        $care = CareObjective::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($careDocuments[$id] ?? [], $today)
+        );
+        if ($care !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::CARE]] = [
+                'key'   => FrameworkSelection::CARE,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($care);
+        }
+
+        // Issue #1882 : II 901, une mesure par règle et par système suivi.
+        $documents = self::documentValidities(Ii901Requirement::class);
+        $ii901 = Ii901Requirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($documents[$id] ?? [], $today)
+        );
+        if ($ii901 !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::II901]] = [
+                'key'   => FrameworkSelection::II901,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($ii901);
+        }
+
+        // Issue #1876 : registre ISO/IEC 27036, évalué sur ses propres points.
+        $supplierDocuments = Iso27036Requirement::canView() ? self::documentValidities(Iso27036Requirement::class) : [];
+        $iso27036 = Iso27036Register::assessmentMeasures(static fn (int $id): string
+            => FrameworkAssessmentRules::evidenceStatus($supplierDocuments[$id] ?? [], $today));
+        if ($iso27036 !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::ISO27036]] = [
+                'key'   => FrameworkSelection::ISO27036,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($iso27036);
+        }
+
+        // Issue #1879 : équipements radio (EN 18031), exigences évaluées pour chaque produit concerné.
+        $red = RedAssessment::measures();
+        if ($red !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::EN18031]] = [
+                'key'   => FrameworkSelection::EN18031,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($red);
         }
 
         return $builtin + $custom;
@@ -581,11 +681,35 @@ class FrameworkAssessment extends CommonGLPI
         if ($key === FrameworkSelection::DL125_PT) {
             return Dl125Requirement::getSearchURL();
         }
+        if ($key === FrameworkSelection::BSI_C5) {
+            return C5Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::ENS_ES) {
+            return EnsRequirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::CARE) {
+            return CareObjective::getSearchURL();
+        }
+        if ($key === FrameworkSelection::TISAX) {
+            return TisaxRequirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::ISO27035) {
+            return Iso27035Requirement::getSearchURL();
+        }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();
         }
         if ($key === FrameworkSelection::IEC62443) {
             return Iec62443Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::II901) {
+            return Ii901Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::ISO27036) {
+            return Iso27036Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::EN18031) {
+            return RedAssessment::url();
         }
         // Référentiel intégré : sa carte sur la page Référentiels (catalogue et correspondance).
         $cards = [
@@ -600,6 +724,7 @@ class FrameworkAssessment extends CommonGLPI
             FrameworkSelection::ISO27017 => 'iso27017', FrameworkSelection::ISO27018 => 'iso27018',
             FrameworkSelection::ISO20000 => 'iso20000',
             FrameworkSelection::SECNUMCLOUD => 'secnumcloud',
+            FrameworkSelection::ISO23894 => 'iso23894',
         ];
         if (!isset($cards[$key])) {
             return '';

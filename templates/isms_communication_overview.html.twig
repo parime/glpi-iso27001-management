@@ -1,0 +1,58 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1866 : synthèse du plan de communication au-dessus de la liste : ce qui est en retard, à faire,
+   fait, et ce qui reste à compléter. Voir IsmsCommunication::showOverview(). #}
+<div id="grc-isms-communications" class="mb-3">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      {% if add_url %}<a class="btn btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Plan a communication', 'grcmanager') }}</a>{% endif %}
+      <span class="badge {{ summary.overdue > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }}"><i class="ti ti-calendar-due me-1" aria-hidden="true"></i>{{ __('Overdue: %d', 'grcmanager')|format(summary.overdue) }}</span>
+      <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('To make soon: %d', 'grcmanager')|format(summary.upcoming) }}</span>
+      <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-flag-check me-1" aria-hidden="true"></i>{{ __('Made over 12 months: %d', 'grcmanager')|format(summary.done) }}</span>
+      {% if summary.on_time_rate is not null %}<span class="badge {{ summary.on_time_rate < 80 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }}"><i class="ti ti-clock-check me-1" aria-hidden="true"></i>{{ __('Made on time: %d%%', 'grcmanager')|format(summary.on_time_rate) }}</span>{% endif %}
+   </div>
+   {% if summary.inactive > 0 %}
+      <div class="alert alert-info mb-2" id="grc-isms-communications-inactive">
+         <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ _n('%d communication is inactive: no reminder is sent for it. Choose who communicates and the first due date, then activate it, or delete it.', '%d communications are inactive: no reminder is sent for them. Choose who communicates and the first due date, then activate them, or delete them.', summary.inactive, 'grcmanager')|format(summary.inactive) }}
+         <a href="{{ draft_url }}">{{ __('Show the inactive communications', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+   {% if todo is not empty %}
+      <div class="card">
+         <div class="card-header"><h3 class="card-title"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Next communications to make', 'grcmanager') }}</h3></div>
+         <div class="table-responsive">
+            <table class="table table-sm card-table" id="grc-isms-communications-todo">
+               <thead><tr>
+                  <th>{{ __('Due date', 'grcmanager') }}</th><th>{{ __('Topic', 'grcmanager') }}</th>
+                  <th>{{ __('Channel', 'grcmanager') }}</th><th>{{ __('Person who communicates', 'grcmanager') }}</th>
+                  {% if multi %}<th>{{ __('Entity') }}</th>{% endif %}
+                  <th>{{ __('Status') }}</th>
+               </tr></thead>
+               <tbody>
+                  {% for row in todo %}
+                     <tr>
+                        <td>{{ row.due|formatted_date }}</td>
+                        <td><a href="{{ row.url }}">{{ row.topic }}</a></td>
+                        <td>{{ row.channel }}</td>
+                        <td>{{ row.sender ?: '-' }}</td>
+                        {% if multi %}<td>{{ row.entity }}</td>{% endif %}
+                        <td>{{ include('@grcmanager/_isms_communication_state.html.twig', {'state': row.state}, with_context = false) }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </div>
+   {% endif %}
+</div>

@@ -1,0 +1,42 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1900 : réglages de la disponibilité et de la capacité des services (référentiel ISO/IEC 20000-1). #}
+{% set sa = service_assurance %}
+{% if sa.enabled %}
+<div class="card mb-3" id="grc-service-assurance-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-activity-heartbeat me-2" aria-hidden="true"></i>{{ __('Availability and capacity of the services', 'grcmanager') }}</h2>
+    <p class="text-muted">{{ __('Default values of the "Availability and capacity" tab of the appliances. A change here never rewrites a month already confirmed.', 'grcmanager') }}</p>
+    <form method="post">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="grc-service-assurance-target">{{ __('Target proposed for a new service (%)', 'grcmanager') }}</label>
+          <input type="text" inputmode="decimal" class="form-control" id="grc-service-assurance-target" name="service_assurance_target" maxlength="12" value="{{ sa.target }}" {{ sa.can_edit ? '' : 'disabled' }}>
+        </div>
+        {% for field in sa.fields %}
+          <div class="col-md-4">
+            <label class="form-label" for="grc-{{ field.name }}">{{ field.label }}</label>
+            <input type="number" class="form-control" id="grc-{{ field.name }}" name="{{ field.name }}" min="{{ field.min }}" max="{{ field.max }}" value="{{ field.value }}" {{ sa.can_edit ? '' : 'disabled' }}>
+          </div>
+        {% endfor %}
+      </div>
+      {% if sa.can_edit %}
+        <button type="submit" name="save_service_assurance_settings" value="1" class="btn btn-primary mt-3"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endif %}

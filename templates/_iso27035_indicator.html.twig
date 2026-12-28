@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1877 : valeurs d'un indicateur du processus de gestion des incidents (Iso27035IncidentEvidence).
+   Variable : row. #}
+{% if not row.allowed %}
+   <span class="text-muted"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Your profile cannot read these GLPI items.', 'grcmanager') }}</span>
+{% else %}
+   <ul class="list-unstyled mb-0">
+      {% for line in row.lines %}
+         <li>
+            <span class="me-1">{{ line.label }}</span>
+            {% if line.level %}
+               <span class="badge bg-{{ line.level }}-subtle text-{{ line.level }}-emphasis">{{ line.value }}</span>
+            {% else %}
+               <strong>{{ line.value }}</strong>
+            {% endif %}
+         </li>
+      {% endfor %}
+   </ul>
+   {% if row.note %}<div class="text-muted small mt-1"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ row.note }}</div>{% endif %}
+{% endif %}

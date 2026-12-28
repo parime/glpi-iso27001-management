@@ -1,0 +1,225 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "1. Purpose: is the interest legitimate?"
+msgstr "1. Purpose: is the interest legitimate?"
+
+msgid "2. Necessity: is there a less intrusive way?"
+msgstr "2. Necessity: is there a less intrusive way?"
+
+msgid "3. Balancing: what about the people concerned?"
+msgstr "3. Balancing: what about the people concerned?"
+
+msgid "Answer the questions before the processing starts, ask for the opinion of the DPO, choose the conclusion yourself, then approve. If the answer to one step is no, choose another legal basis or give up the processing. Go back to it at each review of the processing activity."
+msgstr "Answer the questions before the processing starts, ask for the opinion of the DPO, choose the conclusion yourself, then approve. If the answer to one step is no, choose another legal basis or give up the processing. Go back to it at each review of the processing activity."
+
+msgid "Approve this assessment? It can no longer be changed unless it is reopened."
+msgstr "Approve this assessment? It can no longer be changed unless it is reopened."
+
+msgid "Approved and up to date: %d"
+msgstr "Approved and up to date: %d"
+
+msgid "Approved on %1$s: %2$s"
+msgstr "Approved on %1$s: %2$s"
+
+msgid "Approved versions"
+msgstr "Approved versions"
+
+msgid "Balancing"
+msgstr "Balancing"
+
+msgid "CNIL page on legitimate interest (in French)"
+msgstr "CNIL page on legitimate interest (in French)"
+
+msgid "Compare with what the record of this processing says."
+msgstr "Compare with what the record of this processing says."
+
+msgid "EDPB guidelines 1/2024"
+msgstr "EDPB guidelines 1/2024"
+
+msgid "Example: anonymous statistics, a check on a sample, a manual check."
+msgstr "Example: anonymous statistics, a check on a sample, a manual check."
+
+msgid "Example: detect fraudulent payments on the online shop. Avoid \"improve our services\"."
+msgstr "Example: detect fraudulent payments on the online shop. Avoid \"improve our services\"."
+
+msgid "Example: no law forbids it, and three frauds were found last year."
+msgstr "Example: no law forbids it, and three frauds were found last year."
+
+msgid "Facts, figures or tests that show it works."
+msgstr "Facts, figures or tests that show it works."
+
+msgid "GDPR, articles 5.2, 6.1.f and 21; ISO/IEC 27701, A.1.2"
+msgstr "GDPR, articles 5.2, 6.1.f and 21; ISO/IEC 27701, A.1.2"
+
+msgid "How are they informed, and how can they object?"
+msgstr "How are they informed, and how can they object?"
+
+msgid "How does the processing really serve this interest?"
+msgstr "How does the processing really serve this interest?"
+
+msgid "Justifies the legal basis \"legitimate interests\" of this processing activity: is the interest legitimate, is the processing necessary, and do the rights of the people concerned not outweigh it?"
+msgstr "Justifies the legal basis \"legitimate interests\" of this processing activity: is the interest legitimate, is the processing necessary, and do the rights of the people concerned not outweigh it?"
+
+msgid "Legitimate interest assessment"
+msgid_plural "Legitimate interest assessments"
+msgstr[0] "Legitimate interest assessment"
+msgstr[1] "Legitimate interest assessments"
+
+msgid "Legitimate interest assessment approved"
+msgstr "Legitimate interest assessment approved"
+
+msgid "Legitimate interest assessment of processing activity %1$d, version %2$d"
+msgstr "Legitimate interest assessment of processing activity %1$d, version %2$d"
+
+msgid "Legitimate interest assessment reopened, approval withdrawn"
+msgstr "Legitimate interest assessment reopened, approval withdrawn"
+
+msgid "Legitimate interest assessment to complete"
+msgstr "Legitimate interest assessment to complete"
+
+msgid "Legitimate interest assessments older than the processing activity"
+msgstr "Legitimate interest assessments older than the processing activity"
+
+msgid "Legitimate interest can be relied upon"
+msgstr "Legitimate interest can be relied upon"
+
+msgid "Legitimate interest can be relied upon, with the safeguards below"
+msgstr "Legitimate interest can be relied upon, with the safeguards below"
+
+msgid "Legitimate interest cannot be relied upon"
+msgstr "Legitimate interest cannot be relied upon"
+
+msgid "Legitimate interest: no approved assessment"
+msgstr "Legitimate interest: no approved assessment"
+
+msgid "Legitimate interest: processing changed since the assessment"
+msgstr "Legitimate interest: processing changed since the assessment"
+
+msgid "Legitimate interest: the assessment concludes against it"
+msgstr "Legitimate interest: the assessment concludes against it"
+
+msgid "Legitimate interests without a valid approved assessment"
+msgstr "Legitimate interests without a valid approved assessment"
+
+msgid "Necessity"
+msgstr "Necessity"
+
+msgid "No opinion recorded"
+msgstr "No opinion recorded"
+
+msgid "No processing activity relies on legitimate interests."
+msgstr "No processing activity relies on legitimate interests."
+
+msgid "Open the processing activity, \"Legitimate interest assessment\" tab: answer the three steps and have the assessment approved, or choose another legal basis."
+msgstr "Open the processing activity, \"Legitimate interest assessment\" tab: answer the three steps and have the assessment approved, or choose another legal basis."
+
+msgid "Opinion and conclusion"
+msgstr "Opinion and conclusion"
+
+msgid "Processing activities based on legitimate interests: %d"
+msgstr "Processing activities based on legitimate interests: %d"
+
+msgid "Processing activity assessed"
+msgstr "Processing activity assessed"
+
+msgid "Reasons for the conclusion"
+msgstr "Reasons for the conclusion"
+
+msgid "Recommended. Without it, the assessment can still be approved."
+msgstr "Recommended. Without it, the assessment can still be approved."
+
+msgid "Reopen the assessment, check it against the changes made to the processing activity, then approve it again."
+msgstr "Reopen the assessment, check it against the changes made to the processing activity, then approve it again."
+
+msgid "Reopen this assessment? The approval will be withdrawn, the approved versions are kept."
+msgstr "Reopen this assessment? The approval will be withdrawn, the approved versions are kept."
+
+msgid "Safeguards"
+msgstr "Safeguards"
+
+msgid "Save your changes first. The approval keeps a PDF of the assessment as it is, with its SHA-256 fingerprint."
+msgstr "Save your changes first. The approval keeps a PDF of the assessment as it is, with its SHA-256 fingerprint."
+
+msgid "Say who would lose what: the organisation, its customers, a third party."
+msgstr "Say who would lose what: the organisation, its customers, a third party."
+
+msgid "The approved version could not be saved as a document."
+msgstr "The approved version could not be saved as a document."
+
+msgid "The interest must be lawful, clearly stated, real and present. A public authority cannot rely on this legal basis for its own public tasks."
+msgstr "The interest must be lawful, clearly stated, real and present. A public authority cannot rely on this legal basis for its own public tasks."
+
+msgid "The processing activity has changed since the approval: %s. Check that the assessment is still valid, then approve it again."
+msgstr "The processing activity has changed since the approval: %s. Check that the assessment is still valid, then approve it again."
+
+msgid "The record mentions employees: they are in a relationship of dependence with their employer."
+msgstr "The record mentions employees: they are in a relationship of dependence with their employer."
+
+msgid "The record mentions minors: their interests weigh more in the balance."
+msgstr "The record mentions minors: their interests weigh more in the balance."
+
+msgid "The record mentions sensitive data: a legal basis is not enough, a condition of article 9 or 10 of the GDPR is needed too."
+msgstr "The record mentions sensitive data: a legal basis is not enough, a condition of article 9 or 10 of the GDPR is needed too."
+
+msgid "The right to object must be easy to use and brought to their attention at the latest at the first contact."
+msgstr "The right to object must be easy to use and brought to their attention at the latest at the first contact."
+
+msgid "Think of refusal of a service, surveillance, discrimination, loss of control, vulnerable people."
+msgstr "Think of refusal of a service, surveillance, discrimination, loss of control, vulnerable people."
+
+msgid "This assessment cannot be approved yet, missing: %s"
+msgstr "This assessment cannot be approved yet, missing: %s"
+
+msgid "This assessment is approved: reopen it to change it."
+msgstr "This assessment is approved: reopen it to change it."
+
+msgid "This processing activity does not need this assessment any more."
+msgstr "This processing activity does not need this assessment any more."
+
+msgid "This processing activity has ended or relies on another legal basis: the assessment is kept for the record."
+msgstr "This processing activity has ended or relies on another legal basis: the assessment is kept for the record."
+
+msgid "To go further:"
+msgstr "To go further:"
+
+msgid "Useful is not enough: if a less intrusive way reaches the same goal as effectively, the processing is not necessary."
+msgstr "Useful is not enough: if a less intrusive way reaches the same goal as effectively, the processing is not necessary."
+
+msgid "Weigh your interest against the interests, rights and freedoms of the people, from their point of view."
+msgstr "Weigh your interest against the interests, rights and freedoms of the people, from their point of view."
+
+msgid "What effects can it have on them, how serious and how likely?"
+msgstr "What effects can it have on them, how serious and how likely?"
+
+msgid "What would happen without this processing?"
+msgstr "What would happen without this processing?"
+
+msgid "What you do beyond what the GDPR already requires: pseudonymisation, shorter retention, objection without giving a reason..."
+msgstr "What you do beyond what the GDPR already requires: pseudonymisation, shorter retention, objection without giving a reason..."
+
+msgid "Which less intrusive ways did you consider, and why not use them?"
+msgstr "Which less intrusive ways did you consider, and why not use them?"
+
+msgid "Which precise interest do you, or a third party, pursue?"
+msgstr "Which precise interest do you, or a third party, pursue?"
+
+msgid "Why are the data, the duration and the recipients kept to the minimum?"
+msgstr "Why are the data, the duration and the recipients kept to the minimum?"
+
+msgid "Why is this interest lawful, and why does it exist today?"
+msgstr "Why is this interest lawful, and why does it exist today?"
+
+msgid "Would these people reasonably expect this processing?"
+msgstr "Would these people reasonably expect this processing?"
+
+msgid "Your decision: nothing is computed from the answers."
+msgstr "Your decision: nothing is computed from the answers."
+
+msgid "Your organisation is only a processor here: this assessment is the task of the controller."
+msgstr "Your organisation is only a processor here: this assessment is the task of the controller."
+
+msgid "Your relationship with them, how the data were collected. Informing them is not enough to make it expected."
+msgstr "Your relationship with them, how the data were collected. Informing them is not enough to make it expected."

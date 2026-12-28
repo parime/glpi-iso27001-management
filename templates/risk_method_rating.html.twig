@@ -1,0 +1,199 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1904 : cotation d'un risque par une méthode (CVSS, OWASP, DREAD) : choix de la méthode, grille,
+   proposition expliquée à appliquer, historique. Variables : voir RiskScoringMethod::pageData(). #}
+<div id="grc-risk-scoring-method">
+  <div class="card mb-3">
+    <div class="card-body d-flex flex-wrap align-items-center gap-2">
+      <h2 class="h3 mb-0"><i class="ti ti-calculator me-1" aria-hidden="true"></i><a class="text-decoration-underline" href="{{ risk_url }}">{{ title }}</a></h2>
+      <span class="ms-auto">{{ __('Current rating', 'grcmanager') }}</span>
+      {{ include('@grcmanager/_badge.html.twig', current.badge, with_context = false) }}
+      <span class="text-muted">{{ __('Probability: %1$s, impact: %2$s', 'grcmanager')|format(current.probability, current.impact) }}</span>
+    </div>
+  </div>
+
+  {% if error %}
+    <div class="alert alert-danger" role="alert" id="grc-risk-scoring-error"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ error }}</div>
+  {% endif %}
+
+  {% if proposal %}
+    <div class="card mb-3" id="grc-risk-scoring-proposal">
+      <div class="card-body">
+        <h2 class="h3"><i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ __('Proposal', 'grcmanager') }}</h2>
+        <p>
+          <strong>{{ proposal.method }}</strong> - {{ proposal.result }}
+          <i class="ti ti-arrow-right mx-1" aria-hidden="true"></i>
+          {{ include('@grcmanager/_badge.html.twig', proposal.badge, with_context = false) }}
+        </p>
+        {% if proposal.vector %}<p><code class="text-break">{{ proposal.vector }}</code></p>{% endif %}
+        <ul>
+          {% for line in proposal.explanation %}<li>{{ line }}</li>{% endfor %}
+        </ul>
+        {% if can_edit %}
+          <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="risks_id" value="{{ risk_id }}">
+            <input type="hidden" name="assessments_id" value="{{ proposal.id }}">
+            <div class="row g-3">
+              {% for field in [
+                {'name': 'probability', 'label': __('Probability', 'grcmanager'), 'choices': probabilities, 'value': proposal.probability},
+                {'name': 'impact', 'label': __('Impact', 'grcmanager'), 'choices': impacts, 'value': proposal.impact}
+              ] %}
+                <div class="col-md-3">
+                  <label class="form-label" for="grc-scoring-{{ field.name }}">{{ field.label }}</label>
+                  <select class="form-select" id="grc-scoring-{{ field.name }}" name="{{ field.name }}">
+                    {% for key, label in field.choices %}
+                      <option value="{{ key }}" {{ key == field.value ? 'selected' : '' }}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              {% endfor %}
+              <div class="col-md-6">
+                <label class="form-label" for="grc-scoring-reason">{{ __('Reason (required if you change the proposal)', 'grcmanager') }}</label>
+                <textarea class="form-control" id="grc-scoring-reason" name="reason" rows="2" maxlength="5000"></textarea>
+              </div>
+            </div>
+            <button type="submit" name="apply" value="1" class="btn btn-primary mt-3">
+              <i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Apply to the risk', 'grcmanager') }}
+            </button>
+            <div class="form-hint mt-1">{{ approval ? __('The change will be sent for validation before being applied.', 'grcmanager') : __('The probability and the impact of the risk will be replaced, and the change recorded in its history.', 'grcmanager') }}</div>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if methods is empty %}
+    <div class="alert alert-info" role="status"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No rating method is enabled. An administrator chooses them in the plugin configuration (tab "Risks").', 'grcmanager') }}</div>
+  {% elseif can_edit %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h3"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('New calculation', 'grcmanager') }}</h2>
+        <nav class="nav nav-pills mb-3" aria-label="{{ __('Rating methods', 'grcmanager') }}">
+          {% for m in methods %}
+            <a class="nav-link {{ m.key == method ? 'active' : '' }}" {{ m.key == method ? 'aria-current="page"' : '' }} href="{{ m.url }}">{{ m.label }}</a>
+          {% endfor %}
+        </nav>
+        <div class="alert alert-info" role="note" data-grc-scoring-limits>
+          <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ limits }}
+          <a class="text-decoration-underline" href="{{ reference }}" target="_blank" rel="noopener noreferrer">{{ __('Description of the method', 'grcmanager') }}</a>
+        </div>
+
+        {% if method == 'cvss' and cve_allowed %}
+          <form method="get" action="{{ action }}" class="row g-2 align-items-end mb-3">
+            <input type="hidden" name="risks_id" value="{{ risk_id }}">
+            <input type="hidden" name="method" value="cvss">
+            <div class="col-md-4">
+              <label class="form-label" for="grc-scoring-cve">{{ __('Start from a known vulnerability (CVE)', 'grcmanager') }}</label>
+              <input class="form-control" id="grc-scoring-cve" name="cve" value="{{ cve }}" placeholder="CVE-2021-44228" maxlength="20">
+            </div>
+            <div class="col-auto"><button type="submit" class="btn btn-outline-secondary">{{ __('Use its vector', 'grcmanager') }}</button></div>
+            {% if cve_unknown %}
+              <div class="col-12 text-warning-emphasis" role="status">{{ __('No CVSS 3.1 or 4.0 vector is known here for this CVE: paste it below.', 'grcmanager') }}</div>
+            {% endif %}
+          </form>
+        {% endif %}
+
+        <form method="post" action="{{ action }}" id="grc-risk-scoring-form">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="risks_id" value="{{ risk_id }}">
+          <input type="hidden" name="method" value="{{ method }}">
+          {% if method == 'cvss' %}
+            <input type="hidden" name="cve" value="{{ cve }}">
+            <label class="form-label" for="grc-scoring-vector">{{ __('CVSS vector', 'grcmanager') }}</label>
+            <input class="form-control font-monospace" id="grc-scoring-vector" name="vector" value="{{ values.vector|default('') }}" maxlength="255" required placeholder="CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
+            <div class="form-hint">{{ __('Copied from the vulnerability notice or from the FIRST calculator:', 'grcmanager') }}
+              <a class="text-decoration-underline" href="https://www.first.org/cvss/calculator/3-1" target="_blank" rel="noopener noreferrer">CVSS 3.1</a>,
+              <a class="text-decoration-underline" href="https://www.first.org/cvss/calculator/4.0" target="_blank" rel="noopener noreferrer">CVSS 4.0</a>.
+              {{ __('CVSS is owned by FIRST and used by permission.', 'grcmanager') }}
+            </div>
+          {% endif %}
+          {% if threats %}
+            <div class="mb-3">
+              <strong>{{ __('Threats linked to this risk', 'grcmanager') }}</strong>
+              <ul class="mb-0">{% for threat in threats %}<li>{{ threat }}</li>{% endfor %}</ul>
+            </div>
+          {% endif %}
+          {% for group in grid %}
+            <fieldset class="mb-3">
+              <legend class="h4">{{ group.title }}</legend>
+              <div class="row g-3">
+                {% for key, factor in group.factors %}
+                  <div class="col-md-3">
+                    <label class="form-label" for="grc-scoring-{{ key }}">{{ factor.label }}</label>
+                    <select class="form-select" id="grc-scoring-{{ key }}" name="{{ key }}" {{ group.required ? 'required' : '' }}>
+                      <option value="">{{ __('Not rated', 'grcmanager') }}</option>
+                      {% for value, label in factor.options %}
+                        <option value="{{ value }}" {{ values[key] is defined and values[key] == value ? 'selected' : '' }}>{{ value }} - {{ label }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                {% endfor %}
+              </div>
+            </fieldset>
+          {% endfor %}
+          <label class="form-label mt-3" for="grc-scoring-justification">{{ __('Justification', 'grcmanager') }}</label>
+          <textarea class="form-control" id="grc-scoring-justification" name="justification" rows="2" maxlength="5000">{{ justification }}</textarea>
+          <button type="submit" name="calculate" value="1" class="btn btn-primary mt-3">
+            <i class="ti ti-calculator me-1" aria-hidden="true"></i>{{ __('Calculate', 'grcmanager') }}
+          </button>
+          <span class="form-hint ms-2">{{ __('The rating of the risk does not change at this step.', 'grcmanager') }}</span>
+        </form>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <div class="card-body">
+      <h2 class="h3"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('Previous calculations', 'grcmanager') }}</h2>
+      {% if history %}
+        <div class="table-responsive">
+          <table class="table table-sm" aria-label="{{ __('Previous calculations', 'grcmanager') }}">
+            <thead>
+              <tr>
+                <th scope="col">{{ __('Date') }}</th>
+                <th scope="col">{{ __('Rating method', 'grcmanager') }}</th>
+                <th scope="col">{{ __('Proposal', 'grcmanager') }}</th>
+                <th scope="col">{{ __('Decision', 'grcmanager') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in history %}
+                <tr data-grc-scoring-row>
+                  <td>{{ row.date }}<div class="small text-muted">{{ row.user }}</div></td>
+                  <td>
+                    <strong>{{ row.method }}</strong><div>{{ row.result }}</div>
+                    {% if row.vector %}<code class="text-break">{{ row.vector }}</code>{% endif %}
+                    {% if row.source %}<div class="small">{{ row.source }}</div>{% endif %}
+                    {% if row.justification %}<div class="small text-muted">{{ row.justification|nl2br }}</div>{% endif %}
+                  </td>
+                  <td>{{ row.proposed }}</td>
+                  <td>
+                    <span class="badge {{ row.status == 'applied' ? 'bg-success-subtle text-success-emphasis' : (row.status == 'requested' ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary-emphasis') }}">{{ row.status_label }}</span>
+                    {% if row.retained %}<div>{{ row.retained }}</div>{% endif %}
+                    {% if row.reason %}<div class="small text-muted">{{ row.reason|nl2br }}</div>{% endif %}
+                    {% if row.decided_by %}<div class="small text-muted">{{ row.decided_by }}, {{ row.decided_on }}</div>{% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">{{ __('No calculation yet: this risk is rated with the classic matrix.', 'grcmanager') }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>

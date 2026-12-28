@@ -1,0 +1,62 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1889 : approbation ou réouverture d'une évaluation, et versions figées (FrozenApprovalTrait). Reçoit
+   « can_approve », « approval_title », « hidden » (champs cachés du formulaire) et « prefix ». #}
+{% if can_edit and exists and (is_approved or can_approve) %}
+  <hr>
+  <h2 class="h3"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ approval_title }}</h2>
+  {% if not is_approved %}
+    {% if missing is not empty %}
+      <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Still missing before approval:', 'grcmanager') }} {{ missing|join(', ') }}</p>
+    {% else %}
+      <p class="text-muted">{{ __('Save your changes first. The approval keeps a PDF of the assessment as it is, with its SHA-256 fingerprint.', 'grcmanager') }}</p>
+    {% endif %}
+  {% endif %}
+  <form method="post" action="{{ form_url }}" class="d-inline" onsubmit="return confirm('{{ (is_approved ? __('Reopen this assessment? The approval will be withdrawn, the approved versions are kept.', 'grcmanager') : __('Approve this assessment? It can no longer be changed unless it is reopened.', 'grcmanager'))|e('js') }}');">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+    {% for name, value in hidden %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    {% if is_approved %}
+      <button type="submit" name="reopen" value="1" class="btn btn-outline-warning"><i class="ti ti-lock-open me-1" aria-hidden="true"></i>{{ __('Reopen', 'grcmanager') }}</button>
+    {% else %}
+      <button type="submit" name="approve" value="1" class="btn btn-success" {{ missing is empty ? '' : 'disabled' }}><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approve', 'grcmanager') }}</button>
+    {% endif %}
+  </form>
+{% endif %}
+
+{% if versions is not empty %}
+  <h2 class="h3 mt-4"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('Approved versions', 'grcmanager') }}</h2>
+  <div class="table-responsive">
+    <table class="table table-sm table-vcenter card-table" id="{{ prefix }}-versions">
+      <thead>
+        <tr>
+          <th>{{ __('Version', 'grcmanager') }}</th>
+          <th>{{ __('Approval', 'grcmanager') }}</th>
+          <th>{{ __('Conclusion', 'grcmanager') }}</th>
+          <th>{{ __('SHA-256 fingerprint', 'grcmanager') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in versions %}
+          <tr>
+            <td><a class="text-decoration-underline" href="{{ row.url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Version %d', 'grcmanager')|format(row.version) }}</a></td>
+            <td>{{ row.user }} - {{ row.date }}</td>
+            <td>{{ row.conclusion }}</td>
+            <td><code class="text-break">{{ row.sha256 }}</code></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}

@@ -1,0 +1,77 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1900 : journal des arrêts du service. #}
+<div class="card mb-3" id="grc-service-outages">
+   <div class="card-header"><h2 class="card-title h3 mb-0"><i class="ti ti-plug-connected-x me-1" aria-hidden="true"></i>{{ __('3. Outages', 'grcmanager') }}</h2></div>
+   <div class="card-body">
+      {% if can_edit %}
+         <details class="mb-3" {{ outages is empty ? 'open' : '' }}>
+            <summary>{{ __('Record an outage', 'grcmanager') }}</summary>
+            <p class="text-muted mb-1">{{ __('Leave the dates empty to use the opening and resolution dates of the ticket. Changing an outage of a confirmed month asks to confirm this month again.', 'grcmanager') }}</p>
+            {{ include('@grcmanager/tabs/_service_outage_form.html.twig', {outage: null}) }}
+         </details>
+      {% endif %}
+      {% if outages is empty %}
+         <p class="text-muted mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No outage recorded.', 'grcmanager') }}</p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter">
+               <thead><tr>
+                  <th scope="col">{{ __('Start', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('End', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Duration', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Type', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Cause or reason', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Recorded by', 'grcmanager') }}</th>
+                  {% if can_edit or can_purge %}<th scope="col">{{ _n('Action', 'Actions', 2) }}</th>{% endif %}
+               </tr></thead>
+               <tbody>
+                  {% for o in outages %}
+                     <tr data-grc-outage="{{ o.id }}">
+                        <td>{{ o.begin|formatted_datetime }}</td>
+                        <td>{% if o.end %}{{ o.end|formatted_datetime }}{% else %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-loader me-1" aria-hidden="true"></i>{{ __('In progress', 'grcmanager') }}</span>{% endif %}</td>
+                        <td>{{ o.duration }}</td>
+                        <td>{% if o.planned %}<span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ __('Planned', 'grcmanager') }}</span>{% else %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Unplanned', 'grcmanager') }}</span>{% endif %}</td>
+                        <td>
+                           {{ o.comment }}
+                           {{ include('@grcmanager/_service_linked_item.html.twig', {link: o.ticket, icon: 'ti-ticket'}) }}
+                           {{ include('@grcmanager/_service_linked_item.html.twig', {link: o.change, icon: 'ti-clipboard-check'}) }}
+                        </td>
+                        <td>{{ o.author }}</td>
+                        {% if can_edit or can_purge %}
+                           <td>
+                              {% if can_edit %}
+                                 <details>
+                                    <summary>{{ __('Edit') }}</summary>
+                                    {{ include('@grcmanager/tabs/_service_outage_form.html.twig', {outage: o}) }}
+                                 </details>
+                              {% endif %}
+                              {% if can_purge %}
+                                 <form method="post" action="{{ action }}">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                                    <input type="hidden" name="id" value="{{ o.id }}">
+                                    <button type="submit" name="delete_outage" value="1" class="btn btn-sm btn-outline-danger mt-1"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Delete') }}</button>
+                                 </form>
+                              {% endif %}
+                           </td>
+                        {% endif %}
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

@@ -1,0 +1,79 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1901 : actions décidées en revue de service, suivies comme non-conformités. Voir
+   ServiceReview::displayTabContentForItem() ; envois vers front/servicereview.form.php. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<div id="grc-service-actions">
+   <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Each action decided with the customer is followed as a nonconformity, with an owner and a corrective action.', 'grcmanager') }}</p>
+   {% if frozen %}<p class="text-muted">{{ __('Status of the actions on the day the review was closed. Open a nonconformity to see where it stands today.', 'grcmanager') }}</p>{% endif %}
+   {% if actions is empty %}
+      <p class="text-muted">{{ __('No action recorded.', 'grcmanager') }}</p>
+   {% else %}
+      <table class="table table-vcenter card-table mb-3">
+         <thead><tr><th>{{ __('Action', 'grcmanager') }}</th><th>{{ __('Status') }}</th>{% if can_edit %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}</tr></thead>
+         <tbody>
+            {% for row in actions %}
+               <tr>
+                  <td>{% if row.url %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ row.name ?: __('Item not visible to you', 'grcmanager') }}{% endif %}</td>
+                  <td>{{ row.status ?: '-' }}</td>
+                  {% if can_edit %}
+                     <td>
+                        <form method="post" action="{{ action }}" class="d-inline">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                           <input type="hidden" name="id" value="{{ review.getID() }}">
+                           <button type="submit" name="unlink_nonconformity" value="{{ row.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the review', 'grcmanager') }}" aria-label="{{ __('Remove from the review', 'grcmanager') }}"><i class="ti ti-unlink" aria-hidden="true"></i></button>
+                        </form>
+                     </td>
+                  {% endif %}
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   {% endif %}
+
+   {% if can_create %}
+      <form method="post" action="{{ action }}" class="row g-2 mb-4">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="id" value="{{ review.getID() }}">
+         <div class="col-md-6">
+            <label class="form-label" for="grc-service-action-title">{{ __('New action', 'grcmanager') }}</label>
+            <input type="text" class="form-control" id="grc-service-action-title" name="title" maxlength="255" required>
+         </div>
+         <div class="col-md-6">
+            {{ fields.dropdownField('User', 'users_id', 0, __('Owner', 'grcmanager'), {
+               'right': 'all', 'entity': review.fields['entities_id'], 'full_width': true, 'is_horizontal': false,
+            }) }}
+         </div>
+         <div class="col-12">
+            <label class="form-label" for="grc-service-action-text">{{ __('Description') }}</label>
+            <textarea class="form-control" id="grc-service-action-text" name="description" rows="2"></textarea>
+         </div>
+         <div class="col-12"><button type="submit" name="create_nonconformity" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Create the action', 'grcmanager') }}</button></div>
+      </form>
+   {% endif %}
+   {% if can_edit and choices is not empty %}
+      <form method="post" action="{{ action }}" class="row g-2">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="id" value="{{ review.getID() }}">
+         <div class="col-md-6">
+            <label class="form-label" for="grc-service-action-link">{{ __('Existing nonconformity', 'grcmanager') }}</label>
+            <select class="form-select" id="grc-service-action-link" name="nonconformities_id">
+               {% for id, name in choices %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
+            </select>
+         </div>
+         <div class="col-12"><button type="submit" name="link_nonconformity" value="1" class="btn btn-outline-primary"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Link it to the review', 'grcmanager') }}</button></div>
+      </form>
+   {% endif %}
+</div>

@@ -1,0 +1,37 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1879 : carte « Équipements radio (RED, EN 18031) » de la page Référentiels. #}
+{% import '@grcmanager/_red_macros.html.twig' as red_macros %}
+<div class="card mb-3" id="grcmanager-en18031">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="card-title mb-0"><i class="ti ti-access-point me-1" aria-hidden="true"></i>{{ __('Radio equipment (RED, EN 18031)', 'grcmanager') }}</h2>
+    {% if red.can_view %}<a class="btn btn-primary btn-sm" href="{{ red.list_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Assess the products', 'grcmanager') }}</a>{% endif %}
+  </div>
+  <div class="card-body" id="grcmanager-en18031-body">
+    <p>{{ red_macros.period(red.period) }}</p>
+    <ul>
+      {% for part in red.parts %}<li><strong>EN 18031-{{ part.part }} : {{ part.title }}.</strong> {{ part.scope }}</li>{% endfor %}
+    </ul>
+    <details>
+      <summary class="fw-bold">{{ __('Requirements: %d', 'grcmanager')|format(red.count) }}</summary>
+      {% for rows in red.families %}
+        {% for row in rows %}
+          <div class="border-top py-2"><span class="badge bg-blue-subtle text-blue-emphasis me-1">{{ row.code }}</span>{{ red_macros.question(row) }}</div>
+        {% endfor %}
+      {% endfor %}
+    </details>
+  </div>
+  <div class="card-footer text-muted small">{{ red_macros.sources(red.sources) }} {{ __('EN 18031 is protected by copyright (CEN, CENELEC): only codes and clause numbers are used here. Links to ISO 27001 and to the CRA are indicative.', 'grcmanager') }}</div>
+</div>

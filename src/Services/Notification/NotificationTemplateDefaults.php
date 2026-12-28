@@ -70,6 +70,8 @@ use GlpiPlugin\Grcmanager\RiskTreatmentAction;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use GlpiPlugin\Grcmanager\SupplierRisk;
 use GlpiPlugin\Grcmanager\NotificationTargetReportedRisk;
+use GlpiPlugin\Grcmanager\CrisisAlert;
+use GlpiPlugin\Grcmanager\NotificationTargetCrisisAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetPersonalDigest;
 use GlpiPlugin\Grcmanager\PersonalDigest;
 use GlpiPlugin\Grcmanager\ReportedRisk;
@@ -634,6 +636,13 @@ final class NotificationTemplateDefaults
                 ServiceStatus::class, ServiceStatusSubscription::EVENT, 'Change of state of a service', '',
                 [NotificationTargetServiceStatus::TARGET_SUBSCRIBERS],
                 'Changement d\'état d\'un service', '',
+            ],
+            // Issue #1897 : alerte de crise, adressée à une personne à la fois.
+            'crisis_alert' => [
+                // Textes repris du code (NotificationTargetCrisisAlert).
+                CrisisAlert::class, CrisisAlert::EVENT, 'Crisis alert', '',
+                [NotificationTargetCrisisAlert::TARGET_PERSON],
+                'Alerte de crise', '',
             ],
         ];
 
@@ -1322,6 +1331,15 @@ final class NotificationTemplateDefaults
                     . $line('Since', '##servicestatus.date##') . "\n\n"
                     . "##servicestatus.unsubscribe##\n\n"
                     . $line('My service subscriptions', '##servicestatus.url##'));
+
+            case 'crisis_alert':
+                // L'annonce d'un exercice est portée par l'objet et par le message eux-mêmes.
+                return self::plain('##crisisalert.subject##', "##crisisalert.subject##\n\n"
+                    . "##crisisalert.message##\n\n"
+                    . $line('Alert launched by', '##crisisalert.author##') . "\n"
+                    . $line('Launched on', '##crisisalert.date##') . "\n\n"
+                    . "##crisisalert.howto##\n\n"
+                    . $line('Answer the alert', '##crisisalert.url##'));
         }
 
         throw new \InvalidArgumentException('Unknown notification template: ' . $key);

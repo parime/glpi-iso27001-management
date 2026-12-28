@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%d other process you cannot see is not counted."
+msgid_plural "%d other processes you cannot see are not counted."
+msgstr[0] "%d outro processo que você não pode ver não foi contado."
+msgstr[1] "%d outros processos que você não pode ver não foram contados."
+
+msgid "A minimum activity level is expected, but no staff, workstation or resource is set to reach it."
+msgstr "Espera-se um nível mínimo de atividade, mas nenhuma equipe, estação de trabalho ou recurso foi definido para alcançá-lo."
+
+msgid "Account disabled or deleted"
+msgstr "Conta desativada ou excluída"
+
+msgid "After the MTPD"
+msgstr "Após o MTPD"
+
+msgid "Also used by: %s"
+msgstr "Também usado por: %s"
+
+msgid "Business data used"
+msgstr "Dados de negócio utilizados"
+
+msgid "Capacity (people)"
+msgstr "Capacidade (pessoas)"
+
+msgid "Capacity not set"
+msgstr "Capacidade não definida"
+
+msgid "Capacity of fallback site #%1$d: %2$s"
+msgstr "Capacidade do local alternativo nº %1$d: %2$s"
+
+msgid "Choose a resource you can see."
+msgstr "Escolha um recurso que você possa ver."
+
+msgid "Chosen among the dependencies already linked to the process."
+msgstr "Escolhidos entre as dependências já vinculadas ao processo."
+
+msgid "Critical processes with a minimum activity level: %1$d / %2$d"
+msgstr "Processos críticos com um nível mínimo de atividade: %1$d / %2$d"
+
+msgid "Critical processes with recovery resources: %1$d / %2$d"
+msgstr "Processos críticos com recursos de recuperação: %1$d / %2$d"
+
+msgid "Essential items and suppliers"
+msgstr "Itens e fornecedores indispensáveis"
+
+msgid "Fallback sites"
+msgstr "Locais alternativos"
+
+msgid "For each step, give the share of the usual activity to restore and the minimum staff. Then list the resources and the step from which each one is needed. Inconsistencies are shown, never corrected for you."
+msgstr "Para cada etapa, informe a parte da atividade habitual a restabelecer e a equipe mínima. Depois, liste os recursos e a etapa a partir da qual cada um é necessário. As incoerências são sinalizadas, nunca corrigidas por você."
+
+msgid "ISO 22301, clauses 8.2.2 and 8.3; ISO/IEC 27001, control A.5.30"
+msgstr "ISO 22301, seções 8.2.2 e 8.3; ISO/IEC 27001, controle A.5.30"
+
+msgid "Key people"
+msgstr "Pessoas-chave"
+
+msgid "Key teams"
+msgstr "Equipes-chave"
+
+msgid "Minimum activity (%)"
+msgstr "Atividade mínima (%)"
+
+msgid "Minimum activity level (MBCO)"
+msgstr "Nível mínimo de atividade (MBCO)"
+
+msgid "Minimum activity levels and recovery resources"
+msgstr "Níveis mínimos de atividade e recursos de recuperação"
+
+msgid "Minimum activity levels updated"
+msgstr "Níveis mínimos de atividade atualizados"
+
+msgid "Minimum staff"
+msgstr "Equipe mínima"
+
+msgid "Minimum workstations"
+msgstr "Estações de trabalho mínimas"
+
+msgid "Needed after the maximum tolerable period of disruption"
+msgstr "Necessário após o período máximo tolerável de interrupção"
+
+msgid "Needed from"
+msgstr "Necessário a partir de"
+
+msgid "No business process you can see depends on the affected items."
+msgstr "Nenhum processo de negócio que você possa ver depende dos itens afetados."
+
+msgid "No completed assessment you can see"
+msgstr "Nenhuma avaliação concluída que você possa ver"
+
+msgid "No minimum activity level or resource set."
+msgstr "Nenhum nível mínimo de atividade nem recurso definido."
+
+msgid "No minimum activity level set yet."
+msgstr "Nenhum nível mínimo de atividade definido ainda."
+
+msgid "None listed yet."
+msgstr "Nenhum item por enquanto."
+
+msgid "Not covered by a continuity plan you can see"
+msgstr "Não coberto por um plano de continuidade que você possa ver"
+
+msgid "Only key person of several critical processes"
+msgstr "Única pessoa-chave de vários processos críticos"
+
+msgid "People whose skills are needed to restart. Give the skill or the role in the comment."
+msgstr "Pessoas cujas competências são necessárias para recomeçar. Informe a competência ou a função no comentário."
+
+msgid "Procedures, contracts or records without which the process cannot restart."
+msgstr "Procedimentos, contratos ou registros sem os quais o processo não pode recomeçar."
+
+msgid "Processes with inconsistencies to review:"
+msgstr "Processos com incoerências a revisar:"
+
+msgid "Recovers after the process needs it (RTO)"
+msgstr "Recupera-se depois do momento em que o processo precisa (RTO)"
+
+msgid "Recovery resource"
+msgid_plural "Recovery resources"
+msgstr[0] "Recurso de recuperação"
+msgstr[1] "Recursos de recuperação"
+
+msgid "Resources to mobilise"
+msgstr "Recursos a mobilizar"
+
+msgid "Share of the usual activity to restore at each step after the disruption. Leave empty what is not defined; 0 means that no activity is expected yet."
+msgstr "Parte da atividade habitual a restabelecer em cada etapa após a interrupção. Deixe vazio o que não estiver definido; 0 significa que nenhuma atividade é esperada ainda."
+
+msgid "Staff expected"
+msgstr "Equipe prevista"
+
+msgid "Steps of the recovery needs"
+msgstr "Etapas das necessidades de recuperação"
+
+msgid "Teams that can take over: with a team, the process no longer relies on a single person."
+msgstr "Equipes que podem assumir: com uma equipe, o processo deixa de depender de uma única pessoa."
+
+msgid "The capacity is shared by all the processes that fall back to the same site. The whole minimum staff of each process is counted on each of its sites."
+msgstr "A capacidade é compartilhada por todos os processos que usam o mesmo local. A equipe mínima inteira de cada processo é contada em cada um de seus locais."
+
+msgid "The first minimum activity level is expected after the maximum tolerable period of disruption."
+msgstr "O primeiro nível mínimo de atividade é esperado após o período máximo tolerável de interrupção."
+
+msgid "The minimum activity level decreases while the disruption lasts: check the steps."
+msgstr "O nível mínimo de atividade diminui enquanto a interrupção dura: verifique as etapas."
+
+msgid "This resource is already listed for the process."
+msgstr "Este recurso já consta na lista do processo."
+
+msgid "Times after the disruption at which each business process states its minimum activity level (Recovery resources tab). Up to %d steps; with none ticked, the default steps apply. Removing a step does not erase what is already filled in."
+msgstr "Tempos após a interrupção nos quais cada processo de negócio informa seu nível mínimo de atividade (aba Recursos de recuperação). Até %d etapas; se nenhuma for marcada, aplicam-se as etapas padrão. Remover uma etapa não apaga o que já foi preenchido."
+
+msgid "Too small for the processes that fall back to it"
+msgstr "Pequeno demais para os processos que o utilizam"
+
+msgid "Values out of range were not saved."
+msgstr "Os valores fora do intervalo não foram salvos."
+
+msgid "Vital documents"
+msgstr "Documentos vitais"
+
+msgid "What must work"
+msgstr "O que deve funcionar"
+
+msgid "What the process must still be able to do during a disruption (minimum business continuity objective, MBCO), step by step, and what it needs to restart: people, teams, fallback site, items, suppliers and documents."
+msgstr "O que o processo ainda deve conseguir fazer durante uma interrupção (nível mínimo de atividade, MBCO), etapa por etapa, e o que precisa para recomeçar: pessoas, equipes, local alternativo, itens, fornecedores e documentos."

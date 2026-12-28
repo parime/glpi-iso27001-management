@@ -1,0 +1,116 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1892 : modèles et jeux de données d'un système d'IA, sous sa fiche (AiSystemResource::showForSystem()).
+   Envois vers front/aisystemresource.form.php. #}
+{% macro removal(action, systems_id, link_id, name) %}
+   <form method="post" action="{{ action }}" class="d-inline">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+      <input type="hidden" name="systems_id" value="{{ systems_id }}">
+      <input type="hidden" name="links_id" value="{{ link_id }}">
+      {% set label = __('Remove %s from this system', 'grcmanager')|format(name) %}
+      <button type="submit" name="remove" value="1" class="btn btn-sm btn-ghost-danger" title="{{ label }}" aria-label="{{ label }}"><i class="ti ti-unlink" aria-hidden="true"></i></button>
+   </form>
+{% endmacro %}
+<div class="card mt-3" id="grc-ai-system-resources">
+   <div class="card-header">
+      <h2 class="card-title h3"><i class="ti ti-brain me-1" aria-hidden="true"></i>{{ __('AI models and datasets', 'grcmanager') }}</h2>
+      <div class="card-actions">
+         <a class="btn btn-sm btn-outline-secondary" href="{{ models_url }}">{{ _n('AI model', 'AI models', 2, 'grcmanager') }}</a>
+         <a class="btn btn-sm btn-outline-secondary" href="{{ datasets_url }}">{{ _n('AI dataset', 'AI datasets', 2, 'grcmanager') }}</a>
+      </div>
+   </div>
+   <div class="card-body">
+      {% if gaps is not empty %}
+         <p><i class="ti ti-alert-circle text-warning me-1" aria-hidden="true"></i>{{ __('To complete:', 'grcmanager') }}
+            {% for gap in gaps %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ gap }}</span>{% endfor %}</p>
+      {% endif %}
+      {% if resources.hidden %}
+         <p class="text-muted" id="grc-ai-system-resources-hidden"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Other items are linked to this system, but you do not have the right to see them.', 'grcmanager') }}</p>
+      {% endif %}
+      <div class="row g-3">
+         <div class="col-lg-6">
+            <h3 class="h4">{{ _n('AI model', 'AI models', 2, 'grcmanager') }}</h3>
+            <ul class="list-unstyled">
+               {% for model in resources.models %}
+                  <li class="mb-1">
+                     <a class="text-decoration-underline" href="{{ model.url }}">{{ model.name }}</a>
+                     {% if model.version %}
+                        <span class="badge {{ model.version.state.class }} ms-1"><i class="ti {{ model.version.state.icon }} me-1" aria-hidden="true"></i>{{ __('Version %1$s: %2$s', 'grcmanager')|format(model.version.name, model.version.state.label) }}</span>
+                        {% if model.version.retired %}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ __('No longer used', 'grcmanager') }}</span>{% endif %}
+                     {% else %}
+                        <span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ __('Version not known', 'grcmanager') }}</span>
+                     {% endif %}
+                     {% if can_edit %}{{ _self.removal(action, systems_id, model.link_id, model.name) }}{% endif %}
+                  </li>
+               {% else %}
+                  <li class="text-muted">{{ __('None shown.', 'grcmanager') }}</li>
+               {% endfor %}
+            </ul>
+            {% if can_edit and model_choices is not empty %}
+               <form method="post" action="{{ action }}" class="d-flex gap-2 align-items-end">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                  <input type="hidden" name="systems_id" value="{{ systems_id }}">
+                  <div class="flex-fill">
+                     <label class="form-label" for="grc-ai-link-model">{{ __('Model and version used', 'grcmanager') }}</label>
+                     <select class="form-select" id="grc-ai-link-model" name="model" required>
+                        {% for group, choices in model_choices %}
+                           <optgroup label="{{ group }}">
+                              {% for value, label in choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                           </optgroup>
+                        {% endfor %}
+                     </select>
+                  </div>
+                  <button type="submit" name="add_model" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add') }}</button>
+               </form>
+            {% endif %}
+         </div>
+         <div class="col-lg-6">
+            <h3 class="h4">{{ _n('AI dataset', 'AI datasets', 2, 'grcmanager') }}</h3>
+            <ul class="list-unstyled">
+               {% for dataset in resources.datasets %}
+                  <li class="mb-1">
+                     <a class="text-decoration-underline" href="{{ dataset.url }}">{{ dataset.name }}</a>
+                     {% if dataset.version %}<span class="text-muted">{{ dataset.version }}</span>{% endif %}
+                     <span class="badge bg-blue-subtle text-blue-emphasis ms-1">{{ dataset.purpose }}</span>
+                     {% for gap in dataset.gaps %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ gap }}</span>{% endfor %}
+                     {% if can_edit %}{{ _self.removal(action, systems_id, dataset.link_id, dataset.name) }}{% endif %}
+                  </li>
+               {% else %}
+                  <li class="text-muted">{{ __('None shown.', 'grcmanager') }}</li>
+               {% endfor %}
+            </ul>
+            {% if can_edit and datasets is not empty %}
+               <form method="post" action="{{ action }}" class="d-flex gap-2 align-items-end">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                  <input type="hidden" name="systems_id" value="{{ systems_id }}">
+                  <div class="flex-fill">
+                     <label class="form-label" for="grc-ai-link-dataset">{{ _n('AI dataset', 'AI datasets', 1, 'grcmanager') }}</label>
+                     <select class="form-select" id="grc-ai-link-dataset" name="datasets_id" required>
+                        {% for value, label in datasets %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                     </select>
+                  </div>
+                  <div class="flex-fill">
+                     <label class="form-label" for="grc-ai-link-purpose">{{ __('Used for', 'grcmanager') }}</label>
+                     <select class="form-select" id="grc-ai-link-purpose" name="purpose" required>
+                        {% for value, label in purposes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                     </select>
+                  </div>
+                  <button type="submit" name="add_dataset" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add') }}</button>
+               </form>
+            {% endif %}
+         </div>
+      </div>
+   </div>
+</div>

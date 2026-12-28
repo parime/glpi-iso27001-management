@@ -1,0 +1,39 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1903 : analyses de risque ciblées de PCI DSS pour l'évaluateur, une section par analyse. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+<p>{{ __('PCI DSS v4.0.1, requirements 12.3.1 and 12.3.2', 'grcmanager') }}. {{ __('Exported by', 'grcmanager') }} {{ generated_by }}.</p>
+{% if analyses is empty %}<p>{{ __('No analysis', 'grcmanager') }}</p>{% endif %}
+{% for tra in analyses %}
+  <h2>{{ tra.requirement }} - {{ tra.name }}</h2>
+  {% if tra.topic %}<p>{{ tra.topic }}</p>{% endif %}
+  <table class="grcmanager-pdf-table">
+    <tr><th style="width: 30%;">{{ __('Type of analysis', 'grcmanager') }}</th><td>{{ tra.type }}</td></tr>
+    <tr><th>{{ __('State', 'grcmanager') }}</th><td>{{ tra.state.label }}{% if tra.missing is not empty %} ({{ __('To complete: %s', 'grcmanager')|format(tra.missing|join(', ')) }}){% endif %}</td></tr>
+    {% if tra.entity %}<tr><th>{{ __('Entity') }}</th><td>{{ tra.entity }}</td></tr>{% endif %}
+    {% for label, text in tra.texts %}
+      <tr><th>{{ label }}</th><td>{{ text|nl2br }}</td></tr>
+    {% endfor %}
+    {% if tra.risk %}<tr><th>{{ __('Risk of the register', 'grcmanager') }}</th><td>{{ tra.risk }}</td></tr>{% endif %}
+    <tr><th>{{ __('Owner', 'grcmanager') }}</th><td>{{ tra.owner ?: '-' }}</td></tr>
+    <tr><th>{{ __('Date of the analysis or of its last review', 'grcmanager') }}</th><td>{{ tra.analysis_date }}</td></tr>
+    <tr><th>{{ __('Next review', 'grcmanager') }}</th><td>{{ tra.next_review }}</td></tr>
+    {% if tra.needs_approval %}
+      <tr><th>{{ __('Approver', 'grcmanager') }}</th><td>{{ tra.approver ?: '-' }}</td></tr>
+      <tr><th>{{ __('Approved on', 'grcmanager') }}</th><td>{{ tra.approved_by ? tra.approved_on ~ ', ' ~ tra.approved_by : '-' }}</td></tr>
+    {% endif %}
+    <tr><th>{{ __('Evidence', 'grcmanager') }}</th><td>{{ tra.documents|join(', ') ?: '-' }}</td></tr>
+  </table>
+{% endfor %}

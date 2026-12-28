@@ -55,14 +55,30 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // Issue #621 : systèmes d'IA, sous-page de « Réglementations » avec AI Act.
         // Issue #1809 : produits CRA, sous-page de « Réglementations » avec le Cyber Resilience Act.
         // Issue #1871 : registre IEC 62443, même place.
-        foreach (['nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'iec62443'] as $framework) {
+        // Issue #1872 : registre BSI C5, même place que les registres nationaux.
+        // Issue #1874 : registre ENS, même place.
+        // Issue #1903 : analyses de risque ciblées, sous-page de « Réglementations » avec PCI DSS.
+        // Issue #1883 : registre CaRE, même place que NIS2 Portugal.
+        // Issue #1882 : registre II 901, même place.
+        // Issue #1870 : registre TISAX, même place.
+        $frameworks = [
+            'nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'bsi_c5', 'ens_es', 'pci_dss', 'care', 'ii901',
+            'tisax', 'iec62443',
+        ];
+        foreach ($frameworks as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);
         }
+        // Issue #1877 : registre ISO/IEC 27035, sous-page de « Incidents de sécurité ».
+        \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso27035', true);
         // Issue #856 : surface d'attaque externe, sous-page de « Sécurité du parc » une fois le module activé.
         \GlpiPlugin\Grcmanager\ExternalAttackSurface::saveSettings(
             true,
             \GlpiPlugin\Grcmanager\ExternalAttackSurface::DEFAULT_BUDGET
         );
+        // Issue #1876 : registre ISO/IEC 27036, sous-page de « Sécurité des fournisseurs ».
+        \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso27036', true);
+        // Issue #1878 : grille des risques des systèmes d'IA, sous-page de « Réglementations ».
+        \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso23894', true);
         // Issue #874 : page de confiance, sous-page de « Organisation du SMSI » une fois activée.
         \GlpiPlugin\Grcmanager\TrustCenter::saveSettings([\GlpiPlugin\Grcmanager\TrustCenter::ENABLED_KEY => 1]);
         // Issue #1441 : registre des signalements, sous-page de « Organisation du SMSI » une fois le canal
@@ -99,7 +115,17 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // activés.
         \GlpiPlugin\Grcmanager\SupplierReport::setEnabled(true);
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
-        $entries = array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
+        // Issue #1893 : TLPT, sous-page du programme de tests DORA une fois l'entité désignée et le droit donné.
+        \GlpiPlugin\Grcmanager\DoraTestingConfig::save(['designated' => true]);
+        $tlptRight = \GlpiPlugin\Grcmanager\DoraTlpt::RIGHTNAME;
+        $savedTlptRight = $_SESSION['glpiactiveprofile'][$tlptRight] ?? 0;
+        $_SESSION['glpiactiveprofile'][$tlptRight] = READ;
+        // Issue #1893 : une rubrique entière dépend de DORA, activé après le chargement du plugin ; les entrées
+        // sont recalculées comme à la requête suivante.
+        $this->assertNotEmpty($PLUGIN_HOOKS['menu_toadd']['grcmanager'] ?? []);
+        \GlpiPlugin\Grcmanager\Navigation\Sections::reset();
+        $toAdd = \GlpiPlugin\Grcmanager\Navigation\Sections::menuToAdd();
+        $entries = array_merge(...array_values($toAdd));
         $this->assertSame(count($entries), count(array_unique($entries)), 'Aucune entrée en double.');
         foreach (\GlpiPlugin\Grcmanager\Menu::sections() as $parent => $children) {
             // Issues #1039 et #1041 : une rubrique d'un secteur du cœur (Parc, Assistance...) a son entrée
@@ -110,7 +136,7 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
                 continue;
             }
             $sector = \GlpiPlugin\Grcmanager\Navigation\Sections::locate($parent)['sector'] ?? 'grcmanager';
-            $sectorEntries = $PLUGIN_HOOKS['menu_toadd']['grcmanager'][$sector] ?? [];
+            $sectorEntries = $toAdd[$sector] ?? [];
             $this->assertContains($parent, $sectorEntries, "$parent : la rubrique a son entrée.");
             $options = $parent::getMenuContent()['options'] ?? [];
             foreach ($children as $child) {
@@ -123,6 +149,7 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             \GlpiPlugin\Grcmanager\ComplianceAudit::getTypeName()
         );
         $_SESSION['glpiactiveprofile'][$wbRight] = $savedWbRight;
+        $_SESSION['glpiactiveprofile'][$tlptRight] = $savedTlptRight;
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
     }
 
@@ -162,11 +189,15 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             $this->assertSame(
                 [
                     \GlpiPlugin\Grcmanager\DataSubjectRequest::class,
+                    // Issue #1907 : durées de conservation, même droit RGPD.
+                    \GlpiPlugin\Grcmanager\RetentionRule::class,
                     // Issue #620 : registre des violations, même droit RGPD.
                     \GlpiPlugin\Grcmanager\DataBreach::class,
                     // Issue #615 : transferts hors EEE et sous-traitants ultérieurs, même droit RGPD.
                     \GlpiPlugin\Grcmanager\TransferAssessment::class,
                     \GlpiPlugin\Grcmanager\SubProcessor::class,
+                    // Issue #1899 : communications de données à des tiers, même droit RGPD.
+                    \GlpiPlugin\Grcmanager\DataDisclosure::class,
                 ],
                 array_keys($menu['options']),
                 'Les seules sous-pages couvertes par le droit RGPD.'

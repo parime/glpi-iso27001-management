@@ -30,9 +30,32 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
      * Aides d'un onglet sans page front/ propre : clé vers la classe qui l'affiche (issue #1679).
      */
     private const TAB_HELPS = [
+        // Onglets, ou page d'enregistrement seule (#1894 à #1898).
+        'doraclassification' => 'src/DoraClassification.php',
+        'craconformity' => 'src/CraConformity.php',
+        'cratechnicalfile' => 'src/CraTechnicalFile.php',
+        'cradeclaration' => 'src/CraDeclaration.php',
+        'recoveryneeds' => 'src/RecoveryResource.php',
+        'crisisalert' => 'front/crisisalert.form.php',
+        'legitimateinterest' => 'src/LegitimateInterest.php',
         'suppliersbom' => 'src/ProductSbom.php',
         // Aperçu de l'anonymisation RGPD, ouvert depuis le formulaire de l'onglet (#1824).
         'datasubjecterasure' => 'front/datasubjectexecution.form.php',
+        // Une communication à réaliser n'a pas de liste, seulement sa page (#1866).
+        'ismscommunicationoccurrence' => 'front/ismscommunicationoccurrence.form.php',
+        // Versions et validations d'un modèle d'IA (#1892).
+        'aimodelversion' => 'src/AiModelVersion.php',
+        // Onglets de la fiche d'un système d'IA (#1889).
+        'aisystemimpactfria' => 'src/AiSystemImpact.php',
+        'aisystemimpactiso' => 'src/AiSystemImpact.php',
+        // Obligations AI Act d'un système d'IA (#1890).
+        'aisystemobligation' => 'src/AiSystemObligation.php',
+        // Onglet « Disponibilité et capacité » de la fiche Application (#1900).
+        'serviceassurance' => 'src/ServiceAssurance.php',
+        // Onglet « Référence normalisée » d'un indicateur énergétique (#1902).
+        'energynormalisation' => 'src/EnergyNormalisation.php',
+        // Méthodes de cotation, ouvertes depuis la fiche du risque (#1904).
+        'riskscoringmethod' => 'front/riskscoringmethod.form.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void

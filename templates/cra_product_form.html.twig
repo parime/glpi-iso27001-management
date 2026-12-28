@@ -24,6 +24,7 @@
             {% if summary.assessed > 0 %}{{ __('Annex I compliance: %s %%', 'grcmanager')|format(summary.rate) }}{% else %}{{ __('Annex I not assessed yet', 'grcmanager') }}{% endif %}</span>
          <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('%1$d of %2$d requirements assessed', 'grcmanager')|format(summary.assessed, summary.total) }}</span>
          <span class="badge {{ summary.support.class }} me-1"><i class="ti {{ summary.support.icon }} me-1" aria-hidden="true"></i>{{ summary.support.label }}</span>
+         {{ include('@grcmanager/_cra_conformity_badge.html.twig', {conformity: conformity}) }}
          <a class="small ms-1" href="{{ assess_url }}"><i class="ti ti-arrow-right me-1" aria-hidden="true"></i>{{ __('Assess the Annex I requirements', 'grcmanager') }}</a>
       </div>
    {% endif %}

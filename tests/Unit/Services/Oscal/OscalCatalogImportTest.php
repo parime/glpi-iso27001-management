@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalCatalogImport;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalDocumentReader;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -285,6 +286,77 @@ final class OscalCatalogImportTest extends TestCase
             [CustomFrameworkSync::UNCHANGED, CustomFrameworkSync::UNCHANGED],
             array_column($plan, 'action')
         );
+    }
+
+    public function testInsertedParametersAreReplaced(): void
+    {
+        $insert = '{{ insert: param, a-1_prm }}';
+        $parsed = OscalCatalogImport::parse(self::catalog([], [[
+            'id'       => 'grp',
+            'title'    => 'Every ' . $insert,
+            'controls' => [self::control('a-1', 'Review ' . $insert, [
+                'params' => [['id' => 'a-1_prm', 'label' => 'period']],
+                'parts'  => [['name' => 'statement', 'prose' => 'Review it ' . $insert . '.']],
+            ])],
+        ]]), self::annexA());
+
+        self::assertSame([], $parsed['errors']);
+        self::assertSame('Every [period]', $parsed['rows'][0]['theme']);
+        self::assertSame('Review [period]', $parsed['rows'][0]['title']);
+        self::assertSame('Review it [period].', $parsed['rows'][0]['description']);
+        // Identifiants gardés pour appliquer ensuite un profil (issue #1382).
+        self::assertSame('{"a-1_prm":"period"}', $parsed['rows'][0]['oscal_params']);
+    }
+
+    /** Un catalogue sans insertion donne exactement les mêmes lignes qu'avant l'issue #1873. */
+    public function testCatalogWithoutInsertionKeepsItsRows(): void
+    {
+        $content = (string) file_get_contents(dirname(__DIR__, 3) . '/fixtures/oscal/fictitious_catalog.json');
+        $expected = [];
+        foreach (['s1.1.1', 's1.1.2', 's2.1.1', 's2.1.2'] as $index => $id) {
+            $expected[] = [
+                'line'         => $index + 1,
+                'code'         => $id,
+                'theme'        => 'Fictitious group ' . substr($id, 0, 4),
+                'title'        => 'Fictitious control ' . $id,
+                'description'  => 'Fictitious statement of control ' . $id . '.',
+                'annex_a'      => [],
+                'oscal_id'     => $id,
+                'oscal_parent' => '',
+                'oscal_params' => $id !== 's1.1.1' ? '' : '{"s1.1.1-prm1":"fictitious parameter s1.1.1-prm1",'
+                    . '"s1.1.1-prm_2":"fictitious parameter s1.1.1-prm_2"}',
+            ];
+        }
+
+        self::assertSame($expected, OscalCatalogImport::parse($content, self::annexA())['rows']);
+    }
+
+    public function testCatalogLargerThanTheCsvLimitIsRead(): void
+    {
+        $controls = [];
+        for ($i = 1; $i <= 300; $i++) {
+            $controls[] = self::control('c-' . $i, 'Control ' . $i, ['parts' => [
+                ['name' => 'guidance', 'prose' => str_repeat('Fictitious text. ', 600)],
+            ]]);
+        }
+        $json = self::catalog($controls);
+
+        self::assertGreaterThan(2 * 1024 * 1024, strlen($json));
+        $parsed = OscalCatalogImport::parse($json, self::annexA());
+        self::assertSame([], $parsed['errors']);
+        self::assertCount(300, $parsed['rows']);
+    }
+
+    public function testSizeAndNumberOfElementsAreBounded(): void
+    {
+        $tooLarge = [OscalDocumentReader::ERROR_TOO_LARGE];
+        $json = '{"catalog": "' . str_repeat('x', OscalDocumentReader::MAX_SIZE) . '"}';
+        self::assertSame($tooLarge, self::reasons(OscalCatalogImport::parse($json, [])['errors']));
+        $yaml = "catalog:\n  x: " . str_repeat('x', OscalDocumentReader::MAX_YAML_SIZE);
+        self::assertSame($tooLarge, self::reasons(OscalCatalogImport::parse($yaml, [])['errors']));
+        // Peu d'octets, mais trop d'objets à garder en mémoire.
+        $many = '{"catalog": [' . str_repeat('[],', OscalDocumentReader::MAX_NODES) . '[]]}';
+        self::assertSame($tooLarge, self::reasons(OscalCatalogImport::parse($many, [])['errors']));
     }
 
     public function testLooksLikeJson(): void

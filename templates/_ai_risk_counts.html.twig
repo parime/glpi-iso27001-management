@@ -1,0 +1,21 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1878 : avancement d'une grille de risques d'IA. Variable : summary (AiRiskRules::summary()). #}
+<span class="badge bg-green-subtle text-green-emphasis me-1"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('With a risk: %d', 'grcmanager')|format(summary.linked) }}</span>
+<span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-circle-minus me-1" aria-hidden="true"></i>{{ __('Set aside: %d', 'grcmanager')|format(summary.aside) }}</span>
+<span class="badge {{ summary.open > 0 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-green-subtle text-green-emphasis' }}"><i class="ti {{ summary.open > 0 ? 'ti-help-circle' : 'ti-circle-check' }} me-1" aria-hidden="true"></i>{{ __('Without an answer: %d', 'grcmanager')|format(summary.open) }}</span>
+{% if summary.has_hidden %}
+   <span class="d-block text-muted small mt-1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Some points rely on risks you do not have the right to see: they are left out of these figures.', 'grcmanager') }}</span>
+{% endif %}

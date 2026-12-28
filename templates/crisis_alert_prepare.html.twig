@@ -1,0 +1,133 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1897 : préparation d'une alerte de crise. Rien n'est envoyé avant la confirmation.
+   Voir GlpiPlugin\Grcmanager\CrisisAlert::prepareData(). #}
+<div class="container-fluid" id="grc-crisis-alert-prepare-page">
+   <p><a href="{{ source.url }}" class="text-decoration-underline"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ source.name }}</a></p>
+   {% if closed %}
+      <div class="alert alert-warning">{{ __('The crisis room is closed: no alert can be launched any more.', 'grcmanager') }}</div>
+   {% elseif running %}
+      <div class="alert alert-warning">
+         {{ __('An alert is already in progress here: follow it or end it first.', 'grcmanager') }}
+         <a href="{{ running }}" class="text-decoration-underline">{{ __('Follow the alert', 'grcmanager') }}</a>
+      </div>
+   {% elseif templates is empty %}
+      <div class="alert alert-warning">{{ __('No active message template: create one in Crisis message templates first.', 'grcmanager') }}</div>
+   {% else %}
+      {% if exercise is same as(true) %}
+         <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i><strong>{{ __('EXERCISE', 'grcmanager') }}</strong> - {{ __('Each message will say so, in its subject and first line.', 'grcmanager') }}</div>
+      {% elseif exercise is same as(false) %}
+         <div class="alert alert-danger"><i class="ti ti-alarm me-1" aria-hidden="true"></i><strong>{{ __('REAL ALERT', 'grcmanager') }}</strong> - {{ __('The people ticked below will be told that a real crisis is in progress.', 'grcmanager') }}</div>
+      {% endif %}
+      {% if not mail_enabled %}
+         <div class="alert alert-warning"><i class="ti ti-mail-off me-1" aria-hidden="true"></i>{{ __('The GLPI e-mail notifications are off: no e-mail will be sent. The alert will only appear in My GRC space; call the people by phone.', 'grcmanager') }}</div>
+      {% endif %}
+
+      <form method="get" action="{{ action }}" class="card mb-3">
+         <div class="card-body d-flex flex-wrap align-items-end gap-2">
+            <input type="hidden" name="itemtype" value="{{ itemtype }}">
+            <input type="hidden" name="items_id" value="{{ items_id }}">
+            <div>
+               <label class="form-label" for="grc-crisis-alert-template">{{ __('Message template', 'grcmanager') }}</label>
+               <select id="grc-crisis-alert-template" name="plugin_grcmanager_crisismessagetemplates_id" class="form-select">
+                  {% for t in templates %}<option value="{{ t.id }}" {{ t.id == template_id ? 'selected' }}>{{ t.name }}</option>{% endfor %}
+               </select>
+            </div>
+            <button type="submit" class="btn btn-outline-primary">{{ __('Use this template', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Changes the message and the people proposed below. Nothing is sent.', 'grcmanager') }}</div>
+         </div>
+      </form>
+
+      <form method="post" action="{{ action }}" data-grc-confirm="{{ __('Launch the alert now? The people ticked will be called.', 'grcmanager') }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="itemtype" value="{{ itemtype }}">
+         <input type="hidden" name="items_id" value="{{ items_id }}">
+         <input type="hidden" name="plugin_grcmanager_crisismessagetemplates_id" value="{{ template_id }}">
+         <div class="row g-3">
+            <div class="col-lg-7">
+               <div class="card">
+                  <div class="card-body">
+                     <h2 class="h3">{{ __('1. Message', 'grcmanager') }}</h2>
+                     {% if exercise is null %}
+                        <fieldset class="mb-3">
+                           <legend class="form-label">{{ __('Is it real?', 'grcmanager') }}</legend>
+                           <label class="form-check"><input type="radio" class="form-check-input" name="kind" value="exercise" required><span class="form-check-label">{{ __('Exercise: each message says so', 'grcmanager') }}</span></label>
+                           <label class="form-check"><input type="radio" class="form-check-input" name="kind" value="real" required><span class="form-check-label">{{ __('Real alert', 'grcmanager') }}</span></label>
+                        </fieldset>
+                     {% endif %}
+                     <div class="mb-3">
+                        <label class="form-label" for="grc-crisis-alert-subject">{{ __('Subject', 'grcmanager') }}</label>
+                        <input type="text" class="form-control" id="grc-crisis-alert-subject" name="subject" maxlength="255" value="{{ subject }}" required>
+                     </div>
+                     <div>
+                        <label class="form-label" for="grc-crisis-alert-message">{{ __('Message', 'grcmanager') }}</label>
+                        <textarea class="form-control" id="grc-crisis-alert-message" name="message" rows="12" required>{{ message }}</textarea>
+                        <div class="form-hint">{{ __('Everyone ticked reads this text, even without the right to open the incident: write only what they need. The link to answer is added automatically.', 'grcmanager') }}</div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="col-lg-5">
+               <div class="card">
+                  <div class="card-body">
+                     <h2 class="h3">{{ __('2. People to call', 'grcmanager') }}</h2>
+                     {% if chains is empty %}
+                        <div class="alert alert-warning">{{ __('Nobody can be alerted with this template: add users or groups to its distribution list.', 'grcmanager') }}</div>
+                     {% endif %}
+                     {% for c in chains %}
+                        <div class="mb-3">
+                           <label class="form-check mb-0">
+                              <input type="checkbox" class="form-check-input" name="chains[]" value="{{ c.key }}" checked>
+                              <span class="form-check-label"><strong>{{ c.label }}</strong></span>
+                           </label>
+                           {% for people in c.levels %}
+                              <div class="small ms-4">{{ loop.first ? __('First called:', 'grcmanager') : __('Deputy %d:', 'grcmanager')|format(loop.index0) }} {{ people|join(', ') }}</div>
+                           {% endfor %}
+                        </div>
+                     {% endfor %}
+                     {% if excluded > 0 %}
+                        <p class="small text-secondary">{{ _n('%d person is left out: account disabled, or no GLPI profile in this entity.', '%d people are left out: account disabled, or no GLPI profile in this entity.', excluded, 'grcmanager')|format(excluded) }}</p>
+                     {% endif %}
+                     {% if hidden > 0 %}
+                        <p class="small text-secondary">{{ _n('%d recipient of the list is not visible to you.', '%d recipients of the list are not visible to you.', hidden, 'grcmanager')|format(hidden) }}</p>
+                     {% endif %}
+                     {% if external is not empty %}
+                        <p class="small">{{ __('Outside GLPI, to inform yourself: %s', 'grcmanager')|format(external|join(', ')) }}</p>
+                     {% endif %}
+                     <h2 class="h3 mt-4">{{ __('3. Call the deputies', 'grcmanager') }}</h2>
+                     <label class="form-label" for="grc-crisis-alert-delay">{{ __('Time left to confirm before the deputy (minutes)', 'grcmanager') }}</label>
+                     <input type="number" class="form-control" id="grc-crisis-alert-delay" name="delay" min="{{ min_delay }}" max="{{ max_delay }}" value="{{ delay }}" required>
+                     <label class="form-check mt-2">
+                        <input type="checkbox" class="form-check-input" name="auto" value="1" {{ auto ? 'checked' }}>
+                        <span class="form-check-label">{{ __('Call the deputies automatically after this time', 'grcmanager') }}</span>
+                     </label>
+                     <div class="form-hint">{{ __('Otherwise the deputies are proposed and you click to call them. Each person is called only once.', 'grcmanager') }}</div>
+                  </div>
+               </div>
+               <div class="card mt-3">
+                  <div class="card-body">
+                     <label class="form-check">
+                        <input type="checkbox" class="form-check-input" name="confirm" value="1" required>
+                        <span class="form-check-label">{{ __('I have checked the message and the people to call.', 'grcmanager') }}</span>
+                     </label>
+                     <button type="submit" name="launch" value="1" class="btn btn-danger" {{ chains is empty ? 'disabled' }}><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ __('Launch the alert', 'grcmanager') }}</button>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </form>
+      {% include '@grcmanager/_confirm_forms.html.twig' %}
+   {% endif %}
+</div>

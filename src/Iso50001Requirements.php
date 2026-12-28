@@ -38,6 +38,28 @@ final class Iso50001Requirements
     /** Clé de la sous-page dans la rubrique (page sans classe propre). */
     public const PAGE = 'iso50001requirements';
 
+    /** Issue #1902 : exigences auxquelles une référence normalisée validée répond en partie. */
+    private const BASELINE_CLAUSES = ['6.4', '6.5', '9.1.1'];
+
+    /** Phrase de preuve : indicateurs qui ont une référence normalisée validée ; vide s'il n'y en a pas. */
+    private static function baselineEvidence(): string
+    {
+        $counts = EnergyNormalisation::evidence();
+        if ($counts === null) {
+            return '';
+        }
+        $text = sprintf(
+            __('Indicators with a validated normalised baseline: %1$d of %2$d.', 'grcmanager'),
+            $counts['validated'],
+            $counts['total']
+        );
+
+        return $counts['review'] === 0 ? $text : $text . ' ' . sprintf(
+            __('To review after a major change: %d.', 'grcmanager'),
+            $counts['review']
+        );
+    }
+
     public static function url(): string
     {
         global $CFG_GLPI;
@@ -126,12 +148,19 @@ final class Iso50001Requirements
         $clauseTitles = self::clauseTitles();
         $clauses = [];
         $covered = 0;
+        $evidence = self::baselineEvidence();
         foreach (Catalog::grouped() as $clause => $codes) {
             $rows = [];
             foreach ($codes as $code) {
                 $screen = self::screen(Catalog::SUBCLAUSES[$code]['module']);
                 $covered += $screen === null ? 0 : 1;
-                $rows[] = ['code' => $code, 'title' => $titles[$code] ?? '', 'screen' => $screen];
+                $proven = $screen !== null && in_array($code, self::BASELINE_CLAUSES, true);
+                $rows[] = [
+                    'code'     => $code,
+                    'title'    => $titles[$code] ?? '',
+                    'screen'   => $screen,
+                    'evidence' => $proven ? $evidence : '',
+                ];
             }
             $clauses[] = ['code' => $clause, 'title' => $clauseTitles[$clause] ?? '', 'rows' => $rows];
         }

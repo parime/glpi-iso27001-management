@@ -102,6 +102,8 @@ final class DefaultCompetences
             StandardRules::ISO9001, StandardRules::ISO14001, StandardRules::ISO45001, StandardRules::TAPA,
             // Issue #1812 : management de l'énergie.
             StandardRules::ISO50001,
+            // Issue #1880 : management de la conformité.
+            StandardRules::ISO37301,
         ],
     ];
 

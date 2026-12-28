@@ -1,0 +1,23 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1882 : applicabilité et état d'une règle II 901. Variable : line (Ii901Requirement). #}
+{% set colour = {'in_progress': 'blue', 'implemented': 'green', 'verified': 'teal'}[line.status]|default('secondary') %}
+{% if line.applicability != 'yes' %}
+  <span class="badge bg-yellow-subtle text-yellow-emphasis"><i class="ti ti-circle-half-2 me-1" aria-hidden="true"></i>{{ line.applicability_label }}</span>
+{% endif %}
+{% if line.applicable %}
+  <span class="badge bg-{{ colour }}-subtle text-{{ colour }}-emphasis"><i class="ti ti-point-filled me-1" aria-hidden="true"></i>{{ line.status_label }}</span>
+{% endif %}

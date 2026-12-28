@@ -1620,12 +1620,16 @@ final class Installer
                 `description` text,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
+                `compliance_control` text COMMENT 'Controle en place pour respecter l obligation',
+                `plugin_grcmanager_controls_id` int {$keySign} NOT NULL DEFAULT 0
+                    COMMENT 'Mesure de la SoA associee',
                 PRIMARY KEY (`id`),
                 KEY `type` (`type`),
                 KEY `compliance_status` (`compliance_status`),
                 KEY `users_id` (`users_id`),
                 KEY `review_date` (`review_date`),
-                KEY `plugin_grcmanager_risks_id` (`plugin_grcmanager_risks_id`)
+                KEY `plugin_grcmanager_risks_id` (`plugin_grcmanager_risks_id`),
+                KEY `plugin_grcmanager_controls_id` (`plugin_grcmanager_controls_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
 
             $DB->doQuery($query);
@@ -2648,6 +2652,7 @@ final class Installer
                 KEY `date` (`date`),
                 KEY `users_id` (`users_id`),
                 KEY `action` (`action`),
+                KEY `itemtype_action` (`itemtype`, `action`),
                 KEY `plugin_grcmanager_securityincidents_id` (`plugin_grcmanager_securityincidents_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
 
@@ -3339,6 +3344,8 @@ final class Installer
                 );
             }
         }
+        // Issue #1888 : incident grave de l'AI Act (système d'IA, rôle, cas, dates de notification).
+        AiActIncidentFields::install($migration, $keySign);
         \PluginGrcmanagerSecurityIncident::backfillReferences();
 
         // Issue #168 : un exercice = un incident fictif, ses étapes = des tâches de l'incident.

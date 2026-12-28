@@ -1,0 +1,17 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1895 : classe d'un produit CRA et nombre de points à vérifier, vers l'onglet « Classe et procédure ». #}
+<a class="badge {{ conformity.badge }} text-decoration-none" href="{{ conformity.url }}"><i class="ti ti-category me-1" aria-hidden="true"></i>{{ conformity.label }}</a>
+{% if conformity.open > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ _n('%d point to check', '%d points to check', conformity.open, 'grcmanager')|format(conformity.open) }}</span>{% endif %}

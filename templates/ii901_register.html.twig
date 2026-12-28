@@ -1,0 +1,176 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1882 : registre II 901 d'un système. Voir front/ii901requirement.php. #}
+<div class="container-fluid">
+  {{ include('@grcmanager/_ii901_warning.html.twig', with_context: false) }}
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="mb-0"><i class="ti ti-lock-access me-2" aria-hidden="true"></i>{{ __('II 901 register: sensitive and Restricted systems', 'grcmanager') }}</h2>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-secondary" href="{{ accreditation_url }}"><i class="ti ti-rosette-discount-check me-1" aria-hidden="true"></i>{{ _n('Security accreditation', 'Security accreditations', 2, 'grcmanager') }}</a>
+      <a class="btn btn-outline-secondary" href="{{ assessment_url }}"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Assessment by framework', 'grcmanager') }}</a>
+    </div>
+  </div>
+
+  {% if dashboard is null %}
+    <div class="alert alert-info">
+      {{ __('No system is followed yet. A system is an accreditation dossier: choose one below, then its profile. If the list is empty, first create the dossier in Security accreditations.', 'grcmanager') }}
+    </div>
+  {% endif %}
+
+  {% if can_update and candidates is not empty %}
+    <details class="card mb-3" id="grcmanager-ii901-follow"{{ dashboard is null or chosen in candidates|keys ? ' open' : '' }}>
+      <summary class="card-header">{{ __('Follow another system', 'grcmanager') }}</summary>
+      <form class="card-body d-flex flex-wrap align-items-end gap-2" method="post" action="{{ form_url }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <div>
+          <label class="form-label" for="grcmanager-ii901-new">{{ __('Accreditation dossier', 'grcmanager') }}</label>
+          <select class="form-select" id="grcmanager-ii901-new" name="system" required>
+            {% for id, name in candidates %}<option value="{{ id }}" {{ id == chosen ? 'selected' : '' }}>{{ name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="grcmanager-ii901-new-profile">{{ __('Profile', 'grcmanager') }}</label>
+          <select class="form-select" id="grcmanager-ii901-new-profile" name="profile" required>
+            {% for value, label in profiles %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <button type="submit" name="set_profile" value="1" class="btn btn-primary">{{ __('Follow this system', 'grcmanager') }}</button>
+      </form>
+      <div class="card-footer text-muted small">{{ __('The profile decides which parts of the text apply (article 4). A State administration also applies the PSSIE, which is a separate text not covered here.', 'grcmanager') }}</div>
+    </details>
+  {% endif %}
+
+  {% if dashboard is not null %}
+    {% set system = dashboard.system %}
+    <div class="card mb-3">
+      <div class="card-body d-flex flex-wrap align-items-center gap-3">
+        <div>
+          <a class="fw-bold text-decoration-underline" href="{{ system.url }}">{{ system.name }}</a>
+          <span class="badge {{ system.state.class }}"><i class="ti {{ system.state.icon }} me-1" aria-hidden="true"></i>{{ system.state.label }}</span>
+          <div class="text-muted">{{ system.profile_label }}</div>
+        </div>
+        {% if systems|length > 1 %}
+          <form method="get" action="{{ register_url }}" class="d-flex align-items-center gap-2">
+            <label class="form-label mb-0" for="grcmanager-ii901-system">{{ __('System', 'grcmanager') }}</label>
+            <select class="form-select form-select-sm w-auto" id="grcmanager-ii901-system" name="system">
+              {% for id, other in systems %}<option value="{{ id }}" {{ id == system_id ? 'selected' : '' }}>{{ other.name }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Open', 'grcmanager') }}</button>
+          </form>
+        {% endif %}
+        <div class="ms-auto d-flex gap-2">
+          <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=csv&amp;system={{ system_id }}"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+          <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=pdf&amp;system={{ system_id }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Export PDF', 'grcmanager') }}</a>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter card-table" id="grcmanager-ii901-themes">
+          <thead>
+            <tr>
+              <th>{{ __('Theme', 'grcmanager') }}</th>
+              <th>{{ __('Implementation rate', 'grcmanager') }}</th>
+              <th>{{ __('Implemented', 'grcmanager') }}</th>
+              <th>{{ __('Not applicable', 'grcmanager') }}</th>
+              <th>{{ __('Overdue', 'grcmanager') }}</th>
+              <th>{{ __('Without owner', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for theme in dashboard.themes|merge([{key: '', name: __('Total', 'grcmanager'), summary: dashboard.summary}]) %}
+              <tr{% if not theme.key %} class="fw-bold"{% endif %}>
+                <td>{{ theme.name }}</td>
+                <td>{{ theme.summary.rate is null ? '-' : theme.summary.rate ~ ' %' }}</td>
+                <td>{{ theme.summary.done }} / {{ theme.summary.applicable }}</td>
+                <td>{{ theme.summary.not_applicable }}</td>
+                <td>{{ theme.summary.overdue }}</td>
+                <td>{{ theme.summary.unassigned }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer text-muted small">
+        {{ __('This rate only follows your own entries. It proves neither compliance nor accreditation: only the accreditation authority decides.', 'grcmanager') }}
+        {% if can_update %}
+          <form class="d-flex flex-wrap align-items-center gap-2 mt-2" method="post" action="{{ form_url }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="system" value="{{ system_id }}">
+            <label for="grcmanager-ii901-profile">{{ __('Profile', 'grcmanager') }}</label>
+            <select class="form-select form-select-sm w-auto" id="grcmanager-ii901-profile" name="profile">
+              {% for value, label in profiles %}<option value="{{ value }}" {{ value == system.profile ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+              <option value="">{{ __('Stop following (entries are kept)', 'grcmanager') }}</option>
+            </select>
+            <button type="submit" name="set_profile" value="1" class="btn btn-sm btn-outline-secondary">{{ __('Change', 'grcmanager') }}</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <form method="post" action="{{ form_url }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      {% for theme in dashboard.themes %}
+        <details class="card mb-3" id="grcmanager-ii901-{{ theme.key|lower }}"{{ loop.first ? ' open' : '' }}>
+          <summary class="card-header">
+            <span class="fw-bold">{{ theme.name }}</span>
+            <span class="ms-2">{{ __('%1$d of %2$d implemented', 'grcmanager')|format(theme.summary.done, theme.summary.applicable) }}</span>
+          </summary>
+          <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+              <thead>
+                <tr>
+                  <th>{{ __('Rule', 'grcmanager') }}</th>
+                  <th>{{ __('Implementation status', 'grcmanager') }}</th>
+                  <th>{{ __('Owner', 'grcmanager') }}</th>
+                  <th>{{ __('Due date', 'grcmanager') }}</th>
+                  <th>{{ __('Evidence', 'grcmanager') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for line in theme.lines %}
+                  <tr>
+                    <td>
+                      <a class="fw-bold text-decoration-underline" href="{{ line.url }}">{{ line.code }}</a> {{ line.title }}
+                      {% if line.applicability != 'yes' %}<div class="small">{{ line.justification }}</div>{% endif %}
+                    </td>
+                    <td>
+                      {% if dashboard.can_edit and line.applicable %}
+                        <input type="hidden" name="before[{{ line.id }}]" value="{{ line.status }}">
+                        <select class="form-select form-select-sm" name="statuses[{{ line.id }}]" aria-label="{{ __('Status of rule %s', 'grcmanager')|format(line.code) }}">
+                          {% for value, label in statuses %}<option value="{{ value }}" {{ value == line.status ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+                        </select>
+                      {% else %}
+                        {{ include('@grcmanager/_ii901_status.html.twig', {line: line}, with_context: false) }}
+                      {% endif %}
+                    </td>
+                    <td>{{ line.owner ?: '-' }}</td>
+                    <td class="text-nowrap">{{ line.due_date ?: '-' }}{% if line.overdue %} <span class="fw-bold">{{ __('Overdue', 'grcmanager') }}</span>{% endif %}</td>
+                    <td>{{ line.documents ?: '-' }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% if dashboard.can_edit %}
+            <div class="card-footer text-end">
+              <button type="submit" name="save_statuses" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save all the rules', 'grcmanager') }}</button>
+            </div>
+          {% endif %}
+        </details>
+      {% endfor %}
+    </form>
+  {% endif %}
+  <p class="text-muted small">{{ include('@grcmanager/_ii901_source.html.twig') }}</p>
+</div>

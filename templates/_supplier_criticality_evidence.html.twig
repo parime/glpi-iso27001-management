@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1867 : preuve « Fournisseurs par niveau » (mesures A.5.19 et A.5.22). Reçoit « evidence »
+   (SupplierCriticality::evidence()), affichée par le gabarit partagé de la conformité (#781). #}
+<div id="grc-supplier-criticality-evidence">
+   {% include '@grcmanager/_configuration_evidence.html.twig' with {'sources': evidence.sources} only %}
+</div>

@@ -32,7 +32,9 @@ use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneClient;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConnections;
 use GlpiPlugin\Grcmanager\Services\Incident\SophosCentralConfig;
+use GlpiPlugin\Grcmanager\Services\Incident\TrendVisionOneConfig;
 use GlpiPlugin\Grcmanager\SophosCentralAlert;
+use GlpiPlugin\Grcmanager\TrendVisionOneAlert;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -101,6 +103,12 @@ final class EdrConnectorReviewTest extends GrcmanagerIntegrationTestCase
                     SophosCentralConfig::ENABLED_KEY => '1',
                 ],
                 'cronSophoscentral',
+            ],
+            'Trend Vision One' => [
+                TrendVisionOneAlert::class,
+                [TrendVisionOneConfig::API_KEY => '*'],
+                [TrendVisionOneConfig::API_KEY => '', TrendVisionOneConfig::ENABLED_KEY => '1'],
+                'cronTrendvisionone',
             ],
             'SentinelOne' => [
                 SentinelOneAlert::class,
