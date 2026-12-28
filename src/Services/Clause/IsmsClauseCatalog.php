@@ -48,7 +48,8 @@ final class IsmsClauseCatalog
         // Issue #608 : registre du contexte (enjeux pour 4.1, parties intéressées pour 4.2).
         '4.1'   => ['clause' => '4', 'module' => 'GlpiPlugin\\Grcmanager\\ContextItem'],
         '4.2'   => ['clause' => '4', 'module' => 'GlpiPlugin\\Grcmanager\\ContextItem'],
-        '4.3'   => ['clause' => '4', 'module' => null],
+        // Issue #1863 : périmètre du SMSI (déclaration, inclusions, exclusions, interfaces, approbation).
+        '4.3'   => ['clause' => '4', 'module' => 'GlpiPlugin\\Grcmanager\\IsmsScope'],
         '4.4'   => ['clause' => '4', 'module' => null],
         '5.1'   => ['clause' => '5', 'module' => 'GlpiPlugin\\Grcmanager\\ManagementReview'],
         '5.2'   => ['clause' => '5', 'module' => 'GlpiPlugin\\Grcmanager\\Policy'],
