@@ -23,7 +23,6 @@ use GlpiPlugin\Grcmanager\Iso27036Register;
 use GlpiPlugin\Grcmanager\Iso27036Relationship;
 use GlpiPlugin\Grcmanager\Iso27036Requirement;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Risk\Iso27036Catalog;
 
@@ -39,7 +38,7 @@ $entityId = Iso27036Requirement::selectedRegister($registers, $_GET['entities_id
 
 Menu::header(Iso27036Requirement::class, 'ISO/IEC 27036', Iso27036Requirement::getSearchURL());
 Menu::showSection(Iso27036Requirement::class);
-PageHelp::show('iso27036requirement');
+\GlpiPlugin\Grcmanager\PageHelp::show('iso27036requirement');
 
 TemplateRenderer::getInstance()->display('@grcmanager/iso27036_register.html.twig', [
     'registers'      => $registers,
