@@ -299,7 +299,7 @@ class TisaxRequirement extends TisaxRequirementBase
             $chapters[] = [
                 'number'   => (string) $chapter,
                 'name'     => Catalog::chapterTitle((string) $chapter),
-                'maturity' => Catalog::CHAPTERS[$chapter]['module'] !== Catalog::MODULE_DATA,
+                'maturity' => Rules::usesMaturity((string) $chapterRows[0]['code']),
                 'summary'  => Rules::summary($chapterRows, $today),
                 'lines'    => array_map(
                     static fn (array $row): array => self::lineFor($row, Rules::levelOf($category), $today),

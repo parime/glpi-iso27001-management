@@ -19,7 +19,7 @@ case $ROLE in
     contains "registre TISAX : aucun enregistrement en lecture" 'name="save_answers"' non "$(body "$P/tisaxrequirement.php")"
     ;;
   limited|admin)
-    expect "question TISAX, entite A" 200 "$(code "$P/tisaxrequirement.form.php?id=$(id tisax_A)")"
+    expect "front/tisaxrequirement.form.php : question TISAX, entite A" 200 "$(code "$P/tisaxrequirement.form.php?id=$(id tisax_A)")"
     expect "question TISAX, entite B" "$DENY" "$(code "$P/tisaxrequirement.form.php?id=$(id tisax_B)")"
     expect "modifier une question TISAX de B" "$([ "$ROLE" = admin ] && echo 302 || echo 403)" \
       "$(code -d "update=1&id=$(id tisax_B)&comment=securite&_glpi_csrf_token=$(csrf)" "$P/tisaxrequirement.form.php")"
