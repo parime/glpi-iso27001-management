@@ -205,6 +205,12 @@ final class IsmsScopeTest extends GrcmanagerIntegrationTestCase
         // Preuve sur l'exigence 4.3 seulement.
         $this->assertNotNull(IsmsScope::clauseEvidence('4.3'));
         $this->assertNull(IsmsScope::clauseEvidence('4.2'));
+        $evidence = \Glpi\Application\View\TemplateRenderer::getInstance()->render(
+            '@grcmanager/_isms_scope_evidence.html.twig',
+            ['evidence' => IsmsScope::clauseEvidence('4.3')]
+        );
+        $this->assertStringContainsString('id="grc-isms-scope-evidence"', $evidence);
+        $this->assertStringContainsString('data-review="overdue"', $evidence);
         $this->assertNotSame([], array_filter(
             FeatureRegistry::controlEvidence('4.3'),
             static fn (array $box): bool => $box['template'] === '@grcmanager/_isms_scope_evidence.html.twig'
