@@ -370,8 +370,11 @@ class TrendVisionOneAlert extends TrendVisionOneAlertBase
                 'Trend Vision One is unavailable: the next run tries again.',
                 'grcmanager'
             ),
+            TrendVisionOneClient::ERROR_TOO_LARGE    => __(
+                'Trend Vision One sent more data than expected at once: the reading was stopped.',
+                'grcmanager'
+            ),
             TrendVisionOneClient::ERROR_INVALID,
-            TrendVisionOneClient::ERROR_TOO_LARGE,
             TrendVisionOneClient::ERROR_NEXT_LINK    => __(
                 'Trend Vision One sent an unexpected answer: the reading was stopped.',
                 'grcmanager'

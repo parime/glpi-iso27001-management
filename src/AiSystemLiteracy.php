@@ -76,7 +76,7 @@ class AiSystemLiteracy extends CommonGLPI
     }
 
     /** Noms et état de formation de chaque personne : deux droits des formations, tous deux exigés. */
-    public static function canSeeNames(): bool
+    public static function canSeeNominative(): bool
     {
         return self::canView() && (bool) Training::canView() && TrainingResultsPrivacy::canReadNominative();
     }
@@ -382,7 +382,7 @@ class AiSystemLiteracy extends CommonGLPI
     {
         $summary = Rules::summary($states);
 
-        return self::canSeeNames() ? $summary : Rules::mask($summary, TrainingResultsPrivacy::minRespondents());
+        return self::canSeeNominative() ? $summary : Rules::mask($summary, TrainingResultsPrivacy::minRespondents());
     }
 
     // ------------------------------------------------------------------ Onglet.
@@ -422,7 +422,7 @@ class AiSystemLiteracy extends CommonGLPI
         $id = (int) $system->getID();
         $data = self::followUp([$id], date('Y-m-d'))[$id];
         $seeTrainings = (bool) Training::canView();
-        $seeNames = self::canSeeNames();
+        $seeNames = self::canSeeNominative();
         $canEdit = (bool) $system->can($id, UPDATE);
         $summary = self::counts(array_column($data['people'], 'state'));
         $groupCount = count(array_filter($data['groups']));
@@ -484,7 +484,7 @@ class AiSystemLiteracy extends CommonGLPI
 
     private static function canEnrol(Training $training, int $trainingId): bool
     {
-        return self::canSeeNames() && (bool) $training->can($trainingId, UPDATE);
+        return self::canSeeNominative() && (bool) $training->can($trainingId, UPDATE);
     }
 
     /**
@@ -507,7 +507,7 @@ class AiSystemLiteracy extends CommonGLPI
 
     /**
      * Personnes à former, nommées seulement si elles sont dans les entités de la session. À n'appeler
-     * qu'avec canSeeNames().
+     * qu'avec canSeeNominative().
      *
      * @param array{trainings: array<int, string>, people: array<int, array<string, mixed>>} $data
      * @return array{rows: list<array<string, mixed>>, total: int, hidden: int}
@@ -700,7 +700,7 @@ class AiSystemLiteracy extends CommonGLPI
 
     /**
      * Personnes à former (en-tête compris) d'un système, ou de tous ceux du registre visible. À
-     * n'appeler qu'avec canSeeNames().
+     * n'appeler qu'avec canSeeNominative().
      *
      * @return list<list<string>>
      */

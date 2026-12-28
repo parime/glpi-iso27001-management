@@ -28,7 +28,7 @@ use GlpiPlugin\Grcmanager\ServiceReview;
 /**
  * Issue #1901 : « Assistance > Accords de service », après « Crise et continuité » : accords par client,
  * rapports et revues de service. Absente du menu tant que le référentiel ISO/IEC 20000-1 est désactivé
- * (getMenuContent() de chaque écran).
+ * (enabled(), et getMenuContent() de chaque écran).
  */
 final class ServiceAgreementSection extends AbstractSection
 {
@@ -45,6 +45,11 @@ final class ServiceAgreementSection extends AbstractSection
     public static function after(): string
     {
         return CrisisContinuity::class;
+    }
+
+    public static function enabled(): bool
+    {
+        return ServiceAgreement::isModuleEnabled();
     }
 
     public static function pages(): array

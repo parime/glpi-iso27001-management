@@ -19,13 +19,14 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration\Targeted;
 
+use GlpiPlugin\Grcmanager\ChannelNotification;
 use GlpiPlugin\Grcmanager\Tests\Integration\GrcmanagerIntegrationTestCase;
 use PluginGrcmanagerNotificationTargetSecurityIncident;
 use PluginGrcmanagerSecurityIncident;
 
 /**
  * Issue #1685 : cible de notification de l'incident de sécurité, bâtie sur celle des objets ITIL de
- * GLPI (écartée du balayage, qui l'appelle sans incident). Avec un incident enregistré : quatre
+ * GLPI (écartée du balayage, qui l'appelle sans incident). Avec un incident enregistré : cinq
  * événements, balises décrites et données remplies pour chacun. Aucun libellé comparé.
  */
 final class SecurityIncidentNotificationTargetTest extends GrcmanagerIntegrationTestCase
@@ -40,7 +41,10 @@ final class SecurityIncidentNotificationTargetTest extends GrcmanagerIntegration
         $this->assertTrue($incident->getFromDB($id));
 
         $target = new PluginGrcmanagerNotificationTargetSecurityIncident(0, 'new', $incident);
-        $this->assertSame(['new', 'update', 'solved', 'closed'], array_keys($target->getEvents()));
+        $this->assertSame(
+            ['new', 'update', 'solved', 'closed', ChannelNotification::EVENT_INCIDENT_QUALIFIED],
+            array_keys($target->getEvents())
+        );
         $target->getTags();
         $this->assertNotEmpty($target->tag_descriptions);
 

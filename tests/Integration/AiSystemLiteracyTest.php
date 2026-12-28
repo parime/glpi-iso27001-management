@@ -167,7 +167,7 @@ final class AiSystemLiteracyTest extends GrcmanagerIntegrationTestCase
         foreach ([TrainingResultsPrivacy::RIGHT, Training::RIGHTNAME] as $right) {
             $saved = $_SESSION['glpiactiveprofile'][$right] ?? 0;
             $_SESSION['glpiactiveprofile'][$right] = 0;
-            $this->assertFalse(AiSystemLiteracy::canSeeNames());
+            $this->assertFalse(AiSystemLiteracy::canSeeNominative());
             $view = AiSystemLiteracy::view($this->system);
             $this->assertNull($view['people']);
             // Une seule personne : aucun taux, il la désignerait.

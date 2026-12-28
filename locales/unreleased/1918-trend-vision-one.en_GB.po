@@ -159,6 +159,9 @@ msgstr "Trend Vision One refused the API key: check the key, its expiry date and
 msgid "Trend Vision One returned an error."
 msgstr "Trend Vision One returned an error."
 
+msgid "Trend Vision One sent more data than expected at once: the reading was stopped."
+msgstr "Trend Vision One sent more data than expected at once: the reading was stopped."
+
 msgid "Trend Vision One sent an unexpected answer: the reading was stopped."
 msgstr "Trend Vision One sent an unexpected answer: the reading was stopped."
 
