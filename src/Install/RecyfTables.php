@@ -38,7 +38,7 @@ final class RecyfTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        EntityRegisterSchema::create(
+        EntityRegisterSchema::install(
             self::ENTITIES,
             self::REQUIREMENTS,
             'important, essential',
@@ -52,6 +52,6 @@ final class RecyfTables
 
     public static function uninstall(Migration $migration): void
     {
-        EntityRegisterSchema::drop($migration, self::ENTITIES, self::REQUIREMENTS);
+        EntityRegisterSchema::uninstall($migration, self::ENTITIES, self::REQUIREMENTS);
     }
 }

@@ -34,7 +34,7 @@ final class C5Tables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        EntityRegisterSchema::create(
+        EntityRegisterSchema::install(
             self::ENTITIES,
             self::REQUIREMENTS,
             'provider, provider_plus, customer',
@@ -52,7 +52,7 @@ final class C5Tables implements FeatureTables
 
     public static function uninstall(Migration $migration): void
     {
-        EntityRegisterSchema::drop($migration, self::ENTITIES, self::REQUIREMENTS);
+        EntityRegisterSchema::uninstall($migration, self::ENTITIES, self::REQUIREMENTS);
     }
 
     public static function pluginClasses(): array

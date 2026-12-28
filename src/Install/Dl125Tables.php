@@ -35,7 +35,7 @@ final class Dl125Tables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        EntityRegisterSchema::create(
+        EntityRegisterSchema::install(
             self::ENTITIES,
             self::REQUIREMENTS,
             'essential, important, public_a, public_b',
@@ -53,7 +53,7 @@ final class Dl125Tables implements FeatureTables
 
     public static function uninstall(Migration $migration): void
     {
-        EntityRegisterSchema::drop($migration, self::ENTITIES, self::REQUIREMENTS);
+        EntityRegisterSchema::uninstall($migration, self::ENTITIES, self::REQUIREMENTS);
     }
 
     public static function pluginClasses(): array

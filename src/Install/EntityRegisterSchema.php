@@ -34,7 +34,7 @@ final class EntityRegisterSchema
      * @param string $categories catégories possibles d'une entité (commentaire de la colonne)
      * @param string $codeComment exemple de code du catalogue (commentaire de la colonne)
      */
-    public static function create(
+    public static function install(
         string $entities,
         string $requirements,
         string $categories,
@@ -84,7 +84,7 @@ final class EntityRegisterSchema
         }
     }
 
-    public static function drop(Migration $migration, string $entities, string $requirements): void
+    public static function uninstall(Migration $migration, string $entities, string $requirements): void
     {
         $migration->dropTable($requirements);
         $migration->dropTable($entities);
