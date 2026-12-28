@@ -392,7 +392,7 @@ abstract class McpToolkit implements McpToolProvider
     }
 
     /**
-     * Fiches dont le texte vient d'une alerte interne : jamais transmises (McpAlertOrigin).
+     * Fiches dont le texte vient d'une alerte interne : jamais transmises (RestrictedOrigin).
      *
      * @return array{
      *     risks: list<int>, incidents: list<int>, nonconformities: list<int>,
@@ -401,7 +401,7 @@ abstract class McpToolkit implements McpToolProvider
      */
     protected function fromAlerts(): array
     {
-        return $this->fromAlerts ??= McpAlertOrigin::ids();
+        return $this->fromAlerts ??= RestrictedOrigin::ids();
     }
 
     /**

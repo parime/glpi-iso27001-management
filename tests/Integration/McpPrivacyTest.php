@@ -34,7 +34,7 @@ use GlpiPlugin\Grcmanager\CrisisExerciseReview;
 use GlpiPlugin\Grcmanager\Install\ContinuityPlanTables;
 use GlpiPlugin\Grcmanager\Install\McpTables;
 use GlpiPlugin\Grcmanager\Install\WhistleblowingTables;
-use GlpiPlugin\Grcmanager\McpAlertOrigin;
+use GlpiPlugin\Grcmanager\RestrictedOrigin;
 use GlpiPlugin\Grcmanager\McpEndpoint;
 use GlpiPlugin\Grcmanager\McpSettings;
 use GlpiPlugin\Grcmanager\McpToken;
@@ -176,7 +176,7 @@ final class McpPrivacyTest extends GrcmanagerIntegrationTestCase
             'action' => 'create_risk', 'risk' => $alertRisk,
         ]));
         $DB->delete(WhistleblowingTables::REPORTS, ['id' => $reportId]);
-        $ids = McpAlertOrigin::ids();
+        $ids = RestrictedOrigin::ids();
         $this->assertContains($alertRisk, $ids['risks']);
         $this->assertContains($alertIncident, $ids['incidents']);
         $this->assertNotContains($risk, $ids['risks']);
@@ -387,11 +387,11 @@ final class McpPrivacyTest extends GrcmanagerIntegrationTestCase
         $second = (int) $incident->clone();
         $this->assertGreaterThan(0, $second);
         $finding = $this->nonconformity('from the copy', $second);
-        $this->assertNotContains($copy, McpAlertOrigin::ids()['incidents'], 'Copie d\'un incident ordinaire.');
+        $this->assertNotContains($copy, RestrictedOrigin::ids()['incidents'], 'Copie d\'un incident ordinaire.');
         $this->assertContains($finding, self::findings());
 
         $this->alert(0, $original);
-        $ids = McpAlertOrigin::ids();
+        $ids = RestrictedOrigin::ids();
         $this->assertContains($copy, $ids['incidents']);
         $this->assertContains($second, $ids['incidents']);
         $this->assertRefused(self::tools(), 'grc_get_security_incident', $second);
@@ -544,10 +544,10 @@ final class McpPrivacyTest extends GrcmanagerIntegrationTestCase
     {
         $this->assertTrue(isIndex(AuditLog::getTable(), 'itemtype_action'));
         $class = WhistleblowReport::class;
-        $before = McpAlertOrigin::ids();
+        $before = RestrictedOrigin::ids();
         foreach (['acknowledge', 'reply', 'feedback', 'close'] as $action) {
             AuditLog::record('update', $class, 987654321, 0, 'success', ['action' => $action]);
         }
-        $this->assertSame($before, McpAlertOrigin::ids(), 'Ces actions ne créent aucune fiche.');
+        $this->assertSame($before, RestrictedOrigin::ids(), 'Ces actions ne créent aucune fiche.');
     }
 }

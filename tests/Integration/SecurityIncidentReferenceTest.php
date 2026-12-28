@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\Install\SecurityIncidentReferenceTables;
 use PluginGrcmanagerSecurityIncident;
 
 /**
@@ -54,5 +55,40 @@ final class SecurityIncidentReferenceTest extends GrcmanagerIntegrationTestCase
         PluginGrcmanagerSecurityIncident::assignReference($firstId);
         $first->getFromDB($firstId);
         $this->assertSame('SEC-2031-' . substr($first->fields['reference'], 9), $first->fields['reference']);
+    }
+
+    /** Issue #1947 : références en double signalées à la mise à jour, jamais modifiées. */
+    public function testDuplicateReferencesAreReportedAndKept(): void
+    {
+        global $DB;
+
+        $this->assertSame([], $this->duplicatesOf('SEC-2032-9001'));
+        $ids = [];
+        foreach (['a', 'b', 'c'] as $suffix) {
+            $ids[] = (int) (new PluginGrcmanagerSecurityIncident())->add([
+                'name' => 'TitreConfidentielFictif ' . $suffix, 'content' => 'x', 'entities_id' => 0,
+                'date' => '2032-01-01 10:00:00',
+            ]);
+        }
+        $table = PluginGrcmanagerSecurityIncident::getTable();
+        $DB->update($table, ['reference' => 'SEC-2032-9001'], ['id' => [$ids[0], $ids[1]]]);
+        $DB->update($table, ['reference' => 'SEC-2032-9002'], ['id' => $ids[2]]);
+
+        $duplicates = $this->duplicatesOf('SEC-2032-9001');
+        $this->assertSame([$ids[0], $ids[1]], $duplicates);
+        $this->assertSame([], $this->duplicatesOf('SEC-2032-9002'));
+        $message = (string) SecurityIncidentReferenceTables::message(SecurityIncidentReferenceTables::duplicates());
+        $this->assertStringContainsString('SEC-2032-9001 (#' . $ids[0] . ')', $message);
+        $this->assertStringNotContainsString('TitreConfidentielFictif', $message);
+        $this->assertSame(2, countElementsInTable($table, ['reference' => 'SEC-2032-9001']), 'Rien n\'est modifié.');
+    }
+
+    /** @return list<int> */
+    private function duplicatesOf(string $reference): array
+    {
+        return array_column(array_filter(
+            SecurityIncidentReferenceTables::duplicates(),
+            static fn (array $incident): bool => $incident['reference'] === $reference
+        ), 'id');
     }
 }
