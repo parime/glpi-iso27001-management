@@ -209,6 +209,8 @@ TemplateRenderer::getInstance()->display('@grcmanager/crisis_room.html.twig', $d
     'action_types'        => $incident->canUpdateItem() ? $review::getActionTypes() : [],
     'risk_choices'        => $incident->canUpdateItem() ? $review::riskChoices() : [],
     'can_validate'        => $review::canValidate(),
+    // Issue #1897 : alertes de crise lancées depuis cette salle.
+    'crisis_alerts'       => \GlpiPlugin\Grcmanager\CrisisAlert::panel($exercise),
     'user_entity'         => (int) $exercise->fields['entities_id'],
     'can_act'     => $incident->canUpdateItem(),
     'can_journal' => $incident->canAddFollowups(),

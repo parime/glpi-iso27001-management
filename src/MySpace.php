@@ -187,6 +187,8 @@ class MySpace extends CommonGLPI
             'event'                => [__('Compliance event', 'grcmanager'), 'ti-calendar-event'],
             // Issue #600 : échéances de notification des incidents de sécurité confiés à la personne.
             'regulatory_notification' => [__('Regulatory notification to make', 'grcmanager'), 'ti-building-bank'],
+            // Issue #1897 : alerte de crise qui attend une réponse.
+            'crisis_alert'         => [__('Crisis alert to answer', 'grcmanager'), 'ti-urgent'],
             // Issue #1414 : responsabilités de la matrice à lire et confirmer.
             'responsibility_acknowledgement' => [
                 __('Responsibilities to acknowledge', 'grcmanager'), 'ti-users-group',

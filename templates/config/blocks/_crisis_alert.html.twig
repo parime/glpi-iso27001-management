@@ -1,0 +1,42 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1897 : réglages des alertes de crise (désactivées par défaut). #}
+<div class="card mb-3" id="grc-crisis-alert-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ __('Crisis alerts', 'grcmanager') }}</h2>
+    <p class="text-muted">{{ __('Lets the people in charge of continuity call the crisis team by GLPI e-mail, from a crisis room or a continuity plan, and follow who confirms. GLPI sends no SMS and makes no phone calls.', 'grcmanager') }}</p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <label class="form-check">
+        <input type="checkbox" class="form-check-input" name="crisis_alert_enabled" value="1" {{ crisis_alert_settings.enabled ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+        <span class="form-check-label">{{ __('Enable the crisis alerts', 'grcmanager') }}</span>
+      </label>
+      <div class="mb-2">
+        <label class="form-label" for="grc-crisis-alert-default-delay">{{ __('Time left to confirm before the deputy (minutes)', 'grcmanager') }}</label>
+        <input type="number" class="form-control w-auto" id="grc-crisis-alert-default-delay" name="crisis_alert_delay" min="{{ crisis_alert_settings.min }}" max="{{ crisis_alert_settings.max }}" value="{{ crisis_alert_settings.delay }}" {{ can_edit_config ? '' : 'disabled' }}>
+      </div>
+      <label class="form-check">
+        <input type="checkbox" class="form-check-input" name="crisis_alert_auto" value="1" {{ crisis_alert_settings.auto ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
+        <span class="form-check-label">{{ __('Propose to call the deputies automatically', 'grcmanager') }}</span>
+      </label>
+      <div class="form-hint">{{ __('Both values can be changed for each alert. The automatic calls depend on the GLPI scheduled tasks.', 'grcmanager') }}
+        {% if crisis_alert_settings.last_run %}{{ __('Last run: %s', 'grcmanager')|format(crisis_alert_settings.last_run) }}{% endif %}
+        {% if crisis_alert_settings.cron_url %}<a href="{{ crisis_alert_settings.cron_url }}" class="text-decoration-underline">{{ __('Scheduled task', 'grcmanager') }}</a>{% endif %}</div>
+      {% if can_edit_config %}
+        <button type="submit" name="save_crisis_alert_settings" value="1" class="btn btn-primary mt-2">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>

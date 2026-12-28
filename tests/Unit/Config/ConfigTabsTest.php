@@ -118,6 +118,8 @@ final class ConfigTabsTest extends TestCase
                 'ContinuityPlan',
                 // Issue #862 : état des services, après les plans de continuité.
                 'ServiceStatus',
+                // Issue #1897 : alertes de crise, après l'état des services.
+                'CrisisAlert',
                 // Issue #1644 : catégories de processus métier, après les plans de continuité.
                 'BusinessProcessCategory',
                 // Issue #1896 : paliers des besoins de reprise.

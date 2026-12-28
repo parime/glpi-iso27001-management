@@ -99,6 +99,17 @@
 </table>
 {% endif %}
 
+{% if crisis_alerts is defined and crisis_alerts is not empty %}
+{# Issue #1897 : délai de mobilisation mesuré par les alertes ; des nombres, aucun nom ni numéro. #}
+<h2>{{ __('Crisis alerts and mobilisation time', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <thead><tr><th>{{ __('Launched on', 'grcmanager') }}</th><th>{{ __('Subject', 'grcmanager') }}</th><th>{{ __('People called', 'grcmanager') }}</th><th>{{ __('Confirmed', 'grcmanager') }}</th><th>{{ __('Unavailable', 'grcmanager') }}</th><th>{{ __('Average time to confirm', 'grcmanager') }}</th><th>{{ __('Mobilisation time', 'grcmanager') }}</th></tr></thead>
+  <tbody>
+    {% for a in crisis_alerts %}<tr><td>{{ a.started }}</td><td>{{ a.subject }}</td><td>{{ a.people }}</td><td>{{ a.confirmed }}</td><td>{{ a.unavailable }}</td><td>{{ a.average is null ? '-' : __('%d min', 'grcmanager')|format(a.average) }}</td><td>{{ a.mobilisation is null ? __('Incomplete', 'grcmanager') : __('%d min', 'grcmanager')|format(a.mobilisation) }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
 {% if review %}
 {# Issue #732 : bilan après exercice #}
 {% set outcomes = {'met': __('Achieved', 'grcmanager'), 'partial': __('Partially achieved', 'grcmanager'), 'not_met': __('Not achieved', 'grcmanager'), '': __('To evaluate', 'grcmanager')} %}
