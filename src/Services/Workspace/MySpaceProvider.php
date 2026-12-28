@@ -51,6 +51,7 @@ use GlpiPlugin\Grcmanager\ProjectSecurityEvidence;
 use GlpiPlugin\Grcmanager\RegulatoryChange;
 use GlpiPlugin\Grcmanager\RegulatoryChangeTask;
 use GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement;
+use GlpiPlugin\Grcmanager\IsmsScopeVersion;
 use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
@@ -134,6 +135,7 @@ final class MySpaceProvider
             self::regulatoryNotifications($usersId),
             self::responsibilityAcknowledgements($usersId),
             self::responsibilityVersions($usersId, $today),
+            self::ismsScopeVersions($usersId, $today),
             self::delegatedDecisions($usersId),
             self::ismsCommunications($usersId)
         ), $today);
@@ -1388,6 +1390,39 @@ final class MySpaceProvider
                 sprintf(__('Responsibility matrix, version %d', 'grcmanager'), $row['version']),
                 $row['date_next_review'],
                 ResponsibilityVersion::getPageURL(),
+                true
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1863 : versions du périmètre du SMSI que la personne doit approuver (page ouverte sans
+     * droit sur le plugin), et revue du périmètre dont elle a fait approuver la dernière version.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function ismsScopeVersions(int $usersId, string $today): array
+    {
+        $list = [];
+        foreach (IsmsScopeVersion::pendingForUser($usersId) as $row) {
+            $list[] = self::candidate(
+                'isms_scope_approval',
+                (int) $row['id'],
+                sprintf(__('ISMS scope, version %d', 'grcmanager'), (int) $row['version']),
+                null,
+                \GlpiPlugin\Grcmanager\IsmsScope::getPageURL(),
+                true
+            );
+        }
+        foreach (IsmsScopeVersion::reviewsDueFor($usersId, $today) as $row) {
+            $list[] = self::candidate(
+                'isms_scope_review',
+                $row['id'],
+                sprintf(__('ISMS scope, version %d', 'grcmanager'), $row['version']),
+                $row['date_next_review'],
+                \GlpiPlugin\Grcmanager\IsmsScope::getPageURL(),
                 true
             );
         }

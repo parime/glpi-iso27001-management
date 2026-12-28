@@ -34,6 +34,9 @@ final class ManagementReviewDossierRules
      */
     public const SECTIONS = [
         'previous_actions' => ['9.3.2 a', 'ti-list-check'],
+        // Issue #1864 : modifications du système de management planifiées, réalisées et revues (6.3),
+        // communes à toutes les normes de la revue.
+        'isms_changes'     => ['9.3.2 b', 'ti-arrows-exchange'],
         'context'          => ['9.3.2 b, c, e', 'ti-world'],
         // Issue #1869 : veille réglementaire (évolutions à qualifier, applicables, actions).
         'regulatory_watch' => ['9.3.2 c', 'ti-news'],

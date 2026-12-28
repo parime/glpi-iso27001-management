@@ -1,0 +1,168 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1864 : fiche d'une modification du SMSI (exigence 6.3) : ce qui change et pourquoi, conséquences
+   possibles, intégrité du SMSI, ressources, responsables, calendrier, approbation et revue après la mise
+   en œuvre. Voir IsmsChange::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if not is_new %}
+      <div class="col-12 mb-3 d-flex flex-wrap align-items-center gap-2" id="grc-isms-change-state">
+         {{ status_badge_html|raw }}
+         {% if overdue %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Planned date passed', 'grcmanager') }}</span>{% endif %}
+         {% if tasks_total == 0 %}
+            <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-list-search me-1" aria-hidden="true"></i>{{ __('Impact analysis not done', 'grcmanager') }}</span>
+         {% elseif tasks_open > 0 %}
+            <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Update tasks to do: %d', 'grcmanager')|format(tasks_open) }}</span>
+         {% else %}
+            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Update tasks closed: %d', 'grcmanager')|format(tasks_total) }}</span>
+         {% endif %}
+         {% if tasks_url %}<a href="{{ tasks_url }}" class="small"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the impact analysis', 'grcmanager') }}</a>{% endif %}
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ __('What changes and why', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Change to the management system', 'grcmanager'), {
+      'required': true,
+      'full_width': true,
+      'add_field_html': hints.hint(__('E.g. move to a new head office, change of hosting provider, departure of the CISO, ISO 9001 added to the scope.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('reason', item.fields['reason'] ?: 'other', reasons, __('Reason for the change', 'grcmanager')) }}
+   {{ fields.dateField('date_planned', item.fields['date_planned'], __('Planned date', 'grcmanager'), {
+      'add_field_html': hints.hint(__('When the change takes effect. Past this date, an open change is shown late.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('description', item.fields['description'], __('Description and purpose', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What changes, why, and what the change must achieve.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('consequences', item.fields['consequences'], __('Possible consequences', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What could go wrong or be affected: risks, controls, contracts, people, customers.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('integrity', item.fields['integrity'], __('Keeping the management system working during the change', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('How security keeps being managed while the change is made: interim owner, transition period, controls kept in place.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('resources', item.fields['resources'], __('Resources needed', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('People, time, budget, tools or external help.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ __('Responsibilities and follow-up', 'grcmanager') }}</h4>
+   </div>
+   {% if is_new %}
+      {{ fields.dropdownField('User', 'users_id_requester', item.fields['users_id_requester'], __('Requested by', 'grcmanager'), {'right': 'all'}) }}
+   {% else %}
+      {{ fields.htmlField('', (requester ?: '-')|e, __('Requested by', 'grcmanager')) }}
+   {% endif %}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], _x('owner', 'Owner', 'grcmanager'), {
+      'right': 'all',
+      'add_field_html': hints.hint(__('The person who carries out the change and its update tasks.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('Group', 'groups_id', item.fields['groups_id'], __('Responsible group', 'grcmanager'), {'entity': item.fields['entities_id']}) }}
+   {% if not is_new %}
+      {{ fields.dropdownArrayField('status', status, statuses, __('Status'), {
+         'add_field_html': hints.hint(__('A change starts proposed and is approved with the button below. It can be marked done only when its update tasks are closed. The status never changes by itself.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if link_itemtypes is not empty %}
+      {% set linked_hint = linked is not null
+         ? __('Currently linked: %s', 'grcmanager')|format(linked.type ~ ' - ' ~ linked.name)
+         : __('Optional: the GLPI change or project that carries the technical work. GLPI changes are not copied here.', 'grcmanager') %}
+      {{ fields.dropdownItemsFromItemtypes('items_id', __('GLPI change or project', 'grcmanager'), {
+         'itemtypes': link_itemtypes,
+         'itemtype_name': 'itemtype',
+         'items_id_name': 'items_id',
+         'default_itemtype': item.fields['itemtype'],
+         'default_items_id': item.fields['items_id'],
+         'entity_restrict': -1,
+         'checkright': true,
+         'add_field_html': hints.hint(linked_hint),
+      }) }}
+      {% if linked is not null %}
+         <div class="col-12 mb-2">
+            <a href="{{ linked.url }}"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Open the linked item: %s', 'grcmanager')|format(linked.name) }}</a>
+         </div>
+      {% endif %}
+   {% endif %}
+   {{ fields.dropdownArrayField('plugin_grcmanager_managementreviews_id', item.fields['plugin_grcmanager_managementreviews_id'], reviews, __('Management review', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Optional: the management review that decided or examined the change.', 'grcmanager')),
+   }) }}
+   {% if review is not null %}
+      <div class="col-12 mb-2">
+         <a href="{{ review.url }}"><i class="ti ti-presentation me-1" aria-hidden="true"></i>{{ __('Open the linked item: %s', 'grcmanager')|format(review.name) }}</a>
+      </div>
+   {% endif %}
+
+   {% if not is_new %}
+      <div class="col-12 mt-3 mb-2">
+         <h4 class="mb-0"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ __('Approval', 'grcmanager') }}</h4>
+      </div>
+      <div class="col-12 mb-2" id="grc-isms-change-approval">
+         {% if approval is not null %}
+            <div class="card card-sm mb-2">
+               <div class="card-body">
+                  {% if approval.approved %}
+                     <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approved by %1$s on %2$s', 'grcmanager')|format(approval.user, approval.date) }}</span>
+                  {% else %}
+                     <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-circle-x me-1" aria-hidden="true"></i>{{ __('Rejected by %1$s on %2$s', 'grcmanager')|format(approval.user, approval.date) }}</span>
+                  {% endif %}
+                  {% if approval.comment %}<div class="mt-1">{{ approval.comment|nl2br }}</div>{% endif %}
+               </div>
+            </div>
+         {% elseif status == 'proposed' %}
+            <p class="text-muted mb-2">
+               {% if approvers is not empty %}
+                  {{ __('Approvers set in the configuration: %s.', 'grcmanager')|format(approvers|join(', ')) }}
+               {% else %}
+                  {{ __('No approver is set in the configuration: anyone who can edit this register approves, except the requester.', 'grcmanager') }}
+               {% endif %}
+            </p>
+            {% if can_approve %}
+               <label class="form-label" for="grc-isms-change-approval-comment">{{ __('Approval comment', 'grcmanager') }}</label>
+               <textarea id="grc-isms-change-approval-comment" name="approval_comment" class="form-control mb-2" rows="2"></textarea>
+               <div class="form-hint mb-2">{{ __('Required to reject. Save your other changes first: these buttons only record the decision.', 'grcmanager') }}</div>
+               <div class="d-flex gap-2">
+                  <button type="submit" name="approve_change" value="1" class="btn btn-success"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approve', 'grcmanager') }}</button>
+                  <button type="submit" name="reject_change" value="1" class="btn btn-outline-danger"><i class="ti ti-circle-x me-1" aria-hidden="true"></i>{{ __('Reject', 'grcmanager') }}</button>
+               </div>
+            {% elseif approval_hint %}
+               <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ approval_hint }}</div>
+            {% endif %}
+         {% else %}
+            <p class="text-muted mb-0">{{ __('Not approved.', 'grcmanager') }}</p>
+         {% endif %}
+      </div>
+
+      <div class="col-12 mt-3 mb-2">
+         <h4 class="mb-0"><i class="ti ti-rosette-discount-check me-1" aria-hidden="true"></i>{{ __('Review after implementation', 'grcmanager') }}</h4>
+      </div>
+      {% if status == 'done' %}
+         {{ fields.dateField('date_done', item.fields['date_done'], __('Date done', 'grcmanager')) }}
+         {{ fields.dateField('date_review', item.fields['date_review'], __('Review date', 'grcmanager')) }}
+         {{ fields.textareaField('review_comment', item.fields['review_comment'], __('Did the change achieve its purpose?', 'grcmanager'), {
+            'full_width': true,
+            'add_field_html': hints.hint(__('What worked, what did not, and what remains to be done. Record it a few weeks after the change.', 'grcmanager')),
+         }) }}
+      {% else %}
+         <div class="col-12 mb-2"><p class="text-muted mb-0">{{ __('Recorded once the change is done: did it achieve its purpose, what remains to be done.', 'grcmanager') }}</p></div>
+      {% endif %}
+   {% endif %}
+{% endblock %}

@@ -92,6 +92,14 @@ class ManagementReviewDossier extends CommonGLPI
                 'title'   => __('Actions from previous reviews', 'grcmanager'),
                 'summary' => __('Where the actions decided at earlier management reviews stand today.', 'grcmanager'),
             ],
+            'isms_changes'     => [
+                'title'   => __('Changes to the management system', 'grcmanager'),
+                'summary' => __(
+                    'Changes planned, approved or done during the period, their impact analysis and the review '
+                        . 'after implementation.',
+                    'grcmanager'
+                ),
+            ],
             'context'          => [
                 'title'   => __('Context and interested parties', 'grcmanager'),
                 'summary' => __(
@@ -384,6 +392,7 @@ class ManagementReviewDossier extends CommonGLPI
         $labels = self::getSectionLabels();
         $builders = [
             'previous_actions' => static fn (): ?array => self::previousActions($review, $start, $end),
+            'isms_changes'     => static fn (): ?array => IsmsChange::managementReviewSummary($start, $end),
             'context'          => static fn (): ?array => self::context($start),
             'regulatory_watch' => static fn (): ?array => RegulatoryChange::managementReviewSummary($start, $end),
             'nonconformities'  => static fn (): ?array => self::nonconformities($start, $end),
@@ -874,6 +883,7 @@ class ManagementReviewDossier extends CommonGLPI
         return match ($part) {
             'context'                           => (bool) ContextItem::canView(),
             'regulatory_watch'                  => (bool) RegulatoryChange::canView(),
+            'isms_changes'                      => (bool) IsmsChange::canView(),
             'nonconformities'                   => (bool) Nonconformity::canView(),
             'measurement.kri', 'risks', 'trend' => (bool) Risk::canView(),
             'measurement.incidents'             => (bool) \PluginGrcmanagerSecurityIncident::canView(),

@@ -242,6 +242,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Nonconformity::class;
     // Issue #1866 : preuves d'une communication réalisée (compte rendu, courriel, support).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsCommunicationOccurrence::class;
+    // Issue #1864 : pièces d'une modification du SMSI (étude, décision, plan de transition).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsChange::class;
     // Issue #113 : preuves des exigences du SMSI, même mécanisme.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsRequirement::class;
     // Issue #127 : preuves de l'évaluation d'un fournisseur (questionnaire signé, certificats).

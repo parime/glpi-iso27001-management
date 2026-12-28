@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Delegation;
 use GlpiPlugin\Grcmanager\IsmsCommunication;
 use GlpiPlugin\Grcmanager\IsmsRequirement;
+use GlpiPlugin\Grcmanager\IsmsScope;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\OfficialContact;
 use GlpiPlugin\Grcmanager\PersonnelCompliance;
@@ -78,7 +79,12 @@ final class IsmsOrganisationSection extends AbstractSection
     public static function pages(): array
     {
         return [
-            IsmsRequirement::class,
+            // Issue #1863 : repliées avec le périmètre du SMSI sous un onglet « Exigences et périmètre »
+            // (barre de 7 onglets au plus).
+            IsmsRequirement::class => [
+                'tab_group'      => IsmsScope::tabGroup(),
+                'tab_group_icon' => 'ti ti-list-check',
+            ],
             // Issue #612 : matrice des responsabilités du SMSI (article 5.3, mesure A.5.3).
             // Issue #1415 : repliée avec son approbation sous un onglet « Responsabilités » (barre de 7
             // onglets au plus).

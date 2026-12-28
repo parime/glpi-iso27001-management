@@ -57,31 +57,12 @@ if (isset($_GET['pdf'])) {
 
 if (isset($_POST['request_approval'])) {
     Session::checkRight(ResponsibilityActivity::$rightname, UPDATE);
-    $id = ResponsibilityVersion::requestApproval(
-        array_map('intval', (array) ($_POST['approvers'] ?? [])),
-        (string) ($_POST['reason'] ?? ''),
-        (string) ($_POST['comment'] ?? ''),
-        $_POST['date_next_review'] ?? null
-    );
-    if ($id > 0) {
-        Session::addMessageAfterRedirect(__('Version frozen and sent to the approvers.', 'grcmanager'));
-    }
+    ResponsibilityVersion::requestFromPost($_POST);
     Html::redirect($selfUrl);
 }
 
 if (isset($_POST['answer'])) {
-    $approve = ($_POST['decision'] ?? '') === 'approve';
-    $comment = trim((string) ($_POST['comment'] ?? ''));
-    if (!$approve && $comment === '') {
-        Session::addMessageAfterRedirect(__('Please give the reason for the rejection.', 'grcmanager'), false, ERROR);
-    } elseif (ResponsibilityVersion::answer((int) ($_POST['versions_id'] ?? 0), $usersId, $approve, $comment)) {
-        \GlpiPlugin\Grcmanager\MySpace::forgetCount();
-        Session::addMessageAfterRedirect($approve
-            ? __('Approval recorded.', 'grcmanager')
-            : __('Rejection recorded.', 'grcmanager'));
-    } else {
-        Session::addMessageAfterRedirect(__('This version is not awaiting your answer.', 'grcmanager'), false, ERROR);
-    }
+    ResponsibilityVersion::answerFromPost($_POST, $usersId);
     // Un approbateur sans droit sur la matrice n'a plus rien à voir ici une fois sa réponse donnée :
     // retour à « Mon espace GRC ».
     Html::redirect(

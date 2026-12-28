@@ -205,6 +205,9 @@ class MySpace extends CommonGLPI
             'responsibility_review'   => [__('Responsibility matrix to review', 'grcmanager'), 'ti-calendar-due'],
             // Issue #1866 : communication du plan à réaliser par la personne (exigence 7.4).
             'isms_communication'      => [__('Communication to make', 'grcmanager'), 'ti-speakerphone'],
+            // Issue #1863 : version du périmètre du SMSI à approuver, revue du périmètre.
+            'isms_scope_approval' => [__('ISMS scope to approve', 'grcmanager'), 'ti-signature'],
+            'isms_scope_review'   => [__('ISMS scope to review', 'grcmanager'), 'ti-calendar-due'],
         ];
     }
 
