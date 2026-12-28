@@ -55,7 +55,8 @@ if (isset($_GET['pdf'])) {
     }
     $pdf = PdfRenderer::renderHtmlToPdf(IsmsScopeVersion::renderPdf($version->fields));
     header('Content-Type: application/pdf');
-    header('Content-Disposition: inline; filename="perimetre-smsi-version-' . (int) $version->fields['version'] . '.pdf"');
+    $number = (int) $version->fields['version'];
+    header('Content-Disposition: inline; filename="perimetre-smsi-version-' . $number . '.pdf"');
     header('Content-Length: ' . strlen($pdf));
     echo $pdf;
     exit;

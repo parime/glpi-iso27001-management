@@ -39,7 +39,8 @@ final class IsmsScopeRulesTest extends TestCase
             'boundaries_physical'  => '',
             'boundaries_technical' => '',
             'items'                => [
-                ['kind' => 'included', 'itemtype' => 'Location', 'items_id' => 4, 'name' => 'Siège Exemple', 'label' => ''],
+                ['kind' => 'included', 'itemtype' => 'Location', 'items_id' => 4, 'name' => 'Siège Exemple',
+                    'label' => ''],
                 ['kind' => 'excluded', 'itemtype' => '', 'items_id' => 0, 'name' => '', 'label' => 'Filiale Exemple',
                     'justification' => 'Système de management propre'],
                 ['kind' => 'interface', 'itemtype' => 'Supplier', 'items_id' => 9, 'name' => 'Hébergeur Exemple',
@@ -94,7 +95,9 @@ final class IsmsScopeRulesTest extends TestCase
         $before = self::scope();
         $after = self::scope('Nouvelle déclaration');
         array_pop($after['items']);
-        $after['items'][] = ['kind' => 'included', 'itemtype' => 'Group', 'items_id' => 2, 'name' => 'Équipe', 'label' => ''];
+        $after['items'][] = [
+            'kind' => 'included', 'itemtype' => 'Group', 'items_id' => 2, 'name' => 'Équipe', 'label' => '',
+        ];
         $changes = Rules::changes($before, $after);
         $this->assertSame(['statement'], $changes['texts']);
         $this->assertCount(1, $changes['added']);

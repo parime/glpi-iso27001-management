@@ -55,14 +55,20 @@ final class IsmsScopeTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        foreach ([IsmsScopeTables::SCOPES, IsmsScopeTables::ITEMS, IsmsScopeTables::VERSIONS, IsmsScopeTables::APPROVERS] as $table) {
+        $tables = [
+            IsmsScopeTables::SCOPES, IsmsScopeTables::ITEMS, IsmsScopeTables::VERSIONS, IsmsScopeTables::APPROVERS,
+        ];
+        foreach ($tables as $table) {
             $this->assertTrue($DB->tableExists($table), $table);
         }
         $this->assertSame(IsmsScope::class, IsmsClauseCatalog::SUBCLAUSES['4.3']['module']);
         $this->assertTrue(IsmsScope::canView());
         $this->assertNotNull(IsmsRequirement::getLinkedModule('4.3'));
         // Repliée avec les exigences : la rubrique garde 7 onglets au plus.
-        $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(\GlpiPlugin\Grcmanager\ContextItem::class));
+        $this->assertLessThanOrEqual(
+            Sections::MAX_PAGES,
+            Sections::tabCount(\GlpiPlugin\Grcmanager\ContextItem::class)
+        );
     }
 
     public function testRightsFollowTheSectionAndTheIsmsStandard(): void
@@ -75,7 +81,9 @@ final class IsmsScopeTest extends GrcmanagerIntegrationTestCase
             $this->assertTrue(IsmsScope::canView());
             $this->assertFalse(IsmsScope::canUpdate());
             $_SESSION['glpiactiveprofile'] = [
-                'interface' => 'central', SectionRights::ORGANISATION => ALLSTANDARDRIGHT, StandardRights::ISO27001 => 0,
+                'interface'                 => 'central',
+                SectionRights::ORGANISATION => ALLSTANDARDRIGHT,
+                StandardRights::ISO27001    => 0,
             ];
             $this->assertFalse(IsmsScope::canView());
             $this->assertFalse(IsmsScope::canUpdate());
@@ -89,12 +97,17 @@ final class IsmsScopeTest extends GrcmanagerIntegrationTestCase
         $location = (int) (new Location())->add(['name' => 'PHPUnit siège Exemple', 'entities_id' => 0]);
         $this->assertGreaterThan(0, $location);
 
-        $this->assertTrue(IsmsScope::addItem(['kind' => 'included', 'itemtype' => 'Location', 'items_id' => $location]));
-        $this->assertFalse(IsmsScope::addItem(['kind' => 'excluded', 'label' => 'PHPUnit filiale']), 'Exclusion sans motif.');
-        $this->assertFalse(IsmsScope::addItem(['kind' => 'interface', 'label' => 'PHPUnit hébergeur']), 'Interface sans nature.');
-        $this->assertFalse(IsmsScope::addItem(['kind' => 'included', 'itemtype' => 'User', 'items_id' => 2]), 'Type refusé.');
+        $this->assertTrue(IsmsScope::addItem([
+            'kind' => 'included', 'itemtype' => 'Location', 'items_id' => $location,
+        ]));
+        // Exclusion sans motif, interface sans nature, type refusé.
+        $this->assertFalse(IsmsScope::addItem(['kind' => 'excluded', 'label' => 'PHPUnit filiale']));
+        $this->assertFalse(IsmsScope::addItem(['kind' => 'interface', 'label' => 'PHPUnit hébergeur']));
+        $this->assertFalse(IsmsScope::addItem(['kind' => 'included', 'itemtype' => 'User', 'items_id' => 2]));
         // Objet inexistant : jamais enregistré comme lien.
-        $this->assertFalse(IsmsScope::addItem(['kind' => 'included', 'itemtype' => 'Location', 'items_id' => 999999999]));
+        $this->assertFalse(IsmsScope::addItem([
+            'kind' => 'included', 'itemtype' => 'Location', 'items_id' => 999999999,
+        ]));
 
         $items = IsmsScope::items();
         $this->assertCount(1, $items);
@@ -134,7 +147,8 @@ final class IsmsScopeTest extends GrcmanagerIntegrationTestCase
 
         $this->assertSame(0, IsmsScopeVersion::requestApproval([], 'Première version', '', null));
         $this->assertSame(0, IsmsScopeVersion::requestApproval([$director], ' ', '', null));
-        $this->assertSame(0, IsmsScopeVersion::requestApproval([2], 'Première version', '', null), 'Auto-approbation.');
+        // Auto-approbation refusée.
+        $this->assertSame(0, IsmsScopeVersion::requestApproval([2], 'Première version', '', null));
 
         $first = IsmsScopeVersion::requestApproval([$director], 'PHPUnit première version', '', '2000-01-01');
         $this->assertGreaterThan(0, $first);
@@ -145,7 +159,8 @@ final class IsmsScopeTest extends GrcmanagerIntegrationTestCase
         // Date passée refusée : prochaine revue à la fréquence réglée.
         $this->assertGreaterThan(date('Y-m-d'), (string) $version->fields['date_next_review']);
         $this->assertCount(1, IsmsScopeVersion::pendingForUser($director));
-        $this->assertContains('isms_scope_approval', array_column(MySpaceProvider::items($director, date('Y-m-d')), 'source'));
+        $sources = array_column(MySpaceProvider::items($director, date('Y-m-d')), 'source');
+        $this->assertContains('isms_scope_approval', $sources);
 
         $this->assertFalse(IsmsScopeVersion::answer($first, 2, true, ''), 'Pas approbateur.');
         $this->assertTrue(IsmsScopeVersion::answer($first, $director, true, 'PHPUnit validé'));
@@ -214,11 +229,13 @@ final class IsmsScopeTest extends GrcmanagerIntegrationTestCase
         $this->assertContains('PHPUnit hébergeur critique Exemple', $names);
 
         $this->assertTrue(IsmsScope::addItem([
-            'kind' => 'interface', 'itemtype' => 'Supplier', 'items_id' => $supplier, 'nature' => 'PHPUnit hébergement',
+            'kind'   => 'interface', 'itemtype' => 'Supplier', 'items_id' => $supplier,
+            'nature' => 'PHPUnit hébergement',
         ]));
         $names = array_column(IsmsScope::consistency(IsmsScope::currentSnapshot()), 'name');
         $this->assertNotContains('PHPUnit hébergeur critique Exemple', $names);
-        $this->assertSame([$supplier], Rules::objectIds(IsmsScope::currentSnapshot(), Rules::KIND_INTERFACE, 'Supplier'));
+        $ids = Rules::objectIds(IsmsScope::currentSnapshot(), Rules::KIND_INTERFACE, 'Supplier');
+        $this->assertSame([$supplier], $ids);
     }
 
     public function testSettingsAreBounded(): void

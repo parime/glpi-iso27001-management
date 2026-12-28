@@ -3,6 +3,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "ISMS scope"
+msgstr "ISMS scope"
+
 msgid "(change the active entity at the top of the page to describe the scope of another entity)"
 msgstr "(change the active entity at the top of the page to describe the scope of another entity)"
 
