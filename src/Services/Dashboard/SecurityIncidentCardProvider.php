@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\SecurityIncidentPlaybookTask;
 use GlpiPlugin\Grcmanager\SecurityIncidentTeam;
 use GlpiPlugin\Grcmanager\SecurityIncidentTechnique;
 use GlpiPlugin\Grcmanager\Services\Incident\MitreAttack;
+use GlpiPlugin\Grcmanager\Services\Incident\AiActDeadlines;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use ITILCategory;
 use PluginGrcmanagerSecurityIncident;
@@ -485,7 +486,9 @@ final class SecurityIncidentCardProvider
         $table = PluginGrcmanagerSecurityIncident::getTable();
         $select = ["$table.id", "$table.name", "$table.date", "$table.nis2_applicable", "$table.personal_data_breach"];
         // Issue #600 : cases et points de départ DORA / CRA.
-        foreach (['dora_major', 'cra_report_type', ...RegulatoryDeadlines::START_FIELDS] as $field) {
+        // Issue #1888 : cas, rôle et annexe de l'AI Act.
+        $regimeFields = ['dora_major', 'cra_report_type', ...RegulatoryDeadlines::START_FIELDS, ...AiActDeadlines::FIELDS];
+        foreach ($regimeFields as $field) {
             $select[] = "$table.$field";
         }
         foreach (RegulatoryDeadlines::DEADLINES as [, , $doneField]) {
@@ -537,9 +540,11 @@ final class SecurityIncidentCardProvider
         $labels = PluginGrcmanagerSecurityIncident::getRegulatoryLabels();
         $data = [];
         foreach (array_slice(self::pendingNotifications(self::regulatedOpenIncidents($params)), 0, 10) as $row) {
-            $text = $row['status'] === RegulatoryDeadlines::STATUS_OVERDUE
-                ? __('Overdue since %s', 'grcmanager')
-                : __('Due by %s', 'grcmanager');
+            $text = match ($row['status']) {
+                RegulatoryDeadlines::STATUS_OVERDUE   => __('Overdue since %s', 'grcmanager'),
+                RegulatoryDeadlines::STATUS_IMMEDIATE => __('To do immediately (detected on %s)', 'grcmanager'),
+                default                               => __('Due by %s', 'grcmanager'),
+            };
             // Le widget « liste » de GLPI n'affiche que le contenu de chaque entrée (texte riche).
             $data[] = [
                 'label'   => $row['name'],
@@ -568,7 +573,11 @@ final class SecurityIncidentCardProvider
      */
     public static function regulatoryDeadlinesAtRisk(array $params = []): int
     {
-        $alerting = [RegulatoryDeadlines::STATUS_OVERDUE, RegulatoryDeadlines::STATUS_DUE_SOON];
+        $alerting = [
+            RegulatoryDeadlines::STATUS_OVERDUE,
+            RegulatoryDeadlines::STATUS_DUE_SOON,
+            RegulatoryDeadlines::STATUS_IMMEDIATE,
+        ];
 
         return count(array_filter(
             self::pendingNotifications(self::regulatedOpenIncidents($params)),

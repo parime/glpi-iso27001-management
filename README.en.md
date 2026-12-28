@@ -45,7 +45,7 @@ ticket or a notification for the right person.
 | Keep several standards in one place | ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR (processing, DPIA, data subject requests, breaches) next to ISO 27001 |
 | Face the audit calmly | Dated evidence with reminders, evidence requests to the teams, time-limited auditor access, consistency checks, ZIP evidence pack, OSCAL export |
 | Keep management informed | CISO and Management dashboards, maturity score, management review file as PDF and PowerPoint |
-| React fast to an incident | ITIL security incident with NIS2, GDPR, DORA and CRA deadlines, crisis team, exercises, post-incident report |
+| React fast to an incident | ITIL security incident with NIS2, GDPR, DORA, CRA and AI Act deadlines, crisis team, exercises, post-incident report |
 | Reduce the fleet's exposure | CVEs of installed software (NVD, KEV, EPSS, CERT-FR), one ticket per software, remediation deadlines, EDR and backup coverage, access reviews, network flow matrix |
 | Let everyone know what to do | "My GRC space" lists what is waiting for each person, sorted by due date |
 

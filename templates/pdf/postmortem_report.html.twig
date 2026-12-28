@@ -14,7 +14,7 @@
  #}
 {# Issue #169 : rapport post-incident (enseignements tirés, A.5.27), archivé comme preuve #}
 {% include '@grcmanager/pdf/_pdf_style.html.twig' %}
-{% set outcomes = {'met': __('Met', 'grcmanager'), 'late': __('Overdue', 'grcmanager'), 'missing': __('Not notified', 'grcmanager'), 'not_required': __('Not notified (decision recorded)', 'grcmanager'), 'waiting': __('Waiting for the corrective measure', 'grcmanager'), 'not_applicable': __('Not applicable', 'grcmanager')} %}
+{% set outcomes = {'met': __('Met', 'grcmanager'), 'late': __('Overdue', 'grcmanager'), 'missing': __('Not notified', 'grcmanager'), 'not_required': __('Not notified (decision recorded)', 'grcmanager'), 'waiting': __('Waiting for the corrective measure', 'grcmanager'), 'not_applicable': __('Not applicable', 'grcmanager'), 'done': __('Done (no fixed deadline)', 'grcmanager'), 'no_fixed_deadline': __('Not done (no fixed deadline)', 'grcmanager')} %}
 
 <h2>{{ __('Summary', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-summary">

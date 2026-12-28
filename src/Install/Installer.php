@@ -3339,6 +3339,8 @@ final class Installer
                 );
             }
         }
+        // Issue #1888 : incident grave de l'AI Act (système d'IA, rôle, cas, dates de notification).
+        AiActIncidentFields::install($migration, $keySign);
         \PluginGrcmanagerSecurityIncident::backfillReferences();
 
         // Issue #168 : un exercice = un incident fictif, ses étapes = des tâches de l'incident.

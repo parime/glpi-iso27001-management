@@ -39,6 +39,12 @@ final class PostMortem
     /** Issue #600 : régime pas encore applicable à la détection de l'incident. */
     public const DEADLINE_NOT_APPLICABLE = 'not_applicable';
 
+    /** Issue #1888 : étape faite, sans délai chiffré auquel la comparer (AI Act). */
+    public const DEADLINE_DONE = 'done';
+
+    /** Issue #1888 : étape sans délai chiffré, pas encore faite. */
+    public const DEADLINE_NO_FIXED = 'no_fixed_deadline';
+
     /**
      * Une échéance réglementaire a-t-elle été tenue ? « Non notifiée » si aucune date n'est saisie.
      */
@@ -47,8 +53,19 @@ final class PostMortem
      * date d'échéance, elle est écartée par une décision, en attente de son point de départ ou pas
      * applicable ; sinon tenue, en retard ou pas faite.
      */
-    public static function outcomeOf(string $status, ?string $doneAt, ?string $due): string
+    public static function outcomeOf(string $status, ?string $doneAt, ?string $due, ?string $reason = null): string
     {
+        // Issue #1888 : « immédiatement » ou sans délai : ni « tenue » ni « en retard ».
+        if (
+            in_array($reason, [AiActDeadlines::REASON_IMMEDIATE, AiActDeadlines::REASON_NO_FIXED_DEADLINE], true)
+        ) {
+            if ($doneAt !== null && $doneAt !== '') {
+                return self::DEADLINE_DONE;
+            }
+
+            return $reason === AiActDeadlines::REASON_IMMEDIATE ? self::DEADLINE_MISSING : self::DEADLINE_NO_FIXED;
+        }
+
         return match (true) {
             $status === RegulatoryDeadlines::STATUS_NOT_REQUIRED   => self::DEADLINE_NOT_REQUIRED,
             $status === RegulatoryDeadlines::STATUS_NOT_APPLICABLE => self::DEADLINE_NOT_APPLICABLE,

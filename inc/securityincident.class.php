@@ -16,8 +16,11 @@
  */
 
 use Glpi\ContentTemplates\Parameters\CommonITILObjectParameters;
+use GlpiPlugin\Grcmanager\AiActIncident;
 use GlpiPlugin\Grcmanager\Compat\Base\SecurityIncidentBase;
 use GlpiPlugin\Grcmanager\Services\Incident\IncidentPhases;
+use GlpiPlugin\Grcmanager\Services\Incident\AiActDeadlines;
+use GlpiPlugin\Grcmanager\Services\Incident\AiActReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
@@ -708,6 +711,8 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
         if (array_key_exists('cra_product', $input)) {
             $input['cra_product'] = mb_substr(trim((string) $input['cra_product']), 0, 255);
         }
+        // Issue #1888 : incident grave de l'AI Act (cas, système d'IA, rôle).
+        $input = AiActIncident::normalizeInput($input, $this->fields);
         // Issue #600 : points de départ DORA / CRA, même saisie que les dates « notifié le ».
         $dateFields = array_merge(
             array_column(RegulatoryDeadlines::DEADLINES, 2),
@@ -889,7 +894,7 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             'datatype' => 'datetime',
         ];
         $id = 265;
-        foreach (array_slice(self::getRegulatoryLabels(), 4, null, true) as $key => $label) {
+        foreach (array_slice(self::getRegulatoryLabels(), 4, 6, true) as $key => $label) {
             $tab[] = [
                 'id'       => $id++,
                 'table'    => $this->getTable(),
@@ -898,6 +903,8 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
                 'datatype' => 'datetime',
             ];
         }
+        // Issue #1888 : AI Act, numéros 280 et suivants.
+        array_push($tab, ...AiActIncident::searchOptions($this->getTable()));
         // Issue #168 : incident fictif créé par un exercice de crise.
         $tab[] = [
             'id'       => 232,
@@ -971,7 +978,7 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             'cra_early_warning'  => __('CRA: early warning (24 h)', 'grcmanager'),
             'cra_notification'   => __('CRA: notification (72 h)', 'grcmanager'),
             'cra_final_report'   => __('CRA: final report', 'grcmanager'),
-        ];
+        ] + AiActIncident::deadlineLabels();
     }
 
     /**
@@ -997,7 +1004,8 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     public static function regulatoryFieldsList(array $incidents): array
     {
         return array_map(
-            [CraReportingConfig::class, 'restrict'],
+            // Issue #1888 : AI Act seulement si son référentiel et son option sont activés.
+            static fn (array $fields): array => AiActReportingConfig::restrict(CraReportingConfig::restrict($fields)),
             array_values(\GlpiPlugin\Grcmanager\DataBreach::withAuthorityDecisions($incidents))
         );
     }
@@ -1019,7 +1027,7 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     {
         return $name === 'regulatorydeadlines'
             ? ['description' => __(
-                'Reports NIS2 / GDPR / DORA / CRA notification deadlines that are near or past with a follow-up',
+                'Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up',
                 'grcmanager'
             )]
             : [];
@@ -1055,9 +1063,21 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
                 continue;
             }
             foreach ($toAlert as $deadline) {
-                $message = $deadline['status'] === RegulatoryDeadlines::STATUS_OVERDUE
-                    ? __('Deadline passed: “%1$s” was due no later than %2$s.', 'grcmanager')
-                    : __('Deadline approaching: “%1$s” is due no later than %2$s.', 'grcmanager');
+                $message = match ($deadline['status']) {
+                    RegulatoryDeadlines::STATUS_OVERDUE   => __(
+                        'Deadline passed: “%1$s” was due no later than %2$s.',
+                        'grcmanager'
+                    ),
+                    // Issue #1888 : AI Act, déployeur : « immédiatement », sans délai chiffré.
+                    RegulatoryDeadlines::STATUS_IMMEDIATE => __(
+                        'To do immediately: “%1$s” (incident detected on %2$s).',
+                        'grcmanager'
+                    ),
+                    default                               => __(
+                        'Deadline approaching: “%1$s” is due no later than %2$s.',
+                        'grcmanager'
+                    ),
+                };
                 (new ITILFollowup())->add([
                     'itemtype'   => self::class,
                     'items_id'   => (int) $row['id'],
@@ -1099,6 +1119,7 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             $prefix . 'personal_data_breach' => 1,
             $prefix . 'dora_major'           => 1,
             $prefix . 'cra_report_type'      => RegulatoryDeadlines::CRA_TYPES,
+            $prefix . AiActDeadlines::FLAG   => AiActDeadlines::CASES,
         ];
     }
 
@@ -1128,6 +1149,11 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             case 'cra_report_type':
                 $craType = (string) ($values[$field] ?? '');
                 return $craType === '' ? '' : htmlescape(self::getCraReportTypes()[$craType] ?? $craType);
+
+            case 'ai_act_case':
+            case 'ai_act_role':
+                $aiValue = (string) ($values[$field] ?? '');
+                return $aiValue === '' ? '' : htmlescape(AiActIncident::fieldValues($field)[$aiValue] ?? $aiValue);
         }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
@@ -1158,6 +1184,10 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 
             case 'cra_report_type':
                 return Dropdown::showFromArray($name, self::getCraReportTypes(), $options);
+
+            case 'ai_act_case':
+            case 'ai_act_role':
+                return Dropdown::showFromArray($name, AiActIncident::fieldValues($field) ?? [], $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

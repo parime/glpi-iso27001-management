@@ -49,6 +49,8 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
  * enchaînée (DORA intermédiaire et final, CRA final d'un incident) part de la date à laquelle
  * l'étape précédente a été faite, ou, tant qu'elle ne l'est pas, de son échéance.
  *
+ * Issue #1888 : AI Act (incident grave d'un système d'IA à haut risque), voir AiActDeadlines.
+ *
  * Seules les échéances applicables (cases de l'incident) sont retenues. Le plugin n'envoie jamais
  * rien à une autorité : l'équipe saisit la date à laquelle elle a effectivement notifié. Logique pure
  * (ni $DB ni __()), testée directement, comme les autres services du plugin.
@@ -65,6 +67,9 @@ final class RegulatoryDeadlines
     public const STATUS_WAITING = 'waiting';
     /** Issue #600 : régime pas encore applicable à la date de détection de l'incident. */
     public const STATUS_NOT_APPLICABLE = 'not_applicable';
+
+    /** Issue #1888 : à faire immédiatement, sans délai chiffré dans le texte (AI Act, déployeur). */
+    public const STATUS_IMMEDIATE = 'immediate';
 
     /** Motifs d'une échéance sans date (champ « reason »). */
     public const REASON_AWAITING_FIX = 'awaiting_fix';
@@ -100,6 +105,12 @@ final class RegulatoryDeadlines
         'cra_early_warning'  => ['cra_report_type', '+24 hours', 'cra_early_warning_at'],
         'cra_notification'   => ['cra_report_type', '+72 hours', 'cra_notification_at'],
         'cra_final_report'   => ['cra_report_type', '+1 month', 'cra_final_report_at'],
+        // Issue #1888 : AI Act, règlement (UE) 2024/1689, articles 26 et 73 ; étapes selon le rôle et
+        // délais selon le cas, calculés par AiActDeadlines.
+        AiActDeadlines::REPORT           => [AiActDeadlines::FLAG, '', 'ai_act_report_at'],
+        AiActDeadlines::COMPLETE_REPORT  => [AiActDeadlines::FLAG, '', 'ai_act_complete_report_at'],
+        AiActDeadlines::INFORM_PROVIDER  => [AiActDeadlines::FLAG, '', 'ai_act_inform_provider_at'],
+        AiActDeadlines::INFORM_AUTHORITY => [AiActDeadlines::FLAG, '', 'ai_act_inform_authority_at'],
     ];
 
     /**
@@ -144,14 +155,19 @@ final class RegulatoryDeadlines
         /** @var array<string, array{due: ?int, done: ?int}> $steps échéances déjà calculées */
         $steps = [];
         foreach (self::DEADLINES as $key => [$flag, , $doneField]) {
-            if (!self::applies($flag, $fields)) {
+            $isAiAct = $flag === AiActDeadlines::FLAG;
+            if ($isAiAct ? !in_array($key, AiActDeadlines::steps($fields), true) : !self::applies($flag, $fields)) {
                 continue;
             }
             $doneAt = self::time($fields[$doneField] ?? null) !== null ? (string) $fields[$doneField] : null;
             $reason = null;
             $start = null;
             $due = null;
-            if (isset(self::APPLICABLE_FROM[$flag]) && $detected < (int) strtotime(self::APPLICABLE_FROM[$flag])) {
+            if ($isAiAct && $detected < (int) strtotime(AiActDeadlines::applicableFrom($fields))) {
+                $reason = AiActDeadlines::REASON_BEFORE_HIGH_RISK_RULES;
+            } elseif ($isAiAct) {
+                [$start, $due, $reason] = AiActDeadlines::window($key, $fields, $detected);
+            } elseif (isset(self::APPLICABLE_FROM[$flag]) && $detected < (int) strtotime(self::APPLICABLE_FROM[$flag])) {
                 $reason = self::REASON_BEFORE_APPLICATION;
             } else {
                 [$start, $due] = self::window($key, $fields, $detected, $steps);
@@ -161,7 +177,10 @@ final class RegulatoryDeadlines
             }
             $steps[$key] = ['due' => $due, 'done' => self::time($doneAt)];
 
-            if ($reason === self::REASON_BEFORE_APPLICATION) {
+            if (
+                $reason === self::REASON_BEFORE_APPLICATION
+                || $reason === AiActDeadlines::REASON_BEFORE_HIGH_RISK_RULES
+            ) {
                 $status = self::STATUS_NOT_APPLICABLE;
             } elseif (
                 $key === 'gdpr_notification' && $doneAt === null && !empty($fields[self::GDPR_NOT_NOTIFIED_FLAG])
@@ -169,6 +188,8 @@ final class RegulatoryDeadlines
                 $status = self::STATUS_NOT_REQUIRED;
             } elseif ($doneAt !== null) {
                 $status = self::STATUS_DONE;
+            } elseif ($reason === AiActDeadlines::REASON_IMMEDIATE) {
+                $status = self::STATUS_IMMEDIATE;
             } elseif ($start === null || $due === null) {
                 $status = self::STATUS_WAITING;
             } else {
@@ -318,7 +339,11 @@ final class RegulatoryDeadlines
     /** Échéance encore à tenir (ni faite, ni écartée, ni sans date). */
     private static function isOpen(string $status): bool
     {
-        return in_array($status, [self::STATUS_PENDING, self::STATUS_DUE_SOON, self::STATUS_OVERDUE], true);
+        return in_array(
+            $status,
+            [self::STATUS_PENDING, self::STATUS_DUE_SOON, self::STATUS_OVERDUE, self::STATUS_IMMEDIATE],
+            true
+        );
     }
 
     /**
@@ -335,7 +360,7 @@ final class RegulatoryDeadlines
             self::compute($fields, $now),
             static fn (array $row): bool => in_array(
                 $row['status'],
-                [self::STATUS_DUE_SOON, self::STATUS_OVERDUE],
+                [self::STATUS_DUE_SOON, self::STATUS_OVERDUE, self::STATUS_IMMEDIATE],
                 true
             )
                 && !in_array($row['key'] . ':' . $row['status'], $alreadyAlerted, true)

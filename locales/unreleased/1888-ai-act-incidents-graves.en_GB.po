@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "AI Act: complete report, if the first one was incomplete"
+msgstr "AI Act: complete report, if the first one was incomplete"
+
+msgid "AI Act: inform the provider of the AI system"
+msgstr "AI Act: inform the provider of the AI system"
+
+msgid "AI Act: report to the market surveillance authority"
+msgstr "AI Act: report to the market surveillance authority"
+
+msgid "AI Act: role of the organisation"
+msgstr "AI Act: role of the organisation"
+
+msgid "AI Act: then inform the importer or distributor and the market surveillance authority"
+msgstr "AI Act: then inform the importer or distributor and the market surveillance authority"
+
+msgid "AI system concerned"
+msgstr "AI system concerned"
+
+msgid "Adds the notifications of the European AI regulation to security incidents: report to the authority when you are the provider of a high-risk AI system, information of the provider when you use it. Your team decides whether an incident is concerned; nothing is sent automatically."
+msgstr "Adds the notifications of the European AI regulation to security incidents: report to the authority when you are the provider of a high-risk AI system, information of the provider when you use it. Your team decides whether an incident is concerned; nothing is sent automatically."
+
+msgid "After choosing a case of serious incident, save to enter the AI system and see the deadlines."
+msgstr "After choosing a case of serious incident, save to enter the AI system and see the deadlines."
+
+msgid "An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73."
+msgstr "An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73."
+
+msgid "Articles 26 and 73 set no notification deadline for importers and distributors: check your own obligations in articles 23 and 24."
+msgstr "Articles 26 and 73 set no notification deadline for importers and distributors: check your own obligations in articles 23 and 24."
+
+msgid "Choose the AI system or your role above to know what to do and by when."
+msgstr "Choose the AI system or your role above to know what to do and by when."
+
+msgid "Death of a person (10 days)"
+msgstr "Death of a person (10 days)"
+
+msgid "Done (no fixed deadline)"
+msgstr "Done (no fixed deadline)"
+
+msgid "If using the system as instructed may present a risk to health, safety or fundamental rights, stop using it and tell the provider or distributor and the authority without undue delay."
+msgstr "If using the system as instructed may present a risk to health, safety or fundamental rights, stop using it and tell the provider or distributor and the authority without undue delay."
+
+msgid "Not a serious incident under the AI Act"
+msgstr "Not a serious incident under the AI Act"
+
+msgid "Not done (no fixed deadline)"
+msgstr "Not done (no fixed deadline)"
+
+msgid "Not in the list? Open the AI systems register"
+msgstr "Not in the list? Open the AI systems register"
+
+msgid "Open the AI system record"
+msgstr "Open the AI system record"
+
+msgid "Open the Frameworks tab"
+msgstr "Open the Frameworks tab"
+
+msgid "Product or safety component covered by Annex I (rules applicable from 2 August 2028)"
+msgstr "Product or safety component covered by Annex I (rules applicable from 2 August 2028)"
+
+msgid "Read the regulation on EUR-Lex"
+msgstr "Read the regulation on EUR-Lex"
+
+msgid "Report as soon as a link between the AI system and the incident is established or reasonably likely: the date below is the latest one allowed. An incomplete first report is accepted, followed by a complete one. Do not modify the system in a way that could affect the investigation before informing the authority."
+msgstr "Report as soon as a link between the AI system and the incident is established or reasonably likely: the date below is the latest one allowed. An incomplete first report is accepted, followed by a complete one. Do not modify the system in a way that could affect the investigation before informing the authority."
+
+msgid "Reporting may be limited or go to another authority in some cases (medical devices, sectors with equivalent obligations, systems supervised by the AI Office)."
+msgstr "Reporting may be limited or go to another authority in some cases (medical devices, sectors with equivalent obligations, systems supervised by the AI Office)."
+
+msgid "Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up"
+msgstr "Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up"
+
+msgid "Serious and irreversible disruption of critical infrastructure (2 days)"
+msgstr "Serious and irreversible disruption of critical infrastructure (2 days)"
+
+msgid "Serious incident (AI Act)"
+msgstr "Serious incident (AI Act)"
+
+msgid "Serious incident, general case (15 days)"
+msgstr "Serious incident, general case (15 days)"
+
+msgid "Serious incidents of AI systems (AI Act)"
+msgstr "Serious incidents of AI systems (AI Act)"
+
+msgid "Show the AI Act notifications on security incidents"
+msgstr "Show the AI Act notifications on security incidents"
+
+msgid "Taken from the AI system record when you choose the system; change it if your role is different for this incident."
+msgstr "Taken from the AI system record when you choose the system; change it if your role is different for this incident."
+
+msgid "The AI Act framework is disabled: nothing is shown on incidents. Enable it in the Frameworks tab."
+msgstr "The AI Act framework is disabled: nothing is shown on incidents. Enable it in the Frameworks tab."
+
+msgid "The provider cannot be reached"
+msgstr "The provider cannot be reached"
+
+msgid "The regulation says “immediately”, without a number of days."
+msgstr "The regulation says “immediately”, without a number of days."
+
+msgid "The regulation sets no number of days: send it as soon as the information is complete."
+msgstr "The regulation sets no number of days: send it as soon as the information is complete."
+
+msgid "The rules on high-risk AI systems did not apply yet when the incident was detected: no deadline is computed."
+msgstr "The rules on high-risk AI systems did not apply yet when the incident was detected: no deadline is computed."
+
+msgid "The security incidents module is disabled: enable it in the frame above first."
+msgstr "The security incidents module is disabled: enable it in the frame above first."
+
+msgid "This AI system is not classified as high risk in the register, and these obligations only concern high-risk systems. Check its category, or this choice."
+msgstr "This AI system is not classified as high risk in the register, and these obligations only concern high-risk systems. Check its category, or this choice."
+
+msgid "To do immediately"
+msgstr "To do immediately"
+
+#, php-format
+msgid "To do immediately (detected on %s)"
+msgstr "To do immediately (detected on %s)"
+
+#, php-format
+msgid "To do immediately: “%1$s” (incident detected on %2$s)."
+msgstr "To do immediately: “%1$s” (incident detected on %2$s)."
+
+msgid "Unticking hides them without deleting anything already entered."
+msgstr "Unticking hides them without deleting anything already entered."
+
+msgid "Use listed in Annex III (rules applicable from 2 December 2027)"
+msgstr "Use listed in Annex III (rules applicable from 2 December 2027)"
+
+msgid "Why the system is high risk"
+msgstr "Why the system is high risk"
+
+msgid "Widespread infringement (2 days)"
+msgstr "Widespread infringement (2 days)"
+
+msgid "You must then report the incident to the authority yourself, within the deadlines of the provider."
+msgstr "You must then report the incident to the authority yourself, within the deadlines of the provider."
+
+msgid "Your role for this AI system"
+msgstr "Your role for this AI system"
