@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A title is free text: it can name a person, a customer or a weakness, and it stays in the channel and in the mailboxes. The title of a non-conformity attached to a standard is never sent."
+msgstr "A title is free text: it can name a person, a customer or a weakness, and it stays in the channel and in the mailboxes. The title of a non-conformity attached to a standard is never sent."
+
+msgid "Add the title of the record to the message"
+msgstr "Add the title of the record to the message"
+
+msgid "Also its sub-entities"
+msgstr "Also its sub-entities"
+
+msgid "Another entity uses this team channel: only its administrators can change it."
+msgstr "Another entity uses this team channel: only its administrators can change it."
+
+msgid "Channel in use"
+msgstr "Channel in use"
+
+msgid "E-mail address of the channel"
+msgstr "E-mail address of the channel"
+
+msgid "E-mail notifications are disabled in GLPI (Setup > Notifications): no message will leave."
+msgstr "E-mail notifications are disabled in GLPI (Setup > Notifications): no message will leave."
+
+msgid "Entity whose events are sent"
+msgstr "Entity whose events are sent"
+
+msgid "Events to send"
+msgstr "Events to send"
+
+msgid "GLPI webhooks cannot be used here: GLPI has a fixed list of the types of objects they accept, and a plugin cannot add its own."
+msgstr "GLPI webhooks cannot be used here: GLPI has a fixed list of the types of objects they accept, and a plugin cannot add its own."
+
+msgid "In Teams: menu of the channel, \"Get email address\". Leave empty to send nothing. All the members of the channel read the messages, even without a GLPI account."
+msgstr "In Teams: menu of the channel, \"Get email address\". Leave empty to send nothing. All the members of the channel read the messages, even without a GLPI account."
+
+msgid "Level or status"
+msgstr "Level or status"
+
+msgid "Never sent: incidents with a personal data breach or linked to an alert report, exercises, and everything from the registers of personal data, breaches, alert reports and requests from authorities."
+msgstr "Never sent: incidents with a personal data breach or linked to an alert report, exercises, and everything from the registers of personal data, breaches, alert reports and requests from authorities."
+
+msgid "Non-conformity opened"
+msgstr "Non-conformity opened"
+
+msgid "Nothing is sent"
+msgstr "Nothing is sent"
+
+msgid "Policies are common to all entities: their approvals are sent only if the root entity is chosen."
+msgstr "Policies are common to all entities: their approvals are sent only if the root entity is chosen."
+
+msgid "Risk above appetite"
+msgstr "Risk above appetite"
+
+msgid "Security incident qualified"
+msgstr "Security incident qualified"
+
+msgid "See the notifications of GLPI"
+msgstr "See the notifications of GLPI"
+
+msgid "Team channel"
+msgstr "Team channel"
+
+msgid "Team channel settings saved."
+msgstr "Team channel settings saved."
+
+msgid "Tell a team channel (Microsoft Teams, for example) that something needs attention, by an e-mail to the address of that channel. The message only gives the event, the type, the identifier, the level or status and the link: everyone opens the record in GLPI with their own rights."
+msgstr "Tell a team channel (Microsoft Teams, for example) that something needs attention, by an e-mail to the address of that channel. The message only gives the event, the type, the identifier, the level or status and the link: everyone opens the record in GLPI with their own rights."
+
+msgid "The details stay in GLPI: open the link and sign in to read them with your own rights."
+msgstr "The details stay in GLPI: open the link and sign in to read them with your own rights."
+
+msgid "The title of a risk is not sent either, as long as the e-mails of the sensitive registers are without details (frame above)."
+msgstr "The title of a risk is not sent either, as long as the e-mails of the sensitive registers are without details (frame above)."
+
+msgid "These settings can only be changed with the right to update the plugin configuration, on the whole entity of the channel."
+msgstr "These settings can only be changed with the right to update the plugin configuration, on the whole entity of the channel."
+
+msgid "This email address is not valid: nothing was saved."
+msgstr "This email address is not valid: nothing was saved."
+
+msgid "You do not have access to this whole entity: nothing was saved."
+msgstr "You do not have access to this whole entity: nothing was saved."

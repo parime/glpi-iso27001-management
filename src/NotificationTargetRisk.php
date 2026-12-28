@@ -35,6 +35,7 @@ use Override;
 class NotificationTargetRisk extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     // Issue #1196 : hors de la plage des cibles du cœur, sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_TREATMENT_OWNERS = 1893;
@@ -54,6 +55,7 @@ class NotificationTargetRisk extends NotificationTarget
             RiskTargetAlert::EVENT => __('Plan completed, target not reached', 'grcmanager'),
             RiskRatingRequest::REQUEST_EVENT  => __('Rating change to validate', 'grcmanager'),
             RiskRatingRequest::DECISION_EVENT => __('Rating change decided', 'grcmanager'),
+            ChannelNotification::EVENT_RISK_ABOVE_APPETITE => __('Risk above appetite', 'grcmanager'),
         ];
     }
 
@@ -90,6 +92,7 @@ class NotificationTargetRisk extends NotificationTarget
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addChannelRecipient($data);
         $riskId = (int) ($this->obj->fields['id'] ?? 0);
         switch ((int) ($data['items_id'] ?? 0)) {
             case self::TARGET_TREATMENT_OWNERS:
@@ -138,7 +141,11 @@ class NotificationTargetRisk extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
-        if ($event === RiskTargetAlert::EVENT || in_array($event, self::RATING_EVENTS, true)) {
+        if ($this->isChannelRecipient($infos)) {
+            return $this->channelAccepts((string) $event);
+        }
+        $restricted = [RiskTargetAlert::EVENT, ChannelNotification::EVENT_RISK_ABOVE_APPETITE, ...self::RATING_EVENTS];
+        if (in_array($event, $restricted, true)) {
             $fields = $this->obj->fields ?? [];
             if (
                 !NotificationSupport::canReceive(

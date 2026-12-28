@@ -61,6 +61,9 @@ use User;
  */
 class Risk extends RiskBase
 {
+    /** Issue #1906 : objet créé depuis un signalement, jamais envoyé au canal d'équipe à sa création. */
+    public bool $channelRestricted = false;
+
     use RiskAssessmentTrait {
         getCategories as private traitCategories;
     }
@@ -1605,6 +1608,9 @@ class Risk extends RiskBase
     {
         parent::post_addItem();
         $this->syncLinkedAssetsFromInput();
+        if (!$this->channelRestricted) {
+            ChannelNotification::riskPositionSaved((int) $this->getID(), '');
+        }
     }
 
     public function post_updateItem($history = true)
@@ -1617,6 +1623,13 @@ class Risk extends RiskBase
                 $this->getID(),
                 (int) $this->fields['entities_id'],
                 (int) $this->fields['is_recursive']
+            );
+        }
+        // Issue #1906 : passage au-dessus de l'appétence.
+        if (in_array('appetite_position', $this->updates, true)) {
+            ChannelNotification::riskPositionSaved(
+                (int) $this->getID(),
+                (string) ($this->oldvalues['appetite_position'] ?? '')
             );
         }
     }

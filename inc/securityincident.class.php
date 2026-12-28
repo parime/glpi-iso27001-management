@@ -63,6 +63,9 @@ use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
  */
 class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 {
+    /** Issue #1906 : objet créé depuis un signalement, jamais envoyé au canal d'équipe à sa création. */
+    public bool $channelRestricted = false;
+
     public const USERLINKCLASS = PluginGrcmanagerSecurityIncident_User::class;
     public const GROUPLINKCLASS = PluginGrcmanagerSecurityIncident_Group::class;
     public const SUPPLIERLINKCLASS = PluginGrcmanagerSecurityIncident_Supplier::class;
@@ -579,6 +582,11 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             \GlpiPlugin\Grcmanager\SecurityIncidentEdrImport::getAlertsTable(),
             ['plugin_grcmanager_securityincidents_id' => (int) $this->fields['id']]
         );
+        // Issue #1906 : incident déjà signalé comme qualifié.
+        $DB->delete(
+            \GlpiPlugin\Grcmanager\Install\QualifiedIncidentTables::TABLE,
+            ['plugin_grcmanager_securityincidents_id' => (int) $this->fields['id']]
+        );
 
         parent::cleanDBonPurge();
     }
@@ -591,11 +599,16 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
         self::assignReference((int) $this->getID());
 
         $this->handleNewItemNotifications();
+        // Issue #1906 : incident déjà pris en charge à sa création.
+        \GlpiPlugin\Grcmanager\ChannelNotification::incidentSaved($this, self::INCOMING);
     }
 
     public function post_updateItem($history = true)
     {
         global $CFG_GLPI;
+
+        // Issue #1906 : lu avant que les notifications ne rechargent l'incident.
+        $previousStatus = in_array('status', $this->updates, true) ? (int) ($this->oldvalues['status'] ?? 0) : 0;
 
         parent::post_updateItem($history);
 
@@ -616,6 +629,9 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 
             $this->getFromDB($this->fields['id']);
             NotificationEvent::raiseEvent($mailType, $this);
+        }
+        if ($previousStatus > 0) {
+            \GlpiPlugin\Grcmanager\ChannelNotification::incidentSaved($this, $previousStatus);
         }
     }
 

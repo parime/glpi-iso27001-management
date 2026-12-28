@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A title is free text: it can name a person, a customer or a weakness, and it stays in the channel and in the mailboxes. The title of a non-conformity attached to a standard is never sent."
+msgstr "Um título é texto livre: pode citar uma pessoa, um cliente ou uma fraqueza, e permanece no canal e nas caixas de correio. O título de uma não conformidade vinculada a uma norma nunca é enviado."
+
+msgid "Add the title of the record to the message"
+msgstr "Adicionar o título do registro à mensagem"
+
+msgid "Also its sub-entities"
+msgstr "Também suas subentidades"
+
+msgid "Another entity uses this team channel: only its administrators can change it."
+msgstr "Outra entidade usa este canal da equipe: somente seus administradores podem alterá-lo."
+
+msgid "Channel in use"
+msgstr "Canal em uso"
+
+msgid "E-mail address of the channel"
+msgstr "Endereço de e-mail do canal"
+
+msgid "E-mail notifications are disabled in GLPI (Setup > Notifications): no message will leave."
+msgstr "As notificações por e-mail estão desativadas no GLPI (Configurar > Notificações): nenhuma mensagem será enviada."
+
+msgid "Entity whose events are sent"
+msgstr "Entidade cujos eventos são enviados"
+
+msgid "Events to send"
+msgstr "Eventos a enviar"
+
+msgid "GLPI webhooks cannot be used here: GLPI has a fixed list of the types of objects they accept, and a plugin cannot add its own."
+msgstr "Os webhooks do GLPI não podem ser usados aqui: o GLPI tem uma lista fixa dos tipos de objetos que eles aceitam, e um plugin não pode adicionar os seus."
+
+msgid "In Teams: menu of the channel, \"Get email address\". Leave empty to send nothing. All the members of the channel read the messages, even without a GLPI account."
+msgstr "No Teams: menu do canal, \"Obter endereço de email\". Deixe vazio para não enviar nada. Todos os membros do canal leem as mensagens, mesmo sem conta no GLPI."
+
+msgid "Level or status"
+msgstr "Nível ou status"
+
+msgid "Never sent: incidents with a personal data breach or linked to an alert report, exercises, and everything from the registers of personal data, breaches, alert reports and requests from authorities."
+msgstr "Nunca enviados: incidentes com violação de dados pessoais ou vinculados a uma denúncia, exercícios e tudo o que vem dos registros de dados pessoais, violações, denúncias e solicitações de autoridades."
+
+msgid "Non-conformity opened"
+msgstr "Não conformidade aberta"
+
+msgid "Nothing is sent"
+msgstr "Nada é enviado"
+
+msgid "Policies are common to all entities: their approvals are sent only if the root entity is chosen."
+msgstr "As políticas são comuns a todas as entidades: suas aprovações são enviadas somente se a entidade raiz for escolhida."
+
+msgid "Risk above appetite"
+msgstr "Risco acima do apetite"
+
+msgid "Security incident qualified"
+msgstr "Incidente de segurança qualificado"
+
+msgid "See the notifications of GLPI"
+msgstr "Ver as notificações do GLPI"
+
+msgid "Team channel"
+msgstr "Canal da equipe"
+
+msgid "Team channel settings saved."
+msgstr "Configurações do canal da equipe salvas."
+
+msgid "Tell a team channel (Microsoft Teams, for example) that something needs attention, by an e-mail to the address of that channel. The message only gives the event, the type, the identifier, the level or status and the link: everyone opens the record in GLPI with their own rights."
+msgstr "Avisar um canal da equipe (Microsoft Teams, por exemplo) de que algo requer atenção, por um e-mail para o endereço desse canal. A mensagem informa apenas o evento, o tipo, o identificador, o nível ou status e o link: cada pessoa abre o registro no GLPI com seus próprios direitos."
+
+msgid "The details stay in GLPI: open the link and sign in to read them with your own rights."
+msgstr "Os detalhes ficam no GLPI: abra o link e faça login para lê-los com seus próprios direitos."
+
+msgid "The title of a risk is not sent either, as long as the e-mails of the sensitive registers are without details (frame above)."
+msgstr "O título de um risco também não é enviado enquanto os e-mails dos registros sensíveis estiverem sem detalhes (quadro acima)."
+
+msgid "These settings can only be changed with the right to update the plugin configuration, on the whole entity of the channel."
+msgstr "Estas configurações só podem ser alteradas com o direito de atualizar a configuração do plugin, em toda a entidade do canal."
+
+msgid "This email address is not valid: nothing was saved."
+msgstr "Este endereço de e-mail não é válido: nada foi salvo."
+
+msgid "You do not have access to this whole entity: nothing was saved."
+msgstr "Você não tem acesso a toda esta entidade: nada foi salvo."
