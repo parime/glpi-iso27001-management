@@ -26,8 +26,8 @@ use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
 // Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
 \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(RetentionRule::class);
 
-// Issue #1907 : durées de conservation et données GLPI à échéance (aucune donnée GLPI n'est modifiée ici). Droit du registre des
-// traitements ; les données GLPI ne sont lues que pour la ligne demandée, une page à la fois.
+// Issue #1907 : durées de conservation et données GLPI à échéance (rien n'est modifié ici). Droit du
+// registre des traitements ; les données GLPI ne sont lues que pour la ligne demandée, une page à la fois.
 Session::checkRight(RetentionRule::RIGHTNAME, READ);
 
 $rule = null;

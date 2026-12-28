@@ -57,7 +57,8 @@ final class RetentionScheduleFeature implements MenuPagesProvider, PageHelpProvi
                 'expected'  => __(
                     'Set and validate the periods in the plugin configuration, link them to the processing '
                         . 'activities, then open the list of each line. Record an exception for the data you must '
-                        . 'keep longer. Nothing is erased automatically: a disposal is prepared, checked and confirmed.',
+                        . 'keep longer. Nothing is erased automatically: a disposal is prepared, checked and '
+                        . 'confirmed.',
                     'grcmanager'
                 ),
                 'reference' => __('GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34', 'grcmanager'),

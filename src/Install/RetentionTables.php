@@ -28,8 +28,8 @@ use ProfileRight;
 /**
  * Issue #1907 : référentiel des durées de conservation (RGPD, article 5.1.e). Les lignes du
  * référentiel, leurs liens avec les traitements du registre, les exceptions justifiées qui suspendent
- * l'échéance d'un ticket, d'un compte ou d'un document, et les opérations d'effacement (lot 2). Le texte libre « conservation » des
- * traitements n'est ni repris ni modifié.
+ * l'échéance d'un ticket, d'un compte ou d'un document, et les opérations d'effacement (lot 2). Le
+ * texte libre « conservation » des traitements n'est ni repris ni modifié.
  */
 final class RetentionTables implements FeatureTables
 {
