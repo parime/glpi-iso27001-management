@@ -20,8 +20,12 @@ for page in aimodel aidataset; do
   air_add="add=1&name=Ajout+securite+1892&entities_id=$(id a)"
   # Pages : front/aimodel.form.php et front/aidataset.form.php.
   expect "front/$page.form.php : ajout sans jeton CSRF" 403 "$(code -d "$air_add" "$P/$page.form.php")"
-  expect "front/$page.form.php : ajout dans A" $AIR_SAVE \
-    "$(code -d "$air_add&_glpi_csrf_token=$(csrf)" "$P/$page.form.php")"
+  # Le profil general a le droit d'ajouter, mais son passage est compare ligne a ligne (security-e2e.sh) : il
+  # ne cree rien ici, l'ajout permis est verifie avec les profils limited et admin.
+  if [ "$ROLE" != general ]; then
+    expect "front/$page.form.php : ajout dans A" $AIR_SAVE \
+      "$(code -d "$air_add&_glpi_csrf_token=$(csrf)" "$P/$page.form.php")"
+  fi
   if [ "$ROLE" != admin ]; then
     expect "front/$page.form.php : suppression dans B" 403 \
       "$(code -d "purge=1&id=$(id ${page}_B)&_glpi_csrf_token=$(csrf)" "$P/$page.form.php")"

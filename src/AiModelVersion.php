@@ -64,6 +64,7 @@ final class AiModelVersion extends CommonGLPI
         return TabLink::forItem(AiModel::class, $modelId, self::class);
     }
 
+    /** @return string */
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if (!$item instanceof AiModel || $item->isNewItem() || !AiModel::canView()) {

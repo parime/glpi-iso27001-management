@@ -161,7 +161,7 @@ final class DoraReportFields
         ];
     }
 
-    /** @return array<string, string> numéro => libellé du champ (annexe III) */
+    /** @return array<int|string, string> numéro (converti en entier par PHP) => libellé du champ (annexe III) */
     public static function threatFields(): array
     {
         return [

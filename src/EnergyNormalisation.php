@@ -108,6 +108,7 @@ final class EnergyNormalisation extends CommonGLPI
             && (bool) $item->canViewItem();
     }
 
+    /** @return string */
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if (!$item instanceof EnergyIndicator || !self::canViewIndicator($item)) {

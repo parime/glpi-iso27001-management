@@ -571,7 +571,7 @@ class RegulatoryChange extends RegulatoryChangeBase
     {
         $class = self::ISMS_CHANGE_CLASS;
 
-        return class_exists($class) && is_a($class, \CommonDBTM::class, true) && $class::canView() ? $class : null;
+        return class_exists($class) && $class::canView() ? $class : null;
     }
 
     /** @return array{name: string, url: string}|null modification du SMSI liée, si la session peut la lire */
