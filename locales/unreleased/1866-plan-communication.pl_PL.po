@@ -192,9 +192,6 @@ msgstr "Otwórz każdą komunikację, wybierz osobę komunikującą i pierwszy t
 msgid "Open the communication in the plan"
 msgstr "Otwórz komunikację w planie"
 
-msgid "Open the communication plan"
-msgstr "Otwórz plan komunikacji"
-
 msgid "Person who communicates"
 msgstr "Osoba komunikująca"
 

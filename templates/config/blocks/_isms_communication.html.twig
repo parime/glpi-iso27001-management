@@ -22,7 +22,6 @@
     </h2>
     <p class="text-muted">
       {{ __('Each planned communication appears in "My GRC space" of the person who communicates, and in their personal digest if they receive it. Nothing is ever sent to the audience.', 'grcmanager') }}
-      <a href="{{ d.list_url }}">{{ __('Open the communication plan', 'grcmanager') }}</a>
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

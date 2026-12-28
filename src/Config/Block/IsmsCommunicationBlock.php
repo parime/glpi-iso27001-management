@@ -22,7 +22,6 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Install\Installer;
-use GlpiPlugin\Grcmanager\IsmsCommunication;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsCommunicationConfig;
 use Session;
 
@@ -60,7 +59,6 @@ final class IsmsCommunicationBlock extends ConfigBlock
                 'min_lead'   => IsmsCommunicationConfig::MIN_LEAD,
                 'max_lead'   => IsmsCommunicationConfig::MAX_LEAD,
                 'attachment' => IsmsCommunicationConfig::attachmentRequired(),
-                'list_url'   => IsmsCommunication::getSearchURL(),
             ],
         ];
     }

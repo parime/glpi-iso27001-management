@@ -21,7 +21,6 @@ use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\IsmsCommunication;
 use GlpiPlugin\Grcmanager\IsmsCommunicationOccurrence;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Services\Control\EvidenceUploadRules;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsCommunicationRules;
 use GlpiPlugin\Grcmanager\TabLink;
@@ -116,6 +115,6 @@ if ($fromPlan) {
 } else {
     AuditorAccess::header($title, IsmsCommunicationOccurrence::getFormURL());
 }
-PageHelp::show('ismscommunicationoccurrence');
+\GlpiPlugin\Grcmanager\PageHelp::show('ismscommunicationoccurrence');
 $item->showPage();
 AuditorAccess::footer();

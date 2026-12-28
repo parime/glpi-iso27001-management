@@ -44,6 +44,8 @@ use Session;
  */
 class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
 {
+    public const RIGHTNAME = SectionRights::ORGANISATION;
+
     public const FK = 'plugin_grcmanager_ismscommunications_id';
 
     /** Vrai seulement pendant complete(), cancel() et reopen() : jamais une valeur reçue. */

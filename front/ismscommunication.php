@@ -18,7 +18,6 @@
 use Glpi\Search\Input\QueryBuilder;
 use GlpiPlugin\Grcmanager\IsmsCommunication;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Services\Ui\SearchPage;
 
 // Issue #1866 : plan de communication (exigence 7.4), page de la rubrique « Organisation du SMSI ».
@@ -28,7 +27,7 @@ Session::checkRight(IsmsCommunication::RIGHTNAME, READ);
 Menu::header(IsmsCommunication::class, IsmsCommunication::getTypeName(2));
 // Rubrique du menu regroupant plusieurs écrans : barre d'onglets commune.
 Menu::showSection(IsmsCommunication::class);
-PageHelp::show('ismscommunication');
+\GlpiPlugin\Grcmanager\PageHelp::show('ismscommunication');
 IsmsCommunication::showOverview();
 
 $params = QueryBuilder::manageParams(IsmsCommunication::class, $_GET);

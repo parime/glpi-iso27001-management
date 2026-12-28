@@ -21,7 +21,7 @@ namespace GlpiPlugin\Grcmanager\Compat\Base;
 
 use CommonDBTM;
 use GlpiPlugin\Grcmanager\Compat\GlpiVersion;
-use GlpiPlugin\Grcmanager\SectionRights;
+use GlpiPlugin\Grcmanager\IsmsCommunication;
 
 /*
  * Propriétés typées sur GLPI 12, non typées sur GLPI 11 (issue #1866).
@@ -29,13 +29,13 @@ use GlpiPlugin\Grcmanager\SectionRights;
 if (GlpiVersion::isAtLeast12()) {
     abstract class IsmsCommunicationBase extends CommonDBTM
     {
-        public static string $rightname = SectionRights::ORGANISATION;
+        public static string $rightname = IsmsCommunication::RIGHTNAME;
         public bool $dohistory = true;
     }
 } else {
     abstract class IsmsCommunicationBase extends CommonDBTM
     {
-        public static $rightname = SectionRights::ORGANISATION;
+        public static $rightname = IsmsCommunication::RIGHTNAME;
         public $dohistory = true;
     }
 }
