@@ -215,13 +215,32 @@ final class AiActIncident
         };
     }
 
+    /**
+     * Critère « incident grave (AI Act) », vide tant que la table n'a pas la colonne : pendant une mise
+     * à jour, le cron de GLPI peut tourner avec ce code avant la fin de la migration.
+     *
+     * @return array<string, list<string>>
+     */
+    public static function caseCriteria(string $table, string $prefix = ''): array
+    {
+        global $DB;
+
+        return $DB->fieldExists($table, AiActDeadlines::FLAG)
+            ? [$prefix . AiActDeadlines::FLAG => AiActDeadlines::CASES]
+            : [];
+    }
+
     /** Système d'IA supprimé définitivement : lien retiré, rôle et dates de l'incident gardés. */
     public static function forgetSystem(int $systemId): void
     {
         global $DB;
 
+        $table = PluginGrcmanagerSecurityIncident::getTable();
+        if (!$DB->fieldExists($table, AiActDeadlines::SYSTEM_FIELD)) {
+            return;
+        }
         $DB->update(
-            PluginGrcmanagerSecurityIncident::getTable(),
+            $table,
             [AiActDeadlines::SYSTEM_FIELD => 0],
             [AiActDeadlines::SYSTEM_FIELD => $systemId]
         );

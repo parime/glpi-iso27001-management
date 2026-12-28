@@ -19,7 +19,6 @@ use Glpi\ContentTemplates\Parameters\CommonITILObjectParameters;
 use GlpiPlugin\Grcmanager\AiActIncident;
 use GlpiPlugin\Grcmanager\Compat\Base\SecurityIncidentBase;
 use GlpiPlugin\Grcmanager\Services\Incident\IncidentPhases;
-use GlpiPlugin\Grcmanager\Services\Incident\AiActDeadlines;
 use GlpiPlugin\Grcmanager\Services\Incident\AiActReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
@@ -1122,8 +1121,7 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             $prefix . 'personal_data_breach' => 1,
             $prefix . 'dora_major'           => 1,
             $prefix . 'cra_report_type'      => RegulatoryDeadlines::CRA_TYPES,
-            $prefix . AiActDeadlines::FLAG   => AiActDeadlines::CASES,
-        ];
+        ] + AiActIncident::caseCriteria($table !== '' ? $table : self::getTable(), $prefix);
     }
 
     public static function getSpecificValueToDisplay($field, $values, array $options = [])

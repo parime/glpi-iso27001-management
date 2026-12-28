@@ -492,12 +492,13 @@ final class SecurityIncidentCardProvider
             'cra_report_type',
             ...RegulatoryDeadlines::START_FIELDS,
             ...AiActDeadlines::FIELDS,
+            ...array_column(RegulatoryDeadlines::DEADLINES, 2),
         ];
         foreach ($regimeFields as $field) {
-            $select[] = "$table.$field";
-        }
-        foreach (RegulatoryDeadlines::DEADLINES as [, , $doneField]) {
-            $select[] = "$table.$doneField";
+            // Mise à jour en cours : la table peut ne pas encore avoir les colonnes les plus récentes.
+            if ($DB->fieldExists($table, $field)) {
+                $select[] = "$table.$field";
+            }
         }
 
         // Issue #620 : décisions motivées de ne pas notifier, inscrites au registre des violations.

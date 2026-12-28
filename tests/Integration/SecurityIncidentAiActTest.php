@@ -59,6 +59,28 @@ final class SecurityIncidentAiActTest extends GrcmanagerIntegrationTestCase
         return $id;
     }
 
+    /** Mise à jour en cours : le cron tourne avec le nouveau code sur une table sans les nouvelles colonnes. */
+    public function testCriteriaIgnoreTheAiActColumnUntilTheTableHasIt(): void
+    {
+        $incidents = PluginGrcmanagerSecurityIncident::getTable();
+        $this->assertSame(
+            AiActDeadlines::CASES,
+            PluginGrcmanagerSecurityIncident::regulatedCriteria()[AiActDeadlines::FLAG] ?? null
+        );
+        $this->assertArrayHasKey(
+            $incidents . '.' . AiActDeadlines::FLAG,
+            PluginGrcmanagerSecurityIncident::regulatedCriteria($incidents)
+        );
+
+        // Table sans la colonne : le régime AI Act est ignoré, les autres régimes restent cherchés.
+        $before = PluginGrcmanagerSecurityIncident::regulatedCriteria('glpi_tickets');
+        $this->assertArrayNotHasKey('glpi_tickets.' . AiActDeadlines::FLAG, $before);
+        $this->assertSame(
+            ['nis2_applicable', 'personal_data_breach', 'dora_major', 'cra_report_type'],
+            array_map(static fn (string $key): string => substr($key, strlen('glpi_tickets.')), array_keys($before))
+        );
+    }
+
     /** @param array<string, mixed> $fields */
     private function incident(array $fields, string $detected = self::DETECTED): PluginGrcmanagerSecurityIncident
     {
