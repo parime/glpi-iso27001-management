@@ -82,8 +82,10 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
 - **NIS2** (Directive (EU) 2022/2555) and the **ANSSI IT hygiene guide** frameworks, mapped to
   Annex A.
 - **DORA** framework (Regulation (EU) 2022/2554, financial sector), optional and disabled by
-  default: requirements of 19 key articles (5 to 45) summarised, mapped to Annex A, references shown on the
+  default: requirements of 20 key articles (5 to 45) summarised, mapped to Annex A, references shown on the
   controls and DORA compliance rate.
+- **DORA testing programme** (issue #1893, articles 24 to 27): yearly tests by critical or important function,
+  findings followed as nonconformities, and TLPT cycle for the designated entities, under a dedicated right.
 - **ISO/IEC 27701:2025 privacy**, optional and disabled by default: Annex A objectives by role
   (PII controller, PII processor, shared security) summarised, mapped to ISO 27001 Annex A and to the
   GDPR modules of the plugin (record of processing, DPIA, data subject requests, incidents,
@@ -468,7 +470,7 @@ and documentation only identifies the framework the plugin helps you track.
   references and indicative mapping to ISO 27001 Annex A. English and French translations and the
   mapping to NIS2 are made by this project. Only the text published in the Diário da República is
   authentic.
-- **Regulation (EU) 2022/2554 "DORA"**: titles of 19 key articles (5 to 45) from the official French and
+- **Regulation (EU) 2022/2554 "DORA"**: titles of 20 key articles (5 to 45) from the official French and
   English language versions published on
   [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2022/2554/oj); the requirements are summarised by this
   project, not reproduced. © European Union, https://eur-lex.europa.eu/ - reuse authorised
