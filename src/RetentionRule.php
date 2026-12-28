@@ -139,7 +139,7 @@ class RetentionRule extends RetentionRuleBase
     /** @param array<string, mixed> $fields */
     public static function periodLabel(array $fields): string
     {
-        if (($fields['duration_value'] ?? null) === null) {
+        if (($fields['duration_value'] ?? null) === null || ($fields['duration_unit'] ?? null) === null) {
             return __('Period to be set', 'grcmanager');
         }
         $value = (int) $fields['duration_value'];

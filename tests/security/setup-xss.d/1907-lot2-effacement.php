@@ -5,7 +5,9 @@
  * qui nomme un document piégé. Fragment inclus par tests/security/setup.php xss.
  */
 
-$disposalSnapshot = json_encode(['name' => $canary, 'reference' => $canary, 'duration_value' => 1]);
+$disposalSnapshot = json_encode([
+    'name' => $canary, 'reference' => $canary, 'duration_value' => 1, 'duration_unit' => 'year',
+]);
 foreach (['report' => 'done', 'preview' => 'preview'] as $key => $status) {
     $out['disposal_' . $key] = $insert('retentiondisposals', [
         'entities_id' => 0, 'users_id' => 2, 'action' => 'trash', 'status' => $status,

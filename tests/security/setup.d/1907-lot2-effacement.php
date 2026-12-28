@@ -16,7 +16,11 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         'plugin_grcmanager_retentionrules_id' => $ids['retention_' . $suffix] ?? 0,
     ];
     $ids['disposal_' . $suffix] = $insertOnce('glpi_plugin_grcmanager_retentiondisposals', $disposal + [
-        'rule_snapshot'  => json_encode(['name' => 'Effacement securite ' . $suffix, 'duration_value' => 1]),
+        'rule_snapshot'  => json_encode([
+            'name' => 'Effacement securite ' . $suffix, 'reference' => 'RGPD, article 5.1.e', 'start_point' => '',
+            'duration_value' => 1, 'duration_unit' => 'year', 'final_action' => 'delete',
+            'last_review_date' => '2026-01-04',
+        ]),
         'date_creation'  => '2026-01-05 10:00:00',
         'date_execution' => '2026-01-05 10:05:00',
     ]);

@@ -637,7 +637,9 @@ final class RetentionDisposal
             'rule_id'    => (int) $operation['plugin_grcmanager_retentionrules_id'],
             'rule_name'  => (string) ($rule['name'] ?? ''),
             'reference'  => (string) ($rule['reference'] ?? ''),
-            'period'     => RetentionRule::periodLabel($rule),
+            // Procès-verbal ancien ou incomplet : la durée appliquée est inconnue, elle n'est pas devinée.
+            'period'     => isset($rule['duration_value'], $rule['duration_unit'])
+                ? RetentionRule::periodLabel($rule) : NOT_AVAILABLE,
             'author'     => (string) getUserName((int) $operation['users_id']),
             'date'       => (string) Html::convDateTime($operation['date_execution'] ?? $operation['date_creation']),
             'type'       => (string) ($operation['action'] === Rules::ANONYMIZE

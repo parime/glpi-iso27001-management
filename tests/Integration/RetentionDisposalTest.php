@@ -352,6 +352,29 @@ final class RetentionDisposalTest extends GrcmanagerIntegrationTestCase
         }
     }
 
+    public function testAnOldOrIncompleteReportIsShownWithoutAWarning(): void
+    {
+        global $DB;
+
+        set_error_handler(static function (int $level, string $message): never {
+            throw new \ErrorException($message, 0, $level);
+        });
+        try {
+            foreach (['', 'pas du JSON', '{}', '{"name":"Ancien","duration_value":1}'] as $snapshot) {
+                $DB->insert(RetentionTables::DISPOSALS, [
+                    'entities_id' => 0, 'users_id' => 0, 'action' => 'trash', 'status' => Disposal::DONE,
+                    'rule_snapshot' => $snapshot,
+                ]);
+                $view = Disposal::view((array) Disposal::readable((int) $DB->insertId()));
+                $this->assertSame(NOT_AVAILABLE, $view['period'], $snapshot);
+                $this->assertSame([], $view['rows']);
+            }
+            $this->assertNotEmpty(Disposal::reports());
+        } finally {
+            restore_error_handler();
+        }
+    }
+
     public function testTheOperationIsLoggedBeforeItStarts(): void
     {
         global $DB;
