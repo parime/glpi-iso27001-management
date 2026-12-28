@@ -25,7 +25,7 @@ $insertOnce('glpi_plugin_grcmanager_whistleblowreports', [
     'name'        => 'Signalement MCP securite',
     'entities_id' => $a,
     'status'      => 'received',
-    'code_hash'   => hash('sha256', 'signalement-mcp-securite'),
+    'code_hash'   => hash('sha256', 'signalement-mcp-' . $ids['mcp_alert_risk'] . '-' . $ids['mcp_alert_incident']),
     'plugin_grcmanager_risks_id'             => $ids['mcp_alert_risk'],
     'plugin_grcmanager_securityincidents_id' => $ids['mcp_alert_incident'],
 ]);
