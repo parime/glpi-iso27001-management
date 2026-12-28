@@ -129,11 +129,13 @@
             <tr>
               <th>{{ __('Action', 'grcmanager') }}</th>
               <th>{{ __('Status', 'grcmanager') }}</th>
-              <th>{{ __('Cost', 'grcmanager') }} ({{ currency }})</th>
+              {% if can_see_costs %}<th>{{ __('Cost', 'grcmanager') }} ({{ currency }})</th>{% endif %}
               <th>{{ __('Share of the reduction (%)', 'grcmanager') }}</th>
               <th>{{ __('Loss avoided per year', 'grcmanager') }}</th>
-              <th>{{ __('Return on investment (one year)', 'grcmanager') }}</th>
-              <th>{{ __('Pays for itself in', 'grcmanager') }}</th>
+              {% if can_see_costs %}
+                <th>{{ __('Return on investment (one year)', 'grcmanager') }}</th>
+                <th>{{ __('Pays for itself in', 'grcmanager') }}</th>
+              {% endif %}
             </tr>
           </thead>
           <tbody>
@@ -141,11 +143,13 @@
               <tr>
                 <td>{{ action.description }}</td>
                 <td>{{ action.status }}</td>
-                <td><input type="number" min="0" step="0.01" class="form-control form-control-sm" name="action_cost[{{ action.id }}]" aria-label="{{ __('Cost', 'grcmanager') }} - {{ action.description }}" value="{{ action.cost }}" {{ can_edit ? '' : 'disabled' }}></td>
+                {% if can_see_costs %}<td><input type="number" min="0" step="0.01" class="form-control form-control-sm" name="action_cost[{{ action.id }}]" aria-label="{{ __('Cost', 'grcmanager') }} - {{ action.description }}" value="{{ action.cost }}" {{ can_edit_costs ? '' : 'disabled' }}></td>{% endif %}
                 <td><input type="number" min="0" max="100" step="0.01" class="form-control form-control-sm" name="action_share[{{ action.id }}]" aria-label="{{ __('Share of the reduction (%)', 'grcmanager') }} - {{ action.description }}" value="{{ action.share }}" {{ can_edit ? '' : 'disabled' }}></td>
                 <td>{{ action.avoided_text ?: '-' }}</td>
-                <td>{% if action.rosi_text %}<span class="badge {{ action.rosi_class }}">{{ action.rosi_text }} %</span>{% else %}-{% endif %}</td>
-                <td>{{ action.payback_text ?: '-' }}</td>
+                {% if can_see_costs %}
+                  <td>{% if action.rosi_text %}<span class="badge {{ action.rosi_class }}">{{ action.rosi_text }} %</span>{% else %}-{% endif %}</td>
+                  <td>{{ action.payback_text ?: '-' }}</td>
+                {% endif %}
               </tr>
             {% endfor %}
           </tbody>
@@ -162,6 +166,9 @@
             </tfoot>
           {% endif %}
         </table>
+        {% if not can_see_costs %}
+          <div class="small text-muted mb-1"><i class="ti ti-lock me-1"></i>{{ __('The amounts are only shown to people with the "ISMS budget" right.', 'grcmanager') }}</div>
+        {% endif %}
         <div class="form-hint mb-3">
           {{ __('Cost: what the action costs over its first year (set-up and running). Share of the reduction: the part of the loss avoided by the treatment that this action brings; the shares of a risk add up to 100% at most. Without an estimate after treatment, no loss avoided is calculated.', 'grcmanager') }}
         </div>

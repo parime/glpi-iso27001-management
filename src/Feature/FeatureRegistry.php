@@ -60,7 +60,8 @@ final class FeatureRegistry
 
     /**
      * Ajoute des entrées à une liste associative : chacune après la clé de son « after » si elle
-     * existe, sinon à la fin. La clé « after » est retirée de l'entrée.
+     * existe, sinon à la fin. Une entrée déjà présente, sans « after », garde sa place. La clé « after »
+     * est retirée de l'entrée.
      *
      * @param array<string, array<string, mixed>> $list
      * @param array<string, array<string, mixed>> $entries
@@ -71,6 +72,11 @@ final class FeatureRegistry
         foreach ($entries as $key => $entry) {
             $after = (string) ($entry['after'] ?? '');
             unset($entry['after']);
+            if ($after === '' && isset($list[$key])) {
+                // Entrée déjà présente, sans place demandée : ses options changent, pas sa place.
+                $list[$key] = $entry;
+                continue;
+            }
             unset($list[$key]);
             $position = $after !== '' ? array_search($after, array_keys($list), true) : false;
             if ($position === false) {

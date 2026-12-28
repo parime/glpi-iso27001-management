@@ -283,6 +283,32 @@
       </p>
     {% endif %}
 
+  {% elseif s.key == 'resources' %}
+    {# Issue #1865 : ressources du SMSI (exigence 7.1). #}
+    <p>{{ __('Budget year: %s', 'grcmanager')|format(d.year_label) }}
+      {% if d.budget_defined %}{{ m.pill(__('Budget granted', 'grcmanager'), 'ok') }}{% else %}{{ m.pill(__('No budget entered', 'grcmanager'), 'warn') }}{% endif %}
+      {% if d.overload %}{{ m.pill(__('Not enough staff for the planned effort', 'grcmanager'), 'bad') }}{% endif %}
+      {% if d.amounts and d.amounts.overrun %}{{ m.pill(__('Budget exceeded', 'grcmanager'), 'bad') }}{% endif %}
+    </p>
+    {% if d.amounts %}
+      <table class="kpis"><tr>
+        <td><span class="num">{{ d.amounts.budget ?: '-' }}</span>{{ __('Budget granted', 'grcmanager') }}</td>
+        <td><span class="num">{{ d.amounts.spent }}</span>{{ __('Spent', 'grcmanager') }}</td>
+        <td><span class="num">{{ d.amounts.committed }}</span>{{ __('Committed', 'grcmanager') }}</td>
+        <td><span class="num {{ d.amounts.overrun ? 'num-bad' }}">{{ d.amounts.remaining ?: '-' }}</span>{{ __('Available', 'grcmanager') }}</td>
+        <td><span class="num">{{ d.amounts.requested }}</span>{{ __('Awaiting funding', 'grcmanager') }}</td>
+      </tr></table>
+    {% else %}
+      <p class="muted">{{ __('The amounts are not included in this file.', 'grcmanager') }}</p>
+    {% endif %}
+    <table class="kpis"><tr>
+      <td><span class="num">{{ d.internal ?: '-' }}</span>{{ __('Internal staff (FTE)', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.contractor ?: '-' }}</span>{{ __('Contractors (FTE)', 'grcmanager') }}</td>
+      <td><span class="num {{ d.overload ? 'num-bad' }}">{{ d.effort }}{{ d.capacity_days ? ' / ' ~ d.capacity_days }}</span>{{ __('Planned effort (days)', 'grcmanager') }}</td>
+      <td><span class="num {{ d.unfunded > 0 ? 'num-bad' }}">{{ d.unfunded }}</span>{{ __('Not funded', 'grcmanager') }}</td>
+      <td><span class="num {{ d.uncosted > 0 ? 'num-bad' }}">{{ d.uncosted }}</span>{{ __('Cost missing', 'grcmanager') }}</td>
+    </tr></table>
+
   {% elseif s.key == 'improvement' %}
     <table class="kpis"><tr>
       <td><span class="num">{{ d.score }} / 100</span>{{ __('Maturity score (out of 100)', 'grcmanager') }}</td>

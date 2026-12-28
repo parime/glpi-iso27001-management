@@ -51,6 +51,14 @@
                         </button>
                      </div>
                   </div>
+                  {# Issue #1865 : montants du budget du SMSI, seulement sur demande. #}
+                  {% if can_amounts %}
+                     <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" id="grc-dossier-amounts" name="with_amounts" value="1">
+                        <label class="form-check-label" for="grc-dossier-amounts">{{ __('Include the amounts of the ISMS budget', 'grcmanager') }}</label>
+                        <small class="form-hint d-block">{{ __('If ticked, only people with the "ISMS budget" right can open the PDF.', 'grcmanager') }}</small>
+                     </div>
+                  {% endif %}
                   <small class="form-hint d-block mt-1">{{ __('Proposed period: since the previous management review (or the last twelve months) up to the date of this review. Figures follow your rights and active entities.', 'grcmanager') }}</small>
                </form>
                {# Issue #1451 : diaporama 16:9 de la revue, sur la période choisie ci-dessus, téléchargé sans

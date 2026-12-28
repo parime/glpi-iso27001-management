@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s days available a year (%2$d days per FTE)"
+msgstr "%1$s días disponibles al año (%2$d días por ETC)"
+
+msgid "%d%% of the budget is spent or committed."
+msgstr "El %d%% del presupuesto está gastado o comprometido."
+
+msgid "Actual cost"
+msgstr "Coste real"
+
+msgid "Actual costs recorded"
+msgstr "Costes reales registrados"
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "Awaiting funding"
+msgstr "Pendiente de financiación"
+
+msgid "Budget - spent - committed"
+msgstr "Presupuesto - gastado - comprometido"
+
+msgid "Budget and staff by entity"
+msgstr "Presupuesto y personal por entidad"
+
+msgid "Budget and staff granted for the year, and what the treatment actions and the controls need."
+msgstr "Presupuesto y personal concedidos para el año, y lo que necesitan las acciones de tratamiento y los controles."
+
+msgid "Budget and staff granted"
+msgstr "Presupuesto y personal concedidos"
+
+msgid "Budget and staff saved."
+msgstr "Presupuesto y personal guardados."
+
+msgid "Budget exceeded"
+msgstr "Presupuesto superado"
+
+msgid "Budget granted"
+msgstr "Presupuesto concedido"
+
+msgid "Budget year"
+msgstr "Ejercicio presupuestario"
+
+msgid "Budget year: %s"
+msgstr "Ejercicio presupuestario: %s"
+
+msgid "By Annex A domain"
+msgstr "Por dominio del Anexo A"
+
+msgid "By control"
+msgstr "Por control"
+
+msgid "Choose the budget year."
+msgstr "Elija el ejercicio presupuestario."
+
+msgid "Committed"
+msgstr "Comprometido"
+
+msgid "Contractors (FTE)"
+msgstr "Personal externo (ETC)"
+
+msgid "Cost missing"
+msgstr "Sin coste"
+
+msgid "Cost per point gained"
+msgstr "Coste por punto ganado"
+
+msgid "Cost per point gained: cost of the actions of the year divided by the drop of the risk score they aim at; the lowest is the best value for money. \"Proposed\": no residual rating is entered, the one proposed from the controls and the actions is used."
+msgstr "Coste por punto ganado: coste de las acciones del ejercicio dividido por la bajada prevista de la puntuación del riesgo; el más bajo ofrece la mejor relación coste-eficacia. «Propuesto»: no hay valoración residual registrada; se usa la propuesta a partir de los controles y las acciones."
+
+msgid "Costed actions or controls whose funding is not granted"
+msgstr "Acciones o controles con coste cuya financiación no está concedida"
+
+msgid "Costs of the GLPI project"
+msgstr "Costes del proyecto de GLPI"
+
+msgid "Each year, enter the budget and the staff granted by management. Then give the cost, the effort and the budget year of each action in the \"Resources\" tab of its risk, and the running cost of each control in the \"Resources\" tab of the control. Costs recorded in a linked GLPI project are read from the project. Amounts are only shown to people with the \"ISMS budget\" right."
+msgstr "Cada año, introduzca el presupuesto y el personal concedidos por la dirección. Indique después el coste, la carga y el ejercicio de cada acción en la pestaña «Recursos» de su riesgo, y el coste de funcionamiento de cada control en la pestaña «Recursos» del control. Los costes registrados en un proyecto de GLPI vinculado se leen del proyecto. Los importes solo se muestran con el derecho «Presupuesto del SGSI»."
+
+msgid "Effort (days)"
+msgstr "Carga (días)"
+
+msgid "Enter positive numbers only, for example 12500 or 1.5."
+msgstr "Introduzca solo números positivos, por ejemplo 12500 o 1.5."
+
+msgid "Enter the staff to compare"
+msgstr "Introduzca el personal para comparar"
+
+msgid "Every open action has a cost, a funding and a budget year."
+msgstr "Cada acción abierta tiene un coste, una financiación y un ejercicio."
+
+msgid "External people who work for the ISMS."
+msgstr "Personas externas que trabajan para el SGSI."
+
+msgid "First month of the budget year"
+msgstr "Primer mes del ejercicio"
+
+msgid "Fits in what is available"
+msgstr "Cabe en lo disponible"
+
+msgid "For example, the decision of management that grants these means."
+msgstr "Por ejemplo, la decisión de la dirección que concede estos medios."
+
+msgid "Full-time equivalents: 0.5 for one person half of the time."
+msgstr "Equivalentes a tiempo completo: 0,5 para una persona a media jornada."
+
+msgid "Funded, not spent yet"
+msgstr "Financiado, aún no gastado"
+
+msgid "Funding granted"
+msgstr "Financiación concedida"
+
+msgid "ISMS budget (amounts of the budget, actions and controls)"
+msgstr "Presupuesto del SGSI (importes del presupuesto, de las acciones y de los controles)"
+
+msgid "ISMS resources"
+msgstr "Recursos del SGSI"
+
+msgid "ISO 27001, clause 7.1"
+msgstr "ISO 27001, cláusula 7.1"
+
+msgid "If ticked, only people with the \"ISMS budget\" right can open the PDF."
+msgstr "Si se marca, solo las personas con el derecho «Presupuesto del SGSI» podrán abrir el PDF."
+
+msgid "Include the amounts of the ISMS budget"
+msgstr "Incluir los importes del presupuesto del SGSI"
+
+msgid "Internal staff (FTE)"
+msgstr "Personal interno (ETC)"
+
+msgid "Last change on %1$s by %2$s"
+msgstr "Último cambio el %1$s por %2$s"
+
+msgid "More than what is available"
+msgstr "Supera lo disponible"
+
+msgid "New line"
+msgstr "Nueva línea"
+
+msgid "No budget entered"
+msgstr "Ningún presupuesto introducido"
+
+msgid "No budget year"
+msgstr "Sin ejercicio"
+
+msgid "No control has a cost or an effort for this budget year. Enter them in the \"Resources\" tab of a control."
+msgstr "Ningún control tiene coste ni carga para este ejercicio. Introdúzcalos en la pestaña «Recursos» de un control."
+
+msgid "No cost or effort entered for this control."
+msgstr "Ningún coste ni carga introducidos para este control."
+
+msgid "No treatment action for this budget year. An action belongs to the year of its due date, unless another year is chosen in the \"Resources\" tab of its risk."
+msgstr "Ninguna acción de tratamiento para este ejercicio. Una acción pertenece al ejercicio de su fecha límite, salvo que se elija otro en la pestaña «Recursos» de su riesgo."
+
+msgid "Not enough staff for the planned effort"
+msgstr "Personal insuficiente para la carga prevista"
+
+msgid "Not funded"
+msgstr "Sin financiación"
+
+msgid "Open actions or controls without any cost"
+msgstr "Acciones abiertas o controles sin ningún coste"
+
+msgid "Planned cost"
+msgstr "Coste previsto"
+
+msgid "Planned effort (days)"
+msgstr "Carga prevista (días)"
+
+msgid "Remove this line"
+msgstr "Quitar esta línea"
+
+msgid "Resources saved."
+msgstr "Recursos guardados."
+
+msgid "Risk score, before and after"
+msgstr "Puntuación del riesgo, antes y después"
+
+msgid "Set it before entering budgets: the years already entered are not moved."
+msgstr "Defínalo antes de introducir presupuestos: los ejercicios ya introducidos no se mueven."
+
+msgid "Share of the budget spent or committed"
+msgstr "Parte del presupuesto gastada o comprometida"
+
+msgid "Shows whether the means granted to the ISMS cover the work to do: the yearly budget and staff of the entity, what is spent, committed and still available, and which risk treatment actions have no cost or no funding yet."
+msgstr "Muestra si los medios concedidos al SGSI cubren el trabajo por hacer: presupuesto y personal anuales de la entidad, lo gastado, comprometido y aún disponible, y las acciones de tratamiento que todavía no tienen coste o financiación."
+
+msgid "Spent"
+msgstr "Gastado"
+
+msgid "The amounts are not included in this file."
+msgstr "Los importes no se incluyen en este expediente."
+
+msgid "The amounts are only shown to people with the \"ISMS budget\" right."
+msgstr "Los importes solo se muestran a las personas con el derecho «Presupuesto del SGSI»."
+
+msgid "The first %d lines are shown."
+msgstr "Se muestran las primeras %d líneas."
+
+msgid "This control already has a line for this budget year: change that line."
+msgstr "Este control ya tiene una línea para este ejercicio: modifique esa línea."
+
+msgid "Three-letter ISO 4217 code. Also used by the financial estimate of the risks; the amounts already entered are not converted."
+msgstr "Código ISO 4217 de tres letras. También lo usa la estimación financiera de los riesgos; los importes ya introducidos no se convierten."
+
+msgid "Treatment actions to complete"
+msgstr "Acciones de tratamiento por completar"
+
+msgid "Turns the staff (FTE) into available days, to compare with the planned effort."
+msgstr "Convierte el personal (ETC) en días disponibles, para compararlos con la carga prevista."
+
+msgid "Used to sort the budget, the costs and the effort by budget year (ISMS organisation, ISMS resources)."
+msgstr "Sirve para clasificar el presupuesto, los costes y la carga por ejercicio (Organización del SGSI, Recursos del SGSI)."
+
+msgid "What each treatment action needs. The planned cost is the same as in the \"Financial estimate\" tab. An action counts in the budget year of its due date, unless you choose another one."
+msgstr "Lo que necesita cada acción de tratamiento. El coste previsto es el mismo que en la pestaña «Estimación financiera». Una acción cuenta en el ejercicio de su fecha límite, salvo que elija otro."
+
+msgid "What this control costs to set up and to run, one line per budget year. Do not enter again the cost of a treatment action: it is already counted with its risk."
+msgstr "Lo que cuesta implantar y mantener este control, una línea por ejercicio. No vuelva a introducir el coste de una acción de tratamiento: ya se cuenta con su riesgo."
+
+msgid "Where the year stands"
+msgstr "Situación del ejercicio"
+
+msgid "Working days a year for one person"
+msgstr "Días trabajados al año por persona"
+
+msgid "By due date (%s)"
+msgstr "Según la fecha límite (%s)"
+
+msgid "By due date (none)"
+msgstr "Según la fecha límite (ninguna)"
+
+msgid "Yearly amount approved by management for the ISMS."
+msgstr "Importe anual aprobado por la dirección para el SGSI."
+
+msgid "proposed"
+msgstr "propuesto"
+
+msgid "Requirements and scope"
+msgstr "Requisitos y alcance"
+
+msgid "%d finished line has a planned cost but no actual cost: it is not counted as spent."
+msgid_plural "%d finished lines have a planned cost but no actual cost: they are not counted as spent."
+msgstr[0] "%d línea terminada tiene un coste previsto pero no un coste real: no se cuenta como gastada."
+msgstr[1] "%d líneas terminadas tienen un coste previsto pero no un coste real: no se cuentan como gastadas."

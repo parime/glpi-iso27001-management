@@ -253,6 +253,16 @@ class Profile extends CommonGLPI
                 'field'    => TrainingResultsPrivacy::RIGHT,
             ],
             [
+                // Issue #1865 : montants du SMSI (budget, coûts des actions et des mesures). Sans ce
+                // droit, la page des ressources ne montre que les effectifs, la charge et les états.
+                'rights'   => [
+                    READ   => __('Read'),
+                    UPDATE => __('Update'),
+                ],
+                'label'    => __('ISMS budget (amounts of the budget, actions and controls)', 'grcmanager'),
+                'field'    => IsmsResources::BUDGET_RIGHT,
+            ],
+            [
                 // Issue #1441 : registre du canal d'alerte anonyme. Accordé à aucun profil par défaut,
                 // Super-Admin compris : seulement aux personnes chargées de traiter les signalements.
                 'rights'   => [

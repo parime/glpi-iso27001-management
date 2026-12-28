@@ -627,6 +627,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskFinancialEstimate::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
+    // Issue #1865 : onglet « Ressources » du risque (coût et charge de ses actions) et de la mesure.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\IsmsResourceTab::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, \GlpiPlugin\Grcmanager\Control::class],
+    ]);
     // Issue #880 : onglet « MITRE ATLAS » du risque (affiché si le catalogue est activé).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskAtlasTechnique::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
