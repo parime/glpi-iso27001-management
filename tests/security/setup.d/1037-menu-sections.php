@@ -20,6 +20,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('recyf', true);
 // Issue #1255 : même chose pour le registre NIS2 Portugal (setup.d/1255-nis2-portugal.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dl125_pt', true);
+// Issue #1871 : même chose pour le registre IEC 62443 (setup.d/1871-iec-62443.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iec62443', true);
 // Issue #1809 : même chose pour les produits du Cyber Resilience Act (setup.d/1809-cra.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cra', true);
 // Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).

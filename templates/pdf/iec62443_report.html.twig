@@ -1,0 +1,56 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1255 : registre NIS2 Portugal (DL n.º 125/2025) d'une entité, tableau de bord et liste des
+{# Issue #1871 : déclaration d'applicabilité IEC 62443 (PDF). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Entity', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ entity }}</td></tr>
+  {% for part in parts %}
+    <tr><td>{{ part.name }}{{ part.target > 0 ? ', SL ' ~ part.target : '' }}</td><td class="grcmanager-pdf-summary-number">{{ part.summary.rate is null ? '-' : part.summary.rate ~ ' %' }} ({{ part.summary.done }} / {{ part.summary.applicable }}, {{ __('%d not applicable', 'grcmanager')|format(part.summary.not_applicable) }})</td></tr>
+  {% endfor %}
+</table>
+
+{% for part in parts %}
+  {% for group in part.groups %}
+    <h2>{{ group.key }}. {{ group.name }}</h2>
+    {% if part.target > 0 and group.reached is not null %}<p>{{ __('Level reached: %1$d of %2$d', 'grcmanager')|format(group.reached, part.target) }}</p>{% endif %}
+    <table class="grcmanager-pdf-table">
+      <thead>
+        <tr>
+          <th style="width: 13%;">{{ __('Requirement', 'grcmanager') }}</th>
+          <th>{{ __('Title', 'grcmanager') }}</th>
+          <th style="width: 13%;">{{ __('Applicability', 'grcmanager') }}</th>
+          <th style="width: 24%;">{{ __('Justification', 'grcmanager') }}</th>
+          <th style="width: 15%;">{{ __('Implementation status', 'grcmanager') }}</th>
+          <th style="width: 10%;">{{ __('Documents', 'grcmanager') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in group.lines %}
+          <tr>
+            <td><strong>{{ line.code }}</strong></td>
+            <td>{{ line.title }}</td>
+            <td>{{ line.applicability_label }}</td>
+            <td>{{ line.justification }}</td>
+            <td>{{ line.status_label }}</td>
+            <td>{{ line.documents }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endfor %}
+{% endfor %}
+
+<p style="font-size: 8px;">{{ include('@grcmanager/_iec62443_source.html.twig') }}</p>

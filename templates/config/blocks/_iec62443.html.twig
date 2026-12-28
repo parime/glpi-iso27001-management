@@ -1,0 +1,62 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1255 : registre NIS2 Portugal (DL n.º 125/2025) d'une entité, tableau de bord et liste des
+{# Issue #1871 : volets de l'IEC 62443 suivis par chaque entité, et niveau de sécurité visé. Affiché quand
+   le référentiel est coché. #}
+{% if iec62443_rows is not null %}
+<div class="card mb-3" id="grcmanager-iec62443">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-building-factory-2 me-1" aria-hidden="true"></i>{{ __('IEC 62443: what each entity follows', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('Choose the entities that have industrial systems. Their register is created right away; sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter">
+          <thead>
+            <tr>
+              <th>{{ __('Entity', 'grcmanager') }}</th>
+              <th>{{ __('Security programme of the site (62443-2-1)', 'grcmanager') }}</th>
+              <th>{{ __('Requirements for the systems (62443-3-3)', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in iec62443_rows %}
+              <tr>
+                <td>{{ row.name }}</td>
+                <td>
+                  <input type="checkbox" class="form-check-input" name="iec62443_program[{{ row.id }}]" value="1" aria-label="{{ __('Security programme of the site (62443-2-1)', 'grcmanager') ~ ', ' ~ row.name }}" {{ row.program ? 'checked' : '' }} {{ can_edit_config ? '' : 'disabled' }}>
+                </td>
+                <td>
+                  <select class="form-select form-select-sm" name="iec62443_target[{{ row.id }}]" aria-label="{{ __('Requirements for the systems (62443-3-3)', 'grcmanager') ~ ', ' ~ row.name }}" {{ can_edit_config ? '' : 'disabled' }}>
+                    <option value="0">{{ __('Not followed', 'grcmanager') }}</option>
+                    {% for value, label in iec62443_levels %}
+                      <option value="{{ value }}" {{ row.target == value ? 'selected' : '' }}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="form-hint">{{ __('The level says which attackers the systems must resist. The higher the level, the more requirements there are. Choose it from your risk assessment.', 'grcmanager') }}</p>
+      {% if can_edit_config %}
+        <button type="submit" name="update_iec62443_entities" value="1" class="btn btn-primary mt-2">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endif %}

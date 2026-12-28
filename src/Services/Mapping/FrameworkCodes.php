@@ -45,6 +45,7 @@ use GlpiPlugin\Grcmanager\Services\Control\NistCsfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443CatalogDefaults;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -86,6 +87,8 @@ final class FrameworkCodes
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
         FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
+        // Issue #1871 : deux volets de l'IEC 62443 (données dans resources/iec-62443.json).
+        FrameworkSelection::IEC62443     => [Iec62443CatalogDefaults::class, 'requirements'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */

@@ -405,6 +405,10 @@
 {% if dl125 is not null %}
   {{ include('@grcmanager/referentiels_dl125_card.html.twig', {dl125: dl125}) }}
 {% endif %}
+{# Issue #1871 : IEC 62443 (systèmes industriels). #}
+{% if iec62443 is not null %}
+  {{ include('@grcmanager/referentiels_iec62443_card.html.twig', {iec62443: iec62443}) }}
+{% endif %}
 {% if hds is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'hds', groups: hds, source: hds_source, source_label: 'esante.gouv.fr',

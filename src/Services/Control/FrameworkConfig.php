@@ -311,6 +311,12 @@ final class FrameworkConfig
                     . 'audits, reviews and nonconformities. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1871 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::IEC62443     => __(
+                'Industrial systems (workshops, energy, water): a register with one record per requirement of the '
+                    . 'site programme and of the systems, for the GLPI entities chosen below. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

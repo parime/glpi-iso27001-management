@@ -569,6 +569,10 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   groupes de l'Annexe A sont repris ; thèmes et résumés sont rédigés par ce projet et la
   correspondance avec l'Annexe A ISO 27001 est indicative. Ce projet n'est pas affilié à l'ISO ni à
   la CEI : [iso.org](https://www.iso.org/standard/81230.html).
+- **IEC 62443-2-1:2024 et 62443-3-3:2013** (référentiel facultatif) : norme payante, © IEC et ISA. Seuls
+  les numéros officiels sont repris ; les libellés et la correspondance avec l'Annexe A ISO 27001 sont
+  écrits par ce projet, qui n'est affilié ni à l'IEC ni à l'ISA :
+  [webstore.iec.ch](https://webstore.iec.ch/publication/7033), [isa.org](https://www.isa.org/standard/isa-62443-2-1).
 - **PCI DSS v4.0.1** : standard protégé par le droit d'auteur (© PCI Security Standards Council).
   Seuls les numéros des douze exigences sont repris ; résumés et regroupement sont rédigés par ce
   projet et la correspondance avec l'Annexe A ISO 27001 est indicative. Ce projet n'est pas affilié
