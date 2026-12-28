@@ -230,7 +230,9 @@ final class MenuSectionsTest extends GrcmanagerIntegrationTestCase
     {
         global $PLUGIN_HOOKS;
 
-        $toAdd = $PLUGIN_HOOKS['menu_toadd']['grcmanager'];
+        // Issue #1893 : entrées recalculées, comme à la requête suivante, avec DORA activé par setUp().
+        $this->assertNotEmpty($PLUGIN_HOOKS['menu_toadd']['grcmanager'] ?? []);
+        $toAdd = Sections::menuToAdd();
         foreach ($this->sections() as $section) {
             $parent = $section::parent();
             $sector = $section::sector();
