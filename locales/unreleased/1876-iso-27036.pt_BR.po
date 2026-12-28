@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%d current contract"
+msgid_plural "%d current contracts"
+msgstr[0] "%d contrato vigente"
+msgstr[1] "%d contratos vigentes"
+
+msgid "%d supplier risk recorded"
+msgid_plural "%d supplier risks recorded"
+msgstr[0] "%d risco de fornecedor registrado"
+msgstr[1] "%d riscos de fornecedor registrados"
+
+msgid "%d valid certification"
+msgid_plural "%d valid certifications"
+msgstr[0] "%d certificação válida"
+msgstr[1] "%d certificações válidas"
+
+msgid "A step that does not apply must be explained in the notes."
+msgstr "Uma etapa que não se aplica deve ser explicada nas notas."
+
+msgid "Attach your evidence in the Documents tab: the assessment by framework counts it."
+msgstr "Anexe suas evidências na aba Documentos: a avaliação por referencial as considera."
+
+msgid "Choose the entities"
+msgstr "Escolher as entidades"
+
+msgid "Choose the entities that keep a register. A sub-entity left on the first choice uses the register of its parent. Going back never deletes what was entered."
+msgstr "Escolha as entidades que mantêm um registro. Uma subentidade deixada na primeira opção usa o registro da entidade superior. Voltar atrás nunca apaga o que foi inserido."
+
+msgid "Clause numbers only: the wording and the grouping by theme are written by this project. ISO/IEC 27036 is protected by copyright, get it from its publisher:"
+msgstr "Somente números de seção: os textos e o agrupamento por tema são deste projeto. A norma ISO/IEC 27036 é protegida por direitos autorais; obtenha-a com o editor:"
+
+msgid "Contract ends on %s"
+msgstr "O contrato termina em %s"
+
+msgid "Criticality not classified"
+msgstr "Criticidade não classificada"
+
+msgid "Criticality: %s"
+msgstr "Criticidade: %s"
+
+msgid "Evaluated on %s"
+msgstr "Avaliado em %s"
+
+msgid "Exit plan in the DORA register"
+msgstr "Plano de saída no registro DORA"
+
+msgid "Explain why the point does not fully apply to you."
+msgstr "Explique por que o ponto não se aplica totalmente a você."
+
+msgid "From preparing the purchase to ending it. GRC shows what it already knows about this supplier; you decide the status of each step."
+msgstr "Da preparação da compra ao seu fim. O GRC mostra o que já sabe sobre este fornecedor; você decide o status de cada etapa."
+
+msgid "How you buy and sell"
+msgstr "Como você compra e vende"
+
+msgid "ISO/IEC 27036 point"
+msgid_plural "ISO/IEC 27036 points"
+msgstr[0] "Ponto ISO/IEC 27036"
+msgstr[1] "Pontos ISO/IEC 27036"
+
+msgid "ISO/IEC 27036-2:2022, clause numbers only; ISO/IEC 27001, controls A.5.19 to A.5.23"
+msgstr "ISO/IEC 27036-2:2022, somente números de seção; ISO/IEC 27001, controles A.5.19 a A.5.23"
+
+msgid "ISO/IEC 27036: entities saved."
+msgstr "ISO/IEC 27036: entidades salvas."
+
+msgid "ISO/IEC 27036: implementation rate (%)"
+msgstr "ISO/IEC 27036: taxa de implementação (%)"
+
+msgid "ISO/IEC 27036: statement of applicability"
+msgstr "ISO/IEC 27036: declaração de aplicabilidade"
+
+msgid "In place"
+msgstr "Implantado"
+
+msgid "In place for %1$d of %2$d suppliers followed, not applicable for %3$d."
+msgstr "Implantado em %1$d de %2$d fornecedores acompanhados, não aplicável em %3$d."
+
+msgid "Keeps a register"
+msgstr "Mantém um registro"
+
+msgid "Needs and design"
+msgstr "Necessidades e projeto"
+
+msgid "No completed evaluation"
+msgstr "Nenhuma avaliação concluída"
+
+msgid "No current contract"
+msgstr "Nenhum contrato vigente"
+
+msgid "No entity keeps an ISO/IEC 27036 register yet. Choose the entities in the configuration of the plugin: each gets its register, and sub-entities use the one of their parent."
+msgstr "Nenhuma entidade mantém ainda um registro ISO/IEC 27036. Escolha as entidades na configuração do plugin: cada uma recebe seu registro e as subentidades usam o da entidade superior."
+
+msgid "No exit plan in the DORA register"
+msgstr "Sem plano de saída no registro DORA"
+
+msgid "No register of its own"
+msgstr "Sem registro próprio"
+
+msgid "No supplier followed yet. Open a supplier (Management > Suppliers), Security tab."
+msgstr "Nenhum fornecedor acompanhado ainda. Abra um fornecedor (Gerência > Fornecedores), aba Segurança."
+
+msgid "No supplier risk recorded"
+msgstr "Nenhum risco de fornecedor registrado"
+
+msgid "Nothing recorded"
+msgstr "Nada registrado"
+
+msgid "Nothing saved: explain in the notes why a step does not apply."
+msgstr "Nada foi salvo: explique nas notas por que uma etapa não se aplica."
+
+msgid "Only the first %d suppliers are shown."
+msgstr "Somente os primeiros %d fornecedores são exibidos."
+
+msgid "Open each point to give its status, an owner and the evidence; justify a point that does not apply. Then open a supplier in the table to assess its steps: what GRC already knows is shown beside each one. No status changes by itself."
+msgstr "Abra cada ponto para informar o status, um responsável e as evidências; justifique um ponto que não se aplica. Depois abra um fornecedor da tabela para avaliar suas etapas: o que o GRC já sabe aparece ao lado de cada uma. Nenhum status muda sozinho."
+
+msgid "Open the ISO/IEC 27036 register"
+msgstr "Abrir o registro ISO/IEC 27036"
+
+msgid "Partly in place"
+msgstr "Parcialmente implantado"
+
+msgid "People and resources"
+msgstr "Pessoas e recursos"
+
+msgid "Point to follow"
+msgstr "Ponto a acompanhar"
+
+msgid "Required when the point does not fully apply."
+msgstr "Obrigatório quando o ponto não se aplica totalmente."
+
+msgid "Security of supplier relationships: one register per GLPI entity chosen below, and the steps of the relationship followed on each supplier, next to what GRC already records. Disabled by default."
+msgstr "Segurança das relações com fornecedores: um registro por entidade GLPI escolhida abaixo e as etapas da relação acompanhadas em cada fornecedor, ao lado do que o GRC já registra. Desativado por padrão."
+
+msgid "Shows how well you manage the security of your supplier relationships: your overall way of working, then the steps of each relationship, from preparing it to ending it."
+msgstr "Mostra como você gerencia a segurança das relações com os fornecedores: sua forma geral de trabalhar e as etapas de cada relação, da preparação ao fim."
+
+msgid "Steering and risks"
+msgstr "Direção e riscos"
+
+msgid "Steps of the relationship (ISO/IEC 27036)"
+msgstr "Etapas da relação (ISO/IEC 27036)"
+
+msgid "Steps of the relationship saved."
+msgstr "Etapas da relação salvas."
+
+msgid "Supplier relationship"
+msgid_plural "Supplier relationships"
+msgstr[0] "Relação com o fornecedor"
+msgstr[1] "Relações com os fornecedores"
+
+msgid "Supplier relationships (ISO/IEC 27036)"
+msgstr "Relações com os fornecedores (ISO/IEC 27036)"
+
+msgid "Suppliers of your entities that have a supplier risk or an assessed step. Under each status: what GRC already shows. Open a supplier to assess its steps in the Security tab."
+msgstr "Fornecedores de suas entidades com um risco de fornecedor ou uma etapa avaliada. Sob cada status: o que o GRC já mostra. Abra um fornecedor para avaliar suas etapas na aba Segurança."
+
+msgid "Take stock of how you manage supplier security, from the choice to the end of the relationship."
+msgstr "Faça um balanço da segurança dos fornecedores, da escolha ao fim da relação."
+
+msgid "The life of a relationship"
+msgstr "A vida de uma relação"
+
+msgid "What GRC already shows"
+msgstr "O que o GRC já mostra"
+
+msgid "Where each supplier stands"
+msgstr "Situação de cada fornecedor"

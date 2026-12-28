@@ -53,6 +53,11 @@ final class SupplierSecuritySectionTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('management', SupplierSecuritySection::sector());
         $this->assertSame(['management', SupplierRisk::class], Menu::sectorPath(SupplierRisk::class));
         $pages = array_keys(Sections::pages(SupplierRisk::class));
+        // Issue #1876 : registre ISO/IEC 27036, montré si le référentiel est activé.
+        $iso27036 = \GlpiPlugin\Grcmanager\Iso27036Requirement::class;
+        $this->assertContains($iso27036, $pages);
+        $this->assertSame(['management', SupplierRisk::class, $iso27036], Menu::sectorPath($iso27036));
+        $pages = array_values(array_diff($pages, [$iso27036]));
         // Issue #1445 : signalements des fournisseurs, après les questionnaires (montrés si activés).
         $this->assertSame(
             [SupplierQuestionnaireTemplate::class, \GlpiPlugin\Grcmanager\SupplierReport::class, DoraRegister::class],

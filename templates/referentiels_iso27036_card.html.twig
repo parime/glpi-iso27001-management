@@ -1,0 +1,47 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1876 : ISO/IEC 27036 sur la page Référentiels (Iso27036Register::referentialCard()). #}
+<div class="card mb-3" id="grcmanager-ref-iso27036">
+  <div class="card-header d-flex flex-wrap align-items-center gap-2">
+    <h2 class="card-title mb-0 me-auto"><i class="ti ti-affiliate me-1" aria-hidden="true"></i>{{ __('Supplier relationships (ISO/IEC 27036)', 'grcmanager') }}</h2>
+    {% if card.register_url %}
+      <a class="btn btn-primary btn-sm" href="{{ card.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the ISO/IEC 27036 register', 'grcmanager') }}</a>
+    {% elseif card.config_url %}
+      <a class="btn btn-primary btn-sm" href="{{ card.config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Choose the entities', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    {% for theme in card.themes %}
+      <details class="mb-2">
+        <summary class="fw-bold">{{ loop.index }}. {{ theme.name }} ({{ theme.points|length }})</summary>
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter mb-0">
+            {% for point in theme.points %}
+              <tr>
+                <td class="text-nowrap"><span class="badge bg-blue-subtle text-blue-emphasis">{{ point.reference }}</span></td>
+                <td>{{ point.title }}</td>
+                <td>{% for control in point.annex_a %}<span class="badge bg-teal-subtle text-teal-emphasis me-1">{{ control }}</span>{% endfor %}</td>
+              </tr>
+            {% endfor %}
+          </table>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+  <div class="card-footer text-muted small">
+    {{ include('@grcmanager/_iso27036_source.html.twig', {sources: card.sources}, with_context: false) }}
+    {{ __('Indicative mapping made by this project.', 'grcmanager') }}
+  </div>
+</div>

@@ -251,6 +251,17 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($cra);
         }
 
+        // Issue #1876 : registre ISO/IEC 27036, évalué sur ses propres points.
+        $supplierDocuments = Iso27036Requirement::canView() ? self::documentValidities(Iso27036Requirement::class) : [];
+        $iso27036 = Iso27036Register::assessmentMeasures(static fn (int $id): string
+            => FrameworkAssessmentRules::evidenceStatus($supplierDocuments[$id] ?? [], $today));
+        if ($iso27036 !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::ISO27036]] = [
+                'key'   => FrameworkSelection::ISO27036,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($iso27036);
+        }
+
         return $builtin + $custom;
     }
 
@@ -569,6 +580,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();
+        }
+        if ($key === FrameworkSelection::ISO27036) {
+            return Iso27036Requirement::getSearchURL();
         }
         // Référentiel intégré : sa carte sur la page Référentiels (catalogue et correspondance).
         $cards = [

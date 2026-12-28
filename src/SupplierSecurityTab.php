@@ -81,6 +81,8 @@ class SupplierSecurityTab extends CommonGLPI
                 + [
                     'subprocessors' => (bool) SubProcessor::canView()
                         ? SubProcessor::supplierTabData($item->getID()) : null,
+                    // Issue #1876 : étapes de la relation (ISO/IEC 27036), si le référentiel est activé.
+                    'relationship'  => Iso27036Relationship::view($item->getID(), date('Y-m-d')),
                     // Issue #857 : comptes cloud liés au fournisseur et leurs constats ouverts.
                     'cloud'         => CloudSecurity::supplierTabData($item->getID()),
                     // Issue #1443 : SBOM reçus du fournisseur, ou badge « SBOM absent » (A.5.21).

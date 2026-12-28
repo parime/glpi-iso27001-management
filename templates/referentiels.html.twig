@@ -362,6 +362,10 @@
     rows: iso20000_evidence, period: iso20000_period, periods: iso20000_periods,
   }) }}
 {% endif %}
+{# Issue #1876 : ISO/IEC 27036, relations avec les fournisseurs. #}
+{% if iso27036 is not null %}
+  {{ include('@grcmanager/referentiels_iso27036_card.html.twig', {card: iso27036}, with_context: false) }}
+{% endif %}
 {% if pci_dss is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'pci-dss', groups: pci_dss, source: pci_dss_source, source_label: 'pcisecuritystandards.org',
