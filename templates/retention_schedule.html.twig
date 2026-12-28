@@ -100,9 +100,9 @@
          {% elseif list.unavailable == 'no_right' %}
             <p class="text-muted mb-0">{{ __('Your profile does not allow you to read all these items (all the tickets, the users or the documents): the list is not available to you.', 'grcmanager') }}</p>
          {% else %}
-            <ul class="nav nav-tabs mb-3">
-               <li class="nav-item"><a class="nav-link {{ list.view == 'due' ? 'active' }}" {% if list.view == 'due' %}aria-current="page"{% endif %} href="{{ base }}">{{ __('Past the period', 'grcmanager') }}</a></li>
-               <li class="nav-item"><a class="nav-link {{ list.view == 'exceptions' ? 'active' }}" {% if list.view == 'exceptions' %}aria-current="page"{% endif %} href="{{ base }}&view=exceptions">{{ __('Exceptions', 'grcmanager') }}</a></li>
+            <ul class="nav nav-pills mb-3 grcmanager-section-subnav" role="tablist">
+               <li class="nav-item" role="presentation"><a class="nav-link py-1{{ list.view == 'due' ? ' active' }}" role="tab" aria-selected="{{ list.view == 'due' ? 'true' : 'false' }}" {% if list.view == 'due' %}aria-current="page"{% endif %} href="{{ base }}">{{ __('Past the period', 'grcmanager') }}</a></li>
+               <li class="nav-item" role="presentation"><a class="nav-link py-1{{ list.view == 'exceptions' ? ' active' }}" role="tab" aria-selected="{{ list.view == 'exceptions' ? 'true' : 'false' }}" {% if list.view == 'exceptions' %}aria-current="page"{% endif %} href="{{ base }}&view=exceptions">{{ __('Exceptions', 'grcmanager') }}</a></li>
             </ul>
             {% if list.unavailable == 'no_period' %}
                <p class="text-muted mb-0">{{ __('Set the period of this line in the plugin configuration to see the data past it.', 'grcmanager') }}</p>
