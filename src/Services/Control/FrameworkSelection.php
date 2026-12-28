@@ -93,6 +93,11 @@ final class FrameworkSelection
      * prestataire ou du client (SecNumCloudConfig).
      */
     public const SECNUMCLOUD = 'secnumcloud';
+    /**
+     * Issue #1883 : programme CaRE (ministère de la Santé et Agence du numérique en santé), registre des
+     * prérequis et objectifs par entité. Indépendant de HDS et de NIS2.
+     */
+    public const CARE = 'care';
 
     /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
@@ -102,7 +107,7 @@ final class FrameworkSelection
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
         self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::SECNUMCLOUD,
+        self::SECNUMCLOUD, self::CARE,
     ];
 
     /**
@@ -125,6 +130,7 @@ final class FrameworkSelection
         self::SOC2         => 'SOC 2 (TSC 2017)',
         self::AI_ACT       => 'AI Act (UE 2024/1689)',
         self::HDS          => 'HDS v2.0',
+        self::CARE         => 'CaRE (santé)',
         self::ACN_IT       => 'NIS2 Italia – ACN',
         self::MSS          => 'MonServiceSécurisé (ANSSI)',
         self::ETSI_319401  => 'ETSI EN 319 401 V3.2.1',

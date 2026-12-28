@@ -1,0 +1,60 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1883 : programme CaRE sur la page Référentiels. Variable : care (CareObjective::referentialCard()). #}
+<div class="card mb-3 grcmanager-controls" id="grcmanager-care-body">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="card-title mb-0"><i class="ti ti-heartbeat me-1" aria-hidden="true"></i>{{ __('CaRE: cybersecurity programme for French hospitals', 'grcmanager') }}</h2>
+    {% if care.has_register %}
+      <a class="btn btn-primary btn-sm" href="{{ care.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the CaRE register', 'grcmanager') }}</a>
+    {% elseif care.can_configure %}
+      <a class="btn btn-primary btn-sm" href="{{ care.config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Choose the domains', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <p class="text-muted mb-2">
+      {{ __('Each prerequisite (P) and objective (O) has its own record in the register of the entity. The controls on the right are an indicative mapping to ISO 27001 Annex A.', 'grcmanager') }}
+    </p>
+    {% for domain in care.domains %}
+      <details class="mb-2">
+        <summary class="fw-bold">{{ domain.name }} ({{ domain.objectives|length }})</summary>
+        {{ include('@grcmanager/_care_domain.html.twig', {domain: domain}, with_context: false) }}
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter mb-0">
+            <thead>
+              <tr>
+                <th>{{ __('Objective', 'grcmanager') }}</th>
+                <th>{{ __('Title', 'grcmanager') }}</th>
+                <th>{{ __('Target value', 'grcmanager') }}</th>
+                <th>ISO 27001</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for objective in domain.objectives %}
+                <tr>
+                  <td class="text-nowrap"><code>{{ objective.code }}</code></td>
+                  <td>{{ objective.title }}{% if objective.group_only %} <span class="badge bg-blue-subtle text-blue-emphasis">{{ __('Hospital groups only', 'grcmanager') }}</span>{% endif %}</td>
+                  <td class="text-nowrap">{{ objective.target ?: '-' }}</td>
+                  <td>{{ objective.annex_a|join(', ') }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+  <div class="card-footer text-muted small">{{ include('@grcmanager/_care_source.html.twig', care, with_context: false) }}</div>
+</div>

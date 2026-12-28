@@ -250,6 +250,12 @@ final class FrameworkConfig
                     . 'contract and data sovereignty, references on the controls. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1883 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::CARE         => __(
+                'French cybersecurity programme for hospitals and clinics (CaRE): a register of the prerequisites '
+                    . 'and objectives, for the GLPI entities whose domains are chosen below. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #703 : registre propre, par entité GLPI, sans passer par l'Annexe A.
             FrameworkSelection::ACN_IT       => __(
                 'Italian NIS2 basic security measures (ACN determination 379907/2025): a register with one record per '

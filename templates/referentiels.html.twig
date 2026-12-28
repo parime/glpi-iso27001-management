@@ -405,6 +405,10 @@
 {% if dl125 is not null %}
   {{ include('@grcmanager/referentiels_dl125_card.html.twig', {dl125: dl125}) }}
 {% endif %}
+{# Issue #1883 : programme CaRE (établissements de santé). #}
+{% if care is not null %}
+  {{ include('@grcmanager/referentiels_care_card.html.twig', {care: care}) }}
+{% endif %}
 {% if hds is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'hds', groups: hds, source: hds_source, source_label: 'esante.gouv.fr',
