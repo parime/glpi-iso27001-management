@@ -15,25 +15,79 @@ use GlpiPlugin\Grcmanager\Services\Control\CgaAuditRules as Rules;
 /**
  * Issue #1908 : audit de configuration de Configuration GLPI Auto (CGA) comme preuve. Sans CGA, rien
  * ne s'affiche ; avec lui, la preuve cite le dernier audit et propose un écart, jamais créé seul.
- * Marqueurs, statuts et noms fictifs seulement, jamais de libellé traduit.
+ * Sans CGA sur l'instance (CI), ses deux tables lues par GRC sont créées avec leurs colonnes réelles et
+ * le plugin est déclaré actif pour la durée d'un test. Marqueurs, statuts et noms fictifs seulement,
+ * jamais de libellé traduit.
  */
 final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
 {
+    use SettingsBlockSession;
+
     private const MARKER = 'id="grc-cga-audit-evidence"';
 
     private const CHECK = 'default_credentials_still_active';
 
+    /** @var list<string> tables de CGA créées par ce test */
+    private static array $created = [];
+
     /** @var array<string, mixed> */
     private array $profile = [];
+
+    /** @var array{0: mixed, 1: mixed} entités actives de la session, rendues dans tearDown() */
+    private array $entities = [null, null];
+
+    /** @var list<string> */
+    private array $activePlugins = [];
+
+    public static function setUpBeforeClass(): void
+    {
+        global $DB;
+
+        parent::setUpBeforeClass();
+        $tables = [
+            Rules::RUNS_TABLE    => "`date_creation` timestamp NULL DEFAULT NULL,
+                `users_id` int unsigned NOT NULL DEFAULT 0, `source` varchar(20) NOT NULL DEFAULT 'page',
+                `score` int DEFAULT NULL, `statuses` text",
+            Rules::HISTORY_TABLE => '`is_manual` tinyint NOT NULL DEFAULT 0',
+        ];
+        foreach ($tables as $table => $columns) {
+            if (!$DB->tableExists($table)) {
+                $DB->doQuery(
+                    "CREATE TABLE `$table` (`id` int unsigned NOT NULL AUTO_INCREMENT, $columns, PRIMARY KEY (`id`))"
+                );
+                self::$created[] = $table;
+            }
+        }
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        global $DB;
+
+        foreach (self::$created as $table) {
+            $DB->doQuery("DROP TABLE IF EXISTS `$table`");
+        }
+        self::$created = [];
+        parent::tearDownAfterClass();
+    }
+
+    private static function activePlugins(): \ReflectionProperty
+    {
+        return new \ReflectionProperty(\Plugin::class, 'activated_plugins');
+    }
 
     protected function setUp(): void
     {
         parent::setUp();
         $this->profile = $_SESSION['glpiactiveprofile'];
+        $this->entities = [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']];
+        $this->activePlugins = (array) self::activePlugins()->getValue();
     }
 
     protected function tearDown(): void
     {
+        self::activePlugins()->setValue(null, $this->activePlugins);
+        [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']] = $this->entities;
         $_SESSION['glpiactiveprofile'] = $this->profile;
         parent::tearDown();
     }
@@ -58,10 +112,12 @@ final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
 
     private function requireCga(): void
     {
-        if (!CgaAuditEvidence::isAvailable()) {
-            $this->markTestSkipped('Configuration GLPI Auto n\'est pas actif sur cette instance.');
-        }
         global $DB;
+        self::activePlugins()->setValue(
+            null,
+            array_values(array_unique(array_merge($this->activePlugins, [Rules::PLUGIN_KEY])))
+        );
+        $this->assertTrue(CgaAuditEvidence::isAvailable());
         $_SESSION['glpiactiveprofile'][Rules::CGA_RIGHT] = READ | UPDATE;
         $_SESSION['glpiactiveprofile'][Rules::CORE_RIGHT] = READ | UPDATE;
         // Dans la transaction du test : les vrais audits reviennent à la fin.
@@ -93,9 +149,7 @@ final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
 
     public function testWithoutThePluginNothingIsShown(): void
     {
-        if (\Plugin::isPluginActive(Rules::PLUGIN_KEY)) {
-            $this->markTestSkipped('Configuration GLPI Auto est actif sur cette instance.');
-        }
+        self::activePlugins()->setValue(null, array_values(array_diff($this->activePlugins, [Rules::PLUGIN_KEY])));
         $this->assertFalse(CgaAuditEvidence::isAvailable());
         $this->assertFalse(CgaAuditBlock::canView());
         foreach (['A.5.17', 'A.8.2', 'A.8.9'] as $code) {
@@ -138,7 +192,7 @@ final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
             'csrf_token' => 'jeton', 'can_edit_config' => true, 'can_edit_sensitive' => true,
         ]);
         $this->assertStringContainsString('id="' . CgaAuditBlock::ANCHOR . '"', $html);
-        $this->assertStringContainsString('name="cga_mapping[' . self::CHECK . '][]"', $html);
+        $this->assertMatchesRegularExpression('/name=["\']cga_mapping\[' . self::CHECK . '\]\[\]["\']/', $html);
         $this->assertStringContainsString('name="save_cga_audit"', $html);
         $html = TemplateRenderer::getInstance()->render(CgaAuditBlock::template(), CgaAuditBlock::data() + [
             'csrf_token' => 'jeton', 'can_edit_config' => false, 'can_edit_sensitive' => false,
@@ -148,6 +202,7 @@ final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
 
     public function testEvidenceFollowsTheLatestAuditTheSettingsAndTheRights(): void
     {
+        global $DB;
         $this->requireCga();
         $now = $this->freezeClock();
 
@@ -163,7 +218,12 @@ final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('data-cga-check="' . self::CHECK . '" data-cga-status="critical"', $html);
         $this->assertStringContainsString('/plugins/configurationglpiauto/front/audit.php', $html);
         $this->assertStringNotContainsString(CgaAuditEvidence::DRAFT_PARAM . '=', $html, 'premier échec');
-        $this->assertStringContainsString('data-cga-check="blueprint_drift"', $this->render('A.8.9'));
+        // Dérive : sans Blueprint déjà appliqué, elle n'est pas évaluée.
+        $drift = 'data-cga-check="blueprint_drift" data-cga-status="';
+        $DB->delete(Rules::HISTORY_TABLE, [['id' => ['>', 0]]]);
+        $this->assertStringContainsString($drift . 'na"', $this->render('A.8.9'));
+        $DB->insert(Rules::HISTORY_TABLE, ['is_manual' => 0]);
+        $this->assertStringContainsString($drift . 'warning"', $this->render('A.8.9'));
         $this->assertStringNotContainsString(self::MARKER, $this->render('A.5.1'));
 
         // Correspondance modifiée, puis réglage désactivé.
@@ -183,6 +243,37 @@ final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
             $this->assertNull(CgaAuditEvidence::evidence('A.5.17'), $right);
             $this->assertSame('', CgaAuditEvidence::configData()['last_date'], $right);
             $_SESSION['glpiactiveprofile'][$right] = $kept;
+        }
+    }
+
+    public function testTheSettingsBlockSavesAndRestoresTheMapping(): void
+    {
+        $this->openBlockSession();
+        try {
+            $this->requireCga();
+            $this->audit($this->freezeClock(), 1, [self::CHECK => 'critical', 'controle_futur' => 'ok']);
+            $this->assertTrue(CgaAuditBlock::canView());
+            $html = $this->renderBlock(CgaAuditBlock::template(), CgaAuditBlock::data());
+            $this->assertStringContainsString('value="controle_futur"', $html, 'contrôle d\'une CGA plus récente');
+
+            $this->submit(CgaAuditBlock::class, [
+                'save_cga_audit'   => '1',
+                'cga_max_age_days' => '15',
+                'cga_checks'       => [self::CHECK, 'controle_futur'],
+                'cga_mapping'      => ['controle_futur' => ['A.5.1', 'inconnue']],
+            ]);
+            $settings = CgaAuditEvidence::settings();
+            $this->assertFalse($settings['enabled']);
+            $this->assertSame(15, $settings['max_age_days']);
+            $this->assertSame([], $settings['mapping'][self::CHECK]);
+            $this->assertSame(['A.5.1'], $settings['mapping']['controle_futur']);
+
+            $this->submit(CgaAuditBlock::class, ['reset_cga_audit_mapping' => '1']);
+            $settings = CgaAuditEvidence::settings();
+            $this->assertSame([], $settings['mapping']);
+            $this->assertSame(15, $settings['max_age_days'], 'seule la correspondance est rétablie');
+        } finally {
+            $this->closeBlockSession();
         }
     }
 
