@@ -33,6 +33,8 @@ final class Iso27035Tables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
+        global $DB;
+
         $key = "int {$keySign} NOT NULL DEFAULT 0";
         $dates = '`date_creation` timestamp NULL DEFAULT NULL, `date_mod` timestamp NULL DEFAULT NULL';
         $tables = [
@@ -51,20 +53,11 @@ final class Iso27035Tables implements FeatureTables
                 KEY `due_date` (`due_date`), KEY `date_mod` (`date_mod`)",
         ];
         foreach ($tables as $table => $columns) {
-            self::create(
-                $table,
-                "`id` int {$keySign} NOT NULL AUTO_INCREMENT, PRIMARY KEY (`id`), {$columns}",
-                "ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}"
-            );
-        }
-    }
-
-    private static function create(string $table, string $columns, string $options): void
-    {
-        global $DB;
-
-        if (!$DB->tableExists($table)) {
-            $DB->doQuery("CREATE TABLE `{$table}` ({$columns}) {$options}");
+            if (!$DB->tableExists($table)) {
+                $DB->doQuery("CREATE TABLE `{$table}` (`id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                    PRIMARY KEY (`id`), {$columns}
+                ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+            }
         }
     }
 
