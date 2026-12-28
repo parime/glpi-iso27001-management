@@ -117,7 +117,11 @@ class IsmsChangeTask extends IsmsChangeTaskBase
         if (array_key_exists('name', $input)) {
             $input['name'] = mb_substr(trim((string) $input['name']), 0, 255);
             if ($input['name'] === '') {
-                Session::addMessageAfterRedirect(htmlescape(__('Say what must be updated.', 'grcmanager')), false, ERROR);
+                Session::addMessageAfterRedirect(
+                    htmlescape(__('Say what must be updated.', 'grcmanager')),
+                    false,
+                    ERROR
+                );
 
                 return false;
             }
@@ -184,7 +188,8 @@ class IsmsChangeTask extends IsmsChangeTaskBase
         if ($changeId <= 0) {
             return;
         }
-        $label = sprintf('%s (%s)', (string) $this->fields['name'], self::statusLabels()[Rules::taskStatus($this->fields['status'] ?? '')]);
+        $status = self::statusLabels()[Rules::taskStatus($this->fields['status'] ?? '')];
+        $label = sprintf('%s (%s)', (string) $this->fields['name'], $status);
         Log::history($changeId, IsmsChange::class, [0, '', $label], self::class, $action);
     }
 
@@ -218,7 +223,8 @@ class IsmsChangeTask extends IsmsChangeTaskBase
         }
         $order = array_flip(Rules::AREAS);
         $byChange = [];
-        foreach ($DB->request(['FROM' => self::getTable(), 'WHERE' => [self::FK => $changeIds], 'ORDER' => ['id ASC']]) as $row) {
+        $request = ['FROM' => self::getTable(), 'WHERE' => [self::FK => $changeIds], 'ORDER' => ['id ASC']];
+        foreach ($DB->request($request) as $row) {
             $byChange[(int) $row[self::FK]][] = $row;
         }
         foreach ($byChange as &$rows) {
@@ -304,7 +310,8 @@ class IsmsChangeTask extends IsmsChangeTaskBase
             ];
         }
         $choices = [];
-        foreach (Rules::areasWithoutTask(array_map(static fn (array $t): string => Rules::area($t['area']), $tasks)) as $area) {
+        $existing = array_map(static fn (array $t): string => Rules::area($t['area']), $tasks);
+        foreach (Rules::areasWithoutTask($existing) as $area) {
             $choices[$area] = $areas[$area] + ['screen' => IsmsChange::areaScreen($area)];
         }
         $canEdit = $item->canUpdateItem() && self::canUpdate();

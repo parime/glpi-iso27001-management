@@ -70,15 +70,24 @@ final class IsmsChangeRulesTest extends TestCase
     public function testTransitions(): void
     {
         // Une modification proposée doit d'abord être approuvée : ni en cours, ni réalisée directement.
-        $this->assertSame(Rules::ERROR_TRANSITION, Rules::transitionError(Rules::STATUS_PROPOSED, Rules::STATUS_IN_PROGRESS, []));
-        $this->assertSame(Rules::ERROR_TRANSITION, Rules::transitionError(Rules::STATUS_PROPOSED, Rules::STATUS_DONE, []));
+        $this->assertSame(
+            Rules::ERROR_TRANSITION,
+            Rules::transitionError(Rules::STATUS_PROPOSED, Rules::STATUS_IN_PROGRESS, [])
+        );
+        $this->assertSame(
+            Rules::ERROR_TRANSITION,
+            Rules::transitionError(Rules::STATUS_PROPOSED, Rules::STATUS_DONE, [])
+        );
         $this->assertSame('', Rules::transitionError(Rules::STATUS_PROPOSED, Rules::STATUS_ABANDONED, []));
         $this->assertSame('', Rules::transitionError(Rules::STATUS_APPROVED, Rules::STATUS_IN_PROGRESS, []));
         $this->assertSame('', Rules::transitionError(Rules::STATUS_IN_PROGRESS, Rules::STATUS_DONE, []));
         $this->assertSame('', Rules::transitionError(Rules::STATUS_DONE, Rules::STATUS_IN_PROGRESS, []));
         // Une modification abandonnée peut être proposée de nouveau (nouvelle approbation).
         $this->assertSame('', Rules::transitionError(Rules::STATUS_ABANDONED, Rules::STATUS_PROPOSED, []));
-        $this->assertSame(Rules::ERROR_TRANSITION, Rules::transitionError(Rules::STATUS_ABANDONED, Rules::STATUS_DONE, []));
+        $this->assertSame(
+            Rules::ERROR_TRANSITION,
+            Rules::transitionError(Rules::STATUS_ABANDONED, Rules::STATUS_DONE, [])
+        );
     }
 
     public function testDoneRequiresEveryTaskClosedOrJustified(): void
@@ -96,7 +105,10 @@ final class IsmsChangeRulesTest extends TestCase
             Rules::ERROR_TASKS_OPEN,
             Rules::transitionError(Rules::STATUS_IN_PROGRESS, Rules::STATUS_DONE, [$unjustified])
         );
-        $this->assertSame('', Rules::transitionError(Rules::STATUS_IN_PROGRESS, Rules::STATUS_DONE, [$done, $justified]));
+        $this->assertSame(
+            '',
+            Rules::transitionError(Rules::STATUS_IN_PROGRESS, Rules::STATUS_DONE, [$done, $justified])
+        );
         $this->assertTrue(Rules::tasksClosed([]));
         $this->assertFalse(Rules::taskClosed($unjustified));
     }
@@ -163,17 +175,29 @@ final class IsmsChangeRulesTest extends TestCase
         $this->assertSame('2025-06-15', $start);
         $changes = [
             // Réalisée dans la fenêtre, analyse complète, revue.
-            ['id' => 1, 'status' => 'done', 'date_creation' => '2026-01-10 09:00:00', 'date_done' => '2026-03-01', 'date_review' => '2026-05-01'],
+            [
+                'id' => 1, 'status' => 'done', 'date_creation' => '2026-01-10 09:00:00',
+                'date_done' => '2026-03-01', 'date_review' => '2026-05-01',
+            ],
             // Réalisée sans analyse d'impact.
-            ['id' => 2, 'status' => 'done', 'date_creation' => '2026-02-01 09:00:00', 'date_done' => '2026-02-20', 'date_review' => null],
+            [
+                'id' => 2, 'status' => 'done', 'date_creation' => '2026-02-01 09:00:00',
+                'date_done' => '2026-02-20', 'date_review' => null,
+            ],
             // En cours, en retard, une tâche ouverte.
-            ['id' => 3, 'status' => 'in_progress', 'date_creation' => '2026-04-01 09:00:00', 'date_planned' => '2026-05-01'],
+            [
+                'id' => 3, 'status' => 'in_progress',
+                'date_creation' => '2026-04-01 09:00:00', 'date_planned' => '2026-05-01',
+            ],
             // Ancienne et close : hors de la fenêtre.
             ['id' => 4, 'status' => 'done', 'date_creation' => '2024-01-01 09:00:00', 'date_done' => '2024-03-01'],
             // Abandonnée dans la fenêtre.
             ['id' => 5, 'status' => 'abandoned', 'date_creation' => '2026-05-20 09:00:00'],
             // Ouverte mais ancienne : comptée.
-            ['id' => 6, 'status' => 'proposed', 'date_creation' => '2024-05-01 09:00:00', 'date_planned' => '2099-01-01'],
+            [
+                'id' => 6, 'status' => 'proposed',
+                'date_creation' => '2024-05-01 09:00:00', 'date_planned' => '2099-01-01',
+            ],
         ];
         $tasks = [
             1 => [['status' => 'done'], ['status' => 'justified', 'justification' => 'SoA inchangée']],

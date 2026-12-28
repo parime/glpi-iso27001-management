@@ -32,7 +32,11 @@ use GlpiPlugin\Grcmanager\Objective;
  * La rubrique « Organisation du SMSI » a déjà ses sept onglets : la planification des modifications
  * rejoint les objectifs, l'autre volet de la planification (clause 6).
  */
-final class IsmsChangeFeature implements MenuPagesProvider, PageHelpProvider, DashboardCardsProvider, ControlEvidenceProvider
+final class IsmsChangeFeature implements
+    MenuPagesProvider,
+    PageHelpProvider,
+    DashboardCardsProvider,
+    ControlEvidenceProvider
 {
     public static function menuPages(): array
     {

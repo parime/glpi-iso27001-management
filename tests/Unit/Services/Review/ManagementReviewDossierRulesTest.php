@@ -179,7 +179,10 @@ final class ManagementReviewDossierRulesTest extends TestCase
     {
         self::assertSame(Rules::SECTIONS, Rules::sectionsFor(true));
         self::assertSame(
-            ['previous_actions', 'isms_changes', 'context', 'nonconformities', 'audits', 'objectives', 'responsibilities'],
+            [
+                'previous_actions', 'isms_changes', 'context', 'nonconformities', 'audits', 'objectives',
+                'responsibilities',
+            ],
             array_keys(Rules::sectionsFor(false))
         );
         self::assertSame([], array_diff(Rules::ISMS_SECTIONS, array_keys(Rules::SECTIONS)));

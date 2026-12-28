@@ -71,6 +71,12 @@ class IsmsChange extends IsmsChangeBase
     /** Champs posés seulement par l'approbation (jamais par la fiche). */
     private const APPROVAL_FIELDS = ['users_id_approval', 'date_approval', 'approval_comment'];
 
+    /**
+     * Vrai seulement pendant approve() : un drapeau de l'objet, jamais une valeur reçue du formulaire
+     * (un envoi forgé ne peut pas se faire passer pour une approbation).
+     */
+    private bool $approving = false;
+
     public static function getTable($classname = null)
     {
         return IsmsChangeTables::CHANGES;
@@ -236,7 +242,7 @@ class IsmsChange extends IsmsChangeBase
     {
         $input = EntityPerimeter::guardUpdate($input);
         // L'approbation passe par approve() : la fiche ne pose ni l'approbateur ni sa date.
-        if (empty($input['_approval'])) {
+        if (!$this->approving) {
             foreach (self::APPROVAL_FIELDS as $field) {
                 unset($input[$field]);
             }
@@ -271,7 +277,7 @@ class IsmsChange extends IsmsChangeBase
 
         $old = Rules::status($this->fields['status'] ?? '');
         $new = Rules::status($input['status'] ?? $old);
-        if (empty($input['_approval'])) {
+        if (!$this->approving) {
             $error = Rules::transitionError($old, $new, IsmsChangeTask::forChange((int) $this->getID()));
             if ($error !== '') {
                 return self::refuse(self::errorMessage($error));
@@ -361,13 +367,26 @@ class IsmsChange extends IsmsChangeBase
     public static function errorMessage(string $error): string
     {
         return match ($error) {
-            Rules::ERROR_APPROVE_BY_LIST  => __('Use the "Approve" button: the status list cannot approve a change.', 'grcmanager'),
-            Rules::ERROR_TASKS_OPEN       => __('Close every update task, or set aside with a justification those that are not needed, before marking the change done.', 'grcmanager'),
+            Rules::ERROR_APPROVE_BY_LIST  => __(
+                'Use the "Approve" button: the status list cannot approve a change.',
+                'grcmanager'
+            ),
+            Rules::ERROR_TASKS_OPEN       => __(
+                'Close every update task, or set aside with a justification those that are not needed, before '
+                    . 'marking the change done.',
+                'grcmanager'
+            ),
             Rules::ERROR_NOT_PROPOSED     => __('Only a proposed change can be approved or rejected.', 'grcmanager'),
             Rules::ERROR_SELF_APPROVAL    => __('The person who requested the change cannot approve it.', 'grcmanager'),
-            Rules::ERROR_NOT_APPROVER     => __('Only the approvers set in the configuration of GRC Manager can approve a change.', 'grcmanager'),
+            Rules::ERROR_NOT_APPROVER     => __(
+                'Only the approvers set in the configuration of GRC Manager can approve a change.',
+                'grcmanager'
+            ),
             Rules::ERROR_REJECTION_REASON => __('Give the reason for the rejection.', 'grcmanager'),
-            Rules::ERROR_REVIEW_TOO_EARLY => __('The review after implementation is recorded once the change is done.', 'grcmanager'),
+            Rules::ERROR_REVIEW_TOO_EARLY => __(
+                'The review after implementation is recorded once the change is done.',
+                'grcmanager'
+            ),
             Rules::ERROR_JUSTIFICATION    => __('Say why this update is not needed.', 'grcmanager'),
             default                       => __('This status change is not possible.', 'grcmanager'),
         };
@@ -409,14 +428,18 @@ class IsmsChange extends IsmsChangeBase
             return false;
         }
 
-        return (bool) $this->update([
-            'id'                => (int) $this->getID(),
-            '_approval'         => true,
-            'status'            => $approve ? Rules::STATUS_APPROVED : Rules::STATUS_ABANDONED,
-            'users_id_approval' => (int) Session::getLoginUserID(),
-            'date_approval'     => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-            'approval_comment'  => $comment,
-        ]);
+        $this->approving = true;
+        try {
+            return (bool) $this->update([
+                'id'                => (int) $this->getID(),
+                'status'            => $approve ? Rules::STATUS_APPROVED : Rules::STATUS_ABANDONED,
+                'users_id_approval' => (int) Session::getLoginUserID(),
+                'date_approval'     => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
+                'approval_comment'  => $comment,
+            ]);
+        } finally {
+            $this->approving = false;
+        }
     }
 
     /**
@@ -506,7 +529,8 @@ class IsmsChange extends IsmsChangeBase
                 ? getUserName((int) $this->fields['users_id_requester']) : '',
             'tasks_total'     => count($tasks),
             'tasks_open'      => count(array_filter($tasks, static fn (array $t): bool => !Rules::taskClosed($t))),
-            'tasks_url'       => $isNew ? '' : TabLink::forItem(self::class, (int) $this->getID(), IsmsChangeTask::class),
+            'tasks_url'       => $isNew
+                ? '' : TabLink::forItem(self::class, (int) $this->getID(), IsmsChangeTask::class),
             'overdue'         => Rules::isOverdue($this->fields['date_planned'] ?? null, $status, date('Y-m-d')),
         ]);
 
@@ -636,10 +660,14 @@ class IsmsChange extends IsmsChangeBase
         $tab = [
             ['id' => 'common', 'name' => self::getTypeName(1)],
             [
-                'id' => 1, 'table' => $table, 'field' => 'name', 'name' => __('Change to the management system', 'grcmanager'),
+                'id' => 1, 'table' => $table, 'field' => 'name',
+                'name' => __('Change to the management system', 'grcmanager'),
                 'datatype' => 'itemlink', 'massiveaction' => false,
             ],
-            ['id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number', 'massiveaction' => false],
+            [
+                'id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number',
+                'massiveaction' => false,
+            ],
             [
                 'id' => self::SEARCH_STATUS, 'table' => $table, 'field' => 'status', 'name' => __('Status'),
                 'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
@@ -681,14 +709,16 @@ class IsmsChange extends IsmsChangeBase
             ],
             [
                 'id' => 12, 'table' => $table, 'field' => 'date_review',
-                'name' => __('Review after implementation', 'grcmanager'), 'datatype' => 'date', 'massiveaction' => false,
+                'name' => __('Review after implementation', 'grcmanager'), 'datatype' => 'date',
+                'massiveaction' => false,
             ],
             [
                 'id' => 13, 'table' => $table, 'field' => 'description', 'name' => __('Description'),
                 'datatype' => 'text', 'massiveaction' => false,
             ],
             [
-                'id' => 14, 'table' => $table, 'field' => 'consequences', 'name' => __('Possible consequences', 'grcmanager'),
+                'id' => 14, 'table' => $table, 'field' => 'consequences',
+                'name' => __('Possible consequences', 'grcmanager'),
                 'datatype' => 'text', 'massiveaction' => false,
             ],
             [

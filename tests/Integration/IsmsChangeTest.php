@@ -116,6 +116,11 @@ final class IsmsChangeTest extends GrcmanagerIntegrationTestCase
 
         // Ni la liste des statuts, ni le demandeur n'approuvent.
         $this->assertFalse($change->update(['id' => $id, 'status' => Rules::STATUS_APPROVED]));
+        // Un envoi forgé ne se fait pas passer pour une approbation.
+        $this->assertFalse($change->update([
+            'id' => $id, 'status' => Rules::STATUS_APPROVED, '_approval' => true, 'approving' => true,
+            'users_id_approval' => 99,
+        ]));
         $this->assertFalse($change->update(['id' => $id, 'status' => Rules::STATUS_IN_PROGRESS]));
         $this->assertFalse($change->approve(true, ''));
         $this->assertTrue($change->getFromDB($id));
@@ -132,7 +137,9 @@ final class IsmsChangeTest extends GrcmanagerIntegrationTestCase
         $this->assertNotEmpty($change->fields['date_approval']);
         // Une approbation ne se rejoue pas, et la fiche ne réécrit pas l'approbateur.
         $this->assertFalse($change->approve(true, ''));
-        $this->assertTrue($change->update(['id' => $id, 'users_id_approval' => $requester, 'status' => Rules::STATUS_IN_PROGRESS]));
+        $this->assertTrue($change->update([
+            'id' => $id, 'users_id_approval' => $requester, 'status' => Rules::STATUS_IN_PROGRESS,
+        ]));
         $this->assertTrue($change->getFromDB($id));
         $this->assertSame($approver, (int) $change->fields['users_id_approval']);
         $this->as($requester);
@@ -163,7 +170,9 @@ final class IsmsChangeTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($change->update(['id' => $id, 'status' => Rules::STATUS_DONE]));
         $this->assertTrue($change->getFromDB($id));
         $this->assertSame(date('Y-m-d'), $change->fields['date_done']);
-        $this->assertTrue($change->update(['id' => $id, 'date_review' => date('Y-m-d'), 'review_comment' => 'Objectif atteint']));
+        $this->assertTrue($change->update([
+            'id' => $id, 'date_review' => date('Y-m-d'), 'review_comment' => 'Objectif atteint',
+        ]));
 
         // Historique de la modification : les tâches y sont tracées.
         $this->assertGreaterThan(0, countElementsInTable(Log::getTable(), [
@@ -305,7 +314,9 @@ final class IsmsChangeTest extends GrcmanagerIntegrationTestCase
         $otherEntity = $this->person([SectionRights::IMPROVEMENT => ALLSTANDARDRIGHT], $entityB);
         $requester = $this->person([SectionRights::IMPROVEMENT => ALLSTANDARDRIGHT], $entityA);
         IsmsChangeConfig::save([$editor, $reader, $otherEntity, $requester]);
-        $change = $this->newChange(['entities_id' => $entityA, 'users_id_requester' => $requester, 'date_planned' => '2026-09-01']);
+        $change = $this->newChange([
+            'entities_id' => $entityA, 'users_id_requester' => $requester, 'date_planned' => '2026-09-01',
+        ]);
 
         $target = NotificationTarget::getInstance($change, IsmsChange::EVENT_APPROVAL);
         $this->assertInstanceOf(NotificationTargetIsmsChange::class, $target);

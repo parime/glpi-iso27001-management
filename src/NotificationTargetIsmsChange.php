@@ -86,7 +86,8 @@ class NotificationTargetIsmsChange extends NotificationTarget
 
         $this->data['##ismschange.action##'] = $this->getAllEvents()[$event] ?? '';
         $this->data['##ismschange.name##'] = (string) ($fields['name'] ?? '');
-        $this->data['##ismschange.reason##'] = IsmsChange::reasonLabels()[IsmsChangeRules::reason($fields['reason'] ?? '')];
+        $reason = IsmsChangeRules::reason($fields['reason'] ?? '');
+        $this->data['##ismschange.reason##'] = IsmsChange::reasonLabels()[$reason];
         $this->data['##ismschange.dateplanned##'] = $planned === '' ? '-' : \Html::convDate($planned);
         $this->data['##ismschange.requester##'] = $requester > 0 ? getUserName($requester) : '-';
         $this->data['##ismschange.description##'] = $description === '' ? '-' : $description;
