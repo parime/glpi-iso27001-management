@@ -21,7 +21,7 @@
 } %}
 {% set token_badges = {
    'active':  ['bg-green-subtle text-green-emphasis', 'ti-key', __('Active', 'grcmanager')],
-   'expired': ['bg-secondary-subtle text-secondary-emphasis', 'ti-clock-off', __('Expired', 'grcmanager')],
+   'expired': ['bg-secondary-subtle text-secondary-emphasis', 'ti-clock-off', _x('masculine', 'Expired', 'grcmanager')],
    'revoked': ['bg-red-subtle text-red-emphasis', 'ti-key-off', __('Revoked', 'grcmanager')],
 } %}
 {% macro audience_choice(prefix) %}

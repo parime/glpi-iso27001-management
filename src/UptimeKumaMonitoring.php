@@ -158,7 +158,7 @@ class UptimeKumaMonitoring extends CommonGLPI
     {
         return [
             Rules::CERT_EXPIRED  => [
-                'label' => __('Expired', 'grcmanager'), 'color' => 'danger', 'icon' => 'ti ti-lock-x',
+                'label' => _x('masculine', 'Expired', 'grcmanager'), 'color' => 'danger', 'icon' => 'ti ti-lock-x',
             ],
             Rules::CERT_INVALID  => [
                 'label' => __('Not valid', 'grcmanager'), 'color' => 'danger', 'icon' => 'ti ti-lock-exclamation',
