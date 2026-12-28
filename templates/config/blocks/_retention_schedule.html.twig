@@ -21,7 +21,7 @@
       <h2 class="h4"><i class="ti ti-calendar-time me-1" aria-hidden="true"></i>{{ __('GDPR: retention schedule', 'grcmanager') }}</h2>
       <div class="alert alert-info" role="note">
          {{ __('One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set.', 'grcmanager') }}
-         <div class="mt-1"><a href="{{ retention.page_url }}" class="text-decoration-underline">{{ __('See the schedule and the GLPI data past its period', 'grcmanager') }}</a></div>
+         <div class="mt-1">{{ __('The schedule and the GLPI data past their period are shown in the "Privacy (GDPR)" section of the plugin menu.', 'grcmanager') }}</div>
       </div>
       {% if retention.rows is empty %}
          <p class="text-muted">{{ __('No retention period yet.', 'grcmanager') }}</p>

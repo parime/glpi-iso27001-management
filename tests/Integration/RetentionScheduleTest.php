@@ -27,9 +27,9 @@ use GlpiPlugin\Grcmanager\Install\RetentionTables;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\RetentionRule;
 use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules;
-use GlpiPlugin\Grcmanager\Services\Privacy\RetentionDueItems as Due;
-use GlpiPlugin\Grcmanager\Services\Privacy\RetentionExceptions;
-use GlpiPlugin\Grcmanager\Services\Privacy\RetentionStarterSet;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDueItems as Due;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionStarterSet;
 use User;
 
 /**

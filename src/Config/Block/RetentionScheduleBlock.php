@@ -99,7 +99,6 @@ final class RetentionScheduleBlock extends ConfigBlock
                 'units'        => RetentionRule::getUnits(),
                 'actions'      => RetentionRule::getFinalActions(),
                 'sources'      => RetentionRule::getSources(),
-                'page_url'     => RetentionRule::getSearchURL(),
                 'new_url'      => self::url(),
             ],
         ];

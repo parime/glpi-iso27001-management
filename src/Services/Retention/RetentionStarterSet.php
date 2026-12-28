@@ -17,7 +17,9 @@
 
 declare(strict_types=1);
 
-namespace GlpiPlugin\Grcmanager\Services\Privacy;
+namespace GlpiPlugin\Grcmanager\Services\Retention;
+
+use GlpiPlugin\Grcmanager\Services\Privacy\RetentionPeriod;
 
 /**
  * Issue #1907 : jeu de départ du référentiel des durées de conservation. Un point de départ à valider et

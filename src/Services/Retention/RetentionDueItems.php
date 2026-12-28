@@ -17,7 +17,7 @@
 
 declare(strict_types=1);
 
-namespace GlpiPlugin\Grcmanager\Services\Privacy;
+namespace GlpiPlugin\Grcmanager\Services\Retention;
 
 use CommonDBTM;
 use CommonITILObject;
@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\DataSubjectExecution;
 use GlpiPlugin\Grcmanager\Install\DataSubjectExecutionTables;
 use GlpiPlugin\Grcmanager\Install\RetentionTables;
 use GlpiPlugin\Grcmanager\RetentionRule;
+use GlpiPlugin\Grcmanager\Services\Privacy\RetentionPeriod;
 use Html;
 use Session;
 use Ticket;

@@ -28,7 +28,7 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataEraser;
 use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataInventory;
-use GlpiPlugin\Grcmanager\Services\Privacy\RetentionExceptions;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
 use Html;
 use Session;
 use User;

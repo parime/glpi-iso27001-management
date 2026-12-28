@@ -240,6 +240,9 @@ msgstr "Traitements"
 msgid "GLPI data"
 msgstr "Données GLPI"
 
+msgid "Open the reference text"
+msgstr "Ouvrir le texte de référence"
+
 msgid "Validated on %s"
 msgstr "Validée le %s"
 
@@ -258,8 +261,8 @@ msgstr "RGPD : référentiel des durées de conservation"
 msgid "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
 msgstr "Une ligne par catégorie de données personnelles : combien de temps elle est conservée, à partir de quand, et le texte qui le justifie. Le jeu de départ est une base à valider et à adapter, pas un avis juridique. Il cite des sources officielles ; les lignes sans durée vérifiée restent à fixer."
 
-msgid "See the schedule and the GLPI data past its period"
-msgstr "Voir le référentiel et les données GLPI qui ont dépassé leur durée"
+msgid "The schedule and the GLPI data past their period are shown in the \"Privacy (GDPR)\" section of the plugin menu."
+msgstr "Le référentiel et les données GLPI qui ont dépassé leur durée se trouvent dans la rubrique « Vie privée (RGPD) » du menu du plugin."
 
 msgid "No retention period yet."
 msgstr "Aucune durée de conservation pour l'instant."

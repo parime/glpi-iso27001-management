@@ -29,7 +29,7 @@ use GlpiPlugin\Grcmanager\Install\RetentionTables;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataBreachRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\RetentionPeriod as Period;
-use GlpiPlugin\Grcmanager\Services\Privacy\RetentionStarterSet;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionStarterSet;
 use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
 use Session;

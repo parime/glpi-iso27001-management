@@ -240,6 +240,9 @@ msgstr "Trattamenti"
 msgid "GLPI data"
 msgstr "Dati GLPI"
 
+msgid "Open the reference text"
+msgstr "Aprire il testo di riferimento"
+
 msgid "Validated on %s"
 msgstr "Convalidato il %s"
 
@@ -258,8 +261,8 @@ msgstr "GDPR: piano di conservazione"
 msgid "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
 msgstr "Una riga per categoria di dati personali: per quanto tempo è conservata, da quando, e il testo che lo giustifica. Il set iniziale è un punto di partenza da convalidare e adattare, non una consulenza legale. Cita fonti ufficiali; le righe senza periodo verificato restano da definire."
 
-msgid "See the schedule and the GLPI data past its period"
-msgstr "Vedere il piano e i dati GLPI oltre il loro periodo"
+msgid "The schedule and the GLPI data past their period are shown in the \"Privacy (GDPR)\" section of the plugin menu."
+msgstr "Il piano e i dati GLPI oltre il loro periodo si trovano nella sezione \"Privacy (GDPR)\" del menu del plugin."
 
 msgid "No retention period yet."
 msgstr "Ancora nessun periodo di conservazione."

@@ -18,9 +18,9 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Config\Block\RetentionScheduleBlock;
 use GlpiPlugin\Grcmanager\RetentionRule;
-use GlpiPlugin\Grcmanager\Services\Privacy\RetentionDueItems;
-use GlpiPlugin\Grcmanager\Services\Privacy\RetentionExceptions;
 use GlpiPlugin\Grcmanager\Services\Privacy\RetentionPeriod;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDueItems;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
 
 // Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
 \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(RetentionRule::class);

@@ -240,6 +240,9 @@ msgstr "Processing activities"
 msgid "GLPI data"
 msgstr "GLPI data"
 
+msgid "Open the reference text"
+msgstr "Open the reference text"
+
 msgid "Validated on %s"
 msgstr "Validated on %s"
 
@@ -258,8 +261,8 @@ msgstr "GDPR: retention schedule"
 msgid "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
 msgstr "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
 
-msgid "See the schedule and the GLPI data past its period"
-msgstr "See the schedule and the GLPI data past its period"
+msgid "The schedule and the GLPI data past their period are shown in the \"Privacy (GDPR)\" section of the plugin menu."
+msgstr "The schedule and the GLPI data past their period are shown in the \"Privacy (GDPR)\" section of the plugin menu."
 
 msgid "No retention period yet."
 msgstr "No retention period yet."

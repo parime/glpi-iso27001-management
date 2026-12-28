@@ -16,7 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager\RetentionRule;
-use GlpiPlugin\Grcmanager\Services\Privacy\RetentionExceptions;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
 
 // Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
 \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(RetentionRule::class);
