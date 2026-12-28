@@ -26,7 +26,7 @@ nouveau. Changer l'objectif ne change pas les mois déjà confirmés.
 **Saturation prévue.** La date prolonge la tendance des mesures des douze derniers mois. Il faut au moins
 trois mesures sur trente jours ; c'est une estimation, pas une certitude.
 
-La page **Réglementations > Référentiels externes** montre tous les services suivis sous les preuves ISO/IEC
+La page **Réglementations > Référentiels** montre tous les services suivis sous les preuves ISO/IEC
 20000-1. Les revues à faire apparaissent dans **Mon espace GRC** du responsable. La période affichée, les
 seuils et les délais se règlent dans **Configuration > Plugins > GRC Manager**, onglet **Référentiels**.
 
