@@ -291,6 +291,8 @@ final class IsmsCommunicationTest extends GrcmanagerIntegrationTestCase
         $sender = $this->person($entity, 0);
         $plan = $this->plan(['entities_id' => $entity, 'users_id' => $sender]);
         $row = $this->occurrence($plan, self::day('+10 days'));
+        $input = [Occurrence::FK => (int) $plan->getID(), 'date_due' => date('Y-m-d'), 'entities_id' => 0];
+        $this->assertTrue((new Occurrence())->can(-1, CREATE, $input));
         $this->assertSame($entity, (int) $row->fields['entities_id']);
         $visible = static fn (): array => array_map(intval(...), array_column(Occurrence::visibleRows(), 'id'));
         $this->assertContains((int) $row->getID(), $visible());
@@ -301,6 +303,8 @@ final class IsmsCommunicationTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiID'] = $sender;
         $this->assertFalse($row->isReadable());
         $this->assertFalse($row->canClose());
+        // Ni ajout par l'API sur une communication d'une autre entité, même en annonçant la sienne.
+        $this->assertFalse((new Occurrence())->can(-1, CREATE, $input));
         $this->assertSame([], Occurrence::openFor($sender));
         $this->assertNotContains((int) $row->getID(), $visible());
     }

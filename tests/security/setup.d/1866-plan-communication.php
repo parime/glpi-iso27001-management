@@ -11,7 +11,8 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         'name' => 'Communication fictive securite ' . $suffix, 'entities_id' => $entity, 'users_id' => 2,
         'direction' => 'internal', 'channel' => 'meeting', 'is_active' => 0,
     ]);
-    $ids['ismscommunicationoccurrence_' . $suffix] = $insertOnce('glpi_plugin_grcmanager_ismscommunicationoccurrences', [
+    $table = 'glpi_plugin_grcmanager_ismscommunicationoccurrences';
+    $ids['ismscommunicationoccurrence_' . $suffix] = $insertOnce($table, [
         'plugin_grcmanager_ismscommunications_id' => (int) $ids['ismscommunication_' . $suffix],
         'entities_id' => $entity, 'date_due' => date('Y-m-d', strtotime('+5 days')), 'status' => 'open',
         'comment' => 'Occurrence fictive securite ' . $suffix,

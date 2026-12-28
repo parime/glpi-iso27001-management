@@ -84,6 +84,12 @@ class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
         return false;
     }
 
+    /** Ajout par un formulaire ou l'API : droit de modifier la communication, dans son entité. */
+    public function canCreateItem(): bool
+    {
+        return $this->isManageable();
+    }
+
     /** @return array<string, string> */
     public static function stateLabels(): array
     {

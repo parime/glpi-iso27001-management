@@ -305,13 +305,13 @@ class IsmsCommunication extends IsmsCommunicationBase
         }
         if (array_intersect(array_merge(self::SCHEDULE_FIELDS, ['is_active']), $updates) !== []) {
             // Les échéances à venir de l'ancien rythme laissent la place aux nouvelles ; retards et
-            // occurrences closes restent.
-            $once = in_array(
-                Recurrence::UNIT_NONE,
-                [(string) $this->fields['period_unit'], (string) ($this->oldvalues['period_unit'] ?? 'x')],
-                true
+            // occurrences closes restent. Une communication unique n'a que son échéance : même passée,
+            // elle suit la nouvelle date.
+            $before = (string) ($this->oldvalues['period_unit'] ?? $this->fields['period_unit']);
+            IsmsCommunicationOccurrence::dropPlanned(
+                (int) $this->getID(),
+                $before === Recurrence::UNIT_NONE ? null : date('Y-m-d')
             );
-            IsmsCommunicationOccurrence::dropPlanned((int) $this->getID(), $once ? null : date('Y-m-d'));
         }
         $this->createOccurrences(date('Y-m-d'));
     }
