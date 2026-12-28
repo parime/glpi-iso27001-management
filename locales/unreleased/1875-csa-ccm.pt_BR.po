@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1$d of %2$d answered"
+msgstr "%1$d de %2$d respondidas"
+
+msgid "%1$d questions in %2$d domains, imported on %3$s."
+msgstr "%1$d perguntas em %2$d domínios, importadas em %3$s."
+
+msgid "%d answer updated."
+msgid_plural "%d answers updated."
+msgstr[0] "%d resposta atualizada."
+msgstr[1] "%d respostas atualizadas."
+
+msgid "%d question(s) of the imported file are not in this register yet: save the CSA CCM settings again to add them."
+msgstr "%d pergunta(s) do arquivo importado ainda não estão neste registro: salve novamente as configurações CSA CCM para adicioná-las."
+
+msgid "A question that does not apply must be explained first: click its number."
+msgstr "Uma pergunta que não se aplica deve ser explicada primeiro: clique no seu número."
+
+msgid "A sub-entity without a service uses the answers of its parent. Going back never deletes what was entered."
+msgstr "Uma subentidade sem serviço usa as respostas da entidade superior. Voltar atrás nunca apaga o que foi inserido."
+
+msgid "Ask a cloud provider the same questions"
+msgstr "Fazer as mesmas perguntas a um fornecedor de nuvem"
+
+msgid "CAIQ answer"
+msgid_plural "CAIQ answers"
+msgstr[0] "Resposta CAIQ"
+msgstr[1] "Respostas CAIQ"
+
+msgid "CAIQ: questions answered (%)"
+msgstr "CAIQ: perguntas respondidas (%)"
+
+msgid "CSA CCM and CAIQ: your file and your services"
+msgstr "CSA CCM e CAIQ: seu arquivo e seus serviços"
+
+msgid "CSA CCM: settings saved, %d question(s) added to the registers."
+msgstr "CSA CCM: configurações salvas, %d pergunta(s) adicionada(s) aos registros."
+
+msgid "CSA Cloud Controls Matrix (CCM) and CAIQ, from the file you imported"
+msgstr "CSA Cloud Controls Matrix (CCM) e CAIQ, a partir do arquivo que você importou"
+
+msgid "Choose at least one domain."
+msgstr "Escolha pelo menos um domínio."
+
+msgid "Choose it below, with the entities that offer a cloud service."
+msgstr "Escolha-o abaixo, com as entidades que oferecem um serviço em nuvem."
+
+msgid "Cloud provider: CAIQ (%s)"
+msgstr "Fornecedor de nuvem: CAIQ (%s)"
+
+msgid "Cloud security self-assessment (CAIQ)"
+msgstr "Autoavaliação de segurança em nuvem (CAIQ)"
+
+msgid "Cloud services: your answers to the CAIQ questionnaire of the Cloud Security Alliance and who does what between provider and customer. GRC does not ship the questions: you import the official file below. Disabled by default."
+msgstr "Serviços em nuvem: suas respostas ao questionário CAIQ da Cloud Security Alliance e quem faz o quê entre fornecedor e cliente. O GRC não fornece as perguntas: você importa o arquivo oficial mais abaixo. Desativado por padrão."
+
+msgid "Confirm that your organisation is allowed to use this file."
+msgstr "Confirme que a sua organização tem o direito de usar este arquivo."
+
+msgid "Create the supplier template"
+msgstr "Criar o modelo de fornecedor"
+
+msgid "Creates a supplier questionnaire template, to be sent and assessed like your other templates (Management > Supplier security). It holds the question numbers only: the supplier reads the text in its own copy of the CAIQ. Choose a few domains, the most important for the service."
+msgstr "Cria um modelo de questionário de fornecedor, enviado e avaliado como os outros modelos (Gerência > Segurança dos fornecedores). Contém apenas os números das perguntas: o fornecedor lê o texto no seu próprio exemplar do CAIQ. Escolha alguns domínios, os mais importantes para o serviço."
+
+msgid "Domains"
+msgstr "Domínios"
+
+msgid "Download the machine-readable bundle from the CSA"
+msgstr "Baixe o pacote legível por máquina da CSA"
+
+msgid "Explain why the question does not apply to your service."
+msgstr "Explique por que a pergunta não se aplica ao seu serviço."
+
+msgid "File and entities"
+msgstr "Arquivo e entidades"
+
+msgid "GRC ships no part of the CCM or the CAIQ. Their free version is for internal reference only and must not be modified or redistributed; other uses need a licence."
+msgstr "O GRC não fornece nenhuma parte da CCM nem do CAIQ. A versão gratuita é apenas para referência interna e não deve ser modificada nem redistribuída; os demais usos exigem uma licença."
+
+msgid "Go through the domains one by one: choose an answer and who implements the measure, then click a number to explain it and attach the evidence. Export the CSV file and copy it into the official questionnaire yourself: GRC sends nothing to the STAR registry and certifies nothing."
+msgstr "Percorra os domínios um a um: escolha uma resposta e quem implementa a medida, depois clique em um número para explicá-la e anexar as evidências. Exporte o arquivo CSV e copie-o você mesmo no questionário oficial: o GRC não envia nada ao registro STAR e não certifica nada."
+
+msgid "How the measure is met, or what is still missing. Required when the question does not apply."
+msgstr "Como a medida é atendida, ou o que ainda falta. Obrigatório quando a pergunta não se aplica."
+
+msgid "I have read the licensing terms of the CSA, and my organisation is allowed to use this file (requested for each new choice)."
+msgstr "Li as condições de licença da CSA, e minha organização tem o direito de usar este arquivo (solicitado a cada nova escolha)."
+
+msgid "Implementation or justification"
+msgstr "Implementação ou justificativa"
+
+msgid "Import the OSCAL catalog (JSON) as a custom framework"
+msgstr "Importe o catálogo OSCAL (JSON) como framework personalizado"
+
+msgid "Imported CCM file"
+msgstr "Arquivo CCM importado"
+
+msgid "Internal notes, never exported. Attach your evidence in the Documents tab."
+msgstr "Notas internas, nunca exportadas. Anexe suas evidências na aba Documentos."
+
+msgid "Licensing FAQ of the CSA"
+msgstr "Perguntas frequentes sobre a licença da CSA"
+
+msgid "No CCM file has been chosen yet. For licence reasons GRC does not ship the questions: download the official file from the CSA, import it, then choose it in the configuration of the plugin."
+msgstr "Nenhum arquivo CCM foi escolhido ainda. Por motivos de licença, o GRC não fornece as perguntas: baixe o arquivo oficial da CSA, importe-o e escolha-o na configuração do plugin."
+
+msgid "No cloud service of its own"
+msgstr "Sem serviço de nuvem próprio"
+
+msgid "No entity answers the CAIQ yet. In the configuration of the plugin, choose the entities that offer a cloud service."
+msgstr "Nenhuma entidade responde ao CAIQ ainda. Na configuração do plugin, escolha as entidades que oferecem um serviço em nuvem."
+
+msgid "No imported framework has the structure of the CCM yet."
+msgstr "Nenhum framework importado tem a estrutura da CCM ainda."
+
+msgid "Official CCM and CAIQ"
+msgstr "CCM e CAIQ oficiais"
+
+msgid "Open the CAIQ answers"
+msgstr "Abrir as respostas CAIQ"
+
+msgid "Prepares your answers to the CAIQ, the questionnaire of the Cloud Security Alliance (CSA) on cloud services: for each question, your answer, who implements the measure and the evidence."
+msgstr "Prepara suas respostas ao CAIQ, o questionário da Cloud Security Alliance (CSA) sobre serviços em nuvem: para cada pergunta, sua resposta, quem implementa a medida e as evidências."
+
+msgid "Question numbers of the CAIQ of the Cloud Security Alliance, without their text: the supplier reads it in its own copy of the official questionnaire."
+msgstr "Números das perguntas do CAIQ da Cloud Security Alliance, sem o texto: o fornecedor o lê no seu próprio exemplar do questionário oficial."
+
+msgid "Questions answered"
+msgstr "Perguntas respondidas"
+
+msgid "Read the question in the official questionnaire, then explain how you meet it and what is left to the customer."
+msgstr "Leia a pergunta no questionário oficial e explique como você a atende e o que fica a cargo do cliente."
+
+msgid "Requirement of control %s"
+msgstr "Requisito da medida %s"
+
+msgid "Save the answers of this domain"
+msgstr "Salvar as respostas deste domínio"
+
+msgid "Service model"
+msgstr "Modelo de serviço"
+
+msgid "Settings, accounts, checks left to the customer of your service."
+msgstr "Configurações, contas e verificações deixadas ao cliente do seu serviço."
+
+msgid "Shared between provider and customer"
+msgstr "Compartilhada entre fornecedor e cliente"
+
+msgid "Shared between provider and subcontractor"
+msgstr "Compartilhada entre fornecedor e subcontratado"
+
+msgid "Still to be determined"
+msgstr "A determinar"
+
+msgid "Subcontractor of the provider"
+msgstr "Subcontratado do fornecedor"
+
+msgid "Text read from the file you imported: %1$s, version %2$s."
+msgstr "Texto lido do arquivo que você importou: %1$s, versão %2$s."
+
+msgid "The changes are shown before anything is saved. Leave this custom framework unticked: it is only used here."
+msgstr "As mudanças são mostradas antes de salvar. Deixe este framework personalizado desmarcado: ele só é usado aqui."
+
+msgid "These answers are your own statement: GRC does not check them, sends nothing to the STAR registry and certifies nothing. Copy the export into the official questionnaire."
+msgstr "Estas respostas são sua própria declaração: o GRC não as verifica, não envia nada ao registro STAR e não certifica nada. Copie a exportação no questionário oficial."
+
+msgid "This framework does not have the structure of the CCM: import the OSCAL catalog (JSON) of the official bundle, which holds the controls and their questions."
+msgstr "Este framework não tem a estrutura da CCM: importe o catálogo OSCAL (JSON) do pacote oficial, que contém as medidas e suas perguntas."
+
+msgid "This question is not in the imported file any more: your answer is kept but not counted."
+msgstr "Esta pergunta não está mais no arquivo importado: sua resposta é mantida, mas não é contada."
+
+msgid "To be answered"
+msgstr "A responder"
+
+msgid "Version of the imported file"
+msgstr "Versão do arquivo importado"
+
+msgid "What is your answer to question %s of the CAIQ?"
+msgstr "Qual é a sua resposta à pergunta %s do CAIQ?"
+
+msgid "What the customer must do"
+msgstr "O que o cliente deve fazer"
+
+msgid "Who implements the measure"
+msgstr "Quem implementa a medida"
+
+msgid "Without who implements it"
+msgstr "Sem indicar quem implementa"
+
+msgid "Your answers to the cloud questionnaire many customers ask for, and who does what between you and them."
+msgstr "Suas respostas ao questionário de nuvem que muitos clientes pedem, e quem faz o quê entre você e eles."
+
+msgid "and unzip it, then unzip the OSCAL bundle it contains."
+msgstr "e descompacte-o; depois descompacte o arquivo OSCAL que ele contém."
