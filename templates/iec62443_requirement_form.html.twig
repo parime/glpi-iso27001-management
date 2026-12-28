@@ -1,0 +1,68 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1871 : fiche d'une exigence IEC 62443. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {{ fields.smallTitle(__('Requirement', 'grcmanager'), 'ti ti-building-factory-2') }}
+   {% set header_html %}
+      <div class="d-flex flex-wrap align-items-center gap-2">
+         <span class="fw-bold">{{ code }}</span>
+         {{ include('@grcmanager/_iec62443_level.html.twig', {level: level, confirm: confirm}, with_context: false) }}
+         <span>{{ group }}</span>
+      </div>
+      <div class="mt-1">{{ title }}</div>
+      <div class="small mt-1">{{ part_label }}. {{ include('@grcmanager/_iec62443_source.html.twig') }}</div>
+   {% endset %}
+   {{ fields.htmlField('', header_html, __('Requirement', 'grcmanager'), {'full_width': true}) }}
+   {% if not in_scope %}
+      <div class="col-12">
+         <div class="alert alert-warning">
+            {{ __('The entity does not follow this requirement at the moment. It is kept in case the choice changes.', 'grcmanager') }}
+         </div>
+      </div>
+   {% endif %}
+
+   {{ fields.smallTitle(__('Compliance', 'grcmanager'), 'ti ti-list-check') }}
+   {{ fields.dropdownArrayField('applicability', item.fields['applicability'] ?: 'yes', applicabilities, __('Applicability', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('implementation_status', item.fields['implementation_status'] ?: 'not_started', statuses, __('Implementation status', 'grcmanager')) }}
+   {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required when the requirement is not fully applicable. It appears in the statement of applicability.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {'right': 'all'}) }}
+   {{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Notes', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Procedures, plans and evidence go in the Documents tab: they are counted as evidence in the assessment by framework.', 'grcmanager')),
+   }) }}
+
+   {% if annex_a is not empty %}
+      {% set related_html %}
+         {% for control in annex_a %}
+            <div>{% if control.url %}<a class="text-decoration-underline" href="{{ control.url }}">{{ control.code }}</a>{% else %}{{ control.code }}{% endif %} {{ control.title }}</div>
+         {% endfor %}
+      {% endset %}
+      {{ fields.htmlField('', related_html, __('Related controls', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('Indicative mapping made by this project.', 'grcmanager')),
+      }) }}
+   {% endif %}
+
+   {% set back_html %}<a class="text-decoration-underline" href="{{ register_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the IEC 62443 register', 'grcmanager') }}</a>{% endset %}
+   {{ fields.htmlField('', back_html, '', {'full_width': true}) }}
+{% endblock %}

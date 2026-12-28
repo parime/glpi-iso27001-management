@@ -38,6 +38,8 @@ parameters:
         - src/Services/Red
         # Issue #1255 : catalogue et règles NIS2 Portugal (DL n.º 125/2025), PHP pur.
         - src/Services/Dl125
+        # Issue #1871 : catalogue et règles IEC 62443, PHP pur.
+        - src/Services/Iec62443
         # Issue #1872 : catalogue et règles BSI C5, PHP pur.
         - src/Services/C5
         # Issue #1874 : catalogue et règles ENS, PHP pur.

@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1871 : applicabilité et état d'une exigence IEC 62443. Variable : line. #}
+{% set looks = {
+  'no':          ['bg-secondary-subtle text-secondary-emphasis', 'ti-circle-minus'],
+  'partial':     ['bg-yellow-subtle text-yellow-emphasis', 'ti-circle-half-2'],
+  'not_started': ['bg-secondary-subtle text-secondary-emphasis', 'ti-player-stop'],
+  'in_progress': ['bg-blue-subtle text-blue-emphasis', 'ti-tool'],
+  'implemented': ['bg-green-subtle text-green-emphasis', 'ti-circle-check'],
+  'verified':    ['bg-teal-subtle text-teal-emphasis', 'ti-rosette-discount-check'],
+} %}
+{% if line.applicability != 'yes' %}
+  {{ include('@grcmanager/_badge.html.twig', {class: looks[line.applicability][0], icon: looks[line.applicability][1], label: line.applicability_label}, with_context: false) }}
+{% endif %}
+{% if line.applicable %}
+  {{ include('@grcmanager/_badge.html.twig', {class: looks[line.status][0], icon: looks[line.status][1], label: line.status_label}, with_context: false) }}
+{% endif %}

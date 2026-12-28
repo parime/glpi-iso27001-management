@@ -408,6 +408,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
                 'type'            => self::typeLabel((string) $row['exercise_type']),
                 'exercise'        => $exercise !== null ? self::exerciseLabel($exercise) : '',
                 'exercise_url'    => $exercise !== null ? CrisisExercise::getFormURLWithID($exerciseId) : '',
+                'exercise_id'     => $exercise !== null ? $exerciseId : 0,
                 'exercise_hidden' => $exerciseId > 0 && $exercise === null,
                 'asset'           => $item !== null ? self::itemLabel($item) : '',
                 'asset_url'       => $item?->getLinkURL() ?? '',

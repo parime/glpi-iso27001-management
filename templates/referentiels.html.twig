@@ -430,6 +430,10 @@
 {% if dl125 is not null %}
   {{ include('@grcmanager/referentiels_dl125_card.html.twig', {dl125: dl125}) }}
 {% endif %}
+{# Issue #1871 : IEC 62443 (systèmes industriels). #}
+{% if iec62443 is not null %}
+  {{ include('@grcmanager/referentiels_iec62443_card.html.twig', {iec62443: iec62443}) }}
+{% endif %}
 {# Issue #1872 : BSI C5 (cloud, Allemagne). #}
 {% if c5 is not null %}
   {{ include('@grcmanager/referentiels_c5_card.html.twig', {c5: c5}) }}

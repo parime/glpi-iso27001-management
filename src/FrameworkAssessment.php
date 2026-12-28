@@ -303,6 +303,18 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($cra);
         }
 
+        // Issue #1871 : registre IEC 62443, évalué sur ses propres exigences.
+        $iecDocuments = self::documentValidities(Iec62443Requirement::class);
+        $iec = Iec62443Requirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($iecDocuments[$id] ?? [], $today)
+        );
+        if ($iec !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::IEC62443]] = [
+                'key'   => FrameworkSelection::IEC62443,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($iec);
+        }
+
         // Issue #1874 : registre ENS (Espagne), évalué sur ses propres mesures.
         $ensDocuments = self::documentValidities(EnsRequirement::class);
         $ens = EnsRequirement::assessmentMeasures(
@@ -695,6 +707,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();
+        }
+        if ($key === FrameworkSelection::IEC62443) {
+            return Iec62443Requirement::getSearchURL();
         }
         if ($key === FrameworkSelection::II901) {
             return Ii901Requirement::getSearchURL();

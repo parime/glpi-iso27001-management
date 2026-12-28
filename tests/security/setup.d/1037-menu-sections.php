@@ -20,6 +20,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('recyf', true);
 // Issue #1255 : même chose pour le registre NIS2 Portugal (setup.d/1255-nis2-portugal.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dl125_pt', true);
+// Issue #1871 : même chose pour le registre IEC 62443 (setup.d/1871-iec-62443.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iec62443', true);
 // Issue #1872 : même chose pour le registre BSI C5 (setup.d/1872-bsi-c5.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('bsi_c5', true);
 // Issue #1874 : même chose pour le registre ENS (setup.d/1874-ens-espagne.php).

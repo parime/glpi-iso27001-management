@@ -54,6 +54,7 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // Issue #1255 : registre NIS2 Portugal, même place.
         // Issue #621 : systèmes d'IA, sous-page de « Réglementations » avec AI Act.
         // Issue #1809 : produits CRA, sous-page de « Réglementations » avec le Cyber Resilience Act.
+        // Issue #1871 : registre IEC 62443, même place.
         // Issue #1872 : registre BSI C5, même place que les registres nationaux.
         // Issue #1874 : registre ENS, même place.
         // Issue #1903 : analyses de risque ciblées, sous-page de « Réglementations » avec PCI DSS.
@@ -63,7 +64,7 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // Issues #1872 et #1884 : registres BSI C5 et Cyber Essentials, même place que les registres nationaux.
         $frameworks = [
             'nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'bsi_c5', 'ens_es', 'pci_dss', 'care', 'ii901',
-            'tisax', 'cyber_essentials',
+            'tisax', 'iec62443', 'cyber_essentials',
         ];
         foreach ($frameworks as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);

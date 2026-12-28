@@ -106,6 +106,7 @@ class ContinuityPlanTesting extends CommonGLPI
                 'result_label'  => $result[2],
                 'exercise'      => $exercise !== null ? BusinessProcessRecovery::exerciseLabel($exercise) : '',
                 'exercise_url'  => $exercise !== null ? CrisisExercise::getFormURLWithID($exerciseId) : '',
+                'exercise_id'   => $exercise !== null ? $exerciseId : 0,
                 'summary'       => (string) $row['summary'],
                 'gaps'          => (string) $row['gaps'],
                 'has_action'    => (string) $row['itemtype'] !== '',

@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1871 : exigences IEC 62443 reliées à une mesure de l'Annexe A et leur état dans le registre de
+   l'entité. Reçoit « evidence » (Iec62443Requirement::evidence()). #}
+<div id="grc-iec62443-evidence">
+  {% for line in evidence.lines %}
+    <div class="mb-1">
+      <a class="text-decoration-underline" href="{{ line.url }}">{{ line.code }}</a> {{ line.title }}
+      {{ include('@grcmanager/_iec62443_status.html.twig', {line: line}, with_context: false) }}
+    </div>
+  {% endfor %}
+  <div class="form-hint">
+    {{ __('Indicative mapping made by this project.', 'grcmanager') }}
+    <a class="text-decoration-underline" href="{{ evidence.url }}">{{ __('Open the IEC 62443 register', 'grcmanager') }}</a>
+  </div>
+</div>

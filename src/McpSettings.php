@@ -25,7 +25,8 @@ use GlpiPlugin\Grcmanager\Services\Mcp\McpRules as Rules;
 
 /**
  * Issue #876 : réglages du serveur MCP (Configuration > onglet Connecteurs, bloc « Assistant IA
- * (MCP) ») : activation (désactivé par défaut), domaines de données exposés, limitation de débit,
+ * (MCP) ») : activation (désactivé par défaut), domaines de données exposés, noms de personnes
+ * (masqués par défaut), limitation de débit,
  * durée maximale des jetons.
  */
 final class McpSettings
@@ -33,7 +34,7 @@ final class McpSettings
     public const CONTEXT = 'plugin:grcmanager';
 
     /**
-     * @return array{enabled: bool, scopes: list<string>, rate_limit: int, token_days: int}
+     * @return array{enabled: bool, scopes: list<string>, names: bool, rate_limit: int, token_days: int}
      */
     public static function all(): array
     {
@@ -42,6 +43,7 @@ final class McpSettings
         return [
             'enabled'    => (bool) ($values[Tables::ENABLED_KEY] ?? false),
             'scopes'     => Rules::decodeScopes($values[Tables::SCOPE_KEY] ?? null),
+            'names'      => (bool) ($values[Tables::NAMES_KEY] ?? false),
             'rate_limit' => self::bounded(
                 $values[Tables::RATE_KEY] ?? null,
                 Rules::DEFAULT_RATE_LIMIT,
@@ -74,6 +76,7 @@ final class McpSettings
         $after = [
             'enabled'    => !empty($input[Tables::ENABLED_KEY]),
             'scopes'     => $scopes,
+            'names'      => !empty($input[Tables::NAMES_KEY]),
             'rate_limit' => self::bounded(
                 $input[Tables::RATE_KEY] ?? null,
                 $before['rate_limit'],
@@ -88,6 +91,7 @@ final class McpSettings
         Config::setConfigurationValues(self::CONTEXT, [
             Tables::ENABLED_KEY => $after['enabled'] ? 1 : 0,
             Tables::SCOPE_KEY   => (string) json_encode($after['scopes']),
+            Tables::NAMES_KEY   => $after['names'] ? 1 : 0,
             Tables::RATE_KEY    => $after['rate_limit'],
             Tables::DAYS_KEY    => $after['token_days'],
         ]);

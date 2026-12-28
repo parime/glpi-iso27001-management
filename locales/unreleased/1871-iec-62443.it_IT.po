@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d requirement updated."
+msgid_plural "%d requirements updated."
+msgstr[0] "%d requisito aggiornato."
+msgstr[1] "%d requisiti aggiornati."
+
+msgid "IEC 62443 requirement"
+msgid_plural "IEC 62443 requirements"
+msgstr[0] "Requisito IEC 62443"
+msgstr[1] "Requisiti IEC 62443"
+
+msgid "The security of your workshops and industrial systems: what the site must organise, and what its systems must be able to do."
+msgstr "La sicurezza delle officine e dei sistemi industriali: ciò che il sito deve organizzare e ciò che i suoi sistemi devono saper fare."
+
+msgid "Follows the IEC 62443 requirements for industrial systems (controllers, supervision, workshop networks) and shows, for each theme, the security level reached compared with the level you aim for."
+msgstr "Segue i requisiti IEC 62443 dei sistemi industriali (controllori, supervisione, reti di officina) e mostra, per ogni tema, il livello di sicurezza raggiunto rispetto a quello desiderato."
+
+msgid "Keep your copy of the standard at hand: this page only shows its numbers and short titles written by the project. Choose a status for each line and save. Click a number to name an owner, set a due date, attach the evidence or justify that the requirement does not apply."
+msgstr "Tenga a portata di mano la sua copia della norma: questa pagina mostra solo i numeri e brevi titoli scritti dal progetto. Scelga lo stato di ogni riga e salvi. Faccia clic su un numero per nominare un responsabile, fissare una scadenza, allegare le prove o giustificare che il requisito non si applica."
+
+msgid "IEC 62443: implementation rate (%)"
+msgstr "IEC 62443: tasso di attuazione (%)"
+
+msgid "Security programme of the site (62443-2-1)"
+msgstr "Programma di sicurezza del sito (62443-2-1)"
+
+msgid "Requirements for the systems (62443-3-3)"
+msgstr "Requisiti per i sistemi (62443-3-3)"
+
+msgid "SL 1: mistakes and accidents"
+msgstr "SL 1: errori e incidenti"
+
+msgid "SL 2: attackers with simple means"
+msgstr "SL 2: attaccanti con mezzi semplici"
+
+msgid "SL 3: skilled attackers who know industrial systems"
+msgstr "SL 3: attaccanti competenti che conoscono i sistemi industriali"
+
+msgid "SL 4: skilled attackers with very large resources"
+msgstr "SL 4: attaccanti competenti con risorse molto ampie"
+
+msgid "To be confirmed"
+msgstr "Da confermare"
+
+msgid "From level"
+msgstr "Dal livello"
+
+msgid "IEC 62443 statement of applicability"
+msgstr "Dichiarazione di applicabilità IEC 62443"
+
+msgid "Open the IEC 62443 register"
+msgstr "Apri il registro IEC 62443"
+
+msgid "The public sources disagree on this level: check it in the standard. The requirement is followed from SL 1."
+msgstr "Le fonti pubbliche non concordano su questo livello: lo verifichi nella norma. Il requisito è seguito da SL 1."
+
+msgid "IEC 62443 is a paid standard, © IEC and ISA. Only its official numbers are used here; titles and mappings are written by this project, which is not affiliated with them. Only the standard is authentic."
+msgstr "La IEC 62443 è una norma a pagamento, © IEC e ISA. Qui sono usati solo i numeri ufficiali; i titoli e le corrispondenze sono scritti da questo progetto, che non è affiliato a esse. Fa fede solo la norma."
+
+msgid "IEC 62443: what each entity follows"
+msgstr "IEC 62443: cosa segue ogni entità"
+
+msgid "Choose the entities that have industrial systems. Their register is created right away; sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered."
+msgstr "Scelga le entità che hanno sistemi industriali. Il loro registro viene creato subito; le sottoentità senza scelta seguono l'entità superiore. Cambiare o togliere una scelta non cancella mai i dati inseriti."
+
+msgid "The level says which attackers the systems must resist. The higher the level, the more requirements there are. Choose it from your risk assessment."
+msgstr "Il livello indica a quali attaccanti devono resistere i sistemi. Più è alto, più requisiti ci sono. Lo scelga in base alla sua analisi dei rischi."
+
+msgid "IEC 62443 register"
+msgstr "Registro IEC 62443"
+
+msgid "Choose what each entity follows"
+msgstr "Scegli cosa segue ogni entità"
+
+msgid "No entity follows IEC 62443 yet. In the plugin configuration, choose the entities that have industrial systems: their register is then created."
+msgstr "Nessuna entità segue ancora la IEC 62443. Nella configurazione del plugin, scelga le entità che hanno sistemi industriali: il loro registro viene allora creato."
+
+msgid "Statement of applicability (PDF)"
+msgstr "Dichiarazione di applicabilità (PDF)"
+
+msgid "%1$d of %2$d implemented"
+msgstr "%1$d di %2$d attuati"
+
+msgid "Level reached: the highest level whose applicable requirements are all implemented, up to the level aimed for. It is an aid based on your answers, not a certification."
+msgstr "Livello raggiunto: il livello più alto i cui requisiti applicabili sono tutti attuati, fino al livello desiderato. È un aiuto basato sulle sue risposte, non una certificazione."
+
+msgid "Level reached: %1$d of %2$d"
+msgstr "Livello raggiunto: %1$d di %2$d"
+
+msgid "Status of requirement %s"
+msgstr "Stato del requisito %s"
+
+msgid "Save all the statuses"
+msgstr "Salva tutti gli stati"
+
+msgid "The entity does not follow this requirement at the moment. It is kept in case the choice changes."
+msgstr "L'entità al momento non segue questo requisito. Viene conservato nel caso in cui la scelta cambi."
+
+msgid "Required when the requirement is not fully applicable. It appears in the statement of applicability."
+msgstr "Obbligatoria quando il requisito non è del tutto applicabile. Compare nella dichiarazione di applicabilità."
+
+msgid "Related controls"
+msgstr "Controlli collegati"
+
+msgid "Back to the IEC 62443 register"
+msgstr "Torna al registro IEC 62443"
+
+msgid "IEC 62443: security of industrial systems"
+msgstr "IEC 62443: sicurezza dei sistemi industriali"
+
+msgid "Each requirement has its own record in the register of the entity. The controls on the right are an indicative mapping to ISO 27001 Annex A."
+msgstr "Ogni requisito ha la propria scheda nel registro dell'entità. I controlli a destra sono una corrispondenza indicativa con l'Allegato A di ISO 27001."
+
+msgid "Industrial systems (workshops, energy, water): a register with one record per requirement of the site programme and of the systems, for the GLPI entities chosen below. Disabled by default."
+msgstr "Sistemi industriali (officine, energia, acqua): un registro con una scheda per ogni requisito del programma del sito e dei sistemi, per le entità GLPI scelte sotto. Disattivato per impostazione predefinita."
+
+msgid "Industries and products"
+msgstr "Settori e prodotti"
