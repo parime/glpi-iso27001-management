@@ -182,6 +182,12 @@ class Iec62443Requirement extends Iec62443RequirementBase
     // Registre et saisie : NationalRegisterTrait, NationalCodeRegisterTrait
     // ------------------------------------------------------------------
 
+    /** Libellé de la colonne du code, dans la recherche. */
+    protected static function codeSearchLabel(): string
+    {
+        return __('Requirement', 'grcmanager');
+    }
+
     protected static function registerRules(): string
     {
         return Rules::class;
@@ -506,7 +512,7 @@ class Iec62443Requirement extends Iec62443RequirementBase
     public function rawSearchOptions()
     {
         $own = [
-            1 => ['code', __('Requirement', 'grcmanager'), 'itemlink'],
+            1 => ['code', self::codeSearchLabel(), 'itemlink'],
             2 => ['id', __('ID'), 'number'],
             5 => ['due_date', __('Due date', 'grcmanager'), 'date'],
             6 => ['comment', __('Notes', 'grcmanager'), 'text'],
