@@ -4,3 +4,6 @@ msgstr ""
 
 msgid "Your profile cannot read GLPI user accounts: ask someone who has this right to carry out this request."
 msgstr "Su perfil no puede leer las cuentas de usuario de GLPI: pida a alguien que tenga este derecho que ejecute esta solicitud."
+
+msgid "Anyone who can read this request can open the attached report."
+msgstr "Toda persona que pueda leer esta solicitud podrá abrir el informe adjunto."

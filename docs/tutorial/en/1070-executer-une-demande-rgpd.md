@@ -10,7 +10,8 @@ request helps to handle it.
    the records of the plugin (policy acknowledgements, training...). Each link opens the details.
 3. **Right of access**: **Attach the report (PDF)** adds to the request, Documents tab, a readable
    report of their data; **Download the data (JSON)** gives the same content for a machine. These
-   files contain personal data: send them only to the person, by a secure channel.
+   files contain personal data: send them only to the person, by a secure channel. Anyone who can
+   read this request can open the attached report.
 4. **Right to erasure** (request of type "Erasure"): **Prepare the anonymization (preview)** shows
    what will be changed and what will be kept, with the reason. Nothing is done at this step. If the
    account comes from a directory (LDAP), remove the person from the directory first.

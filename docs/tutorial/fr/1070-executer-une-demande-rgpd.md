@@ -13,7 +13,8 @@ GLPI** de la demande aide à la traiter.
 3. **Droit d'accès** : **Joindre le rapport (PDF)** ajoute à la demande, onglet Documents, un
    rapport lisible de ses données ; **Télécharger les données (JSON)** donne le même contenu pour une
    machine. Ces fichiers contiennent des données personnelles : ne les envoyez qu'à la personne, par
-   un canal sûr.
+   un canal sûr. Le rapport joint pourra être ouvert par toute personne qui peut lire cette
+   demande.
 4. **Droit à l'effacement** (demande de type « Effacement ») : **Préparer l'anonymisation
    (aperçu)** montre ce qui sera modifié et ce qui sera gardé, avec la raison. Rien n'est fait à
    cette étape. Si le compte vient d'un annuaire (LDAP), retirez d'abord la personne de l'annuaire.
