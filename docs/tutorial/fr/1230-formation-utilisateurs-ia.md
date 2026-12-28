@@ -14,7 +14,7 @@ conforme.
 3. L'onglet affiche le taux de **personnes formées** et, pour chaque formation, combien l'ont suivie. Une
    formation à renouveler, échouée ou non refaite à l'échéance de son cycle ne compte plus. Les personnes
    dispensées ne comptent pas dans le taux.
-4. La liste **Personnes à former** donne les noms et ce qui manque ; **Exporter** en fait un fichier CSV.
+4. La liste **Personnes à former** donne les noms et ce qui manque ; **Exporter en CSV** en fait un fichier.
 5. Cliquez sur **Inscrire** pour ajouter à la formation les personnes qui n'y sont pas. Elles la voient dans
    **Mon espace GRC**. Ouvrez la formation, onglet **Sessions**, pour lancer un cycle : son programme envoie
    les relances.
