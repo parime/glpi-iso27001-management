@@ -802,6 +802,8 @@ function plugin_grcmanager_purge_security_incident_links(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\DataBreach::forgetIncident($item);
     // Issue #1507 (lot 6) : le retour client reste au registre, sans lien vers le ticket supprimé.
     \GlpiPlugin\Grcmanager\CustomerFeedback::forgetTicket($item);
+    // Issue #1899 : la communication de données reste au registre, sans lien vers le ticket supprimé.
+    \GlpiPlugin\Grcmanager\DataDisclosure::forgetTicket($item);
 
     $field = $item instanceof Ticket ? 'tickets_id' : 'plugin_grcmanager_securityincidents_id';
     if ($DB->tableExists(\GlpiPlugin\Grcmanager\SecurityIncidentTicket::TABLE)) {

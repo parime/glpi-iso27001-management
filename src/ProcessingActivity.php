@@ -383,6 +383,8 @@ class ProcessingActivity extends ProcessingActivityBase
         (new Dpia())->deleteByCriteria([Dpia::ACTIVITY_FK => (int) $this->getID()]);
         // Issue #620 : plus citée par le registre des violations (les violations restent).
         DataBreach::forgetActivity((int) $this->getID());
+        // Issue #1899 : ni par celui des communications à des tiers.
+        DataDisclosure::forgetActivity((int) $this->getID());
         AuditLog::record('purge', self::class, (int) $this->getID());
     }
 

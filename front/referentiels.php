@@ -229,6 +229,8 @@ $moduleClasses = [
     'requests'   => DataSubjectRequest::class,
     'incidents'  => PluginGrcmanagerSecurityIncident::class,
     'suppliers'  => SupplierRisk::class,
+    // Issue #1899 : communications de données à des tiers et aux autorités.
+    'disclosures' => \GlpiPlugin\Grcmanager\DataDisclosure::class,
     'risks'      => Risk::class,
     'exercises'  => CrisisExercise::class,
     'audits'     => Audit::class,

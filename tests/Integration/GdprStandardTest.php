@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Config\Block\ActiveStandardsBlock;
 use GlpiPlugin\Grcmanager\Config\Block\PrivacyRegisterActorsBlock;
 use GlpiPlugin\Grcmanager\DataBreach;
+use GlpiPlugin\Grcmanager\DataDisclosure;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Dpia;
 use GlpiPlugin\Grcmanager\Install\Installer;
@@ -51,6 +52,7 @@ final class GdprStandardTest extends GrcmanagerIntegrationTestCase
         Dpia::class,
         TransferAssessment::class,
         SubProcessor::class,
+        DataDisclosure::class,
     ];
 
     /** @var array<string, mixed> */

@@ -233,6 +233,9 @@ function plugin_init_grcmanager(): void
     // réservées au droit du registre des traitements (RestrictedDocument::onDocumentItemAdd()).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\TransferAssessment::class;
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\SubProcessor::class;
+    // Issue #1899 : pièces d'une communication de données (demande de l'autorité, accusé de réception),
+    // réservées au même droit (RestrictedDocument::onDocumentItemAdd()).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\DataDisclosure::class;
     // Echeances de conformite dans le planning GLPI de chaque responsable (lecture seule).
     $CFG_GLPI['planning_types'][] = \GlpiPlugin\Grcmanager\ComplianceEvent::class;
 
@@ -438,6 +441,11 @@ function plugin_init_grcmanager(): void
     // Issue #620 : onglet « Violation de données personnelles » de l'incident qualifié de violation.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\DataBreach::class, [
         'addtabon' => [PluginGrcmanagerSecurityIncident::class],
+    ]);
+    // Issue #1899 : onglet « Communications de données » du ticket (demande d'une autorité), pour les
+    // seuls profils qui ont le droit « Protection des données personnelles ».
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\DataDisclosure::class, [
+        'addtabon' => ['Ticket'],
     ]);
     // Issue #771 : onglet « Contacts officiels » des incidents et des violations de données.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\OfficialContact::class, [
