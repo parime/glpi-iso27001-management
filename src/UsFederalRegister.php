@@ -124,7 +124,7 @@ abstract class UsFederalRegister extends CommonGLPI
     /** @return array<string, mixed>|false */
     public static function getMenuContent()
     {
-        return !static::canView() ? false : [
+        return !static::isFrameworkEnabled() || !static::canView() ? false : [
             'title' => static::getMenuName(),
             'page'  => static::getSearchURL(false),
             'icon'  => static::getIcon(),

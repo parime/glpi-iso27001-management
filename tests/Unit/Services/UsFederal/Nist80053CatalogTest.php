@@ -17,8 +17,6 @@
 
 declare(strict_types=1);
 
-declare(strict_types=1);
-
 namespace GlpiPlugin\Grcmanager\Tests\Services\UsFederal;
 
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalProfileImport;

@@ -41,7 +41,6 @@
                </select>
                <div class="form-hint">{{ __('It depends on the harm a loss of confidentiality, integrity or availability would cause; your customer usually states it. Changing it never deletes an assessment.', 'grcmanager') }}</div>
             </div>
-            {% if us_federal.nist.url != '' %}<p><a class="text-decoration-underline" href="{{ us_federal.nist.url }}">{{ __('Open the register', 'grcmanager') }}</a></p>{% endif %}
          {% endif %}
          {% if us_federal.cmmc is not null %}
             <h3 class="h5 mt-3">CMMC</h3>
@@ -51,8 +50,8 @@
                   {% for value, label in us_federal.cmmc.levels %}<option value="{{ value }}"{% if value == us_federal.cmmc.level %} selected{% endif %}>{{ label }}</option>{% endfor %}
                </select>
             </div>
-            {% if us_federal.cmmc.url != '' %}<p><a class="text-decoration-underline" href="{{ us_federal.cmmc.url }}">{{ __('Open the register', 'grcmanager') }}</a></p>{% endif %}
          {% endif %}
+         <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('The registers are in the GRC menu: Regulations, then Industries and products.', 'grcmanager') }}</p>
          {% if can_edit_config %}<button type="submit" name="update_us_federal" value="1" class="btn btn-primary">{{ __('Save') }}</button>{% endif %}
       </form>
    </div>

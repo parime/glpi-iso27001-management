@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "CMMC requirements"
 msgstr "Wymagania CMMC"
@@ -617,3 +617,6 @@ msgstr "Federalne agencje USA i ich dostawcy: zabezpieczenia poziomu bazowego LO
 
 msgid "Contractors and subcontractors of the US Department of Defense: the CMMC level 1 or 2 requirements, assessed entity by entity, with the level 2 score. GRC certifies nothing. Disabled by default."
 msgstr "Wykonawcy i podwykonawcy Departamentu Obrony USA: wymagania CMMC poziomu 1 lub 2, oceniane dla każdej jednostki, z wynikiem poziomu 2. GRC niczego nie certyfikuje. Domyślnie wyłączone."
+
+msgid "The registers are in the GRC menu: Regulations, then Industries and products."
+msgstr "Rejestry są w menu GRC: Regulacje, a potem Branże i produkty."

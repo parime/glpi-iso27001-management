@@ -612,3 +612,6 @@ msgstr "Agenzie federali statunitensi e loro fornitori: le misure della baseline
 
 msgid "Contractors and subcontractors of the US Department of Defense: the CMMC level 1 or 2 requirements, assessed entity by entity, with the level 2 score. GRC certifies nothing. Disabled by default."
 msgstr "Fornitori e subfornitori del Dipartimento della Difesa degli Stati Uniti: i requisiti del CMMC di livello 1 o 2, valutati entità per entità, con il punteggio del livello 2. GRC non certifica nulla. Disattivato per impostazione predefinita."
+
+msgid "The registers are in the GRC menu: Regulations, then Industries and products."
+msgstr "I registri sono nel menu GRC: Normative, poi Settori e prodotti."

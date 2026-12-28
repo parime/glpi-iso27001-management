@@ -612,3 +612,6 @@ msgstr "US federal agencies and their suppliers: the controls of the LOW, MODERA
 
 msgid "Contractors and subcontractors of the US Department of Defense: the CMMC level 1 or 2 requirements, assessed entity by entity, with the level 2 score. GRC certifies nothing. Disabled by default."
 msgstr "Contractors and subcontractors of the US Department of Defense: the CMMC level 1 or 2 requirements, assessed entity by entity, with the level 2 score. GRC certifies nothing. Disabled by default."
+
+msgid "The registers are in the GRC menu: Regulations, then Industries and products."
+msgstr "The registers are in the GRC menu: Regulations, then Industries and products."

@@ -81,12 +81,10 @@ final class UsFederalBlock extends ConfigBlock
                 'file'       => Nist80053Catalog::CATALOG_FILE,
                 'import_url' => (bool) Session::haveRight(CustomFramework::RIGHTNAME, CREATE)
                     ? CustomFrameworkImportBlock::url() : '',
-                'url'        => Nist80053Register::canView() ? Nist80053Register::getSearchURL() : '',
             ],
             'cmmc'       => !$cmmc ? null : [
                 'level'  => UsFederalConfig::level(),
                 'levels' => CmmcRegister::levelLabels(),
-                'url'    => CmmcRegister::canView() ? CmmcRegister::getSearchURL() : '',
             ],
         ]];
     }
