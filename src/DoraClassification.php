@@ -192,21 +192,25 @@ class DoraClassification extends DoraClassificationBase
     }
 
     /**
-     * Reclassement à notifier : la dernière décision est « non majeur » et une décision « majeur » l'a précédée.
+     * Reclassement à notifier : la dernière décision est « non majeur », et une décision « majeur » l'a
+     * précédée ou une notification DORA a déjà été envoyée à l'autorité (date saisie sur l'incident).
      *
      * @param list<array<string, mixed>> $history
+     * @param array<string, mixed> $fields champs de l'incident
      */
-    public static function isReclassified(array $history): bool
+    public static function isReclassified(array $history, array $fields): bool
     {
         return (self::decisionOf($history)['decision'] ?? '') === Rules::NOT_MAJOR
-            && in_array(Rules::MAJOR, array_column($history, 'decision'), true);
+            && (in_array(Rules::MAJOR, array_column($history, 'decision'), true)
+                || !empty($fields['dora_initial_at']) || !empty($fields['dora_intermediate_at'])
+                || !empty($fields['dora_final_at']));
     }
 
     /** Rapport proposé pour cet incident : le reclassement seulement s'il a eu lieu (écran et export direct). */
-    public static function isReportAvailable(int $incidentsId, string $report): bool
+    public static function isReportAvailable(PluginGrcmanagerSecurityIncident $incident, string $report): bool
     {
-        return DoraIncidentReport::exists($report)
-            && ($report !== 'reclassification' || self::isReclassified(self::history($incidentsId)));
+        return DoraIncidentReport::exists($report) && ($report !== 'reclassification'
+            || self::isReclassified(self::history((int) $incident->getID()), $incident->fields));
     }
 
     /**
@@ -525,7 +529,7 @@ class DoraClassification extends DoraClassificationBase
         $exports = [];
         foreach (DoraClassificationForm::reportLabels($kind) as $report => $label) {
             // Même condition que l'export direct (isReportAvailable()), sur l'historique déjà lu.
-            if ($report !== 'reclassification' || self::isReclassified($history)) {
+            if ($report !== 'reclassification' || self::isReclassified($history, $incident->fields)) {
                 $exports[] = [
                     'label' => $label,
                     'csv'   => self::getExportURL($id, $report, 'csv'),
@@ -554,7 +558,6 @@ class DoraClassification extends DoraClassificationBase
                 && ($answers['critical_access'] ?? '') !== Rules::YES,
             'box_differs'    => $kind === ClassificationAnswers::INCIDENT && $decision !== null
                 && !empty($incident->fields['dora_major']) !== ($decision['decision'] === Rules::MAJOR),
-            'reclass_report' => self::isReclassified($history),
             'reclass_notice' => $kind === ClassificationAnswers::INCIDENT
                 && ($decision['decision'] ?? '') === Rules::NOT_MAJOR
                 && !empty($incident->fields['dora_initial_at']),

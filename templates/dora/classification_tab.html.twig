@@ -138,7 +138,7 @@
           </div>
         {% endif %}
         {% if view.box_differs %}<div class="alert alert-warning" data-dora-box-differs><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('The "Major ICT-related incident (DORA)" box of the incident does not match this decision: it was changed afterwards.', 'grcmanager') }}</div>{% endif %}
-        {% if view.reclass_notice %}<div class="alert alert-warning" data-dora-reclassified><i class="ti ti-mail-exclamation me-1" aria-hidden="true"></i>{{ view.reclass_report ? __('An initial notification was already sent: the authority must be told that the incident is reclassified as non-major (article 5 of Implementing Regulation (EU) 2025/302). The matching report is below.', 'grcmanager') : __('An initial notification was already sent: the authority must be told that the incident is reclassified as non-major (article 5 of Implementing Regulation (EU) 2025/302).', 'grcmanager') }}</div>{% endif %}
+        {% if view.reclass_notice %}<div class="alert alert-warning" data-dora-reclassified><i class="ti ti-mail-exclamation me-1" aria-hidden="true"></i>{{ __('An initial notification was already sent: the authority must be told that the incident is reclassified as non-major (article 5 of Implementing Regulation (EU) 2025/302). The matching report is below.', 'grcmanager') }}</div>{% endif %}
 
         {% if can_edit %}
           <form method="post" action="{{ form_url }}" class="border rounded p-3 mb-3">

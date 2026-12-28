@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Config;
+use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\Delegation;
@@ -163,6 +164,15 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
             $pages[IsmsResources::class]['tab_group']
         );
         $this->assertSectionBarFits();
+        // Les obligations partagent l'onglet des exigences ; la page de confiance les suit toujours.
+        $this->assertSame(
+            $pages[IsmsRequirement::class]['tab_group'],
+            $pages[ComplianceObligation::class]['tab_group']
+        );
+        $this->assertGreaterThan(
+            array_search(ComplianceObligation::class, $keys, true),
+            array_search(TrustCenter::class, $keys, true)
+        );
         // Les décisions déléguées suivent la matrice et son approbation, avant le plan de communication.
         $this->assertSame($pages[ResponsibilityActivity::class]['tab_group'], $pages[Delegation::class]['tab_group']);
         $this->assertGreaterThan(

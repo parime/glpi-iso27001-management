@@ -1,6 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "An initial notification was already sent: the authority must be told that the incident is reclassified as non-major (article 5 of Implementing Regulation (EU) 2025/302)."
-msgstr "Ya se envió una notificación inicial: hay que comunicar a la autoridad que el incidente se ha reclasificado como no grave (artículo 5 del Reglamento de Ejecución (UE) 2025/302)."

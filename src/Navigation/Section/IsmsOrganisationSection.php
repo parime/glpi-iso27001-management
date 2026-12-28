@@ -105,7 +105,12 @@ final class IsmsOrganisationSection extends AbstractSection
                 'tab_group'      => IsmsCommunication::tabGroup(),
                 'tab_group_icon' => IsmsCommunication::getIcon(),
             ],
-            ComplianceObligation::class,
+            // Exigences à respecter, elles aussi : dans l'onglet « Exigences et périmètre », à leur place dans la
+            // liste (la page de confiance se place après elles).
+            ComplianceObligation::class => [
+                'tab_group'      => IsmsScope::tabGroup(),
+                'tab_group_icon' => 'ti ti-list-check',
+            ],
         ];
     }
 }
