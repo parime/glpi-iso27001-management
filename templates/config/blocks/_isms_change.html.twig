@@ -27,7 +27,7 @@
     </h2>
     <p class="text-muted">
       {{ __('The people who approve the changes to the management system (new site, reorganisation, change of hosting provider...). They are notified of each proposed change and only they can approve it. Without approvers, anyone who can edit the register approves, except the requester. The requester never approves their own change.', 'grcmanager') }}
-      <a href="{{ d.list_url }}">{{ __('Open the ISMS changes', 'grcmanager') }}</a>
+      {{ __('The changes themselves are managed in GRC & Compliance > Nonconformities and improvement > ISMS changes.', 'grcmanager') }}
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

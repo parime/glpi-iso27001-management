@@ -211,8 +211,8 @@ msgstr "Tylko osoby, które mogą edytować rejestry \"Niezgodności i doskonale
 msgid "Only the approvers set in the configuration of GRC Manager can approve a change."
 msgstr "Tylko zatwierdzający ustawieni w konfiguracji GRC Manager mogą zatwierdzić zmianę."
 
-msgid "Open the ISMS changes"
-msgstr "Otwórz zmiany SZBI"
+msgid "The changes themselves are managed in GRC & Compliance > Nonconformities and improvement > ISMS changes."
+msgstr "Same zmiany są zarządzane w GRC i zgodność > Niezgodności i doskonalenie > Zmiany SZBI."
 
 msgid "Optional: the GLPI change or project that carries the technical work. GLPI changes are not copied here."
 msgstr "Opcjonalnie: zmiana lub projekt GLPI obejmujący prace techniczne. Zmiany GLPI nie są tu kopiowane."

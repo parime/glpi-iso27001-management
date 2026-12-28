@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Change;
+use GlpiPlugin\Grcmanager\Config\Block\IsmsChangeBlock;
 use GlpiPlugin\Grcmanager\Feature\IsmsChangeFeature;
 use GlpiPlugin\Grcmanager\Install\IsmsChangeTables;
 use GlpiPlugin\Grcmanager\IsmsChange;
@@ -224,6 +225,18 @@ final class IsmsChangeTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($change->approve(true, ''));
         IsmsChangeConfig::save([]);
         $this->assertSame([], IsmsChangeConfig::approvers());
+    }
+
+    /** La liste des réglages reprend les approbateurs enregistrés : un enregistrement ne les efface pas. */
+    public function testTheSettingsListKeepsTheSavedApprovers(): void
+    {
+        $chosen = $this->createTestUser('Smsi', 'Regle1864');
+        IsmsChangeConfig::save([$chosen]);
+        $option = '/<option\b(?=[^>]*\bvalue=["\']' . $chosen . '["\'])(?=[^>]*\bselected\b)/';
+        $dropdown = static fn (): string => (string) IsmsChangeBlock::data()['isms_change']['user_dropdown'];
+        $this->assertMatchesRegularExpression($option, $dropdown());
+        IsmsChangeConfig::save([]);
+        $this->assertDoesNotMatchRegularExpression($option, $dropdown());
     }
 
     public function testLinksAreCheckedAndTheFormsRender(): void

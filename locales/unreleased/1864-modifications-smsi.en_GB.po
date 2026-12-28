@@ -208,8 +208,8 @@ msgstr "Only people who can edit the \"Nonconformities and improvement\" registe
 msgid "Only the approvers set in the configuration of GRC Manager can approve a change."
 msgstr "Only the approvers set in the configuration of GRC Manager can approve a change."
 
-msgid "Open the ISMS changes"
-msgstr "Open the ISMS changes"
+msgid "The changes themselves are managed in GRC & Compliance > Nonconformities and improvement > ISMS changes."
+msgstr "The changes themselves are managed in GRC & Compliance > Nonconformities and improvement > ISMS changes."
 
 msgid "Optional: the GLPI change or project that carries the technical work. GLPI changes are not copied here."
 msgstr "Optional: the GLPI change or project that carries the technical work. GLPI changes are not copied here."

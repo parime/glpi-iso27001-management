@@ -208,8 +208,8 @@ msgstr "Seules les personnes qui peuvent modifier les registres « Non-conformit
 msgid "Only the approvers set in the configuration of GRC Manager can approve a change."
 msgstr "Seuls les approbateurs réglés dans la configuration de GRC Manager peuvent approuver une modification."
 
-msgid "Open the ISMS changes"
-msgstr "Ouvrir les modifications du SMSI"
+msgid "The changes themselves are managed in GRC & Compliance > Nonconformities and improvement > ISMS changes."
+msgstr "Les modifications elles-mêmes se gèrent dans GRC & Conformité > Non-conformités et amélioration > Modifications du SMSI."
 
 msgid "Optional: the GLPI change or project that carries the technical work. GLPI changes are not copied here."
 msgstr "Facultatif : le changement ou le projet GLPI qui porte le travail technique. Les changements GLPI ne sont pas recopiés ici."

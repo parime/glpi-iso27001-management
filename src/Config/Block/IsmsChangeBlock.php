@@ -58,10 +58,10 @@ final class IsmsChangeBlock extends ConfigBlock
         return [
             'isms_change' => [
                 'approvers'     => array_map('getUserName', IsmsChangeConfig::approvers()),
-                'list_url'      => IsmsChange::getSearchURL(),
                 'user_dropdown' => \User::dropdown([
                     'name'     => 'isms_change_approvers[]',
-                    'values'   => IsmsChangeConfig::approvers(),
+                    // Liste multiple : User::dropdown() lit « value » (un tableau), pas « values ».
+                    'value'    => IsmsChangeConfig::approvers(),
                     'multiple' => true,
                     'right'    => IsmsChange::RIGHTNAME,
                     'width'    => '100%',
