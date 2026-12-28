@@ -1,0 +1,179 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "IEC 62443 zone or conduit"
+msgid_plural "IEC 62443 zones and conduits"
+msgstr[0] "Zona o condotto IEC 62443"
+msgstr[1] "Zone e condotti IEC 62443"
+
+msgid "%d zone or conduit does not reach the level aimed for."
+msgid_plural "%d zones or conduits do not reach the level aimed for."
+msgstr[0] "%d zona o condotto non raggiunge il livello previsto."
+msgstr[1] "%d zone o condotti non raggiungono il livello previsto."
+
+msgid "Conduit"
+msgstr "Condotto"
+
+msgid "SL 0: nothing required"
+msgstr "SL 0: nulla di richiesto"
+
+msgid "Give a name to the zone or conduit."
+msgstr "Dare un nome alla zona o al condotto."
+
+msgid "A conduit links two different zones: choose both."
+msgstr "Un condotto collega due zone diverse: sceglierle entrambe."
+
+msgid "This zone is linked by a conduit: delete the conduit or change its zones first."
+msgstr "Questa zona è collegata da un condotto: eliminare prima il condotto o cambiarne le zone."
+
+msgid "Security level not reached: %s (IEC 62443)"
+msgstr "Livello di sicurezza non raggiunto: %s (IEC 62443)"
+
+msgid "%1$s %2$s: level reached %3$d, level aimed for %4$d"
+msgstr "%1$s %2$s: livello raggiunto %3$d, livello previsto %4$d"
+
+msgid "Devices"
+msgstr "Dispositivi"
+
+msgid "Divides an industrial site into zones (devices with the same security needs) and conduits (the links between two zones), and shows where the security level aimed for is not reached yet."
+msgstr "Divide un sito industriale in zone (dispositivi con le stesse esigenze di sicurezza) e condotti (collegamenti tra due zone) e mostra dove il livello di sicurezza previsto non è ancora raggiunto."
+
+msgid "Create your zones first, then the conduits between them. For each one, give the level aimed for and the level reached on the seven themes, and attach its devices. The Gaps tab then lists what to look at and lets you create the risk. No level changes by itself."
+msgstr "Creare prima le zone, poi i condotti che le collegano. Per ciascuno indicare il livello previsto e il livello raggiunto sui sette temi e associare i dispositivi. La scheda degli scostamenti elenca poi cosa verificare e consente di creare il rischio. Nessun livello cambia da solo."
+
+msgid "Choose a device that is not in this zone yet."
+msgstr "Scegliere un dispositivo non ancora presente in questa zona."
+
+msgid "Linked industrial zones"
+msgstr "Zone industriali collegate"
+
+msgid "The risk also appears in the Risks tab of each linked zone or conduit."
+msgstr "Il rischio compare anche nella scheda Rischi di ogni zona o condotto collegato."
+
+msgid "Zones and conduits"
+msgstr "Zone e condotti"
+
+msgid "Each column FR 1 to FR 7 shows the level reached / the level aimed for, from 0 to 4. A dash means that no level is aimed for."
+msgstr "Ogni colonna da FR 1 a FR 7 mostra il livello raggiunto / il livello previsto, da 0 a 4. Un trattino significa che non è previsto alcun livello."
+
+msgid "Protections in place"
+msgstr "Protezioni in atto"
+
+msgid "Only the first %d records are shown."
+msgstr "Sono mostrate solo le prime %d schede."
+
+msgid "IEC 62443 views"
+msgstr "Viste IEC 62443"
+
+msgid "Level aimed for not reached"
+msgstr "Livello previsto non raggiunto"
+
+msgid "Level aimed for reached"
+msgstr "Livello previsto raggiunto"
+
+msgid "No level aimed for"
+msgstr "Nessun livello previsto"
+
+msgid "Add a conduit"
+msgstr "Aggiungi un condotto"
+
+msgid "No zone yet. Start with a simple division, for example: office network, workshop supervision, production line controllers."
+msgstr "Nessuna zona per ora. Iniziare con una divisione semplice, ad esempio: rete degli uffici, supervisione dell'officina, controllori della linea di produzione."
+
+msgid "Zones"
+msgstr "Zone"
+
+msgid "Conduits"
+msgstr "Condotti"
+
+msgid "No zone."
+msgstr "Nessuna zona."
+
+msgid "No conduit. Add one for each link between two zones."
+msgstr "Nessun condotto. Aggiungerne uno per ogni collegamento tra due zone."
+
+msgid "Linked zones"
+msgstr "Zone collegate"
+
+msgid "Protections"
+msgstr "Protezioni"
+
+msgid "Attached"
+msgstr "Associati"
+
+msgid "No device"
+msgstr "Nessun dispositivo"
+
+msgid "Back to zones and conduits"
+msgstr "Torna a zone e condotti"
+
+msgid "Devices with the same security needs, e.g. \"Bottling line controllers\"."
+msgstr "Dispositivi con le stesse esigenze di sicurezza, ad esempio «Controllori della linea di imbottigliamento»."
+
+msgid "The link between two zones, e.g. \"Supervision to controllers\"."
+msgstr "Il collegamento tra due zone, ad esempio «Supervisione verso controllori»."
+
+msgid "First zone"
+msgstr "Prima zona"
+
+msgid "Second zone"
+msgstr "Seconda zona"
+
+msgid "What protects the zone: locked cabinet, named accounts, controlled USB sticks..."
+msgstr "Ciò che protegge la zona: armadio chiuso a chiave, account nominativi, chiavette USB controllate..."
+
+msgid "What filters the link: firewall, allowed protocols, one-way gateway, supervised remote maintenance..."
+msgstr "Ciò che filtra il collegamento: firewall, protocolli consentiti, gateway unidirezionale, telemanutenzione sorvegliata..."
+
+msgid "Security levels"
+msgstr "Livelli di sicurezza"
+
+msgid "For each theme, choose the level aimed for from your risk assessment, then the level reached today. SL 1 covers mistakes, SL 4 the strongest attackers."
+msgstr "Per ogni tema scegliere il livello previsto in base alla valutazione dei rischi, poi il livello raggiunto oggi. SL 1 copre gli errori, SL 4 gli attaccanti più forti."
+
+msgid "Level aimed for"
+msgstr "Livello previsto"
+
+msgid "Level reached"
+msgstr "Livello raggiunto"
+
+msgid "Conduits of this zone"
+msgstr "Condotti di questa zona"
+
+msgid "Every level aimed for is reached."
+msgstr "Tutti i livelli previsti sono raggiunti."
+
+msgid "Choose the levels aimed for in the main tab: the gaps then appear here."
+msgstr "Scegliere i livelli previsti nella scheda principale: gli scostamenti compaiono poi qui."
+
+msgid "The entity of this zone does not follow IEC 62443: the requirements to look at cannot be listed."
+msgstr "L'entità di questa zona non segue la IEC 62443: i requisiti da verificare non possono essere elencati."
+
+msgid "The register has no requirement left to implement between these two levels. Check the level reached, or what is specific to this zone."
+msgstr "Il registro non ha più requisiti da attuare tra questi due livelli. Verificare il livello raggiunto o ciò che è specifico di questa zona."
+
+msgid "Requirements of the register to look at"
+msgstr "Requisiti del registro da verificare"
+
+msgid "No risk is linked yet: the gap is not explained by the risk register."
+msgstr "Nessun rischio ancora collegato: lo scostamento non è spiegato dal registro dei rischi."
+
+msgid "Create the risk of this gap"
+msgstr "Crea il rischio di questo scostamento"
+
+msgid "To link a risk that already exists, open it and choose this zone or conduit in its form."
+msgstr "Per collegare un rischio già esistente, aprirlo e scegliere questa zona o questo condotto nella sua scheda."
+
+msgid "Devices of this zone or conduit: controllers, workstations, network devices. A controller is usually recorded in GLPI as a device (peripheral) or as an asset type of your own."
+msgstr "Dispositivi di questa zona o di questo condotto: controllori, postazioni, apparati di rete. Un controllore è di solito registrato in GLPI come periferica o come tipo di asset personalizzato."
+
+msgid "No device to show."
+msgstr "Nessun dispositivo da mostrare."
+
+msgid "Also in"
+msgstr "Anche in"
+
+msgid "Some devices are not shown: you do not have the right to see them."
+msgstr "Alcuni dispositivi non sono mostrati: non si ha il diritto di vederli."

@@ -307,9 +307,10 @@ class Iec62443Zone extends Iec62443ZoneBase
             $line = self::present($row);
             $overview['gaps'] += (int) ($line['state'] === Rules::STATE_GAP);
             if (Rules::kind($row['kind']) === Rules::KIND_CONDUIT) {
-                $overview['conduits'][] = $line + [
-                    'ends' => array_map(static fn (string $field): array => self::endOf((int) $row[$field]), self::ENDS),
-                ];
+                $overview['conduits'][] = $line + ['ends' => array_map(
+                    static fn (string $field): array => self::endOf((int) $row[$field]),
+                    self::ENDS
+                )];
             } else {
                 $overview['zones'][] = $line + ['has_items' => in_array($line['id'], $equipped, true)];
             }

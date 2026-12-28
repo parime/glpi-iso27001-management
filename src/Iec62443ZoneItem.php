@@ -38,7 +38,7 @@ final class Iec62443ZoneItem extends CommonGLPI
 
     public static function getTypeName($nb = 0)
     {
-        return _n('Device', 'Devices', $nb, 'grcmanager');
+        return __('Devices', 'grcmanager');
     }
 
     public static function getIcon()

@@ -35,7 +35,9 @@ PageHelp::show('iec62443zone');
 
 $twig = TemplateRenderer::getInstance();
 $twig->display('@grcmanager/_iec62443_views.html.twig', [
-    'active' => 'zones', 'register_url' => Iec62443Requirement::getSearchURL(), 'zones_url' => Iec62443Zone::getSearchURL(),
+    'active'       => 'zones',
+    'register_url' => Iec62443Requirement::getSearchURL(),
+    'zones_url'    => Iec62443Zone::getSearchURL(),
 ]);
 $twig->display('@grcmanager/iec62443_zones.html.twig', Iec62443Zone::overview() + [
     'can_create' => Iec62443Zone::canCreate(),
