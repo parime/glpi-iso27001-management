@@ -168,6 +168,14 @@ final class ConsistencyRules
         'operating_procedure_uncovered'        => [
             'area' => 'operations', 'clause' => 'A.5.37', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
         ],
+        // Issue #1892 : système d'IA approuvé sans version de modèle validée ; jeu de données personnelles
+        // sans traitement lié.
+        'aisystem_model_not_validated'         => [
+            'area' => 'operations', 'clause' => 'A.8.29', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
+        ],
+        'aidataset_without_processing'         => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_HIGH, 'threshold' => null,
+        ],
     ];
 
     /** Statuts de non-conformité close (voir Nonconformity::CLOSED_STATUSES). */

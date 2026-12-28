@@ -382,8 +382,16 @@ class AiSystem extends AiSystemBase
                 (string) ($this->fields['risk_category'] ?? '')
             ) : null,
         ]);
+        // Issue #1892 : modèles et jeux de données du système, sous la fiche (sans onglet de plus).
+        AiSystemResource::showForSystem($this);
 
         return true;
+    }
+
+    /** Issue #1892 : les liens vers les modèles et jeux de données partent avec le système. */
+    public function cleanDBonPurge()
+    {
+        AiSystemResource::forgetSystem((int) $this->getID());
     }
 
     /**

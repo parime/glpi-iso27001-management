@@ -44,7 +44,10 @@ final class Iso42001CatalogDefaults
     ];
 
     /** Modules du plugin qu'un groupe peut citer (liens résolus par front/referentiels.php). */
-    public const MODULES = ['riskcatalog', 'risks', 'dpia', 'processing', 'incidents', 'suppliers', 'aitools'];
+    public const MODULES = [
+        'riskcatalog', 'risks', 'dpia', 'processing', 'incidents', 'suppliers', 'aitools',
+        'aimodels', 'aidatasets',
+    ];
 
     /**
      * Groupe de l'Annexe A => thème, objet résumé par ce projet (fr, en), mesures de l'Annexe A
@@ -76,7 +79,7 @@ final class Iso42001CatalogDefaults
                 . 'et compétences.',
             'en'      => 'List the resources of each AI system: data, tools, computing power and skills.',
             'annex_a' => ['A.5.9', 'A.6.3'],
-            'modules' => ['aitools'],
+            'modules' => ['aitools', 'aimodels', 'aidatasets'],
         ],
         'A.5' => [
             'theme'   => 'system',
@@ -93,14 +96,14 @@ final class Iso42001CatalogDefaults
             'en'      => 'Control the life cycle: requirements, design, verification, deployment, monitoring '
                 . 'in operation, documentation and logs.',
             'annex_a' => ['A.8.25', 'A.8.27', 'A.8.29', 'A.8.32', 'A.8.15', 'A.8.16'],
-            'modules' => ['risks'],
+            'modules' => ['risks', 'aimodels'],
         ],
         'A.7' => [
             'theme'   => 'system',
             'fr'      => 'Maîtriser les données de l\'IA : origine, qualité, préparation et traçabilité.',
             'en'      => 'Control the data of AI: origin, quality, preparation and traceability.',
             'annex_a' => ['A.5.12', 'A.5.33', 'A.5.34'],
-            'modules' => ['processing'],
+            'modules' => ['processing', 'aidatasets'],
         ],
         'A.8' => [
             'theme'   => 'use',

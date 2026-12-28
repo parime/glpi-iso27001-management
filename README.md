@@ -130,6 +130,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   modèle téléchargeable, avec le rapport des lignes rejetées. Activable comme les autres, mesuré par
   les mesures de l'Annexe A citées, auto-évaluation par exigence ; une nouvelle version du fichier
   le met à jour sans perdre les statuts saisis.
+- **Modèles et jeux de données des systèmes d'IA (ISO/IEC 42001)** : provenance, licence, versions,
+  vérifications et validations conservées sans modification possible, contrôles de qualité et de biais, lien
+  vers le registre des traitements ; un même modèle ou jeu de données sert à plusieurs systèmes.
 - **Sécurité des systèmes d'IA (ISO/IEC 27090:2026)** : sections de la norme reliées à l'Annexe A,
   et risques types d'IA (services d'IA publics, injection de prompt, fuite de données, chaîne
   d'approvisionnement, empoisonnement, vol de modèle, systèmes non inventoriés) à importer dans le

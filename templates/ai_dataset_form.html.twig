@@ -1,0 +1,81 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1892 : fiche d'un jeu de données d'IA : ce qui manque, provenance, données personnelles, contrôles. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if gaps is not empty %}
+      <div class="col-12 mb-3" id="grc-ai-dataset-gaps">
+         <i class="ti ti-alert-circle text-warning me-1" aria-hidden="true"></i>{{ __('To complete:', 'grcmanager') }}
+         {% for gap in gaps %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ gap }}</span>{% endfor %}
+      </div>
+   {% endif %}
+   {{ fields.textField('name', item.fields['name'], __('Name'), {'required': true}) }}
+   {{ fields.textField('version', item.fields['version'], __('Version'), {
+      'add_field_html': hints.hint(__('Number or date of the extract. Its changes are kept in the history.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Owner', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-route me-1" aria-hidden="true"></i>{{ __('Provenance', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownArrayField('origin', item.fields['origin'], origins, __('Origin', 'grcmanager')) }}
+   {% if shown.suppliers_id %}
+      {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], _n('Supplier', 'Suppliers', 1), {
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+   {{ fields.textareaField('provenance', item.fields['provenance'], __('Provenance', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Where the data comes from, when it was collected, what was changed since (cleaning, sorting, labelling) and by whom.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-user-shield me-1" aria-hidden="true"></i>{{ __('Personal data', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownArrayField('personal_data', item.fields['personal_data'], personal, __('Contains personal data', 'grcmanager')) }}
+   {% if shown.plugin_grcmanager_processingactivities_id %}
+      {{ fields.dropdownArrayField('plugin_grcmanager_processingactivities_id', item.fields['plugin_grcmanager_processingactivities_id'], processing, __('Processing activity (GDPR)', 'grcmanager'), {
+         'add_field_html': hints.hint(__('The legal basis is read from this activity, never entered twice.', 'grcmanager')),
+      }) }}
+      {% if processing_url %}
+         <div class="col-12 mb-2" id="grc-ai-dataset-processing">
+            <i class="ti ti-shield-lock me-1" aria-hidden="true"></i><a class="text-decoration-underline" href="{{ processing_url }}">{{ processing_name }}</a>
+            <span class="badge {{ processing_basis ? 'bg-blue-subtle text-blue-emphasis' : 'bg-warning-subtle text-warning-emphasis' }} ms-1">{{ processing_basis ?: __('No legal basis', 'grcmanager') }}</span>
+         </div>
+      {% endif %}
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-checkup-list me-1" aria-hidden="true"></i>{{ __('Checks done', 'grcmanager') }}</h4>
+      <p class="text-muted mb-0">{{ __('Write down only what was really checked, with its date. Attach the reports in the Documents tab.', 'grcmanager') }}</p>
+   </div>
+   {{ fields.textareaField('quality_checks', item.fields['quality_checks'], __('Quality checks done', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('E.g. duplicates, missing values, wrong labels, data out of date: method and result.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('quality_date', item.fields['quality_date'], __('Last quality check', 'grcmanager')) }}
+   {{ fields.textareaField('bias_checks', item.fields['bias_checks'], __('Bias checks done', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Which groups or cases are missing or over-represented, and what was done about it.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('bias_date', item.fields['bias_date'], __('Last bias check', 'grcmanager')) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
+{% endblock %}
