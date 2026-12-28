@@ -20,4 +20,5 @@ L'historique de la demande indique « Simon Suppleant pour le compte de Vera Val
 
 L'auteur de la demande ne la valide jamais, même comme suppléant ou pour le compte d'un absent, et
 une même personne ne tranche pas deux étapes, en son nom ou par délégation. Chaque décision du
-suppléant figure aussi dans la page **Décisions déléguées** et dans le journal d'audit du plugin.
+suppléant figure aussi dans la page **Organisation du SMSI > Responsabilités > Décisions déléguées**
+et dans le journal d'audit du plugin.

@@ -20,6 +20,5 @@ rapport de la revue indiquent « Paul Test pour le compte de Marie Exemple ».
 
 Le suppléant ne voit rien d'autre, ne décide jamais de son propre compte et ne répond pas pour
 l'absent à une version qu'il approuve lui-même. À la fin de l'absence, les décisions disparaissent
-de son espace. La page **Décisions déléguées** (lien depuis l'encadré de la configuration) liste
-chaque décision prise par un suppléant, avec la période d'absence déclarée : une preuve à montrer
-en audit.
+de son espace. La page **Organisation du SMSI > Responsabilités > Décisions déléguées** liste chaque
+décision prise par un suppléant, avec la période d'absence déclarée : une preuve à montrer en audit.

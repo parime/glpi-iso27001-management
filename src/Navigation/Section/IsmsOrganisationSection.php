@@ -92,8 +92,13 @@ final class IsmsOrganisationSection extends AbstractSection
                 'tab_group'      => ResponsibilityVersion::tabGroup(),
                 'tab_group_icon' => 'ti ti-users-group',
             ],
-            // Issue #618 : décisions prises par un suppléant pendant l'absence du titulaire.
-            Delegation::class,
+            // Issue #618 : décisions prises par un suppléant pendant l'absence du titulaire. Repliées avec
+            // les responsabilités : la barre garde 7 onglets, page principale comprise, même avec le
+            // centre de confiance et les alertes internes.
+            Delegation::class => [
+                'tab_group'      => ResponsibilityVersion::tabGroup(),
+                'tab_group_icon' => 'ti ti-users-group',
+            ],
             // Issue #771 : registre des contacts officiels (A.5.5, A.5.6).
             // Issue #1866 : repliés avec le plan de communication (IsmsCommunicationFeature).
             OfficialContact::class => [

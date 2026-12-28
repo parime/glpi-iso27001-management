@@ -20,6 +20,6 @@ review report show "Paul Test on behalf of Marie Exemple".
 
 The substitute sees nothing else, never decides on their own account and does not answer for the
 absent person on a version they approve themselves. At the end of the absence, the decisions
-disappear from their space. The **Delegated decisions** page (link from the configuration box)
+disappear from their space. The **ISMS organisation > Responsibilities > Delegated decisions** page
 lists each decision taken by a substitute, with the declared absence period: evidence to show in
 an audit.

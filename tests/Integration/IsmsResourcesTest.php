@@ -19,18 +19,23 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use Config;
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Control;
+use GlpiPlugin\Grcmanager\Delegation;
 use GlpiPlugin\Grcmanager\Feature\ControlEvidenceProvider;
 use GlpiPlugin\Grcmanager\Feature\FeatureRegistry;
 use GlpiPlugin\Grcmanager\Feature\IsmsResourceFeature;
 use GlpiPlugin\Grcmanager\Install\IsmsResourceTables as Tables;
+use GlpiPlugin\Grcmanager\IsmsCommunication;
 use GlpiPlugin\Grcmanager\IsmsRequirement;
 use GlpiPlugin\Grcmanager\IsmsResources;
 use GlpiPlugin\Grcmanager\IsmsResourceTab;
 use GlpiPlugin\Grcmanager\ManagementReview;
 use GlpiPlugin\Grcmanager\ManagementReviewDossier;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
+use GlpiPlugin\Grcmanager\ResponsibilityActivity;
+use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskFinancialEstimate;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
@@ -38,6 +43,9 @@ use GlpiPlugin\Grcmanager\RiskTreatmentItem;
 use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsResourceSettings;
 use GlpiPlugin\Grcmanager\Services\Risk\FinancialEstimateSettings;
+use GlpiPlugin\Grcmanager\TrustCenter;
+use GlpiPlugin\Grcmanager\WhistleblowChannel;
+use GlpiPlugin\Grcmanager\WhistleblowReport;
 
 /**
  * Issue #1865 : ressources du SMSI (7.1). Les montants utilisés (77 123...) sont choisis pour être
@@ -154,7 +162,17 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
             $pages[IsmsRequirement::class]['tab_group'],
             $pages[IsmsResources::class]['tab_group']
         );
-        $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(ContextItem::class));
+        $this->assertSectionBarFits();
+        // Les décisions déléguées suivent la matrice et son approbation, avant le plan de communication.
+        $this->assertSame($pages[ResponsibilityActivity::class]['tab_group'], $pages[Delegation::class]['tab_group']);
+        $this->assertGreaterThan(
+            array_search(ResponsibilityVersion::MENU_KEY, $keys, true),
+            array_search(Delegation::class, $keys, true)
+        );
+        $this->assertGreaterThan(
+            array_search(Delegation::class, $keys, true),
+            array_search(IsmsCommunication::class, $keys, true)
+        );
         $this->assertSame(
             IsmsResources::getSearchURL(),
             IsmsRequirement::getLinkedModule('7.1')['url'] ?? null
@@ -471,5 +489,26 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
             self::YEAR,
             IsmsResources::actionYear(['due_date' => self::YEAR . '-02-10'], ['fiscal_year' => self::YEAR])
         );
+    }
+
+    /**
+     * Barre de la rubrique, page principale comprise, avec le centre de confiance et les alertes
+     * internes activés : 7 onglets au plus.
+     */
+    private function assertSectionBarFits(): void
+    {
+        $keys = [TrustCenter::ENABLED_KEY, WhistleblowChannel::ENABLED_KEY];
+        $saved = Config::getConfigurationValues(TrustCenter::CONFIG_CONTEXT, $keys) + array_fill_keys($keys, 0);
+        try {
+            Config::setConfigurationValues(TrustCenter::CONFIG_CONTEXT, array_fill_keys($keys, 1));
+            Sections::reset();
+            $pages = Sections::pages(ContextItem::class);
+            $this->assertTrue($pages[TrustCenter::class]['active']);
+            $this->assertTrue($pages[WhistleblowReport::class]['active']);
+            $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(ContextItem::class) + 1);
+        } finally {
+            Config::setConfigurationValues(TrustCenter::CONFIG_CONTEXT, $saved);
+            Sections::reset();
+        }
     }
 }
