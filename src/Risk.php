@@ -1037,7 +1037,9 @@ class Risk extends RiskBase
             // Issue #885 : modification de cotation soumise à validation.
             + RiskRatingRequest::formData($this, $isNew)
             // Issue #1444 : cotation résiduelle proposée et alerte « mesure en échec ».
-            + RiskResidualSuggestion::formData($this, $isNew));
+            + RiskResidualSuggestion::formData($this, $isNew)
+            // Issue #1904 : dernier calcul par une méthode de cotation (CVSS, OWASP, DREAD).
+            + RiskScoringMethod::formData($this, $isNew));
 
         // Issue #31 : le plan de traitement est un vrai enfant (ajout, statut, suppression par
         // ligne) qui poste vers front/risktreatmentaction.form.php, donc hors du formulaire du risque.
@@ -1656,6 +1658,8 @@ class Risk extends RiskBase
         RiskReview::forgetRisk((int) $this->fields['id']);
         // Issue #885 : ni ses demandes de modification de cotation.
         RiskRatingRequest::forgetRisk((int) $this->fields['id']);
+        // Issue #1904 : ni ses calculs par une méthode de cotation.
+        RiskScoringMethod::forgetRisk((int) $this->fields['id']);
         // Issue #608 : ni cité par le contexte de l'organisation.
         ContextItem::forgetLinkedItem($this);
     }

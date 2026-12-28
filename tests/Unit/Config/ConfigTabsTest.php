@@ -103,8 +103,9 @@ final class ConfigTabsTest extends TestCase
                 // Issue #1183 : simulation de Monte-Carlo, après l'estimation financière.
                 // Issue #885 : validation des modifications de cotation, juste après la matrice.
                 // Issue #1444 : cotation résiduelle proposée, après la validation.
-                'RiskMatrix', 'RiskRatingApproval', 'RiskResidualSuggestion', 'LossCriteria', 'FinancialEstimate',
-                'MonteCarlo',
+                'RiskMatrix', 'RiskRatingApproval', 'RiskResidualSuggestion',
+                // Issue #1904 : méthodes de cotation, après la cotation résiduelle proposée.
+                'RiskScoringMethod', 'LossCriteria', 'FinancialEstimate', 'MonteCarlo',
                 'RiskAppetite', 'RiskTaxonomy',
                 'KriAlert',
                 // Issue #1867 : criticité inhérente des fournisseurs.

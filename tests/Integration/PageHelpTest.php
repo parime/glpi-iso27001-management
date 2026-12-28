@@ -54,6 +54,8 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
         'serviceassurance' => 'src/ServiceAssurance.php',
         // Onglet « Référence normalisée » d'un indicateur énergétique (#1902).
         'energynormalisation' => 'src/EnergyNormalisation.php',
+        // Méthodes de cotation, ouvertes depuis la fiche du risque (#1904).
+        'riskscoringmethod' => 'front/riskscoringmethod.form.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void
