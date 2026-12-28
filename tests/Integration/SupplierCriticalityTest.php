@@ -323,6 +323,11 @@ final class SupplierCriticalityTest extends GrcmanagerIntegrationTestCase
         $certification->getFromDB($id);
         $this->assertSame($supplier->getID(), (int) $certification->fields['suppliers_id']);
         $this->assertSame('N1', $certification->fields['number']);
+        // Un formulaire ne peut pas se faire passer pour le plugin.
+        $certification->update(['id' => $id, 'tickets_id' => 5, '_grc_internal' => true, 'number' => 'N2']);
+        $certification->getFromDB($id);
+        $this->assertSame(0, (int) $certification->fields['tickets_id']);
+        $this->assertSame('N2', $certification->fields['number']);
     }
 
     public function testOneRenewalTicketPerDateWithTheEvidenceTask(): void

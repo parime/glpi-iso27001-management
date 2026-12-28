@@ -54,6 +54,9 @@ class SupplierCertification extends SupplierCertificationBase
 {
     public const RIGHTNAME = SupplierRisk::RIGHTNAME;
 
+    /** Mise à jour décidée par le plugin en cours : voir updateInternally(). */
+    private bool $internalUpdate = false;
+
     /** Table de l'issue #1813, lue seulement si elle est installée. */
     private const SECNUMCLOUD_TABLE = 'glpi_plugin_grcmanager_suppliersecnumclouds';
 
@@ -151,6 +154,22 @@ class SupplierCertification extends SupplierCertificationBase
     }
 
     /**
+     * Mise à jour décidée par le plugin. L'indicateur est porté par l'objet et jamais lu dans les valeurs
+     * reçues : un formulaire ou l'API ne peut pas se faire passer pour elle.
+     *
+     * @param array<string, mixed> $values
+     */
+    private function updateInternally(array $values): bool
+    {
+        $this->internalUpdate = true;
+        try {
+            return (bool) $this->update(['id' => (int) $this->getID()] + $values);
+        } finally {
+            $this->internalUpdate = false;
+        }
+    }
+
+    /**
      * @param array<string, mixed> $input
      * @return array<string, mixed>|false
      */
@@ -162,10 +181,9 @@ class SupplierCertification extends SupplierCertificationBase
         }
         // Le fournisseur d'une pièce ne change pas ; le ticket n'est jamais pris d'un formulaire.
         unset($input['suppliers_id']);
-        if (!isset($input['_grc_internal'])) {
+        if (!$this->internalUpdate) {
             unset($input['tickets_id']);
         }
-        unset($input['_grc_internal']);
         $input = $this->checkInput($input, $supplier);
         if (
             $input !== false && array_key_exists('valid_until', $input)
@@ -398,9 +416,7 @@ class SupplierCertification extends SupplierCertificationBase
             }
             $ticketId = $certification->openRenewalTicket($supplier);
             if ($ticketId > 0) {
-                $certification->update([
-                    'id' => $certification->getID(), 'tickets_id' => $ticketId, '_grc_internal' => true,
-                ]);
+                $certification->updateInternally(['tickets_id' => $ticketId]);
                 $count++;
             }
         }

@@ -17,3 +17,7 @@
     retard et pièces à demander ; preuve automatique sur les mesures A.5.19 et A.5.22.
   - La grille (poids, seuils, exigences de chaque niveau) se règle dans la configuration du plugin,
     onglet Risques et incidents.
+
+### Fixed
+
+- Évaluation d'un fournisseur : une évaluation terminée et son score ne changent plus que par les actions prévues (terminer, rouvrir, répondre), quelles que soient les valeurs envoyées (#1867).

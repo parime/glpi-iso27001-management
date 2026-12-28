@@ -42,6 +42,9 @@ class SupplierEvaluation extends SupplierEvaluationBase
 {
     public const RIGHTNAME = SupplierRisk::RIGHTNAME;
 
+    /** Mise à jour décidée par le plugin en cours : voir updateInternally(). */
+    private bool $internalUpdate = false;
+
     public const FK = Tables::EVALUATION_FK;
 
     public static function getTable($classname = null)
@@ -76,6 +79,22 @@ class SupplierEvaluation extends SupplierEvaluationBase
                 'ti-circle-check',
             ],
         ];
+    }
+
+    /**
+     * Mise à jour décidée par le plugin. L'indicateur est porté par l'objet et jamais lu dans les valeurs
+     * reçues : un formulaire ou l'API ne peut pas se faire passer pour elle.
+     *
+     * @param array<string, mixed> $values
+     */
+    private function updateInternally(array $values): bool
+    {
+        $this->internalUpdate = true;
+        try {
+            return (bool) $this->update(['id' => (int) $this->getID()] + $values);
+        } finally {
+            $this->internalUpdate = false;
+        }
     }
 
     /**
@@ -230,7 +249,7 @@ class SupplierEvaluation extends SupplierEvaluationBase
         ) {
             unset($input[$field]);
         }
-        if (!isset($input['_grc_internal'])) {
+        if (!$this->internalUpdate) {
             unset($input['status'], $input['score']);
             if ($this->isCompleted()) {
                 Session::addMessageAfterRedirect(
@@ -242,7 +261,6 @@ class SupplierEvaluation extends SupplierEvaluationBase
                 return false;
             }
         }
-        unset($input['_grc_internal']);
         if (array_key_exists('name', $input)) {
             $input['name'] = Rules::cleanText($input['name'], Rules::MAX_NAME_LENGTH);
         }
@@ -277,13 +295,9 @@ class SupplierEvaluation extends SupplierEvaluationBase
     {
         $score = Rules::score(SupplierEvaluationAnswer::getAnswers($this->getID()));
         if ($score !== ($this->fields['score'] === null ? null : (int) $this->fields['score'])) {
-            $this->update([
-                'id'            => $this->getID(),
-                'score'         => $score ?? 'NULL',
-                '_grc_internal' => true,
-            ]);
+            $this->updateInternally(['score' => $score ?? 'NULL']);
         } else {
-            $this->update(['id' => $this->getID(), 'date_mod' => date('Y-m-d H:i:s'), '_grc_internal' => true]);
+            $this->updateInternally(['date_mod' => date('Y-m-d H:i:s')]);
         }
         $this->getFromDB($this->getID());
     }
@@ -296,11 +310,7 @@ class SupplierEvaluation extends SupplierEvaluationBase
         if ($this->isCompleted()) {
             return false;
         }
-        $ok = (bool) $this->update([
-            'id'            => $this->getID(),
-            'status'        => Rules::STATUS_COMPLETED,
-            '_grc_internal' => true,
-        ]);
+        $ok = $this->updateInternally(['status' => Rules::STATUS_COMPLETED]);
         // date_completed n'est jamais pris d'un formulaire (prepareInputForUpdate()) : écrit ici.
         if ($ok) {
             global $DB;
@@ -321,11 +331,7 @@ class SupplierEvaluation extends SupplierEvaluationBase
         if (!$this->isCompleted()) {
             return false;
         }
-        $ok = (bool) $this->update([
-            'id'            => $this->getID(),
-            'status'        => Rules::STATUS_IN_PROGRESS,
-            '_grc_internal' => true,
-        ]);
+        $ok = $this->updateInternally(['status' => Rules::STATUS_IN_PROGRESS]);
         if ($ok) {
             $this->getFromDB($this->getID());
             $risk = $this->getRisk();
