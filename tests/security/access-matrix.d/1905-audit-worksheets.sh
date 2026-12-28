@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # Issue #1905 : relecture des feuilles de travail d'un audit (front/auditchecklist.form.php). Hors de
-# l'equipe d'audit, toute action est refusee. glpi, auditeur de l'audit, valide la feuille preparee par
+# l'equipe d'audit, toute action est refusee. glpi, responsable de l'audit, valide la feuille preparee par
 # un autre, jamais la sienne, meme avec un formulaire forge ; une feuille validee est figee et ne se
 # rouvre qu'avec un motif.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).

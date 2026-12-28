@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Issue #1905 : deux feuilles de travail renseignées dans un audit de l'entité A dont glpi est l'auditeur
- * (pas « Audit securite » : glpi y est inscrit comme audité, et un audité ne valide aucune feuille).
+ * Issue #1905 : deux feuilles de travail renseignées dans un audit propre à ce scénario, dont glpi est
+ * responsable : dans « Audit securite », il est audité et ne peut donc rien valider.
  * La première est préparée par glpi, qui ne peut pas la valider ; la seconde par le gestionnaire de A.
  * Les profils limités à A ne sont pas dans l'équipe. Remises « à relire » à chaque exécution.
  * Fragment inclus par tests/security/setup.php.
@@ -10,7 +10,7 @@
 
 $ids['audit_1905'] = $add(
     new \GlpiPlugin\Grcmanager\Audit(),
-    ['title' => 'Audit feuilles securite', 'users_id' => 2, 'entities_id' => $a]
+    ['title' => 'Audit securite des feuilles de travail', 'users_id' => 2, 'entities_id' => $a]
 );
 foreach (['own' => 2, 'other' => $manager] as $key1905 => $preparer1905) {
     $ids['worksheet_1905_' . $key1905] = $insertOnce(\GlpiPlugin\Grcmanager\AuditChecklist::TABLE, [
