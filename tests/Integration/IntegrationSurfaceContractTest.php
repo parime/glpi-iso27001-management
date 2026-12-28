@@ -65,7 +65,7 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
     private const FIELDS = [
         Risk::class                 => ['id', 'entities_id', 'title', 'users_id', 'risk_level', 'residual_level'],
         SupplierRisk::class         => ['id', 'entities_id', 'title', 'suppliers_id', 'risk_level', 'users_id'],
-        Control::class              => ['id', 'code'],
+        Control::class              => ['id', 'code', 'applicability', 'implementation_status'],
         ControlTest::class          => ['id', 'plugin_grcmanager_controls_id', 'test_date', 'result'],
         BusinessProcess::class      => [
             'id', 'entities_id', 'name', 'users_id', 'groups_id', 'businesscriticities_id',
@@ -79,6 +79,11 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
     private const RISK_LEVELS = ['low', 'medium', 'high', 'critical'];
 
     private const TEST_RESULTS = ['effective', 'partial', 'ineffective'];
+
+    /** Issue #1848 : applicabilité et état de mise en œuvre d'une mesure de la SoA. */
+    private const APPLICABILITIES = ['yes', 'no', 'partial'];
+
+    private const IMPLEMENTATION_STATUSES = ['not_started', 'in_progress', 'implemented', 'verified'];
 
     /** Méthodes de lecture : [classe, méthode, type du paramètre, type de retour]. */
     private const METHODS = [
@@ -205,12 +210,23 @@ final class IntegrationSurfaceContractTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(self::RISK_LEVELS, array_keys(SupplierRisk::getRiskLevels()));
         $this->assertSame(self::TEST_RESULTS, ControlTestRules::RESULTS);
         $this->assertSame(self::TEST_RESULTS, array_keys(ControlTest::getResults()));
+        $this->assertSame(self::APPLICABILITIES, array_keys(Control::getApplicabilities()));
+        $this->assertSame(self::IMPLEMENTATION_STATUSES, array_keys(Control::getImplementationStatuses()));
         $this->assertSame(['none', 'too_old', 'failed', 'ok'], Rules::STATUSES);
 
         foreach (self::PAGES as $path) {
             $page = self::page($path);
             $this->assertStringContainsString('`low`, `medium`, `high`, `critical`', $page, self::hint($path));
             $this->assertStringContainsString('`effective`, `partial`, `ineffective`', $page, self::hint($path));
+            $this->assertStringContainsString('`yes`, `no`, `partial`', $page, self::hint($path));
+            $this->assertStringContainsString(
+                '`not_started`, `in_progress`, `implemented`, `verified`',
+                $page,
+                self::hint($path)
+            );
+            foreach (array_merge(self::APPLICABILITIES, self::IMPLEMENTATION_STATUSES) as $value) {
+                $this->assertStringContainsString('| `' . $value . '` |', $page, $value . self::hint($path));
+            }
             $this->assertStringContainsString('`success`, `warning`, `failed`, `unknown`', $page, self::hint($path));
             $this->assertStringContainsString('`recent`, `old`, `failed`, `never`', $page, self::hint($path));
             foreach (Rules::STATUSES as $status) {
