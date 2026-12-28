@@ -1,13 +1,13 @@
 # shellcheck shell=bash
 # Issue #1905 : relecture des feuilles de travail d'un audit (front/auditchecklist.form.php). Hors de
-# l'equipe d'audit, toute action est refusee. glpi, auditeur de l'audit, valide la feuille preparee par
+# l'equipe d'audit, toute action est refusee. glpi, responsable de l'audit, valide la feuille preparee par
 # un autre, jamais la sienne, meme avec un formulaire forge ; une feuille validee est figee et ne se
 # rouvre qu'avec un motif.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).
 WSF="$P/auditchecklist.form.php"
-ws_tab() { tab GlpiPlugin%5CGrcmanager%5CAudit 'GlpiPlugin%5CGrcmanager%5CAuditChecklist$1' "$(id audit)"; }
+ws_tab() { tab GlpiPlugin%5CGrcmanager%5CAudit 'GlpiPlugin%5CGrcmanager%5CAuditChecklist$1' "$(id audit_1905)"; }
 ws_post() { # donnees
-  code -d "$1&plugin_grcmanager_audits_id=$(id audit)&_glpi_csrf_token=$(csrf)" "$WSF"
+  code -d "$1&plugin_grcmanager_audits_id=$(id audit_1905)&_glpi_csrf_token=$(csrf)" "$WSF"
 }
 WS_OWN=$(id worksheet_1905_own)
 WS_OTHER=$(id worksheet_1905_other)
