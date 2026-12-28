@@ -163,6 +163,8 @@ class MySpace extends CommonGLPI
             // Issue #1869 : veille réglementaire, évolutions à qualifier et actions qui en découlent.
             'regulatory_qualification' => [__('Regulatory change to qualify', 'grcmanager'), 'ti-news'],
             'regulatory_action'    => [RegulatoryChangeTask::getTypeName(1), 'ti-list-check'],
+            // Issue #1890 : obligation AI Act d'un système d'IA à haut risque, confiée à la personne.
+            'ai_act_obligation'    => [__('AI Act obligation', 'grcmanager'), 'ti-robot'],
             'soa_approval'         => [__('SoA approval', 'grcmanager'), 'ti-signature'],
             'policy_approval'      => [__('Policy to approve', 'grcmanager'), 'ti-signature'],
             // Issue #885 : modifications de cotation de risque à valider.

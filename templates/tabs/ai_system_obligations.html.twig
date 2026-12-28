@@ -1,0 +1,239 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1890 : onglet « Obligations AI Act » d'un système d'IA à haut risque (AiSystemObligation::view()) :
+   avancement, renseignements du système, obligations à suivre par rôle, puis celles suivies ailleurs. Un seul
+   formulaire, enregistré d'un coup. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% macro badge(badge) %}<span class="badge {{ badge.class }}"><i class="ti {{ badge.icon }} me-1" aria-hidden="true"></i>{{ badge.label }}</span>{% endmacro %}
+
+{% macro references(item) %}
+   {% for ref in item.refs %}
+      <a class="small text-nowrap text-decoration-underline me-1" href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">{{ ref.label }}</a>
+   {% endfor %}
+{% endmacro %}
+
+{% macro outside_annex() %}
+   <div class="small text-info-emphasis"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('This article only concerns Annex III systems: yours is recorded under Annex I.', 'grcmanager') }}</div>
+{% endmacro %}
+
+<div class="container-fluid" id="grc-ai-obligations">
+   <div class="card mb-3">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+         <h2 class="card-title h3 mb-0"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('Progress', 'grcmanager') }}</h2>
+         {% if summary.rate is not null %}
+            <span class="badge bg-blue-subtle text-blue-emphasis" id="grc-ai-obligations-rate">{{ __('%1$d of %2$d obligations done (%3$d%%)', 'grcmanager')|format(summary.done, summary.applicable, summary.rate) }}</span>
+         {% endif %}
+         {% if summary.overdue > 0 %}
+            <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-clock-exclamation me-1" aria-hidden="true"></i>{{ __('%d overdue', 'grcmanager')|format(summary.overdue) }}</span>
+         {% endif %}
+         {% if summary.not_applicable > 0 %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Not applicable', 'grcmanager') }}<span class="fw-bold ms-1">{{ summary.not_applicable }}</span></span>
+         {% endif %}
+      </div>
+      <div class="card-body">
+         <p class="mb-2"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>
+            {% if annex %}
+               {{ __('The rules for high-risk systems apply to this one from %s.', 'grcmanager')|format(applies[annex]) }}
+            {% else %}
+               {{ __('The rules for high-risk systems apply from %1$s (Annex III) or %2$s (Annex I): say below which annex concerns this system.', 'grcmanager')|format(applies.annex3, applies.annex1) }}
+            {% endif %}
+         </p>
+         <p class="text-muted mb-0">{{ __('A system already on the market or in use before this date is only concerned if its design changes significantly from then on, except when it is intended for public authorities: 2 August 2030 at the latest (article 111).', 'grcmanager') }}</p>
+         {% if roles is empty %}
+            <div class="alert alert-warning mt-3 mb-0" role="status"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>
+               <div>{{ __('The obligations of importers and distributors of high-risk systems (articles 23 and 24) are not detailed here: check them in the regulation.', 'grcmanager') }}</div>
+            </div>
+         {% endif %}
+      </div>
+   </div>
+
+   <form method="post" action="{{ action }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+      <input type="hidden" name="systems_id" value="{{ system_id }}">
+
+      <div class="card mb-3" id="grc-ai-obligations-system">
+         <div class="card-header"><h2 class="card-title h3 mb-0"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('About this system', 'grcmanager') }}</h2></div>
+         <div class="card-body">
+            {% if can_edit %}
+               <div class="row">
+                  <div class="col-12 mb-3">
+                     <span class="me-3">{{ __('Role of the organisation', 'grcmanager') }}: <strong>{{ org_role_label }}</strong></span>
+                     {% for role, label in {'provider': __('We are also its provider', 'grcmanager'), 'deployer': __('We are also its deployer', 'grcmanager')} %}
+                        {% if role != org_role %}
+                           <span class="form-check form-check-inline">
+                              <input type="hidden" name="also_{{ role }}" value="0">
+                              <input class="form-check-input" type="checkbox" value="1" id="grc-ai-also-{{ role }}" name="also_{{ role }}"{% if profile['also_' ~ role] %} checked{% endif %}>
+                              <label class="form-check-label" for="grc-ai-also-{{ role }}">{{ label }}</label>
+                           </span>
+                        {% endif %}
+                     {% endfor %}
+                     {{ hints.hint(__('You also become the provider if you put your name on the system, change it substantially or change its purpose so that it becomes high risk (article 25).', 'grcmanager')) }}
+                  </div>
+                  {{ fields.dropdownArrayField('annex', annex, annexes, __('Why it is high risk', 'grcmanager')) }}
+                  {{ fields.textField('eu_database_reference', profile.eu_database_reference, __('Number or address in the EU database', 'grcmanager'), {
+                     'add_field_html': hints.hint(__('Entry of the system in the database of article 71, once registered.', 'grcmanager')),
+                  }) }}
+                  {% if 'provider' in roles %}
+                     {{ fields.dateField('declaration_date', profile.declaration_date, __('Date of the EU declaration of conformity', 'grcmanager')) }}
+                  {% endif %}
+                  {% if roles is not empty %}
+                     {{ fields.numberField('log_months', profile.log_months, __('Logs kept for (months)', 'grcmanager'), {
+                        'min': 0,
+                        'max': max_months,
+                        'add_field_html': hints.hint(__('0: not specified. The regulation asks for at least %d months, unless the law says otherwise.', 'grcmanager')|format(min_months)),
+                     }) }}
+                     {{ fields.textField('log_location', profile.log_location, __('Where the logs are kept', 'grcmanager')) }}
+                  {% endif %}
+                  {% if 'deployer' in roles %}
+                     <input type="hidden" name="overseers_shown" value="1">
+                     {{ fields.dropdownField('User', 'overseers', overseers|keys, __('People in charge of human oversight', 'grcmanager'), {
+                        'multiple': true,
+                        'right': 'all',
+                        'entity': entity,
+                        'full_width': true,
+                     }) }}
+                  {% endif %}
+               </div>
+            {% else %}
+               <dl class="row mb-0">
+                  <dt class="col-sm-4">{{ __('Role of the organisation', 'grcmanager') }}</dt>
+                  <dd class="col-sm-8">{{ org_role_label }}{% if profile.also_provider and org_role != 'provider' %}, {{ __('We are also its provider', 'grcmanager') }}{% endif %}{% if profile.also_deployer and org_role != 'deployer' %}, {{ __('We are also its deployer', 'grcmanager') }}{% endif %}</dd>
+                  <dt class="col-sm-4">{{ __('Why it is high risk', 'grcmanager') }}</dt>
+                  <dd class="col-sm-8">{{ annexes[annex] }}</dd>
+                  <dt class="col-sm-4">{{ __('Number or address in the EU database', 'grcmanager') }}</dt>
+                  <dd class="col-sm-8">{{ profile.eu_database_reference ?: '-' }}</dd>
+                  {% if 'provider' in roles %}
+                     <dt class="col-sm-4">{{ __('Date of the EU declaration of conformity', 'grcmanager') }}</dt>
+                     <dd class="col-sm-8">{{ declared_on ?: '-' }}</dd>
+                  {% endif %}
+                  <dt class="col-sm-4">{{ __('Logs kept for (months)', 'grcmanager') }}</dt>
+                  <dd class="col-sm-8">{{ profile.log_months ?: '-' }}</dd>
+                  <dt class="col-sm-4">{{ __('Where the logs are kept', 'grcmanager') }}</dt>
+                  <dd class="col-sm-8">{{ profile.log_location ?: '-' }}</dd>
+                  {% if 'deployer' in roles %}
+                     <dt class="col-sm-4">{{ __('People in charge of human oversight', 'grcmanager') }}</dt>
+                     <dd class="col-sm-8">{{ overseers is empty ? '-' : overseers|join(', ') }}</dd>
+                  {% endif %}
+               </dl>
+            {% endif %}
+            {% if short_logs %}
+               <div class="alert alert-warning mt-3 mb-0" role="status"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>
+                  <div>{{ __('The logs are kept for less than %d months: note the law that allows it in the reasons of the obligation.', 'grcmanager')|format(min_months) }}</div>
+               </div>
+            {% endif %}
+         </div>
+      </div>
+
+      {% for group in groups %}
+         <div class="card mb-3">
+            <div class="card-header"><h2 class="card-title h3 mb-0"><i class="ti {{ group.icon }} me-1" aria-hidden="true"></i>{{ group.title }}</h2></div>
+            <div class="list-group list-group-flush">
+               {% for item in group['items'] %}
+                  {% set field = 'obligations[' ~ item.code ~ ']' %}
+                  {% set id = 'grc-ai-obligation-' ~ item.code %}
+                  <details class="list-group-item" id="{{ id }}" data-status="{{ item.status }}">
+                     <summary>
+                        <strong>{{ item.title }}</strong>
+                        {{ _self.badge(badges[item.status]) }}
+                        {% if item.overdue %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-clock-exclamation me-1" aria-hidden="true"></i>{{ __('Overdue', 'grcmanager') }}</span>{% endif %}
+                        {% if item.due_label %}<span class="small text-muted ms-1"><i class="ti ti-calendar me-1" aria-hidden="true"></i>{{ item.due_label }}</span>{% endif %}
+                        {% if item.user %}<span class="small text-muted ms-1"><i class="ti ti-user me-1" aria-hidden="true"></i>{{ item.user }}</span>{% endif %}
+                     </summary>
+                     <div class="pt-2">
+                        <p class="mb-2">{{ item.summary }} {{ _self.references(item) }}</p>
+                        {% if item.outside_annex %}{{ _self.outside_annex() }}{% endif %}
+                        {% if can_edit %}
+                           <div class="row g-2">
+                              <div class="col-md-3">
+                                 <label class="form-label" for="{{ id }}-status">{{ __('Status', 'grcmanager') }}</label>
+                                 <select class="form-select" id="{{ id }}-status" name="{{ field }}[status]">
+                                    {% for value, badge in badges %}
+                                       <option value="{{ value }}"{% if value == item.status %} selected{% endif %}>{{ badge.label }}</option>
+                                    {% endfor %}
+                                 </select>
+                              </div>
+                              {{ fields.dropdownField('User', field ~ '[users_id]', item.users_id, __('Owner', 'grcmanager'), {
+                                 'right': 'all',
+                                 'entity': entity,
+                                 'rand': 'grcaiowner' ~ loop.parent.loop.index ~ 'n' ~ loop.index,
+                                 'is_horizontal': false,
+                                 'field_class': 'col-md-3',
+                                 'mb': '',
+                              }) }}
+                              <div class="col-md-3">
+                                 <label class="form-label" for="{{ id }}-due">{{ __('Due date', 'grcmanager') }}</label>
+                                 <input class="form-control" type="date" id="{{ id }}-due" name="{{ field }}[date_due]" value="{{ item.date_due }}">
+                              </div>
+                              <div class="col-md-3">
+                                 <label class="form-label" for="{{ id }}-document">{{ __('Evidence', 'grcmanager') }}</label>
+                                 <select class="form-select" id="{{ id }}-document" name="{{ field }}[documents_id]">
+                                    {% for value, label in documents %}
+                                       <option value="{{ value }}"{% if value == item.documents_id %} selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                 </select>
+                              </div>
+                              <div class="col-12">
+                                 <label class="form-label" for="{{ id }}-justification">{{ __('Reasons', 'grcmanager') }}</label>
+                                 <textarea class="form-control" rows="2" id="{{ id }}-justification" name="{{ field }}[justification]">{{ item.justification }}</textarea>
+                                 {{ hints.hint(__('Expected for "Done" and "Not applicable": what was done or checked, by whom, or why the article does not concern you.', 'grcmanager')) }}
+                              </div>
+                           </div>
+                        {% elseif item.justification %}
+                           <p class="mb-2">{{ item.justification|nl2br }}</p>
+                        {% endif %}
+                        {% if item.document_url %}<div class="small mt-1"><a class="text-decoration-underline" href="{{ item.document_url }}"><i class="ti ti-file me-1" aria-hidden="true"></i>{{ item.document_name }}</a></div>{% endif %}
+                        {% if item.saved_on %}<div class="small text-muted mt-1">{{ __('Last update') }}: {{ item.saved_on }}{% if item.saved_by %}, {{ item.saved_by }}{% endif %}</div>{% endif %}
+                     </div>
+                  </details>
+               {% endfor %}
+            </div>
+         </div>
+      {% endfor %}
+
+      {% if can_edit %}
+         <div class="mb-3">
+            <button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+            <a class="btn btn-outline-secondary" href="{{ documents_url }}"><i class="ti ti-paperclip me-1" aria-hidden="true"></i>{{ __('Attach evidence to the system', 'grcmanager') }}</a>
+         </div>
+      {% endif %}
+   </form>
+
+   {% if elsewhere is not empty %}
+      <div class="card mb-3" id="grc-ai-obligations-elsewhere">
+         <div class="card-header"><h2 class="card-title h3 mb-0"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Followed on another screen of GRC', 'grcmanager') }}</h2></div>
+         <ul class="list-group list-group-flush">
+            {% for item in elsewhere %}
+               <li class="list-group-item" data-obligation="{{ item.code }}">
+                  <strong>{{ item.title }}</strong> {{ _self.references(item) }}
+                  <div class="small text-muted">{{ item.summary }}</div>
+                  {% if item.outside_annex %}{{ _self.outside_annex() }}{% endif %}
+                  <div>
+                     {% if item.screen.url %}
+                        <a class="text-decoration-underline" href="{{ item.screen.url }}"><i class="ti ti-arrow-right me-1" aria-hidden="true"></i>{{ item.screen.label }}</a>
+                     {% else %}
+                        <span class="text-muted"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ item.screen.label }}</span>
+                     {% endif %}
+                  </div>
+               </li>
+            {% endfor %}
+         </ul>
+      </div>
+   {% endif %}
+
+   <p class="small text-muted">{{ __('Main obligations, summarised by this project. Not listed here: requests from the authorities (articles 21 and 26(12)), the authorised representative of a provider outside the Union (article 22) and remote biometric identification (article 26(10)). Only the text published in the Official Journal of the EU is authentic.', 'grcmanager') }}
+      <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Regulation (EU) 2024/1689 on EUR-Lex', 'grcmanager') }}</a></p>
+</div>

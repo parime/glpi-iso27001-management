@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Workspace;
 use CommonDBTM;
 use Dropdown;
 use GlpiPlugin\Grcmanager\AccessReview;
+use GlpiPlugin\Grcmanager\AiSystemObligation;
 use GlpiPlugin\Grcmanager\Audit;
 use GlpiPlugin\Grcmanager\AuditEvidenceRequest;
 use GlpiPlugin\Grcmanager\AuditorAccess;
@@ -105,6 +106,7 @@ final class MySpaceProvider
             self::trainings($usersId),
             self::supplierRisks($usersId),
             self::obligations($usersId),
+            self::aiActObligations($usersId, $today),
             self::soaApprovals($usersId),
             self::policyApprovals($usersId),
             self::ratingApprovals($usersId),
@@ -649,6 +651,25 @@ final class MySpaceProvider
         }
 
         return $list;
+    }
+
+    /**
+     * Issue #1890 : obligations AI Act ouvertes dont la personne est responsable, sur les systèmes d'IA à haut
+     * risque qu'elle peut lire (AiSystemObligation::assignedTo()).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function aiActObligations(int $usersId, string $today): array
+    {
+        return array_map(static fn (array $row): array => self::candidate(
+            'ai_act_obligation',
+            $row['id'],
+            $row['name'],
+            $row['due'],
+            $row['url'],
+            true,
+            $row['detail']
+        ), AiSystemObligation::assignedTo($usersId, $today));
     }
 
     /**

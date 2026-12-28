@@ -140,6 +140,9 @@
    {% if obligations %}
       <div class="col-12 mt-3" id="grc-ai-system-obligations">
          <h4 class="mb-2"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('AI Act obligations that apply', 'grcmanager') }}</h4>
+         {% if follow_up_url %}
+            <p><a class="btn btn-sm btn-outline-primary" id="grc-ai-system-follow-up" href="{{ follow_up_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Track these obligations: status, owner, due date, evidence', 'grcmanager') }}</a></p>
+         {% endif %}
          {% if obligations.prohibited %}
             <div class="alert alert-danger" role="alert"><i class="ti ti-ban me-1" aria-hidden="true"></i>{{ __('A prohibited practice must not be used or provided: stop it and record the decision.', 'grcmanager') }}</div>
          {% endif %}

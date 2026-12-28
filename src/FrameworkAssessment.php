@@ -225,8 +225,13 @@ class FrameworkAssessment extends CommonGLPI
                     + FrameworkAssessmentRules::assessMeasures([]);
                 continue;
             }
+            $measures = self::mappedMeasures($catalog, $controls);
+            if ($key === FrameworkSelection::AI_ACT) {
+                // Issue #1890 : obligations suivies sur la fiche de chaque système d'IA à haut risque.
+                $measures = array_merge($measures, AiSystemObligation::measures($today));
+            }
             $builtin[$label] = ['key' => $key, 'basis' => self::BASIS_MAPPED, 'measures' => count($catalog)]
-                + FrameworkAssessmentRules::assessMeasures(self::mappedMeasures($catalog, $controls));
+                + FrameworkAssessmentRules::assessMeasures($measures);
         }
         $acn = self::acnMeasures($today);
         if ($acn !== null) {
