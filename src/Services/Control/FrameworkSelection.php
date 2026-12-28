@@ -144,6 +144,13 @@ final class FrameworkSelection
     public const CYBER_ESSENTIALS = 'cyber_essentials';
 
     /**
+     * Issue #1885 : référentiels américains. SP 800-53 rév. 5 : catalogue OSCAL importé par
+     * l'administrateur (Nist80053Register) ; CMMC niveaux 1 et 2 (CmmcRegister).
+     */
+    public const NIST_80053 = 'nist_80053';
+    public const CMMC = 'cmmc';
+
+    /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
      * installation existante ne les voit pas apparaître d'office).
      */
@@ -153,7 +160,7 @@ final class FrameworkSelection
         self::ISO27035,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
         self::BSI_C5, self::IEC62443, self::SECNUMCLOUD, self::ENS_ES, self::CARE, self::II901, self::ISO27036,
-        self::EN18031, self::ISO23894, self::CYBER_ESSENTIALS,
+        self::EN18031, self::ISO23894, self::CYBER_ESSENTIALS, self::NIST_80053, self::CMMC,
     ];
 
     /**
@@ -200,6 +207,8 @@ final class FrameworkSelection
         self::EN18031      => 'EN 18031:2024 (RED)',
         self::ISO23894     => 'ISO/IEC 23894:2023',
         self::CYBER_ESSENTIALS => 'Cyber Essentials v3.3 (NCSC)',
+        self::NIST_80053   => 'NIST SP 800-53 Rev. 5',
+        self::CMMC         => 'CMMC (32 CFR 170)',
     ];
 
     /**

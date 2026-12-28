@@ -1,0 +1,59 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1885 : réglages des référentiels américains (UsFederalBlock) : fichier SP 800-53 importé et ligne
+   de base, niveau du CMMC. Affiché quand l'un des deux est coché. #}
+{% if us_federal is not null %}
+<div class="card mb-3" id="grc-us-federal">
+   <div class="card-body">
+      <h2 class="h4"><i class="ti ti-building-bank me-1" aria-hidden="true"></i>{{ __('US frameworks: NIST SP 800-53 and CMMC', 'grcmanager') }}</h2>
+      <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+         {% if us_federal.nist is not null %}
+            <h3 class="h5 mt-3">NIST SP 800-53</h3>
+            <ol>
+               <li>{{ __('Download this file from the official folder of the NIST:', 'grcmanager') }} <a class="text-decoration-underline" href="{{ us_federal.nist.files_url }}" target="_blank" rel="noopener noreferrer">{{ us_federal.nist.file }}</a></li>
+               <li>{% if us_federal.nist.import_url != '' %}<a class="text-decoration-underline" href="{{ us_federal.nist.import_url }}">{{ __('Import it as a custom framework', 'grcmanager') }}</a>{% else %}{{ __('Import it as a custom framework', 'grcmanager') }}{% endif %}. {{ __('Leave that framework disabled: it only provides the texts.', 'grcmanager') }}</li>
+               <li>{{ __('Choose it below with your baseline, then save.', 'grcmanager') }}</li>
+            </ol>
+            <div class="mb-3">
+               <label class="form-label" for="grc-us-framework">{{ __('Imported framework', 'grcmanager') }}</label>
+               <select class="form-select" id="grc-us-framework" name="nist80053_framework"{{ can_edit_config ? '' : ' disabled' }}>
+                  <option value="0">{{ us_federal.nist.candidates is empty ? __('No import of NIST SP 800-53 Rev. 5 found', 'grcmanager') : __('None', 'grcmanager') }}</option>
+                  {% for id, name in us_federal.nist.candidates %}<option value="{{ id }}"{% if id == us_federal.nist.framework %} selected{% endif %}>{{ name }}</option>{% endfor %}
+               </select>
+            </div>
+            <div class="mb-3">
+               <label class="form-label" for="grc-us-baseline">{{ __('Baseline', 'grcmanager') }}</label>
+               <select class="form-select" id="grc-us-baseline" name="nist80053_baseline"{{ can_edit_config ? '' : ' disabled' }}>
+                  {% for value, label in us_federal.nist.baselines %}<option value="{{ value }}"{% if value == us_federal.nist.baseline %} selected{% endif %}>{{ label }}</option>{% endfor %}
+               </select>
+               <div class="form-hint">{{ __('It depends on the harm a loss of confidentiality, integrity or availability would cause; your customer usually states it. Changing it never deletes an assessment.', 'grcmanager') }}</div>
+            </div>
+         {% endif %}
+         {% if us_federal.cmmc is not null %}
+            <h3 class="h5 mt-3">CMMC</h3>
+            <div class="mb-3">
+               <label class="form-label" for="grc-us-level">{{ __('Level required by your contracts', 'grcmanager') }}</label>
+               <select class="form-select" id="grc-us-level" name="cmmc_level"{{ can_edit_config ? '' : ' disabled' }}>
+                  {% for value, label in us_federal.cmmc.levels %}<option value="{{ value }}"{% if value == us_federal.cmmc.level %} selected{% endif %}>{{ label }}</option>{% endfor %}
+               </select>
+            </div>
+         {% endif %}
+         <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('The registers are in the GRC menu: Regulations, then Industries and products.', 'grcmanager') }}</p>
+         {% if can_edit_config %}<button type="submit" name="update_us_federal" value="1" class="btn btn-primary">{{ __('Save') }}</button>{% endif %}
+      </form>
+   </div>
+</div>
+{% endif %}

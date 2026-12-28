@@ -371,6 +371,12 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($red);
         }
 
+        // Issue #1885 : registres du SP 800-53 et du CMMC, évalués par entité.
+        foreach (UsFederalFrameworks::measures() as $key => $measures) {
+            $builtin[FrameworkSelection::FRAMEWORKS[$key]] = ['key' => $key, 'basis' => self::BASIS_OWN]
+                + FrameworkAssessmentRules::assessMeasures($measures);
+        }
+
         return $builtin + $custom;
     }
 
@@ -719,6 +725,10 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::EN18031) {
             return RedAssessment::url();
+        }
+        $register = UsFederalFrameworks::registerUrl($key);
+        if ($register !== null) {
+            return $register;
         }
         // Référentiel intégré : sa carte sur la page Référentiels (catalogue et correspondance).
         $cards = [

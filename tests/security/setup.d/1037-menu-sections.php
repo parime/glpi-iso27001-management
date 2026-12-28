@@ -40,6 +40,9 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('tisax', true);
 // Issue #1877 : même chose pour le registre ISO/IEC 27035 (setup.d/1877-iso-27035.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso27035', true);
+// Issue #1885 : même chose pour les registres NIST SP 800-53 et CMMC (setup.d/1885-nist-800-53-cmmc.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('nist_80053', true);
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cmmc', true);
 // Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).
 \Config::setConfigurationValues('plugin:grcmanager', ['supplier_report_enabled' => 1]);
 // Issue #1876 : même chose pour le registre ISO/IEC 27036 (setup.d/1876-iso-27036.php).
