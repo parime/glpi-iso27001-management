@@ -405,6 +405,10 @@
 {% if dl125 is not null %}
   {{ include('@grcmanager/referentiels_dl125_card.html.twig', {dl125: dl125}) }}
 {% endif %}
+{# Issue #1872 : BSI C5 (cloud, Allemagne). #}
+{% if c5 is not null %}
+  {{ include('@grcmanager/referentiels_c5_card.html.twig', {c5: c5}) }}
+{% endif %}
 {% if hds is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'hds', groups: hds, source: hds_source, source_label: 'esante.gouv.fr',

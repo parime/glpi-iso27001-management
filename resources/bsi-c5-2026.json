@@ -1,0 +1,2786 @@
+{
+ "OIS-01": {
+  "annex_a": [
+   "A.5.1",
+   "A.5.4"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AS",
+   "01AC"
+  ],
+  "fr": "Faire vivre un système de management de la sécurité qui couvre le service cloud.",
+  "en": "Run a security management system that covers the cloud service.",
+  "additional_text": {
+   "fr": "Faire certifier ce système par un organisme accrédité.",
+   "en": "Have this system certified by an accredited body."
+  }
+ },
+ "OIS-02": {
+  "annex_a": [
+   "A.5.1"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Fixer le cap de la direction en matière de sécurité et le faire connaître.",
+  "en": "Set management's direction on security and make it known."
+ },
+ "OIS-03": {
+  "annex_a": [
+   "A.5.2",
+   "A.5.23"
+  ],
+  "iso27017": [
+   "CLD.5.38"
+  ],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [],
+  "fr": "Écrire qui, du prestataire ou du client, prend en charge chaque tâche de sécurité.",
+  "en": "Write down who, provider or customer, handles each security task.",
+  "customer_text": {
+   "fr": "Reprendre vos propres tâches, contacts et circuits d'alerte dans vos règles internes.",
+   "en": "Carry your own tasks, contacts and alert paths into your internal rules."
+  }
+ },
+ "OIS-04": {
+  "annex_a": [
+   "A.5.3"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Éviter qu'une même personne cumule des tâches incompatibles.",
+  "en": "Keep one person from holding incompatible tasks.",
+  "additional_text": {
+   "fr": "Contrôler dans la durée que les cumuls restent maîtrisés et corriger les écarts.",
+   "en": "Check over time that overlaps stay under control and fix the gaps."
+  }
+ },
+ "OIS-05": {
+  "annex_a": [
+   "A.5.7"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Suivre l'actualité des menaces et en déduire l'effet possible sur le service.",
+  "en": "Follow threat news and work out the possible effect on the service."
+ },
+ "OIS-06": {
+  "annex_a": [
+   "A.5.5",
+   "A.5.6"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Garder le contact avec les autorités et les réseaux d'échange utiles au secteur public allemand.",
+  "en": "Stay in touch with the authorities and exchange networks relevant to the German public sector."
+ },
+ "OIS-07": {
+  "annex_a": [
+   "A.5.1"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Décrire la méthode d'analyse et de traitement des risques.",
+  "en": "Describe the method used to assess and treat risks."
+ },
+ "OIS-08": {
+  "annex_a": [],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 6,
+  "additional": [
+   "01AS",
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Refaire l'analyse des risques du service au moins chaque année.",
+  "en": "Look at the risks of the service afresh every year or sooner.",
+  "additional_text": {
+   "fr": "Suivre l'évolution des risques, y compris les menaces internes, et les relier aux risques de l'entreprise.",
+   "en": "Track how risks evolve, insider threats included, and link them to enterprise risks."
+  }
+ },
+ "OIS-09": {
+  "annex_a": [],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 7,
+  "additional": [],
+  "fr": "Traiter les risques par ordre d'importance, avec un plan suivi.",
+  "en": "Treat risks in order of importance, with a plan that is followed up."
+ },
+ "OIS-10": {
+  "annex_a": [
+   "A.5.8"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Penser à la sécurité dans chaque projet.",
+  "en": "Consider security in every project."
+ },
+ "SP-01": {
+  "annex_a": [
+   "A.5.1",
+   "A.5.37"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [],
+  "fr": "Rédiger, diffuser et tenir à disposition les règles et modes opératoires.",
+  "en": "Write, circulate and keep available the rules and working instructions."
+ },
+ "SP-02": {
+  "annex_a": [
+   "A.5.1"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Relire régulièrement les règles et faire valider chaque nouvelle version.",
+  "en": "Re-read the rules regularly and have each new version validated."
+ },
+ "SP-03": {
+  "annex_a": [
+   "A.5.1",
+   "A.5.36"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC"
+  ],
+  "fr": "Tenir la liste des dérogations aux règles, avec leur risque et leur fin.",
+  "en": "Keep a list of waivers to the rules, with their risk and end date.",
+  "additional_text": {
+   "fr": "Faire valider chaque dérogation au bon niveau et relancer avant son échéance.",
+   "en": "Have each waiver validated at the right level and chase it before it lapses."
+  },
+  "customer_text": {
+   "fr": "Demander au prestataire ses dérogations et en mesurer l'effet sur vos risques.",
+   "en": "Ask the provider for its waivers and weigh their effect on your risks."
+  }
+ },
+ "HR-01": {
+  "annex_a": [
+   "A.6.1"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 6,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Vérifier le parcours et la fiabilité des personnes avant de leur confier un poste sensible.",
+  "en": "Check the background and reliability of people before giving them a sensitive role.",
+  "additional_text": {
+   "fr": "Recontrôler régulièrement les titulaires des postes les plus sensibles.",
+   "en": "Check holders of the most sensitive roles again on a regular basis."
+  }
+ },
+ "HR-02": {
+  "annex_a": [
+   "A.6.2"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [],
+  "fr": "Inscrire les obligations de sécurité dans les contrats de travail et de prestation.",
+  "en": "Put security duties into employment and contractor agreements."
+ },
+ "HR-03": {
+  "annex_a": [
+   "A.6.3"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [
+   "02AS",
+   "01AC",
+   "02AC",
+   "03AC",
+   "04AC",
+   "05AC"
+  ],
+  "fr": "Former et sensibiliser chacun selon son poste.",
+  "en": "Train and raise the awareness of everyone according to their role.",
+  "additional_text": {
+   "fr": "Former chaque année, suivre les participations et mesurer les acquis pour améliorer le programme.",
+   "en": "Train every year, follow attendance and measure what was learnt to improve the programme."
+  }
+ },
+ "HR-04": {
+  "annex_a": [
+   "A.6.4"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [],
+  "fr": "Prévoir et appliquer des sanctions graduées en cas de manquement.",
+  "en": "Plan and apply graduated sanctions for breaches."
+ },
+ "HR-05": {
+  "annex_a": [
+   "A.6.5"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Rappeler les obligations qui demeurent après un départ ou un changement de poste.",
+  "en": "Remind people of the duties that remain after leaving or changing role."
+ },
+ "HR-06": {
+  "annex_a": [
+   "A.6.6"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.10"
+  ],
+  "basic": 6,
+  "additional": [],
+  "fr": "Faire signer et tenir à jour les engagements de confidentialité.",
+  "en": "Have confidentiality commitments signed and keep them current."
+ },
+ "HR-07": {
+  "annex_a": [
+   "A.6.7"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Fixer les règles du travail hors des locaux.",
+  "en": "Set the rules for working off site."
+ },
+ "HR-08": {
+  "annex_a": [
+   "A.6.7"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Donner les moyens techniques et pratiques de travailler à distance sans risque.",
+  "en": "Provide the technical and practical means to work remotely safely."
+ },
+ "AM-01": {
+  "annex_a": [
+   "A.5.9"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Définir comment les biens du service sont recensés, classés et suivis.",
+  "en": "Define how the assets of the service are listed, classed and followed.",
+  "additional_text": {
+   "fr": "Exploiter ces informations dans la supervision et vérifier en continu qu'elles sont à jour.",
+   "en": "Use this information in monitoring and check continuously that it is current."
+  }
+ },
+ "AM-02": {
+  "annex_a": [
+   "A.5.9"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [],
+  "fr": "Tenir la liste complète des biens matériels et logiciels du service.",
+  "en": "Keep the full list of the hardware and software of the service."
+ },
+ "AM-03": {
+  "annex_a": [
+   "A.5.9"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Détailler chaque matériel recensé pour pouvoir l'identifier.",
+  "en": "Detail each listed piece of hardware so it can be identified."
+ },
+ "AM-04": {
+  "annex_a": [
+   "A.5.9",
+   "A.8.19"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Recenser tous les logiciels utilisés et leur version.",
+  "en": "List all the software in use and its version.",
+  "additional_text": {
+   "fr": "Savoir jusqu'à quand chaque logiciel reçoit des correctifs.",
+   "en": "Know until when each piece of software gets fixes."
+  }
+ },
+ "AM-05": {
+  "annex_a": [
+   "A.5.10"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Dire comment utiliser correctement les biens confiés.",
+  "en": "Say how entrusted assets are to be used."
+ },
+ "AM-06": {
+  "annex_a": [
+   "A.8.9",
+   "A.8.32"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Valider tout nouveau matériel, configuration vérifiée, avant sa mise en production.",
+  "en": "Validate any new hardware, configuration checked, before it goes live."
+ },
+ "AM-07": {
+  "annex_a": [
+   "A.7.14",
+   "A.8.10"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AS",
+   "01AC"
+  ],
+  "fr": "Valider le retrait d'un matériel et effacer ou détruire ses données.",
+  "en": "Validate the retirement of hardware and wipe or destroy its data.",
+  "additional_text": {
+   "fr": "Étendre la règle aux matériels de test et rendre les données irrécupérables.",
+   "en": "Extend the rule to test hardware and make the data unrecoverable."
+  }
+ },
+ "AM-08": {
+  "annex_a": [
+   "A.5.10",
+   "A.5.11"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Obtenir l'engagement d'utiliser les biens avec soin et de les rendre au départ.",
+  "en": "Get a commitment to use assets with care and return them on leaving."
+ },
+ "AM-09": {
+  "annex_a": [
+   "A.5.12",
+   "A.5.13"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC",
+   "04AC"
+  ],
+  "fr": "Classer et étiqueter les biens selon leur besoin de protection.",
+  "en": "Class and label assets by how much protection they need.",
+  "additional_text": {
+   "fr": "Authentifier aussi les appareils et traiter d'abord les alertes des biens les plus sensibles.",
+   "en": "Authenticate devices too and handle alerts on the most sensitive assets first."
+  },
+  "customer_text": {
+   "fr": "Évaluer la sensibilité de vos données dans le cloud et les protéger en conséquence.",
+   "en": "Rate the sensitivity of your data in the cloud and protect it to match."
+  }
+ },
+ "AM-10": {
+  "annex_a": [
+   "A.7.8",
+   "A.7.10"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AS"
+  ],
+  "fr": "Mettre à l'abri le matériel de production inutilisé pour un temps.",
+  "en": "Keep idle production hardware somewhere safe.",
+  "additional_text": {
+   "fr": "Protéger de la même façon tout matériel inutilisé, hors production compris.",
+   "en": "Protect all idle hardware the same way, beyond production too."
+  }
+ },
+ "AM-11": {
+  "annex_a": [
+   "A.7.9",
+   "A.7.10"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Encadrer les déplacements de matériel vers un autre site.",
+  "en": "Control moves of hardware to another site."
+ },
+ "AM-12": {
+  "annex_a": [
+   "A.7.10",
+   "A.8.1"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Maîtriser les supports amovibles et les postes de travail.",
+  "en": "Keep control of removable media and workstations.",
+  "additional_text": {
+   "fr": "Gérer de façon centrale la configuration des postes et des supports.",
+   "en": "Manage the configuration of workstations and media centrally."
+  }
+ },
+ "PS-01": {
+  "annex_a": [
+   "A.7.1",
+   "A.7.3",
+   "A.7.5"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 6,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC",
+   "04AC",
+   "05AC"
+  ],
+  "fr": "Définir des zones de sécurité et les exigences de protection des bâtiments.",
+  "en": "Define security zones and what protects the buildings.",
+  "additional_text": {
+   "fr": "Prévoir une autonomie du site en cas de panne longue, de canicule ou de manque d'eau.",
+   "en": "Plan for the site to run on its own through long outages, heat waves or water shortage."
+  }
+ },
+ "PS-02": {
+  "annex_a": [
+   "A.8.14"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AS",
+   "02AS"
+  ],
+  "fr": "Fournir le service depuis au moins deux sites capables de se relayer.",
+  "en": "Deliver the service from at least two sites able to take over from each other.",
+  "additional_text": {
+   "fr": "Disposer de plus de deux sites, éloignés les uns des autres.",
+   "en": "Have more than two sites, far apart from each other."
+  },
+  "customer_text": {
+   "fr": "Vérifier que la redondance du prestataire suffit à votre besoin de disponibilité.",
+   "en": "Check that the provider's redundancy is enough for the availability you need."
+  }
+ },
+ "PS-03": {
+  "annex_a": [
+   "A.7.1",
+   "A.7.4"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 6,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Rendre l'enceinte des bâtiments solide et détecter les intrusions.",
+  "en": "Make the building shell solid and detect break-ins.",
+  "additional_text": {
+   "fr": "Ajouter une présence humaine permanente, des caméras et une alarme.",
+   "en": "Add permanent guards, cameras and an alarm."
+  }
+ },
+ "PS-04": {
+  "annex_a": [
+   "A.7.2",
+   "A.7.4"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Contrôler et tracer les entrées dans les locaux.",
+  "en": "Control and record entries to the premises."
+ },
+ "PS-05": {
+  "annex_a": [
+   "A.7.5"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [],
+  "fr": "Mettre les locaux à l'abri de l'eau, des orages et de l'incendie.",
+  "en": "Shield the premises against water, storms and fire."
+ },
+ "PS-06": {
+  "annex_a": [
+   "A.7.11",
+   "A.7.12"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC",
+   "04AC"
+  ],
+  "fr": "Secourir l'alimentation électrique, le froid et les liaisons du site.",
+  "en": "Back up the power, cooling and links of the site.",
+  "additional_text": {
+   "fr": "Renforcer le froid et les liaisons télécoms, et garantir l'intervention rapide des mainteneurs.",
+   "en": "Strengthen cooling and telecom links, and secure fast maintenance call-outs."
+  }
+ },
+ "PS-07": {
+  "annex_a": [
+   "A.7.5",
+   "A.7.11"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Surveiller température, humidité et énergie, avec alerte en cas d'écart.",
+  "en": "Watch temperature, humidity and power, with an alert when they drift."
+ },
+ "PS-08": {
+  "annex_a": [
+   "A.7.6",
+   "A.7.7"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Fixer les règles de sécurité des bureaux.",
+  "en": "Set security rules for offices."
+ },
+ "OPS-01": {
+  "annex_a": [
+   "A.8.6"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Prévoir les capacités et les effectifs nécessaires au service.",
+  "en": "Forecast the capacity and staff the service needs.",
+  "additional_text": {
+   "fr": "Tenir compte des engagements de service dans ces prévisions.",
+   "en": "Take service commitments into account in these forecasts."
+  },
+  "customer_text": {
+   "fr": "Estimer vos besoins de capacité, les inscrire au contrat et les revoir.",
+   "en": "Estimate your capacity needs, put them in the contract and review them."
+  }
+ },
+ "OPS-02": {
+  "annex_a": [
+   "A.8.6"
+  ],
+  "iso27017": [
+   "B"
+  ],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Suivre l'usage des capacités et prévenir le client en cas de limite atteinte.",
+  "en": "Follow capacity use and warn the customer when a limit is reached.",
+  "additional_text": {
+   "fr": "Montrer au client sa consommation et sa disponibilité dans un portail.",
+   "en": "Show customers their usage and availability in a portal."
+  },
+  "customer_text": {
+   "fr": "Contrôler que les ressources promises sont fournies et signaler les écarts.",
+   "en": "Check that promised resources are delivered and report shortfalls."
+  }
+ },
+ "OPS-03": {
+  "annex_a": [
+   "A.8.6"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Laisser le client piloter les ressources qui lui sont attribuées.",
+  "en": "Let customers steer the resources allotted to them.",
+  "customer_text": {
+   "fr": "Piloter et surveiller les ressources dont vous avez la charge.",
+   "en": "Steer and watch the resources in your charge."
+  }
+ },
+ "OPS-04": {
+  "annex_a": [
+   "A.8.7"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Écrire les règles de lutte contre les logiciels malveillants.",
+  "en": "Write the rules for fighting malware."
+ },
+ "OPS-05": {
+  "annex_a": [
+   "A.8.7"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "02AS",
+   "01AC",
+   "02AC",
+   "03AC"
+  ],
+  "fr": "Installer et mettre à jour les protections contre les logiciels malveillants.",
+  "en": "Install and update protection against malware.",
+  "additional_text": {
+   "fr": "Contrôler automatiquement ces protections et alerter les experts en cas d'écart.",
+   "en": "Check these protections automatically and alert experts when they drift."
+  },
+  "customer_text": {
+   "fr": "Équiper vos propres couches d'une protection contre les logiciels malveillants.",
+   "en": "Equip your own layers with malware protection."
+  }
+ },
+ "OPS-06": {
+  "annex_a": [
+   "A.8.13"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AS"
+  ],
+  "fr": "Fixer l'étendue, la fréquence et la durée de conservation des sauvegardes.",
+  "en": "Set the scope, frequency and retention of backups.",
+  "additional_text": {
+   "fr": "Sauvegarder au moins une fois par jour.",
+   "en": "Back up at least once a day."
+  },
+  "customer_text": {
+   "fr": "Vérifier que les sauvegardes prévues au contrat répondent à vos besoins métier.",
+   "en": "Check that the backups in the contract meet your business needs."
+  }
+ },
+ "OPS-07": {
+  "annex_a": [
+   "A.8.13"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Surveiller les sauvegardes et corriger vite les échecs.",
+  "en": "Watch backups and fix failures quickly.",
+  "additional_text": {
+   "fr": "Donner au client le suivi de ses sauvegardes dans un portail.",
+   "en": "Let customers follow their backups in a portal."
+  },
+  "customer_text": {
+   "fr": "Surveiller les sauvegardes que vous gérez vous-même.",
+   "en": "Watch the backups you run yourself."
+  }
+ },
+ "OPS-08": {
+  "annex_a": [
+   "A.8.13",
+   "A.5.30"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Tester chaque année la restauration des données.",
+  "en": "Test data restores every year.",
+  "additional_text": {
+   "fr": "Communiquer les résultats au client et relier ces tests au plan de continuité.",
+   "en": "Share the results with the customer and tie these tests to the continuity plan."
+  },
+  "customer_text": {
+   "fr": "Demander les résultats des tests de restauration et en tirer parti dans vos plans.",
+   "en": "Ask for restore test results and use them in your plans."
+  }
+ },
+ "OPS-09": {
+  "annex_a": [
+   "A.8.13",
+   "A.8.14"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [],
+  "fr": "Garder une copie des sauvegardes sur un autre site, aussi bien protégée que l'original.",
+  "en": "Keep a copy of backups at another site, protected as well as the original."
+ },
+ "OPS-10": {
+  "annex_a": [
+   "A.8.15",
+   "A.8.16"
+  ],
+  "iso27017": [
+   "B"
+  ],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Décider quels événements sont enregistrés et surveillés.",
+  "en": "Decide which events are recorded and watched.",
+  "customer_text": {
+   "fr": "Journaliser et surveiller les couches dont vous avez la charge.",
+   "en": "Log and watch the layers in your charge."
+  }
+ },
+ "OPS-11": {
+  "annex_a": [
+   "A.8.15",
+   "A.5.34"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.2"
+  ],
+  "basic": 2,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Encadrer l'usage des données techniques et de compte tirées du service.",
+  "en": "Control the use of technical and account data drawn from the service.",
+  "additional_text": {
+   "fr": "Retirer les données personnelles des journaux et inclure ceux-ci dans les bilans de conformité.",
+   "en": "Strip personal data from logs and include logs in compliance reviews."
+  },
+  "customer_text": {
+   "fr": "Faire préciser au contrat ce que le prestataire peut faire de ces données.",
+   "en": "Have the contract state what the provider may do with this data."
+  }
+ },
+ "OPS-12": {
+  "annex_a": [
+   "A.8.15",
+   "A.8.10"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.4"
+  ],
+  "basic": 1,
+  "additional": [],
+  "fr": "Appliquer par la technique l'accès, la durée et l'effacement des journaux.",
+  "en": "Enforce access, retention and erasure of logs by technical means."
+ },
+ "OPS-13": {
+  "annex_a": [
+   "A.8.16"
+  ],
+  "iso27017": [
+   "B"
+  ],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC"
+  ],
+  "fr": "Centraliser les journaux et y détecter les événements suspects.",
+  "en": "Bring logs together and spot suspicious events in them.",
+  "additional_text": {
+   "fr": "Vérifier que la détection fonctionne et lancer aussitôt le traitement d'un incident.",
+   "en": "Check that detection works and start incident handling at once."
+  }
+ },
+ "OPS-14": {
+  "annex_a": [
+   "A.8.15"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Conserver les journaux à l'abri des modifications, puis les effacer.",
+  "en": "Keep logs safe from changes, then erase them.",
+  "customer_text": {
+   "fr": "Décider si vous avez besoin des journaux vous concernant et les demander.",
+   "en": "Decide whether you need the logs about you and ask for them."
+  }
+ },
+ "OPS-15": {
+  "annex_a": [
+   "A.8.15",
+   "A.8.17"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Pouvoir rattacher chaque événement à un auteur et à une heure.",
+  "en": "Be able to tie each event to a person and a time.",
+  "additional_text": {
+   "fr": "Remettre ses journaux au client qui les demande, avec une intégrité garantie.",
+   "en": "Hand customers their logs on request, with integrity ensured."
+  },
+  "customer_text": {
+   "fr": "Attribuer un identifiant unique à chacun de vos utilisateurs.",
+   "en": "Give each of your users a unique identifier."
+  }
+ },
+ "OPS-16": {
+  "annex_a": [
+   "A.8.15",
+   "A.8.2"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Réserver l'accès aux outils de supervision et encadrer leur réglage.",
+  "en": "Restrict access to monitoring tools and control their settings."
+ },
+ "OPS-17": {
+  "annex_a": [
+   "A.8.15",
+   "A.8.16"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Être averti si les outils de supervision tombent en panne.",
+  "en": "Be warned if monitoring tools fail.",
+  "additional_text": {
+   "fr": "Rendre ces outils résistants à la panne d'un composant.",
+   "en": "Make these tools survive the loss of a component."
+  }
+ },
+ "OPS-18": {
+  "annex_a": [
+   "A.8.8"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [],
+  "fr": "Décider comment les vulnérabilités sont trouvées, évaluées et corrigées.",
+  "en": "Decide how vulnerabilities are found, rated and fixed.",
+  "customer_text": {
+   "fr": "Rechercher et corriger régulièrement les vulnérabilités de vos composants.",
+   "en": "Look for and fix vulnerabilities in your components regularly."
+  }
+ },
+ "OPS-19": {
+  "annex_a": [
+   "A.5.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Écrire comment réagir aux incidents et aux pannes.",
+  "en": "Write down how to react to incidents and failures."
+ },
+ "OPS-20": {
+  "annex_a": [
+   "A.5.25",
+   "A.5.26"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Enregistrer, trier et traiter les incidents.",
+  "en": "Record, sort and handle incidents."
+ },
+ "OPS-21": {
+  "annex_a": [
+   "A.5.26",
+   "A.5.30"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Repérer et traiter les pannes du service.",
+  "en": "Spot and handle failures of the service."
+ },
+ "OPS-22": {
+  "annex_a": [
+   "A.8.8",
+   "A.8.29"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 8,
+  "additional": [
+   "01AS",
+   "02AS",
+   "03AS",
+   "01AC",
+   "02AC",
+   "03AC",
+   "04AC",
+   "05AC"
+  ],
+  "fr": "Faire tester l'intrusion au moins une fois par an.",
+  "en": "Have intrusion tests run at least once a year.",
+  "additional_text": {
+   "fr": "Confier les tests à des externes tous les six mois et les programmer sur plusieurs années.",
+   "en": "Have outsiders test every six months and plan the tests over several years."
+  }
+ },
+ "OPS-23": {
+  "annex_a": [
+   "A.5.27",
+   "A.8.8"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Mesurer l'efficacité du traitement des vulnérabilités et des incidents.",
+  "en": "Measure whether flaws and incidents are dealt with effectively."
+ },
+ "OPS-24": {
+  "annex_a": [
+   "A.5.26",
+   "A.5.23"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Tenir le client informé des incidents qui le touchent, jusqu'à leur clôture.",
+  "en": "Keep customers informed of incidents affecting them, until they are closed.",
+  "additional_text": {
+   "fr": "Prévoir au contrat la participation du client au traitement.",
+   "en": "Provide in the contract for the customer to take part in the handling."
+  },
+  "customer_text": {
+   "fr": "Recevoir ces alertes et les transmettre sans tarder à la bonne équipe.",
+   "en": "Receive these alerts and pass them quickly to the right team."
+  }
+ },
+ "OPS-25": {
+  "annex_a": [
+   "A.8.8"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [
+   "01AS",
+   "02AS",
+   "01AC"
+  ],
+  "fr": "Lancer souvent des scans pour trouver les composants fragiles.",
+  "en": "Run scans often to find weak components.",
+  "additional_text": {
+   "fr": "Noter la gravité avec le CVSS et suivre les délais de correction.",
+   "en": "Rate severity with CVSS and follow the time to fix."
+  },
+  "customer_text": {
+   "fr": "Scanner vos propres composants, images de machines et de conteneurs comprises.",
+   "en": "Scan your own components, machine and container images included."
+  }
+ },
+ "OPS-26": {
+  "annex_a": [
+   "A.8.9"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 6,
+  "additional": [
+   "05AS"
+  ],
+  "fr": "Durcir la configuration des composants et documenter les réglages attendus.",
+  "en": "Harden the configuration of components and document the expected settings.",
+  "additional_text": {
+   "fr": "Contrôler automatiquement l'écart avec la configuration attendue.",
+   "en": "Check drift from the expected configuration automatically."
+  },
+  "customer_text": {
+   "fr": "Durcir les couches dont vous avez la charge, selon votre analyse des risques.",
+   "en": "Harden the layers in your charge, based on your risk assessment."
+  }
+ },
+ "OPS-27": {
+  "annex_a": [
+   "A.8.8",
+   "A.8.32"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [
+   "03AS"
+  ],
+  "fr": "Définir la gestion des correctifs, en accord avec celle des changements.",
+  "en": "Define how patches are managed, in line with change management.",
+  "additional_text": {
+   "fr": "Déployer les correctifs automatiquement et encadrer les cas manuels.",
+   "en": "Deploy patches automatically and control the manual cases."
+  }
+ },
+ "OPS-28": {
+  "annex_a": [
+   "A.8.8"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Installer les correctifs dans les délais fixés.",
+  "en": "Install patches within the set time."
+ },
+ "OPS-29": {
+  "annex_a": [
+   "A.8.8",
+   "A.5.21"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Suivre et mettre à jour les bibliothèques tierces et libres.",
+  "en": "Follow and update third-party and open source libraries."
+ },
+ "OPS-30": {
+  "annex_a": [
+   "A.8.22",
+   "A.5.23"
+  ],
+  "iso27017": [
+   "CLD.8.35"
+  ],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Définir comment les données des différents clients sont cloisonnées.",
+  "en": "Define how the data of different customers is kept apart."
+ },
+ "OPS-31": {
+  "annex_a": [
+   "A.8.22",
+   "A.5.23"
+  ],
+  "iso27017": [
+   "CLD.8.35"
+  ],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Cloisonner réellement les données sur les ressources partagées.",
+  "en": "Keep data apart in practice on shared resources.",
+  "customer_text": {
+   "fr": "Utiliser les fonctions de cloisonnement du service selon la sensibilité de vos données.",
+   "en": "Use the separation features of the service to match how sensitive your data is."
+  }
+ },
+ "OPS-32": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Expliquer ce que protège l'informatique confidentielle, si elle est proposée.",
+  "en": "Explain what confidential computing protects, if it is offered.",
+  "additional_text": {
+   "fr": "Démontrer son effet sur les risques dans un cadre technique documenté.",
+   "en": "Show its effect on risks in a documented technical framework."
+  }
+ },
+ "OPS-33": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Permettre au client de vérifier à distance l'environnement d'exécution confidentiel.",
+  "en": "Let customers check the confidential execution environment remotely.",
+  "additional_text": {
+   "fr": "Décrire les niveaux de vérification offerts et les expliquer au client.",
+   "en": "Describe the levels of checking on offer and explain them to customers."
+  }
+ },
+ "OPS-34": {
+  "annex_a": [
+   "A.8.9",
+   "A.8.25"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Fixer les règles d'usage des conteneurs, de leur création à leur retrait.",
+  "en": "Set the rules for containers, from creation to removal.",
+  "additional_text": {
+   "fr": "Couvrir plus finement chaque étape de la vie des conteneurs.",
+   "en": "Cover each stage of a container's life in more detail."
+  }
+ },
+ "OPS-35": {
+  "annex_a": [
+   "A.8.9",
+   "A.8.25"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Appliquer ces règles aux conteneurs exploités.",
+  "en": "Apply these rules to the containers in operation."
+ },
+ "IAM-01": {
+  "annex_a": [
+   "A.5.15"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Écrire les règles d'attribution des identités et des droits.",
+  "en": "Write the rules for granting identities and rights.",
+  "additional_text": {
+   "fr": "Relire chaque mois les journaux d'accès pour y repérer des tentatives suspectes.",
+   "en": "Go through access logs each month for suspicious attempts."
+  }
+ },
+ "IAM-02": {
+  "annex_a": [
+   "A.5.16",
+   "A.5.18"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Attribuer et modifier les droits par une procédure suivie.",
+  "en": "Grant and change rights through a followed procedure."
+ },
+ "IAM-03": {
+  "annex_a": [
+   "A.5.16",
+   "A.5.18"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [
+   "03AS",
+   "01AC",
+   "02AC",
+   "03AC"
+  ],
+  "fr": "Bloquer puis retirer les comptes inactifs ou suspects.",
+  "en": "Lock, then remove, idle or suspicious accounts.",
+  "additional_text": {
+   "fr": "Surveiller les identifiants volés et le contexte des connexions, et vérifier l'efficacité du blocage.",
+   "en": "Watch for stolen credentials and login context, and check that locking works."
+  }
+ },
+ "IAM-04": {
+  "annex_a": [
+   "A.5.18",
+   "A.6.5"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [],
+  "fr": "Ajuster ou retirer vite les droits quand les fonctions changent.",
+  "en": "Adjust or remove rights quickly when duties change."
+ },
+ "IAM-05": {
+  "annex_a": [
+   "A.5.18"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Revoir périodiquement les comptes et leurs droits.",
+  "en": "Review accounts and their rights periodically.",
+  "additional_text": {
+   "fr": "Revoir les droits à privilèges tous les six mois.",
+   "en": "Review privileged rights every six months."
+  }
+ },
+ "IAM-06": {
+  "annex_a": [
+   "A.8.2"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 9,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC",
+   "04AC"
+  ],
+  "fr": "Limiter, nommer et tracer les droits d'administration.",
+  "en": "Limit, personalise and record administration rights.",
+  "additional_text": {
+   "fr": "Recenser ces comptes, exiger une authentification résistante à l'hameçonnage et passer par un outil de gestion des accès à privilèges.",
+   "en": "List these accounts, require phishing-resistant login and use a privileged access tool."
+  }
+ },
+ "IAM-07": {
+  "annex_a": [
+   "A.8.3",
+   "A.5.23",
+   "A.5.34"
+  ],
+  "iso27017": [
+   "CLD.5.38"
+  ],
+  "iso27018": [],
+  "basic": 6,
+  "additional": [
+   "03AS",
+   "04AS",
+   "06AS",
+   "01AC",
+   "02AC",
+   "03AC",
+   "04AC"
+  ],
+  "fr": "Encadrer tout accès du prestataire aux données de ses clients.",
+  "en": "Control any access by the provider to its customers' data.",
+  "additional_text": {
+   "fr": "Demander l'accord préalable du client et superviser les accès à ses données.",
+   "en": "Ask the customer to agree beforehand and supervise access to its data."
+  },
+  "customer_text": {
+   "fr": "Lister au contrat les cas où le prestataire peut voir vos données en clair.",
+   "en": "List in the contract the cases where the provider can see your data in the clear."
+  }
+ },
+ "IAM-08": {
+  "annex_a": [
+   "A.8.5"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 7,
+  "additional": [
+   "02AS",
+   "03AS"
+  ],
+  "fr": "Authentifier fortement tout accès à la production.",
+  "en": "Use strong authentication for all access to production.",
+  "additional_text": {
+   "fr": "Exiger la même authentification dans tous les environnements.",
+   "en": "Require the same authentication in every environment."
+  }
+ },
+ "IAM-09": {
+  "annex_a": [
+   "A.5.17"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 7,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Remettre, conserver et renouveler les secrets de connexion en sécurité.",
+  "en": "Hand out, store and renew login secrets safely.",
+  "additional_text": {
+   "fr": "Faire signer un engagement de ne pas partager ses secrets.",
+   "en": "Have people sign a commitment not to share their secrets."
+  }
+ },
+ "CRY-01": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC"
+  ],
+  "fr": "Fixer les algorithmes, usages et règles du chiffrement.",
+  "en": "Set the algorithms, uses and rules of encryption.",
+  "additional_text": {
+   "fr": "Préparer et réviser chaque année le passage à la cryptographie post-quantique.",
+   "en": "Prepare the move to post-quantum cryptography and review it every year."
+  }
+ },
+ "CRY-02": {
+  "annex_a": [
+   "A.8.24",
+   "A.8.32"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Évaluer l'effet d'un changement cryptographique avant de l'appliquer.",
+  "en": "Weigh the effect of a cryptographic change before applying it.",
+  "customer_text": {
+   "fr": "Étudier l'effet de ces changements sur votre usage dès que vous en êtes averti.",
+   "en": "Study the effect of these changes on your use as soon as you are told."
+  }
+ },
+ "CRY-03": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Auditer les pratiques de chiffrement et les comparer à l'état de l'art.",
+  "en": "Audit encryption practices and compare them with current good practice."
+ },
+ "CRY-04": {
+  "annex_a": [
+   "A.8.24",
+   "A.5.14"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.10"
+  ],
+  "basic": 2,
+  "additional": [
+   "01AS"
+  ],
+  "fr": "Chiffrer les données des clients qui passent par des réseaux publics.",
+  "en": "Encrypt customer data crossing public networks.",
+  "additional_text": {
+   "fr": "Chiffrer toutes les données en transit, réseaux internes compris.",
+   "en": "Encrypt all data in transit, internal networks included."
+  },
+  "customer_text": {
+   "fr": "N'échanger vos données avec le service que par des connexions chiffrées.",
+   "en": "Exchange your data with the service only over encrypted connections."
+  }
+ },
+ "CRY-05": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.10"
+  ],
+  "basic": 5,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Chiffrer les données des clients stockées.",
+  "en": "Encrypt stored customer data.",
+  "additional_text": {
+   "fr": "Empêcher de retrouver les données quand une ressource est réattribuée.",
+   "en": "Stop data being recovered when a resource is given to someone else."
+  },
+  "customer_text": {
+   "fr": "Chiffrer le stockage des couches dont vous avez la charge.",
+   "en": "Encrypt the storage of the layers in your charge."
+  }
+ },
+ "CRY-06": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Créer les clés avec des méthodes sûres.",
+  "en": "Create keys with safe methods."
+ },
+ "CRY-07": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Renouveler les clés selon un calendrier.",
+  "en": "Renew keys on a schedule."
+ },
+ "CRY-08": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Délivrer et obtenir les certificats par une procédure sûre.",
+  "en": "Issue and obtain certificates through a safe procedure.",
+  "customer_text": {
+   "fr": "Vérifier l'identité des demandeurs si vous utilisez l'autorité de certification du prestataire.",
+   "en": "Check who is asking if you use the provider's certificate authority."
+  }
+ },
+ "CRY-09": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Livrer les clés de façon protégée et pour une durée limitée.",
+  "en": "Deliver keys under protection and for a limited time."
+ },
+ "CRY-10": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Ranger les clés dans un stockage protégé.",
+  "en": "Store keys in a protected place.",
+  "additional_text": {
+   "fr": "Utiliser un module de sécurité matériel ou logiciel adapté au risque.",
+   "en": "Use a hardware or software security module suited to the risk."
+  }
+ },
+ "CRY-11": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Archiver les anciennes clés en sécurité.",
+  "en": "Archive old keys safely."
+ },
+ "CRY-12": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Valider et tracer chaque changement d'état d'une clé.",
+  "en": "Validate and record each change of state of a key."
+ },
+ "CRY-13": {
+  "annex_a": [
+   "A.8.24",
+   "A.5.26"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Isoler une clé compromise et prévenir les clients touchés.",
+  "en": "Isolate a compromised key and tell the customers affected."
+ },
+ "CRY-14": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Mettre fin à l'usage des clés expirées, puis les détruire.",
+  "en": "Stop using expired keys, then destroy them."
+ },
+ "CRY-15": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Encadrer spécialement les clés prépartagées et les certificats génériques.",
+  "en": "Apply special care to pre-shared keys and wildcard certificates."
+ },
+ "CRY-16": {
+  "annex_a": [
+   "A.8.24",
+   "A.5.30"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Pouvoir récupérer une clé perdue sans affaiblir sa protection.",
+  "en": "Be able to recover a lost key without weakening its protection."
+ },
+ "CRY-17": {
+  "annex_a": [
+   "A.8.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Garder l'historique de chaque clé pendant toute sa vie.",
+  "en": "Keep a history of every key for its whole life."
+ },
+ "CRY-18": {
+  "annex_a": [
+   "A.8.24",
+   "A.5.23"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Sécuriser le raccordement d'un gestionnaire de clés externe.",
+  "en": "Secure the link to an external key manager.",
+  "customer_text": {
+   "fr": "Vérifier que votre gestion des clés convient au gestionnaire externe et la protéger.",
+   "en": "Check that your key handling suits the external manager and protect it."
+  }
+ },
+ "CRY-19": {
+  "annex_a": [
+   "A.8.24",
+   "A.5.23"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Traiter avec soin les clés gérées par le client.",
+  "en": "Take care of keys managed by the customer.",
+  "customer_text": {
+   "fr": "Prévoir au contrat la protection et la traçabilité des clés que vous apportez.",
+   "en": "Provide in the contract for protecting and tracing the keys you bring."
+  }
+ },
+ "COS-01": {
+  "annex_a": [
+   "A.8.20",
+   "A.8.16"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Superposer plusieurs protections du réseau contre les attaques.",
+  "en": "Layer several network protections against attacks.",
+  "additional_text": {
+   "fr": "Empêcher un appareil inconnu de rejoindre le réseau.",
+   "en": "Keep unknown devices off the network."
+  },
+  "customer_text": {
+   "fr": "Détecter les attaques réseau sur les parties que vous gérez.",
+   "en": "Detect network attacks on the parts you manage."
+  }
+ },
+ "COS-02": {
+  "annex_a": [
+   "A.8.20",
+   "A.8.21"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Dire à quelles conditions une connexion est permise dans le réseau.",
+  "en": "Say on which conditions a connection is allowed in the network."
+ },
+ "COS-03": {
+  "annex_a": [
+   "A.8.16",
+   "A.8.20"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [],
+  "fr": "Séparer les réseaux sûrs des autres et surveiller les flux entre eux.",
+  "en": "Tell trusted networks from the others and watch traffic between them.",
+  "customer_text": {
+   "fr": "Concevoir et documenter vos réseaux virtuels selon vos besoins de sécurité.",
+   "en": "Design and document your virtual networks to meet your security needs."
+  }
+ },
+ "COS-04": {
+  "annex_a": [
+   "A.8.20",
+   "A.8.22"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AS"
+  ],
+  "fr": "Filtrer les passages d'un réseau à l'autre.",
+  "en": "Filter passage from one network to another.",
+  "additional_text": {
+   "fr": "Doubler les équipements de filtrage.",
+   "en": "Double up the filtering devices."
+  },
+  "customer_text": {
+   "fr": "Filtrer les accès au bord de vos réseaux virtuels.",
+   "en": "Filter access at the edge of your virtual networks."
+  }
+ },
+ "COS-05": {
+  "annex_a": [
+   "A.8.22"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Réserver des réseaux à l'administration.",
+  "en": "Set networks aside for administration.",
+  "additional_text": {
+   "fr": "Chiffrer ce trafic s'il partage le même support physique.",
+   "en": "Encrypt this traffic if it shares the same physical medium."
+  }
+ },
+ "COS-06": {
+  "annex_a": [
+   "A.8.22"
+  ],
+  "iso27017": [
+   "CLD.8.35"
+  ],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Isoler le trafic de chaque client sur les réseaux partagés.",
+  "en": "Isolate each customer's traffic on shared networks.",
+  "additional_text": {
+   "fr": "Isoler par des réseaux physiques distincts ou par le chiffrement.",
+   "en": "Isolate through distinct physical networks or encryption."
+  },
+  "customer_text": {
+   "fr": "Segmenter vos réseaux virtuels et documenter ce découpage.",
+   "en": "Segment your virtual networks and document the split."
+  }
+ },
+ "COS-07": {
+  "annex_a": [
+   "A.8.20"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [],
+  "fr": "Tenir à jour le plan du réseau et la localisation des données.",
+  "en": "Keep the network map and the location of data current."
+ },
+ "COS-08": {
+  "annex_a": [
+   "A.5.14"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Définir comment protéger les données échangées.",
+  "en": "Define how exchanged data is protected.",
+  "customer_text": {
+   "fr": "Protéger vos envois vers le service selon leur sensibilité.",
+   "en": "Protect what you send to the service to match its sensitivity."
+  }
+ },
+ "PI-01": {
+  "annex_a": [
+   "A.8.26",
+   "A.5.23"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC"
+  ],
+  "fr": "Documenter et sécuriser les interfaces d'échange avec d'autres systèmes.",
+  "en": "Document and secure the interfaces used with other systems.",
+  "additional_text": {
+   "fr": "Protéger les interfaces d'administration et accepter le fournisseur d'identité du client.",
+   "en": "Shield administration interfaces and accept the customer's identity provider."
+  },
+  "customer_text": {
+   "fr": "Vérifier que les interfaces vous conviennent avant usage et à chaque évolution.",
+   "en": "Check that the interfaces suit you before use and whenever they change."
+  }
+ },
+ "PI-02": {
+  "annex_a": [
+   "A.5.20",
+   "A.5.23"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.9"
+  ],
+  "basic": 1,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Prévoir au contrat la restitution des données en fin de service.",
+  "en": "Provide in the contract for handing data back when the service ends.",
+  "additional_text": {
+   "fr": "Rendre aussi les données techniques liées au client et suivre l'évolution du droit.",
+   "en": "Hand back the technical data about the customer too and follow changes in the law."
+  },
+  "customer_text": {
+   "fr": "Récupérer vos données à la fin du contrat et les conserver selon vos obligations.",
+   "en": "Collect your data when the contract ends and keep it as your duties require."
+  }
+ },
+ "PI-03": {
+  "annex_a": [
+   "A.8.10",
+   "A.5.23"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.9"
+  ],
+  "basic": 3,
+  "additional": [],
+  "fr": "Effacer pour de bon les données d'un client parti.",
+  "en": "Erase for good the data of a customer who has left.",
+  "customer_text": {
+   "fr": "Connaître vos durées légales de conservation et déclencher l'effacement.",
+   "en": "Know your legal retention periods and trigger the erasure."
+  }
+ },
+ "DEV-01": {
+  "annex_a": [
+   "A.8.25",
+   "A.8.27"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Fixer les règles du développement et de l'achat sûrs.",
+  "en": "Set the rules for safe development and purchasing.",
+  "additional_text": {
+   "fr": "Préférer les produits ayant une certification de sécurité reconnue.",
+   "en": "Prefer products with a recognised security certification."
+  }
+ },
+ "DEV-02": {
+  "annex_a": [
+   "A.8.30"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Encadrer le développement confié à des tiers.",
+  "en": "Control development handed to others.",
+  "additional_text": {
+   "fr": "Superviser le sous-traitant et tester soi-même ses livraisons.",
+   "en": "Supervise the contractor and test its deliveries yourself."
+  }
+ },
+ "DEV-03": {
+  "annex_a": [
+   "A.8.32"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Écrire les règles des changements.",
+  "en": "Write the rules for changes."
+ },
+ "DEV-04": {
+  "annex_a": [
+   "A.6.3",
+   "A.8.25"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Former les équipes aux risques de la livraison continue.",
+  "en": "Train teams in the risks of continuous delivery."
+ },
+ "DEV-05": {
+  "annex_a": [
+   "A.8.27"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Documenter la conception des fonctions de sécurité.",
+  "en": "Document the design of security features."
+ },
+ "DEV-06": {
+  "annex_a": [
+   "A.8.32"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Évaluer le risque de chaque changement et fixer sa priorité.",
+  "en": "Rate the risk of each change and set its priority.",
+  "additional_text": {
+   "fr": "Informer le client des changements prévus, selon le contrat.",
+   "en": "Tell customers about planned changes, as agreed in the contract."
+  }
+ },
+ "DEV-07": {
+  "annex_a": [
+   "A.8.29",
+   "A.8.32"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Tester les changements avant leur mise en service.",
+  "en": "Test changes before they go live.",
+  "additional_text": {
+   "fr": "Faire un test d'intrusion avant l'ouverture du service.",
+   "en": "Run an intrusion test before the service opens."
+  },
+  "customer_text": {
+   "fr": "Tester à temps les changements que le contrat vous confie.",
+   "en": "Test in time the changes the contract hands to you."
+  }
+ },
+ "DEV-08": {
+  "annex_a": [
+   "A.8.32",
+   "A.8.15"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Tracer qui change quoi dans les outils de déploiement.",
+  "en": "Record who changes what in deployment tools.",
+  "additional_text": {
+   "fr": "Contrôler les droits appliqués en surveillant ces changements.",
+   "en": "Check the rights in force by watching these changes."
+  }
+ },
+ "DEV-09": {
+  "annex_a": [
+   "A.8.4",
+   "A.8.32"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Gérer les versions et rattacher chaque changement à son auteur.",
+  "en": "Manage versions and tie each change to its author.",
+  "additional_text": {
+   "fr": "Garder de quoi reconstruire une version antérieure du service.",
+   "en": "Keep what is needed to rebuild an earlier version of the service."
+  }
+ },
+ "DEV-10": {
+  "annex_a": [
+   "A.8.32"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Autoriser chaque mise en production sur des critères connus.",
+  "en": "Authorise each release on known criteria.",
+  "additional_text": {
+   "fr": "Surveiller le circuit d'autorisation et corriger les écarts.",
+   "en": "Watch the authorisation path and fix the gaps."
+  },
+  "customer_text": {
+   "fr": "Désigner les personnes habilitées à accepter les changements qui vous sont soumis.",
+   "en": "Name the people entitled to accept the changes put to you."
+  }
+ },
+ "DEV-11": {
+  "annex_a": [
+   "A.8.31"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Protéger les environnements de développement et de test.",
+  "en": "Protect development and test environments."
+ },
+ "DEV-12": {
+  "annex_a": [
+   "A.8.31",
+   "A.8.33"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Tenir la production à l'écart du développement et des tests.",
+  "en": "Keep production away from development and testing."
+ },
+ "DEV-13": {
+  "annex_a": [
+   "A.5.21",
+   "A.8.28"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Tenir la liste des composants logiciels du service (SBOM).",
+  "en": "Keep the list of software components of the service (SBOM)."
+ },
+ "DEV-14": {
+  "annex_a": [
+   "A.5.21",
+   "A.8.30"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Encadrer l'emploi de matériels et logiciels tiers ou libres.",
+  "en": "Control the use of third-party or open source hardware and software.",
+  "additional_text": {
+   "fr": "Évaluer le risque de chaque produit avant de l'acheter.",
+   "en": "Rate the risk of each product before buying it."
+  }
+ },
+ "DEV-15": {
+  "annex_a": [
+   "A.8.32"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [],
+  "fr": "Prévoir le cas des changements urgents.",
+  "en": "Plan for urgent changes."
+ },
+ "SSO-01": {
+  "annex_a": [
+   "A.5.19"
+  ],
+  "iso27017": [
+   "CLD.5.39"
+  ],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Fixer les règles de choix et de suivi des sous-traitants.",
+  "en": "Set the rules for choosing and following subcontractors.",
+  "additional_text": {
+   "fr": "Obtenir des rapports d'auditeurs indépendants ou, à défaut, un droit d'audit.",
+   "en": "Get reports from independent auditors or, failing that, a right to audit."
+  }
+ },
+ "SSO-02": {
+  "annex_a": [
+   "A.5.19",
+   "A.5.21"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Évaluer le risque de chaque sous-traitant et le revoir chaque année.",
+  "en": "Rate the risk of each subcontractor and review it every year."
+ },
+ "SSO-03": {
+  "annex_a": [
+   "A.5.20",
+   "A.5.34"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.7"
+  ],
+  "basic": 2,
+  "additional": [
+   "01AS"
+  ],
+  "fr": "Interdire par défaut aux sous-traitants l'accès aux données des clients.",
+  "en": "Deny subcontractors access to customer data by default.",
+  "additional_text": {
+   "fr": "Faire réaliser ou superviser ces accès par du personnel habilité.",
+   "en": "Have cleared staff carry out or supervise such access."
+  }
+ },
+ "SSO-04": {
+  "annex_a": [
+   "A.5.19",
+   "A.5.21"
+  ],
+  "iso27017": [
+   "CLD.5.39"
+  ],
+  "iso27018": [
+   "PII.7"
+  ],
+  "basic": 2,
+  "additional": [],
+  "fr": "Tenir l'annuaire des sous-traitants du service.",
+  "en": "Keep the directory of subcontractors of the service."
+ },
+ "SSO-05": {
+  "annex_a": [
+   "A.5.22"
+  ],
+  "iso27017": [
+   "CLD.5.39"
+  ],
+  "iso27018": [],
+  "basic": 7,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC"
+  ],
+  "fr": "Vérifier que les sous-traitants respectent leurs engagements.",
+  "en": "Check that subcontractors keep their commitments.",
+  "additional_text": {
+   "fr": "Automatiser ces contrôles et évaluer périodiquement chaque sous-traitant.",
+   "en": "Automate these checks and assess each subcontractor periodically."
+  },
+  "customer_text": {
+   "fr": "Connaître les sous-traitants de votre prestataire et décider s'il faut les suivre.",
+   "en": "Know your provider's subcontractors and decide whether to follow them."
+  }
+ },
+ "SSO-06": {
+  "annex_a": [
+   "A.5.19",
+   "A.5.23"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Préparer la sortie d'un sous-traitant dont le service dépend.",
+  "en": "Prepare the exit from a subcontractor the service depends on."
+ },
+ "SSO-07": {
+  "annex_a": [
+   "A.5.21",
+   "A.5.22"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AS"
+  ],
+  "fr": "Documenter les flux et les accès partagés avec les sous-traitants.",
+  "en": "Document the flows and access shared with subcontractors.",
+  "additional_text": {
+   "fr": "Remonter jusqu'aux sous-traitants des sous-traitants.",
+   "en": "Go up to the subcontractors' own subcontractors."
+  }
+ },
+ "SSO-08": {
+  "annex_a": [
+   "A.5.21",
+   "A.8.21"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Autoriser et surveiller les échanges des composants fournis par des tiers.",
+  "en": "Authorise and watch the exchanges of components supplied by others."
+ },
+ "SIM-01": {
+  "annex_a": [
+   "A.5.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [],
+  "fr": "Organiser la réponse aux incidents de sécurité, avec une équipe dédiée.",
+  "en": "Organise the response to security incidents, with a dedicated team.",
+  "customer_text": {
+   "fr": "Faire arriver les alertes du prestataire à vos responsables de la réponse.",
+   "en": "Get the provider's alerts to the people who lead your response."
+  }
+ },
+ "SIM-02": {
+  "annex_a": [
+   "A.5.24"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Tenir à jour des plans de réponse aux incidents.",
+  "en": "Keep incident response plans current."
+ },
+ "SIM-03": {
+  "annex_a": [
+   "A.5.25",
+   "A.5.26",
+   "A.5.28"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 7,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC"
+  ],
+  "fr": "Trier les incidents et en chercher la cause.",
+  "en": "Sort incidents and look for their cause.",
+  "additional_text": {
+   "fr": "S'exercer chaque année et disposer de spécialistes de la preuve numérique.",
+   "en": "Practise every year and have digital evidence specialists at hand."
+  }
+ },
+ "SIM-04": {
+  "annex_a": [
+   "A.5.26",
+   "A.5.27"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.9"
+  ],
+  "basic": 2,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Consigner la résolution et informer les clients touchés.",
+  "en": "Record the resolution and tell the customers affected.",
+  "additional_text": {
+   "fr": "Laisser le client accepter la solution et convenir des données à lui remettre.",
+   "en": "Let the customer accept the fix and agree on the data to hand over."
+  },
+  "customer_text": {
+   "fr": "Suivre jusqu'à leur résolution les incidents signalés par le prestataire.",
+   "en": "Follow the incidents reported by the provider until they are solved."
+  }
+ },
+ "SIM-05": {
+  "annex_a": [
+   "A.6.8"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Rappeler à tous l'obligation de signaler, sans crainte d'une fausse alerte.",
+  "en": "Remind everyone of the duty to report, without fear of a false alarm.",
+  "customer_text": {
+   "fr": "Signaler vite au prestataire les événements qu'il doit traiter.",
+   "en": "Report quickly to the provider the events it has to handle."
+  }
+ },
+ "SIM-06": {
+  "annex_a": [
+   "A.5.27"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [],
+  "fr": "Tirer les leçons des incidents et les garder en mémoire.",
+  "en": "Learn from incidents and keep the lessons.",
+  "customer_text": {
+   "fr": "Reporter dans votre système les enseignements communiqués par le prestataire.",
+   "en": "Carry into your system the lessons shared by the provider."
+  }
+ },
+ "BCM-01": {
+  "annex_a": [
+   "A.5.29",
+   "A.5.30"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [],
+  "fr": "Mettre en place un système de gestion de la continuité et de la crise.",
+  "en": "Set up a system to manage continuity and crises."
+ },
+ "BCM-02": {
+  "annex_a": [
+   "A.5.30"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Mesurer l'effet d'un arrêt sur les activités.",
+  "en": "Measure the effect of a stoppage on activities.",
+  "customer_text": {
+   "fr": "Prévoir l'arrêt du service cloud dans votre propre bilan d'impact.",
+   "en": "Include the loss of the cloud service in your own impact analysis."
+  }
+ },
+ "BCM-03": {
+  "annex_a": [
+   "A.5.29",
+   "A.5.30"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Rédiger et réviser les plans de continuité.",
+  "en": "Write and revise continuity plans.",
+  "customer_text": {
+   "fr": "Prévoir comment travailler sans le service ou sans le prestataire.",
+   "en": "Plan how to work without the service or the provider."
+  }
+ },
+ "BCM-04": {
+  "annex_a": [
+   "A.5.30"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC",
+   "04AC"
+  ],
+  "fr": "Tester les plans de continuité chaque année.",
+  "en": "Test continuity plans every year.",
+  "additional_text": {
+   "fr": "Ajouter des exercices tirés d'incidents réels et prévenir les clients.",
+   "en": "Add exercises drawn from real incidents and warn customers."
+  },
+  "customer_text": {
+   "fr": "Vous exercer à une panne du service, avec le prestataire si le contrat le prévoit.",
+   "en": "Practise for an outage of the service, with the provider if the contract allows it."
+  }
+ },
+ "COM-01": {
+  "annex_a": [
+   "A.5.31"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Recenser les lois, contrats et engagements qui s'appliquent au service.",
+  "en": "List the laws, contracts and commitments that apply to the service.",
+  "additional_text": {
+   "fr": "Fournir au client qui le demande un aperçu de cette veille.",
+   "en": "Give customers who ask an overview of this watch."
+  }
+ },
+ "COM-02": {
+  "annex_a": [
+   "A.5.35",
+   "A.8.34"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AS",
+   "01AC"
+  ],
+  "fr": "Programmer les audits sur plusieurs années sans perturber le service.",
+  "en": "Schedule audits over several years without disturbing the service.",
+  "additional_text": {
+   "fr": "Couvrir tout le périmètre en trois ans et accorder un droit d'audit au client.",
+   "en": "Cover the full scope in three years and grant customers a right to audit."
+  },
+  "customer_text": {
+   "fr": "Exercer vos droits d'audit et réagir si un audit perturbe le service.",
+   "en": "Use your audit rights and react if an audit disturbs the service."
+  }
+ },
+ "COM-03": {
+  "annex_a": [
+   "A.5.35",
+   "A.5.36"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC",
+   "02AC",
+   "03AC"
+  ],
+  "fr": "Auditer chaque année le système de sécurité, en toute indépendance.",
+  "en": "Audit the security system every year, with full independence.",
+  "additional_text": {
+   "fr": "Automatiser une partie des contrôles et en ouvrir les résultats aux clients.",
+   "en": "Automate part of the checks and open the results to customers."
+  }
+ },
+ "COM-04": {
+  "annex_a": [
+   "A.5.4",
+   "A.5.36"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Rendre compte à la direction de l'état de la sécurité.",
+  "en": "Report to management on the state of security.",
+  "additional_text": {
+   "fr": "Suivre des indicateurs liés aux objectifs de l'entreprise.",
+   "en": "Follow indicators tied to business goals."
+  }
+ },
+ "INQ-01": {
+  "annex_a": [
+   "A.5.5",
+   "A.5.31"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.5"
+  ],
+  "basic": 2,
+  "additional": [],
+  "fr": "Faire examiner par un juriste toute demande de données d'une autorité.",
+  "en": "Have a lawyer examine any authority's request for data.",
+  "customer_text": {
+   "fr": "Peser le risque d'une communication de vos données à une autorité.",
+   "en": "Weigh the risk of your data being disclosed to an authority."
+  }
+ },
+ "INQ-02": {
+  "annex_a": [
+   "A.5.5",
+   "A.5.31"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.5"
+  ],
+  "basic": 1,
+  "additional": [],
+  "fr": "Prévenir le client concerné, sauf interdiction légale.",
+  "en": "Tell the customer concerned, unless the law forbids it.",
+  "customer_text": {
+   "fr": "Faire analyser par un juriste les avis que vous recevez.",
+   "en": "Have a lawyer look at the notices you receive."
+  }
+ },
+ "INQ-03": {
+  "annex_a": [
+   "A.5.31",
+   "A.5.34"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.5"
+  ],
+  "basic": 2,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Ne remettre à l'autorité que les données strictement visées.",
+  "en": "Give the authority only the data strictly targeted.",
+  "additional_text": {
+   "fr": "Surveiller les actions des enquêteurs et corriger les écarts.",
+   "en": "Watch what investigators do and fix the gaps."
+  }
+ },
+ "INQ-04": {
+  "annex_a": [
+   "A.5.31",
+   "A.5.23"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Expliquer aux clients comment leurs données pourraient être remises.",
+  "en": "Explain to customers how their data could be handed over.",
+  "customer_text": {
+   "fr": "Réduire les données exposées et décider si ce service vous convient.",
+   "en": "Cut down the data exposed and decide whether this service suits you."
+  }
+ },
+ "PSS-01": {
+  "annex_a": [
+   "A.5.23",
+   "A.5.37"
+  ],
+  "iso27017": [
+   "CLD.5.38"
+  ],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Guider les clients vers un usage sûr du service.",
+  "en": "Guide customers towards safe use of the service.",
+  "additional_text": {
+   "fr": "Annoncer à temps les évolutions prévues.",
+   "en": "Announce planned changes in good time."
+  },
+  "customer_text": {
+   "fr": "Tirer de ces guides vos propres règles de configuration et les contrôler.",
+   "en": "Draw your own configuration rules from these guides and check them."
+  }
+ },
+ "PSS-02": {
+  "annex_a": [
+   "A.8.8",
+   "A.8.29"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Chercher les failles introduites pendant le développement.",
+  "en": "Look for flaws introduced during development.",
+  "additional_text": {
+   "fr": "Faire relire le code ou tester le service chaque année par un tiers.",
+   "en": "Have an outside party review the code or test the service every year."
+  }
+ },
+ "PSS-03": {
+  "annex_a": [
+   "A.8.8"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 5,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Informer les clients des vulnérabilités connues et de leurs remèdes.",
+  "en": "Tell customers about known vulnerabilities and their remedies.",
+  "additional_text": {
+   "fr": "Couvrir les logiciels installés chez le client et publier au format CSAF.",
+   "en": "Cover software installed at the customer's and publish in CSAF format."
+  },
+  "customer_text": {
+   "fr": "Intégrer ces avis à votre gestion des risques et agir de votre côté.",
+   "en": "Feed these notices into your risk management and act on your side."
+  }
+ },
+ "PSS-04": {
+  "annex_a": [
+   "A.8.15"
+  ],
+  "iso27017": [
+   "B"
+  ],
+  "iso27018": [],
+  "basic": 6,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Offrir au client des journaux et une gestion des erreurs utiles à sa sécurité.",
+  "en": "Offer customers logs and error handling that serve their security.",
+  "additional_text": {
+   "fr": "Rendre ces journaux exploitables par une interface documentée.",
+   "en": "Make these logs usable through a documented interface."
+  },
+  "customer_text": {
+   "fr": "Activer et régler la journalisation offerte par le service.",
+   "en": "Turn on and set up the logging the service offers."
+  }
+ },
+ "PSS-05": {
+  "annex_a": [
+   "A.8.5"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Proposer au client l'authentification à plusieurs facteurs.",
+  "en": "Offer customers multi-factor authentication.",
+  "additional_text": {
+   "fr": "Permettre d'envoyer les facteurs par des canaux distincts.",
+   "en": "Allow the factors to travel over separate channels."
+  },
+  "customer_text": {
+   "fr": "Régler l'authentification du service selon vos propres règles d'accès.",
+   "en": "Set the authentication of the service to your own access rules."
+  }
+ },
+ "PSS-06": {
+  "annex_a": [
+   "A.8.5"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Protéger les sessions et fermer celles qui sont inactives.",
+  "en": "Protect sessions and close idle ones.",
+  "customer_text": {
+   "fr": "Choisir la durée d'inactivité avant déconnexion.",
+   "en": "Choose the idle time before logout."
+  }
+ },
+ "PSS-07": {
+  "annex_a": [
+   "A.5.17"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [],
+  "fr": "Aider le client à protéger les mots de passe de ses utilisateurs.",
+  "en": "Help customers protect their users' passwords.",
+  "customer_text": {
+   "fr": "Imposer des mots de passe solides et employer les protections offertes.",
+   "en": "Require strong passwords and use the protections on offer."
+  }
+ },
+ "PSS-08": {
+  "annex_a": [
+   "A.5.15",
+   "A.8.2"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 4,
+  "additional": [],
+  "fr": "Offrir au client des rôles et des droits réglables.",
+  "en": "Offer customers roles and rights they can set.",
+  "customer_text": {
+   "fr": "Utiliser ces rôles, valider chaque attribution et la revoir.",
+   "en": "Use these roles, validate each grant and review it."
+  }
+ },
+ "PSS-09": {
+  "annex_a": [
+   "A.8.3"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 3,
+  "additional": [
+   "01AC"
+  ],
+  "fr": "Vérifier les droits à chaque appel d'une fonction du service.",
+  "en": "Check rights whenever a function of the service is called.",
+  "additional_text": {
+   "fr": "Décider des accès selon le contexte et les attributs de l'utilisateur.",
+   "en": "Decide access on the context and attributes of the user."
+  },
+  "customer_text": {
+   "fr": "Rechercher et corriger les failles des composants dont vous avez la charge.",
+   "en": "Look for and fix flaws in the components in your charge."
+  }
+ },
+ "PSS-10": {
+  "annex_a": [
+   "A.8.20",
+   "A.8.22"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 2,
+  "additional": [],
+  "fr": "Garantir la confidentialité des réseaux définis par logiciel.",
+  "en": "Keep software-defined networks confidential.",
+  "customer_text": {
+   "fr": "Essayer ces fonctions réseau pour votre usage avant de les adopter.",
+   "en": "Try these network features for your use before adopting them."
+  }
+ },
+ "PSS-11": {
+  "annex_a": [
+   "A.8.9",
+   "A.8.19"
+  ],
+  "iso27017": [],
+  "iso27018": [],
+  "basic": 1,
+  "additional": [
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Laisser le client choisir les images autorisées et les fournir durcies.",
+  "en": "Let customers choose the allowed images and supply them hardened.",
+  "additional_text": {
+   "fr": "Contrôler l'intégrité des images au démarrage et pendant l'exécution.",
+   "en": "Check the integrity of images at startup and while running."
+  },
+  "customer_text": {
+   "fr": "N'employer que des images conformes à vos règles et suivre les contrôles d'intégrité.",
+   "en": "Use only images that follow your rules and act on integrity checks."
+  }
+ },
+ "PSS-12": {
+  "annex_a": [
+   "A.5.23",
+   "A.5.31",
+   "A.5.34"
+  ],
+  "iso27017": [],
+  "iso27018": [
+   "PII.11"
+  ],
+  "basic": 4,
+  "additional": [
+   "01AS",
+   "02AS",
+   "01AC",
+   "02AC"
+  ],
+  "fr": "Laisser le client choisir où ses données sont traitées et stockées.",
+  "en": "Let customers choose where their data is processed and stored.",
+  "additional_text": {
+   "fr": "Étendre ce choix aux données techniques et cloisonner les régions, identités comprises.",
+   "en": "Extend this choice to technical data and keep regions apart, identities included."
+  },
+  "customer_text": {
+   "fr": "Choisir une région conforme à vos obligations et connaître le droit applicable.",
+   "en": "Pick a region that meets your duties and know which law applies."
+  }
+ }
+}

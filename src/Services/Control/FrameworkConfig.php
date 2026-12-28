@@ -311,6 +311,13 @@ final class FrameworkConfig
                     . 'audits, reviews and nonconformities. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1872 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::BSI_C5       => __(
+                'Cloud services on the German market (BSI criteria catalogue): a register with one record per '
+                    . 'criterion, for the GLPI entities that provide or use cloud services, chosen below. '
+                    . 'Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

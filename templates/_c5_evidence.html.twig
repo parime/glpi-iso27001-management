@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1872 : critères BSI C5 reliés à une mesure de l'Annexe A et leur état dans le registre de
+   l'entité. Reçoit « evidence » (C5Requirement::evidence()). #}
+<div id="grc-c5-evidence">
+  {% for line in evidence.lines %}
+    <div class="mb-1">
+      <a href="{{ line.url }}">{{ line.number }}</a> {{ line.title }}
+      {{ include('@grcmanager/_c5_part.html.twig', {part: line.part, label: line.part_label}, with_context: false) }}
+      {{ include('@grcmanager/_c5_status.html.twig', {line: line}, with_context: false) }}
+    </div>
+  {% endfor %}
+  <div class="form-hint">
+    {{ __('Indicative mapping made by this project.', 'grcmanager') }}
+    <a href="{{ evidence.url }}">{{ __('Open the BSI C5 register', 'grcmanager') }}</a>
+  </div>
+</div>

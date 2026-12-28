@@ -242,6 +242,18 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($dl125);
         }
 
+        // Issue #1872 : registre BSI C5, évalué sur ses propres critères.
+        $c5Documents = self::documentValidities(C5Requirement::class);
+        $c5 = C5Requirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($c5Documents[$id] ?? [], $today)
+        );
+        if ($c5 !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::BSI_C5]] = [
+                'key'   => FrameworkSelection::BSI_C5,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($c5);
+        }
+
         // Issue #1809 : Cyber Resilience Act, exigences de l'Annexe I évaluées pour chaque produit.
         $cra = self::craMeasures();
         if ($cra !== null) {
@@ -566,6 +578,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::DL125_PT) {
             return Dl125Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::BSI_C5) {
+            return C5Requirement::getSearchURL();
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();
