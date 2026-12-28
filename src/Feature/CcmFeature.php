@@ -38,7 +38,8 @@ final class CcmFeature implements DashboardCardsProvider, MenuPagesProvider, Pag
             'after'            => QuestionnaireAnswer::class,
             'card_title'       => __('Cloud security self-assessment (CAIQ)', 'grcmanager'),
             'card_description' => __(
-                'Your answers to the cloud questionnaire many customers ask for, and who does what between you and them.',
+                'Your answers to the cloud questionnaire many customers ask for, and who does what between you '
+                    . 'and them.',
                 'grcmanager'
             ),
         ]]];
@@ -53,9 +54,9 @@ final class CcmFeature implements DashboardCardsProvider, MenuPagesProvider, Pag
                 'grcmanager'
             ),
             'expected'  => __(
-                'Go through the domains one by one: choose an answer and who implements the measure, then click a number '
-                    . 'to explain it and attach the evidence. Export the CSV file and copy it into the official '
-                    . 'questionnaire yourself: GRC sends nothing to the STAR registry and certifies nothing.',
+                'Go through the domains one by one: choose an answer and who implements the measure, then click '
+                    . 'a number to explain it and attach the evidence. Export the CSV file and copy it into the '
+                    . 'official questionnaire yourself: GRC sends nothing to the STAR registry and certifies nothing.',
                 'grcmanager'
             ),
             'reference' => __('CSA Cloud Controls Matrix (CCM) and CAIQ, from the file you imported', 'grcmanager'),

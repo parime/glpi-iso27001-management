@@ -119,8 +119,8 @@ final class CcmBlock extends ConfigBlock
         return $error === CcmCatalog::ERROR_LICENCE
             ? __('Confirm that your organisation is allowed to use this file.', 'grcmanager')
             : __(
-                'This framework does not have the structure of the CCM: import the OSCAL catalog (JSON) of the official '
-                    . 'bundle, which holds the controls and their questions.',
+                'This framework does not have the structure of the CCM: import the OSCAL catalog (JSON) of the '
+                    . 'official bundle, which holds the controls and their questions.',
                 'grcmanager'
             );
     }
