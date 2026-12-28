@@ -4,3 +4,5 @@
 # perspective, avec les referentiels personnalises pieges du jeu de donnees.
 check "front/referentiels.php avec la carte SecNumCloud" "$P/referentiels.php"
 check "configuration, onglet frameworks avec le reglage SecNumCloud" "$P/config.php?tab=frameworks"
+check "onglet Securite du fournisseur piege : qualification SecNumCloud" \
+  "$(tab Supplier 'GlpiPlugin%5CGrcmanager%5CSupplierSecurityTab$1' "$(xid supplier)")"

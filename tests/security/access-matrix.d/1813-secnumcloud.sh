@@ -22,3 +22,13 @@ case $ROLE in
     contains "configuration, onglet frameworks : enregistrement de la perspective" 'name="update_secnumcloud"' oui \
       "$(body "$P/config.php?tab=frameworks")" ;;
 esac
+# Lot 2 : qualification SecNumCloud d'un fournisseur, enregistree avec le droit de modifier les risques
+# fournisseurs seulement.
+case $ROLE in
+  none|reader)
+    expect "front/suppliersecnumcloud.php : qualification d'un fournisseur ($ROLE)" 403 \
+      "$(code -d "save_secnumcloud=1&suppliers_id=$(id supplier)&is_qualified=1&qualification_end=2030-01-01&_glpi_csrf_token=$(csrf)" "$P/suppliersecnumcloud.php")" ;;
+  admin)
+    expect "front/suppliersecnumcloud.php : qualification sans jeton CSRF" 403 \
+      "$(code -d "save_secnumcloud=1&suppliers_id=$(id supplier)&is_qualified=1&qualification_end=2030-01-01" "$P/suppliersecnumcloud.php")" ;;
+esac
