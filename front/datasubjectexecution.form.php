@@ -73,6 +73,11 @@ if (isset($_POST['set_subject'])) {
     $id = (int) ($_POST['id'] ?? 0);
     $request->check($id, UPDATE);
     $askPassword();
+    // Compte désigné mais non lisible : refus, comme pour l'aperçu.
+    $subjectId = DataSubjectExecution::subjectOf($id);
+    if ($subjectId > 0 && DataSubjectExecution::readableUser($subjectId) === null) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
     if (empty($_POST['confirm'])) {
         Session::addMessageAfterRedirect(
             htmlescape(__('Tick the confirmation box to anonymize the account.', 'grcmanager')),
