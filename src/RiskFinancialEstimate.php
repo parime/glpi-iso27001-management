@@ -108,6 +108,7 @@ class RiskFinancialEstimate extends CommonGLPI
         $fields = $risk->fields;
         $result = Rules::compute($fields);
         $canEdit = (bool) $risk->can($risk->getID(), UPDATE);
+        $canSeeCosts = IsmsResources::canSeeAmounts();
         $actions = [];
         $shares = [];
         $costs = [];
@@ -115,6 +116,10 @@ class RiskFinancialEstimate extends CommonGLPI
             $cost = self::nullableFloat($action['cost'] ?? null);
             $share = self::nullableFloat($action['reduction_share'] ?? null);
             $shares[] = $share;
+            // Issue #1865 : coût et retour sur investissement avec le droit « Budget du SMSI » seulement.
+            if (!$canSeeCosts) {
+                $cost = null;
+            }
             if ($cost !== null) {
                 $costs[] = $cost;
             }
@@ -136,6 +141,8 @@ class RiskFinancialEstimate extends CommonGLPI
             'anchor'        => self::ANCHOR,
             'risk_id'       => $risk->getID(),
             'can_edit'      => $canEdit,
+            'can_see_costs' => $canSeeCosts,
+            'can_edit_costs' => $canEdit && IsmsResources::canEditAmounts(),
             'form_action'   => self::formUrl(),
             'currency'      => Settings::currency(),
             'values'        => array_map(
@@ -352,6 +359,10 @@ class RiskFinancialEstimate extends CommonGLPI
             if (!array_key_exists($id, $costs) && !array_key_exists($id, $shareInput)) {
                 $shares[] = self::nullableFloat($action['reduction_share'] ?? null);
                 continue;
+            }
+            // Issue #1865 : sans le droit « Budget du SMSI », le coût enregistré ne change pas.
+            if (!IsmsResources::canEditAmounts()) {
+                $costs[$id] = $action['cost'] ?? null;
             }
             [$cost, $costError] = Rules::parseNumber($costs[$id] ?? null, Rules::AMOUNT_MAX);
             [$share, $shareError] = Rules::parseShare($shareInput[$id] ?? null);

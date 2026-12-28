@@ -329,6 +329,10 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
 
         // Issue #541 : coût et part de la réduction du risque (vides : non chiffrés), saisis dans
         // l'onglet « Estimation financière » du risque.
+        // Issue #1865 : seule une personne qui a le droit « Budget du SMSI » saisit un coût.
+        if (EntityPerimeter::hasSession() && !IsmsResources::canEditAmounts()) {
+            unset($input['cost']);
+        }
         foreach (['cost' => FinancialExposureRules::AMOUNT_MAX, 'reduction_share' => 100.0] as $field => $max) {
             if (array_key_exists($field, $input)) {
                 $input[$field] = FinancialExposureRules::parseNumber($input[$field], $max)[0];
@@ -341,6 +345,24 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
         }
 
         return $input;
+    }
+
+    /**
+     * Issue #1865 : l'API de GLPI ne rend pas le coût sans le droit « Budget du SMSI ».
+     */
+    public static function unsetUndisclosedFields(&$fields)
+    {
+        parent::unsetUndisclosedFields($fields);
+        if (!IsmsResources::canSeeAmounts()) {
+            unset($fields['cost']);
+        }
+    }
+
+    /** Issue #1865 : action supprimée définitivement, avec ses ressources. */
+    public function post_purgeItem()
+    {
+        parent::post_purgeItem();
+        IsmsResourceTab::forget(self::class, (int) $this->fields['id']);
     }
 
     public static function statusBadge(?string $value): string
@@ -397,6 +419,11 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
             'entities_id'  => $entityId,
             'is_recursive' => $isRecursive,
         ], ['plugin_grcmanager_risks_id' => $riskId]);
+        // Issue #1865 : les ressources saisies suivent l'action.
+        IsmsResourceTab::followActions(
+            array_map('intval', array_column(self::getActionsForRisk($riskId), 'id')),
+            $entityId
+        );
     }
 
     public static function countForRisk(int $riskId): int

@@ -1,0 +1,46 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1865 : devise, début d'exercice et jours travaillés, pour les ressources du SMSI. #}
+<div class="card mb-3" id="grc-isms-resource-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-coins me-1"></i>{{ __('ISMS resources', 'grcmanager') }}</h2>
+    <p class="text-muted">{{ __('Used to sort the budget, the costs and the effort by budget year (ISMS organisation, ISMS resources).', 'grcmanager') }}
+      {% if isms_resource.page_url %}<a href="{{ isms_resource.page_url }}">{{ __('Open the page', 'grcmanager') }}</a>{% endif %}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="grc-isms-resource-currency">{{ __('Currency', 'grcmanager') }}</label>
+          <input type="text" class="form-control" id="grc-isms-resource-currency" name="isms_resource_currency" value="{{ isms_resource.currency }}" maxlength="3" pattern="[A-Za-z]{3}" required {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('Three-letter ISO 4217 code. Also used by the financial estimate of the risks; the amounts already entered are not converted.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-isms-resource-month">{{ __('First month of the budget year', 'grcmanager') }}</label>
+          <select class="form-select" id="grc-isms-resource-month" name="isms_resource_start_month" {{ can_edit_config ? '' : 'disabled' }}>
+            {% for value, label in isms_resource.months %}<option value="{{ value }}" {{ value == isms_resource.start_month ? 'selected' }}>{{ label }}</option>{% endfor %}
+          </select>
+          <div class="form-hint">{{ __('Set it before entering budgets: the years already entered are not moved.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-isms-resource-days">{{ __('Working days a year for one person', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-isms-resource-days" name="isms_resource_working_days" value="{{ isms_resource.working_days }}" min="{{ isms_resource.min_days }}" max="{{ isms_resource.max_days }}" required {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('Turns the staff (FTE) into available days, to compare with the planned effort.', 'grcmanager') }}</div>
+        </div>
+      </div>
+      {% if can_edit_config %}<button type="submit" name="update_isms_resource_config" value="1" class="btn btn-primary mt-3">{{ __('Save') }}</button>{% endif %}
+    </form>
+  </div>
+</div>

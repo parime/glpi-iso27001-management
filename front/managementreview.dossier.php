@@ -65,7 +65,10 @@ if ($period === null) {
         false,
         ERROR
     );
-} elseif (ManagementReviewDossier::generate($review, $period['start'], $period['end']) > 0) {
+} elseif (
+    // Issue #1865 : montants du budget du SMSI sur demande seulement ; leur droit est vérifié par collect().
+    ManagementReviewDossier::generate($review, $period['start'], $period['end'], !empty($_POST['with_amounts'])) > 0
+) {
     Session::addMessageAfterRedirect(
         __('Preparatory file generated and attached to the review.', 'grcmanager'),
         false,

@@ -1,0 +1,274 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1865 : ressources du SMSI (exigence 7.1) : enveloppe annuelle, consommé, engagé, disponible,
+   actions à chiffrer ou à financer, ventilations. « summary.amounts » est nul sans le droit « Budget
+   du SMSI » : aucun montant n'est alors envoyé au navigateur. #}
+{% set s = summary %}
+{% set a = s.amounts %}
+{% macro tile(icon, tone, value, label, hint) %}
+  <div class="col-6 col-md-4 col-xl">
+    <div class="border rounded p-3 h-100">
+      <div class="text-muted small"><i class="ti {{ icon }} me-1"></i>{{ label }}</div>
+      <div class="fs-3 fw-bold {{ tone }}">{{ value }}</div>
+      {% if hint %}<div class="small text-muted">{{ hint }}</div>{% endif %}
+    </div>
+  </div>
+{% endmacro %}
+{% import _self as ui %}
+
+<div class="grcmanager-governance" id="grc-isms-resources">
+  <form method="get" action="{{ self_url }}" class="d-flex flex-wrap align-items-end gap-2 mb-3">
+    <div>
+      <label class="form-label" for="grc-res-year">{{ __('Budget year', 'grcmanager') }}</label>
+      <select class="form-select" id="grc-res-year" name="year">
+        {% for value, label in years %}<option value="{{ value }}" {{ value == year ? 'selected' }}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-outline-primary"><i class="ti ti-eye me-1"></i>{{ __('Show', 'grcmanager') }}</button>
+  </form>
+
+  {% if not can_amounts %}
+    <div class="alert alert-info" id="grc-res-no-amounts"><i class="ti ti-lock me-1"></i>{{ __('The amounts are only shown to people with the "ISMS budget" right.', 'grcmanager') }}</div>
+  {% endif %}
+
+  <div class="card mb-3">
+    <div class="card-header d-flex flex-wrap gap-2">
+      <h2 class="card-title mb-0"><i class="ti ti-coins me-1"></i>{{ __('Where the year stands', 'grcmanager') }} - {{ s.year_label }}</h2>
+      {% if s.budget_defined %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Budget granted', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('No budget entered', 'grcmanager') }}</span>
+      {% endif %}
+      {% if a and a.overrun %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-octagon me-1"></i>{{ __('Budget exceeded', 'grcmanager') }}</span>{% endif %}
+      {% if s.overload %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-user-exclamation me-1"></i>{{ __('Not enough staff for the planned effort', 'grcmanager') }}</span>{% endif %}
+    </div>
+    <div class="card-body">
+      {% if a %}
+        <div class="row g-3 mb-3" id="grc-res-amounts">
+          {{ ui.tile('ti-wallet', '', a.budget ?: '-', __('Budget granted', 'grcmanager'), '') }}
+          {{ ui.tile('ti-receipt', '', a.spent, __('Spent', 'grcmanager'), __('Actual costs recorded', 'grcmanager')) }}
+          {{ ui.tile('ti-lock-dollar', '', a.committed, __('Committed', 'grcmanager'), __('Funded, not spent yet', 'grcmanager')) }}
+          {{ ui.tile('ti-pig-money', a.overrun ? 'text-danger' : '', a.remaining ?: '-', __('Available', 'grcmanager'), __('Budget - spent - committed', 'grcmanager')) }}
+          {{ ui.tile('ti-hourglass', '', a.requested, __('Awaiting funding', 'grcmanager'), a.requests_fit is null ? '' : (a.requests_fit ? __('Fits in what is available', 'grcmanager') : __('More than what is available', 'grcmanager'))) }}
+        </div>
+        {% if a.percent is not null %}
+          <div class="progress mb-1" id="grc-res-bar" role="progressbar" aria-label="{{ __('Share of the budget spent or committed', 'grcmanager') }}" aria-valuenow="{{ min(100, a.percent) }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar {{ a.overrun ? 'bg-red' : 'bg-blue' }}" style="width: {{ a.spent_bar }}%"></div>
+            <div class="progress-bar {{ a.overrun ? 'bg-orange' : 'bg-azure' }}" style="width: {{ a.committed_bar }}%; opacity: .6"></div>
+          </div>
+          <div class="small text-muted mb-3">{{ __('%d%% of the budget is spent or committed.', 'grcmanager')|format(a.percent) }}</div>
+        {% endif %}
+      {% endif %}
+      <div class="row g-3">
+        {{ ui.tile('ti-users', '', s.internal ?: '-', __('Internal staff (FTE)', 'grcmanager'), '') }}
+        {{ ui.tile('ti-user-dollar', '', s.contractor ?: '-', __('Contractors (FTE)', 'grcmanager'), '') }}
+        {{ ui.tile('ti-calendar-time', s.overload ? 'text-danger' : '', s.effort, __('Planned effort (days)', 'grcmanager'), s.capacity_days ? __('%1$s days available a year (%2$d days per FTE)', 'grcmanager')|format(s.capacity_days, working_days) : __('Enter the staff to compare', 'grcmanager')) }}
+        {{ ui.tile('ti-cash-off', s.unfunded > 0 ? 'text-danger' : '', s.unfunded, __('Not funded', 'grcmanager'), __('Costed actions or controls whose funding is not granted', 'grcmanager')) }}
+        {{ ui.tile('ti-help-circle', s.uncosted > 0 ? 'text-danger' : '', s.uncosted, __('Cost missing', 'grcmanager'), __('Open actions or controls without any cost', 'grcmanager')) }}
+      </div>
+      {% if s.actual_missing > 0 %}
+        <p class="small text-muted mt-3 mb-0"><i class="ti ti-info-circle me-1"></i>{{ _n('%d finished line has a planned cost but no actual cost: it is not counted as spent.', '%d finished lines have a planned cost but no actual cost: they are not counted as spent.', s.actual_missing, 'grcmanager')|format(s.actual_missing) }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if entities is not empty %}
+    <div class="card mb-3" id="grc-res-entities">
+      <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-sitemap me-1"></i>{{ __('Budget and staff by entity', 'grcmanager') }}</h2></div>
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead><tr>
+            <th>{{ _n('Entity', 'Entities', 1) }}</th>
+            {% if can_amounts %}<th class="text-end">{{ __('Budget granted', 'grcmanager') }}</th>{% endif %}
+            <th class="text-end">{{ __('Internal staff (FTE)', 'grcmanager') }}</th>
+            <th class="text-end">{{ __('Contractors (FTE)', 'grcmanager') }}</th>
+          </tr></thead>
+          <tbody>
+            {% for row in entities %}
+              <tr>
+                <td>{{ row.name }}</td>
+                {% if can_amounts %}<td class="text-end">{{ row.budget ?: '-' }}</td>{% endif %}
+                <td class="text-end">{{ row.internal ?: '-' }}</td>
+                <td class="text-end">{{ row.contractor ?: '-' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if can_edit or envelope.updated %}
+    <div class="card mb-3" id="grc-res-envelope">
+      <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-pencil me-1"></i>{{ __('Budget and staff granted', 'grcmanager') }} - {{ envelope.entity }}, {{ s.year_label }}</h2></div>
+      <div class="card-body">
+        <form method="post" action="{{ self_url }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+          <input type="hidden" name="fiscal_year" value="{{ year }}">
+          <div class="row g-3">
+            {% if can_amounts %}
+              <div class="col-md-4">
+                <label class="form-label" for="grc-res-budget">{{ __('Budget granted', 'grcmanager') }} ({{ currency }})</label>
+                <input type="number" min="0" step="0.01" class="form-control" id="grc-res-budget" name="budget" value="{{ envelope.budget }}" {{ can_edit ? '' : 'disabled' }}>
+                <div class="form-hint">{{ __('Yearly amount approved by management for the ISMS.', 'grcmanager') }}</div>
+              </div>
+            {% endif %}
+            <div class="col-md-4">
+              <label class="form-label" for="grc-res-internal">{{ __('Internal staff (FTE)', 'grcmanager') }}</label>
+              <input type="number" min="0" step="0.01" class="form-control" id="grc-res-internal" name="internal_fte" value="{{ envelope.internal }}" {{ can_edit ? '' : 'disabled' }}>
+              <div class="form-hint">{{ __('Full-time equivalents: 0.5 for one person half of the time.', 'grcmanager') }}</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="grc-res-contractor">{{ __('Contractors (FTE)', 'grcmanager') }}</label>
+              <input type="number" min="0" step="0.01" class="form-control" id="grc-res-contractor" name="contractor_fte" value="{{ envelope.contractor }}" {{ can_edit ? '' : 'disabled' }}>
+              <div class="form-hint">{{ __('External people who work for the ISMS.', 'grcmanager') }}</div>
+            </div>
+            {% if can_amounts %}
+              <div class="col-12">
+                <label class="form-label" for="grc-res-comment">{{ __('Comments') }}</label>
+                <textarea class="form-control" id="grc-res-comment" name="comment" rows="2" {{ can_edit ? '' : 'disabled' }}>{{ envelope.comment }}</textarea>
+                <div class="form-hint">{{ __('For example, the decision of management that grants these means.', 'grcmanager') }}</div>
+              </div>
+            {% endif %}
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+            {% if can_edit %}<button type="submit" name="save_envelope" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>{% endif %}
+            {% if envelope.updated %}<span class="small text-muted">{{ envelope.updated }}</span>{% endif %}
+          </div>
+        </form>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if todo is not null %}
+    <div class="card mb-3" id="grc-res-todo">
+      <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-list-check me-1"></i>{{ __('Treatment actions to complete', 'grcmanager') }} <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ todo.total }}</span></h2></div>
+      {% if todo.rows is empty %}
+        <div class="card-body text-muted"><i class="ti ti-circle-check me-1"></i>{{ __('Every open action has a cost, a funding and a budget year.', 'grcmanager') }}</div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-vcenter card-table">
+            <thead><tr>
+              <th>{{ __('Action', 'grcmanager') }}</th><th>{{ _n('Risk', 'Risks', 1, 'grcmanager') }}</th><th>{{ __('Due date', 'grcmanager') }}</th><th>{{ __('To complete', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+              {% for row in todo.rows %}
+                <tr>
+                  <td>{{ row.description }}</td>
+                  <td><a href="{{ row.url }}">{{ row.risk }}</a></td>
+                  <td>{{ row.due ?: '-' }}</td>
+                  <td>
+                    {% if row.uncosted %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-help-circle me-1"></i>{{ __('Cost missing', 'grcmanager') }}</span>{% endif %}
+                    {% if row.unfunded %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-cash-off me-1"></i>{{ __('Not funded', 'grcmanager') }}</span>{% endif %}
+                    {% if row.undated %}<span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-calendar-question me-1"></i>{{ __('No budget year', 'grcmanager') }}</span>{% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% if todo.total > todo.rows|length %}<div class="card-footer small text-muted">{{ __('The first %d lines are shown.', 'grcmanager')|format(todo.rows|length) }}</div>{% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% set money_heads %}
+    {% if can_amounts %}
+      <th class="text-end">{{ __('Planned cost', 'grcmanager') }}</th>
+      <th class="text-end">{{ __('Spent', 'grcmanager') }}</th>
+      <th class="text-end">{{ __('Committed', 'grcmanager') }}</th>
+      <th class="text-end">{{ __('Awaiting funding', 'grcmanager') }}</th>
+    {% endif %}
+    <th class="text-end">{{ __('Effort (days)', 'grcmanager') }}</th>
+  {% endset %}
+  {% macro money_cells(row, can_amounts) %}
+    {% if can_amounts %}
+      <td class="text-end">{{ row.planned }}</td>
+      <td class="text-end">{{ row.spent }}</td>
+      <td class="text-end">{{ row.committed }}</td>
+      <td class="text-end">{{ row.requested }}</td>
+    {% endif %}
+    <td class="text-end">{{ row.effort }}</td>
+  {% endmacro %}
+  {% import _self as ui %}
+
+  {% if by_risk is not null %}
+    <div class="card mb-3" id="grc-res-by-risk">
+      <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-shield-exclamation me-1"></i>{{ __('By risk', 'grcmanager') }}</h2></div>
+      {% if by_risk is empty %}
+        <div class="card-body text-muted">{{ __('No treatment action for this budget year. An action belongs to the year of its due date, unless another year is chosen in the "Resources" tab of its risk.', 'grcmanager') }}</div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-vcenter card-table">
+            <thead><tr>
+              <th>{{ _n('Risk', 'Risks', 1, 'grcmanager') }}</th>
+              <th class="text-end">{{ __('Actions', 'grcmanager') }}</th>
+              {{ money_heads }}
+              <th>{{ __('Risk score, before and after', 'grcmanager') }}</th>
+              {% if can_amounts %}<th class="text-end">{{ __('Cost per point gained', 'grcmanager') }}</th>{% endif %}
+            </tr></thead>
+            <tbody>
+              {% for row in by_risk %}
+                <tr>
+                  <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                  <td class="text-end">{{ row.count }}</td>
+                  {{ ui.money_cells(row, can_amounts) }}
+                  <td class="text-nowrap">{{ row.before ?: '-' }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {{ row.after ?: '-' }}{% if row.suggested %} <span class="badge bg-info-subtle text-info-emphasis">{{ __('proposed', 'grcmanager') }}</span>{% endif %}</td>
+                  {% if can_amounts %}<td class="text-end fw-bold">{{ row.per_point ?: '-' }}</td>{% endif %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% if can_amounts %}<div class="card-footer small text-muted">{{ __('Cost per point gained: cost of the actions of the year divided by the drop of the risk score they aim at; the lowest is the best value for money. "Proposed": no residual rating is entered, the one proposed from the controls and the actions is used.', 'grcmanager') }}</div>{% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if by_theme is not null %}
+    <div class="row g-3">
+      <div class="col-xl-6">
+        <div class="card mb-3" id="grc-res-by-theme">
+          <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-category me-1"></i>{{ __('By Annex A domain', 'grcmanager') }}</h2></div>
+          <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+              <thead><tr><th>{{ __('Domain', 'grcmanager') }}</th>{{ money_heads }}</tr></thead>
+              <tbody>
+                {% for row in by_theme %}<tr><td><span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ row.code }}</span>{{ row.title }}</td>{{ ui.money_cells(row, can_amounts) }}</tr>{% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-6">
+        <div class="card mb-3" id="grc-res-by-control">
+          <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-shield-check me-1"></i>{{ __('By control', 'grcmanager') }}</h2></div>
+          {% if by_control is empty %}
+            <div class="card-body text-muted">{{ __('No control has a cost or an effort for this budget year. Enter them in the "Resources" tab of a control.', 'grcmanager') }}</div>
+          {% else %}
+            <div class="table-responsive">
+              <table class="table table-vcenter card-table">
+                <thead><tr><th>{{ _n('Control', 'Controls', 1, 'grcmanager') }}</th>{{ money_heads }}</tr></thead>
+                <tbody>
+                  {% for row in by_control %}<tr><td><a href="{{ row.url }}">{{ row.code }}</a> <span class="small text-muted">{{ row.title }}</span></td>{{ ui.money_cells(row, can_amounts) }}</tr>{% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
