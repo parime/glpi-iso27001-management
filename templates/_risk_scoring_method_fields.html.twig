@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1904 : dernier calcul par une méthode de cotation, sous la cotation de la fiche du risque, et
+   lien vers sa page. Variable : scoring_method (RiskScoringMethod::formData()), null : rien. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% if scoring_method %}
+   {% set scoring_html %}
+      <div id="grc-risk-scoring-method-summary">
+         {% if scoring_method.latest %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ scoring_method.latest.method }}</span>
+            <span class="ms-1">{{ scoring_method.latest.result }}</span>
+            {% if scoring_method.latest.vector %}<code class="text-break">{{ scoring_method.latest.vector }}</code>{% endif %}
+            <span class="text-muted ms-1">({{ scoring_method.latest.status_label }}, {{ scoring_method.latest.date }})</span>
+         {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Classic matrix', 'grcmanager') }}</span>
+         {% endif %}
+         <div class="form-hint"><a class="text-decoration-underline" href="{{ scoring_method.url }}">{{ __('Rate this risk with a method (CVSS, OWASP, DREAD)', 'grcmanager') }}</a></div>
+      </div>
+   {% endset %}
+   {{ fields.htmlField('', scoring_html, __('Rating method', 'grcmanager')) }}
+{% endif %}

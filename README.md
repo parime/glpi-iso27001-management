@@ -63,6 +63,8 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   probabilité, impact, niveau de risque calculé, décision de traitement (accepter/mitiger/
   transférer/éviter), propriétaire, justification, date de revue ; matrice probabilité x impact
   administrable et cartographie interactive.
+- **Méthodes de cotation CVSS, OWASP et DREAD** : niveaux proposés sur votre matrice, calcul expliqué,
+  jamais appliqués sans votre accord.
 - **Registre de risques fournisseurs/tiers**, avec **questionnaire d'évaluation de sécurité**
   (score, contrats GLPI du fournisseur, preuves, ticket de réévaluation à l'échéance) et
   **veille de sécurité** (avis du CERT-FR qui citent le fournisseur, notification au propriétaire).

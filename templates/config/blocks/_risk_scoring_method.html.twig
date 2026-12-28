@@ -1,0 +1,74 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1904 : méthodes de cotation (CVSS, OWASP, DREAD) et correspondance vers la matrice. #}
+<div class="card mb-3" id="grc-risk-scoring-method-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-calculator me-1" aria-hidden="true"></i>{{ __('Rating methods', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('Optional methods for technical and application risks, opened from the risk form. Their result is only a proposal of probability and impact on your matrix: the ratings already recorded never change by themselves.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      {% for key, label in risk_scoring_method.methods %}
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="grc-risk-scoring-{{ key }}" name="risk_scoring_methods[]" value="{{ key }}" {{ key in risk_scoring_method.enabled ? 'checked' : '' }} {{ can_edit_config ? '' : 'disabled' }}>
+          <label class="form-check-label" for="grc-risk-scoring-{{ key }}">{{ label }}</label>
+        </div>
+      {% endfor %}
+      <details class="mt-3">
+        <summary class="text-primary">{{ __('Correspondence with the levels of the matrix', 'grcmanager') }}</summary>
+        <p class="text-muted small mt-2">{{ __('Value from which each level applies, for the current size of the matrix. By default: official CVSS severity limits, and equal parts of the scale for OWASP and DREAD.', 'grcmanager') }}</p>
+        {% for key, scale in risk_scoring_method.scales %}
+          <fieldset class="mb-3">
+            <legend class="h5">{{ scale.label }}</legend>
+            <div class="row g-2">
+              <div class="col-md-2"><span class="form-label d-block">{{ scale.first }}</span><span class="form-control-plaintext">{{ scale.min }}</span></div>
+              {% for threshold in scale.thresholds %}
+                <div class="col-md-2">
+                  <label class="form-label" for="grc-{{ key }}-{{ loop.index }}">{{ threshold.level }}</label>
+                  <input class="form-control" type="number" step="0.01" min="{{ scale.min }}" max="{{ scale.max }}" id="grc-{{ key }}-{{ loop.index }}" name="risk_scoring_mapping[{{ key }}][]" value="{{ threshold.value }}" {{ can_edit_config ? '' : 'disabled' }}>
+                </div>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+        <fieldset class="mb-3">
+          <legend class="h5">{{ __('CVSS: likelihood, from the exploit maturity (metric E)', 'grcmanager') }}</legend>
+          <div class="row g-2">
+            {% for state in risk_scoring_method.states %}
+              <div class="col-md-4">
+                <label class="form-label" for="grc-scoring-threat-{{ loop.index }}">{{ state.label }}</label>
+                <select class="form-select" id="grc-scoring-threat-{{ loop.index }}" name="risk_scoring_mapping[{{ risk_scoring_method.threat_key }}][]" {{ can_edit_config ? '' : 'disabled' }}>
+                  {% for level in risk_scoring_method.levels %}
+                    <option value="{{ loop.index0 }}" {{ loop.index0 == state.rank ? 'selected' : '' }}>{{ level }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="grc-risk-scoring-reset" name="risk_scoring_reset" value="1" {{ can_edit_config ? '' : 'disabled' }}>
+          <label class="form-check-label" for="grc-risk-scoring-reset">{{ __('Go back to the default correspondence', 'grcmanager') }}</label>
+        </div>
+      </details>
+      {% if can_edit_config %}
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" name="update_risk_scoring_method" class="btn btn-primary">{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

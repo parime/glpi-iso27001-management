@@ -62,6 +62,8 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   probability, impact, computed risk level, treatment decision (accept/mitigate/transfer/avoid),
   owner, justification, review date; administrable probability x impact matrix and interactive
   heatmap.
+- **CVSS, OWASP and DREAD rating methods**: levels proposed on your matrix, explained calculation,
+  never applied without your agreement.
 - **Supplier/third-party risk register**, with a **security assessment questionnaire** (score,
   the supplier's GLPI contracts, evidence, reassessment ticket when due).
 
