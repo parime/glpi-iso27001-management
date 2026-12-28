@@ -1,0 +1,297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "AI impact (ISO 42001)"
+msgstr "AI impact (ISO 42001)"
+
+msgid "AI system changed since its impact assessment"
+msgstr "AI system changed since its impact assessment"
+
+msgid "AI system impact assessment"
+msgid_plural "AI system impact assessments"
+msgstr[0] "AI system impact assessment"
+msgstr[1] "AI system impact assessments"
+
+msgid "AI system impact assessment approved"
+msgstr "AI system impact assessment approved"
+
+msgid "AI system impact assessment reopened, approval withdrawn"
+msgstr "AI system impact assessment reopened, approval withdrawn"
+
+msgid "AI systems concerned: %d"
+msgstr "AI systems concerned: %d"
+
+msgid "Answer the questions before the first use, choose the conclusion yourself, then approve: a PDF of the version is kept with its fingerprint. Go back to it when the use of the system changes, and at each review. Nothing is computed from the answers and nothing is sent to anyone."
+msgstr "Answer the questions before the first use, choose the conclusion yourself, then approve: a PDF of the version is kept with its fingerprint. Go back to it when the use of the system changes, and at each review. Nothing is computed from the answers and nothing is sent to anyone."
+
+msgid "Article 27 asks you to notify the results to the market surveillance authority, with the template of the AI Office. The plugin sends nothing: do it yourself, then write down the date."
+msgstr "Article 27 asks you to notify the results to the market surveillance authority, with the template of the AI Office. The plugin sends nothing: do it yourself, then write down the date."
+
+msgid "Authority and reference"
+msgstr "Authority and reference"
+
+msgid "Check too that its impact assessment is still right, and approve it again if needed."
+msgstr "Check too that its impact assessment is still right, and approve it again if needed."
+
+msgid "Creditworthiness or credit score of people"
+msgstr "Creditworthiness or credit score of people"
+
+msgid "Describe your own use, not the brochure of the provider."
+msgstr "Describe your own use, not the brochure of the provider."
+
+msgid "Describes how the AI system may affect the fundamental rights of people. The AI Act requires it from public bodies, from private entities providing public services and from the deployers of credit scoring or life and health insurance pricing systems, when the system is at high risk under Annex III. If you are not concerned, record it here with your reasons."
+msgstr "Describes how the AI system may affect the fundamental rights of people. The AI Act requires it from public bodies, from private entities providing public services and from the deployers of credit scoring or life and health insurance pricing systems, when the system is at high risk under Annex III. If you are not concerned, record it here with your reasons."
+
+msgid "Describes the effects the AI system may have on people, groups and society, and what you do about them. It concerns every AI system of the management system, high risk or not."
+msgstr "Describes the effects the AI system may have on people, groups and society, and what you do about them. It concerns every AI system of the management system, high risk or not."
+
+msgid "Do not type the same answers twice: tick \"The DPIA answers this question\" under the questions it covers. It only deals with personal data: add the other harms. Its content is shown only to the people allowed to read it."
+msgstr "Do not type the same answers twice: tick \"The DPIA answers this question\" under the questions it covers. It only deals with personal data: add the other harms. Its content is shown only to the people allowed to read it."
+
+msgid "Effective remedy and rights of defence"
+msgstr "Effective remedy and rights of defence"
+
+msgid "Employment, access to services, quality of information, environment..."
+msgstr "Employment, access to services, quality of information, environment..."
+
+msgid "Equality and non-discrimination"
+msgstr "Equality and non-discrimination"
+
+msgid "Example: from March, every working day, about 200 files a month."
+msgstr "Example: from March, every working day, about 200 files a month."
+
+msgid "Example: housing applications; the system suggests an order, an officer decides."
+msgstr "Example: housing applications; the system suggests an order, an officer decides."
+
+msgid "Example: stop the system, review the decisions, inform the people and the provider."
+msgstr "Example: stop the system, review the decisions, inform the people and the provider."
+
+msgid "Fair working conditions"
+msgstr "Fair working conditions"
+
+msgid "Follow the instructions for use of the provider, and say how these people are trained."
+msgstr "Follow the instructions for use of the provider, and say how these people are trained."
+
+msgid "For each category, what harm could the system cause?"
+msgstr "For each category, what harm could the system cause?"
+
+msgid "For the high-risk systems of Annex III, this article applies from %s. Safety components of critical infrastructure are excluded."
+msgstr "For the high-risk systems of Annex III, this article applies from %s. Safety components of critical infrastructure are excluded."
+
+msgid "Freedom of expression and information"
+msgstr "Freedom of expression and information"
+
+msgid "Fundamental rights (AI Act)"
+msgstr "Fundamental rights (AI Act)"
+
+msgid "Fundamental rights at stake"
+msgstr "Fundamental rights at stake"
+
+msgid "Give a role, a contact and a response time."
+msgstr "Give a role, a contact and a response time."
+
+msgid "Give a valid date, not in the future."
+msgstr "Give a valid date, not in the future."
+
+msgid "Good administration"
+msgstr "Good administration"
+
+msgid "Health and social protection"
+msgstr "Health and social protection"
+
+msgid "High-risk AI systems without a favourable approved impact assessment"
+msgstr "High-risk AI systems without a favourable approved impact assessment"
+
+msgid "Human dignity"
+msgstr "Human dignity"
+
+msgid "If you are not concerned, only the reasons are needed: save, then approve."
+msgstr "If you are not concerned, only the reasons are needed: save, then approve."
+
+msgid "Impact assessment of AI system %1$d, version %2$d: %3$s"
+msgstr "Impact assessment of AI system %1$d, version %2$d: %3$s"
+
+msgid "Impact assessment, version %1$d: notification recorded on %2$s"
+msgstr "Impact assessment, version %1$d: notification recorded on %2$s"
+
+msgid "Impact assessments older than the AI system sheet"
+msgstr "Impact assessments older than the AI system sheet"
+
+msgid "In which process is the system used, and what does it produce?"
+msgstr "In which process is the system used, and what does it produce?"
+
+msgid "Include vulnerable people: minors, older people, people with disabilities, employees..."
+msgstr "Include vulnerable people: minors, older people, people with disabilities, employees..."
+
+msgid "Inclusion of people with disabilities"
+msgstr "Inclusion of people with disabilities"
+
+msgid "Life or health insurance: risk assessment and pricing"
+msgstr "Life or health insurance: risk assessment and pricing"
+
+msgid "Look beyond each person, and beyond the intended use."
+msgstr "Look beyond each person, and beyond the intended use."
+
+msgid "No approved ISO/IEC 42001 impact assessment"
+msgstr "No approved ISO/IEC 42001 impact assessment"
+
+msgid "No approved fundamental rights impact assessment"
+msgstr "No approved fundamental rights impact assessment"
+
+msgid "No high-risk AI system, and no approved impact assessment."
+msgstr "No high-risk AI system, and no approved impact assessment."
+
+msgid "No notification recorded for this version"
+msgstr "No notification recorded for this version"
+
+msgid "Not concerned by article 27"
+msgstr "Not concerned by article 27"
+
+msgid "Not required, done voluntarily"
+msgstr "Not required, done voluntarily"
+
+msgid "Notification date"
+msgstr "Notification date"
+
+msgid "Notification date of the impact assessment removed"
+msgstr "Notification date of the impact assessment removed"
+
+msgid "Notified on %s"
+msgstr "Notified on %s"
+
+msgid "One line per category. Example: applicants with a foreign diploma, ranked lower without reason. Use the information given by the provider."
+msgstr "One line per category. Example: applicants with a foreign diploma, ranked lower without reason. Use the information given by the provider."
+
+msgid "Open the AI system, \"Fundamental rights\" or \"AI impact\" tab: answer the questions and have the assessment approved, or record there why article 27 does not concern you."
+msgstr "Open the AI system, \"Fundamental rights\" or \"AI impact\" tab: answer the questions and have the assessment approved, or record there why article 27 does not concern you."
+
+msgid "Optional reminder. In brackets: articles of the Charter of Fundamental Rights of the European Union."
+msgstr "Optional reminder. In brackets: articles of the Charter of Fundamental Rights of the European Union."
+
+msgid "Optional: people affected or their representatives, DPO, experts, and what they said."
+msgstr "Optional: people affected or their representatives, DPO, experts, and what they said."
+
+msgid "Over what period and how often is it used?"
+msgstr "Over what period and how often is it used?"
+
+msgid "People affected"
+msgstr "People affected"
+
+msgid "People concerned"
+msgstr "People concerned"
+
+msgid "People consulted"
+msgstr "People consulted"
+
+msgid "Private life and personal data"
+msgstr "Private life and personal data"
+
+msgid "Read article 27 on EUR-Lex"
+msgstr "Read article 27 on EUR-Lex"
+
+msgid "Reasons for this choice"
+msgstr "Reasons for this choice"
+
+msgid "Record the date"
+msgstr "Record the date"
+
+msgid "Regulation (EU) 2024/1689, article 27"
+msgstr "Regulation (EU) 2024/1689, article 27"
+
+msgid "Reopen the assessment, check it against the changes made to the sheet, then approve it again."
+msgstr "Reopen the assessment, check it against the changes made to the sheet, then approve it again."
+
+msgid "Rights of the child"
+msgstr "Rights of the child"
+
+msgid "Risks after measures"
+msgstr "Risks after measures"
+
+msgid "See the DPIA of the processing activity linked to this system."
+msgstr "See the DPIA of the processing activity linked to this system."
+
+msgid "Set the risk category on the sheet first: article 27 only concerns high-risk systems."
+msgstr "Set the risk category on the sheet first: article 27 only concerns high-risk systems."
+
+msgid "Situation under article 27"
+msgstr "Situation under article 27"
+
+msgid "Society and misuse"
+msgstr "Society and misuse"
+
+msgid "Some answers are proposed from the sheet of the system or from its other assessment. Check them: nothing is kept until you save."
+msgstr "Some answers are proposed from the sheet of the system or from its other assessment. Check them: nothing is kept until you save."
+
+msgid "The DPIA answers this question"
+msgstr "The DPIA answers this question"
+
+msgid "The DPIA has changed since this assessment was approved: check the questions it answers."
+msgstr "The DPIA has changed since this assessment was approved: check the questions it answers."
+
+msgid "The impact assessment concludes against the use"
+msgstr "The impact assessment concludes against the use"
+
+msgid "The sheet of the system has changed since the approval: %s. Check that the assessment is still right, then approve it again."
+msgstr "The sheet of the system has changed since the approval: %s. Check that the assessment is still right, then approve it again."
+
+msgid "The system can be used"
+msgstr "The system can be used"
+
+msgid "The system can be used under conditions"
+msgstr "The system can be used under conditions"
+
+msgid "The system must not be used as it is"
+msgstr "The system must not be used as it is"
+
+msgid "Think of the people the results are about, even if they never use the system."
+msgstr "Think of the people the results are about, even if they never use the system."
+
+msgid "This sheet says deployer and high risk: article 27 may apply to you. Check your situation below."
+msgstr "This sheet says deployer and high risk: article 27 may apply to you. Check your situation below."
+
+msgid "Use"
+msgstr "Use"
+
+msgid "We are a body governed by public law"
+msgstr "We are a body governed by public law"
+
+msgid "We are a private entity providing public services"
+msgstr "We are a private entity providing public services"
+
+msgid "What could an error or a misuse lead to?"
+msgstr "What could an error or a misuse lead to?"
+
+msgid "What do you do if one of these harms happens?"
+msgstr "What do you do if one of these harms happens?"
+
+msgid "What effects, good or bad, could it have on society?"
+msgstr "What effects, good or bad, could it have on society?"
+
+msgid "What is in place, or will be before the first use."
+msgstr "What is in place, or will be before the first use."
+
+msgid "What the DPIA says"
+msgstr "What the DPIA says"
+
+msgid "Which categories of people or groups can be affected?"
+msgstr "Which categories of people or groups can be affected?"
+
+msgid "Who is responsible internally, and how can people complain?"
+msgstr "Who is responsible internally, and how can people complain?"
+
+msgid "Who oversees the system, and how can they stop or overrule it?"
+msgstr "Who oversees the system, and how can they stop or overrule it?"
+
+msgid "With the role and the category of this sheet, article 27 does not seem to apply. You can still do this assessment voluntarily."
+msgstr "With the role and the category of this sheet, article 27 does not seem to apply. You can still do this assessment voluntarily."
+
+msgid "Wrong results, use for another purpose, results followed without checking them."
+msgstr "Wrong results, use for another purpose, results followed without checking them."
+
+msgid "Your situation"
+msgstr "Your situation"
+
+msgid "an approved DPIA that you can read"
+msgstr "an approved DPIA that you can read"

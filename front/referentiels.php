@@ -226,6 +226,8 @@ $iso20000Period = \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000EvidenceRules::pe
 $moduleClasses = [
     'processing' => ProcessingActivity::class,
     'dpia'       => Dpia::class,
+    // Issue #1889 : évaluations d'impact des systèmes d'IA (AI Act art. 27, ISO/IEC 42001 A.5).
+    'aiimpact'   => \GlpiPlugin\Grcmanager\AiSystemImpact::class,
     'requests'   => DataSubjectRequest::class,
     'incidents'  => PluginGrcmanagerSecurityIncident::class,
     'suppliers'  => SupplierRisk::class,

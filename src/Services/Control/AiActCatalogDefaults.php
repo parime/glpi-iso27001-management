@@ -60,6 +60,7 @@ final class AiActCatalogDefaults
 
     /** Modules du plugin qu'un article peut citer (liens résolus par front/referentiels.php). */
     public const MODULES = [
+        'aiimpact',
         'trainings', 'riskcatalog', 'risks', 'processing', 'dpia', 'incidents', 'suppliers', 'policies',
         'aitools',
     ];
@@ -165,7 +166,7 @@ final class AiActCatalogDefaults
                 . 'sui diritti fondamentali prima della messa in servizio (completa la DPIA).',
             'applies'  => '2027-12-02',
             'annex_a'  => ['A.5.34'],
-            'modules'  => ['dpia'],
+            'modules'  => ['aiimpact', 'dpia'],
         ],
         '9' => [
             'role'     => 'provider',

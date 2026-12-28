@@ -118,6 +118,8 @@ class AiSystem extends AiSystemBase
         $tabs = [];
         $this->addDefaultFormTab($tabs)
             ->addStandardTab(Document_Item::class, $tabs, $options)
+            // Issue #1889 : évaluations d'impact (AI Act, article 27 ; ISO/IEC 42001).
+            ->addStandardTab(AiSystemImpact::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
 
         return $tabs;
@@ -415,7 +417,7 @@ class AiSystem extends AiSystemBase
             'status'      => self::statusBadge((string) $this->fields['status']),
             'review'      => self::reviewBadge(Rules::reviewState($next, $today)),
             'next_review' => $next !== null ? (string) Html::convDate($next) : '',
-            'gaps'        => self::gapTexts($this->fields),
+            'gaps'        => array_merge(self::gapTexts($this->fields), AiSystemImpact::gapTexts($this->fields)),
             'dpia'        => $dpia,
             'risk_url'    => $riskId > 0 && Risk::canView() ? Risk::getFormURLWithID($riskId) : '',
             'ticket_url'  => $ticketId > 0 && Ticket::canView() ? Ticket::getFormURLWithID($ticketId) : '',
@@ -854,6 +856,7 @@ class AiSystem extends AiSystemBase
                                 . 'still right, then record the date of the review on the sheet of the system.',
                             'grcmanager'
                         ),
+                        ...AiSystemImpact::reviewReminder((int) $row['id']),
                     ],
                     self::getFormURLWithID((int) $row['id']),
                     __('Open the AI system', 'grcmanager')

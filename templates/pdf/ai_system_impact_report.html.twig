@@ -1,0 +1,60 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1889 : rapport d'une évaluation d'impact d'un système d'IA. Rien de l'AIPD n'y est repris : seulement le
+   renvoi choisi par la personne, car ce rapport se lit sans le droit du registre des traitements. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<table class="grcmanager-pdf-summary">
+  {% for label, value in {
+     (__('Entity', 'grcmanager')): entity_name,
+     (__('Status')): is_approved ? __('Approved', 'grcmanager') ~ ' (' ~ approval_name ~ ' - ' ~ approval_date ~ ')' : __('Draft', 'grcmanager'),
+     (__('Version', 'grcmanager')): version > 0 ? version : '',
+     (__('Situation under article 27', 'grcmanager')): is_fria ? (grounds[ground]|default(__('Not set', 'grcmanager'))) : '',
+     (__('Reasons for this choice', 'grcmanager')): is_fria ? assessment.ground_detail|default('') : '',
+     (__('Conclusion', 'grcmanager')): not_concerned ? '' : (conclusion ? conclusions[conclusion].label : __('Not set', 'grcmanager')),
+  } %}
+    {% if value is not empty %}<tr><td>{{ label }}</td><td>{{ value|nl2br }}</td></tr>{% endif %}
+  {% endfor %}
+</table>
+
+<h2>{{ __('AI system', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <tbody>
+    {% for label, value in record|filter(value => value is not empty) %}
+      <tr><th style="width: 30%;">{{ label }}</th><td>{{ value|nl2br }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if not not_concerned %}
+  {% for step in steps %}
+    <h2>{{ step.title }}</h2>
+    {% for key, question in step.questions %}
+      <h3>{{ question.label }}{% if points[key] is defined %} (AI Act, 27.1.{{ points[key] }}){% endif %}</h3>
+      {% if key in dpia_answers %}<p><em>{{ __('See the DPIA of the processing activity linked to this system.', 'grcmanager') }}</em></p>{% endif %}
+      <p>{{ answers[key]|nl2br }}</p>
+    {% endfor %}
+  {% endfor %}
+  {% if selected_rights is not empty %}
+    <h3>{{ __('Fundamental rights at stake', 'grcmanager') }}</h3>
+    <ul>{% for key in selected_rights %}<li>{{ rights[key] }} ({{ rights_articles[key] }})</li>{% endfor %}</ul>
+  {% endif %}
+  {% if assessment.consulted|default('') %}
+    <h3>{{ __('People consulted', 'grcmanager') }}</h3>
+    <p>{{ assessment.consulted|nl2br }}</p>
+  {% endif %}
+  <h2>{{ __('Reasons for the conclusion', 'grcmanager') }}</h2>
+  <p>{{ assessment.conclusion_detail|default('')|nl2br }}</p>
+{% endif %}

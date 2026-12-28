@@ -16,7 +16,7 @@ msgid "Answer the questions before the processing starts, ask for the opinion of
 msgstr "Beantworten Sie die Fragen vor Beginn der Verarbeitung, holen Sie die Stellungnahme des DSB ein, wählen Sie das Ergebnis selbst und genehmigen Sie dann. Lautet die Antwort in einem Schritt nein, wählen Sie eine andere Rechtsgrundlage oder verzichten Sie auf die Verarbeitung. Gehen Sie bei jeder Überprüfung der Verarbeitungstätigkeit erneut darauf ein."
 
 msgid "Approve this assessment? It can no longer be changed unless it is reopened."
-msgstr "Diese Abwägung genehmigen? Sie kann danach nur geändert werden, wenn sie erneut geöffnet wird."
+msgstr "Diese Bewertung genehmigen? Sie kann danach nur geändert werden, wenn sie erneut geöffnet wird."
 
 msgid "Approved and up to date: %d"
 msgstr "Genehmigt und aktuell: %d"
@@ -135,13 +135,13 @@ msgid "Reopen the assessment, check it against the changes made to the processin
 msgstr "Öffnen Sie die Abwägung erneut, prüfen Sie sie anhand der Änderungen der Verarbeitungstätigkeit und genehmigen Sie sie erneut."
 
 msgid "Reopen this assessment? The approval will be withdrawn, the approved versions are kept."
-msgstr "Diese Abwägung erneut öffnen? Die Genehmigung wird zurückgezogen, die genehmigten Versionen bleiben erhalten."
+msgstr "Diese Bewertung erneut öffnen? Die Genehmigung wird zurückgezogen, die genehmigten Versionen bleiben erhalten."
 
 msgid "Safeguards"
 msgstr "Garantien"
 
 msgid "Save your changes first. The approval keeps a PDF of the assessment as it is, with its SHA-256 fingerprint."
-msgstr "Speichern Sie zuerst Ihre Änderungen. Die Genehmigung bewahrt ein PDF der Abwägung unverändert mit seinem SHA-256-Fingerabdruck auf."
+msgstr "Speichern Sie zuerst Ihre Änderungen. Die Genehmigung bewahrt ein PDF der Bewertung unverändert mit seinem SHA-256-Fingerabdruck auf."
 
 msgid "Say who would lose what: the organisation, its customers, a third party."
 msgstr "Sagen Sie, wer was verlieren würde: die Organisation, ihre Kunden, ein Dritter."
@@ -171,10 +171,10 @@ msgid "Think of refusal of a service, surveillance, discrimination, loss of cont
 msgstr "Denken Sie an Verweigerung einer Leistung, Überwachung, Diskriminierung, Kontrollverlust, schutzbedürftige Personen."
 
 msgid "This assessment cannot be approved yet, missing: %s"
-msgstr "Diese Abwägung kann noch nicht genehmigt werden, es fehlt: %s"
+msgstr "Diese Bewertung kann noch nicht genehmigt werden, es fehlt: %s"
 
 msgid "This assessment is approved: reopen it to change it."
-msgstr "Diese Abwägung ist genehmigt: Öffnen Sie sie erneut, um sie zu ändern."
+msgstr "Diese Bewertung ist genehmigt: Öffnen Sie sie erneut, um sie zu ändern."
 
 msgid "This processing activity does not need this assessment any more."
 msgstr "Diese Verarbeitungstätigkeit benötigt diese Abwägung nicht mehr."

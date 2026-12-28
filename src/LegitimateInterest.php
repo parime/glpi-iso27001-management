@@ -19,19 +19,17 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use CommonDBTM;
 use CommonGLPI;
-use Document;
-use Document_Item;
 use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\LegitimateInterestBase;
 use GlpiPlugin\Grcmanager\Install\LegitimateInterestTables as Tables;
-use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Privacy\LegitimateInterestRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\FrozenApprovalTrait;
 use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use GlpiPlugin\Grcmanager\Traits\ProcessingActivityChildTrait;
 use Html;
-use Session;
 
 /**
  * Issue #1898 : analyse d'intérêt légitime (RGPD, article 6.1.f), une par fiche du registre des
@@ -42,6 +40,8 @@ use Session;
  */
 class LegitimateInterest extends LegitimateInterestBase
 {
+    // Issue #1889 : approbation figée, partagée avec l'évaluation d'impact d'un système d'IA.
+    use FrozenApprovalTrait;
     use GdprScopedTrait;
     use ProcessingActivityChildTrait;
 
@@ -53,13 +53,10 @@ class LegitimateInterest extends LegitimateInterestBase
 
     public const CONTROL_CODE = 'A.5.34';
 
-    /** Champs changés seulement par l'approbation et la réouverture. */
-    private const WORKFLOW_FIELDS = [
-        'status', 'users_id_approval', 'date_approval', 'activity_state', 'date_dpo_opinion',
-    ];
+    public const VERSIONS_TABLE = Tables::VERSIONS;
 
-    /** Mise à jour faite par approve() ou reopen() : porté par l'objet, jamais lu dans la saisie. */
-    private bool $workflowUpdate = false;
+    /** Empreintes des champs du traitement à l'approbation. */
+    public const STATE_FIELD = 'activity_state';
 
     public static function getTable($classname = null)
     {
@@ -466,13 +463,7 @@ class LegitimateInterest extends LegitimateInterestBase
         if ($this->workflowUpdate) {
             return $input;
         }
-        if (($this->fields['status'] ?? '') === Rules::STATUS_APPROVED) {
-            Session::addMessageAfterRedirect(
-                __('This assessment is approved: reopen it to change it.', 'grcmanager'),
-                false,
-                ERROR
-            );
-
+        if (!$this->isEditable()) {
             return false;
         }
         unset($input[self::ACTIVITY_FK]);
@@ -486,7 +477,8 @@ class LegitimateInterest extends LegitimateInterestBase
      */
     private function normalizeInput(array $input): array
     {
-        $input = array_diff_key($input, array_flip(self::WORKFLOW_FIELDS));
+        $input = self::withoutWorkflowFields($input);
+        unset($input['date_dpo_opinion']);
         if (array_key_exists('answers', $input)) {
             $input['answers'] = Rules::encodeAnswers($input['answers']);
         }
@@ -525,178 +517,54 @@ class LegitimateInterest extends LegitimateInterestBase
         return $assessment->update($input + ['id' => (int) $assessment->getID()]);
     }
 
-    /**
-     * Approuve l'analyse et fige sa version : PDF gardé dans un document de GLPI réservé aux lecteurs de la
-     * fiche, avec son empreinte SHA-256. Refusée s'il manque un élément.
-     */
-    public function approve(): bool
+    /** Refus s'il manque un élément, ou si le traitement ne demande plus d'analyse. */
+    private function approvalBlocker(CommonDBTM $parent): string
     {
-        global $DB;
-
-        $activity = new ProcessingActivity();
-        if (
-            $this->fields['status'] === Rules::STATUS_APPROVED
-            || !$activity->getFromDB((int) $this->fields[self::ACTIVITY_FK])
-        ) {
-            return false;
-        }
-        if (!Rules::isConcerned($activity->fields)) {
-            return self::refuse(__('This processing activity does not need this assessment any more.', 'grcmanager'));
+        if (!Rules::isConcerned($parent->fields)) {
+            return __('This processing activity does not need this assessment any more.', 'grcmanager');
         }
         $missing = Rules::missingForApproval($this->fields);
-        if ($missing !== []) {
-            return self::refuse(sprintf(
-                __('This assessment cannot be approved yet, missing: %s', 'grcmanager'),
-                implode(', ', array_intersect_key(self::getMissingLabels(), array_flip($missing)))
-            ));
-        }
-        $state = [
-            'status'            => Rules::STATUS_APPROVED,
-            'users_id_approval' => (int) Session::getLoginUserID(),
-            'date_approval'     => date('Y-m-d H:i:s'),
-            'activity_state'    => (string) json_encode(Rules::activityState($activity->fields)),
-        ];
-        $version = 1 + (int) (self::versionRows((int) $this->getID())[0]['version'] ?? 0);
-        // Le PDF figé porte déjà l'approbation et son numéro de version.
-        $pdf = PdfRenderer::renderHtmlToPdf(self::renderReport($activity, $state + $this->fields, $version));
-        $documentsId = $this->storePdf($activity, $pdf, $version);
-        if ($documentsId <= 0) {
-            return self::refuse(__('The approved version could not be saved as a document.', 'grcmanager'));
-        }
-        if (!$this->changeWorkflow($state, __('Legitimate interest assessment approved', 'grcmanager'))) {
-            (new Document())->delete(['id' => $documentsId], true);
 
-            return false;
-        }
-
-        return (bool) $DB->insert(Tables::VERSIONS, [
-            self::VERSION_FK => (int) $this->getID(),
-            'version'        => $version,
-            'conclusion'     => (string) $this->fields['conclusion'],
-            'documents_id'   => $documentsId,
-            'sha256'         => hash('sha256', $pdf),
-            'users_id'       => $state['users_id_approval'],
-            'date_creation'  => $state['date_approval'],
-        ]);
+        return $missing === [] ? '' : sprintf(
+            __('This assessment cannot be approved yet, missing: %s', 'grcmanager'),
+            implode(', ', array_intersect_key(self::getMissingLabels(), array_flip($missing)))
+        );
     }
 
-    /** Retire l'approbation pour reprendre l'analyse ; les versions approuvées restent consultables. */
-    public function reopen(): bool
+    /** @return array<string, string> */
+    private function parentState(CommonDBTM $parent): array
     {
-        if ($this->fields['status'] !== Rules::STATUS_APPROVED) {
-            return false;
-        }
-
-        return $this->changeWorkflow([
-            'status'            => Rules::STATUS_DRAFT,
-            'users_id_approval' => 0,
-            'date_approval'     => null,
-            'activity_state'    => '',
-        ], __('Legitimate interest assessment reopened, approval withdrawn', 'grcmanager'));
+        return Rules::activityState($parent->fields);
     }
 
-    /**
-     * @param array<string, mixed> $state
-     */
-    private function changeWorkflow(array $state, string $message): bool
+    /** @return array{file: string, name: string} */
+    private function frozenDocument(CommonDBTM $parent, int $version): array
     {
-        $this->workflowUpdate = true;
-        try {
-            return $this->changeState($state, $message);
-        } finally {
-            $this->workflowUpdate = false;
-        }
-    }
-
-    private static function refuse(string $message): bool
-    {
-        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
-
-        return false;
-    }
-
-    /** Document lié à la fiche du traitement et lisible par ses seuls lecteurs (RestrictedDocument). */
-    private function storePdf(ProcessingActivity $activity, string $pdf, int $version): int
-    {
-        $fileName = sprintf('interet-legitime-%d-v%d-%s.pdf', $activity->getID(), $version, date('Ymd-His'));
-        if (file_put_contents(GLPI_TMP_DIR . '/' . $fileName, $pdf) === false) {
-            return 0;
-        }
-        // Document::add() empile des messages techniques sans intérêt pour l'utilisateur.
-        $messagesBefore = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
-        $documentsId = (int) (new Document())->add([
-            'name'          => sprintf(
+        return [
+            'file' => sprintf('interet-legitime-%d-v%d', $parent->getID(), $version),
+            'name' => sprintf(
                 __('Legitimate interest assessment of processing activity %1$d, version %2$d', 'grcmanager'),
-                $activity->getID(),
+                $parent->getID(),
                 $version
             ),
-            'entities_id'   => (int) $activity->fields['entities_id'],
-            'is_recursive'  => 0,
-            '_filename'     => [$fileName],
-            '_tag_filename' => [$fileName],
-        ]);
-        if ($documentsId > 0) {
-            // Réservé avant tout lien : jamais lisible avec le seul droit Documents de GLPI.
-            RestrictedDocument::register($documentsId, $this);
-            (new Document_Item())->add([
-                'documents_id' => $documentsId,
-                'itemtype'     => ProcessingActivity::class,
-                'items_id'     => (int) $activity->getID(),
-            ]);
-        }
-        $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
-
-        return $documentsId;
+        ];
     }
 
-    public function post_purgeItem()
+    /** @return array{approved: string, reopened: string} */
+    private static function workflowMessages(): array
     {
-        global $DB;
-
-        parent::post_purgeItem();
-        foreach (self::versionRows((int) $this->fields['id']) as $row) {
-            (new Document())->delete(['id' => (int) $row['documents_id']], true);
-        }
-        $DB->delete(Tables::VERSIONS, [self::VERSION_FK => (int) $this->fields['id']]);
+        return [
+            'approved' => __('Legitimate interest assessment approved', 'grcmanager'),
+            'reopened' => __('Legitimate interest assessment reopened, approval withdrawn', 'grcmanager'),
+        ];
     }
 
     // ------------------------------------------------------------------ Versions et rapport.
 
-    /**
-     * Versions approuvées, la plus récente d'abord.
-     *
-     * @return list<array<string, mixed>>
-     */
-    public static function versionRows(int $assessmentId): array
-    {
-        global $DB;
-
-        return array_values(iterator_to_array($DB->request([
-            'FROM'  => Tables::VERSIONS,
-            'WHERE' => [self::VERSION_FK => $assessmentId],
-            'ORDER' => 'version DESC',
-        ])));
-    }
-
-    /**
-     * Contenu du PDF figé d'une version de cette fiche, null s'il est absent ou s'il ne correspond plus à
-     * son empreinte. L'appelant a vérifié la lecture de la fiche.
-     */
+    /** PDF figé d'une version de l'analyse de cette fiche, null s'il est absent ou modifié. */
     public static function frozenPdf(int $activityId, int $version): ?string
     {
-        $assessment = self::forActivity($activityId);
-        foreach ($assessment === null ? [] : self::versionRows((int) $assessment->getID()) as $row) {
-            $document = new Document();
-            if ((int) $row['version'] !== $version || !$document->getFromDB((int) $row['documents_id'])) {
-                continue;
-            }
-            $path = GLPI_DOC_DIR . '/' . $document->fields['filepath'];
-            $pdf = is_file($path) ? (string) file_get_contents($path) : '';
-
-            return hash_equals((string) $row['sha256'], hash('sha256', $pdf)) ? $pdf : null;
-        }
-
-        return null;
+        return self::forActivity($activityId)?->frozenVersion($version);
     }
 
     /**
@@ -708,31 +576,15 @@ class LegitimateInterest extends LegitimateInterestBase
     public static function viewData(ProcessingActivity $activity, array $fields): array
     {
         $activityId = (int) $activity->getID();
-        $user = static fn (string $key): string => (int) ($fields[$key] ?? 0) > 0
-            ? (string) getUserName((int) $fields[$key]) : '';
+        $dpo = (int) ($fields['users_id_dpo'] ?? 0);
         $approved = ($fields['status'] ?? '') === Rules::STATUS_APPROVED;
-        $versions = [];
-        foreach (self::versionRows((int) ($fields['id'] ?? 0)) as $row) {
-            $versions[] = [
-                'version'    => (int) $row['version'],
-                'date'       => (string) Html::convDateTime((string) $row['date_creation']),
-                'user'       => (string) getUserName((int) $row['users_id']),
-                'conclusion' => self::conclusionLabel($row['conclusion']),
-                'sha256'     => (string) $row['sha256'],
-                'url'        => self::getReportURL($activityId) . '&version=' . (int) $row['version'],
-            ];
-        }
 
         return [
             'activity'          => $activity,
             'assessment'        => $fields,
-            'exists'            => $fields !== [],
             'is_concerned'      => Rules::isConcerned($activity->fields),
             'is_processor'      => ($activity->fields['role'] ?? '') === 'processor',
-            'is_approved'       => $approved,
             'can_edit'          => ProcessingActivity::canUpdate() && $activity->canUpdateItem(),
-            'form_url'          => self::getFormURL(),
-            'report_url'        => self::getReportURL($activityId),
             'steps'             => self::getSteps(),
             'answers'           => Rules::normalizeAnswers($fields['answers'] ?? ''),
             'conclusions'       => self::getConclusions(),
@@ -749,15 +601,12 @@ class LegitimateInterest extends LegitimateInterestBase
                 self::getWatchPointLabels(),
                 array_flip(Rules::watchPoints($activity->fields))
             )),
-            'dpo_name'          => $user('users_id_dpo'),
+            'dpo_name'          => $dpo > 0 ? (string) getUserName($dpo) : '',
             'opinion_date'      => (string) Html::convDateTime($fields['date_dpo_opinion'] ?? null),
-            'approval_name'     => $user('users_id_approval'),
-            'approval_date'     => (string) Html::convDateTime($fields['date_approval'] ?? null),
             'last_review'       => (string) Html::convDate($activity->fields['last_review_date'] ?? null),
-            'versions'          => $versions,
             'edpb_url'          => Rules::EDPB_SOURCE,
             'cnil_url'          => Rules::CNIL_SOURCE,
-        ];
+        ] + self::approvalView($fields, self::getReportURL($activityId));
     }
 
     /**
@@ -795,6 +644,12 @@ class LegitimateInterest extends LegitimateInterestBase
                 ? (string) $entity->fields['completename'] : '',
             'record'             => $record,
         ] + self::viewData($activity, $fields));
+    }
+
+    /** @param array<string, mixed> $fields */
+    private static function reportHtml(CommonDBTM $parent, array $fields, int $version): string
+    {
+        return $parent instanceof ProcessingActivity ? self::renderReport($parent, $fields, $version) : '';
     }
 
     public static function getReportURL(int $activityId): string

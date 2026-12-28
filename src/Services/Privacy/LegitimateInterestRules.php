@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Privacy;
 
+use GlpiPlugin\Grcmanager\Services\Approval\AssessmentRules;
+
 /**
  * Issue #1898 : règles de l'analyse d'intérêt légitime (RGPD, article 6.1.f), sans dépendance à GLPI.
  * Trois étapes cumulatives (finalité, nécessité, mise en balance), questions rédigées par nous.
@@ -43,8 +45,8 @@ final class LegitimateInterestRules
         'balancing' => ['expectations', 'impact', 'objection'],
     ];
 
-    public const STATUS_DRAFT = 'draft';
-    public const STATUS_APPROVED = 'approved';
+    public const STATUS_DRAFT = AssessmentRules::STATUS_DRAFT;
+    public const STATUS_APPROVED = AssessmentRules::STATUS_APPROVED;
 
     public const CONCLUSION_VALID = 'valid';
     public const CONCLUSION_SAFEGUARDS = 'valid_with_safeguards';
@@ -71,15 +73,7 @@ final class LegitimateInterestRules
      */
     public static function normalizeAnswers(mixed $value): array
     {
-        $decoded = is_string($value) ? json_decode($value, true) : $value;
-        $decoded = is_array($decoded) ? $decoded : [];
-        $answers = [];
-        foreach (array_merge(...array_values(self::QUESTIONS)) as $question) {
-            $answer = $decoded[$question] ?? '';
-            $answers[$question] = is_scalar($answer) ? self::text($answer) : '';
-        }
-
-        return $answers;
+        return AssessmentRules::answers($value, array_merge(...array_values(self::QUESTIONS)));
     }
 
     public static function encodeAnswers(mixed $value): string
@@ -126,13 +120,13 @@ final class LegitimateInterestRules
             }
         }
         $conclusion = self::normalizeConclusion($fields['conclusion'] ?? '');
-        if ($conclusion === self::CONCLUSION_SAFEGUARDS && self::text($fields['safeguards'] ?? '') === '') {
+        if ($conclusion === self::CONCLUSION_SAFEGUARDS && AssessmentRules::text($fields['safeguards'] ?? '') === '') {
             $missing[] = 'safeguards';
         }
         if ($conclusion === '') {
             $missing[] = 'conclusion';
         }
-        if (self::text($fields['conclusion_detail'] ?? '') === '') {
+        if (AssessmentRules::text($fields['conclusion_detail'] ?? '') === '') {
             $missing[] = 'conclusion_detail';
         }
 
@@ -148,14 +142,7 @@ final class LegitimateInterestRules
      */
     public static function activityState(array $activity): array
     {
-        $state = [];
-        foreach (self::TRACKED_FIELDS as $field) {
-            $value = self::text($activity[$field] ?? '');
-            // Liste vide : NULL, chaîne vide et « [] » se valent.
-            $state[$field] = hash('sha256', $value === '[]' ? '' : $value);
-        }
-
-        return $state;
+        return AssessmentRules::state($activity, self::TRACKED_FIELDS);
     }
 
     /**
@@ -167,18 +154,7 @@ final class LegitimateInterestRules
      */
     public static function changedFields(mixed $state, array $activity): array
     {
-        $before = is_string($state) ? json_decode($state, true) : $state;
-        if (!is_array($before)) {
-            return [];
-        }
-        $changed = [];
-        foreach (self::activityState($activity) as $field => $hash) {
-            if (isset($before[$field]) && $before[$field] !== $hash) {
-                $changed[] = $field;
-            }
-        }
-
-        return $changed;
+        return AssessmentRules::changed($state, $activity, self::TRACKED_FIELDS);
     }
 
     /**
@@ -226,10 +202,5 @@ final class LegitimateInterestRules
         );
 
         return $sensitive === [] ? $points : [...$points, 'sensitive'];
-    }
-
-    private static function text(mixed $value): string
-    {
-        return is_scalar($value) ? trim(str_replace(["\r\n", "\r"], "\n", (string) $value)) : '';
     }
 }

@@ -691,6 +691,8 @@ function plugin_init_grcmanager(): void
         // Issue #540 : un contrat supprimé définitivement quitte le registre DORA (les fournisseurs
         // passent par les rappels ci-dessous, qui oublient aussi leurs champs DORA).
         'Contract'                              => 'plugin_grcmanager_forget_dora_item',
+        // Issue #1889 : un système d'IA supprimé définitivement emporte ses évaluations d'impact.
+        \GlpiPlugin\Grcmanager\AiSystem::class  => 'plugin_grcmanager_forget_ai_system',
         // Issue #777 : un changement supprimé définitivement emporte sa validation de mise en production.
         'Change'                                => 'plugin_grcmanager_forget_release_validation',
         // Issue #1826 : un utilisateur supprimé définitivement emporte son journal de consultation
