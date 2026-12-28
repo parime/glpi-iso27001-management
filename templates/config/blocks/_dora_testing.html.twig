@@ -28,9 +28,7 @@
     </h2>
     <p class="small mb-2">{{ __('Only the financial entities designated by their competent authority carry out these tests (DORA, article 26). Leave this off if you have not been designated: the yearly testing programme does not depend on it.', 'grcmanager') }}</p>
     {% if t.nobody %}
-      <div class="alert alert-warning"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Nobody can open these tests yet. For confidentiality, no profile receives this right by default, not even Super-Admin: give it to the control team only, in the GRC Manager tab of a profile.', 'grcmanager') }}
-        {% if t.profiles_url %}<a class="alert-link" href="{{ t.profiles_url }}">{{ __('Open the profiles', 'grcmanager') }}</a>{% endif %}
-      </div>
+      <div class="alert alert-warning"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Nobody can open these tests yet. For confidentiality, no profile receives this right by default, not even Super-Admin: give it to the control team only, in the GRC Manager tab of a profile.', 'grcmanager') }}</div>
     {% endif %}
     <form method="post" action="{{ path('/plugins/grcmanager/front/config.php') }}">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

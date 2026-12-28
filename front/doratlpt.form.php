@@ -21,6 +21,7 @@ use GlpiPlugin\Grcmanager\DoraTlpt;
 // Issue #1893 : fiche d'un test de pénétration fondé sur la menace (DORA, articles 26 et 27). Droit dédié,
 // référentiel DORA activé et établissement désigné ; droit ET entité de la fiche visée (check) pour chaque
 // écriture ; jeton CSRF vérifié par GLPI.
+Session::checkRight(DoraTlpt::RIGHTNAME, READ);
 if (!DoraTlpt::canView()) {
     throw new AccessDeniedHttpException();
 }

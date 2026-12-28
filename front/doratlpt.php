@@ -22,6 +22,7 @@ use GlpiPlugin\Grcmanager\DoraTlpt;
 
 // Issue #1893 : tests de pénétration fondés sur la menace (DORA, articles 26 et 27). Droit dédié, référentiel
 // DORA activé et établissement désigné, entités de la session.
+Session::checkRight(DoraTlpt::RIGHTNAME, READ);
 if (!DoraTlpt::canView()) {
     throw new AccessDeniedHttpException();
 }

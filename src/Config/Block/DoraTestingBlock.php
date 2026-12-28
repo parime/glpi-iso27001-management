@@ -71,7 +71,6 @@ final class DoraTestingBlock extends ConfigBlock
                 'nobody'         => $settings['designated'] && !DoraTestingConfig::tlptRightGranted(),
                 'max_months'     => TlptRules::MAX_MONTHS,
                 'max_alert_days' => TlptRules::MAX_ALERT_DAYS,
-                'profiles_url'   => \Profile::canView() ? \Profile::getSearchURL() : '',
             ],
         ];
     }
