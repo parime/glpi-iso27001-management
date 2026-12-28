@@ -23,7 +23,8 @@
   noms de la personne restaient dans l'historique d'autres objets, et l'identifiant dans le journal des
   événements de GLPI. Ils sont maintenant remplacés, seulement là où GLPI les écrit lui-même.
 - **Demandes d'exercice des droits** : sous GLPI 12, le mot de passe est redemandé avant d'exporter les données d'une
-  personne ou d'anonymiser son compte, comme pour ouvrir sa fiche.
+  personne ou d'anonymiser son compte, comme pour ouvrir sa fiche. Le droit de lire les comptes de GLPI est demandé
+  en plus de celui sur les demandes ; sans lui, l'onglet « Exécution dans GLPI » l'indique.
 
 ### Changed
 

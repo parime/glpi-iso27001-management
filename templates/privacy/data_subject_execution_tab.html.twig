@@ -30,6 +30,8 @@
          <p class="mb-2">
             <i class="ti ti-user me-1"></i><a href="{{ subject_url }}">{{ subject_name }}</a>
          </p>
+      {% elseif no_user_right %}
+         <div class="alert alert-info" role="status">{{ __('Your profile cannot read GLPI user accounts: ask someone who has this right to carry out this request.', 'grcmanager') }}</div>
       {% elseif subject_hidden %}
          <div class="alert alert-warning" role="status">{{ __('The account chosen on this request is no longer visible to you (deleted, or outside your entities).', 'grcmanager') }}</div>
       {% else %}

@@ -259,4 +259,31 @@ final class PersonalDataErasureTest extends GrcmanagerIntegrationTestCase
         $user->getFromDB($usersId);
         $this->assertSame('Fictif', $user->fields['realname']);
     }
+
+    /** Le droit sur les demandes ne donne pas accès aux comptes : il faut aussi celui de GLPI sur les comptes. */
+    public function testAccountIsUnreadableWithoutTheRightOnUsers(): void
+    {
+        $usersId = $this->person();
+        $request = $this->request('access');
+        $this->assertTrue(DataSubjectExecution::setSubject($request, $usersId));
+        $this->assertNotNull(DataSubjectExecution::readableUser($usersId));
+
+        $saved = $_SESSION['glpiactiveprofile'];
+        try {
+            $_SESSION['glpiactiveprofile'][User::$rightname] = 0;
+            $this->assertTrue($request->can((int) $request->getID(), UPDATE));
+            $this->assertNull(DataSubjectExecution::readableUser($usersId));
+            $this->assertFalse(DataSubjectExecution::setSubject($request, $usersId));
+            $this->assertFalse(DataSubjectExecution::setSubject($request, 0));
+            $this->assertSame($usersId, DataSubjectExecution::subjectOf((int) $request->getID()));
+            ob_start();
+            DataSubjectExecution::displayTabContentForItem($request);
+            $html = (string) ob_get_clean();
+            $this->assertStringNotContainsString('Fictif', $html);
+            $this->assertStringNotContainsString('export_pdf', $html);
+            $this->assertStringNotContainsString('set_subject', $html);
+        } finally {
+            $_SESSION['glpiactiveprofile'] = $saved;
+        }
+    }
 }

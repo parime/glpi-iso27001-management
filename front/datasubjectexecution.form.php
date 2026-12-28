@@ -125,6 +125,9 @@ if (isset($_POST['set_subject'])) {
     $askPassword();
     $subjectId = DataSubjectExecution::subjectOf($id);
     $subject = DataSubjectExecution::readableUser($subjectId);
+    if ($subject === null && $subjectId > 0) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
     if ($subject === null) {
         Session::addMessageAfterRedirect(
             htmlescape(__('Choose first the GLPI account of the person on the request.', 'grcmanager')),

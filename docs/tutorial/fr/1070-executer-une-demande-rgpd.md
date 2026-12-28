@@ -27,5 +27,6 @@ journal des événements, seules les phrases écrites par GLPI en anglais ou dan
 d'une autre langue ou d'un plugin, et les fichiers journaux du serveur, ne changent pas : GLPI supprime les
 événements anciens selon sa propre durée, et votre administrateur gère les fichiers.
 
-Il faut le droit de modifier la demande ; l'anonymisation exige aussi la suppression définitive
+Il faut le droit de modifier la demande et celui de lire les comptes utilisateurs de GLPI ; sans ce dernier, l'onglet
+le dit et ne montre rien de la personne. L'anonymisation exige aussi la suppression définitive
 dans le registre RGPD et le droit de modifier le compte.

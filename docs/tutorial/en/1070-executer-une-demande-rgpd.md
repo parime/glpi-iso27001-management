@@ -24,5 +24,6 @@ log, only the sentences written by GLPI in English or in your language are. Sent
 written by a plugin, and the log files of the server, do not change: GLPI deletes old events according to its own
 period, and your administrator manages the files.
 
-You need the right to update the request; the anonymization also needs the right to permanently
+You need the right to update the request and the right to read the GLPI user accounts; without the latter, the tab
+says so and shows nothing about the person. The anonymization also needs the right to permanently
 delete in the GDPR register and the right to update the account.
