@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Scope;
 
 use DateTimeImmutable;
+use GlpiPlugin\Grcmanager\Services\Approval\FrozenContentRules;
 
 /**
  * Issue #1863 : règles pures (sans GLPI) du périmètre du SMSI (exigence 4.3).
@@ -30,7 +31,7 @@ use DateTimeImmutable;
  * se lise encore quand l'objet a disparu, mais il n'entre pas dans l'empreinte : renommer un lieu
  * n'appelle pas de nouvelle approbation ; ajouter, retirer ou reformuler un élément, si.
  */
-final class IsmsScopeRules
+final class IsmsScopeRules implements FrozenContentRules
 {
     public const KIND_INCLUDED = 'included';
     public const KIND_EXCLUDED = 'excluded';

@@ -64,7 +64,7 @@ final class IsmsScopeBlock extends ConfigBlock
     public static function data(): array
     {
         return [
-            'isms_scope' => [
+            'isms_scope_settings' => [
                 'months' => IsmsScope::reviewMonths(),
                 'min'    => IsmsScopeRules::MIN_REVIEW_MONTHS,
                 'max'    => IsmsScopeRules::MAX_REVIEW_MONTHS,
@@ -91,7 +91,7 @@ final class IsmsScopeBlock extends ConfigBlock
             $_POST['isms_scope_review_months'] ?? null,
             (array) ($_POST['isms_scope_approvers'] ?? [])
         );
-        AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => ['isms_scope']]);
+        AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => ['isms_scope_settings']]);
         Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'grcmanager')));
         MovedSettings::redirect(self::ANCHOR);
 
