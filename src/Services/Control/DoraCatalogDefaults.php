@@ -118,6 +118,12 @@ final class DoraCatalogDefaults
             'it' => 'Test avanzati di strumenti, sistemi e processi di TIC basati su test di penetrazione guidati '
                 . 'dalla minaccia (TLPT)',
         ],
+        '27' => [
+            'fr' => 'Exigences applicables aux testeurs afin de réaliser des tests de pénétration fondés sur la '
+                . 'menace',
+            'en' => 'Requirements for testers for the carrying out of TLPT',
+            'it' => 'Requisiti per i soggetti incaricati dello svolgimento dei test per lo svolgimento dei TLPT',
+        ],
         '28' => ['fr' => 'Principes généraux', 'en' => 'General principles', 'it' => 'Principi generali'],
         '30' => [
             'fr' => 'Principales dispositions contractuelles',
@@ -338,6 +344,17 @@ final class DoraCatalogDefaults
             'en'      => 'For designated entities, threat-led penetration testing (TLPT) at least every three years, '
                 . 'on live production systems.',
             'annex_a' => ['A.8.8', 'A.5.7'],
+        ],
+        '27' => [
+            'article' => '27',
+            'summary' => true,
+            'fr'      => 'Choisir pour les TLPT des testeurs réputés, compétents, certifiés ou tenus par un code de '
+                . 'conduite, indépendants et assurés ; un testeur interne est approuvé par l\'autorité et le '
+                . 'renseignement sur la menace reste externe.',
+            'en'      => 'For TLPT, choose testers who are reputable, skilled, certified or bound by a code of '
+                . 'conduct, independent and insured; internal testers are approved by the authority and threat '
+                . 'intelligence stays external.',
+            'annex_a' => ['A.5.19', 'A.5.20'],
         ],
         '28.3' => [
             'article' => '28',

@@ -1,0 +1,123 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #540 : registre d'informations DORA : entité qui le tient, complétude, accords, export. #}
+{# Issue #1893 : fiche d'un test de résilience (DORA, articles 24 et 25) : test et date prévue, fonctions
+   testées, testeurs et indépendance, réalisation et résultat, rapport importé et exercice liés. Voir
+   DoraTest::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   {% if not is_new %}
+      <div class="col-12 mb-2 d-flex flex-wrap gap-2 align-items-center">
+         <span class="badge bg-{{ state_style.color }}-subtle text-{{ state_style.color }}-emphasis fs-4"><i class="ti {{ state_style.icon }} me-1" aria-hidden="true"></i>{{ state_label }}</span>
+         <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Programme of %d', 'grcmanager')|format(item.fields['year']) }}</span>
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-test-pipe me-1" aria-hidden="true"></i>{{ __('Test', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Test', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('E.g. penetration test of the customer portal, switchover of the payment servers.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('test_type', item.fields['test_type'], types, __('Type of test', 'grcmanager'), {
+      'add_field_html': hints.hint(__('The types listed by article 25 of DORA. Choose them according to the risks of the systems.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('planned_date', item.fields['planned_date'], __('Planned date', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('Its year is the year of the programme.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Person in charge', 'grcmanager'), {'right': 'all'}) }}
+   {{ fields.textareaField('scope', item.fields['scope'], __('Systems and applications tested', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What is tested, and what is left out.', 'grcmanager')),
+   }) }}
+   {% if can_functions %}
+      <input type="hidden" name="_functions_sent" value="1">
+      {{ fields.dropdownArrayField('_functions', null, function_choices, __('Functions tested', 'grcmanager'), {
+         'multiple': true, 'values': function_values, 'full_width': true,
+         'add_field_html': hints.hint(__('The functions these systems support. Critical or important functions come first: each must be tested at least once a year.', 'grcmanager')),
+      }) }}
+      {% if functions is not empty %}
+         <div class="col-12 mb-2 d-flex flex-wrap gap-2">
+            {% for function in functions %}
+               <a class="badge bg-{{ function.critical ? 'red' : 'secondary' }}-subtle text-{{ function.critical ? 'red' : 'secondary' }}-emphasis" href="{{ function.url }}"><i class="ti {{ function.critical ? 'ti-star' : 'ti-topology-star-3' }} me-1" aria-hidden="true"></i>{{ function.name }}</a>
+            {% endfor %}
+         </div>
+      {% endif %}
+   {% endif %}
+   {% if functions_hidden > 0 %}
+      <div class="col-12 mb-2 small text-muted"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ _n('%d function that you cannot view is also linked.', '%d functions that you cannot view are also linked.', functions_hidden, 'grcmanager')|format(functions_hidden) }}</div>
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ __('Testers', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownArrayField('tester', item.fields['tester'], testers, __('Testers', 'grcmanager')) }}
+   {% if can_suppliers %}
+      {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Provider of the external testers', 'grcmanager'), {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('For external testers only.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.textField('tester_name', item.fields['tester_name'], __('Name of the testers or team', 'grcmanager')) }}
+   {{ fields.sliderField('is_independent', item.fields['is_independent'], __('Independence checked', 'grcmanager'), {
+      'add_field_html': hints.hint(__('The testers did not design and do not run what they test, and have no conflict of interest.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-clipboard-check me-1" aria-hidden="true"></i>{{ __('Result', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dateField('performed_date', item.fields['performed_date'], __('Date performed', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Leave empty until the test is performed.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('result', item.fields['result'], results, __('Result', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Record each weakness in the Findings tab.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('summary', item.fields['summary'], __('Conclusions', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('In a few lines. Attach the full report in the Documents tab: only the people who can open this test will be able to read it.', 'grcmanager')),
+   }) }}
+   {% if imports|length > 1 %}
+      {{ fields.dropdownArrayField('scannerimports_id', item.fields['scannerimports_id'], imports, __('Imported report', 'grcmanager'), {
+         'add_field_html': hints.hint(__('A scan or penetration test report already imported in Fleet security.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if exercises|length > 1 %}
+      {{ fields.dropdownArrayField('crisisexercises_id', item.fields['crisisexercises_id'], exercises, __('Crisis exercise', 'grcmanager'), {
+         'add_field_html': hints.hint(__('For a scenario-based test done as a crisis exercise.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if import is not null %}
+      <div class="col-12 mb-2 d-flex flex-wrap gap-2 align-items-center">
+         <span class="small text-muted">{{ __('Findings of the imported report:', 'grcmanager') }}</span>
+         <span class="badge bg-red-subtle text-red-emphasis">{{ __('Critical: %d', 'grcmanager')|format(import.critical) }}</span>
+         <span class="badge bg-orange-subtle text-orange-emphasis">{{ __('High: %d', 'grcmanager')|format(import.high) }}</span>
+         <span class="badge bg-yellow-subtle text-yellow-emphasis">{{ __('Medium: %d', 'grcmanager')|format(import.medium) }}</span>
+         <span class="badge bg-blue-subtle text-blue-emphasis">{{ __('Low: %d', 'grcmanager')|format(import.low) }}</span>
+         <a href="{{ import.url }}">{{ __('View the reports', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+   {% if exercise_url %}
+      <div class="col-12 mb-2 small"><a href="{{ exercise_url }}"><i class="ti ti-lifebuoy me-1" aria-hidden="true"></i>{{ __('Open the crisis exercise', 'grcmanager') }}</a></div>
+   {% endif %}
+   {% if import_hidden or exercise_hidden %}
+      <div class="col-12 mb-2 small text-muted"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('A report or an exercise that you cannot view is linked.', 'grcmanager') }}</div>
+   {% endif %}
+{% endblock %}

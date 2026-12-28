@@ -279,6 +279,8 @@ class Nonconformity extends NonconformityBase
         CgaAuditEvidence::unlinkFinding((int) $this->getID());
         // Issue #1832 : plus suivie par les tableaux QRQC d'équipe.
         QrqcBoard::forgetNonconformity((int) $this->getID());
+        // Issue #1893 : constat d'un test de résilience (DORA).
+        DoraTestLinks::forget($this);
     }
 
     /**

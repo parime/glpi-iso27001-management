@@ -135,6 +135,15 @@ class RestrictedDocument
                 self::registerIfAbsent((int) $link->fields['documents_id'], $declaration);
             }
         }
+        // Issue #1893 : rapport d'un test de résilience, attestation ou plan de correction d'un TLPT : lus
+        // avec la fiche (droit, entité, module activé), pas avec le seul droit Documents de GLPI.
+        $doraType = (string) ($link->fields['itemtype'] ?? '');
+        if ($doraType === DoraTest::class || $doraType === DoraTlpt::class) {
+            $test = $doraType === DoraTest::class ? new DoraTest() : new DoraTlpt();
+            if ($test->getFromDB((int) ($link->fields['items_id'] ?? 0))) {
+                self::registerIfAbsent((int) $link->fields['documents_id'], $test);
+            }
+        }
     }
 
     private static function auditOf(string $itemtype, int $itemsId): ?Audit

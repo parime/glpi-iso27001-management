@@ -112,7 +112,17 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // activés.
         \GlpiPlugin\Grcmanager\SupplierReport::setEnabled(true);
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
-        $entries = array_merge(...array_values($PLUGIN_HOOKS['menu_toadd']['grcmanager']));
+        // Issue #1893 : TLPT, sous-page du programme de tests DORA une fois l'entité désignée et le droit donné.
+        \GlpiPlugin\Grcmanager\DoraTestingConfig::save(['designated' => true]);
+        $tlptRight = \GlpiPlugin\Grcmanager\DoraTlpt::RIGHTNAME;
+        $savedTlptRight = $_SESSION['glpiactiveprofile'][$tlptRight] ?? 0;
+        $_SESSION['glpiactiveprofile'][$tlptRight] = READ;
+        // Issue #1893 : une rubrique entière dépend de DORA, activé après le chargement du plugin ; les entrées
+        // sont recalculées comme à la requête suivante.
+        $this->assertNotEmpty($PLUGIN_HOOKS['menu_toadd']['grcmanager'] ?? []);
+        \GlpiPlugin\Grcmanager\Navigation\Sections::reset();
+        $toAdd = \GlpiPlugin\Grcmanager\Navigation\Sections::menuToAdd();
+        $entries = array_merge(...array_values($toAdd));
         $this->assertSame(count($entries), count(array_unique($entries)), 'Aucune entrée en double.');
         foreach (\GlpiPlugin\Grcmanager\Menu::sections() as $parent => $children) {
             // Issues #1039 et #1041 : une rubrique d'un secteur du cœur (Parc, Assistance...) a son entrée
@@ -123,7 +133,7 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
                 continue;
             }
             $sector = \GlpiPlugin\Grcmanager\Navigation\Sections::locate($parent)['sector'] ?? 'grcmanager';
-            $sectorEntries = $PLUGIN_HOOKS['menu_toadd']['grcmanager'][$sector] ?? [];
+            $sectorEntries = $toAdd[$sector] ?? [];
             $this->assertContains($parent, $sectorEntries, "$parent : la rubrique a son entrée.");
             $options = $parent::getMenuContent()['options'] ?? [];
             foreach ($children as $child) {
@@ -136,6 +146,7 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             \GlpiPlugin\Grcmanager\ComplianceAudit::getTypeName()
         );
         $_SESSION['glpiactiveprofile'][$wbRight] = $savedWbRight;
+        $_SESSION['glpiactiveprofile'][$tlptRight] = $savedTlptRight;
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
     }
 

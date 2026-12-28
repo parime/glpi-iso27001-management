@@ -90,8 +90,11 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
 - **Référentiels NIS2** (directive (UE) 2022/2555) et **guide d'hygiène informatique de l'ANSSI**
   reliés à l'Annexe A.
 - **Référentiel DORA** (règlement (UE) 2022/2554, secteur financier), optionnel et désactivé par
-  défaut : exigences de 19 articles clés (5 à 45) résumées, reliées à l'Annexe A, références affichées sur les
+  défaut : exigences de 20 articles clés (5 à 45) résumées, reliées à l'Annexe A, références affichées sur les
   mesures et taux de conformité DORA.
+- **Programme de tests DORA** (issue #1893, articles 24 à 27) : tests annuels par fonction critique ou
+  importante, constats suivis en non-conformités, et cycle des TLPT pour les entités désignées, sous un
+  droit dédié.
 - **Vie privée ISO/IEC 27701:2025**, optionnel et désactivé par défaut : objectifs de l'Annexe A par
   rôle (responsable de traitement, sous-traitant, sécurité commune) résumés, reliés à l'Annexe A
   ISO 27001 et aux modules RGPD du plugin (registre, AIPD, demandes des personnes, incidents,
@@ -572,7 +575,7 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   références du QNRCS et correspondance indicative avec l'Annexe A ISO 27001. Traductions anglaise et
   française et correspondance avec NIS2 faites par ce projet. Seul le texte publié au Diário da
   República fait foi.
-- **Règlement (UE) 2022/2554 « DORA »** : intitulés de 19 articles clés (5 à 45) d'après les versions
+- **Règlement (UE) 2022/2554 « DORA »** : intitulés de 20 articles clés (5 à 45) d'après les versions
   officielles française, anglaise et italienne publiées sur
   [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) ; les exigences sont résumées par ce
   projet, pas reproduites. © Union européenne, https://eur-lex.europa.eu/ - réutilisation autorisée

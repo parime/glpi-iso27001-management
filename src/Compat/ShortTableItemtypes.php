@@ -56,6 +56,11 @@ final class ShortTableItemtypes
             => 'GlpiPlugin\\Grcmanager\\EnergyConsumption',
         'glpi_plugin_grcmanager_qrqcboards'
             => 'GlpiPlugin\\Grcmanager\\QrqcBoard',
+        // Issue #1893.
+        'glpi_plugin_grcmanager_doratests'
+            => 'GlpiPlugin\\Grcmanager\\DoraTest',
+        'glpi_plugin_grcmanager_doratlpts'
+            => 'GlpiPlugin\\Grcmanager\\DoraTlpt',
     ];
 
     public static function register(): void

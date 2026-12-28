@@ -1,0 +1,595 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Threat-led penetration tests (DORA), confidential"
+msgstr "Pruebas de penetración guiadas por amenazas (DORA), confidenciales"
+
+#, php-format
+msgid "%d test added to the programme."
+msgid_plural "%d tests added to the programme."
+msgstr[0] "%d prueba añadida al programa."
+msgstr[1] "%d pruebas añadidas al programa."
+
+msgid "No test to add: the tests of the previous year are already in the programme."
+msgstr "No hay pruebas que añadir: las del año anterior ya están en el programa."
+
+msgid "DORA testing settings saved."
+msgstr "Ajustes de las pruebas DORA guardados."
+
+msgid "Digital resilience test"
+msgid_plural "Digital resilience tests"
+msgstr[0] "Prueba de resiliencia digital"
+msgstr[1] "Pruebas de resiliencia digital"
+
+msgid "Testing programme"
+msgstr "Programa de pruebas"
+
+msgid "Vulnerability assessment or scan"
+msgstr "Evaluación o análisis de vulnerabilidades"
+
+msgid "Open source analysis"
+msgstr "Análisis de código abierto"
+
+msgid "Network security assessment"
+msgstr "Evaluación de la seguridad de la red"
+
+msgid "Gap analysis"
+msgstr "Análisis de brechas"
+
+msgid "Physical security review"
+msgstr "Revisión de la seguridad física"
+
+msgid "Questionnaire or scanning software"
+msgstr "Cuestionario o software de análisis"
+
+msgid "Source code review"
+msgstr "Revisión del código fuente"
+
+msgid "Scenario-based test"
+msgstr "Prueba basada en escenarios"
+
+msgid "Compatibility test"
+msgstr "Prueba de compatibilidad"
+
+msgid "Performance test"
+msgstr "Prueba de rendimiento"
+
+msgid "End-to-end test"
+msgstr "Prueba de extremo a extremo"
+
+msgid "Switchover to the backup facilities"
+msgstr "Conmutación a las instalaciones de respaldo"
+
+msgid "Other test"
+msgstr "Otra prueba"
+
+msgid "No weakness found"
+msgstr "Ninguna debilidad encontrada"
+
+msgid "Weaknesses to remedy"
+msgstr "Debilidades por corregir"
+
+msgid "Test failed or not completed"
+msgstr "Prueba fallida o no terminada"
+
+msgid "Planned within 30 days"
+msgstr "Previsto en los próximos 30 días"
+
+msgid "Performed"
+msgstr "Realizada"
+
+msgid "Name the test."
+msgstr "Indique el nombre de la prueba."
+
+msgid "Give the planned date of the test."
+msgstr "Indique la fecha prevista de la prueba."
+
+msgid "The date of the test cannot be in the future."
+msgstr "La fecha de la prueba no puede estar en el futuro."
+
+msgid "Give the date of the test with its result."
+msgstr "Indique la fecha de la prueba junto con su resultado."
+
+msgid "Give the result of the test with its date."
+msgstr "Indique el resultado de la prueba junto con su fecha."
+
+msgid "Choose a report or an exercise you can view."
+msgstr "Elija un informe o un ejercicio que pueda consultar."
+
+msgid "Programme year"
+msgstr "Año del programa"
+
+msgid "Type of test"
+msgstr "Tipo de prueba"
+
+msgid "Date performed"
+msgstr "Fecha de realización"
+
+msgid "Testers"
+msgstr "Probadores"
+
+msgid "Independence checked"
+msgstr "Independencia comprobada"
+
+msgid "Systems and applications tested"
+msgstr "Sistemas y aplicaciones probados"
+
+msgid "Conclusions"
+msgstr "Conclusiones"
+
+msgid "Findings and remediation"
+msgstr "Hallazgos y corrección"
+
+#, php-format
+msgid "Finding added: nonconformity %d"
+msgstr "Hallazgo añadido: no conformidad %d"
+
+#, php-format
+msgid "Finding unlinked: nonconformity %d"
+msgstr "Hallazgo desvinculado: no conformidad %d"
+
+msgid "Findings updated."
+msgstr "Hallazgos actualizados."
+
+msgid "Nothing changed: check the title, your rights and the status of the test."
+msgstr "Nada ha cambiado: compruebe el título, sus permisos y el estado de la prueba."
+
+#, php-format
+msgid "%s (critical or important)"
+msgstr "%s (esencial o importante)"
+
+msgid "DORA tests performed this year (%)"
+msgstr "Pruebas DORA realizadas este año (%)"
+
+msgid "Critical functions without a DORA test this year"
+msgstr "Funciones esenciales sin prueba DORA este año"
+
+msgid "Threat-led penetration test (TLPT)"
+msgid_plural "Threat-led penetration tests (TLPT)"
+msgstr[0] "Prueba de penetración guiada por amenazas (TLPT)"
+msgstr[1] "Pruebas de penetración guiadas por amenazas (TLPT)"
+
+msgid "Preparation"
+msgstr "Preparación"
+
+msgid "Active red team test"
+msgstr "Prueba activa del equipo rojo"
+
+msgid "Remediation plan"
+msgstr "Plan de corrección"
+
+msgid "Attestation received"
+msgstr "Certificado recibido"
+
+msgid "No due date yet"
+msgstr "Sin fecha límite todavía"
+
+msgid "Project charter and initiation information sent"
+msgstr "Carta del proyecto e información de inicio enviadas"
+
+msgid "Scope document sent"
+msgstr "Documento de alcance enviado"
+
+msgid "Red team report"
+msgstr "Informe del equipo rojo"
+
+msgid "Blue team report"
+msgstr "Informe del equipo azul"
+
+msgid "Replay and purple teaming exercise"
+msgstr "Ejercicio de repetición y equipo morado"
+
+msgid "Summary of the findings sent"
+msgstr "Resumen de los hallazgos enviado"
+
+msgid "Remediation plan sent"
+msgstr "Plan de corrección enviado"
+
+msgid "The active red team test lasts less than 12 weeks, the minimum set by the regulation."
+msgstr "La prueba activa del equipo rojo dura menos de 12 semanas, el mínimo fijado por el reglamento."
+
+msgid "No threat intelligence provider is given: it is external, even with internal testers."
+msgstr "No se indica ningún proveedor de inteligencia sobre amenazas: es externo, incluso con probadores internos."
+
+msgid "No critical or important function is linked: a TLPT covers several of them, or all."
+msgstr "No hay ninguna función esencial o importante vinculada: una TLPT cubre varias, o todas."
+
+msgid "The two previous tests used internal testers: external testers are required every three tests."
+msgstr "Las dos pruebas anteriores se hicieron con probadores internos: cada tres pruebas se exigen probadores externos."
+
+msgid "Give the test a code name."
+msgstr "Dé un nombre en clave a la prueba."
+
+msgid "The end of the active test cannot be before its start."
+msgstr "El final de la prueba activa no puede ser anterior a su inicio."
+
+msgid "Give the end date of the active test before moving to the closure phase."
+msgstr "Indique la fecha de fin de la prueba activa antes de pasar al cierre."
+
+msgid "The active test is not over yet: the closure phase starts after its end date."
+msgstr "La prueba activa aún no ha terminado: el cierre empieza después de su fecha de fin."
+
+msgid "Give the date of the attestation."
+msgstr "Indique la fecha del certificado."
+
+msgid "The attestation is dated after the end of the active test, and not in the future."
+msgstr "El certificado es posterior al final de la prueba activa y no puede estar en el futuro."
+
+msgid "Code name"
+msgstr "Nombre en clave"
+
+msgid "Start of the active test"
+msgstr "Inicio de la prueba activa"
+
+msgid "End of the active test"
+msgstr "Fin de la prueba activa"
+
+msgid "Date of the attestation"
+msgstr "Fecha del certificado"
+
+msgid "Next TLPT due"
+msgstr "Fecha límite de la próxima TLPT"
+
+msgid "Control team lead"
+msgstr "Responsable del equipo de control"
+
+msgid "Provider of the external testers"
+msgstr "Proveedor de los probadores externos"
+
+msgid "Warns before the next threat-led penetration test (DORA) is due"
+msgstr "Avisa antes de la fecha límite de la próxima prueba de penetración guiada por amenazas (DORA)"
+
+msgid "Plans and follows the yearly programme of digital operational resilience tests that DORA asks of financial entities: which systems are tested, how, by whom, with what result, and whether each critical or important function is tested at least once a year."
+msgstr "Planifica y sigue el programa anual de pruebas de resiliencia operativa digital que DORA exige a las entidades financieras: qué sistemas se prueban, cómo, por quién, con qué resultado, y si cada función esencial o importante se prueba al menos una vez al año."
+
+msgid "Plan one test per line for the year, link the functions it covers (they come from the business processes and the DORA register), and choose internal or external testers whose independence you have checked. Once the test is performed, record its date and result, then add each weakness in the Findings tab with its severity, person in charge and due date. The next year, copy the programme and adjust it."
+msgstr "Prevea una ficha por prueba del año, vincule las funciones que cubre (proceden de los procesos de negocio y del registro DORA) y elija probadores internos o externos cuya independencia haya comprobado. Una vez realizada la prueba, anote su fecha y su resultado, y añada cada debilidad en la pestaña de hallazgos con su gravedad, su responsable y su fecha límite. Al año siguiente, copie el programa y ajústelo."
+
+msgid "Regulation (EU) 2022/2554 (DORA), articles 24 and 25: yearly tests by independent testers, types of tests, prioritised remediation of the weaknesses. Microenterprises plan their tests according to their risks."
+msgstr "Reglamento (UE) 2022/2554 (DORA), artículos 24 y 25: pruebas anuales por probadores independientes, tipos de pruebas, corrección priorizada de las debilidades. Las microempresas planifican sus pruebas según sus riesgos."
+
+msgid "Follows the threat-led penetration tests (TLPT) of the entities designated by their authority: phases, deadlines of the regulation, attestation and due date of the next test."
+msgstr "Sigue las pruebas de penetración guiadas por amenazas (TLPT) de las entidades designadas por su autoridad: fases, plazos del reglamento, certificado y fecha límite de la próxima prueba."
+
+msgid "Create the test under a code name when the authority notifies it, then record each step. Only the control team should be able to open this page: the teams that defend the systems must not know that the test is taking place. The findings can be recorded from the closure phase. Attach the attestation in the Documents tab."
+msgstr "Cree la prueba con un nombre en clave cuando la autoridad la notifique y anote cada etapa. Solo el equipo de control debería poder abrir esta página: los equipos que defienden los sistemas no deben saber que la prueba está en curso. Los hallazgos se registran a partir del cierre. Adjunte el certificado en la pestaña Documentos."
+
+msgid "Regulation (EU) 2022/2554 (DORA), articles 26 and 27; Delegated Regulation (EU) 2025/1190 (phases and deadlines of a TLPT)"
+msgstr "Reglamento (UE) 2022/2554 (DORA), artículos 26 y 27; Reglamento Delegado (UE) 2025/1190 (fases y plazos de una TLPT)"
+
+msgid "Digital resilience tests (DORA)"
+msgstr "Pruebas de resiliencia digital (DORA)"
+
+msgid "Resilience tests (DORA)"
+msgstr "Pruebas de resiliencia (DORA)"
+
+msgid "Contact the competent authority and prepare the next test. The frequency can be changed on the form of the last TLPT if the authority has set another one."
+msgstr "Contacte con la autoridad competente y prepare la próxima prueba. Si la autoridad ha fijado otra frecuencia, puede cambiarla en la ficha de la última TLPT."
+
+msgid "Last TLPT"
+msgstr "Última TLPT"
+
+msgid "View the TLPT"
+msgstr "Ver la TLPT"
+
+msgid "Tested functions updated"
+msgstr "Funciones probadas actualizadas"
+
+msgid "Internal testers"
+msgstr "Probadores internos"
+
+msgid "External testers"
+msgstr "Probadores externos"
+
+msgid "Threat-led penetration tests (TLPT)"
+msgstr "Pruebas de penetración guiadas por amenazas (TLPT)"
+
+msgid "Designated entity"
+msgstr "Entidad designada"
+
+msgid "Not concerned"
+msgstr "No afectada"
+
+msgid "Only the financial entities designated by their competent authority carry out these tests (DORA, article 26). Leave this off if you have not been designated: the yearly testing programme does not depend on it."
+msgstr "Solo las entidades financieras designadas por su autoridad competente realizan estas pruebas (DORA, artículo 26). Deje este ajuste desactivado si no ha sido designada: el programa anual de pruebas no depende de él."
+
+msgid "Nobody can open these tests yet. For confidentiality, no profile receives this right by default, not even Super-Admin: give it to the control team only, in the GRC Manager tab of a profile."
+msgstr "Nadie puede abrir todavía estas pruebas. Por confidencialidad, ningún perfil recibe este permiso por defecto, ni siquiera Super-Admin: déselo solo al equipo de control, en la pestaña GRC Manager de un perfil."
+
+msgid "Our entity has been designated to carry out threat-led penetration tests"
+msgstr "Nuestra entidad ha sido designada para realizar pruebas de penetración guiadas por amenazas"
+
+msgid "One test every (months)"
+msgstr "Una prueba cada (meses)"
+
+msgid "36 months (three years) by default. Change it if your authority has set another frequency. Used for the new tests."
+msgstr "36 meses (tres años) por defecto. Cámbielo si su autoridad ha fijado otra frecuencia. Se aplica a las pruebas nuevas."
+
+msgid "Reminder before the due date (days)"
+msgstr "Recordatorio antes de la fecha límite (días)"
+
+msgid "An email is sent to the control team lead, then every 30 days until the next test is started."
+msgstr "Se envía un correo al responsable del equipo de control y después cada 30 días hasta que empiece la próxima prueba."
+
+#, php-format
+msgid "Testing programme %d (articles 24 and 25)"
+msgstr "Programa de pruebas %d (artículos 24 y 25)"
+
+msgid "No test planned"
+msgstr "Ninguna prueba prevista"
+
+#, php-format
+msgid "%1$d of %2$d tests performed (%3$d%%)"
+msgstr "%1$d de %2$d pruebas realizadas (%3$d %%)"
+
+#, php-format
+msgid "Critical or important functions tested: %1$d of %2$d"
+msgstr "Funciones esenciales o importantes probadas: %1$d de %2$d"
+
+#, php-format
+msgid "Findings to remedy: %1$d, overdue: %2$d"
+msgstr "Hallazgos por corregir: %1$d, con retraso: %2$d"
+
+msgid "Open the testing programme"
+msgstr "Abrir el programa de pruebas"
+
+msgid "TLPT (articles 26 and 27)"
+msgstr "TLPT (artículos 26 y 27)"
+
+#, php-format
+msgid "Last test attested: %s"
+msgstr "Última prueba certificada: %s"
+
+#, php-format
+msgid "Last test not attested yet: %s"
+msgstr "Última prueba aún sin certificar: %s"
+
+#, php-format
+msgid "Next TLPT by %s"
+msgstr "Próxima TLPT antes del %s"
+
+msgid "Open the TLPT"
+msgstr "Abrir la TLPT"
+
+msgid "Each weakness is a nonconformity with its severity, person in charge, due date and corrective action. Treat the most serious first, and set it to verified once you have checked that it is fixed."
+msgstr "Cada debilidad es una no conformidad con su gravedad, su responsable, su fecha límite y su acción correctiva. Trate primero las más graves y márquelas como verificadas cuando haya comprobado que están corregidas."
+
+msgid "The findings are recorded from the closure phase, so that the test stays secret until then."
+msgstr "Los hallazgos se registran a partir del cierre, para que la prueba siga siendo secreta hasta entonces."
+
+msgid "Record the date and the result of the test first, then its findings."
+msgstr "Anote primero la fecha y el resultado de la prueba, y después sus hallazgos."
+
+msgid "The nonconformity itself is kept."
+msgstr "La no conformidad en sí se conserva."
+
+#, php-format
+msgid "%d finding that you cannot view."
+msgid_plural "%d findings that you cannot view."
+msgstr[0] "%d hallazgo que no puede consultar."
+msgstr[1] "%d hallazgos que no puede consultar."
+
+msgid "Choose the person in charge and write the corrective action in the nonconformity."
+msgstr "Elija al responsable y describa la acción correctiva en la no conformidad."
+
+msgid "Or link an existing nonconformity"
+msgstr "O vincular una no conformidad existente"
+
+#, php-format
+msgid "Programme of %d"
+msgstr "Programa de %d"
+
+msgid "E.g. penetration test of the customer portal, switchover of the payment servers."
+msgstr "P. ej., prueba de penetración del portal de clientes, conmutación de los servidores de pago."
+
+msgid "The types listed by article 25 of DORA. Choose them according to the risks of the systems."
+msgstr "Los tipos que cita el artículo 25 de DORA. Elíjalos según los riesgos de los sistemas."
+
+msgid "Its year is the year of the programme."
+msgstr "Su año es el del programa."
+
+msgid "What is tested, and what is left out."
+msgstr "Lo que se prueba y lo que queda fuera."
+
+msgid "Functions tested"
+msgstr "Funciones probadas"
+
+msgid "The functions these systems support. Critical or important functions come first: each must be tested at least once a year."
+msgstr "Las funciones que sostienen estos sistemas. Las esenciales o importantes aparecen primero: cada una debe probarse al menos una vez al año."
+
+#, php-format
+msgid "%d function that you cannot view is also linked."
+msgid_plural "%d functions that you cannot view are also linked."
+msgstr[0] "También está vinculada %d función que no puede consultar."
+msgstr[1] "También están vinculadas %d funciones que no puede consultar."
+
+msgid "For external testers only."
+msgstr "Solo para probadores externos."
+
+msgid "Name of the testers or team"
+msgstr "Nombre de los probadores o del equipo"
+
+msgid "The testers did not design and do not run what they test, and have no conflict of interest."
+msgstr "Los probadores no han diseñado ni explotan lo que prueban, y no tienen conflictos de intereses."
+
+msgid "Leave empty until the test is performed."
+msgstr "Déjelo vacío hasta que se realice la prueba."
+
+msgid "Record each weakness in the Findings tab."
+msgstr "Anote cada debilidad en la pestaña de hallazgos."
+
+msgid "In a few lines. Attach the full report in the Documents tab: only the people who can open this test will be able to read it."
+msgstr "En pocas líneas. Adjunte el informe completo en la pestaña Documentos: solo podrán leerlo quienes puedan abrir esta prueba."
+
+msgid "Imported report"
+msgstr "Informe importado"
+
+msgid "A scan or penetration test report already imported in Fleet security."
+msgstr "Un informe de análisis o de prueba de penetración ya importado en la seguridad del parque."
+
+msgid "For a scenario-based test done as a crisis exercise."
+msgstr "Para una prueba basada en escenarios realizada como ejercicio de crisis."
+
+msgid "Findings of the imported report:"
+msgstr "Hallazgos del informe importado:"
+
+#, php-format
+msgid "Critical: %d"
+msgstr "Críticos: %d"
+
+#, php-format
+msgid "Medium: %d"
+msgstr "Medios: %d"
+
+#, php-format
+msgid "Low: %d"
+msgstr "Bajos: %d"
+
+msgid "View the reports"
+msgstr "Ver los informes"
+
+msgid "Open the crisis exercise"
+msgstr "Abrir el ejercicio de crisis"
+
+msgid "A report or an exercise that you cannot view is linked."
+msgstr "Hay vinculado un informe o un ejercicio que no puede consultar."
+
+#, php-format
+msgid "Programme performed (%1$d of %2$d tests)"
+msgstr "Programa realizado (%1$d de %2$d pruebas)"
+
+msgid "Tests overdue"
+msgstr "Pruebas con retraso"
+
+msgid "Critical or important functions not tested this year"
+msgstr "Funciones esenciales o importantes sin probar este año"
+
+#, php-format
+msgid "Findings with an overdue remediation (%d open)"
+msgstr "Hallazgos con corrección retrasada (%d abiertos)"
+
+msgid "View"
+msgstr "Ver"
+
+#, php-format
+msgid "Copy the programme of %d"
+msgstr "Copiar el programa de %d"
+
+msgid "Plan a test"
+msgstr "Planificar una prueba"
+
+#, php-format
+msgid "Critical or important functions in %d"
+msgstr "Funciones esenciales o importantes en %d"
+
+msgid "Your profile cannot read the business processes: the functions are not shown."
+msgstr "Su perfil no puede leer los procesos de negocio: las funciones no se muestran."
+
+msgid "No function is marked critical or important. Mark them in the DORA tab of the business processes to see which ones are not tested."
+msgstr "Ninguna función está marcada como esencial o importante. Márquelas en la pestaña DORA de los procesos de negocio para ver cuáles no se prueban."
+
+msgid "Last test of the year"
+msgstr "Última prueba del año"
+
+msgid "Recovery tests (continuity)"
+msgstr "Pruebas de recuperación (continuidad)"
+
+#, php-format
+msgid "%d test performed"
+msgid_plural "%d tests performed"
+msgstr[0] "%d prueba realizada"
+msgstr[1] "%d pruebas realizadas"
+
+#, php-format
+msgid "%d test to perform"
+msgid_plural "%d tests to perform"
+msgstr[0] "%d prueba por realizar"
+msgstr[1] "%d pruebas por realizar"
+
+#, php-format
+msgid "Late, due by %s"
+msgstr "Con retraso, previsto antes del %s"
+
+#, php-format
+msgid "Article %s of the delegated regulation"
+msgstr "Artículo %s del reglamento delegado"
+
+msgid "Confidential: before the closure phase, do not mention this test outside the control team, in GLPI or elsewhere."
+msgstr "Confidencial: antes del cierre, no mencione esta prueba fuera del equipo de control, ni en GLPI ni en otro lugar."
+
+msgid "Test and control team"
+msgstr "Prueba y equipo de control"
+
+msgid "A neutral name that does not reveal the test."
+msgstr "Un nombre neutro que no revele la prueba."
+
+msgid "Receives the reminder before the next test, if their profile can open these tests."
+msgstr "Recibe el recordatorio antes de la próxima prueba, si su perfil puede abrir estas pruebas."
+
+msgid "Production systems tested, ICT service providers included. The authority validates the scope."
+msgstr "Sistemas de producción probados, incluidos los proveedores de servicios de TIC. La autoridad valida el alcance."
+
+msgid "A TLPT covers several critical or important functions, or all of them."
+msgstr "Una TLPT cubre varias funciones esenciales o importantes, o todas."
+
+msgid "Internal testers need the approval of the authority. Significant credit institutions use external testers only."
+msgstr "Los probadores internos necesitan la aprobación de la autoridad. Las entidades de crédito significativas solo usan probadores externos."
+
+msgid "Check references, certification, independence and professional indemnity insurance (article 27)."
+msgstr "Compruebe las referencias, la certificación, la independencia y el seguro de responsabilidad profesional (artículo 27)."
+
+msgid "Threat intelligence provider"
+msgstr "Proveedor de inteligencia sobre amenazas"
+
+msgid "Always external to your entity."
+msgstr "Siempre externo a su entidad."
+
+msgid "Record each step when it is done. The due dates are computed from the dates below."
+msgstr "Anote cada etapa cuando esté hecha. Los plazos se calculan a partir de las fechas siguientes."
+
+msgid "Notification by the authority"
+msgstr "Notificación de la autoridad"
+
+msgid "Starts the deadlines of the preparation phase."
+msgstr "Inicia los plazos de la fase de preparación."
+
+msgid "At least 12 weeks after its start. The next TLPT is counted from this date."
+msgstr "Al menos 12 semanas después del inicio. La próxima TLPT se cuenta desde esta fecha."
+
+msgid "Reports accepted by the authority"
+msgstr "Informes aceptados por la autoridad"
+
+msgid "Date the authority tells you that the reports are complete: starts the two deadlines below."
+msgstr "Fecha en que la autoridad le comunica que los informes están completos: inicia los dos plazos siguientes."
+
+msgid "Attestation and next test"
+msgstr "Certificado y próxima prueba"
+
+msgid "Attach the attestation in the Documents tab."
+msgstr "Adjunte el certificado en la pestaña Documentos."
+
+msgid "Next test after (months)"
+msgstr "Próxima prueba tras (meses)"
+
+msgid "Counted from the end of the active test. 36 months unless the authority has set another frequency."
+msgstr "Se cuenta desde el final de la prueba activa. 36 meses, salvo que la autoridad haya fijado otra frecuencia."
+
+msgid "TLPT cycle"
+msgstr "Ciclo de las TLPT"
+
+msgid "Confidential: only the profiles with the dedicated right open this page."
+msgstr "Confidencial: solo los perfiles con el permiso específico abren esta página."
+
+msgid "Prepare a TLPT"
+msgstr "Preparar una TLPT"
+
+msgid "No TLPT recorded yet. Create one as soon as the authority notifies it, or record the last one to follow the due date of the next."
+msgstr "Aún no hay ninguna TLPT registrada. Cree una en cuanto la autoridad la notifique, o registre la última para seguir la fecha límite de la siguiente."
+
+msgid "TLPT in progress"
+msgstr "TLPT en curso"
+
+msgid "No attestation yet"
+msgstr "Sin certificado todavía"

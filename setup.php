@@ -221,6 +221,10 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\PciTra::class;
     // Issue #1876 : preuves d'un point ISO/IEC 27036.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Iso27036Requirement::class;
+    // Issue #1893 : rapports des tests de résilience (DORA), attestation d'un TLPT ; réservés aux lecteurs de
+    // la fiche (RestrictedDocument::onDocumentItemAdd()).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\DoraTest::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\DoraTlpt::class;
     // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
     // Issue #547 : dossier d'homologation figé, décision signée sur papier, pièces du dossier.

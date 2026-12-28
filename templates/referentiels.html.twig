@@ -253,6 +253,12 @@
       </details>
     {% endfor %}
   </div>
+  {# Issue #1893 : preuves calculées des tests de résilience (articles 24 à 27). #}
+  {% if dora_testing and (dora_testing.programme or dora_testing.tlpt) %}
+    <div class="card-body border-top">
+      {{ include('@grcmanager/dora/_testing_evidence.html.twig', {evidence: dora_testing}, with_context = false) }}
+    </div>
+  {% endif %}
   {# Mention de source exigée pour la réutilisation des textes EUR-Lex (décision 2011/833/UE). #}
   <div class="card-footer text-muted small">
     <i class="ti ti-license me-1"></i>
