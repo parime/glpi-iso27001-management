@@ -32,7 +32,7 @@ use Session;
 
 /**
  * Issue #876 : bloc « Assistant IA (MCP) » de l'onglet Connecteurs.
- * - réglages (activation, désactivée par défaut ; domaines exposés ; appels par minute ; durée
+ * - réglages (activation, désactivée par défaut ; domaines exposés ; noms de personnes ; appels par minute ; durée
  *   maximale des jetons) : droit de modifier la configuration du plugin ET celle de GLPI, comme la
  *   page de confiance (#874), car ils ouvrent un point d'entrée ;
  * - jetons : chacun crée et révoque les siens (l'assistant aura ses droits, jamais plus) ; un
@@ -82,7 +82,10 @@ final class McpServerBlock extends ConfigBlock
                 'Evidence (document names and validity dates, never the files)',
                 'grcmanager'
             ),
-            McpRules::SCOPE_INCIDENTS  => __('Security incidents', 'grcmanager'),
+            McpRules::SCOPE_INCIDENTS  => __(
+                'Security incidents, including those marked as a personal data breach',
+                'grcmanager'
+            ),
             // Issue #1433.
             McpRules::SCOPE_AUDITS     => __(
                 'Audits (programme, audits, findings and their corrective actions)',
@@ -103,6 +106,7 @@ final class McpServerBlock extends ConfigBlock
             'mcp' => [
                 'enabled'        => $settings['enabled'],
                 'scopes'         => $settings['scopes'],
+                'names'          => $settings['names'],
                 'scope_labels'   => $scopeLabels,
                 'rate_limit'     => $settings['rate_limit'],
                 'max_rate_limit' => McpRules::MAX_RATE_LIMIT,

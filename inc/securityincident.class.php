@@ -593,6 +593,19 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
         $this->handleNewItemNotifications();
     }
 
+    /**
+     * Issue #876 : copie par l'action « Dupliquer » de GLPI : l'original est noté au journal d'audit, pour
+     * qu'une copie garde la provenance de son original (McpAlertOrigin).
+     */
+    public function post_clone($source, $history)
+    {
+        parent::post_clone($source, $history);
+        $id = (int) $this->getID();
+        \GlpiPlugin\Grcmanager\AuditLog::record('create', self::class, $id, $id, 'success', [
+            \GlpiPlugin\Grcmanager\McpAlertOrigin::CLONED_FROM => (int) $source->getID(),
+        ]);
+    }
+
     public function post_updateItem($history = true)
     {
         global $CFG_GLPI;

@@ -35,12 +35,17 @@ final class McpTables implements FeatureTables
 {
     public const TOKENS = 'glpi_plugin_grcmanager_mcptokens';
     public const THROTTLES = 'glpi_plugin_grcmanager_mcpthrottles';
+    private const AUDIT_LOGS = 'glpi_plugin_grcmanager_auditlogs';
 
     public const ENABLED_KEY = 'mcp_enabled';
     public const SCOPE_KEY = 'mcp_scope';
     public const RATE_KEY = 'mcp_rate_limit';
     public const DAYS_KEY = 'mcp_token_days';
-    public const CONFIG_KEYS = [self::ENABLED_KEY, self::SCOPE_KEY, self::RATE_KEY, self::DAYS_KEY];
+    /** Noms de personnes transmis à l'assistant (absent ou 0 : masqués). */
+    public const NAMES_KEY = 'mcp_person_names';
+    public const CONFIG_KEYS = [
+        self::ENABLED_KEY, self::SCOPE_KEY, self::RATE_KEY, self::DAYS_KEY, self::NAMES_KEY,
+    ];
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -84,8 +89,18 @@ final class McpTables implements FeatureTables
         }
     }
 
+    /**
+     * Journal d'audit, jamais purgé : clé pour y lire la provenance des fiches (McpAlertOrigin) sans le
+     * parcourir en entier. Une installation neuve la reçoit avec la table (Installer).
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if ($DB->tableExists(self::AUDIT_LOGS)) {
+            $migration->addKey(self::AUDIT_LOGS, ['itemtype', 'action'], 'itemtype_action');
+            $migration->migrationOneTable(self::AUDIT_LOGS);
+        }
     }
 
     public static function uninstall(Migration $migration): void
