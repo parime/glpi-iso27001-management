@@ -569,6 +569,7 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             \GlpiPlugin\Grcmanager\SecurityIncidentPlaybookTask::class,
             \GlpiPlugin\Grcmanager\SecurityIncidentEdrImport::class,
             \GlpiPlugin\Grcmanager\SecurityIncidentTeam::class,
+            \GlpiPlugin\Grcmanager\DoraClassification::class,
             PluginGrcmanagerSecurityIncidentCost::class,
         ]);
 

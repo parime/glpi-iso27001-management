@@ -87,6 +87,10 @@
                __('Major ICT-related incident (DORA)', 'grcmanager'),
                {'full_width': true, 'disabled': not can_edit, 'rand': rand, 'add_field_html': hints.hint(__('Financial entity, incident classified as major: initial notification within 4 h of the classification and no later than 24 h after detection, intermediate report within 72 h, final report within one month (Regulation (EU) 2022/2554, article 19).', 'grcmanager'))}
             ) }}
+            {# Issue #1894 : aide au classement, dans l'onglet « Classification DORA ». #}
+            {% if dora_tab_url|default(null) %}
+               <div class="col-12 mb-2"><a href="{{ dora_tab_url }}" class="small text-decoration-underline"><i class="ti ti-scale me-1"></i>{{ __('Not sure? Compare the incident with the DORA criteria', 'grcmanager') }}</a></div>
+            {% endif %}
             {% if item.fields['dora_major']|default(0) %}
                {{ fields.field(
                   'dora_classified_at',

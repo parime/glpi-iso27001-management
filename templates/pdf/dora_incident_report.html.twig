@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1894 : contenu d'une notification DORA prérempli depuis l'incident (règlement d'exécution
+   (UE) 2025/302). Rien n'est envoyé. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+<p>{{ __('Incident', 'grcmanager') }} : {{ incident_name }}</p>
+<p>{{ __('Working document, prefilled by GRC and not sent to any authority. Dates are in UTC, durations in DD:HH:MM.', 'grcmanager') }} {{ source }}</p>
+<table class="grcmanager-pdf-table">
+  <thead><tr><th>{{ __('Field', 'grcmanager') }}</th><th>{{ __('Information requested', 'grcmanager') }}</th><th>{{ __('Mandatory', 'grcmanager') }}</th><th>{{ __('Value', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th></tr></thead>
+  <tbody>
+    {% for row in rows %}
+      <tr><td>{{ row.number }}</td><td>{{ row.label }}</td><td>{{ row.required ? __('Yes') : __('If applicable', 'grcmanager') }}</td><td>{{ row.value|nl2br }}</td><td>{{ statuses[row.status] }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

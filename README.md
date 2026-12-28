@@ -188,6 +188,10 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   - le plugin n'envoie rien à une autorité et ne change ni le statut, ni la priorité, ni
     l'attribution de l'incident. Le report au jour ouvré suivant prévu par DORA (règlement délégué
     2025/301, article 5.4) n'est pas appliqué : l'échéance affichée reste la plus prudente.
+- **Classification DORA guidée** (issue #1894), onglet de l'incident quand le référentiel DORA est
+  activé : questions simples, seuils du règlement délégué (UE) 2024/1772, proposition expliquée critère
+  par critère, décision motivée de la personne et historique ; contenu des notifications prérempli en
+  CSV et PDF (règlement d'exécution (UE) 2025/302). Rien n'est envoyé.
 - Chaque partie du module est activable/désactivable indépendamment (Configuration > Plugins).
 
 **Vulnérabilités et continuité**
@@ -557,6 +561,10 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   sont repris, résumés par ce projet. © Union européenne, https://eur-lex.europa.eu/ - réutilisation
   autorisée (décision 2011/833/UE de la Commission). Seule la version publiée au Journal officiel de
   l'UE fait foi.
+- **Classification et rapports d'incidents DORA** : règlement délégué (UE) 2024/1772 (critères et
+  seuils, résumés par ce projet) et règlement d'exécution (UE) 2025/302 (intitulés officiels des champs
+  des annexes I et III). © Union européenne, https://eur-lex.europa.eu/ - réutilisation autorisée
+  (décision 2011/833/UE de la Commission). Seule la version publiée au Journal officiel de l'UE fait foi.
 - **ISO/IEC 27701:2025** : norme protégée par le droit d'auteur (© ISO/IEC). Seuls les numéros
   des tables et des objectifs de l'Annexe A sont repris ; leur objet est résumé par ce projet et la
   correspondance avec l'Annexe A ISO 27001 est indicative. Ce projet n'est pas affilié à l'ISO ni à

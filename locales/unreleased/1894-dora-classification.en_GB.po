@@ -1,0 +1,780 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Actions taken to prevent it"
+msgstr "Actions taken to prevent it"
+
+msgid "Actions taken to prevent materialisation"
+msgstr "Actions taken to prevent materialisation"
+
+msgid "Activation of business continuity plan, if activated"
+msgstr "Activation of business continuity plan, if activated"
+
+msgid "Actual figures"
+msgstr "Actual figures"
+
+msgid "Additional classification of root causes of the incident"
+msgstr "Additional classification of root causes of the incident"
+
+msgid "Affected infrastructure components supporting business processes"
+msgstr "Affected infrastructure components supporting business processes"
+
+msgid "All clients of the affected service"
+msgstr "All clients of the affected service"
+
+msgid "All counterparts linked to the affected service"
+msgstr "All counterparts linked to the affected service"
+
+msgid "Amount of financial recoveries"
+msgstr "Amount of financial recoveries"
+
+msgid "Amount of gross direct and indirect costs and losses"
+msgstr "Amount of gross direct and indirect costs and losses"
+
+msgid "Amounts recovered (EUR)"
+msgstr "Amounts recovered (EUR)"
+
+msgid "An initial notification was already sent: the authority must be told that the incident is reclassified as non-major (article 5 of Implementing Regulation (EU) 2025/302). The matching report is below."
+msgstr "An initial notification was already sent: the authority must be told that the incident is reclassified as non-major (article 5 of Implementing Regulation (EU) 2025/302). The matching report is below."
+
+msgid "Answer what you know and save: GRC then proposes a classification. Leave the rest on \"Unknown\"; it is never counted as \"No\"."
+msgstr "Answer what you know and save: GRC then proposes a classification. Leave the rest on \"Unknown\"; it is never counted as \"No\"."
+
+msgid "Answer what you know, save, read the proposal and its explanation, then record your decision and its reasons. Start again when new facts come up: every version is kept. Then export the report contents to fill in the tool of your authority."
+msgstr "Answer what you know, save, read the proposal and its explanation, then record your decision and its reasons. Start again when new facts come up: every version is kept. Then export the report contents to fill in the tool of your authority."
+
+msgid "Are the financial interests of clients affected?"
+msgstr "Are the financial interests of clients affected?"
+
+msgid "Article %s"
+msgstr "Article %s"
+
+msgid "Assessment not saved, check these answers: %s"
+msgstr "Assessment not saved, check these answers: %s"
+
+msgid "Assessment of risk to critical functions for resolution purposes"
+msgstr "Assessment of risk to critical functions for resolution purposes"
+
+msgid "Assessment saved: read the proposal at the top of the tab."
+msgstr "Assessment saved: read the proposal at the top of the tab."
+
+msgid "Authenticity"
+msgstr "Authenticity"
+
+msgid "Authenticity: is the source of the data no longer trustworthy?"
+msgstr "Authenticity: is the source of the data no longer trustworthy?"
+
+msgid "Availability: data temporarily or permanently inaccessible?"
+msgstr "Availability: data temporarily or permanently inaccessible?"
+
+msgid "Cannot conclude yet"
+msgstr "Cannot conclude yet"
+
+msgid "Classification criteria that triggered the incident report"
+msgstr "Classification criteria that triggered the incident report"
+
+msgid "Classification criterion ‘Critical services affected’"
+msgstr "Classification criterion ‘Critical services affected’"
+
+msgid "Classification of ICT-related incidents (DORA)"
+msgstr "Classification of ICT-related incidents (DORA)"
+
+msgid "Classified as major on"
+msgstr "Classified as major on"
+
+msgid "Clients affected"
+msgstr "Clients affected"
+
+msgid "Clients affected (% of the service's clients)"
+msgstr "Clients affected (% of the service's clients)"
+
+msgid "Clients affected (number)"
+msgstr "Clients affected (number)"
+
+msgid "Clients, financial counterparts and transactions"
+msgstr "Clients, financial counterparts and transactions"
+
+msgid "Confidentiality: data read by or disclosed to an unauthorised person?"
+msgstr "Confidentiality: data read by or disclosed to an unauthorised person?"
+
+msgid "Consider the exploitable vulnerabilities, the capabilities and intent of the attackers, and the persistence of the threat."
+msgstr "Consider the exploitable vulnerabilities, the capabilities and intent of the attackers, and the persistence of the threat."
+
+msgid "Context (media, complaints, requirements)"
+msgstr "Context (media, complaints, requirements)"
+
+msgid "Contextual information about the reputational impact"
+msgstr "Contextual information about the reputational impact"
+
+msgid "Costs and losses (EUR)"
+msgstr "Costs and losses (EUR)"
+
+msgid "Costs and losses, incurred or likely (EUR)"
+msgstr "Costs and losses, incurred or likely (EUR)"
+
+msgid "Could the threat affect a critical or important function, or other financial entities, providers, clients or counterparts?"
+msgstr "Could the threat affect a critical or important function, or other financial entities, providers, clients or counterparts?"
+
+msgid "Criterion"
+msgstr "Criterion"
+
+msgid "Critical services affected"
+msgstr "Critical services affected"
+
+msgid "Critical services are affected and at least two other thresholds are reached (article 8.1 b)."
+msgstr "Critical services are affected and at least two other thresholds are reached (article 8.1 b)."
+
+msgid "Critical services are affected, and a successful malicious and unauthorised access may lead to data losses (article 8.1 a)."
+msgstr "Critical services are affected, and a successful malicious and unauthorised access may lead to data losses (article 8.1 a)."
+
+msgid "DORA (Regulation (EU) 2022/2554), articles 18 and 19; Delegated Regulations (EU) 2024/1772 and 2025/301; Implementing Regulation (EU) 2025/302."
+msgstr "DORA (Regulation (EU) 2022/2554), articles 18 and 19; Delegated Regulations (EU) 2024/1772 and 2025/301; Implementing Regulation (EU) 2025/302."
+
+msgid "DORA assessment saved, proposal: %s"
+msgstr "DORA assessment saved, proposal: %s"
+
+msgid "DORA classification"
+msgstr "DORA classification"
+
+msgid "DORA decision: %s"
+msgstr "DORA decision: %s"
+
+msgid "Data affected, with harm to the objectives or legal obligations of the entity"
+msgstr "Data affected, with harm to the objectives or legal obligations of the entity"
+
+msgid "Data losses"
+msgstr "Data losses"
+
+msgid "Data protection authority (GDPR)"
+msgstr "Data protection authority (GDPR)"
+
+msgid "Date and time of classification of the ICT-related incident as major"
+msgstr "Date and time of classification of the ICT-related incident as major"
+
+msgid "Date and time of detection of the cyber threat"
+msgstr "Date and time of detection of the cyber threat"
+
+msgid "Date and time of detection of the major ICT-related incident"
+msgstr "Date and time of detection of the major ICT-related incident"
+
+msgid "Date and time of occurrence of recurring incidents"
+msgstr "Date and time of occurrence of recurring incidents"
+
+msgid "Date and time of occurrence of the major ICT-related incident"
+msgstr "Date and time of occurrence of the major ICT-related incident"
+
+msgid "Date and time when services, activities or operations have been recovered"
+msgstr "Date and time when services, activities or operations have been recovered"
+
+msgid "Date and time when the incident root cause was addressed"
+msgstr "Date and time when the incident root cause was addressed"
+
+msgid "Date and time when the incident was resolved"
+msgstr "Date and time when the incident was resolved"
+
+msgid "Decision not saved: choose a decision and give its reasons."
+msgstr "Decision not saved: choose a decision and give its reasons."
+
+msgid "Decision not saved: the assessment changed in the meantime. Read the new result, then decide."
+msgstr "Decision not saved: the assessment changed in the meantime. Read the new result, then decide."
+
+msgid "Decision not saved: the classification date must be a valid date, not in the future."
+msgstr "Decision not saved: the classification date must be a valid date, not in the future."
+
+msgid "Decision not saved: the incident could not be updated."
+msgstr "Decision not saved: the incident could not be updated."
+
+msgid "Delegated Regulation (EU) 2024/1772"
+msgstr "Delegated Regulation (EU) 2024/1772"
+
+msgid "Description of any temporary actions and measures taken or planned to be taken to recover from the incident"
+msgstr "Description of any temporary actions and measures taken or planned to be taken to recover from the incident"
+
+msgid "Description of how the major ICT-related incident has an impact in other Member States"
+msgstr "Description of how the major ICT-related incident has an impact in other Member States"
+
+msgid "Description of the data losses"
+msgstr "Description of the data losses"
+
+msgid "Description of the major ICT-related incident"
+msgstr "Description of the major ICT-related incident"
+
+msgid "Description of the significant cyber threat"
+msgstr "Description of the significant cyber threat"
+
+msgid "Description of the threat"
+msgstr "Description of the threat"
+
+msgid "Detailed classification of root causes of the incident"
+msgstr "Detailed classification of root causes of the incident"
+
+msgid "Did a successful malicious and unauthorised access occur that may lead to data losses?"
+msgstr "Did a successful malicious and unauthorised access occur that may lead to data losses?"
+
+msgid "Did several clients or counterparts complain repeatedly?"
+msgstr "Did several clients or counterparts complain repeatedly?"
+
+msgid "Did someone gain malicious and unauthorised access to your network or information systems?"
+msgstr "Did someone gain malicious and unauthorised access to your network or information systems?"
+
+msgid "Did the media report the incident?"
+msgstr "Did the media report the incident?"
+
+msgid "Different from the proposal"
+msgstr "Different from the proposal"
+
+msgid "Discovery of the major ICT-related incident"
+msgstr "Discovery of the major ICT-related incident"
+
+msgid "Do they have the same apparent root cause?"
+msgstr "Do they have the same apparent root cause?"
+
+msgid "Does it affect ICT services or systems that support a critical or important function?"
+msgstr "Does it affect ICT services or systems that support a critical or important function?"
+
+msgid "Does it affect a financial service that requires an authorisation or registration, or that is supervised?"
+msgstr "Does it affect a financial service that requires an authorisation or registration, or that is supervised?"
+
+msgid "Does it harm, or will it harm, the objectives of the entity or its ability to meet its legal obligations?"
+msgstr "Does it harm, or will it harm, the objectives of the entity or its ability to meet its legal obligations?"
+
+msgid "Downtime of a service supporting a critical or important function (hours)"
+msgstr "Downtime of a service supporting a critical or important function (hours)"
+
+msgid "Duration and service downtime"
+msgstr "Duration and service downtime"
+
+msgid "Duration of the incident"
+msgstr "Duration of the incident"
+
+msgid "Duration of the incident (hours)"
+msgstr "Duration of the incident (hours)"
+
+msgid "Duration of the major ICT-related incident"
+msgstr "Duration of the major ICT-related incident"
+
+msgid "Economic impact"
+msgstr "Economic impact"
+
+msgid "Estimates"
+msgstr "Estimates"
+
+msgid "Fewer than two thresholds can be reached, and no malicious access may lead to data losses (article 8.1)."
+msgstr "Fewer than two thresholds can be reached, and no malicious access may lead to data losses (article 8.1)."
+
+msgid "Fields of the official templates, prefilled from the incident, with the ones left to complete. Copy them into the tool of your authority: GRC sends nothing."
+msgstr "Fields of the official templates, prefilled from the incident, with the ones left to complete. Copy them into the tool of your authority: GRC sends nothing."
+
+msgid "Final report"
+msgstr "Final report"
+
+msgid "Financial counterparts affected"
+msgstr "Financial counterparts affected"
+
+msgid "Financial counterparts affected (%)"
+msgstr "Financial counterparts affected (%)"
+
+msgid "Functions of the DORA register affected"
+msgstr "Functions of the DORA register affected"
+
+msgid "GRC compares your answers with the regulation and explains the result. You decide. Nothing is sent to an authority."
+msgstr "GRC compares your answers with the regulation and explains the result. You decide. Nothing is sent to an authority."
+
+msgid "Geographical spread"
+msgstr "Geographical spread"
+
+msgid "Helps a financial entity decide whether an ICT-related incident is \"major\" under DORA, and so must be reported. Your answers are compared with the thresholds of the regulation, criterion by criterion."
+msgstr "Helps a financial entity decide whether an ICT-related incident is \"major\" under DORA, and so must be reported. Your answers are compared with the thresholds of the regulation, criterion by criterion."
+
+msgid "High-level classification of root causes of the incident"
+msgstr "High-level classification of root causes of the incident"
+
+msgid "Hold Ctrl (or Cmd) to choose several."
+msgstr "Hold Ctrl (or Cmd) to choose several."
+
+msgid "Identification code of the entity submitting the notification"
+msgstr "Identification code of the entity submitting the notification"
+
+msgid "Identification code of the entity submitting the report"
+msgstr "Identification code of the entity submitting the report"
+
+msgid "If applicable"
+msgstr "If applicable"
+
+msgid "Impact in the other Member States"
+msgstr "Impact in the other Member States"
+
+msgid "Impact on relevant clients or financial counterparts"
+msgstr "Impact on relevant clients or financial counterparts"
+
+msgid "Impact on the financial interest of clients"
+msgstr "Impact on the financial interest of clients"
+
+msgid "In GLPI: opened on %1$s and solved after %2$s hours."
+msgstr "In GLPI: opened on %1$s and solved after %2$s hours."
+
+msgid "In GLPI: opened on %1$s, still open after %2$s hours."
+msgstr "In GLPI: opened on %1$s, still open after %2$s hours."
+
+msgid "Incident reference code assigned by the financial entity"
+msgstr "Incident reference code assigned by the financial entity"
+
+msgid "Incident reference code provided by the competent authority"
+msgstr "Incident reference code provided by the competent authority"
+
+msgid "Incident resolution summary"
+msgstr "Incident resolution summary"
+
+msgid "Incidents that are not major on their own can be major together. Choose \"several similar incidents\" and give the answers above for all of them. This rule does not apply to microenterprises nor to the entities with a simplified framework (article 16.1 of DORA)."
+msgstr "Incidents that are not major on their own can be major together. Choose \"several similar incidents\" and give the answers above for all of them. This rule does not apply to microenterprises nor to the entities with a simplified framework (article 16.1 of DORA)."
+
+msgid "Indication whether the major ICT-related incident originates from a third-party provider or another financial entity"
+msgstr "Indication whether the major ICT-related incident originates from a third-party provider or another financial entity"
+
+msgid "Indicators of compromise"
+msgstr "Indicators of compromise"
+
+msgid "Information about affected functional areas and business processes"
+msgstr "Information about affected functional areas and business processes"
+
+msgid "Information about affected infrastructure components supporting business processes"
+msgstr "Information about affected infrastructure components supporting business processes"
+
+msgid "Information about potential impact"
+msgstr "Information about potential impact"
+
+msgid "Information about the root causes of the incident"
+msgstr "Information about the root causes of the incident"
+
+msgid "Information if the permanent resolution date of the incident differs from the initially planned implementation date"
+msgstr "Information if the permanent resolution date of the incident differs from the initially planned implementation date"
+
+msgid "Information on whether the non-major incidents have been recurring"
+msgstr "Information on whether the non-major incidents have been recurring"
+
+msgid "Information on whether the numbers are actual or estimates, or whether there has not been any impact"
+msgstr "Information on whether the numbers are actual or estimates, or whether there has not been any impact"
+
+msgid "Information on whether the numbers for duration and service downtime are actual or estimates"
+msgstr "Information on whether the numbers for duration and service downtime are actual or estimates"
+
+msgid "Information relevant for resolution authorities"
+msgstr "Information relevant for resolution authorities"
+
+msgid "Information requested"
+msgstr "Information requested"
+
+msgid "Initial notification"
+msgstr "Initial notification"
+
+msgid "Integrity: data changed without authorisation, now wrong or incomplete?"
+msgstr "Integrity: data changed without authorisation, now wrong or incomplete?"
+
+msgid "Intermediate report"
+msgstr "Intermediate report"
+
+msgid "Is an important client or counterpart affected (for its own objectives or for the market)?"
+msgstr "Is an important client or counterpart affected (for its own objectives or for the market)?"
+
+msgid "Is the entity a microenterprise or under the simplified framework?"
+msgstr "Is the entity a microenterprise or under the simplified framework?"
+
+msgid "Is the threat highly likely to materialise, at your entity or at another one?"
+msgstr "Is the threat highly likely to materialise, at your entity or at another one?"
+
+msgid "Is the threat still active?"
+msgstr "Is the threat still active?"
+
+msgid "LEI code of the financial entity"
+msgstr "LEI code of the financial entity"
+
+msgid "LEI code of the financial entity affected"
+msgstr "LEI code of the financial entity affected"
+
+msgid "LEI code of the ultimate parent undertaking"
+msgstr "LEI code of the ultimate parent undertaking"
+
+msgid "Leave empty if unknown: the duration is then counted from the detection."
+msgstr "Leave empty if unknown: the duration is then counted from the detection."
+
+msgid "Major ICT-related incident"
+msgstr "Major ICT-related incident"
+
+msgid "Major incident reclassified as non-major"
+msgstr "Major incident reclassified as non-major"
+
+msgid "Mandatory condition: without a critical service affected, the incident is not major."
+msgstr "Mandatory condition: without a critical service affected, the incident is not major."
+
+msgid "Materiality threshold for the classification criterion ‘Economic impact’"
+msgstr "Materiality threshold for the classification criterion ‘Economic impact’"
+
+msgid "Materiality thresholds for the classification criterion ‘Data losses’"
+msgstr "Materiality thresholds for the classification criterion ‘Data losses’"
+
+msgid "Materiality thresholds for the classification criterion ‘Geographical spread’"
+msgstr "Materiality thresholds for the classification criterion ‘Geographical spread’"
+
+msgid "Member States affected"
+msgstr "Member States affected"
+
+msgid "Met?"
+msgstr "Met?"
+
+msgid "NIS2 authority or CSIRT"
+msgstr "NIS2 authority or CSIRT"
+
+msgid "Name of the entity submitting the notification"
+msgstr "Name of the entity submitting the notification"
+
+msgid "Name of the entity submitting the report"
+msgstr "Name of the entity submitting the report"
+
+msgid "Name of the financial entity"
+msgstr "Name of the financial entity"
+
+msgid "Name of the financial entity affected"
+msgstr "Name of the financial entity affected"
+
+msgid "Name of the ultimate parent undertaking"
+msgstr "Name of the ultimate parent undertaking"
+
+msgid "No critical service is affected: this condition is mandatory (article 8.1)."
+msgstr "No critical service is affected: this condition is mandatory (article 8.1)."
+
+msgid "No function you can read in the DORA register"
+msgstr "No function you can read in the DORA register"
+
+msgid "Not a major incident"
+msgstr "Not a major incident"
+
+msgid "Not a significant cyber threat"
+msgstr "Not a significant cyber threat"
+
+msgid "Not sure? Compare the incident with the DORA criteria"
+msgstr "Not sure? Compare the incident with the DORA criteria"
+
+msgid "Notification to other stakeholders"
+msgstr "Notification to other stakeholders"
+
+msgid "Number of Member States affected"
+msgstr "Number of Member States affected"
+
+msgid "Number of affected transactions"
+msgstr "Number of affected transactions"
+
+msgid "Number of clients affected"
+msgstr "Number of clients affected"
+
+msgid "Number of financial counterparts affected"
+msgstr "Number of financial counterparts affected"
+
+msgid "Number of similar incidents in six months"
+msgstr "Number of similar incidents in six months"
+
+msgid "One \"yes\" is enough to reach the threshold."
+msgstr "One \"yes\" is enough to reach the threshold."
+
+msgid "One \"yes\" is enough."
+msgstr "One \"yes\" is enough."
+
+msgid "One threshold is enough: more than 10 % of the clients of the service, more than 100 000 clients, more than 30 % of the counterparts, more than 10 % of the daily transactions (number or value), or an important client or counterpart affected. If the exact numbers are not known, estimate them from comparable periods."
+msgstr "One threshold is enough: more than 10 % of the clients of the service, more than 100 000 clients, more than 30 % of the counterparts, more than 10 % of the daily transactions (number or value), or an important client or counterpart affected. If the exact numbers are not known, estimate them from comparable periods."
+
+msgid "Only for a major incident: the initial notification is due within 4 hours of this date, and no later than 24 hours after detection."
+msgstr "Only for a major incident: the initial notification is due within 4 hours of this date, and no later than 24 hours after detection."
+
+msgid "Only if the numbers are not known."
+msgstr "Only if the numbers are not known."
+
+msgid "Optional: names the affected functions in the reports."
+msgstr "Optional: names the affected functions in the reports."
+
+msgid "Other entities or authorities informed"
+msgstr "Other entities or authorities informed"
+
+msgid "Other information for the reports"
+msgstr "Other information for the reports"
+
+msgid "Other relevant information"
+msgstr "Other relevant information"
+
+msgid "Other types of incidents"
+msgstr "Other types of incidents"
+
+msgid "Other types of root cause types"
+msgstr "Other types of root cause types"
+
+msgid "Other types of techniques"
+msgstr "Other types of techniques"
+
+msgid "Percentage of affected transactions"
+msgstr "Percentage of affected transactions"
+
+msgid "Percentage of clients affected"
+msgstr "Percentage of clients affected"
+
+msgid "Percentage of financial counterparts affected"
+msgstr "Percentage of financial counterparts affected"
+
+msgid "Possible effects"
+msgstr "Possible effects"
+
+msgid "Possible impact on the entity, its clients or counterparts"
+msgstr "Possible impact on the entity, its clients or counterparts"
+
+msgid "Possible targets"
+msgstr "Possible targets"
+
+msgid "Potential incident classification criteria"
+msgstr "Potential incident classification criteria"
+
+msgid "Prefilled"
+msgstr "Prefilled"
+
+msgid "Prefilled, to check"
+msgstr "Prefilled, to check"
+
+msgid "Primary contact person email"
+msgstr "Primary contact person email"
+
+msgid "Primary contact person name"
+msgstr "Primary contact person name"
+
+msgid "Primary contact person telephone"
+msgstr "Primary contact person telephone"
+
+msgid "Reasons"
+msgstr "Reasons"
+
+msgid "Recurring incidents"
+msgstr "Recurring incidents"
+
+msgid "Regulation: %s"
+msgstr "Regulation: %s"
+
+msgid "Reporting currency"
+msgstr "Reporting currency"
+
+msgid "Reporting to other authorities"
+msgstr "Reporting to other authorities"
+
+msgid "Reputational impact"
+msgstr "Reputational impact"
+
+msgid "Save and see the proposal"
+msgstr "Save and see the proposal"
+
+msgid "Second contact person email"
+msgstr "Second contact person email"
+
+msgid "Second contact person name"
+msgstr "Second contact person name"
+
+msgid "Second contact person telephone"
+msgstr "Second contact person telephone"
+
+msgid "Service downtime"
+msgstr "Service downtime"
+
+msgid "Service downtime (hours)"
+msgstr "Service downtime (hours)"
+
+msgid "Several similar incidents"
+msgstr "Several similar incidents"
+
+msgid "Significant cyber threat"
+msgstr "Significant cyber threat"
+
+msgid "Significant cyber threat (DORA)"
+msgstr "Significant cyber threat (DORA)"
+
+msgid "Significant cyber threat (voluntary notification, no deadline)"
+msgstr "Significant cyber threat (voluntary notification, no deadline)"
+
+msgid "Specification of ‘other’ authorities"
+msgstr "Specification of ‘other’ authorities"
+
+msgid "Status of the cyber threat"
+msgstr "Status of the cyber threat"
+
+msgid "Taken together, the incidents reach the thresholds, but the conditions of recurring incidents are not all known (article 8.2)."
+msgstr "Taken together, the incidents reach the thresholds, but the conditions of recurring incidents are not all known (article 8.2)."
+
+msgid "Temporary actions/measures taken or planned to be taken to recover from the incident"
+msgstr "Temporary actions/measures taken or planned to be taken to recover from the incident"
+
+msgid "The \"DORA classification\" tab of a security incident compares the incident with the thresholds of the regulation. If your organisation wants to be warned earlier, lower a threshold here: the tab then shows a second result, next to the one of the regulation, which never changes."
+msgstr "The \"DORA classification\" tab of a security incident compares the incident with the thresholds of the regulation. If your organisation wants to be warned earlier, lower a threshold here: the tab then shows a second result, next to the one of the regulation, which never changes."
+
+msgid "The \"Major ICT-related incident (DORA)\" box of the incident does not match this decision: it was changed afterwards."
+msgstr "The \"Major ICT-related incident (DORA)\" box of the incident does not match this decision: it was changed afterwards."
+
+msgid "The answers cover"
+msgstr "The answers cover"
+
+msgid "The assessment could not be saved."
+msgstr "The assessment could not be saved."
+
+msgid "The entity is subject to the rule on recurring incidents"
+msgstr "The entity is subject to the rule on recurring incidents"
+
+msgid "The incident is not solved yet"
+msgstr "The incident is not solved yet"
+
+msgid "The incident started on"
+msgstr "The incident started on"
+
+msgid "The missing answers can still change the result: complete the criteria marked \"Unknown\"."
+msgstr "The missing answers can still change the result: complete the criteria marked \"Unknown\"."
+
+msgid "The proposal has changed since this decision: check whether it still holds."
+msgstr "The proposal has changed since this decision: check whether it still holds."
+
+msgid "The rule on recurring incidents does not apply here (article 8.2): assess each incident on its own."
+msgstr "The rule on recurring incidents does not apply here (article 8.2): assess each incident on its own."
+
+msgid "The service is not restored yet"
+msgstr "The service is not restored yet"
+
+msgid "These durations are estimates"
+msgstr "These durations are estimates"
+
+msgid "These numbers are estimates"
+msgstr "These numbers are estimates"
+
+msgid "This incident alone"
+msgstr "This incident alone"
+
+msgid "This list is complete: no other Member State is affected"
+msgstr "This list is complete: no other Member State is affected"
+
+msgid "Threats and techniques used by the threat actor"
+msgstr "Threats and techniques used by the threat actor"
+
+msgid "Threshold not reached"
+msgstr "Threshold not reached"
+
+msgid "Threshold reached"
+msgstr "Threshold reached"
+
+msgid "Threshold reached above EUR 100 000, incurred or likely. Add up stolen funds, replacement of equipment, staff costs, contractual penalties, compensation of clients, lost revenue, communication and advice. Do not deduct recoveries; leave out day-to-day costs, improvements made afterwards and insurance premiums."
+msgstr "Threshold reached above EUR 100 000, incurred or likely. Add up stolen funds, replacement of equipment, staff costs, contractual penalties, compensation of clients, lost revenue, communication and advice. Do not deduct recoveries; leave out day-to-day costs, improvements made afterwards and insurance premiums."
+
+msgid "Threshold reached if the incident has an impact in two Member States or more: clients or counterparts, branches or entities of the group, market infrastructures or shared providers."
+msgstr "Threshold reached if the incident has an impact in two Member States or more: clients or counterparts, branches or entities of the group, market infrastructures or shared providers."
+
+msgid "Threshold reached if the incident lasts more than 24 hours, or if a service supporting a critical or important function is down for more than 2 hours. Enter 0 if no service was interrupted."
+msgstr "Threshold reached if the incident lasts more than 24 hours, or if a service supporting a critical or important function is down for more than 2 hours. Enter 0 if no service was interrupted."
+
+msgid "Thresholds not saved: each one must be a whole number, equal to or lower than the one in the regulation."
+msgstr "Thresholds not saved: each one must be a whole number, equal to or lower than the one in the regulation."
+
+msgid "Transactions affected"
+msgstr "Transactions affected"
+
+msgid "Transactions affected (% of the daily average number)"
+msgstr "Transactions affected (% of the daily average number)"
+
+msgid "Transactions affected (% of the daily average value)"
+msgstr "Transactions affected (% of the daily average value)"
+
+msgid "Transactions of the service on an average day"
+msgstr "Transactions of the service on an average day"
+
+msgid "Two separate thresholds: data affected with harm to the entity, or a malicious access that may lead to data losses. The second one is enough on its own when a critical service is affected."
+msgstr "Two separate thresholds: data affected with harm to the entity, or a malicious access that may lead to data losses. The second one is enough on its own when a critical service is affected."
+
+msgid "Type of financial entity affected"
+msgstr "Type of financial entity affected"
+
+msgid "Type of submission"
+msgstr "Type of submission"
+
+msgid "Type of the financial entity submitting the notification"
+msgstr "Type of the financial entity submitting the notification"
+
+msgid "Type of the major ICT-related incident"
+msgstr "Type of the major ICT-related incident"
+
+msgid "Types of impact in the Member States"
+msgstr "Types of impact in the Member States"
+
+msgid "Use this part when an attack has not happened but could: you may tell the authority about it, without obligation."
+msgstr "Use this part when an attack has not happened but could: you may tell the authority about it, without obligation."
+
+msgid "Value of affected transactions"
+msgstr "Value of affected transactions"
+
+msgid "Value of the transactions affected (EUR)"
+msgstr "Value of the transactions affected (EUR)"
+
+msgid "Value of the transactions on an average day (EUR)"
+msgstr "Value of the transactions on an average day (EUR)"
+
+msgid "Voluntary notification of a significant cyber threat"
+msgstr "Voluntary notification of a significant cyber threat"
+
+msgid "Was the business continuity plan activated?"
+msgstr "Was the business continuity plan activated?"
+
+msgid "Will the entity lose clients or counterparts, or is it likely to, with a material effect on its business?"
+msgstr "Will the entity lose clients or counterparts, or is it likely to, with a material effect on its business?"
+
+msgid "Will the entity miss regulatory requirements, or is it likely to?"
+msgstr "Will the entity miss regulatory requirements, or is it likely to?"
+
+msgid "With your internal thresholds, stricter than the regulation:"
+msgstr "With your internal thresholds, stricter than the regulation:"
+
+msgid "Without effect on the classification."
+msgstr "Without effect on the classification."
+
+msgid "Working document, prefilled by GRC and not sent to any authority. Dates are in UTC, durations in DD:HH:MM."
+msgstr "Working document, prefilled by GRC and not sent to any authority. Dates are in UTC, durations in DD:HH:MM."
+
+msgid "Would critical services be affected (article 6)?"
+msgstr "Would critical services be affected (article 6)?"
+
+msgid "Would the clients, counterparts and transactions threshold be reached (article 9.1)?"
+msgstr "Would the clients, counterparts and transactions threshold be reached (article 9.1)?"
+
+msgid "Would two Member States or more be affected (article 9.4)?"
+msgstr "Would two Member States or more be affected (article 9.4)?"
+
+msgid "You reported a malicious access under \"Data losses\" but not under \"Critical services affected\": check both answers."
+msgstr "You reported a malicious access under \"Data losses\" but not under \"Critical services affected\": check both answers."
+
+msgid "You selected a critical or important function of the DORA register: check the first question on critical services."
+msgstr "You selected a critical or important function of the DORA register: check the first question on critical services."
+
+msgid "Your answer"
+msgstr "Your answer"
+
+msgid "Your decision ticks or unticks \"Major ICT-related incident (DORA)\" on the incident, which starts or stops its deadlines."
+msgstr "Your decision ticks or unticks \"Major ICT-related incident (DORA)\" on the incident, which starts or stops its deadlines."
+
+msgid "critical or important"
+msgstr "critical or important"
+
+msgid "hours"
+msgstr "hours"
+
+msgid "minutes"
+msgstr "minutes"
+
+msgid "no decision recorded"
+msgstr "no decision recorded"
+
+msgid "or share of an average day (%)"
+msgstr "or share of an average day (%)"
+
+msgid "or share of the average daily value (%)"
+msgstr "or share of the average daily value (%)"
+
+msgid "or share of the clients (%)"
+msgstr "or share of the clients (%)"
+
+msgid "or share of the counterparts (%)"
+msgstr "or share of the counterparts (%)"
