@@ -28,6 +28,8 @@ parameters:
         # Issue #1867 : criticité inhérente et certifications des fournisseurs, PHP pur.
         - src/Services/Supplier
         - src/Services/Consistency
+        # Issue #1896 : règles des besoins de reprise des processus métier, PHP pur.
+        - src/Services/Continuity/RecoveryNeedsRules.php
         - src/Services/Perimeter
         - src/Services/Acn
         # Issue #884 : documents OSCAL (catalogue, profil, SSP, résultats d'évaluation), PHP pur.

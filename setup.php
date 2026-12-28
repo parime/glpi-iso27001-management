@@ -537,6 +537,11 @@ function plugin_init_grcmanager(): void
         'addtabon' => \GlpiPlugin\Grcmanager\BusinessDataItem::getItemtypes(),
     ]);
 
+    // Issue #1896 : onglet « Ressources de reprise » du processus (niveau minimal d'activité, ressources).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RecoveryResource::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\BusinessProcess::class],
+    ]);
+
     // Issue #540 : onglet « Registre DORA » des fournisseurs (prestataires TIC), des contrats (accords
     // contractuels) et des processus métier (fonctions soutenues), si le référentiel DORA est activé.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\DoraRegister::class, [
@@ -773,6 +778,11 @@ function plugin_init_grcmanager(): void
     // celui des documents, qui oublie lui-même le lien).
     foreach (\GlpiPlugin\Grcmanager\EntrustedProperty::ITEMTYPES as $entrustedItemtype) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$entrustedItemtype] ??= 'plugin_grcmanager_forget_quality_item';
+    }
+    // Issue #1896 : une équipe ou un site de repli supprimé définitivement n'est plus une ressource de reprise.
+    foreach (['Group', 'Location'] as $recoveryItemtype) {
+        $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$recoveryItemtype]
+            ??= 'plugin_grcmanager_forget_recovery_resource';
     }
     // Rapports générés (audit, revue des accès, post-incident, cellule de crise) : lisibles par
     // les seules personnes qui lisent leur objet source, voir \GlpiPlugin\Grcmanager\RestrictedDocument.

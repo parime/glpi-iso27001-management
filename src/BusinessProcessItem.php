@@ -253,5 +253,11 @@ class BusinessProcessItem extends BusinessProcessItemBase
             self::class,
             \Log::HISTORY_DELETE_SUBITEM
         );
+        // Issue #1896 : ce n'est plus une ressource nécessaire à la reprise du processus.
+        RecoveryResource::forgetDependency(
+            (int) $this->fields['plugin_grcmanager_businessprocesses_id'],
+            (string) $this->fields['itemtype'],
+            (int) $this->fields['items_id']
+        );
     }
 }

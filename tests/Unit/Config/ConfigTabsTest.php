@@ -120,6 +120,8 @@ final class ConfigTabsTest extends TestCase
                 'ServiceStatus',
                 // Issue #1644 : catégories de processus métier, après les plans de continuité.
                 'BusinessProcessCategory',
+                // Issue #1896 : paliers des besoins de reprise.
+                'RecoveryNeeds',
                 // Issue #1182 : profils prêts à attribuer.
                 'RiskProfiles',
             ],

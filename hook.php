@@ -938,6 +938,8 @@ function plugin_grcmanager_forget_restricted_document(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\RestrictedDocument::forget($item);
     // Issue #1907 : et son exception de conservation.
     \GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions::forgetItem($item);
+    // Issue #1896 : ni une ressource de reprise d'un processus métier.
+    \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
     // Issue #1691 : un document confié reste au registre des biens confiés, sans lien.
     \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
 }
@@ -970,6 +972,8 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\Risk::forgetLinkedItem($item);
     // Issue #1329 : et les données métier qu'il stockait ou traitait (mêmes types d'éléments).
     \GlpiPlugin\Grcmanager\BusinessDataItem::forgetItem($item);
+    // Issue #1896 : ni une ressource de reprise d'un processus métier.
+    \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
     // Issue #1507 : et son plan d'étalonnage, ou son lien vers un élément de sortie non conforme.
     plugin_grcmanager_forget_quality_item($item);
 }
@@ -985,6 +989,16 @@ function plugin_grcmanager_forget_user(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions::forgetItem($item);
     // Issue #1823 : et ses téléchargements de documents notés (journal facultatif).
     \GlpiPlugin\Grcmanager\DocumentDownload::purgeUser((int) $item->getID());
+    // Issue #1896 : ni une ressource de reprise d'un processus métier.
+    \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
+}
+
+/**
+ * Issue #1896 : Hooks::ITEM_PURGE sur les groupes et les lieux (setup.php).
+ */
+function plugin_grcmanager_forget_recovery_resource(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
 }
 
 /**

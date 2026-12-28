@@ -54,6 +54,12 @@
     </tbody>
   </table>
 {% endif %}
+{# Issue #1896 : absent d'une version figée avant cette fonction. #}
+{% for process in plan.processes|filter(p => p.needs.filled|default(false)) %}
+  <h3>{{ __('Minimum activity levels and recovery resources', 'grcmanager') }} : {{ process.name }}</h3>
+  {{ include('@grcmanager/_recovery_needs_table.html.twig', {'needs': process.needs, 'table_class': 'grcmanager-pdf-table', 'issue_class': 'grc-issue'}, false) }}
+  {% if process.needs.workaround %}<p><strong>{{ __('Degraded mode', 'grcmanager') }} :</strong> {{ process.needs.workaround|nl2br }}</p>{% endif %}
+{% endfor %}
 {% if plan.scenarios is not empty %}
   <p><strong>{{ __('Crisis scenarios', 'grcmanager') }} :</strong> {{ plan.scenarios|join(', ') }}</p>
 {% endif %}

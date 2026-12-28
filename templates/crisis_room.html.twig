@@ -129,6 +129,7 @@
          {% endif %}
 
          {% if show_processes %}
+            {{ include('@grcmanager/_recovery_needs_crisis.html.twig', {'crisis_needs': crisis_needs}, false) }}
             {# Issue #377, troisième étape : temps de reprise des processus métier mesurés pendant l'exercice. #}
             <h3 class="mt-4" id="grc-crisis-processes"><i class="ti ti-lifebuoy me-1"></i>{{ __('Business processes tested', 'grcmanager') }}</h3>
             {% if process_recoveries.rows is empty %}

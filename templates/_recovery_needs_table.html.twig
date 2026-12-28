@@ -1,0 +1,76 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1896 : besoins de reprise d'un processus (RecoveryNeeds::report()), en lecture : plan de
+   continuité en PDF et cellule de crise. Reçoit « needs », « table_class » et « issue_class ». #}
+{% set needs_levels = needs.levels|filter(l => l.percent is not null or l.description is not empty or l.staff is not null or l.workstations is not null) %}
+{% if needs_levels is not empty %}
+  <table class="{{ table_class }}">
+    <thead>
+      <tr>
+        <th>{{ __('Step', 'grcmanager') }}</th>
+        <th>{{ __('Minimum activity (%)', 'grcmanager') }}</th>
+        <th>{{ __('What must work', 'grcmanager') }}</th>
+        <th>{{ __('Minimum staff', 'grcmanager') }}</th>
+        <th>{{ __('Minimum workstations', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for level in needs_levels %}
+        <tr>
+          <td>{{ level.label }}</td>
+          <td>{{ level.percent is null ? '-' : level.percent ~ ' %' }}</td>
+          <td>{{ level.description|nl2br }}</td>
+          <td>{{ level.staff ?? '-' }}</td>
+          <td>{{ level.workstations ?? '-' }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% if needs.sections is not empty %}
+  <table class="{{ table_class }}">
+    <thead>
+      <tr>
+        <th>{{ __('Resource', 'grcmanager') }}</th>
+        <th>{{ __('Name') }}</th>
+        <th>{{ __('Needed from', 'grcmanager') }}</th>
+        <th>{{ __('Comment') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for section in needs.sections %}
+        {% for row in section.rows %}
+          <tr>
+            <td>{{ section.title }}</td>
+            <td>
+              {{ row.name }}{% if row.capacity is not null %} ({{ __('Capacity (people)', 'grcmanager') }} : {{ row.capacity }}){% endif %}
+              {% for issue in row.issues %}<div class="{{ issue_class }}">{{ issue }}</div>{% endfor %}
+            </td>
+            <td>{{ row.from ?: '-' }}</td>
+            <td>{{ row.comment }}</td>
+          </tr>
+        {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% if needs.issues is not empty %}
+  <ul>
+    {% for issue in needs.issues %}<li class="{{ issue_class }}">{{ issue }}</li>{% endfor %}
+  </ul>
+{% endif %}
+{% if needs.hidden > 0 %}
+  <p>{{ _n('%d other item you cannot see is not listed.', '%d other items you cannot see are not listed.', needs.hidden, 'grcmanager')|format(needs.hidden) }}</p>
+{% endif %}

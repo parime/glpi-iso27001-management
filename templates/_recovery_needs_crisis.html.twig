@@ -1,0 +1,36 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1896 : ressources à mobiliser dans la cellule de crise (RecoveryNeeds::forCrisis()). #}
+<h3 class="mt-4" id="grc-crisis-resources"><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Resources to mobilise', 'grcmanager') }}</h3>
+{% if crisis_needs.rows is empty %}
+   <p class="text-muted">{{ __('No business process you can see depends on the affected items.', 'grcmanager') }}</p>
+{% endif %}
+{% for row in crisis_needs.rows %}
+   <details class="card card-body mb-2 py-2">
+      <summary><strong>{{ row.name }}</strong>{% if row.rto %} <span class="badge bg-blue-subtle text-blue-emphasis">RTO : {{ row.rto }}</span>{% endif %}</summary>
+      <div class="table-responsive mt-2">
+         {% if row.needs.filled %}
+            {{ include('@grcmanager/_recovery_needs_table.html.twig', {'needs': row.needs, 'table_class': 'table table-sm', 'issue_class': 'small text-warning-emphasis'}, false) }}
+         {% else %}
+            <p class="text-muted">{{ __('No minimum activity level or resource set.', 'grcmanager') }}</p>
+         {% endif %}
+         {% if row.needs.workaround %}<p><strong>{{ __('Degraded mode', 'grcmanager') }} :</strong> {{ row.needs.workaround|nl2br }}</p>{% endif %}
+      </div>
+      <a class="text-decoration-underline" href="{{ row.url }}">{{ __('View the details', 'grcmanager') }}</a>
+   </details>
+{% endfor %}
+{% if crisis_needs.hidden > 0 %}
+   <p class="text-muted small">{{ _n('%d other process you cannot see is not listed.', '%d other processes you cannot see are not listed.', crisis_needs.hidden, 'grcmanager')|format(crisis_needs.hidden) }}</p>
+{% endif %}
