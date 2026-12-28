@@ -267,7 +267,7 @@ final class DoraIncidentReport
      * Annexe III.
      *
      * @param array<string, mixed> $answers
-     * @return array<string, string>
+     * @return array<int|string, mixed> numéro du champ (converti en entier par PHP) => valeur
      */
     private static function threatValues(PluginGrcmanagerSecurityIncident $incident, array $answers): array
     {
