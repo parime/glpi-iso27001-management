@@ -253,6 +253,9 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   applications, assets and suppliers and to SoA controls, with its gaps, a yearly review and a PDF or CSV
   export for the supervisory authority. Dedicated right "Personal data protection" (plus read on the general
   right to see the menu entry).
+- **Retention periods (GDPR, article 5.1.e)**: adjustable schedule with no upper limit (days, months, years),
+  starter set with its sources, link to the processing activities, read-only list of the closed tickets, disabled
+  accounts and documents past their period, justified exceptions (litigation, legal hold). Nothing is deleted.
 - **Data protection impact assessments (DPIA, GDPR article 35)**: one per processing, frozen once
   approved, and **data subject requests** (articles 15 to 22) with their response deadline; same right
   as the record of processing.

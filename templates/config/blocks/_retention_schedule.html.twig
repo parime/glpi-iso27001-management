@@ -1,0 +1,123 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1907 : référentiel des durées de conservation (RGPD). Reçoit « retention »
+   (RetentionScheduleBlock::data()). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set r = retention.rule %}
+<div class="card mb-3" id="grc-retention-schedule-config">
+   <div class="card-body">
+      <h2 class="h4"><i class="ti ti-calendar-time me-1" aria-hidden="true"></i>{{ __('GDPR: retention schedule', 'grcmanager') }}</h2>
+      <div class="alert alert-info" role="note">
+         {{ __('One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set.', 'grcmanager') }}
+         <div class="mt-1"><a href="{{ retention.page_url }}" class="text-decoration-underline">{{ __('See the schedule and the GLPI data past its period', 'grcmanager') }}</a></div>
+      </div>
+      {% if retention.rows is empty %}
+         <p class="text-muted">{{ __('No retention period yet.', 'grcmanager') }}</p>
+      {% else %}
+         {% include '@grcmanager/_retention_rows.html.twig' with {'rows': retention.rows, 'mode': 'config'} only %}
+      {% endif %}
+      {% if retention.can_create %}
+         <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="mb-3">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <button type="submit" name="load_retention_starter" value="1" class="btn btn-outline-primary"><i class="ti ti-download me-1" aria-hidden="true"></i>{{ __('Load the starter set', 'grcmanager') }}</button>
+            <span class="form-hint">{{ __('Adds the missing lines to your active entity; the existing lines are not changed.', 'grcmanager') }}</span>
+         </form>
+      {% endif %}
+      {% if retention.editing or retention.can_create %}
+         <details class="border rounded p-3" {{ retention.editing ? 'open' }}>
+            <summary class="fw-bold">{{ retention.editing ? __('Edit the line: %s', 'grcmanager')|format(r.name) : __('Add a line', 'grcmanager') }}</summary>
+            <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="mt-3">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+               <input type="hidden" name="id" value="{{ retention.editing ? r.id : 0 }}">
+               <div class="row g-3">
+                  <div class="col-md-6">
+                     <label class="form-label" for="grc-retention-name">{{ __('Category of data', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-retention-name" name="name" maxlength="255" required value="{{ r.name }}">
+                  </div>
+                  <div class="col-md-6">
+                     <label class="form-label" for="grc-retention-start">{{ __('Starting point', 'grcmanager') }}</label>
+                     <input type="text" class="form-control" id="grc-retention-start" name="start_point" maxlength="255" value="{{ r.start_point }}" placeholder="{{ __('For example: departure of the employee', 'grcmanager') }}">
+                  </div>
+                  <div class="col-md-3">
+                     <label class="form-label" for="grc-retention-value">{{ __('Period', 'grcmanager') }}</label>
+                     <input type="number" class="form-control" id="grc-retention-value" name="duration_value" min="1" step="1" value="{{ r.duration_value }}">
+                     <div class="form-hint">{{ __('No upper limit. Empty: to be set.', 'grcmanager') }}</div>
+                  </div>
+                  <div class="col-md-3">
+                     <label class="form-label" for="grc-retention-unit">{{ __('Unit', 'grcmanager') }}</label>
+                     <select class="form-select" id="grc-retention-unit" name="duration_unit">
+                        {% for value, label in retention.units %}
+                           <option value="{{ value }}" {{ (r.duration_unit ?: 'year') == value ? 'selected' }}>{{ label }}</option>
+                        {% endfor %}
+                     </select>
+                  </div>
+                  <div class="col-md-6">
+                     <label class="form-label" for="grc-retention-action">{{ __('At the end', 'grcmanager') }}</label>
+                     <select class="form-select" id="grc-retention-action" name="final_action">
+                        {% for value, label in retention.actions %}
+                           <option value="{{ value }}" {{ (r.final_action ?: 'review') == value ? 'selected' }}>{{ label }}</option>
+                        {% endfor %}
+                     </select>
+                     <div class="form-hint">{{ __('Written for information: the plugin carries out nothing.', 'grcmanager') }}</div>
+                  </div>
+                  <div class="col-12">
+                     <label class="form-label" for="grc-retention-reference">{{ __('Reference text', 'grcmanager') }}</label>
+                     <textarea class="form-control" id="grc-retention-reference" name="reference" rows="2">{{ r.reference }}</textarea>
+                     <div class="form-hint">{{ __('Law, framework (Qualiopi, labour code...) or internal policy that justifies the period.', 'grcmanager') }}</div>
+                  </div>
+                  <div class="col-md-6">
+                     <label class="form-label" for="grc-retention-url">{{ __('Link to the text', 'grcmanager') }}</label>
+                     <input type="url" class="form-control" id="grc-retention-url" name="reference_url" maxlength="255" value="{{ r.reference_url }}" placeholder="https://">
+                  </div>
+                  <div class="col-md-6">
+                     <label class="form-label" for="grc-retention-review">{{ __('Validated by your organisation on', 'grcmanager') }}</label>
+                     <input type="date" class="form-control" id="grc-retention-review" name="last_review_date" value="{{ r.last_review_date }}">
+                  </div>
+                  <div class="col-md-6">
+                     <label class="form-label" for="grc-retention-source">{{ __('GLPI data listed', 'grcmanager') }}</label>
+                     <select class="form-select" id="grc-retention-source" name="source">
+                        {% for value, label in retention.sources %}
+                           <option value="{{ value }}" {{ r.source == value ? 'selected' }}>{{ label }}</option>
+                        {% endfor %}
+                     </select>
+                  </div>
+                  {{ fields.dropdownField('DocumentCategory', 'documentcategories_id', r.documentcategories_id|default(0), __('Document heading (only for documents)', 'grcmanager')) }}
+                  <div class="col-12">
+                     <label class="form-label" for="grc-retention-comment">{{ __('Comments', 'grcmanager') }}</label>
+                     <textarea class="form-control" id="grc-retention-comment" name="comment" rows="2">{{ r.comment }}</textarea>
+                  </div>
+                  <div class="col-12">
+                     <label class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" name="is_recursive" value="1" {{ not retention.editing or r.is_recursive ? 'checked' }}>
+                        <span class="form-check-label">{{ __('Also applies to the child entities', 'grcmanager') }}</span>
+                     </label>
+                  </div>
+               </div>
+               <div class="mt-3 d-flex flex-wrap gap-2">
+                  {% if retention.editing %}
+                     <button type="submit" name="update_retention_rule" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save', 'grcmanager') }}</button>
+                     <a href="{{ retention.new_url }}" class="btn btn-outline-secondary">{{ _x('button', 'Cancel') }}</a>
+                     {% if retention.can_purge %}
+                        <button type="submit" name="purge_retention_rule" value="1" formnovalidate class="btn btn-outline-danger ms-auto"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Remove this line from the schedule', 'grcmanager') }}</button>
+                     {% endif %}
+                  {% else %}
+                     <button type="submit" name="add_retention_rule" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add', 'grcmanager') }}</button>
+                  {% endif %}
+               </div>
+            </form>
+         </details>
+      {% endif %}
+   </div>
+</div>

@@ -161,6 +161,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
             $this->assertSame(
                 [
                     \GlpiPlugin\Grcmanager\DataSubjectRequest::class,
+                    // Issue #1907 : durées de conservation, même droit RGPD.
+                    \GlpiPlugin\Grcmanager\RetentionRule::class,
                     // Issue #620 : registre des violations, même droit RGPD.
                     \GlpiPlugin\Grcmanager\DataBreach::class,
                     // Issue #615 : transferts hors EEE et sous-traitants ultérieurs, même droit RGPD.

@@ -1,0 +1,67 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1907 : tableau du référentiel des durées de conservation. Reçoit « rows »
+   (RetentionRule::viewRows()) et « mode » : « page » (données à échéance) ou « config » (modifier). #}
+<div class="table-responsive">
+   <table class="table table-hover table-card">
+      <thead>
+         <tr>
+            <th scope="col">{{ __('Category of data', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Period', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Starting point', 'grcmanager') }}</th>
+            <th scope="col">{{ __('At the end', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Reference text', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Validation', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Processing activities', 'grcmanager') }}</th>
+            <th scope="col">{{ mode == 'page' ? __('GLPI data', 'grcmanager') : _n('Action', 'Actions', 2) }}</th>
+         </tr>
+      </thead>
+      <tbody>
+         {% for row in rows %}
+            <tr>
+               <td>{{ row.name }}{% if row.entity %}<div class="text-muted small">{{ row.entity }}</div>{% endif %}</td>
+               <td><span class="badge {{ row.is_set ? 'bg-blue-subtle text-blue-emphasis' : 'bg-orange-subtle text-orange-emphasis' }}">{{ row.period }}</span></td>
+               <td>{{ row.start }}</td>
+               <td>{{ row.action }}</td>
+               <td>
+                  {{ row.reference }}
+                  {% if row.url %}
+                     <a href="{{ row.url }}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">{{ __('Open the text', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
+                  {% endif %}
+               </td>
+               <td>
+                  {% if row.reviewed %}
+                     <span class="badge bg-green-subtle text-green-emphasis">{{ __('Validated on %s', 'grcmanager')|format(row.reviewed) }}</span>
+                  {% else %}
+                     <span class="badge bg-orange-subtle text-orange-emphasis">{{ __('To be validated', 'grcmanager') }}</span>
+                  {% endif %}
+               </td>
+               <td>{{ row.activities }}</td>
+               <td>
+                  {% if mode == 'config' %}
+                     {% if row.can_edit %}
+                        <a href="{{ row.edit_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-edit me-1" aria-hidden="true"></i>{{ __('Edit', 'grcmanager') }}</a>
+                     {% endif %}
+                  {% elseif row.source %}
+                     <a href="{{ row.due_url }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-list-search me-1" aria-hidden="true"></i>{{ __('See the due data', 'grcmanager') }}</a>
+                  {% else %}
+                     <span class="text-muted">{{ __('Kept outside GLPI', 'grcmanager') }}</span>
+                  {% endif %}
+               </td>
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+</div>

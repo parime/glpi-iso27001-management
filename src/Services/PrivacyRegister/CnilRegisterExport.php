@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Services\PrivacyRegister;
 
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
+use GlpiPlugin\Grcmanager\RetentionRule;
 use GlpiPlugin\Grcmanager\Services\Export\OdsWriter;
 use GlpiPlugin\Grcmanager\Services\Privacy\CnilRegisterLayout;
 use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules as Rules;
@@ -194,7 +195,7 @@ final class CnilRegisterExport
                     Rules::decodeList($row['data_subjects'], Rules::DATA_SUBJECTS)
                 ),
                 'data_details'           => (string) $row['data_details'],
-                'retention'              => (string) $row['retention_period'],
+                'retention'              => RetentionRule::retentionText((string) $row['retention_period'], $id),
                 'recipients'             => CnilRegisterLayout::lines((string) $row['recipients']),
                 'security'               => $security,
                 'transfers'              => (int) $row['transfers_outside_eu'] === 1,
