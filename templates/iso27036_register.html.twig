@@ -1,0 +1,154 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1876 : registre ISO/IEC 27036 (front/iso27036requirement.php) : synthèse, fournisseurs suivis,
+   puis points par thème. #}
+<div class="container-fluid grcmanager-controls" style="max-width: 1400px;">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <h2 class="mb-0 me-auto"><i class="ti ti-affiliate me-2" aria-hidden="true"></i>{{ __('Supplier relationships (ISO/IEC 27036)', 'grcmanager') }}</h2>
+    {% if assessment_url %}
+      <a class="btn btn-outline-secondary" href="{{ assessment_url }}"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Assessment by framework', 'grcmanager') }}</a>
+    {% endif %}
+    {% if config_url %}
+      <a class="btn btn-outline-secondary" href="{{ config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Choose the entities', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+
+  {% if overview is null %}
+    <div class="alert alert-info" id="grc-iso27036-empty">
+      <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No entity keeps an ISO/IEC 27036 register yet. Choose the entities in the configuration of the plugin: each gets its register, and sub-entities use the one of their parent.', 'grcmanager') }}
+      {% if not config_url %}{{ __('Ask an administrator of the plugin to do it.', 'grcmanager') }}{% endif %}
+    </div>
+  {% else %}
+    {% set s = overview.summary %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <strong class="me-auto">{{ overview.entity }}</strong>
+          {% if registers|length > 1 %}
+            <form method="get" action="{{ register_url }}" class="d-flex align-items-center gap-2">
+              <label class="form-label mb-0" for="grc-iso27036-register">{{ __('Register', 'grcmanager') }}</label>
+              <select class="form-select form-select-sm w-auto" id="grc-iso27036-register" name="entities_id">
+                {% for id, register in registers %}
+                  <option value="{{ id }}" {{ id == entity_id ? 'selected' : '' }}>{{ register.name }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Open', 'grcmanager') }}</button>
+            </form>
+          {% endif %}
+          <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=csv&amp;entities_id={{ entity_id }}"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+          <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=pdf&amp;entities_id={{ entity_id }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Export PDF', 'grcmanager') }}</a>
+        </div>
+        <div class="row g-3">
+          {% for tile in [
+            {label: __('Implementation rate', 'grcmanager'), value: s.rate is null ? '-' : s.rate ~ ' %', icon: 'ti-chart-pie', color: 'blue'},
+            {label: __('Implemented', 'grcmanager'), value: s.done ~ ' / ' ~ s.applicable, icon: 'ti-circle-check', color: 'green'},
+            {label: __('Overdue', 'grcmanager'), value: s.overdue, icon: 'ti-alarm', color: s.overdue ? 'red' : 'secondary'},
+            {label: __('Without owner', 'grcmanager'), value: s.unassigned, icon: 'ti-user-question', color: s.unassigned ? 'yellow' : 'secondary'},
+            {label: __('Not applicable', 'grcmanager'), value: s.not_applicable, icon: 'ti-circle-minus', color: 'secondary'},
+          ] %}
+            <div class="col-6 col-md d-flex align-items-center">
+              <span class="avatar bg-{{ tile.color }}-subtle text-{{ tile.color }}-emphasis me-2"><i class="ti {{ tile.icon }}" aria-hidden="true"></i></span>
+              <div><div class="fw-bold fs-3">{{ tile.value }}</div><div class="text-muted small">{{ tile.label }}</div></div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  {# Fournisseurs : même sans registre d'entité, les étapes se suivent sur leur fiche. #}
+  <div class="card mb-3" id="grc-iso27036-suppliers">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0 me-auto"><i class="ti ti-truck me-1" aria-hidden="true"></i>{{ __('Where each supplier stands', 'grcmanager') }} <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ relationships.total }}</span></h3>
+      {% if relationships.rows is not empty %}
+        <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=suppliers"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+      {% endif %}
+    </div>
+    <div class="card-body">
+      <p class="text-muted small mb-0">{{ __('Suppliers of your entities that have a supplier risk or an assessed step. Under each status: what GRC already shows. Open a supplier to assess its steps in the Security tab.', 'grcmanager') }}</p>
+      {% if relationships.rows is empty %}
+        <p class="mt-2 mb-0"><i class="ti ti-truck-off me-1" aria-hidden="true"></i>{{ __('No supplier followed yet. Open a supplier (Management > Suppliers), Security tab.', 'grcmanager') }}</p>
+      {% elseif relationships.total > relationships.rows|length %}
+        <p class="mt-2 mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Only the first %d suppliers are shown.', 'grcmanager')|format(relationships.rows|length) }}</p>
+      {% endif %}
+    </div>
+    {% if relationships.rows is not empty %}
+      <div class="table-responsive">
+        <table class="table table-sm card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Supplier', 'grcmanager') }}</th>
+              {% for step in relationships.rows[0].steps %}
+                <th title="{{ step.title }}">{{ step.reference }}<div class="fw-normal text-muted text-wrap">{{ step.title|split(':')|first|trim }}</div></th>
+              {% endfor %}
+              <th>{{ __('In place', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in relationships.rows %}
+              <tr>
+                <td><a href="{{ row.url }}" class="fw-bold">{{ row.name }}</a></td>
+                {% for step in row.steps %}
+                  <td>
+                    {{ include('@grcmanager/_iso27036_state.html.twig', {info: relationships.states[step.state], state: step.state}, with_context: false) }}
+                    {{ include('@grcmanager/_iso27036_signals.html.twig', {signals: step.signals}, with_context: false) }}
+                  </td>
+                {% endfor %}
+                <td class="text-nowrap">{{ row.progress.met }} / {{ row.progress.applicable }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+
+  {% for theme in overview.themes ?? [] %}
+    <div class="card mb-3" id="grc-iso27036-{{ theme.key }}">
+      <div class="card-header">
+        <h3 class="card-title mb-0 me-auto">{{ loop.index }}. {{ theme.name }}</h3>
+        <span class="badge bg-green-subtle text-green-emphasis">{{ theme.summary.done }} / {{ theme.summary.applicable }}</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter card-table">
+          <thead>
+            <tr>
+              <th style="width: 10%;">{{ __('Reference', 'grcmanager') }}</th>
+              <th>{{ __('Point to follow', 'grcmanager') }}</th>
+              <th style="width: 16%;">{{ __('Status', 'grcmanager') }}</th>
+              <th style="width: 14%;">{{ __('Owner', 'grcmanager') }}</th>
+              <th style="width: 11%;">{{ __('Due date', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for point in theme.points %}
+              <tr>
+                <td class="text-nowrap"><a href="{{ point.url }}" class="fw-bold">{{ point.reference }}</a></td>
+                <td>{{ point.title }}</td>
+                <td>{{ include('@grcmanager/_iso27036_status.html.twig', {point: point}, with_context: false) }}</td>
+                <td>{{ point.owner ?: '-' }}</td>
+                <td class="text-nowrap">
+                  {{ point.due_date ? point.due_date|formatted_date : '-' }}
+                  {% if point.overdue %}<span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alarm me-1" aria-hidden="true"></i>{{ __('Overdue', 'grcmanager') }}</span>{% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endfor %}
+  <p class="text-muted small">{{ include('@grcmanager/_iso27036_source.html.twig', {sources: sources}, with_context: false) }}</p>
+</div>

@@ -47,6 +47,8 @@ final class FrameworkSelection
     public const MSS = 'mss';
     public const ETSI_319401 = 'etsi_319401';
     public const SCF = 'scf';
+    /** Issue #1870 : questionnaire VDA ISA des évaluations TISAX (filière automobile), registre par entité. */
+    public const TISAX = 'tisax';
     /** Issue #703 : misure di sicurezza di base NIS2 italiennes (déterminazione ACN). */
     public const ACN_IT = 'acn_it';
     /**
@@ -59,6 +61,11 @@ final class FrameworkSelection
      * de NIS2, avec son registre par entité.
      */
     public const DL125_PT = 'dl125_pt';
+    /**
+     * Issue #1874 : Esquema Nacional de Seguridad (Espagne, Real Decreto 311/2022), registre par entité.
+     * Texte national propre, indépendant de NIS2.
+     */
+    public const ENS_ES = 'ens_es';
     /**
      * Issue #617 : règlement d'exécution (UE) 2024/2690 de la Commission, exigences techniques et
      * méthodologiques de NIS2 pour les fournisseurs de services numériques (nuage, centres de données,
@@ -76,6 +83,13 @@ final class FrameworkSelection
      */
     public const ISO27017 = 'iso27017';
     public const ISO27018 = 'iso27018';
+    /** Issue #1878 : ISO/IEC 23894, gestion des risques liés à l'IA, avec une grille par système (AiSystemRisk). */
+    public const ISO23894 = 'iso23894';
+    /**
+     * Issue #1876 : ISO/IEC 27036 (relations avec les fournisseurs), registre par entité et étapes suivies
+     * pour chaque fournisseur.
+     */
+    public const ISO27036 = 'iso27036';
     /**
      * Issue #1809 : Cyber Resilience Act (règlement (UE) 2024/2847), exigences de l'Annexe I évaluées
      * par produit (CraProduct).
@@ -88,11 +102,43 @@ final class FrameworkSelection
      */
     public const ISO20000 = 'iso20000';
 
+    /** Issue #1872 : BSI C5:2026, critères de sécurité du cloud (Allemagne), registre par entité. */
+    public const BSI_C5 = 'bsi_c5';
+
+    /**
+     * Issue #1871 : IEC 62443 (systèmes industriels), programme de l'exploitant (2-1) et exigences
+     * système (3-3), registre par entité (Iec62443Requirement).
+     */
+    public const IEC62443 = 'iec62443';
+
     /**
      * Issue #1813 : SecNumCloud (ANSSI), qualification des prestataires de services cloud, vu du
      * prestataire ou du client (SecNumCloudConfig).
      */
     public const SECNUMCLOUD = 'secnumcloud';
+    /**
+     * Issue #1883 : programme CaRE (ministère de la Santé et Agence du numérique en santé), registre des
+     * prérequis et objectifs par entité. Indépendant de HDS et de NIS2.
+     */
+    public const CARE = 'care';
+
+    /**
+     * Issue #1882 : instruction interministérielle n° 901 (systèmes sensibles et Diffusion Restreinte),
+     * registre propre par système homologué.
+     */
+    public const II901 = 'ii901';
+
+    /**
+     * Issue #1877 : ISO/IEC 27035 (gestion des incidents de sécurité), registre par entité et indicateurs
+     * lus dans le module des incidents.
+     */
+    public const ISO27035 = 'iso27035';
+
+    /**
+     * Issue #1879 : équipements radio (directive RED, EN 18031), évalués par produit du registre du CRA
+     * (RedAssessment) ; actif seulement avec le CRA.
+     */
+    public const EN18031 = 'en18031';
 
     /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
@@ -100,9 +146,11 @@ final class FrameworkSelection
      */
     public const OPTIONAL = [
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
-        self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
+        self::HDS, self::TISAX, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
+        self::ISO27035,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::SECNUMCLOUD,
+        self::BSI_C5, self::IEC62443, self::SECNUMCLOUD, self::ENS_ES, self::CARE, self::II901, self::ISO27036,
+        self::EN18031, self::ISO23894,
     ];
 
     /**
@@ -120,24 +168,34 @@ final class FrameworkSelection
         self::DORA         => 'DORA',
         self::ISO27701     => 'ISO/IEC 27701:2025',
         self::ISO22301     => 'ISO 22301:2019',
+        self::ISO27035     => 'ISO/IEC 27035:2023',
         self::ISO42001     => 'ISO/IEC 42001:2023',
         self::PCI_DSS      => 'PCI DSS v4.0.1',
         self::SOC2         => 'SOC 2 (TSC 2017)',
         self::AI_ACT       => 'AI Act (UE 2024/1689)',
         self::HDS          => 'HDS v2.0',
+        self::CARE         => 'CaRE (santé)',
+        self::TISAX        => 'TISAX (VDA ISA 2027.1)',
         self::ACN_IT       => 'NIS2 Italia – ACN',
         self::MSS          => 'MonServiceSécurisé (ANSSI)',
         self::ETSI_319401  => 'ETSI EN 319 401 V3.2.1',
         self::SCF          => 'Secure Controls Framework (SCF)',
         self::RECYF        => 'ReCyF (NIS2 France)',
         self::DL125_PT     => 'NIS2 Portugal – DL 125/2025',
+        self::ENS_ES       => 'ENS (RD 311/2022)',
         self::NIS2_2690    => 'NIS2 – règlement d’exécution (UE) 2024/2690',
         self::MITRE_ATLAS  => 'MITRE ATLAS',
         self::ISO27017     => 'ISO/IEC 27017:2026',
         self::ISO27018     => 'ISO/IEC 27018:2025',
         self::CRA          => 'Cyber Resilience Act (UE 2024/2847)',
         self::ISO20000     => 'ISO/IEC 20000-1:2018',
+        self::BSI_C5       => 'BSI C5:2026',
+        self::IEC62443     => 'IEC 62443 (2-1:2024, 3-3:2013)',
         self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
+        self::II901        => 'II 901 (Diffusion Restreinte)',
+        self::ISO27036     => 'ISO/IEC 27036-2:2022',
+        self::EN18031      => 'EN 18031:2024 (RED)',
+        self::ISO23894     => 'ISO/IEC 23894:2023',
     ];
 
     /**

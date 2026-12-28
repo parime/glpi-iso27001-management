@@ -12,7 +12,7 @@ case $ROLE in
     }
     expect "normes actives : SMSI seul" 302 "$(standards iso27001)"
     for page in processingactivity.php processingactivity.import.php datasubjectrequest.php databreach.php \
-      transferassessment.php subprocessor.php \
+      transferassessment.php subprocessor.php datadisclosure.php \
       "processingactivity.form.php?id=$(id processing_A)"; do
       expect "RGPD inactif : $page refusee" 403 "$(code "$P/$page")"
     done

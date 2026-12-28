@@ -19,17 +19,18 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\EnergyIndicatorBase;
 use GlpiPlugin\Grcmanager\Install\EnergyTables;
 use GlpiPlugin\Grcmanager\Services\Energy\EnergyIndicatorRules as EnergyRules;
 use GlpiPlugin\Grcmanager\Services\Environment\EnvironmentalIndicatorRules as Rules;
-use GlpiPlugin\Grcmanager\Traits\DocumentLogTabsTrait;
 use GlpiPlugin\Grcmanager\Traits\Iso50001ScopedTrait;
 use GlpiPlugin\Grcmanager\Traits\MeasuredIndicatorTrait;
 use GlpiPlugin\Grcmanager\Traits\QualityRegisterTrait;
 use Html;
 use Location;
+use Log;
 
 /**
  * Issue #1812 : indicateurs de performance énergétique (IPÉ) et situation énergétique de référence
@@ -48,7 +49,6 @@ use Location;
  */
 class EnergyIndicator extends EnergyIndicatorBase
 {
-    use DocumentLogTabsTrait;
     use Iso50001ScopedTrait;
     use MeasuredIndicatorTrait;
     use QualityRegisterTrait;
@@ -96,6 +96,18 @@ class EnergyIndicator extends EnergyIndicatorBase
     private static function reachedLabels(): array
     {
         return [1 => __('Target reached', 'grcmanager'), 0 => __('Target not reached', 'grcmanager')];
+    }
+
+    /** Issue #1902 : onglet « Référence normalisée » avant les documents et l'historique. */
+    public function defineTabs($options = [])
+    {
+        $tabs = [];
+        $this->addDefaultFormTab($tabs)
+            ->addStandardTab(EnergyNormalisation::class, $tabs, $options)
+            ->addStandardTab(Document_Item::class, $tabs, $options)
+            ->addStandardTab(Log::class, $tabs, $options);
+
+        return $tabs;
     }
 
     // ------------------------------------------------------------------
@@ -161,12 +173,13 @@ class EnergyIndicator extends EnergyIndicatorBase
         return self::cleanMeasureInput($input, $isAdd, $dates, $links);
     }
 
-    /** Indicateur supprimé : les plans d'action qui le citaient ne le citent plus. */
+    /** Indicateur supprimé : plans d'action qui le citaient, variables et références normalisées (#1902). */
     public function cleanDBonPurge()
     {
         global $DB;
 
         $DB->update(EnergyTables::ACTIONS, [self::FK => 0], [self::FK => (int) $this->getID()]);
+        EnergyNormalisation::forgetIndicator((int) $this->getID());
     }
 
     /** Objectif supprimé : les indicateurs et les plans d'action énergie ne le citent plus. */
@@ -265,6 +278,7 @@ class EnergyIndicator extends EnergyIndicatorBase
             'trend_style'     => Rules::trendStyle($trend),
             'change'          => $change === null ? '' : sprintf('%+d %%', $change),
             'change_style'    => $change === null ? '' : self::changeColor($change, (string) $fields['direction']),
+            'normalised'      => $this->isNewItem() ? null : EnergyNormalisation::badge($this),
             'previous_value'  => $previous === null ? '' : EnvironmentalIndicator::formatNumber($previous),
             'next_measure'    => $next === null ? '' : Html::convDate($next),
             'can_locations'   => (bool) Location::canView(),

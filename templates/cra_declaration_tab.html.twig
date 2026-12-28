@@ -1,0 +1,127 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1895 : onglet « Déclaration UE de conformité » d'un produit CRA : éléments de l'annexe V, PDF,
+   approbation qui fige une version, dates de mise sur le marché et de marquage CE. #}
+{% set off = can_edit ? '' : 'disabled' %}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+   {% if overview.approved %}
+      <span class="badge bg-success-subtle text-success-emphasis fs-5"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approved', 'grcmanager') }}</span>
+      <span class="text-muted">{{ approver }} - {{ approval_date }}</span>
+   {% else %}
+      <span class="badge bg-warning-subtle text-warning-emphasis fs-5"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('Draft', 'grcmanager') }}</span>
+      <a href="{{ pdf_url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Read the draft (PDF)', 'grcmanager') }}</a>
+   {% endif %}
+</div>
+{{ include('@grcmanager/_cra_conformity_alerts.html.twig', {alerts: overview.alerts}) }}
+
+<form method="post" action="{{ action }}">
+   {{ include('@grcmanager/_cra_form_head.html.twig') }}
+   <h2 class="h3 mt-3"><i class="ti ti-forms me-1" aria-hidden="true"></i>{{ __('Content of the declaration', 'grcmanager') }}</h2>
+   <p class="text-muted">{{ __('The name and version come from the product, the procedure and certificate from the "Class and procedure" tab.', 'grcmanager') }}</p>
+   <div class="row g-3">
+      {% for name, item in {
+         'product_type': [__('Type, model or batch of the product', 'grcmanager'), false],
+         'manufacturer_name': [__('Name of the manufacturer', 'grcmanager'), false],
+         'declaration_object': [__('Object of the declaration, to trace the product', 'grcmanager'), true],
+         'manufacturer_address': [__('Address of the manufacturer', 'grcmanager'), true],
+         'other_acts': [__('Other EU acts covered by this declaration, with their references', 'grcmanager'), true],
+         'additional_information': [__('Additional information', 'grcmanager'), true],
+         'signatory_name': [__('Name of the signatory', 'grcmanager'), false],
+         'signatory_function': [__('Function of the signatory', 'grcmanager'), false],
+         'issue_place': [__('Place of issue', 'grcmanager'), false],
+      } %}
+         <div class="col-md-6">
+            <label class="form-label" for="grc-cra-{{ name }}">{{ item[0] }}</label>
+            {% if item[1] %}
+               <textarea id="grc-cra-{{ name }}" name="{{ name }}" class="form-control" rows="2" {{ off }}>{{ row[name]|default('') }}</textarea>
+            {% else %}
+               <input type="text" id="grc-cra-{{ name }}" name="{{ name }}" class="form-control" maxlength="255" value="{{ row[name]|default('') }}" {{ off }}>
+            {% endif %}
+         </div>
+      {% endfor %}
+   </div>
+   {% if can_edit %}
+      <div class="text-end mt-3">
+         <button type="submit" name="save_declaration" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+      </div>
+   {% endif %}
+</form>
+
+{% if can_update %}
+   <h2 class="h3 mt-4"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approval', 'grcmanager') }}</h2>
+   <form method="post" action="{{ action }}" id="grc-cra-approval">
+      {{ include('@grcmanager/_cra_form_head.html.twig') }}
+      {% if overview.approved %}
+         <p class="text-muted">{{ __('Reopening withdraws the approval; the approved versions are kept.', 'grcmanager') }}</p>
+         <button type="submit" name="reopen" value="1" class="btn btn-outline-warning"><i class="ti ti-lock-open me-1" aria-hidden="true"></i>{{ __('Reopen', 'grcmanager') }}</button>
+      {% else %}
+         <input type="hidden" name="fingerprint" value="{{ fingerprint }}">
+         {% if missing is not empty %}
+            <p id="grc-cra-missing"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Still missing before approval:', 'grcmanager') }} {{ missing|join(', ') }}</p>
+         {% endif %}
+         <p class="text-muted">{{ __('By drawing up this declaration, the manufacturer takes responsibility for the compliance of the product (Article 28(4)). The approval freezes the PDF with its SHA-256 fingerprint; it does not replace the signature.', 'grcmanager') }}</p>
+         <button type="submit" name="approve" value="1" class="btn btn-success"{{ missing is empty ? '' : ' disabled' }}><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approve', 'grcmanager') }}</button>
+      {% endif %}
+   </form>
+{% endif %}
+
+{% if versions is not empty %}
+   <h2 class="h3 mt-4"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('Approved versions', 'grcmanager') }}</h2>
+   <div class="table-responsive">
+      <table class="table table-sm table-vcenter" id="grc-cra-versions">
+         <thead>
+            <tr>
+               <th scope="col">{{ __('Declaration', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Version of the product', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Approval', 'grcmanager') }}</th>
+               <th scope="col">{{ __('SHA-256 fingerprint', 'grcmanager') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            {% for version in versions %}
+               <tr>
+                  <td><a class="text-decoration-underline" href="{{ version.url }}">{{ __('Version %d', 'grcmanager')|format(version.number) }}</a></td>
+                  <td>{{ version.product_version }}</td>
+                  <td>{{ version.user }} - {{ version.date }}</td>
+                  <td><code class="text-break">{{ version.sha256 }}</code></td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   </div>
+{% endif %}
+
+<h2 class="h3 mt-4"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ __('Placing on the market and CE marking', 'grcmanager') }}</h2>
+<p class="text-muted">
+   {{ __('For software, the CE marking goes on the declaration of conformity or on the website of the product (Article 30(1)).', 'grcmanager') }}
+   {% if module_h %}{{ __('With module H, the number of the notified body follows the CE marking (Article 30(4)).', 'grcmanager') }}{% endif %}
+</p>
+<form method="post" action="{{ action }}" class="row g-3 align-items-end">
+   {{ include('@grcmanager/_cra_form_head.html.twig') }}
+   <div class="col-md-4">
+      <label class="form-label" for="grc-cra-market-date">{{ __('Placed on the market on', 'grcmanager') }}</label>
+      <input type="date" id="grc-cra-market-date" name="market_date" class="form-control" value="{{ row.market_date|default('') }}" {{ can_update ? '' : 'disabled' }}>
+   </div>
+   <div class="col-md-4">
+      <label class="form-label" for="grc-cra-marking-date">{{ __('CE marking affixed on', 'grcmanager') }}</label>
+      <input type="date" id="grc-cra-marking-date" name="ce_marking_date" class="form-control" value="{{ row.ce_marking_date|default('') }}" {{ can_update ? '' : 'disabled' }}>
+   </div>
+   {% if can_update %}
+      <div class="col-md-4">
+         <button type="submit" name="save_dates" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save the dates', 'grcmanager') }}</button>
+      </div>
+   {% endif %}
+</form>
+<p class="small text-muted mt-3"><a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Regulation (EU) 2024/2847 on EUR-Lex', 'grcmanager') }}</a></p>

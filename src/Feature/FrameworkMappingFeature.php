@@ -37,6 +37,8 @@ final class FrameworkMappingFeature implements MenuPagesProvider, PageHelpProvid
             Referentials::class => [
                 FrameworkMapping::MENU_KEY => [
                     'after'            => FrameworkAssessment::class,
+                    'tab_group'        => FrameworkAssessment::getTypeName(),
+                    'tab_group_icon'   => FrameworkAssessment::getIcon(),
                     'title'            => __('Correspondences between frameworks', 'grcmanager'),
                     'page'             => FrameworkMapping::getPageURL([], false),
                     'icon'             => 'ti ti-arrows-exchange',

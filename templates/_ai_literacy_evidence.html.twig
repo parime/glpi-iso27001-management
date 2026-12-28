@@ -1,0 +1,44 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1891 : preuve de la mesure A.6.3 et cadre du registre des systèmes d'IA. Nombres par système,
+   jamais de nom. Reçoit « evidence » (AiSystemLiteracy::evidence()). #}
+{% import '@grcmanager/_ai_literacy_macros.html.twig' as literacy_macros %}
+<div class="grc-ai-literacy-evidence">
+   <p class="text-muted mb-2">{{ __('People in the groups of each AI system who followed the expected trainings. These are facts, not an opinion on compliance: the regulation asks for measures and sets no level.', 'grcmanager') }}</p>
+   <div class="table-responsive">
+      <table class="table table-sm table-vcenter mb-2">
+         <thead>
+            <tr>
+               <th scope="col">{{ __('AI system', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Trained people', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Status') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            {% for row in evidence.rows %}
+               <tr data-literacy-status="{{ row.key }}">
+                  <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                  <td>{% if row.key in ['undefined', 'empty'] %}-{% else %}{{ literacy_macros.counts(row.summary) }}{% endif %}</td>
+                  <td>{{ literacy_macros.badge(row.status) }}</td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   </div>
+   <span class="small text-muted me-2">{{ __('Computed on %s', 'grcmanager')|format(evidence.date) }}</span>
+   {% if not in_register|default(false) %}
+      <a href="{{ evidence.url }}">{{ __('Open the register', 'grcmanager') }}</a>
+   {% endif %}
+</div>

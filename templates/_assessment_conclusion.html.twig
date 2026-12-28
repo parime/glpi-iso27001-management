@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1889 : conclusion d'une évaluation, toujours choisie par la personne, et ses motifs (deux colonnes). #}
+<div class="col-md-4">
+  <label class="form-label" for="{{ prefix }}-conclusion">{{ __('Conclusion', 'grcmanager') }}</label>
+  <select id="{{ prefix }}-conclusion" name="conclusion" class="form-select" {{ off }}>
+    <option value="">{{ constant('Dropdown::EMPTY_VALUE') }}</option>
+    {% for key, item in conclusions %}<option value="{{ key }}" {{ key == conclusion ? 'selected' : '' }}>{{ item.label }}</option>{% endfor %}
+  </select>
+  <div class="form-hint">{{ __('Your decision: nothing is computed from the answers.', 'grcmanager') }}</div>
+</div>
+<div class="col-md-8">
+  <label class="form-label" for="{{ prefix }}-detail">{{ __('Reasons for the conclusion', 'grcmanager') }}</label>
+  <textarea id="{{ prefix }}-detail" name="conclusion_detail" class="form-control" rows="3" {{ off }}>{{ assessment.conclusion_detail|default('') }}</textarea>
+</div>

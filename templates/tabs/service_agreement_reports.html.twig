@@ -1,0 +1,37 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1901 : rapports d'un accord de service (ServiceAgreementRecordTrait::showAgreementTab()). #}
+<p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('A report covers a period. It stays a draft until you issue it; an issued report can no longer change.', 'grcmanager') }}</p>
+{% if add_url %}
+   <a href="{{ add_url }}" class="btn btn-primary mb-3"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Prepare a report', 'grcmanager') }}</a>
+{% endif %}
+{% if rows is empty %}
+   <p class="text-muted">{{ __('No service report yet.', 'grcmanager') }}</p>
+{% else %}
+   <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+         <thead><tr><th>{{ __('Name') }}</th><th>{{ __('Period', 'grcmanager') }}</th><th>{{ __('Status') }}</th></tr></thead>
+         <tbody>
+            {% for row in rows %}
+               <tr>
+                  <td><a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a></td>
+                  <td>{{ row.period_start|formatted_date }} - {{ row.period_end|formatted_date }}</td>
+                  <td><span class="badge bg-{{ row.status_style.color }}-subtle text-{{ row.status_style.color }}-emphasis"><i class="ti {{ row.status_style.icon }} me-1" aria-hidden="true"></i>{{ row.status_label }}</span></td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   </div>
+{% endif %}

@@ -34,6 +34,7 @@ use Override;
 class NotificationTargetNonconformity extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     #[Override]
     public function getEvents()
@@ -43,6 +44,7 @@ class NotificationTargetNonconformity extends NotificationTarget
                 'Overdue corrective/preventive action',
                 'grcmanager'
             ),
+            ChannelNotification::EVENT_NONCONFORMITY_OPENED => __('Non-conformity opened', 'grcmanager'),
         ];
     }
 
@@ -56,6 +58,12 @@ class NotificationTargetNonconformity extends NotificationTarget
         $this->addTarget(Notification::ITEM_USER, __('Non-conformity owner', 'grcmanager'));
     }
 
+    #[Override]
+    public function addSpecificTargets($data, $options)
+    {
+        $this->addChannelRecipient($data);
+    }
+
     /**
      * Issue #1592 : une non-conformité rattachée à des normes ne prévient que les personnes qui ont
      * accès à l'une d'elles dans son entité (ItemStandard::canReceive()).
@@ -63,6 +71,9 @@ class NotificationTargetNonconformity extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isChannelRecipient($infos)) {
+            return $this->channelAccepts((string) $event);
+        }
         $usersId = (int) ($infos['users_id'] ?? 0);
         if (!ItemStandard::canReceiveItem(Nonconformity::class, $this->obj->fields ?? [], $usersId)) {
             return false;

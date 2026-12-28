@@ -1,0 +1,71 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1882 : fiche d'une règle II 901 pour un système. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   <div class="col-12">{{ include('@grcmanager/_ii901_warning.html.twig', with_context: false) }}</div>
+   {% set rule_html %}
+      <div><span class="fw-bold">{{ code }}</span> {{ title }}</div>
+      <div class="text-muted">{{ theme }}{% if objective %} ({{ __('annex 1, objective %d', 'grcmanager')|format(objective) }}){% endif %}</div>
+      <div class="small">{{ include('@grcmanager/_ii901_source.html.twig') }}</div>
+   {% endset %}
+   {{ fields.htmlField('', rule_html, __('Rule', 'grcmanager'), {'full_width': true}) }}
+   {% if system %}
+      {% set system_html %}
+         <a class="text-decoration-underline" href="{{ system.url }}">{{ system.name }}</a>
+         <span class="badge {{ system.state.class }}"><i class="ti {{ system.state.icon }} me-1" aria-hidden="true"></i>{{ system.state.label }}</span>
+         <div class="text-muted">{{ system.profile_label }}</div>
+      {% endset %}
+      {{ fields.htmlField('', system_html, __('System', 'grcmanager'), {'full_width': true}) }}
+   {% endif %}
+   {% if not in_scope %}
+      <div class="col-12"><div class="alert alert-info">{{ __('This rule does not apply to the current profile of the system. What was entered is kept in case the profile changes.', 'grcmanager') }}</div></div>
+   {% endif %}
+
+   {{ fields.dropdownArrayField('applicability', item.fields['applicability'] ?: 'yes', applicabilities, __('Applicability', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('implementation_status', item.fields['implementation_status'] ?: 'not_started', statuses, __('Implementation status', 'grcmanager')) }}
+   {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required when the rule is not fully applicable. For a Restricted system, a waiver is granted by the senior defence and security official of the ministry (article 19): record it in the waivers of the plugin and give its reference here.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {'right': 'all'}) }}
+   {{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Notes', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Evidence goes in the Documents tab, only if it is not Restricted. Otherwise, write its reference here.', 'grcmanager')),
+   }) }}
+
+   {% if annex_a is not empty or neighbours is not empty %}
+      {% set related_html %}
+         {% for control in annex_a %}
+            <div>{% if control.url %}<a class="text-decoration-underline" href="{{ control.url }}">{{ control.code }}</a>{% else %}{{ control.code }}{% endif %} {{ control.title }}</div>
+         {% endfor %}
+         {% for name, references in neighbours %}
+            <details><summary>{{ name }} ({{ references|length }})</summary>{{ references|join(', ') }}</details>
+         {% endfor %}
+      {% endset %}
+      {{ fields.htmlField('', related_html, __('Related controls', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('Indicative mapping made by this project: nothing is filled in or deduced from it.', 'grcmanager')),
+      }) }}
+   {% endif %}
+
+   {% set back_html %}<a class="text-decoration-underline" href="{{ register_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the II 901 register', 'grcmanager') }}</a>{% endset %}
+   {{ fields.htmlField('', back_html, '', {'full_width': true}) }}
+{% endblock %}

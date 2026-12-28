@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$d of %2$d reviewed"
+msgstr "%1$d of %2$d reviewed"
+
+msgid "%d worksheet"
+msgid_plural "%d worksheets"
+msgstr[0] "%d worksheet"
+msgstr[1] "%d worksheets"
+
+msgid "A worksheet cannot be reviewed while impersonating another user."
+msgstr "A worksheet cannot be reviewed while impersonating another user."
+
+msgid "Also filled in by %s"
+msgstr "Also filled in by %s"
+
+msgid "Audit worksheet reopened"
+msgstr "Audit worksheet reopened"
+
+msgid "Audit worksheet reviewed"
+msgstr "Audit worksheet reviewed"
+
+msgid "Audit worksheets to review"
+msgstr "Audit worksheets to review"
+
+msgid "Create or link the finding first: a reviewed line can no longer be changed."
+msgstr "Create or link the finding first: a reviewed line can no longer be changed."
+
+msgid "Each line filled in on an audit checklist can be reviewed by another auditor of the team, never by the person who prepared it. A reviewed line is frozen until it is reopened with a reason."
+msgstr "Each line filled in on an audit checklist can be reviewed by another auditor of the team, never by the person who prepared it. A reviewed line is frozen until it is reopened with a reason."
+
+msgid "Filled in"
+msgstr "Filled in"
+
+msgid "Give the reason for reopening the worksheet (at least %d characters)."
+msgstr "Give the reason for reopening the worksheet (at least %d characters)."
+
+msgid "History of the worksheet"
+msgstr "History of the worksheet"
+
+msgid "In the \"Audit checklist\" tab, each line filled in is a worksheet: another auditor of the team reviews it, never the person who prepared it."
+msgstr "In the \"Audit checklist\" tab, each line filled in is a worksheet: another auditor of the team reviews it, never the person who prepared it."
+
+msgid "Nothing to review yet: give a result, or a comment that says why the item was not audited."
+msgstr "Nothing to review yet: give a result, or a comment that says why the item was not audited."
+
+msgid "Only an auditor or the owner of this audit can reopen a worksheet."
+msgstr "Only an auditor or the owner of this audit can reopen a worksheet."
+
+msgid "Only an auditor or the owner of this audit can review a worksheet."
+msgstr "Only an auditor or the owner of this audit can review a worksheet."
+
+msgid "Prepared and reviewed by"
+msgstr "Prepared and reviewed by"
+
+msgid "Prepared by %s"
+msgstr "Prepared by %s"
+
+msgid "Reason for reopening"
+msgstr "Reason for reopening"
+
+msgid "Reopen the worksheet"
+msgstr "Reopen the worksheet"
+
+msgid "Reopened"
+msgstr "Reopened"
+
+msgid "Require every line of the checklist to be reviewed before an internal audit is completed"
+msgstr "Require every line of the checklist to be reviewed before an internal audit is completed"
+
+msgid "Review of the audit worksheets"
+msgstr "Review of the audit worksheets"
+
+msgid "Review the worksheet"
+msgstr "Review the worksheet"
+
+msgid "Review: another auditor of the team marks each line filled in as reviewed. Whoever filled in the line, even in part, cannot review it. A reviewed line is frozen; reopening it requires a reason, which is logged."
+msgstr "Review: another auditor of the team marks each line filled in as reviewed. Whoever filled in the line, even in part, cannot review it. A reviewed line is frozen; reopening it requires a reason, which is logged."
+
+msgid "Reviewed by %1$s on %2$s"
+msgstr "Reviewed by %1$s on %2$s"
+
+msgid "Someone else is changing this worksheet: try again."
+msgstr "Someone else is changing this worksheet: try again."
+
+msgid "The audit cannot be completed: %d worksheet of its checklist is not reviewed yet."
+msgid_plural "The audit cannot be completed: %d worksheets of its checklist are not reviewed yet."
+msgstr[0] "The audit cannot be completed: %d worksheet of its checklist is not reviewed yet."
+msgstr[1] "The audit cannot be completed: %d worksheets of its checklist are not reviewed yet."
+
+msgid "The person who prepared this worksheet is not known: an auditor must complete it first."
+msgstr "The person who prepared this worksheet is not known: an auditor must complete it first."
+
+msgid "The reason is kept in the security audit log and in the history of the audit."
+msgstr "The reason is kept in the security audit log and in the history of the audit."
+
+msgid "The security audit log could not be written: nothing was changed."
+msgstr "The security audit log could not be written: nothing was changed."
+
+msgid "The worksheet has changed since you opened the page: read it again, then review it."
+msgstr "The worksheet has changed since you opened the page: read it again, then review it."
+
+msgid "This audit can only be completed once every line is reviewed."
+msgstr "This audit can only be completed once every line is reviewed."
+
+msgid "This worksheet is already reviewed."
+msgstr "This worksheet is already reviewed."
+
+msgid "This worksheet is reviewed and can no longer be changed: reopen it first, with a reason."
+msgstr "This worksheet is reviewed and can no longer be changed: reopen it first, with a reason."
+
+msgid "This worksheet no longer exists or its state has changed."
+msgstr "This worksheet no longer exists or its state has changed."
+
+msgid "Worksheet marked as reviewed."
+msgstr "Worksheet marked as reviewed."
+
+msgid "Worksheet reopened."
+msgstr "Worksheet reopened."
+
+msgid "Worksheet reopened: %1$s (%2$s)"
+msgstr "Worksheet reopened: %1$s (%2$s)"
+
+msgid "Worksheet review"
+msgstr "Worksheet review"
+
+msgid "Worksheet reviewed"
+msgstr "Worksheet reviewed"
+
+msgid "Worksheet reviewed: %s"
+msgstr "Worksheet reviewed: %s"
+
+msgid "Worksheet to review"
+msgstr "Worksheet to review"
+
+msgid "You filled in this worksheet: another auditor of the team must review it."
+msgstr "You filled in this worksheet: another auditor of the team must review it."
+
+msgid "You were interviewed for this worksheet: another auditor of the team must review it."
+msgstr "You were interviewed for this worksheet: another auditor of the team must review it."

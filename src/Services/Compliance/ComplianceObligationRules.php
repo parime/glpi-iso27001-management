@@ -94,6 +94,37 @@ final class ComplianceObligationRules
         return $id > 0 ? $id : 0;
     }
 
+    /**
+     * Issue #1880 : ce qui manque à une obligation pour être pilotée (ISO 37301, 4.5 et 4.6) :
+     * propriétaire, conformité évaluée ou atteinte, risque de non-conformité et contrôle associé. Le
+     * risque n'est regardé que si la session peut lire le registre des risques.
+     *
+     * @param array<string, mixed> $row ligne du registre
+     * @return list<string> owner, not_assessed, non_compliant, partially_compliant, risk, control
+     */
+    public static function gaps(array $row, bool $withRisk): array
+    {
+        $gaps = [];
+        if ((int) ($row['users_id'] ?? 0) <= 0) {
+            $gaps[] = 'owner';
+        }
+        $status = self::normalizeComplianceStatus((string) ($row['compliance_status'] ?? ''));
+        if ($status !== 'compliant') {
+            $gaps[] = $status;
+        }
+        if ($withRisk && !self::isLinkedToRisk((int) ($row['plugin_grcmanager_risks_id'] ?? 0))) {
+            $gaps[] = 'risk';
+        }
+        if (
+            (int) ($row['plugin_grcmanager_controls_id'] ?? 0) <= 0
+            && trim((string) ($row['compliance_control'] ?? '')) === ''
+        ) {
+            $gaps[] = 'control';
+        }
+
+        return $gaps;
+    }
+
     public static function isLinkedToRisk(int $riskId): bool
     {
         return $riskId > 0;

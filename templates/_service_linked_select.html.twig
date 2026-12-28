@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1900 : choix d'un objet lié à l'application. Un lien actuel caché n'est pas envoyé : il reste.
+   Variables : id, name, label, choices, current (id, hidden, name). #}
+{% if current.hidden|default(false) %}
+   <span class="form-label">{{ label }}</span>
+   <span class="text-muted">{{ __('Linked item that you cannot view', 'grcmanager') }}</span>
+{% else %}
+   <label class="form-label" for="{{ id }}">{{ label }}</label>
+   <select class="form-select" id="{{ id }}" name="{{ name }}">
+      <option value="0">{{ __('None') }}</option>
+      {% if current.id|default(0) > 0 and choices[current.id] is not defined %}<option value="{{ current.id }}" selected>{{ current.name }}</option>{% endif %}
+      {% for value, text in choices %}<option value="{{ value }}" {{ value == current.id|default(0) ? 'selected' : '' }}>{{ text }}</option>{% endfor %}
+   </select>
+{% endif %}

@@ -1,0 +1,368 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "1. Message"
+msgstr "1. Wiadomość"
+
+msgid "2. People to call"
+msgstr "2. Osoby do wezwania"
+
+msgid "3. Call the deputies"
+msgstr "3. Wezwanie zastępców"
+
+msgid "Account not usable"
+msgstr "Konto nieużywalne"
+
+msgid "Alert ended: nobody else will be called."
+msgstr "Alert zakończony: nikt więcej nie zostanie wezwany."
+
+msgid "Alert launched by"
+msgstr "Alert uruchomiony przez"
+
+msgid "Alert received"
+msgstr "Alert odebrany"
+
+msgid "Alert the crisis team and see who has confirmed. Each person receives a GLPI e-mail with a link, signs in, then answers Received, Available or Unavailable. If nobody confirms in time, the deputy is called, one level at a time."
+msgstr "Zaalarmuj zespół kryzysowy i sprawdź, kto potwierdził. Każda osoba otrzymuje e-mail z GLPI z linkiem, loguje się i odpowiada: Odebrano, Dostępny lub Niedostępny. Jeśli nikt nie potwierdzi na czas, wzywany jest zastępca, poziom po poziomie."
+
+#, php-format
+msgid "An alert can call %d people at most."
+msgstr "Alert może wezwać najwyżej %d osób."
+
+msgid "An alert is already in progress here: follow it or end it first."
+msgstr "Alert już tutaj trwa: najpierw śledź go lub zakończ."
+
+msgid "Answer the alert"
+msgstr "Odpowiedz na alert"
+
+msgid "Available"
+msgstr "Dostępny"
+
+msgid "Average time to confirm"
+msgstr "Średni czas do potwierdzenia"
+
+msgid "Both values can be changed for each alert. The automatic calls depend on the GLPI scheduled tasks."
+msgstr "Obie wartości można zmienić przy każdym alercie. Automatyczne wezwania zależą od zaplanowanych zadań GLPI."
+
+msgid "Call the crisis team by GLPI e-mail and follow who has confirmed. A person who stays silent or is unavailable is replaced by their deputy."
+msgstr "Wezwij zespół kryzysowy e-mailem z GLPI i śledź, kto potwierdził. Osobę, która milczy lub jest niedostępna, zastępuje jej zastępca."
+
+msgid "Call the deputies automatically after this time"
+msgstr "Wezwij zastępców automatycznie po tym czasie"
+
+msgid "Call the deputy now"
+msgstr "Wezwij zastępcę teraz"
+
+msgid "Called on"
+msgstr "Wezwano dnia"
+
+msgid "Changes the message and the people proposed below. Nothing is sent."
+msgstr "Zmienia proponowaną poniżej wiadomość i osoby. Nic nie jest wysyłane."
+
+msgid "Choose a message and the people, check the text, then confirm. Follow the answers, call by phone those who stay silent, and end the alert when it is no longer needed. GLPI sends no SMS and makes no phone calls: the numbers shown come from the GLPI user records, for you to dial."
+msgstr "Wybierz wiadomość i osoby, sprawdź tekst, a następnie potwierdź. Śledź odpowiedzi, dzwoń do osób, które milczą, i zakończ alert, gdy nie jest już potrzebny. GLPI nie wysyła SMS-ów i nie dzwoni: wyświetlane numery pochodzą z kart użytkowników GLPI, wybierasz je samodzielnie."
+
+msgid "Closed automatically after 24 hours."
+msgstr "Zamknięty automatycznie po 24 godzinach."
+
+#, php-format
+msgid "Crisis alert ended: \"%s\"."
+msgstr "Alert kryzysowy zakończony: „%s”."
+
+msgid "Crisis alert launched."
+msgstr "Alert kryzysowy uruchomiony."
+
+#, php-format
+msgid "Crisis alert launched: \"%s\"."
+msgstr "Alert kryzysowy uruchomiony: „%s”."
+
+msgid "Crisis alert to answer"
+msgstr "Alert kryzysowy wymagający odpowiedzi"
+
+msgid "Crisis alerts"
+msgstr "Alerty kryzysowe"
+
+msgid "Crisis alerts addressed to you"
+msgstr "Alerty kryzysowe skierowane do Ciebie"
+
+msgid "Crisis alerts and mobilisation time"
+msgstr "Alerty kryzysowe i czas mobilizacji"
+
+msgid "Crisis alerts: calls the deputies of an alert already launched, and closes forgotten alerts"
+msgstr "Alerty kryzysowe: wzywa zastępców w już uruchomionym alercie i zamyka zapomniane alerty"
+
+msgid "Crisis team of the plan"
+msgstr "Zespół kryzysowy planu"
+
+msgid "Deleted user"
+msgstr "Usunięty użytkownik"
+
+#, php-format
+msgid "Deputy %d"
+msgstr "Zastępca %d"
+
+#, php-format
+msgid "Deputy %d:"
+msgstr "Zastępca %d:"
+
+msgid "Deputy to call"
+msgstr "Zastępca do wezwania"
+
+msgid "Each message will say so, in its subject and first line."
+msgstr "Każda wiadomość poinformuje o tym w temacie i w pierwszym wierszu."
+
+msgid "Enable the crisis alerts"
+msgstr "Włącz alerty kryzysowe"
+
+msgid "End the alert"
+msgstr "Zakończ alert"
+
+msgid "End the alert? Nobody else will be called and no more answers will be accepted."
+msgstr "Zakończyć alert? Nikt więcej nie zostanie wezwany, a odpowiedzi nie będą już przyjmowane."
+
+msgid "Ended by a person."
+msgstr "Zakończony przez osobę."
+
+msgid "Ended with the crisis room."
+msgstr "Zakończony wraz z pokojem kryzysowym."
+
+msgid "Everyone ticked reads this text, even without the right to open the incident: write only what they need. The link to answer is added automatically."
+msgstr "Wszystkie zaznaczone osoby przeczytają ten tekst, nawet bez prawa do otwarcia incydentu: pisz tylko to, co jest im potrzebne. Link do odpowiedzi jest dodawany automatycznie."
+
+msgid "Exercise notice (empty for a real alert)"
+msgstr "Informacja o ćwiczeniu (pusta dla prawdziwego alertu)"
+
+msgid "Exercise: each message says so"
+msgstr "Ćwiczenie: każda wiadomość o tym informuje"
+
+msgid "First called:"
+msgstr "Wzywani najpierw:"
+
+msgid "Follow the alert"
+msgstr "Śledź alert"
+
+msgid "How to answer"
+msgstr "Jak odpowiedzieć"
+
+msgid "I am available"
+msgstr "Mogę się stawić"
+
+msgid "I am unavailable"
+msgstr "Nie mogę się stawić"
+
+msgid "I have checked the message and the people to call."
+msgstr "Sprawdziłem(-am) wiadomość i osoby do wezwania."
+
+msgid "I have received the alert"
+msgstr "Alert do mnie dotarł"
+
+msgid "ISO 22301, clause 8.4.3; ISO/IEC 27001, control A.5.29"
+msgstr "ISO 22301, punkt 8.4.3; ISO/IEC 27001, zabezpieczenie A.5.29"
+
+msgid "If you are unavailable, your deputy can be called. You can change your answer while the alert is in progress."
+msgstr "Jeśli jesteś niedostępny, można wezwać Twojego zastępcę. Odpowiedź możesz zmienić, dopóki alert trwa."
+
+msgid "In reserve"
+msgstr "W rezerwie"
+
+msgid "Incomplete"
+msgstr "Niepełna"
+
+msgid "Is it real?"
+msgstr "Czy to prawdziwa sytuacja?"
+
+msgid "Launch the alert"
+msgstr "Uruchom alert"
+
+msgid "Launch the alert now? The people ticked will be called."
+msgstr "Uruchomić alert teraz? Zaznaczone osoby zostaną wezwane."
+
+#, php-format
+msgid "Launched on %1$s by %2$s."
+msgstr "Uruchomiony dnia %1$s przez: %2$s."
+
+msgid "Lets the people in charge of continuity call the crisis team by GLPI e-mail, from a crisis room or a continuity plan, and follow who confirms. GLPI sends no SMS and makes no phone calls."
+msgstr "Pozwala osobom odpowiedzialnym za ciągłość wezwać zespół kryzysowy e-mailem z GLPI, z pokoju kryzysowego lub planu ciągłości, i śledzić potwierdzenia. GLPI nie wysyła SMS-ów i nie dzwoni."
+
+msgid "Mobilisation incomplete: not everyone needed has confirmed."
+msgstr "Mobilizacja niepełna: brakuje części wymaganych potwierdzeń."
+
+msgid "Mobilisation time"
+msgstr "Czas mobilizacji"
+
+#, php-format
+msgid "Mobilisation time: %d min."
+msgstr "Czas mobilizacji: %d min."
+
+msgid "Mobilisation time: when every line below has at least one confirmation."
+msgstr "Czas mobilizacji: gdy każda pozycja poniżej ma co najmniej jedno potwierdzenie."
+
+msgid "No active message template: create one in Crisis message templates first."
+msgstr "Brak aktywnego szablonu wiadomości: najpierw utwórz go w sekcji Szablony wiadomości kryzysowych."
+
+msgid "No alert launched yet."
+msgstr "Nie uruchomiono jeszcze żadnego alertu."
+
+msgid "No answer yet"
+msgstr "Brak odpowiedzi"
+
+msgid "No crisis alert is waiting for your answer. Alerts are launched from a crisis room or a continuity plan."
+msgstr "Żaden alert kryzysowy nie czeka na Twoją odpowiedź. Alerty uruchamia się z pokoju kryzysowego lub planu ciągłości."
+
+msgid "No e-mail: call by phone"
+msgstr "Brak e-maila: zadzwonić"
+
+msgid "No real crisis is in progress; answer as you would in a real one."
+msgstr "Nie trwa żaden prawdziwy kryzys; odpowiedz tak, jak w rzeczywistej sytuacji."
+
+msgid "Nobody can be alerted with this template: add users or groups to its distribution list."
+msgstr "Z tym szablonem nie można nikogo zaalarmować: dodaj użytkowników lub grupy do jego listy dystrybucyjnej."
+
+msgid "Nobody left to call"
+msgstr "Nie ma już kogo wezwać"
+
+msgid "Nothing is sent before you check the message and the people, then confirm."
+msgstr "Nic nie zostanie wysłane, dopóki nie sprawdzisz wiadomości i osób oraz nie potwierdzisz."
+
+msgid "On-call team of the plan"
+msgstr "Zespół dyżurny planu"
+
+msgid "Only the person called can answer, from their own session."
+msgstr "Odpowiedzieć może tylko wezwana osoba, z własnej sesji."
+
+msgid "Open the page below, sign in to GLPI, then answer Received, Available or Unavailable. Replying to this e-mail confirms nothing."
+msgstr "Otwórz poniższą stronę, zaloguj się do GLPI i odpowiedz: Odebrano, Dostępny lub Niedostępny. Odpowiedź na ten e-mail niczego nie potwierdza."
+
+msgid "Otherwise the deputies are proposed and you click to call them. Each person is called only once."
+msgstr "W przeciwnym razie zastępcy są proponowani, a Ty klikasz, aby ich wezwać. Każda osoba jest wzywana tylko raz."
+
+#, php-format
+msgid "Outside GLPI, to inform yourself: %s"
+msgstr "Poza GLPI, do samodzielnego powiadomienia: %s"
+
+msgid "People called"
+msgstr "Osoby wezwane"
+
+#, php-format
+msgid "People called: %1$d; confirmed: %2$d; unavailable: %3$d."
+msgstr "Osoby wezwane: %1$d; potwierdzone: %2$d; niedostępne: %3$d."
+
+msgid "Person called by the crisis alert"
+msgstr "Osoba wezwana przez alert kryzysowy"
+
+msgid "Plan owner"
+msgstr "Właściciel planu"
+
+msgid "Prepare an alert"
+msgstr "Przygotuj alert"
+
+msgid "Propose to call the deputies automatically"
+msgstr "Proponuj automatyczne wzywanie zastępców"
+
+msgid "REAL ALERT"
+msgstr "PRAWDZIWY ALERT"
+
+msgid "Real alert"
+msgstr "Prawdziwy alert"
+
+msgid "Say whether this is an exercise or a real alert."
+msgstr "Wskaż, czy to ćwiczenie, czy prawdziwy alert."
+
+msgid "Scheduled task"
+msgstr "Zaplanowane zadanie"
+
+msgid "THIS IS AN EXERCISE. No real crisis is in progress; answer as you would in a real one."
+msgstr "TO JEST ĆWICZENIE. Nie trwa żaden prawdziwy kryzys; odpowiedz tak, jak w rzeczywistej sytuacji."
+
+msgid "The GLPI e-mail notifications are off: no e-mail will be sent. The alert will only appear in My GRC space; call the people by phone."
+msgstr "Powiadomienia e-mail GLPI są wyłączone: żaden e-mail nie zostanie wysłany. Alert pojawi się tylko w Mojej przestrzeni GRC; zadzwoń do tych osób."
+
+msgid "The alert could not be launched."
+msgstr "Nie udało się uruchomić alertu."
+
+msgid "The crisis room is closed: no alert can be launched any more."
+msgstr "Pokój kryzysowy jest zamknięty: nie można już uruchomić alertu."
+
+msgid "The deputies are called automatically by the GLPI scheduled task."
+msgstr "Zastępców wzywa automatycznie zaplanowane zadanie GLPI."
+
+msgid "The deputies are called when you click."
+msgstr "Zastępcy są wzywani po kliknięciu."
+
+msgid "The people ticked below will be told that a real crisis is in progress."
+msgstr "Osoby zaznaczone poniżej otrzymają informację, że trwa prawdziwy kryzys."
+
+msgid "The phone numbers are hidden: your profile cannot read the GLPI users."
+msgstr "Numery telefonów są ukryte: Twój profil nie może odczytywać użytkowników GLPI."
+
+msgid "This alert is over: no answer is expected any more."
+msgstr "Ten alert się zakończył: odpowiedź nie jest już oczekiwana."
+
+msgid "This page refreshes every 30 seconds."
+msgstr "Ta strona odświeża się co 30 sekund."
+
+msgid "Tick at least one person or group to alert."
+msgstr "Zaznacz co najmniej jedną osobę lub grupę do zaalarmowania."
+
+msgid "Tick the confirmation box to launch the alert."
+msgstr "Zaznacz pole potwierdzenia, aby uruchomić alert."
+
+#, php-format
+msgid "Time before the deputy: %d min."
+msgstr "Czas do wezwania zastępcy: %d min."
+
+msgid "Time left to confirm before the deputy (minutes)"
+msgstr "Czas na potwierdzenie przed wezwaniem zastępcy (minuty)"
+
+msgid "Time to answer"
+msgstr "Czas odpowiedzi"
+
+msgid "Unavailable"
+msgstr "Niedostępny"
+
+msgid "Use this template"
+msgstr "Użyj tego szablonu"
+
+msgid "Waiting for an answer"
+msgstr "Oczekiwanie na odpowiedź"
+
+msgid "You are not allowed to launch an alert here."
+msgstr "Nie masz uprawnień do uruchomienia alertu w tym miejscu."
+
+msgid "Your answer"
+msgstr "Twoja odpowiedź"
+
+msgid "Your answer could not be recorded: the alert may be over."
+msgstr "Nie udało się zapisać odpowiedzi: alert mógł się już zakończyć."
+
+msgid "Your answer is recorded."
+msgstr "Odpowiedź została zapisana."
+
+msgid "Crisis alert"
+msgid_plural "Crisis alerts"
+msgstr[0] "Alert kryzysowy"
+msgstr[1] "Alerty kryzysowe"
+msgstr[2] "Alertów kryzysowych"
+
+#, php-format
+msgid "%d person called."
+msgid_plural "%d people called."
+msgstr[0] "Wezwano %d osobę."
+msgstr[1] "Wezwano %d osoby."
+msgstr[2] "Wezwano %d osób."
+
+#, php-format
+msgid "%d person is left out: account disabled, or no GLPI profile in this entity."
+msgid_plural "%d people are left out: account disabled, or no GLPI profile in this entity."
+msgstr[0] "Pominięto %d osobę: konto wyłączone lub brak profilu GLPI w tej jednostce."
+msgstr[1] "Pominięto %d osoby: konto wyłączone lub brak profilu GLPI w tej jednostce."
+msgstr[2] "Pominięto %d osób: konto wyłączone lub brak profilu GLPI w tej jednostce."
+
+#, php-format
+msgid "%d recipient of the list is not visible to you."
+msgid_plural "%d recipients of the list are not visible to you."
+msgstr[0] "%d odbiorca z listy nie jest dla Ciebie widoczny."
+msgstr[1] "%d odbiorcy z listy nie są dla Ciebie widoczni."
+msgstr[2] "%d odbiorców z listy nie jest dla Ciebie widocznych."

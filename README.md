@@ -46,7 +46,7 @@ chaque échéance devient un ticket ou une notification pour la bonne personne.
 | Tenir plusieurs normes au même endroit | ISO 9001, ISO 14001, ISO 45001, TAPA et RGPD (traitements, AIPD, demandes des personnes, violations) à côté de l'ISO 27001 |
 | Arriver serein à l'audit | Preuves datées avec rappel, demandes de preuves aux équipes, accès auditeur limité dans le temps, contrôles de cohérence, pack de preuves ZIP, export OSCAL |
 | Informer la direction | Tableaux de bord RSSI et Direction, score de maturité, dossier de revue de direction en PDF et PowerPoint |
-| Réagir vite à un incident | Incident de sécurité ITIL avec délais NIS2, RGPD, DORA et CRA, cellule de crise, exercices, rapport post-incident |
+| Réagir vite à un incident | Incident de sécurité ITIL avec délais NIS2, RGPD, DORA, CRA et AI Act, cellule de crise, exercices, rapport post-incident |
 | Réduire l'exposition du parc | CVE des logiciels installés (NVD, KEV, EPSS, CERT-FR), un ticket par logiciel, délais de correction, couverture EDR et sauvegardes, revues des accès, matrice des flux |
 | Que chacun sache quoi faire | « Mon espace GRC » liste à chaque personne ce qui l'attend, triée par échéance |
 
@@ -63,6 +63,8 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   probabilité, impact, niveau de risque calculé, décision de traitement (accepter/mitiger/
   transférer/éviter), propriétaire, justification, date de revue ; matrice probabilité x impact
   administrable et cartographie interactive.
+- **Méthodes de cotation CVSS, OWASP et DREAD** : niveaux proposés sur votre matrice, calcul expliqué,
+  jamais appliqués sans votre accord.
 - **Registre de risques fournisseurs/tiers**, avec **questionnaire d'évaluation de sécurité**
   (score, contrats GLPI du fournisseur, preuves, ticket de réévaluation à l'échéance) et
   **veille de sécurité** (avis du CERT-FR qui citent le fournisseur, notification au propriétaire).
@@ -90,8 +92,11 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
 - **Référentiels NIS2** (directive (UE) 2022/2555) et **guide d'hygiène informatique de l'ANSSI**
   reliés à l'Annexe A.
 - **Référentiel DORA** (règlement (UE) 2022/2554, secteur financier), optionnel et désactivé par
-  défaut : exigences de 19 articles clés (5 à 45) résumées, reliées à l'Annexe A, références affichées sur les
+  défaut : exigences de 20 articles clés (5 à 45) résumées, reliées à l'Annexe A, références affichées sur les
   mesures et taux de conformité DORA.
+- **Programme de tests DORA** (issue #1893, articles 24 à 27) : tests annuels par fonction critique ou
+  importante, constats suivis en non-conformités, et cycle des TLPT pour les entités désignées, sous un
+  droit dédié.
 - **Vie privée ISO/IEC 27701:2025**, optionnel et désactivé par défaut : objectifs de l'Annexe A par
   rôle (responsable de traitement, sous-traitant, sécurité commune) résumés, reliés à l'Annexe A
   ISO 27001 et aux modules RGPD du plugin (registre, AIPD, demandes des personnes, incidents,
@@ -104,6 +109,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   mesures de l'Annexe A (A.2 à A.10) résumés et rassemblés par thème, reliés à l'Annexe A ISO 27001
   et aux modules du plugin (risques types d'IA, AIPD, registre, incidents, fournisseurs), références
   sur les mesures et taux de conformité ISO 42001. Complète ISO/IEC 27090 (sécurité de l'IA).
+- **Risques liés à l'IA ISO/IEC 23894:2023**, optionnel et désactivé par défaut : démarche en 23 articles
+  résumés et reliés à l'Annexe A ISO 27001, et grille par système d'IA qui relie les risques du registre à ce
+  qui peut les causer et à ce qu'ils peuvent toucher, sans second registre ni note calculée.
 - **Cartes de paiement PCI DSS v4.0.1**, optionnel et désactivé par défaut : les douze exigences
   principales résumées et rassemblées par objectif, reliées à l'Annexe A ISO 27001 et aux modules du
   plugin (flux réseau, hygiène des comptes, vulnérabilités, revues des accès, politiques,
@@ -115,11 +123,19 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
 - **AI Act (règlement (UE) 2024/1689)**, optionnel et désactivé par défaut : version consolidée du
   27/07/2026 (omnibus numérique 2026/1744 compris), obligations par rôle (toute organisation,
   déployeurs, fournisseurs de systèmes à haut risque) avec leur date d'application, reliées à
-  l'Annexe A ISO 27001 et aux modules du plugin, références sur les mesures et taux AI Act.
+  l'Annexe A ISO 27001 et aux modules du plugin, références sur les mesures et taux AI Act. Chaque
+  système d'IA à haut risque a son suivi : obligations du fournisseur et du déployeur avec état
+  justifié, responsable, échéance et preuve.
+- **Évaluations d'impact des systèmes d'IA (AI Act, article 27 ; ISO/IEC 42001)** : onglets de la fiche du
+  système, questions guidées, renvoi à l'AIPD au lieu de la recopier, conclusion choisie par la personne,
+  versions approuvées figées en PDF avec leur empreinte SHA-256, écarts signalés dans la cohérence.
 - **HDS v2.0 (Hébergeur de données de santé)**, optionnel et désactivé par défaut : les 31
   exigences du référentiel de certification (SMSI, clauses du contrat client, souveraineté des
   données), reliées à l'Annexe A ISO 27001 et aux modules du plugin, badges « HDS EXI n » sur les
   mesures et taux HDS.
+- **Programme CaRE (établissements de santé)**, optionnel et désactivé par défaut : prérequis et objectifs
+  des domaines 1, 1 bis et 2 suivis par entité, valeur atteinte face à la cible, preuves à réunir, liens
+  vers les écrans du plugin où elles existent déjà, dates officielles, rapport PDF et export CSV.
 - **MonServiceSécurisé (ANSSI), ETSI EN 319 401 et Secure Controls Framework**, optionnels et
   désactivés par défaut : les 135 mesures du référentiel MonServiceSécurisé v2 en 29 thèmes, les
   paragraphes 5 à 7 d'ETSI EN 319 401 V3.2.1 (prestataires de services de confiance) et les 34
@@ -130,6 +146,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   modèle téléchargeable, avec le rapport des lignes rejetées. Activable comme les autres, mesuré par
   les mesures de l'Annexe A citées, auto-évaluation par exigence ; une nouvelle version du fichier
   le met à jour sans perdre les statuts saisis.
+- **Modèles et jeux de données des systèmes d'IA (ISO/IEC 42001)** : provenance, licence, versions,
+  vérifications et validations conservées sans modification possible, contrôles de qualité et de biais, lien
+  vers le registre des traitements ; un même modèle ou jeu de données sert à plusieurs systèmes.
 - **Sécurité des systèmes d'IA (ISO/IEC 27090:2026)** : sections de la norme reliées à l'Annexe A,
   et risques types d'IA (services d'IA publics, injection de prompt, fuite de données, chaîne
   d'approvisionnement, empoisonnement, vol de modèle, systèmes non inventoriés) à importer dans le
@@ -153,6 +172,8 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   tableau de bord « couverture Wazuh ». Sans le plugin, rien ne change.
 - **Connecteur SentinelOne** (optionnel, lecture seule, voir « Connecteur SentinelOne » plus bas) :
   agents actifs et part des ordinateurs couverts comme preuve des mesures A.8.16 et A.8.7.
+- **Connecteur Trend Vision One** (optionnel, lecture seule) : alertes Workbench proposées comme
+  incidents de sécurité, postes rapprochés des ordinateurs et couverture en preuve des mêmes mesures.
 - Avec le plugin [Inventaire Docker](https://github.com/parime/glpi-docker-inventory) (optionnel,
   lecture seule) : services, stacks, nœuds et dernier import réussi de chaque connexion sur A.5.9 ;
   écarts de version et vulnérabilités Harbor des images sur A.8.8 ; configuration des services et
@@ -188,6 +209,10 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   - le plugin n'envoie rien à une autorité et ne change ni le statut, ni la priorité, ni
     l'attribution de l'incident. Le report au jour ouvré suivant prévu par DORA (règlement délégué
     2025/301, article 5.4) n'est pas appliqué : l'échéance affichée reste la plus prudente.
+- **Classification DORA guidée** (issue #1894), onglet de l'incident quand le référentiel DORA est
+  activé : questions simples, seuils du règlement délégué (UE) 2024/1772, proposition expliquée critère
+  par critère, décision motivée de la personne et historique ; contenu des notifications prérempli en
+  CSV et PDF (règlement d'exécution (UE) 2025/302). Rien n'est envoyé.
 - Chaque partie du module est activable/désactivable indépendamment (Configuration > Plugins).
 
 **Vulnérabilités et continuité**
@@ -217,7 +242,7 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   chronométrées, rapport d'exercice archivé comme preuve (A.5.29, A.5.30).
 - **Cellule de crise** sur un incident réel : plan de réponse, reprise des éléments touchés face à
   leur RTO, journal de crise et rapport.
-- **Rapport post-incident** en PDF (chronologie, notifications NIS2, RGPD, DORA et CRA tenues ou non, enseignements), archivé
+- **Rapport post-incident** en PDF (chronologie, notifications NIS2, RGPD, DORA, CRA et AI Act tenues ou non, enseignements), archivé
   comme preuve (A.5.27).
 
 **Pilotage**
@@ -292,9 +317,18 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   aux applications, actifs et fournisseurs GLPI et aux mesures de la SoA, avec ses écarts, une revue annuelle
   et un export PDF ou CSV pour l'autorité de contrôle. Droit dédié « Protection des données personnelles »
   (avec la lecture du droit général pour voir l'entrée dans le menu).
+- **Durées de conservation (RGPD, article 5.1.e)** : référentiel réglable sans plafond (jours, mois, années), jeu
+  de départ aux sources citées, lien avec les traitements, liste en lecture seule des tickets, comptes désactivés
+  et documents GLPI à échéance, exceptions justifiées (contentieux, gel légal). Rien n'est supprimé.
+- **Analyses d'intérêt légitime (RGPD, article 6.1.f)** : onglet de la fiche du traitement en trois étapes
+  (finalité, nécessité, mise en balance), avis du DPO, conclusion choisie par la personne, versions
+  approuvées figées en PDF avec leur empreinte SHA-256, écarts signalés dans le registre et la cohérence.
 - **Analyses d'impact (AIPD, RGPD article 35)** : une par traitement, figée une fois approuvée, et
   **demandes d'exercice des droits** (articles 15 à 22) avec leur délai de réponse ; même droit que le
   registre des traitements.
+- **Registre des communications de données à des tiers et aux autorités (ISO/IEC 27701)** : demande,
+  destinataire, fondement, données, décision et son auteur, personnes et client informés ou motif, onglet du
+  ticket d'origine, export PDF et CSV, durée de conservation réglable ; même droit, aucune conclusion juridique.
 - **Registre des violations de données personnelles (RGPD, article 33.5)** : chaque violation est
   documentée, notifiée ou non (faits, nature, personnes et données concernées, traitements touchés,
   conséquences, mesures), avec le délai de 72 h, la décision motivée de notifier ou non l'autorité de
@@ -535,6 +569,12 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   les articles 20 et 23 sont résumés. © Union européenne, https://eur-lex.europa.eu/ - réutilisation autorisée
   (décision 2011/833/UE de la Commission). Seule la version publiée au Journal officiel de l'UE
   fait foi. La correspondance avec l'Annexe A ISO 27001 est indicative et établie par ce projet.
+- **TISAX / VDA ISA** (référentiel facultatif) : questionnaire VDA ISA version 2027.1 du 30 septembre
+  2026, © ENX Association, publié par le VDA sous licence CC BY-ND 4.0
+  ([page officielle](https://enx.com/en-US/TISAX/ISA/)). Seuls les numéros des questions sont repris ;
+  les libellés courts et les correspondances (ISO 27001, ISO 27701, RGPD) sont écrits par ce projet,
+  sans lien avec l'ENX ni le VDA et sans leur approbation. Seul le questionnaire officiel fait foi.
+  TISAX est une marque déposée de l'ENX Association.
 - **NIS2 Portugal** (déclinaison facultative) : Decreto-Lei n.º 125/2025 du 4 décembre 2025
   ([Diário da República](https://diariodarepublica.pt/dr/detalhe/decreto-lei/125-2025-962603401),
   1.ª série, n.º 234), qui approuve le Regime Jurídico da Cibersegurança, et Regulamento
@@ -545,7 +585,7 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   références du QNRCS et correspondance indicative avec l'Annexe A ISO 27001. Traductions anglaise et
   française et correspondance avec NIS2 faites par ce projet. Seul le texte publié au Diário da
   República fait foi.
-- **Règlement (UE) 2022/2554 « DORA »** : intitulés de 19 articles clés (5 à 45) d'après les versions
+- **Règlement (UE) 2022/2554 « DORA »** : intitulés de 20 articles clés (5 à 45) d'après les versions
   officielles française, anglaise et italienne publiées sur
   [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) ; les exigences sont résumées par ce
   projet, pas reproduites. © Union européenne, https://eur-lex.europa.eu/ - réutilisation autorisée
@@ -557,6 +597,10 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   sont repris, résumés par ce projet. © Union européenne, https://eur-lex.europa.eu/ - réutilisation
   autorisée (décision 2011/833/UE de la Commission). Seule la version publiée au Journal officiel de
   l'UE fait foi.
+- **Classification et rapports d'incidents DORA** : règlement délégué (UE) 2024/1772 (critères et
+  seuils, résumés par ce projet) et règlement d'exécution (UE) 2025/302 (intitulés officiels des champs
+  des annexes I et III). © Union européenne, https://eur-lex.europa.eu/ - réutilisation autorisée
+  (décision 2011/833/UE de la Commission). Seule la version publiée au Journal officiel de l'UE fait foi.
 - **ISO/IEC 27701:2025** : norme protégée par le droit d'auteur (© ISO/IEC). Seuls les numéros
   des tables et des objectifs de l'Annexe A sont repris ; leur objet est résumé par ce projet et la
   correspondance avec l'Annexe A ISO 27001 est indicative. Ce projet n'est pas affilié à l'ISO ni à
@@ -569,6 +613,13 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   groupes de l'Annexe A sont repris ; thèmes et résumés sont rédigés par ce projet et la
   correspondance avec l'Annexe A ISO 27001 est indicative. Ce projet n'est pas affilié à l'ISO ni à
   la CEI : [iso.org](https://www.iso.org/standard/81230.html).
+- **IEC 62443-2-1:2024 et 62443-3-3:2013** (référentiel facultatif) : norme payante, © IEC et ISA. Seuls
+  les numéros officiels sont repris ; les libellés et la correspondance avec l'Annexe A ISO 27001 sont
+  écrits par ce projet, qui n'est affilié ni à l'IEC ni à l'ISA :
+  [webstore.iec.ch](https://webstore.iec.ch/publication/7033), [isa.org](https://www.isa.org/standard/isa-62443-2-1).
+- **ISO/IEC 23894:2023** : norme protégée par le droit d'auteur (© ISO/IEC). Seuls des numéros d'articles et
+  d'annexes sont repris ; intitulés, résumés et correspondances sont rédigés par ce projet. Ce projet n'est pas
+  affilié à l'ISO ni à la CEI : [iso.org](https://www.iso.org/standard/77304.html).
 - **PCI DSS v4.0.1** : standard protégé par le droit d'auteur (© PCI Security Standards Council).
   Seuls les numéros des douze exigences sont repris ; résumés et regroupement sont rédigés par ce
   projet et la correspondance avec l'Annexe A ISO 27001 est indicative. Ce projet n'est pas affilié
@@ -583,6 +634,13 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   approuvé par l'arrêté du 26 avril 2024, document public. Les numéros d'exigences sont les numéros
   officiels ; les exigences sont résumées par ce projet et la correspondance avec l'Annexe A ISO
   27001 est indicative. Seul le référentiel publié par l'ANS fait foi.
+- **Programme CaRE** (ministère de la Santé, Agence du numérique en santé) : arrêtés du 18 mars 2024, du
+  22 janvier 2025, du 3 juillet 2025, du 8 septembre 2025 et du 27 janvier 2026, lus au Journal officiel
+  dans les [données ouvertes de la DILA](https://www.data.gouv.fr/datasets/jorf-les-donnees-de-l-edition-lois-et-decrets-du-journal-officiel),
+  sous [Licence Ouverte / Open Licence (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), et
+  documents de l'ARS Normandie. Sont repris les codes, les valeurs cibles et les dates (vérifiés le 28
+  décembre 2026) ; les libellés, les preuves et les correspondances, indicatives, sont rédigés par ce
+  projet, que l'Agence n'approuve pas. Seuls les textes officiels font foi.
 - **MonServiceSécurisé** : référentiel de mesures (version 2) publié par l'ANSSI dans le code source
   du service ([github.com/betagouv/mon-service-securise](https://github.com/betagouv/mon-service-securise)),
   sous licence [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) ; mesures RGPD issues de la
@@ -608,6 +666,18 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   [Licence Ouverte / Open Licence (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
   La traduction anglaise et la correspondance avec l'Annexe A sont indicatives et établies par
   ce projet ; ce projet n'est ni affilié à l'ANSSI ni approuvé par elle.
+- **ENS, Esquema Nacional de Seguridad (Espagne)** : Real Decreto 311/2022, texte consolidé à caractère
+  informatif mis à jour le 6 novembre 2024
+  ([boe.es](https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191)). Basado en datos de la Agencia Estatal
+  Boletín Oficial del Estado. Sont repris les numéros des mesures et des renforts de l'Annexe II et les
+  niveaux où ils sont exigés ; les libellés et les correspondances, indicatives, sont rédigés par ce
+  projet, que l'Agence n'approuve ni ne parraine. Seul le texte publié au journal officiel fait foi.
+- **II 901 (systèmes sensibles et Diffusion Restreinte)** : instruction interministérielle
+  n° 901/SGDSN/ANSSI du 28 janvier 2015, lue dans la copie publiée par la
+  [direction générale de l'armement](https://armement.defense.gouv.fr/sites/default/files/2022-03/7.%20IGI%20901%20du%2028%2001%2015%20pour%20les%20SI%20sensibles_0.pdf).
+  Seuls les numéros d'article et les codes des règles sont repris ; les libellés et les
+  correspondances, indicatives, sont rédigés par ce projet, qui n'est ni affilié à l'ANSSI ni
+  approuvé par elle. Seul le texte officiel fait foi.
 - **ISO/IEC 27090:2026** (sécurité des systèmes d'IA) : document protégé par le droit d'auteur
   (© ISO/IEC 2026). Seuls ses numéros de section sont repris ; l'objet de chaque section, les
   risques types d'IA et la correspondance avec l'Annexe A ISO 27001 sont rédigés par ce projet,

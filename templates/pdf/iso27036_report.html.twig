@@ -1,0 +1,77 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1876 : déclaration d'applicabilité ISO/IEC 27036 et étapes par fournisseur (Iso27036Register::reportHtml()). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  {% for label, value in {
+    (__('Entity', 'grcmanager')): entity,
+    (__('Implementation rate', 'grcmanager')): summary.rate is null ? '-' : summary.rate ~ ' %',
+    (__('Implemented', 'grcmanager')): summary.done ~ ' / ' ~ summary.applicable,
+    (__('Not applicable', 'grcmanager')): summary.not_applicable,
+    (__('Overdue', 'grcmanager')): summary.overdue,
+  } %}
+    <tr><td>{{ label }}</td><td class="grcmanager-pdf-summary-number">{{ value }}</td></tr>
+  {% endfor %}
+</table>
+
+{% for theme in themes %}
+  <h2>{{ loop.index }}. {{ theme.name }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th style="width: 12%;">{{ __('Reference', 'grcmanager') }}</th>
+        <th>{{ __('Point to follow', 'grcmanager') }}</th>
+        <th style="width: 25%;">{{ __('Applicability', 'grcmanager') }}</th>
+        <th style="width: 14%;">{{ __('Implementation status', 'grcmanager') }}</th>
+        <th style="width: 14%;">{{ __('Owner', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for point in theme.points %}
+        <tr>
+          <td><strong>{{ point.reference }}</strong></td>
+          <td>{{ point.title }}</td>
+          <td>{{ point.applicability_label }}{% if point.justification %}<br>{{ point.justification }}{% endif %}</td>
+          <td>{{ point.status_label }}</td>
+          <td>{{ point.owner }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+
+{% if relationships.rows is not empty %}
+  <h2>{{ __('Where each supplier stands', 'grcmanager') }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th>{{ __('Supplier', 'grcmanager') }}</th>
+        {% for step in relationships.rows[0].steps %}<th>{{ step.reference }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in relationships.rows %}
+        <tr>
+          <td><strong>{{ row.name }}</strong></td>
+          {% for step in row.steps %}<td>{{ relationships.states[step.state].label }}</td>{% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+<p style="font-size: 8px; color: #6c757d;">{{ include('@grcmanager/_iso27036_source.html.twig', {sources: sources}, with_context: false) }}</p>

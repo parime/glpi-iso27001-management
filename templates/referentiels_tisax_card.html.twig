@@ -1,0 +1,56 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1870 : TISAX / VDA ISA, questions par chapitre (numéros officiels, libellés du projet),
+   correspondances indicatives et accès au registre. #}
+<div class="card mb-3" id="grcmanager-ref-tisax">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="card-title mb-0"><i class="ti ti-car me-1" aria-hidden="true"></i>{{ __('TISAX: VDA ISA questionnaire %s', 'grcmanager')|format(tisax.version) }}</h2>
+    {% if tisax.has_register %}
+      <a class="btn btn-primary btn-sm" href="{{ tisax.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the TISAX register', 'grcmanager') }}</a>
+    {% elseif tisax.can_configure %}
+      <a class="btn btn-primary btn-sm" href="{{ tisax.config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Choose the entities and modules', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <p class="text-muted">
+      {{ __('Self-assessment of the automotive industry. The labels below only help you find a question: the requirements are in the official questionnaire. The links to ISO 27001, ISO 27701 and the GDPR are indicative.', 'grcmanager') }}
+    </p>
+    {% for chapter in tisax.chapters %}
+      <details class="mb-2">
+        <summary class="fw-bold">{{ chapter.number }}. {{ chapter.name }} ({{ chapter.questions|length }})</summary>
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter mb-0">
+            <tbody>
+              {% for question in chapter.questions %}
+                <tr>
+                  <td class="text-nowrap">{{ question.code }}</td>
+                  <td>{{ question.title }}</td>
+                  <td>
+                    {% for ref in question.annex_a %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ ref }}</span>{% endfor %}
+                    {% for ref in question.iso27701 %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">ISO 27701 {{ ref }}</span>{% endfor %}
+                    {% for ref in question.gdpr %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ __('GDPR art. %s', 'grcmanager')|format(ref) }}</span>{% endfor %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+  <div class="card-footer text-muted small">
+    {{ include('@grcmanager/_tisax_source.html.twig', tisax, with_context: false) }}
+  </div>
+</div>

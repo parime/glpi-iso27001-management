@@ -32,6 +32,7 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
@@ -156,6 +157,9 @@ final class PilotageCards
                     $code,
                     SecNumCloudCatalogDefaults::PERSPECTIVE_PROVIDER
                 ) !== []],
+            // Issue #1878 : gestion des risques liés à l'IA, correspondance indicative de ce projet.
+            'ISO 23894'    => [FrameworkSelection::ISO23894, static fn (string $code): bool
+                => Iso23894CatalogDefaults::objectivesForControl($code) !== []],
         ];
     }
 

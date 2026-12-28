@@ -765,6 +765,12 @@ function plugin_grcmanager_post_itil_info_section(array $params): void
         'dora_enabled' => \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::isEnabled(
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection::DORA
         ),
+        // Issue #1894 : évaluation guidée du caractère majeur (onglet de l'incident).
+        'dora_tab_url' => $item->isNewItem() ? null : \GlpiPlugin\Grcmanager\TabLink::forItem(
+            PluginGrcmanagerSecurityIncident::class,
+            (int) $item->getID(),
+            \GlpiPlugin\Grcmanager\DoraClassification::class
+        ),
         'cra_enabled'  => \GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig::isEnabled(),
         // Issue #617 : critères d'incident important du règlement d'exécution (UE) 2024/2690 (articles 3 à 14).
         'nis2_2690_criteria' => \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::isEnabled(
@@ -772,6 +778,8 @@ function plugin_grcmanager_post_itil_info_section(array $params): void
         ) ? \GlpiPlugin\Grcmanager\Services\Incident\Nis2SignificantIncidentCriteria::describe() : null,
         'nis2_2690_source'   => \GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults::SOURCE_URL,
         'cra_types'    => PluginGrcmanagerSecurityIncident::getCraReportTypes(),
+        // Issue #1888 : incident grave d'un système d'IA (null : référentiel ou option désactivé).
+        'ai_act'      => \GlpiPlugin\Grcmanager\AiActIncident::sectionData($item),
         // Issue #620 : fiche du registre des violations (droit RGPD), ou proposition de l'y inscrire.
         'breach'      => \GlpiPlugin\Grcmanager\DataBreach::canView()
             ? \GlpiPlugin\Grcmanager\DataBreach::incidentLink($item) : null,
@@ -796,12 +804,16 @@ function plugin_grcmanager_purge_security_incident_links(CommonDBTM $item): void
         plugin_grcmanager_audit_purge($item);
     }
 
+    // Issue #1907 : un ticket supprimé définitivement emporte son exception de conservation.
+    \GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions::forgetItem($item);
     // Issue #375 : un incident ou un ticket supprimé définitivement n'est plus cité par le registre.
     \GlpiPlugin\Grcmanager\ProcessingActivity::forgetItem($item);
     // Issue #620 : la violation reste au registre, sans lien vers l'incident supprimé.
     \GlpiPlugin\Grcmanager\DataBreach::forgetIncident($item);
     // Issue #1507 (lot 6) : le retour client reste au registre, sans lien vers le ticket supprimé.
     \GlpiPlugin\Grcmanager\CustomerFeedback::forgetTicket($item);
+    // Issue #1899 : la communication de données reste au registre, sans lien vers le ticket supprimé.
+    \GlpiPlugin\Grcmanager\DataDisclosure::forgetTicket($item);
 
     $field = $item instanceof Ticket ? 'tickets_id' : 'plugin_grcmanager_securityincidents_id';
     if ($DB->tableExists(\GlpiPlugin\Grcmanager\SecurityIncidentTicket::TABLE)) {
@@ -926,6 +938,10 @@ function plugin_grcmanager_restricted_documents_where(array $params): array
 function plugin_grcmanager_forget_restricted_document(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\RestrictedDocument::forget($item);
+    // Issue #1907 : et son exception de conservation.
+    \GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions::forgetItem($item);
+    // Issue #1896 : ni une ressource de reprise d'un processus métier.
+    \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
     // Issue #1691 : un document confié reste au registre des biens confiés, sans lien.
     \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
 }
@@ -954,10 +970,14 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\ThreatModel::forgetItem($item);
     // Issue #622 : et sa fiche « usage autorisé ».
     \GlpiPlugin\Grcmanager\ApprovedApplication::forgetItem($item);
+    // Issue #1900 : et ses objectifs, arrêts et plan de capacité de service.
+    \GlpiPlugin\Grcmanager\ServiceAssurance::forgetItem($item);
     // Issue #1095 : et ses liens vers les risques généraux (fournisseurs, actifs).
     \GlpiPlugin\Grcmanager\Risk::forgetLinkedItem($item);
     // Issue #1329 : et les données métier qu'il stockait ou traitait (mêmes types d'éléments).
     \GlpiPlugin\Grcmanager\BusinessDataItem::forgetItem($item);
+    // Issue #1896 : ni une ressource de reprise d'un processus métier.
+    \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
     // Issue #1507 : et son plan d'étalonnage, ou son lien vers un élément de sortie non conforme.
     plugin_grcmanager_forget_quality_item($item);
 }
@@ -968,9 +988,31 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
  */
 function plugin_grcmanager_forget_user(CommonDBTM $item): void
 {
+    // Issue #1897 : ses réponses aux alertes de crise restent comptées, sans lien avec le compte.
+    \GlpiPlugin\Grcmanager\CrisisAlert::forgetUser((int) $item->getID());
     \GlpiPlugin\Grcmanager\PolicyConsultation::purgeUser((int) $item->getID());
+    // Issue #1907 : et son exception de conservation.
+    \GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions::forgetItem($item);
     // Issue #1823 : et ses téléchargements de documents notés (journal facultatif).
     \GlpiPlugin\Grcmanager\DocumentDownload::purgeUser((int) $item->getID());
+    // Issue #1896 : ni une ressource de reprise d'un processus métier.
+    \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
+}
+
+/**
+ * Issue #1896 : Hooks::ITEM_PURGE sur les groupes et les lieux (setup.php).
+ */
+function plugin_grcmanager_forget_recovery_resource(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
+}
+
+/**
+ * Issue #1889 : Hooks::ITEM_PURGE sur les systèmes d'IA (setup.php).
+ */
+function plugin_grcmanager_forget_ai_system(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\AiSystemImpact::forgetSystem((int) $item->getID());
 }
 
 /**
@@ -1001,12 +1043,24 @@ function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\CalibrationPlan::forgetAsset($item);
     \GlpiPlugin\Grcmanager\NonconformingOutput::forgetItem($item);
+    // Issue #1876 : les étapes ISO/IEC 27036 suivies pour un fournisseur partent avec lui.
+    \GlpiPlugin\Grcmanager\Iso27036Relationship::forgetSupplier($item);
     // Issue #1507 (lot 7) : et les évaluations qualité d'un fournisseur.
     \GlpiPlugin\Grcmanager\SupplierQualityEvaluation::forgetSupplier($item);
     // Issue #1813 : et sa qualification SecNumCloud.
     \GlpiPlugin\Grcmanager\SupplierSecNumCloud::forgetSupplier($item);
     // Issue #1691 : un bien confié reste au registre, sans lien vers l'élément ou le fournisseur.
     \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
+    // Issue #1867 : la criticité et les certifications d'un fournisseur partent avec lui.
+    \GlpiPlugin\Grcmanager\SupplierCriticality::forgetSupplier($item);
+}
+
+/**
+ * Issue #1878 : Hooks::PRE_ITEM_PURGE sur les systèmes d'IA (setup.php).
+ */
+function plugin_grcmanager_forget_ai_system_risks(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\AiSystemRisk::forgetSystem((int) $item->getID());
 }
 
 /**

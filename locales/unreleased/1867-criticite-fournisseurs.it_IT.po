@@ -1,0 +1,379 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\"%1$s\" of supplier %2$s is valid until %3$s."
+msgstr "\"%1$s\" del fornitore %2$s è valido fino al %3$s."
+
+msgid "%1$d of %2$d supplier(s) classified"
+msgstr "%1$d fornitore/i classificato/i su %2$d"
+
+msgid "%d overdue reassessment(s)"
+msgstr "%d rivalutazione/i in ritardo"
+
+msgid "%d reassessment date(s) updated."
+msgstr "%d data/e di rivalutazione aggiornata/e."
+
+msgid "%d supplier(s) with documents to request"
+msgstr "%d fornitore/i con documenti da richiedere"
+
+msgid "A ticket is opened %d days before this date. A new date allows a new reminder."
+msgstr "Un ticket viene aperto %d giorni prima di questa data. Una nuova data consente un nuovo promemoria."
+
+msgid "Access to the information system"
+msgstr "Accesso al sistema informativo"
+
+msgid "Add a document"
+msgstr "Aggiungere un documento"
+
+msgid "Administrator access or hosting of the system"
+msgstr "Accesso amministratore o hosting del sistema"
+
+msgid "Answer every criterion that no register provides."
+msgstr "Rispondete a ogni criterio che nessun registro fornisce."
+
+msgid "Apply to the ticked risks"
+msgstr "Applicare ai rischi selezionati"
+
+msgid "As written on the document: sites, activities and services covered."
+msgstr "Come riportato nel documento: sedi, attività e servizi coperti."
+
+msgid "Ask the supplier for the new document, check that its scope still covers the service you buy, then record it with its new validity date."
+msgstr "Chiedete al fornitore il nuovo documento, verificate che il suo ambito copra ancora il servizio acquistato, poi registratelo con la nuova data di validità."
+
+msgid "Calculated from the answers"
+msgstr "Calcolato dalle risposte"
+
+msgid "Calculated score"
+msgstr "Punteggio calcolato"
+
+msgid "Calculated tier: %s"
+msgstr "Livello calcolato: %s"
+
+msgid "Certificate or report number"
+msgstr "Numero del certificato o del rapporto"
+
+msgid "Certificates, SOC 2 report, security assurance plan and insurance of this supplier. Check that their scope covers the service you buy. A ticket is opened %d days before a document expires."
+msgstr "Certificati, rapporto SOC 2, piano di garanzia della sicurezza e assicurazione di questo fornitore. Verificate che il loro ambito copra il servizio acquistato. Un ticket viene aperto %d giorni prima della scadenza di un documento."
+
+msgid "Certification body, auditor or insurer."
+msgstr "Organismo di certificazione, revisore o assicuratore."
+
+msgid "Certifications and security documents"
+msgstr "Certificazioni e documenti di sicurezza"
+
+msgid "Change the answers or the tier"
+msgstr "Modificare le risposte o il livello"
+
+msgid "Choose an answer"
+msgstr "Scegliete una risposta"
+
+msgid "Choose the type of document."
+msgstr "Scegliete il tipo di documento."
+
+msgid "Classify the suppliers not classified yet from their Security tab, then handle the overdue reassessments and the documents to request. No date and no tier changes without your action."
+msgstr "Classificate i fornitori non ancora classificati dalla loro scheda Sicurezza, poi gestite le rivalutazioni in ritardo e i documenti da richiedere. Nessuna data e nessun livello cambia senza la vostra azione."
+
+msgid "Classify this supplier"
+msgstr "Classificare questo fornitore"
+
+msgid "Compare the scope with the service you buy: a scope that does not cover it is reported as a gap."
+msgstr "Confrontate l'ambito con il servizio acquistato: un ambito che non lo copre è segnalato come scostamento."
+
+msgid "Confidential or personal data"
+msgstr "Dati riservati o personali"
+
+msgid "Country with an adequacy decision"
+msgstr "Paese con decisione di adeguatezza"
+
+msgid "Coverage of the service"
+msgstr "Copertura del servizio"
+
+msgid "Criticality of the business processes supported"
+msgstr "Criticità dei processi aziendali supportati"
+
+msgid "Criticality of the supplier saved."
+msgstr "Criticità del fornitore salvata."
+
+msgid "Data entrusted to the supplier"
+msgstr "Dati affidati al fornitore"
+
+msgid "Documents to request"
+msgstr "Documenti da richiedere"
+
+msgid "Ease of replacing the supplier"
+msgstr "Facilità di sostituzione del fornitore"
+
+msgid "Easily replaced"
+msgstr "Facilmente sostituibile"
+
+msgid "European Economic Area only"
+msgstr "Solo Spazio economico europeo"
+
+msgid "From a score of (%)"
+msgstr "A partire da un punteggio di (%)"
+
+msgid "From the register: %s"
+msgstr "Dal registro: %s"
+
+msgid "From the register: nothing recorded"
+msgstr "Dal registro: nulla di registrato"
+
+msgid "Give the name of the certification."
+msgstr "Indicate il nome della certificazione."
+
+msgid "Give the reason for the manually set tier."
+msgstr "Indicate il motivo del livello impostato manualmente."
+
+msgid "HDS (French health data hosting)"
+msgstr "HDS (hosting di dati sanitari in Francia)"
+
+msgid "Inherent criticality"
+msgstr "Criticità intrinseca"
+
+msgid "Inherent criticality of suppliers"
+msgstr "Criticità intrinseca dei fornitori"
+
+msgid "Insurance certificate"
+msgstr "Certificato di assicurazione"
+
+msgid "Internal data or business contact details"
+msgstr "Dati interni o recapiti professionali"
+
+msgid "Interruption with critical impact"
+msgstr "Interruzione con impatto critico"
+
+msgid "Interruption with limited impact"
+msgstr "Interruzione con impatto limitato"
+
+msgid "Interruption with negligible impact"
+msgstr "Interruzione con impatto trascurabile"
+
+msgid "Interruption with serious impact"
+msgstr "Interruzione con impatto grave"
+
+msgid "Issue date"
+msgstr "Data di rilascio"
+
+msgid "Issuer"
+msgstr "Ente emittente"
+
+msgid "Location of the data and processing"
+msgstr "Ubicazione dei dati e dei trattamenti"
+
+msgid "Long and costly to replace"
+msgstr "Sostituzione lunga e costosa"
+
+msgid "Long or poorly known chain"
+msgstr "Catena lunga o poco conosciuta"
+
+msgid "Managed in the SecNumCloud qualification box"
+msgstr "Gestita nel riquadro della qualificazione SecNumCloud"
+
+msgid "Next reassessment"
+msgstr "Prossima rivalutazione"
+
+msgid "No access"
+msgstr "Nessun accesso"
+
+msgid "No confidential or personal data"
+msgstr "Nessun dato riservato o personale"
+
+msgid "No document recorded for this supplier yet."
+msgstr "Nessun documento ancora registrato per questo fornitore."
+
+msgid "No file attached"
+msgstr "Nessun file allegato"
+
+msgid "No realistic alternative"
+msgstr "Nessuna alternativa realistica"
+
+msgid "No sub-processor"
+msgstr "Nessun sub-responsabile"
+
+msgid "No supplier classified yet"
+msgstr "Nessun fornitore ancora classificato"
+
+msgid "No supplier here yet. Open a supplier, then its Security tab, to classify it."
+msgstr "Ancora nessun fornitore. Aprite un fornitore, poi la sua scheda Sicurezza, per classificarlo."
+
+msgid "Occasional, supervised access"
+msgstr "Accesso occasionale e supervisionato"
+
+msgid "Once saved, attach the file in the Documents tab."
+msgstr "Dopo il salvataggio, allegate il file nella scheda Documenti."
+
+msgid "One known sub-processor"
+msgstr "Un sub-responsabile noto"
+
+msgid "One of the dates is not valid."
+msgstr "Una delle date non è valida."
+
+msgid "Open the document record"
+msgstr "Aprire la scheda del documento"
+
+msgid "Open the list"
+msgstr "Aprire l'elenco"
+
+msgid "Other certification"
+msgstr "Altra certificazione"
+
+msgid "Outside the EEA, strictly limited transfers"
+msgstr "Fuori dal SEE, trasferimenti strettamente limitati"
+
+msgid "Outside the EEA, without an adequacy decision"
+msgstr "Fuori dal SEE, senza decisione di adeguatezza"
+
+msgid "Overdue reassessments"
+msgstr "Rivalutazioni in ritardo"
+
+msgid "Permanent user access"
+msgstr "Accesso utente permanente"
+
+msgid "Proposed for the tier \"%s\" of this supplier; you can choose another one."
+msgstr "Proposto per il livello \"%s\" di questo fornitore; potete sceglierne un altro."
+
+msgid "Proposed questionnaire"
+msgstr "Questionario proposto"
+
+msgid "Purchased service"
+msgstr "Servizio acquistato"
+
+msgid "Purchased service: %s"
+msgstr "Servizio acquistato: %s"
+
+msgid "Ranks your suppliers by inherent criticality: what they could cost you before any evaluation. The tier sets the questionnaire, the documents to ask for and how often to reassess."
+msgstr "Classifica i fornitori per criticità intrinseca: quanto potrebbero costarvi prima di ogni valutazione. Il livello determina il questionario, i documenti da richiedere e la frequenza di rivalutazione."
+
+msgid "Reason for the manual tier"
+msgstr "Motivo del livello manuale"
+
+msgid "Reason for the manual tier:"
+msgstr "Motivo del livello manuale:"
+
+msgid "Reassess every (months)"
+msgstr "Rivalutare ogni (mesi)"
+
+msgid "Reassessment dates proposed by the tier. The current dates stay until you apply them."
+msgstr "Date di rivalutazione proposte dal livello. Le date attuali restano finché non le applicate."
+
+msgid "Reassessment frequency"
+msgstr "Frequenza di rivalutazione"
+
+msgid "Renew \"%1$s\" of supplier %2$s"
+msgstr "Rinnovare \"%1$s\" del fornitore %2$s"
+
+msgid "Replaced within a few months"
+msgstr "Sostituibile in alcuni mesi"
+
+msgid "Required documents"
+msgstr "Documenti richiesti"
+
+msgid "Required for a tier set manually. Your name and the date are recorded."
+msgstr "Obbligatorio per un livello impostato manualmente. Il vostro nome e la data vengono registrati."
+
+msgid "Required for another certification, optional otherwise."
+msgstr "Obbligatorio per un'altra certificazione, altrimenti facoltativo."
+
+msgid "Requirements of each tier"
+msgstr "Requisiti di ogni livello"
+
+msgid "SOC 2 report"
+msgstr "Rapporto SOC 2"
+
+msgid "Scope gap"
+msgstr "Scostamento di ambito"
+
+msgid "Scope to be checked"
+msgstr "Ambito da verificare"
+
+msgid "Security assurance plan"
+msgstr "Piano di garanzia della sicurezza"
+
+msgid "Security certificate"
+msgstr "Certificato di sicurezza"
+
+msgid "Sensitive data (health, bank details...) or large volumes"
+msgstr "Dati sensibili (salute, bancari...) o grandi volumi"
+
+msgid "Set manually"
+msgstr "Impostato manualmente"
+
+msgid "Set manually: %s"
+msgstr "Impostato manualmente: %s"
+
+msgid "Set the rubric"
+msgstr "Impostare la griglia"
+
+msgid "Settings not saved: the thresholds must decrease from Critical to Medium."
+msgstr "Impostazioni non salvate: le soglie devono decrescere da Critico a Medio."
+
+msgid "Several known sub-processors"
+msgstr "Più sub-responsabili noti"
+
+msgid "Sub-processing"
+msgstr "Subappalto del trattamento"
+
+msgid "Suppliers by tier"
+msgstr "Fornitori per livello"
+
+msgid "Suppliers ranked by inherent criticality, overdue reassessments and documents to request."
+msgstr "Fornitori classificati per criticità intrinseca, rivalutazioni in ritardo e documenti da richiedere."
+
+msgid "Taken from the business impact analysis of the processes linked to this supplier."
+msgstr "Ripreso dall'analisi di impatto sul business dei processi collegati a questo fornitore."
+
+msgid "Taken from the sub-processors of this supplier."
+msgstr "Ripreso dai sub-responsabili di questo fornitore."
+
+msgid "The end of validity must come after the issue date."
+msgstr "La fine della validità deve seguire la data di rilascio."
+
+msgid "The rubric or a register has changed: the calculated tier would now be \"%s\". Nothing changes until you save."
+msgstr "La griglia o un registro è cambiato: il livello calcolato sarebbe ora \"%s\". Nulla cambia finché non salvate."
+
+msgid "The scope covers only part of the service"
+msgstr "L'ambito copre solo una parte del servizio"
+
+msgid "The scope covers the purchased service"
+msgstr "L'ambito copre il servizio acquistato"
+
+msgid "The scope does not cover the service"
+msgstr "L'ambito non copre il servizio"
+
+msgid "Tier"
+msgstr "Livello"
+
+msgid "To recalculate"
+msgstr "Da ricalcolare"
+
+msgid "Type of document"
+msgstr "Tipo di documento"
+
+msgid "Unknown: left out of the calculation. Choose an answer for a reliable tier."
+msgstr "Sconosciuto: escluso dal calcolo. Scegliete una risposta per un livello affidabile."
+
+msgid "Weight of each criterion (0 = ignored)"
+msgstr "Peso di ogni criterio (0 = ignorato)"
+
+msgid "Weights of the criteria, thresholds of the tiers and requirements of each tier. Changing them does not reclassify any supplier and does not move any date: the Security tab of each supplier shows the new tier, to be saved."
+msgstr "Pesi dei criteri, soglie dei livelli e requisiti di ogni livello. Modificarli non riclassifica alcun fornitore e non sposta alcuna data: la scheda Sicurezza di ogni fornitore mostra il nuovo livello, da salvare."
+
+msgid "What this supplier could cost you, before any evaluation. The tier sets the questionnaire to send, the documents to ask for and how often to reassess."
+msgstr "Quanto questo fornitore potrebbe costarvi, prima di ogni valutazione. Il livello determina il questionario da inviare, i documenti da richiedere e la frequenza di rivalutazione."
+
+msgid "Your choice"
+msgstr "A scelta"
+
+msgid "no date"
+msgstr "nessuna data"
+
+msgid "Supplier certification"
+msgid_plural "Supplier certifications"
+msgstr[0] "Certificazione del fornitore"
+msgstr[1] "Certificazioni dei fornitori"
+
+msgctxt "supplier document"
+msgid "Missing"
+msgstr "Mancante"

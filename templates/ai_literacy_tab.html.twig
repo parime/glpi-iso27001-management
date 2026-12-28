@@ -1,0 +1,170 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1891 : onglet « Formation des utilisateurs » d'un système d'IA (AiSystemLiteracy::view()) :
+   groupes et formations attendues, taux, puis personnes à former (noms seulement avec les droits). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+{% import '@grcmanager/_ai_literacy_macros.html.twig' as literacy_macros %}
+<div class="container-fluid" id="grc-ai-literacy">
+   <div class="alert alert-info py-2 mb-3">
+      <i class="ti ti-help-circle me-1" aria-hidden="true"></i>
+      <div>
+         <strong>{{ __('What is this tab for?', 'grcmanager') }}</strong>
+         {{ __('It shows whether the people who use this AI system were trained. Choose their groups and the trainings they should follow: the rate is read from the training register. The AI Act (article 4) asks providers and deployers to take measures that support AI literacy, without setting a level: this tab gives facts, it does not say whether you comply.', 'grcmanager') }}
+         <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Regulation (EU) 2024/1689 on EUR-Lex', 'grcmanager') }}</a>
+      </div>
+   </div>
+
+   <div class="card mb-3" id="grc-ai-literacy-summary">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+         <h2 class="card-title h3 mb-0"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Trained people', 'grcmanager') }}</h2>
+         {{ literacy_macros.badge(status) }}
+      </div>
+      <div class="card-body">
+         {% if summary.total > 0 and training_count > 0 %}
+            <p class="fs-3 mb-2">{{ literacy_macros.counts(summary) }}</p>
+         {% endif %}
+         <dl class="row mb-0">
+            {% for role, label in role_labels %}
+               <dt class="col-sm-3">{{ role == 'user' ? __('User groups', 'grcmanager') : __('Operator groups', 'grcmanager') }}</dt>
+               <dd class="col-sm-9">{{ groups[role] is empty ? __('None') : groups[role]|join(', ') }}</dd>
+            {% endfor %}
+            {% if not see_trainings %}
+               <dt class="col-sm-3">{{ __('Expected trainings', 'grcmanager') }}</dt>
+               <dd class="col-sm-9">{{ training_count }}</dd>
+            {% endif %}
+         </dl>
+         {% if trainings is not empty %}
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter mt-2 mb-0">
+                  <thead>
+                     <tr>
+                        <th scope="col">{{ __('Expected training', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Trained people', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Not registered', 'grcmanager') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for training in trainings %}
+                        <tr>
+                           <td>{% if training.url %}<a href="{{ training.url }}">{{ training.title }}</a>{% else %}{{ training.title }}{% endif %}</td>
+                           <td>{{ literacy_macros.counts(training.summary) }}</td>
+                           <td>
+                              {% if training.to_enrol > 0 %}
+                                 <form method="post" action="{{ action }}">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                                    <input type="hidden" name="systems_id" value="{{ system_id }}">
+                                    <input type="hidden" name="trainings_id" value="{{ training.id }}">
+                                    <button type="submit" name="enrol" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-user-plus me-1" aria-hidden="true"></i>{{ _n('Register %d person', 'Register %d people', training.to_enrol, 'grcmanager')|format(training.to_enrol) }}</button>
+                                 </form>
+                              {% else %}-{% endif %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            <p class="form-hint mt-2 mb-0">{{ __('Once registered, people see the training in My GRC space. Open the training to start a cycle: its programme then sends the reminders.', 'grcmanager') }}</p>
+         {% endif %}
+      </div>
+   </div>
+
+   {% if see_names %}
+      <div class="card mb-3" id="grc-ai-literacy-people">
+         <div class="card-header d-flex flex-wrap align-items-center gap-2">
+            <h2 class="card-title h3 mb-0"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ __('People still to train', 'grcmanager') }}</h2>
+            {% if people.rows is not empty %}
+               <a class="btn btn-sm btn-outline-secondary ms-auto" href="{{ export_url }}"><i class="ti ti-download me-1" aria-hidden="true"></i>{{ __('Export to CSV', 'grcmanager') }}</a>
+            {% endif %}
+         </div>
+         <div class="card-body">
+            {% if people.total == 0 %}
+               <p class="text-muted mb-0">{{ __('Nobody to train with the groups and trainings chosen.', 'grcmanager') }}</p>
+            {% endif %}
+            {% if people.rows is not empty %}
+               <div class="table-responsive">
+                  <table class="table table-sm table-vcenter mb-0">
+                     <thead>
+                        <tr>
+                           <th scope="col">{{ __('Person', 'grcmanager') }}</th>
+                           <th scope="col">{{ __('Role', 'grcmanager') }}</th>
+                           <th scope="col">{{ __('Trainings to follow', 'grcmanager') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for person in people.rows|slice(0, people_limit) %}
+                           <tr>
+                              <td>{{ person.name }}</td>
+                              <td>{{ person.roles|join(', ') }}</td>
+                              <td>
+                                 {% for state in person.states %}
+                                    <div>{{ state.title }} {{ literacy_macros.badge(state) }}</div>
+                                 {% endfor %}
+                              </td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            {% endif %}
+            {% if people.rows|length > people_limit %}
+               <p class="text-muted mt-2 mb-0">{{ __('Only the first %d people are shown: the CSV export contains them all.', 'grcmanager')|format(people_limit) }}</p>
+            {% endif %}
+            {% if people.hidden > 0 %}
+               <p class="text-muted mt-2 mb-0"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ _n('%d person outside your entities is counted but not named.', '%d people outside your entities are counted but not named.', people.hidden, 'grcmanager')|format(people.hidden) }}</p>
+            {% endif %}
+         </div>
+      </div>
+   {% else %}
+      <p class="text-muted" id="grc-ai-literacy-no-names"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Names are shown only to people who may read the trainings and their results by name.', 'grcmanager') }}</p>
+   {% endif %}
+
+   {% if can_edit %}
+      <div class="card" id="grc-ai-literacy-settings">
+         <div class="card-header">
+            <h2 class="card-title h3 mb-0"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Who uses the system and which trainings are expected', 'grcmanager') }}</h2>
+         </div>
+         <div class="card-body">
+            <form method="post" action="{{ action }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+               <input type="hidden" name="systems_id" value="{{ system_id }}">
+               <div class="row">
+                  {{ fields.dropdownField('Group', 'groups_user', groups.user|keys, __('User groups', 'grcmanager'), {
+                     'multiple': true,
+                     'entity': entity,
+                     'full_width': true,
+                     'add_field_html': hints.hint(__('People who use the system in their work. Only the direct members of a group are counted: also choose its sub-groups if needed.', 'grcmanager')),
+                  }) }}
+                  {{ fields.dropdownField('Group', 'groups_operator', groups.operator|keys, __('Operator groups', 'grcmanager'), {
+                     'multiple': true,
+                     'entity': entity,
+                     'full_width': true,
+                     'add_field_html': hints.hint(__('People who run or supervise the system: administration, settings, human oversight.', 'grcmanager')),
+                  }) }}
+                  {% if see_trainings %}
+                     {{ fields.dropdownArrayField('trainings', null, choices, __('Expected trainings', 'grcmanager'), {
+                        'multiple': true,
+                        'values': training_values,
+                        'full_width': true,
+                        'add_field_html': hints.hint(__('Trainings of the register. A session of the training counts as the training.', 'grcmanager')),
+                     }) }}
+                  {% endif %}
+               </div>
+               <button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+            </form>
+         </div>
+      </div>
+   {% endif %}
+</div>

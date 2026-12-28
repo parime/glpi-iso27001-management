@@ -1,0 +1,24 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1899 : cadre de preuve des communications de données sur la mesure A.5.34. Reçoit « evidence »
+   (DataDisclosure::evidence()), affiché par control_form.html.twig avec le seul droit du registre. #}
+<div id="grc-data-disclosure-evidence">
+   <span class="badge bg-blue-subtle text-blue-emphasis me-1"><i class="ti ti-file-export me-1" aria-hidden="true"></i>{{ __('Entries in the register: %d', 'grcmanager')|format(evidence.total) }}</span>
+   <span class="badge bg-green-subtle text-green-emphasis me-1"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Data disclosed: %d', 'grcmanager')|format(evidence.disclosed) }}</span>
+   <span class="badge {{ evidence.pending > 0 ? 'bg-orange-subtle text-orange-emphasis' : 'bg-green-subtle text-green-emphasis' }} me-1"><i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('Decisions pending: %d', 'grcmanager')|format(evidence.pending) }}</span>
+   <span class="badge {{ evidence.to_inform > 0 ? 'bg-orange-subtle text-orange-emphasis' : 'bg-green-subtle text-green-emphasis' }} me-1"><i class="ti ti-mail me-1" aria-hidden="true"></i>{{ __('Information to be decided: %d', 'grcmanager')|format(evidence.to_inform) }}</span>
+   <span class="small text-muted me-2">{{ __('Computed on %s', 'grcmanager')|format(evidence.date) }}</span>
+   <a href="{{ evidence.url }}" class="text-decoration-underline">{{ __('View the details', 'grcmanager') }}</a>
+</div>

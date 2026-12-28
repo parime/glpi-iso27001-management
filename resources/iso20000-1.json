@@ -231,7 +231,9 @@
         "group": "8.3",
         "annex_a": [],
         "modules": [],
-        "evidence": [],
+        "evidence": [
+            "service_reviews"
+        ],
         "fr": "Suivre la satisfaction des clients, leurs réclamations et l'évolution de leurs besoins.",
         "en": "Follow customer satisfaction, complaints and changing needs."
     },
@@ -240,7 +242,8 @@
         "annex_a": [],
         "modules": [],
         "evidence": [
-            "service_levels"
+            "service_levels",
+            "service_agreements"
         ],
         "fr": "Convenir des niveaux de service avec les clients, les mesurer et en rendre compte.",
         "en": "Agree service levels with customers, measure them and report on them."
@@ -281,7 +284,9 @@
             "A.8.6"
         ],
         "modules": [],
-        "evidence": [],
+        "evidence": [
+            "capacity"
+        ],
         "fr": "Prévoir les capacités humaines, techniques et financières qui tiennent les niveaux de service.",
         "en": "Plan the human, technical and financial capacity that keeps the service levels."
     },
@@ -361,7 +366,9 @@
             "A.8.14"
         ],
         "modules": [],
-        "evidence": [],
+        "evidence": [
+            "availability"
+        ],
         "fr": "Fixer des objectifs de disponibilité des services, les mesurer et réagir aux écarts.",
         "en": "Set service availability targets, measure them and act on the gaps."
     },
@@ -428,7 +435,9 @@
         "group": "9",
         "annex_a": [],
         "modules": [],
-        "evidence": [],
+        "evidence": [
+            "service_reports"
+        ],
         "fr": "Rendre compte régulièrement de la performance des services aux parties intéressées.",
         "en": "Report regularly on service performance to the interested parties."
     },

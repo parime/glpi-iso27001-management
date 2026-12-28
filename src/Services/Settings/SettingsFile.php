@@ -88,6 +88,7 @@ final class SettingsFile
         '/^dashboard_seeded_/',
         '/^park_cna_search_/',
         '/^frameworks_(known|families)$/',
+        '/^channel_notification_ids$/',
     ];
 
     /** Nom d'un secret, en plus des clés déclarées à GLPI (SECURED_CONFIGS). */

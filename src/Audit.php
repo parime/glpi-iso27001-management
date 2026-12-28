@@ -158,6 +158,10 @@ class Audit extends AuditBase
         if (!AuditProgramme::allowsUpdate($this, $input)) {
             return false;
         }
+        // Issue #1905 : option, pas de clôture tant que des feuilles de travail ne sont pas validées.
+        if (!AuditWorksheetReview::allowsUpdate($this, $input)) {
+            return false;
+        }
 
         return $this->normalizeInput($input);
     }

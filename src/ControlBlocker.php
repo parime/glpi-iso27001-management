@@ -565,6 +565,8 @@ class ControlBlocker extends CommonGLPI
             'ESET PROTECT' => [\GlpiPlugin\Grcmanager\EsetProtectAlert::coverage(), null],
             // Issue #850 : postes vus récemment par la console CrowdStrike Falcon.
             'CrowdStrike Falcon' => [\GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert::coverage(), null],
+            // Issue #1918 : protection vue récemment par Trend Vision One.
+            TrendVisionOneAlert::VENDOR => [TrendVisionOneAlert::coverage(), null],
         ];
         foreach ($sources as $tool => [$coverage, $url]) {
             if ($coverage === null || (int) $coverage['computers'] <= 0) {

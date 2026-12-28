@@ -1,0 +1,108 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1903 : fiche d'une analyse de risque ciblée de PCI DSS : état, champs, l'approbation est un
+   formulaire à part, sous la fiche (pci_tra_approval.html.twig). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if summary %}
+      <div class="col-12 mb-3" id="grc-pci-tra-summary">
+         <span class="badge {{ summary.state.class }} me-1"><i class="ti {{ summary.state.icon }} me-1" aria-hidden="true"></i>{{ summary.state.label }}</span>
+         {% if summary.approved_by %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ __('Approved by %1$s on %2$s', 'grcmanager')|format(summary.approved_by, summary.approved_on) }}</span>
+         {% endif %}
+         <a class="text-decoration-underline ms-1" href="{{ pdf_url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('PDF for the assessor', 'grcmanager') }}</a>
+         {% if summary.missing is not empty %}
+            <div class="text-muted mt-1">{{ __('To complete: %s', 'grcmanager')|format(summary.missing|join(', ')) }}</div>
+         {% endif %}
+      </div>
+   {% endif %}
+
+   {% if customized %}
+      <input type="hidden" name="tra_type" value="customized">
+      {{ fields.textField('requirement', item.fields['requirement'], __('PCI DSS requirement', 'grcmanager'), {
+         'required': true,
+         'add_field_html': hints.hint(__('Number of the requirement you meet with your own control, for example 8.3.6. Check in the standard that the customized approach is allowed for it.', 'grcmanager')),
+      }) }}
+   {% else %}
+      {{ fields.dropdownArrayField('requirement', item.fields['requirement'], requirements, __('PCI DSS requirement', 'grcmanager'), {
+         'required': true,
+         'display_emptychoice': true,
+         'add_field_html': exemption ? hints.hint(exemption) : '',
+      }) }}
+      {{ fields.dropdownArrayField('tra_type', item.fields['tra_type'], types, __('Type of analysis', 'grcmanager'), {
+         'add_field_html': hints.hint(__('When no analysis is needed, only the justification is expected.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.textField('name', item.fields['name'], __('Name'), {'required': true}) }}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Owner', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(__('Reminded of the yearly review in "My GRC space".', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h3 class="h4 mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Risk', 'grcmanager') }}</h3>
+   </div>
+   {{ fields.textareaField('assets', item.fields['assets'], __('Assets or processes protected', 'grcmanager'), {
+      'add_field_html': hints.hint(__('What the control protects: payment servers, logs, terminals, passwords...', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('threats', item.fields['threats'], __('Threats', 'grcmanager'), {
+      'add_field_html': hints.hint(__('What the control protects against: malware, intruder, tampered terminal...', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('likelihood_factors', item.fields['likelihood_factors'], __('What makes the threat more or less likely', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Internet exposure, staff turnover, past incidents, other controls in place...', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('impact_factors', item.fields['impact_factors'], __('What makes the impact higher or lower', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Number of cards handled, critical system, time needed to notice...', 'grcmanager')),
+   }) }}
+   {% if show_risks %}
+      {{ fields.dropdownArrayField('plugin_grcmanager_risks_id', item.fields['plugin_grcmanager_risks_id'], risks, __('Risk of the register', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Optional: the risk of your register that this analysis details.', 'grcmanager')),
+      }) }}
+   {% elseif risk %}
+      {{ fields.htmlField('', risk.name|e, __('Risk of the register', 'grcmanager')) }}
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h3 class="h4 mb-0"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Decision', 'grcmanager') }}</h3>
+   </div>
+   {% if customized %}
+      {{ fields.textareaField('customized_control', item.fields['customized_control'], __('Customized control and its tests', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('What you do instead, who does it, how you check that it works. Attach the controls matrix and the test results in the Documents tab.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.textField('decision', item.fields['decision'], __('Frequency or method chosen', 'grcmanager'), {
+      'add_field_html': hints.hint(__('For example: every month.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Why this choice keeps the risk low enough, or why no analysis is needed.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('analysis_date', item.fields['analysis_date'], __('Date of the analysis or of its last review', 'grcmanager')) }}
+   {{ fields.dateField('next_review_date', item.fields['next_review_date'], __('Next review', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Twelve months after the analysis at the latest.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id_approver', item.fields['users_id_approver'], __('Approver', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(customized
+         ? __('A member of senior management. Must be able to open this page.', 'grcmanager')
+         : __('Optional. Must be able to open this page.', 'grcmanager')),
+   }) }}
+{% endblock %}

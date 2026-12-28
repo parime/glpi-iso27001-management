@@ -23,8 +23,10 @@ use Config;
 use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Services\AiSystem\AiImpactRules;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
 use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
+use GlpiPlugin\Grcmanager\Services\Privacy\LegitimateInterestRules;
 use Html;
 use Session;
 
@@ -222,6 +224,14 @@ class ConsistencyCheck extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'pci_tra_not_current'                  => [
+                'label' => __('PCI DSS requirements without an up-to-date targeted risk analysis', 'grcmanager'),
+                'fix'   => __(
+                    'Open "Regulations > Targeted risk analyses (PCI DSS)": write, complete, review or have approved '
+                        . 'the analysis of the requirement, or record why none is needed.',
+                    'grcmanager'
+                ),
+            ],
             'risk_accepted_without_approval'       => [
                 'label' => sprintf(
                     __('Risks of level %s or above accepted without a formal approval', 'grcmanager'),
@@ -360,6 +370,37 @@ class ConsistencyCheck extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'processing_lia_missing'               => [
+                'label' => __('Legitimate interests without a valid approved assessment', 'grcmanager'),
+                'fix'   => __(
+                    'Open the processing activity, "Legitimate interest assessment" tab: answer the three steps '
+                        . 'and have the assessment approved, or choose another legal basis.',
+                    'grcmanager'
+                ),
+            ],
+            'processing_lia_outdated'              => [
+                'label' => __('Legitimate interest assessments older than the processing activity', 'grcmanager'),
+                'fix'   => __(
+                    'Reopen the assessment, check it against the changes made to the processing activity, then '
+                        . 'approve it again.',
+                    'grcmanager'
+                ),
+            ],
+            'aisystem_impact_missing'              => [
+                'label' => __('High-risk AI systems without a favourable approved impact assessment', 'grcmanager'),
+                'fix'   => __(
+                    'Open the AI system, "Fundamental rights" or "AI impact" tab: answer the questions and have the '
+                        . 'assessment approved, or record there why article 27 does not concern you.',
+                    'grcmanager'
+                ),
+            ],
+            'aisystem_impact_outdated'             => [
+                'label' => __('Impact assessments older than the AI system sheet', 'grcmanager'),
+                'fix'   => __(
+                    'Reopen the assessment, check it against the changes made to the sheet, then approve it again.',
+                    'grcmanager'
+                ),
+            ],
             'obligation_review_overdue'            => [
                 'label' => (int) $t('obligation_review_overdue') > 0
                     ? sprintf(
@@ -381,6 +422,14 @@ class ConsistencyCheck extends CommonGLPI
                     : __('Access review campaigns past their due date', 'grcmanager'),
                 'fix'   => __(
                     'Remind the reviewers, then close the campaign once every access has been reviewed.',
+                    'grcmanager'
+                ),
+            ],
+            'aisystem_obligations_open'            => [
+                'label' => __('High-risk AI systems with open AI Act obligations', 'grcmanager'),
+                'fix'   => __(
+                    'Open the AI system, "AI Act obligations" tab: give each obligation an owner and a due date, then '
+                        . 'mark it done or not applicable with your reasons.',
                     'grcmanager'
                 ),
             ],
@@ -429,7 +478,40 @@ class ConsistencyCheck extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'aisystem_model_not_validated'         => [
+                'label' => __('Approved AI systems without a validated model version', 'grcmanager'),
+                'fix'   => __(
+                    'Open the AI system, "AI models and datasets" section: link the model and the version in use, '
+                        . 'then record its validation on the sheet of the model.',
+                    'grcmanager'
+                ),
+            ],
+            'aidataset_without_processing'         => [
+                'label' => __('AI datasets with personal data and no processing activity', 'grcmanager'),
+                'fix'   => __(
+                    'Open the dataset and link it to its activity in the record of processing, or create the '
+                        . 'activity first.',
+                    'grcmanager'
+                ),
+            ],
         ];
+    }
+
+    /**
+     * Issue #1903 : règles proposées. Celle d'un référentiel désactivé n'apparaît ni dans la configuration
+     * ni dans les résultats ; son réglage enregistré est conservé.
+     *
+     * @return array<string, array{area: string, clause: string, severity: string,
+     *     threshold: ?array{unit: string, default: int|string, min?: int, max?: int}}>
+     */
+    public static function availableRules(): array
+    {
+        $rules = ConsistencyRules::RULES;
+        if (!PciTra::isModuleEnabled()) {
+            unset($rules['pci_tra_not_current']);
+        }
+
+        return $rules;
     }
 
     /**
@@ -467,7 +549,10 @@ class ConsistencyCheck extends CommonGLPI
     public static function saveSettings(array $posted): bool
     {
         $before = self::getSettings();
-        $after = ConsistencyRules::fromForm($posted);
+        $after = array_replace(
+            $before,
+            array_intersect_key(ConsistencyRules::fromForm($posted), self::availableRules())
+        );
         Config::setConfigurationValues(AuditTeam::CONFIG_CONTEXT, [self::CONFIG_KEY => json_encode($after)]);
 
         return $before !== $after;
@@ -486,7 +571,7 @@ class ConsistencyCheck extends CommonGLPI
         $severities = self::getSeverities();
         $units = self::getUnitLabels();
         $rows = [];
-        foreach (ConsistencyRules::RULES as $key => $rule) {
+        foreach (self::availableRules() as $key => $rule) {
             $spec = $rule['threshold'];
             $rows[] = [
                 'key'        => $key,
@@ -524,7 +609,7 @@ class ConsistencyCheck extends CommonGLPI
         $settings = self::getSettings();
         $cache = [];
         $results = [];
-        foreach (ConsistencyRules::RULES as $key => $rule) {
+        foreach (self::availableRules() as $key => $rule) {
             $result = ['evaluated' => false, 'total' => 0, 'gaps' => []];
             if ($settings[$key]['enabled'] && ($only === null || in_array($key, $only, true))) {
                 $evaluated = self::evaluateOnce($key, $settings[$key]['threshold'], $today, $cache);
@@ -631,6 +716,7 @@ class ConsistencyCheck extends CommonGLPI
             'control_without_approved_policy'      => PolicyCoverage::consistencyGaps($today),
             'risk_without_owner', 'risk_review_overdue', 'risk_without_decision', 'risk_accepted_without_approval'
                                                    => self::riskRule($cache, $key, $today, $number, $level),
+            'pci_tra_not_current'                  => PciTra::consistencyGaps($today),
             'control_exclusion_weak_justification' => self::weakExclusions($cache, $number),
             'control_applicable_without_risk'      => Risk::canView() ? self::controlsWithoutRisk($cache) : null,
             'soa_not_approved'                     => self::soaApproval(),
@@ -650,13 +736,26 @@ class ConsistencyCheck extends CommonGLPI
             'supplier_risk_review_overdue'         => self::supplierRisks($today, $number),
             'business_process_without_rto'         => self::businessProcesses(),
             'processing_dpia_pending'              => self::processingActivities(),
+            'processing_lia_missing'               => self::legitimateInterests([
+                LegitimateInterestRules::GAP_MISSING, LegitimateInterestRules::GAP_NOT_VALID,
+            ]),
+            'processing_lia_outdated'              => self::legitimateInterests([
+                LegitimateInterestRules::GAP_OUTDATED,
+            ]),
+            'aisystem_impact_missing'              => self::aiSystemImpacts([
+                AiImpactRules::GAP_FRIA_MISSING, AiImpactRules::GAP_ISO_MISSING, AiImpactRules::GAP_NOT_ACCEPTABLE,
+            ]),
+            'aisystem_impact_outdated'             => self::aiSystemImpacts([AiImpactRules::GAP_OUTDATED]),
             'obligation_review_overdue'            => self::obligations($today, $number),
             'access_review_overdue'                => self::accessReviews($today, $number),
+            'aisystem_obligations_open'            => self::aiSystemObligations($today),
             'asset_end_of_life'                    => self::endOfLifeAssets($today),
             'hardware_warranty_expired'            => self::expiredWarranties($today),
             'hardware_end_of_life_reached'         => self::hardwareEndOfLife($today),
             'software_license_gap'                 => self::softwareLicenseGaps($today),
             'operating_procedure_uncovered'        => OperatingProcedure::consistencyGaps($today),
+            'aisystem_model_not_validated'         => self::aiCheck(AiSystem::class, AiSystemResource::modelCheck()),
+            'aidataset_without_processing'         => self::aiCheck(AiDataset::class, AiDataset::processingCheck()),
             default                               => null,
         };
     }
@@ -1344,6 +1443,89 @@ class ConsistencyCheck extends CommonGLPI
      */
     private static function processingActivities(): ?array
     {
+        $rows = self::processingRows();
+
+        return $rows === null ? null : self::collect(
+            ProcessingActivity::class,
+            $rows,
+            static fn (array $a): bool => true,
+            static fn (array $a): ?string => ConsistencyRules::dpiaPending($a)
+                ? __('DPIA required, not done', 'grcmanager')
+                : null,
+            static fn (array $a): string => (string) $a['name']
+        );
+    }
+
+    /**
+     * Issue #1898 : traitements fondés sur l'intérêt légitime qui présentent un des écarts demandés.
+     *
+     * @param list<string> $wanted
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function legitimateInterests(array $wanted): ?array
+    {
+        $rows = self::processingRows();
+        if ($rows === null) {
+            return null;
+        }
+        $labels = LegitimateInterest::getGapLabels();
+        $rows = array_values(array_filter($rows, LegitimateInterestRules::isConcerned(...)));
+        $assessments = LegitimateInterest::rowsFor(array_map('intval', array_column($rows, 'id')));
+
+        return self::collect(
+            ProcessingActivity::class,
+            $rows,
+            static fn (array $a): bool => true,
+            static function (array $a) use ($wanted, $labels, $assessments): ?string {
+                $gaps = LegitimateInterestRules::gaps($a, $assessments[(int) $a['id']] ?? null);
+                $found = array_values(array_intersect($gaps, $wanted));
+
+                return $found === [] ? null : $labels[$found[0]];
+            },
+            static fn (array $a): string => (string) $a['name']
+        );
+    }
+
+    /**
+     * Issue #1889 : systèmes d'IA dont une évaluation d'impact est attendue ou approuvée, et qui présentent
+     * un des écarts demandés ; null sans le droit du registre ou registre désactivé.
+     *
+     * @param list<string> $wanted
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function aiSystemImpacts(array $wanted): ?array
+    {
+        if (!AiSystemImpact::canView()) {
+            return null;
+        }
+        $systems = [];
+        $details = [];
+        foreach (AiSystemImpact::followUp() as $row) {
+            if ($row['expected']) {
+                $systems[] = $row['system'];
+                $details[(int) $row['system']['id']] = implode(', ', array_intersect_key(
+                    AiSystemImpact::getGapLabels(),
+                    array_flip(array_intersect($row['gaps'], $wanted))
+                ));
+            }
+        }
+
+        return self::collect(
+            AiSystem::class,
+            $systems,
+            static fn (array $a): bool => true,
+            static fn (array $a): ?string => $details[(int) $a['id']] ?: null,
+            static fn (array $a): string => (string) $a['name']
+        );
+    }
+
+    /**
+     * Fiches du registre des traitements en cours, dans les entités de la session ; null sans le droit.
+     *
+     * @return list<array<string, mixed>>|null
+     */
+    private static function processingRows(): ?array
+    {
         global $DB;
 
         if (!ProcessingActivity::canView()) {
@@ -1351,20 +1533,12 @@ class ConsistencyCheck extends CommonGLPI
         }
         $table = ProcessingActivity::getTable();
 
-        return self::collect(
-            ProcessingActivity::class,
-            $DB->request([
-                'FROM'  => $table,
-                'WHERE' => ["$table.is_deleted" => 0, 'NOT' => ["$table.status" => 'archived']]
-                    + getEntitiesRestrictCriteria($table, '', '', true),
-                'ORDER' => 'name',
-            ]),
-            static fn (array $a): bool => true,
-            static fn (array $a): ?string => ConsistencyRules::dpiaPending($a)
-                ? __('DPIA required, not done', 'grcmanager')
-                : null,
-            static fn (array $a): string => (string) $a['name']
-        );
+        return array_values(iterator_to_array($DB->request([
+            'FROM'  => $table,
+            'WHERE' => ["$table.is_deleted" => 0, 'NOT' => ["$table.status" => 'archived']]
+                + getEntitiesRestrictCriteria($table, '', '', true),
+            'ORDER' => 'name',
+        ])));
     }
 
     /**
@@ -1395,6 +1569,30 @@ class ConsistencyCheck extends CommonGLPI
     }
 
     /**
+     * Issue #1890 : systèmes d'IA à haut risque dont des obligations AI Act restent ouvertes ; null sans le
+     * droit du registre ou référentiel AI Act désactivé.
+     *
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function aiSystemObligations(string $today): ?array
+    {
+        if (!AiSystemObligation::canView()) {
+            return null;
+        }
+
+        return self::collect(
+            AiSystem::class,
+            array_map(
+                static fn (array $entry): array => $entry['system'] + ['_summary' => $entry['summary']],
+                AiSystemObligation::followUp($today)
+            ),
+            static fn (array $a): bool => true,
+            static fn (array $a): ?string => AiSystemObligation::openDetail($a['_summary']),
+            static fn (array $a): string => (string) $a['name']
+        );
+    }
+
+    /**
      * @return array{total: int, gaps: list<array<string, mixed>>}|null
      */
     private static function accessReviews(string $today, int $grace): ?array
@@ -1418,6 +1616,23 @@ class ConsistencyCheck extends CommonGLPI
                 ? self::dueDetail($c['due_date'])
                 : null,
             static fn (array $c): string => (string) $c['name']
+        );
+    }
+
+    /**
+     * Issue #1892 : écarts déjà calculés par le registre des systèmes d'IA ; null sans le droit de le lire.
+     *
+     * @param array{rows: array<int, array<string, mixed>>, details: array<int, string>}|null $check
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function aiCheck(string $itemtype, ?array $check): ?array
+    {
+        return $check === null ? null : self::collect(
+            $itemtype,
+            $check['rows'],
+            static fn (array $row): bool => true,
+            static fn (array $row): ?string => $check['details'][(int) $row['id']] ?? null,
+            static fn (array $row): string => (string) $row['name']
         );
     }
 

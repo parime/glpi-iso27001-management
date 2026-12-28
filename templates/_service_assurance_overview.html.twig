@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1900 : services suivis, page des référentiels, sous les preuves ISO/IEC 20000-1. #}
+<div class="card mb-3" id="grc-service-assurance">
+   <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-activity-heartbeat me-1" aria-hidden="true"></i>{{ __('Availability and capacity of the services', 'grcmanager') }}</h2></div>
+   <div class="card-body">
+      <p class="text-muted small">{{ __('A service is a GLPI appliance. Its target, its outages and its capacity plan are in the "Availability and capacity" tab of the appliance.', 'grcmanager') }}
+         {% if appliances_url %}<a class="text-decoration-underline" href="{{ appliances_url }}">{{ __('Open the appliances', 'grcmanager') }}</a>{% endif %}</p>
+      {% if overview.services is empty %}
+         <p class="mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No service is followed yet: open an appliance and set its availability target.', 'grcmanager') }}</p>
+      {% else %}
+         {{ include('@grcmanager/_service_assurance_table.html.twig', overview) }}
+      {% endif %}
+   </div>
+</div>

@@ -167,14 +167,28 @@ final class ManagementReviewDossierRulesTest extends TestCase
     /** Issue #1554 : parties enregistrées ; toutes pour un dossier archivé sans cette information. */
     public function testStoredPartsDefaultToAllParts(): void
     {
-        // Issue #1865 : sauf celles ajoutées depuis, qu'un tel dossier ne peut pas contenir.
-        $legacy = array_values(array_diff(Rules::ARCHIVE_PARTS, ['resources', 'resources.amounts']));
-        self::assertCount(count(Rules::ARCHIVE_PARTS) - 2, $legacy);
+        // Sauf celles ajoutées depuis, qu'un tel dossier ne peut pas contenir.
+        $recent = ['resources', 'resources.amounts', 'isms_changes', 'regulatory_watch'];
+        $legacy = array_values(array_diff(Rules::ARCHIVE_PARTS, $recent));
+        self::assertCount(count(Rules::ARCHIVE_PARTS) - 4, $legacy);
         self::assertSame($legacy, Rules::storedParts(null));
         self::assertSame($legacy, Rules::storedParts('not json'));
         self::assertSame(['resources', 'resources.amounts'], Rules::storedParts('["resources","resources.amounts"]'));
         self::assertSame(['audits', 'risks'], Rules::storedParts('["risks","unknown",3,"audits"]'));
         self::assertSame([], Rules::storedParts('[]'));
+    }
+
+    /** Toute nouvelle section exige son droit à la lecture du PDF archivé. */
+    public function testEverySectionIsAnArchivePart(): void
+    {
+        // « measurement » est découpée en parties ; les actions précédentes n'ont pas de droit à part.
+        $sections = array_diff(array_keys(Rules::SECTIONS), ['measurement', 'previous_actions']);
+        self::assertSame([], array_values(array_diff($sections, Rules::ARCHIVE_PARTS)));
+        $section = static fn (string $key): array => ['key' => $key, 'included' => true, 'data' => []];
+        self::assertSame(
+            ['isms_changes', 'regulatory_watch'],
+            Rules::includedParts([$section('regulatory_watch'), $section('isms_changes')])
+        );
     }
 
     /** Issue #1554 : entités de calcul, celles de la session dans le périmètre de la revue. */
@@ -190,8 +204,8 @@ final class ManagementReviewDossierRulesTest extends TestCase
         self::assertSame(Rules::SECTIONS, Rules::sectionsFor(true));
         self::assertSame(
             [
-                'previous_actions', 'isms_changes', 'context', 'nonconformities', 'audits', 'objectives',
-                'responsibilities',
+                'previous_actions', 'isms_changes', 'context', 'regulatory_watch', 'nonconformities', 'audits',
+                'objectives', 'responsibilities',
             ],
             array_keys(Rules::sectionsFor(false))
         );

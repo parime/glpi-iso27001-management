@@ -1,0 +1,64 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1877 : déclaration d'applicabilité ISO/IEC 27035 d'une entité et indicateurs des incidents. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Entity', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ entity }}</td></tr>
+  <tr><td>{{ __('Implementation rate', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ summary.rate is null ? '-' : summary.rate ~ ' %' }}</td></tr>
+  <tr><td>{{ __('Implemented', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ summary.done }} / {{ summary.applicable }}</td></tr>
+  <tr><td>{{ __('Not applicable', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ summary.not_applicable }}</td></tr>
+  <tr><td>{{ __('Overdue', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ summary.overdue }}</td></tr>
+</table>
+
+<h2>{{ __('What the incident records show', 'grcmanager') }} ({{ _n('Last %d month', 'Last %d months', period, 'grcmanager')|format(period) }})</h2>
+<table class="grcmanager-pdf-table">
+  <tbody>
+    {% for row in indicators|filter(row => row.allowed) %}
+      <tr>
+        <td style="width: 25%;"><strong>{{ row.title }}</strong></td>
+        <td>{% for line in row.lines %}{{ line.label }} : {{ line.value }}<br>{% endfor %}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% for phase in phases %}
+  <h2>{{ loop.index }}. {{ phase.name }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th style="width: 12%;">{{ __('Reference', 'grcmanager') }}</th>
+        <th>{{ __('Point to follow', 'grcmanager') }}</th>
+        <th style="width: 25%;">{{ __('Applicability', 'grcmanager') }}</th>
+        <th style="width: 14%;">{{ __('Implementation status', 'grcmanager') }}</th>
+        <th style="width: 14%;">{{ __('Owner', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in phase.lines %}
+        <tr>
+          <td><strong>{{ line.reference }}</strong></td>
+          <td>{{ line.title }}</td>
+          <td>{{ line.applicability_label }}{% if line.row.justification %}<br>{{ line.row.justification }}{% endif %}</td>
+          <td>{{ line.status_label }}</td>
+          <td>{{ line.owner }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+
+<p style="font-size: 8px; color: #6c757d;">{{ include('@grcmanager/_iso27035_source.html.twig', {sources: sources}, with_context: false) }}</p>

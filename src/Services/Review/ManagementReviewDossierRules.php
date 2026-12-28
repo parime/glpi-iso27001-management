@@ -38,6 +38,8 @@ final class ManagementReviewDossierRules
         // communes à toutes les normes de la revue.
         'isms_changes'     => ['9.3.2 b', 'ti-arrows-exchange'],
         'context'          => ['9.3.2 b, c, e', 'ti-world'],
+        // Issue #1869 : veille réglementaire (évolutions à qualifier, applicables, actions).
+        'regulatory_watch' => ['9.3.2 c', 'ti-news'],
         'nonconformities'  => ['9.3.2 d 1', 'ti-alert-hexagon'],
         'measurement'      => ['9.3.2 d 2', 'ti-activity-heartbeat'],
         'audits'           => ['9.3.2 d 3', 'ti-clipboard-check'],
@@ -287,17 +289,19 @@ final class ManagementReviewDossierRules
     public const ARCHIVE_PARTS = [
         'context', 'nonconformities', 'measurement.kri', 'measurement.incidents', 'audits', 'objectives',
         'risks', 'soa', 'responsibilities', 'improvement', 'improvement.consistency', 'trend',
-        'resources', self::PART_RESOURCES_AMOUNTS,
+        'resources', self::PART_RESOURCES_AMOUNTS, 'isms_changes', 'regulatory_watch',
     ];
 
     /** Issue #1865 : montants de la section « Ressources », lisibles avec le droit « Budget du SMSI ». */
     public const PART_RESOURCES_AMOUNTS = 'resources.amounts';
 
     /**
-     * Issue #1865 : parties ajoutées depuis que chaque dossier enregistre les siennes : un dossier
+     * Issues #1863, #1864 et #1865 : parties ajoutées depuis que chaque dossier enregistre les siennes : un dossier
      * archivé sans cette information ne peut pas les contenir.
      */
-    private const RECORDED_PARTS = ['resources', self::PART_RESOURCES_AMOUNTS];
+    private const RECORDED_PARTS = [
+        'resources', self::PART_RESOURCES_AMOUNTS, 'isms_changes', 'regulatory_watch',
+    ];
 
     /**
      * Issue #1554 : parties effectivement présentes dans un dossier (sections de collect()), pour

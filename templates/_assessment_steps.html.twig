@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1889 : questions guidées d'une évaluation. Reçoit « steps », « answers », « prefix » (identifiants) et « off » ;
+   en option « points » (point de l'article 27) et « dpia_marks », « dpia_answers » (renvois à l'AIPD). #}
+{% for step in steps %}
+  <h2 class="h3 mt-4"><i class="ti {{ step.icon }} me-1" aria-hidden="true"></i>{{ step.title }}</h2>
+  <p class="text-muted">{{ step.help }}</p>
+  {% for key, question in step.questions %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ prefix }}-{{ key }}">{{ question.label }}</label>
+      <textarea id="{{ prefix }}-{{ key }}" name="answers[{{ key }}]" class="form-control" rows="2" aria-describedby="{{ prefix }}-{{ key }}-hint" {{ off }}>{{ answers[key] }}</textarea>
+      <div class="form-hint" id="{{ prefix }}-{{ key }}-hint">{{ question.hint }}{% if points[key] is defined %} (AI Act, 27.1.{{ points[key] }}){% endif %}</div>
+      {% if key in dpia_marks|default([]) %}
+        <label class="form-check mt-1">
+          <input type="checkbox" class="form-check-input" name="dpia_answers[]" value="{{ key }}" {{ key in dpia_answers ? 'checked' : '' }} {{ off }}>
+          <span class="form-check-label">{{ __('The DPIA answers this question', 'grcmanager') }}</span>
+        </label>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% endfor %}

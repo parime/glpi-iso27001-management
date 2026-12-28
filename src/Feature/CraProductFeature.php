@@ -36,6 +36,8 @@ final class CraProductFeature implements MenuPagesProvider, PageHelpProvider
             Referentials::class => [
                 CraProduct::class => [
                     'after'            => AiSystem::class,
+                    'tab_group'        => self::industryGroup()['label'],
+                    'tab_group_icon'   => self::industryGroup()['icon'],
                     'card_title'       => CraProduct::getTypeName(2),
                     'card_description' => __(
                         'The products with digital elements you place on the EU market, assessed against the '
@@ -45,6 +47,17 @@ final class CraProductFeature implements MenuPagesProvider, PageHelpProvider
                 ],
             ],
         ];
+    }
+
+    /**
+     * Issue #1870 : onglet replié « Filières et produits » (registre TISAX, produits CRA) : la barre de
+     * la rubrique garde 7 onglets au plus quand tous les référentiels sont activés.
+     *
+     * @return array{label: string, icon: string}
+     */
+    public static function industryGroup(): array
+    {
+        return ['label' => __('Industries and products', 'grcmanager'), 'icon' => 'ti ti-building-factory-2'];
     }
 
     public static function pageHelp(): array

@@ -105,6 +105,7 @@ class EdrFleetCoverage extends CommonGLPI
             'sophos'      => 'Sophos Central',
             'eset'        => 'ESET PROTECT',
             'falcon'      => 'CrowdStrike Falcon',
+            'trendv1'     => TrendVisionOneAlert::VENDOR,
             'defender'    => EndpointComplianceConfig::SOURCE_NAMES[EndpointComplianceConfig::SOURCE_DEFENDER],
         ];
     }
@@ -309,6 +310,15 @@ class EdrFleetCoverage extends CommonGLPI
                 'where'  => [],
                 'active' => $byFlag,
                 'ready'  => [CrowdStrikeFalconAlert::class, 'hasData'],
+            ],
+            // Issue #1918 : protection vue récemment par Trend Vision One.
+            'trendv1' => [
+                'table'  => TrendVisionOneAlert::AGENTS_TABLE,
+                'seen'   => 'last_seen',
+                'state'  => ['is_active'],
+                'where'  => [],
+                'active' => $byFlag,
+                'ready'  => [TrendVisionOneAlert::class, 'hasData'],
             ],
             // Capteurs Defender for Endpoint (#839) : actifs si healthStatus vaut « Active ».
             'defender' => [

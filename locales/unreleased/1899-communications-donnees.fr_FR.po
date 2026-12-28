@@ -1,0 +1,274 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Register of data disclosures"
+msgstr "Registre des communications de données"
+
+msgid "Disclosures in the register"
+msgstr "Communications au registre"
+
+msgid "The register contains no disclosure."
+msgstr "Le registre ne contient aucune communication."
+
+msgid "Retention period saved."
+msgstr "Durée de conservation enregistrée."
+
+msgid "Data disclosure"
+msgid_plural "Data disclosures"
+msgstr[0] "Communication de données"
+msgstr[1] "Communications de données"
+
+msgid "Public authority"
+msgstr "Autorité publique"
+
+msgid "Other third party"
+msgstr "Autre tiers"
+
+msgid "Not determined yet"
+msgstr "Pas encore déterminé"
+
+msgid "Obligation set by law"
+msgstr "Obligation prévue par la loi"
+
+msgid "Legally binding request from an authority"
+msgstr "Demande juridiquement contraignante d'une autorité"
+
+msgid "Consent of the people concerned"
+msgstr "Consentement des personnes concernées"
+
+msgid "Other ground, to be detailed"
+msgstr "Autre fondement, à préciser"
+
+msgid "Disclosure accepted"
+msgstr "Communication acceptée"
+
+msgid "Accepted for part of the data"
+msgstr "Acceptée pour une partie des données"
+
+msgid "Disclosure refused"
+msgstr "Communication refusée"
+
+msgid "Not applicable: we are not a processor for these data"
+msgstr "Sans objet : nous ne sommes pas sous-traitant pour ces données"
+
+msgid "Customer not informed"
+msgstr "Client non informé"
+
+msgid "Data disclosed"
+msgstr "Données communiquées"
+
+msgid "Accepted, not disclosed yet"
+msgstr "Acceptée, pas encore communiquée"
+
+msgid "The ground of the disclosure is not given."
+msgstr "Le fondement de la communication n'est pas indiqué."
+
+msgid "No processing activity is linked."
+msgstr "Aucun traitement n'est relié."
+
+msgid "The data concerned are not described."
+msgstr "Les données concernées ne sont pas décrites."
+
+msgid "Data disclosed, but no decision is recorded."
+msgstr "Données communiquées, mais aucune décision n'est consignée."
+
+msgid "The disclosure is dated before the decision."
+msgstr "La communication est datée d'avant la décision."
+
+msgid "Data disclosed: record whether the people concerned are informed."
+msgstr "Données communiquées : consignez si les personnes concernées sont informées."
+
+msgid "Record whether the customer is informed."
+msgstr "Consignez si le client est informé."
+
+msgid "Give the recipient of the data: choose it or enter its name."
+msgstr "Indiquez le destinataire des données : choisissez-le ou saisissez son nom."
+
+msgid "Give the person who made the decision."
+msgstr "Indiquez la personne qui a pris la décision."
+
+msgid "Give the reason of a refusal or of a partial acceptance."
+msgstr "Indiquez le motif d'un refus ou d'une acceptation partielle."
+
+msgid "A refused disclosure has no disclosure date: correct the decision or clear the date."
+msgstr "Une communication refusée n'a pas de date de communication : corrigez la décision ou effacez la date."
+
+msgid "The disclosure cannot be dated before the request."
+msgstr "La communication ne peut pas être datée d'avant la demande."
+
+msgid "Give the date on which the people concerned were informed."
+msgstr "Indiquez la date à laquelle les personnes concernées ont été informées."
+
+msgid "Give the reason why the people concerned are not informed."
+msgstr "Indiquez pourquoi les personnes concernées ne sont pas informées."
+
+msgid "Give the date on which the customer was informed."
+msgstr "Indiquez la date à laquelle le client a été informé."
+
+msgid "Give the reason why the customer is not informed."
+msgstr "Indiquez pourquoi le client n'est pas informé."
+
+msgid "Disclosure to %s"
+msgstr "Communication à %s"
+
+msgid "This supplier or official contact cannot be found: enter the name of the recipient instead."
+msgstr "Ce fournisseur ou contact officiel est introuvable : saisissez plutôt le nom du destinataire."
+
+msgid "Disclosed on"
+msgstr "Communiquées le"
+
+msgid "Ground of the disclosure"
+msgstr "Fondement de la communication"
+
+msgid "Information of the customer"
+msgstr "Information du client"
+
+msgid "Requested on"
+msgstr "Demandé le"
+
+msgid "Reference of the request"
+msgstr "Référence de la demande"
+
+msgid "Means of transmission"
+msgstr "Moyen de transmission"
+
+msgid "Details of the ground"
+msgstr "Précisions sur le fondement"
+
+msgid "Reason for the decision"
+msgstr "Motif de la décision"
+
+msgid "People informed on"
+msgstr "Personnes informées le"
+
+msgid "Customer concerned"
+msgstr "Client concerné"
+
+msgid "Customer informed on"
+msgstr "Client informé le"
+
+msgid "Reason for not informing the customer"
+msgstr "Raison de ne pas informer le client"
+
+msgid "Personal data actually sent to a third party or an authority: to whom, when, why, and who decided."
+msgstr "Données personnelles réellement transmises à un tiers ou à une autorité : à qui, quand, pourquoi, et qui a décidé."
+
+msgid "Keeps a record of each one-off disclosure of personal data to a third party or an authority: the recipient, the date, the data, the ground, the decision, and whether the people concerned and the customer were informed. Usual recipients stay in the record of processing activities."
+msgstr "Garde la trace de chaque communication ponctuelle de données personnelles à un tiers ou à une autorité : le destinataire, la date, les données, le fondement, la décision, et si les personnes concernées et le client ont été informés. Les destinataires habituels restent dans le registre des traitements."
+
+msgid "Record the request when it arrives, even if you refuse it. Have it examined by the DPO, enter the decision, then the date of the disclosure. Attach the request in the Documents tab. The page reports what is missing; it never says whether a disclosure is lawful."
+msgstr "Inscrivez la demande dès son arrivée, même si vous la refusez. Faites-la examiner par le DPO, saisissez la décision, puis la date de la communication. Joignez la demande dans l'onglet Documents. La page signale ce qui manque ; elle ne dit jamais si une communication est licite."
+
+msgid "ISO/IEC 27701, objectives A.1.5 and A.2.5; ISO/IEC 27001, control A.5.34"
+msgstr "ISO/IEC 27701, objectifs A.1.5 et A.2.5 ; ISO/IEC 27001, mesure A.5.34"
+
+msgid "Entries in the register: %d"
+msgstr "Fiches au registre : %d"
+
+msgid "Data disclosed: %d"
+msgstr "Données communiquées : %d"
+
+msgid "Decisions pending: %d"
+msgstr "Décisions en attente : %d"
+
+msgid "Information to be decided: %d"
+msgstr "Information à décider : %d"
+
+msgid "Data disclosures: retention period"
+msgstr "Communications de données : durée de conservation"
+
+msgid "After this number of years from the disclosure, or from the refusal, the register shows the entry as past its retention period. Nothing is deleted automatically: a person decides, because an entry can still be needed as evidence."
+msgstr "Après ce nombre d'années depuis la communication, ou depuis le refus, le registre signale que la fiche a dépassé sa durée de conservation. Rien n'est supprimé automatiquement : une personne décide, car une fiche peut encore servir de preuve."
+
+msgid "Retention period (years)"
+msgstr "Durée de conservation (années)"
+
+msgid "Between 0 and %d years. Default: 0 (nothing is reported)."
+msgstr "Entre 0 et %d ans. Par défaut : 0 (rien n'est signalé)."
+
+msgid "Proposal prepared from the ticket: check and complete it, then click Add. Nothing is recorded until you do, and the ticket is not changed."
+msgstr "Proposition préparée à partir du ticket : vérifiez-la et complétez-la, puis cliquez sur Ajouter. Rien n'est inscrit avant, et le ticket n'est pas modifié."
+
+msgid "Past the retention period"
+msgstr "Durée de conservation dépassée"
+
+msgid "Original ticket"
+msgstr "Ticket d'origine"
+
+msgid "Recipient and request"
+msgstr "Destinataire et demande"
+
+msgid "A short description, without the names of the people concerned. If left empty, the recipient is used."
+msgstr "Une courte description, sans le nom des personnes concernées. Si le champ est vide, le destinataire est repris."
+
+msgid "Only for the type \"Supplier or partner\"."
+msgstr "Seulement pour le type « Fournisseur ou partenaire »."
+
+msgid "Only for the type \"Public authority\". Taken from the register of official contacts."
+msgstr "Seulement pour le type « Autorité publique ». Vient du registre des contacts officiels."
+
+msgid "Name of the recipient"
+msgstr "Nom du destinataire"
+
+msgid "Required if you choose neither a supplier nor an official contact. Otherwise, filled in from your choice."
+msgstr "Obligatoire si vous ne choisissez ni fournisseur ni contact officiel. Sinon, repris de votre choix."
+
+msgid "Leave empty if nobody asked for the data."
+msgstr "Laissez vide si personne n'a demandé les données."
+
+msgid "The law, the contract clause or the document that asks for the data, as you read it."
+msgstr "La loi, la clause du contrat ou le document qui demande les données, tel que vous le lisez."
+
+msgid "Decision and disclosure"
+msgstr "Décision et communication"
+
+msgid "Always chosen by a person: the plugin does not say whether the disclosure is lawful."
+msgstr "Toujours choisie par une personne : le plugin ne dit pas si la communication est licite."
+
+msgid "The DPO or the person authorised to decide. Required once the decision is made."
+msgstr "Le DPO ou la personne habilitée à décider. Obligatoire dès que la décision est prise."
+
+msgid "Required for a refusal or a partial acceptance."
+msgstr "Obligatoire pour un refus ou une acceptation partielle."
+
+msgid "Leave empty as long as no data has been sent."
+msgstr "Laissez vide tant qu'aucune donnée n'est partie."
+
+msgid "For example an encrypted file, a secure portal or a registered letter."
+msgstr "Par exemple un fichier chiffré, un portail sécurisé ou une lettre recommandée."
+
+msgid "People concerned"
+msgstr "Personnes concernées"
+
+msgid "Some requests forbid informing people: check it before you write to them."
+msgstr "Certaines demandes interdisent d'informer les personnes : vérifiez-le avant de leur écrire."
+
+msgid "Only if you process these data on behalf of a customer (processor)."
+msgstr "Seulement si vous traitez ces données pour le compte d'un client (sous-traitant)."
+
+msgid "Required when the customer is not informed."
+msgstr "Obligatoire quand le client n'est pas informé."
+
+msgid "Attach the evidence (the request, the proof of delivery...) in the Documents tab: only the readers of this register can open it."
+msgstr "Joignez les preuves (la demande, l'accusé de réception...) dans l'onglet Documents : seuls les lecteurs de ce registre peuvent les ouvrir."
+
+msgid "%d entry is past its retention period"
+msgid_plural "%d entries are past their retention period"
+msgstr[0] "%d fiche a dépassé sa durée de conservation"
+msgstr[1] "%d fiches ont dépassé leur durée de conservation"
+
+msgid "(%d year). Nothing is deleted automatically: open each entry, then delete it if it is no longer needed."
+msgid_plural "(%d years). Nothing is deleted automatically: open each entry, then delete it if it is no longer needed."
+msgstr[0] "(%d an). Rien n'est supprimé automatiquement : ouvrez chaque fiche, puis supprimez-la si elle ne sert plus."
+msgstr[1] "(%d ans). Rien n'est supprimé automatiquement : ouvrez chaque fiche, puis supprimez-la si elle ne sert plus."
+
+msgid "If this ticket asks for personal data (an authority, a partner), record the disclosure in the register. The ticket is not changed, and only the people with the \"Personal data protection\" right see this tab."
+msgstr "Si ce ticket demande des données personnelles (une autorité, un partenaire), inscrivez la communication au registre. Le ticket n'est pas modifié, et seules les personnes qui ont le droit « Protection des données personnelles » voient cet onglet."
+
+msgid "Record a data disclosure"
+msgstr "Inscrire une communication de données"
+
+msgid "The CSV export only contains the entries that your filters and your rights let you see, so the chain cannot be checked in this file. The \"Check integrity\" button checks the whole log."
+msgstr "L'export CSV ne contient que les lignes que vos filtres et vos droits vous laissent voir : la chaîne ne peut donc pas être vérifiée dans ce fichier. Le bouton « Vérifier l'intégrité » contrôle le journal entier."

@@ -94,6 +94,8 @@ class ProcessingActivity extends ProcessingActivityBase
         $tabs = [];
         $this->addDefaultFormTab($tabs)
             ->addStandardTab(Dpia::class, $tabs, $options)
+            // Issue #1898 : seulement pour un traitement fondé sur l'intérêt légitime.
+            ->addStandardTab(LegitimateInterest::class, $tabs, $options)
             // Issue #615 : évaluations des transferts hors EEE et sous-traitants ultérieurs concernés.
             ->addStandardTab(TransferAssessment::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
@@ -236,7 +238,7 @@ class ProcessingActivity extends ProcessingActivityBase
             Rules::CHECK_SENSITIVE_WITHOUT_DPIA     => __('Sensitive data: DPIA decision missing', 'grcmanager'),
             Rules::CHECK_DPIA_PENDING               => __('DPIA to be carried out', 'grcmanager'),
             Rules::CHECK_REVIEW_OVERDUE             => __('Not reviewed for more than a year', 'grcmanager'),
-            default                                 => $check,
+            default                                 => LegitimateInterest::getGapLabels()[$check] ?? $check,
         };
     }
 
@@ -348,6 +350,7 @@ class ProcessingActivity extends ProcessingActivityBase
     {
         parent::post_addItem();
         $this->syncLinkedItemsFromInput();
+        $this->syncRetentionRulesFromInput();
         AuditLog::record('create', self::class, (int) $this->getID());
     }
 
@@ -355,6 +358,7 @@ class ProcessingActivity extends ProcessingActivityBase
     {
         parent::post_updateItem($history);
         $this->syncLinkedItemsFromInput();
+        $this->syncRetentionRulesFromInput();
         if ($this->updates !== []) {
             AuditLog::record('update', self::class, (int) $this->getID(), 0, 'success', [
                 'fields' => array_values($this->updates),
@@ -381,9 +385,25 @@ class ProcessingActivity extends ProcessingActivityBase
         parent::post_purgeItem();
         $DB->delete(self::ITEMS_TABLE, ['plugin_grcmanager_processingactivities_id' => (int) $this->getID()]);
         (new Dpia())->deleteByCriteria([Dpia::ACTIVITY_FK => (int) $this->getID()]);
+        // Issue #1907 : liens avec le référentiel des durées de conservation (ses lignes restent).
+        RetentionRule::forgetActivity((int) $this->getID());
+        (new LegitimateInterest())->deleteByCriteria([LegitimateInterest::ACTIVITY_FK => (int) $this->getID()]);
         // Issue #620 : plus citée par le registre des violations (les violations restent).
         DataBreach::forgetActivity((int) $this->getID());
+        // Issue #1899 : ni par celui des communications à des tiers.
+        DataDisclosure::forgetActivity((int) $this->getID());
         AuditLog::record('purge', self::class, (int) $this->getID());
+    }
+
+    /** Issue #1907 : durées de conservation choisies ; une liste vide n'envoie rien, d'où le marqueur. */
+    private function syncRetentionRulesFromInput(): void
+    {
+        if (isset($this->input[self::LISTS_MARKER]) || isset($this->input[RetentionRule::ACTIVITY_FIELD])) {
+            RetentionRule::syncActivity(
+                (int) $this->getID(),
+                $this->input[RetentionRule::ACTIVITY_FIELD] ?? []
+            );
+        }
     }
 
     public static function linkedFieldName(string $itemtype): string
@@ -585,11 +605,33 @@ class ProcessingActivity extends ProcessingActivityBase
     }
 
     /**
+     * Écarts d'une fiche, avec ce qui lui est relié : mesures de la SoA, durées de conservation (issue #1907)
+     * et analyse d'intérêt légitime (issue #1898).
+     *
+     * @param array<string, mixed> $fields
+     * @return list<string>
+     */
+    private static function checksOf(array $fields): array
+    {
+        $id = (int) ($fields['id'] ?? 0);
+
+        return array_merge(
+            Rules::checks(
+                $fields,
+                date('Y-m-d'),
+                self::hasLinkedControls($id),
+                RetentionRule::hasPeriodFor($id)
+            ),
+            LegitimateInterest::gapsOf($fields)
+        );
+    }
+
+    /**
      * @return list<string>
      */
     public function getChecks(): array
     {
-        return Rules::checks($this->fields, date('Y-m-d'), self::hasLinkedControls((int) $this->getID()));
+        return self::checksOf($this->fields);
     }
 
     public function rawSearchOptions()
@@ -668,8 +710,7 @@ class ProcessingActivity extends ProcessingActivityBase
                 return htmlescape(implode(', ', self::listLabels($field, $value)));
             case 'id':
                 if (array_key_exists('purpose', $values)) {
-                    $hasControls = self::hasLinkedControls((int) ($values['id'] ?? 0));
-                    return self::checksHtml(Rules::checks($values, date('Y-m-d'), $hasControls));
+                    return self::checksHtml(self::checksOf($values));
                 }
                 break;
         }
@@ -787,6 +828,8 @@ class ProcessingActivity extends ProcessingActivityBase
             'control_choices'  => $controlChoices,
             'control_values'   => $controls,
             'hidden_links'     => $links['hidden'],
+            // Issue #1907 : lignes du référentiel des durées de conservation.
+            'retention'        => RetentionRule::activityForm($activityId),
             'checks_html'      => $activityId > 0 ? self::checksHtml($this->getChecks()) : '',
         ]);
 
@@ -1058,7 +1101,7 @@ class ProcessingActivity extends ProcessingActivityBase
                         ? ' (' . (self::getSafeguards()[(string) $row['transfer_safeguards']] ?? '') . ')'
                         : '')
                 : __('No');
-            $checks = Rules::checks($row, date('Y-m-d'), self::hasLinkedControls($id));
+            $checks = self::checksOf($row);
             $rows[] = [
                 'reference'         => (string) $row['reference'],
                 'name'              => (string) $row['name'],
@@ -1078,11 +1121,12 @@ class ProcessingActivity extends ProcessingActivityBase
                 'recipients'        => (string) $row['recipients'],
                 'transfers'         => $transfer,
                 'transfer_documentation' => (string) ($row['transfer_documentation'] ?? ''),
-                'retention_period'  => (string) $row['retention_period'],
+                'retention_period'  => RetentionRule::retentionText((string) $row['retention_period'], $id),
                 'security_measures' => trim((string) $row['security_measures']
                     . ($controls !== [] ? "\n" . implode("\n", $controls) : '')),
                 'items'             => implode("\n", $items),
                 'dpia_status'       => self::getDpiaStatuses()[(string) $row['dpia_status']] ?? '',
+                'legitimate_interest' => LegitimateInterest::registerText($row),
                 'last_review_date'  => $row['last_review_date']
                     ? (string) Html::convDate((string) $row['last_review_date']) : '',
                 'checks'            => implode(', ', array_map(self::getCheckLabel(...), $checks)),
@@ -1130,6 +1174,7 @@ class ProcessingActivity extends ProcessingActivityBase
             'security_measures' => __('Security measures', 'grcmanager'),
             'items'             => __('Applications, assets and suppliers', 'grcmanager'),
             'dpia_status'       => __('DPIA', 'grcmanager'),
+            'legitimate_interest' => LegitimateInterest::getTypeName(1),
             'last_review_date'  => __('Last review', 'grcmanager'),
             'checks'            => __('Checks', 'grcmanager'),
         ];

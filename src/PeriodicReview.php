@@ -86,6 +86,7 @@ class PeriodicReview extends PeriodicReviewBase
             'business_impact'     => __('Business impact analysis review (business processes)', 'grcmanager'),
             'security_logs'       => __('Security log review', 'grcmanager'),
             'processing_register' => __('Review of the record of processing activities (GDPR)', 'grcmanager'),
+            'pci_tra'             => __('Review of the PCI DSS targeted risk analyses', 'grcmanager'),
             default               => $key,
         };
     }
@@ -165,6 +166,14 @@ class PeriodicReview extends PeriodicReviewBase
                 __('Settle the gaps shown in the register (legal basis, retention, transfers...)', 'grcmanager'),
                 __('Check the processors and recipients, then date the review of each entry', 'grcmanager'),
             ],
+            'pci_tra' => [
+                __(
+                    'Check that each frequency chosen is still right, given the changes and incidents of the year',
+                    'grcmanager'
+                ),
+                __('Update the analyses that are no longer valid and date the review of each one', 'grcmanager'),
+                __('Have the customized approach analyses approved again if they changed', 'grcmanager'),
+            ],
             default => [],
         };
     }
@@ -186,6 +195,7 @@ class PeriodicReview extends PeriodicReviewBase
             'legal_obligations' => '/plugins/grcmanager/front/complianceobligation.php',
             'processing_register' => '/plugins/grcmanager/front/processingactivity.php',
             'business_impact'   => '/plugins/grcmanager/front/businessprocess.php',
+            'pci_tra'           => '/plugins/grcmanager/front/pcitra.php',
             default             => null,
         };
     }
@@ -498,6 +508,10 @@ class PeriodicReview extends PeriodicReviewBase
             }
             $review = new self();
             $review->getFromDB((int) $byKey[$key]['id']);
+            // Issue #1903 : revue propre à PCI DSS, montrée avec ce référentiel ou si elle est restée active.
+            if ($key === 'pci_tra' && !$review->isActive() && !PciTra::isModuleEnabled()) {
+                continue;
+            }
             $reviews[] = $review->rowData($canManage, $today);
         }
 

@@ -1,0 +1,1162 @@
+{
+ "_source": "Regulation (EU) 2024/2847, Annexes III and IV (names) and Commission Implementing Regulation (EU) 2025/2392, Annexes I and II (technical descriptions), Official Journal of the European Union, EUR-Lex (CELEX 32025R2392). Reuse authorised with acknowledgement of the source (Decision 2011/833/EU). Footnotes removed; French name of point 6 as corrected by corrigendum 32024R2847R(06). Only the Official Journal is authentic.",
+ "categories": {
+  "III.I.1": {
+   "name": {
+    "fr": "Systèmes de gestion des identités et logiciels et dispositifs de gestion des accès privilégiés, dont lecteurs d’authentification et de contrôle d’accès et lecteurs biométriques",
+    "en": "Identity management systems and privileged access management software and hardware, including authentication and access control readers, including biometric readers",
+    "de": "Identitätsmanagementsysteme sowie Software und Hardware für die Verwaltung privilegierter Zugänge, einschließlich Lesegeräte für die Authentifizierung und Zugangskontrolle, auch biometrische Lesegeräte",
+    "es": "Sistemas de gestión de la identidad y programas y equipos informáticos de gestión de accesos privilegiados, incluidos los lectores de autenticación y control de acceso, como los lectores biométricos",
+    "it": "Sistemi di gestione dell'identità e software e hardware per la gestione degli accessi privilegiati, compresi i lettori di autenticazione e controllo degli accessi, tra cui i lettori biometrici",
+    "pl": "Oprogramowanie systemów zarządzania tożsamością i zarządzania uprzywilejowanym dostępem oraz odpowiedni sprzęt, w tym czytniki do uwierzytelniania i kontroli dostępu, także biometryczne",
+    "pt": "Sistemas de gestão de identidade e software e hardware de gestão de acesso privilegiado, nomeadamente leitores de autenticação e controlo do acesso, incluindo leitores biométricos"
+   },
+   "description": {
+    "fr": [
+     "Les systèmes de gestion de l’identité sont des produits comportant des éléments numériques qui prévoient des mécanismes d’authentification ou d’autorisation et qui peuvent également prévoir des mécanismes de gestion tout au long du cycle de vie des identifiants des personnes physiques, des personnes morales, des dispositifs ou des systèmes, tels que l’enregistrement de l’identité, la fourniture, la maintenance et la radiation de l’identité. Ces systèmes comprennent les systèmes de gestion des accès qui contrôlent l’accès des personnes physiques, des personnes morales, des dispositifs ou des systèmes aux ressources numériques ou aux lieux physiques.",
+     "Le logiciel de gestion des accès privilégiés est un système de gestion des accès qui contrôle et surveille les droits d’accès aux systèmes informatiques ou opérationnels et aux informations sensibles au sein d’une organisation, y compris les systèmes appliquant des politiques de contrôle d’accès différenciées pour les utilisateurs privilégiés.",
+     "Cette catégorie comprend, sans s’y limiter, les lecteurs d’authentification et de contrôle d’accès, les lecteurs biométriques, les logiciels d’authentification unique, les logiciels de gestion des identités fédérés, les logiciels de mot de passe à usage unique, les dispositifs d’authentification matériels tels que les générateurs de numéros d’authentification de transaction (TAN), les logiciels d’authentification et les logiciels d’authentification multifactorielle."
+    ],
+    "en": [
+     "Identity management systems are products with digital elements that provide mechanisms for authentication or authorisation and that may also provide mechanisms for the lifecycle management of identity credentials of natural persons, legal persons, devices or systems, such as identity registration, provisioning, maintenance, deregistration. These systems include access management systems that control access of natural persons, legal persons, devices or systems to digital resources or physical locations.",
+     "Privileged access management software is an access management system that controls and monitors access rights to IT or OT systems and sensitive information within an organisation, including systems enforcing differentiated access control policies for privileged users.",
+     "This category includes but is not limited to authentication and access control readers, biometric readers, single sign-on software, federated identity management software, one-time password software, hardware authentication devices such as transaction authentication number (TAN) generators, authentication software and multi-factor authentication software."
+    ],
+    "de": [
+     "Identitätsmanagementsysteme sind Produkte mit digitalen Elementen, die Mechanismen für die Authentifizierung oder Autorisierung bieten wie auch Mechanismen für das Lebenszyklusmanagement von Identitätsnachweisen natürlicher Personen, juristischer Personen, von Geräten oder Systemen, wie etwa Identitätsregistrierung, -bereitstellung, -pflege und Streichung von Registrierungsdaten, bieten können. Zu diesen Systemen gehören Zugangsverwaltungssysteme, die den Zugang für natürliche Personen, juristische Personen, Geräte oder Systeme zu digitalen Ressourcen oder physischen Standorten kontrollieren.",
+     "Software für die Verwaltung privilegierter Zugänge ist ein Zugangsverwaltungssystem, das die Zugangsrechte zu IT- oder OT-Systemen und sensiblen Informationen innerhalb einer Organisation kontrolliert und überwacht, einschließlich Systemen zur Durchsetzung differenzierter Zugangskontrollkonzepte für privilegierte Nutzer.",
+     "Zu dieser Kategorie gehören unter anderem Lesegeräte für die Authentifizierung und Zugangskontrolle, biometrische Lesegeräte, Single-Sign-On-Software, föderierte Identitätsmanagementsoftware, Einmalpasswort-Software, Hardware-Authentifizierungsgeräte wie Generatoren für Transaktionsnummern (TAN-Generatoren), Authentifizierungssoftware und Multi-Faktor-Authentifizierungssoftware."
+    ],
+    "es": [
+     "Los sistemas de gestión de identidad son productos con elementos digitales que proporcionan mecanismos de autenticación o autorización y que también pueden proporcionar mecanismos para la gestión del ciclo de vida de las credenciales de identidad de personas físicas, personas jurídicas, dispositivos o sistemas, como el registro de identidad, la asignación de cuentas y permisos, el mantenimiento o la baja en el registro. Estos sistemas incluyen sistemas de gestión de acceso que controlan el acceso de personas físicas, personas jurídicas, dispositivos o sistemas a recursos digitales o lugares físicos.",
+     "Un programa informático de gestión de accesos privilegiados es un sistema de gestión de acceso que controla y supervisa los derechos de acceso a los sistemas informáticos o a las tecnologías operativas y a la información sensible dentro de una organización, incluidos los sistemas que aplican políticas diferenciadas de control de acceso para los usuarios privilegiados.",
+     "Esta categoría incluye, entre otras cosas, los lectores de autenticación y control de acceso, los lectores biométricos, los programas informáticos de inicio de sesión único, los programas informáticos de gestión de identidades federadas, los programas informáticos de contraseñas de un solo uso, los dispositivos de autenticación de equipos informáticos como los generadores de números de autenticación de transacciones (TAN, por sus siglas en inglés), los programas informáticos de autenticación y los programas informáticos de autenticación multifactor."
+    ],
+    "it": [
+     "I sistemi di gestione dell'identità sono prodotti con elementi digitali che forniscono meccanismi di autenticazione o autorizzazione e che possono anche fornire meccanismi per la gestione del ciclo di vita delle credenziali di identità di persone fisiche, persone giuridiche, dispositivi o sistemi, ad esempio per registrazione, fornitura, manutenzione e cancellazione dalla registrazione dell'identità. Tali sistemi comprendono sistemi di gestione degli accessi che controllano l'accesso di persone fisiche, persone giuridiche, dispositivi o sistemi a risorse digitali o a luoghi fisici.",
+     "Il software per la gestione degli accessi privilegiati è un sistema di gestione degli accessi che controlla e monitora i diritti di accesso ai sistemi IT o OT e alle informazioni sensibili all'interno di un'organizzazione, compresi i sistemi che applicano politiche differenziate di controllo degli accessi per gli utenti privilegiati.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i lettori di autenticazione e controllo degli accessi, i lettori biometrici, i software SSO (Single Sign-On), i software di gestione dell'identità federata, i software per le password monouso (One-Time Password, OTP), i dispositivi di autenticazione hardware quali i generatori di numeri di autenticazione delle transazioni (Transaction Authentication Number, TAN), i software di autenticazione e i software di autenticazione a più fattori."
+    ],
+    "pl": [
+     "Systemy zarządzania tożsamością to produkty z elementami cyfrowymi, które zapewniają mechanizmy uwierzytelniania lub autoryzacji i które mogą również zapewniać mechanizmy zarządzania cyklem życia poświadczeń tożsamości osób fizycznych, osób prawnych, urządzeń lub systemów, takie jak rejestracja tożsamości, konfigurowanie dostępu, utrzymanie poświadczenia tożsamości, wyrejestrowanie. Systemy te obejmują systemy zarządzania dostępem, które kontrolują dostęp osób fizycznych, osób prawnych, urządzeń lub systemów do zasobów cyfrowych lub fizycznych lokalizacji.",
+     "Oprogramowanie systemów zarządzania uprzywilejowanym dostępem to system zarządzania dostępem, który kontroluje i monitoruje prawa dostępu do systemów IT (technologii informacyjnych) lub systemów OT (technologii operacyjnych) oraz do informacji szczególnie chronionych w ramach organizacji, co obejmuje systemy egzekwujące odmienne polityki kontroli dostępu dla użytkowników uprzywilejowanych.",
+     "Kategoria ta obejmuje m.in. czytniki do uwierzytelniania i kontroli dostępu, czytniki biometryczne, oprogramowanie Single Sign-On (SSO, mechanizm jednokrotnego logowania), sfederowane oprogramowanie do zarządzania tożsamością, oprogramowanie do generowania i weryfikacji haseł jednorazowych, sprzętowe urządzenia uwierzytelniające, takie jak generatory kodów do uwierzytelniania transakcji (TAN), oprogramowanie uwierzytelniające i oprogramowanie do uwierzytelniania wieloskładnikowego."
+    ],
+    "pt": [
+     "Os sistemas de gestão de identidade são produtos com elementos digitais que disponibilizam mecanismos de autenticação ou autorização e que podem também disponibilizar mecanismos para a gestão do ciclo de vida das credenciais de identidade de pessoas singulares, pessoas coletivas, dispositivos ou sistemas, como o registo, a disponibilização, a manutenção e o cancelamento do registo de identidade. Estes sistemas incluem sistemas de gestão de acesso que controlam o acesso de pessoas singulares, pessoas coletivas, dispositivos ou sistemas a recursos digitais ou a locais físicos.",
+     "O software de gestão de acesso privilegiado é um sistema de gestão de acesso que controla e monitoriza os direitos de acesso a sistemas de tecnologia informática ou operacional e a informações sensíveis dentro de uma organização, incluindo sistemas que aplicam políticas diferenciadas de controlo do acesso para utilizadores privilegiados.",
+     "Esta categoria inclui, entre outros, os leitores de autenticação e controlo de acesso, os leitores biométricos, o software de autenticação única, o software de gestão de identidade federado, o software de senha de utilização única, os dispositivos de autenticação de hardware, como geradores de códigos de autorização da transação, o software de autenticação e o software de autenticação multifatores."
+    ]
+   }
+  },
+  "III.I.2": {
+   "name": {
+    "fr": "Navigateurs autonomes et intégrés",
+    "en": "Standalone and embedded browsers",
+    "de": "Eigenständige und eingebettete Browser",
+    "es": "Navegadores independientes e integrados",
+    "it": "Browser autonomi e incorporati",
+    "pl": "Samodzielne i wbudowane przeglądarki",
+    "pt": "Navegadores autónomos e incorporados"
+   },
+   "description": {
+    "fr": [
+     "Les produits logiciels comportant des éléments numériques qui permettent aux utilisateurs finaux d’accéder aux contenus et services web hébergés sur des serveurs connectés à des réseaux tels que l’internet, de les afficher ou les utiliser et d’interagir avec eux. Ils comprennent généralement un moteur de navigateur pour l’interprétation et l’affichage de contenus écrits dans un langage de balisage (par exemple, HTML), un support pour les protocoles web (par exemple HTTP, HTTPS), la capacité d’exécuter des scripts et de gérer les entrées des utilisateurs ainsi que le stockage de données temporaires ou persistantes provenant de sites web (cookies).",
+     "Cette catégorie comprend, sans s’y limiter, les applications autonomes qui remplissent les fonctions des navigateurs, les navigateurs intégrés destinés à être intégrés dans un autre système ou application, ainsi que les navigateurs intégrant des agents d’IA."
+    ],
+    "en": [
+     "Software products with digital elements that enable end users to access, render, and interact with web content and services hosted on servers that are connected to networks such as the Internet. They typically include a browser engine for interpreting and displaying content written in markup language (e.g. HTML), support for web protocols (e.g. HTTP, HTTPS), the ability to execute scripts and manage user inputs as well as storage of temporary or persistent data from websites (cookies).",
+     "This category includes but is not limited to standalone applications that fulfil the functions of browsers, embedded browsers intended for integration into another system or application as well as browsers with AI agent integration."
+    ],
+    "de": [
+     "Softwareprodukte mit digitalen Elementen, die es Endnutzern ermöglichen, auf Webinhalte und -dienste zuzugreifen, diese bereitzustellen und zu nutzen, die auf Servern gehostet werden, welche mit Netzwerken wie beispielsweise dem Internet verbunden sind. Sie umfassen üblicherweise eine Browser-Engine für die Interpretation und das Anzeigen von Inhalten in Auszeichnungssprachen (z. B. HTML), die Unterstützung von Netzwerkprotokollen (z. B. HTTP, HTTPS), die Fähigkeit zur Ausführung von Skripten und zur Verwaltung von Nutzereingaben sowie die Speicherung vorübergehender oder dauerhafter Daten von Websites (Cookies).",
+     "Diese Kategorie umfasst unter anderem eigenständige Anwendungen, die die Funktionen von Browsern erfüllen, eingebettete Browser, die für die Integration in ein anderes System oder eine andere Anwendung bestimmt sind, sowie Browser mit integrierten KI-Agenten."
+    ],
+    "es": [
+     "Programas informáticos con elementos digitales que permiten a los usuarios finales acceder a contenidos y servicios web alojados en servidores conectados a redes como internet, renderizarlos e interactuar con ellos. Suelen incluir un motor de navegación web para interpretar y mostrar contenidos escritos en lenguaje de marcado (por ejemplo, HTML), apoyo para protocolos web (por ejemplo, HTTP o HTTPS), la capacidad de ejecutar scripts y gestionar las entradas de los usuarios, así como el almacenamiento de datos temporales o persistentes de sitios web (cookies).",
+     "Esta categoría incluye, entre otras cosas, las aplicaciones independientes que cumplen las funciones de navegadores, los navegadores integrados destinados a la incorporación en otro sistema o aplicación, así como los navegadores con integración de agentes de IA."
+    ],
+    "it": [
+     "Prodotti software con elementi digitali che consentono agli utenti finali di accedere a contenuti e servizi web ospitati su server collegati a reti quali Internet, interpretarli e visualizzarli e interagire con essi. Essi comprendono generalmente un motore di rendering del browser per l'interpretazione e la visualizzazione di contenuti scritti in linguaggio di markup (ad esempio HTML), il supporto per i protocolli web (ad esempio HTTP, HTTPS), la capacità di eseguire script e gestire gli input degli utenti, nonché di conservare dati temporanei o persistenti provenienti da siti web (cookie).",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, le applicazioni autonome (standalone) che svolgono le funzioni di browser, i browser destinati all'integrazione in un altro sistema o in un'altra applicazione, nonché i browser che integrano un agente di IA."
+    ],
+    "pl": [
+     "Oprogramowanie z elementami cyfrowymi, które umożliwia użytkownikom końcowym dostęp do treści i usług internetowych hostowanych na serwerach, które są podłączone do sieci, takich jak internet, oraz umożliwia im wyświetlanie tych treści i usług oraz interakcję z nimi. Zazwyczaj obejmuje silnik przeglądarki do interpretowania i wyświetlania treści zapisanych w języku znaczników (np. HTML), obsługę protokołów internetowych (np. HTTP, HTTPS), zdolność do wykonywania skryptów i zarządzania danymi wprowadzanymi przez użytkowników, a także przechowywanie tymczasowych lub trwałych danych ze stron internetowych (pliki cookie).",
+     "Kategoria ta obejmuje m.in. samodzielne aplikacje pełniące funkcje przeglądarek, wbudowane przeglądarki przeznaczone do integracji z innym systemem lub inną aplikacją, a także przeglądarki z integracją agenta sztucznej inteligencji."
+    ],
+    "pt": [
+     "Produtos de software com elementos digitais que permitem aos utilizadores finais aceder, transmitir e interagir com conteúdos e serviços Web alojados em servidores ligados a redes como a Internet. Normalmente, incluem um motor de navegação para interpretação e visualização de conteúdos escritos em linguagem de marcação (por exemplo, HTML), apoio a protocolos Web (por exemplo, HTTP, HTTPS), a capacidade de executar scripts e gerir as entradas dos utilizadores, bem como o armazenamento de dados temporários ou persistentes de sítios Web (testemunhos de conexão).",
+     "Esta categoria inclui, entre outros, as aplicações autónomas que desempenham as funções de navegadores, os navegadores incorporados destinados à integração noutro sistema ou aplicação, bem como os navegadores com integração de agentes de IA."
+    ]
+   }
+  },
+  "III.I.3": {
+   "name": {
+    "fr": "Gestionnaires de mots de passe",
+    "en": "Password managers",
+    "de": "Passwort-Manager",
+    "es": "Gestores de contraseñas",
+    "it": "Sistemi di gestione delle password",
+    "pl": "Menedżery haseł",
+    "pt": "Gestores de senhas"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui stockent des mots de passe localement sur un appareil ou sur un serveur à distance, y compris des activités telles que la génération de mots de passe et le partage de mots de passe ainsi que l’intégration avec des applications locales ou tierces pour l’utilisation de mots de passe.",
+     "Cette catégorie comprend, sans s’y limiter, les gestionnaires de mots de passe locaux, les gestionnaires de mots de passe fournis sous forme d’extensions de navigateurs, les gestionnaires de mot de passe d’entreprise ainsi que les gestionnaires de mots de passe basés sur le matériel."
+    ],
+    "en": [
+     "Products with digital elements that store passwords, locally on a device or on a remote server, including activities such as generation of passwords as well as password sharing and integration with local or third-party applications for usage of passwords.",
+     "This category includes but is not limited to local password managers, password managers provided as browser extensions, enterprise password managers as well as hardware-based password managers."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, die Passwörter lokal auf einem Gerät oder auf einem entfernten Server speichern, einschließlich Tätigkeiten wie der Generierung von Passwörtern sowie der gemeinsamen Nutzung von Passwörtern und der Integration in lokale Anwendungen oder Anwendungen Dritter für die Nutzung von Passwörtern.",
+     "Diese Kategorie umfasst unter anderem lokale Passwort-Manager, Passwort-Manager, die als Browser-Erweiterungen bereitgestellt werden, Passwort-Manager für Unternehmen sowie hardwarebasierte Passwort-Manager."
+    ],
+    "es": [
+     "Productos con elementos digitales que almacenan contraseñas, localmente en un dispositivo o en un servidor remoto, incluyendo actividades como la generación de contraseñas, así como el uso compartido de contraseñas y la integración con aplicaciones locales o de terceros para el uso de contraseñas.",
+     "Esta categoría incluye, entre otras cosas, los gestores de contraseñas locales, los gestores de contraseñas proporcionados como extensiones de navegadores, los gestores de contraseñas empresariales y los gestores de contraseñas basados en equipos informáticos."
+    ],
+    "it": [
+     "Prodotti con elementi digitali che memorizzano password localmente su un dispositivo o su un server remoto e comprendono attività quali la generazione di password, la condivisione delle password e l'integrazione con applicazioni locali o di terzi per l'uso di password.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i sistemi locali di gestione delle password, i sistemi di gestione delle password forniti come estensioni del browser, i sistemi aziendali di gestione delle password e i sistemi di gestione delle password basati su hardware."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi, które przechowują hasła, lokalnie na urządzeniu lub na zdalnym serwerze, a także umożliwiają czynności takie jak generowanie haseł i udostępnianie haseł oraz integrację z lokalnymi aplikacjami lub aplikacjami zewnętrznymi na potrzeby korzystania z haseł.",
+     "Kategoria ta obejmuje m.in. lokalne menedżery haseł, menedżery haseł udostępniane jako rozszerzenia przeglądarki, firmowe menedżery haseł, a także sprzętowe menedżery haseł."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que armazenam senhas, localmente num dispositivo ou num servidor remoto, incluindo atividades como a geração de senhas, a partilha de senhas e a integração com aplicações locais ou de terceiros para a utilização de senhas.",
+     "Esta categoria inclui, entre outros, os gestores de senhas locais, os gestores de senhas disponibilizados como extensões do navegador, os gestores de senhas empresariais, bem como os gestores de senhas baseados em hardware."
+    ]
+   }
+  },
+  "III.I.4": {
+   "name": {
+    "fr": "Logiciels qui recherchent, suppriment ou mettent en quarantaine des logiciels malveillants",
+    "en": "Software that searches for, removes, or quarantines malicious software",
+    "de": "Software für die Suche, Entfernung und Quarantäne von Schadsoftware",
+    "es": "Programas informáticos que buscan, eliminan o ponen en cuarentena programas informáticos maliciosos",
+    "it": "Software che cercano, rimuovono o mettono in quarantena i software maligni",
+    "pl": "Oprogramowanie, które wyszukuje, usuwa lub poddaje kwarantannie złośliwe oprogramowanie",
+    "pt": "Software de pesquisa, remoção ou colocação em quarentena de software malicioso"
+   },
+   "description": {
+    "fr": [
+     "Les logiciels comportant des éléments numériques, généralement appelés antivirus ou antilogiciels malveillants, qui détectent ou recherchent des logiciels malveillants ou des codes sur des dispositifs, ou retirent ou mettent en quarantaine ces logiciels ou codes, afin de préserver l’intégrité, la confidentialité ou la disponibilité de ces dispositifs.",
+     "Dans le contexte de cette catégorie de produits, on entend par «logiciels malveillants» les logiciels contenant des caractéristiques ou des capacités malveillantes qui peuvent causer un préjudice direct ou indirect à l’utilisateur et/ou au système informatique, tels que les virus, les vers, les rançongiciels, les logiciels espions et les chevaux de Troie.",
+     "Cette catégorie comprend, sans s’y limiter, les logiciels qui détectent ou recherchent des logiciels malveillants en temps réel ou manuellement, les disques de détection des outils de dissimulation d’activité (rootkit) et de sauvetage avec la fonctionnalité essentielle de recherche, de retrait ou de mise en quarantaine de logiciels malveillants."
+    ],
+    "en": [
+     "Software products with digital elements, typically referred to as antivirus or antimalware, that detect or search for malicious software or code on devices, or remove or quarantine such software or code, in order to maintain the integrity, confidentiality, or availability of such devices.",
+     "In the context of this category of products, malicious software means software containing malicious features or capabilities that can cause harm directly or indirectly to the user and/or the computer system, such as viruses, worms, ransomware, spyware and trojans.",
+     "This category includes but is not limited to software that detects or searches for malicious software in real-time or manually, rootkit detection and rescue disks with the core functionality of searching, removing or quarantining malicious software."
+    ],
+    "de": [
+     "Softwareprodukte mit digitalen Elementen, üblicherweise als Antiviren- oder Anti-Malware-Software bezeichnet, die Schadsoftware oder -codes auf Geräten erkennen oder suchen oder diese Software oder diese Codes entfernen oder unter Quarantäne stellen, um die Integrität, Vertraulichkeit oder Verfügbarkeit solcher Geräte zu wahren.",
+     "Im Zusammenhang mit dieser Produktkategorie bezeichnet Schadsoftware eine Software, die bösartige Merkmale oder Fähigkeiten aufweist, die dem Nutzer und/oder dem Computersystem direkt oder indirekt Schaden zufügen können wie etwa Viren, Würmer, Ransomware, Spähsoftware und Trojaner.",
+     "Zu dieser Kategorie gehört unter anderem Software, die Schadsoftware in Echtzeit oder manuell aufspürt oder sucht, sowie Rootkit-Aufspür-Software und Notfall-CD-Software mit der Kernfunktion, Schadsoftware zu suchen, zu entfernen oder in Quarantäne zu stellen."
+    ],
+    "es": [
+     "Programas informáticos con elementos digitales, normalmente denominados antivirus o antimalware, que detectan o buscan programas informáticos maliciosos o código de dispositivos, o retiran o ponen en cuarentena dichos programas informáticos o código, con el fin de mantener la integridad, la confidencialidad o la disponibilidad de dichos dispositivos.",
+     "En el contexto de esta categoría de productos, un programa informático malicioso es un programa informático que contiene funciones o capacidades maliciosas que pueden causar daño, directa o indirectamente, al usuario o al sistema informático, como virus, gusanos, programas de secuestro, programas espía y troyanos.",
+     "Esta categoría incluye, entre otras cosas, los programas informáticos que detectan o buscan programas informáticos maliciosos en tiempo real o de forma manual, las herramientas de detección de rootkits y los discos de rescate cuya función principal sea buscar, eliminar o poner en cuarentena programas informáticos maliciosos."
+    ],
+    "it": [
+     "Prodotti software con elementi digitali, generalmente denominati antivirus o antimalware, che rilevano o cercano software o codice maligno sui dispositivi, o rimuovono o mettono in quarantena tale software o codice, al fine di mantenere l'integrità, la riservatezza o la disponibilità di tali dispositivi.",
+     "Nel contesto di questa categoria di prodotti, per software maligno si intende un software contenente caratteristiche o capacità dolose che possono causare danni diretti o indiretti all'utente e/o al sistema informatico, quali virus, worm, ransomware, spyware e trojan.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i software che rilevano o cercano software maligni in tempo reale o con avvio manuale della ricerca, il rilevamento di rootkit e i dischi di soccorso con la funzione principale di cercare, rimuovere o mettere in quarantena i software maligni."
+    ],
+    "pl": [
+     "Oprogramowanie z elementami cyfrowymi, nazywane zwykle oprogramowaniem antywirusowym lub oprogramowaniem antimalware, które wykrywa lub wyszukuje na urządzeniach złośliwe oprogramowanie lub złośliwy kod i usuwa takie oprogramowanie lub taki kod lub poddaje je kwarantannie w celu zachowania integralności, poufności lub dostępności wspomnianych urządzeń.",
+     "W kontekście tej kategorii produktów „złośliwe oprogramowanie” oznacza oprogramowanie zawierające szkodliwe funkcje lub zdolności, które mogą wyrządzić bezpośrednią lub pośrednią szkodę użytkownikowi lub systemowi komputerowemu, takie jak wirusy, robaki, oprogramowanie szantażujące, oprogramowanie szpiegujące i trojany.",
+     "Kategoria ta obejmuje m.in. oprogramowanie, które wykrywa lub wyszukuje złośliwe oprogramowanie w czasie rzeczywistym lub na polecenie użytkownika, czy też programy do wykrywania oprogramowania typu rootkit oraz dyski ratunkowe, których podstawowa funkcjonalność to wyszukiwanie, usuwanie lub poddawanie kwarantannie złośliwego oprogramowania."
+    ],
+    "pt": [
+     "Produtos de software com elementos digitais, geralmente designados por antivírus ou antimalware, que detetam ou pesquisam software ou código malicioso em dispositivos, ou que removem ou colocam em quarentena esse software ou código para manter a integridade, a confidencialidade ou a disponibilidade desses dispositivos.",
+     "No contexto desta categoria de produtos, entende-se por software malicioso aquele que contém funcionalidades ou capacidades mal-intencionadas que podem causar danos, direta ou indiretamente, ao utilizador e/ou ao sistema informático, tais como vírus, vermes, software de sequestro, software espião e cavalos de Troia.",
+     "Esta categoria inclui, entre outros, o software que deteta ou pesquisa software malicioso em tempo real ou manualmente, software de deteção de dissimuladores de atividade e discos de recuperação com a funcionalidade central de pesquisa, remoção ou colocação em quarentena de software malicioso."
+    ]
+   }
+  },
+  "III.I.5": {
+   "name": {
+    "fr": "Produits comportant des éléments numériques avec la fonction de réseau privé virtuel (VPN)",
+    "en": "Products with digital elements with the function of virtual private network (VPN)",
+    "de": "Produkte mit digitalen Elementen mit der Funktion eines virtuellen privaten Netzes (VPN)",
+    "es": "Productos con elementos digitales que ejercen la función de red privada virtual (VPN, por sus siglas en inglés)",
+    "it": "Prodotti con elementi digitali con funzione di rete privata virtuale (VPN)",
+    "pl": "Produkty z elementami cyfrowymi z funkcją wirtualnej sieci prywatnej (VPN)",
+    "pt": "Produtos com elementos digitais com a função de rede privada virtual (VPN)"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui établissent un tunnel logique crypté construit à partir des ressources du système d’un réseau physique ou virtuel.",
+     "Cette catégorie comprend, sans s’y limiter, les clients de réseaux privés virtuels, les serveurs de réseaux privés virtuels et les passerelles de réseaux privés virtuels."
+    ],
+    "en": [
+     "Products with digital elements that establish an encrypted logical tunnel that is constructed from the system resources of a physical or virtual network.",
+     "This category includes but is not limited to virtual private network clients, virtual private network servers and virtual private network gateways."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, die einen logischen verschlüsselten Tunnel einrichten, der aus den Systemressourcen eines physischen oder virtuellen Netzes hergestellt wird.",
+     "Zu dieser Kategorie gehören unter anderem VPN-Clients, VPN-Server und VPN-Gateways."
+    ],
+    "es": [
+     "Productos con elementos digitales que establecen un túnel lógico cifrado construido a partir de los recursos del sistema de una red física o virtual.",
+     "Esta categoría incluye, entre otras cosas, los clientes de redes privadas virtuales, los servidores de redes privadas virtuales y las pasarelas de redes privadas virtuales."
+    ],
+    "it": [
+     "Prodotti con elementi digitali che creano un tunnel logico criptato costruito a partire dalle risorse di sistema di una rete fisica o virtuale.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i client di reti private virtuali, i server di reti private virtuali e i gateway di reti private virtuali."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi, które zestawiają zaszyfrowany tunel logiczny tworzony z wykorzystaniem zasobów systemowych sieci fizycznej lub wirtualnej.",
+     "Kategoria ta obejmuje m.in. klienty wirtualnych sieci prywatnych, serwery wirtualnych sieci prywatnych i bramy wirtualnych sieci prywatnych."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que estabelecem um túnel lógico encriptado, criado a partir dos recursos do sistema de uma rede física ou virtual.",
+     "Esta categoria inclui, entre outros, os clientes de redes privadas virtuais, os servidores de redes privadas virtuais e os pontos de acesso às redes privadas virtuais."
+    ]
+   }
+  },
+  "III.I.6": {
+   "name": {
+    "fr": "Systèmes de gestion de réseau",
+    "en": "Network management systems",
+    "de": "Netzmanagementsysteme",
+    "es": "Sistemas de gestión de redes",
+    "it": "Sistemi di gestione della rete",
+    "pl": "Systemy zarządzania siecią",
+    "pt": "Sistemas de gestão de rede"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui gèrent des éléments de réseau connectés, tels que les serveurs, les routeurs, les commutateurs, les postes de travail, les imprimantes ou les appareils mobiles, en les surveillant et en contrôlant leur fonctionnement et leur configuration de réseau.",
+     "Cette catégorie comprend, sans s’y limiter, les systèmes de gestion de bout en bout et les systèmes de gestion de configuration dédiés, tels que les contrôleurs pour la mise en réseau définie par logiciel."
+    ],
+    "en": [
+     "Products with digital elements that manage connected network elements, such as servers, routers, switches, workstations, printers or mobile devices, by monitoring them and controlling their network operations and configuration.",
+     "This category includes but is not limited to end-to-end management systems and dedicated configuration management systems, such as controllers for software-defined networking."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, die verbundene Netzkomponenten wie Server, Router, Switches, Arbeitsplatzrechner, Drucker oder mobile Geräte verwalten, indem sie sie überwachen und ihren Netzbetrieb und ihre Konfiguration kontrollieren.",
+     "Diese Kategorie umfasst unter anderem Ende-zu-Ende-Managementsysteme und spezielle Konfigurationsmanagementsysteme wie etwa Controller für softwaredefinierte Netzwerke."
+    ],
+    "es": [
+     "Productos con elementos digitales que gestionan elementos de red conectados, como servidores, enrutadores, conmutadores, estaciones de trabajo, impresoras o dispositivos móviles, supervisándolos y controlando sus operaciones y configuraciones de red.",
+     "Esta categoría incluye, entre otros, los sistemas de gestión de extremo a extremo y los sistemas específicos de gestión de la configuración, como los controladores para redes definidas por programas informáticos."
+    ],
+    "it": [
+     "Prodotti con elementi digitali che gestiscono elementi di rete connessi, quali server, router, switch, workstation, stampanti o dispositivi mobili, monitorandoli e controllandone le operazioni in rete e la configurazione.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i sistemi di gestione end-to-end e i sistemi dedicati di gestione della configurazione, come i controllori (controller) per la creazione di reti definite da software."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi, które zarządzają połączonymi elementami sieci, takimi jak serwery, routery, przełączniki, stacje robocze, drukarki lub urządzenia mobilne, poprzez ich monitorowanie oraz kontrolowanie ich konfiguracji i funkcjonowania w sieci.",
+     "Kategoria ta obejmuje m.in. kompleksowe systemy zarządzania i specjalne systemy zarządzania konfiguracją, takie jak sterowniki programowalnych sieci komputerowych."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que gerem elementos de rede conectados, como servidores, encaminhadores, comutadores, estações de trabalho, impressoras ou dispositivos móveis, monitorizando-os e controlando a sua configuração e operações de rede.",
+     "Esta categoria inclui, entre outros, os sistemas de gestão de ponta a ponta e os sistemas específicos de gestão de configuração, como os controladores para a ligação em rede definida por software."
+    ]
+   }
+  },
+  "III.I.7": {
+   "name": {
+    "fr": "Systèmes de gestion des informations et des événements de sécurité (SIEM)",
+    "en": "Security information and event management (SIEM) systems",
+    "de": "Systeme für die Verwaltung von Sicherheitsinformationen und -ereignissen (SIEM)",
+    "es": "Sistemas de gestión de información de seguridad y eventos (SIEM, por sus siglas en inglés)",
+    "it": "Sistemi di gestione delle informazioni e degli eventi di sicurezza (sistemi SIEM)",
+    "pl": "Systemy zarządzania informacjami i zdarzeniami zabezpieczeń (SIEM)",
+    "pt": "Sistemas de gestão de informações e eventos de segurança (SIEM)"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui collectent des données provenant de sources multiples, analysent et mettent en corrélation ces données et les présentent comme des informations exploitables à des fins liées à la sécurité, telles que la détection des menaces et des incidents, l’analyse médico-légale ou la conformité."
+    ],
+    "en": [
+     "Products with digital elements that collect data from multiple sources, analyse and correlate that data and present it as actionable information for security-related purposes, such as threat and incident detection, forensic analysis or compliance purposes."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, die Daten aus verschiedenen Quellen erheben, diese Daten analysieren und in Korrelation setzen und sie zu sicherheitsrelevanten Zwecken, etwa zur Erkennung von Bedrohungen und Vorfällen, zur forensischen Analyse oder hinsichtlich der Einhaltung von Vorschriften, als verwertbare Informationen bereitstellen."
+    ],
+    "es": [
+     "Productos con elementos digitales que recopilan datos de múltiples fuentes, analizan y correlacionan dichos datos y los presentan como información útil con fines relacionados con la seguridad, como la detección de amenazas e incidentes, el análisis forense o el cumplimiento."
+    ],
+    "it": [
+     "Prodotti con elementi digitali che raccolgono dati da più fonti, analizzano e correlano tali dati e li presentano come informazioni utilizzabili a fini di sicurezza, ad esempio per il rilevamento di minacce e incidenti, l'analisi forense o la verifica della conformità."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi, które gromadzą dane z wielu źródeł, analizują i korelują te dane oraz prezentują je jako użyteczne informacje do celów związanych z bezpieczeństwem, takich jak wykrywanie zagrożeń i incydentów, analiza kryminalistyczna lub zgodność z przepisami."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que recolhem dados de várias fontes, analisam e correlacionam esses dados e os apresentam como informações práticas para fins relacionados com a cibersegurança, como a deteção de ameaças e incidentes, a análise forense ou a conformidade."
+    ]
+   }
+  },
+  "III.I.8": {
+   "name": {
+    "fr": "Gestionnaires de démarrage",
+    "en": "Boot managers",
+    "de": "Bootmanager",
+    "es": "Gestores de arranque",
+    "it": "Boot manager",
+    "pl": "Menedżery uruchamiania systemu",
+    "pt": "Gestores de arranque"
+   },
+   "description": {
+    "fr": [
+     "Les logiciels comportant des éléments numériques qui gèrent le processus de démarrage initial du système après la mise en puissance/le redémarrage en initialisant le matériel, en chargeant ou en transférant la commande dans l’environnement du système d’exploitation ou les ressources du système, et en sélectionnant des options de démarrage.",
+     "Cette catégorie comprend, sans s’y limiter, le micrologiciel UEFI, les chargeurs d’amorçage en une ou plusieurs étapes."
+    ],
+    "en": [
+     "Software products with digital elements that manage the process of initial system startup after power on/restart by initialising hardware, loading or transferring control to the operating system environment or system resources, and selecting boot options.",
+     "This category includes but is not limited to UEFI firmware, single-stage and multi-stage boot loaders."
+    ],
+    "de": [
+     "Softwareprodukte mit digitalen Elementen, die den Vorgang des Systemstarts nach dem Einschalten/Neustart des Systems steuern, indem sie die Hardware initialisieren, die Betriebssystemumgebung oder Systemressourcen laden bzw. die Steuerung an diese abgeben und Bootoptionen auswählen.",
+     "Zu dieser Kategorie gehören unter anderem UEFI-Firmware oder einstufige und mehrstufige Bootloader."
+    ],
+    "es": [
+     "Programas informáticos con elementos digitales que gestionan el proceso de puesta en marcha inicial del sistema tras encenderlo o reiniciarlo, mediante la inicialización del equipo informático, la carga o transferencia del control al entorno del sistema operativo o a los recursos del sistema, y la selección de las opciones de arranque.",
+     "Esta categoría incluye, entre otras cosas, el firmware UEFI y los cargadores, ya sean de una etapa o de varias etapas."
+    ],
+    "it": [
+     "Prodotti software con elementi digitali che gestiscono il processo di avviamento iniziale del sistema dopo l'accensione/il riavvio inizializzando l'hardware, caricando o trasferendo il controllo all'ambiente del sistema operativo o alle risorse di sistema e selezionando le opzioni di boot.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, il firmware UEFI, i boot loader monostadio e multistadio."
+    ],
+    "pl": [
+     "Oprogramowanie z elementami cyfrowymi, które zarządza procesem początkowego rozruchu systemu po włączeniu / ponownym uruchomieniu przez zainicjowanie pracy sprzętu, wczytanie środowiska systemu operacyjnego lub zasobów systemowych lub przekazanie kontroli systemowi operacyjnemu lub zasobom systemowym oraz przez wybór opcji rozruchu.",
+     "Kategoria ta obejmuje m.in. oprogramowanie układowe UEFI, jednoetapowe i wieloetapowe programy rozruchowe."
+    ],
+    "pt": [
+     "Produtos de software com elementos digitais que gerem o processo de arranque inicial do sistema após a ligação/reinício, iniciando o hardware, carregando ou transferindo o controlo para o ambiente do sistema operativo ou para os recursos do sistema e selecionando opções de arranque.",
+     "Esta categoria inclui, entre outros, o firmware UEFI e os carregadores de arranque de uma e de várias fases."
+    ]
+   }
+  },
+  "III.I.9": {
+   "name": {
+    "fr": "Infrastructure à clé publique et logiciels d’émission de certificats numériques",
+    "en": "Public key infrastructure and digital certificate issuance software",
+    "de": "Public-Key-Infrastrukturen und Software für die Ausstellung digitaler Zertifikate",
+    "es": "Infraestructuras de clave pública y programas informáticos de expedición de certificados digitales",
+    "it": "Infrastrutture a chiave pubblica e software per il rilascio di certificati digitali",
+    "pl": "Infrastruktura klucza publicznego i oprogramowanie do wystawiania certyfikatów cyfrowych",
+    "pt": "Infraestruturas de chaves públicas e software de emissão de certificados digitais"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques utilisés dans le cadre d’une infrastructure à clé publique (ICP) qui gèrent la validation, la création, la délivrance, la distribution, la publication du statut, le renouvellement ou la révocation de certificats numériques, ou la production, le stockage, le séquestre, l’échange, la destruction ou la rotation de clés cryptographiques associées à ces certificats numériques.",
+     "Cette catégorie comprend, sans s’y limiter, les systèmes de gestion des clés, les systèmes de gestion des certificats numériques, les services OSCP et les solutions d’ICP tout-en-un."
+    ],
+    "en": [
+     "Products with digital elements used as part of a public key infrastructure (PKI) that manage the validation, creation, issuance, distribution, status publication, renewal or revocation of digital certificates, or the generation, storage, escrow, exchange, destruction or rotation of cryptographic keys associated with such digital certificates.",
+     "This category includes but is not limited to key management systems, digital certificate management systems, online certificate status protocol responders and all-in-one PKI solutions."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, die als Teil einer Public-Key-Infrastruktur (PKI) verwendet werden und die die Validierung, Erstellung, Ausstellung, Verbreitung, den Stand der Veröffentlichung, die Erneuerung oder den Widerruf digitaler Zertifikate oder die Erzeugung, Speicherung, Hinterlegung, den Austausch, die Vernichtung oder Rotation von kryptografischen Schlüsseln, die mit solchen digitalen Zertifikaten verbunden sind, verwalten.",
+     "Diese Kategorie umfasst unter anderem Schlüsselmanagementsysteme, Managementsysteme für digitale Zertifikate, Online Certificate Status Protocol Responder und ganzheitliche PKI-Lösungen."
+    ],
+    "es": [
+     "Productos con elementos digitales utilizados como parte de una infraestructura de clave pública (PKI, por sus siglas en inglés) que gestionan la validación, creación, expedición, distribución, publicación de estado, renovación o revocación de certificados digitales, o la generación, almacenamiento, depósito, intercambio, destrucción o rotación de claves criptográficas asociadas a dichos certificados digitales.",
+     "Esta categoría incluye, entre otras cosas, los sistemas de gestión de claves, los sistemas de gestión de certificados digitales, los respondedores del protocolo de estado de certificados en línea y las soluciones PKI integrales."
+    ],
+    "it": [
+     "Prodotti con elementi digitali utilizzati come parte di un'infrastruttura a chiave pubblica (Public Key Infrastructure, PKI) che gestisce la convalida, la creazione, il rilascio, la distribuzione, la pubblicazione dello stato, il rinnovo o la revoca di certificati digitali o la generazione, la conservazione, la garanzia, lo scambio, la distruzione o la rotazione di chiavi crittografiche associate a tali certificati digitali.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i sistemi di gestione delle chiavi, i sistemi di gestione dei certificati digitali, i responder del protocollo OCSP (Online Certificate Status Protocol) e le soluzioni PKI \"all-in-one\"."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi wykorzystywane w ramach infrastruktury klucza publicznego (PKI), które zarządzają walidacją, tworzeniem, wydawaniem, dystrybucją, publikacją statusu, odnawianiem lub unieważnianiem certyfikatów cyfrowych lub generowaniem, przechowywaniem, deponowaniem, wymianą, niszczeniem lub rotacją kluczy kryptograficznych związanych z takimi certyfikatami cyfrowymi.",
+     "Kategoria ta obejmuje m.in. systemy zarządzania kluczami, systemy zarządzania certyfikatami cyfrowymi, respondery OCSP (ang. online certificate status protocol) oraz kompleksowe rozwiązania PKI."
+    ],
+    "pt": [
+     "Produtos com elementos digitais utilizados como parte de uma infraestrutura de chaves públicas (ICP) que gerem a validação, criação, emissão, distribuição, publicação do estado, renovação ou revogação de certificados digitais, ou a geração, armazenamento, caução, troca, destruição ou rotação de chaves criptográficas associadas a esses certificados digitais.",
+     "Esta categoria inclui, entre outros, os sistemas de gestão de chaves, os sistemas de gestão de certificados digitais, os respondedores do protocolo de estado dos certificados em linha e as soluções ICP multifuncionais."
+    ]
+   }
+  },
+  "III.I.10": {
+   "name": {
+    "fr": "Interfaces réseau physiques et virtuelles",
+    "en": "Physical and virtual network interfaces",
+    "de": "Physische und virtuelle Netzschnittstellen",
+    "es": "Interfaces físicas y virtuales de red",
+    "it": "Interfacce di rete fisiche e virtuali",
+    "pl": "Fizyczne i wirtualne interfejsy sieciowe",
+    "pt": "Interfaces físicas e virtuais da rede"
+   },
+   "description": {
+    "fr": [
+     "Les interfaces de réseau physiques sont des produits comportant des éléments numériques qui connectent directement un appareil à un réseau au moyen d’une interface de programmation d’application (API) fournie par les pilotes de l’interface, qui fonctionnent généralement à la couche de liaison de données, et qui présentent des adaptateurs matériels aux supports de transmission avec le micrologiciel correspondant, qui fonctionnent généralement à la couche de liaison physique et de liaison de données.",
+     "Les interfaces de réseau virtuelles sont des produits comportant des éléments numériques qui connectent directement ou indirectement un appareil à un réseau au moyen d’une API émulant celle des pilotes d’interfaces de réseau physiques, qui fonctionnent généralement à la couche de liaison de données.",
+     "Cette catégorie comprend, sans s’y limiter, les cartes d’interface réseau filaire et sans fil, les contrôleurs et adaptateurs, tels que Wi-Fi, Ethernet, IrDA, USB, Bluetooth, NearLink, Zigbee ou Fieldbus, ainsi que les produits autonomes purement virtuels, tels que les cartes d’interface réseau virtuel, les interfaces réseau de conteneurs et les interfaces VPN."
+    ],
+    "en": [
+     "Physical network interfaces are products with digital elements that directly connect a device to a network via an application programming interface (API) provided by the interface drivers, typically operating at the data link layer, and that feature hardware adapters to transmission media with corresponding firmware, typically operating at the physical and data link layer.",
+     "Virtual network interfaces are products with digital elements that directly or indirectly connect a device to a network via an API that emulates that of drivers of physical network interfaces, typically operating at the data link layer.",
+     "This category includes but is not limited to wired and wireless network interface cards, controllers and adapters, such as for Wi-Fi, Ethernet, IrDA, USB, Bluetooth, NearLink, Zigbee, or Fieldbus, as well as purely virtual standalone products, such as virtual network interface cards, container network interfaces and VPN interfaces."
+    ],
+    "de": [
+     "Physische Netzschnittstellen sind Produkte mit digitalen Elementen, die ein Gerät über eine von den Schnittstellentreibern – die üblicherweise Teil der Sicherungsschicht sind – bereitgestellte Anwendungsprogrammierschnittstelle (API) direkt mit einem Netz verbinden, und verfügen über Hardware-Adapter zu den Übertragungsmedien mit entsprechender Firmware – die üblicherweise Teil der Bitübertragungsschicht und der Sicherungsschicht sind.",
+     "Virtuelle Netzschnittstellen sind Produkte mit digitalen Elementen, die ein Gerät direkt oder indirekt über eine API mit einem Netz verbinden, wobei diese API die von Treibern physischer Netzschnittstellen bereitgestellte Schnittstelle emuliert, die üblicherweise Teil der Sicherungsschicht sind.",
+     "Diese Kategorie umfasst unter anderem drahtgebundene und drahtlose Netzschnittstellenkarten, Controller und Adapter wie WLAN, Ethernet, IrDA, USB, Bluetooth, NearLink, Zigbee oder Feldbus sowie rein virtuelle eigenständige Produkte wie virtuelle Netzschnittstellenkarten, Container-Netzschnittstellen und VPN-Schnittstellen."
+    ],
+    "es": [
+     "Las interfaces físicas de red son productos con elementos digitales que conectan directamente un dispositivo a una red a través de una interfaz de programación de aplicaciones (API, por sus siglas en inglés) proporcionada por los controladores de la interfaz, que normalmente funcionan en la capa de enlace de datos, y que incluyen adaptadores de equipos informáticos a los medios de transmisión con el firmware correspondiente, que normalmente funcionan en la capa física y de enlace de datos.",
+     "Las interfaces virtuales de red son productos con elementos digitales que conectan directa o indirectamente un dispositivo a una red a través de una API que emula a la de los controladores de interfaces físicas de red, que suelen funcionar en la capa de enlace de datos.",
+     "Esta categoría incluye, entre otras cosas, las tarjetas de interfaz de red por cable e inalámbricas, controladores y adaptadores, por ejemplo para Wi-Fi, Ethernet, IrDA, USB, Bluetooth, NearLink, Zigbee o Fieldbus, así como productos independientes puramente virtuales, como tarjetas de interfaces virtuales de red, interfaces de red para contenedores e interfaces VPN."
+    ],
+    "it": [
+     "Le interfacce di rete fisiche sono prodotti con elementi digitali che collegano direttamente un dispositivo a una rete attraverso un'interfaccia per programmi applicativi (Application Programming Interface, API) fornita dai driver dell'interfaccia, i quali operano generalmente a livello di collegamento dati, e che comprendono adattatori hardware ai mezzi di trasmissione con i corrispondenti firmware, i quali operano generalmente a livello fisico e di collegamento dati.",
+     "Le interfacce di rete virtuali sono prodotti con elementi digitali che collegano direttamente o indirettamente un dispositivo a una rete attraverso un'API che emula quella dei driver di interfacce di rete fisiche, i quali operano generalmente a livello di collegamento dati.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, schede di interfaccia di rete, controllori e adattatori con e senza fili, ad esempio per Wi-Fi, Ethernet, IrDA, USB, Bluetooth, NearLink, Zigbee o Fieldbus, nonché prodotti autonomi (standalone) puramente virtuali, quali schede di interfaccia di rete virtuali, CNI (Container Network Interface) e interfacce VPN."
+    ],
+    "pl": [
+     "Fizyczne interfejsy sieciowe to produkty z elementami cyfrowymi, które odpowiadają za bezpośrednie połączenie urządzenia z siecią za pośrednictwem interfejsu programowania aplikacji (API) zapewnianego przez sterowniki interfejsu, zwykle działające w warstwie łącza danych, posiadające adaptery sprzętowe stanowiące interfejs z nośnikami transmisyjnymi wraz z odpowiednim oprogramowaniem układowym, zwykle działające w warstwie fizycznej i warstwie łącza danych.",
+     "Wirtualne interfejsy sieciowe to produkty z elementami cyfrowymi, które odpowiadają za bezpośrednie lub pośrednie połączenie urządzenia z siecią za pośrednictwem API, który emuluje API sterowników fizycznych interfejsów sieciowych, zwykle działające w warstwie łącza danych.",
+     "Kategoria ta obejmuje m.in. przewodowe i bezprzewodowe karty sieciowe, sterowniki i adaptery, takie jak Wi-Fi, Ethernet, IrDA, USB, Bluetooth, NearLink, Zigbee lub Fieldbus, a także samodzielne produkty mające wyłącznie postać wirtualną, takie jak wirtualne karty sieciowe, interfejsy CNI (Container Network Interface) i interfejsy VPN."
+    ],
+    "pt": [
+     "As interfaces físicas da rede são produtos com elementos digitais que ligam diretamente um dispositivo a uma rede através de uma interface de programação de aplicações (IPA) fornecida pelos controladores da interface, operando normalmente na camada de ligação de dados, e que incluem adaptadores de hardware para os meios de transmissão com firmware correspondente, operando normalmente na camada física e de ligação de dados.",
+     "As interfaces virtuais da rede são produtos com elementos digitais que ligam direta ou indiretamente um dispositivo a uma rede através de uma IPA que emula a dos controladores de interfaces físicas da rede, operando normalmente na camada de ligação de dados.",
+     "Esta categoria inclui, entre outros, as placas de rede com e sem fios, os controladores e adaptadores nomeadamente para Wi-Fi, Ethernet, IrDA, USB, Bluetooth, NearLink, Zigbee ou Fieldbus, bem como os produtos autónomos puramente virtuais, como as placas de rede virtuais, as interfaces de rede de contentores e as interfaces de VPN."
+    ]
+   }
+  },
+  "III.I.11": {
+   "name": {
+    "fr": "Systèmes d'exploitation",
+    "en": "Operating systems",
+    "de": "Betriebssysteme",
+    "es": "Sistemas operativos",
+    "it": "Sistemi operativi",
+    "pl": "Systemy operacyjne",
+    "pt": "Sistemas operativos"
+   },
+   "description": {
+    "fr": [
+     "Les produits logiciels comportant des éléments numériques qui fournissent une interface abstraite avec le matériel sous-jacent et contrôlent l’exécution des logiciels, et qui peuvent fournir des services tels que la gestion et la configuration des ressources informatiques, la programmation, le contrôle entrée-sortie, la gestion des données et la fourniture d’une interface par l’intermédiaire de laquelle les applications interagissent avec les ressources du système et les périphériques.",
+     "Cette catégorie comprend, sans s’y limiter, les systèmes d’exploitation en temps réel, les systèmes d’exploitation à usage général et les systèmes d’exploitation à usage spécial."
+    ],
+    "en": [
+     "Software products with digital elements that provide an abstract interface of the underlying hardware and control the execution of software, and that may provide services such as computing resource management and configuration, scheduling, input-output control, managing data, and providing an interface through which applications interact with system resources and peripherals.",
+     "This category includes but is not limited to real-time operating systems, general-purpose and special-purpose operating systems."
+    ],
+    "de": [
+     "Softwareprodukte mit digitalen Elementen, die eine abstrakte Schnittstelle der zugrunde liegenden Hardware bereitstellen und die Ausführung von Software steuern und Dienste wie Rechenressourcenmanagement und -konfiguration, Planung, Ein-Ausgabe-Steuerung, Datenverwaltung und Bereitstellung einer Schnittstelle für die Interaktion von Anwendungen mit Systemressourcen und Peripheriegeräten erbringen können.",
+     "Zu dieser Kategorie gehören unter anderem Echtzeit-Betriebssysteme, allgemeine und spezielle Betriebssysteme."
+    ],
+    "es": [
+     "Programas informáticos con elementos digitales que proporcionan una interfaz abstracta del equipo informático subyacente y controlan la ejecución de los programas informáticos, y que puedan prestar servicios como gestión y configuración de recursos informáticos, planificación, control de entradas y salidas, gestión de datos y suministro de una interfaz a través de la cual las aplicaciones interactúan con los recursos del sistema y los periféricos.",
+     "Esta categoría incluye, entre otras cosas, los sistemas operativos en tiempo real, los sistemas operativos de uso general y los sistemas operativos para usos especiales."
+    ],
+    "it": [
+     "Prodotti software con elementi digitali che forniscono un'interfaccia astratta dell'hardware sottostante, controllano l'esecuzione del software e possono fornire servizi quali la gestione e la configurazione delle risorse di calcolo, lo scheduling, il controllo input-output, la gestione dei dati e la fornitura di un'interfaccia che consente alle applicazioni di interagire con le risorse di sistema e le periferiche.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i sistemi operativi in tempo reale e i sistemi operativi generali o particolari."
+    ],
+    "pl": [
+     "Oprogramowanie z elementami cyfrowymi, które zapewnia abstrakcyjny interfejs sprzętu, na którym jest zainstalowane, i steruje uruchamianiem oprogramowania oraz może świadczyć usługi takie jak zarządzanie zasobami obliczeniowymi i ich konfiguracja, planowanie, kontrola wejścia-wyjścia, zarządzanie danymi oraz zapewnianie interfejsu, za pośrednictwem którego aplikacje wchodzą w interakcję z zasobami systemowymi i urządzeniami peryferyjnymi.",
+     "Kategoria ta obejmuje m.in. systemy operacyjne czasu rzeczywistego, systemy operacyjne ogólnego przeznaczenia i systemy operacyjne specjalnego przeznaczenia."
+    ],
+    "pt": [
+     "Produtos de software com elementos digitais que fornecem uma interface abstrata do hardware subjacente e controlam a execução do software, podendo prestar serviços como a gestão e a configuração dos recursos informáticos, a programação, o controlo de entrada/saída, a gestão de dados e a disponibilização de uma interface através da qual as aplicações interagem com os periféricos e os recursos do sistema.",
+     "Esta categoria inclui, entre outros, os sistemas operativos em tempo real, os sistemas operativos de aplicação geral e os sistemas operativos de aplicação específica."
+    ]
+   }
+  },
+  "III.I.12": {
+   "name": {
+    "fr": "Routeurs, modems destinés à la connexion à l’internet et commutateurs",
+    "en": "Routers, modems intended for the connection to the internet, and switches",
+    "de": "Router, Modems für die Internetanbindung und Switches",
+    "es": "Enrutadores, módems destinados a la conexión a internet y conmutadores",
+    "it": "Router, modem per la connessione a Internet e switch",
+    "pl": "Routery, modemy przeznaczone do podłączenia do internetu oraz przełączniki",
+    "pt": "Encaminhadores, modems para ligação à Internet e comutadores"
+   },
+   "description": {
+    "fr": [
+     "Les routeurs sont des produits comportant des éléments numériques qui établissent et contrôlent le flux de données entre les différents réseaux en sélectionnant des chemins ou des itinéraires à l’aide de mécanismes et d’algorithmes de protocole de routage, qui fonctionnent généralement à la couche réseau.",
+     "Cette catégorie comprend, sans s’y limiter, les routeurs filaires et sans fil, les routeurs virtuels et les routeurs avec ou sans modems.",
+     "Les modems destinés à la connexion à l’internet sont des produits matériels comportant des éléments numériques qui utilisent des techniques de modulation numérique et de démodulation pour convertir les signaux analogiques depuis et vers les signaux numériques pour la communication IP.",
+     "Cette catégorie comprend, sans s’y limiter, les modems à fibre optique, les modems de ligne d’abonné numérique (DSL), les modems par câble (DOCSIS), les modems satellites et les modems cellulaires.",
+     "Les commutateurs sont des produits comportant des éléments numériques qui assurent la connectivité entre les dispositifs en réseau au moyen de mécanismes de transmission de paquets et qui disposent d’un plan de gestion (management plane), généralement mis en œuvre à la liaison de données ou à la couche réseau.",
+     "Cette catégorie comprend, sans s’y limiter, les commutateurs gérés, les commutateurs intelligents, les commutateurs multicouches, les interrupteurs virtuels de sécurité, les commutateurs programmables pour la mise en réseau définie par logiciel et les ponts tels que les points d’accès sans fil."
+    ],
+    "en": [
+     "Routers are products with digital elements that establish and control the flow of data between different networks by selecting paths or routes using routing protocol mechanisms and algorithms, typically operating at the network layer.",
+     "This category includes but is not limited to wired and wireless routers, virtual routers and routers with or without modems.",
+     "Modems intended for the connection to the Internet are hardware products with digital elements that use digital modulation and demodulation techniques to convert analogue signals from and to digital signals for IP-based communication.",
+     "This category includes but is not limited to fibre modems, Digital Subscriber Line (DSL) modems, cable (DOCSIS) modems, satellite modems and cellular modems.",
+     "Switches are products with digital elements that provide connectivity between networked devices through packet forwarding mechanisms and that have a management plane, typically implemented at the data link or network layer.",
+     "This category includes but is not limited to managed switches, smart switches, multilayer switches, virtual security switches, programmable switches for software-defined networking and bridges such as wireless access points."
+    ],
+    "de": [
+     "Router sind Produkte mit digitalen Elementen, die den Datenfluss zwischen verschiedenen Netzen durch die Auswahl von Pfaden oder Routen unter Verwendung von Routingprotokoll-Mechanismen und -Algorithmen ermöglichen und steuern und üblicherweise Teil der Vermittlungsschicht sind.",
+     "Zu dieser Kategorie gehören unter anderem drahtgebundene und drahtlose Router, virtuelle Router und Router mit oder ohne Modems.",
+     "Modems für die Internetanbindung sind Hardwareprodukte mit digitalen Elementen, die digitale Modulations- und Demodulationsverfahren verwenden, um analoge Signale von digitalen Signalen und in digitale Signale für die IP-gestützte Kommunikation umzuwandeln.",
+     "Zu dieser Kategorie gehören unter anderem Glasfasermodems, DSL-Modems, Kabelmodems (DOCSIS), Satellitenmodems und zellulare Modems.",
+     "Switches sind Produkte mit digitalen Elementen, die die Konnektivität zwischen vernetzten Geräten durch Paketweiterleitungsmechanismen ermöglichen, über eine Managementebene verfügen und die üblicherweise Teil der Sicherungsschicht oder der Vermittlungsschicht sind.",
+     "Diese Kategorie umfasst unter anderem Managed Switches, Smart Switches, Multilayer Switches, Virtual Security Switches, programmierbare Switches für softwaredefinierte Netzwerke und Bridges wie etwa drahtlose Zugangspunkte."
+    ],
+    "es": [
+     "Los enrutadores son productos con elementos digitales que establecen y controlan el flujo de datos entre diferentes redes mediante la selección de itinerarios o rutas utilizando mecanismos y algoritmos de protocolo de enrutamiento, que suelen funcionar en la capa de red.",
+     "Esta categoría incluye, entre otras cosas, los enrutadores por cable e inalámbricos, los enrutadores virtuales y los enrutadores con o sin módems.",
+     "Los módems destinados a la conexión a internet son equipos informáticos con elementos digitales que utilizan técnicas digitales de modulación y desmodulación para convertir señales analógicas en señales digitales y viceversa para la comunicación basada en IP.",
+     "Esta categoría incluye, entre otras cosas, los módems de fibra, los módems de línea de abonado digital (DSL), los módems de cable (DOCSIS), los módems satelitales y los módems celulares.",
+     "Los conmutadores son productos con elementos digitales que proporcionan conectividad entre dispositivos de red a través de mecanismos de reenvío de paquetes y que cuentan con un plano de gestión, normalmente implantado en la capa de enlace de datos o en la capa de red.",
+     "Esta categoría incluye, entre otras cosas, los conmutadores gestionados, los conmutadores inteligentes, los conmutadores multicapas, los conmutadores de seguridad virtuales, los conmutadores programables para redes definidas por programas informáticos y los puentes, como los puntos de acceso inalámbrico."
+    ],
+    "it": [
+     "I router sono prodotti con elementi digitali che stabiliscono e controllano il flusso di dati tra reti diverse selezionando percorsi (path o route) mediante l'uso di meccanismi e algoritmi di protocollo di instradamento (routing protocol), i quali operano generalmente a livello di rete.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i router con e senza fili, i router virtuali e i router con o senza modem.",
+     "I modem per la connessione a Internet sono prodotti hardware con elementi digitali che utilizzano tecniche di modulazione e demodulazione digitali per convertire segnali analogici da e verso segnali digitali per la comunicazione basata su IP.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i modem in fibra ottica, i modem DSL (Digital Subscriber Line), i modem via cavo (DOCSIS), i modem satellitari e i modem cellulari.",
+     "Gli switch sono prodotti con elementi digitali che forniscono connettività tra dispositivi collegati in rete attraverso meccanismi di inoltro di pacchetti e che hanno un piano di gestione, generalmente implementato a livello di collegamento dati o di rete.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, gli switch gestiti, gli switch intelligenti, gli switch multilivello, gli switch di sicurezza virtuali (virtual security switch), gli switch programmabili per le reti definite da software e i bridge quali gli access point senza fili."
+    ],
+    "pl": [
+     "Routery to produkty z elementami cyfrowymi, które ustanawiają i kontrolują przepływ danych między różnymi sieciami poprzez wybór ścieżek lub tras z wykorzystaniem mechanizmów i algorytmów routingu, zwykle działające w warstwie sieciowej.",
+     "Kategoria ta obejmuje m.in. routery przewodowe i bezprzewodowe, wirtualne routery i routery wyposażone w modem lub niezawierające modemu.",
+     "Modemy przeznaczone do podłączenia do internetu (nawiązywania łączności z internetem) to produkty sprzętowe z elementami cyfrowymi, które wykorzystują techniki cyfrowej modulacji i demodulacji do przetwarzania sygnałów analogowych z i do sygnałów cyfrowych na potrzeby łączności opartej na protokole IP.",
+     "Kategoria ta obejmuje m.in. modemy światłowodowe, modemy cyfrowej linii abonenckiej (DSL), modemy kablowe (DOCSIS), modemy satelitarne i modemy sieci komórkowej.",
+     "Przełączniki to produkty z elementami cyfrowymi, które zapewniają łączność między urządzeniami sieciowymi za pomocą mechanizmów przesyłania pakietów danych i które mają płaszczyznę zarządzania, zazwyczaj wdrażane w warstwie łącza danych lub w warstwie sieciowej.",
+     "Kategoria ta obejmuje m.in. zarządzane przełączniki, inteligentne przełączniki, przełączniki wielowarstwowe, wirtualne przełączniki z funkcjami bezpieczeństwa, programowalne przełączniki do programowalnej sieci komputerowej oraz mosty, takie jak punkty dostępu bezprzewodowego."
+    ],
+    "pt": [
+     "Os encaminhadores são produtos com elementos digitais que estabelecem e controlam o fluxo de dados entre diferentes redes, através da seleção de vias ou itinerários com mecanismos e algoritmos de protocolo de encaminhamento, operando normalmente na camada de rede.",
+     "Esta categoria inclui, entre outros, os encaminhadores com e sem fios, os encaminhadores virtuais e os encaminhadores com ou sem modems.",
+     "Os modems destinados à ligação à Internet são produtos de hardware com elementos digitais que utilizam técnicas de modulação e desmodulação digitais para converter sinais analógicos de e para sinais digitais para comunicações baseadas no IP.",
+     "Esta categoria inclui, entre outros, os modems de fibra ótica, os modems de linha de assinante digital (DSL), os modems de cabo (DOCSIS), os modems de satélite e os modems celulares.",
+     "Os comutadores são produtos com elementos digitais que asseguram a conectividade entre os dispositivos ligados em rede através de mecanismos de encaminhamento de pacotes e que possuem um plano de gestão, implementado normalmente na camada de ligação de dados ou de rede.",
+     "Esta categoria inclui, entre outros, os comutadores geridos, os comutadores inteligentes, os comutadores multicamadas, os comutadores de segurança virtual, os comutadores programáveis para redes definidas por software e as pontes, como os pontos de acesso sem fios."
+    ]
+   }
+  },
+  "III.I.13": {
+   "name": {
+    "fr": "Microprocesseurs dotés de fonctionnalités liées à la sécurité",
+    "en": "Microprocessors with security-related functionalities",
+    "de": "Mikroprozessoren mit sicherheitsrelevanten Funktionen",
+    "es": "Microprocesadores con funcionalidades relacionadas con la seguridad",
+    "it": "Microprocessori con funzionalità legate alla sicurezza",
+    "pl": "Mikroprocesory z funkcjami bezpieczeństwa",
+    "pt": "Microprocessadores com funcionalidades relacionadas com a cibersegurança"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui sont des circuits intégrés assurant des fonctions de traitement centrales reposant sur une mémoire externe et des périphériques, y compris des microcodes et d’autres micrologiciels de faible niveau. Ils fournissent en outre des fonctionnalités liées à la sécurité, telles que le cryptage, l’authentification, le stockage sécurisé des clés, la génération aléatoire de numéros, l’environnement d’exécution de confiance ou d’autres mécanismes de protection fondés sur le matériel, qui visent à sécuriser d’autres produits, réseaux ou services au-delà du microprocesseur lui-même, tels que la chaîne d’amorçage sécurisée, la virtualisation ou les interfaces de communication sécurisées."
+    ],
+    "en": [
+     "Products with digital elements that are integrated circuits that carry out central processing functions relying on external memory and peripherals, including microcode and other low-level firmware. They additionally provide security-related functionalities, such as encryption, authentication, secure key storage, random number generation, trusted execution environment, or other hardware-based protection mechanisms, that aim to secure other products, networks or services beyond the microprocessor itself, such as secure boot chain, virtualization or secure communication interfaces."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, bei denen es sich um integrierte Schaltungen handelt, die als Hauptprozessor fungieren und externer Speicher und Peripheriegeräten bedürfen, einschließlich Mikrocode und anderer Low-Level-Firmware. Darüber hinaus stellen sie sicherheitsrelevante Funktionen wie Verschlüsselung, Authentifizierung, sichere Schlüsselspeicherung, Zufallszahlengenerierung, vertrauenswürdige Ausführungsumgebung oder andere hardwarebasierte Sicherheitsmechanismen bereit, die darauf abzielen, andere Produkte, Netze oder Dienste neben dem Mikroprozessor selbst zu sichern, wie etwa eine sichere Boot Chain, Virtualisierung oder sichere Kommunikationsschnittstellen."
+    ],
+    "es": [
+     "Productos con elementos digitales que son circuitos integrados que realizan funciones de procesamiento central dependiendo de memoria externa y periféricos, como microcódigo y otros firmware de bajo nivel. Además, ofrecen funcionalidades relacionadas con la seguridad, como el cifrado, la autenticación, el almacenamiento seguro de claves, la generación de números aleatorios, el entorno de ejecución fiable u otros mecanismos de protección basados en equipos informáticos, con el fin de proteger otros productos, redes o servicios más allá del propio microprocesador, como la cadena de arranque seguro, la virtualización o las interfaces de comunicación seguras."
+    ],
+    "it": [
+     "Prodotti con elementi digitali costituiti da circuiti integrati che svolgono funzioni di elaborazione centrale basate su memoria esterna e periferiche, comprendenti microcodice e altri firmware di basso livello. Essi forniscono inoltre funzionalità legate alla sicurezza, quali cifratura, autenticazione, conservazione sicura delle chiavi, generazione casuale di numeri, ambiente di esecuzione affidabile o altri meccanismi di protezione basati su hardware, che mirano a proteggere altri prodotti, reti o servizi al di là del microprocessore stesso, come la catena di avvio protetto (secure boot chain), la virtualizzazione o le interfacce di comunicazione sicure."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi będące układami scalonymi, które wykonują funkcje centralnego przetwarzania z wykorzystaniem pamięci zewnętrznej i urządzeń peryferyjnych, obejmujące mikrokod i inne oprogramowanie układowe niskiego poziomu. Zapewniają dodatkowo funkcje związane z bezpieczeństwem, takie jak szyfrowanie, uwierzytelnianie, bezpieczne przechowywanie kluczy, generowanie liczb losowych, zaufane środowisko wykonawcze lub inne mechanizmy ochrony sprzętowej, których celem jest zabezpieczenie innych produktów, sieci lub usług wykraczających poza sam mikroprocesor, takich jak bezpieczny łańcuch rozruchu, wirtualizacja lub bezpieczne interfejsy komunikacyjne."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que são circuitos integrados e que desempenham funções de processamento central assentes em memória externa e periféricos, incluindo microcódigo e outro firmware de baixo nível. Além disso, proporcionam funcionalidades relacionadas com a cibersegurança, como a encriptação, a autenticação, o armazenamento seguro de chaves, a geração de números aleatórios, o ambiente de execução de confiança ou outros mecanismos de proteção baseados em hardware que visam proteger outros produtos, redes ou serviços para além do próprio microprocessador, como a cadeia de arranque seguro, a virtualização ou as interfaces de comunicação seguras."
+    ]
+   }
+  },
+  "III.I.14": {
+   "name": {
+    "fr": "Microcontrôleurs dotés de fonctionnalités liées à la sécurité",
+    "en": "Microcontrollers with security-related functionalities",
+    "de": "Mikrocontroller mit sicherheitsrelevanten Funktionen",
+    "es": "Microcontroladores con funcionalidades relacionadas con la seguridad",
+    "it": "Microcontrollori con funzionalità legate alla sicurezza",
+    "pl": "Mikrokontrolery z funkcjami bezpieczeństwa",
+    "pt": "Microcontroladores com funcionalidades relacionadas com a cibersegurança"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui sont des circuits intégrés assurant des fonctions de traitement centrales intégrant une mémoire qui permet la programmabilité du microcontrôleur et habituellement d’autres périphériques, notamment des microcodes et d’autres micrologiciels de faible niveau. Ils fournissent en outre des fonctionnalités liées à la sécurité, telles que le cryptage, l’authentification, le stockage sécurisé des clés, la génération aléatoire de numéros, l’environnement d’exécution de confiance ou d’autres mécanismes de protection fondés sur le matériel, qui visent à sécuriser d’autres produits, réseaux ou services au-delà du microprocesseur lui-même, tels que la chaîne d’amorçage sécurisée, la virtualisation ou les interfaces de communication sécurisées."
+    ],
+    "en": [
+     "Products with digital elements that are integrated circuits that carry out central processing functions integrating memory allowing the microcontroller to be programmable and typically also other peripherals, including microcode and other low-level firmware. They additionally provide security-related functionalities, such as encryption, authentication, secure key storage, random number generation, trusted execution environment, or other hardware-based protection mechanisms, that aim to secure other products, networks or services beyond the microcontroller itself, such as secure boot chain, virtualization or secure communication interfaces."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, bei denen es sich um integrierte Schaltungen handelt, die als Hauptprozessor fungieren und einen Speicher integrieren, wodurch der Mikrocontroller programmierbar wird, sowie um andere Peripheriegeräte, einschließlich Mikrocode und anderer Low-Level-Firmware. Darüber hinaus stellen sie sicherheitsrelevante Funktionen wie Verschlüsselung, Authentifizierung, sichere Schlüsselspeicherung, Zufallszahlengenerierung, vertrauenswürdige Ausführungsumgebung oder andere hardwarebasierte Sicherheitsmechanismen bereit, die darauf abzielen, andere Produkte, Netze oder Dienste neben dem Mikrocontroller selbst zu sichern, wie etwa sichere Bootketten, Virtualisierung oder sichere Kommunikationsschnittstellen."
+    ],
+    "es": [
+     "Productos con elementos digitales que son circuitos integrados que realizan funciones de procesamiento central con memoria integrada que permite que el microcontrolador sea programable y, normalmente, también otros periféricos, como el microcódigo y otros firmware de bajo nivel. Además, ofrecen funcionalidades relacionadas con la seguridad, como el cifrado, la autenticación, el almacenamiento seguro de claves, la generación de números aleatorios, el entorno de ejecución fiable u otros mecanismos de protección basados en equipos informáticos, con el fin de proteger otros productos, redes o servicios más allá del propio microprocesador, como la cadena de arranque seguro, la virtualización o las interfaces de comunicación seguras."
+    ],
+    "it": [
+     "Prodotti con elementi digitali costituiti da circuiti integrati che svolgono funzioni di elaborazione centrale e integrano una memoria, che consente al microcontrollore di essere programmabile, e generalmente anche altre periferiche, comprendenti microcodice e altri firmware di basso livello. Essi forniscono inoltre funzionalità legate alla sicurezza, quali cifratura, autenticazione, conservazione sicura delle chiavi, generazione casuale di numeri, ambiente di esecuzione affidabile o altri meccanismi di protezione basati su hardware, che mirano a proteggere altri prodotti, reti o servizi al di là del microcontrollore stesso, come la catena di avvio protetto (secure boot chain), la virtualizzazione o le interfacce di comunicazione sicure."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi będące układami scalonymi, które wykonują funkcje centralnego przetwarzania, zawierające pamięć umożliwiającą programowanie mikrokontrolera, a także zazwyczaj również inne urządzenia peryferyjne, obejmujące mikrokod i inne oprogramowanie układowe niskiego poziomu. Zapewniają dodatkowo funkcje związane z bezpieczeństwem, takie jak szyfrowanie, uwierzytelnianie, bezpieczne przechowywanie kluczy, generowanie liczb losowych, zaufane środowisko wykonawcze lub inne mechanizmy ochrony sprzętowej, których celem jest zabezpieczenie innych produktów, sieci lub usług wykraczających poza sam mikrokontroler, takich jak bezpieczny łańcuch rozruchu, wirtualizacja lub bezpieczne interfejsy komunikacyjne."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que são circuitos integrados que desempenham funções de processamento central com memória integrada que permite que o microcontrolador seja programável e, normalmente, também outros periféricos, como o microcódigo e outro firmware de baixo nível. Além disso, proporcionam funcionalidades relacionadas com a cibersegurança, como a encriptação, a autenticação, o armazenamento seguro de chaves, a geração de números aleatórios, o ambiente de execução de confiança ou outros mecanismos de proteção baseados em hardware que visam proteger outros produtos, redes ou serviços para além do próprio microcontrolador, como a cadeia de arranque seguro, a virtualização ou as interfaces de comunicação seguras."
+    ]
+   }
+  },
+  "III.I.15": {
+   "name": {
+    "fr": "Circuits intégrés spécifiques à l’application (ASIC) et réseaux de portes programmables (FPGA) dotés de fonctionnalités liées à la sécurité",
+    "en": "Application specific integrated circuits (ASIC) and field-programmable gate arrays (FPGA) with security-related functionalities",
+    "de": "Anwendungsspezifische integrierte Schaltungen (ASIC) und FPGA (Field Programmable Gate Array) mit sicherheitsrelevanten Funktionen",
+    "es": "Circuitos integrados de aplicación específica (ASIC, por sus siglas en inglés) y matrices de puertas programables in situ (FPGA, por sus siglas en inglés) con funcionalidades relacionadas con la seguridad",
+    "it": "Circuiti integrati per applicazioni specifiche (ASIC) e reti di porte programmabili dall'utilizzatore (FPGA) con funzionalità legate alla sicurezza",
+    "pl": "Specjalizowane układy scalone (ASIC) i bezpośrednio programowalne macierze bramek (FPGA) z funkcjami bezpieczeństwa",
+    "pt": "Circuitos integrados de aplicação específica (ASIC) e redes de portas lógicas programáveis (FPGA) com funcionalidades relacionadas com a cibersegurança"
+   },
+   "description": {
+    "fr": [
+     "Les circuits intégrés spécifiques à une application (ASIC) dotés de fonctionnalités liées à la sécurité sont des produits comportant des éléments numériques qui sont des circuits intégrés, entièrement ou partiellement personnalisés, conçus pour remplir une fonction spécifique ou mettre en œuvre une application spécifique, y compris le microcode et d’autres micrologiciels de faible niveau. Ils fournissent en outre des fonctionnalités liées à la sécurité, telles que le cryptage, l’authentification, le stockage sécurisé des clés, la génération aléatoire de numéros, l’environnement d’exécution de confiance ou d’autres mécanismes de protection fondés sur le matériel, qui visent à sécuriser d’autres produits, réseaux ou services au-delà du microprocesseur lui-même, tels que la chaîne d’amorçage sécurisée, la virtualisation ou les interfaces de communication sécurisées.",
+     "Les réseaux de portes programmables in situ (FPGA) dotés de fonctionnalités liées à la sécurité sont des produits comportant des éléments numériques qui sont des circuits intégrés caractérisés par une matrice de blocs logiques configurables conçus pour être reprogrammables après leur fabrication afin de remplir une fonction spécifique ou de mettre en œuvre une application spécifique, y compris le microcode et d’autres micrologiciels de faible niveau. Ils fournissent en outre des fonctionnalités liées à la sécurité, telles que le cryptage, l’authentification, le stockage sécurisé des clés, la génération aléatoire de numéros, l’environnement d’exécution de confiance ou d’autres mécanismes de protection fondés sur le matériel, qui visent à sécuriser d’autres produits, réseaux ou services au-delà du FGPA lui-même, tels que la chaîne d’amorçage sécurisée, la virtualisation ou les interfaces de communication sécurisées."
+    ],
+    "en": [
+     "Application specific integrated circuits (ASIC) with security-related functionalities are products with digital elements that are integrated circuits, fully or partially custom-designed to perform a specific function or implement a specific application, including microcode and other low-level firmware. They additionally provide security-related functionalities, such as encryption, authentication, secure key storage, random number generation, trusted execution environment, or other hardware-based protection mechanisms, that aim to secure other products, networks or services beyond the ASIC itself, such as secure boot chain, virtualization or secure communication interfaces.",
+     "Field-programmable gate arrays (FPGA) with security-related functionalities are products with digital elements that are integrated circuits characterized by a matrix of configurable logic blocks designed to be reprogrammable after manufacturing to perform a specific function or implement a specific application, including microcode and other low-level firmware. They additionally provide security-related functionalities, such as encryption, authentication, secure key storage, random number generation, trusted execution environment, or other hardware-based protection mechanisms, that aim to secure other products, networks or services beyond the FPGA itself, such as secure boot chain, virtualization or secure communication interfaces."
+    ],
+    "de": [
+     "Anwendungsspezifische integrierte Schaltungen (ASIC) mit sicherheitsrelevanten Funktionen sind Produkte mit digitalen Elementen, bei denen es sich um integrierte Schaltungen handelt, die vollständig oder teilweise maßgeschneidert sind und dazu konzipiert wurden, eine bestimmte Funktion auszuführen oder eine bestimmte Anwendung zu implementieren, einschließlich Mikrocode und anderer Low-Level-Firmware. Darüber hinaus stellen sie sicherheitsrelevante Funktionen wie Verschlüsselung, Authentifizierung, sichere Schlüsselspeicherung, Zufallszahlengenerierung, vertrauenswürdige Ausführungsumgebung oder andere hardwarebasierte Sicherheitsmechanismen bereit, die darauf abzielen, andere Produkte, Netze oder Dienste neben den ASIC selbst zu sichern, wie etwa sichere Bootketten, Virtualisierung oder sichere Kommunikationsschnittstellen.",
+     "FPGAs (Field Programmable Gate Arrays) mit sicherheitsrelevanten Funktionen sind Produkte mit digitalen Elementen, bei denen es sich um integrierte Schaltungen handelt, die durch eine Matrix konfigurierbarer Logikblöcke gekennzeichnet sind und nach der Herstellung zur Ausführung einer bestimmten Funktion oder zur Implementierung einer bestimmten Anwendung reprogrammierbar sind, einschließlich Mikrocode und anderer Low-Level-Firmware. Darüber hinaus stellen sie sicherheitsrelevante Funktionen wie Verschlüsselung, Authentifizierung, sichere Schlüsselspeicherung, Zufallszahlengenerierung, vertrauenswürdige Ausführungsumgebung oder andere hardwarebasierte Sicherheitsmechanismen bereit, die darauf abzielen, andere Produkte, Netze oder Dienste neben den FPGAs selbst zu sichern, wie etwa sichere Bootketten, Virtualisierung oder sichere Kommunikationsschnittstellen."
+    ],
+    "es": [
+     "Los circuitos integrados de aplicación específica (ASIC) con funcionalidades relacionadas con la seguridad son productos con elementos digitales que consisten en circuitos integrados, diseñados total o parcialmente a medida para realizar una función específica o ejecutar una aplicación específica, incluyendo el microcódigo y otros firmware de bajo nivel. Además, ofrecen funcionalidades relacionadas con la seguridad, como el cifrado, la autenticación, el almacenamiento seguro de claves, la generación de números aleatorios, el entorno de ejecución fiable u otros mecanismos de protección basados en equipos informáticos, con el fin de proteger otros productos, redes o servicios más allá del propio microprocesador, como la cadena de arranque seguro, la virtualización o las interfaces de comunicación seguras.",
+     "Las matrices de puertas programables in situ (FPGA) con funcionalidades relacionadas con la seguridad son productos con elementos digitales que consisten en circuitos integrados caracterizados por una matriz de bloques lógicos configurables, diseñados para ser reprogramables tras su fabricación con el fin de realizar una función específica o ejecutar una aplicación específica, incluyendo el microcódigo y otros firmware de bajo nivel. Además, ofrecen funcionalidades relacionadas con la seguridad, como el cifrado, la autenticación, el almacenamiento seguro de claves, la generación de números aleatorios, el entorno de ejecución fiable u otros mecanismos de protección basados en equipos informáticos, con el fin de proteger otros productos, redes o servicios más allá del propio microprocesador, como la cadena de arranque seguro, la virtualización o las interfaces de comunicación seguras."
+    ],
+    "it": [
+     "I circuiti integrati per applicazioni specifiche (Application Specific Integrated Circuit, ASIC) con funzionalità legate alla sicurezza sono prodotti con elementi digitali costituiti da circuiti integrati, progettati totalmente o parzialmente su misura per svolgere una funzione specifica o per implementare un'applicazione specifica, comprendenti microcodice e altro firmware di basso livello. Essi forniscono inoltre funzionalità legate alla sicurezza, quali cifratura, autenticazione, conservazione sicura delle chiavi, generazione casuale di numeri, ambiente di esecuzione affidabile o altri meccanismi di protezione basati su hardware, che mirano a proteggere altri prodotti, reti o servizi al di là degli ASIC stessi, come la catena di avvio protetto (secure boot chain), la virtualizzazione o le interfacce di comunicazione sicure.",
+     "Le reti di porte programmabili dall'utilizzatore (Field-Programmable Gate Array, FPGA) con funzionalità legate alla sicurezza sono prodotti con elementi digitali costituiti da circuiti integrati caratterizzati da una matrice di blocchi logici configurabili progettati per poter essere riprogrammati dopo la fabbricazione al fine di svolgere una funzione specifica o implementare un'applicazione specifica, comprendenti microcodice e altro firmware di basso livello. Esse forniscono inoltre funzionalità legate alla sicurezza, quali cifratura, autenticazione, conservazione sicura delle chiavi, generazione casuale di numeri, ambiente di esecuzione affidabile o altri meccanismi di protezione basati su hardware, che mirano a proteggere altri prodotti, reti o servizi al di là delle FPGA stesse, come la catena di avvio protetto (secure boot chain), la virtualizzazione o le interfacce di comunicazione sicure."
+    ],
+    "pl": [
+     "Specjalizowane układy scalone (ASIC) z funkcjami bezpieczeństwa to produkty z elementami cyfrowymi będące układami scalonymi, zaprojektowane całkowicie lub częściowo na indywidualne zamówienie w celu pełnienia określonej funkcji lub wdrożenia określonej aplikacji, obejmujące mikrokod i inne oprogramowanie układowe niskiego poziomu. Zapewniają dodatkowo funkcje związane z bezpieczeństwem, takie jak szyfrowanie, uwierzytelnianie, bezpieczne przechowywanie kluczy, generowanie liczb losowych, zaufane środowisko wykonawcze lub inne mechanizmy ochrony sprzętowej, które mają na celu zabezpieczenie innych produktów, sieci lub usług wykraczających poza same ASIC, takich jak bezpieczny łańcuch rozruchu, wirtualizacja lub bezpieczne interfejsy komunikacyjne.",
+     "Programowalne macierze bramek (FPGA) z funkcjami bezpieczeństwa to produkty z elementami cyfrowymi, które są układami scalonymi charakteryzującymi się macierzą konfigurowalnych bloków logicznych zaprojektowanych tak, aby można je było przeprogramować po wytworzeniu, by mogły pełnić określoną funkcję lub wdrożyć określoną aplikację, obejmujące mikrokod i inne oprogramowanie układowe niskiego poziomu. Zapewniają dodatkowo funkcje związane z bezpieczeństwem, takie jak szyfrowanie, uwierzytelnianie, bezpieczne przechowywanie kluczy, generowanie liczb losowych, zaufane środowisko wykonawcze lub inne mechanizmy ochrony sprzętowej, które mają na celu zabezpieczenie innych produktów, sieci lub usług wykraczających poza same FPGA, takich jak bezpieczny łańcuch rozruchu, wirtualizacja lub bezpieczne interfejsy komunikacyjne."
+    ],
+    "pt": [
+     "Os circuitos integrados de aplicação específica (ASIC) com funcionalidades relacionadas com a cibersegurança são produtos com elementos digitais que são circuitos integrados, total ou parcialmente personalizados para desempenhar uma função específica ou implementar uma aplicação específica, incluindo microcódigo e outro firmware de baixo nível. Além disso, proporcionam funcionalidades relacionadas com a cibersegurança, como a encriptação, a autenticação, o armazenamento seguro de chaves, a geração de números aleatórios, o ambiente de execução de confiança ou outros mecanismos de proteção baseados em hardware que visam proteger outros produtos, redes ou serviços para além dos próprios ASIC, como a cadeia de arranque seguro, a virtualização ou as interfaces de comunicação seguras.",
+     "As redes de portas lógicas programáveis (FPGA) com funcionalidades relacionadas com a cibersegurança são produtos com elementos digitais que são circuitos integrados caracterizados por uma matriz de blocos lógicos configuráveis concebidos para serem reprogramáveis após o fabrico para executar uma função específica ou implementar uma aplicação específica, incluindo microcódigo e outro firmware de baixo nível. Além disso, proporcionam funcionalidades relacionadas com a cibersegurança, como a encriptação, a autenticação, o armazenamento seguro de chaves, a geração de números aleatórios, o ambiente de execução de confiança ou outros mecanismos de proteção baseados em hardware que visam proteger outros produtos, redes ou serviços para além das próprias FPGA, como a cadeia de arranque seguro, a virtualização ou as interfaces de comunicação seguras."
+    ]
+   }
+  },
+  "III.I.16": {
+   "name": {
+    "fr": "Assistants virtuels polyvalents pour maison intelligente",
+    "en": "Smart home general purpose virtual assistants",
+    "de": "Virtuelle Assistenten für die intelligente häusliche Umgebung mit allgemeinem Zweck",
+    "es": "Asistentes virtuales de propósito general para hogares inteligentes",
+    "it": "Assistenti virtuali di uso generale per case intelligenti",
+    "pl": "Wirtualni asystenci inteligentnego domu ogólnego przeznaczenia",
+    "pt": "Assistentes virtuais de uso geral para residências inteligentes"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui communiquent sur l’internet public, que ce soit directement ou par l’intermédiaire d’autres équipements, qui traitent des demandes, des tâches ou des questions fondées sur le langage naturel, telles que des entrées audio ou écrites, et qui, sur la base de ces demandes, tâches ou questions, donnent accès à d’autres services ou contrôlent les fonctions des appareils connectés dans des environnements résidentiels.",
+     "Cette catégorie comprend, sans s’y limiter, les haut-parleur intelligents dotés d’un assistant virtuel intégré et les assistants virtuels autonomes qui répondent à cette description."
+    ],
+    "en": [
+     "Products with digital elements that communicate on the public Internet, whether directly or via other equipment, that process demands, tasks or questions based on natural language prompts, such as through audio or written input, and that, based on those demands, tasks or questions, provide access to other services or control the functions of connected devices in residential settings.",
+     "This category includes but is not limited to smart speakers with an integrated virtual assistant, and standalone virtual assistants that meet this description."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, die – direkt oder über andere Geräte – via öffentliches Internet kommunizieren, die Anforderungen, Aufgaben oder Fragen auf der Grundlage natürlicher Sprache bearbeiten, etwa durch Audio- oder schriftliche Eingaben, und die auf der Grundlage dieser Anforderungen, Aufgaben oder Fragen Zugang zu anderen Diensten gewähren oder die Funktionen vernetzter Geräte in Wohnumgebungen steuern.",
+     "Diese Kategorie umfasst unter anderem intelligente Lautsprecher mit einem integrierten virtuellen Assistenten und eigenständige virtuelle Assistenten, die dieser Beschreibung entsprechen."
+    ],
+    "es": [
+     "Productos con elementos digitales que se comunican mediante la internet pública, ya sea directamente o a través de otros equipos, que procesan solicitudes, tareas o preguntas basadas en instrucciones en lenguaje natural, por ejemplo mediante entradas de audio o por escrito, y que, sobre la base de esas solicitudes, tareas o preguntas, proporcionan acceso a otros servicios o controlan las funciones de los dispositivos conectados en entornos residenciales.",
+     "Esta categoría incluye, entre otras cosas, los altavoces inteligentes con un asistente virtual integrado y los asistentes virtuales independientes que se ajustan a esta descripción."
+    ],
+    "it": [
+     "Prodotti con elementi digitali che comunicano sulla rete Internet pubblica, direttamente o tramite altre apparecchiature, che elaborano richieste, compiti o domande basati su prompt in linguaggio naturale, ad esempio input scritti o audio, e che, sulla base di tali richieste, compiti o domande, forniscono accesso ad altri servizi o controllano le funzioni dei dispositivi connessi in contesti residenziali.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, gli altoparlanti intelligenti con un assistente virtuale integrato e gli assistenti virtuali standalone conformi a questa descrizione."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi komunikujące się w oparciu o publiczny internet bezpośrednio lub za pośrednictwem innego sprzętu, które przetwarzają żądania, zadania lub pytania formułowane w oparciu o język naturalny, na przykład zapytania w formie dźwiękowej lub pisemnej, oraz które na podstawie tych żądań, zadań lub pytań zapewniają dostęp do innych usług lub kontrolują funkcje urządzeń podłączonych do internetu w środowisku domowym.",
+     "Kategoria ta obejmuje m.in. inteligentne głośniki ze zintegrowanym wirtualnym asystentem oraz samodzielnych wirtualnych asystentów, którzy odpowiadają temu opisowi."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que comunicam na Internet pública, diretamente ou através de outros equipamentos, que processam tarefas, perguntas ou pedidos baseados em instruções de linguagem natural, como entradas em formato áudio ou escrito, e que, com base nessas tarefas, perguntas ou pedidos, proporcionam acesso a outros serviços ou controlam as funções de dispositivos conectados em contextos residenciais.",
+     "Esta categoria inclui, entre outros, as colunas inteligentes com um assistente virtual integrado e os assistentes virtuais autónomos que correspondam a esta descrição."
+    ]
+   }
+  },
+  "III.I.17": {
+   "name": {
+    "fr": "Produits domestiques intelligents dotés de fonctionnalités de sécurité, notamment serrures, caméras de sécurité, systèmes de surveillance pour bébé et systèmes d’alarme",
+    "en": "Smart home products with security functionalities, including smart door locks, security cameras, baby monitoring systems and alarm systems",
+    "de": "Produkte für die intelligente häusliche Umgebung mit Sicherheitsfunktionen, einschließlich intelligenter Türschlösser, Sicherheitskameras, Babyüberwachungssysteme und Alarmanlagen",
+    "es": "Productos para hogares inteligentes con funciones de seguridad, como cerraduras, cámaras de seguridad, sistemas de vigilancia de bebés y sistemas de alarma inteligentes",
+    "it": "Prodotti per case intelligenti con funzionalità di sicurezza, tra cui serrature intelligenti, telecamere di sicurezza, sistemi di monitoraggio dei neonati e sistemi di allarme",
+    "pl": "Produkty inteligentnego domu z funkcjami bezpieczeństwa, w tym inteligentne zamki do drzwi, kamery systemów bezpieczeństwa, nianie elektroniczne i systemy alarmowe",
+    "pt": "Produtos domésticos inteligentes com funcionalidades de segurança, incluindo fechaduras inteligentes, câmaras de segurança, sistemas de monitorização de bebés e sistemas de alarme"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui protègent la sécurité physique des consommateurs dans un environnement résidentiel et qui peuvent être contrôlés ou gérés à distance à partir d’autres systèmes, ainsi que le matériel et les logiciels qui contrôlent ces produits de manière centralisée.",
+     "Cette catégorie comprend, sans s’y limiter, les dispositifs intelligents de verrouillage des portes, les systèmes de surveillance des bébés, les systèmes d’alarme et les caméras de sécurité à domicile."
+    ],
+    "en": [
+     "Products with digital elements that protect the physical security of consumers in a residential setting and which can be controlled or managed remotely from other systems, as well as hardware and software that centrally control such products.",
+     "This category includes but is not limited to smart door locking devices, baby monitoring systems, alarm systems and home security cameras."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, die die physische Sicherheit von Verbrauchern in einer Wohnumgebung schützen und die von anderen Systemen ferngesteuert oder aus der Ferne verwaltet werden können, sowie Hardware und Software, die die zentrale Steuerung solcher Produkte ermöglichen.",
+     "Zu dieser Kategorie gehören unter anderem intelligente Türschlösser, Babyüberwachungssysteme, Alarmanlagen und Heimüberwachungskameras."
+    ],
+    "es": [
+     "Productos con elementos digitales que protegen la seguridad física de los consumidores en un entorno residencial y que pueden controlarse o gestionarse a distancia desde otros sistemas, así como los equipos y programas informáticos que controlan de forma centralizada dichos productos.",
+     "Esta categoría incluye, entre otras cosas, los dispositivos inteligentes de bloqueo de puertas, los sistemas de vigilancia de bebés, los sistemas de alarma y las cámaras de seguridad en el hogar."
+    ],
+    "it": [
+     "Prodotti con elementi digitali che proteggono la sicurezza fisica dei consumatori in un contesto residenziale e che possono essere controllati o gestiti a distanza da altri sistemi, nonché l'hardware e il software che controllano a livello centrale tali prodotti.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, le serrature intelligenti, i sistemi di monitoraggio dei neonati, i sistemi di allarme e le telecamere di sicurezza domestica."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi, które chronią bezpieczeństwo fizyczne konsumentów w środowisku domowym i którymi można sterować lub zarządzać zdalnie za pomocą innych systemów, a także sprzęt i oprogramowanie, które centralnie sterują takimi produktami.",
+     "Kategoria ta obejmuje m.in. inteligentne urządzenia do zamykania drzwi, nianie elektroniczne, systemy alarmowe i domowe kamery systemów bezpieczeństwa."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que protegem a segurança física dos consumidores num contexto residencial e que podem ser controlados ou geridos remotamente a partir de outros sistemas, bem como hardware e software capazes de controlar centralmente esses produtos.",
+     "Esta categoria inclui, entre outros, os dispositivos inteligentes de fecho de portas, os sistemas de monitorização de bebés, os sistemas de alarme e as câmaras de segurança residencial."
+    ]
+   }
+  },
+  "III.I.18": {
+   "name": {
+    "fr": "Jouets connectés couverts par la directive 2009/48/CE du Parlement européen et du Conseil qui présentent des caractéristiques sociales interactives (par exemple, parler ou filmer) ou qui possèdent des fonctions de localisation",
+    "en": "Internet connected toys covered by Directive 2009/48/EC of the European Parliament and of the Council that have social interactive features (e.g. speaking or filming) or that have location tracking features",
+    "de": "Mit dem Internet verbundenes Spielzeug, das unter die Richtlinie 2009/48/EG des Europäischen Parlaments und des Rates fällt und über Funktionen zur sozialen Interaktion (z. B. sprechen oder filmen) oder zur Ortung verfügt",
+    "es": "Juguetes conectados a internet regulados por la Directiva 2009/48/CE del Parlamento Europeo y del Consejo que tienen funcionalidades sociales interactivas (por ejemplo, que hablen o filmen) o funcionalidades de seguimiento de localización",
+    "it": "Giocattoli connessi a Internet disciplinati dalla direttiva 2009/48/CE del Parlamento europeo e del Consiglio che presentano funzionalità sociali interattive (in grado ad esempio di parlare o filmare) o di geolocalizzazione",
+    "pl": "Zabawki podłączone do internetu objęte dyrektywą Parlamentu Europejskiego i Rady 2009/48/WE z interaktywnymi funkcjami społecznymi (np. mówienie lub filmowanie) lub z funkcją śledzenia lokalizacji",
+    "pt": "Brinquedos ligados à Internet, abrangidos pela Diretiva 2009/48/CE do Parlamento Europeu e do Conselho, com características sociais interativas (por exemplo, que falam ou filmam) ou que têm características de localização"
+   },
+   "description": {
+    "fr": [
+     "Les jouets connectés à l’internet qui présentent des caractéristiques sociales interactives sont des produits comportant des éléments numériques qui sont couverts par la directive 2009/48/CE, qui communiquent sur l’internet public, directement ou par l’intermédiaire de tout autre équipement, et qui disposent de technologies intégrées permettant la communication entrante et sortante, telles que le clavier, le microphone, le haut-parleur ou la caméra.",
+     "Les jouets connectés à l’internet qui comportent des fonctionnalités de localisation sont des produits comportant des éléments numériques qui sont couverts par la directive 2009/48/CE, qui communiquent sur l’internet public, que ce soit directement ou par l’intermédiaire de tout autre équipement, et qui disposent de technologies permettant de suivre ou de déduire la localisation géographique du jouet ou de son utilisateur. Lorsque le jouet détecte simplement la proximité de l’utilisateur ou d’autres jouets au moyen de technologies de détection, le jouet ne doit pas être considéré comme ayant des caractéristiques de localisation."
+    ],
+    "en": [
+     "Internet connected toys that have social interactive features are products with digital elements that are covered by Directive 2009/48/EC, that communicate on the public Internet, whether directly or via any other equipment, and that have embedded technologies that enable inbound and outbound communication, such as keyboard, microphone, speaker or camera.",
+     "Internet connected toys that have location tracking features are products with digital elements that are covered by Directive 2009/48/EC, that communicate on the public Internet, whether directly or via any other equipment, and that have technologies that enable tracking or inferring of the geographical location of the toy or its user. Where the toy merely detects the proximity of the user or of other toys by using sensing technologies, the toy is not to be considered to have location tracking features."
+    ],
+    "de": [
+     "Mit dem Internet verbundenes Spielzeug, das über Funktionen zur sozialen Interaktion verfügt, sind Produkte mit digitalen Elementen, die unter die Richtlinie 2009/48/EG fallen, via öffentliches Internet – direkt oder über andere Geräte – kommunizieren und über eingebettete Technologien verfügen, die eine eingehende und ausgehende Kommunikation ermöglichen, wie etwa Tastatur, Mikrofon, Lautsprecher oder Kamera.",
+     "Mit dem Internet verbundenes Spielzeug, das über Funktionen zur Ortung verfügt, sind Produkte mit digitalen Elementen, die unter die Richtlinie 2009/48/EG fallen, via öffentliches Internet – direkt oder über andere Geräte – kommunizieren und über Technologien verfügen, die die Ortung oder Rückschlüsse auf geografische Standorte von Spielzeugen oder deren Benutzer ermöglichen. Wenn das Spielzeug lediglich die Nähe des Benutzers oder anderer Spielzeuge mittels Sensortechnik erkennt, gilt es nicht als mit Ortungsfunktionen ausgestattet."
+    ],
+    "es": [
+     "Los juguetes conectados a internet que tienen funciones sociales interactivas son productos con elementos digitales cubiertos por la Directiva 2009/48/CE, que se comunican con la internet pública, ya sea directamente o a través de cualquier otro equipo, y que tienen tecnologías integradas que permiten la comunicación entrante y saliente, como teclado, micrófono, altavoz o cámara.",
+     "Los juguetes conectados a internet que tienen funciones de seguimiento de la ubicación son productos con elementos digitales cubiertos por la Directiva 2009/48/CE, que se comunican en la internet pública, ya sea directamente o a través de cualquier otro equipo, y que cuentan con tecnologías que permiten rastrear o inferir la ubicación geográfica del juguete o de su usuario. Cuando el juguete se limite a detectar la proximidad del usuario o de otros juguetes utilizando tecnologías de detección, no se considerará que el juguete tiene funciones de seguimiento de la ubicación."
+    ],
+    "it": [
+     "I giocattoli connessi a Internet che presentano funzionalità sociali interattive sono prodotti con elementi digitali disciplinati dalla direttiva 2009/48/CE, che comunicano sulla rete Internet pubblica, direttamente o tramite altre apparecchiature, e integrano tecnologie che consentono la comunicazione in entrata e in uscita, quali tastiera, microfono, altoparlante o telecamera.",
+     "I giocattoli connessi a Internet che presentano funzionalità di geolocalizzazione sono prodotti con elementi digitali disciplinati dalla direttiva 2009/48/CE che comunicano sulla rete Internet pubblica, direttamente o tramite altre apparecchiature, e dispongono di tecnologie che consentono di tracciare o desumere la localizzazione geografica del giocattolo o del suo utilizzatore. Se rileva semplicemente la prossimità dell'utilizzatore o di altri giocattoli utilizzando tecnologie di rilevamento, il giocattolo non deve essere considerato dotato di funzionalità di geolocalizzazione."
+    ],
+    "pl": [
+     "Zabawki podłączone do internetu z interaktywnymi funkcjami społecznymi to produkty z elementami cyfrowymi objęte dyrektywą 2009/48/WE, komunikujące się w oparciu o publiczny internet bezpośrednio lub za pośrednictwem jakiegokolwiek innego sprzętu, w które wbudowano rozwiązania technologiczne umożliwiające komunikację przychodzącą i wychodzącą, takie jak klawiatura, mikrofon, głośnik lub kamera.",
+     "Zabawki podłączone do internetu z funkcją śledzenia lokalizacji to produkty z elementami cyfrowymi objęte dyrektywą 2009/48/WE, komunikujące się w oparciu o publiczny internet bezpośrednio lub za pośrednictwem jakiegokolwiek innego sprzętu, które wyposażono w technologie umożliwiające śledzenie lub ustalenie położenia geograficznego zabawki lub jej użytkownika. Jeżeli dana zabawka wykrywa jedynie bliskość użytkownika lub innych zabawek za pomocą technologii czujnikowych, zabawki tej nie uznaje się za mającą funkcje śledzenia lokalizacji."
+    ],
+    "pt": [
+     "Os brinquedos ligados à Internet com características sociais interativas são produtos com elementos digitais abrangidos pela Diretiva 2009/48/CE, que comunicam na Internet pública, diretamente ou através de qualquer outro equipamento, e que dispõem de tecnologias incorporadas que permitem a comunicação de entrada e saída, como teclados, microfones, colunas ou câmaras.",
+     "Os brinquedos ligados à Internet com características de localização são produtos com elementos digitais abrangidos pela Diretiva 2009/48/CE, que comunicam na Internet pública, diretamente ou através de qualquer outro equipamento, e que dispõem de tecnologias que permitem rastrear ou inferir a localização geográfica do brinquedo ou do seu utilizador. Quando o brinquedo se limita a detetar a proximidade do utilizador ou de outros brinquedos utilizando tecnologias de deteção, considera-se que o brinquedo não tem características de localização."
+    ]
+   }
+  },
+  "III.I.19": {
+   "name": {
+    "fr": "Produits portables personnels destinés à être portés ou mis sur un corps humain à des fins de surveillance de la santé (suivi par exemple) et auxquels le règlement (UE) 2017/745 ou (UE) 2017/746 du Parlement européen et du Conseil ne s’applique pas, ou produits portables personnels destinés à être utilisés par et pour les enfants",
+    "en": "Personal wearable products to be worn or placed on a human body that have a health monitoring (such as tracking) purpose and to which Regulation (EU) 2017/745 or (EU) 2017/746 of the European Parliament and of the Council do not apply, or personal wearable products that are intended for the use by and for children",
+    "de": "Am Körper tragbare Produkte, die zum Zwecke der Gesundheitsüberwachung (z. B. Tracking) bestimmt sind und nicht unter die Verordnung (EU) 2017/745 oder (EU) 2017/746 des Europäischen Parlaments und des Rates fallen, oder am Körper tragbare Produkte, die für die Verwendung durch und für Kinder bestimmt sind",
+    "es": "Productos ponibles personales destinados a ser utilizados o colocados en el cuerpo humano con fines de seguimiento médico (como la localización) y a los que no se aplican el Reglamento (UE) 2017/745 ni el Reglamento (UE) 2017/746 del Parlamento Europeo y del Consejo, o productos ponibles personales destinados a ser utilizados por y para niños",
+    "it": "Prodotti indossabili personali da indossare o collocare sul corpo umano a fini di monitoraggio della salute (come il tracciamento) e ai quali non si applica il regolamento (UE) 2017/745 o il regolamento (UE) 2017/746 del Parlamento europeo e del Consiglio, o prodotti indossabili personali destinati all'uso da parte dei bambini e per questi ultimi",
+    "pl": "Produkty do noszenia lub umieszczania na ciele ludzkim mające monitorować stan zdrowia (np. śledzące aktywność fizyczną), do których nie stosuje się rozporządzenia Parlamentu Europejskiego i Rady (UE) 2017/745 ani rozporządzenia Parlamentu Europejskiego i Rady (UE) 2017/746, lub przedmioty osobiste do noszenia na ciele, które mają być używane przez dzieci i dla dzieci",
+    "pt": "Produtos pessoais usáveis, para usar ou colocar no corpo humano, destinados à monitorização do estado de saúde (p. ex., rastreio) e aos quais não se aplicam o Regulamento (UE) 2017/745 ou (UE) 2017/746 do Parlamento Europeu e do Conselho, ou produtos pessoais usáveis, a utilizar por crianças ou a estas destinados"
+   },
+   "description": {
+    "fr": [
+     "Les produits portables personnels destinés à être portés ou placés sur le corps humain à des fins de surveillance de la santé sont des produits comportant des éléments numériques qui sont portés sur le corps directement ou par l’intermédiaire de vêtements ou d’accessoires et qui peuvent, de manière régulière ou continue, capter et traiter des informations, y compris des paramètres corporels, ayant trait à la santé de l’utilisateur, à l’exclusion des produits qui relèvent du champ d’application du règlement (UE) 2017/745 ou du règlement (UE) 2017/746.",
+     "Cette catégorie comprend, sans s’y limiter, les dispositifs de suivi de la condition physique, les montres intelligentes, les bijoux intelligents, les vêtements intelligents et les vêtements de sport qui répondent à cette description.",
+     "Les produits portables personnels destinés à être utilisés par et pour les enfants sont des produits comportant des éléments numériques qui peuvent être portés ou placés sur le corps, directement ou par l’intermédiaire de vêtements ou d’accessoires, de personnes de moins de 14 ans.",
+     "Cette catégorie comprend, sans s’y limiter, les dispositifs portables de sécurité pour enfants."
+    ],
+    "en": [
+     "Personal wearable products to be worn or placed on a human body that have a health monitoring purpose are products with digital elements that are worn on the body directly or via clothing or accessories and that can, regularly or continuously, sense and further process information, including body metrics, relevant to the user’s health, excluding products that fall within the scope of Regulation (EU) 2017/745 or of Regulation (EU) 2017/746.",
+     "This category includes but is not limited to fitness trackers, smartwatches, smart jewellery, smart clothing and sports apparel that meet this description.",
+     "Personal wearable products that are intended for the use by and for children are products with digital elements which can be worn or placed on the body, directly or via clothing or accessories, of individuals under the age of 14.",
+     "This category includes but is not limited to child safety wearables."
+    ],
+    "de": [
+     "Am Körper tragbare Produkte, die zum Zwecke der Gesundheitsüberwachung bestimmt sind, sind Produkte mit digitalen Elementen, die direkt oder über Kleidung oder Accessoires am Körper getragen werden und regelmäßig oder kontinuierlich Informationen, einschließlich Körpermessdaten, die für die Gesundheit des Nutzers relevant sind, erfassen und weiterverarbeiten können, und die nicht unter die Verordnung (EU) 2017/745 oder die Verordnung (EU) 2017/746 fallen.",
+     "Diese Kategorie umfasst unter anderem Fitness-Tracker, Smartwatches, intelligenten Schmuck, intelligente Kleidung und intelligente Sportbekleidung, die dieser Beschreibung entsprechen.",
+     "Am Körper tragbare Produkte, die von Kindern verwendet werden oder für diese bestimmt sind, sind Produkte mit digitalen Elementen, die direkt oder über Kleidung oder Accessoires von Personen unter 14 Jahren getragen oder am Körper angebracht werden können.",
+     "Zu dieser Kategorie gehören unter anderem am Körper getragene Produkte für die Sicherheit von Kindern."
+    ],
+    "es": [
+     "Los productos ponibles personales destinados a ser utilizados o colocados en el cuerpo humano con fines de seguimiento médico son productos con elementos digitales que se llevan en el cuerpo directamente o a través de prendas o accesorios y que pueden, de forma periódica o continua, captar y procesar información, incluidos los parámetros corporales, pertinentes para la salud del usuario, excluidos los productos comprendidos en el ámbito de aplicación del Reglamento (UE) 2017/745 o del Reglamento (UE) 2017/746.",
+     "Esta categoría incluye, entre otras cosas, los monitores de actividad, los relojes inteligentes, la ropa inteligente y las prendas deportivas que respondan a esta descripción.",
+     "Los productos ponibles personales destinados a ser utilizados por niños y para niños son productos con elementos digitales que pueden utilizarse o colocarse en el cuerpo, directamente o a través de prendas o accesorios, por personas menores de 14 años.",
+     "Esta categoría incluye, entre otras cosas, los dispositivos portátiles de seguridad para niños."
+    ],
+    "it": [
+     "I prodotti indossabili personali da indossare o collocare sul corpo umano a fini di monitoraggio della salute sono prodotti con elementi digitali che sono indossati sul corpo direttamente o tramite indumenti o accessori e che possono, periodicamente o continuativamente, rilevare e elaborare ulteriormente informazioni, comprese le metriche del corpo pertinenti per la salute dell'utente, esclusi i prodotti che rientrano nell'ambito di applicazione del regolamento (UE) 2017/745 o del regolamento (UE) 2017/746.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i tracciatori di attività (fitness tracker), gli smartwatch, i gioielli intelligenti, gli indumenti intelligenti e gli indumenti sportivi conformi a questa descrizione.",
+     "I prodotti indossabili personali destinati all'uso da parte dei bambini e per questi ultimi sono prodotti con elementi digitali che possono essere indossati o collocati sul corpo, direttamente o tramite indumenti o accessori, di persone di età inferiore a 14 anni.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i dispositivi indossabili per la sicurezza dei bambini."
+    ],
+    "pl": [
+     "Produkty do noszenia lub umieszczania na ciele ludzkim mające monitorować stan zdrowia to produkty z elementami cyfrowymi, które są noszone na ciele bezpośrednio lub za pośrednictwem odzieży lub dodatków i które mogą, regularnie lub w sposób ciągły, odczytywać i dalej przetwarzać informacje, w tym parametry fizjologiczne, istotne dla zdrowia użytkownika, z wyłączeniem produktów objętych zakresem rozporządzenia (UE) 2017/745 lub rozporządzenia (UE) 2017/746.",
+     "Kategoria ta obejmuje m.in. urządzenia do monitorowania aktywności fizycznej, inteligentne zegarki, inteligentną biżuterię, inteligentną odzież i odzież sportową, które odpowiadają temu opisowi.",
+     "Przedmioty osobiste do noszenia na ciele, które mają być używane przez dzieci i dla dzieci, to produkty z elementami cyfrowymi, które mogą być noszone lub umieszczane na ciele, bezpośrednio lub za pomocą odzieży lub dodatków, u osób w wieku poniżej 14 lat.",
+     "Kategoria ta obejmuje m.in. produkty zabezpieczające dla dzieci przeznaczone do noszenia na ciele."
+    ],
+    "pt": [
+     "Os produtos pessoais usáveis, para usar ou colocar no corpo humano, destinados à monitorização do estado de saúde são produtos com elementos digitais usados diretamente no corpo ou através de vestuário ou acessórios e que podem, de forma regular ou contínua, detetar e processar informações, incluindo métricas corporais pertinentes para a saúde do utilizador, excluindo os produtos abrangidos pelo âmbito de aplicação do Regulamento (UE) 2017/745 ou do Regulamento (UE) 2017/746.",
+     "Esta categoria inclui, entre outros, os monitores de atividade física, os relógios inteligentes, os adornos inteligentes, o vestuário inteligente e o equipamento desportivo que correspondam a esta descrição.",
+     "Os produtos pessoais usáveis, a utilizar por crianças ou a estas destinados são produtos com elementos digitais que podem ser usados ou colocados no corpo, diretamente ou através de vestuário ou acessórios, de pessoas com menos de 14 anos.",
+     "Esta categoria inclui, entre outros, os dispositivos de segurança usáveis para crianças."
+    ]
+   }
+  },
+  "III.II.1": {
+   "name": {
+    "fr": "Hyperviseurs et systèmes d’exécution de conteneurs prenant en charge l’exécution virtualisée de systèmes d’exploitation et d’environnements similaires",
+    "en": "Hypervisors and container runtime systems that support virtualised execution of operating systems and similar environments",
+    "de": "Hypervisoren und Container-Runtime-Systeme, die eine virtualisierte Ausführung von Betriebssystemen und ähnlichen Umgebungen unterstützen",
+    "es": "Hipervisores y sistemas de ejecución de contenedores que permiten la ejecución virtualizada de sistemas operativos y entornos similares",
+    "it": "Ipervisori e sistemi di runtime container che supportano l'esecuzione virtualizzata di sistemi operativi e ambienti simili",
+    "pl": "Hiperwizory i systemy środowiska uruchomieniowego, które wspomagają zwirtualizowane uruchamianie systemów operacyjnych i podobnych środowisk",
+    "pt": "Hipervisores e sistemas container runtime que permitam a execução virtualizada de sistemas operativos e ambientes semelhantes"
+   },
+   "description": {
+    "fr": [
+     "Les hyperviseurs sont des produits logiciels comportant des éléments numériques qui extraient et/ou attribuent des ressources informatiques et permettent l’exécution, la gestion et l’orchestration de machines virtuelles qui sont logiquement séparées les unes des autres et/ou du matériel physique. Les hyperviseurs peuvent fonctionner directement sur du matériel (bare metal), au-dessus d’un système d’exploitation ou à l’intérieur d’une autre machine virtuelle (virtualisation imbriquée).",
+     "Dans le contexte de cette catégorie de produits, une machine virtuelle est une séparation logique définie par logiciel d’un environnement informatique, qui comprend un ensemble virtualisé de ressources matérielles (par exemple, CPU, mémoire, stockage, interfaces réseau) et qui héberge généralement son propre système d’exploitation.",
+     "Cette catégorie comprend, sans s’y limiter, les hyperviseurs de type 1 (bare metal), les hyperviseurs de type 2 (hébergés sur un système d’exploitation) et les hyperviseurs hybrides.",
+     "Les systèmes d’exécution de conteneurs sont des produits logiciels comportant des éléments numériques qui gèrent l’exécution et le cycle de vie de conteneurs fonctionnant sur un seul système d’exploitation hôte en tant que processus isolés, allouant des ressources et permettant la gestion et l’orchestration de conteneurs individuels.",
+     "Dans le contexte de cette catégorie de produits, un conteneur est un environnement d’exécution fondé sur des logiciels qui intègre un ou plusieurs composants logiciels et leurs dépendances dans un seul et même emballage, ce qui lui permet de fonctionner de manière indépendante et cohérente."
+    ],
+    "en": [
+     "Hypervisors are software products with digital elements that abstract and/or allocate computing resources and enable the execution, management and orchestration of virtual machines that are logically separated from each other and/or from the physical hardware. Hypervisors may run directly on hardware (bare metal), on top of an operating system, or within another virtual machine (nested virtualisation).",
+     "In the context of this category of products, a virtual machine is a software-defined logical separation of a computing environment, which includes a virtualised set of hardware resources (e.g. CPU, memory, storage, network interfaces) and typically hosts its own operating system.",
+     "This category includes but is not limited to type 1 hypervisors (bare metal), type 2 hypervisors (hosted on an operating system) and hybrid hypervisors.",
+     "Container runtime systems are software products with digital elements that manage the execution and lifecycle of containers running on a single host operating system as isolated processes, allocating resources and allowing the management and orchestration of individual containers.",
+     "In the context of this category of products, a container is a software-based execution environment that encapsulates one or more software components and their dependencies in a single package, enabling it to run independently and consistently."
+    ],
+    "de": [
+     "Hypervisoren sind Softwareprodukte mit digitalen Elementen, die Rechenressourcen abstrahieren und/oder zuweisen und die Ausführung, Verwaltung und Orchestrierung virtueller Maschinen ermöglichen, die logisch voneinander und/oder von der physischen Hardware getrennt sind. Hypervisoren können direkt auf Hardware (Bare Metal), auf einem Betriebssystem oder innerhalb einer anderen virtuellen Maschine (geschachtelte Virtualisierung) betrieben werden.",
+     "Im Zusammenhang mit dieser Produktkategorie ist eine virtuelle Maschine eine softwaredefinierte logische Trennung einer Rechenumgebung, die virtuelle Hardware-Ressourcen (z. B. CPU, Arbeitsspeicher, Speicher, Netzschnittstellen) umfasst und üblicherweise über ein eigenes Betriebssystem verfügt.",
+     "Zu dieser Kategorie gehören unter anderem Typ-1-Hypervisoren (Bare Metal), Typ-2-Hypervisoren (in einem Betriebssystem gehostet) und Hybrid-Hypervisoren.",
+     "Container-Runtime-Systeme sind Softwareprodukte mit digitalen Elementen, die die Ausführung und den Lebenszyklus von Containern, die über ein einziges Host-Betriebssystem laufen, als isolierte Prozesse steuern, Ressourcen zuweisen und die Verwaltung und Orchestrierung einzelner Container ermöglichen.",
+     "Im Zusammenhang mit dieser Produktkategorie ist ein Container eine softwaregestützte Ausführungsumgebung, in der eine oder mehrere Softwarekomponenten und deren Abhängigkeiten in einem einzigen Paket zusammengefasst sind, sodass sie unabhängig und einheitlich ausgeführt werden können."
+    ],
+    "es": [
+     "Los hipervisores son programas informáticos con elementos digitales que abstraen o asignan recursos informáticos y permiten la ejecución, gestión y orquestación de máquinas virtuales que están separadas lógicamente entre sí o del equipo informático físico. Los hipervisores pueden funcionar directamente en equipos informáticos (servidor dedicado), como añadidura a un sistema operativo o dentro de otra máquina virtual (virtualización anidada).",
+     "En el contexto de esta categoría de productos, una máquina virtual es una separación lógica definida por la parte programática de un entorno informático, que incluye un conjunto virtualizado de recursos de equipos informáticos (por ejemplo, CPU, memoria, almacenamiento, interfaces de red) y normalmente alberga su propio sistema operativo.",
+     "Esta categoría incluye, entre otras cosas, los hipervisores de tipo 1 (servidores dedicados), los hipervisores del tipo 2 (alojados en un sistema operativo) y los hipervisores híbridos.",
+     "Los sistemas de ejecución de contenedores son programas informáticos con elementos digitales que gestionan la ejecución y el ciclo de vida de los contenedores que funcionan en un único sistema operativo de alojamiento como procesos aislados, asignan recursos y permiten la gestión y la orquestación de contenedores individuales.",
+     "En el contexto de esta categoría de productos, un contenedor es un entorno de ejecución basado en programas informáticos que contiene uno o más componentes y sus dependencias en un único paquete, lo que le permite funcionar de manera independiente y coherente."
+    ],
+    "it": [
+     "Gli ipervisori (hypervisor) sono prodotti software con elementi digitali che astraggono e/o assegnano risorse di calcolo e consentono l'esecuzione, la gestione e l'orchestrazione di macchine virtuali che sono separate logicamente l'una dall'altra e/o dall'hardware fisico. Gli ipervisori possono essere eseguiti direttamente sull'hardware (bare metal), su un sistema operativo o all'interno di un'altra macchina virtuale (nested virtualisation).",
+     "Nel contesto di questa categoria di prodotti, una macchina virtuale è una separazione logica e definita da software di un ambiente informatico che comprende un insieme virtualizzato di risorse hardware (ad esempio CPU, memoria, archiviazione, interfacce di rete) e generalmente ospita il proprio sistema operativo.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, gli ipervisori di tipo 1 (bare metal), gli ipervisori di tipo 2 ospitati su un sistema operativo (hosted) e gli ipervisori ibridi.",
+     "I sistemi di runtime container sono prodotti software con elementi digitali che gestiscono l'esecuzione e il ciclo di vita di container, i quali funzionano su un unico sistema operativo host come processi isolati, assegnando risorse e consentendo la gestione e l'orchestrazione dei singoli container.",
+     "Nel contesto di questa categoria di prodotti, un container è un ambiente di esecuzione basato su software che racchiude in un unico pacchetto uno o più componenti software e le loro dipendenze, consentendogli di funzionare in modo indipendente e coerente."
+    ],
+    "pl": [
+     "Hiperwizory to oprogramowanie z elementami cyfrowymi, które dokonuje wirtualizacji zasobów obliczeniowych lub je przydziela i umożliwia uruchamianie i organizację maszyn wirtualnych, które są logicznie oddzielone od siebie lub od sprzętu fizycznego, oraz zarządzanie nimi. Hiperwizory mogą działać bezpośrednio na poziomie sprzętu (hiperwizory natywne, ang. bare metal), w systemie operacyjnym lub w innej wirtualnej maszynie (zagnieżdżona wirtualizacja).",
+     "W kontekście tej kategorii produktów maszyna wirtualna to logicznie odizolowane, definiowane programowo środowisko obliczeniowe, które obejmuje wirtualny zestaw zasobów sprzętowych (np. procesor, pamięć operacyjna, pamięć masowa, interfejsy sieciowe) i zazwyczaj obsługuje własny system operacyjny.",
+     "Kategoria ta obejmuje m.in. hiperwizory typu 1 (natywne, ang. bare metal), hiperwizory typu 2 (uruchamiane w systemie operacyjnym) i hiperwizory hybrydowe.",
+     "Systemy środowiska uruchomieniowego to oprogramowanie z elementami cyfrowymi, które zarządza uruchamianiem i cyklem życia kontenerów eksploatowanych w systemie operacyjnym pojedynczego hosta jako odizolowane procesy, przydzielając zasoby i umożliwiając zarządzanie pojedynczymi kontenerami i ich organizację.",
+     "W kontekście tej kategorii produktów kontener to środowisko wykonawcze oparte na oprogramowaniu, które obejmuje co najmniej jeden komponent oprogramowania i jego zależności w jednym pakiecie, co umożliwia niezależne i spójne działanie."
+    ],
+    "pt": [
+     "Os hipervisores são produtos de software com elementos digitais que asseguram a abstração e/ou a atribuição de recursos informáticos e permitem a execução, gestão e orquestração de máquinas virtuais que estão logicamente separadas entre si e/ou do hardware físico. Os hipervisores podem funcionar diretamente em hardware (bare metal), em complemento de um sistema operativo, ou no interior de outra máquina virtual (virtualização aninhada).",
+     "No contexto desta categoria de produtos, uma máquina virtual é uma separação lógica definida pelo software de um ambiente informático, que inclui um conjunto virtualizado de recursos de hardware (por exemplo, CPU, memória, armazenamento, interfaces de rede) e geralmente aloja o seu próprio sistema operativo.",
+     "Esta categoria inclui, entre outros, os hipervisores de tipo 1 (bare metal), os hipervisores de tipo 2 (alojados num sistema operativo) e os hipervisores híbridos.",
+     "Os sistemas container runtime são produtos de software com elementos digitais que gerem a execução e o ciclo de vida dos contentores que funcionam num único sistema operativo anfitrião enquanto processos isolados, atribuindo recursos e permitindo a gestão e a orquestração de contentores individuais.",
+     "No contexto desta categoria de produtos, um contentor é um ambiente de execução baseado em software que encerra um ou mais componentes de software e as suas dependências num único pacote, permitindo-lhe funcionar de forma independente e coerente."
+    ]
+   }
+  },
+  "III.II.2": {
+   "name": {
+    "fr": "Pare-feu, systèmes de détection et de prévention des intrusions",
+    "en": "Firewalls, intrusion detection and prevention systems",
+    "de": "Firewalls, Intrusion-Detection-Systeme und Intrusion-Prevention-Systeme",
+    "es": "Cortafuegos y sistemas de detección y prevención de intrusiones",
+    "it": "Firewall, sistemi di rilevamento e prevenzione delle intrusioni",
+    "pl": "Zapory sieciowe, systemy wykrywania włamań lub zapobiegania włamaniom",
+    "pt": "Barreiras de segurança, sistemas de deteção e prevenção de intrusões"
+   },
+   "description": {
+    "fr": [
+     "Les pare-feu sont des produits comportant des éléments numériques qui protègent un réseau ou un système connecté contre tout accès non autorisé en surveillant et en limitant le trafic de communication de données à destination et en provenance de ce réseau.",
+     "Cette catégorie comprend, sans s’y limiter, les pare-feu de réseau et les pare-feu d’application tels que les pare-feu pour applications web ou les filtres et les passerelles anti-spam.",
+     "Les systèmes de détection des intrusions sont des produits comportant des éléments numériques qui surveillent le trafic une fois qu’il est entré dans l’environnement de réseau et détectent ou constatent qu’une intrusion a été tentée, se produit ou s’est produite sur un réseau ou un système connecté.",
+     "Cette catégorie comprend, sans s’y limiter, les systèmes de détection des intrusions basés sur le réseau et les systèmes de détection des intrusions basés sur l’hôte.",
+     "Les systèmes de prévention des intrusions sont des produits comportant des éléments numériques composés d’un système de détection des intrusions qui répond activement à une intrusion dans un réseau ou un système connecté.",
+     "Cette catégorie comprend, sans s’y limiter, les systèmes de prévention des intrusions basés sur le réseau et les systèmes de prévention des intrusions basés sur l’hôte."
+    ],
+    "en": [
+     "Firewalls are products with digital elements that protect a connected network or system from unauthorized access by monitoring and restricting data communication traffic to and from that network.",
+     "This category includes but is not limited to network firewalls and application firewalls such as web application firewalls or filters and anti-spam gateways.",
+     "Intrusion detection systems are products with digital elements that monitor traffic once it has entered the network environment for suspicious activity and detect or identify that an intrusion has been attempted, is occurring, or has occurred on a connected network or system.",
+     "This category includes but is not limited to network-based intrusion detection systems and host-based intrusion detection systems.",
+     "Intrusion prevention systems are products with digital elements composed of an intrusion detection system that actively responds to an intrusion to a connected network or system.",
+     "This category includes but is not limited to network-based intrusion prevention systems and host-based intrusion prevention systems."
+    ],
+    "de": [
+     "Firewalls sind Produkte mit digitalen Elementen, die ein verbundenes Netz oder System vor unbefugtem Zugriff schützen, indem sie den ein- und ausgehenden Datenverkehr dieses Netzes überwachen und einschränken.",
+     "Zu dieser Kategorie gehören unter anderem Netzwerk-Firewalls und Anwendungs-Firewalls (wie etwa Webanwendungs-Firewalls) oder Filter und Anti-Spam-Gateways.",
+     "Intrusion-Detection-Systeme sind Produkte mit digitalen Elementen, die den Datenverkehr nach dessen Eintritt in die Netzwerkumgebung auf verdächtige Aktivität überwachen und erkennen oder feststellen, ob ein Angriff auf ein verbundenes Netz oder System versucht wurde, stattfindet oder stattgefunden hat.",
+     "Zu dieser Kategorie gehören unter anderem netzgestützte Intrusion-Detection-Systeme und hostbasierte Intrusion-Detection-Systeme.",
+     "Intrusion-Prevention-Systeme sind Produkte mit digitalen Elementen, die aus einem Intrusion-Detection-System bestehen, das aktiv auf einen Angriff auf ein verbundenes Netz oder System reagiert.",
+     "Zu dieser Kategorie gehören unter anderem netzgestützte Intrusion-Prevention-Systeme und hostbasierte Intrusion-Prevention-Systeme."
+    ],
+    "es": [
+     "Los cortafuegos son productos con elementos digitales que protegen una red o sistema conectados del acceso no autorizado mediante el seguimiento y la restricción del tráfico de comunicaciones de datos hacia y desde dicha red.",
+     "Esta categoría incluye, entre otras cosas, los cortafuegos de redes y los cortafuegos de aplicaciones, como los cortafuegos de aplicaciones web o los filtros y las pasarelas de filtrado de correo no deseado.",
+     "Los sistemas de detección de intrusiones son productos con elementos digitales que supervisan el tráfico una vez que ha entrado en el entorno de la red en busca de actividades sospechosas y detectan o perciben que se ha intentado, se está produciendo o se ha producido una intrusión en una red o sistema conectados.",
+     "Esta categoría incluye, entre otras cosas, los sistemas de detección de intrusiones en redes y los sistemas de detección de intrusiones en ordenadores centrales.",
+     "Los sistemas de prevención de intrusiones son productos con elementos digitales compuestos por un sistema de detección de intrusiones que responde activamente a una intrusión en una red o sistema conectados.",
+     "Esta categoría incluye, entre otras cosas, los sistemas de prevención de intrusiones en redes y los sistemas de prevención de intrusiones en ordenadores centrales."
+    ],
+    "it": [
+     "I firewall sono prodotti con elementi digitali che proteggono una rete o un sistema connessi dall'accesso non autorizzato, monitorando e limitando il traffico di comunicazione dei dati da e verso tale rete.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i firewall di rete e i firewall delle applicazioni, come i firewall o i filtri delle applicazioni web e i gateway antispam.",
+     "I sistemi di rilevamento delle intrusioni sono prodotti con elementi digitali che monitorano il traffico in entrata nell'ambiente di rete alla ricerca di attività sospette e rilevano o individuano i tentativi di intrusione su una rete o un sistema connessi, le intrusioni in corso o quelle passate.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i sistemi di rilevamento delle intrusioni basati sulla rete e i sistemi di rilevamento delle intrusioni basati sull'host.",
+     "I sistemi di prevenzione delle intrusioni sono prodotti con elementi digitali composti da un sistema di rilevamento delle intrusioni che risponde attivamente a un'intrusione in una rete o un sistema connessi.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i sistemi di prevenzione delle intrusioni basati sulla rete e i sistemi di prevenzione delle intrusioni basati sull'host."
+    ],
+    "pl": [
+     "Zapory sieciowe to produkty z elementami cyfrowymi, które chronią połączoną sieć lub połączony system przed nieuprawnionym dostępem poprzez monitorowanie i ograniczanie przesyłu danych do i z tej sieci.",
+     "Kategoria ta obejmuje m.in. zapory sieciowe i zapory aplikacji, takie jak zapory aplikacji internetowych bądź filtry oraz bramki antyspamowe.",
+     "Systemy wykrywania włamań to produkty z elementami cyfrowymi, które monitorują ruch trafiający do środowiska sieciowego pod kątem podejrzanej działalności i wykrywają lub wskazują, czy podjęto próbę włamania do połączonej sieci lub połączonego systemu lub czy takie włamanie ma lub miało miejsce.",
+     "Kategoria ta obejmuje m.in. systemy wykrywania włamań działające na poziomie sieci i systemy wykrywania włamań działające na poziomie hosta.",
+     "Systemy zapobiegania włamaniom to produkty z elementami cyfrowymi składające się z systemu wykrywania włamań, który aktywnie reaguje na włamanie do połączonej sieci lub połączonego systemu.",
+     "Kategoria ta obejmuje m.in. systemy zapobiegania włamaniom działające na poziomie sieci i systemy zapobiegania włamaniom działające na poziomie hosta."
+    ],
+    "pt": [
+     "As barreiras de segurança são produtos com elementos digitais que protegem um sistema ou rede conectados contra o acesso não autorizado através da monitorização e restrição do tráfego de comunicações de dados de e para essa rede.",
+     "Esta categoria inclui, entre outros, as barreiras de segurança da rede e as barreiras de segurança das aplicações, como filtros ou barreiras de segurança de aplicações Web e os pontos de acesso contra o correio eletrónico não solicitado.",
+     "Os sistemas de deteção de intrusões são produtos com elementos digitais que monitorizam o tráfego assim que entra no ambiente de rede para localizar atividades suspeitas e detetam ou identificam que foi tentada, está a ocorrer ou já ocorreu uma intrusão num sistema ou rede conectados.",
+     "Esta categoria inclui, entre outros, os sistemas de deteção de intrusões baseados na rede e os sistemas de deteção de intrusões baseados no anfitrião.",
+     "Os sistemas de prevenção de intrusões são produtos com elementos digitais compostos por um sistema de deteção de intrusões que responde ativamente a uma intrusão num sistema ou rede conectados.",
+     "Esta categoria inclui, entre outros, os sistemas de prevenção de intrusões baseados na rede e os sistemas de prevenção de intrusões baseados no anfitrião."
+    ]
+   }
+  },
+  "III.II.3": {
+   "name": {
+    "fr": "Microprocesseurs résistants aux manipulations",
+    "en": "Tamper-resistant microprocessors",
+    "de": "Manipulationssichere Mikroprozessoren",
+    "es": "Microprocesadores resistentes a las manipulaciones",
+    "it": "Microprocessori a prova di manomissione",
+    "pl": "Mikroprocesory odporne na manipulacje",
+    "pt": "Microprocessadores invioláveis"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui sont des microprocesseurs dotés de fonctionnalités liées à la sécurité visés dans le tableau «Classe I», point 13, de la présente annexe, notamment les preuves de manipulation ou la résistance/réponse aux manipulations, et qui sont en outre conçus pour assurer la protection AVA_VAN niveau 2 ou 3, comme indiqué dans les critères communs et la méthodologie d’évaluation commune."
+    ],
+    "en": [
+     "Products with digital elements that are microprocessors with security-related functionalities referred to in Table ‘Class I’, point 13, of this Annex, including tamper evidence, resistance or response, and which additionally are designed to provide protection of AVA_VAN level 2 or 3, as set out in the Common Criteria and the Common Evaluation Methodology."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, bei denen es sich um Mikroprozessoren mit sicherheitsrelevanten Funktionen, wie etwa Manipulationserkennung, -widerstandsfähigkeit oder -reaktion, gemäß Klasse I Nummer 13 des vorliegenden Anhangs handelt und die zusätzlich so konzipiert sind, dass sie den Schutz gemäß AVA_VAN-Stufe 2 oder 3 bieten, wie in den Gemeinsamen Kriterien und der Gemeinsamen Evaluierungsmethodik festgelegt."
+    ],
+    "es": [
+     "Los productos con elementos digitales que sean microprocesadores con funcionalidades relacionadas con la seguridad a los que se refiere el cuadro «Clase I», punto 13, del presente anexo, incluidas las pruebas de manipulación, resistencia o respuesta, y que además estén diseñados para proporcionar protección de nivel AVA_VAN 2 o 3, tal como se establece en los criterios comunes y la metodología común de evaluación."
+    ],
+    "it": [
+     "Prodotti con elementi digitali costituiti da microprocessori con funzionalità legate alla sicurezza di cui alla tabella \"Classe I\", punto 13, del presente allegato, che comprendono prove di manomissione, resistenza o risposta, e che sono inoltre progettati per fornire protezione di livello AVA_VAN 2 o 3, come stabilito nei criteri comuni e nella metodologia comune di valutazione."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi, które są mikroprocesorami z funkcjami bezpieczeństwa, o których mowa w tabeli „Klasa I” pkt 13 niniejszego załącznika, obejmującymi mechanizmy umożliwiające stwierdzenie manipulacji, zapewnienie odporności na manipulacje lub reagowanie na manipulacje, i które dodatkowo zostały zaprojektowane w celu zapewnienia ochrony na poziomie AVA_VAN 2 lub 3, jak określono we wspólnych kryteriach i wspólnej metodyce oceny."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que sejam microprocessadores com funcionalidades relacionadas com a cibersegurança referidos no quadro «Classe I», ponto 13, do presente anexo, incluindo provas de manipulação, resistência ou resposta, e que, adicionalmente, sejam concebidos para proporcionar proteção de nível AVA_VAN 2 ou 3, tal como estabelecido nos Critérios Comuns e na Metodologia Comum de Avaliação."
+    ]
+   }
+  },
+  "III.II.4": {
+   "name": {
+    "fr": "Microcontrôleurs résistants aux manipulations",
+    "en": "Tamper-resistant microcontrollers",
+    "de": "Manipulationssichere Mikrocontroller",
+    "es": "Microcontroladores resistentes a las manipulaciones",
+    "it": "Microcontrollori a prova di manomissione",
+    "pl": "Mikrokontrolery odporne na manipulacje",
+    "pt": "Microcontroladores invioláveis"
+   },
+   "description": {
+    "fr": [
+     "Les produits comportant des éléments numériques qui sont des microprocesseurs dotés de fonctionnalités liées à la sécurité visés dans le tableau «Classe I», point 14, de la présente annexe, notamment les preuves de manipulation ou la résistance/réponse aux manipulations, et qui sont en outre conçus pour assurer la protection AVA_VAN niveau 2 ou 3, comme indiqué dans les critères communs et la méthodologie d’évaluation commune."
+    ],
+    "en": [
+     "Products with digital elements that are microcontrollers with security-related functionalities referred to in Table ‘Class I’, point 14, of this Annex, including tamper evidence, resistance or response, and which additionally are designed to provide protection of AVA_VAN level 2 or 3, as set out in the Common Criteria and the Common Evaluation Methodology."
+    ],
+    "de": [
+     "Produkte mit digitalen Elementen, bei denen es sich um Mikrocontroller mit sicherheitsrelevanten Funktionen, wie etwa Manipulationserkennung, -widerstandsfähigkeit oder -reaktion, gemäß Klasse I Nummer 14 des vorliegenden Anhangs handelt und die zusätzlich so konzipiert sind, dass sie Schutz gemäß AVA_VAN-Stufe 2 oder 3 bieten, wie in den Gemeinsamen Kriterien und der Gemeinsamen Evaluierungsmethodik festgelegt."
+    ],
+    "es": [
+     "Productos con elementos digitales que sean microcontroladores con funcionalidades relacionadas con la seguridad a los que se refiere el cuadro «Clase I», punto 14, del presente anexo, incluidas las pruebas de manipulación, resistencia o respuesta, y que además estén diseñados para proporcionar protección de nivel AVA_VAN 2 o 3, tal como se establece en los criterios comunes y la metodología común de evaluación."
+    ],
+    "it": [
+     "Prodotti con elementi digitali costituiti da microcontrollori con funzionalità legate alla sicurezza di cui alla tabella \"Classe I\", punto 14, del presente allegato, che comprendono prove di manomissione, resistenza o risposta, e che sono inoltre progettati per fornire protezione di livello AVA_VAN 2 o 3, come stabilito nei criteri comuni e nella metodologia comune di valutazione."
+    ],
+    "pl": [
+     "Produkty z elementami cyfrowymi, które są mikrokontrolerami z funkcjami bezpieczeństwa, o których mowa w tabeli „Klasa I” pkt 14 niniejszego załącznika, zawierające mechanizmy umożliwiające stwierdzenie manipulacji, zapewnienie odporności na manipulacje lub reagowanie na manipulacje, i które dodatkowo zostały zaprojektowane tak, aby zapewnić ochronę na poziomie AVA_VAN 2 lub 3, jak określono we wspólnych kryteriach i wspólnej metodyce oceny."
+    ],
+    "pt": [
+     "Produtos com elementos digitais que sejam microprocessadores com funcionalidades relacionadas com a cibersegurança referidos no quadro «Classe I», ponto 14, do presente anexo, incluindo provas de manipulação, resistência ou resposta, e que, adicionalmente, sejam concebidos para proporcionar proteção de nível AVA_VAN 2 ou 3, tal como estabelecido nos Critérios Comuns e na Metodologia Comum de Avaliação."
+    ]
+   }
+  },
+  "IV.1": {
+   "name": {
+    "fr": "Dispositifs matériels avec boîtier de sécurité",
+    "en": "Hardware Devices with Security Boxes",
+    "de": "Hardwaregeräte mit Sicherheitsboxen",
+    "es": "Dispositivos de equipos informáticos con cajas de seguridad",
+    "it": "Dispositivi hardware con cassette di sicurezza",
+    "pl": "Urządzenia sprzętowe ze skrzynkami zabezpieczającymi",
+    "pt": "Dispositivos de hardware com caixas de segurança"
+   },
+   "description": {
+    "fr": [
+     "Les produits matériels comportant des éléments numériques qui stockent, traitent ou gèrent des données sensibles en toute sécurité ou effectuent des opérations cryptographiques, et qui consistent en plusieurs composants discrets, comprenant une enveloppe physique matérielle fournissant en cas de manipulation des preuves, une résistance ou une réaction, contre-mesures face aux attaques physiques.",
+     "Cette catégorie comprend, sans s’y limiter, les terminaux de paiement physiques, les modules de sécurité matériels qui génèrent et gèrent des éléments cryptographiques et les tachygraphes qui répondent à la description ci-dessus."
+    ],
+    "en": [
+     "Hardware products with digital elements that securely store, process, or manage sensitive data or perform cryptographic operations, and that consist of multiple discrete components, incorporating a hardware physical envelope providing tamper evidence, resistance or response as countermeasures against physical attacks.",
+     "This category includes but is not limited to physical payment terminals, hardware security modules that generate and manage cryptographic elements, and tachographs that meet the above description."
+    ],
+    "de": [
+     "Hardwareprodukte mit digitalen Elementen, die sensible Daten sicher speichern, verarbeiten oder verwalten oder kryptografische Vorgänge ausführen, aus mehreren diskreten Bauelementen bestehen, über eine physische Hardwarehülle verfügen und Manipulationserkennung, -widerstandsfähigkeit oder -reaktion als Abwehrmittel gegen physische Angriffe bieten.",
+     "Zu dieser Kategorie gehören unter anderem physische Zahlungsterminals, Hardware-Sicherheitsmodule, die kryptografische Elemente erzeugen und verwalten, sowie Fahrtenschreiber, die der vorstehenden Beschreibung entsprechen."
+    ],
+    "es": [
+     "Equipos informáticos con elementos digitales que almacenan, procesan o gestionan de forma segura datos sensibles o realizan operaciones criptográficas, y que consisten en múltiples componentes discretos, que incorporan una carcasa o envolvente física del equipo informático que proporciona pruebas de manipulación, resistencia o respuesta como contramedidas frente a ataques físicos.",
+     "Esta categoría incluye, entre otras cosas, los terminales físicos de pago, los módulos de seguridad de los equipos informáticos que generan y gestionan elementos criptográficos y los tacógrafos que respondan a la descripción anterior."
+    ],
+    "it": [
+     "Prodotti hardware con elementi digitali che memorizzano, elaborano o gestiscono in modo sicuro dati sensibili o eseguono operazioni crittografiche e che sono costituiti da molteplici componenti discreti e comprendono un involucro fisico hardware che fornisce prove di manomissione, resistenza o risposta come contromisure contro gli attacchi fisici.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i terminali di pagamento fisici, i moduli di sicurezza hardware che generano e gestiscono elementi crittografici e i tachigrafi conformi alla descrizione di cui sopra."
+    ],
+    "pl": [
+     "Urządzenia sprzętowe z elementami cyfrowymi, które w bezpieczny sposób przechowują i przetwarzają dane wrażliwe, zarządzają nimi lub wykonują operacje kryptograficzne i które składają się z wielu oddzielnych komponentów, zawierające fizyczną obudowę sprzętu zapewniającą możliwość stwierdzenia manipulacji, zapewniającą odporność na manipulacje lub umożliwiającą reagowanie na manipulacje jako środki przeciwdziałania atakom fizycznym.",
+     "Kategoria ta obejmuje m.in. fizyczne terminale płatnicze, sprzętowe moduły bezpieczeństwa, które generują elementy kryptograficzne i nimi zarządzają, oraz tachografy, które odpowiadają powyższemu opisowi."
+    ],
+    "pt": [
+     "Produtos de hardware com elementos digitais que armazenam, processam ou gerem, de forma segura, dados sensíveis ou realizam operações criptográficas, sendo compostos por múltiplos componentes discretos, incorporando um invólucro físico de hardware que fornece provas de manipulação, resistência ou resposta como contramedidas contra ataques físicos.",
+     "Esta categoria inclui, entre outros, os terminais físicos de pagamento, os módulos de segurança de hardware que geram e gerem elementos criptográficos e tacógrafos que correspondam à descrição acima."
+    ]
+   }
+  },
+  "IV.2": {
+   "name": {
+    "fr": "«Passerelles pour compteur intelligent» au sein des systèmes intelligents de mesure tels que définis à l’article 2, point 23), de la directive (UE) 2019/944 du Parlement européen et du Conseil et autres dispositifs à des fins de sécurité avancées, y compris pour un traitement cryptographique sécurisé",
+    "en": "Smart meter gateways within smart metering systems as defined in Article 2(23) of Directive (EU) 2019/944 of the European Parliament and of the Council and other devices for advanced security purposes, including for secure cryptoprocessing",
+    "de": "Smart-Meter-Gateways in intelligenten Messsystemen im Sinne des Artikels 2 Nummer 23 der Richtlinie (EU) 2019/944 des Europäischen Parlaments und des Rates sowie andere Geräte für fortgeschrittene Sicherheitszwecke, einschließlich der sicheren Kryptoverarbeitung",
+    "es": "Pasarelas de contadores inteligentes dentro de los sistemas de medición inteligente según se definen en el artículo 2, punto 23, de la Directiva (UE) 2019/944 del Parlamento Europeo y del Consejo, y otros dispositivos con fines de seguridad avanzada, incluido el procesamiento seguro de criptoactivos",
+    "it": "Gateway per contatori intelligenti nell'ambito di sistemi di misurazione intelligenti quali definiti all'articolo 2, punto 23), della direttiva (UE) 2019/944 del Parlamento europeo e del Consiglio, e altri dispositivi a fini di sicurezza avanzati, compreso il trattamento crittografico sicuro",
+    "pl": "Bramy inteligentnych liczników w inteligentnych systemach pomiarowych zdefiniowanych w art. 2 pkt 23 dyrektywy Parlamentu Europejskiego i Rady (UE) 2019/944 oraz inne urządzenia do zaawansowanych celów bezpieczeństwa, w tym do bezpiecznego kryptoprzetwarzania",
+    "pt": "Pontos de acesso para contadores inteligentes no âmbito de sistemas de contadores inteligentes, conforme definidos no artigo 2.o, ponto 23, da Diretiva (UE) 2019/944 do Parlamento Europeu e do Conselho, e outros dispositivos para fins avançados de segurança, incluindo o criptoprocessamento seguro"
+   },
+   "description": {
+    "fr": [
+     "Les passerelles des compteurs intelligents sont des produits comportant des éléments numériques qui contrôlent la communication entre les composants des systèmes intelligents de mesure ou connectés à ceux-ci, tels que définis à l’article 2, paragraphe 23, de la directive (UE) 2019/944, et les tiers autorisés, tels que les fournisseurs de services d’utilité publique. Les passerelles des compteurs intelligents collectent, traitent et stockent des données de compteurs ou des données à caractère personnel, protègent les données et les flux d’informations en répondant à des besoins cryptographiques spécifiques, tels que le cryptage et le décryptage de données, intègrent des fonctionnalités de pare-feu et fournissent les moyens de contrôler d’autres dispositifs.",
+     "Cette catégorie comprend, sans s’y limiter, les passerelles de compteurs intelligents liées aux systèmes intelligents de mesure de l’électricité tels que définis à l’article 2, paragraphe 23, de la directive (UE) 2019/944. Elle peut également inclure des passerelles de compteur intelligent utilisées dans d’autres systèmes intelligents de mesure de la consommation d’autres sources d’énergie telles que le gaz ou la chaleur, à condition que la passerelle réponde à cette description."
+    ],
+    "en": [
+     "Smart meter gateways are products with digital elements that control communication between components in or connected to smart metering systems as defined in Article 2(23) of Directive (EU) 2019/944, and authorised third parties, such as utility providers. Smart meter gateways collect, process and store meter or personal data, protect data and information flows by supporting specific cryptographic needs, such as encryption and decryption of data, incorporate firewalling functionalities and provide the means to control other devices.",
+     "This category includes but is not limited to smart meter gateways related to smart metering systems measuring electricity as defined in Article 2(23) of Directive (EU) 2019/944. It may also include smart meter gateways used in other smart metering systems measuring consumption of other sources of energy such as gas or heat, provided that the gateway meets this description."
+    ],
+    "de": [
+     "Smart-Meter-Gateways sind Produkte mit digitalen Elementen, die die Kommunikation zwischen Komponenten in intelligenten Messsystemen (im Sinne des Artikels 2 Nummer 23 der Richtlinie (EU) 2019/944) oder an diese angeschlossenen Komponenten und befugten Dritten wie Versorgungsunternehmen steuern. Smart-Meter-Gateways erfassen, verarbeiten und speichern Messdaten oder personenbezogene Daten, schützen Daten- und Informationsflüsse durch Unterstützung spezifischer kryptografischer Anforderungen wie Verschlüsselung und Entschlüsselung von Daten, umfassen Firewall-Funktionen und stellen Hilfsmittel zur Steuerung anderer Geräte bereit.",
+     "Diese Kategorie umfasst unter anderem Smart-Meter-Gateways im Zusammenhang mit intelligenten Messsystemen zur Messung von Elektrizität im Sinne des Artikels 2 Nummer 23 der Richtlinie (EU) 2019/944. Sie kann auch intelligente Smart-Meter-Gateways umfassen, die im Rahmen anderer intelligenter Messsysteme zur Messung des Verbrauchs anderer Energiequellen wie Gas oder Wärme verwendet werden, sofern das Gateway dieser Beschreibung entspricht."
+    ],
+    "es": [
+     "Las pasarelas de contadores inteligentes son productos con elementos digitales que controlan la comunicación entre los componentes de los sistemas de medición inteligente o conectados a ellos, tal como se definen en el artículo 2, punto 23, de la Directiva (UE) 2019/944, y terceros autorizados, como los proveedores de servicios públicos. Las pasarelas de contadores inteligentes recogen, procesan y almacenan datos de medición o personales, protegen los flujos de datos e información mediante el apoyo a necesidades criptográficas específicas, como el cifrado y el descifrado de datos, incorporan funcionalidades de cortafuegos y proporcionan los medios para controlar otros dispositivos.",
+     "Esta categoría incluye, entre otras cosas, las pasarelas de contadores inteligentes relacionadas con los sistemas de medición inteligente que miden la electricidad, tal como se definen en el artículo 2, apartado 23, de la Directiva (UE) 2019/944. También puede incluir pasarelas de contadores inteligentes utilizadas en otros sistemas de medición inteligente que midan el consumo de otras fuentes de energía, como el gas o la calefacción, siempre que la pasarela responda a esta descripción."
+    ],
+    "it": [
+     "I gateway per contatori intelligenti sono prodotti con elementi digitali che controllano la comunicazione tra componenti all'interno di sistemi di misurazione intelligenti o collegati ad essi, quali definiti all'articolo 2, punto 23), della direttiva (UE) 2019/944, e terzi autorizzati, quali i fornitori di servizi di pubblica utilità. I gateway per contatori intelligenti raccolgono, elaborano e conservano i dati personali o del contatore, proteggono i flussi di dati e informazioni supportando specifiche necessità crittografiche, ad esempio la crittazione e decrittazione dei dati, integrano funzionalità di firewall e forniscono i mezzi per controllare altri dispositivi.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i gateway per contatori intelligenti relativi ai sistemi di misurazione intelligenti che misurano l'energia elettrica quali definiti all'articolo 2, punto 23), della direttiva (UE) 2019/944. Essa può includere inoltre i gateway per contatori intelligenti utilizzati in altri sistemi di misurazione intelligenti che misurano il consumo di altre fonti di energia, come il gas o il calore, a condizione che il gateway sia conforme a questa descrizione."
+    ],
+    "pl": [
+     "Bramy inteligentnych liczników to produkty z elementami cyfrowymi, które sterują komunikacją między komponentami w inteligentnych systemach opomiarowania zdefiniowanych w art. 2 pkt 23 dyrektywy (UE) 2019/944 lub podłączonymi do nich a upoważnionymi osobami trzecimi, takimi jak dostawcy usług użyteczności publicznej. Bramy inteligentnych liczników gromadzą, przetwarzają i przechowują dane pomiarowe lub dane osobowe, chronią przepływ danych i informacji poprzez wspieranie szczególnych potrzeb kryptograficznych, takich jak szyfrowanie i odszyfrowywanie danych, posiadają funkcje zapory i zapewniają środki do sterowania innymi urządzeniami.",
+     "Kategoria ta obejmuje m.in. bramy inteligentnych liczników związane z inteligentnymi systemami opomiarowania służącymi do pomiaru energii elektrycznej zdefiniowanymi w art. 2 pkt 23 dyrektywy (UE) 2019/944. Może ona również obejmować bramy inteligentnych liczników wykorzystywane w innych inteligentnych systemach pomiarowych mierzących zużycie innych źródeł energii, takich jak gaz lub ciepło, pod warunkiem że brama odpowiada temu opisowi."
+    ],
+    "pt": [
+     "Os pontos de acesso para contadores inteligentes são produtos com elementos digitais que controlam a comunicação entre componentes integrados ou ligados a sistemas de contadores inteligentes, na aceção do artigo 2.o, n.o 23, da Diretiva (UE) 2019/944, e terceiros autorizados, como prestadores de serviços públicos. Os pontos de acesso para contadores inteligentes recolhem, processam e armazenam dados do contador ou dados pessoais, protegem os fluxos de dados e informações através do apoio a necessidades criptográficas específicas, como a encriptação e a desencriptação de dados, incorporam funcionalidades de barreira de segurança e proporcionam os meios para controlar outros dispositivos.",
+     "Esta categoria inclui, entre outros, os pontos de acesso para contadores inteligentes associados a sistemas de contadores inteligentes que medem a eletricidade, na aceção do artigo 2.o, n.o 23, da Diretiva (UE) 2019/944. Pode também incluir pontos de acesso para contadores inteligentes utilizados noutros sistemas de contadores inteligentes que meçam o consumo de outras fontes de energia como o gás ou o calor, desde que o ponto de acesso corresponda a esta descrição."
+    ]
+   }
+  },
+  "IV.3": {
+   "name": {
+    "fr": "Cartes à puce ou dispositifs similaires, y compris éléments sécurisés",
+    "en": "Smartcards or similar devices, including secure elements",
+    "de": "Chipkarten oder ähnliche Geräte, einschließlich Sicherheitselemente",
+    "es": "Tarjetas inteligentes o dispositivos similares, que incluyan elementos seguros",
+    "it": "Carte intelligenti o dispositivi analoghi, compresi gli elementi sicuri",
+    "pl": "Karty inteligentne lub podobne urządzenia, w tym elementy zabezpieczające",
+    "pt": "Cartões inteligentes ou dispositivos semelhantes, incluindo elementos seguros"
+   },
+   "description": {
+    "fr": [
+     "Les éléments sécurisés sont des microcontrôleurs ou des microprocesseurs dotés de fonctionnalités liées à la sécurité, notamment les preuves de manipulation ou la résistance/réponse aux manipulations. Ils stockent, traitent ou gèrent généralement des opérations cryptographiques ou des données sensibles, telles que des identifiants d’identité ou des identifiants de paiement. Les éléments sécurisés sont conçus pour assurer une protection d’au moins AVA_VAN.4, comme indiqué dans les critères communs ou la méthodologie d’évaluation commune. Ils peuvent être de silicium discret ou être intégrés dans des systèmes sur puce (SoC). Les éléments sécurisés peuvent intégrer un environnement d’application ou un système d’exploitation et peuvent comprendre une ou plusieurs applications.",
+     "Cette catégorie comprend, sans s’y limiter, les modules de plateforme de confiance et les cartes à circuit intégré universelles embarquées (UICC).",
+     "Les cartes à puce ou dispositifs similaires sont des éléments sécurisés intégrés dans un matériau porteur, tels que le plastique ou le bois, sous la forme d’une carte, ou des éléments sécurisés intégrés dans des matériaux porteurs prenant d’autres formes.",
+     "Cette catégorie comprend, sans s’y limiter, les documents d’identité et de voyage, les cartes de signature qualifiées, les cartes à circuit intégré universelle embarquées (UICC) remplaçables, les cartes de paiement physiques, les cartes d’accès physiques, les cartes tachygraphiques numériques ou les bandes de poignet comportant des éléments intégrés sécurisés pour les paiements."
+    ],
+    "en": [
+     "Secure elements are microcontrollers or microprocessors with security-related functionalities, including tamper evidence, resistance or response. They typically store, process, or manage cryptographic operations or sensitive data, such as identity credentials or payment credentials. Secure elements are designed to provide protection of at least AVA_VAN.4, as set out in the Common Criteria or the Common Evaluation Methodology. They can be discrete silicon or can be integrated into systems on chip (SoC). Secure elements can incorporate an application environment or an operating system, and can include one or more applications.",
+     "This category includes but is not limited to Trusted Platform Modules (TPMs) and embedded Universal Integrated Circuit Card (UICC).",
+     "Smartcards or similar devices are secure elements integrated into a carrier material, such as plastic or wood, in the shape of a card, or secure elements integrated into carrier materials taking other shapes.",
+     "This category includes but is not limited to identity and travel documents, qualified signature cards, replaceable UICCs, physical payment cards, physical access cards, digital tachograph cards or wrist bands with integrated payment secure elements."
+    ],
+    "de": [
+     "Sicherheitselemente sind Mikrocontroller oder Mikroprozessoren mit sicherheitsrelevanten Funktionen wie etwa Manipulationserkennung, -widerstandsfähigkeit oder -reaktion. Sie speichern, verarbeiten oder verwalten üblicherweise kryptografische Vorgänge oder sensible Daten wie Identitätsnachweise oder Zahlungsdaten. Sicherheitselemente sind so konzipiert, dass sie Schutz mindestens auf AVA_VAN-Stufe 4 bieten, wie in den Gemeinsamen Kriterien oder der Gemeinsamen Evaluierungsmethodik festgelegt. Sie können diskrete Bauelemente aus Silizium sein oder in Ein-Chip-Systeme (System-on-a-Chip, SoC) integriert werden. Sicherheitselemente können eine Anwendungsumgebung oder ein Betriebssystem sowie eine oder mehrere Anwendungen umfassen.",
+     "Zu dieser Kategorie gehören unter anderem Trusted Platform Modules (TPMs) und die embedded Universal Integrated Circuit Card (eUICC).",
+     "Chipkarten oder ähnliche Geräte sind Sicherheitselemente, die in ein Trägermaterial wie etwa Kunststoff oder Holz in Form einer Karte integriert sind, oder Sicherheitselemente, die in Trägermaterialien in anderer Form integriert sind.",
+     "Zu dieser Kategorie gehören unter anderem Ausweis- und Reisedokumente, qualifizierte Signaturkarten, austauschbare UICCs, physische Zahlungskarten, physische Zugangskarten, Karten für digitale Fahrtenschreiber oder Armbänder mit integrierten Sicherheitselementen für Zahlungen."
+    ],
+    "es": [
+     "Los elementos seguros son microcontroladores o microprocesadores con funcionalidades relacionadas con la seguridad, incluidas las pruebas de manipulación, resistencia o respuesta. Normalmente almacenan, procesan o gestionan operaciones criptográficas o datos sensibles, como las credenciales de identidad o las credenciales de pago. Los elementos seguros están diseñados para proporcionar protección al menos a AVA_VAN.4, tal como se establece en los criterios comunes o en la metodología común de evaluación. Pueden ser semiconductores discretos o integrarse en sistemas en un chip (SoC, por sus siglas en inglés). Los elementos seguros pueden incorporar un entorno de aplicación o un sistema operativo, y pueden incluir una o más aplicaciones.",
+     "Esta categoría incluye, entre otras cosas, los módulos de plataforma segura (TPM, por sus siglas en inglés) y la tarjeta de circuito integrado universal (UICC, por sus siglas en inglés).",
+     "Las tarjetas inteligentes o dispositivos similares son elementos seguros integrados en un material portador, como plástico o madera, en forma de tarjeta, o elementos seguros integrados en materiales portadores que adoptan otras formas.",
+     "Esta categoría incluye, entre otras cosas, los documentos de identidad y de viaje, las tarjetas de firma electrónica cualificada, las UICC sustituibles, las tarjetas de pago físicas, las tarjetas de acceso físico, las tarjetas de tacógrafo digital o las pulseras digitales con elementos de pago seguro integrados."
+    ],
+    "it": [
+     "Gli elementi sicuri sono microcontrollori o microprocessori con funzionalità legate alla sicurezza, che comprendono prove di manomissione, resistenza o risposta. Essi generalmente conservano, elaborano o gestiscono operazioni crittografiche o dati sensibili, quali credenziali di identità o credenziali di pagamento. Gli elementi sicuri sono progettati per fornire protezione almeno di livello AVA_VAN 4, come stabilito nei criteri comuni o nella metodologia comune di valutazione. Essi possono essere costituiti da componenti discreti di silicio o essere integrati in sistemi su chip (Systems on Chip, SoC). Gli elementi sicuri possono integrare un ambiente di applicazione o un sistema operativo e possono includere una o più applicazioni.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i Trusted Platform Module (TPM) e le schede a circuito integrato universale (Universal Integrated Circuit Card, UICC) incorporate.",
+     "Le carte intelligenti o dispositivi analoghi sono elementi sicuri integrati in un materiale portante, come la plastica o il legno, in forma di carta, o elementi sicuri integrati in materiali portanti che assumono altre forme.",
+     "Questa categoria comprende, a titolo esemplificativo ma non esaustivo, i documenti di identità e di viaggio, le carte per la firma elettronica qualificata, le UICC sostituibili, le carte di pagamento fisiche, le carte di accesso fisiche, le carte tachigrafiche digitali o i bracciali o gli orologi con elementi sicuri per il pagamento integrati."
+    ],
+    "pl": [
+     "Elementy zabezpieczające to mikrokontrolery lub mikroprocesory z funkcjami bezpieczeństwa, które obejmują mechanizmy umożliwiające stwierdzenie manipulacji, zapewnienie odporności na manipulacje lub reagowanie na manipulacje. Zazwyczaj przechowują lub przetwarzają operacje kryptograficzne lub dane wrażliwe, takie jak poświadczenia tożsamości lub dane uwierzytelniające płatności, lub zarządzają nimi. Elementy zabezpieczające są zaprojektowane w taki sposób, aby zapewnić ochronę co najmniej na poziomie AVA_VAN.4, jak określono we wspólnych kryteriach lub we wspólnej metodyce oceny. Mogą to być odrębne komponenty krzemowe lub mogą one być zintegrowane w układzie SoC (ang. System on a Chip). Elementy zabezpieczające mogą mieć wbudowane środowisko aplikacji lub system operacyjny i mogą zawierać aplikację lub aplikacje.",
+     "Kategoria ta obejmuje m.in. moduły zaufanej platformy (TPM) i wbudowane uniwersalne karty z układem scalonym (UICC).",
+     "Karty elektroniczne lub podobne urządzenia są elementami zabezpieczającymi zintegrowanymi z materiałem nośnikowym w kształcie karty, takim jak tworzywo sztuczne lub drewno, lub elementami zabezpieczającymi zintegrowanymi z materiałami nośnikowymi o innych kształtach.",
+     "Kategoria ta obejmuje m.in. dokumenty tożsamości i dokumenty podróży, karty z certyfikatem podpisu kwalifikowanego, wymienne uniwersalne karty z układem scalonym, fizyczne karty płatnicze, fizyczne karty dostępu, karty do tachografów cyfrowych lub opaski ze zintegrowanymi elementami zabezpieczającymi płatności."
+    ],
+    "pt": [
+     "Os elementos seguros são microcontroladores ou microprocessadores com funcionalidades relacionadas com a cibersegurança e que incluem provas de manipulação, resistência ou resposta. Normalmente, armazenam, processam ou gerem operações criptográficas ou dados sensíveis, como credenciais de identidade ou credenciais de pagamento. Os elementos seguros são concebidos para assegurar a proteção de, pelo menos, nível AVA_VAN.4, tal como estabelecido nos Critérios Comuns ou na Metodologia Comum de Avaliação. Podem ser silício discreto ou estar integrados em sistemas num chipe (SoC). Os elementos seguros podem integrar um ambiente de aplicação ou um sistema operativo e incluir uma ou mais aplicações.",
+     "Esta categoria inclui, entre outros, os módulos de plataformas de confiança e o cartão de circuito integrado universal embutido.",
+     "Os cartões inteligentes ou dispositivos semelhantes são elementos seguros integrados num material de suporte, como plástico ou madeira, com a forma de um cartão, ou elementos seguros integrados em materiais de suporte com outras formas.",
+     "Esta categoria inclui, entre outros, os documentos de identidade e de viagem, os cartões de assinatura qualificados, os cartões de circuito integrado universais substituíveis, os cartões de pagamento físicos, os cartões de acesso físicos, os cartões tacográficos digitais ou as braceletes de pulso com elementos seguros integrados para pagamento."
+    ]
+   }
+  }
+ }
+}

@@ -661,9 +661,13 @@ class CrisisExercise extends CrisisExerciseBase
             $this->syncStepsFromTasks();
             $this->update(['id' => $this->getID(), 'ended_at' => Session::getCurrentTime()]);
             $this->getFromDB($this->getID());
+            // Issue #1897 : plus aucun appel une fois la salle fermée.
+            CrisisAlert::endForSource($this);
         }
         // Le rapport archivé ne reprend jamais les suivis privés.
         $data = ['journal' => $this->journal(false)] + $this->collect();
+        // Issue #1897 : alertes de crise et délai de mobilisation (des nombres, aucun nom).
+        $data['crisis_alerts'] = CrisisAlert::reportFor($this);
         $drill = $data['drill'];
         $fileName = sprintf(
             $drill ? 'rapport-exercice-crise-%d-%s.pdf' : 'rapport-cellule-crise-%d-%s.pdf',
@@ -792,6 +796,7 @@ class CrisisExercise extends CrisisExerciseBase
     public function cleanDBonPurge()
     {
         CrisisExerciseReview::purgeFor($this->getID());
+        CrisisAlert::purgeFor($this);
     }
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)

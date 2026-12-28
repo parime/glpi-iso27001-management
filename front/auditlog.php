@@ -59,6 +59,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/audit_log.html.twig', [
     'verify_url'   => $action . (array_filter($filters) === [] ? '' : '?' . http_build_query(array_filter($filters))),
     'actions'      => AuditLog::getActions(),
     'verification' => $verification,
+    'export_notice' => AuditLog::exportNotice(),
     'total'        => countElementsInTable(AuditLog::getTable(), $where),
     'entries'      => AuditLog::present(iterator_to_array($DB->request([
         'FROM'  => AuditLog::getTable(),

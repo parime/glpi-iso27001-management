@@ -1,0 +1,1941 @@
+{
+  "Art. 5": {
+    "part": "titre2",
+    "objective": 0,
+    "fr": "Savoir quelles informations sont sensibles, les marquer et adapter leur protection",
+    "en": "Know which information is sensitive, mark it and adapt its protection",
+    "annex_a": [
+      "A.5.12",
+      "A.5.13",
+      "A.5.14"
+    ]
+  },
+  "Art. 6": {
+    "part": "titre2",
+    "objective": 0,
+    "fr": "Politique de sécurité approuvée au plus haut niveau et rôles attribués",
+    "en": "Security policy approved at the highest level, with roles assigned",
+    "annex_a": [
+      "A.5.1",
+      "A.5.2"
+    ]
+  },
+  "Art. 7": {
+    "part": "titre2",
+    "objective": 0,
+    "fr": "Analyse des risques de chaque système, à la base de la politique",
+    "en": "Risk analysis of each system, on which the policy is based",
+    "annex_a": [
+      "A.5.7",
+      "A.5.8"
+    ]
+  },
+  "Art. 8": {
+    "part": "titre2",
+    "objective": 0,
+    "fr": "Décision d'homologation prise avant la mise en service, risques restants acceptés",
+    "en": "Accreditation decided before going live, with the remaining risks accepted",
+    "annex_a": [
+      "A.5.8",
+      "A.8.29"
+    ]
+  },
+  "Art. 9": {
+    "part": "titre2",
+    "objective": 0,
+    "fr": "Carte des systèmes à jour et protection physique, logique et organisationnelle",
+    "en": "Up-to-date map of the systems, with physical, logical and organisational protection",
+    "annex_a": [
+      "A.5.9",
+      "A.7.1",
+      "A.8.20"
+    ]
+  },
+  "Art. 10": {
+    "part": "titre2",
+    "objective": 0,
+    "fr": "Être prêt à détecter une attaque, à y répondre et à en tirer les leçons",
+    "en": "Being ready to detect an attack, respond to it and learn from it",
+    "annex_a": [
+      "A.5.24",
+      "A.5.26",
+      "A.5.27",
+      "A.5.29"
+    ]
+  },
+  "Art. 11": {
+    "part": "titre2",
+    "objective": 0,
+    "fr": "Vérifications et audits réguliers du niveau de sécurité",
+    "en": "Regular checks and audits of the security level",
+    "annex_a": [
+      "A.5.35",
+      "A.5.36"
+    ]
+  },
+  "Art. 12": {
+    "part": "titre2",
+    "objective": 0,
+    "fr": "Coopération avec l'ANSSI et les ministères, y compris en crise",
+    "en": "Cooperation with ANSSI and the ministries, including in a crisis",
+    "annex_a": [
+      "A.5.5"
+    ]
+  },
+  "Art. 13": {
+    "part": "titre3",
+    "objective": 0,
+    "fr": "Homologation propre au niveau Diffusion Restreinte, destruction des supports comprise",
+    "en": "Accreditation specific to the Restricted level, including the destruction of media",
+    "annex_a": [
+      "A.5.8",
+      "A.7.14",
+      "A.8.10"
+    ]
+  },
+  "Art. 14": {
+    "part": "titre3",
+    "objective": 0,
+    "fr": "Classe de réseau choisie (1 ou 2) et chiffrement agréé hors des zones protégées",
+    "en": "Network class chosen (1 or 2) and approved encryption outside protected areas",
+    "annex_a": [
+      "A.8.20",
+      "A.8.22",
+      "A.8.24",
+      "A.5.14"
+    ]
+  },
+  "Art. 15": {
+    "part": "titre3",
+    "objective": 0,
+    "fr": "Locaux protégés selon les menaces : barrière, contrôle et trace des entrées, détection",
+    "en": "Premises protected according to the threats: barrier, controlled and logged entry, detection",
+    "annex_a": [
+      "A.7.1",
+      "A.7.2",
+      "A.7.3",
+      "A.7.4"
+    ]
+  },
+  "Art. 16": {
+    "part": "titre3",
+    "objective": 0,
+    "fr": "Contrat du prestataire garantissant le respect de l'instruction",
+    "en": "Provider contract guaranteeing compliance with the instruction",
+    "annex_a": [
+      "A.5.19",
+      "A.5.20",
+      "A.5.22"
+    ]
+  },
+  "Art. 17": {
+    "part": "titre3",
+    "objective": 0,
+    "fr": "Appareils mobiles chiffrés, prudence en public, aucun appareil personnel connecté",
+    "en": "Encrypted mobile devices, care in public places, no personal device connected",
+    "annex_a": [
+      "A.7.9",
+      "A.8.1",
+      "A.8.24",
+      "A.6.7"
+    ]
+  },
+  "Art. 18": {
+    "part": "titre3",
+    "objective": 0,
+    "fr": "Projection ou visioconférence : participants et moyens vérifiés avant de montrer",
+    "en": "Screen sharing or video meeting: participants and equipment checked before showing anything",
+    "annex_a": [
+      "A.5.14",
+      "A.5.15"
+    ]
+  },
+  "ORG-SSI": {
+    "part": "annexe1",
+    "objective": 1,
+    "fr": "Structure chargée de la sécurité, avec des procédures connues de tous",
+    "en": "Structure in charge of security, with procedures known to all",
+    "annex_a": [
+      "A.5.2",
+      "A.5.37"
+    ]
+  },
+  "ORG-ACT-SSI": {
+    "part": "annexe1",
+    "objective": 1,
+    "fr": "Personnes responsables de la politique nommées",
+    "en": "People responsible for the policy named",
+    "annex_a": [
+      "A.5.2"
+    ]
+  },
+  "ORG-RSSI": {
+    "part": "annexe1",
+    "objective": 1,
+    "fr": "RSSI nommé, avec des relais locaux au besoin",
+    "en": "Security officer appointed, with local contacts if needed",
+    "annex_a": [
+      "A.5.2",
+      "A.5.4"
+    ]
+  },
+  "ORG-RESP": {
+    "part": "annexe1",
+    "objective": 1,
+    "fr": "Partage des rôles écrit dans une note validée",
+    "en": "Split of roles written in an approved note",
+    "annex_a": [
+      "A.5.2",
+      "A.5.3"
+    ]
+  },
+  "ORG-TIERS": {
+    "part": "annexe1",
+    "objective": 1,
+    "fr": "Clauses de sécurité dans les contrats qui ouvrent un accès à un tiers",
+    "en": "Security clauses in contracts that give a third party access",
+    "annex_a": [
+      "A.5.19",
+      "A.5.20"
+    ]
+  },
+  "ORG-PIL-PSSI": {
+    "part": "annexe1",
+    "objective": 1,
+    "fr": "Politique suivie, révisée et contrôlée par une instance",
+    "en": "Policy monitored, revised and checked by a governing group",
+    "annex_a": [
+      "A.5.1",
+      "A.5.36"
+    ]
+  },
+  "ORG-APP-INSTR": {
+    "part": "annexe1",
+    "objective": 1,
+    "fr": "Plan d'action du RSSI et compte rendu à la direction",
+    "en": "Action plan of the security officer and reporting to management",
+    "annex_a": [
+      "A.5.4",
+      "A.5.36"
+    ]
+  },
+  "ORG-APP-DOCS": {
+    "part": "annexe1",
+    "objective": 1,
+    "fr": "Documents pratiques approuvés et tenus à jour",
+    "en": "Practical documents approved and kept up to date",
+    "annex_a": [
+      "A.5.37"
+    ]
+  },
+  "RH-SSI": {
+    "part": "annexe1",
+    "objective": 2,
+    "fr": "Charte informatique opposable, remise à tous, prestataires compris",
+    "en": "Binding acceptable use charter given to everyone, contractors included",
+    "annex_a": [
+      "A.5.10",
+      "A.6.2",
+      "A.6.4"
+    ]
+  },
+  "RH-MOTIV": {
+    "part": "annexe1",
+    "objective": 2,
+    "fr": "Postes clés de la sécurité choisis avec soin et formés",
+    "en": "Key security positions carefully filled and trained",
+    "annex_a": [
+      "A.6.1",
+      "A.6.3"
+    ]
+  },
+  "RH-CONF": {
+    "part": "annexe1",
+    "objective": 2,
+    "fr": "Personnes traitant du sensible averties des règles et des sanctions",
+    "en": "People handling sensitive data told about the rules and sanctions",
+    "annex_a": [
+      "A.6.2",
+      "A.6.4",
+      "A.6.6"
+    ]
+  },
+  "RH-UTIL": {
+    "part": "annexe1",
+    "objective": 2,
+    "fr": "Utilisateurs informés et formés régulièrement",
+    "en": "Users informed and trained regularly",
+    "annex_a": [
+      "A.6.3"
+    ]
+  },
+  "RH-MOUV": {
+    "part": "annexe1",
+    "objective": 2,
+    "fr": "Procédure d'arrivée, de mutation et de départ : comptes, badges, matériel",
+    "en": "Procedure for joiners, movers and leavers: accounts, badges, equipment",
+    "annex_a": [
+      "A.5.11",
+      "A.5.18",
+      "A.6.5"
+    ]
+  },
+  "RH-NPERM": {
+    "part": "annexe1",
+    "objective": 2,
+    "fr": "Stagiaires, intérimaires et prestataires encadrés par un agent permanent",
+    "en": "Trainees, temporary staff and contractors supervised by a permanent employee",
+    "annex_a": [
+      "A.6.2",
+      "A.6.6",
+      "A.5.19"
+    ]
+  },
+  "GDB-INVENT": {
+    "part": "annexe1",
+    "objective": 3,
+    "fr": "Inventaire du matériel et des logiciels, avec leurs versions",
+    "en": "Inventory of hardware and software, with their versions",
+    "annex_a": [
+      "A.5.9"
+    ]
+  },
+  "GDB-CARTO": {
+    "part": "annexe1",
+    "objective": 3,
+    "fr": "Carte des centres informatiques et des réseaux, points critiques repérés",
+    "en": "Map of data centres and networks, with critical points identified",
+    "annex_a": [
+      "A.5.9",
+      "A.8.20"
+    ]
+  },
+  "GDB-QUALIF-SENSI": {
+    "part": "annexe1",
+    "objective": 4,
+    "fr": "Niveau de sensibilité donné à chaque information",
+    "en": "Sensitivity level given to each piece of information",
+    "annex_a": [
+      "A.5.12",
+      "A.5.13"
+    ]
+  },
+  "GDB-PROT-IS": {
+    "part": "annexe1",
+    "objective": 4,
+    "fr": "Protection de l'information par son utilisateur, de sa création à sa destruction",
+    "en": "Information protected by its user, from creation to destruction",
+    "annex_a": [
+      "A.5.10",
+      "A.8.10"
+    ]
+  },
+  "INT-HOMOLOG-SSI": {
+    "part": "annexe1",
+    "objective": 5,
+    "fr": "Homologation de chaque système avant son exploitation",
+    "en": "Accreditation of each system before operation",
+    "annex_a": [
+      "A.5.8",
+      "A.8.29"
+    ]
+  },
+  "INT-SSI": {
+    "part": "annexe1",
+    "objective": 6,
+    "fr": "Sécurité suivie à chaque phase d'un projet, jusqu'au retrait",
+    "en": "Security followed in every project phase, until retirement",
+    "annex_a": [
+      "A.5.8",
+      "A.8.25"
+    ]
+  },
+  "INT-QUOT-SSI": {
+    "part": "annexe1",
+    "objective": 6,
+    "fr": "Gestes d'hygiène quotidiens décrits par écrit",
+    "en": "Daily hygiene practices described in writing",
+    "annex_a": [
+      "A.5.37",
+      "A.8.8"
+    ]
+  },
+  "INT-TDB": {
+    "part": "annexe1",
+    "objective": 6,
+    "fr": "Indicateurs de sécurité réunis dans un tableau de bord",
+    "en": "Security indicators gathered in a dashboard",
+    "annex_a": [
+      "A.5.36"
+    ]
+  },
+  "INT-AQ-PSL": {
+    "part": "annexe1",
+    "objective": 7,
+    "fr": "Préférence aux produits et services reconnus par l'ANSSI",
+    "en": "Preference for products and services recognised by ANSSI",
+    "annex_a": [
+      "A.5.21",
+      "A.5.23"
+    ]
+  },
+  "INT-PRES-CS": {
+    "part": "annexe1",
+    "objective": 8,
+    "fr": "Obligations de sécurité écrites pour chaque prestation",
+    "en": "Written security obligations for each service",
+    "annex_a": [
+      "A.5.20"
+    ]
+  },
+  "INT-PRES-CNTRL": {
+    "part": "annexe1",
+    "objective": 8,
+    "fr": "Double contrôle des prestations : par l'équipe et par un regard extérieur",
+    "en": "Services checked twice: by the team and by outside reviewers",
+    "annex_a": [
+      "A.5.22",
+      "A.8.30"
+    ]
+  },
+  "INT-REX-AR": {
+    "part": "annexe1",
+    "objective": 8,
+    "fr": "Risques étudiés avant toute externalisation",
+    "en": "Risks studied before any outsourcing",
+    "annex_a": [
+      "A.5.19",
+      "A.5.21"
+    ]
+  },
+  "INT-REX-HB": {
+    "part": "annexe1",
+    "objective": 8,
+    "fr": "Données sensibles hébergées en France, sauf dérogation motivée",
+    "en": "Sensitive data hosted in France, unless a justified waiver exists",
+    "annex_a": [
+      "A.5.23",
+      "A.5.31"
+    ]
+  },
+  "INT-REX-HS": {
+    "part": "annexe1",
+    "objective": 8,
+    "fr": "Contrat d'hébergement précisant maintien en sécurité, journaux et crise",
+    "en": "Hosting contract covering security upkeep, logs and crisis handling",
+    "annex_a": [
+      "A.5.20",
+      "A.5.23"
+    ]
+  },
+  "PHY-ZONES": {
+    "part": "annexe1",
+    "objective": 9,
+    "fr": "Sites divisés en zones, chacune avec ses règles d'accès",
+    "en": "Sites divided into areas, each with its access rules",
+    "annex_a": [
+      "A.7.1",
+      "A.7.2"
+    ]
+  },
+  "PHY-PUBL": {
+    "part": "annexe1",
+    "objective": 9,
+    "fr": "Prises réseau des halls d'accueil isolées ou filtrées",
+    "en": "Network sockets in reception areas isolated or filtered",
+    "annex_a": [
+      "A.7.1",
+      "A.8.22"
+    ]
+  },
+  "PHY-SENS": {
+    "part": "annexe1",
+    "objective": 9,
+    "fr": "Pas d'information sensible à l'accueil, sauf exception protégée",
+    "en": "No sensitive information in reception areas, except when protected",
+    "annex_a": [
+      "A.7.6",
+      "A.7.7"
+    ]
+  },
+  "PHY-TECH": {
+    "part": "annexe1",
+    "objective": 9,
+    "fr": "Locaux électriques, réseau et téléphonie fermés",
+    "en": "Power, network and telephony rooms locked",
+    "annex_a": [
+      "A.7.2",
+      "A.7.8"
+    ]
+  },
+  "PHY-TELECOM": {
+    "part": "annexe1",
+    "objective": 9,
+    "fr": "Câbles et panneaux de raccordement à l'abri",
+    "en": "Cables and patch panels out of reach",
+    "annex_a": [
+      "A.7.12"
+    ]
+  },
+  "PHY-CTRL": {
+    "part": "annexe1",
+    "objective": 9,
+    "fr": "Recherche régulière de dispositifs d'écoute sur les systèmes les plus sensibles",
+    "en": "Regular search for listening devices on the most sensitive systems",
+    "annex_a": [
+      "A.7.4",
+      "A.7.8"
+    ]
+  },
+  "PHY-CI-LOC": {
+    "part": "annexe1",
+    "objective": 10,
+    "fr": "Centre informatique découpé en zones réglementées",
+    "en": "Data centre divided into controlled areas",
+    "annex_a": [
+      "A.7.1",
+      "A.7.6"
+    ]
+  },
+  "PHY-CI-HEBERG": {
+    "part": "annexe1",
+    "objective": 10,
+    "fr": "Accord écrit avec l'hébergeur des locaux sur le rôle de chacun",
+    "en": "Written agreement with the host of the premises on each party's role",
+    "annex_a": [
+      "A.5.20",
+      "A.7.1"
+    ]
+  },
+  "PHY-CI-CTRLACC": {
+    "part": "annexe1",
+    "objective": 10,
+    "fr": "Portes des zones internes et restreintes sous contrôle d'accès",
+    "en": "Doors of internal and restricted areas under access control",
+    "annex_a": [
+      "A.7.2"
+    ]
+  },
+  "PHY-CI-MOYENS": {
+    "part": "annexe1",
+    "objective": 10,
+    "fr": "Badges et clés remis après vérification d'identité, visiteurs accompagnés",
+    "en": "Badges and keys issued after an identity check, visitors escorted",
+    "annex_a": [
+      "A.7.2",
+      "A.5.16"
+    ]
+  },
+  "PHY-CI-TRACE": {
+    "part": "annexe1",
+    "objective": 10,
+    "fr": "Registre des visiteurs des zones restreintes, gardé un an",
+    "en": "Visitor log for restricted areas, kept for one year",
+    "annex_a": [
+      "A.7.2",
+      "A.7.4"
+    ]
+  },
+  "PHY-CI-ENERGIE": {
+    "part": "annexe1",
+    "objective": 10,
+    "fr": "Alimentation électrique dans les règles de l'art",
+    "en": "Power supply built to good practice",
+    "annex_a": [
+      "A.7.11"
+    ]
+  },
+  "PHY-CI-CLIM": {
+    "part": "annexe1",
+    "objective": 10,
+    "fr": "Climatisation suffisante et conduite à tenir en cas de panne",
+    "en": "Sufficient cooling and a plan for when it fails",
+    "annex_a": [
+      "A.7.5",
+      "A.7.11"
+    ]
+  },
+  "PHY-CI-INC": {
+    "part": "annexe1",
+    "objective": 10,
+    "fr": "Moyens anti-incendie, exercices et salles sans matière inflammable",
+    "en": "Fire protection, drills and rooms free of flammable material",
+    "annex_a": [
+      "A.7.5"
+    ]
+  },
+  "PHY-CI-EAU": {
+    "part": "annexe1",
+    "objective": 10,
+    "fr": "Risque de fuite et d'inondation étudié",
+    "en": "Leak and flood risk studied",
+    "annex_a": [
+      "A.7.5"
+    ]
+  },
+  "PHY-SI-SUR": {
+    "part": "annexe1",
+    "objective": 11,
+    "fr": "Systèmes de badges, de vidéo, de bâtiment et d'incendie protégés après analyse",
+    "en": "Badge, video, building and fire systems protected after a risk analysis",
+    "annex_a": [
+      "A.7.4",
+      "A.8.20"
+    ]
+  },
+  "RES-MAITRISE": {
+    "part": "annexe1",
+    "objective": 12,
+    "fr": "Seuls les équipements gérés par l'informatique se branchent au réseau",
+    "en": "Only equipment managed by IT connects to the network",
+    "annex_a": [
+      "A.8.20",
+      "A.8.1"
+    ]
+  },
+  "RES-INTERCO": {
+    "part": "annexe1",
+    "objective": 12,
+    "fr": "Liaisons vers l'extérieur par les seules passerelles de l'entité",
+    "en": "Links to the outside only through the entity's own gateways",
+    "annex_a": [
+      "A.8.20",
+      "A.8.21"
+    ]
+  },
+  "RES-ENTSOR": {
+    "part": "annexe1",
+    "objective": 12,
+    "fr": "Filtrage des connexions dans les deux sens",
+    "en": "Connections filtered in both directions",
+    "annex_a": [
+      "A.8.20",
+      "A.8.23"
+    ]
+  },
+  "RES-PROT": {
+    "part": "annexe1",
+    "objective": 12,
+    "fr": "Accès à Internet par passerelle et chiffrement hors du réseau maîtrisé",
+    "en": "Internet access through a gateway, encryption outside the controlled network",
+    "annex_a": [
+      "A.8.21",
+      "A.8.24",
+      "A.5.14"
+    ]
+  },
+  "RES-CLOIS": {
+    "part": "annexe1",
+    "objective": 13,
+    "fr": "Réseau découpé en zones de même niveau de sécurité",
+    "en": "Network split into zones of equal security level",
+    "annex_a": [
+      "A.8.22"
+    ]
+  },
+  "RES-INTERCOGEO": {
+    "part": "annexe1",
+    "objective": 13,
+    "fr": "Sites voisins reliés seulement par des liaisons sécurisées",
+    "en": "Nearby sites linked only through secured connections",
+    "annex_a": [
+      "A.8.20",
+      "A.8.21"
+    ]
+  },
+  "RES-RESS": {
+    "part": "annexe1",
+    "objective": 13,
+    "fr": "Séparation des moyens quand les locaux sont partagés",
+    "en": "Resources separated when premises are shared",
+    "annex_a": [
+      "A.8.22",
+      "A.7.3"
+    ]
+  },
+  "RES-INTERNET-SPECIFIQUE": {
+    "part": "annexe1",
+    "objective": 14,
+    "fr": "Accès Internet particuliers : dérogation et machine isolée",
+    "en": "Special Internet access: waiver and isolated machine",
+    "annex_a": [
+      "A.8.22",
+      "A.8.23"
+    ]
+  },
+  "RES-SSFIL": {
+    "part": "annexe1",
+    "objective": 15,
+    "fr": "Wi-Fi précédé d'une analyse des risques et séparé du reste",
+    "en": "Wi-Fi preceded by a risk analysis and kept separate",
+    "annex_a": [
+      "A.8.20",
+      "A.8.22"
+    ]
+  },
+  "RES-COUCHBAS": {
+    "part": "annexe1",
+    "objective": 16,
+    "fr": "Parades aux attaques sur les protocoles de bas niveau, comme ARP",
+    "en": "Defences against attacks on low-level protocols such as ARP",
+    "annex_a": [
+      "A.8.20"
+    ]
+  },
+  "RES-ROUTDYN": {
+    "part": "annexe1",
+    "objective": 16,
+    "fr": "Annonces de routage sous surveillance, réaction préparée",
+    "en": "Routing announcements monitored, with a prepared response",
+    "annex_a": [
+      "A.8.16",
+      "A.8.20"
+    ]
+  },
+  "RES-ROUTDYN-IGP": {
+    "part": "annexe1",
+    "objective": 16,
+    "fr": "Routage interne actif sur les seules interfaces utiles et authentifié",
+    "en": "Internal routing only on the interfaces that need it, and authenticated",
+    "annex_a": [
+      "A.8.20",
+      "A.8.9"
+    ]
+  },
+  "RES-ROUTDYN-EGP": {
+    "part": "annexe1",
+    "objective": 16,
+    "fr": "Sessions de routage externe authentifiées",
+    "en": "External routing sessions authenticated",
+    "annex_a": [
+      "A.8.20",
+      "A.8.21"
+    ]
+  },
+  "RES-SECRET": {
+    "part": "annexe1",
+    "objective": 16,
+    "fr": "Mots de passe et certificats d'usine remplacés",
+    "en": "Factory passwords and certificates replaced",
+    "annex_a": [
+      "A.5.17",
+      "A.8.9"
+    ]
+  },
+  "RES-DURCI": {
+    "part": "annexe1",
+    "objective": 16,
+    "fr": "Équipements réseau durcis, services inutiles arrêtés",
+    "en": "Network equipment hardened, unneeded services stopped",
+    "annex_a": [
+      "A.8.9",
+      "A.8.20"
+    ]
+  },
+  "RES-CARTO": {
+    "part": "annexe1",
+    "objective": 17,
+    "fr": "Schémas du réseau tenus à jour et protégés",
+    "en": "Network diagrams kept up to date and protected",
+    "annex_a": [
+      "A.8.20",
+      "A.5.9"
+    ]
+  },
+  "ARCHI-HEBERG": {
+    "part": "annexe1",
+    "objective": 18,
+    "fr": "Hébergement construit en couches : DMZ, zones et flux filtrés",
+    "en": "Hosting built in layers: DMZ, zones and filtered flows",
+    "annex_a": [
+      "A.8.27",
+      "A.8.22"
+    ]
+  },
+  "ARCHI-STOCKCI": {
+    "part": "annexe1",
+    "objective": 18,
+    "fr": "Réseau réservé au stockage et aux sauvegardes",
+    "en": "Network reserved for storage and backups",
+    "annex_a": [
+      "A.8.13",
+      "A.8.22"
+    ]
+  },
+  "ARCHI-PASS": {
+    "part": "annexe1",
+    "objective": 18,
+    "fr": "Sorties Internet par les passerelles nationales homologuées",
+    "en": "Internet exits through the accredited national gateways",
+    "annex_a": [
+      "A.8.21",
+      "A.8.23"
+    ]
+  },
+  "EXP-PROT-INF": {
+    "part": "annexe1",
+    "objective": 19,
+    "fr": "Informations sensibles sur un réseau homologué, sinon chiffrées",
+    "en": "Sensitive information on an accredited network, otherwise encrypted",
+    "annex_a": [
+      "A.8.24",
+      "A.5.14"
+    ]
+  },
+  "EXP-TRAC": {
+    "part": "annexe1",
+    "objective": 20,
+    "fr": "Interventions de maintenance tracées et gardées un an",
+    "en": "Maintenance work logged and kept for one year",
+    "annex_a": [
+      "A.8.15",
+      "A.7.13"
+    ]
+  },
+  "EXP-CONFIG": {
+    "part": "annexe1",
+    "objective": 20,
+    "fr": "Systèmes et logiciels durcis selon les guides en vigueur",
+    "en": "Systems and software hardened according to the guides in force",
+    "annex_a": [
+      "A.8.9"
+    ]
+  },
+  "EXP-DOC-CONFIG": {
+    "part": "annexe1",
+    "objective": 20,
+    "fr": "Configuration type écrite et mise à jour",
+    "en": "Standard configuration written down and updated",
+    "annex_a": [
+      "A.8.9",
+      "A.5.37"
+    ]
+  },
+  "EXP-ID-AUTH": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Compte personnel pour tout accès, authentification forte pour le sensible",
+    "en": "Personal account for every access, strong authentication for sensitive data",
+    "annex_a": [
+      "A.5.15",
+      "A.5.16",
+      "A.8.5"
+    ]
+  },
+  "EXP-DROITS": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Droits donnés selon le besoin, et pas davantage",
+    "en": "Rights granted according to need, and no more",
+    "annex_a": [
+      "A.5.15",
+      "A.8.3"
+    ]
+  },
+  "EXP-PROFILS": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Profils d'accès précis dans les applications sensibles",
+    "en": "Fine-grained access profiles in sensitive applications",
+    "annex_a": [
+      "A.5.18",
+      "A.8.3"
+    ]
+  },
+  "EXP-PROC-AUTH": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Demande et accord formels avant d'ouvrir un accès",
+    "en": "Formal request and approval before granting access",
+    "annex_a": [
+      "A.5.18"
+    ]
+  },
+  "EXP-REVUE-AUTH": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Droits d'accès revus chaque année",
+    "en": "Access rights reviewed every year",
+    "annex_a": [
+      "A.5.18"
+    ]
+  },
+  "EXP-CONF-AUTH": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Mots de passe et clés privées traités comme des données sensibles",
+    "en": "Passwords and private keys treated as sensitive data",
+    "annex_a": [
+      "A.5.17"
+    ]
+  },
+  "EXP-GEST-PASS": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Aucun mot de passe en clair, ni stocké ni transmis",
+    "en": "No password in clear text, stored or sent",
+    "annex_a": [
+      "A.5.17",
+      "A.8.5"
+    ]
+  },
+  "EXP-INIT-PASS": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Premier mot de passe aléatoire et propre à chaque compte",
+    "en": "First password random and unique to each account",
+    "annex_a": [
+      "A.5.17"
+    ]
+  },
+  "EXP-POL-PASS": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Règles de mots de passe suivant l'avis de l'ANSSI",
+    "en": "Password rules following ANSSI advice",
+    "annex_a": [
+      "A.5.17"
+    ]
+  },
+  "EXP-CERTIFS": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Certificats électroniques conformes au RGS, ou inspirés de lui",
+    "en": "Electronic certificates that comply with the RGS, or are inspired by it",
+    "annex_a": [
+      "A.8.24",
+      "A.5.17"
+    ]
+  },
+  "EXP-QUAL-PASS": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Qualité des mots de passe imposée ou vérifiée par un outil",
+    "en": "Password quality enforced or checked by a tool",
+    "annex_a": [
+      "A.5.17",
+      "A.8.5"
+    ]
+  },
+  "EXP-SEQ-ADMIN": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Secrets d'administration conservés sous clé, accès tracés",
+    "en": "Administration secrets kept under lock, with access logged",
+    "annex_a": [
+      "A.5.17",
+      "A.8.2"
+    ]
+  },
+  "EXP-POL-ADMIN": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Un mot de passe d'administration par administrateur",
+    "en": "One administration password per administrator",
+    "annex_a": [
+      "A.5.17",
+      "A.8.2"
+    ]
+  },
+  "EXP-DEP-ADMIN": {
+    "part": "annexe1",
+    "objective": 21,
+    "fr": "Départ d'un administrateur : comptes fermés et secrets changés",
+    "en": "Administrator leaving: accounts closed and secrets changed",
+    "annex_a": [
+      "A.6.5",
+      "A.5.18",
+      "A.8.2"
+    ]
+  },
+  "EXP-RESTR-DROITS": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Pas de droits d'administration pour les utilisateurs",
+    "en": "No administration rights for users",
+    "annex_a": [
+      "A.8.2",
+      "A.8.18"
+    ]
+  },
+  "EXP-PROT-ADMIN": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Outils d'administration réservés aux personnes autorisées",
+    "en": "Administration tools reserved for authorised people",
+    "annex_a": [
+      "A.8.2",
+      "A.8.18"
+    ]
+  },
+  "EXP-HABILIT-ADMIN": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Nombre et identité des administrateurs validés par l'autorité",
+    "en": "Number and identity of administrators approved by the authority",
+    "annex_a": [
+      "A.8.2",
+      "A.5.18"
+    ]
+  },
+  "EXP-GEST-ADMIN": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Chaque action d'administration rattachée à une personne",
+    "en": "Every administration action traced to a person",
+    "annex_a": [
+      "A.8.15",
+      "A.8.2"
+    ]
+  },
+  "EXP-SEC-FLUXADMIN": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Administration par réseau séparé et postes dédiés sans Internet",
+    "en": "Administration through a separate network and dedicated workstations without Internet",
+    "annex_a": [
+      "A.8.22",
+      "A.8.2",
+      "A.8.20"
+    ]
+  },
+  "EXP-CENTRAL": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Parc géré avec des outils centralisés",
+    "en": "Estate managed with centralised tools",
+    "annex_a": [
+      "A.8.9",
+      "A.8.19"
+    ]
+  },
+  "EXP-SECX-DIST": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Prise de main à distance limitée aux agents autorisés",
+    "en": "Remote control limited to authorised staff",
+    "annex_a": [
+      "A.8.18",
+      "A.8.2"
+    ]
+  },
+  "EXP-DOM-POL": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Règles écrites pour les comptes du domaine",
+    "en": "Written rules for domain accounts",
+    "annex_a": [
+      "A.5.16",
+      "A.5.15"
+    ]
+  },
+  "EXP-DOM-PASS": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Domaine protégé contre les essais répétés de mots de passe",
+    "en": "Domain protected against repeated password attempts",
+    "annex_a": [
+      "A.5.17",
+      "A.8.5"
+    ]
+  },
+  "EXP-DOM-NOMENCLAT": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Noms de comptes distinguant utilisateur, administrateur et service",
+    "en": "Account names that tell user, administrator and service apart",
+    "annex_a": [
+      "A.5.16"
+    ]
+  },
+  "EXP-DOM-RESTADMIN": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Groupes d'administration du domaine réduits au minimum",
+    "en": "Domain administration groups kept to a minimum",
+    "annex_a": [
+      "A.8.2"
+    ]
+  },
+  "EXP-DOM-SERV": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Comptes de service recensés et mot de passe modifiable",
+    "en": "Service accounts listed, with a password that can be changed",
+    "annex_a": [
+      "A.5.16",
+      "A.5.17"
+    ]
+  },
+  "EXP-DOM-LIMITSERV": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Droits des comptes de service réduits au nécessaire",
+    "en": "Rights of service accounts limited to what is needed",
+    "annex_a": [
+      "A.8.2",
+      "A.8.3"
+    ]
+  },
+  "EXP-DOM-OBSOLET": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Comptes devenus inutiles désactivés aussitôt",
+    "en": "Accounts no longer needed disabled at once",
+    "annex_a": [
+      "A.5.16",
+      "A.5.18"
+    ]
+  },
+  "EXP-DOM-ADMINLOC": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Administrateur local : mot de passe propre à chaque machine ou connexion distante interdite",
+    "en": "Local administrator: a password unique to each machine or no remote login",
+    "annex_a": [
+      "A.8.2",
+      "A.5.17"
+    ]
+  },
+  "EXP-MAINT-EXT": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Données effacées ou chiffrées avant un envoi en réparation",
+    "en": "Data erased or encrypted before sending equipment for repair",
+    "annex_a": [
+      "A.7.13",
+      "A.8.10"
+    ]
+  },
+  "EXP-MIS-REB": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Effacement sécurisé du matériel qui quitte l'entité",
+    "en": "Secure erasure of equipment leaving the entity",
+    "annex_a": [
+      "A.7.14",
+      "A.8.10"
+    ]
+  },
+  "EXP-PROT-MALV": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Antivirus sur les passerelles, les serveurs et les postes",
+    "en": "Antivirus on gateways, servers and workstations",
+    "annex_a": [
+      "A.8.7"
+    ]
+  },
+  "EXP-GES-ANTIVIR": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Alertes antivirus réunies et analysées",
+    "en": "Antivirus alerts gathered and analysed",
+    "annex_a": [
+      "A.8.7",
+      "A.8.16"
+    ]
+  },
+  "EXP-MAJ-ANTIVIR": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Signatures antivirus mises à jour sans intervention",
+    "en": "Antivirus signatures updated without manual work",
+    "annex_a": [
+      "A.8.7"
+    ]
+  },
+  "EXP-NAVIG": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Navigateur livré avec des réglages sûrs",
+    "en": "Browser delivered with safe settings",
+    "annex_a": [
+      "A.8.9",
+      "A.8.23"
+    ]
+  },
+  "EXP-POL-COR": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Processus de correctifs adapté à chaque système",
+    "en": "Patching process adapted to each system",
+    "annex_a": [
+      "A.8.8"
+    ]
+  },
+  "EXP-COR-SEC": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Correctifs de sécurité installés sur les machines",
+    "en": "Security patches installed on the machines",
+    "annex_a": [
+      "A.8.8",
+      "A.8.19"
+    ]
+  },
+  "EXP-OBSOLET": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Logiciels encore suivis par leur éditeur",
+    "en": "Software still supported by its publisher",
+    "annex_a": [
+      "A.8.8",
+      "A.8.19"
+    ]
+  },
+  "EXP-ISOL": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Systèmes obsolètes gardés à l'écart du reste",
+    "en": "Obsolete systems kept apart from the rest",
+    "annex_a": [
+      "A.8.22",
+      "A.8.8"
+    ]
+  },
+  "EXP-JOUR-SUR": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Événements de sécurité enregistrés et conservés à l'abri",
+    "en": "Security events recorded and stored safely",
+    "annex_a": [
+      "A.8.15"
+    ]
+  },
+  "EXP-POL-JOUR": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Politique d'exploitation des journaux validée",
+    "en": "Approved policy on using the logs",
+    "annex_a": [
+      "A.8.15",
+      "A.8.16"
+    ]
+  },
+  "EXP-CONS-JOUR": {
+    "part": "annexe1",
+    "objective": 22,
+    "fr": "Journaux gardés douze mois",
+    "en": "Logs kept for twelve months",
+    "annex_a": [
+      "A.8.15",
+      "A.5.33"
+    ]
+  },
+  "EXP-GES-DYN": {
+    "part": "annexe1",
+    "objective": 23,
+    "fr": "Surveillance continue des comportements et flux anormaux",
+    "en": "Continuous watch for abnormal behaviour and flows",
+    "annex_a": [
+      "A.8.16"
+    ]
+  },
+  "EXP-MAIT-MAT": {
+    "part": "annexe1",
+    "objective": 23,
+    "fr": "Aucun matériel non géré par l'entité sur le réseau professionnel",
+    "en": "No equipment outside the entity's management on the work network",
+    "annex_a": [
+      "A.8.1",
+      "A.5.10"
+    ]
+  },
+  "EXP-PROT-VOL": {
+    "part": "annexe1",
+    "objective": 23,
+    "fr": "Matériel et supports rangés contre le vol",
+    "en": "Equipment and media stored safely against theft",
+    "annex_a": [
+      "A.7.7",
+      "A.7.10",
+      "A.8.1"
+    ]
+  },
+  "EXP-DECLAR-VOL": {
+    "part": "annexe1",
+    "objective": 23,
+    "fr": "Perte ou vol signalé au RSSI",
+    "en": "Loss or theft reported to the security officer",
+    "annex_a": [
+      "A.6.8",
+      "A.5.24"
+    ]
+  },
+  "EXP-REAFFECT": {
+    "part": "annexe1",
+    "objective": 23,
+    "fr": "Procédure pour redonner un poste ou un support",
+    "en": "Procedure for reissuing a workstation or medium",
+    "annex_a": [
+      "A.7.14",
+      "A.8.10"
+    ]
+  },
+  "EXP-NOMAD-SENS": {
+    "part": "annexe1",
+    "objective": 23,
+    "fr": "Usages mobiles du sensible limités à ceux qui sont autorisés",
+    "en": "Mobile use of sensitive data limited to what is authorised",
+    "annex_a": [
+      "A.8.1",
+      "A.6.7",
+      "A.7.9"
+    ]
+  },
+  "EXP-ACC-DIST": {
+    "part": "annexe1",
+    "objective": 23,
+    "fr": "Authentification à distance conforme au RGS, ou inspirée de lui",
+    "en": "Remote authentication that complies with the RGS, or is inspired by it",
+    "annex_a": [
+      "A.6.7",
+      "A.8.5"
+    ]
+  },
+  "EXP-IMP-SENS": {
+    "part": "annexe1",
+    "objective": 23,
+    "fr": "Impression sensible surveillée jusqu'au retrait des feuilles",
+    "en": "Sensitive printing watched until the pages are collected",
+    "annex_a": [
+      "A.7.7",
+      "A.5.10"
+    ]
+  },
+  "EXP-IMP-2": {
+    "part": "annexe1",
+    "objective": 23,
+    "fr": "Imprimantes gérées comme des ordinateurs, sans lien vers l'extérieur",
+    "en": "Printers managed like computers, with no link to the outside",
+    "annex_a": [
+      "A.8.9",
+      "A.8.20"
+    ]
+  },
+  "EXP-CI-OS": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Serveurs : système suivi et limité aux services utiles",
+    "en": "Servers: supported system, limited to the services needed",
+    "annex_a": [
+      "A.8.9",
+      "A.8.19"
+    ]
+  },
+  "EXP-CI-LTP": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Serveurs web et mandataires durcis",
+    "en": "Web servers and proxies hardened",
+    "annex_a": [
+      "A.8.9"
+    ]
+  },
+  "EXP-CI-LTA": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Règles de développement et de réglage des serveurs d'applications",
+    "en": "Development and configuration rules for application servers",
+    "annex_a": [
+      "A.8.26",
+      "A.8.9"
+    ]
+  },
+  "EXP-CI-LTD": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Bases de données très fermées",
+    "en": "Databases tightly locked down",
+    "annex_a": [
+      "A.8.3",
+      "A.8.9"
+    ]
+  },
+  "EXP-CI-PROTFIC": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Échanges de fichiers entre applications par protocole sûr",
+    "en": "File exchanges between applications over a secure protocol",
+    "annex_a": [
+      "A.5.14",
+      "A.8.24"
+    ]
+  },
+  "EXP-CI-MESSTECH": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Messagerie technique interdite aux utilisateurs",
+    "en": "Technical mail system closed to users",
+    "annex_a": [
+      "A.8.22",
+      "A.5.14"
+    ]
+  },
+  "EXP-CI-FILT": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Flux des applications filtrés et cloisonnés",
+    "en": "Application flows filtered and partitioned",
+    "annex_a": [
+      "A.8.20",
+      "A.8.22"
+    ]
+  },
+  "EXP-CI-ADMIN": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Administration de l'infrastructure séparée de celle des applications",
+    "en": "Infrastructure administration separated from application administration",
+    "annex_a": [
+      "A.5.3",
+      "A.8.2",
+      "A.8.22"
+    ]
+  },
+  "EXP-CI-DNS": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "DNS technique interne avec DNSSEC",
+    "en": "Internal technical DNS with DNSSEC",
+    "annex_a": [
+      "A.8.20",
+      "A.8.21"
+    ]
+  },
+  "EXP-CI-EFFAC": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Disques effacés avant toute réutilisation",
+    "en": "Disks erased before any reuse",
+    "annex_a": [
+      "A.8.10",
+      "A.7.14"
+    ]
+  },
+  "EXP-CI-DESTR": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Supports en fin de vie détruits avant retour au fabricant",
+    "en": "End-of-life media destroyed before return to the manufacturer",
+    "annex_a": [
+      "A.7.14",
+      "A.7.10"
+    ]
+  },
+  "EXP-CI-TRAC": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Horloges réglées sur une même source de temps",
+    "en": "Clocks set to the same time source",
+    "annex_a": [
+      "A.8.17",
+      "A.8.15"
+    ]
+  },
+  "EXP-CI-SUPERVIS": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Supervision et administration sur des flux distincts",
+    "en": "Monitoring and administration on separate flows",
+    "annex_a": [
+      "A.8.16",
+      "A.8.22"
+    ]
+  },
+  "EXP-CI-AMOV": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Supports amovibles encadrés dans le centre informatique",
+    "en": "Removable media controlled in the data centre",
+    "annex_a": [
+      "A.7.10"
+    ]
+  },
+  "EXP-CI-ACCRES": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Branchements, adresses IP et accès réseau du centre sous procédure",
+    "en": "Connections, IP addresses and network access in the data centre under procedure",
+    "annex_a": [
+      "A.8.20",
+      "A.7.12"
+    ]
+  },
+  "EXP-CI-AUDIT": {
+    "part": "annexe1",
+    "objective": 24,
+    "fr": "Audits réguliers menés par le RSSI",
+    "en": "Regular audits led by the security officer",
+    "annex_a": [
+      "A.5.35",
+      "A.8.34"
+    ]
+  },
+  "PDT-GEST": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Postes fournis et gérés par l'équipe informatique",
+    "en": "Workstations supplied and managed by the IT team",
+    "annex_a": [
+      "A.8.1"
+    ]
+  },
+  "PDT-CONFIG": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Procédure de préparation des postes suivant l'avis de l'ANSSI",
+    "en": "Workstation set-up procedure following ANSSI advice",
+    "annex_a": [
+      "A.8.9",
+      "A.8.1"
+    ]
+  },
+  "PDT-VEROUIL-FIXE": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Petits postes fixes attachés contre le vol",
+    "en": "Small desktop computers secured against theft",
+    "annex_a": [
+      "A.7.8"
+    ]
+  },
+  "PDT-VEROUIL-PORT": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Câble antivol remis avec chaque portable",
+    "en": "Security cable supplied with each laptop",
+    "annex_a": [
+      "A.7.9",
+      "A.8.1"
+    ]
+  },
+  "PDT-REAFFECT": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Sort des données d'un poste qui change de main",
+    "en": "What happens to the data when a workstation changes hands",
+    "annex_a": [
+      "A.8.10",
+      "A.7.14"
+    ]
+  },
+  "PDT-PRIVIL": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Droits des utilisateurs sur leur poste réduits au nécessaire",
+    "en": "User rights on their workstation limited to what is needed",
+    "annex_a": [
+      "A.8.2",
+      "A.8.18"
+    ]
+  },
+  "PDT-PRIV": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Droits d'administrateur employés pour administrer seulement",
+    "en": "Administrator rights used for administration only",
+    "annex_a": [
+      "A.8.2"
+    ]
+  },
+  "PDT-ADM-LOCAL": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Compte administrateur local réservé au support",
+    "en": "Local administrator account reserved for support staff",
+    "annex_a": [
+      "A.8.2"
+    ]
+  },
+  "PDT-STOCK": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Données de travail rangées sur le réseau sauvegardé",
+    "en": "Work data stored on the backed-up network",
+    "annex_a": [
+      "A.8.13"
+    ]
+  },
+  "PDT-SAUV-LOC": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Sauvegarde fournie pour les données gardées sur le poste",
+    "en": "Backup provided for data kept on the workstation",
+    "annex_a": [
+      "A.8.13"
+    ]
+  },
+  "PDT-PART-FIC": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Pas de dossier partagé depuis un poste",
+    "en": "No folder shared from a workstation",
+    "annex_a": [
+      "A.8.3",
+      "A.5.14"
+    ]
+  },
+  "PDT-SUPPR-PART": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Postes de prêt vidés entre deux utilisateurs",
+    "en": "Loan computers wiped between two users",
+    "annex_a": [
+      "A.8.10"
+    ]
+  },
+  "PDT-CHIFF-SENS": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Outil de chiffrement reconnu mis à disposition",
+    "en": "Recognised encryption tool made available",
+    "annex_a": [
+      "A.8.24"
+    ]
+  },
+  "PDT-AMOV": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Clés USB et disques fournis par l'informatique",
+    "en": "USB sticks and drives supplied by IT",
+    "annex_a": [
+      "A.7.10"
+    ]
+  },
+  "PDT-NOMAD-ACCESS": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Travail à distance par VPN de confiance",
+    "en": "Remote work through a trusted VPN",
+    "annex_a": [
+      "A.6.7",
+      "A.8.20"
+    ]
+  },
+  "PDT-NOMAD-PAREFEU": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Pare-feu actif sur chaque portable",
+    "en": "Firewall active on every laptop",
+    "annex_a": [
+      "A.8.1",
+      "A.8.20"
+    ]
+  },
+  "PDT-NOMAD-STOCK": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Peu de données sur les portables, et chiffrées si elles sont sensibles",
+    "en": "Little data on laptops, and encrypted when sensitive",
+    "annex_a": [
+      "A.8.1",
+      "A.8.24"
+    ]
+  },
+  "PDT-NOMAD-FILT": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Filtre d'écran pour travailler hors des locaux",
+    "en": "Privacy screen for work outside the premises",
+    "annex_a": [
+      "A.7.9",
+      "A.8.1"
+    ]
+  },
+  "PDT-NOMAD-CONNEX": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Réglage du sans-fil écartant les usages risqués",
+    "en": "Wireless settings that rule out risky uses",
+    "annex_a": [
+      "A.8.1",
+      "A.8.9"
+    ]
+  },
+  "PDT-NOMAD-DESACTIV": {
+    "part": "annexe1",
+    "objective": 25,
+    "fr": "Wi-Fi et Bluetooth coupés quand ils ne servent pas",
+    "en": "Wi-Fi and Bluetooth switched off when not in use",
+    "annex_a": [
+      "A.8.1",
+      "A.8.9"
+    ]
+  },
+  "PDT-MUL-DURCISS": {
+    "part": "annexe1",
+    "objective": 26,
+    "fr": "Copieurs durcis : mots de passe changés, services coupés, disque chiffré",
+    "en": "Copiers hardened: passwords changed, services off, disk encrypted",
+    "annex_a": [
+      "A.8.9"
+    ]
+  },
+  "PDT-MUL-SECNUM": {
+    "part": "annexe1",
+    "objective": 26,
+    "fr": "Numérisation envoyée à une seule adresse, interne",
+    "en": "Scans sent to a single, internal address",
+    "annex_a": [
+      "A.5.14",
+      "A.8.12"
+    ]
+  },
+  "PDT-TEL-MINIM": {
+    "part": "annexe1",
+    "objective": 27,
+    "fr": "Standard téléphonique à jour, durci, droits revus",
+    "en": "Telephone exchange up to date, hardened, rights reviewed",
+    "annex_a": [
+      "A.8.9",
+      "A.8.8"
+    ]
+  },
+  "PDT-TEL-CODES": {
+    "part": "annexe1",
+    "objective": 27,
+    "fr": "Codes du téléphone et de la messagerie vocale changés",
+    "en": "Phone and voicemail codes changed",
+    "annex_a": [
+      "A.5.17",
+      "A.6.3"
+    ]
+  },
+  "PDT-TEL-DECT": {
+    "part": "annexe1",
+    "objective": 27,
+    "fr": "Téléphone filaire pour les échanges les plus sensibles",
+    "en": "Wired phone for the most sensitive calls",
+    "annex_a": [
+      "A.5.14"
+    ]
+  },
+  "PDT-CONF-VERIF": {
+    "part": "annexe1",
+    "objective": 28,
+    "fr": "Écarts de réglage des postes détectés par un outil",
+    "en": "Workstation settings drift detected by a tool",
+    "annex_a": [
+      "A.8.9",
+      "A.5.36"
+    ]
+  },
+  "DEV-INTEGR-SECLOC": {
+    "part": "annexe1",
+    "objective": 29,
+    "fr": "Développements internes suivant l'avis de l'ANSSI, le RGS et l'homologation",
+    "en": "In-house development following ANSSI advice, the RGS and accreditation",
+    "annex_a": [
+      "A.8.25",
+      "A.8.26"
+    ]
+  },
+  "DEV-SOUS-TRAIT": {
+    "part": "annexe1",
+    "objective": 29,
+    "fr": "Contrat de développement : formation, outils, documentation, corrections",
+    "en": "Development contract: training, tools, documentation, fixes",
+    "annex_a": [
+      "A.8.30",
+      "A.5.20"
+    ]
+  },
+  "DEV-FUITES": {
+    "part": "annexe1",
+    "objective": 30,
+    "fr": "Produits et versions utilisés tenus discrets",
+    "en": "Products and versions in use kept discreet",
+    "annex_a": [
+      "A.8.12",
+      "A.8.26"
+    ]
+  },
+  "DEV-LOG-ADHER": {
+    "part": "annexe1",
+    "objective": 30,
+    "fr": "Applications capables de changer d'environnement technique",
+    "en": "Applications able to change technical environment",
+    "annex_a": [
+      "A.8.27",
+      "A.8.26"
+    ]
+  },
+  "DEV-LOG-CRIT": {
+    "part": "annexe1",
+    "objective": 30,
+    "fr": "Critères de programmation sûre fixés",
+    "en": "Secure coding criteria set",
+    "annex_a": [
+      "A.8.28"
+    ]
+  },
+  "DEV-LOG-CYCLE": {
+    "part": "annexe1",
+    "objective": 30,
+    "fr": "Sécurité présente du besoin à la maintenance",
+    "en": "Security present from the need to maintenance",
+    "annex_a": [
+      "A.8.25"
+    ]
+  },
+  "DEV-LOG-WEB": {
+    "part": "annexe1",
+    "objective": 30,
+    "fr": "Règles de programmation propres au web",
+    "en": "Coding rules specific to the web",
+    "annex_a": [
+      "A.8.28",
+      "A.8.26"
+    ]
+  },
+  "DEV-LOG-PASS": {
+    "part": "annexe1",
+    "objective": 30,
+    "fr": "Mots de passe des applications stockés sous une forme résistante",
+    "en": "Application passwords stored in a resistant form",
+    "annex_a": [
+      "A.8.24",
+      "A.8.28"
+    ]
+  },
+  "DEV-FILT-APPL": {
+    "part": "annexe1",
+    "objective": 31,
+    "fr": "Pare-feu applicatif devant les applications exposées",
+    "en": "Application firewall in front of exposed applications",
+    "annex_a": [
+      "A.8.26",
+      "A.8.20"
+    ]
+  },
+  "TI-OPS-SSI": {
+    "part": "annexe1",
+    "objective": 32,
+    "fr": "Procédures d'alerte et d'incident éprouvées par des exercices",
+    "en": "Alert and incident procedures tested by exercises",
+    "annex_a": [
+      "A.5.24",
+      "A.5.26"
+    ]
+  },
+  "TI-MOB": {
+    "part": "annexe1",
+    "objective": 32,
+    "fr": "Consignes nationales appliquées rapidement en cas d'alerte",
+    "en": "National instructions applied quickly in the event of an alert",
+    "annex_a": [
+      "A.5.5",
+      "A.5.7"
+    ]
+  },
+  "TI-QUAL-TRAIT": {
+    "part": "annexe1",
+    "objective": 32,
+    "fr": "Chaque incident transmis à la sécurité, qualifié et suivi",
+    "en": "Every incident passed to security, assessed and followed",
+    "annex_a": [
+      "A.5.25",
+      "A.5.26"
+    ]
+  },
+  "TI-INC-REM": {
+    "part": "annexe1",
+    "objective": 32,
+    "fr": "Incident pouvant toucher d'autres entités signalé à l'ANSSI, historique tenu",
+    "en": "Incident that may affect other entities reported to ANSSI, history kept",
+    "annex_a": [
+      "A.5.5",
+      "A.5.26",
+      "A.6.8"
+    ]
+  },
+  "PCA-MINIS": {
+    "part": "annexe1",
+    "objective": 33,
+    "fr": "Plan de continuité informatique de l'entité",
+    "en": "IT continuity plan of the entity",
+    "annex_a": [
+      "A.5.29",
+      "A.5.30"
+    ]
+  },
+  "PCA-LOCAL": {
+    "part": "annexe1",
+    "objective": 33,
+    "fr": "Objectifs et structure du plan local fixés",
+    "en": "Objectives and structure of the local plan set",
+    "annex_a": [
+      "A.5.30"
+    ]
+  },
+  "PCA-SUIVILOCAL": {
+    "part": "annexe1",
+    "objective": 33,
+    "fr": "Mise en place du plan suivie par le RSSI",
+    "en": "Roll-out of the plan followed by the security officer",
+    "annex_a": [
+      "A.5.30",
+      "A.5.36"
+    ]
+  },
+  "PCA-PROC": {
+    "part": "annexe1",
+    "objective": 33,
+    "fr": "Moyens et procédures de reprise en place et entretenus",
+    "en": "Recovery resources and procedures in place and maintained",
+    "annex_a": [
+      "A.5.30",
+      "A.8.14"
+    ]
+  },
+  "PCA-SAUVE": {
+    "part": "annexe1",
+    "objective": 33,
+    "fr": "Sauvegardes à l'abri des sinistres du site principal",
+    "en": "Backups safe from disasters at the main site",
+    "annex_a": [
+      "A.8.13"
+    ]
+  },
+  "PCA-PROT": {
+    "part": "annexe1",
+    "objective": 33,
+    "fr": "Sauvegardes protégées contre la lecture et l'altération",
+    "en": "Backups protected against reading and tampering",
+    "annex_a": [
+      "A.8.13",
+      "A.8.24"
+    ]
+  },
+  "PCA-EXERC": {
+    "part": "annexe1",
+    "objective": 33,
+    "fr": "Plan de continuité essayé régulièrement",
+    "en": "Continuity plan tried out regularly",
+    "annex_a": [
+      "A.5.30",
+      "A.5.29"
+    ]
+  },
+  "PCA-MISAJOUR": {
+    "part": "annexe1",
+    "objective": 33,
+    "fr": "Plan de continuité révisé",
+    "en": "Continuity plan revised",
+    "annex_a": [
+      "A.5.30"
+    ]
+  },
+  "CONTR-SSI": {
+    "part": "annexe1",
+    "objective": 34,
+    "fr": "Contrôles locaux réguliers et bilan annuel",
+    "en": "Regular local checks and yearly report",
+    "annex_a": [
+      "A.5.35",
+      "A.5.36"
+    ]
+  }
+}

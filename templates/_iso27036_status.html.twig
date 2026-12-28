@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1876 : applicabilité et état d'un point ISO/IEC 27036. Variable : point (Iso27036Register::points()). #}
+{% if point.applicability != 'yes' %}
+  {% set color = point.applicability == 'no' ? 'secondary' : 'yellow' %}
+  <span class="badge bg-{{ color }}-subtle text-{{ color }}-emphasis"><i class="ti ti-circle-minus me-1" aria-hidden="true"></i>{{ point.applicability_label }}</span>
+{% endif %}
+{% if point.applicable %}
+  {% set look = {
+    not_started: ['secondary', 'ti-player-stop'], in_progress: ['blue', 'ti-tool'],
+    implemented: ['green', 'ti-circle-check'], verified: ['teal', 'ti-rosette-discount-check'],
+  }[point.status] %}
+  <span class="badge bg-{{ look[0] }}-subtle text-{{ look[0] }}-emphasis"><i class="ti {{ look[1] }} me-1" aria-hidden="true"></i>{{ point.status_label }}</span>
+{% endif %}

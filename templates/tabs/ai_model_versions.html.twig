@@ -1,0 +1,176 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1892 : versions d'un modèle d'IA, avec leurs vérifications et validations (jamais modifiées). Voir
+   AiModelVersion::displayTabContentForItem() ; envois vers front/aimodelversion.form.php. #}
+{% macro version_fields(prefix, version, frozen) %}
+   <div class="col-md-4">
+      <label class="form-label" for="{{ prefix }}-name">{{ __('Version') }}</label>
+      <input type="text" class="form-control" id="{{ prefix }}-name" name="name" maxlength="100" value="{{ version.name ?? '' }}" {{ frozen ? 'disabled' : 'required' }}>
+   </div>
+   <div class="col-md-4">
+      <label class="form-label" for="{{ prefix }}-start">{{ __('In production from', 'grcmanager') }}</label>
+      <input type="date" class="form-control" id="{{ prefix }}-start" name="date_production" value="{{ version.date_production ?? '' }}">
+   </div>
+   <div class="col-md-4">
+      <label class="form-label" for="{{ prefix }}-end">{{ __('End of use', 'grcmanager') }}</label>
+      <input type="date" class="form-control" id="{{ prefix }}-end" name="date_end" value="{{ version.date_end ?? '' }}">
+   </div>
+   <div class="col-12">
+      <label class="form-label" for="{{ prefix }}-changes">{{ __('What changes in this version', 'grcmanager') }}</label>
+      <textarea class="form-control" id="{{ prefix }}-changes" name="changes" rows="2" {{ frozen ? 'disabled' }}>{{ version.changes ?? '' }}</textarea>
+   </div>
+{% endmacro %}
+{% macro hidden(model, version_id) %}
+   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+   <input type="hidden" name="models_id" value="{{ model.getID() }}">
+   <input type="hidden" name="versions_id" value="{{ version_id }}">
+{% endmacro %}
+<div id="grc-ai-model-version-list">
+   {% if versions is empty %}
+      <p class="text-muted">{{ __('No version recorded yet.', 'grcmanager') }}</p>
+   {% endif %}
+   {% for version in versions %}
+      {% set prefix = 'grc-ai-version-' ~ version.id %}
+      <div class="card mb-3" id="{{ prefix }}">
+         <div class="card-header">
+            <h2 class="card-title h3">{{ __('Version %s', 'grcmanager')|format(version.name) }}
+               <span class="badge {{ version.state.class }} ms-1"><i class="ti {{ version.state.icon }} me-1" aria-hidden="true"></i>{{ version.state.label }}</span>
+               {% if version.in_production %}<span class="badge bg-blue-subtle text-blue-emphasis ms-1"><i class="ti ti-player-play me-1" aria-hidden="true"></i>{{ __('In production', 'grcmanager') }}</span>{% endif %}
+               {% if version.retired %}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ __('No longer used', 'grcmanager') }}</span>{% endif %}
+            </h2>
+         </div>
+         <div class="card-body">
+            <p class="text-muted small">
+               {{ __('In production from', 'grcmanager') }}: {{ version.date_production ? version.date_production|formatted_date : '-' }}
+               <span class="ms-3">{{ __('End of use', 'grcmanager') }}: {{ version.date_end ? version.date_end|formatted_date : '-' }}</span>
+            </p>
+            {% if version.changes %}<p>{{ version.changes|nl2br }}</p>{% endif %}
+            {% if version.in_production and not version.validated %}
+               <div class="alert alert-warning" role="status"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('This version is in production without a favourable validation.', 'grcmanager') }}</div>
+            {% endif %}
+            {% if version.records is empty %}
+               <p class="text-muted">{{ __('No verification or validation recorded yet.', 'grcmanager') }}</p>
+            {% else %}
+               <div class="table-responsive">
+                  <table class="table table-vcenter">
+                     <thead>
+                        <tr>
+                           <th scope="col">{{ __('Type', 'grcmanager') }}</th>
+                           <th scope="col">{{ __('Criteria checked', 'grcmanager') }}</th>
+                           <th scope="col">{{ __('Result', 'grcmanager') }}</th>
+                           <th scope="col">{{ __('Decided by', 'grcmanager') }}</th>
+                           <th scope="col">{{ __('Supporting document', 'grcmanager') }}</th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for record in version.records %}
+                           <tr>
+                              <td>{{ record.kind }}</td>
+                              <td>{{ record.criteria|nl2br }}</td>
+                              <td><span class="badge {{ record.result.class }}"><i class="ti {{ record.result.icon }} me-1" aria-hidden="true"></i>{{ record.result.label }}</span>
+                                 {% if record.comment %}<div class="small">{{ record.comment|nl2br }}</div>{% endif %}</td>
+                              <td>{{ record.signature }}<div class="small text-muted">{{ __('Recorded on %s', 'grcmanager')|format(record.recorded) }}</div></td>
+                              <td>
+                                 {% if record.document is null %}-
+                                 {% elseif record.document.state == 'deleted' %}<span class="text-muted">{{ __('Document deleted since', 'grcmanager') }}</span>
+                                 {% elseif record.document.state == 'hidden' %}<span class="text-muted">{{ __('You do not have the right to see it', 'grcmanager') }}</span>
+                                 {% else %}
+                                    <a class="text-decoration-underline" href="{{ record.document.url }}">{{ record.document.name }}</a>
+                                    {% if record.document.state == 'changed' %}<span class="badge bg-orange-subtle text-orange-emphasis ms-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('File replaced since this result', 'grcmanager') }}</span>{% endif %}
+                                 {% endif %}
+                              </td>
+                           </tr>
+                        {% endfor %}
+                     </tbody>
+                  </table>
+               </div>
+            {% endif %}
+            {% if can_edit %}
+               <details class="mb-2">
+                  <summary>{{ __('Record a verification or a validation', 'grcmanager') }}</summary>
+                  <form method="post" action="{{ action }}" class="row g-2 mt-1">
+                     {{ _self.hidden(model, version.id) }}
+                     <div class="col-md-4">
+                        <label class="form-label" for="{{ prefix }}-kind">{{ __('Type', 'grcmanager') }}</label>
+                        <select class="form-select" id="{{ prefix }}-kind" name="kind" required>
+                           {% for value, label in kinds %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                     </div>
+                     <div class="col-md-4">
+                        <label class="form-label" for="{{ prefix }}-result">{{ __('Result', 'grcmanager') }}</label>
+                        <select class="form-select" id="{{ prefix }}-result" name="result" required>
+                           <option value="">{{ __('Choose a result', 'grcmanager') }}</option>
+                           {% for value, label in results %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                     </div>
+                     <div class="col-md-4">
+                        <label class="form-label" for="{{ prefix }}-date">{{ __('Date') }}</label>
+                        <input type="date" class="form-control" id="{{ prefix }}-date" name="date_done" value="{{ today }}" max="{{ today }}" required>
+                     </div>
+                     <div class="col-12">
+                        <label class="form-label" for="{{ prefix }}-criteria">{{ __('Criteria checked', 'grcmanager') }}</label>
+                        <textarea class="form-control" id="{{ prefix }}-criteria" name="criteria" rows="3" required></textarea>
+                        <div class="form-hint">{{ __('What was tested, on which data, and the level expected.', 'grcmanager') }}</div>
+                     </div>
+                     <div class="col-md-8">
+                        <label class="form-label" for="{{ prefix }}-comment">{{ __('Explanation', 'grcmanager') }}</label>
+                        <textarea class="form-control" id="{{ prefix }}-comment" name="comment" rows="2"></textarea>
+                        <div class="form-hint">{{ __('Required with reservations or an unfavourable result.', 'grcmanager') }}</div>
+                     </div>
+                     <div class="col-md-4">
+                        <label class="form-label" for="{{ prefix }}-document">{{ __('Supporting document', 'grcmanager') }}</label>
+                        <select class="form-select" id="{{ prefix }}-document" name="documents_id">
+                           {% for value, label in documents %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                        </select>
+                        <div class="form-hint"><a class="text-decoration-underline" href="{{ documents_url }}">{{ __('Attach it to the model first', 'grcmanager') }}</a></div>
+                     </div>
+                     <div class="col-12">
+                        <p class="text-muted mb-1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Recorded under your name. It can no longer be changed or deleted, and the name of the version is then locked.', 'grcmanager') }}</p>
+                        <button type="submit" name="add_validation" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Record this result', 'grcmanager') }}</button>
+                     </div>
+                  </form>
+               </details>
+               <details>
+                  <summary>{{ __('Edit this version', 'grcmanager') }}</summary>
+                  <form method="post" action="{{ action }}" class="row g-2 mt-1">
+                     {{ _self.hidden(model, version.id) }}
+                     {{ _self.version_fields(prefix ~ '-edit', version, version.records is not empty) }}
+                     <div class="col-12 d-flex gap-2">
+                        <button type="submit" name="update_version" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+                        {% if version.records is empty %}
+                           <button type="submit" name="delete_version" value="1" class="btn btn-outline-danger" formnovalidate><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Delete') }}</button>
+                        {% endif %}
+                     </div>
+                  </form>
+               </details>
+            {% endif %}
+         </div>
+      </div>
+   {% endfor %}
+   {% if can_edit %}
+      <div class="card">
+         <div class="card-header"><h2 class="card-title h3"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a version', 'grcmanager') }}</h2></div>
+         <div class="card-body">
+            <form method="post" action="{{ action }}" class="row g-2">
+               {{ _self.hidden(model, 0) }}
+               {{ _self.version_fields('grc-ai-version-new', {}, false) }}
+               <div class="col-12">
+                  <button type="submit" name="add_version" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add') }}</button>
+               </div>
+            </form>
+         </div>
+      </div>
+   {% endif %}
+</div>

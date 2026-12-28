@@ -160,21 +160,42 @@ class MySpace extends CommonGLPI
             'training_renewal'     => [__('Training to renew', 'grcmanager'), 'ti-school'],
             'supplier_review'      => [__('Supplier risk to review', 'grcmanager'), 'ti-truck'],
             'obligation_review'    => [__('Obligation to review', 'grcmanager'), 'ti-scale'],
+            // Issue #1869 : veille réglementaire, évolutions à qualifier et actions qui en découlent.
+            'regulatory_qualification' => [__('Regulatory change to qualify', 'grcmanager'), 'ti-news'],
+            'regulatory_action'    => [RegulatoryChangeTask::getTypeName(1), 'ti-list-check'],
+            // Issue #1890 : obligation AI Act d'un système d'IA à haut risque, confiée à la personne.
+            'ai_act_obligation'    => [__('AI Act obligation', 'grcmanager'), 'ti-robot'],
             'soa_approval'         => [__('SoA approval', 'grcmanager'), 'ti-signature'],
             'policy_approval'      => [__('Policy to approve', 'grcmanager'), 'ti-signature'],
             // Issue #885 : modifications de cotation de risque à valider.
             'rating_approval'      => [__('Risk rating change to validate', 'grcmanager'), 'ti-scale'],
             // Issue #1868 : jalon de sécurité d'un projet prêt à être visé.
             'project_signoff'      => [__('Security gate of a project to sign off', 'grcmanager'), 'ti-shield-lock'],
+            // Issue #1898 : analyse d'intérêt légitime à faire, à refaire, ou avis du DPO attendu.
+            'legitimate_interest'  => [
+                __('Legitimate interest assessment to complete', 'grcmanager'), 'ti-scale-outline',
+            ],
+            // Issue #1903 : analyses de risque ciblées de PCI DSS, revue annuelle et approbation.
+            'pci_tra_review'       => [__('Targeted risk analysis to review', 'grcmanager'), 'ti-credit-card'],
+            'pci_tra_approval'     => [__('Targeted risk analysis to approve', 'grcmanager'), 'ti-signature'],
+            // Issue #1900 : plan de capacité d'un service confié à la personne.
+            'capacity_review'      => [__('Capacity plan of a service to review', 'grcmanager'), 'ti-gauge'],
+            // Issue #1901 : rapport à produire, revue à tenir avec un client.
+            'service_report'       => [__('Service report to produce', 'grcmanager'), 'ti-report-analytics'],
+            'service_review'       => [__('Service review to hold', 'grcmanager'), 'ti-users-group'],
             'data_subject_request' => [__('Data subject request', 'grcmanager'), 'ti-user-shield'],
             'audit'                => [__('Audit', 'grcmanager'), 'ti-clipboard-check'],
             'evidence_request'     => [__('Audit evidence to provide', 'grcmanager'), 'ti-file-upload'],
             'evidence_review'      => [__('Audit evidence to review', 'grcmanager'), 'ti-file-search'],
+            // Issue #1905 : feuilles de travail d'un audit préparées par un autre auditeur.
+            'worksheet_review'     => [__('Audit worksheets to review', 'grcmanager'), 'ti-eye-check'],
             'audit_access'         => [__('Audit to consult as auditor', 'grcmanager'), 'ti-eye-check'],
             'objective'            => [__('Security objective', 'grcmanager'), 'ti-target'],
             'event'                => [__('Compliance event', 'grcmanager'), 'ti-calendar-event'],
             // Issue #600 : échéances de notification des incidents de sécurité confiés à la personne.
             'regulatory_notification' => [__('Regulatory notification to make', 'grcmanager'), 'ti-building-bank'],
+            // Issue #1897 : alerte de crise qui attend une réponse.
+            'crisis_alert'         => [__('Crisis alert to answer', 'grcmanager'), 'ti-urgent'],
             // Issue #1414 : responsabilités de la matrice à lire et confirmer.
             'responsibility_acknowledgement' => [
                 __('Responsibilities to acknowledge', 'grcmanager'), 'ti-users-group',
@@ -182,6 +203,8 @@ class MySpace extends CommonGLPI
             // Issue #1415 : version de la matrice à approuver, revue annuelle de la matrice.
             'responsibility_approval' => [__('Responsibility matrix to approve', 'grcmanager'), 'ti-signature'],
             'responsibility_review'   => [__('Responsibility matrix to review', 'grcmanager'), 'ti-calendar-due'],
+            // Issue #1866 : communication du plan à réaliser par la personne (exigence 7.4).
+            'isms_communication'      => [__('Communication to make', 'grcmanager'), 'ti-speakerphone'],
             // Issue #1863 : version du périmètre du SMSI à approuver, revue du périmètre.
             'isms_scope_approval' => [__('ISMS scope to approve', 'grcmanager'), 'ti-signature'],
             'isms_scope_review'   => [__('ISMS scope to review', 'grcmanager'), 'ti-calendar-due'],

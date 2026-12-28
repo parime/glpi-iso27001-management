@@ -25,6 +25,10 @@
    </div>
    <div class="card-body">
       <p class="text-muted">{{ __('The dossier gathers what already exists in GLPI and in this plugin. To change it, edit the linked items or the choices on the main tab.', 'grcmanager') }}</p>
+      {# Issue #1882 : règles II 901 du système, si le référentiel est activé. #}
+      {% if ii901|default(null) %}
+         <p><a class="text-decoration-underline" href="{{ ii901.url }}"><i class="ti ti-lock-access me-1" aria-hidden="true"></i>{{ ii901.followed ? __('Open the II 901 rules of this system', 'grcmanager') : __('Follow the II 901 rules for this system', 'grcmanager') }}</a></p>
+      {% endif %}
       {% if d.hidden > 0 %}
          <div class="alert alert-warning" role="status"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ _n('%d item of the dossier is not shown to you (rights or entity).', '%d items of the dossier are not shown to you (rights or entity).', d.hidden, 'grcmanager')|format(d.hidden) }}</div>
       {% endif %}

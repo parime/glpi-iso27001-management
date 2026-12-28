@@ -1,0 +1,76 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1874 : niveau des cinq dimensions de sécurité ENS de chaque entité, qui crée son registre.
+   Affiché quand le référentiel est coché. #}
+{% if ens_enabled %}
+<div class="card mb-3" id="grcmanager-ens">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-flag me-1" aria-hidden="true"></i>{{ __('ENS: security dimensions of each entity', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('For each dimension, how serious would an incident be for the organisation, its assets or people? The highest level gives the category of the system (BÁSICA, MEDIA or ALTA), and the levels select the measures. Sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered.', 'grcmanager') }}
+    </p>
+    <ul class="text-muted">
+      <li>{{ __('Low: limited harm.', 'grcmanager') }}</li>
+      <li>{{ __('Medium: serious harm.', 'grcmanager') }}</li>
+      <li>{{ __('High: very serious harm.', 'grcmanager') }}</li>
+    </ul>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter">
+          <thead>
+            <tr>
+              <th>{{ __('Entity', 'grcmanager') }}</th>
+              {% for key, label in ens_dimensions %}<th>{{ label }} ({{ key }})</th>{% endfor %}
+              <th>{{ __('Category of the system', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in ens_entities|merge(can_edit_config and ens_other_entities is not empty ? [{id: 'new', name: '', levels: {}, category_name: ''}] : []) %}
+              <tr>
+                <td>
+                  {% if row.id is same as('new') %}
+                    <select class="form-select form-select-sm" name="ens_new_entity" aria-label="{{ __('Entity to add', 'grcmanager') }}">
+                      <option value="">{{ __('Add an entity...', 'grcmanager') }}</option>
+                      {% for entity in ens_other_entities %}<option value="{{ entity.id }}">{{ entity.name }}</option>{% endfor %}
+                    </select>
+                  {% else %}
+                    {{ row.name }}
+                  {% endif %}
+                </td>
+                {% for key, label in ens_dimensions %}
+                  <td>
+                    <select class="form-select form-select-sm" name="ens_level[{{ row.id }}][{{ key }}]" aria-label="{{ row.name }} {{ label }}" {{ can_edit_config ? '' : 'disabled' }}>
+                      <option value="">{{ __('Not affected', 'grcmanager') }}</option>
+                      {% for value, level in ens_levels %}
+                        <option value="{{ value }}" {{ (row.levels[key] ?? '') == value ? 'selected' : '' }}>{{ level }}</option>
+                      {% endfor %}
+                    </select>
+                  </td>
+                {% endfor %}
+                <td>{{ row.category_name ?: '-' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_ens_entities" class="btn btn-primary mt-2">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endif %}

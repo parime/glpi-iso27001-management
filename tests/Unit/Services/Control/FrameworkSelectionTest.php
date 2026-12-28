@@ -43,13 +43,19 @@ final class FrameworkSelectionTest extends TestCase
             [FrameworkSelection::ISO27001, FrameworkSelection::NIST_CSF, FrameworkSelection::CIS_CONTROLS,
                 FrameworkSelection::ISO27090, FrameworkSelection::DORA,
                 FrameworkSelection::ISO27701, FrameworkSelection::ISO22301,
+                FrameworkSelection::ISO27035,
                 FrameworkSelection::ISO42001, FrameworkSelection::PCI_DSS,
                 FrameworkSelection::SOC2, FrameworkSelection::AI_ACT, FrameworkSelection::HDS,
+                FrameworkSelection::CARE,
+                FrameworkSelection::TISAX,
                 FrameworkSelection::ACN_IT, FrameworkSelection::MSS, FrameworkSelection::ETSI_319401,
                 FrameworkSelection::SCF, FrameworkSelection::RECYF, FrameworkSelection::DL125_PT,
+                FrameworkSelection::ENS_ES,
                 FrameworkSelection::NIS2_2690, FrameworkSelection::MITRE_ATLAS,
                 FrameworkSelection::ISO27017, FrameworkSelection::ISO27018, FrameworkSelection::CRA,
-                FrameworkSelection::ISO20000, FrameworkSelection::SECNUMCLOUD],
+                FrameworkSelection::ISO20000, FrameworkSelection::BSI_C5, FrameworkSelection::IEC62443,
+                FrameworkSelection::SECNUMCLOUD, FrameworkSelection::II901, FrameworkSelection::ISO27036,
+                FrameworkSelection::EN18031, FrameworkSelection::ISO23894],
             FrameworkSelection::decode($stored)
         );
         $this->assertSame(

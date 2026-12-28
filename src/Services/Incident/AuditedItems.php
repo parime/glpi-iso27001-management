@@ -38,6 +38,8 @@ final class AuditedItems
         'GlpiPlugin\\Grcmanager\\SecurityIncidentAction',
         'GlpiPlugin\\Grcmanager\\SecurityIncidentPlaybookTask',
         'GlpiPlugin\\Grcmanager\\SecurityIncidentTeam',
+        // Issue #1894 : évaluations et décisions de classement DORA.
+        'GlpiPlugin\\Grcmanager\\DoraClassification',
         'Document_Item',
         'ITILFollowup',
     ];

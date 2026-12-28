@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Control\ControlCrosswalkDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Red\RedCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
@@ -35,6 +36,7 @@ use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
@@ -109,6 +111,13 @@ final class FrameworkCatalogMeasures
                 $language,
                 'title_'
             ),
+            // Issue #1879 : exigences des normes EN 18031 (codes seuls, intitulés de ce projet).
+            FrameworkSelection::EN18031      => self::fromEntries(
+                RedCatalog::requirements(),
+                static fn (string $code): string => $code,
+                $language,
+                'title_'
+            ),
             FrameworkSelection::SECNUMCLOUD  => self::fromEntries(
                 SecNumCloudCatalogDefaults::entries($secNumCloudPerspective),
                 static fn (string $code): string => $code,
@@ -127,6 +136,12 @@ final class FrameworkCatalogMeasures
             ),
             FrameworkSelection::ISO42001     => self::fromEntries(
                 Iso42001CatalogDefaults::OBJECTIVES,
+                static fn (string $code): string => $code,
+                $language
+            ),
+            // Issue #1878 : articles d'ISO/IEC 23894.
+            FrameworkSelection::ISO23894     => self::fromEntries(
+                Iso23894CatalogDefaults::OBJECTIVES,
                 static fn (string $code): string => $code,
                 $language
             ),

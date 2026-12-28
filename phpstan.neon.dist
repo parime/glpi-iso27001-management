@@ -25,17 +25,37 @@ parameters:
         - src/Services/Dora
         # Issue #869 : lecture des nomenclatures (SBOM) et règles VEX, PHP pur.
         - src/Services/Sbom
+        # Issue #1867 : criticité inhérente et certifications des fournisseurs, PHP pur.
+        - src/Services/Supplier
         - src/Services/Consistency
+        # Issue #1896 : règles des besoins de reprise des processus métier, PHP pur.
+        - src/Services/Continuity/RecoveryNeedsRules.php
         - src/Services/Perimeter
         - src/Services/Acn
         # Issue #884 : documents OSCAL (catalogue, profil, SSP, résultats d'évaluation), PHP pur.
         - src/Services/Oscal
+        # Issue #1879 : catalogue et règles des équipements radio (RED, EN 18031), PHP pur.
+        - src/Services/Red
         # Issue #1255 : catalogue et règles NIS2 Portugal (DL n.º 125/2025), PHP pur.
         - src/Services/Dl125
+        # Issue #1871 : catalogue et règles IEC 62443, PHP pur.
+        - src/Services/Iec62443
+        # Issue #1872 : catalogue et règles BSI C5, PHP pur.
+        - src/Services/C5
+        # Issue #1874 : catalogue et règles ENS, PHP pur.
+        - src/Services/Ens
+        # Issue #1883 : catalogue et règles du programme CaRE, PHP pur.
+        - src/Services/Care
+        # Issue #1882 : catalogue et règles II 901, PHP pur.
+        - src/Services/Ii901
+        # Issue #1870 : catalogue et règles TISAX / VDA ISA, PHP pur.
+        - src/Services/Tisax
         - src/Services/Lifecycle
         # Issue #1046 : avancement de la liste de démarrage de la configuration, PHP pur.
         - src/Services/Setup
         - src/Services/Exercise/ExerciseReview.php
+        # Issue #1897 : règles de l'alerte de crise et de sa cascade, PHP pur.
+        - src/Services/Continuity/CrisisAlertRules.php
         - src/Services/Review
         # Issue #546 : règles de la fiche de conformité d'un collaborateur, PHP pur.
         - src/Services/People/PersonnelComplianceRules.php
@@ -56,10 +76,15 @@ parameters:
         - src/Services/Environment
         # Issue #1812 : règles de la rubrique Énergie et catalogue des exigences d'ISO 50001, PHP pur.
         - src/Services/Energy
+        # Issue #1880 : exigences d'une norme suivie (catalogue ISO 37301, règles d'évaluation), PHP pur.
+        - src/Services/Standard
         # Issue #1509 : règles de la certification TAPA FSR d'un site, PHP pur.
         - src/Services/Physical/TapaRules.php
         # Issue #1800 : format du fichier d'export des données et règle de la copie avant migration, PHP pur.
         - src/Services/DataBackup
+        # Issue #1869 : règles et lecture des flux de la veille réglementaire, PHP pur.
+        - src/Services/Regulatory/RegulatoryChangeRules.php
+        - src/Services/Regulatory/RegulatoryFeedRules.php
     excludePaths:
         # Issue #539 : lit les registres du plugin via le $DB global, Session et les classes
         # CommonDBTM du plugin, même raison que RiskMatrixConfig.php ci-dessous. MySpaceRules.php,
@@ -100,6 +125,8 @@ parameters:
         - src/Services/Risk/RatingApprovalSettings.php
         # Issue #1444 : réglages de la cotation résiduelle proposée (Config de GLPI).
         - src/Services/Risk/ResidualSuggestionSettings.php
+        # Issue #1904 : réglages des méthodes de cotation (Config de GLPI).
+        - src/Services/Risk/ScoringMethodSettings.php
         # Issue #1183 : réglages de la simulation de Monte-Carlo (Config de GLPI). MonteCarloRules.php et
         # SeededRandom.php, dans le même dossier, restent dans le périmètre : PHP pur.
         - src/Services/Risk/MonteCarloSettings.php
@@ -151,6 +178,8 @@ parameters:
         - src/Services/Incident/SecurityIncidentModuleConfig.php
         # Issue #600 : lit et écrit la configuration de GLPI (Config), même raison que FrameworkConfig.
         - src/Services/Incident/CraReportingConfig.php
+        # Issue #1888 : option « incidents graves de l'AI Act » (Config), même raison.
+        - src/Services/Incident/AiActReportingConfig.php
         # Issue #707 : Config et GLPIKey du cœur (jeton chiffré), même raison que CraReportingConfig.
         - src/Services/Incident/SentinelOneConfig.php
         # Issue #1797 : connexions SentinelOne (table du plugin, GLPIKey, Config, Dropdown), même raison.

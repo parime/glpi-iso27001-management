@@ -61,8 +61,23 @@ final class OscalDocumentReader
      */
     public const XML_NAMESPACE = 'http://csrc.nist.gov/ns/oscal/1.0'; // NOSONAR : espace de noms, aucune requête
 
-    /** Nombre de nœuds au plus dans un document YAML (garde-fou contre les alias démultipliés). */
+    /**
+     * Nombre de nœuds au plus : alias YAML démultipliés, et, issue #1873, objets, listes et
+     * séparateurs (lignes en YAML, balises en XML) comptés avant la lecture, qui bornent la mémoire.
+     * Le plus gros catalogue du NIST (SP 800-53) en compte environ 210 000 en JSON.
+     */
     public const MAX_NODES = 500000;
+
+    /**
+     * Issue #1873 : taille maximale d'un document. Le catalogue SP 800-53 rév. 5 du NIST pèse 10,0 Mo en
+     * JSON, 5,5 Mo en XML et 7,0 Mo en YAML ; le YAML, trois fois plus gourmand en temps et en
+     * mémoire, a une limite plus basse.
+     */
+    public const MAX_SIZE = 16 * 1024 * 1024;
+    public const MAX_YAML_SIZE = 8 * 1024 * 1024;
+
+    /** Document trop gros ou qui contient trop d'éléments. */
+    public const ERROR_TOO_LARGE = 'oscal_too_large';
 
     public const ERROR_INVALID_XML = 'oscal_invalid_xml';
     public const ERROR_INVALID_YAML = 'oscal_invalid_yaml';
@@ -187,12 +202,36 @@ final class OscalDocumentReader
             $format = self::FORMAT_YAML;
         }
         $result = ['format' => $format, 'error' => '', 'model' => '', 'document' => null, 'schema' => []];
+        if (self::isTooLarge($content, $format)) {
+            $result['error'] = self::ERROR_TOO_LARGE;
+
+            return $result;
+        }
 
         return match ($format) {
             self::FORMAT_JSON => self::readJson($content, $result),
             self::FORMAT_XML  => self::readXml($content, $result),
             default           => self::readYaml($content, $result),
         };
+    }
+
+    /** Taille réelle du contenu et nombre d'éléments, contrôlés avant toute lecture. */
+    private static function isTooLarge(string $content, string $format): bool
+    {
+        if (strlen($content) > ($format === self::FORMAT_YAML ? self::MAX_YAML_SIZE : self::MAX_SIZE)) {
+            return true;
+        }
+        $marks = match ($format) {
+            self::FORMAT_JSON => ['{', '[', ','],
+            self::FORMAT_XML  => ['<'],
+            default           => ['{', '[', ',', "\n"],
+        };
+        $nodes = 0;
+        foreach ($marks as $mark) {
+            $nodes += substr_count($content, $mark);
+        }
+
+        return $nodes > self::MAX_NODES;
     }
 
     /**

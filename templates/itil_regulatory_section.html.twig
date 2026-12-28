@@ -19,8 +19,8 @@
 {% import '@grcmanager/_hint.html.twig' as hints %}
 {% import _self as regmacros %}
 
-{% set badge_class = {'done': 'bg-green-lt', 'overdue': 'bg-red-lt', 'due_soon': 'bg-orange-lt', 'pending': 'bg-blue-lt', 'not_required': 'bg-secondary-lt', 'waiting': 'bg-purple-lt', 'not_applicable': 'bg-secondary-lt'} %}
-{% set badge_icon = {'done': 'ti-circle-check', 'overdue': 'ti-alert-octagon', 'due_soon': 'ti-clock-exclamation', 'pending': 'ti-clock', 'not_required': 'ti-file-check', 'waiting': 'ti-hourglass', 'not_applicable': 'ti-circle-off'} %}
+{% set badge_class = {'done': 'bg-green-lt', 'overdue': 'bg-red-lt', 'due_soon': 'bg-orange-lt', 'pending': 'bg-blue-lt', 'not_required': 'bg-secondary-lt', 'waiting': 'bg-purple-lt', 'not_applicable': 'bg-secondary-lt', 'immediate': 'bg-red-lt'} %}
+{% set badge_icon = {'done': 'ti-circle-check', 'overdue': 'ti-alert-octagon', 'due_soon': 'ti-clock-exclamation', 'pending': 'ti-clock', 'not_required': 'ti-file-check', 'waiting': 'ti-hourglass', 'not_applicable': 'ti-circle-off', 'immediate': 'ti-urgent'} %}
 {% set status_labels = {
    'done': _x('task', 'Done', 'grcmanager'),
    'overdue': _x('deadline passed', 'Overdue', 'grcmanager'),
@@ -28,11 +28,16 @@
    'pending': __('To do', 'grcmanager'),
    'not_required': __('Not notified (decision recorded)', 'grcmanager'),
    'waiting': __('Waiting', 'grcmanager'),
-   'not_applicable': __('Not applicable', 'grcmanager')
+   'not_applicable': __('Not applicable', 'grcmanager'),
+   'immediate': __('To do immediately', 'grcmanager')
 } %}
 {% set reason_labels = {
    'awaiting_fix': __('Starts when a corrective or mitigating measure is available: enter its date above.', 'grcmanager'),
-   'before_application': __('The incident was detected before this regulation applied.', 'grcmanager')
+   'before_application': __('The incident was detected before this regulation applied.', 'grcmanager'),
+   'immediate': __('The regulation says “immediately”, without a number of days.', 'grcmanager'),
+   'no_fixed_deadline': __('The regulation sets no number of days: send it as soon as the information is complete.', 'grcmanager'),
+   'role_missing': __('Choose the AI system or your role above to know what to do and by when.', 'grcmanager'),
+   'before_high_risk_rules': __('The rules on high-risk AI systems did not apply yet when the incident was detected: no deadline is computed.', 'grcmanager')
 } %}
 {% set can_edit = item.canUpdateItem() %}
 {% macro date_input(name, value, label, can_edit) %}
@@ -40,7 +45,7 @@
       name="{{ name }}" id="{{ name }}" value="{{ value ? value|date('Y-m-d\\TH:i') : '' }}"
       aria-label="{{ label }}" {{ not can_edit ? 'disabled' : '' }}>
 {% endmacro %}
-{% set nb_alerts = deadlines|filter(d => d.status in ['overdue', 'due_soon'])|length %}
+{% set nb_alerts = deadlines|filter(d => d.status in ['overdue', 'due_soon', 'immediate'])|length %}
 
 <section class="accordion-item" aria-label="{{ __('Regulatory notifications', 'grcmanager') }}">
    <div class="accordion-header" id="grcmanager-regulatory-heading">
@@ -82,6 +87,10 @@
                __('Major ICT-related incident (DORA)', 'grcmanager'),
                {'full_width': true, 'disabled': not can_edit, 'rand': rand, 'add_field_html': hints.hint(__('Financial entity, incident classified as major: initial notification within 4 h of the classification and no later than 24 h after detection, intermediate report within 72 h, final report within one month (Regulation (EU) 2022/2554, article 19).', 'grcmanager'))}
             ) }}
+            {# Issue #1894 : aide au classement, dans l'onglet « Classification DORA ». #}
+            {% if dora_tab_url|default(null) %}
+               <div class="col-12 mb-2"><a href="{{ dora_tab_url }}" class="small text-decoration-underline"><i class="ti ti-scale me-1"></i>{{ __('Not sure? Compare the incident with the DORA criteria', 'grcmanager') }}</a></div>
+            {% endif %}
             {% if item.fields['dora_major']|default(0) %}
                {{ fields.field(
                   'dora_classified_at',
@@ -122,6 +131,11 @@
             <div class="col-12"><p class="text-muted small mb-1"><i class="ti ti-info-circle me-1"></i>{{ __('After changing these choices, save the incident to see the matching dates and deadlines.', 'grcmanager') }}</p></div>
          {% endif %}
 
+         {# Issue #1888 : incident grave d'un système d'IA (référentiel AI Act activé). #}
+         {% if ai_act|default(null) %}
+            {{ include('@grcmanager/_itil_ai_act.html.twig', {ai_act: ai_act, can_edit: can_edit, rand: rand}, with_context = false) }}
+         {% endif %}
+
          {# Issue #620 : registre des violations (droit RGPD) : la fiche, ou la proposition de l'y inscrire. #}
          {% if breach is defined and breach and (breach.flagged or breach.exists) %}
             <div class="col-12 mt-1 mb-2">
@@ -143,7 +157,7 @@
                {% set notified_field %}
                   <div class="d-flex flex-wrap align-items-center gap-2">
                      <span class="badge {{ badge_class[d.status] }}"><i class="ti {{ badge_icon[d.status] }} me-1"></i>{{ status_labels[d.status] }}</span>
-                     {% if d.due %}
+                     {% if d.due and d.reason != 'immediate' %}
                         <span class="text-muted small">{{ __('no later than %s', 'grcmanager')|format(d.due|formatted_datetime) }}</span>
                      {% elseif d.reason %}
                         <span class="text-muted small">{{ reason_labels[d.reason] }}</span>

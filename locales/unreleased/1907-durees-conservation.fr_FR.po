@@ -1,0 +1,391 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "This item cannot be found or you cannot read it."
+msgstr "Cet élément est introuvable ou vous ne pouvez pas le lire."
+
+msgid "Exception removed: the retention period applies again."
+msgstr "Exception retirée : la durée de conservation s'applique de nouveau."
+
+msgid "Exception recorded: the item leaves the list of due data."
+msgstr "Exception enregistrée : l'élément quitte la liste des données à échéance."
+
+msgid "%d line added to the schedule."
+msgid_plural "%d lines added to the schedule."
+msgstr[0] "%d ligne ajoutée au référentiel."
+msgstr[1] "%d lignes ajoutées au référentiel."
+
+msgid "Retention period added."
+msgstr "Durée de conservation ajoutée."
+
+msgid "Retention period saved."
+msgstr "Durée de conservation enregistrée."
+
+msgid "Retention period removed from the schedule."
+msgstr "Durée de conservation retirée du référentiel."
+
+msgid "A retention exception is in progress for this account: end it first if it no longer applies."
+msgstr "Une exception de conservation est en cours pour ce compte : mettez-y d'abord fin si elle ne s'applique plus."
+
+msgid "Data retention period"
+msgid_plural "Data retention periods"
+msgstr[0] "Durée de conservation des données"
+msgstr[1] "Durées de conservation des données"
+
+msgid "How long each category of data is kept and why, and the GLPI data past its retention period."
+msgstr "Combien de temps chaque catégorie de données est conservée et pourquoi, et les données GLPI qui ont dépassé leur durée."
+
+msgid "Shows how long each category of personal data is kept, the text that justifies it, and the GLPI data past this period: closed tickets, disabled accounts, documents of a heading."
+msgstr "Montre combien de temps chaque catégorie de données personnelles est conservée, le texte qui le justifie, et les données GLPI au-delà de cette durée : tickets clos, comptes désactivés, documents d'une rubrique."
+
+msgid "Set and validate the periods in the plugin configuration, link them to the processing activities, then open the list of each line. Record an exception for the data you must keep longer. This page is read-only: it never deletes or anonymizes GLPI data."
+msgstr "Fixez et validez les durées dans la configuration du plugin, reliez-les aux traitements, puis ouvrez la liste de chaque ligne. Enregistrez une exception pour les données à garder plus longtemps. Cette page est en lecture seule : elle ne supprime et n'anonymise jamais les données de GLPI."
+
+msgid "GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34"
+msgstr "RGPD, article 5.1.e ; ISO/IEC 27001, mesure A.5.34"
+
+msgid "To be decided case by case"
+msgstr "À décider au cas par cas"
+
+msgid "Deletion"
+msgstr "Suppression"
+
+msgid "Anonymization"
+msgstr "Anonymisation"
+
+msgid "Intermediate archiving"
+msgstr "Archivage intermédiaire"
+
+msgid "None: data kept outside GLPI"
+msgstr "Aucune : données conservées hors de GLPI"
+
+msgid "Closed tickets, from their closing date"
+msgstr "Tickets clos, à partir de leur date de clôture"
+
+msgid "Disabled accounts, from the last change of the account"
+msgstr "Comptes désactivés, à partir de la dernière modification du compte"
+
+msgid "Documents of a heading, from the date they were added"
+msgstr "Documents d'une rubrique, à partir de leur date d'ajout"
+
+msgid "Period to be set"
+msgstr "Durée à fixer"
+
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d an"
+msgstr[1] "%d ans"
+
+msgid "Give the category of data."
+msgstr "Indiquez la catégorie de données."
+
+msgid "The category and the starting point are limited to 255 characters."
+msgstr "La catégorie et le point de départ sont limités à 255 caractères."
+
+msgid "The link to the reference text must be a full address (https://...) of 255 characters at most."
+msgstr "Le lien vers le texte de référence doit être une adresse complète (https://...) de 255 caractères au plus."
+
+msgid "The period is a whole number of days, months or years, at least 1. Leave it empty if it is not set."
+msgstr "La durée est un nombre entier de jours, de mois ou d'années, au moins 1. Laissez-la vide si elle n'est pas fixée."
+
+msgid "Choose the document heading to follow."
+msgstr "Choisissez la rubrique de documents à suivre."
+
+msgid "Litigation"
+msgstr "Contentieux"
+
+msgid "Legal hold"
+msgstr "Gel légal"
+
+msgid "Longer legal obligation"
+msgstr "Obligation légale plus longue"
+
+msgid "Other, to be explained"
+msgstr "Autre, à expliquer"
+
+msgid "Give the justification of the exception."
+msgstr "Indiquez la justification de l'exception."
+
+msgid "The end date of the exception is not valid."
+msgstr "La date de fin de l'exception n'est pas valide."
+
+msgid "The end date of the exception is already past."
+msgstr "La date de fin de l'exception est déjà passée."
+
+msgid "GDPR, article 5.1.e: no official period found for these data. Your organisation sets it and justifies it."
+msgstr "RGPD, article 5.1.e : aucune durée officielle trouvée pour ces données. Votre organisme la fixe et la justifie."
+
+msgid "Support tickets"
+msgstr "Tickets d'assistance"
+
+msgid "Closing of the ticket"
+msgstr "Clôture du ticket"
+
+msgid "Disabled user accounts"
+msgstr "Comptes d'utilisateurs désactivés"
+
+msgid "Disabling of the account"
+msgstr "Désactivation du compte"
+
+msgid "Access and action logs (security)"
+msgstr "Journaux d'accès et d'actions (sécurité)"
+
+msgid "CNIL, deliberation 2021-122 of 14 October 2021 (recommendation): six months to one year, longer only if justified and documented."
+msgstr "CNIL, délibération 2021-122 du 14 octobre 2021 (recommandation) : six mois à un an, plus longtemps seulement si c'est justifié et documenté."
+
+msgid "Recording of the event"
+msgstr "Enregistrement de l'événement"
+
+msgid "Unsuccessful job applicants (talent pool)"
+msgstr "Candidats non retenus (vivier)"
+
+msgid "CNIL, HR retention reference of 2 April 2026, updated on 20 May 2026 (recommendation): two years at most."
+msgstr "CNIL, référentiel des durées de conservation RH du 2 avril 2026, mis à jour le 20 mai 2026 (recommandation) : deux ans au plus."
+
+msgid "Last contact with the applicant"
+msgstr "Dernier contact avec le candidat"
+
+msgid "Entries of the staff register"
+msgstr "Mentions du registre du personnel"
+
+msgid "French labour code, article R. 1221-26 (obligation), as cited by the CNIL HR retention reference."
+msgstr "Code du travail, article R. 1221-26 (obligation), cité par le référentiel des durées de conservation RH de la CNIL."
+
+msgid "Departure of the employee"
+msgstr "Départ du salarié"
+
+msgid "Payslips (copy kept by the employer)"
+msgstr "Bulletins de paie (double conservé par l'employeur)"
+
+msgid "French labour code, article L. 3243-4 (obligation), as cited by the CNIL HR retention reference. Electronic payslips have an additional availability rule."
+msgstr "Code du travail, article L. 3243-4 (obligation), cité par le référentiel des durées de conservation RH de la CNIL. Les bulletins électroniques ont en plus une règle de disponibilité."
+
+msgid "Delivery of the payslip to the employee"
+msgstr "Remise du bulletin au salarié"
+
+msgid "Access logs of the premises (badges, without biometrics)"
+msgstr "Journaux d'accès aux locaux (badges, sans biométrie)"
+
+msgid "CNIL, HR retention reference, access to the premises (recommendation)."
+msgstr "CNIL, référentiel des durées de conservation RH, accès aux locaux (recommandation)."
+
+msgid "Recording of the passage"
+msgstr "Enregistrement du passage"
+
+msgid "Video surveillance images"
+msgstr "Images de vidéosurveillance"
+
+msgid "CNIL, HR retention reference, security of people and property: one month at most, a few days are usually enough."
+msgstr "CNIL, référentiel des durées de conservation RH, sécurité des personnes et des biens : un mois au plus, quelques jours suffisent en général."
+
+msgid "Capture of the images"
+msgstr "Prise des images"
+
+msgid "Billing data"
+msgstr "Données de facturation"
+
+msgid "French commercial code, as cited by the CNIL guide on retention periods (obligation). The guide does not give the starting point: complete it."
+msgstr "Code de commerce, cité par le guide de la CNIL sur les durées de conservation (obligation). Le guide ne donne pas le point de départ : complétez-le."
+
+msgid "Prospects (commercial prospecting)"
+msgstr "Prospects (prospection commerciale)"
+
+msgid "CNIL guide on retention periods: until consent is withdrawn, or three years after the last contact made by the prospect."
+msgstr "Guide de la CNIL sur les durées de conservation : jusqu'au retrait du consentement, ou trois ans après le dernier contact du prospect."
+
+msgid "Last contact made by the prospect"
+msgstr "Dernier contact venant du prospect"
+
+msgid "Training records"
+msgstr "Dossiers de formation"
+
+msgid "No period proposed: check the current Qualiopi reading guide, the labour code and the rules of each funder, then set the longest applicable period."
+msgstr "Aucune durée proposée : consultez le guide de lecture Qualiopi en vigueur, le code du travail et les règles de chaque financeur, puis retenez la plus longue durée applicable."
+
+msgid "Supporting documents of operations financed by the EU funds (ESF+ training...)"
+msgstr "Pièces justificatives des opérations financées par les fonds de l'UE (formations FSE+...)"
+
+msgid "Regulation (EU) 2021/1060, article 82: five years. The period may be interrupted by legal proceedings or at the request of the Commission."
+msgstr "Règlement (UE) 2021/1060, article 82 : cinq ans. Le délai peut être interrompu par une procédure judiciaire ou à la demande de la Commission."
+
+msgid "31 December of the year of the last payment by the managing authority to the beneficiary"
+msgstr "31 décembre de l'année du dernier paiement de l'autorité de gestion au bénéficiaire"
+
+msgid "Periods set: %1$d of %2$d"
+msgstr "Durées fixées : %1$d sur %2$d"
+
+msgid "Validated for less than a year: %1$d of %2$d"
+msgstr "Validées depuis moins d'un an : %1$d sur %2$d"
+
+msgid "Processing activities linked: %1$d of %2$d"
+msgstr "Traitements reliés : %1$d sur %2$d"
+
+msgid "Category of data"
+msgstr "Catégorie de données"
+
+msgid "Starting point"
+msgstr "Point de départ"
+
+msgid "At the end"
+msgstr "À l'échéance"
+
+msgid "Reference text"
+msgstr "Texte de référence"
+
+msgid "Processing activities"
+msgstr "Traitements"
+
+msgid "GLPI data"
+msgstr "Données GLPI"
+
+msgid "Open the reference text"
+msgstr "Ouvrir le texte de référence"
+
+msgid "Validated on %s"
+msgstr "Validée le %s"
+
+msgid "To be validated"
+msgstr "À valider"
+
+msgid "See the due data"
+msgstr "Voir les données à échéance"
+
+msgid "Kept outside GLPI"
+msgstr "Conservées hors de GLPI"
+
+msgid "GDPR: retention schedule"
+msgstr "RGPD : référentiel des durées de conservation"
+
+msgid "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
+msgstr "Une ligne par catégorie de données personnelles : combien de temps elle est conservée, à partir de quand, et le texte qui le justifie. Le jeu de départ est une base à valider et à adapter, pas un avis juridique. Il cite des sources officielles ; les lignes sans durée vérifiée restent à fixer."
+
+msgid "The schedule and the GLPI data past their period are shown in the \"Privacy (GDPR)\" section of the plugin menu."
+msgstr "Le référentiel et les données GLPI qui ont dépassé leur durée se trouvent dans la rubrique « Vie privée (RGPD) » du menu du plugin."
+
+msgid "No retention period yet."
+msgstr "Aucune durée de conservation pour l'instant."
+
+msgid "Load the starter set"
+msgstr "Charger le jeu de départ"
+
+msgid "Adds the missing lines to your active entity; the existing lines are not changed."
+msgstr "Ajoute les lignes manquantes à votre entité active ; les lignes existantes ne sont pas modifiées."
+
+msgid "Edit the line: %s"
+msgstr "Modifier la ligne : %s"
+
+msgid "Add a line"
+msgstr "Ajouter une ligne"
+
+msgid "For example: departure of the employee"
+msgstr "Par exemple : départ du salarié"
+
+msgid "No upper limit. Empty: to be set."
+msgstr "Sans plafond. Vide : à fixer."
+
+msgid "Written for information: the plugin carries out nothing."
+msgstr "Écrit pour information : le plugin n'exécute rien."
+
+msgid "Law, framework (Qualiopi, labour code...) or internal policy that justifies the period."
+msgstr "Loi, référentiel (Qualiopi, code du travail...) ou politique interne qui justifie la durée."
+
+msgid "Link to the text"
+msgstr "Lien vers le texte"
+
+msgid "Validated by your organisation on"
+msgstr "Validée par votre organisme le"
+
+msgid "GLPI data listed"
+msgstr "Données GLPI listées"
+
+msgid "Document heading (only for documents)"
+msgstr "Rubrique de documents (seulement pour les documents)"
+
+msgid "Also applies to the child entities"
+msgstr "S'applique aussi aux sous-entités"
+
+msgid "Remove this line from the schedule"
+msgstr "Retirer cette ligne du référentiel"
+
+msgid "Retention schedule"
+msgstr "Référentiel des durées de conservation"
+
+msgid "Lines of the retention schedule that apply to this processing. %d other linked line is not shown to you and stays linked."
+msgstr "Lignes du référentiel des durées qui s'appliquent à ce traitement. %d autre ligne reliée ne vous est pas montrée et reste reliée."
+
+msgid "Lines of the retention schedule that apply to this processing. The text below stays as a comment."
+msgstr "Lignes du référentiel des durées qui s'appliquent à ce traitement. Le texte ci-dessous reste en commentaire."
+
+msgid "(ended)"
+msgstr "(terminée)"
+
+msgid "Until %s"
+msgstr "Jusqu'au %s"
+
+msgid "Set the periods"
+msgstr "Régler les durées"
+
+msgid "No retention period yet. Add them in the plugin configuration, or load the starter set there."
+msgstr "Aucune durée de conservation pour l'instant. Ajoutez-les dans la configuration du plugin, ou chargez-y le jeu de départ."
+
+msgid "At the end: %s"
+msgstr "À l'échéance : %s"
+
+msgid "This list is for information only: the plugin does not delete or anonymize anything. Only the items you can read in your entities are listed."
+msgstr "Cette liste est donnée pour information : le plugin ne supprime et n'anonymise rien. Seuls les éléments que vous pouvez lire dans vos entités sont listés."
+
+msgid "Exception for %s"
+msgstr "Exception pour %s"
+
+msgid "The item is kept beyond its period, for every line of the schedule. It is not modified."
+msgstr "L'élément est gardé au-delà de sa durée, pour toutes les lignes du référentiel. Il n'est pas modifié."
+
+msgid "Until (last day, empty if unknown)"
+msgstr "Jusqu'au (dernier jour, vide si inconnu)"
+
+msgid "Record the exception"
+msgstr "Enregistrer l'exception"
+
+msgid "Remove the exception"
+msgstr "Retirer l'exception"
+
+msgid "This line covers data kept outside GLPI: nothing to list here."
+msgstr "Cette ligne concerne des données conservées hors de GLPI : rien à lister ici."
+
+msgid "Your profile does not allow you to read all these items (all the tickets, the users or the documents): the list is not available to you."
+msgstr "Votre profil ne permet pas de lire tous ces éléments (tous les tickets, les utilisateurs ou les documents) : la liste ne vous est pas proposée."
+
+msgid "Past the period"
+msgstr "Durée dépassée"
+
+msgid "Exceptions"
+msgstr "Exceptions"
+
+msgid "Set the period of this line in the plugin configuration to see the data past it."
+msgstr "Fixez la durée de cette ligne dans la configuration du plugin pour voir les données qui l'ont dépassée."
+
+msgid "GLPI does not keep the date an account was disabled: the period runs from the last change of the disabled account, so an account is never shown too early. Accounts already anonymized from an erasure request are left out."
+msgstr "GLPI ne garde pas la date de désactivation d'un compte : la durée court à partir de la dernière modification du compte désactivé, un compte n'est donc jamais montré trop tôt. Les comptes déjà anonymisés à la suite d'une demande d'effacement n'y sont pas."
+
+msgid "No item to show on this page."
+msgstr "Aucun élément à montrer sur cette page."
+
+msgid "Period started on"
+msgstr "Début de la durée"
+
+msgid "Due on"
+msgstr "Échéance"
+
+msgid "Exception"
+msgstr "Exception"
+
+msgid "Edit the exception"
+msgstr "Modifier l'exception"
+
+msgid "Record an exception"
+msgstr "Enregistrer une exception"
+
+msgid "Pages of the list"
+msgstr "Pages de la liste"

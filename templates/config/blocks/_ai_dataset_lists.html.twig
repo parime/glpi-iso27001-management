@@ -1,0 +1,39 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1892 : origines et usages des jeux de données d'IA ajoutés par l'organisation, voir AiDatasetListsBlock. #}
+<div class="card mb-3" id="grc-ai-dataset-lists">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-database me-1" aria-hidden="true"></i>{{ __('Lists of the AI datasets', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('Your own values, one per line, are offered in addition to those of the plugin. A value you remove stays on the datasets that already use it.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="row g-2">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="col-md-6">
+        <label class="form-label" for="grc-ai-dataset-origins">{{ __('Other origins (one per line)', 'grcmanager') }}</label>
+        <textarea class="form-control" id="grc-ai-dataset-origins" name="ai_dataset_origins" rows="3" {{ ai_dataset_lists.can_manage ? '' : 'disabled' }}>{{ ai_dataset_lists.origins }}</textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="grc-ai-dataset-purposes">{{ __('Other uses (one per line)', 'grcmanager') }}</label>
+        <textarea class="form-control" id="grc-ai-dataset-purposes" name="ai_dataset_purposes" rows="3" {{ ai_dataset_lists.can_manage ? '' : 'disabled' }}>{{ ai_dataset_lists.purposes }}</textarea>
+      </div>
+      {% if ai_dataset_lists.can_manage %}
+        <div class="col-12">
+          <button type="submit" name="save_ai_dataset_lists" class="btn btn-primary">{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>

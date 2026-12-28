@@ -176,14 +176,7 @@ final class CrowdStrikeFalconClient
     /** Délai saisi ramené entre MIN_TIMEOUT et MAX_TIMEOUT ; vide ou non numérique : défaut. */
     public static function normalizeTimeout(mixed $value): int
     {
-        if (is_string($value)) {
-            $value = trim($value);
-        }
-        if (!is_int($value) && !(is_string($value) && preg_match('/^\d+$/', $value) === 1)) {
-            return self::TIMEOUT;
-        }
-
-        return max(self::MIN_TIMEOUT, min(self::MAX_TIMEOUT, (int) $value));
+        return EdrHttpCaller::boundedTimeout($value, self::TIMEOUT, self::MIN_TIMEOUT, self::MAX_TIMEOUT);
     }
 
     /** Adresse de base de l'API du cloud. */

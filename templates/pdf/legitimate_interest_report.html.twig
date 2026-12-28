@@ -1,0 +1,49 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1898 : rapport d'une analyse d'intérêt légitime (RGPD, article 6.1.f). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<table class="grcmanager-pdf-summary">
+  {% if entity_name %}<tr><td>{{ __('Entity', 'grcmanager') }}</td><td>{{ entity_name }}</td></tr>{% endif %}
+  <tr><td>{{ __('Status') }}</td><td>{{ is_approved ? __('Approved', 'grcmanager') : __('Draft', 'grcmanager') }}{% if is_approved %} ({{ approval_name }}{{ approval_date ? ' - ' ~ approval_date : '' }}){% endif %}</td></tr>
+  {% if version > 0 %}<tr><td>{{ __('Version', 'grcmanager') }}</td><td>{{ version }}</td></tr>{% endif %}
+  <tr><td>{{ __('Conclusion', 'grcmanager') }}</td><td>{{ conclusion ? conclusions[conclusion].label : __('Not set', 'grcmanager') }}</td></tr>
+</table>
+
+<h2>{{ __('Processing activity assessed', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <tbody>
+    {% for label, value in record %}
+      {% if value is not empty %}<tr><th style="width: 30%;">{{ label }}</th><td>{{ value|nl2br }}</td></tr>{% endif %}
+    {% endfor %}
+  </tbody>
+</table>
+
+{% for step in steps %}
+  <h2>{{ step.title }}</h2>
+  {% for key, question in step.questions %}
+    <h3>{{ question.label }}</h3>
+    <p>{{ answers[key]|nl2br }}</p>
+  {% endfor %}
+{% endfor %}
+<h3>{{ __('Safeguards', 'grcmanager') }}</h3>
+<p>{{ assessment.safeguards|default('')|nl2br }}</p>
+
+<h2>{{ __('Opinion and conclusion', 'grcmanager') }}</h2>
+<h3>{{ __('Opinion of the DPO', 'grcmanager') }}{{ dpo_name ? ' (' ~ dpo_name ~ ')' : '' }}</h3>
+{% if assessment.dpo_opinion|default('') %}<p>{{ assessment.dpo_opinion|nl2br }}</p>{% else %}<p>{{ __('No opinion recorded', 'grcmanager') }}</p>{% endif %}
+{% if opinion_date %}<p>{{ opinion_date }}</p>{% endif %}
+<h3>{{ __('Reasons for the conclusion', 'grcmanager') }}</h3>
+<p>{{ assessment.conclusion_detail|default('')|nl2br }}</p>

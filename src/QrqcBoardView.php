@@ -839,6 +839,7 @@ final class QrqcBoardView
             'finding_type'      => 'nonconformity',
         ];
         $nc = new Nonconformity();
+        $nc->channelRestricted = true;
         if (!Nonconformity::canCreate() || !$nc->can(-1, CREATE, $input)) {
             self::message(__('You cannot create a nonconformity.', 'grcmanager'), ERROR);
 

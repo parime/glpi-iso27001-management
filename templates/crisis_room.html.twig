@@ -129,6 +129,7 @@
          {% endif %}
 
          {% if show_processes %}
+            {{ include('@grcmanager/_recovery_needs_crisis.html.twig', {'crisis_needs': crisis_needs}, false) }}
             {# Issue #377, troisième étape : temps de reprise des processus métier mesurés pendant l'exercice. #}
             <h3 class="mt-4" id="grc-crisis-processes"><i class="ti ti-lifebuoy me-1"></i>{{ __('Business processes tested', 'grcmanager') }}</h3>
             {% if process_recoveries.rows is empty %}
@@ -182,6 +183,12 @@
                </form>
                <div class="form-hint">{{ __('The measured time is compared with the RTO of the process and becomes its last recovery test.', 'grcmanager') }} {{ __('The data loss (time between the last usable backup and the incident) is compared with its RPO; leave it empty if it was not measured, enter 0 if no data was lost.', 'grcmanager') }}</div>
             {% endif %}
+         {% endif %}
+
+         {# Issue #1897 : alertes de crise avec accusé de réception. #}
+         {% if crisis_alerts is defined and crisis_alerts is not null %}
+            <h3 class="mt-4"><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ __('Crisis alerts', 'grcmanager') }}</h3>
+            {{ include('@grcmanager/_crisis_alert_panel.html.twig', {'crisis_alerts': crisis_alerts}, false) }}
          {% endif %}
 
          <h3 class="mt-4" id="grc-crisis-journal"><i class="ti ti-notebook me-1"></i>{{ __('Crisis log', 'grcmanager') }}</h3>

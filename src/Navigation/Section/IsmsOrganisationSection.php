@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Delegation;
+use GlpiPlugin\Grcmanager\IsmsCommunication;
 use GlpiPlugin\Grcmanager\IsmsRequirement;
 use GlpiPlugin\Grcmanager\IsmsScope;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
@@ -72,7 +73,7 @@ final class IsmsOrganisationSection extends AbstractSection
 
     public static function todoSources(): array
     {
-        return ['obligation_review'];
+        return ['obligation_review', 'isms_communication'];
     }
 
     public static function pages(): array
@@ -94,7 +95,11 @@ final class IsmsOrganisationSection extends AbstractSection
             // Issue #618 : décisions prises par un suppléant pendant l'absence du titulaire.
             Delegation::class,
             // Issue #771 : registre des contacts officiels (A.5.5, A.5.6).
-            OfficialContact::class,
+            // Issue #1866 : repliés avec le plan de communication (IsmsCommunicationFeature).
+            OfficialContact::class => [
+                'tab_group'      => IsmsCommunication::tabGroup(),
+                'tab_group_icon' => IsmsCommunication::getIcon(),
+            ],
             ComplianceObligation::class,
         ];
     }

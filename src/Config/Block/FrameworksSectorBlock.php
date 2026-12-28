@@ -22,7 +22,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\Config\FrameworkFamilyBlock;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 
-/** Issue #1053 : référentiels sectoriels (paiement, santé, rapports d'assurance, services de confiance). */
+/** Issue #1053 : référentiels sectoriels (paiement, santé, automobile, rapports d'assurance, services de confiance). */
 final class FrameworksSectorBlock extends FrameworkFamilyBlock
 {
     public static function order(): int
@@ -50,8 +50,12 @@ final class FrameworksSectorBlock extends FrameworkFamilyBlock
         return [
             FrameworkSelection::PCI_DSS,
             FrameworkSelection::HDS,
+            FrameworkSelection::CARE,
+            FrameworkSelection::TISAX,
             FrameworkSelection::SOC2,
             FrameworkSelection::ETSI_319401,
+            // Issue #1871 : systèmes industriels.
+            FrameworkSelection::IEC62443,
         ];
     }
 }

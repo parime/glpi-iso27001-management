@@ -532,6 +532,8 @@ final class DefaultDashboardService
             $pie('grcmanager_obligations_by_compliance_status', 6, 12),
             $pie('grcmanager_objectives_by_status', 12, 12),
             $bigNumber('grcmanager_policies_pending_review', 18, 12, '#f8911f'),
+            // Issue #1866 : communications du plan en retard (exigence 7.4).
+            $bigNumber('grcmanager_isms_communications_overdue', 18, 14, '#fa5f1c'),
             // Rangée 6 (y=16) : incidents de sécurité de l'information (issue #29, x=0..12) suivis
             // du plan d'action de traitement des risques (issue #31, x=12..20) - deux issues
             // développées en parallèle avaient chacune choisi cette même rangée neuve en partant de

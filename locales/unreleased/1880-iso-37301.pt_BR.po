@@ -1,0 +1,240 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "ISO 37301: compliance"
+msgstr "ISO 37301: conformidade"
+
+msgid "Compliance management system: requirements assessed with their evidence, compliance obligations with their owner, risk and control, reporting channel."
+msgstr "Sistema de gestão da conformidade: requisitos avaliados com sua evidência, obrigações de conformidade com responsável, risco e controle, canal de denúncia."
+
+msgid "Compliance control in place"
+msgstr "Controle de conformidade em vigor"
+
+msgid "Linked control"
+msgstr "Controle vinculado"
+
+msgid "Shows how far the organisation meets ISO 37301 (compliance management): each requirement in short, in our own words, with its status, its evidence and the screen of GRC Manager that helps answer it. It also lists the compliance obligations that still lack an owner, an assessment, a risk or a control."
+msgstr "Mostra até que ponto a organização atende à ISO 37301 (gestão da conformidade): cada requisito em resumo, com nossas palavras, seu status, sua evidência e a tela do GRC Manager que ajuda a atendê-lo. Lista também as obrigações de conformidade às quais falta um responsável, uma avaliação, um risco ou um controle."
+
+msgid "Click Assess on each requirement: choose its status, write what is done and attach the evidence. A requirement set aside needs a justification. An entity follows the assessment of its parent entity until it creates its own. Then complete the obligations listed at the top of the page."
+msgstr "Clique em Avaliar em cada requisito: escolha o status, escreva o que é feito e anexe a evidência. Um requisito descartado precisa de justificativa. Uma entidade segue a avaliação da entidade superior até criar a sua. Depois, complete as obrigações listadas no início da página."
+
+msgid "ISO 37301:2021, clauses 4 to 10 (numbers only)"
+msgstr "ISO 37301:2021, seções 4 a 10 (somente números)"
+
+msgid "ISO 37301 compliance rate (%)"
+msgstr "Taxa de conformidade ISO 37301 (%)"
+
+msgid "Compliance obligations to complete"
+msgstr "Obrigações de conformidade a completar"
+
+msgid "ISO 37301 requirements"
+msgstr "Requisitos da ISO 37301"
+
+msgid "No control"
+msgstr "Sem controle"
+
+msgid "Know the internal and external issues that affect compliance"
+msgstr "Conhecer as questões internas e externas que afetam a conformidade"
+
+msgid "Know the interested parties and what they expect in terms of compliance"
+msgstr "Conhecer as partes interessadas e o que esperam em matéria de conformidade"
+
+msgid "Set the boundaries of the compliance management system: entities, activities, sites"
+msgstr "Definir os limites do sistema de gestão da conformidade: entidades, atividades, locais"
+
+msgid "Set up, run and keep improving the compliance management system"
+msgstr "Implantar, manter em funcionamento e melhorar sempre o sistema de gestão da conformidade"
+
+msgid "Keep the list of compliance obligations up to date and know their effect on the activities"
+msgstr "Manter atualizada a lista de obrigações de conformidade e conhecer seu efeito nas atividades"
+
+msgid "Assess the risks of not meeting the obligations, and review them when things change"
+msgstr "Avaliar os riscos de não cumprir as obrigações e revisá-los quando a situação muda"
+
+msgid "The governing body and top management show their commitment and back the system"
+msgstr "O órgão de governança e a alta direção mostram seu compromisso e apoiam o sistema"
+
+msgid "Build a compliance culture at every level, starting with the example set by managers"
+msgstr "Criar uma cultura de conformidade em todos os níveis, começando pelo exemplo dos gestores"
+
+msgid "Give the compliance function direct access to the governing body, independence and authority"
+msgstr "Dar à função de conformidade acesso direto ao órgão de governança, independência e autoridade"
+
+msgid "Write, approve and share a compliance policy"
+msgstr "Redigir, aprovar e divulgar uma política de conformidade"
+
+msgid "State what the governing body and top management answer for in compliance"
+msgstr "Indicar pelo que respondem o órgão de governança e a alta direção em matéria de conformidade"
+
+msgid "Appoint the compliance function and define what it is in charge of"
+msgstr "Designar a função de conformidade e definir suas tarefas"
+
+msgid "State what managers answer for within their own teams"
+msgstr "Indicar pelo que respondem os gestores em suas equipes"
+
+msgid "State what every person must do: respect the rules, report, get trained"
+msgstr "Indicar o que cada pessoa deve fazer: respeitar as regras, relatar, capacitar-se"
+
+msgid "Plan how to handle risks and opportunities, and check that the actions work"
+msgstr "Planejar como tratar riscos e oportunidades e verificar se as ações funcionam"
+
+msgid "Set compliance objectives and plan how to reach them"
+msgstr "Definir objetivos de conformidade e planejar como alcançá-los"
+
+msgid "Prepare changes to the system instead of undergoing them"
+msgstr "Preparar as mudanças do sistema em vez de sofrê-las"
+
+msgid "Provide the people, budget and tools the system needs"
+msgstr "Dar ao sistema as pessoas, o orçamento e as ferramentas necessárias"
+
+msgid "Make sure the people who influence compliance are competent"
+msgstr "Garantir que as pessoas que influenciam a conformidade sejam competentes"
+
+msgid "Take compliance into account when hiring, promoting and managing staff"
+msgstr "Considerar a conformidade ao contratar, promover e gerir o pessoal"
+
+msgid "Train staff on the obligations and risks of their job, regularly"
+msgstr "Capacitar regularmente o pessoal sobre as obrigações e os riscos de sua função"
+
+msgid "Make everyone aware of the policy, of their role and of how to report a concern"
+msgstr "Dar a conhecer a todos a política, seu papel e a forma de relatar uma preocupação"
+
+msgid "Decide what to communicate about compliance, to whom, when and how"
+msgstr "Decidir o que comunicar sobre a conformidade, a quem, quando e como"
+
+msgid "Keep the documents the system needs"
+msgstr "Conservar os documentos de que o sistema precisa"
+
+msgid "Run the activities under set criteria, including outsourced ones"
+msgstr "Realizar as atividades segundo critérios definidos, inclusive as terceirizadas"
+
+msgid "Put in place controls and procedures that make the obligations met in daily work"
+msgstr "Implantar controles e procedimentos para que as obrigações sejam cumpridas no dia a dia"
+
+msgid "Offer a channel to report a concern in confidence, without fear of retaliation"
+msgstr "Oferecer um canal para relatar uma preocupação com sigilo, sem medo de retaliação"
+
+msgid "Handle reports with fair and independent investigations, and keep a record of them"
+msgstr "Tratar os relatos com investigações justas e independentes e manter seu registro"
+
+msgid "Monitor the system and check that the obligations are met"
+msgstr "Monitorar o sistema e verificar se as obrigações são cumpridas"
+
+msgid "Collect feedback on compliance from staff, customers, suppliers and authorities"
+msgstr "Coletar o retorno do pessoal, de clientes, fornecedores e autoridades sobre a conformidade"
+
+msgid "Choose indicators that show how compliance evolves"
+msgstr "Escolher indicadores que mostrem a evolução da conformidade"
+
+msgid "Report on compliance to management, including breaches and their follow-up"
+msgstr "Prestar contas à direção sobre a conformidade, incluindo as violações e seu acompanhamento"
+
+msgid "Keep accurate records of the compliance activities"
+msgstr "Manter registros exatos das atividades de conformidade"
+
+msgid "Carry out internal audits of the system at planned intervals"
+msgstr "Realizar auditorias internas do sistema em intervalos planejados"
+
+msgid "Plan the audits: frequency, methods, auditors who do not audit their own work"
+msgstr "Planejar as auditorias: frequência, métodos, auditores que não auditem o próprio trabalho"
+
+msgid "Top management and the governing body review the system at planned intervals"
+msgstr "A alta direção e o órgão de governança analisam o sistema em intervalos planejados"
+
+msgid "Prepare the review: past actions, changes, obligations, risks, audits, reports"
+msgstr "Preparar a análise: ações passadas, mudanças, obrigações, riscos, auditorias, relatos"
+
+msgid "Record the decisions of the review and the improvements decided"
+msgstr "Registrar as decisões da análise e as melhorias definidas"
+
+msgid "Keep improving the system"
+msgstr "Melhorar sempre o sistema"
+
+msgid "Handle breaches and nonconformities: correct, find the cause, prevent recurrence"
+msgstr "Tratar violações e não conformidades: corrigir, encontrar a causa, evitar que se repitam"
+
+msgid "Compliance (ISO 37301)"
+msgstr "Conformidade (ISO 37301)"
+
+msgid "Compliance, ISO 37301 (assessment of the requirements)"
+msgstr "Conformidade, ISO 37301 (avaliação dos requisitos)"
+
+msgid "Assessment of the entity created."
+msgstr "Avaliação da entidade criada."
+
+msgid "Give the justification before marking a requirement not applicable."
+msgstr "Informe a justificativa antes de marcar um requisito como não aplicável."
+
+msgid "Choose a document you can open."
+msgstr "Escolha um documento que você possa abrir."
+
+msgid "The assessment of this entity cannot be changed from here: check the active entity."
+msgstr "A avaliação desta entidade não pode ser alterada daqui: verifique a entidade ativa."
+
+msgid "Unknown requirement or status."
+msgstr "Requisito ou status desconhecido."
+
+msgid "What makes sure this obligation is met: procedure, check, training, approval... Say who does it and how often."
+msgstr "O que garante que esta obrigação seja cumprida: procedimento, verificação, treinamento, aprovação... Diga quem faz e com que frequência."
+
+msgid "Optional: the control of the statement of applicability that answers this obligation."
+msgstr "Opcional: o controle da declaração de aplicabilidade que atende a esta obrigação."
+
+msgid "Compliance obligations"
+msgstr "Obrigações de conformidade"
+
+msgid "Open the obligations register"
+msgstr "Abrir o registro de obrigações"
+
+msgid "No obligation recorded yet: start with the laws, contracts and commitments that apply to your activities."
+msgstr "Nenhuma obrigação registrada ainda: comece pelas leis, contratos e compromissos que se aplicam às suas atividades."
+
+msgid "All the recorded obligations are compliant and complete."
+msgstr "Todas as obrigações registradas estão conformes e completas."
+
+msgid "%1$d of %2$d obligations are not compliant or lack information:"
+msgstr "%1$d de %2$d obrigações não estão conformes ou estão incompletas:"
+
+msgid "Compliance: %d %%"
+msgstr "Conformidade: %d %%"
+
+msgid "With evidence: %1$d of %2$d"
+msgstr "Com evidência: %1$d de %2$d"
+
+msgid "Assessment of the entity %s."
+msgstr "Avaliação da entidade %s."
+
+msgid "The entity %1$s follows the assessment of %2$s."
+msgstr "A entidade %1$s segue a avaliação de %2$s."
+
+msgid "Create the own assessment of this entity"
+msgstr "Criar a avaliação própria desta entidade"
+
+msgid "Short summaries written by GRC Manager, not the text of the standard: refer to your copy of %s for the exact requirements. The related references are indicative."
+msgstr "Resumos curtos escritos pelo GRC Manager, não o texto da norma: consulte seu exemplar de %s para os requisitos exatos. As referências relacionadas são indicativas."
+
+msgid "Public table of contents"
+msgstr "Sumário público"
+
+msgid "All the requirements of a management system normally apply: \"Not applicable\" must stay rare and be justified below."
+msgstr "Em princípio, todos os requisitos de um sistema de gestão se aplicam: \"Não aplicável\" deve ser raro e justificado abaixo."
+
+msgid "Describe how the channel works, never a case: do not name anyone and do not say that a report exists."
+msgstr "Descreva como o canal funciona, nunca um caso: não cite ninguém e não diga que existe um relato."
+
+msgid "Assess requirement %s"
+msgstr "Avaliar o requisito %s"
+
+msgid "Assess"
+msgstr "Avaliar"
+
+msgid "Attached, not open to your profile"
+msgstr "Anexada, não acessível ao seu perfil"
+
+msgid "Screen restricted to the people in charge"
+msgstr "Tela restrita às pessoas responsáveis"
+
+msgid "Reporting channel open to everyone"
+msgstr "Canal de denúncia aberto a todos"

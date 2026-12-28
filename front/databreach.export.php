@@ -15,13 +15,10 @@
  * -------------------------------------------------------------------------
  */
 
-use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\DataBreach;
-use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
-use GlpiPlugin\Grcmanager\ProcessingActivity;
-use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
+use GlpiPlugin\Grcmanager\Services\PrivacyRegister\RegisterExport;
 
 // Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
 \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(DataBreach::class);
@@ -39,45 +36,16 @@ SensitiveNotification::logExport(
 );
 AuditLog::record('export', DataBreach::class, 0, 0, 'success', ['format' => $format]);
 
-$rows = DataBreach::registerRows();
-$columns = DataBreach::registerColumns();
-$filename = 'registre-violations-' . date('Y-m-d');
+RegisterExport::send(
+    $format,
+    'registre-violations-' . date('Y-m-d'),
+    DataBreach::registerColumns(),
+    DataBreach::registerRows(),
+    [
+        'title' => __('Register of personal data breaches', 'grcmanager'),
+        'count' => __('Breaches in the register', 'grcmanager'),
+        'empty' => __('The register contains no breach.', 'grcmanager'),
+    ]
+);
 
-if ($format === 'csv') {
-    header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
-    $out = fopen('php://output', 'w');
-    fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
-    fputcsv($out, Csv::neutralizeRow(array_values($columns)), ';', '"', '');
-    foreach ($rows as $row) {
-        // Textes saisis librement : neutralisés contre l'injection de formules par Csv::neutralizeRow().
-        $cells = [];
-        foreach (array_keys($columns) as $key) {
-            $cells[] = $row[$key] ?? '';
-        }
-        fputcsv($out, Csv::neutralizeRow($cells), ';', '"', '');
-    }
-    fclose($out);
-    exit;
-}
-
-$entity = new Entity();
-$entity->getFromDB(Session::getActiveEntity());
-$html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/data_breach_register.html.twig', [
-    'report_title'       => __('Register of personal data breaches', 'grcmanager'),
-    'generated_at_label' => sprintf(__('Generated on %s', 'grcmanager'), Html::convDateTime(date('Y-m-d H:i:s'))),
-    'organisation'       => [
-        'name' => (string) ($entity->fields['completename'] ?? ''),
-        'dpo'  => ProcessingActivity::dpoContact(),
-    ],
-    'columns'            => $columns,
-    'rows'               => $rows,
-]);
-
-$pdf = PdfRenderer::renderHtmlToPdf($html);
-
-header('Content-Type: application/pdf');
-header('Content-Disposition: attachment; filename="' . $filename . '.pdf"');
-header('Content-Length: ' . strlen($pdf));
-echo $pdf;
 exit;

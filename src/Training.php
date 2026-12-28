@@ -315,6 +315,8 @@ class Training extends TrainingBase
         // Issue #883 : banque de questions, réglages et historique des cycles du programme.
         TrainingQuestion::purgeBank($this->getID());
         TrainingCycle::purgeProgramme($this->getID());
+        // Issue #1891 : elle n'est plus attendue des utilisateurs d'un système d'IA.
+        AiSystemLiteracy::forgetTraining((int) $this->getID());
     }
 
     public function defineTabs($options = [])

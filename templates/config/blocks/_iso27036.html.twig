@@ -1,0 +1,41 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1876 : entités qui tiennent un registre ISO/IEC 27036 (Config\Block\Iso27036Block). #}
+{% if iso27036_entities is not null %}
+<div class="card mb-3" id="grcmanager-iso27036">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-affiliate me-1" aria-hidden="true"></i>{{ __('Supplier relationships (ISO/IEC 27036)', 'grcmanager') }}</h2>
+    <p class="text-muted">{{ __('Choose the entities that keep a register. A sub-entity left on the first choice uses the register of its parent. Going back never deletes what was entered.', 'grcmanager') }}</p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      {% for row in iso27036_entities %}
+        {% set field = 'grc-iso27036-entity-' ~ row.id %}
+        <div class="row g-2 mb-2 align-items-center" style="max-width: 820px;">
+          <label class="col-md-7" for="{{ field }}">{{ row.name }}</label>
+          <div class="col-md-5">
+            <select class="form-select form-select-sm" id="{{ field }}" name="iso27036_followed[{{ row.id }}]" {{ can_edit_config ? '' : 'disabled' }}>
+              <option value="0">{{ __('No register of its own', 'grcmanager') }}</option>
+              <option value="1" {{ row.category ? 'selected' : '' }}>{{ __('Keeps a register', 'grcmanager') }}</option>
+            </select>
+          </div>
+        </div>
+      {% endfor %}
+      {% if can_edit_config %}
+        <button type="submit" name="update_iso27036_entities" value="1" class="btn btn-primary">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,164 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1877 : registre ISO/IEC 27035 d'une entité : synthèse, indicateurs lus dans le module des
+   incidents, puis points par phase. #}
+<div class="container-fluid grcmanager-controls" style="max-width: 1400px;">
+   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <div>
+         <h2 class="mb-1"><i class="ti ti-urgent me-2" aria-hidden="true"></i>{{ __('Incident management process (ISO/IEC 27035)', 'grcmanager') }}</h2>
+         <div class="text-muted">{{ __('One record per point to follow, from getting ready to drawing lessons.', 'grcmanager') }}</div>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+         <a class="btn btn-outline-secondary" href="{{ assessment_url }}"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Assessment by framework', 'grcmanager') }}</a>
+         {% if can_configure %}
+            <a class="btn btn-outline-secondary" href="{{ config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Choose the entities', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+   </div>
+
+   {% if dashboard is null %}
+      <div class="alert alert-info d-flex align-items-start">
+         <i class="ti ti-info-circle me-2 mt-1" aria-hidden="true"></i>
+         <div>
+            {{ __('No entity follows ISO/IEC 27035 yet. Choose the entities in the configuration of the plugin: each gets its register, and sub-entities use the one of their parent.', 'grcmanager') }}
+            {% if not can_configure %}
+               <div class="mt-2">{{ __('Ask an administrator of the plugin to do it.', 'grcmanager') }}</div>
+            {% endif %}
+         </div>
+      </div>
+   {% else %}
+      {% set s = dashboard.summary %}
+      <div class="card mb-3">
+         <div class="card-body d-flex flex-wrap align-items-center gap-3">
+            <div>
+               <div class="text-muted small">{{ __('Entity', 'grcmanager') }}</div>
+               <div class="fw-bold">{{ dashboard.entity }}</div>
+            </div>
+            {% if registers|length > 1 %}
+               <form method="get" action="{{ register_url }}" class="d-flex align-items-center gap-2">
+                  <input type="hidden" name="period" value="{{ period }}">
+                  <label class="form-label mb-0" for="grcmanager-iso27035-register">{{ __('Register', 'grcmanager') }}</label>
+                  <select class="form-select form-select-sm w-auto" id="grcmanager-iso27035-register" name="entities_id">
+                     {% for id, register in registers %}
+                        <option value="{{ id }}" {{ id == entity_id ? 'selected' : '' }}>{{ register.name }}</option>
+                     {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Open', 'grcmanager') }}</button>
+               </form>
+            {% endif %}
+            <div class="ms-auto d-flex gap-2">
+               <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=csv&amp;entities_id={{ entity_id }}"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+               <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=pdf&amp;entities_id={{ entity_id }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Export PDF', 'grcmanager') }}</a>
+            </div>
+         </div>
+      </div>
+
+      <div class="row row-cards mb-3">
+         {% for tile in [
+            [__('Implementation rate', 'grcmanager'), s.rate is null ? '-' : (s.rate ~ ' %'), 'ti-chart-pie', 'blue'],
+            [__('Implemented', 'grcmanager'), s.done ~ ' / ' ~ s.applicable, 'ti-circle-check', 'green'],
+            [__('Overdue', 'grcmanager'), s.overdue, 'ti-alarm', s.overdue > 0 ? 'red' : 'secondary'],
+            [__('Without owner', 'grcmanager'), s.unassigned, 'ti-user-question', s.unassigned > 0 ? 'yellow' : 'secondary'],
+            [__('Not applicable', 'grcmanager'), s.not_applicable, 'ti-circle-minus', 'secondary'],
+         ] %}
+            <div class="col-6 col-md-4 col-xl">
+               <div class="card card-sm h-100">
+                  <div class="card-body d-flex align-items-center">
+                     <span class="avatar bg-{{ tile[3] }}-subtle text-{{ tile[3] }}-emphasis me-3"><i class="ti {{ tile[2] }}" aria-hidden="true"></i></span>
+                     <div>
+                        <div class="fw-bold fs-3">{{ tile[1] }}</div>
+                        <div class="text-muted small">{{ tile[0] }}</div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         {% endfor %}
+      </div>
+
+      <div class="card mb-3" id="grcmanager-iso27035-evidence">
+         <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h3 class="card-title mb-0"><i class="ti ti-chart-dots me-1" aria-hidden="true"></i>{{ __('What the incident records show', 'grcmanager') }}</h3>
+            <form method="get" action="{{ register_url }}#grcmanager-iso27035-evidence" class="d-flex align-items-center gap-2">
+               <input type="hidden" name="entities_id" value="{{ entity_id }}">
+               <label class="form-label mb-0" for="grcmanager-iso27035-period">{{ __('Period', 'grcmanager') }}</label>
+               <select class="form-select form-select-sm w-auto" id="grcmanager-iso27035-period" name="period">
+                  {% for months in periods %}
+                     <option value="{{ months }}" {{ months == period ? 'selected' : '' }}>{{ _n('Last %d month', 'Last %d months', months, 'grcmanager')|format(months) }}</option>
+                  {% endfor %}
+               </select>
+               <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Update', 'grcmanager') }}</button>
+            </form>
+         </div>
+         <div class="card-body">
+            <p class="text-muted small mb-2">{{ __('Computed from the security incidents of the entities open in your session, without crisis exercises. Read only: use these figures to choose a status, none changes by itself.', 'grcmanager') }}</p>
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter">
+                  <thead>
+                     <tr>
+                        <th>{{ __('Indicator', 'grcmanager') }}</th>
+                        <th>{{ __('Result', 'grcmanager') }}</th>
+                        <th>{{ __('Points concerned', 'grcmanager') }}</th>
+                        <th>{{ __('Period', 'grcmanager') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in indicators %}
+                        <tr class="grc-iso27035-{{ row.key }}">
+                           <td class="fw-bold">{% if row.allowed and row.url %}<a href="{{ row.url }}">{{ row.title }}</a>{% else %}{{ row.title }}{% endif %}</td>
+                           <td>{{ include('@grcmanager/_iso27035_indicator.html.twig', {row: row}, with_context: false) }}</td>
+                           <td>{% for reference in row.references %}<span class="badge bg-indigo-subtle text-indigo-emphasis me-1">{{ reference }}</span>{% endfor %}</td>
+                           <td class="text-muted small">{{ row.periodic ? _n('Last %d month', 'Last %d months', period, 'grcmanager')|format(period) : __('Current state', 'grcmanager') }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </div>
+      </div>
+
+      {% for phase in dashboard.phases %}
+         <div class="card mb-3" id="grcmanager-iso27035-{{ phase.key }}">
+            <div class="card-header d-flex justify-content-between align-items-center gap-2">
+               <h3 class="card-title mb-0">{{ loop.index }}. {{ phase.name }}</h3>
+               <span class="badge bg-green-subtle text-green-emphasis">{{ phase.summary.done }} / {{ phase.summary.applicable }}</span>
+            </div>
+            <div class="table-responsive">
+               <table class="table table-sm table-vcenter card-table">
+                  <thead>
+                     <tr>
+                        <th style="width: 10%;">{{ __('Reference', 'grcmanager') }}</th>
+                        <th>{{ __('Point to follow', 'grcmanager') }}</th>
+                        <th style="width: 16%;">{{ __('Status', 'grcmanager') }}</th>
+                        <th style="width: 14%;">{{ __('Owner', 'grcmanager') }}</th>
+                        <th style="width: 11%;">{{ __('Due date', 'grcmanager') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for line in phase.lines %}
+                        <tr>
+                           <td class="text-nowrap"><a href="{{ line.url }}" class="fw-bold">{{ line.reference }}</a></td>
+                           <td>{{ line.title }}</td>
+                           <td>{{ include('@grcmanager/_iso27035_status.html.twig', {line: line}, with_context: false) }}</td>
+                           <td>{{ line.owner ?: '-' }}</td>
+                           <td class="text-nowrap">{% if line.overdue %}<span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alarm me-1" aria-hidden="true"></i>{{ line.row.due_date|formatted_date }}</span>{% else %}{{ line.row.due_date ? line.row.due_date|formatted_date : '-' }}{% endif %}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+         </div>
+      {% endfor %}
+      <div class="text-muted small mb-3">{{ include('@grcmanager/_iso27035_source.html.twig', {sources: sources}, with_context: false) }}</div>
+   {% endif %}
+</div>

@@ -1,0 +1,85 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1895 : onglet « Documentation technique » d'un produit CRA : points de l'annexe VII. #}
+<div class="mb-3">
+   <span class="badge bg-blue-subtle text-blue-emphasis fs-5"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('Documentation ready: %1$d of %2$d (%3$d %%)', 'grcmanager')|format(summary.ready, summary.applicable, summary.rate) }}</span>
+   {% if keep_until %}<span class="badge bg-secondary-subtle text-secondary-emphasis fs-5"><i class="ti ti-archive me-1" aria-hidden="true"></i>{{ __('Keep at least until %s', 'grcmanager')|format(keep_until) }}</span>{% endif %}
+</div>
+<p class="text-muted">
+   {{ __('Keep this documentation and the declaration for ten years after the product is placed on the market, or for the support period if it is longer (Article 13(13)).', 'grcmanager') }}
+   <a class="text-decoration-underline" href="{{ documents_url }}">{{ __('Attach documents to the product', 'grcmanager') }}</a>
+</p>
+<form method="post" action="{{ action }}">
+   {{ include('@grcmanager/_cra_form_head.html.twig') }}
+   <div class="table-responsive">
+      <table class="table table-sm" id="grc-cra-sections">
+         <thead>
+            <tr>
+               <th scope="col">{{ __('Point', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Content', 'grcmanager') }}</th>
+               <th scope="col" style="min-width: 11rem">{{ __('Status', 'grcmanager') }}</th>
+               <th scope="col" style="min-width: 14rem">{{ __('Document', 'grcmanager') }}</th>
+               <th scope="col" style="min-width: 14rem">{{ __('Justification or notes', 'grcmanager') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            {% for item in sections %}
+               {% set field = 'sections[' ~ item.code ~ ']' %}
+               {% set id = 'grc-cra-' ~ item.code|replace({'.': '-'}) %}
+               <tr id="{{ id }}">
+                  <td class="text-nowrap"><span class="badge bg-blue-subtle text-blue-emphasis">{{ item.code }}</span></td>
+                  <td>
+                     <strong>{{ item.title }}</strong>
+                     {% if item.hint %}<div class="small text-muted">{{ item.hint }}</div>{% endif %}
+                     {% for link in item.evidence %}
+                        <div class="small mt-1"><i class="ti {{ link.state == 'ok' ? 'ti-circle-check text-success' : 'ti-alert-triangle text-warning' }} me-1" aria-hidden="true"></i>{% if link.url %}<a class="text-decoration-underline" href="{{ link.url }}">{{ link.label }}</a>{% else %}{{ link.label }}{% endif %}</div>
+                     {% endfor %}
+                  </td>
+                  <td>
+                     {% if can_edit %}
+                        <select class="form-select form-select-sm" name="{{ field }}[status]" aria-label="{{ __('Status', 'grcmanager') }} {{ item.code }}">
+                           {% for value, label in item.choices %}<option value="{{ value }}"{{ value == item.status ? ' selected' : '' }}>{{ label }}</option>{% endfor %}
+                        </select>
+                     {% else %}
+                        <span class="badge {{ item.badge.class }}">{{ item.badge.label }}</span>
+                     {% endif %}
+                     {% if item.date %}<div class="small text-muted mt-1">{{ item.date }}{{ item.user ? ', ' ~ item.user : '' }}</div>{% endif %}
+                  </td>
+                  <td>
+                     {% if can_edit %}
+                        <select class="form-select form-select-sm" name="{{ field }}[documents_id]" aria-label="{{ __('Document', 'grcmanager') }} {{ item.code }}">
+                           {% for value, label in documents %}<option value="{{ value }}"{{ value == item.documents_id ? ' selected' : '' }}>{{ label }}</option>{% endfor %}
+                        </select>
+                     {% endif %}
+                     {% if item.document_url %}<div class="small mt-1"><a class="text-decoration-underline" href="{{ item.document_url }}">{{ item.document_name }}</a></div>{% endif %}
+                  </td>
+                  <td>
+                     {% if can_edit %}
+                        <textarea class="form-control form-control-sm" rows="2" name="{{ field }}[justification]" aria-label="{{ __('Justification or notes', 'grcmanager') }} {{ item.code }}">{{ item.justification }}</textarea>
+                     {% else %}
+                        {{ item.justification|nl2br }}
+                     {% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   </div>
+   {% if can_edit %}
+      <button type="submit" name="save_sections" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+   {% endif %}
+</form>
+<p class="small text-muted mt-3">{{ __('Points of Annex VII, worded by this project; only the text published in the Official Journal of the EU is authentic.', 'grcmanager') }}
+   <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Regulation (EU) 2024/2847 on EUR-Lex', 'grcmanager') }}</a></p>

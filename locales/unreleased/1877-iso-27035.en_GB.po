@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s h"
+msgstr "%s h"
+
+msgid "Active playbooks"
+msgstr "Active playbooks"
+
+msgid "Attach your evidence in the Documents tab: the assessment by framework counts it."
+msgstr "Attach your evidence in the Documents tab: the assessment by framework counts it."
+
+msgid "Average time before acknowledgement"
+msgstr "Average time before acknowledgement"
+
+msgid "Average time before containment"
+msgstr "Average time before containment"
+
+msgid "Choose the entities"
+msgstr "Choose the entities"
+
+msgid "Choose the entities that keep a register. A sub-entity left on the first choice uses the register of its parent. Going back never deletes what was entered."
+msgstr "Choose the entities that keep a register. A sub-entity left on the first choice uses the register of its parent. Going back never deletes what was entered."
+
+msgid "Clause numbers only: the wording and the grouping by phase are written by this project. ISO/IEC 27035 is protected by copyright, get it from its publisher:"
+msgstr "Clause numbers only: the wording and the grouping by phase are written by this project. ISO/IEC 27035 is protected by copyright, get it from its publisher:"
+
+msgid "Closed incidents that led to a nonconformity"
+msgstr "Closed incidents that led to a nonconformity"
+
+msgid "Closed incidents with a root cause"
+msgstr "Closed incidents with a root cause"
+
+msgid "Closed incidents with lessons learned"
+msgstr "Closed incidents with lessons learned"
+
+msgid "Computed from the security incidents of the entities open in your session, without crisis exercises. Read only: use these figures to choose a status, none changes by itself."
+msgstr "Computed from the security incidents of the entities open in your session, without crisis exercises. Read only: use these figures to choose a status, none changes by itself."
+
+msgid "Contacts recorded"
+msgstr "Contacts recorded"
+
+msgid "Corrective actions"
+msgstr "Corrective actions"
+
+msgid "Draw lessons"
+msgstr "Draw lessons"
+
+msgid "Exercises started over the period"
+msgstr "Exercises started over the period"
+
+msgid "Explain why the point does not fully apply to you."
+msgstr "Explain why the point does not fully apply to you."
+
+msgid "Get ready"
+msgstr "Get ready"
+
+msgid "Handle"
+msgstr "Handle"
+
+msgid "ISO/IEC 27035-1:2023 and ISO/IEC 27035-2:2023, clause numbers only"
+msgstr "ISO/IEC 27035-1:2023 and ISO/IEC 27035-2:2023, clause numbers only"
+
+msgid "ISO/IEC 27035: entities saved."
+msgstr "ISO/IEC 27035: entities saved."
+
+msgid "ISO/IEC 27035: implementation rate (%)"
+msgstr "ISO/IEC 27035: implementation rate (%)"
+
+msgid "ISO/IEC 27035: statement of applicability"
+msgstr "ISO/IEC 27035: statement of applicability"
+
+msgid "Incident management process (ISO/IEC 27035)"
+msgstr "Incident management process (ISO/IEC 27035)"
+
+msgid "Incident types with a playbook"
+msgstr "Incident types with a playbook"
+
+msgid "Incidents with at least one recorded action"
+msgstr "Incidents with at least one recorded action"
+
+msgid "Keeps a register"
+msgstr "Keeps a register"
+
+msgid "Look at the figures, then open each point to give its status, an owner and the evidence. A point that does not apply to you must be justified. No status changes by itself."
+msgstr "Look at the figures, then open each point to give its status, an owner and the evidence. A point that does not apply to you must be justified. No status changes by itself."
+
+msgid "Made on time (NIS2, GDPR, DORA, CRA)"
+msgstr "Made on time (NIS2, GDPR, DORA, CRA)"
+
+msgid "Management of security incidents: one register per GLPI entity chosen below, from getting ready to drawing lessons, with figures read from the security incidents. Disabled by default."
+msgstr "Management of security incidents: one register per GLPI entity chosen below, from getting ready to drawing lessons, with figures read from the security incidents. Disabled by default."
+
+msgid "Mandatory notifications"
+msgstr "Mandatory notifications"
+
+msgid "No entity follows ISO/IEC 27035 yet. Choose the entities in the configuration of the plugin: each gets its register, and sub-entities use the one of their parent."
+msgstr "No entity follows ISO/IEC 27035 yet. Choose the entities in the configuration of the plugin: each gets its register, and sub-entities use the one of their parent."
+
+msgid "No notification was due over the period."
+msgstr "No notification was due over the period."
+
+msgid "No register of its own"
+msgstr "No register of its own"
+
+msgid "One record per point to follow, from getting ready to drawing lessons."
+msgstr "One record per point to follow, from getting ready to drawing lessons."
+
+msgid "Open the ISO/IEC 27035 register"
+msgstr "Open the ISO/IEC 27035 register"
+
+msgid "Point to follow"
+msgstr "Point to follow"
+
+msgid "Points concerned"
+msgstr "Points concerned"
+
+msgid "Qualify"
+msgstr "Qualify"
+
+msgid "Reporting"
+msgstr "Reporting"
+
+msgid "Required when the point does not fully apply."
+msgstr "Required when the point does not fully apply."
+
+msgid "Shows how well you handle security incidents as a whole, from getting ready to drawing lessons. The incidents themselves stay in the incident list: the figures here are read from it."
+msgstr "Shows how well you handle security incidents as a whole, from getting ready to drawing lessons. The incidents themselves stay in the incident list: the figures here are read from it."
+
+msgid "Spot and report"
+msgstr "Spot and report"
+
+msgid "Taking charge"
+msgstr "Taking charge"
+
+msgid "What the incident records show"
+msgstr "What the incident records show"
+
+msgid "With a containment date"
+msgstr "With a containment date"
+
+msgid "With an acknowledgement date"
+msgstr "With an acknowledgement date"
+
+msgid "With the origin of the report"
+msgstr "With the origin of the report"
+
+msgid "ISO/IEC 27035 point"
+msgid_plural "ISO/IEC 27035 points"
+msgstr[0] "ISO/IEC 27035 point"
+msgstr[1] "ISO/IEC 27035 points"

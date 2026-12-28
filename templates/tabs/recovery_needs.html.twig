@@ -1,0 +1,203 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1896 : onglet « Ressources de reprise » d'un processus métier, voir
+   GlpiPlugin\\Grcmanager\\RecoveryResource::displayTabContentForItem(). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set token = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
+{% set percent_label = __('Minimum activity (%)', 'grcmanager') %}
+{% set staff_label = __('Minimum staff', 'grcmanager') %}
+{% set stations_label = __('Minimum workstations', 'grcmanager') %}
+{% set needed_label = __('Needed from', 'grcmanager') %}
+
+{% if needs.issues is not empty %}
+  <div class="alert {{ needs.issues == ['mbco_missing'] ? 'alert-info' : 'alert-warning' }}" role="status" id="grc-recovery-needs-issues">
+    <ul class="mb-0">
+      {% for code in needs.issues %}<li>{{ issues[code] ?? code }}</li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<h2 class="h3"><i class="ti ti-stairs-up me-1" aria-hidden="true"></i>{{ __('Minimum activity level (MBCO)', 'grcmanager') }}</h2>
+<p class="text-muted">
+  {{ __('Share of the usual activity to restore at each step after the disruption. Leave empty what is not defined; 0 means that no activity is expected yet.', 'grcmanager') }}
+  {% if needs.mtpd %}<strong>{{ __('MTPD', 'grcmanager') }} : {{ needs.mtpd }}</strong>{% endif %}
+</p>
+<form method="post" action="{{ form_url }}" class="mb-4">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
+  <input type="hidden" name="plugin_grcmanager_businessprocesses_id" value="{{ item.getID() }}">
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead>
+        <tr>
+          <th scope="col">{{ __('Step', 'grcmanager') }}</th>
+          <th scope="col">{{ percent_label }}</th>
+          <th scope="col">{{ __('What must work', 'grcmanager') }}</th>
+          <th scope="col">{{ staff_label }}</th>
+          <th scope="col">{{ stations_label }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for level in needs.levels %}
+          {% set name = 'levels[' ~ level.hours ~ ']' %}
+          <tr>
+            <th scope="row" class="text-nowrap">{{ level.label }}
+              {% if level.late %}<div><span class="badge bg-warning-subtle text-warning-emphasis">{{ __('After the MTPD', 'grcmanager') }}</span></div>{% endif %}
+            </th>
+            {% if can_edit %}
+              <td><input type="number" class="form-control" name="{{ name }}[percent]" min="0" max="100" value="{{ level.percent }}" aria-label="{{ percent_label }} - {{ level.label }}"></td>
+              <td><textarea class="form-control" name="{{ name }}[description]" rows="2" aria-label="{{ __('What must work', 'grcmanager') }} - {{ level.label }}">{{ level.description }}</textarea></td>
+              <td><input type="number" class="form-control" name="{{ name }}[staff]" min="0" max="{{ max_count }}" value="{{ level.staff }}" aria-label="{{ staff_label }} - {{ level.label }}"></td>
+              <td><input type="number" class="form-control" name="{{ name }}[workstations]" min="0" max="{{ max_count }}" value="{{ level.workstations }}" aria-label="{{ stations_label }} - {{ level.label }}"></td>
+            {% else %}
+              <td>{{ level.percent is null ? '-' : level.percent ~ ' %' }}</td>
+              <td>{{ level.description|nl2br }}</td>
+              <td>{{ level.staff ?? '-' }}</td>
+              <td>{{ level.workstations ?? '-' }}</td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if can_edit %}
+    <button type="submit" name="save_levels" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+  {% endif %}
+</form>
+
+{% for key, section in sections %}
+  {% set rows = needs.resources[key] %}
+  <h2 class="h3" id="grc-recovery-needs-{{ key }}"><i class="{{ section.icon }} me-1" aria-hidden="true"></i>{{ section.title }}</h2>
+  <p class="text-muted">{{ section.hint }}
+    {% if key == 'items' %}<a class="text-decoration-underline" href="{{ items_url }}">{{ __('Dependencies', 'grcmanager') }}</a>{% endif %}
+  </p>
+  {% if rows is empty %}
+    <p class="text-muted">{{ __('None listed yet.', 'grcmanager') }}</p>
+  {% else %}
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle">
+        <thead>
+          <tr>
+            <th scope="col">{{ __('Name') }}</th>
+            <th scope="col">{{ needed_label }}</th>
+            {% if key == 'sites' %}
+              <th scope="col">{{ __('Capacity (people)', 'grcmanager') }}</th>
+              <th scope="col">{{ __('Staff expected', 'grcmanager') }}</th>
+            {% endif %}
+            <th scope="col">{{ __('Comment') }}</th>
+            <th scope="col">{{ __('Consistency checks', 'grcmanager') }}</th>
+            {% if can_edit %}<th scope="col"><span class="visually-hidden">{{ __('Actions', 'grcmanager') }}</span></th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>
+                {% if row.url %}<a href="{{ row.url }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}
+                {% if key == 'items' %}<div class="small text-muted">{{ row.type }}</div>{% endif %}
+              </td>
+              <td>{{ row.from ?: '-' }}</td>
+              {% if key == 'sites' %}
+                <td>
+                  {% if can_edit and row.site.can_edit %}
+                    <form method="post" action="{{ form_url }}" class="d-flex gap-1">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
+                      <input type="hidden" name="id" value="{{ row.link_id }}">
+                      <input type="number" class="form-control form-control-sm" name="capacity" min="0" max="{{ max_count }}" value="{{ row.site.capacity }}" aria-label="{{ __('Capacity (people)', 'grcmanager') }} - {{ row.name }}">
+                      <button type="submit" name="save_capacity" value="1" class="btn btn-sm btn-outline-primary" title="{{ __('Save') }}" aria-label="{{ __('Save') }}"><i class="ti ti-device-floppy" aria-hidden="true"></i></button>
+                    </form>
+                  {% else %}
+                    {{ row.site.capacity ?? '-' }}
+                  {% endif %}
+                </td>
+                <td>
+                  {{ row.site.staff }}{% if row.site.at %} <span class="text-muted">({{ row.site.at }})</span>{% endif %}
+                  {% if row.site.hidden > 0 %}<div class="small text-muted">{{ _n('%d other process you cannot see is not counted.', '%d other processes you cannot see are not counted.', row.site.hidden, 'grcmanager')|format(row.site.hidden) }}</div>{% endif %}
+                </td>
+              {% endif %}
+              <td>{{ row.comment }}</td>
+              <td>
+                {% for code in row.issues %}
+                  <span class="badge bg-warning-subtle text-warning-emphasis text-wrap"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ issues[code] ?? code }}</span>
+                {% else %}
+                  <span class="badge bg-success-subtle text-success-emphasis">{{ __('OK', 'grcmanager') }}</span>
+                {% endfor %}
+                {% if row.shared is not empty %}<div class="small text-muted">{{ __('Also used by: %s', 'grcmanager')|format(row.shared|join(', ')) }}</div>{% endif %}
+              </td>
+              {% if can_edit %}
+                <td>
+                  <form method="post" action="{{ form_url }}">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
+                    <input type="hidden" name="id" value="{{ row.link_id }}">
+                    <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }} - {{ row.name }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                  </form>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+  {% if can_edit and (key != 'items' or dependencies is not empty) and (key != 'documents' or can_document) %}
+    <form method="post" action="{{ form_url }}" class="card card-body mb-4">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
+      <input type="hidden" name="plugin_grcmanager_businessprocesses_id" value="{{ item.getID() }}">
+      <input type="hidden" name="itemtype" value="{{ section.itemtype }}">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+          {% if key == 'items' %}
+            <label class="form-label" for="grc-recovery-needs-dependency">{{ section.title }}</label>
+            <select class="form-select" id="grc-recovery-needs-dependency" name="dependency">
+              {% for value, label in dependencies %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+          {% else %}
+            {{ fields.dropdownField(section.itemtype, section.field, 0, section.title, {
+               'right': 'all', 'is_horizontal': false, 'full_width': true, 'rand': 'grcneeds' ~ key,
+               'aria_label': section.title,
+            }) }}
+          {% endif %}
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="grc-recovery-needs-from-{{ key }}">{{ needed_label }}</label>
+          <select class="form-select" id="grc-recovery-needs-from-{{ key }}" name="from_hours">
+            <option value="0">{{ __('Not specified', 'grcmanager') }}</option>
+            {% for hours, label in durations %}<option value="{{ hours }}">{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="grc-recovery-needs-comment-{{ key }}">{{ __('Comment') }}</label>
+          <input type="text" class="form-control" id="grc-recovery-needs-comment-{{ key }}" name="comment" maxlength="255">
+        </div>
+        <div class="col-md-2">
+          <button type="submit" name="add" value="1" class="btn btn-primary w-100"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add', 'grcmanager') }}</button>
+        </div>
+      </div>
+    </form>
+  {% endif %}
+{% endfor %}
+{% if needs.hidden > 0 %}
+  <p class="text-muted small">{{ _n('%d other item you cannot see is not listed.', '%d other items you cannot see are not listed.', needs.hidden, 'grcmanager')|format(needs.hidden) }}</p>
+{% endif %}
+
+{# Déjà saisi ailleurs : rappelé ici, jamais redemandé. #}
+<h2 class="h3"><i class="ti ti-arrow-guide me-1" aria-hidden="true"></i>{{ __('Degraded mode', 'grcmanager') }}</h2>
+<p>{% if item.fields['degraded_mode'] %}{{ item.fields['degraded_mode']|nl2br }}{% else %}<span class="text-muted">{{ __('Not described', 'grcmanager') }}</span>{% endif %}
+  <a class="text-decoration-underline" href="{{ strategy_url }}">{{ __('Recovery strategy', 'grcmanager') }}</a></p>
+{% if data is not null and data.data is not empty %}
+  <h2 class="h3"><i class="ti ti-database me-1" aria-hidden="true"></i>{{ __('Business data used', 'grcmanager') }}</h2>
+  <ul>
+    {% for row in data.data %}<li><a class="text-decoration-underline" href="{{ row.url }}">{{ row.name }}</a>{% if row.rpo_label %} (RPO : {{ row.rpo_label }}){% endif %}</li>{% endfor %}
+  </ul>
+{% endif %}

@@ -1,0 +1,47 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #540 : registre d'informations DORA : entité qui le tient, complétude, accords, export. #}
+{# Issue #1893 : preuves calculées des tests de résilience (DORA, articles 24 à 27), sous le référentiel DORA et
+   dans la fiche d'une mesure. Reçoit « evidence » (DoraTestingOverview::regulationEvidence()). #}
+<div id="grc-dora-testing-evidence">
+   {% if evidence.programme is not null %}
+      {% set p = evidence.programme %}
+      <div class="mb-1">
+         <span class="fw-bold me-1">{{ __('Testing programme %d (articles 24 and 25)', 'grcmanager')|format(evidence.year) }}</span>
+         {% if p.total == 0 %}
+            <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-calendar-off me-1" aria-hidden="true"></i>{{ __('No test planned', 'grcmanager') }}</span>
+         {% else %}
+            <span class="badge bg-{{ p.rate == 100 ? 'green' : 'blue' }}-subtle text-{{ p.rate == 100 ? 'green' : 'blue' }}-emphasis"><i class="ti ti-progress-check me-1" aria-hidden="true"></i>{{ __('%1$d of %2$d tests performed (%3$d%%)', 'grcmanager')|format(p.done, p.total, p.rate) }}</span>
+            {% if p.overdue > 0 %}<span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-calendar-exclamation me-1" aria-hidden="true"></i>{{ __('Overdue: %d', 'grcmanager')|format(p.overdue) }}</span>{% endif %}
+         {% endif %}
+         {% if p.critical %}<span class="badge bg-{{ p.untested > 0 ? 'orange' : 'green' }}-subtle text-{{ p.untested > 0 ? 'orange' : 'green' }}-emphasis"><i class="ti ti-star me-1" aria-hidden="true"></i>{{ __('Critical or important functions tested: %1$d of %2$d', 'grcmanager')|format(p.critical - p.untested, p.critical) }}</span>{% endif %}
+         {% if p.findings.open > 0 %}<span class="badge bg-{{ p.findings.overdue > 0 ? 'red' : 'blue' }}-subtle text-{{ p.findings.overdue > 0 ? 'red' : 'blue' }}-emphasis"><i class="ti ti-alert-octagon me-1" aria-hidden="true"></i>{{ __('Findings to remedy: %1$d, overdue: %2$d', 'grcmanager')|format(p.findings.open, p.findings.overdue) }}</span>{% endif %}
+         {% if p.last %}<span class="small text-muted me-1">{{ __('Last test: %s', 'grcmanager')|format(p.last) }}</span>{% endif %}
+         <a href="{{ evidence.programme_url }}">{{ __('Open the testing programme', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+   {% for cycle in evidence.tlpt %}
+      <div class="mb-1">
+         <span class="fw-bold me-1">{{ __('TLPT (articles 26 and 27)', 'grcmanager') }}</span>
+         <span class="text-muted">{{ cycle.entity }}</span>
+         {% if cycle.last %}
+            <span class="badge bg-{{ cycle.last.attested ? 'green' : 'orange' }}-subtle text-{{ cycle.last.attested ? 'green' : 'orange' }}-emphasis"><i class="ti ti-certificate me-1" aria-hidden="true"></i>{{ cycle.last.attested ? __('Last test attested: %s', 'grcmanager')|format(cycle.last.date) : __('Last test not attested yet: %s', 'grcmanager')|format(cycle.last.date) }}</span>
+            <span class="badge bg-{{ cycle.last.status_style.color }}-subtle text-{{ cycle.last.status_style.color }}-emphasis"><i class="ti {{ cycle.last.status_style.icon }} me-1" aria-hidden="true"></i>{{ __('Next TLPT by %s', 'grcmanager')|format(cycle.last.due) }}</span>
+         {% endif %}
+         {% if cycle.ongoing %}<span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-progress me-1" aria-hidden="true"></i>{{ cycle.ongoing.phase }}</span>{% endif %}
+         <a href="{{ evidence.tlpt_url }}">{{ __('Open the TLPT', 'grcmanager') }}</a>
+      </div>
+   {% endfor %}
+</div>

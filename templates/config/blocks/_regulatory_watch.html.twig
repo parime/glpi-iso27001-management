@@ -1,0 +1,63 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-iso27001-management
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1869 : délai de qualification et sources publiques de la veille réglementaire
+   (RegulatoryWatchBlock). Aucune source n'est lue par défaut. #}
+{% set d = regulatory_watch %}
+<div class="card mb-3" id="grc-regulatory-watch-config">
+  <div class="card-body">
+    <h2 class="h4 d-flex align-items-center">
+      <i class="ti ti-news me-2" aria-hidden="true"></i>{{ __('Regulatory watch', 'grcmanager') }}
+      <span class="badge {{ d.enabled > 0 ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }} ms-2"><i class="ti ti-rss me-1" aria-hidden="true"></i>{{ __('Public sources read: %d', 'grcmanager')|format(d.enabled) }}</span>
+    </h2>
+    <p class="text-muted">{{ __('Changes are recorded by hand. You can also have GLPI read once a day the public feeds ticked below: their publications wait to be sorted by a person and never enter the register by themselves. Nothing is sent to these sites, and nothing is read while no source is ticked.', 'grcmanager') }}</p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <fieldset {{ can_edit_config ? '' : 'disabled' }}>
+        <div class="mb-3">
+          <label class="form-label" for="grc-regulatory-delay">{{ __('Days to qualify a change (0: no limit)', 'grcmanager') }}</label>
+          <input type="number" class="form-control w-auto" id="grc-regulatory-delay" name="regulatory_delay" min="0" max="{{ d.max_delay }}" step="1" value="{{ d.delay }}">
+        </div>
+        <div class="mb-3">
+          <div class="form-label">{{ __('Public sources', 'grcmanager') }}</div>
+          {% for key, source in d.sources %}
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" name="regulatory_sources[]" value="{{ key }}" id="grc-regulatory-source-{{ key }}" {{ source.enabled ? 'checked' }}>
+              <label class="form-check-label" for="grc-regulatory-source-{{ key }}">{{ source.label }}</label>
+              <div class="small text-muted text-break">
+                {{ source.url }}
+                {% if source.broad %}<span class="badge bg-info-subtle text-info-emphasis ms-1">{{ __('Filtered by keywords', 'grcmanager') }}</span>{% endif %}
+              </div>
+              {% if source.state %}
+                <div class="small">
+                  {% if source.state.ok %}
+                    <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Read on %1$s, new publications: %2$d', 'grcmanager')|format(source.state.date, source.state.new) }}</span>
+                  {% else %}
+                    <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Reading failed on %1$s: %2$s', 'grcmanager')|format(source.state.date, source.state.error) }}</span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="grc-regulatory-keywords">{{ __('Keywords (one per line)', 'grcmanager') }}</label>
+          <textarea class="form-control" id="grc-regulatory-keywords" name="regulatory_keywords" rows="8">{{ d.keywords }}</textarea>
+          <div class="form-hint">{{ __('For the sources that cover all fields of law, only the publications that mention one of these words are kept. Leave empty to keep everything.', 'grcmanager') }}</div>
+        </div>
+        {% if can_edit_config %}<button type="submit" name="save_regulatory_watch" value="1" class="btn btn-primary">{{ __('Save') }}</button>{% endif %}
+      </fieldset>
+    </form>
+  </div>
+</div>

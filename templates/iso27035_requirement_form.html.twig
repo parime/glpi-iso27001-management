@@ -1,0 +1,72 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #1877 : fiche d'un point ISO/IEC 27035 dans le registre d'une entité. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set point_html %}
+      <span class="badge bg-blue-subtle text-blue-emphasis me-1">{{ reference }}</span>
+      <span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ phase }}</span>
+      <strong>{{ title }}</strong>
+      <div class="mt-1"><a href="{{ register_url }}" class="text-decoration-underline"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the register', 'grcmanager') }}</a></div>
+   {% endset %}
+   {{ fields.htmlField('', point_html, __('Point to follow', 'grcmanager'), {'full_width': true}) }}
+   {% if indicators is not empty %}
+      {% set figures_html %}
+         {% for row in indicators %}
+            <div class="mb-1">
+               {% if row.allowed and row.url %}<a href="{{ row.url }}" class="fw-bold">{{ row.title }}</a>{% else %}<span class="fw-bold">{{ row.title }}</span>{% endif %}
+               {{ include('@grcmanager/_iso27035_indicator.html.twig', {row: row}, with_context: false) }}
+            </div>
+         {% endfor %}
+         <div class="form-hint">{{ _n('Last %d month', 'Last %d months', period, 'grcmanager')|format(period) }}</div>
+      {% endset %}
+      {{ fields.htmlField('', figures_html, __('What the incident records show', 'grcmanager'), {'full_width': true}) }}
+   {% endif %}
+   {% if modules is not empty %}
+      {% set modules_html %}
+         {% for link in modules %}<a href="{{ link.url }}" class="btn btn-sm btn-outline-secondary me-1 mb-1">{{ link.label }}</a>{% endfor %}
+      {% endset %}
+      {{ fields.htmlField('', modules_html, __('Where to work on it', 'grcmanager'), {'full_width': true}) }}
+   {% endif %}
+
+   {{ fields.dropdownArrayField('applicability', item.fields['applicability'], applicabilities, __('Applicability', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('implementation_status', item.fields['implementation_status'], statuses, __('Implementation status', 'grcmanager')) }}
+   {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required when the point does not fully apply.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {'right': 'all'}) }}
+   {{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Notes', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Attach your evidence in the Documents tab: the assessment by framework counts it.', 'grcmanager')),
+   }) }}
+
+   {% if related is not empty %}
+      {% set related_html %}
+         {% for reference in related %}
+            <div>{% if reference.url %}<a href="{{ reference.url }}">{{ reference.label }}</a>{% else %}{{ reference.label }}{% endif %}</div>
+         {% endfor %}
+      {% endset %}
+      {{ fields.htmlField('', related_html, __('Related references', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('Indicative mapping made by this project.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% set source_html %}<span class="text-muted small">{{ include('@grcmanager/_iso27035_source.html.twig', {sources: sources}, with_context: false) }}</span>{% endset %}
+   {{ fields.htmlField('', source_html, __('Official reference', 'grcmanager'), {'full_width': true}) }}
+{% endblock %}

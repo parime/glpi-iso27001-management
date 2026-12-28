@@ -1,0 +1,42 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Registre RGPD tenu fiche par fiche (violations #620, communications #1899), voir
+   GlpiPlugin\\Grcmanager\\Services\\PrivacyRegister\\RegisterExport. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Organisation', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Entity', 'grcmanager') }}</td><td>{{ organisation.name }}</td></tr>
+  <tr><td>{{ __('Data protection officer (DPO)', 'grcmanager') }}</td><td>{{ organisation.dpo ?: __('Not set', 'grcmanager') }}</td></tr>
+  <tr><td>{{ count_label }}</td><td class="grcmanager-pdf-summary-number">{{ rows|length }}</td></tr>
+</table>
+
+{% for row in rows %}
+  <h2>{{ __('No. %s', 'grcmanager')|format(row.id) }} - {{ row.name }}</h2>
+  <table class="grcmanager-pdf-table">
+    <tbody>
+      {% for key, label in columns %}
+        {% if key not in ['id', 'name'] and row[key] is not empty %}
+          <tr>
+            <th style="width: 30%;">{{ label }}</th>
+            <td>{{ row[key]|nl2br }}</td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>{{ empty_label }}</p>
+{% endfor %}

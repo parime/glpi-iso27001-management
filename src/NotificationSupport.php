@@ -42,6 +42,9 @@ final class NotificationSupport
     public const CGA_CONTEXT = SecurityCategoryLink::CGA_CONTEXT;
     public const CGA_BRAND_COLOR_KEY = 'notification_branding_color';
 
+    /** Issue #1906 : destinataire « Canal d'équipe » (hors de la plage des cibles du cœur). */
+    public const TARGET_CHANNEL = 1906;
+
     /** Pour les tests : force la présence de Configuration GLPI Auto (null = détection réelle). */
     public static ?bool $forceCgaActive = null;
 

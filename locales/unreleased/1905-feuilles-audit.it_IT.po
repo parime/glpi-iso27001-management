@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$d of %2$d reviewed"
+msgstr "%1$d di %2$d riviste"
+
+msgid "%d worksheet"
+msgid_plural "%d worksheets"
+msgstr[0] "%d foglio di lavoro"
+msgstr[1] "%d fogli di lavoro"
+
+msgid "A worksheet cannot be reviewed while impersonating another user."
+msgstr "Un foglio di lavoro non può essere rivisto impersonando un altro utente."
+
+msgid "Also filled in by %s"
+msgstr "Compilato anche da %s"
+
+msgid "Audit worksheet reopened"
+msgstr "Foglio di lavoro di audit riaperto"
+
+msgid "Audit worksheet reviewed"
+msgstr "Foglio di lavoro di audit rivisto"
+
+msgid "Audit worksheets to review"
+msgstr "Fogli di lavoro di audit da rivedere"
+
+msgid "Create or link the finding first: a reviewed line can no longer be changed."
+msgstr "Creare o collegare prima il rilievo: una riga rivista non può più essere modificata."
+
+msgid "Each line filled in on an audit checklist can be reviewed by another auditor of the team, never by the person who prepared it. A reviewed line is frozen until it is reopened with a reason."
+msgstr "Ogni riga compilata di una checklist di audit può essere rivista da un altro auditor del team, mai dalla persona che l'ha preparata. Una riga rivista è bloccata finché non viene riaperta con una motivazione."
+
+msgid "Filled in"
+msgstr "Compilato"
+
+msgid "Give the reason for reopening the worksheet (at least %d characters)."
+msgstr "Indicare il motivo della riapertura del foglio di lavoro (almeno %d caratteri)."
+
+msgid "History of the worksheet"
+msgstr "Cronologia del foglio di lavoro"
+
+msgid "In the \"Audit checklist\" tab, each line filled in is a worksheet: another auditor of the team reviews it, never the person who prepared it."
+msgstr "Nella scheda «Checklist di audit», ogni riga compilata è un foglio di lavoro: lo rivede un altro auditor del team, mai la persona che l'ha preparato."
+
+msgid "Nothing to review yet: give a result, or a comment that says why the item was not audited."
+msgstr "Ancora nulla da rivedere: indicare un risultato, o un commento che spieghi perché il punto non è stato verificato."
+
+msgid "Only an auditor or the owner of this audit can reopen a worksheet."
+msgstr "Solo un auditor o il responsabile di questo audit può riaprire un foglio di lavoro."
+
+msgid "Only an auditor or the owner of this audit can review a worksheet."
+msgstr "Solo un auditor o il responsabile di questo audit può rivedere un foglio di lavoro."
+
+msgid "Prepared and reviewed by"
+msgstr "Preparato e rivisto da"
+
+msgid "Prepared by %s"
+msgstr "Preparato da %s"
+
+msgid "Reason for reopening"
+msgstr "Motivo della riapertura"
+
+msgid "Reopen the worksheet"
+msgstr "Riaprire il foglio di lavoro"
+
+msgid "Reopened"
+msgstr "Riaperto"
+
+msgid "Require every line of the checklist to be reviewed before an internal audit is completed"
+msgstr "Richiedere che tutte le righe della checklist siano riviste prima di completare un audit interno"
+
+msgid "Review of the audit worksheets"
+msgstr "Revisione dei fogli di lavoro di audit"
+
+msgid "Review the worksheet"
+msgstr "Convalidare il foglio di lavoro"
+
+msgid "Review: another auditor of the team marks each line filled in as reviewed. Whoever filled in the line, even in part, cannot review it. A reviewed line is frozen; reopening it requires a reason, which is logged."
+msgstr "Revisione: un altro auditor del team convalida ogni riga compilata. Chi ha compilato la riga, anche in parte, non può rivederla. Una riga rivista è bloccata; per riaprirla serve una motivazione, che viene registrata."
+
+msgid "Reviewed by %1$s on %2$s"
+msgstr "Rivisto da %1$s il %2$s"
+
+msgid "Someone else is changing this worksheet: try again."
+msgstr "Qualcun altro sta modificando questo foglio di lavoro: riprovare."
+
+msgid "The audit cannot be completed: %d worksheet of its checklist is not reviewed yet."
+msgid_plural "The audit cannot be completed: %d worksheets of its checklist are not reviewed yet."
+msgstr[0] "L'audit non può essere completato: %d foglio di lavoro della checklist non è ancora stato rivisto."
+msgstr[1] "L'audit non può essere completato: %d fogli di lavoro della checklist non sono ancora stati rivisti."
+
+msgid "The person who prepared this worksheet is not known: an auditor must complete it first."
+msgstr "La persona che ha preparato questo foglio di lavoro non è nota: un auditor deve prima completarlo."
+
+msgid "The reason is kept in the security audit log and in the history of the audit."
+msgstr "Il motivo è conservato nel registro di audit di sicurezza e nella cronologia dell'audit."
+
+msgid "The security audit log could not be written: nothing was changed."
+msgstr "Impossibile scrivere nel registro di audit di sicurezza: nulla è stato modificato."
+
+msgid "The worksheet has changed since you opened the page: read it again, then review it."
+msgstr "Il foglio di lavoro è cambiato dall'apertura della pagina: rileggerlo, poi convalidarlo."
+
+msgid "This audit can only be completed once every line is reviewed."
+msgstr "Questo audit potrà essere completato solo quando tutte le righe saranno riviste."
+
+msgid "This worksheet is already reviewed."
+msgstr "Questo foglio di lavoro è già stato rivisto."
+
+msgid "This worksheet is reviewed and can no longer be changed: reopen it first, with a reason."
+msgstr "Questo foglio di lavoro è stato rivisto e non può più essere modificato: riaprirlo prima, con una motivazione."
+
+msgid "This worksheet no longer exists or its state has changed."
+msgstr "Questo foglio di lavoro non esiste più o il suo stato è cambiato."
+
+msgid "Worksheet marked as reviewed."
+msgstr "Foglio di lavoro convalidato."
+
+msgid "Worksheet reopened."
+msgstr "Foglio di lavoro riaperto."
+
+msgid "Worksheet reopened: %1$s (%2$s)"
+msgstr "Foglio di lavoro riaperto: %1$s (%2$s)"
+
+msgid "Worksheet review"
+msgstr "Revisione del foglio"
+
+msgid "Worksheet reviewed"
+msgstr "Foglio di lavoro rivisto"
+
+msgid "Worksheet reviewed: %s"
+msgstr "Foglio di lavoro rivisto: %s"
+
+msgid "Worksheet to review"
+msgstr "Foglio di lavoro da rivedere"
+
+msgid "You filled in this worksheet: another auditor of the team must review it."
+msgstr "Questo foglio di lavoro è stato compilato da voi: deve rivederlo un altro auditor del team."
+
+msgid "You were interviewed for this worksheet: another auditor of the team must review it."
+msgstr "Siete stati intervistati per questo foglio di lavoro: deve rivederlo un altro auditor del team."

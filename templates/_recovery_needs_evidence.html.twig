@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1896 : preuve de la mesure A.5.30, reçoit « evidence » (RecoveryNeeds::evidence()). #}
+<div id="grc-recovery-needs-evidence">
+   <div class="mb-2">
+      <span class="badge {{ evidence.critical > 0 and evidence.levels == evidence.critical ? 'bg-green-subtle text-green-emphasis' : 'bg-orange-subtle text-orange-emphasis' }} me-1">{{ __('Critical processes with a minimum activity level: %1$d / %2$d', 'grcmanager')|format(evidence.levels, evidence.critical) }}</span>
+      <span class="badge {{ evidence.critical > 0 and evidence.resources == evidence.critical ? 'bg-green-subtle text-green-emphasis' : 'bg-orange-subtle text-orange-emphasis' }} me-1">{{ __('Critical processes with recovery resources: %1$d / %2$d', 'grcmanager')|format(evidence.resources, evidence.critical) }}</span>
+   </div>
+   {% if evidence.alerts is not empty %}
+      <p class="mb-1">{{ __('Processes with inconsistencies to review:', 'grcmanager') }}</p>
+      <ul class="list-unstyled small mb-2">
+         {% for row in evidence.alerts|slice(0, 10) %}
+            <li><a class="text-decoration-underline" href="{{ row.url }}">{{ row.name }}</a> <span class="badge bg-warning-subtle text-warning-emphasis">{{ row.count }}</span></li>
+         {% endfor %}
+      </ul>
+   {% endif %}
+   <a class="text-decoration-underline" href="{{ evidence.url }}">{{ __('View the details', 'grcmanager') }}</a>
+</div>

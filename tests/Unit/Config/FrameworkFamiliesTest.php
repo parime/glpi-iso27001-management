@@ -41,7 +41,14 @@ final class FrameworkFamiliesTest extends TestCase
         ], $ids);
         $keys = array_map(static fn (string $block): string => $block::key(), ConfigTabs::blocksOf('frameworks'));
         $this->assertSame('Frameworks', $keys[0]);
-        $this->assertSame(['Recyf', 'Acn', 'Dl125'], array_slice($keys, -3));
+        // Déclinaisons nationales dans cet ordre, après toutes les familles ; d'autres blocs peuvent suivre.
+        $national = array_intersect($keys, ['Recyf', 'Acn', 'Dl125']);
+        $this->assertSame(['Recyf', 'Acn', 'Dl125'], array_values($national));
+        $families = array_keys(array_filter(
+            $keys,
+            static fn (string $key): bool => str_starts_with($key, 'Frameworks')
+        ));
+        $this->assertGreaterThan(max($families), min(array_keys($national)));
     }
 
     public function testEveryBuiltInFrameworkIsDeclaredInAFamily(): void
@@ -66,6 +73,8 @@ final class FrameworkFamiliesTest extends TestCase
             FrameworkSelection::RECYF    => FrameworkSelection::NIS2,
             FrameworkSelection::ACN_IT   => FrameworkSelection::NIS2,
             FrameworkSelection::DL125_PT => FrameworkSelection::NIS2,
+            // Issue #1879 : la RED évalue les produits du registre du CRA.
+            FrameworkSelection::EN18031  => FrameworkSelection::CRA,
         ], FrameworkFamilies::parents());
     }
 }

@@ -1,0 +1,772 @@
+{
+ "ACM-1": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Où contrôler les accès",
+  "title_en": "Where access has to be controlled",
+  "fr": "A-t-on recensé ce qui doit être protégé (réglages, données, fonctions) et décidé où un contrôle d'accès est nécessaire ?",
+  "en": "Did you list what needs protection (settings, data, functions) and decide where access has to be controlled?",
+  "annex_a": [
+   "A.5.15",
+   "A.8.3"
+  ],
+  "cra": [
+   "I.2.d"
+  ]
+ },
+ "ACM-2": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Contrôle d'accès adapté",
+  "title_en": "Suitable access control",
+  "fr": "Le contrôle d'accès retenu limite-t-il chaque personne, appareil ou service à ce dont il a besoin ?",
+  "en": "Does the chosen access control limit each person, device or service to what it needs?",
+  "annex_a": [
+   "A.5.15",
+   "A.5.18",
+   "A.8.3"
+  ],
+  "cra": [
+   "I.2.d"
+  ]
+ },
+ "ACM-3": {
+  "parts": [
+   "2"
+  ],
+  "title_fr": "Jouets : accès par défaut pour les enfants",
+  "title_en": "Toys: default access for children",
+  "fr": "Pour un jouet, les réglages d'usine limitent-ils ce qu'un enfant peut ouvrir ou activer ?",
+  "en": "For a toy, do the factory settings limit what a child can open or turn on?",
+  "annex_a": [
+   "A.5.15",
+   "A.8.9"
+  ],
+  "cra": [
+   "I.2.b",
+   "I.2.d"
+  ]
+ },
+ "ACM-4": {
+  "parts": [
+   "2"
+  ],
+  "title_fr": "Données des enfants : protection par défaut",
+  "title_en": "Data on children: protected by default",
+  "fr": "Pour un jouet ou un appareil de garde d'enfants, les données de l'enfant sont-elles fermées par défaut aux autres ?",
+  "en": "For a toy or childcare equipment, are the data of the child closed to others by default?",
+  "annex_a": [
+   "A.5.34",
+   "A.8.3"
+  ],
+  "cra": [
+   "I.2.b",
+   "I.2.d"
+  ]
+ },
+ "ACM-5": {
+  "parts": [
+   "2"
+  ],
+  "title_fr": "Jouets : contrôle par le parent ou tuteur",
+  "title_en": "Toys: control by the parent or guardian",
+  "fr": "Un parent ou tuteur peut-il décider de ce que l'enfant peut faire avec le jouet ?",
+  "en": "Can a parent or guardian decide what the child may do with the toy?",
+  "annex_a": [
+   "A.5.15",
+   "A.8.3"
+  ],
+  "cra": [
+   "I.2.d"
+  ]
+ },
+ "ACM-6": {
+  "parts": [
+   "2"
+  ],
+  "title_fr": "Accès de tiers décidé par le parent ou tuteur",
+  "title_en": "Access by others decided by the parent or guardian",
+  "fr": "Un parent ou tuteur décide-t-il quelles autres personnes ou quels services accèdent aux données et fonctions suivies ?",
+  "en": "Does a parent or guardian decide which other people or services reach the supervised data and functions?",
+  "annex_a": [
+   "A.5.18",
+   "A.5.34"
+  ],
+  "cra": [
+   "I.2.d"
+  ]
+ },
+ "AUM-1": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Où vérifier l'identité",
+  "title_en": "Where identity has to be checked",
+  "fr": "A-t-on décidé quels accès, par le réseau ou par l'interface de l'appareil, demandent de prouver son identité ?",
+  "en": "Did you decide which access, over the network or on the device itself, needs proof of identity?",
+  "annex_a": [
+   "A.5.16",
+   "A.8.5"
+  ],
+  "cra": [
+   "I.2.d"
+  ]
+ },
+ "AUM-2": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Authentification adaptée",
+  "title_en": "Suitable authentication",
+  "fr": "Les moyens de prouver son identité sont-ils à la hauteur du risque de chaque accès ?",
+  "en": "Are the means of proving identity strong enough for the risk of each access?",
+  "annex_a": [
+   "A.8.5"
+  ],
+  "cra": [
+   "I.2.d"
+  ]
+ },
+ "AUM-3": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Vérification des secrets et certificats",
+  "title_en": "Checking secrets and certificates",
+  "fr": "L'appareil vérifie-t-il vraiment tout ce qui lui est présenté (mot de passe, certificat, jeton) avant d'accepter ?",
+  "en": "Does the device really check everything it receives (password, certificate, token) before accepting it?",
+  "annex_a": [
+   "A.5.17",
+   "A.8.5"
+  ],
+  "cra": [
+   "I.2.d"
+  ]
+ },
+ "AUM-4": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Changement des secrets",
+  "title_en": "Changing secrets",
+  "fr": "L'utilisateur ou l'administrateur peut-il changer les mots de passe et autres secrets d'accès ?",
+  "en": "Can the user or administrator change passwords and other access secrets?",
+  "annex_a": [
+   "A.5.17"
+  ],
+  "cra": [
+   "I.2.d"
+  ]
+ },
+ "AUM-5": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Solidité des mots de passe",
+  "title_en": "Strong enough passwords",
+  "fr": "Les mots de passe d'usine et ceux choisis par l'utilisateur sont-ils assez solides et propres à chaque appareil ?",
+  "en": "Are factory passwords and those chosen by the user strong enough and specific to each device?",
+  "annex_a": [
+   "A.5.17",
+   "A.8.5"
+  ],
+  "cra": [
+   "I.2.b",
+   "I.2.d"
+  ]
+ },
+ "AUM-6": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Essais répétés de mots de passe",
+  "title_en": "Repeated password attempts",
+  "fr": "L'appareil freine-t-il ou bloque-t-il les essais répétés ?",
+  "en": "Does the device slow down or block repeated attempts?",
+  "annex_a": [
+   "A.8.5"
+  ],
+  "cra": [
+   "I.2.d"
+  ]
+ },
+ "SUM-1": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Mise à jour possible",
+  "title_en": "Updates are possible",
+  "fr": "Chaque logiciel de l'appareil qui touche à la sécurité peut-il être mis à jour, ou l'exception est-elle justifiée ?",
+  "en": "Can every piece of software of the device that matters for security be updated, or is the exception justified?",
+  "annex_a": [
+   "A.8.8",
+   "A.8.19"
+  ],
+  "cra": [
+   "I.2.c"
+  ]
+ },
+ "SUM-2": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Mises à jour sûres",
+  "title_en": "Safe updates",
+  "fr": "L'appareil refuse-t-il une mise à jour modifiée ou d'origine inconnue ?",
+  "en": "Does the device refuse an update that was altered or comes from an unknown source?",
+  "annex_a": [
+   "A.8.19",
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.c",
+   "I.2.f",
+   "II.7"
+  ]
+ },
+ "SUM-3": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Mises à jour automatiques",
+  "title_en": "Automatic updates",
+  "fr": "Les mises à jour peuvent-elles s'installer avec peu ou pas d'action de l'utilisateur ?",
+  "en": "Can updates be installed with little or no action from the user?",
+  "annex_a": [
+   "A.8.8",
+   "A.8.19"
+  ],
+  "cra": [
+   "I.2.c",
+   "II.7"
+  ]
+ },
+ "SSM-1": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Où protéger le stockage",
+  "title_en": "Where storage has to be protected",
+  "fr": "A-t-on recensé les données et réglages gardés dans l'appareil et décidé lesquels protéger ?",
+  "en": "Did you list the data and settings kept in the device and decide which ones to protect?",
+  "annex_a": [
+   "A.5.9",
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.e",
+   "I.2.f"
+  ]
+ },
+ "SSM-2": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Stockage : pas de modification cachée",
+  "title_en": "Storage: no hidden change",
+  "fr": "Une modification non autorisée des données gardées dans l'appareil est-elle empêchée ou détectée ?",
+  "en": "Is an unauthorised change to data kept in the device prevented or detected?",
+  "annex_a": [
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.f"
+  ]
+ },
+ "SSM-3": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Stockage : données confidentielles",
+  "title_en": "Storage: confidential data",
+  "fr": "Les données secrètes gardées dans l'appareil sont-elles illisibles pour qui n'y a pas droit ?",
+  "en": "Are secret data kept in the device unreadable to anyone without the right?",
+  "annex_a": [
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.e"
+  ]
+ },
+ "SCM-1": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Où protéger les échanges",
+  "title_en": "Where communication has to be protected",
+  "fr": "A-t-on recensé les échanges de l'appareil par le réseau et décidé lesquels protéger ?",
+  "en": "Did you list what the device exchanges over the network and decide what to protect?",
+  "annex_a": [
+   "A.5.14",
+   "A.8.20"
+  ],
+  "cra": [
+   "I.2.e",
+   "I.2.f"
+  ]
+ },
+ "SCM-2": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Échanges : origine et contenu vérifiés",
+  "title_en": "Communication: origin and content checked",
+  "fr": "L'appareil vérifie-t-il de qui vient un message et qu'il n'a pas été modifié en route ?",
+  "en": "Does the device check who sent a message and that it was not altered on the way?",
+  "annex_a": [
+   "A.8.20",
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.f"
+  ]
+ },
+ "SCM-3": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Échanges : données confidentielles",
+  "title_en": "Communication: confidential data",
+  "fr": "Les échanges sensibles sont-ils chiffrés ?",
+  "en": "Is sensitive communication encrypted?",
+  "annex_a": [
+   "A.8.20",
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.e"
+  ]
+ },
+ "SCM-4": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Échanges : message rejoué refusé",
+  "title_en": "Communication: replayed message refused",
+  "fr": "Un message enregistré puis renvoyé par un attaquant est-il refusé ?",
+  "en": "Is a message recorded and sent again by an attacker refused?",
+  "annex_a": [
+   "A.8.20",
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.d",
+   "I.2.f"
+  ]
+ },
+ "RLM-1": {
+  "parts": [
+   "1"
+  ],
+  "title_fr": "Tenue en cas d'attaque du réseau",
+  "title_en": "Holding out during a network attack",
+  "fr": "L'appareil supporte-t-il une saturation de ses connexions, et revient-il ensuite à un état normal ?",
+  "en": "Does the device withstand flooding of its connections, then return to a normal state?",
+  "annex_a": [
+   "A.8.6",
+   "A.8.20"
+  ],
+  "cra": [
+   "I.2.h"
+  ]
+ },
+ "NMM-1": {
+  "parts": [
+   "1"
+  ],
+  "title_fr": "Surveillance du trafic réseau",
+  "title_en": "Watching network traffic",
+  "fr": "Si l'appareil relie des réseaux entre eux, repère-t-il un trafic anormal, comme une saturation ?",
+  "en": "If the device connects networks together, does it spot abnormal traffic such as flooding?",
+  "annex_a": [
+   "A.8.16",
+   "A.8.20"
+  ],
+  "cra": [
+   "I.2.i",
+   "I.2.l"
+  ]
+ },
+ "TCM-1": {
+  "parts": [
+   "1"
+  ],
+  "title_fr": "Maîtrise du trafic réseau",
+  "title_en": "Keeping network traffic under control",
+  "fr": "Si l'appareil relie des réseaux entre eux, sait-il bloquer ou limiter un trafic dangereux ?",
+  "en": "If the device connects networks together, can it block or limit dangerous traffic?",
+  "annex_a": [
+   "A.8.20",
+   "A.8.22"
+  ],
+  "cra": [
+   "I.2.i"
+  ]
+ },
+ "LGM-1": {
+  "parts": [
+   "2",
+   "3"
+  ],
+  "title_fr": "Quels événements enregistrer",
+  "title_en": "Which events to record",
+  "fr": "A-t-on décidé quels événements de sécurité l'appareil doit enregistrer ?",
+  "en": "Did you decide which security events the device has to record?",
+  "annex_a": [
+   "A.8.15"
+  ],
+  "cra": [
+   "I.2.l"
+  ]
+ },
+ "LGM-2": {
+  "parts": [
+   "2",
+   "3"
+  ],
+  "title_fr": "Journal gardé",
+  "title_en": "Log kept",
+  "fr": "Le journal est-il encore là après une coupure de courant ou un redémarrage ?",
+  "en": "Is the log still there after a power cut or a restart?",
+  "annex_a": [
+   "A.8.15"
+  ],
+  "cra": [
+   "I.2.l"
+  ]
+ },
+ "LGM-3": {
+  "parts": [
+   "2",
+   "3"
+  ],
+  "title_fr": "Journal assez long",
+  "title_en": "Log long enough",
+  "fr": "Le journal garde-t-il assez d'événements pour comprendre un incident ?",
+  "en": "Does the log keep enough events to understand an incident?",
+  "annex_a": [
+   "A.8.15"
+  ],
+  "cra": [
+   "I.2.l"
+  ]
+ },
+ "LGM-4": {
+  "parts": [
+   "2",
+   "3"
+  ],
+  "title_fr": "Événements datés",
+  "title_en": "Dated events",
+  "fr": "Peut-on savoir quand, ou au moins dans quel ordre, les événements ont eu lieu ?",
+  "en": "Can you tell when, or at least in which order, the events took place?",
+  "annex_a": [
+   "A.8.15",
+   "A.8.17"
+  ],
+  "cra": [
+   "I.2.l"
+  ]
+ },
+ "DLM-1": {
+  "parts": [
+   "2"
+  ],
+  "title_fr": "Effacement par l'utilisateur",
+  "title_en": "Erasure by the user",
+  "fr": "L'utilisateur peut-il effacer ses données, par exemple avant de donner ou de jeter l'appareil ?",
+  "en": "Can users erase their data, for instance before giving away or discarding the device?",
+  "annex_a": [
+   "A.8.10"
+  ],
+  "cra": [
+   "I.2.m"
+  ]
+ },
+ "UNM-1": {
+  "parts": [
+   "2"
+  ],
+  "title_fr": "Quand prévenir l'utilisateur",
+  "title_en": "When to tell the user",
+  "fr": "A-t-on décidé quels changements qui touchent à ses données l'utilisateur doit connaître ?",
+  "en": "Did you decide which changes affecting their data users have to know about?",
+  "annex_a": [
+   "A.5.34"
+  ],
+  "cra": [
+   "I.2.l"
+  ]
+ },
+ "UNM-2": {
+  "parts": [
+   "2"
+  ],
+  "title_fr": "Message utile à l'utilisateur",
+  "title_en": "Useful message to the user",
+  "fr": "Le message dit-il clairement ce qui change et ce que l'utilisateur peut faire ?",
+  "en": "Does the message say clearly what changes and what the user can do?",
+  "annex_a": [
+   "A.5.34"
+  ],
+  "cra": [
+   "I.2.l"
+  ]
+ },
+ "CCK-1": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Clés assez solides",
+  "title_en": "Strong enough keys",
+  "fr": "Les clés secrètes de l'appareil sont-elles assez solides pour la durée de vie prévue ?",
+  "en": "Are the secret keys of the device strong enough for its expected lifetime?",
+  "annex_a": [
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.e",
+   "I.2.f"
+  ]
+ },
+ "CCK-2": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Fabrication des clés",
+  "title_en": "How keys are made",
+  "fr": "Les clés sont-elles créées par une méthode reconnue, avec un hasard de qualité ?",
+  "en": "Are keys created with a recognised method and good randomness?",
+  "annex_a": [
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.e",
+   "I.2.f"
+  ]
+ },
+ "CCK-3": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Pas de clé d'usine commune",
+  "title_en": "No shared factory key",
+  "fr": "Chaque appareil sort-il d'usine avec ses propres clés ?",
+  "en": "Does each device leave the factory with keys of its own?",
+  "annex_a": [
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.b",
+   "I.2.e"
+  ]
+ },
+ "GEC-1": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Pas de faille connue exploitable",
+  "title_en": "No known exploitable flaw",
+  "fr": "Les logiciels et composants sont-ils à jour, sans faille publique exploitable, ou l'écart est-il justifié ?",
+  "en": "Are software and components up to date, without a public exploitable flaw, or is the gap justified?",
+  "annex_a": [
+   "A.8.8"
+  ],
+  "cra": [
+   "I.2.a",
+   "II.1",
+   "II.2"
+  ]
+ },
+ "GEC-2": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Services réseau limités",
+  "title_en": "Few network services",
+  "fr": "À la première mise en service, seuls les services réseau indispensables sont-ils ouverts ?",
+  "en": "On first use, are only the necessary network services open?",
+  "annex_a": [
+   "A.8.9",
+   "A.8.20"
+  ],
+  "cra": [
+   "I.2.b",
+   "I.2.j"
+  ]
+ },
+ "GEC-3": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Services facultatifs réglables",
+  "title_en": "Optional services can be set",
+  "fr": "Un utilisateur autorisé peut-il couper les services réseau facultatifs ?",
+  "en": "Can an authorised user turn off optional network services?",
+  "annex_a": [
+   "A.8.9",
+   "A.8.21"
+  ],
+  "cra": [
+   "I.2.b",
+   "I.2.j"
+  ]
+ },
+ "GEC-4": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Interfaces réseau décrites",
+  "title_en": "Network interfaces described",
+  "fr": "La documentation remise à l'utilisateur décrit-elle les interfaces réseau et services ouverts ?",
+  "en": "Do the user documents describe the network interfaces and services that are open?",
+  "annex_a": [
+   "A.8.9",
+   "A.8.21"
+  ],
+  "cra": [
+   "I.2.j"
+  ]
+ },
+ "GEC-5": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Pas d'interface physique inutile",
+  "title_en": "No needless physical interface",
+  "fr": "Chaque prise ou connecteur accessible est-il utile à l'usage prévu ?",
+  "en": "Is each socket or connector within reach needed for the intended use?",
+  "annex_a": [
+   "A.8.9",
+   "A.8.27"
+  ],
+  "cra": [
+   "I.2.j"
+  ]
+ },
+ "GEC-6": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Contrôle des données reçues",
+  "title_en": "Checking the data received",
+  "fr": "L'appareil vérifie-t-il les données reçues de l'extérieur avant de s'en servir ?",
+  "en": "Does the device check data coming from outside before using them?",
+  "annex_a": [
+   "A.8.26",
+   "A.8.28"
+  ],
+  "cra": [
+   "I.2.f",
+   "I.2.k"
+  ]
+ },
+ "GEC-7": {
+  "parts": [
+   "2"
+  ],
+  "title_fr": "Capteurs décrits",
+  "title_en": "Sensors described",
+  "fr": "La documentation remise à l'utilisateur dit-elle quels capteurs (micro, caméra, position) l'appareil contient ?",
+  "en": "Do the user documents say which sensors (microphone, camera, location) the device has?",
+  "annex_a": [
+   "A.5.34",
+   "A.8.9"
+  ],
+  "cra": [
+   "I.2.g",
+   "I.2.j"
+  ]
+ },
+ "GEC-8": {
+  "parts": [
+   "3"
+  ],
+  "title_fr": "Appareil et logiciel intègres",
+  "title_en": "Genuine device and software",
+  "fr": "L'appareil détecte-t-il au démarrage un logiciel modifié sans autorisation ?",
+  "en": "Does the device detect at start-up software changed without authorisation?",
+  "annex_a": [
+   "A.8.19",
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.f",
+   "I.2.k"
+  ]
+ },
+ "CRY-1": {
+  "parts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "title_fr": "Cryptographie reconnue",
+  "title_en": "Recognised cryptography",
+  "fr": "Les algorithmes et protocoles suivent-ils les bonnes pratiques actuelles ?",
+  "en": "Do algorithms and protocols follow current good practice?",
+  "annex_a": [
+   "A.8.24"
+  ],
+  "cra": [
+   "I.2.e",
+   "I.2.f"
+  ]
+ }
+}

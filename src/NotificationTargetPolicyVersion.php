@@ -31,6 +31,7 @@ use User;
 class NotificationTargetPolicyVersion extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     /** Identifiants des cibles propres (hors plage des constantes de Notification). */
     public const APPROVERS_TARGET = 1220;
@@ -57,6 +58,7 @@ class NotificationTargetPolicyVersion extends NotificationTarget
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addChannelRecipient($data);
         $versionId = (int) ($this->obj->fields['id'] ?? 0);
         $users = [];
         switch ((int) ($data['items_id'] ?? 0)) {
@@ -90,6 +92,15 @@ class NotificationTargetPolicyVersion extends NotificationTarget
                 'language' => (string) ($user->fields['language'] ?? ''),
             ]);
         }
+    }
+
+    /** Issue #1906 : le canal d'équipe n'a pas de compte GLPI, il suit ses propres règles. */
+    #[Override]
+    public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
+    {
+        return $this->isChannelRecipient($infos)
+            ? $this->channelAccepts((string) $event)
+            : parent::validateSendTo($event, $infos, $notify_me, $emitter);
     }
 
     #[Override]

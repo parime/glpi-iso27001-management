@@ -1,0 +1,52 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1897 : alertes de crise d'une cellule de crise, d'un exercice (salle de crise) ou d'un plan de
+   continuité (onglet). Voir GlpiPlugin\Grcmanager\CrisisAlert::panel(). #}
+<div id="grc-crisis-alerts">
+   <p class="text-secondary">{{ __('Call the crisis team by GLPI e-mail and follow who has confirmed. A person who stays silent or is unavailable is replaced by their deputy.', 'grcmanager') }}</p>
+   {% if crisis_alerts.alerts is empty %}
+      <p>{{ __('No alert launched yet.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead><tr><th>{{ __('Launched on', 'grcmanager') }}</th><th>{{ __('Subject', 'grcmanager') }}</th><th>{{ __('Confirmed', 'grcmanager') }}</th><th>{{ __('Mobilisation time', 'grcmanager') }}</th><th>{{ __('State', 'grcmanager') }}</th></tr></thead>
+            <tbody>
+               {% for a in crisis_alerts.alerts %}
+                  <tr>
+                     <td class="text-nowrap">{{ a.started|formatted_datetime }}<div class="small text-secondary">{{ a.author }}</div></td>
+                     <td>
+                        {% if a.exercise %}<span class="badge bg-warning-subtle text-warning-emphasis me-1">{{ __('EXERCISE', 'grcmanager') }}</span>{% endif %}
+                        <a href="{{ a.url }}">{{ a.subject }}</a>
+                     </td>
+                     <td class="text-nowrap">{{ a.confirmed }} / {{ a.people }}</td>
+                     <td class="text-nowrap">{{ a.mobilisation is null ? '-' : __('%d min', 'grcmanager')|format(a.mobilisation) }}</td>
+                     <td>
+                        {% if a.open %}
+                           <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ __('In progress', 'grcmanager') }}</span>
+                        {% else %}
+                           <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-flag-check me-1" aria-hidden="true"></i>{{ __('Ended', 'grcmanager') }}</span>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+   {% if crisis_alerts.prepare_url %}
+      <a href="{{ crisis_alerts.prepare_url }}" class="btn btn-danger mt-2" id="grc-crisis-alert-prepare"><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ __('Prepare an alert', 'grcmanager') }}</a>
+      <div class="form-hint">{{ __('Nothing is sent before you check the message and the people, then confirm.', 'grcmanager') }}</div>
+   {% endif %}
+</div>

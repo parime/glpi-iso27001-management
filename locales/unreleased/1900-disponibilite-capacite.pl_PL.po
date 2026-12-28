@@ -1,0 +1,523 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%1$s used out of %2$s %3$s (%4$s) on %5$s. Alert threshold: %6$d%%."
+msgstr "Wykorzystano %1$s z %2$s %3$s (%4$s), stan na %5$s. Próg alertu: %6$d%%."
+
+msgid "%d resource"
+msgid_plural "%d resources"
+msgstr[0] "%d zasób"
+msgstr[1] "%d zasoby"
+msgstr[2] "%d zasobów"
+
+msgid "(in progress)"
+msgstr "(w toku)"
+
+msgid "1. Target and service hours"
+msgstr "1. Cel i godziny świadczenia usługi"
+
+msgid "2. Availability by month"
+msgstr "2. Dostępność według miesięcy"
+
+msgid "3. Outages"
+msgstr "3. Przerwy"
+
+msgid "4. Capacity plan"
+msgstr "4. Plan pojemności"
+
+msgid "A measure is too old after (months)"
+msgstr "Pomiar jest zbyt stary po (miesiącach)"
+
+msgid "A month is unknown until someone confirms it: no recorded outage does not prove that there was none."
+msgstr "Miesiąc jest nieznany, dopóki ktoś go nie potwierdzi: brak zarejestrowanych przerw nie dowodzi, że ich nie było."
+
+msgid "A service is a GLPI appliance. Its target, its outages and its capacity plan are in the \"Availability and capacity\" tab of the appliance."
+msgstr "Usługa to aplikacja GLPI. Jej cel, przerwy i plan pojemności znajdują się na karcie „Dostępność i pojemność” aplikacji."
+
+msgid "Action expected on"
+msgstr "Działanie oczekiwane dnia"
+
+msgid "Action to plan"
+msgstr "Działanie do zaplanowania"
+
+msgid "Add a resource"
+msgstr "Dodaj zasób"
+
+msgid "Add this measure"
+msgstr "Dodaj ten pomiar"
+
+msgid "Agreed service time"
+msgstr "Uzgodniony czas usługi"
+
+msgid "Agreed service time: the service hours of the month, minus the planned outages that fall in them."
+msgstr "Uzgodniony czas usługi: godziny świadczenia usługi w miesiącu pomniejszone o przypadające na nie planowane przerwy."
+
+msgid "Alert threshold (%)"
+msgstr "Próg alertu (%)"
+
+msgid "Alert threshold reached"
+msgstr "Próg alertu osiągnięty"
+
+msgid "Alert when saturation is expected within (months)"
+msgstr "Ostrzegaj, gdy nasycenie jest przewidywane w ciągu (miesięcy)"
+
+msgid "All day, every day (24/7)"
+msgstr "Całą dobę, każdego dnia (24/7)"
+
+msgid "An outage longer than two years is not accepted: check the dates."
+msgstr "Przerwa dłuższa niż dwa lata nie jest akceptowana: sprawdź daty."
+
+msgid "An outage outside the service hours does not count. Overlapping outages count once."
+msgstr "Przerwa poza godzinami świadczenia usługi nie jest liczona. Nakładające się przerwy liczą się jeden raz."
+
+msgid "Availability (%)"
+msgstr "Dostępność (%)"
+
+msgid "Availability = (agreed service time - unplanned outages) / agreed service time x 100"
+msgstr "Dostępność = (uzgodniony czas usługi - nieplanowane przerwy) / uzgodniony czas usługi x 100"
+
+msgid "Availability and capacity"
+msgstr "Dostępność i pojemność"
+
+msgid "Availability and capacity of the services"
+msgstr "Dostępność i pojemność usług"
+
+msgid "Availability in %s"
+msgstr "Dostępność w miesiącu %s"
+
+msgid "Availability of %1$s confirmed: %2$s"
+msgstr "Dostępność za %1$s potwierdzona: %2$s"
+
+msgid "Availability target (%)"
+msgstr "Cel dostępności (%)"
+
+msgid "Availability target: %s"
+msgstr "Cel dostępności: %s"
+
+msgid "Available capacity"
+msgstr "Dostępna pojemność"
+
+msgid "Better than the previous confirmed month"
+msgstr "Lepiej niż w poprzednim potwierdzonym miesiącu"
+
+msgid "Budget"
+msgstr "Budżet"
+
+msgid "Capacity"
+msgstr "Pojemność"
+
+msgid "Capacity plan of a service to review"
+msgstr "Plan pojemności usługi do przeglądu"
+
+msgid "Capacity plan reviewed: %s"
+msgstr "Plan pojemności przejrzany: %s"
+
+msgid "Capacity plan, %1$s: %2$s used out of %3$s"
+msgstr "Plan pojemności, %1$s: wykorzystano %2$s z %3$s"
+
+msgid "Capacity plan, %1$s: measure of %2$s deleted"
+msgstr "Plan pojemności, %1$s: usunięto pomiar z %2$s"
+
+msgid "Capacity plan, resource deleted: %s"
+msgstr "Plan pojemności, usunięto zasób: %s"
+
+msgid "Capacity plan, resource saved: %s"
+msgstr "Plan pojemności, zapisano zasób: %s"
+
+msgid "Capacity plans to review"
+msgstr "Plany pojemności do przeglądu"
+
+msgid "Capacity reached"
+msgstr "Pojemność osiągnięta"
+
+msgid "Capacity: %1$s %2$s. No measure yet."
+msgstr "Pojemność: %1$s %2$s. Brak pomiarów."
+
+msgid "Cause or reason"
+msgstr "Przyczyna lub powód"
+
+msgid "Change of this appliance"
+msgstr "Zmiana tej aplikacji"
+
+msgid "Choose a calendar of the entity of the service."
+msgstr "Wybierz kalendarz jednostki, do której należy usługa."
+
+msgid "Choose a change linked to this appliance that you can view, and an existing person."
+msgstr "Wybierz widoczną dla Ciebie zmianę powiązaną z tą aplikacją oraz istniejącą osobę."
+
+msgid "Choose a license of the entity of the service that you can view."
+msgstr "Wybierz widoczną dla Ciebie licencję jednostki, do której należy usługa."
+
+msgid "Choose a ticket or a change linked to this appliance that you can view."
+msgstr "Wybierz zgłoszenie lub zmianę powiązaną z tą aplikacją i widoczną dla Ciebie."
+
+msgid "Computing power and memory"
+msgstr "Moc obliczeniowa i pamięć"
+
+msgid "Conclusion of the review"
+msgstr "Wniosek z przeglądu"
+
+msgid "Confirmed by %1$s on %2$s"
+msgstr "Potwierdzone przez: %1$s, %2$s"
+
+msgid "Current calendar, not visible to you"
+msgstr "Bieżący kalendarz, niewidoczny dla Ciebie"
+
+msgid "Default alert threshold of a resource (%)"
+msgstr "Domyślny próg alertu zasobu (%)"
+
+msgid "Default time between two reviews of the plan (months)"
+msgstr "Domyślny odstęp między dwoma przeglądami planu (miesiące)"
+
+msgid "Default values of the \"Availability and capacity\" tab of the appliances. A change here never rewrites a month already confirmed."
+msgstr "Wartości domyślne karty „Dostępność i pojemność” aplikacji. Zmiana w tym miejscu nigdy nie zmienia już potwierdzonego miesiąca."
+
+msgid "Delete the measure of %s"
+msgstr "Usuń pomiar z %s"
+
+msgid "Delete the resource and its measures"
+msgstr "Usuń zasób i jego pomiary"
+
+msgid "Edit the resource and the planned action"
+msgstr "Edytuj zasób i planowane działanie"
+
+msgid "End (empty: in progress)"
+msgstr "Koniec (puste: w toku)"
+
+msgid "Enter the availability read in a monitoring tool"
+msgstr "Wprowadź dostępność odczytaną w narzędziu monitorującym"
+
+msgid "Expected demand"
+msgstr "Oczekiwane zapotrzebowanie"
+
+msgid "Expected saturation: %s"
+msgstr "Przewidywane nasycenie: %s"
+
+msgid "Expected saturation: the trend line of the measures of the last twelve months, extended to the available capacity. It needs at least 3 measures over at least 30 days."
+msgstr "Przewidywane nasycenie: linia trendu pomiarów z ostatnich dwunastu miesięcy, przedłużona do dostępnej pojemności. Potrzebne są co najmniej 3 pomiary w okresie co najmniej 30 dni."
+
+msgid "Follows one service, that is this appliance: its availability target, its outages, the availability of each month and the resources it needs to keep working."
+msgstr "Śledzi usługę, czyli tę aplikację: jej cel dostępności, przerwy, dostępność w każdym miesiącu oraz zasoby potrzebne do dalszego działania."
+
+msgid "For example: mailbox storage"
+msgstr "Na przykład: przestrzeń skrzynek pocztowych"
+
+msgid "GLPI calendar: its time ranges are the service hours and its close times are excluded."
+msgstr "Kalendarz GLPI: jego przedziały czasu to godziny świadczenia usługi, a okresy zamknięcia są wyłączone."
+
+msgid "GLPI license to read"
+msgstr "Licencja GLPI do odczytania"
+
+msgid "Gap: %s"
+msgstr "Różnica: %s"
+
+msgid "Give the available capacity: a number above 0."
+msgstr "Podaj dostępną pojemność: liczbę większą od 0."
+
+msgid "Give the date of the measure, today at the latest."
+msgstr "Podaj datę pomiaru, najpóźniej dzisiejszą."
+
+msgid "Give the end of the planned outage."
+msgstr "Podaj koniec planowanej przerwy."
+
+msgid "Give the quantity used: a number, 0 or more."
+msgstr "Podaj wykorzystaną ilość: liczbę, 0 lub więcej."
+
+msgid "Give the resource a name."
+msgstr "Nadaj zasobowi nazwę."
+
+msgid "Give the start of the outage, or choose a ticket to use its dates."
+msgstr "Podaj początek przerwy lub wybierz zgłoszenie, aby użyć jego dat."
+
+msgid "Growth, seasonal peaks, projects to come"
+msgstr "Wzrost, szczyty sezonowe, nadchodzące projekty"
+
+msgid "How availability is measured"
+msgstr "Jak mierzona jest dostępność"
+
+msgid "I confirm that the outages of this month are all recorded."
+msgstr "Potwierdzam, że wszystkie przerwy z tego miesiąca są zarejestrowane."
+
+msgid "ISO/IEC 20000-1, clauses 8.4.3 and 8.7.1"
+msgstr "ISO/IEC 20000-1, punkty 8.4.3 i 8.7.1"
+
+msgid "Incident ticket of this appliance"
+msgstr "Zgłoszenie incydentu tej aplikacji"
+
+msgid "Its number of seats becomes the capacity when the capacity is empty."
+msgstr "Jej liczba stanowisk staje się pojemnością, gdy pole pojemności jest puste."
+
+msgid "Last measure too old"
+msgstr "Ostatni pomiar zbyt stary"
+
+msgid "Last readings of Uptime Kuma for this service, to help you (not a calendar month):"
+msgstr "Ostatnie odczyty Uptime Kuma dla tej usługi, jako pomoc (nie jest to miesiąc kalendarzowy):"
+
+msgid "Last review of the plan"
+msgstr "Ostatni przegląd planu"
+
+msgid "Last review on %1$s by %2$s. Next one: %3$s."
+msgstr "Ostatni przegląd %1$s, przeprowadzony przez: %2$s. Następny: %3$s."
+
+msgid "Latest measures"
+msgstr "Ostatnie pomiary"
+
+msgid "Leave empty to measure without a target."
+msgstr "Pozostaw puste, aby mierzyć bez celu."
+
+msgid "Leave the dates empty to use the opening and resolution dates of the ticket. Changing an outage of a confirmed month asks to confirm this month again."
+msgstr "Pozostaw daty puste, aby użyć dat otwarcia i rozwiązania zgłoszenia. Zmiana przerwy z potwierdzonego miesiąca wymaga ponownego potwierdzenia tego miesiąca."
+
+msgid "Linked item that you cannot view"
+msgstr "Powiązany element, którego nie możesz zobaczyć"
+
+msgid "Measure deleted."
+msgstr "Pomiar usunięty."
+
+msgid "Measure saved."
+msgstr "Pomiar zapisany."
+
+msgid "Measured, no target"
+msgstr "Zmierzona, bez celu"
+
+msgid "Month confirmed."
+msgstr "Miesiąc potwierdzony."
+
+msgid "Month in progress"
+msgstr "Miesiąc w toku"
+
+msgid "Months shown in the tab"
+msgstr "Miesiące wyświetlane na karcie"
+
+msgid "Network bandwidth"
+msgstr "Przepustowość sieci"
+
+msgid "No availability target is defined for this service yet."
+msgstr "Dla tej usługi nie określono jeszcze celu dostępności."
+
+msgid "No outage recorded."
+msgstr "Brak zarejestrowanych przerw."
+
+msgid "No resource followed"
+msgstr "Brak śledzonych zasobów"
+
+msgid "No resource in the capacity plan yet."
+msgstr "Brak zasobów w planie pojemności."
+
+msgid "No saturation expected within five years."
+msgstr "Nie przewiduje się nasycenia w ciągu pięciu lat."
+
+msgid "No service hours"
+msgstr "Brak godzin świadczenia usługi"
+
+msgid "No service is followed yet: open an appliance and set its availability target."
+msgstr "Żadna usługa nie jest jeszcze śledzona: otwórz aplikację i ustal jej cel dostępności."
+
+msgid "Not enough measures to estimate a date."
+msgstr "Za mało pomiarów, aby oszacować datę."
+
+msgid "Only a finished month of the last two years can be confirmed."
+msgstr "Można potwierdzić tylko zakończony miesiąc z ostatnich dwóch lat."
+
+msgid "Only a planned outage can be in the future."
+msgstr "Tylko planowana przerwa może być w przyszłości."
+
+msgid "Open the appliances"
+msgstr "Otwórz aplikacje"
+
+msgid "Other resource"
+msgstr "Inny zasób"
+
+msgid "Outage deleted."
+msgstr "Przerwa usunięta."
+
+msgid "Outage of %s deleted"
+msgstr "Usunięto przerwę z %s"
+
+msgid "Outage recorded, from %1$s to %2$s"
+msgstr "Zarejestrowano przerwę, od %1$s do %2$s"
+
+msgid "Outage saved."
+msgstr "Przerwa zapisana."
+
+msgid "Outages complete: confirm"
+msgstr "Przerwy kompletne: potwierdź"
+
+msgid "People (support team, skills)"
+msgstr "Osoby (zespół wsparcia, kompetencje)"
+
+msgid "Person in charge of the action"
+msgstr "Osoba odpowiedzialna za działanie"
+
+msgid "Person in charge of the service"
+msgstr "Osoba odpowiedzialna za usługę"
+
+msgid "Planned action"
+msgstr "Planowane działanie"
+
+msgid "Planned outage, announced in advance"
+msgstr "Planowana przerwa, zapowiedziana z wyprzedzeniem"
+
+msgid "Planned outages"
+msgstr "Planowane przerwy"
+
+msgid "Quantity used"
+msgstr "Wykorzystana ilość"
+
+msgid "Read in: %s"
+msgstr "Odczytano w: %s"
+
+msgid "Read the GLPI license now"
+msgstr "Odczytaj teraz licencję GLPI"
+
+msgid "Record an outage"
+msgstr "Zarejestruj przerwę"
+
+msgid "Record the review today"
+msgstr "Zarejestruj dzisiejszy przegląd"
+
+msgid "Resource deleted."
+msgstr "Zasób usunięty."
+
+msgid "Resource saved."
+msgstr "Zasób zapisany."
+
+msgid "Resources close to saturation"
+msgstr "Zasoby bliskie nasycenia"
+
+msgid "Resources in the capacity plans"
+msgstr "Zasoby w planach pojemności"
+
+msgid "Resources without a recent measure"
+msgstr "Zasoby bez aktualnego pomiaru"
+
+msgid "Review of the plan"
+msgstr "Przegląd planu"
+
+msgid "Review the capacity plan every (months)"
+msgstr "Przegląd planu pojemności co (miesiące)"
+
+msgid "Save the target and the service hours first."
+msgstr "Najpierw zapisz cel i godziny świadczenia usługi."
+
+msgid "Save this first part: the outages, the monthly availability and the capacity plan then appear here."
+msgstr "Zapisz tę pierwszą część: przerwy, dostępność miesięczna i plan pojemności pojawią się następnie tutaj."
+
+msgid "Say where the value comes from: tool and report."
+msgstr "Podaj, skąd pochodzi wartość: narzędzie i raport."
+
+msgid "Service availability management"
+msgstr "Zarządzanie dostępnością usług"
+
+msgid "Service hours"
+msgstr "Godziny świadczenia usługi"
+
+msgid "Service resources close to saturation"
+msgstr "Zasoby usług bliskie nasycenia"
+
+msgid "Services below their availability target"
+msgstr "Usługi poniżej celu dostępności"
+
+msgid "Services followed"
+msgstr "Śledzone usługi"
+
+msgid "Services that met their target last month"
+msgstr "Usługi, które osiągnęły cel w ubiegłym miesiącu"
+
+msgid "Services with an unknown last month"
+msgstr "Usługi z nieznanym ostatnim miesiącem"
+
+msgid "Set the target and the service hours once. Record the outages, planned or not, and confirm each finished month: a month that nobody confirmed stays unknown. For the capacity, list the resources, enter their use regularly, plan an action before saturation and review the plan."
+msgstr "Ustal raz cel i godziny świadczenia usługi. Rejestruj przerwy, planowane i nieplanowane, i potwierdzaj każdy zakończony miesiąc: miesiąc, którego nikt nie potwierdził, pozostaje nieznany. W przypadku pojemności wypisz zasoby, regularnie wprowadzaj ich wykorzystanie, zaplanuj działanie przed nasyceniem i przeglądaj plan."
+
+msgid "Storage"
+msgstr "Przestrzeń dyskowa"
+
+msgid "Sufficient"
+msgstr "Wystarczająca"
+
+msgid "Target and service hours saved."
+msgstr "Cel i godziny świadczenia usługi zapisane."
+
+msgid "Target proposed for a new service (%)"
+msgstr "Cel proponowany dla nowej usługi (%)"
+
+msgid "The availability is a percentage from 0 to 100, for example 99.95."
+msgstr "Dostępność jest wartością procentową od 0 do 100, na przykład 99,95."
+
+msgid "The capacity is already reached."
+msgstr "Pojemność jest już osiągnięta."
+
+msgid "The changes could not be saved."
+msgstr "Nie udało się zapisać zmian."
+
+msgid "The date is not valid."
+msgstr "Data jest nieprawidłowa."
+
+msgid "The end of the outage is not a valid date."
+msgstr "Koniec przerwy nie jest prawidłową datą."
+
+msgid "The outage must end after it starts."
+msgstr "Przerwa musi zakończyć się po rozpoczęciu."
+
+msgid "The target is a percentage above 0 and up to 100, for example 99.5."
+msgstr "Cel jest wartością procentową powyżej 0 i do 100, na przykład 99,5."
+
+msgid "This license cannot be read, or its number of seats is unlimited."
+msgstr "Tej licencji nie można odczytać lub jej liczba stanowisk jest nieograniczona."
+
+msgid "This line does not exist any more."
+msgstr "Ten wiersz już nie istnieje."
+
+msgid "This person does not exist."
+msgstr "Ta osoba nie istnieje."
+
+msgid "This plan has never been reviewed."
+msgstr "Ten plan nigdy nie był przeglądany."
+
+msgid "To confirm again"
+msgstr "Do ponownego potwierdzenia"
+
+msgid "Tool and report"
+msgstr "Narzędzie i raport"
+
+msgid "Unplanned"
+msgstr "Nieplanowana"
+
+msgid "Unplanned outages"
+msgstr "Nieplanowane przerwy"
+
+msgid "Use is stable or going down: no saturation expected."
+msgstr "Wykorzystanie jest stabilne lub spada: nie przewiduje się nasycenia."
+
+msgid "Worse than the previous confirmed month"
+msgstr "Gorzej niż w poprzednim potwierdzonym miesiącu"
+
+msgid "Write the conclusion of the review."
+msgstr "Napisz wniosek z przeglądu."
+
+msgid "at most %s"
+msgstr "co najwyżej %s"
+
+msgid "close to saturation: %d"
+msgstr "bliskie nasycenia: %d"
+
+msgid "last %d day"
+msgid_plural "last %d days"
+msgstr[0] "ostatni %d dzień"
+msgstr[1] "ostatnie %d dni"
+msgstr[2] "ostatnich %d dni"
+
+msgid "no service hours"
+msgstr "brak godzin świadczenia usługi"
+
+msgid "none"
+msgstr "brak"
+
+msgid "read in GLPI"
+msgstr "odczytano w GLPI"
+
+msgid "without a recent measure: %d"
+msgstr "bez aktualnego pomiaru: %d"

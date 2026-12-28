@@ -1,0 +1,38 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1890 : preuve de la mesure A.5.31, avancement des obligations AI Act de chaque système d'IA à haut
+   risque. Reçoit « evidence » (AiSystemObligation::evidence()). #}
+<p class="text-muted mb-2">{{ __('Status given by the people in charge of each system. These are facts, not an opinion on compliance.', 'grcmanager') }}</p>
+<div class="table-responsive">
+   <table class="table table-sm table-vcenter mb-2" id="grc-ai-obligation-evidence">
+      <thead>
+         <tr>
+            <th scope="col">{{ __('AI system', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Obligations done', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Overdue', 'grcmanager') }}</th>
+         </tr>
+      </thead>
+      <tbody>
+         {% for row in evidence.rows %}
+            <tr>
+               <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+               <td>{% if row.rate is null %}-{% else %}{{ row.done }} / {{ row.applicable }} ({{ row.rate }} %){% endif %}</td>
+               <td>{{ row.overdue }}</td>
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+</div>
+<span class="small text-muted">{{ __('Computed on %s', 'grcmanager')|format(evidence.date) }}</span>

@@ -30,6 +30,7 @@ use UserEmail;
 class NotificationTargetEvidence extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     // Hors de la plage des cibles du cœur (1 = administrateur global) : sinon GLPI envoie à
     // l'administrateur et n'appelle jamais addSpecificTargets() (revue de sécurité 2.11.0).
@@ -52,6 +53,7 @@ class NotificationTargetEvidence extends NotificationTarget
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addChannelRecipient($data);
         if ((int) ($data['items_id'] ?? 0) !== self::TARGET_RESPONSIBLE) {
             return;
         }
@@ -75,6 +77,15 @@ class NotificationTargetEvidence extends NotificationTarget
             'email'    => $email,
             'users_id' => $usersId,
         ]);
+    }
+
+    /** Issue #1906 : le canal d'équipe n'a pas de compte GLPI, il suit ses propres règles. */
+    #[Override]
+    public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
+    {
+        return $this->isChannelRecipient($infos)
+            ? $this->channelAccepts((string) $event)
+            : parent::validateSendTo($event, $infos, $notify_me, $emitter);
     }
 
     #[Override]

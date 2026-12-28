@@ -223,6 +223,12 @@ final class FrameworkConfig
                     . 'to the AI risks, impact assessments and suppliers. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1878 : méthode d'appréciation des risques IA, grille par système.
+            FrameworkSelection::ISO23894     => __(
+                'AI risk management: opens the AI systems register and, for each system, a grid that links the risks '
+                    . 'of the register to what can cause them and what they can affect. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::PCI_DSS      => __(
                 'Payment cards: the twelve PCI DSS requirements, their references on the controls and links to '
                     . 'network flows, vulnerabilities and access reviews. Disabled by default.',
@@ -245,9 +251,28 @@ final class FrameworkConfig
                     . 'VEX, and the deadlines. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1879 : équipements radio, évalués sur les produits du registre CRA.
+            FrameworkSelection::EN18031      => __(
+                'Connected radio equipment (Wi-Fi, Bluetooth, mobile network...), for its makers: essential '
+                    . 'requirements of the RED directive and EN 18031 standards, assessed product by product in the '
+                    . 'register of CRA products. Requires the Cyber Resilience Act. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::HDS          => __(
                 'French health data hosting certification (HDS v2.0): requirements on the ISMS, the customer '
                     . 'contract and data sovereignty, references on the controls. Disabled by default.',
+                'grcmanager'
+            ),
+            // Issue #1883 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::CARE         => __(
+                'French cybersecurity programme for hospitals and clinics (CaRE): a register of the prerequisites '
+                    . 'and objectives, for the GLPI entities whose domains are chosen below. Disabled by default.',
+                'grcmanager'
+            ),
+            // Issue #1870 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::TISAX        => __(
+                'Automotive industry (VDA ISA questionnaire of the TISAX assessments): a register with one record per '
+                    . 'question, for the GLPI entities and modules chosen below. Disabled by default.',
                 'grcmanager'
             ),
             // Issue #703 : registre propre, par entité GLPI, sans passer par l'Annexe A.
@@ -279,6 +304,13 @@ final class FrameworkConfig
                     . 'per requirement, per GLPI entity classified below. Requires NIS2.',
                 'grcmanager'
             ),
+            // Issue #1874 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::ENS_ES       => __(
+                'Spanish public sector and its suppliers (Esquema Nacional de Seguridad, Royal Decree 311/2022): a '
+                    . 'register with one record per Annex II measure, for the GLPI entities whose security '
+                    . 'dimensions are rated below. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #617 : règlement d'exécution de NIS2, fournisseurs de services numériques.
             FrameworkSelection::NIS2_2690    => __(
                 'Digital service providers under NIS2 (cloud, data centres, managed services, DNS, trust '
@@ -306,6 +338,12 @@ final class FrameworkConfig
                     . 'Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1877 : registre propre, par entité, et indicateurs lus dans le module des incidents.
+            FrameworkSelection::ISO27035     => __(
+                'Management of security incidents: one register per GLPI entity chosen below, from getting ready to '
+                    . 'drawing lessons, with figures read from the security incidents. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #1810 : services IT, preuves tirées des objets ITIL de GLPI.
             FrameworkSelection::ISO20000     => __(
                 'IT service management (SMS): ISO/IEC 20000-1 requirements by process, evidence computed from the '
@@ -313,11 +351,37 @@ final class FrameworkConfig
                     . 'audits, reviews and nonconformities. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1871 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::IEC62443     => __(
+                'Industrial systems (workshops, energy, water): a register with one record per requirement of the '
+                    . 'site programme and of the systems, for the GLPI entities chosen below. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #1813 : SecNumCloud, prestataire ou client.
             FrameworkSelection::SECNUMCLOUD  => __(
                 'Cloud services qualified by ANSSI: either all the SecNumCloud requirements (cloud provider) or the '
                     . 'points to check at a qualified provider (customer), with the protection against non-European '
                     . 'laws. Requires ISO 27001. Disabled by default.',
+                'grcmanager'
+            ),
+            // Issue #1872 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::BSI_C5       => __(
+                'Cloud services on the German market (BSI criteria catalogue): a register with one record per '
+                    . 'criterion, for the GLPI entities that provide or use cloud services, chosen below. '
+                    . 'Disabled by default.',
+                'grcmanager'
+            ),
+            // Issue #1882 : registre propre, par dossier d'homologation, sans passer par l'Annexe A.
+            FrameworkSelection::II901        => __(
+                'French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) systems: a register '
+                    . 'of the rules for each accredited system. Never enter Restricted information in a GLPI '
+                    . 'instance that is not itself accredited for it. Disabled by default.',
+                'grcmanager'
+            ),
+            // Issue #1876 : registre propre, par entité, et étapes suivies sur la fiche des fournisseurs.
+            FrameworkSelection::ISO27036     => __(
+                'Security of supplier relationships: one register per GLPI entity chosen below, and the steps of the '
+                    . 'relationship followed on each supplier, next to what GRC already records. Disabled by default.',
                 'grcmanager'
             ),
             FrameworkSelection::SCF          => __(

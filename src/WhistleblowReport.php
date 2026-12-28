@@ -451,6 +451,7 @@ class WhistleblowReport extends WhistleblowReportBase
             'date'        => date('Y-m-d H:i:s'),
         ];
         $incident = new PluginGrcmanagerSecurityIncident();
+        $incident->channelRestricted = true;
         if (!$incident->can(-1, CREATE, $input)) {
             return 0;
         }
@@ -489,6 +490,7 @@ class WhistleblowReport extends WhistleblowReportBase
             'status'       => 'identified',
         ];
         $risk = new Risk();
+        $risk->channelRestricted = true;
         if (!$risk->can(-1, CREATE, $input)) {
             return 0;
         }
