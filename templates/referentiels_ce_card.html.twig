@@ -16,7 +16,7 @@
 {# Issue #1884 : Cyber Essentials sur la page Référentiels. Variable : ce (CeRequirement::referentialCard()). #}
 <div class="card mb-3 grcmanager-controls" id="grcmanager-ce-body">
   <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-    <h2 class="card-title mb-0"><i class="ti ti-shield-half-filled me-1" aria-hidden="true"></i>{{ __('Cyber Essentials: basic technical protections (United Kingdom)', 'grcmanager') }}</h2>
+    <h2 class="card-title mb-0"><i class="ti ti-shield-half me-1" aria-hidden="true"></i>{{ __('Cyber Essentials: basic technical protections (United Kingdom)', 'grcmanager') }}</h2>
     {% if ce.has_register %}
       <a class="btn btn-primary btn-sm" href="{{ ce.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the Cyber Essentials register', 'grcmanager') }}</a>
     {% elseif ce.can_configure %}

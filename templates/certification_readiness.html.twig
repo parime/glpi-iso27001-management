@@ -202,7 +202,7 @@
             {% for step in phase.steps %}
                <div class="list-group-item grc-readiness-step {{ step.next ? 'border-start border-primary border-3' }}" id="grc-step-{{ step.key }}" data-step="{{ step.key }}" data-status="{{ step.status }}" data-deadline="{{ step.deadline_state }}">
                   <div class="d-flex flex-wrap align-items-center gap-2">
-                     <span class="avatar avatar-sm rounded-circle {{ step.style.class }} fw-bold">{{ step.number }}</span>
+                     <span class="avatar flex-shrink-0 avatar-sm rounded-circle {{ step.style.class }} fw-bold">{{ step.number }}</span>
                      <i class="ti {{ step.icon }} text-muted"></i>
                      <strong>{{ step.title }}</strong>
                      <span class="text-muted small">{{ (iso27001 ? __('ISO 27001 %s', 'grcmanager') : __('Clause %s', 'grcmanager'))|format(step.clauses) }}</span>

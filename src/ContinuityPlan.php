@@ -96,7 +96,7 @@ class ContinuityPlan extends ContinuityPlanBase
 
     public static function getIcon()
     {
-        return 'ti ti-file-shield';
+        return 'ti ti-file-text-shield';
     }
 
     public function maybeRecursive()

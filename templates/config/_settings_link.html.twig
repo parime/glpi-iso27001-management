@@ -17,7 +17,7 @@
    Variables : settings_link (SettingsLink::data()), settings_title (titre du cadre). #}
 <div class="card mb-3 grc-settings-link" id="{{ settings_link.anchor }}">
   <div class="card-body d-flex flex-wrap align-items-center gap-3">
-    <span class="avatar bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-adjustments"></i></span>
+    <span class="avatar flex-shrink-0 bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-adjustments"></i></span>
     <div class="flex-fill">
       <div class="fw-bold">{{ settings_title }}</div>
       <div class="text-muted small">{{ __('These settings are in %s.', 'grcmanager')|format(settings_link.path) }}</div>

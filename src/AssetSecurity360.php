@@ -60,7 +60,7 @@ class AssetSecurity360 extends CommonGLPI
 
     public static function getIcon()
     {
-        return 'ti ti-shield-half-filled';
+        return 'ti ti-shield-half';
     }
 
     public static function canView(): bool

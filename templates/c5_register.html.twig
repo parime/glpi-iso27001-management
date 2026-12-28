@@ -119,7 +119,7 @@
                       {{ include('@grcmanager/_c5_status.html.twig', {line: line}, with_context: false) }}
                       {% if dashboard.can_edit and line.applicable %}
                         <input type="hidden" name="before[{{ line.id }}]" value="{{ line.status }}">
-                        <select class="form-select form-select-sm mt-1" name="statuses[{{ line.id }}]" aria-label="{{ __('Status of criterion %s', 'grcmanager')|format(line.number ~ ' (' ~ line.part_label ~ ')') }}">
+                        <select class="form-select form-select-sm mt-1" style="min-width: 11rem" name="statuses[{{ line.id }}]" aria-label="{{ __('Status of criterion %s', 'grcmanager')|format(line.number ~ ' (' ~ line.part_label ~ ')') }}">
                           {% for value, label in statuses %}
                             <option value="{{ value }}" {{ value == line.status ? 'selected' : '' }}>{{ label }}</option>
                           {% endfor %}

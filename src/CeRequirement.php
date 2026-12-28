@@ -65,7 +65,7 @@ class CeRequirement extends CeRequirementBase
 
     public static function getIcon()
     {
-        return 'ti ti-shield-half-filled';
+        return 'ti ti-shield-half';
     }
 
     public static function getSearchURL($full = true)

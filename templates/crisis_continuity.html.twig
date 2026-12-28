@@ -28,7 +28,7 @@
         <a class="card card-link h-100 text-reset text-decoration-none" href="{{ card.url }}">
           <div class="card-body">
             <div class="d-flex align-items-center gap-2 mb-2">
-              <span class="avatar bg-blue-subtle text-blue-emphasis"><i class="{{ card.icon }}" aria-hidden="true"></i></span>
+              <span class="avatar flex-shrink-0 bg-blue-subtle text-blue-emphasis"><i class="{{ card.icon }}" aria-hidden="true"></i></span>
               <h3 class="card-title mb-0">{{ card.title }}</h3>
               {% if card.count is not null %}
                 <span class="badge bg-secondary-subtle text-secondary-emphasis ms-auto">{{ card.count }}</span>

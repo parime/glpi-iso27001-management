@@ -198,7 +198,7 @@
                   <form method="post" action="{{ action }}" class="row g-2 mt-1">
                      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="kind" value="answer">
-                     <div class="col-md-6"><label class="form-label" for="grc-tc-answer">{{ __('Answer', 'grcmanager') }}</label>
+                     <div class="col-md-6"><label class="form-label" for="grc-tc-answer">{{ __('Answer given', 'grcmanager') }}</label>
                         <select class="form-select" id="grc-tc-answer" name="items_id" required>
                            {% for id, label in answers %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
                         </select></div>

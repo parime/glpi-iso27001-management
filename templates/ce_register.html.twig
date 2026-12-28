@@ -16,7 +16,7 @@
 {# Issue #1884 : registre Cyber Essentials d'une entité. Voir front/cerequirement.php. #}
 <div class="container-fluid">
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-    <h2 class="mb-0"><i class="ti ti-shield-half-filled me-2" aria-hidden="true"></i>{{ __('Cyber Essentials register', 'grcmanager') }}</h2>
+    <h2 class="mb-0"><i class="ti ti-shield-half me-2" aria-hidden="true"></i>{{ __('Cyber Essentials register', 'grcmanager') }}</h2>
     <div class="d-flex flex-wrap gap-2">
       <a class="btn btn-outline-secondary" href="{{ source_url }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Official requirements', 'grcmanager') }}</a>
       <a class="btn btn-outline-secondary" href="{{ assessment_url }}"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Assessment by framework', 'grcmanager') }}</a>
@@ -117,7 +117,7 @@
                       {{ include('@grcmanager/_c5_status.html.twig', {line: line}, with_context: false) }}
                       {% if dashboard.can_edit and line.applicable %}
                         <input type="hidden" name="before[{{ line.id }}]" value="{{ line.status }}">
-                        <select class="form-select form-select-sm mt-1" name="statuses[{{ line.id }}]" aria-label="{{ __('Status of requirement %s', 'grcmanager')|format(line.code) }}">
+                        <select class="form-select form-select-sm mt-1" style="min-width: 11rem" name="statuses[{{ line.id }}]" aria-label="{{ __('Status of requirement %s', 'grcmanager')|format(line.code) }}">
                           {% for value, label in statuses %}
                             <option value="{{ value }}" {{ value == line.status ? 'selected' : '' }}>{{ label }}</option>
                           {% endfor %}

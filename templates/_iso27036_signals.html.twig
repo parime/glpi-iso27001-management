@@ -14,7 +14,7 @@
  #}
 {# Issue #1876 : ce que les registres montrent déjà d'une étape. Variable : signals. #}
 {% for signal in signals %}
-  <div class="small" data-signal="{{ signal.key }}"><i class="ti ti-point-filled text-{{ signal.color }}" aria-hidden="true"></i>{{ signal.label }}</div>
+  <div class="small" data-signal="{{ signal.key }}"><i class="ti ti-point text-{{ signal.color }}" aria-hidden="true"></i>{{ signal.label }}</div>
 {% else %}
   <span class="text-muted small">{{ __('Nothing recorded', 'grcmanager') }}</span>
 {% endfor %}

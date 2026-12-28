@@ -57,7 +57,7 @@
   <div class="list-group">
     {% for m in members %}
       <div class="list-group-item d-flex flex-wrap align-items-center gap-2">
-        <span class="avatar avatar-sm bg-blue-lt"><i class="ti {{ m.role == 'observer' ? 'ti-eye' : 'ti-tool' }}"></i></span>
+        <span class="avatar flex-shrink-0 avatar-sm bg-blue-lt"><i class="ti {{ m.role == 'observer' ? 'ti-eye' : 'ti-tool' }}"></i></span>
         <span class="fw-bold">{{ m.user_name }}</span>
         <span class="badge {{ m.role == 'observer' ? 'bg-secondary-lt' : 'bg-blue-lt' }}">{{ roles[m.role]|default(m.role) }}</span>
         <span class="text-muted small">{{ __('added by %1$s on %2$s', 'grcmanager')|format(m.added_by, m.date_creation|formatted_datetime) }}</span>
