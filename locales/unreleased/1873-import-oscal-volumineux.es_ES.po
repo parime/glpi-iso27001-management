@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Choose a CSV (%1$d MB at most), OSCAL (%2$d MB) or CISO Assistant (%3$d MB) file."
+msgstr "Elija un archivo CSV de %1$d MB como máximo, un archivo OSCAL de %2$d MB como máximo o un archivo CISO Assistant de %3$d MB como máximo."
+
+msgid "File of %1$d MB at most (%2$d MB in YAML), %3$d requirements at most. Parameters quoted in the texts are replaced by their value, or by their label in brackets when the catalog leaves the value to be set."
+msgstr "Archivo de %1$d MB como máximo (%2$d MB en YAML), %3$d requisitos como máximo. Los parámetros citados en los textos se sustituyen por su valor, o por su etiqueta entre corchetes cuando el catálogo deja el valor por fijar."
+
+msgid "The OSCAL file is too large or too complex: %1$d MB at most, %2$d MB in YAML."
+msgstr "El archivo OSCAL es demasiado grande o demasiado complejo: %1$d MB como máximo, %2$d MB en YAML."
+
+msgid "This server only accepts files up to %s: for a larger catalog, ask its administrator to raise upload_max_filesize and post_max_size in the PHP settings."
+msgstr "Este servidor solo acepta archivos de hasta %s: para un catálogo mayor, pida a su administrador que aumente upload_max_filesize y post_max_size en la configuración de PHP."
+
+msgid "This server refuses files larger than %s (upload_max_filesize and post_max_size in PHP)."
+msgstr "Este servidor rechaza los archivos de más de %s: pida a su administrador que aumente upload_max_filesize y post_max_size en la configuración de PHP."

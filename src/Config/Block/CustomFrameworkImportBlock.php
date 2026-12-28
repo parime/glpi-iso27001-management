@@ -30,8 +30,10 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalCatalogImport;
+use GlpiPlugin\Grcmanager\Services\Oscal\OscalDocumentReader;
 use Html;
 use Session;
+use Toolbox;
 
 /**
  * Issue #1047 : création et import des référentiels personnalisés (issue #537), venus de
@@ -53,6 +55,9 @@ use Session;
 final class CustomFrameworkImportBlock extends ConfigBlock
 {
     public const ANCHOR = 'grc-custom-framework-import';
+
+    /** Taille maximale d'un CSV. */
+    private const MAX_CSV_SIZE = 2 * 1024 * 1024;
 
     private const SESSION_KEY = 'grcmanager_customframework_import';
 
@@ -125,6 +130,11 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'max_rows'     => CustomFrameworkCsv::MAX_ROWS,
             'oscal_version' => OscalBuilder::OSCAL_VERSION,
             'ciso_max_mb'  => intdiv(CisoAssistantLibrary::MAX_SIZE, 1024 * 1024),
+            // Issue #1873 : limites d'un catalogue OSCAL, et celle du serveur si elle est plus basse.
+            'oscal_max_mb' => intdiv(OscalDocumentReader::MAX_SIZE, 1024 * 1024),
+            'oscal_max_yaml_mb' => intdiv(OscalDocumentReader::MAX_YAML_SIZE, 1024 * 1024),
+            'server_max'   => Toolbox::getPhpUploadSizeLimit() < OscalDocumentReader::MAX_SIZE
+                ? Toolbox::getSize(Toolbox::getPhpUploadSizeLimit()) : '',
         ]];
     }
 
@@ -171,23 +181,42 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         Session::checkRight(CustomFramework::RIGHTNAME, $target > 0 ? UPDATE : CREATE);
         unset($_SESSION[self::SESSION_KEY]);
         $file = $_FILES['csv_file'] ?? null;
-        // Issue #1811 : jusqu'à 5 Mo pour une bibliothèque CISO Assistant, 2 Mo pour les autres formats.
+        if (is_array($file) && ($file['error'] ?? null) === UPLOAD_ERR_INI_SIZE) {
+            // Issue #1873 : refusé par PHP avant d'arriver ici ; seul l'administrateur du serveur peut agir.
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+                __(
+                    'This server refuses files larger than %s (upload_max_filesize and post_max_size in PHP).',
+                    'grcmanager'
+                ),
+                Toolbox::getSize(Toolbox::getPhpUploadSizeLimit())
+            )), false, ERROR);
+            Html::redirect(self::url($target));
+        }
+        // Issue #1811 : jusqu'à 5 Mo pour une bibliothèque CISO Assistant ; issue #1873 : 16 Mo pour un
+        // catalogue OSCAL (8 Mo en YAML, contrôlé par OscalDocumentReader) ; 2 Mo pour un CSV.
         $uploaded = is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK
-            && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= CisoAssistantLibrary::MAX_SIZE;
+            && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= OscalDocumentReader::MAX_SIZE;
         $content = $uploaded ? (string) file_get_contents((string) $file['tmp_name']) : '';
-        $ciso = $uploaded && CisoAssistantLibrary::looksLikeLibrary($content);
+        $size = strlen($content);
+        $fileName = (string) ($file['name'] ?? '');
+        $ciso = $uploaded && $size <= CisoAssistantLibrary::MAX_SIZE
+            && CisoAssistantLibrary::looksLikeLibrary($content);
+        // Issue #1432 : catalogue OSCAL en JSON, XML ou YAML, reconnu au contenu puis à l'extension.
+        $oscal = $uploaded && !$ciso && OscalCatalogImport::looksLikeOscal($content, $fileName);
         $name = trim((string) ($_POST['name'] ?? ''));
-        if (!$uploaded || (!$ciso && strlen($content) > 2 * 1024 * 1024)) {
-            $message = __(
-                'Choose a CSV, OSCAL or CISO Assistant file of 2 MB at most (5 MB for CISO Assistant).',
-                'grcmanager'
+        if (!$uploaded || (!$ciso && !$oscal && $size > self::MAX_CSV_SIZE)) {
+            $message = sprintf(
+                __(
+                    'Choose a CSV (%1$d MB at most), OSCAL (%2$d MB) or CISO Assistant (%3$d MB) file.',
+                    'grcmanager'
+                ),
+                intdiv(self::MAX_CSV_SIZE, 1024 * 1024),
+                intdiv(OscalDocumentReader::MAX_SIZE, 1024 * 1024),
+                intdiv(CisoAssistantLibrary::MAX_SIZE, 1024 * 1024)
             );
             Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
             Html::redirect(self::url($target));
         }
-        // Issue #1432 : catalogue OSCAL en JSON, XML ou YAML, reconnu au contenu puis à l'extension.
-        $fileName = (string) ($file['name'] ?? '');
-        $oscal = !$ciso && OscalCatalogImport::looksLikeOscal($content, $fileName);
         $version = trim((string) ($_POST['version'] ?? ''));
         $library = null;
         if ($ciso) {

@@ -480,6 +480,12 @@ class CustomFramework extends CustomFrameworkBase
             // Issue #1432 : formats XML et YAML, profils imbriqués.
             OscalDocumentReader::ERROR_INVALID_XML    => __('The file is not valid XML.', 'grcmanager'),
             OscalDocumentReader::ERROR_INVALID_YAML   => __('The file is not valid YAML.', 'grcmanager'),
+            // Issue #1873 : taille et nombre d'éléments bornés.
+            OscalDocumentReader::ERROR_TOO_LARGE      => sprintf(
+                __('The OSCAL file is too large or too complex: %1$d MB at most, %2$d MB in YAML.', 'grcmanager'),
+                intdiv(OscalDocumentReader::MAX_SIZE, 1024 * 1024),
+                intdiv(OscalDocumentReader::MAX_YAML_SIZE, 1024 * 1024)
+            ),
             OscalDocumentReader::ERROR_XML_DOCTYPE    => __(
                 'XML files with a DOCTYPE or entity declaration are refused (protection against external entities).',
                 'grcmanager'
