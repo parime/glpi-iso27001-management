@@ -127,23 +127,12 @@ class CustomFramework extends CustomFrameworkBase
 
     public function cleanDBonPurge()
     {
-        global $DB;
-
-        // Issue #1873 : une seule transaction, comme à l'import (un grand référentiel a mille exigences).
-        $DB->beginTransaction();
-        try {
-            // Issue #1500 : évaluations par entité des exigences, puis les exigences.
-            CustomAssessment::purgeRequirements(array_map(
-                static fn (array $row): int => (int) $row['id'],
-                self::getRequirements($this->getID())
-            ));
-            (new CustomRequirement())->deleteByCriteria(['plugin_grcmanager_customframeworks_id' => $this->getID()]);
-            $DB->commit();
-        } catch (\Throwable $exception) {
-            $DB->rollBack();
-
-            throw $exception;
-        }
+        // Issue #1500 : évaluations par entité des exigences, puis les exigences.
+        CustomAssessment::purgeRequirements(array_map(
+            static fn (array $row): int => (int) $row['id'],
+            self::getRequirements($this->getID())
+        ));
+        (new CustomRequirement())->deleteByCriteria(['plugin_grcmanager_customframeworks_id' => $this->getID()]);
     }
 
     public function post_purgeItem()
@@ -264,6 +253,50 @@ class CustomFramework extends CustomFrameworkBase
     }
 
     /**
+     * Issue #1873 : import confirmé (référentiel créé ou mis à jour, puis ses exigences) dans une seule
+     * transaction. Un grand catalogue ne coûte plus une écriture disque par exigence, et une erreur en
+     * cours de route n'enregistre rien. L'erreur d'origine est toujours celle qui remonte : MySQL a pu
+     * annuler lui-même la transaction (interblocage), et l'annulation échoue alors à son tour.
+     *
+     * @param int $frameworkId référentiel à mettre à jour, 0 pour en créer un
+     * @param array<string, mixed> $info champs du référentiel
+     * @param list<array{line: int, code: string, theme: string, title: string, description: string,
+     *     annex_a: list<string>, oscal_id?: string, oscal_parent?: string, oscal_params?: string,
+     *     levels?: string}> $rows lignes valides du fichier
+     * @return array{id: int, summary: array<string, int>} id 0 : référentiel refusé, rien d'enregistré
+     */
+    public static function import(int $frameworkId, array $info, array $rows): array
+    {
+        global $DB;
+
+        $framework = new self();
+        $DB->beginTransaction();
+        try {
+            if ($frameworkId > 0) {
+                $framework->update(['id' => $frameworkId] + $info);
+            } else {
+                $frameworkId = (int) $framework->add($info);
+            }
+            // Plan recalculé sur l'état présent de la base (une autre saisie a pu passer entre-temps).
+            $plan = $frameworkId > 0
+                ? CustomFrameworkSync::plan(self::getExistingForSync($frameworkId), $rows) : [];
+            self::applyPlan($frameworkId, $plan);
+            $DB->commit();
+        } catch (\Throwable $exception) {
+            try {
+                $DB->rollBack();
+            } catch (\Throwable $rollback) {
+                trigger_error('Import rollback failed: ' . $rollback->getMessage(), E_USER_WARNING);
+            }
+            FrameworkConfig::reset();
+
+            throw $exception;
+        }
+
+        return ['id' => max(0, $frameworkId), 'summary' => CustomFrameworkSync::summary($plan)];
+    }
+
+    /**
      * Applique un plan de CustomFrameworkSync. Le statut et le commentaire ne sont jamais envoyés :
      * ce qui a été saisi reste.
      *
@@ -271,39 +304,27 @@ class CustomFramework extends CustomFrameworkBase
      */
     public static function applyPlan(int $frameworkId, array $plan): void
     {
-        global $DB;
-
         $requirement = new CustomRequirement();
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
-        // Issue #1873 : une seule transaction. Un grand catalogue ne coûte plus une écriture disque par
-        // exigence, et une erreur en cours de route ne laisse pas un référentiel à moitié importé.
-        $DB->beginTransaction();
-        try {
-            foreach ($plan as $step) {
-                switch ($step['action']) {
-                    case CustomFrameworkSync::CREATE:
-                        $requirement->add($step['fields'] + [
-                            'plugin_grcmanager_customframeworks_id' => $frameworkId,
-                            'is_removed'                            => 0,
-                            'status'                                => CustomRequirement::STATUS_NONE,
-                        ]);
-                        break;
-                    case CustomFrameworkSync::UPDATE:
-                    case CustomFrameworkSync::UNCHANGED:
-                    case CustomFrameworkSync::RESTORE:
-                        $requirement->update(['id' => $step['id'], 'is_removed' => 0, 'date_removed' => null]
-                            + $step['fields']);
-                        break;
-                    case CustomFrameworkSync::REMOVE:
-                        $requirement->update(['id' => $step['id'], 'is_removed' => 1, 'date_removed' => $now]);
-                        break;
-                }
+        foreach ($plan as $step) {
+            switch ($step['action']) {
+                case CustomFrameworkSync::CREATE:
+                    $requirement->add($step['fields'] + [
+                        'plugin_grcmanager_customframeworks_id' => $frameworkId,
+                        'is_removed'                            => 0,
+                        'status'                                => CustomRequirement::STATUS_NONE,
+                    ]);
+                    break;
+                case CustomFrameworkSync::UPDATE:
+                case CustomFrameworkSync::UNCHANGED:
+                case CustomFrameworkSync::RESTORE:
+                    $requirement->update(['id' => $step['id'], 'is_removed' => 0, 'date_removed' => null]
+                        + $step['fields']);
+                    break;
+                case CustomFrameworkSync::REMOVE:
+                    $requirement->update(['id' => $step['id'], 'is_removed' => 1, 'date_removed' => $now]);
+                    break;
             }
-            $DB->commit();
-        } catch (\Throwable $exception) {
-            $DB->rollBack();
-
-            throw $exception;
         }
         FrameworkConfig::reset();
     }

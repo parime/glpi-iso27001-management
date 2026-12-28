@@ -131,4 +131,59 @@ final class OscalCatalogImportTest extends GrcmanagerIntegrationTestCase
         $this->assertSame($status, $requirement->fields['status']);
         $this->assertSame(1, self::import($id, $json)[CustomFrameworkSync::UNCHANGED]);
     }
+
+    /** Issue #1873 : une erreur au milieu de l'import n'enregistre rien, et c'est elle qui remonte. */
+    public function testAFailedImportSavesNothing(): void
+    {
+        global $PLUGIN_HOOKS;
+
+        $rows = OscalCatalogImport::parse(self::catalog('Security policy'), CustomFramework::annexACodes())['rows'];
+        $created = CustomFramework::import(0, ['name' => 'PHPUnit OSCAL kept', 'version' => '1'], $rows);
+        $this->assertGreaterThan(0, $created['id']);
+        $this->assertSame(2, $created['summary'][CustomFrameworkSync::CREATE]);
+        $counts = static fn (): array => [
+            countElementsInTable(CustomFramework::getTable()),
+            countElementsInTable(CustomRequirement::getTable()),
+        ];
+        $before = $counts();
+
+        // La première exigence est écrite, la seconde échoue.
+        $changed = OscalCatalogImport::parse(
+            str_replace(['phpu-1', 'phpu-2'], ['phpu-3', 'phpu-4'], self::catalog('Another policy')),
+            CustomFramework::annexACodes()
+        )['rows'];
+        $saved = $PLUGIN_HOOKS['item_add']['grcmanager'][CustomRequirement::class] ?? null;
+        $written = 0;
+        $PLUGIN_HOOKS['item_add']['grcmanager'][CustomRequirement::class] = static function () use (&$written): void {
+            if (++$written === 2) {
+                throw new \LogicException('PHPUnit second requirement');
+            }
+        };
+        try {
+            foreach ([0, $created['id']] as $target) {
+                $written = 0;
+                try {
+                    CustomFramework::import($target, ['name' => 'PHPUnit OSCAL failed', 'version' => '2'], $changed);
+                    $this->fail('import réussi malgré l\'erreur');
+                } catch (\LogicException $exception) {
+                    $this->assertSame('PHPUnit second requirement', $exception->getMessage());
+                }
+                $this->assertSame(2, $written);
+                $this->assertSame($before, $counts());
+            }
+        } finally {
+            if ($saved === null) {
+                unset($PLUGIN_HOOKS['item_add']['grcmanager'][CustomRequirement::class]);
+            } else {
+                $PLUGIN_HOOKS['item_add']['grcmanager'][CustomRequirement::class] = $saved;
+            }
+        }
+        $framework = new CustomFramework();
+        $this->assertTrue($framework->getFromDB($created['id']));
+        $this->assertSame('PHPUnit OSCAL kept', $framework->fields['name']);
+        $this->assertSame('1', $framework->fields['version']);
+        foreach (CustomFramework::getRequirements($created['id']) as $row) {
+            $this->assertSame(0, (int) $row['is_removed']);
+        }
+    }
 }

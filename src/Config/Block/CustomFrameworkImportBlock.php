@@ -316,18 +316,14 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             }
             // Version et source vides : celles déjà enregistrées restent.
             $info = array_filter($info, static fn ($value): bool => $value !== '');
-            $framework->update(['id' => $frameworkId] + $info);
         } else {
             Session::checkRight(CustomFramework::RIGHTNAME, CREATE);
-            $frameworkId = (int) $framework->add(['name' => (string) $pending['name']] + $info);
-            if ($frameworkId <= 0) {
-                Html::redirect(self::url());
-            }
+            $info = ['name' => (string) $pending['name']] + $info;
         }
-        // Plan recalculé sur l'état présent de la base (une autre saisie a pu passer entre-temps).
-        $plan = CustomFrameworkSync::plan(CustomFramework::getExistingForSync($frameworkId), $pending['rows']);
-        CustomFramework::applyPlan($frameworkId, $plan);
-        $summary = CustomFrameworkSync::summary($plan);
+        ['id' => $frameworkId, 'summary' => $summary] = CustomFramework::import($frameworkId, $info, $pending['rows']);
+        if ($frameworkId <= 0) {
+            Html::redirect(self::url());
+        }
         AuditLog::record(
             'custom_framework_import',
             CustomFramework::class,
