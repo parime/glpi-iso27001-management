@@ -176,6 +176,8 @@ final class MenuSectionsTest extends GrcmanagerIntegrationTestCase
     {
         $this->enableEveryFramework();
         $this->testNoSectionHasTooManySubPages();
+        // Réglementations : page principale comprise.
+        $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(RegulationSection::parent()) + 1);
     }
 
     /** Issue #1884 : registres d'un pays en deux groupes, ceux de NIS2 et les autres. */

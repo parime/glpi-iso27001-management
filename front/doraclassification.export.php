@@ -30,7 +30,8 @@ if ($incident === null) {
     throw new AccessDeniedHttpException();
 }
 $report = is_string($_GET['report'] ?? null) ? $_GET['report'] : '';
-if (!DoraIncidentReport::exists($report)) {
+// Rapport inconnu, ou reclassement d'un incident jamais classé majeur.
+if (!DoraClassification::isReportAvailable((int) $incident->getID(), $report)) {
     throw new NotFoundHttpException();
 }
 $format = ($_GET['format'] ?? '') === 'pdf' ? 'pdf' : 'csv';

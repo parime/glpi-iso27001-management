@@ -147,6 +147,30 @@ final class DoraClassificationTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('Coûts revus', $report[0]['justification']);
     }
 
+    /** Le rapport de reclassement suppose une décision « majeur » : ni proposé, ni exportable sans elle. */
+    public function testReclassificationReportNeedsAnEarlierMajorDecision(): void
+    {
+        $incident = $this->newIncident();
+        $id = (int) $incident->getID();
+        DoraClassification::saveAssessment($incident, self::MAJOR);
+        $this->assertFalse(DoraClassification::isReportAvailable($id, 'reclassification'), 'aucune décision');
+
+        $this->assertTrue($this->decide($incident, Rules::NOT_MAJOR));
+        $this->assertFalse(DoraClassification::isReportAvailable($id, 'reclassification'), 'jamais majeur');
+        $html = $this->tab($incident);
+        $this->assertStringContainsString('report=initial', $html);
+        $this->assertStringNotContainsString('report=reclassification', $html);
+
+        $this->assertTrue($this->decide($incident, Rules::MAJOR, ['classified_at' => '2026-12-01T10:00']));
+        $this->assertFalse(DoraClassification::isReportAvailable($id, 'reclassification'), 'encore majeur');
+
+        $this->assertTrue($this->decide($incident, Rules::NOT_MAJOR));
+        $this->assertTrue(DoraClassification::isReportAvailable($id, 'reclassification'));
+        $this->assertStringContainsString('report=reclassification', $this->tab($incident));
+        $this->assertTrue(DoraClassification::isReportAvailable($id, 'initial'));
+        $this->assertFalse(DoraClassification::isReportAvailable($id, 'unknown'));
+    }
+
     public function testHistoryCannotBeRewritten(): void
     {
         $incident = $this->newIncident();

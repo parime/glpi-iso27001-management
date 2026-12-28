@@ -20,7 +20,7 @@ libellés rédigés par ce projet.
 5. Un point ne vous concerne pas (vous ne vendez rien, par exemple) ? Choisissez l'applicabilité et
    écrivez pourquoi : la justification figure dans la déclaration d'applicabilité (**Export CSV** et
    **Export PDF**).
-6. Suivez le taux dans **Réglementations > Évaluation par référentiel** ou avec la carte du tableau de
+6. Suivez le taux dans **Réglementations > Évaluations > Évaluation par référentiel** ou avec la carte du tableau de
    bord. La fiche d'une mesure de l'Annexe A (A.5.19 à A.5.23) montre les points reliés.
 
 Les contrats ne sont montrés qu'aux personnes qui peuvent les lire, et le plan de sortie seulement si le

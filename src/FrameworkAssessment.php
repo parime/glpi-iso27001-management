@@ -93,6 +93,12 @@ class FrameworkAssessment extends CommonGLPI
         return (bool) Session::haveRight(self::RIGHTNAME, READ);
     }
 
+    /** Onglet replié de la rubrique « Réglementations » : nom court, la barre tient sur une ligne. */
+    public static function tabGroup(): string
+    {
+        return __('Assessments', 'grcmanager');
+    }
+
     public static function getMenuContent()
     {
         if (!self::canView()) {

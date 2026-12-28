@@ -14,7 +14,7 @@ session.
 
 | Écran | Ancien emplacement | Nouvel emplacement |
 |---|---|---|
-| Évaluation par référentiel | GRC > Tableau de bord | GRC > Réglementations |
+| Évaluation par référentiel | GRC > Tableau de bord | GRC > Réglementations, onglet **Évaluations** |
 | Score de maturité, maturité par mesure, calendrier de conformité, contrôles de cohérence, préparation à la certification | GRC > Tableau de bord | GRC > Tableau de bord (inchangé) |
 | Points de défaillance uniques (analyses d'impact), effet domino, études EBIOS RM, indicateurs de risque (KRI) | GRC > Risques | GRC > Analyses de risques |
 | Risques fournisseurs | GRC > Risques | Gestion > Sécurité des fournisseurs (et onglet **Sécurité** de la fiche du fournisseur) |

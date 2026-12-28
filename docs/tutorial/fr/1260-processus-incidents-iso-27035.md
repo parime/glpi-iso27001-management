@@ -19,7 +19,7 @@ de la norme (éditions 2023), avec des libellés rédigés par ce projet.
 4. Un point ne vous concerne pas ? Choisissez l'applicabilité et écrivez pourquoi : la justification
    est obligatoire et figure dans la déclaration d'applicabilité (boutons **Export CSV** et **Export
    PDF**).
-5. Suivez le taux dans **Réglementations > Évaluation par référentiel** ou avec la carte du tableau
+5. Suivez le taux dans **Réglementations > Évaluations > Évaluation par référentiel** ou avec la carte du tableau
    de bord. La fiche d'une mesure de l'Annexe A (A.5.24 à A.5.28, A.6.8...) montre les points reliés.
 
 Sans le droit de lire tous les incidents, les chiffres sont masqués. La correspondance avec les autres

@@ -96,9 +96,10 @@ final class RegulationSection extends AbstractSection
         $nis2 = __('NIS2 by country', 'grcmanager');
 
         return [
-            // Issue #1869 : évaluation et correspondances sous un même onglet (barre de 7 onglets au plus).
+            // Issue #1869 : évaluation, correspondances et homologations sous un même onglet (barre de 7 onglets
+            // au plus, page principale comprise).
             FrameworkAssessment::class => [
-                'tab_group'      => FrameworkAssessment::getTypeName(),
+                'tab_group'      => FrameworkAssessment::tabGroup(),
                 'tab_group_icon' => FrameworkAssessment::getIcon(),
             ],
             self::RECYF => [

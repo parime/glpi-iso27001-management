@@ -12,7 +12,7 @@ work, and the breadcrumb at the top of each page shows the new location.
 
 | Screen | Former location | New location |
 |---|---|---|
-| Assessment by framework | GRC > Dashboard | GRC > Regulations |
+| Assessment by framework | GRC > Dashboard | GRC > Regulations, **Assessments** tab |
 | Maturity score, maturity by control, compliance calendar, consistency checks, certification readiness | GRC > Dashboard | GRC > Dashboard (unchanged) |
 | Single points of failure (impact analyses), domino effect, EBIOS RM studies, risk indicators (KRI) | GRC > Risks | GRC > Risk analyses |
 | Supplier risks | GRC > Risks | Management > Supplier security (and the **Security** tab of the supplier form) |
