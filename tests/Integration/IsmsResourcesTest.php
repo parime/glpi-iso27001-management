@@ -136,7 +136,10 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
             0,
             countElementsInTable('glpi_profilerights', ['name' => IsmsResources::BUDGET_RIGHT])
         );
-        $this->assertContains(IsmsResourceFeature::class, FeatureRegistry::implementing(ControlEvidenceProvider::class));
+        $this->assertContains(
+            IsmsResourceFeature::class,
+            FeatureRegistry::implementing(ControlEvidenceProvider::class)
+        );
         $this->assertSame(
             IsmsResources::getSearchURL(),
             IsmsRequirement::getLinkedModule('7.1')['url'] ?? null
