@@ -150,7 +150,9 @@ trait QualityRegisterTrait
         if (!$this->canCreateNonconformity()) {
             return 0;
         }
-        $ncId = (int) (new Nonconformity())->add([
+        $nc = new Nonconformity();
+        $nc->channelRestricted = true;
+        $ncId = (int) $nc->add([
             'title'                 => mb_substr($title, 0, 255),
             'description'           => implode("\n", $lines),
             'entities_id'           => (int) $this->fields['entities_id'],

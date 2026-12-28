@@ -38,6 +38,7 @@ use Override;
 class NotificationTargetRiskIndicator extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_OWNER = 1378;
@@ -62,6 +63,7 @@ class NotificationTargetRiskIndicator extends NotificationTarget
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addChannelRecipient($data);
         switch ((int) ($data['items_id'] ?? 0)) {
             case self::TARGET_OWNER:
                 $usersId = (int) ($this->obj->fields['users_id'] ?? 0);
@@ -86,6 +88,9 @@ class NotificationTargetRiskIndicator extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isChannelRecipient($infos)) {
+            return $this->channelAccepts((string) $event);
+        }
         if (
             !$this->obj instanceof RiskIndicator
             || !KriAlert::canReceive((int) ($infos['users_id'] ?? 0), $this->obj)

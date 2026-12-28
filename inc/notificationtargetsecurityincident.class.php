@@ -25,6 +25,8 @@
  */
 class PluginGrcmanagerNotificationTargetSecurityIncident extends NotificationTargetCommonITILObject
 {
+    use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
+
     public function getEvents()
     {
         return [
@@ -32,6 +34,22 @@ class PluginGrcmanagerNotificationTargetSecurityIncident extends NotificationTar
            'update' => __('Update of a security incident', 'grcmanager'),
            'solved' => __('Security incident solved', 'grcmanager'),
            'closed' => __('Security incident closed', 'grcmanager'),
+           \GlpiPlugin\Grcmanager\ChannelNotification::EVENT_INCIDENT_QUALIFIED
+              => __('Security incident qualified', 'grcmanager'),
         ];
+    }
+
+    public function addSpecificTargets($data, $options)
+    {
+        $this->addChannelRecipient($data);
+        parent::addSpecificTargets($data, $options);
+    }
+
+    /** Issue #1906 : le canal d'équipe n'a pas de compte GLPI, il suit ses propres règles. */
+    public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
+    {
+        return $this->isChannelRecipient($infos)
+            ? $this->channelAccepts((string) $event)
+            : parent::validateSendTo($event, $infos, $notify_me, $emitter);
     }
 }

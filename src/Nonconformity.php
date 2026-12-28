@@ -60,6 +60,9 @@ class Nonconformity extends NonconformityBase
     // Issue #1529 : filtré par les normes de la session (ItemStandard).
     use StandardFilteredTrait;
 
+    /** Issue #1906 : rattachée à une norme juste après sa création, donc sans titre dans le canal d'équipe. */
+    public bool $channelRestricted = false;
+
     public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     /**
@@ -264,6 +267,19 @@ class Nonconformity extends NonconformityBase
         $cgaCheck = (string) ($this->input[CgaAuditEvidence::DRAFT_INPUT] ?? '');
         if ($cgaCheck !== '') {
             CgaAuditEvidence::attachFinding($cgaCheck, $this);
+        }
+        ChannelNotification::nonconformitySaved($this, null);
+    }
+
+    /** Issue #1906 : non-conformité rouverte, ou observation requalifiée. */
+    public function post_updateItem($history = true)
+    {
+        parent::post_updateItem($history);
+        if (array_intersect(['finding_type', 'status'], $this->updates) !== []) {
+            ChannelNotification::nonconformitySaved($this, [
+                'finding_type' => (string) ($this->oldvalues['finding_type'] ?? $this->fields['finding_type']),
+                'status'       => (string) ($this->oldvalues['status'] ?? $this->fields['status']),
+            ]);
         }
     }
 

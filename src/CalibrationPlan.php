@@ -595,6 +595,7 @@ class CalibrationPlan extends CalibrationPlanBase
             'grcmanager'
         );
         $item = new Nonconformity();
+        $item->channelRestricted = true;
         $itemId = (int) $item->add([
             'title'                 => mb_substr(
                 sprintf(__('Measuring equipment not conforming: %s', 'grcmanager'), $name),

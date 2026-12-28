@@ -253,7 +253,7 @@ class RiskAppetite extends CommonGLPI
      * changement d'appétence ou de taxonomie. Seule la colonne calculée change : ni statut, ni
      * traitement, ni historique.
      */
-    public static function refreshPositions(): int
+    public static function refreshPositions(bool $notify = true): int
     {
         global $DB;
 
@@ -274,6 +274,10 @@ class RiskAppetite extends CommonGLPI
             if ($position !== (string) $row['appetite_position']) {
                 $DB->update(Risk::getTable(), ['appetite_position' => $position], ['id' => (int) $row['id']]);
                 $changed++;
+                // Issue #1906 : pas à l'installation, où les positions sont calculées pour la première fois.
+                if ($notify) {
+                    ChannelNotification::riskPositionSaved((int) $row['id'], (string) $row['appetite_position']);
+                }
             }
         }
 
