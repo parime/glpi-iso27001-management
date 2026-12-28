@@ -29,3 +29,20 @@ Le document de l'ANSSI est public mais n'indique pas de licence : le plugin ne r
 numéros de section et les lettres, avec ses propres résumés. Seul le référentiel publié sur
 cyber.gouv.fr fait foi. La correspondance avec l'Annexe A est indicative : revoyez-la avec votre
 auditeur.
+
+#### Suivre la qualification de vos prestataires cloud
+
+Côté client, notez pour chaque prestataire cloud s'il est qualifié et jusqu'à quand :
+
+1. Ouvrez la fiche du fournisseur, onglet **Sécurité**. Le cadre **Qualification SecNumCloud**
+   n'apparaît que si le référentiel SecNumCloud est activé.
+2. Cochez **Prestataire qualifié SecNumCloud**, saisissez la **Fin de la qualification** et le
+   **Service qualifié** (nom de l'offre), puis cliquez sur **Enregistrer**. Vérifiez ces
+   informations sur la liste des prestataires qualifiés publiée par l'ANSSI et dans la convention
+   de service.
+3. Un badge donne l'état : **Qualification valide**, **Qualification bientôt échue** (moins de
+   90 jours), **Qualification échue** ou **Qualifié, date de fin manquante**.
+4. La tâche automatique **secnumcloudexpiry** (une fois par jour) ouvre un ticket dans l'entité du
+   fournisseur 90 jours avant la date de fin, ou dès qu'elle est passée. Le lien **Ouvrir le ticket
+   d'alerte** du cadre y mène. Après renouvellement, mettez à jour la date de fin : l'alerte est
+   réarmée pour la prochaine échéance.

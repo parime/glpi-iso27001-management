@@ -26,3 +26,19 @@ disabled by default and is only offered when the ISO 27001 standard is active
 The ANSSI document is public but states no licence: the plugin only uses the section numbers and
 letters, with its own summaries. Only the framework published on cyber.gouv.fr is authentic. The
 mapping to Annex A is indicative: review it with your auditor.
+
+#### Track the qualification of your cloud providers
+
+On the customer side, record for each cloud provider whether it is qualified and until when:
+
+1. Open the supplier, **Security** tab. The **SecNumCloud qualification** frame only appears when
+   the SecNumCloud framework is enabled.
+2. Tick **SecNumCloud qualified provider**, enter the **End of the qualification** and the
+   **Qualified service** (offer name), then click **Save**. Check this information on the list of
+   qualified providers published by ANSSI and in the service agreement.
+3. A badge gives the state: **Qualification valid**, **Qualification ending soon** (less than
+   90 days), **Qualification expired** or **Qualified, end date missing**.
+4. The **secnumcloudexpiry** automatic action (once a day) opens a ticket in the supplier's entity
+   90 days before the end date, or as soon as it has passed. The **Open the alert ticket** link of
+   the frame leads to it. After the renewal, update the end date: the alert is armed again for the
+   next deadline.
