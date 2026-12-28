@@ -243,7 +243,8 @@ class CareObjective extends CareObjectiveBase
                 return self::refuse(__('The value reached must be a positive number.', 'grcmanager'));
             }
             $measured = Catalog::target((string) ($this->fields['code'] ?? '')) !== null;
-            $input['achieved'] = $value !== null && $measured ? $value : 'NULL';
+            // Texte : le cœur juge null et 0.0 égaux et n'enregistrerait pas un premier zéro.
+            $input['achieved'] = $value !== null && $measured ? (string) $value : 'NULL';
         }
         if (array_key_exists('measured_on', $input)) {
             $date = is_scalar($input['measured_on']) ? (string) $input['measured_on'] : '';
