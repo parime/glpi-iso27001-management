@@ -37,8 +37,9 @@
                </form>
             {% endif %}
          {% endif %}
-         <p class="text-muted mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Short summaries written by GRC Manager, not the text of the standard: refer to your copy of %s for the exact requirements. The related references are indicative.', 'grcmanager')|format(edition) }}
-            <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Public table of contents', 'grcmanager') }}</a></p>
+         <p class="text-muted mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{% if notice is defined %}{{ notice }}
+            <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Text of the law', 'grcmanager') }}</a>{% else %}{{ __('Short summaries written by GRC Manager, not the text of the standard: refer to your copy of %s for the exact requirements. The related references are indicative.', 'grcmanager')|format(edition) }}
+            <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Public table of contents', 'grcmanager') }}</a>{% endif %}</p>
       </div>
    </div>
 
@@ -47,14 +48,14 @@
          <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
          <input type="hidden" name="entities_id" value="{{ entities_id }}">
          <input type="hidden" name="code" value="{{ selected.code }}">
-         <div class="card-header"><h3 class="card-title">{{ selected.code }} {{ selected.title }}</h3></div>
+         <div class="card-header"><h3 class="card-title">{{ selected.label|default(selected.code) }} {{ selected.title }}</h3></div>
          <div class="card-body">
             <div class="mb-3">
                <label class="form-label" for="grc-requirement-status">{{ __('Status', 'grcmanager') }}</label>
                <select class="form-select" id="grc-requirement-status" name="status">
                   {% for value, label in statuses %}<option value="{{ value }}"{% if value == selected.status %} selected{% endif %}>{{ label }}</option>{% endfor %}
                </select>
-               <div class="form-hint">{{ __('All the requirements of a management system normally apply: "Not applicable" must stay rare and be justified below.', 'grcmanager') }}</div>
+               <div class="form-hint">{% if status_hint is defined %}{{ status_hint }}{% else %}{{ __('All the requirements of a management system normally apply: "Not applicable" must stay rare and be justified below.', 'grcmanager') }}{% endif %}</div>
             </div>
             <div class="mb-3">
                <label class="form-label" for="grc-requirement-comment">{{ __('Justification or notes', 'grcmanager') }}</label>
@@ -87,19 +88,20 @@
                <tbody>
                   {% for row in clause.rows %}
                      <tr id="grc-requirement-{{ row.code|replace({'.': '-'}) }}">
-                        <td class="text-nowrap fw-semibold">{{ row.code }}</td>
+                        <td class="text-nowrap fw-semibold">{{ row.label|default(row.code) }}</td>
                         <td>
                            {{ row.title }}
                            {% if row.comment != '' %}<div class="small text-muted">{{ row.comment|nl2br }}</div>{% endif %}
                            <div>
                               {% if show_isms %}{% for code in row.isms|merge(row.annex_a) %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">ISO 27001 {{ code }}</span>{% endfor %}{% endif %}
+                              {% for code in row.iso37001|default([]) %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">ISO 37001 {{ code }}</span>{% endfor %}
                               {% if show_gdpr %}{% for article in row.gdpr %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ __('GDPR art. %s', 'grcmanager')|format(article) }}</span>{% endfor %}{% endif %}
                            </div>
                         </td>
                         <td>
                            <span class="badge {{ classes[row.status] }}">{{ statuses[row.status] }}</span>
                            {% if row.date %}<div class="small text-muted">{{ row.date }}{% if row.user %}, {{ row.user }}{% endif %}</div>{% endif %}
-                           {% if can_edit %}<div><a class="btn btn-sm btn-outline-secondary mt-1" href="{{ page_url }}?code={{ row.code|url_encode }}#grc-requirement-form" aria-label="{{ __('Assess requirement %s', 'grcmanager')|format(row.code) }}">{{ __('Assess', 'grcmanager') }}</a></div>{% endif %}
+                           {% if can_edit %}<div><a class="btn btn-sm btn-outline-secondary mt-1" href="{{ page_url }}?code={{ row.code|url_encode }}#grc-requirement-form" aria-label="{{ __('Assess requirement %s', 'grcmanager')|format(row.label|default(row.code)) }}">{{ __('Assess', 'grcmanager') }}</a></div>{% endif %}
                         </td>
                         <td>
                            {% if row.document_url %}<a class="text-decoration-underline" href="{{ row.document_url }}"><i class="ti ti-file me-1" aria-hidden="true"></i>{{ row.document_name }}</a>
