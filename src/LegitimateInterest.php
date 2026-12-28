@@ -517,6 +517,12 @@ class LegitimateInterest extends LegitimateInterestBase
         return $assessment->update($input + ['id' => (int) $assessment->getID()]);
     }
 
+    public function post_purgeItem()
+    {
+        parent::post_purgeItem();
+        $this->purgeVersions();
+    }
+
     /** Refus s'il manque un élément, ou si le traitement ne demande plus d'analyse. */
     private function approvalBlocker(CommonDBTM $parent): string
     {

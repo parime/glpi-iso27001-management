@@ -95,7 +95,8 @@ final class AiSystemImpactTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('Usage fictif impact', $this->tabHtml($system));
         $this->assertNull(AiSystemImpact::forSystem($id, Rules::KIND_FRIA), 'Proposer n\'enregistre rien.');
 
-        $this->assertTrue(AiSystemImpact::saveForm($system, Rules::KIND_FRIA, ['answers' => ['process' => 'Un usage']]));
+        $draft = ['answers' => ['process' => 'Un usage']];
+        $this->assertTrue(AiSystemImpact::saveForm($system, Rules::KIND_FRIA, $draft));
         $item = AiSystemImpact::forSystem($id, Rules::KIND_FRIA);
         $this->assertNotNull($item);
         $this->assertFalse($item->approve());

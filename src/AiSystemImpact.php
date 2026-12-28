@@ -653,6 +653,12 @@ class AiSystemImpact extends AiSystemImpactBase
         return $assessment->update($input + ['id' => (int) $assessment->getID()]);
     }
 
+    public function post_purgeItem()
+    {
+        parent::post_purgeItem();
+        $this->purgeVersions();
+    }
+
     /** Refus s'il manque un élément. */
     private function approvalBlocker(CommonDBTM $parent): string
     {

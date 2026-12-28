@@ -198,11 +198,11 @@ trait FrozenApprovalTrait
         return $documentsId;
     }
 
-    public function post_purgeItem()
+    /** À appeler dans post_purgeItem() : les versions et leurs PDF partent avec l'évaluation. */
+    private function purgeVersions(): void
     {
         global $DB;
 
-        parent::post_purgeItem();
         foreach (self::versionRows((int) $this->fields['id']) as $row) {
             (new Document())->delete(['id' => (int) $row['documents_id']], true);
         }
