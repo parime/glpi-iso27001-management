@@ -382,7 +382,7 @@ class ServiceAgreement extends ServiceAgreementBase
         }
         $rate = Rules::target($target);
         if ($rate === null && is_scalar($target) && trim((string) $target) !== '') {
-            return self::refuse(__('Give a target between 0 and 100 %, or leave it empty.', 'grcmanager'));
+            return self::refuse(__('Give a target between 0 and 100 percent, or leave it empty.', 'grcmanager'));
         }
         $DB->insert(ServiceAgreementTables::ITEMS, [
             self::FK      => (int) $this->getID(),

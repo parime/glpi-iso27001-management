@@ -72,7 +72,7 @@
       </div>
    {% endif %}
    {% if is_new or is_entity %}
-      {{ fields.dropdownYesNo('with_children', item.fields['with_children'], __('Count the child entities', 'grcmanager'), {
+      {{ fields.dropdownYesNo('with_children', item.fields['with_children']|default(0), __('Count the child entities', 'grcmanager'), {
          'add_field_html': hints.hint(__('For a customer that is a GLPI entity. Child entities that have their own service agreement are left out.', 'grcmanager')),
       }) }}
       {% if perimeter and perimeter.excluded > 0 %}
