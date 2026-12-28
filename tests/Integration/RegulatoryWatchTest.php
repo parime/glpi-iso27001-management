@@ -45,7 +45,7 @@ use Log;
  * personne seulement, actions, obligations citées sans changement de leur statut, sources publiques
  * désactivées par défaut et triées à la main, preuve, « Mon espace », revue de direction et droits.
  */
-final class RegulatoryWatchTest extends PluginIntegrationTestCase
+final class RegulatoryWatchTest extends GrcmanagerIntegrationTestCase
 {
     /** @var array<string, mixed> */
     private array $session;
@@ -290,7 +290,7 @@ final class RegulatoryWatchTest extends PluginIntegrationTestCase
         $html = $render(fn () => $change->showForm($id));
         $this->assertStringContainsString('name="qualify"', $html);
         $this->assertStringContainsString('https://eur-lex.europa.eu/fictif', $html);
-        $this->assertStringContainsString('name="_obligations', $html);
+        $this->assertStringContainsString('_obligations[]', $html);
         $this->assertStringNotContainsString('name="close_change"', $html);
 
         $change->qualify(true, ['impact' => 'x']);
@@ -314,7 +314,7 @@ final class RegulatoryWatchTest extends PluginIntegrationTestCase
         $new = $render(fn () => (new RegulatoryChange())->showForm(0, [
             RegulatoryChange::OBLIGATION_FK => $obligationId,
         ]));
-        $this->assertStringContainsString('value="' . $obligationId . '" selected', $new);
+        $this->assertMatchesRegularExpression('/value=.' . $obligationId . '.\s+selected/', $new);
         $this->assertStringContainsString('grc-regulatory-watch', $render(RegulatoryChange::showOverview(...)));
 
         $block = TemplateRenderer::getInstance()->render(
