@@ -62,7 +62,7 @@ final class AiActCatalogDefaults
     public const MODULES = [
         'aiimpact',
         'trainings', 'riskcatalog', 'risks', 'processing', 'dpia', 'incidents', 'suppliers', 'policies',
-        'aitools',
+        'aitools', 'ailiteracy',
     ];
 
     /**
@@ -88,7 +88,7 @@ final class AiActCatalogDefaults
                 . 'dal 2026).',
             'applies'  => '2025-02-02',
             'annex_a'  => ['A.6.3', 'A.5.2'],
-            'modules'  => ['trainings'],
+            'modules'  => ['trainings', 'ailiteracy'],
         ],
         '5' => [
             'role'     => 'all',

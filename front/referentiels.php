@@ -252,6 +252,8 @@ $moduleClasses = [
     // Issue #1892 : modèles et jeux de données des systèmes d'IA (ISO/IEC 42001 A.4, A.6 et A.7).
     'aimodels'         => \GlpiPlugin\Grcmanager\AiModel::class,
     'aidatasets'       => \GlpiPlugin\Grcmanager\AiDataset::class,
+    // Issue #1891 : formation des utilisateurs des systèmes d'IA (AI Act art. 4, ISO/IEC 42001 A.4).
+    'ailiteracy'       => \GlpiPlugin\Grcmanager\AiSystemLiteracy::class,
 ];
 /**
  * @param list<string> $keys
