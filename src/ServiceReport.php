@@ -346,7 +346,7 @@ class ServiceReport extends ServiceReportBase
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        return $item instanceof ServiceAgreement ? self::agreementTab($item) : '';
+        return self::isModuleEnabled() && $item instanceof ServiceAgreement ? self::agreementTab($item) : '';
     }
 
     /** ajax/common.tabs.php sert ce contenu sans passer par getTabNameForItem() : droits vérifiés ici. */

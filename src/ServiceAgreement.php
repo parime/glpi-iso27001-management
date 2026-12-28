@@ -512,7 +512,7 @@ class ServiceAgreement extends ServiceAgreementBase
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof self || $item->isNewItem() || !self::canView()) {
+        if (!self::isModuleEnabled() || !$item instanceof self || $item->isNewItem() || !self::canView()) {
             return '';
         }
 

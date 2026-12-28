@@ -77,6 +77,7 @@ trait ServiceAgreementRecordTrait
         return !$this->isFrozen() && (bool) parent::canPurgeItem();
     }
 
+    // phpcs:ignore PSR1.Methods.CamelCapsMethodName -- crochet de CommonDBTM
     public function pre_deleteItem()
     {
         return $this->isFrozen() ? self::refuse(self::frozenMessage()) : true;

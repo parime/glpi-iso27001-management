@@ -243,7 +243,8 @@ final class MySpaceProvider
         $where = ['status' => ServiceAgreementRules::STATUS_ACTIVE, 'users_id_owner' => $usersId];
         foreach (self::rows(ServiceAgreement::class, $where) as $row) {
             $url = ServiceAgreement::getFormURLWithID((int) $row['id']);
-            foreach (['service_report' => 'next_report_date', 'service_review' => 'next_review_date'] as $key => $date) {
+            $dates = ['service_report' => 'next_report_date', 'service_review' => 'next_review_date'];
+            foreach ($dates as $key => $date) {
                 if ($row[$date] !== null) {
                     $items[] = self::candidate($key, (int) $row['id'], (string) $row['name'], $row[$date], $url);
                 }

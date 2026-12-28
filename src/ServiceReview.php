@@ -448,6 +448,9 @@ class ServiceReview extends ServiceReviewBase
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
+        if (!self::isModuleEnabled()) {
+            return '';
+        }
         if ($item instanceof ServiceAgreement) {
             return self::agreementTab($item);
         }
