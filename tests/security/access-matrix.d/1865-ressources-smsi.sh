@@ -3,6 +3,7 @@
 # front/ismsresource.form.php (onglet « Ressources » d'un risque ou d'une mesure).
 # - page : droit de la rubrique « Organisation du SMSI » ; montants : droit distinct « Budget du SMSI »,
 #   donne au gestionnaire de A et au super-admin, pas au lecteur de A ;
+# - general : droit general du SMSI, donc la page, mais ni montant ni partie sur les risques ;
 # - une personne limitee a A ne lit ni n'ecrit rien de B ; ecriture sans jeton CSRF refusee.
 # Fragment charge par tests/security/access-matrix.sh (memes fonctions et variables).
 RES_PAGE="$P/ismsresources.php"
@@ -11,11 +12,14 @@ RES_TAB='GlpiPlugin%5CGrcmanager%5CIsmsResourceTab$1'
 res_risk() { tab 'GlpiPlugin%5CGrcmanager%5CRisk' "$RES_TAB" "$1"; }
 res_control() { tab 'GlpiPlugin%5CGrcmanager%5CControl' "$RES_TAB" "$1"; }
 
-res_page=403; res_amounts=non
-case $ROLE in reader|limited|admin) res_page=200 ;; esac
+res_page=403; res_amounts=non; res_risks=non
+case $ROLE in reader|limited|general|admin) res_page=200 ;; esac
+case $ROLE in reader|limited|admin) res_risks=oui ;; esac
 case $ROLE in limited|admin) res_amounts=oui ;; esac
 expect "ressources du SMSI : page" "$res_page" "$(code "$RES_PAGE")"
 res_body=$(body "$RES_PAGE?year=$(id resource_year)")
+contains "ressources du SMSI : ventilation par risque" 'id="grc-res-by-risk"' "$res_risks" "$res_body"
+contains "ressources du SMSI : actions de traitement a completer" 'id="grc-res-todo"' "$res_risks" "$res_body"
 contains "ressources du SMSI : montant de la mesure de A dans son onglet" 'value="770033"' "$res_amounts" \
   "$(res_control "$(id control)")"
 contains "ressources du SMSI : cout reel de l'action de B dans l'onglet du risque" 'value="770044"' "$SEE_B" \
