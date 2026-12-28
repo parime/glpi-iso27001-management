@@ -74,6 +74,8 @@ parameters:
         - src/Services/Environment
         # Issue #1812 : règles de la rubrique Énergie et catalogue des exigences d'ISO 50001, PHP pur.
         - src/Services/Energy
+        # Issue #1880 : exigences d'une norme suivie (catalogue ISO 37301, règles d'évaluation), PHP pur.
+        - src/Services/Standard
         # Issue #1509 : règles de la certification TAPA FSR d'un site, PHP pur.
         - src/Services/Physical/TapaRules.php
         # Issue #1800 : format du fichier d'export des données et règle de la copie avant migration, PHP pur.

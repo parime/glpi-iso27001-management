@@ -35,5 +35,15 @@
       'add_field_html': hints.hint(__('Only fill in if failing to meet this obligation constitutes a risk identified in the risk register.', 'grcmanager')),
    }) }}
    {% endif %}
+   {# Issue #1880 : contrôle associé (ISO 37301, 8.2). #}
+   {{ fields.textareaField('compliance_control', item.fields['compliance_control'], __('Compliance control in place', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What makes sure this obligation is met: procedure, check, training, approval... Say who does it and how often.', 'grcmanager')),
+   }) }}
+   {% if controls is not empty %}
+   {{ fields.dropdownArrayField('plugin_grcmanager_controls_id', item.fields['plugin_grcmanager_controls_id'], controls, __('Linked control', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Optional: the control of the statement of applicability that answers this obligation.', 'grcmanager')),
+   }) }}
+   {% endif %}
    {{ fields.textareaField('description', item.fields['description'], __('Description / notes', 'grcmanager'), {'full_width': true}) }}
 {% endblock %}

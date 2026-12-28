@@ -343,6 +343,16 @@ final class ActiveStandards
                 ),
                 'ti-helmet',
             ],
+            // Issue #1880 : exigences évaluées par entité et registre des obligations.
+            StandardRules::ISO37301 => [
+                __('ISO 37301: compliance', 'grcmanager'),
+                __(
+                    'Compliance management system: requirements assessed with their evidence, compliance '
+                        . 'obligations with their owner, risk and control, reporting channel.',
+                    'grcmanager'
+                ),
+                'ti-checklist',
+            ],
             StandardRules::TAPA => [
                 __('TAPA: supply chain security', 'grcmanager'),
                 __(
