@@ -127,12 +127,23 @@ class CustomFramework extends CustomFrameworkBase
 
     public function cleanDBonPurge()
     {
-        // Issue #1500 : évaluations par entité des exigences, puis les exigences.
-        CustomAssessment::purgeRequirements(array_map(
-            static fn (array $row): int => (int) $row['id'],
-            self::getRequirements($this->getID())
-        ));
-        (new CustomRequirement())->deleteByCriteria(['plugin_grcmanager_customframeworks_id' => $this->getID()]);
+        global $DB;
+
+        // Issue #1873 : une seule transaction, comme à l'import (un grand référentiel a mille exigences).
+        $DB->beginTransaction();
+        try {
+            // Issue #1500 : évaluations par entité des exigences, puis les exigences.
+            CustomAssessment::purgeRequirements(array_map(
+                static fn (array $row): int => (int) $row['id'],
+                self::getRequirements($this->getID())
+            ));
+            (new CustomRequirement())->deleteByCriteria(['plugin_grcmanager_customframeworks_id' => $this->getID()]);
+            $DB->commit();
+        } catch (\Throwable $exception) {
+            $DB->rollBack();
+
+            throw $exception;
+        }
     }
 
     public function post_purgeItem()
@@ -260,27 +271,39 @@ class CustomFramework extends CustomFrameworkBase
      */
     public static function applyPlan(int $frameworkId, array $plan): void
     {
+        global $DB;
+
         $requirement = new CustomRequirement();
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
-        foreach ($plan as $step) {
-            switch ($step['action']) {
-                case CustomFrameworkSync::CREATE:
-                    $requirement->add($step['fields'] + [
-                        'plugin_grcmanager_customframeworks_id' => $frameworkId,
-                        'is_removed'                            => 0,
-                        'status'                                => CustomRequirement::STATUS_NONE,
-                    ]);
-                    break;
-                case CustomFrameworkSync::UPDATE:
-                case CustomFrameworkSync::UNCHANGED:
-                case CustomFrameworkSync::RESTORE:
-                    $requirement->update(['id' => $step['id'], 'is_removed' => 0, 'date_removed' => null]
-                        + $step['fields']);
-                    break;
-                case CustomFrameworkSync::REMOVE:
-                    $requirement->update(['id' => $step['id'], 'is_removed' => 1, 'date_removed' => $now]);
-                    break;
+        // Issue #1873 : une seule transaction. Un grand catalogue ne coûte plus une écriture disque par
+        // exigence, et une erreur en cours de route ne laisse pas un référentiel à moitié importé.
+        $DB->beginTransaction();
+        try {
+            foreach ($plan as $step) {
+                switch ($step['action']) {
+                    case CustomFrameworkSync::CREATE:
+                        $requirement->add($step['fields'] + [
+                            'plugin_grcmanager_customframeworks_id' => $frameworkId,
+                            'is_removed'                            => 0,
+                            'status'                                => CustomRequirement::STATUS_NONE,
+                        ]);
+                        break;
+                    case CustomFrameworkSync::UPDATE:
+                    case CustomFrameworkSync::UNCHANGED:
+                    case CustomFrameworkSync::RESTORE:
+                        $requirement->update(['id' => $step['id'], 'is_removed' => 0, 'date_removed' => null]
+                            + $step['fields']);
+                        break;
+                    case CustomFrameworkSync::REMOVE:
+                        $requirement->update(['id' => $step['id'], 'is_removed' => 1, 'date_removed' => $now]);
+                        break;
+                }
             }
+            $DB->commit();
+        } catch (\Throwable $exception) {
+            $DB->rollBack();
+
+            throw $exception;
         }
         FrameworkConfig::reset();
     }
