@@ -50,7 +50,7 @@ final class AuditWorksheetReviewTest extends GrcmanagerIntegrationTestCase
         parent::setUp();
         $this->session = $_SESSION;
         $this->preparer = $this->createTestUser('Alice', 'Preparatrice');
-        $this->reviewer = $this->createTestUser('Bruno', 'Relecteur');
+        $this->reviewer = $this->createTestUser('Bruno', 'Zeta1905');
         $this->audit = new Audit();
         $this->assertGreaterThan(0, (int) $this->audit->add([
             'title' => 'Audit interne 2031, société Exemple', 'status' => 'in_progress',
@@ -311,7 +311,7 @@ final class AuditWorksheetReviewTest extends GrcmanagerIntegrationTestCase
         $this->assertStringContainsString('grc-worksheet-reviewed', $html);
         $this->assertStringContainsString('grc-worksheet-reason-' . $this->lineId, $html);
         $this->assertStringNotContainsString('grc-checklist-edit-row', $html, 'feuille figée');
-        $this->assertStringContainsString('Relecteur', Audit::renderReport($this->audit));
+        $this->assertStringContainsString('Zeta1905', Audit::renderReport($this->audit));
 
         $this->assertGreaterThan(0, countElementsInTable(AuditWorksheetTables::EVENTS, [
             'plugin_grcmanager_auditchecklistitems_id' => $this->lineId,
