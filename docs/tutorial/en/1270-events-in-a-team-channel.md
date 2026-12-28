@@ -7,7 +7,7 @@ an e-mail to the address of the channel, through the notifications of GLPI.
 (tickets, computers...), and a plugin cannot add its own. A security incident, a risk or a non-conformity of
 GRC Manager therefore cannot leave through a GLPI webhook. A GLPI webhook active on followups or solutions
 even shows an error when one is added to an incident: the item is saved
-({{step:0581-incidents-crisis-in-assistance.md}}).
+({{step:0581-incidents-crisis-in-assistance}}).
 
 Example with Teams:
 
