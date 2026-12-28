@@ -16,9 +16,7 @@
  */
 
 use Glpi\ContentTemplates\Parameters\CommonITILObjectParameters;
-use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Base\SecurityIncidentBase;
-use GlpiPlugin\Grcmanager\McpAlertOrigin;
 use GlpiPlugin\Grcmanager\Services\Incident\IncidentPhases;
 use GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
@@ -602,8 +600,9 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     public function post_clone($source, $history)
     {
         parent::post_clone($source, $history);
-        AuditLog::record('create', self::class, (int) $this->getID(), (int) $this->getID(), 'success', [
-            McpAlertOrigin::CLONED_FROM => (int) $source->getID(),
+        $id = (int) $this->getID();
+        \GlpiPlugin\Grcmanager\AuditLog::record('create', self::class, $id, $id, 'success', [
+            \GlpiPlugin\Grcmanager\McpAlertOrigin::CLONED_FROM => (int) $source->getID(),
         ]);
     }
 
