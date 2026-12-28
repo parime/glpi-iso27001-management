@@ -240,12 +240,14 @@ trait ServiceAgreementRecordTrait
      */
     private function agreementContext(?ServiceAgreement $agreement): array
     {
+        if ($agreement === null) {
+            return ['agreement_name' => '', 'agreement_url' => '', 'customer' => ''];
+        }
+
         return [
-            'agreement_name' => $agreement === null ? '' : (string) $agreement->fields['name'],
-            'agreement_url'  => $agreement === null ? '' : ServiceAgreement::getFormURLWithID((int) $agreement->getID()),
-            'customer'       => $agreement === null ? '' : ServiceAgreement::customerLink(
-                $agreement->customerSnapshot()
-            )['name'],
+            'agreement_name' => (string) $agreement->fields['name'],
+            'agreement_url'  => ServiceAgreement::getFormURLWithID((int) $agreement->getID()),
+            'customer'       => ServiceAgreement::customerLink($agreement->customerSnapshot())['name'],
         ];
     }
 }

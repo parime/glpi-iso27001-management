@@ -442,7 +442,9 @@ class ServiceAgreement extends ServiceAgreementBase
                 (int) ($post['slas_id'] ?? 0),
                 $post['target_rate'] ?? ''
             ),
-            'delete_link'    => static fn (self $item, array $post): bool => $item->deleteLinkedItem((int) $post['delete_link']),
+            'delete_link'    => static fn (self $item, array $post): bool => $item->deleteLinkedItem(
+                (int) $post['delete_link']
+            ),
         ];
     }
 
