@@ -24,6 +24,7 @@ use Config;
 use Dropdown;
 use Entity;
 use GlpiPlugin\Grcmanager\Install\IsmsScopeTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic as Approval;
 use GlpiPlugin\Grcmanager\Services\Scope\IsmsScopeRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Session;
