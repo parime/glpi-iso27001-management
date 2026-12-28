@@ -102,6 +102,16 @@ final class DelegationConfig
                 ),
                 'icon'  => 'ti-scale',
             ],
+            // Issue #1868 : jalons de sécurité des projets GLPI.
+            DelegationRules::TYPE_PROJECT_SIGNOFF => [
+                'label' => __('Security sign-off of projects', 'grcmanager'),
+                'help'  => __(
+                    'The substitute signs off the security gates of the projects he can view, for the absent member '
+                        . 'of the CISO group.',
+                    'grcmanager'
+                ),
+                'icon'  => 'ti-shield-lock',
+            ],
         ];
     }
 }

@@ -21,6 +21,8 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Plugin\Hooks;
+use GlpiPlugin\Grcmanager\CgaAuditEvidence;
+use GlpiPlugin\Grcmanager\Config\Block\CgaAuditBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 
@@ -103,6 +105,11 @@ final class SettingsPageBlocksTest extends GrcmanagerIntegrationTestCase
             $this->assertStringContainsString('data-current="' . $tab . '"', $html, $tab);
             foreach (ConfigTabs::blocksOf($tab) as $block) {
                 $this->assertSame($tab, $block::tab());
+                // Issue #1908 : cadre propre au plugin Configuration GLPI Auto, absent sans lui.
+                if ($block === CgaAuditBlock::class && !CgaAuditEvidence::isAvailable()) {
+                    $this->assertStringNotContainsString('id="' . CgaAuditBlock::ANCHOR . '"', $html);
+                    continue;
+                }
                 foreach (array_slice($block::anchors(), 0, 1) as $anchor) {
                     $this->assertSame($tab, ConfigTabs::tabOfAnchor($anchor), $anchor);
                     $this->assertStringContainsString('#' . rawurlencode($anchor), ConfigTabs::anchorUrl($anchor));

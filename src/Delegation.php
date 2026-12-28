@@ -273,7 +273,8 @@ class Delegation extends DelegationBase
         global $DB;
 
         $infos = DelegationConfig::typeInfos();
-        $decisions = AccessReview::getDecisionLabels() + SoaVersion::getAnswerLabels();
+        $decisions = AccessReview::getDecisionLabels() + SoaVersion::getAnswerLabels()
+            + ProjectSecurity::decisionLabels();
         $rows = [];
         foreach (
             $DB->request([
