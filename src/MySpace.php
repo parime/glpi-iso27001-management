@@ -180,6 +180,9 @@ class MySpace extends CommonGLPI
             // Issue #1415 : version de la matrice à approuver, revue annuelle de la matrice.
             'responsibility_approval' => [__('Responsibility matrix to approve', 'grcmanager'), 'ti-signature'],
             'responsibility_review'   => [__('Responsibility matrix to review', 'grcmanager'), 'ti-calendar-due'],
+            // Issue #1863 : version du périmètre du SMSI à approuver, revue du périmètre.
+            'isms_scope_approval' => [__('ISMS scope to approve', 'grcmanager'), 'ti-signature'],
+            'isms_scope_review'   => [__('ISMS scope to review', 'grcmanager'), 'ti-calendar-due'],
         ];
     }
 

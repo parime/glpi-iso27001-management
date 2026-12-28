@@ -1,0 +1,229 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "(change the active entity at the top of the page to describe the scope of another entity)"
+msgstr "(cambiate l'entità attiva in alto nella pagina per descrivere il perimetro di un'altra entità)"
+
+msgid "A reminder appears in \"My GRC space\" 30 days before the review date."
+msgstr "Un promemoria compare in «Il mio spazio GRC» 30 giorni prima della data di revisione."
+
+msgid "An exclusion must be justified."
+msgstr "Un'esclusione deve essere giustificata."
+
+msgid "Approved version (PDF)"
+msgstr "Versione approvata (PDF)"
+
+msgid "Approvers proposed by default"
+msgstr "Approvatori proposti per impostazione predefinita"
+
+msgid "Before asking for approval"
+msgstr "Prima di chiedere l'approvazione"
+
+msgid "Choose a GLPI object or describe the element in the text field."
+msgstr "Scegliete un oggetto GLPI o descrivete l'elemento nel campo di testo."
+
+msgid "Describe the nature of the exchange or dependency."
+msgstr "Descrivete la natura dello scambio o della dipendenza."
+
+msgid "Describes what the ISMS covers for the active entity: the scope statement, the included elements (entities, sites, business processes, applications, teams), the exclusions with their reason, and the interfaces and dependencies with what stays outside."
+msgstr "Descrive ciò che il SGSI copre per l'entità attiva: la dichiarazione del perimetro, gli elementi inclusi (entità, sedi, processi aziendali, applicazioni, team), le esclusioni con la loro motivazione, e le interfacce e dipendenze con ciò che resta fuori."
+
+msgid "Description or detail"
+msgstr "Descrizione o dettaglio"
+
+msgid "Draft (PDF)"
+msgstr "Bozza (PDF)"
+
+msgid "Draft: this document has not been approved by management."
+msgstr "Bozza: questo documento non è stato approvato dalla direzione."
+
+msgid "Element added to the scope."
+msgstr "Elemento aggiunto al perimetro."
+
+msgid "Element removed from the scope."
+msgstr "Elemento rimosso dal perimetro."
+
+msgid "Example: IT department, customer support, human resources for the management of access rights."
+msgstr "Esempio: direzione IT, assistenza clienti, risorse umane per la gestione dei diritti di accesso."
+
+msgid "Example: The ISMS covers the design, hosting and support of the online services of the company, run from the head office and the main data centre."
+msgstr "Esempio: Il SGSI copre la progettazione, l'hosting e il supporto dei servizi online dell'azienda, erogati dalla sede e dal data center principale."
+
+msgid "Example: first version, annual review, new site"
+msgstr "Esempio: prima versione, revisione annuale, nuova sede"
+
+msgid "Example: head office and the main data centre; the sales offices are outside the scope."
+msgstr "Esempio: la sede e il data center principale; le filiali commerciali sono fuori perimetro."
+
+msgid "Example: hosting of the production servers, monthly backup copy, payroll data sent each month"
+msgstr "Esempio: hosting dei server di produzione, copia di backup mensile, dati delle buste paga inviati ogni mese"
+
+msgid "Example: production network, hosted servers, office applications; employee personal devices are excluded."
+msgstr "Esempio: rete di produzione, server in hosting, applicazioni di office automation; i dispositivi personali dei dipendenti sono esclusi."
+
+msgid "Exchanges and dependencies with what stays outside the scope: suppliers, parent company, other entities, external services. Say what is exchanged or what the ISMS depends on."
+msgstr "Scambi e dipendenze con ciò che resta fuori perimetro: fornitori, capogruppo, altre entità, servizi esterni. Indicate cosa viene scambiato o da cosa dipende il SGSI."
+
+msgid "Excluded from the scope"
+msgstr "Escluso dal perimetro"
+
+msgid "Excluded: %d"
+msgstr "Esclusi: %d"
+
+msgid "Freezes the current scope (statement, included and excluded elements, interfaces) with its fingerprint, then sends it to the chosen approvers. Each approves from their own GLPI session. Any later change will require a new version. Review the scope at least once a year, even without change."
+msgstr "Congela il perimetro attuale (dichiarazione, elementi inclusi ed esclusi, interfacce) con la sua impronta, poi lo invia agli approvatori scelti. Ognuno approva dalla propria sessione GLPI. Qualsiasi modifica successiva richiederà una nuova versione. Rivedete il perimetro almeno una volta all'anno, anche senza modifiche."
+
+msgid "GLPI object (optional)"
+msgstr "Oggetto GLPI (facoltativo)"
+
+msgid "Give the reason for this revision of the scope."
+msgstr "Indicate il motivo di questa revisione del perimetro."
+
+msgid "Have the scope approved by management"
+msgstr "Far approvare il perimetro dalla direzione"
+
+msgid "How to proceed"
+msgstr "Come procedere"
+
+msgid "ISMS scope (draft, not approved)"
+msgstr "Perimetro del SGSI (bozza, non approvata)"
+
+msgid "ISMS scope to approve"
+msgstr "Perimetro del SGSI da approvare"
+
+msgid "ISMS scope to review"
+msgstr "Perimetro del SGSI da rivedere"
+
+msgid "ISMS scope, version %d"
+msgstr "Perimetro del SGSI, versione %d"
+
+msgid "ISO 27001, clauses 4.3 and 7.5"
+msgstr "ISO 27001, punti 4.3 e 7.5"
+
+msgid "Included in the scope"
+msgstr "Incluso nel perimetro"
+
+msgid "Included: %d"
+msgstr "Inclusi: %d"
+
+msgid "Interface or dependency"
+msgstr "Interfaccia o dipendenza"
+
+msgid "Interfaces: %d"
+msgstr "Interfacce: %d"
+
+msgid "Invalid element type."
+msgstr "Tipo di elemento non valido."
+
+msgid "Last change on %1$s by %2$s"
+msgstr "Ultima modifica il %1$s da %2$s"
+
+msgid "List what is included, what is excluded (with the reason) and the interfaces."
+msgstr "Elencate ciò che è incluso, ciò che è escluso (con la motivazione) e le interfacce."
+
+msgid "Nature of the exchange or dependency"
+msgstr "Natura dello scambio o della dipendenza"
+
+msgid "Next review of the scope"
+msgstr "Prossima revisione del perimetro"
+
+msgid "No inconsistency found with the risk registers."
+msgstr "Nessuna incoerenza rilevata con i registri dei rischi."
+
+msgid "No version of the scope has been approved by management yet."
+msgstr "Nessuna versione del perimetro è stata ancora approvata dalla direzione."
+
+msgid "Open the ISMS scope"
+msgstr "Aprire il perimetro del SGSI"
+
+msgid "Open the context"
+msgstr "Aprire il contesto"
+
+msgid "Organisational boundaries"
+msgstr "Confini organizzativi"
+
+msgid "Physical boundaries (sites)"
+msgstr "Confini fisici (sedi)"
+
+msgid "Read the draft PDF, then have it approved by management."
+msgstr "Rileggete la bozza in PDF, poi fatela approvare dalla direzione."
+
+msgid "Remove from the scope"
+msgstr "Rimuovere dal perimetro"
+
+msgid "Requirements and scope"
+msgstr "Requisiti e perimetro"
+
+msgid "Review frequency (months)"
+msgstr "Frequenza di revisione (mesi)"
+
+msgid "Review frequency of the ISMS scope and approvers proposed by default when a new version is sent to management. The scope itself is written in Governance, ISMS organisation, Requirements and scope."
+msgstr "Frequenza di revisione del perimetro del SGSI e approvatori proposti per impostazione predefinita quando una nuova versione viene inviata alla direzione. Il perimetro stesso si redige in Governance, Organizzazione del SGSI, Requisiti e perimetro."
+
+msgid "Scope approved"
+msgstr "Perimetro approvato"
+
+msgid "Scope changed"
+msgstr "Perimetro modificato"
+
+msgid "Scope of the entity: %s"
+msgstr "Perimetro dell'entità: %s"
+
+msgid "Scope statement"
+msgstr "Dichiarazione del perimetro"
+
+msgid "Scope statement saved."
+msgstr "Dichiarazione del perimetro salvata."
+
+msgid "Technical boundaries (information systems, hosting)"
+msgstr "Confini tecnici (sistemi informativi, hosting)"
+
+msgid "The scope takes into account the context of the organisation: %1$d issues and %2$d interested parties recorded."
+msgstr "Il perimetro tiene conto del contesto dell'organizzazione: %1$d fattori e %2$d parti interessate registrati."
+
+msgid "Version %1$d approved on %2$s; the scope has not changed since."
+msgstr "Versione %1$d approvata il %2$s; il perimetro non è cambiato da allora."
+
+msgid "Version %d of the ISMS scope is awaiting your approval"
+msgstr "La versione %d del perimetro del SGSI attende la vostra approvazione"
+
+msgid "What is deliberately left out of the ISMS, each time with the reason (for example: a subsidiary with its own management system, a site without information processing)."
+msgstr "Ciò che viene volutamente lasciato fuori dal SGSI, ogni volta con la motivazione (per esempio: una controllata con un proprio sistema di gestione, una sede senza trattamento di informazioni)."
+
+msgid "What the ISMS covers: entities, sites, business processes, applications, teams. Pick a GLPI object or describe the element in the text field."
+msgstr "Ciò che il SGSI copre: entità, sedi, processi aziendali, applicazioni, team. Scegliete un oggetto GLPI o descrivete l'elemento nel campo di testo."
+
+msgid "Write the scope statement and add at least one included element before asking for approval."
+msgstr "Redigete la dichiarazione del perimetro e aggiungete almeno un elemento incluso prima di chiedere l'approvazione."
+
+msgid "Write the scope statement and its boundaries."
+msgstr "Redigete la dichiarazione del perimetro e i suoi confini."
+
+msgid "Write the statement, list the elements, read the draft PDF, then have the scope approved by management. Review it at least once a year and after each change of organisation. The author of a revision cannot approve it."
+msgstr "Redigete la dichiarazione, elencate gli elementi, rileggete la bozza in PDF, poi fate approvare il perimetro dalla direzione. Rivedetelo almeno una volta all'anno e dopo ogni cambiamento organizzativo. L'autore di una revisione non può approvarla."
+
+msgid "add at least one included element"
+msgstr "aggiungere almeno un elemento incluso"
+
+msgid "supplier with a high or critical risk, absent from the interfaces of the scope."
+msgstr "fornitore con un rischio alto o critico, assente dalle interfacce del perimetro."
+
+msgid "write the scope statement"
+msgstr "redigere la dichiarazione del perimetro"
+
+msgid "%d month by default (plugin configuration)."
+msgid_plural "%d months by default (plugin configuration)."
+msgstr[0] "%d mese per impostazione predefinita (configurazione del plugin)."
+msgstr[1] "%d mesi per impostazione predefinita (configurazione del plugin)."
+
+msgid "Approved version of the ISMS scope"
+msgid_plural "Approved versions of the ISMS scope"
+msgstr[0] "Versione approvata del perimetro del SGSI"
+msgstr[1] "Versioni approvate del perimetro del SGSI"
+
+msgid "business process excluded from the scope but linked to %d risk of the register."
+msgid_plural "business process excluded from the scope but linked to %d risks of the register."
+msgstr[0] "processo aziendale escluso dal perimetro ma collegato a %d rischio del registro."
+msgstr[1] "processo aziendale escluso dal perimetro ma collegato a %d rischi del registro."
