@@ -65,20 +65,19 @@ final class IsmsScopeBlock extends ConfigBlock
     {
         return [
             'isms_scope' => [
-                'months'            => IsmsScope::reviewMonths(),
-                'min'               => IsmsScopeRules::MIN_REVIEW_MONTHS,
-                'max'               => IsmsScopeRules::MAX_REVIEW_MONTHS,
-                'approver_dropdown' => (string) User::dropdown([
-                    'name'     => 'isms_scope_approvers[]',
-                    'value'    => IsmsScope::defaultApprovers(),
-                    'values'   => IsmsScope::defaultApprovers(),
-                    'multiple' => true,
-                    'right'    => 'all',
-                    'width'    => '100%',
-                    'display'  => false,
-                ]),
-                'page_url'          => IsmsScope::getPageURL(),
+                'months' => IsmsScope::reviewMonths(),
+                'min'    => IsmsScopeRules::MIN_REVIEW_MONTHS,
+                'max'    => IsmsScopeRules::MAX_REVIEW_MONTHS,
             ],
+            'isms_scope_approver_dropdown' => (string) User::dropdown([
+                'name'     => 'isms_scope_approvers[]',
+                'value'    => IsmsScope::defaultApprovers(),
+                'values'   => IsmsScope::defaultApprovers(),
+                'multiple' => true,
+                'right'    => 'all',
+                'width'    => '100%',
+                'display'  => false,
+            ]),
         ];
     }
 

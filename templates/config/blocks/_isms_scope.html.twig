@@ -28,7 +28,7 @@
         </div>
         <div class="col-md-8">
           <label class="form-label">{{ __('Approvers proposed by default', 'grcmanager') }}</label>
-          {{ s.approver_dropdown|raw }}
+          {{ isms_scope_approver_dropdown|raw }}
         </div>
       </div>
       {% if can_edit_config %}

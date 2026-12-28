@@ -172,7 +172,8 @@
                   <div class="row g-2 align-items-end">
                      <div class="col-md-5">
                         <label class="form-label">{{ __('GLPI object (optional)', 'grcmanager') }}</label>
-                        {{ item_selectors[kind]|raw }}
+                        {% set item_selector_html = item_selectors[kind] %}
+                        {{ item_selector_html|raw }}
                      </div>
                      <div class="col-md-4">
                         <label class="form-label" for="grcmanager-scope-label-{{ kind }}">{{ __('Description or detail', 'grcmanager') }}</label>
