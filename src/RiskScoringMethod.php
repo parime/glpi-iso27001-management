@@ -552,7 +552,7 @@ final class RiskScoringMethod
     }
 
     /**
-     * Variables de la page (risk_scoring_method.html.twig).
+     * Variables de la page (risk_method_rating.html.twig).
      *
      * @param array<mixed> $posted saisie refusée, à garder dans la grille avec l'erreur affichée
      * @return array<string, mixed>

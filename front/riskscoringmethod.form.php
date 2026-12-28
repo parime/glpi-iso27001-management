@@ -72,7 +72,7 @@ if (isset($_POST['apply'])) {
 
 Menu::header(Risk::class, __('Rating methods', 'grcmanager'), RiskScoringMethod::getURL($riskId));
 PageHelp::show('riskscoringmethod');
-TemplateRenderer::getInstance()->display('@grcmanager/risk_scoring_method.html.twig', RiskScoringMethod::pageData(
+TemplateRenderer::getInstance()->display('@grcmanager/risk_method_rating.html.twig', RiskScoringMethod::pageData(
     $risk,
     $method,
     is_string($_REQUEST['cve'] ?? null) ? $_REQUEST['cve'] : '',

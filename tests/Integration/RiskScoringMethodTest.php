@@ -105,7 +105,7 @@ final class RiskScoringMethodTest extends GrcmanagerIntegrationTestCase
     private function page(Risk $risk, string $method = ''): string
     {
         return TemplateRenderer::getInstance()->render(
-            '@grcmanager/risk_scoring_method.html.twig',
+            '@grcmanager/risk_method_rating.html.twig',
             RiskScoringMethod::pageData($risk, $method)
         );
     }
