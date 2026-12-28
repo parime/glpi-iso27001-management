@@ -178,6 +178,8 @@ class MySpace extends CommonGLPI
             // Issue #1903 : analyses de risque ciblées de PCI DSS, revue annuelle et approbation.
             'pci_tra_review'       => [__('Targeted risk analysis to review', 'grcmanager'), 'ti-credit-card'],
             'pci_tra_approval'     => [__('Targeted risk analysis to approve', 'grcmanager'), 'ti-signature'],
+            // Issue #1900 : plan de capacité d'un service confié à la personne.
+            'capacity_review'      => [__('Capacity plan of a service to review', 'grcmanager'), 'ti-gauge'],
             'data_subject_request' => [__('Data subject request', 'grcmanager'), 'ti-user-shield'],
             'audit'                => [__('Audit', 'grcmanager'), 'ti-clipboard-check'],
             'evidence_request'     => [__('Audit evidence to provide', 'grcmanager'), 'ti-file-upload'],

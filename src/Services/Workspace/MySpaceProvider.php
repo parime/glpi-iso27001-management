@@ -53,6 +53,7 @@ use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
+use GlpiPlugin\Grcmanager\ServiceAssuranceReport;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
 use GlpiPlugin\Grcmanager\Services\Pci\PciTraRules;
@@ -116,6 +117,7 @@ final class MySpaceProvider
             self::legitimateInterests($usersId),
             self::pciAnalyses($usersId),
             self::regulatoryWatch($usersId),
+            self::capacityReviews($usersId),
             self::dataSubjectRequests($usersId),
             self::audits($usersId),
             self::evidenceRequests($usersId),
@@ -841,6 +843,23 @@ final class MySpaceProvider
         }
 
         return $list;
+    }
+
+    /**
+     * Issue #1900 : revues du plan de capacité des services dont la personne est responsable.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function capacityReviews(int $usersId): array
+    {
+        return array_map(static fn (array $row): array => self::candidate(
+            'capacity_review',
+            $row['id'],
+            $row['name'],
+            $row['due'],
+            $row['url'],
+            $row['due'] === null
+        ), ServiceAssuranceReport::reviewsOf($usersId));
     }
 
     /**

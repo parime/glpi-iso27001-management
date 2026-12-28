@@ -50,6 +50,8 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
         'aisystemimpactiso' => 'src/AiSystemImpact.php',
         // Obligations AI Act d'un système d'IA (#1890).
         'aisystemobligation' => 'src/AiSystemObligation.php',
+        // Onglet « Disponibilité et capacité » de la fiche Application (#1900).
+        'serviceassurance' => 'src/ServiceAssurance.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void

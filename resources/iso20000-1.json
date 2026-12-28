@@ -281,7 +281,9 @@
             "A.8.6"
         ],
         "modules": [],
-        "evidence": [],
+        "evidence": [
+            "capacity"
+        ],
         "fr": "Prévoir les capacités humaines, techniques et financières qui tiennent les niveaux de service.",
         "en": "Plan the human, technical and financial capacity that keeps the service levels."
     },
@@ -361,7 +363,9 @@
             "A.8.14"
         ],
         "modules": [],
-        "evidence": [],
+        "evidence": [
+            "availability"
+        ],
         "fr": "Fixer des objectifs de disponibilité des services, les mesurer et réagir aux écarts.",
         "en": "Set service availability targets, measure them and act on the gaps."
     },

@@ -371,6 +371,10 @@
   {{ include('@grcmanager/_iso20000_glpi_evidence.html.twig', {
     rows: iso20000_evidence, period: iso20000_period, periods: iso20000_periods,
   }) }}
+  {# Issue #1900 : services suivis (disponibilité et capacité) que la personne peut lire. #}
+  {% if service_assurance is not null %}
+    {{ include('@grcmanager/_service_assurance_overview.html.twig', {overview: service_assurance, appliances_url: appliances_url}) }}
+  {% endif %}
 {% endif %}
 {# Issue #1876 : ISO/IEC 27036, relations avec les fournisseurs. #}
 {% if iso27036 is not null %}
