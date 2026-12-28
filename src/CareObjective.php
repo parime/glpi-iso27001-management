@@ -243,8 +243,12 @@ class CareObjective extends CareObjectiveBase
                 return self::refuse(__('The value reached must be a positive number.', 'grcmanager'));
             }
             $measured = Catalog::target((string) ($this->fields['code'] ?? '')) !== null;
-            // Texte : le cœur juge null et 0.0 égaux et n'enregistrerait pas un premier zéro.
             $input['achieved'] = $value !== null && $measured ? (string) $value : 'NULL';
+            // Le cœur convertit la saisie en nombre, puis juge null et 0.0 égaux : un premier zéro ne
+            // serait pas enregistré. L'ancienne valeur vide devient un texte vide, différent de 0.0.
+            if ($input['achieved'] !== 'NULL') {
+                $this->fields['achieved'] ??= '';
+            }
         }
         if (array_key_exists('measured_on', $input)) {
             $date = is_scalar($input['measured_on']) ? (string) $input['measured_on'] : '';
