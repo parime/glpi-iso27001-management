@@ -47,6 +47,9 @@ final class CgaAuditEvidence
     public const DRAFT_PARAM = 'cgacheck';
     public const DRAFT_INPUT = '_grcmanager_cgacheck';
 
+    /** Catalogue des contrôles de CGA (libellés). */
+    private const CATALOG = 'GlpiPlugin\\Configurationglpiauto\\Audit\\AuditControlCatalog';
+
     public static function title(): string
     {
         return __('GLPI configuration audit (Configuration GLPI Auto)', 'grcmanager');
@@ -107,7 +110,7 @@ final class CgaAuditEvidence
      */
     public static function checkLabel(string $key): string
     {
-        $callable = ['GlpiPlugin\\Configurationglpiauto\\Audit\\AuditControlCatalog', 'label'];
+        $callable = [self::CATALOG, 'label'];
         try {
             $label = class_exists($callable[0]) && is_callable($callable) ? call_user_func($callable, $key) : null;
         } catch (\Throwable $e) {
@@ -388,7 +391,13 @@ final class CgaAuditEvidence
         }
         $checks = [];
         foreach ($mapping as $key => $codes) {
-            $checks[] = ['key' => (string) $key, 'label' => self::checkLabel((string) $key), 'codes' => $codes];
+            $key = (string) $key;
+            $label = self::checkLabel($key);
+            // Contrôle inconnu de cette version de CGA et absent de son dernier audit : pas de clé brute.
+            if ($label === $key && class_exists(self::CATALOG) && !isset($last['statuses'][$key])) {
+                continue;
+            }
+            $checks[] = ['key' => $key, 'label' => $label, 'codes' => $codes];
         }
         usort($checks, static fn (array $a, array $b): int => [$a['codes'] === [], $a['label']]
             <=> [$b['codes'] === [], $b['label']]);
