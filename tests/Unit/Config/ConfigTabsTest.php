@@ -109,6 +109,8 @@ final class ConfigTabsTest extends TestCase
                 'KriAlert',
                 'ConsistencyRules',
                 'SecurityIncidents',
+                // Issue #1888 : incidents graves de l'AI Act, après les incidents de sécurité.
+                'AiActIncident',
                 'ContinuityPlan',
                 // Issue #862 : état des services, après les plans de continuité.
                 'ServiceStatus',

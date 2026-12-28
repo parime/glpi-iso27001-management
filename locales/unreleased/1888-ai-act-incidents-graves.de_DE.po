@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "AI Act: complete report, if the first one was incomplete"
+msgstr "KI-Verordnung: vollständiger Bericht, falls der erste unvollständig war"
+
+msgid "AI Act: inform the provider of the AI system"
+msgstr "KI-Verordnung: Anbieter des KI-Systems informieren"
+
+msgid "AI Act: report to the market surveillance authority"
+msgstr "KI-Verordnung: Meldung an die Marktüberwachungsbehörde"
+
+msgid "AI Act: role of the organisation"
+msgstr "KI-Verordnung: Rolle der Organisation"
+
+msgid "AI Act: then inform the importer or distributor, and the authority"
+msgstr "KI-Verordnung: danach Einführer oder Händler und die Behörde informieren"
+
+msgid "AI system concerned"
+msgstr "Betroffenes KI-System"
+
+msgid "Adds the notifications of the European AI regulation to security incidents: report to the authority when you are the provider of a high-risk AI system, information of the provider when you use it. Your team decides whether an incident is concerned; nothing is sent automatically."
+msgstr "Ergänzt Sicherheitsvorfälle um die Meldungen der europäischen KI-Verordnung: Meldung an die Behörde, wenn Sie Anbieter eines Hochrisiko-KI-Systems sind, Information des Anbieters, wenn Sie es nutzen. Ihr Team entscheidet, ob ein Vorfall betroffen ist; nichts wird automatisch gesendet."
+
+msgid "After choosing a case of serious incident, save to enter the AI system and see the deadlines."
+msgstr "Speichern Sie nach der Wahl eines Falls, um das KI-System anzugeben und die Fristen zu sehen."
+
+msgid "An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73."
+msgstr "Vorfall oder Fehlfunktion eines Hochrisiko-KI-Systems, die direkt oder indirekt zu einem Todesfall oder schweren Gesundheitsschaden, einer schweren und unumkehrbaren Störung kritischer Infrastruktur, einem Verstoß gegen Pflichten zum Schutz der Grundrechte oder schweren Sach- oder Umweltschäden geführt hat. Ihr Team entscheidet. Verordnung (EU) 2024/1689, Artikel 3 Nummer 49, 26 und 73."
+
+msgid "Annex I product (from 2 August 2028)"
+msgstr "Produkt nach Anhang I (ab 2.8.2028)"
+
+msgid "Annex III use (from 2 December 2027)"
+msgstr "Nutzung nach Anhang III (ab 2.12.2027)"
+
+msgid "Articles 26 and 73 set no notification deadline for importers and distributors: check your own obligations in articles 23 and 24."
+msgstr "Die Artikel 26 und 73 legen für Einführer und Händler keine Meldefrist fest: Prüfen Sie Ihre eigenen Pflichten in den Artikeln 23 und 24."
+
+msgid "Choose the AI system or your role above to know what to do and by when."
+msgstr "Wählen Sie oben das KI-System oder Ihre Rolle, um zu erfahren, was bis wann zu tun ist."
+
+msgid "Critical infrastructure (2 days)"
+msgstr "Kritische Infrastruktur (2 Tage)"
+
+msgid "Death of a person (10 days)"
+msgstr "Tod einer Person (10 Tage)"
+
+msgid "Done (no fixed deadline)"
+msgstr "Erledigt (keine feste Frist)"
+
+msgid "General case (15 days)"
+msgstr "Allgemeiner Fall (15 Tage)"
+
+msgid "If using the system as instructed may present a risk to health, safety or fundamental rights, stop using it and tell the provider or distributor and the authority without undue delay."
+msgstr "Wenn die bestimmungsgemäße Nutzung des Systems ein Risiko für Gesundheit, Sicherheit oder Grundrechte darstellen kann, setzen Sie die Nutzung aus und informieren Sie unverzüglich den Anbieter oder Händler und die Behörde."
+
+msgid "Not a serious incident under the AI Act"
+msgstr "Kein schwerwiegender Vorfall im Sinne der KI-Verordnung"
+
+msgid "Not done (no fixed deadline)"
+msgstr "Nicht erledigt (keine feste Frist)"
+
+msgid "Not in the list? Open the AI systems register"
+msgstr "Nicht in der Liste? Verzeichnis der KI-Systeme öffnen"
+
+msgid "Open the AI system record"
+msgstr "Eintrag des KI-Systems öffnen"
+
+msgid "Open the Frameworks tab"
+msgstr "Registerkarte Rahmenwerke öffnen"
+
+msgid "Read the regulation on EUR-Lex"
+msgstr "Verordnung auf EUR-Lex lesen"
+
+msgid "Report as soon as a link between the AI system and the incident is established or reasonably likely: the date below is the latest one allowed. An incomplete first report is accepted, followed by a complete one. Do not modify the system in a way that could affect the investigation before informing the authority."
+msgstr "Melden Sie, sobald ein Zusammenhang zwischen KI-System und Vorfall feststeht oder nach vernünftigem Ermessen wahrscheinlich ist: Das Datum unten ist das spätest zulässige. Eine unvollständige erste Meldung ist zulässig, gefolgt von einer vollständigen. Ändern Sie das System nicht so, dass die Untersuchung beeinträchtigt werden könnte, bevor Sie die Behörde informiert haben."
+
+msgid "Reporting may be limited or go to another authority in some cases (medical devices, sectors with equivalent obligations, systems supervised by the AI Office)."
+msgstr "Die Meldung kann in bestimmten Fällen eingeschränkt sein oder an eine andere Behörde gehen (Medizinprodukte, Sektoren mit gleichwertigen Pflichten, vom Büro für Künstliche Intelligenz beaufsichtigte Systeme)."
+
+msgid "Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up"
+msgstr "Meldet nahe oder überschrittene Meldefristen nach NIS2 / DSGVO / DORA / CRA / KI-Verordnung mit einer Nachverfolgung"
+
+msgid "Serious incident (AI Act)"
+msgstr "Schwerwiegender Vorfall (KI-Verordnung)"
+
+msgid "Serious incidents of AI systems (AI Act)"
+msgstr "Schwerwiegende Vorfälle von KI-Systemen (KI-Verordnung)"
+
+msgid "Show the AI Act notifications on security incidents"
+msgstr "Meldungen nach der KI-Verordnung bei Sicherheitsvorfällen anzeigen"
+
+msgid "Taken from the AI system record when you choose the system; change it if your role is different for this incident."
+msgstr "Wird aus dem Eintrag des KI-Systems übernommen, wenn Sie das System wählen; ändern Sie sie, wenn Ihre Rolle bei diesem Vorfall abweicht."
+
+msgid "The AI Act framework is disabled: nothing is shown on incidents. Enable it in the Frameworks tab."
+msgstr "Das Rahmenwerk KI-Verordnung ist deaktiviert: Bei Vorfällen wird nichts angezeigt. Aktivieren Sie es in der Registerkarte Rahmenwerke."
+
+msgid "The provider cannot be reached"
+msgstr "Der Anbieter ist nicht erreichbar"
+
+msgid "The regulation says “immediately”, without a number of days."
+msgstr "Die Verordnung sagt „unverzüglich“, ohne eine Anzahl von Tagen."
+
+msgid "The regulation sets no number of days: send it as soon as the information is complete."
+msgstr "Die Verordnung legt keine Anzahl von Tagen fest: senden, sobald die Informationen vollständig sind."
+
+msgid "The rules on high-risk AI systems did not apply yet when the incident was detected: no deadline is computed."
+msgstr "Die Regeln für Hochrisiko-KI-Systeme galten bei der Entdeckung des Vorfalls noch nicht: Es wird keine Frist berechnet."
+
+msgid "The security incidents module is disabled: enable it in the frame above first."
+msgstr "Das Modul Sicherheitsvorfälle ist deaktiviert: Aktivieren Sie es zuerst im Rahmen darüber."
+
+msgid "This AI system is not classified as high risk in the register, and these obligations only concern high-risk systems. Check its category, or this choice."
+msgstr "Dieses KI-System ist im Verzeichnis nicht als hochriskant eingestuft, und diese Pflichten betreffen nur Hochrisiko-Systeme. Prüfen Sie seine Kategorie oder diese Auswahl."
+
+msgid "To do immediately"
+msgstr "Sofort zu erledigen"
+
+#, php-format
+msgid "To do immediately (detected on %s)"
+msgstr "Sofort zu erledigen (entdeckt am %s)"
+
+#, php-format
+msgid "To do immediately: “%1$s” (incident detected on %2$s)."
+msgstr "Sofort zu erledigen: „%1$s“ (Vorfall entdeckt am %2$s)."
+
+msgid "Unticking hides them without deleting anything already entered."
+msgstr "Deaktivieren blendet sie aus, ohne bereits Eingegebenes zu löschen."
+
+msgid "Why the system is high risk"
+msgstr "Warum das System hochriskant ist"
+
+msgid "Widespread infringement (2 days)"
+msgstr "Weitverbreiteter Verstoß (2 Tage)"
+
+msgid "You must then report the incident to the authority yourself, within the deadlines of the provider."
+msgstr "Sie müssen den Vorfall dann selbst innerhalb der Fristen des Anbieters der Behörde melden."
+
+msgid "Your role for this AI system"
+msgstr "Ihre Rolle für dieses KI-System"

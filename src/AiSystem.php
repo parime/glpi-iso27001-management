@@ -123,6 +123,13 @@ class AiSystem extends AiSystemBase
         return $tabs;
     }
 
+    /** Liens vers les incidents de sécurité (issue #1888), les modèles et les jeux de données (issue #1892). */
+    public function cleanDBonPurge()
+    {
+        AiActIncident::forgetSystem((int) $this->getID());
+        AiSystemResource::forgetSystem((int) $this->getID());
+    }
+
     // ------------------------------------------------------------------ Libellés.
 
     /** @return array<string, string> */
@@ -386,12 +393,6 @@ class AiSystem extends AiSystemBase
         AiSystemResource::showForSystem($this);
 
         return true;
-    }
-
-    /** Issue #1892 : les liens vers les modèles et jeux de données partent avec le système. */
-    public function cleanDBonPurge()
-    {
-        AiSystemResource::forgetSystem((int) $this->getID());
     }
 
     /**

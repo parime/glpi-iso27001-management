@@ -772,6 +772,8 @@ function plugin_grcmanager_post_itil_info_section(array $params): void
         ) ? \GlpiPlugin\Grcmanager\Services\Incident\Nis2SignificantIncidentCriteria::describe() : null,
         'nis2_2690_source'   => \GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults::SOURCE_URL,
         'cra_types'    => PluginGrcmanagerSecurityIncident::getCraReportTypes(),
+        // Issue #1888 : incident grave d'un système d'IA (null : référentiel ou option désactivé).
+        'ai_act'      => \GlpiPlugin\Grcmanager\AiActIncident::sectionData($item),
         // Issue #620 : fiche du registre des violations (droit RGPD), ou proposition de l'y inscrire.
         'breach'      => \GlpiPlugin\Grcmanager\DataBreach::canView()
             ? \GlpiPlugin\Grcmanager\DataBreach::incidentLink($item) : null,

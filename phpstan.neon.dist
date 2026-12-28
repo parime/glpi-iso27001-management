@@ -149,6 +149,8 @@ parameters:
         - src/Services/Incident/SecurityIncidentModuleConfig.php
         # Issue #600 : lit et écrit la configuration de GLPI (Config), même raison que FrameworkConfig.
         - src/Services/Incident/CraReportingConfig.php
+        # Issue #1888 : option « incidents graves de l'AI Act » (Config), même raison.
+        - src/Services/Incident/AiActReportingConfig.php
         # Issue #707 : Config et GLPIKey du cœur (jeton chiffré), même raison que CraReportingConfig.
         - src/Services/Incident/SentinelOneConfig.php
         # Issue #1797 : connexions SentinelOne (table du plugin, GLPIKey, Config, Dropdown), même raison.
