@@ -209,6 +209,8 @@ function plugin_init_grcmanager(): void
     // Issue #1892 : preuves d'un modèle (rapport de validation, licence) et d'un jeu de données d'IA.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiModel::class;
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiDataset::class;
+    // Issue #1867 : certificat, rapport ou attestation joint à une pièce de sécurité d'un fournisseur.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\SupplierCertification::class;
     // Issue #1809 : preuves d'un produit du Cyber Resilience Act (analyse de risque, tests, politique).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CraProduct::class;
     // Issue #1903 : preuves d'une analyse de risque ciblée de PCI DSS (matrice de contrôle, tests, analyse signée).

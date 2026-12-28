@@ -24,6 +24,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\SupplierRiskBase;
 use GlpiPlugin\Grcmanager\Services\Risk\ReviewReminderService;
+use GlpiPlugin\Grcmanager\Services\Supplier\CriticalityRules as SupplierCriticalityRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
 use GlpiPlugin\Grcmanager\Traits\RiskAssessmentTrait;
 use Html;
@@ -347,6 +348,15 @@ class SupplierRisk extends SupplierRiskBase
             $suppliersId = FormPreset::readableId(Supplier::class, (int) ($options['suppliers_id'] ?? 0));
             if ($suppliersId > 0) {
                 $this->fields['suppliers_id'] = $suppliersId;
+                // Issue #1867 : première échéance proposée par le niveau de criticité, modifiable.
+                $requirements = SupplierCriticality::requirementsOf($suppliersId);
+                if ($requirements !== null && empty($this->fields['review_date'])) {
+                    $this->fields['review_date'] = SupplierCriticalityRules::proposedReview(
+                        null,
+                        $requirements['months'],
+                        SupplierCriticality::today()
+                    );
+                }
             }
         }
         $reviewTicket = (int) ($this->fields['review_tickets_id'] ?? 0);

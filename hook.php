@@ -1027,6 +1027,8 @@ function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\SupplierQualityEvaluation::forgetSupplier($item);
     // Issue #1691 : un bien confié reste au registre, sans lien vers l'élément ou le fournisseur.
     \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
+    // Issue #1867 : la criticité et les certifications d'un fournisseur partent avec lui.
+    \GlpiPlugin\Grcmanager\SupplierCriticality::forgetSupplier($item);
 }
 
 /**

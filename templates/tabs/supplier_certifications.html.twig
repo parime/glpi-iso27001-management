@@ -1,0 +1,69 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1867 : cadre « Certifications et pièces de sécurité » de l'onglet Sécurité de la fiche
+   Fournisseur (GlpiPlugin\Grcmanager\SupplierCertification::view()) ; « cert » vaut null sans droit. #}
+{% if cert %}
+<div class="card mt-3" id="grc-supplier-certifications">
+  <div class="card-body">
+    <h3 class="d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-certificate" aria-hidden="true"></i>{{ __('Certifications and security documents', 'grcmanager') }}
+      {% if cert.add_url %}
+        <a class="btn btn-sm btn-primary ms-auto" href="{{ cert.add_url }}" id="grc-supplier-certification-add"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a document', 'grcmanager') }}</a>
+      {% endif %}
+    </h3>
+    <p class="text-muted">{{ __('Certificates, SOC 2 report, security assurance plan and insurance of this supplier. Check that their scope covers the service you buy. A ticket is opened %d days before a document expires.', 'grcmanager')|format(cert.warning_days) }}</p>
+    {% if cert.rows is empty %}
+      <p class="text-muted mb-0"><i class="ti ti-file-off me-1" aria-hidden="true"></i>{{ __('No document recorded for this supplier yet.', 'grcmanager') }}</p>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter mb-0">
+          <thead>
+            <tr>
+              <th>{{ __('Document', 'grcmanager') }}</th>
+              <th>{{ __('Issuer', 'grcmanager') }}</th>
+              <th>{{ __('Scope', 'grcmanager') }}</th>
+              <th>{{ __('Valid until', 'grcmanager') }}</th>
+              <th>{{ __('Status', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in cert.rows %}
+              <tr>
+                <td>
+                  {% if row.url %}<a href="{{ row.url }}">{{ row.name ?: row.type_label }}</a>{% else %}{{ row.type_label }}{% endif %}
+                  {% if row.url and row.name %}<div class="text-muted small">{{ row.type_label }}</div>{% endif %}
+                  {% if not row.url %}<div class="text-muted small">{{ __('Managed in the SecNumCloud qualification box', 'grcmanager') }}</div>{% endif %}
+                  {% if row.documents is same as(0) %}<div class="text-muted small"><i class="ti ti-paperclip me-1" aria-hidden="true"></i>{{ __('No file attached', 'grcmanager') }}</div>{% endif %}
+                </td>
+                <td>{{ row.issuer ?: '-' }}{% if row.number %}<div class="text-muted small">{{ row.number }}</div>{% endif %}</td>
+                <td>
+                  {{ row.scope|u.truncate(160, '...') }}
+                  {% if row.service %}<div class="small">{{ __('Purchased service: %s', 'grcmanager')|format(row.service) }}</div>{% endif %}
+                  <div class="text-muted small" data-coverage="{{ row.coverage }}">{{ cert.coverages[row.coverage] }}</div>
+                </td>
+                <td>{{ row.valid_until ? row.valid_until|formatted_date : __('No end date', 'grcmanager') }}</td>
+                <td>
+                  {% include '@grcmanager/_state_badge.html.twig' with {'info': cert.states[row.state], 'state': row.state} only %}
+                  {% if row.ticket_url %}<a class="ms-1" href="{{ row.ticket_url }}"><i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ __('Renewal ticket', 'grcmanager') }}</a>{% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
