@@ -123,7 +123,7 @@ class AiSystemImpact extends AiSystemImpactBase
     }
 
     /** @return array<string, string> */
-    public static function getRights(): array
+    public static function getFundamentalRights(): array
     {
         return [
             'dignity'            => __('Human dignity', 'grcmanager'),
@@ -782,7 +782,7 @@ class AiSystemImpact extends AiSystemImpactBase
             'points'          => $kind === Rules::KIND_FRIA ? Rules::POINTS : [],
             'answers'         => $answers,
             'is_proposed'     => $proposed,
-            'rights'          => self::getRights(),
+            'rights'          => self::getFundamentalRights(),
             'rights_articles' => Rules::RIGHTS,
             'selected_rights' => Rules::choices($fields['rights'] ?? '', array_keys(Rules::RIGHTS)),
             'dpia_questions'  => Rules::DPIA_QUESTIONS,
