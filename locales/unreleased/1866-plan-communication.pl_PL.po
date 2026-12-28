@@ -1,0 +1,331 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%d communication is inactive: no reminder is sent for it. Choose who communicates and the first due date, then activate it, or delete it."
+msgid_plural "%d communications are inactive: no reminder is sent for them. Choose who communicates and the first due date, then activate them, or delete them."
+msgstr[0] "%d komunikacja jest nieaktywna: nie są wysyłane przypomnienia. Wybierz osobę komunikującą i pierwszy termin, a następnie aktywuj ją lub usuń."
+msgstr[1] "%d komunikacje są nieaktywne: nie są wysyłane przypomnienia. Wybierz osobę komunikującą i pierwszy termin, a następnie aktywuj je lub usuń."
+msgstr[2] "%d komunikacji jest nieaktywnych: nie są wysyłane przypomnienia. Wybierz osobę komunikującą i pierwszy termin, a następnie aktywuj je lub usuń."
+
+msgid "A file is required to record a communication as made"
+msgstr "Do zapisania komunikacji jako zrealizowanej wymagany jest plik"
+
+msgid "Active communications: %d"
+msgstr "Aktywne komunikacje: %d"
+
+msgid "Add a communication outside the rhythm"
+msgstr "Dodaj komunikację poza rytmem"
+
+msgid "Attach a file that shows the communication took place: minutes, email, presentation..."
+msgstr "Dołącz plik potwierdzający, że komunikacja miała miejsce: protokół, e-mail, prezentacja..."
+
+msgid "Attached files"
+msgstr "Załączone pliki"
+
+msgid "By whom and when"
+msgstr "Przez kogo i kiedy"
+
+msgid "Channel"
+msgstr "Kanał"
+
+msgid "Choose the person who communicates before activating this communication."
+msgstr "Wybierz osobę komunikującą przed aktywacją tej komunikacji."
+
+msgid "Communicate with your usual tools (meeting, email, intranet), then record here the date on which it really took place and attach a file that shows it: minutes, email sent, presentation."
+msgstr "Komunikuj za pomocą zwykłych narzędzi (spotkanie, e-mail, intranet), a następnie zapisz tutaj datę, kiedy faktycznie miało to miejsce, i dołącz potwierdzający plik: protokół, wysłany e-mail, prezentację."
+
+msgid "Communication and contacts"
+msgstr "Komunikacja i kontakty"
+
+msgid "Communication plan reminders"
+msgstr "Przypomnienia planu komunikacji"
+
+msgid "Communication recorded. Thank you."
+msgstr "Komunikacja zapisana. Dziękujemy."
+
+msgid "Communication to make"
+msgid_plural "Communications to make"
+msgstr[0] "Komunikacja do zrealizowania"
+msgstr[1] "Komunikacje do zrealizowania"
+msgstr[2] "Komunikacje do zrealizowania"
+
+msgid "Creates the communications to make from the communication plan"
+msgstr "Tworzy komunikacje do zrealizowania z planu komunikacji"
+
+msgid "Customers, suppliers and authorities concerned"
+msgstr "Zainteresowani klienci, dostawcy i organy"
+
+msgid "Date on which it took place"
+msgstr "Data, kiedy miała miejsce"
+
+msgid "Days of notice before the due date"
+msgstr "Liczba dni wyprzedzenia przed terminem"
+
+msgid "Decides on what to communicate about security, to whom, by which channel, who does it and how often: security committee, management report, awareness, publication of the policies, information of customers and authorities. The plan comes prefilled with usual communications, inactive until you complete them."
+msgstr "Określa, o czym komunikować w zakresie bezpieczeństwa, komu, jakim kanałem, kto to robi i jak często: komitet bezpieczeństwa, raport dla kierownictwa, uświadamianie, publikacja polityk, informowanie klientów i organów. Plan jest wstępnie wypełniony typowymi komunikacjami, nieaktywnymi do czasu ich uzupełnienia."
+
+msgid "E.g. 3 with \"months\" for once a quarter."
+msgstr "Np. 3 z „miesiące”, czyli raz na kwartał."
+
+msgid "E.g. number of people reached, questions asked, decisions taken."
+msgstr "Np. liczba osób, do których dotarto, zadane pytania, podjęte decyzje."
+
+msgid "E.g. security committee, awareness campaign, information of customers."
+msgstr "Np. komitet bezpieczeństwa, kampania uświadamiająca, informowanie klientów."
+
+msgid "Each planned communication appears in \"My GRC space\" of the person who communicates, and in their personal digest if they receive it. Nothing is ever sent to the audience."
+msgstr "Każda zaplanowana komunikacja pojawia się w „Moja przestrzeń GRC” osoby komunikującej oraz w jej osobistym podsumowaniu, jeśli je otrzymuje. Do odbiorców nigdy nic nie jest wysyłane."
+
+msgid "Email or newsletter"
+msgstr "E-mail lub biuletyn"
+
+msgid "Every %1$d %2$s"
+msgstr "Odstęp: %1$d %2$s"
+
+msgid "Everything is filled in: set \"Active\" to Yes at the bottom of the form, then save."
+msgstr "Wszystko jest wypełnione: ustaw „Aktywny” na Tak na dole formularza, a następnie zapisz."
+
+msgid "File that shows it"
+msgstr "Plik potwierdzający"
+
+msgid "From the organisation context: customers, authorities, partners."
+msgstr "Z kontekstu organizacji: klienci, organy, partnerzy."
+
+msgid "Give the date of the communication."
+msgstr "Podaj datę komunikacji."
+
+msgid "Give the date on which the communication really took place."
+msgstr "Podaj datę, kiedy komunikacja faktycznie miała miejsce."
+
+msgid "Give the first due date before activating a recurring communication."
+msgstr "Podaj pierwszy termin przed aktywacją cyklicznej komunikacji."
+
+msgid "Good practices, current threats, how to report an incident."
+msgstr "Dobre praktyki, aktualne zagrożenia, sposób zgłaszania incydentu."
+
+msgid "Groups"
+msgstr "Grupy"
+
+msgid "ISO/IEC 27001, clause 7.4; ISO 9001, clause 7.4"
+msgstr "ISO/IEC 27001, punkt 7.4; ISO 9001, punkt 7.4"
+
+msgid "In your own words, e.g. all staff. Complete it below with items already in GLPI if you wish."
+msgstr "Własnymi słowami, np. cały personel. W razie potrzeby uzupełnij poniżej elementami już istniejącymi w GLPI."
+
+msgid "Inactive: no reminder"
+msgstr "Nieaktywna: brak przypomnień"
+
+msgid "Information of the interested parties"
+msgstr "Informowanie zainteresowanych stron"
+
+msgid "Interested parties and official contacts"
+msgstr "Zainteresowane strony i kontakty oficjalne"
+
+msgid "Internal and external"
+msgstr "Wewnętrzna i zewnętrzna"
+
+msgid "Intranet or display"
+msgstr "Intranet lub tablica ogłoszeń"
+
+msgid "It will not take place"
+msgstr "Nie odbędzie się"
+
+msgid "Made late"
+msgstr "Zrealizowana z opóźnieniem"
+
+msgid "Made on time"
+msgstr "Zrealizowana w terminie"
+
+msgid "Made on time over 12 months: %d%%"
+msgstr "Zrealizowane w terminie w ciągu 12 miesięcy: %d%%"
+
+msgid "Made on time: %d%%"
+msgstr "Zrealizowane w terminie: %d%%"
+
+msgid "Made over 12 months: %d"
+msgstr "Zrealizowane w ciągu 12 miesięcy: %d"
+
+msgid "Made without a file: %d"
+msgstr "Zrealizowane bez pliku: %d"
+
+msgid "Made: %d"
+msgstr "Zrealizowane: %d"
+
+msgid "Management review and security report"
+msgstr "Przegląd zarządzania i raport bezpieczeństwa"
+
+msgid "Meeting or committee"
+msgstr "Spotkanie lub komitet"
+
+msgid "Members of the security committee"
+msgstr "Członkowie komitetu bezpieczeństwa"
+
+msgid "Minutes, email sent, presentation, screenshot... %d MB at most."
+msgstr "Protokół, wysłany e-mail, prezentacja, zrzut ekranu... maksymalnie %d MB."
+
+msgid "Next communication to make"
+msgstr "Następna komunikacja do zrealizowania"
+
+msgid "Next communications to make"
+msgstr "Następne komunikacje do zrealizowania"
+
+msgid "Next due date: %s"
+msgstr "Następny termin: %s"
+
+msgid "Nothing to make for now: the next communication will appear here before its due date."
+msgstr "Na razie nic do zrobienia: następna komunikacja pojawi się tutaj przed terminem."
+
+msgid "Official letter"
+msgstr "Pismo urzędowe"
+
+msgid "Once, or when needed"
+msgstr "Jednorazowo lub w razie potrzeby"
+
+msgid "One communication of the plan to make by its due date, then its proof."
+msgstr "Jedna komunikacja z planu do zrealizowania w terminie, a następnie jej dowód."
+
+msgid "Open each communication, choose the person who communicates and the first due date, then activate it, or delete it if it does not concern you. At each due date, that person finds the communication to make in \"My GRC space\", then records the real date and attaches a proof. GRC Manager sends nothing to the audience."
+msgstr "Otwórz każdą komunikację, wybierz osobę komunikującą i pierwszy termin, a następnie aktywuj ją lub usuń, jeśli Cię nie dotyczy. W każdym terminie osoba ta znajduje komunikację do zrealizowania w „Moja przestrzeń GRC”, a następnie zapisuje rzeczywistą datę i dołącza dowód. GRC Manager niczego nie wysyła do odbiorców."
+
+msgid "Open the communication in the plan"
+msgstr "Otwórz komunikację w planie"
+
+msgid "Person who communicates"
+msgstr "Osoba komunikująca"
+
+msgid "Plan a communication"
+msgstr "Zaplanuj komunikację"
+
+msgid "Planned communication"
+msgid_plural "Communication plan"
+msgstr[0] "Zaplanowana komunikacja"
+msgstr[1] "Plan komunikacji"
+msgstr[2] "Plan komunikacji"
+
+msgid "Planned communications overdue"
+msgstr "Zaplanowane komunikacje po terminie"
+
+msgid "Progress of the action plan, incidents, risks to decide on."
+msgstr "Postęp planu działań, incydenty, ryzyka wymagające decyzji."
+
+msgid "Publication of the policies"
+msgstr "Publikacja polityk"
+
+msgid "Record that it will not take place"
+msgstr "Zapisz, że się nie odbędzie"
+
+msgid "Record the communication"
+msgstr "Zapisz komunikację"
+
+msgid "Reminded in \"My GRC space\", then records the date and the proof. No other right is needed."
+msgstr "Otrzymuje przypomnienie w „Moja przestrzeń GRC”, a następnie zapisuje datę i dowód. Żadne inne uprawnienie nie jest potrzebne."
+
+msgid "Reopen to correct"
+msgstr "Otwórz ponownie, aby poprawić"
+
+msgid "Repeat every"
+msgstr "Powtarzaj co"
+
+msgid "Results of the management system, resources needed, decisions expected from management."
+msgstr "Wyniki systemu zarządzania, potrzebne zasoby, decyzje oczekiwane od kierownictwa."
+
+msgid "Rhythm"
+msgstr "Rytm"
+
+msgid "Say what the communication is about."
+msgstr "Podaj, czego dotyczy komunikacja."
+
+msgid "Say why this communication will not take place."
+msgstr "Podaj, dlaczego ta komunikacja się nie odbędzie."
+
+msgid "Security awareness campaign"
+msgstr "Kampania uświadamiająca w zakresie bezpieczeństwa"
+
+msgid "Security commitments, contact in case of incident, changes that concern them."
+msgstr "Zobowiązania w zakresie bezpieczeństwa, kontakt w razie incydentu, zmiany, które ich dotyczą."
+
+msgid "Security committee"
+msgstr "Komitet bezpieczeństwa"
+
+msgid "Show the inactive communications"
+msgstr "Pokaż nieaktywne komunikacje"
+
+msgid "The communication appears this many days before its due date."
+msgstr "Komunikacja pojawia się na tyle dni przed terminem."
+
+msgid "The communication cannot have taken place in the future."
+msgstr "Komunikacja nie mogła mieć miejsca w przyszłości."
+
+msgid "The communication took place"
+msgstr "Komunikacja miała miejsce"
+
+msgid "The following ones are counted from this date."
+msgstr "Następne są liczone od tej daty."
+
+msgid "The main messages, so that the person who communicates knows what to say."
+msgstr "Główne przekazy, aby osoba komunikująca wiedziała, co powiedzieć."
+
+msgid "This communication already has an entry on this date."
+msgstr "Ta komunikacja ma już wpis w tym dniu."
+
+msgid "This communication is not active yet."
+msgstr "Ta komunikacja nie jest jeszcze aktywna."
+
+msgid "This communication is not active: no due date is created. Activate it on its form."
+msgstr "Ta komunikacja nie jest aktywna: nie są tworzone żadne terminy. Aktywuj ją w jej formularzu."
+
+msgid "This person has no profile in the entity of the communication."
+msgstr "Ta osoba nie ma profilu w jednostce komunikacji."
+
+msgid "To make"
+msgstr "Do zrealizowania"
+
+msgid "To make soon: %d"
+msgstr "Do zrealizowania wkrótce: %d"
+
+msgid "To whom and how"
+msgstr "Do kogo i jak"
+
+msgid "Topic"
+msgstr "Temat"
+
+msgid "Training or awareness session"
+msgstr "Szkolenie lub sesja uświadamiająca"
+
+msgid "Unit of the rhythm"
+msgstr "Jednostka rytmu"
+
+msgid "View the communications to make and made"
+msgstr "Zobacz komunikacje do zrealizowania i zrealizowane"
+
+msgid "Website or online portal"
+msgstr "Strona internetowa lub portal online"
+
+msgid "What is communicated"
+msgstr "Co jest komunikowane"
+
+msgid "What is communicated about security, to whom, how, by whom and when, with the proof of each communication."
+msgstr "Co jest komunikowane o bezpieczeństwie, komu, jak, przez kogo i kiedy, wraz z dowodem każdej komunikacji."
+
+msgid "What to communicate"
+msgstr "Co komunikować"
+
+msgid "When active, each communication to make appears %d days before its due date."
+msgstr "Gdy aktywna, każda komunikacja do zrealizowania pojawia się %d dni przed terminem."
+
+msgid "Where to find the policies in force, what changed, what everyone must apply."
+msgstr "Gdzie znaleźć obowiązujące polityki, co się zmieniło, co każdy musi stosować."
+
+msgid "Will not take place"
+msgstr "Nie odbędzie się"
+
+msgid "Without a file, only the date and the name of the person show that the communication took place."
+msgstr "Bez pliku tylko data i nazwisko osoby pokazują, że komunikacja miała miejsce."
+
+msgid "Written report"
+msgstr "Raport pisemny"
+
+msgid "outside the rhythm"
+msgstr "poza rytmem"

@@ -1,0 +1,107 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1866 : fiche d'une communication planifiée (exigence 7.4) : sur quoi, à qui, comment, par qui et
+   quand. Voir IsmsCommunication::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if not is_new %}
+      <div class="col-12 mb-3 d-flex flex-wrap align-items-center gap-2" id="grc-isms-communication-state">
+         {% if item.fields['is_active'] %}
+            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Active') }}</span>
+            {% if next_date %}<span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ __('Next due date: %s', 'grcmanager')|format(next_date|formatted_date) }}</span>{% endif %}
+         {% else %}
+            <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-player-pause me-1" aria-hidden="true"></i>{{ __('Inactive: no reminder', 'grcmanager') }}</span>
+         {% endif %}
+         {% if occurrences_url %}<a href="{{ occurrences_url }}" class="small"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('View the communications to make and made', 'grcmanager') }}</a>{% endif %}
+      </div>
+      {% if not item.fields['is_active'] %}
+         <div class="col-12 mb-3">
+            <div class="alert alert-info mb-0" id="grc-isms-communication-missing">
+               <div class="fw-bold"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('This communication is not active yet.', 'grcmanager') }}</div>
+               {% if missing is not empty %}
+                  <ul class="mb-0">{% for message in missing %}<li>{{ message }}</li>{% endfor %}</ul>
+               {% else %}
+                  {{ __('Everything is filled in: set "Active" to Yes at the bottom of the form, then save.', 'grcmanager') }}
+               {% endif %}
+            </div>
+         </div>
+      {% endif %}
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-message-2 me-1" aria-hidden="true"></i>{{ __('What to communicate', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Topic', 'grcmanager'), {
+      'required': true,
+      'full_width': true,
+      'add_field_html': hints.hint(__('E.g. security committee, awareness campaign, information of customers.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('content', item.fields['content'], __('What is communicated', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('The main messages, so that the person who communicates knows what to say.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('To whom and how', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownArrayField('direction', item.fields['direction'] ?: 'internal', directions, __('Internal or external', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('channel', item.fields['channel'] ?: 'other', channels, __('Channel', 'grcmanager')) }}
+   {{ fields.textareaField('audience', item.fields['audience'], __('Audience', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('In your own words, e.g. all staff. Complete it below with items already in GLPI if you wish.', 'grcmanager')),
+   }) }}
+   <input type="hidden" name="{{ audience_marker }}" value="1">
+   {% if can_groups %}
+      {{ fields.dropdownField('Group', '_audience_groups', audience_values['_audience_groups'], __('Groups', 'grcmanager'), {
+         'multiple': true, 'full_width': true, 'entity': item.fields['entities_id'], 'entity_sons': item.fields['is_recursive'],
+      }) }}
+   {% endif %}
+   {% if can_parties %}
+      {{ fields.dropdownArrayField('_audience_parties', '', parties, __('Interested parties and official contacts', 'grcmanager'), {
+         'multiple': true, 'values': audience_values['_audience_parties'], 'full_width': true,
+         'add_field_html': hints.hint(__('From the organisation context: customers, authorities, partners.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {% if can_suppliers %}
+      {{ fields.dropdownField('Supplier', '_audience_suppliers', audience_values['_audience_suppliers'], __('Suppliers', 'grcmanager'), {
+         'multiple': true, 'full_width': true, 'entity': item.fields['entities_id'], 'entity_sons': item.fields['is_recursive'],
+      }) }}
+   {% endif %}
+   {% if audience_hidden > 0 %}
+      <div class="col-12 mb-2">{{ hints.hint(_n('%d other linked item is not shown to you.', '%d other linked items are not shown to you.', audience_hidden, 'grcmanager')|format(audience_hidden)) }}</div>
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-calendar-repeat me-1" aria-hidden="true"></i>{{ __('By whom and when', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Person who communicates', 'grcmanager'), {
+      'right': 'all', 'entity': item.fields['entities_id'], 'entity_sons': item.fields['is_recursive'],
+      'add_field_html': hints.hint(__('Reminded in "My GRC space", then records the date and the proof. No other right is needed.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('date_first', item.fields['date_first'], __('First due date', 'grcmanager'), {
+      'add_field_html': hints.hint(__('The following ones are counted from this date.', 'grcmanager')),
+   }) }}
+   {{ fields.numberField('period_count', item.fields['period_count'] ?: 1, __('Repeat every', 'grcmanager'), {
+      'min': 1, 'max': max_count,
+      'add_field_html': hints.hint(__('E.g. 3 with "months" for once a quarter.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('period_unit', item.fields['period_unit'], units, __('Unit of the rhythm', 'grcmanager')) }}
+   {{ fields.dropdownYesNo('is_active', item.fields['is_active'], __('Active'), {
+      'add_field_html': hints.hint(__('When active, each communication to make appears %d days before its due date.', 'grcmanager')|format(lead_days)),
+   }) }}
+{% endblock %}

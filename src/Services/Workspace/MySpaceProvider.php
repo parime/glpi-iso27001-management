@@ -33,6 +33,7 @@ use GlpiPlugin\Grcmanager\ControlWording;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Evidence;
+use GlpiPlugin\Grcmanager\IsmsCommunicationOccurrence;
 use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Objective;
@@ -111,7 +112,8 @@ final class MySpaceProvider
             self::regulatoryNotifications($usersId),
             self::responsibilityAcknowledgements($usersId),
             self::responsibilityVersions($usersId, $today),
-            self::delegatedDecisions($usersId)
+            self::delegatedDecisions($usersId),
+            self::ismsCommunications($usersId)
         ), $today);
     }
 
@@ -231,6 +233,25 @@ final class MySpaceProvider
         $text = trim((string) preg_replace('/\s+/u', ' ', strip_tags(html_entity_decode($text))));
 
         return mb_strlen($text) > $length ? mb_substr($text, 0, $length - 3) . '...' : $text;
+    }
+
+    /**
+     * Issue #1866 : communications du plan à réaliser par la personne (exigence 7.4). Aucun droit sur le
+     * plugin demandé, comme la page qu'elles ouvrent ; créées seulement dans le délai de rappel, donc
+     * toujours montrées.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function ismsCommunications(int $usersId): array
+    {
+        return array_map(static fn (array $row): array => self::candidate(
+            'isms_communication',
+            (int) $row['id'],
+            (string) $row['topic'],
+            $row['date_due'],
+            IsmsCommunicationOccurrence::getFormURLWithID((int) $row['id']),
+            true
+        ), IsmsCommunicationOccurrence::openFor($usersId));
     }
 
     /**
