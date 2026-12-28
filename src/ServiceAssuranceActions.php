@@ -362,7 +362,10 @@ final class ServiceAssuranceActions
         $change = self::linkedItem($service, Change::class, $input['changes_id'] ?? null, $current);
         $owner = self::user($input);
         if ($change === null || $owner === null) {
-            return __('Choose a change linked to this appliance that you can view, and an existing person.', 'grcmanager');
+            return __(
+                'Choose a change linked to this appliance that you can view, and an existing person.',
+                'grcmanager'
+            );
         }
         $date = self::text($input, 'action_date');
         if ($date !== '' && Capacity::day($date) === null) {

@@ -479,10 +479,14 @@ final class Iso20000GlpiEvidence
             'title' => $title,
             'lines' => [
                 self::line(__('Services followed', 'grcmanager'), (string) $totals['total']),
-                self::rateLine(__('Services that met their target last month', 'grcmanager'), $totals['on_target'], $judged),
+                self::rateLine(
+                    __('Services that met their target last month', 'grcmanager'),
+                    $totals['on_target'],
+                    $judged
+                ),
                 self::alertLine(__('Services with an unknown last month', 'grcmanager'), $totals['unknown'], 'warning'),
             ],
-            'links' => [self::link(__('Appliances', 'grcmanager'), Appliance::getSearchURL())],
+            'links' => [self::link(Appliance::getTypeName(Session::getPluralNumber()), Appliance::getSearchURL())],
             'note'  => $totals['total'] === 0 ? self::noService() : '',
         ];
     }
@@ -505,10 +509,14 @@ final class Iso20000GlpiEvidence
             'lines' => [
                 self::line(__('Resources in the capacity plans', 'grcmanager'), (string) $totals['resources']),
                 self::alertLine(__('Resources close to saturation', 'grcmanager'), $totals['to_plan'], 'danger'),
-                self::alertLine(__('Resources without a recent measure', 'grcmanager'), $totals['unmeasured'], 'warning'),
+                self::alertLine(
+                    __('Resources without a recent measure', 'grcmanager'),
+                    $totals['unmeasured'],
+                    'warning'
+                ),
                 self::alertLine(__('Capacity plans to review', 'grcmanager'), $totals['reviews_due'], 'warning'),
             ],
-            'links' => [self::link(__('Appliances', 'grcmanager'), Appliance::getSearchURL())],
+            'links' => [self::link(Appliance::getTypeName(Session::getPluralNumber()), Appliance::getSearchURL())],
             'note'  => $totals['total'] === 0 ? self::noService() : '',
         ];
     }

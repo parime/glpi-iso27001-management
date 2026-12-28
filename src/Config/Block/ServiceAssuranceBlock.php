@@ -58,7 +58,10 @@ final class ServiceAssuranceBlock extends ConfigBlock
             'service_assurance_threshold'      => __('Default alert threshold of a resource (%)', 'grcmanager'),
             'service_assurance_measure_months' => __('A measure is too old after (months)', 'grcmanager'),
             'service_assurance_horizon_months' => __('Alert when saturation is expected within (months)', 'grcmanager'),
-            'service_assurance_review_months'  => __('Default time between two reviews of the plan (months)', 'grcmanager'),
+            'service_assurance_review_months'  => __(
+                'Default time between two reviews of the plan (months)',
+                'grcmanager'
+            ),
         ];
         $settings = Settings::load();
         $fields = [];

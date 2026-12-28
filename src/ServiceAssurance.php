@@ -697,6 +697,7 @@ class ServiceAssurance extends CommonGLPI
             $today,
             (int) $settings['measure_months']
         );
+        $horizon = (int) $settings['horizon_months'];
         $forecast = Capacity::forecast(array_map(static fn (array $m): array => [
             'date' => (string) $m['date_measure'],
             'used' => (float) $m['used'],
@@ -707,7 +708,7 @@ class ServiceAssurance extends CommonGLPI
             'used'         => $used,
             'usage'        => $used === null ? null : Capacity::usage($used, $capacity),
             'forecast'     => $forecast,
-            'needs_action' => Capacity::needsAction($state, $forecast['date'], $today, (int) $settings['horizon_months']),
+            'needs_action' => Capacity::needsAction($state, $forecast['date'], $today, $horizon),
         ];
     }
 

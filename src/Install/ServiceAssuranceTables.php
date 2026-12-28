@@ -99,7 +99,7 @@ final class ServiceAssuranceTables implements FeatureTables
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
                 `appliances_id` int {$keySign} NOT NULL DEFAULT 0,
                 `month` varchar(7) NOT NULL DEFAULT '' COMMENT 'AAAA-MM',
-                `source` varchar(16) NOT NULL DEFAULT 'outages' COMMENT 'outages : journal des arrets, entered : releve',
+                `source` varchar(16) NOT NULL DEFAULT 'outages' COMMENT 'outages : journal, entered : releve',
                 `rate` decimal(6,3) DEFAULT NULL COMMENT 'Disponibilite, % ; NULL : aucune heure de service',
                 `target` decimal(6,3) DEFAULT NULL COMMENT 'Objectif au moment de la confirmation',
                 `service_seconds` int NOT NULL DEFAULT 0,
