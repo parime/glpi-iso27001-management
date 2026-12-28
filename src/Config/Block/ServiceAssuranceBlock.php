@@ -38,7 +38,7 @@ final class ServiceAssuranceBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 85;
+        return 78;
     }
 
     public static function template(): string

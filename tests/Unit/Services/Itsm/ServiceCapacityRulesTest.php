@@ -113,7 +113,7 @@ final class ServiceCapacityRulesTest extends TestCase
         self::assertSame(Rules::FORECAST_STABLE, $status(50, 50, 50));
         self::assertSame(Rules::FORECAST_STABLE, $status(50, 40, 30));
         self::assertSame(Rules::FORECAST_REACHED, $status(80, 90, 100));
-        self::assertSame(Rules::FORECAST_FAR, $status(1, 2, 3, 100000));
+        self::assertSame(Rules::FORECAST_FAR, $status(100, 200, 300, 100000));
     }
 
     public function testForecastIsNeverInThePast(): void
