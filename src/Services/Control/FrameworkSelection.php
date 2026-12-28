@@ -121,12 +121,19 @@ final class FrameworkSelection
     public const II901 = 'ii901';
 
     /**
+     * Issue #1877 : ISO/IEC 27035 (gestion des incidents de sécurité), registre par entité et indicateurs
+     * lus dans le module des incidents.
+     */
+    public const ISO27035 = 'iso27035';
+
+    /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
      * installation existante ne les voit pas apparaître d'office).
      */
     public const OPTIONAL = [
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
         self::HDS, self::TISAX, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
+        self::ISO27035,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
         self::SECNUMCLOUD, self::BSI_C5, self::ENS_ES, self::CARE, self::II901, self::ISO27036,
     ];
@@ -146,6 +153,7 @@ final class FrameworkSelection
         self::DORA         => 'DORA',
         self::ISO27701     => 'ISO/IEC 27701:2025',
         self::ISO22301     => 'ISO 22301:2019',
+        self::ISO27035     => 'ISO/IEC 27035:2023',
         self::ISO42001     => 'ISO/IEC 42001:2023',
         self::PCI_DSS      => 'PCI DSS v4.0.1',
         self::SOC2         => 'SOC 2 (TSC 2017)',

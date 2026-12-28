@@ -268,6 +268,21 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($tisax);
         }
 
+        // Issue #1877 : registre ISO/IEC 27035, évalué sur ses propres points.
+        $incidentDocuments = self::documentValidities(Iso27035Requirement::class);
+        $iso27035 = Iso27035Requirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus(
+                $incidentDocuments[$id] ?? [],
+                $today
+            )
+        );
+        if ($iso27035 !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::ISO27035]] = [
+                'key'   => FrameworkSelection::ISO27035,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($iso27035);
+        }
+
         // Issue #1809 : Cyber Resilience Act, exigences de l'Annexe I évaluées pour chaque produit.
         $cra = self::craMeasures();
         if ($cra !== null) {
@@ -651,6 +666,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::TISAX) {
             return TisaxRequirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::ISO27035) {
+            return Iso27035Requirement::getSearchURL();
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();

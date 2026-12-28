@@ -52,6 +52,7 @@ use GlpiPlugin\Grcmanager\Services\Ens\EnsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Catalog;
 use GlpiPlugin\Grcmanager\Services\Tisax\TisaxCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Risk\Iso27036Catalog;
+use GlpiPlugin\Grcmanager\Services\Incident\Iso27035Catalog;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -93,6 +94,8 @@ final class FrameworkCodes
         FrameworkSelection::ISO27018     => [Iso27018CatalogDefaults::class, 'OBJECTIVES'],
         // Issue #1870 : questions du VDA ISA (données dans resources/tisax-isa.json).
         FrameworkSelection::TISAX        => [TisaxCatalogDefaults::class, 'questions'],
+        // Issue #1877 : points ISO/IEC 27035 (données dans resources/iso27035.json).
+        FrameworkSelection::ISO27035     => [Iso27035Catalog::class, 'requirements'],
         // Issue #1809 : exigences de l'Annexe I du Cyber Resilience Act.
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).

@@ -206,6 +206,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CareObjective::class;
     // Issue #1870 : preuves d'une question TISAX / VDA ISA.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\TisaxRequirement::class;
+    // Issue #1877 : preuves d'un point ISO/IEC 27035.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Iso27035Requirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #1892 : preuves d'un modèle (rapport de validation, licence) et d'un jeu de données d'IA.
