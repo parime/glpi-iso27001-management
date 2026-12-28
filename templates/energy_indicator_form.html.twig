@@ -30,6 +30,9 @@
          {% if change %}
             <span class="badge bg-{{ change_style }}-subtle text-{{ change_style }}-emphasis"><i class="ti ti-ruler-measure me-1" aria-hidden="true"></i>{{ __('%s compared with the baseline', 'grcmanager')|format(change) }}</span>
          {% endif %}
+         {% if normalised is not null %}
+            <span class="badge bg-{{ normalised.review ? 'orange' : 'green' }}-subtle text-{{ normalised.review ? 'orange' : 'green' }}-emphasis"><i class="ti ti-math-function me-1" aria-hidden="true"></i>{{ (normalised.review ? __('Normalised baseline: version %d, to review', 'grcmanager') : __('Normalised baseline: version %d', 'grcmanager'))|format(normalised.version) }}</span>
+         {% endif %}
          {% if previous_value != '' %}
             <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Previous value: %s', 'grcmanager')|format(previous_value ~ ' ' ~ item.fields['unit']) }}</span>
          {% endif %}

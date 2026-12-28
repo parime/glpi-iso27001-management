@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1902 : seuil de R² sous lequel une référence énergétique normalisée est signalée fragile. #}
+<div class="card mb-3" id="grc-energy-baseline-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-math-function me-1" aria-hidden="true"></i>{{ __('Normalised energy baselines (ISO 50001)', 'grcmanager') }}</h2>
+    <p class="text-muted">{{ __('A calculated baseline is shown as fragile when its variables explain too little of the consumption (R²). Baselines already validated keep the threshold of their validation.', 'grcmanager') }}</p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <label class="form-label" for="grc-energy-baseline-r2">{{ __('Lowest accepted R² (%)', 'grcmanager') }}</label>
+      <input type="number" class="form-control" style="max-width: 160px;" id="grc-energy-baseline-r2" name="energy_baseline_min_r2" min="0" max="99" step="1" value="{{ energy_baseline.min_r2 }}" {{ can_edit_config ? '' : 'disabled' }}>
+      <div class="form-hint">{{ __('%d%% by default, the value of the public measurement protocol of the Superior Energy Performance programme (United States Department of Energy).', 'grcmanager')|format(energy_baseline.default) }}</div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_energy_baseline" value="1" class="btn btn-primary mt-3">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>

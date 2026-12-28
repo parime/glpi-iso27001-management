@@ -52,6 +52,8 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
         'aisystemobligation' => 'src/AiSystemObligation.php',
         // Onglet « Disponibilité et capacité » de la fiche Application (#1900).
         'serviceassurance' => 'src/ServiceAssurance.php',
+        // Onglet « Référence normalisée » d'un indicateur énergétique (#1902).
+        'energynormalisation' => 'src/EnergyNormalisation.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void
