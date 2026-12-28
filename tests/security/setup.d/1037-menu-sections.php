@@ -49,6 +49,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso27036', true);
 // Issue #1878 : même chose pour la grille des risques d'IA (setup.d/1878-risques-ia.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso23894', true);
+// Issue #1901 : même chose pour les accords de service (setup.d/1810-iso20000.php et 1901-accords-service.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso20000', true);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
 Sections::reset();
 
