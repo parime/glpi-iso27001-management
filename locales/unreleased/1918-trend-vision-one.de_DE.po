@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d Trend Vision One alerts waiting to be reviewed for this computer."
+msgstr "%d Trend Vision One-Warnungen warten für diesen Computer auf Prüfung."
+
+msgid "%d endpoint(s) with detection and response turned off"
+msgstr "%d Endpunkt(e) mit ausgeschalteter Erkennung und Reaktion"
+
+msgid "%d endpoint(s) without a protection seen recently"
+msgstr "%d Endpunkt(e) ohne kürzlich gesehenen Schutz"
+
+msgid "A computer counts as covered when its Trend protection has contacted the console in the last %d days."
+msgstr "Ein Computer gilt als abgedeckt, wenn sein Trend-Schutz in den letzten %d Tagen Kontakt mit der Konsole hatte."
+
+msgid "Australia"
+msgstr "Australien"
+
+msgid "Canada"
+msgstr "Kanada"
+
+msgid "Choose the region of your Trend Vision One."
+msgstr "Wählen Sie die Region Ihres Trend Vision One."
+
+msgid "Choose your region, paste the key, save, then click \"Test the connection\"."
+msgstr "Wählen Sie Ihre Region, fügen Sie den Schlüssel ein, speichern Sie und klicken Sie dann auf „Verbindung testen“."
+
+msgid "Connection to Trend Vision One succeeded: %1$s endpoint(s) and %2$s alert(s) to read."
+msgstr "Verbindung zu Trend Vision One erfolgreich: %1$s Endpunkt(e) und %2$s Warnung(en) zu lesen."
+
+msgid "Encrypted with the GLPI key, sent only to the Trend server of the chosen region, never displayed again nor logged."
+msgstr "Mit dem GLPI-Schlüssel verschlüsselt, nur an den Trend-Server der gewählten Region gesendet, nie wieder angezeigt oder protokolliert."
+
+msgid "Endpoint name in Trend Vision One"
+msgstr "Name des Endpunkts in Trend Vision One"
+
+msgid "Endpoint protection (Trend Vision One)"
+msgstr "Endpunktschutz (Trend Vision One)"
+
+msgid "Endpoints"
+msgstr "Endpunkte"
+
+msgid "Enter the Trend Vision One API key first."
+msgstr "Geben Sie zuerst den API-Schlüssel von Trend Vision One ein."
+
+msgid "Europe (Germany)"
+msgstr "Europa (Deutschland)"
+
+msgid "Every hour, the Workbench alerts of Trend Vision One are fetched and proposed as security incidents on the EDR import screen: nothing is created without your validation. The endpoints are matched with the GLPI computers (serial number, then exact name). Nothing is ever sent to Trend Vision One (no isolation, no alert status changed)."
+msgstr "Stündlich werden die Workbench-Warnungen von Trend Vision One abgerufen und auf der Seite des EDR-Imports als Sicherheitsvorfälle vorgeschlagen: Ohne Ihre Bestätigung wird nichts angelegt. Die Endpunkte werden den GLPI-Computern zugeordnet (Seriennummer, dann exakter Name). Es wird nie etwas an Trend Vision One gesendet (keine Isolierung, keine Statusänderung von Warnungen)."
+
+msgid "Fetch automatically from Trend Vision One"
+msgstr "Automatisch aus Trend Vision One lesen"
+
+msgid "From the last reading of Trend Vision One: a computer is covered when an endpoint whose protection was seen recently by the console is matched with it (serial number or exact name)."
+msgstr "Nach der letzten Abfrage von Trend Vision One: Ein Computer gilt als abgedeckt, wenn ihm ein Endpunkt zugeordnet ist, dessen Schutz kürzlich von der Konsole gesehen wurde (Seriennummer oder exakter Name)."
+
+msgid "In the Trend Vision One console, create a role for GLPI with only the permissions shown below."
+msgstr "Erstellen Sie in der Trend Vision One-Konsole eine Rolle für GLPI, die nur die unten gezeigten Berechtigungen hat."
+
+msgid "India"
+msgstr "Indien"
+
+msgid "Indonesia"
+msgstr "Indonesien"
+
+msgid "Isolated from the network by Trend Vision One"
+msgstr "Von Trend Vision One vom Netzwerk isoliert"
+
+msgid "Japan"
+msgstr "Japan"
+
+msgid "Match the endpoints with GLPI and measure the coverage of the fleet (optional)"
+msgstr "Die Endpunkte GLPI zuordnen und die Abdeckung des Bestands messen (optional)"
+
+msgid "No Trend Vision One alert waiting for review."
+msgstr "Keine Trend Vision One-Warnung wartet auf Prüfung."
+
+msgid "No Trend Vision One endpoint matched this computer."
+msgstr "Diesem Computer wurde kein Endpunkt aus Trend Vision One zugeordnet."
+
+msgid "Not available for this Trend Vision One account"
+msgstr "Für dieses Trend Vision One-Konto nicht verfügbar"
+
+msgid "Open Administration > API Keys and add a key with this role. Copy the key: it is shown only once. Note its expiry date (one year by default): the reading stops when the key expires."
+msgstr "Öffnen Sie Administration > API Keys und fügen Sie einen Schlüssel mit dieser Rolle hinzu. Kopieren Sie den Schlüssel: Er wird nur einmal angezeigt. Notieren Sie sein Ablaufdatum (standardmäßig ein Jahr): Die Abfrage endet, wenn der Schlüssel abläuft."
+
+msgid "Permission missing: add it to the role of the API key"
+msgstr "Berechtigung fehlt: Fügen Sie sie der Rolle des API-Schlüssels hinzu"
+
+msgid "Permission of the role of the API key"
+msgstr "Berechtigung der Rolle des API-Schlüssels"
+
+msgid "Region where your Trend Vision One account is hosted. A key of another region is refused."
+msgstr "Region, in der Ihr Trend Vision One-Konto gehostet wird. Ein Schlüssel einer anderen Region wird abgelehnt."
+
+msgid "Seen recently by Trend Vision One, no alert waiting."
+msgstr "Kürzlich von Trend Vision One gesehen, keine Warnung offen."
+
+msgid "Set up a read-only EDR connector (SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon, Trend Vision One) or Microsoft Defender for Endpoint, then start a reading: the coverage of the fleet appears here."
+msgstr "Richten Sie einen schreibgeschützten EDR-Konnektor (SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon, Trend Vision One) oder Microsoft Defender for Endpoint ein und starten Sie eine Abfrage: Die Abdeckung des Bestands erscheint hier."
+
+msgid "Shows which computers are protected by an active EDR agent, whatever the vendor: SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon, Trend Vision One and Microsoft Defender for Endpoint, as read by their read-only connectors. Lists the computers without an agent and those whose agent is no longer active."
+msgstr "Zeigt, welche Computer durch einen aktiven EDR-Agenten geschützt sind, unabhängig vom Hersteller: SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike Falcon, Trend Vision One und Microsoft Defender for Endpoint, wie von ihren schreibgeschützten Konnektoren gelesen. Listet die Computer ohne Agent und diejenigen, deren Agent nicht mehr aktiv ist."
+
+msgid "Singapore"
+msgstr "Singapur"
+
+msgid "South Africa"
+msgstr "Südafrika"
+
+msgid "The address of Trend Vision One was refused as an internal address: check the DNS of the GLPI server."
+msgstr "Die Adresse von Trend Vision One wurde als interne Adresse abgelehnt: Prüfen Sie das DNS des GLPI-Servers."
+
+msgid "The alerts read from Trend Vision One are reviewed, and a reading can be started at any time, in Assistance > Security incidents > EDR alerts import."
+msgstr "Die aus Trend Vision One gelesenen Warnungen werden unter Assistenz > Sicherheitsvorfälle > Import der EDR-Warnungen geprüft; dort kann auch jederzeit eine Abfrage gestartet werden."
+
+msgid "The role of the Trend Vision One API key does not allow this reading (403): give it the permissions shown in the settings."
+msgstr "Die Rolle des API-Schlüssels von Trend Vision One erlaubt diese Abfrage nicht (403): Geben Sie ihr die in den Einstellungen gezeigten Berechtigungen."
+
+msgid "This information is not available for this Trend Vision One account (404)."
+msgstr "Diese Information ist für dieses Trend Vision One-Konto nicht verfügbar (404)."
+
+msgid "Tick the alerts that deserve a security incident: each one becomes an incident with its computer and the MITRE ATT&CK techniques given by Trend. An alert may affect several computers: only the first one is kept, open the console to see the others. The alerts you do not need can be set aside. Nothing is changed in Trend Vision One."
+msgstr "Haken Sie die Warnungen an, die einen Sicherheitsvorfall verdienen: Jede wird zu einem Vorfall mit ihrem Computer und den von Trend gelieferten MITRE ATT&CK-Techniken. Eine Warnung kann mehrere Computer betreffen: Nur der erste wird übernommen, die anderen sehen Sie in der Konsole. Nicht benötigte Warnungen können verworfen werden. In Trend Vision One wird nichts geändert."
+
+msgid "Trend Vision One alerts"
+msgstr "Trend Vision One-Warnungen"
+
+msgid "Trend Vision One alerts to review"
+msgstr "Zu prüfende Trend Vision One-Warnungen"
+
+msgid "Trend Vision One connector"
+msgstr "Trend Vision One-Connector"
+
+msgid "Trend Vision One could not be reached: check the outgoing connections of the GLPI server (HTTPS, port 443) and its proxy."
+msgstr "Trend Vision One ist nicht erreichbar: Prüfen Sie die ausgehenden Verbindungen des GLPI-Servers (HTTPS, Port 443) und seinen Proxy."
+
+msgid "Trend Vision One coverage"
+msgstr "Trend Vision One-Abdeckung"
+
+msgid "Trend Vision One has not seen an active protection on this computer recently."
+msgstr "Trend Vision One hat auf diesem Computer in letzter Zeit keinen aktiven Schutz gesehen."
+
+msgid "Trend Vision One is unavailable: the next run tries again."
+msgstr "Trend Vision One ist nicht verfügbar: Der nächste Lauf versucht es erneut."
+
+msgid "Trend Vision One limits the number of requests (429): the next run resumes the reading."
+msgstr "Trend Vision One begrenzt die Anzahl der Anfragen (429): Der nächste Lauf setzt die Abfrage fort."
+
+msgid "Trend Vision One read: %1$d new alert(s) to review, %2$d endpoint(s)."
+msgstr "Trend Vision One gelesen: %1$d neue Warnung(en) zu prüfen, %2$d Endpunkt(e)."
+
+msgid "Trend Vision One refused the API key: check the key, its expiry date and the region."
+msgstr "Trend Vision One hat den API-Schlüssel abgelehnt: Prüfen Sie den Schlüssel, sein Ablaufdatum und die Region."
+
+msgid "Trend Vision One returned an error."
+msgstr "Trend Vision One hat einen Fehler zurückgegeben."
+
+msgid "Trend Vision One sent an unexpected answer: the reading was stopped."
+msgstr "Trend Vision One hat eine unerwartete Antwort gesendet: Die Abfrage wurde beendet."
+
+msgid "Trend Vision One settings saved."
+msgstr "Einstellungen von Trend Vision One gespeichert."
+
+msgid "Trend Vision One: detection and response is turned off on this computer."
+msgstr "Trend Vision One: Erkennung und Reaktion ist auf diesem Computer ausgeschaltet."
+
+msgid "Trend Vision One: reads the endpoints and new alerts (read only)"
+msgstr "Trend Vision One: liest die Endpunkte und neuen Warnungen (nur lesend)"
+
+msgid "Turns on the automatic action that reads Trend Vision One every hour. Off by default."
+msgstr "Aktiviert die automatische Aktion, die Trend Vision One stündlich liest. Standardmäßig ausgeschaltet."
+
+msgid "United Arab Emirates"
+msgstr "Vereinigte Arabische Emirate"
+
+msgid "United Kingdom"
+msgstr "Vereinigtes Königreich"
+
+msgid "United States"
+msgstr "Vereinigte Staaten"
+
+msgid "United States (government)"
+msgstr "Vereinigte Staaten (Regierung)"

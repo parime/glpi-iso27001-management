@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Config\Block\GoogleMfaConnectorBlock;
 use GlpiPlugin\Grcmanager\Config\Block\OktaMfaConnectorBlock;
 use GlpiPlugin\Grcmanager\Config\Block\SophosCentralBlock;
 use GlpiPlugin\Grcmanager\Config\Block\TenableScBlock;
+use GlpiPlugin\Grcmanager\Config\Block\TrendVisionOneBlock;
 use GlpiPlugin\Grcmanager\Config\EvidenceSourceSettings;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig;
 use GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig;
@@ -38,7 +39,9 @@ use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SophosCentralConfig;
+use GlpiPlugin\Grcmanager\Services\Incident\TrendVisionOneConfig;
 use GlpiPlugin\Grcmanager\Services\TenableSc\TenableScConfig;
+use GlpiPlugin\Grcmanager\TrendVisionOneAlert;
 
 /**
  * Issue #1513 : blocs de réglages des connecteurs de sécurité (EDR ESET PROTECT et Sophos Central,
@@ -85,6 +88,7 @@ final class SecurityConnectorSettingsTest extends GrcmanagerIntegrationTestCase
             EsetProtectBlock::class         => ['save_eset' => '1', 'eset_password' => 'PHPU1513-PW'],
             SophosCentralBlock::class       => ['test_sophos' => '1'],
             CrowdStrikeFalconBlock::class   => ['save_falcon' => '1', 'falcon_client_secret' => 'PHPU1513-CS'],
+            TrendVisionOneBlock::class      => ['save_trendv1' => '1', 'trendv1_api_key' => 'PHPU1918'],
             TenableScBlock::class           => ['save_tenablesc' => '1', 'tenablesc_secret_key' => 'PHPU1513'],
             DependencyTrackBlock::class     => ['save_dtrack' => '1', 'dtrack_api_key' => 'PHPU1513'],
             OktaMfaConnectorBlock::class    => ['save_mfa_okta' => '1', 'mfa_okta_token' => 'PHPU1513'],
@@ -141,6 +145,37 @@ final class SecurityConnectorSettingsTest extends GrcmanagerIntegrationTestCase
         $test = $this->submit(EsetProtectBlock::class, ['test_eset' => '1']);
         $this->assertSame('redirect', $test['result']);
         $this->assertSame(1, $test['errors']);
+    }
+
+    public function testTrendVisionOneKeepsItsKeySecretAndFollowsTheSwitch(): void
+    {
+        $post = [
+            'save_trendv1'        => '1',
+            'trendv1_enabled'     => '1',
+            'trendv1_region'      => 'jp',
+            'trendv1_api_key'     => 'PHPU1918-TREND-KEY',
+            'trendv1_entities_id' => '0',
+            'trendv1_timeout'     => '25',
+        ];
+        $result = $this->submit(TrendVisionOneBlock::class, $post);
+        $this->assertSame('redirect', $result['result']);
+        $this->assertSame(0, $result['errors']);
+        $this->assertSame('jp', TrendVisionOneConfig::region());
+        $this->assertSame(25, TrendVisionOneConfig::timeout());
+        $this->assertTrue(TrendVisionOneConfig::isEnabled());
+        $this->assertEncrypted(TrendVisionOneConfig::API_KEY, 'PHPU1918-TREND-KEY');
+        $cron = [TrendVisionOneAlert::class, TrendVisionOneAlert::CRON_NAME];
+        $this->assertSame(CronTask::STATE_WAITING, $this->cronState(...$cron));
+        $html = $this->renderBlock(TrendVisionOneBlock::template(), TrendVisionOneBlock::data());
+        $this->assertStringContainsString('id="' . TrendVisionOneBlock::ANCHOR . '"', $html);
+        $this->assertStringNotContainsString('PHPU1918-TREND-KEY', $html);
+
+        // Clé effacée : connecteur et tâche désactivés ; essai sans clé : erreur, aucun appel.
+        $this->submit(TrendVisionOneBlock::class, ['trendv1_clear_key' => '1', 'trendv1_api_key' => ''] + $post);
+        $this->assertFalse(TrendVisionOneConfig::isConfigured());
+        $this->assertFalse(TrendVisionOneConfig::isEnabled());
+        $this->assertSame(CronTask::STATE_DISABLE, $this->cronState(...$cron));
+        $this->assertSame(1, $this->submit(TrendVisionOneBlock::class, ['test_trendv1' => '1'])['errors']);
     }
 
     public function testFalconSecretIsEncryptedKeptAndClearedAndTheTaskFollowsTheSwitch(): void

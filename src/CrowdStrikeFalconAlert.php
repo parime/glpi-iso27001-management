@@ -22,11 +22,10 @@ namespace GlpiPlugin\Grcmanager;
 use CronTask;
 use GlpiPlugin\Grcmanager\Compat\Base\CrowdStrikeFalconAlertBase;
 use GlpiPlugin\Grcmanager\Install\CrowdStrikeFalconTables;
-use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidence;
-use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidenceProvider;
 use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconClient;
 use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconParser;
+use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConnectorRun;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrProposalWorkflow;
 use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
 use Session;
@@ -46,6 +45,7 @@ use Session;
 class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
 {
     use EdrProposalWorkflow;
+    use EdrConnectorRun;
 
     public const RIGHTNAME = 'plugin_grcmanager_securityincident';
 
@@ -137,18 +137,12 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
         if (!CrowdStrikeFalconConfig::isEnabled() || !CrowdStrikeFalconConfig::isConfigured()) {
             return 0;
         }
-        $steps = self::synchronize(CrowdStrikeFalconConfig::client());
-        $volume = 0;
-        foreach ($steps as $name => $step) {
-            $volume += $step['items'];
-            if ($step['error'] !== '') {
-                // Code d'erreur et libellé seulement : ni secret, ni jeton.
-                $task->log(sprintf('CrowdStrike Falcon %s: %s', $name, self::errorLabel($step['error'])));
-            }
-        }
-        $task->addVolume($volume);
 
-        return $volume > 0 ? 1 : 0;
+        return self::logEdrSteps(
+            $task,
+            'CrowdStrike Falcon',
+            self::synchronize(CrowdStrikeFalconConfig::client())
+        );
     }
 
     /**
@@ -158,16 +152,10 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
      */
     public static function synchronize(CrowdStrikeFalconClient $client): array
     {
-        $steps = [];
-        $stop = false;
-        foreach (['devices', 'alerts'] as $list) {
-            if ($stop) {
-                $steps[$list] = ['items' => 0, 'new' => 0, 'complete' => false, 'error' => self::SKIPPED];
-                continue;
-            }
-            $steps[$list] = $list === 'devices' ? self::syncDevices($client) : self::syncAlerts($client);
-            $stop = in_array($steps[$list]['error'], self::BLOCKING_ERRORS, true);
-        }
+        $steps = self::runEdrSteps([
+            'devices' => static fn (): array => self::syncDevices($client),
+            'alerts'  => static fn (): array => self::syncAlerts($client),
+        ], self::BLOCKING_ERRORS);
         CrowdStrikeFalconConfig::setLastRun($steps);
 
         return $steps;
@@ -306,41 +294,7 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
      */
     public static function coverage(): ?array
     {
-        global $DB;
-
-        if (!self::hasData()) {
-            return null;
-        }
-        $total = 0;
-        $active = 0;
-        $covered = [];
-        $updated = '';
-        $request = [
-            'SELECT' => ['is_active', 'computers_id', 'date_mod'],
-            'FROM'   => self::AGENTS_TABLE,
-        ];
-        foreach ($DB->request($request) as $row) {
-            $total++;
-            $updated = max($updated, (string) $row['date_mod']);
-            if ((int) $row['is_active'] !== 1) {
-                continue;
-            }
-            $active++;
-            if ((int) $row['computers_id'] > 0) {
-                $covered[(int) $row['computers_id']] = true;
-            }
-        }
-        $computerIds = WazuhEvidenceProvider::visibleComputerIds();
-
-        return WazuhEvidence::coverage(
-            $total,
-            $active,
-            count(array_intersect_key($covered, $computerIds)),
-            count($computerIds)
-        ) + [
-            'inactive' => $total - $active,
-            'updated'  => $updated,
-        ];
+        return self::hasData() ? self::edrFleetCoverage() : null;
     }
 
     /**
@@ -351,19 +305,10 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
      */
     public static function reviewData(): ?array
     {
-        global $DB;
-
-        if (!$DB->tableExists(self::getTable())) {
-            return null;
-        }
-        $pending = self::pendingForCurrentUser();
-        if (!CrowdStrikeFalconConfig::isConfigured() && $pending['total'] === 0) {
-            return null;
-        }
+        $configured = CrowdStrikeFalconConfig::isConfigured();
         $run = CrowdStrikeFalconConfig::lastRun();
-        $canEditConfig = (bool) Session::haveRight(Install\Installer::RIGHT_NAME, UPDATE);
 
-        return [
+        return self::edrReview([
             'prefix'       => 'falcon',
             'anchor'       => 'grc-falcon-review',
             'vendor'       => 'CrowdStrike Falcon',
@@ -378,21 +323,7 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
                 ),
                 'agent_name'  => __('Host name in CrowdStrike Falcon', 'grcmanager'),
             ],
-            'rows'         => self::reviewRows($pending['rows']),
-            'total'        => $pending['total'],
-            'enabled'      => CrowdStrikeFalconConfig::isEnabled(),
-            'last_run'     => $run['date'] ?? '',
-            'kinds'        => ['alert' => __('Alert', 'grcmanager')],
-            'severities'   => \PluginGrcmanagerSecurityIncident::getSeverities(),
-            'can_import'   => SecurityIncidentEdrImport::canImport(),
-            'config_url'   => $canEditConfig ? Config\ConfigTabs::anchorUrl('grc-crowdstrike-falcon') : '',
-            'can_fetch'    => $canEditConfig && CrowdStrikeFalconConfig::isConfigured(),
-            'steps'        => is_array($run['steps'] ?? null) ? $run['steps'] : [],
-            'step_labels'  => self::getStepLabels(),
-            'error_labels' => self::errorLabels(),
-            'agents'       => $DB->tableExists(self::AGENTS_TABLE)
-                ? self::unmatchedAgents() : ['rows' => [], 'total' => 0, 'agents' => 0],
-        ];
+        ], $configured, CrowdStrikeFalconConfig::isEnabled(), $run, 'grc-crowdstrike-falcon');
     }
 
     /**
@@ -493,9 +424,6 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
      */
     public static function configData(): array
     {
-        $task = new CronTask();
-        $hasTask = $task->getFromDBbyName(self::class, self::CRON_NAME);
-
         return [
             'enabled'         => CrowdStrikeFalconConfig::isEnabled(),
             'configured'      => CrowdStrikeFalconConfig::isConfigured(),
@@ -511,11 +439,7 @@ class CrowdStrikeFalconAlert extends CrowdStrikeFalconAlertBase
             'active_days'     => CrowdStrikeFalconConfig::ACTIVE_DAYS,
             'last_run'        => CrowdStrikeFalconConfig::lastRun(),
             'checks'          => CrowdStrikeFalconConfig::checks(),
-            'cron_url'        => $hasTask ? CronTask::getFormURLWithID($task->getID()) : '',
-            'cron_active'     => $hasTask && (int) $task->fields['state'] !== CronTask::STATE_DISABLE,
-            'step_labels'     => self::getStepLabels(),
-            'error_labels'    => self::errorLabels(),
-        ];
+        ] + self::edrTaskData();
     }
 
     /**

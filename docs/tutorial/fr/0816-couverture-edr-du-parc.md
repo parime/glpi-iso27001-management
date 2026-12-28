@@ -1,7 +1,7 @@
 ### Suivre la couverture EDR du parc, quel que soit l'éditeur
 
 Une fois au moins un connecteur EDR lu (SentinelOne, Sophos Central, ESET PROTECT, CrowdStrike
-Falcon, ou Microsoft Defender for Endpoint par la conformité des postes), le plugin réunit leurs
+Falcon, Trend Vision One, ou Microsoft Defender for Endpoint par la conformité des postes), le plugin réunit leurs
 agents pour répondre à une question simple : quels ordinateurs sont réellement protégés ?
 
 1. Ouvrez Parc > Sécurité du parc > **Couverture EDR** (groupe Supervision). Le premier cadre donne
