@@ -1,0 +1,461 @@
+{
+    "2-6.1.1": {
+        "group": "strategy",
+        "annex_a": [
+            "A.5.19",
+            "A.5.20"
+        ],
+        "nis2": [
+            "21.2.d"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "GV.SC-01",
+            "GV.SC-02"
+        ],
+        "modules": [
+            "risks",
+            "questionnaires",
+            "policies"
+        ],
+        "fr": "Écrire comment vous achetez : risques que vous acceptez, exigences de sécurité de départ, critères de choix, personne responsable.",
+        "en": "Write down how you buy: the risks you accept, your baseline security demands, how you choose, who is in charge."
+    },
+    "2-6.1.2": {
+        "group": "strategy",
+        "annex_a": [
+            "A.5.20",
+            "A.5.31"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [
+            "GV.OC-03"
+        ],
+        "modules": [
+            "customer_questionnaires",
+            "obligations"
+        ],
+        "fr": "Si vous êtes vous-même fournisseur : savoir ce que vous promettez à vos clients en sécurité, et comment vous le montrez.",
+        "en": "If you are a supplier yourself: know what you promise your customers on security, and how you show it."
+    },
+    "2-6.2.1": {
+        "group": "organization",
+        "annex_a": [
+            "A.5.19",
+            "A.5.8"
+        ],
+        "nis2": [
+            "21.2.d"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "GV.SC-09"
+        ],
+        "modules": [
+            "policies",
+            "questionnaires"
+        ],
+        "fr": "Fixer les étapes communes à toutes vos relations fournisseurs, et ce que la sécurité fait à chacune.",
+        "en": "Set the steps shared by all your supplier relationships, and what security does at each one."
+    },
+    "2-6.2.2": {
+        "group": "organization",
+        "annex_a": [
+            "A.5.14",
+            "A.5.15"
+        ],
+        "nis2": [
+            "21.2.i"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "ID.AM-04"
+        ],
+        "modules": [],
+        "fr": "Fournir et protéger les outils, les locaux et les accès qui servent à travailler avec les fournisseurs.",
+        "en": "Provide and protect the tools, premises and access used to work with suppliers."
+    },
+    "2-6.2.3": {
+        "group": "organization",
+        "annex_a": [
+            "A.5.8",
+            "A.5.19"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [
+            "GV.SC-04"
+        ],
+        "modules": [
+            "risks"
+        ],
+        "fr": "Garder une vue d'ensemble de ce qui est confié à des tiers, et revoir ce dont le risque n'est plus acceptable.",
+        "en": "Keep an overall view of what is entrusted to third parties, and review whatever is no longer an acceptable risk."
+    },
+    "2-6.2.4": {
+        "group": "organization",
+        "annex_a": [
+            "A.5.2",
+            "A.6.3"
+        ],
+        "nis2": [
+            "20.2"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "GV.RR-02",
+            "PR.AT-01"
+        ],
+        "modules": [
+            "trainings",
+            "responsibilities"
+        ],
+        "fr": "Désigner et former les personnes qui traitent avec les fournisseurs, de l'acheteur au responsable du contrat.",
+        "en": "Appoint and train the people who deal with suppliers, from the buyer to the contract owner."
+    },
+    "2-6.2.5": {
+        "group": "organization",
+        "annex_a": [
+            "A.5.22"
+        ],
+        "nis2": [
+            "21.2.f"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "GV.SC-09"
+        ],
+        "modules": [
+            "nonconformities"
+        ],
+        "fr": "Contrôler la sécurité en même temps que la qualité de ce qui est acheté ou livré.",
+        "en": "Check security along with the quality of what is bought or delivered."
+    },
+    "2-6.2.6": {
+        "group": "organization",
+        "annex_a": [
+            "A.5.27",
+            "A.5.37"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [
+            "ID.IM-03"
+        ],
+        "modules": [
+            "nonconformities",
+            "policies"
+        ],
+        "fr": "Garder et partager ce que vos relations passées avec les fournisseurs vous ont appris.",
+        "en": "Keep and share what your past supplier relationships have taught you."
+    },
+    "2-6.3.1": {
+        "group": "steering",
+        "annex_a": [
+            "A.5.8"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [
+            "GV.SC-06"
+        ],
+        "modules": [
+            "risks"
+        ],
+        "fr": "Prévoir le travail, les délais et le budget de sécurité dès le début d'un projet confié à un fournisseur.",
+        "en": "Allow for security work, time and budget from the start of a project given to a supplier."
+    },
+    "2-6.3.2": {
+        "group": "steering",
+        "annex_a": [
+            "A.5.8",
+            "A.5.22"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [
+            "GV.SC-09"
+        ],
+        "modules": [
+            "risks",
+            "nonconformities"
+        ],
+        "fr": "Suivre ces projets et corriger dès que la sécurité s'écarte de ce qui était prévu.",
+        "en": "Follow these projects and correct as soon as security drifts from what was planned."
+    },
+    "2-6.3.3": {
+        "group": "steering",
+        "annex_a": [
+            "A.5.2",
+            "A.5.4"
+        ],
+        "nis2": [
+            "20.1"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "GV.RR-01"
+        ],
+        "modules": [
+            "reviews",
+            "responsibilities"
+        ],
+        "fr": "Savoir qui décide, sur quels critères, et garder la trace de chaque choix important.",
+        "en": "Know who decides and on what criteria, and keep a record of each important choice."
+    },
+    "2-6.3.4": {
+        "group": "steering",
+        "annex_a": [
+            "A.5.19",
+            "A.5.21"
+        ],
+        "nis2": [
+            "21.2.a",
+            "21.2.d"
+        ],
+        "dora": [
+            "28.4"
+        ],
+        "nist_csf": [
+            "GV.SC-03",
+            "GV.SC-07"
+        ],
+        "modules": [
+            "risks",
+            "general_risks"
+        ],
+        "fr": "Repérer, évaluer et traiter les risques liés aux fournisseurs et aux clients, puis les revoir.",
+        "en": "Spot, assess and treat the risks that come with suppliers and customers, then review them."
+    },
+    "2-6.3.5": {
+        "group": "steering",
+        "annex_a": [
+            "A.8.9",
+            "A.8.32"
+        ],
+        "nis2": [
+            "21.2.e"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "ID.AM-02"
+        ],
+        "modules": [
+            "sbom"
+        ],
+        "fr": "Savoir quelles versions et quels réglages sont en service, et maîtriser leurs changements.",
+        "en": "Know which versions and settings are in use, and keep their changes under control."
+    },
+    "2-6.3.6": {
+        "group": "steering",
+        "annex_a": [
+            "A.5.12",
+            "A.5.13",
+            "A.5.14"
+        ],
+        "nis2": [
+            "21.2.i"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "ID.AM-05"
+        ],
+        "modules": [
+            "policies"
+        ],
+        "fr": "Classer les informations échangées, limiter qui les reçoit et prévoir leur retour ou leur effacement.",
+        "en": "Classify the information exchanged, limit who receives it and plan its return or erasure."
+    },
+    "2-6.3.7": {
+        "group": "steering",
+        "annex_a": [
+            "A.5.22",
+            "A.5.36"
+        ],
+        "nis2": [
+            "21.2.f"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "GV.OV-03",
+            "GV.SC-09"
+        ],
+        "modules": [
+            "indicators"
+        ],
+        "fr": "Suivre quelques chiffres qui disent si la sécurité des fournisseurs progresse.",
+        "en": "Follow a few figures that tell whether supplier security is improving."
+    },
+    "2-6.3.8": {
+        "group": "steering",
+        "annex_a": [
+            "A.5.35",
+            "A.5.36"
+        ],
+        "nis2": [
+            "21.2.f"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "GV.SC-07"
+        ],
+        "modules": [
+            "audits",
+            "nonconformities"
+        ],
+        "fr": "Vérifier que vos propres règles sur les fournisseurs sont appliquées, et corriger les écarts.",
+        "en": "Check that your own rules on suppliers are applied, and fix the gaps."
+    },
+    "2-6.4.1": {
+        "group": "needs",
+        "annex_a": [
+            "A.5.8",
+            "A.8.26"
+        ],
+        "nis2": [
+            "21.2.e"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "GV.OC-04",
+            "GV.OC-05"
+        ],
+        "modules": [
+            "general_risks"
+        ],
+        "fr": "Partir du besoin des métiers pour dire ce que l'achat doit protéger.",
+        "en": "Start from the business need to say what the purchase must protect."
+    },
+    "2-6.4.2": {
+        "group": "needs",
+        "annex_a": [
+            "A.5.23",
+            "A.8.27"
+        ],
+        "nis2": [
+            "21.2.e"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "ID.AM-03"
+        ],
+        "modules": [
+            "sbom"
+        ],
+        "fr": "Concevoir la solution pour que la place, les accès et les dépendances du fournisseur restent maîtrisés.",
+        "en": "Design the solution so that the supplier's role, access and dependencies stay under control."
+    },
+    "2-7.1": {
+        "group": "relationship",
+        "annex_a": [
+            "A.5.19",
+            "A.5.23"
+        ],
+        "nis2": [
+            "21.2.d"
+        ],
+        "dora": [
+            "28.4"
+        ],
+        "nist_csf": [
+            "GV.SC-04",
+            "GV.SC-06"
+        ],
+        "modules": [
+            "risks"
+        ],
+        "fr": "Préparer : décrire le besoin, les informations en jeu, les risques et ce que vous exigerez.",
+        "en": "Prepare: describe the need, the information at stake, the risks and what you will demand."
+    },
+    "2-7.2": {
+        "group": "relationship",
+        "annex_a": [
+            "A.5.19",
+            "A.5.21"
+        ],
+        "nis2": [
+            "21.2.d"
+        ],
+        "dora": [
+            "28.4"
+        ],
+        "nist_csf": [
+            "GV.SC-06"
+        ],
+        "modules": [
+            "questionnaires",
+            "risks"
+        ],
+        "fr": "Choisir : comparer les candidats sur leur sécurité, preuves à l'appui, et noter les raisons du choix.",
+        "en": "Choose: compare candidates on their security, with evidence, and note why one was picked."
+    },
+    "2-7.3": {
+        "group": "relationship",
+        "annex_a": [
+            "A.5.20",
+            "A.5.23"
+        ],
+        "nis2": [
+            "21.2.d"
+        ],
+        "dora": [
+            "30"
+        ],
+        "nist_csf": [
+            "GV.SC-05"
+        ],
+        "modules": [
+            "contracts",
+            "dora"
+        ],
+        "fr": "S'engager : écrire au contrat qui protège quoi, comment un incident est signalé, ce que vous pouvez contrôler et comment on se quitte.",
+        "en": "Commit: put in the contract who protects what, how an incident is reported, what you may check and how you part."
+    },
+    "2-7.4": {
+        "group": "relationship",
+        "annex_a": [
+            "A.5.22"
+        ],
+        "nis2": [
+            "21.2.d"
+        ],
+        "dora": [
+            "28.3"
+        ],
+        "nist_csf": [
+            "GV.SC-07",
+            "GV.SC-08"
+        ],
+        "modules": [
+            "risks",
+            "questionnaires"
+        ],
+        "fr": "Suivre : vérifier les engagements, les changements et les incidents, et réévaluer à date fixe.",
+        "en": "Follow up: check commitments, changes and incidents, and reassess on set dates."
+    },
+    "2-7.5": {
+        "group": "relationship",
+        "annex_a": [
+            "A.5.11",
+            "A.5.18",
+            "A.5.23",
+            "A.8.10"
+        ],
+        "nis2": [
+            "21.2.d"
+        ],
+        "dora": [
+            "28.8"
+        ],
+        "nist_csf": [
+            "GV.SC-10"
+        ],
+        "modules": [
+            "contracts",
+            "dora"
+        ],
+        "fr": "Terminer : fermer les accès, reprendre ou faire effacer vos données, et assurer la suite du service.",
+        "en": "End: close access, take back your data or have it erased, and keep the service going."
+    }
+}

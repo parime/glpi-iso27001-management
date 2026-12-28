@@ -51,6 +51,7 @@ use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Ens\EnsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Catalog;
 use GlpiPlugin\Grcmanager\Services\Tisax\TisaxCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Risk\Iso27036Catalog;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -102,6 +103,8 @@ final class FrameworkCodes
         FrameworkSelection::ENS_ES       => [EnsCatalogDefaults::class, 'measures'],
         // Issue #1882 : articles et règles de l'II 901 (données dans resources/ii901.json).
         FrameworkSelection::II901        => [Ii901Catalog::class, 'rules'],
+        // Issue #1876 : points ISO/IEC 27036-2 (données dans resources/iso27036.json).
+        FrameworkSelection::ISO27036     => [Iso27036Catalog::class, 'requirements'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */

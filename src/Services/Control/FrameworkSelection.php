@@ -84,6 +84,11 @@ final class FrameworkSelection
     public const ISO27017 = 'iso27017';
     public const ISO27018 = 'iso27018';
     /**
+     * Issue #1876 : ISO/IEC 27036 (relations avec les fournisseurs), registre par entité et étapes suivies
+     * pour chaque fournisseur.
+     */
+    public const ISO27036 = 'iso27036';
+    /**
      * Issue #1809 : Cyber Resilience Act (règlement (UE) 2024/2847), exigences de l'Annexe I évaluées
      * par produit (CraProduct).
      */
@@ -123,7 +128,7 @@ final class FrameworkSelection
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
         self::HDS, self::TISAX, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::SECNUMCLOUD, self::BSI_C5, self::ENS_ES, self::CARE, self::II901,
+        self::SECNUMCLOUD, self::BSI_C5, self::ENS_ES, self::CARE, self::II901, self::ISO27036,
     ];
 
     /**
@@ -164,6 +169,7 @@ final class FrameworkSelection
         self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
         self::BSI_C5       => 'BSI C5:2026',
         self::II901        => 'II 901 (Diffusion Restreinte)',
+        self::ISO27036     => 'ISO/IEC 27036-2:2022',
     ];
 
     /**

@@ -53,7 +53,7 @@ final class FrameworkSelectionTest extends TestCase
                 FrameworkSelection::NIS2_2690, FrameworkSelection::MITRE_ATLAS,
                 FrameworkSelection::ISO27017, FrameworkSelection::ISO27018, FrameworkSelection::CRA,
                 FrameworkSelection::ISO20000, FrameworkSelection::SECNUMCLOUD, FrameworkSelection::BSI_C5,
-                FrameworkSelection::II901],
+                FrameworkSelection::II901, FrameworkSelection::ISO27036],
             FrameworkSelection::decode($stored)
         );
         $this->assertSame(

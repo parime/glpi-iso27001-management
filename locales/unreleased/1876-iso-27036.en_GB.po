@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d current contract"
+msgid_plural "%d current contracts"
+msgstr[0] "%d current contract"
+msgstr[1] "%d current contracts"
+
+msgid "%d supplier risk recorded"
+msgid_plural "%d supplier risks recorded"
+msgstr[0] "%d supplier risk recorded"
+msgstr[1] "%d supplier risks recorded"
+
+msgid "%d valid certification"
+msgid_plural "%d valid certifications"
+msgstr[0] "%d valid certification"
+msgstr[1] "%d valid certifications"
+
+msgid "A step that does not apply must be explained in the notes."
+msgstr "A step that does not apply must be explained in the notes."
+
+msgid "Attach your evidence in the Documents tab: the assessment by framework counts it."
+msgstr "Attach your evidence in the Documents tab: the assessment by framework counts it."
+
+msgid "Choose the entities"
+msgstr "Choose the entities"
+
+msgid "Choose the entities that keep a register. A sub-entity left on the first choice uses the register of its parent. Going back never deletes what was entered."
+msgstr "Choose the entities that keep a register. A sub-entity left on the first choice uses the register of its parent. Going back never deletes what was entered."
+
+msgid "Clause numbers only: the wording and the grouping by theme are written by this project. ISO/IEC 27036 is protected by copyright, get it from its publisher:"
+msgstr "Clause numbers only: the wording and the grouping by theme are written by this project. ISO/IEC 27036 is protected by copyright, get it from its publisher:"
+
+msgid "Contract ends on %s"
+msgstr "Contract ends on %s"
+
+msgid "Criticality not classified"
+msgstr "Criticality not classified"
+
+msgid "Criticality: %s"
+msgstr "Criticality: %s"
+
+msgid "Evaluated on %s"
+msgstr "Evaluated on %s"
+
+msgid "Exit plan in the DORA register"
+msgstr "Exit plan in the DORA register"
+
+msgid "Explain why the point does not fully apply to you."
+msgstr "Explain why the point does not fully apply to you."
+
+msgid "From preparing the purchase to ending it. GRC shows what it already knows about this supplier; you decide the status of each step."
+msgstr "From preparing the purchase to ending it. GRC shows what it already knows about this supplier; you decide the status of each step."
+
+msgid "How you buy and sell"
+msgstr "How you buy and sell"
+
+msgid "ISO/IEC 27036 point"
+msgid_plural "ISO/IEC 27036 points"
+msgstr[0] "ISO/IEC 27036 point"
+msgstr[1] "ISO/IEC 27036 points"
+
+msgid "ISO/IEC 27036-2:2022, clause numbers only; ISO/IEC 27001, controls A.5.19 to A.5.23"
+msgstr "ISO/IEC 27036-2:2022, clause numbers only; ISO/IEC 27001, controls A.5.19 to A.5.23"
+
+msgid "ISO/IEC 27036: entities saved."
+msgstr "ISO/IEC 27036: entities saved."
+
+msgid "ISO/IEC 27036: implementation rate (%)"
+msgstr "ISO/IEC 27036: implementation rate (%)"
+
+msgid "ISO/IEC 27036: statement of applicability"
+msgstr "ISO/IEC 27036: statement of applicability"
+
+msgid "In place"
+msgstr "In place"
+
+msgid "In place for %1$d of %2$d suppliers followed, not applicable for %3$d."
+msgstr "In place for %1$d of %2$d suppliers followed, not applicable for %3$d."
+
+msgid "Keeps a register"
+msgstr "Keeps a register"
+
+msgid "Needs and design"
+msgstr "Needs and design"
+
+msgid "No completed evaluation"
+msgstr "No completed evaluation"
+
+msgid "No current contract"
+msgstr "No current contract"
+
+msgid "No entity keeps an ISO/IEC 27036 register yet. Choose the entities in the configuration of the plugin: each gets its register, and sub-entities use the one of their parent."
+msgstr "No entity keeps an ISO/IEC 27036 register yet. Choose the entities in the configuration of the plugin: each gets its register, and sub-entities use the one of their parent."
+
+msgid "No exit plan in the DORA register"
+msgstr "No exit plan in the DORA register"
+
+msgid "No register of its own"
+msgstr "No register of its own"
+
+msgid "No supplier followed yet. Open a supplier (Management > Suppliers), Security tab."
+msgstr "No supplier followed yet. Open a supplier (Management > Suppliers), Security tab."
+
+msgid "No supplier risk recorded"
+msgstr "No supplier risk recorded"
+
+msgid "Nothing recorded"
+msgstr "Nothing recorded"
+
+msgid "Nothing saved: explain in the notes why a step does not apply."
+msgstr "Nothing saved: explain in the notes why a step does not apply."
+
+msgid "Only the first %d suppliers are shown."
+msgstr "Only the first %d suppliers are shown."
+
+msgid "Open each point to give its status, an owner and the evidence; justify a point that does not apply. Then open a supplier in the table to assess its steps: what GRC already knows is shown beside each one. No status changes by itself."
+msgstr "Open each point to give its status, an owner and the evidence; justify a point that does not apply. Then open a supplier in the table to assess its steps: what GRC already knows is shown beside each one. No status changes by itself."
+
+msgid "Open the ISO/IEC 27036 register"
+msgstr "Open the ISO/IEC 27036 register"
+
+msgid "Partly in place"
+msgstr "Partly in place"
+
+msgid "People and resources"
+msgstr "People and resources"
+
+msgid "Point to follow"
+msgstr "Point to follow"
+
+msgid "Required when the point does not fully apply."
+msgstr "Required when the point does not fully apply."
+
+msgid "Security of supplier relationships: one register per GLPI entity chosen below, and the steps of the relationship followed on each supplier, next to what GRC already records. Disabled by default."
+msgstr "Security of supplier relationships: one register per GLPI entity chosen below, and the steps of the relationship followed on each supplier, next to what GRC already records. Disabled by default."
+
+msgid "Shows how well you manage the security of your supplier relationships: your overall way of working, then the steps of each relationship, from preparing it to ending it."
+msgstr "Shows how well you manage the security of your supplier relationships: your overall way of working, then the steps of each relationship, from preparing it to ending it."
+
+msgid "Steering and risks"
+msgstr "Steering and risks"
+
+msgid "Steps of the relationship (ISO/IEC 27036)"
+msgstr "Steps of the relationship (ISO/IEC 27036)"
+
+msgid "Steps of the relationship saved."
+msgstr "Steps of the relationship saved."
+
+msgid "Supplier relationship"
+msgid_plural "Supplier relationships"
+msgstr[0] "Supplier relationship"
+msgstr[1] "Supplier relationships"
+
+msgid "Supplier relationships (ISO/IEC 27036)"
+msgstr "Supplier relationships (ISO/IEC 27036)"
+
+msgid "Suppliers of your entities that have a supplier risk or an assessed step. Under each status: what GRC already shows. Open a supplier to assess its steps in the Security tab."
+msgstr "Suppliers of your entities that have a supplier risk or an assessed step. Under each status: what GRC already shows. Open a supplier to assess its steps in the Security tab."
+
+msgid "Take stock of how you manage supplier security, from the choice to the end of the relationship."
+msgstr "Take stock of how you manage supplier security, from the choice to the end of the relationship."
+
+msgid "The life of a relationship"
+msgstr "The life of a relationship"
+
+msgid "What GRC already shows"
+msgstr "What GRC already shows"
+
+msgid "Where each supplier stands"
+msgstr "Where each supplier stands"

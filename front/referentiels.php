@@ -503,6 +503,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     'iso20000_evidence' => $isEnabled(FrameworkSelection::ISO20000)
         ? \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000GlpiEvidence::compute($iso20000Period) : [],
     'iso20000_period'   => $iso20000Period,
+    // Issue #1876 : ISO/IEC 27036, points par thème et registre de l'entité.
+    'iso27036'          => $isEnabled(FrameworkSelection::ISO27036)
+        ? \GlpiPlugin\Grcmanager\Iso27036Register::referentialCard() : null,
     'iso20000_periods'  => \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000EvidenceRules::PERIODS,
     'iso42001'        => $isEnabled(FrameworkSelection::ISO42001) ? $isoGroups(
         Iso42001CatalogDefaults::THEMES,

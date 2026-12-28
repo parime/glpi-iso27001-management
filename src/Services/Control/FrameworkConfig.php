@@ -353,6 +353,12 @@ final class FrameworkConfig
                     . 'instance that is not itself accredited for it. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1876 : registre propre, par entité, et étapes suivies sur la fiche des fournisseurs.
+            FrameworkSelection::ISO27036     => __(
+                'Security of supplier relationships: one register per GLPI entity chosen below, and the steps of the '
+                    . 'relationship followed on each supplier, next to what GRC already records. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

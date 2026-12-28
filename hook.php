@@ -1023,6 +1023,8 @@ function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\CalibrationPlan::forgetAsset($item);
     \GlpiPlugin\Grcmanager\NonconformingOutput::forgetItem($item);
+    // Issue #1876 : les étapes ISO/IEC 27036 suivies pour un fournisseur partent avec lui.
+    \GlpiPlugin\Grcmanager\Iso27036Relationship::forgetSupplier($item);
     // Issue #1507 (lot 7) : et les évaluations qualité d'un fournisseur.
     \GlpiPlugin\Grcmanager\SupplierQualityEvaluation::forgetSupplier($item);
     // Issue #1691 : un bien confié reste au registre, sans lien vers l'élément ou le fournisseur.

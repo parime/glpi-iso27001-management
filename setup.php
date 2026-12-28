@@ -217,6 +217,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CraProduct::class;
     // Issue #1903 : preuves d'une analyse de risque ciblée de PCI DSS (matrice de contrôle, tests, analyse signée).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\PciTra::class;
+    // Issue #1876 : preuves d'un point ISO/IEC 27036.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Iso27036Requirement::class;
     // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
     // Issue #547 : dossier d'homologation figé, décision signée sur papier, pièces du dossier.
