@@ -231,11 +231,11 @@ msgstr "Where the year stands"
 msgid "Working days a year for one person"
 msgstr "Working days a year for one person"
 
-msgid "Year of the due date (%s)"
-msgstr "Year of the due date (%s)"
+msgid "By due date (%s)"
+msgstr "By due date (%s)"
 
-msgid "Year of the due date (none)"
-msgstr "Year of the due date (none)"
+msgid "By due date (none)"
+msgstr "By due date (none)"
 
 msgid "Yearly amount approved by management for the ISMS."
 msgstr "Yearly amount approved by management for the ISMS."

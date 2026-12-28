@@ -34,6 +34,7 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskFinancialEstimate;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
+use GlpiPlugin\Grcmanager\RiskTreatmentItem;
 use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsResourceSettings;
 use GlpiPlugin\Grcmanager\Services\Risk\FinancialEstimateSettings;
@@ -67,6 +68,7 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
         $_SESSION = $this->savedSession;
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
         parent::tearDown();
+        RiskTreatmentItem::clearCache();
         FinancialEstimateSettings::reset();
     }
 
@@ -87,7 +89,7 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
     {
         $risk = new Risk();
         $id = (int) $risk->add([
-            'title' => $title, 'entities_id' => $entity ?? $this->entity, 'probability' => 'likely',
+            'title' => $title, 'entities_id' => $entity ?? $this->entity, 'probability' => 'probable',
             'impact' => 'high', 'category' => 'technical', 'treatment' => 'mitigate',
         ]);
         $this->assertGreaterThan(0, $id);
@@ -276,6 +278,7 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
         // Projet hors des entités de la session : ses coûts ne sont pas lus.
         $elsewhere = $this->createTestEntity(0, 'PHPUNIT autre');
         $DB->update('glpi_projects', ['entities_id' => $elsewhere], ['id' => $projectId]);
+        RiskTreatmentItem::clearCache();
         $this->scope([$this->entity]);
         $this->assertSame(self::money(0), IsmsResources::overview(self::YEAR)['summary']['amounts']['spent']);
     }

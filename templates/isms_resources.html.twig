@@ -195,10 +195,10 @@
   {% endset %}
   {% macro money_cells(row, can_amounts) %}
     {% if can_amounts %}
-      <td class="text-end">{{ row.planned }}</td>
-      <td class="text-end">{{ row.spent }}</td>
-      <td class="text-end">{{ row.committed }}</td>
-      <td class="text-end">{{ row.requested }}</td>
+      <td class="text-end text-nowrap">{{ row.planned }}</td>
+      <td class="text-end text-nowrap">{{ row.spent }}</td>
+      <td class="text-end text-nowrap">{{ row.committed }}</td>
+      <td class="text-end text-nowrap">{{ row.requested }}</td>
     {% endif %}
     <td class="text-end">{{ row.effort }}</td>
   {% endmacro %}
@@ -226,7 +226,7 @@
                   <td class="text-end">{{ row.count }}</td>
                   {{ ui.money_cells(row, can_amounts) }}
                   <td class="text-nowrap">{{ row.before ?: '-' }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {{ row.after ?: '-' }}{% if row.suggested %} <span class="badge bg-info-subtle text-info-emphasis">{{ __('proposed', 'grcmanager') }}</span>{% endif %}</td>
-                  {% if can_amounts %}<td class="text-end fw-bold">{{ row.per_point ?: '-' }}</td>{% endif %}
+                  {% if can_amounts %}<td class="text-end fw-bold text-nowrap">{{ row.per_point ?: '-' }}</td>{% endif %}
                 </tr>
               {% endfor %}
             </tbody>
@@ -239,7 +239,7 @@
 
   {% if by_theme is not null %}
     <div class="row g-3">
-      <div class="col-xl-6">
+      <div class="{{ can_amounts ? 'col-12' : 'col-xl-6' }}">
         <div class="card mb-3" id="grc-res-by-theme">
           <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-category me-1"></i>{{ __('By Annex A domain', 'grcmanager') }}</h2></div>
           <div class="table-responsive">
@@ -252,7 +252,7 @@
           </div>
         </div>
       </div>
-      <div class="col-xl-6">
+      <div class="{{ can_amounts ? 'col-12' : 'col-xl-6' }}">
         <div class="card mb-3" id="grc-res-by-control">
           <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-shield-check me-1"></i>{{ __('By control', 'grcmanager') }}</h2></div>
           {% if by_control is empty %}

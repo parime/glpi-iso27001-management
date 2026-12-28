@@ -231,11 +231,11 @@ msgstr "Où en est l'exercice"
 msgid "Working days a year for one person"
 msgstr "Jours travaillés par an pour une personne"
 
-msgid "Year of the due date (%s)"
-msgstr "Exercice de l'échéance (%s)"
+msgid "By due date (%s)"
+msgstr "Selon l'échéance (%s)"
 
-msgid "Year of the due date (none)"
-msgstr "Exercice de l'échéance (aucune)"
+msgid "By due date (none)"
+msgstr "Selon l'échéance (aucune)"
 
 msgid "Yearly amount approved by management for the ISMS."
 msgstr "Montant annuel approuvé par la direction pour le SMSI."

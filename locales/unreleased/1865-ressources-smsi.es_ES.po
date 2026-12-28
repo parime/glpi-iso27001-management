@@ -231,11 +231,11 @@ msgstr "Situación del ejercicio"
 msgid "Working days a year for one person"
 msgstr "Días trabajados al año por persona"
 
-msgid "Year of the due date (%s)"
-msgstr "Ejercicio de la fecha límite (%s)"
+msgid "By due date (%s)"
+msgstr "Según la fecha límite (%s)"
 
-msgid "Year of the due date (none)"
-msgstr "Ejercicio de la fecha límite (ninguna)"
+msgid "By due date (none)"
+msgstr "Según la fecha límite (ninguna)"
 
 msgid "Yearly amount approved by management for the ISMS."
 msgstr "Importe anual aprobado por la dirección para el SGSI."

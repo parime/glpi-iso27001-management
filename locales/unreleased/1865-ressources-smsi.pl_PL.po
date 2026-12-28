@@ -231,11 +231,11 @@ msgstr "Stan roku budżetowego"
 msgid "Working days a year for one person"
 msgstr "Dni robocze w roku na osobę"
 
-msgid "Year of the due date (%s)"
-msgstr "Rok terminu (%s)"
+msgid "By due date (%s)"
+msgstr "Według terminu (%s)"
 
-msgid "Year of the due date (none)"
-msgstr "Rok terminu (brak)"
+msgid "By due date (none)"
+msgstr "Według terminu (brak)"
 
 msgid "Yearly amount approved by management for the ISMS."
 msgstr "Roczna kwota zatwierdzona przez kierownictwo dla SZBI."

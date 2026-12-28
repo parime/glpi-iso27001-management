@@ -367,6 +367,19 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
 
     public static function statusBadge(?string $value): string
     {
+        ['class' => $class, 'icon' => $icon, 'label' => $label] = self::statusBadgeParts($value);
+
+        return Badge::html($class, $icon, $label);
+    }
+
+    /**
+     * Statut à rendre par `_badge.html.twig` : le gabarit échappe les textes, aucun HTML ne passe
+     * de PHP au gabarit.
+     *
+     * @return array{class: string, icon: string, label: string}
+     */
+    public static function statusBadgeParts(?string $value): array
+    {
         $map = [
             TreatmentPlanRules::STATUS_PLANNED     =>
                 ['bg-secondary-lt', 'ti-player-play', __('Planned', 'grcmanager')],
@@ -376,7 +389,7 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
 
         [$class, $icon, $label] = $map[$value] ?? ['bg-secondary-lt', 'ti-help', (string) $value];
 
-        return Badge::html($class, $icon, $label);
+        return ['class' => $class, 'icon' => $icon, 'label' => $label];
     }
 
     /**

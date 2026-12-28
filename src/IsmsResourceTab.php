@@ -160,7 +160,7 @@ class IsmsResourceTab extends CommonGLPI
             $rows[] = [
                 'id'          => $id,
                 'description' => (string) ($action['description'] ?? ''),
-                'status_html' => RiskTreatmentAction::statusBadge((string) $action['status']),
+                'status'      => RiskTreatmentAction::statusBadgeParts((string) $action['status']),
                 'planned'     => $amounts ? IsmsResources::number($line['planned']) : '',
                 'actual'      => $amounts ? IsmsResources::number($line['actual']) : '',
                 'actual_text' => IsmsResources::money($line['actual']),

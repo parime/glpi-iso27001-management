@@ -231,11 +231,11 @@ msgstr "Stand des Jahres"
 msgid "Working days a year for one person"
 msgstr "Arbeitstage pro Jahr und Person"
 
-msgid "Year of the due date (%s)"
-msgstr "Jahr der Fälligkeit (%s)"
+msgid "By due date (%s)"
+msgstr "Nach Fälligkeit (%s)"
 
-msgid "Year of the due date (none)"
-msgstr "Jahr der Fälligkeit (keine)"
+msgid "By due date (none)"
+msgstr "Nach Fälligkeit (keine)"
 
 msgid "Yearly amount approved by management for the ISMS."
 msgstr "Von der Leitung für das ISMS genehmigter Jahresbetrag."
