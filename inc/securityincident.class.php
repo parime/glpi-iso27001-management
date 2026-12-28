@@ -560,15 +560,28 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 
         $this->deleteChildrenAndRelationsFromDb([
             PluginGrcmanagerSecurityIncident_Item::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentCve::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentIoc::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentTechnique::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentAction::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentPlaybookTask::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentEdrImport::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentTeam::class,
             PluginGrcmanagerSecurityIncidentCost::class,
         ]);
+
+        // Issue #1942 : classes CommonDBTM, que deleteChildrenAndRelationsFromDb() refuse (elle n'accepte
+        // que des CommonDBConnexity). Purge ligne par ligne, pour que le journal d'audit la trace.
+        foreach (
+            [
+                \GlpiPlugin\Grcmanager\SecurityIncidentCve::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentIoc::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentTechnique::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentAction::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentPlaybookTask::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentEdrImport::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentTeam::class,
+            ] as $childClass
+        ) {
+            (new $childClass())->deleteByCriteria(
+                ['plugin_grcmanager_securityincidents_id' => (int) $this->fields['id']],
+                true,
+                false
+            );
+        }
 
         // Issue #771, lot 2 : prises de contact tracées avec les contacts officiels pour cet incident.
         \GlpiPlugin\Grcmanager\OfficialContactNotification::forgetItem($this);
