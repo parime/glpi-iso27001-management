@@ -91,7 +91,7 @@ final class Iso27036RequirementTest extends GrcmanagerIntegrationTestCase
     {
         $_SESSION['glpiactive_entity'] = $entityId;
         $_SESSION['glpiactiveentities'] = [$entityId];
-        $_SESSION['glpiactiveentities_string'] = (string) $entityId;
+        $_SESSION['glpiactiveentities_string'] = self::entitiesString([$entityId]);
         $_SESSION['glpiparententities'] = [0];
         EntityPerimeter::reset();
     }
