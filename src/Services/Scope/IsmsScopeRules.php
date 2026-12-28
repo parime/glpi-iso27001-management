@@ -239,8 +239,7 @@ final class IsmsScopeRules
         mixed $input,
         string $today,
         int $months = self::DEFAULT_REVIEW_MONTHS
-    ): string
-    {
+    ): string {
         $date = is_string($input) ? self::validDate(trim($input)) : null;
 
         return $date !== null && $date > $today ? $date : self::nextReviewDate($today, $months);
