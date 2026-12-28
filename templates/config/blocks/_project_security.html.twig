@@ -19,8 +19,11 @@
   <div class="card-body">
     <h2 class="h4"><i class="ti ti-shield-lock me-2" aria-hidden="true"></i>{{ __('Security in projects', 'grcmanager') }}</h2>
     <div class="alert alert-info mb-3">
-      <i class="ti ti-help-circle me-1" aria-hidden="true"></i><strong>{{ __('What is this for?', 'grcmanager') }}</strong>
+      <i class="ti ti-help-circle me-1" aria-hidden="true"></i>
+      <div>
+      <strong>{{ __('What is this for?', 'grcmanager') }}</strong>
       {{ __('The Security tab of each GLPI project asks these questions. The highest level given by a "yes" becomes the level of the project; the requirements of that level become tasks, to finish before the sign-offs of the CISO. A change here does not change the level of projects already qualified.', 'grcmanager') }}
+      </div>
     </div>
     <form method="post">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

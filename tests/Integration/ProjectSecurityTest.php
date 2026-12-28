@@ -226,6 +226,8 @@ final class ProjectSecurityTest extends GrcmanagerIntegrationTestCase
 
         $holder = $this->createTestUser('Vera', 'Rssi');
         (new Group_User())->add(['groups_id' => $this->cisoGroup, 'users_id' => $holder]);
+        // Seulement l'autre entité : GLPI donne un profil par défaut à la création du compte.
+        $DB->delete('glpi_profiles_users', ['users_id' => $holder]);
         $DB->insert('glpi_profiles_users', [
             'users_id' => $holder, 'profiles_id' => 4, 'entities_id' => $this->other, 'is_recursive' => 0,
         ]);
@@ -427,6 +429,7 @@ final class ProjectSecurityTest extends GrcmanagerIntegrationTestCase
         ));
         $this->assertCount(1, $added);
         $this->assertTrue(Settings::questions()[$added[0]]['active'], 'une question ajoutée est posée');
+        $this->assertSame(Rules::LEVEL_LIGHT, Settings::questions()[Rules::QUESTION_INTERNET]['level']);
         $this->assertSame([], array_filter(Settings::requirements(), static fn (array $row): bool => $row['active']));
 
         $post['questions'][$added[0]] = ['label' => ''];

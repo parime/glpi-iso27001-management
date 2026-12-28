@@ -204,7 +204,8 @@ final class ProjectSecurityConfig
                 continue;
             }
             $key = (string) $key;
-            if (str_starts_with($key, 'new_')) {
+            // Pas un simple préfixe : la question d'origine « new_supplier » commence aussi par « new_ ».
+            if (preg_match('/^new_[0-9]+$/', $key) === 1) {
                 $key = Rules::CUSTOM_PREFIX . bin2hex(random_bytes(4));
                 $row['active'] = 1;
             } elseif (is_string($row['label'] ?? null) && trim($row['label']) === ($defaults[$key] ?? null)) {

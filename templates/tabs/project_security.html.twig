@@ -23,9 +23,12 @@
 } %}
 <div class="container-fluid" id="grc-project-security">
    <div class="alert alert-info py-2 mb-3">
-      <i class="ti ti-help-circle me-1" aria-hidden="true"></i><strong>{{ __('What is this tab for?', 'grcmanager') }}</strong>
+      <i class="ti ti-help-circle me-1" aria-hidden="true"></i>
+      <div>
+      <strong>{{ __('What is this tab for?', 'grcmanager') }}</strong>
       {{ __('It builds security into the project from the start. Answer a few questions: they give the level of security of the project, what has to be done, and when the CISO signs off. Nothing is created without a click from you.', 'grcmanager') }}
       <span class="text-muted">{{ __('ISO/IEC 27001, control A.5.8', 'grcmanager') }}</span>
+      </div>
    </div>
    {% if not in_scope %}
       <p class="text-muted" id="grc-project-out-of-scope"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('This type of project does not have to be qualified. You can still do it; the project is not counted in the indicators.', 'grcmanager') }}</p>
@@ -164,7 +167,8 @@
          <div class="card-body">
             <p class="text-muted">{{ __('According to your answers, these items have their own security file. Link them to follow their state here.', 'grcmanager') }}</p>
             <ul class="list-unstyled mb-3">
-               {% for link in links %}
+               {# Un lien vide et modifiable se lit déjà dans sa liste déroulante, plus bas. #}
+               {% for link in links|filter(link => link.items_id > 0 or not link.editable or not can_edit) %}
                   <li class="mb-1"><strong>{{ link.label }} :</strong>
                      {% if link.hidden %}
                         <span class="text-muted">{{ __('linked, but not visible to you', 'grcmanager') }}</span>
