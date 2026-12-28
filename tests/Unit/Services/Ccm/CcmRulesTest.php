@@ -124,9 +124,9 @@ final class CcmRulesTest extends TestCase
             CcmRules::clean(['answer' => 'verified', 'ownership' => ['customer'], 'comment' => ['x']], [])
         );
         $this->assertSame(
-            ['answer' => 'yes', 'ownership' => 'shared_customer', 'implementation' => 'Texte'],
+            ['answer' => 'yes', 'ownership' => 'shared_customer', 'implementation' => 'zz'],
             CcmRules::clean(
-                ['answer' => 'yes', 'ownership' => 'shared_customer', 'implementation' => " Texte\x00 "],
+                ['answer' => 'yes', 'ownership' => 'shared_customer', 'implementation' => " zz\x00 "],
                 []
             )
         );
