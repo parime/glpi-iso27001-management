@@ -178,15 +178,18 @@ class C5Requirement extends C5RequirementBase
      * entité) ; les états inconnus ou inchangés sont ignorés.
      *
      * @param array<mixed> $statuses id de la fiche => état
+     * @param array<mixed> $before id de la fiche => état affiché : une ligne non touchée n'écrase pas la
+     *                             saisie faite entre-temps par une autre personne
      * @return int nombre de fiches modifiées
      */
-    public static function saveStatuses(array $statuses): int
+    public static function saveStatuses(array $statuses, array $before = []): int
     {
         $updated = 0;
         foreach ($statuses as $id => $status) {
             $item = new self();
             if (
                 !in_array($status, AcnRules::STATUSES, true)
+                || ($before[$id] ?? null) === $status
                 || !$item->can((int) $id, UPDATE)
                 || $item->fields['implementation_status'] === $status
             ) {

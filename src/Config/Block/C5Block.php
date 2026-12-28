@@ -60,7 +60,7 @@ final class C5Block extends ConfigBlock
         return [
             'c5_enabled'    => $enabled,
             'c5_entities'   => $enabled ? C5Requirement::configRows() : [],
-            'c5_roles' => C5Requirement::roleLabels(),
+            'c5_roles'      => C5Requirement::roleLabels(),
         ];
     }
 

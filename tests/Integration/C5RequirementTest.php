@@ -207,6 +207,8 @@ final class C5RequirementTest extends GrcmanagerIntegrationTestCase
         $requirement = new C5Requirement();
         $requirement->getFromDB($first);
         $this->assertSame('in_progress', $requirement->fields['implementation_status']);
+        // Ligne non touchée d'une page ouverte avant la saisie d'une autre personne : rien n'est écrasé.
+        $this->assertSame(0, C5Requirement::saveStatuses([$first => 'not_started'], [$first => 'not_started']));
     }
 
     public function testDashboardAndExportsUseTheRegister(): void

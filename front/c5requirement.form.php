@@ -27,7 +27,7 @@ if (isset($_POST['save_statuses'])) {
     if (!C5Requirement::canUpdate()) {
         throw new AccessDeniedHttpException();
     }
-    $updated = C5Requirement::saveStatuses((array) ($_POST['statuses'] ?? []));
+    $updated = C5Requirement::saveStatuses((array) ($_POST['statuses'] ?? []), (array) ($_POST['before'] ?? []));
     Session::addMessageAfterRedirect(htmlescape(sprintf(
         _n('%d criterion updated.', '%d criteria updated.', $updated, 'grcmanager'),
         $updated
