@@ -143,7 +143,7 @@ final class FrameworkSelection
         self::HDS, self::TISAX, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::ISO27035,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::SECNUMCLOUD, self::BSI_C5, self::ENS_ES, self::CARE, self::II901, self::ISO27036, self::EN18031,
+        self::BSI_C5, self::SECNUMCLOUD, self::ENS_ES, self::CARE, self::II901, self::ISO27036, self::EN18031,
         self::ISO23894,
     ];
 
@@ -183,8 +183,8 @@ final class FrameworkSelection
         self::ISO27018     => 'ISO/IEC 27018:2025',
         self::CRA          => 'Cyber Resilience Act (UE 2024/2847)',
         self::ISO20000     => 'ISO/IEC 20000-1:2018',
-        self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
         self::BSI_C5       => 'BSI C5:2026',
+        self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
         self::II901        => 'II 901 (Diffusion Restreinte)',
         self::ISO27036     => 'ISO/IEC 27036-2:2022',
         self::EN18031      => 'EN 18031:2024 (RED)',
