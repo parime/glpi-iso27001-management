@@ -66,6 +66,8 @@ final class FrameworkFamiliesTest extends TestCase
             FrameworkSelection::RECYF    => FrameworkSelection::NIS2,
             FrameworkSelection::ACN_IT   => FrameworkSelection::NIS2,
             FrameworkSelection::DL125_PT => FrameworkSelection::NIS2,
+            // Issue #1879 : la RED évalue les produits du registre du CRA.
+            FrameworkSelection::EN18031  => FrameworkSelection::CRA,
         ], FrameworkFamilies::parents());
     }
 }

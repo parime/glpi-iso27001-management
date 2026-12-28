@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Red\RedCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
@@ -85,6 +86,8 @@ final class FrameworkCodes
         FrameworkSelection::ISO27018     => [Iso27018CatalogDefaults::class, 'OBJECTIVES'],
         // Issue #1809 : exigences de l'Annexe I du Cyber Resilience Act.
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
+        // Issue #1879 : exigences des normes EN 18031 (resources/en18031.json).
+        FrameworkSelection::EN18031      => [RedCatalog::class, 'requirements'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
         FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
     ];

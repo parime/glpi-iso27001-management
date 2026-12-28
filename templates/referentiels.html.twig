@@ -393,6 +393,10 @@
 {% if cra is not null %}
   {{ include('@grcmanager/referentiels_cra_card.html.twig', {cra: cra}) }}
 {% endif %}
+{# Issue #1879 : équipements radio (RED, EN 18031). #}
+{% if red is not null %}
+  {{ include('@grcmanager/referentiels_red_card.html.twig', {red: red}) }}
+{% endif %}
 {# Issue #599 : ReCyF de l'ANSSI, mesures de la transposition française de NIS2. #}
 {% if recyf is not null %}
   {{ include('@grcmanager/referentiels_recyf_card.html.twig', {recyf: recyf}) }}

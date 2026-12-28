@@ -598,6 +598,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1809 : Cyber Resilience Act, échéances, exigences de l'Annexe I et registre des produits.
     'cra'             => $isEnabled(FrameworkSelection::CRA)
         ? \GlpiPlugin\Grcmanager\CraProduct::referentialCard() : null,
+    // Issue #1879 : équipements radio (RED, EN 18031), évalués sur les produits du registre CRA.
+    'red'             => $isEnabled(FrameworkSelection::EN18031)
+        ? \GlpiPlugin\Grcmanager\RedAssessment::referentialCard() : null,
     'custom_frameworks'    => $customFrameworks,
     'custom_frameworks_url' => \GlpiPlugin\Grcmanager\Config\Block\CustomFrameworkImportBlock::url(),
     'can_import_framework' => Session::haveRight(\GlpiPlugin\Grcmanager\CustomFramework::RIGHTNAME, CREATE),

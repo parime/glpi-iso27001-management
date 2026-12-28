@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Control\ControlCrosswalkDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Red\RedCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
@@ -105,6 +106,13 @@ final class FrameworkCatalogMeasures
             // Issue #1809 : exigences de l'Annexe I du Cyber Resilience Act (export OSCAL, correspondances).
             FrameworkSelection::CRA          => self::fromEntries(
                 CraCatalogDefaults::REQUIREMENTS,
+                static fn (string $code): string => $code,
+                $language,
+                'title_'
+            ),
+            // Issue #1879 : exigences des normes EN 18031 (codes seuls, intitulés de ce projet).
+            FrameworkSelection::EN18031      => self::fromEntries(
+                RedCatalog::requirements(),
                 static fn (string $code): string => $code,
                 $language,
                 'title_'

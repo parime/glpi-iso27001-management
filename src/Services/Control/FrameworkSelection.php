@@ -95,6 +95,12 @@ final class FrameworkSelection
     public const SECNUMCLOUD = 'secnumcloud';
 
     /**
+     * Issue #1879 : équipements radio (directive RED, EN 18031), évalués par produit du registre du CRA
+     * (RedAssessment) ; actif seulement avec le CRA.
+     */
+    public const EN18031 = 'en18031';
+
+    /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
      * installation existante ne les voit pas apparaître d'office).
      */
@@ -102,7 +108,7 @@ final class FrameworkSelection
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
         self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::SECNUMCLOUD,
+        self::SECNUMCLOUD, self::EN18031,
     ];
 
     /**
@@ -138,6 +144,7 @@ final class FrameworkSelection
         self::CRA          => 'Cyber Resilience Act (UE 2024/2847)',
         self::ISO20000     => 'ISO/IEC 20000-1:2018',
         self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
+        self::EN18031      => 'EN 18031:2024 (RED)',
     ];
 
     /**

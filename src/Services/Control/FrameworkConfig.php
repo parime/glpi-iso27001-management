@@ -245,6 +245,13 @@ final class FrameworkConfig
                     . 'VEX, and the deadlines. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1879 : équipements radio, évalués sur les produits du registre CRA.
+            FrameworkSelection::EN18031      => __(
+                'Connected radio equipment (Wi-Fi, Bluetooth, mobile network...), for its makers: essential '
+                    . 'requirements of the RED directive and EN 18031 standards, assessed product by product in the '
+                    . 'register of CRA products. Requires the Cyber Resilience Act. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::HDS          => __(
                 'French health data hosting certification (HDS v2.0): requirements on the ISMS, the customer '
                     . 'contract and data sovereignty, references on the controls. Disabled by default.',

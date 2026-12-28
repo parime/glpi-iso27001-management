@@ -253,6 +253,15 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($cra);
         }
 
+        // Issue #1879 : équipements radio (EN 18031), exigences évaluées pour chaque produit concerné.
+        $red = RedAssessment::measures();
+        if ($red !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::EN18031]] = [
+                'key'   => FrameworkSelection::EN18031,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($red);
+        }
+
         return $builtin + $custom;
     }
 
@@ -571,6 +580,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();
+        }
+        if ($key === FrameworkSelection::EN18031) {
+            return RedAssessment::url();
         }
         // Référentiel intégré : sa carte sur la page Référentiels (catalogue et correspondance).
         $cards = [

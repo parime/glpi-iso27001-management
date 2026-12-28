@@ -166,6 +166,7 @@ class CraProduct extends CraProductBase
     {
         global $DB;
 
+        RedAssessment::purgeFor((int) $this->getID());
         $DB->delete(CraTables::ASSESSMENTS, ['plugin_grcmanager_craproducts_id' => $this->getID()]);
     }
 
@@ -198,6 +199,9 @@ class CraProduct extends CraProductBase
             'evidence'        => $this->isNewItem() ? [] : self::evidenceLinks($this->fields, $today),
             'assess_url'      => $this->isNewItem() ? '' : self::assessUrl((int) $this->getID()),
         ]);
+
+        // Issue #1879 : évaluation des équipements radio, page ouverte depuis la fiche.
+        RedAssessment::showFrame($this);
 
         return true;
     }
