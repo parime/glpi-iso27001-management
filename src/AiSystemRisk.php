@@ -227,7 +227,7 @@ class AiSystemRisk extends CommonGLPI
      *     aside: array<string, mixed>|null}> $grid
      * @return array<string, list<array<string, mixed>>>
      */
-    private static function display(array $grid): array
+    private static function displayGroups(array $grid): array
     {
         $today = date('Y-m-d');
         $scenarios = RiskCatalog::canView() ? RiskCatalog::getEntries() : [];
@@ -339,7 +339,7 @@ class AiSystemRisk extends CommonGLPI
             'grid_url'      => self::gridUrl($systemId),
             'list_url'      => self::getSearchURL(),
             'summary'       => self::summary($grid),
-            'groups'        => self::display($grid),
+            'groups'        => self::displayGroups($grid),
             'can_edit'      => $canEdit,
             'can_risks'     => Risk::canView(),
             'topics'        => $topics,
