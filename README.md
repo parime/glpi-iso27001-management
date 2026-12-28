@@ -160,6 +160,11 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   jours sur A.8.32. Les images vulnérables (critiques ou hautes) apparaissent aussi sur la page des
   vulnérabilités du parc. On ne voit que ce que l'on voit dans l'inventaire Docker (droits, entités
   actives). Sans le plugin, rien ne change.
+- Avec le plugin [Configuration GLPI Auto](https://github.com/parime/Configuration-glpi-auto) 1.30.0
+  ou plus récent (optionnel, lecture seule) : dernier audit de la configuration de GLPI (note de
+  durcissement, contrôles réussis ou en échec, dérive par rapport au Blueprint) comme preuve, entre
+  autres, des mesures A.5.17, A.8.2, A.8.5, A.8.9, A.8.15 et A.8.32. Correspondance et durée de
+  validité réglables. Sans le plugin, rien ne change.
 
 **Incidents de sécurité**
 - Objet ITIL complet dans le menu Assistance (acteurs, workflow, tâches, notifications, suivi
