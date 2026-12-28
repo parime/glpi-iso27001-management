@@ -1029,7 +1029,8 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     {
         return $name === 'regulatorydeadlines'
             ? ['description' => __(
-                'Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up',
+                'Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past '
+                    . 'with a follow-up',
                 'grcmanager'
             )]
             : [];
