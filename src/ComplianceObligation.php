@@ -77,11 +77,12 @@ class ComplianceObligation extends ComplianceObligationBase
 
     /**
      * Issue #1506 : une obligation supprimée ne rend plus significatif l'aspect environnemental qui la
-     * citait ; puis les rattachements aux normes (StandardFilteredTrait).
+     * citait (#1869 : ni les évolutions réglementaires) ; puis les rattachements aux normes.
      */
     public function cleanDBonPurge()
     {
         EnvironmentalAspect::forgetObligation((int) $this->getID());
+        RegulatoryChange::forgetObligation((int) $this->getID());
         $this->purgeStandardLinks();
     }
 

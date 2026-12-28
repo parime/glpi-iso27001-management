@@ -115,6 +115,34 @@
       <td><span class="num">{{ d.climate ? __('Yes', 'grcmanager') : __('No', 'grcmanager') }}</span>{{ __('Climate change question answered', 'grcmanager') }}</td>
     </tr></table>
 
+  {% elseif s.key == 'regulatory_watch' %}
+    {# Issue #1869 : veille réglementaire (mesure A.5.31, exigence 4.2). #}
+    <table class="kpis"><tr>
+      <td><span class="num">{{ d.summary.total }}</span>{{ __('Recorded during the period', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.summary.applicable }}</span>{{ __('Applicable', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.summary.on_time_rate is null ? '-' : d.summary.on_time_rate ~ ' %' }}</span>{{ __('Qualified in time', 'grcmanager') }}</td>
+      <td><span class="num {{ d.summary.overdue > 0 ? 'num-bad' }}">{{ d.summary.to_qualify }}</span>{{ __('To qualify', 'grcmanager') }}</td>
+      <td><span class="num {{ d.summary.late_tasks > 0 ? 'num-bad' }}">{{ d.summary.open_tasks }}</span>{{ __('Open actions', 'grcmanager') }}</td>
+    </tr></table>
+    {% if d.changes is empty %}
+      <p class="muted">{{ __('No regulatory change was recorded during the period or is still in progress.', 'grcmanager') }}</p>
+    {% else %}
+      <table class="grcmanager-pdf-table">
+        <thead><tr><th>{{ _n('Regulatory change', 'Regulatory changes', 1, 'grcmanager') }}</th><th>{{ __('Text concerned', 'grcmanager') }}</th><th>{{ __('Applies from', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th><th>{{ __('Open actions', 'grcmanager') }}</th></tr></thead>
+        <tbody>
+          {% for c in d.changes %}
+            <tr>
+              <td>{{ c.name }}</td>
+              <td>{{ c.reference ?: '-' }}</td>
+              <td class="nowrap">{{ c.application ?: '-' }}</td>
+              <td>{{ c.status }}{% if c.overdue %}<br>{{ m.pill(__('Overdue', 'grcmanager'), 'bad') }}{% endif %}</td>
+              <td>{{ c.tasks_open }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+
   {% elseif s.key == 'nonconformities' %}
     <table class="kpis"><tr>
       {% for r in d.raised %}<td><span class="num">{{ r.number }}</span>{{ __('Raised during the period', 'grcmanager') }}: {{ r.label }}</td>{% endfor %}
