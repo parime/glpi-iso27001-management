@@ -5,7 +5,9 @@ action. Il envoie un e-mail à l'adresse du canal, par les notifications de GLPI
 
 **Pourquoi pas les webhooks de GLPI ?** GLPI a une liste fixe des types d'objets que ses webhooks
 acceptent (tickets, ordinateurs...), et un plugin ne peut pas y ajouter les siens. Un incident de sécurité,
-un risque ou une non-conformité de GRC Manager ne peut donc pas partir par un webhook de GLPI.
+un risque ou une non-conformité de GRC Manager ne peut donc pas partir par un webhook de GLPI. Un webhook
+de GLPI actif sur les suivis ou les solutions affiche même une erreur quand on en ajoute un à un incident :
+l'élément est bien enregistré ({{step:0581-incidents-crisis-in-assistance.md}}).
 
 Exemple avec Teams :
 
