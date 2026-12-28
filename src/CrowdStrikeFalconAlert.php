@@ -25,7 +25,6 @@ use GlpiPlugin\Grcmanager\Install\CrowdStrikeFalconTables;
 use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconClient;
 use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconParser;
-use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConnectorRun;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrProposalWorkflow;
 use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
 use Session;

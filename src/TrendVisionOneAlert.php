@@ -22,7 +22,6 @@ namespace GlpiPlugin\Grcmanager;
 use CronTask;
 use GlpiPlugin\Grcmanager\Compat\Base\TrendVisionOneAlertBase;
 use GlpiPlugin\Grcmanager\Install\TrendVisionOneTables;
-use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConnectorRun;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrProposalWorkflow;
 use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
 use GlpiPlugin\Grcmanager\Services\Incident\TrendVisionOneClient;

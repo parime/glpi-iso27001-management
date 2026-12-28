@@ -103,8 +103,8 @@ final class TrendVisionOneParserTest extends TestCase
         $alert = TrendVisionOneParser::alert([
             'id'              => 'WB-1',
             'status'          => 'In Progress',
-            'model'           => 'Modele',
-            'description'     => 'Texte',
+            'model'           => 'phpu-1918-model',
+            'description'     => 'phpu-1918-description',
             'severity'        => 'critical',
             'createdDateTime' => '2026-06-10T08:00:00Z',
             'workbenchLink'   => 'https://portal.xdr.trendmicro.com/index.html#/workbench/alerts/WB-1',
@@ -122,8 +122,8 @@ final class TrendVisionOneParserTest extends TestCase
 
         self::assertNotNull($alert);
         self::assertSame('WB-1', $alert['alert_id']);
-        self::assertSame('Modele', $alert['title']);
-        self::assertSame('Texte', $alert['classification']);
+        self::assertSame('phpu-1918-model', $alert['title']);
+        self::assertSame('phpu-1918-description', $alert['classification']);
         self::assertSame('critical', $alert['severity']);
         self::assertSame('H1', $alert['hostname']);
         self::assertSame('g1', $alert['agent_id']);

@@ -17,12 +17,11 @@
 
 declare(strict_types=1);
 
-namespace GlpiPlugin\Grcmanager\Services\Incident\Edr;
+namespace GlpiPlugin\Grcmanager;
 
 use CronTask;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\Installer;
-use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidence;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidenceProvider;
 use Session;
