@@ -1483,6 +1483,13 @@ class Control extends ControlBase
         return array_values(array_intersect($riskIds, $visible));
     }
 
+    public function post_purgeItem()
+    {
+        parent::post_purgeItem();
+        // Issue #1865 : coûts et charges saisis sur la mesure.
+        IsmsResourceTab::forget(self::class, (int) $this->fields['id']);
+    }
+
     public function post_updateItem($history = true)
     {
         parent::post_updateItem($history);

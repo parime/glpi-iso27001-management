@@ -156,13 +156,23 @@ final class ManagementReviewDossierRulesTest extends TestCase
         );
         self::assertSame(['risks'], Rules::includedParts([$section('risks', true, ['trend' => null])]));
         self::assertSame([], Rules::includedParts([$section('measurement', true, ['kri' => null])]));
+        // Issue #1865 : les montants du budget sont une partie à part, présente sur demande seulement.
+        self::assertSame(['resources'], Rules::includedParts([$section('resources', true, ['amounts' => null])]));
+        self::assertSame(
+            ['resources', 'resources.amounts'],
+            Rules::includedParts([$section('resources', true, ['amounts' => ['budget' => '1']])])
+        );
     }
 
     /** Issue #1554 : parties enregistrées ; toutes pour un dossier archivé sans cette information. */
     public function testStoredPartsDefaultToAllParts(): void
     {
-        self::assertSame(Rules::ARCHIVE_PARTS, Rules::storedParts(null));
-        self::assertSame(Rules::ARCHIVE_PARTS, Rules::storedParts('not json'));
+        // Issue #1865 : sauf celles ajoutées depuis, qu'un tel dossier ne peut pas contenir.
+        $legacy = array_values(array_diff(Rules::ARCHIVE_PARTS, ['resources', 'resources.amounts']));
+        self::assertCount(count(Rules::ARCHIVE_PARTS) - 2, $legacy);
+        self::assertSame($legacy, Rules::storedParts(null));
+        self::assertSame($legacy, Rules::storedParts('not json'));
+        self::assertSame(['resources', 'resources.amounts'], Rules::storedParts('["resources","resources.amounts"]'));
         self::assertSame(['audits', 'risks'], Rules::storedParts('["risks","unknown",3,"audits"]'));
         self::assertSame([], Rules::storedParts('[]'));
     }
