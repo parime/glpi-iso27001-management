@@ -1,0 +1,2 @@
+# Issue #1901 : même règle de navigation que les autres entrées natives (#1035), l'exploitation est rangée dans le menu GLPI logique.
+menus-entree-native helpdesk > GlpiPlugin\Grcmanager\ServiceAgreement : accords, rapports et revues de service rangés dans Assistance à côté des tickets et des SLA qu'ils mesurent ; entrée visible seulement si le référentiel ISO/IEC 20000-1 est activé

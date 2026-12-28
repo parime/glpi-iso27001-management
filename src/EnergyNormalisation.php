@@ -642,7 +642,7 @@ final class EnergyNormalisation extends CommonGLPI
             return self::refuse(__('This baseline cannot be calculated: nothing was validated.', 'grcmanager'));
         }
         $json = self::encode($frozen);
-        if ($fingerprint !== sha1($json)) {
+        if ($fingerprint !== hash('sha256', $json)) {
             return self::refuse(__(
                 'The data changed since the calculation was displayed: read the new result before validating it.',
                 'grcmanager'
@@ -1038,7 +1038,7 @@ final class EnergyNormalisation extends CommonGLPI
         foreach (Model::candidates($observations, array_keys($dataset['variables']), $minR2) as $model) {
             $frozen = Report::freeze($model, $dataset['variables'], $observations, $series, $dataset['use'], $minR2);
             $models[] = ['ids' => $model['variables']] + ($frozen !== null
-                ? self::describeFrozen($frozen) + ['fingerprint' => sha1(self::encode($frozen))]
+                ? self::describeFrozen($frozen) + ['fingerprint' => hash('sha256', self::encode($frozen))]
                 : self::describeStatus($model['status']) + [
                     'names'       => implode(' + ', array_intersect_key($allNames, array_flip($model['variables']))),
                     'reasons'     => self::reasons(

@@ -54,8 +54,8 @@ header('Content-Type: text/csv; charset=UTF-8');
 header('Content-Disposition: attachment; filename="' . $name . '.csv"');
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
-foreach (Csv::neutralizeRows($rows) as $row) {
-    fputcsv($out, $row, ';');
+foreach ($rows as $row) {
+    fputcsv($out, Csv::neutralizeRow($row), ';');
 }
 fclose($out);
 exit;

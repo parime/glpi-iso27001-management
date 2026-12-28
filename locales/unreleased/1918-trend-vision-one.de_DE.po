@@ -159,6 +159,9 @@ msgstr "Trend Vision One hat den API-Schlüssel abgelehnt: Prüfen Sie den Schl�
 msgid "Trend Vision One returned an error."
 msgstr "Trend Vision One hat einen Fehler zurückgegeben."
 
+msgid "Trend Vision One sent more data than expected at once: the reading was stopped."
+msgstr "Trend Vision One hat mehr Daten als erwartet auf einmal gesendet: Die Abfrage wurde beendet."
+
 msgid "Trend Vision One sent an unexpected answer: the reading was stopped."
 msgstr "Trend Vision One hat eine unerwartete Antwort gesendet: Die Abfrage wurde beendet."
 
