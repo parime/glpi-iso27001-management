@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\CmmcRegister;
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     throw new \Glpi\Exception\Http\BadRequestHttpException();
 }
+Session::checkRight(CmmcRegister::RIGHTNAME, UPDATE);
 CmmcRegister::check(UPDATE);
 
 Html::redirect(CmmcRegister::handle($_POST));

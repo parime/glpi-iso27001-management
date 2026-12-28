@@ -20,8 +20,10 @@
    </div>
    {% include '@grcmanager/_risk_catalog_views.html.twig' %}
 
+   {% if can_create %}
    <form method="post" action="{{ action }}">
       <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+   {% endif %}
       {% for group, group_label in groups %}
       <h3 class="mt-3 mb-2" id="grc-risk-group-{{ group }}">{{ group_label }}</h3>
       {% if group == 'infrastructure' %}
@@ -79,5 +81,5 @@
             <button type="submit" name="import" value="1" class="btn btn-primary"><i class="ti ti-playlist-add me-1"></i>{{ __('Add the ticked risks to the register', 'grcmanager') }}</button>
          </div>
       {% endif %}
-   </form>
+   {% if can_create %}</form>{% endif %}
 </div>

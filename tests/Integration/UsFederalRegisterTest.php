@@ -320,6 +320,13 @@ final class UsFederalRegisterTest extends GrcmanagerIntegrationTestCase
         foreach ($pages as $html) {
             $this->assertStringNotContainsString('<script>alert(1885)', $html);
         }
+        // Lecture seule : aucun formulaire.
+        $readOnly = $twig->render(
+            '@grcmanager/us_federal_register.html.twig',
+            ['can_edit' => false, 'can_create' => false] + CmmcRegister::data()
+        );
+        $this->assertStringContainsString('id="grc-us-family"', $readOnly);
+        $this->assertStringNotContainsString('<form', $readOnly);
         // Une famille par page : bien moins de champs que max_input_vars (1000 par défaut).
         $this->assertLessThan(200, substr_count($pages[1], ' name="'));
     }

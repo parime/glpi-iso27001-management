@@ -83,8 +83,10 @@
       </div>
     </div>
 
+    {% if dashboard.can_edit %}
     <form method="post" action="{{ form_url }}">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+    {% endif %}
       {% for theme in dashboard.themes %}
         <details class="card mb-3" id="grcmanager-ce-{{ theme.key }}" open>
           <summary class="card-header">
@@ -140,7 +142,7 @@
           {% endif %}
         </details>
       {% endfor %}
-    </form>
+    {% if dashboard.can_edit %}</form>{% endif %}
     <p class="text-muted small">{{ include('@grcmanager/_ce_source.html.twig') }}</p>
   {% endif %}
 </div>

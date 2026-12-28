@@ -20,14 +20,15 @@ use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
 // Issue #1885 : déclaration de l'entité active en CSV (état, justification, preuve), à la demande, jamais
 // enregistrée ni envoyée. Mêmes droits et même évaluation que la page.
+Session::checkRight(Nist80053Register::RIGHTNAME, READ);
 Nist80053Register::check(READ);
 
 header('Content-Type: text/csv; charset=UTF-8');
 header('Content-Disposition: attachment; filename="nist-sp-800-53-' . date('Y-m-d') . '.csv"');
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
-foreach (Csv::neutralizeRows(Nist80053Register::csvRows()) as $row) {
-    fputcsv($out, $row, ';');
+foreach (Nist80053Register::csvRows() as $row) {
+    fputcsv($out, Csv::neutralizeRow($row), ';');
 }
 fclose($out);
 exit;

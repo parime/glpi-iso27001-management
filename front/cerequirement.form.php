@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\CeRequirement;
 $item = new CeRequirement();
 
 if (isset($_POST['save_statuses'])) {
+    Session::checkRight(CeRequirement::$rightname, UPDATE);
     if (!CeRequirement::canUpdate()) {
         throw new AccessDeniedHttpException();
     }
@@ -34,6 +35,7 @@ if (isset($_POST['save_statuses'])) {
     )));
     Html::back();
 } elseif (isset($_POST['update'])) {
+    Session::checkRight(CeRequirement::$rightname, UPDATE);
     $item->check((int) ($_POST['id'] ?? 0), UPDATE);
     $item->update($_POST);
     Html::back();

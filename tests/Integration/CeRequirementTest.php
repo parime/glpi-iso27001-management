@@ -209,10 +209,10 @@ final class CeRequirementTest extends NationalRegisterTestCase
         $this->assertStringNotContainsString($canary, $html);
         $this->assertStringContainsString(htmlescape($canary), $html);
         $readOnly = ['dashboard' => ['can_edit' => false] + $page['dashboard']] + $page;
-        $this->assertStringNotContainsString(
-            'save_statuses',
-            $twig->render('@grcmanager/ce_register.html.twig', $readOnly)
-        );
+        $readOnlyHtml = $twig->render('@grcmanager/ce_register.html.twig', $readOnly);
+        $this->assertStringContainsString('grcmanager-ce-', $readOnlyHtml);
+        $this->assertStringNotContainsString('save_statuses', $readOnlyHtml);
+        $this->assertStringNotContainsString('method="post"', $readOnlyHtml, 'Lecture seule : aucun formulaire.');
         $this->assertStringNotContainsString(
             '<form',
             $twig->render('@grcmanager/ce_register.html.twig', ['dashboard' => null] + $page)

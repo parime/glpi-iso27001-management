@@ -20,6 +20,7 @@ use GlpiPlugin\Grcmanager\CmmcRegister;
 
 // Issue #1885 : exigences du CMMC, niveau 1 ou 2, et score du niveau 2, une famille à la fois (?family=ac),
 // et formulaire d'évaluation (?code=). Refusé sans le droit de la rubrique ou référentiel désactivé.
+Session::checkRight(CmmcRegister::RIGHTNAME, READ);
 CmmcRegister::check(READ);
 
 \GlpiPlugin\Grcmanager\Menu::header(CmmcRegister::class, CmmcRegister::getMenuName());

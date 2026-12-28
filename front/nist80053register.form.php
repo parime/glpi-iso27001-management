@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\Nist80053Register;
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     throw new \Glpi\Exception\Http\BadRequestHttpException();
 }
+Session::checkRight(Nist80053Register::RIGHTNAME, UPDATE);
 Nist80053Register::check(UPDATE);
 
 Html::redirect(Nist80053Register::handle($_POST));

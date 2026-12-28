@@ -83,7 +83,7 @@ final class StandardRightsTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(StandardRights::ISO27001, StandardRights::rightOf(StandardRules::ISO27001));
         $this->assertSame(Installer::GDPR_RIGHT, StandardRights::rightOf(StandardRules::GDPR));
         $this->assertSame('', StandardRights::rightOf('unknown'));
-        $this->assertCount(7, StandardRights::names());
+        $this->assertCount(9, StandardRights::names());
         $this->assertNotContains(Installer::GDPR_RIGHT, StandardRights::names());
         foreach (StandardRules::KNOWN as $standard) {
             $this->assertNotSame('', StandardRights::rightOf($standard), $standard);
