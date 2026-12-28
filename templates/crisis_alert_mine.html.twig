@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1897 : alertes en cours adressées à la personne connectée. #}
+<div class="container-fluid" id="grc-crisis-alert-mine">
+   {% if alerts is empty %}
+      <div class="alert alert-info"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No crisis alert is waiting for your answer. Alerts are launched from a crisis room or a continuity plan.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="card">
+         <div class="card-header"><h2 class="card-title h3">{{ __('Crisis alerts addressed to you', 'grcmanager') }}</h2></div>
+         <div class="list-group list-group-flush">
+            {% for a in alerts %}
+               <a class="list-group-item list-group-item-action" href="{{ a.url }}"><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ a.name }} <span class="text-secondary">{{ a.date|formatted_datetime }}</span></a>
+            {% endfor %}
+         </div>
+      </div>
+   {% endif %}
+</div>

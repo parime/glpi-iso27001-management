@@ -971,6 +971,8 @@ function plugin_grcmanager_forget_user(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\PolicyConsultation::purgeUser((int) $item->getID());
     // Issue #1823 : et ses téléchargements de documents notés (journal facultatif).
     \GlpiPlugin\Grcmanager\DocumentDownload::purgeUser((int) $item->getID());
+    // Issue #1897 : ses réponses aux alertes de crise restent comptées, sans lien avec le compte.
+    \GlpiPlugin\Grcmanager\CrisisAlert::forgetUser((int) $item->getID());
 }
 
 /**

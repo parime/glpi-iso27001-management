@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\ControlWording;
+use GlpiPlugin\Grcmanager\CrisisAlert;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Evidence;
@@ -85,6 +86,7 @@ final class MySpaceProvider
         }
 
         return MySpaceRules::build(array_merge(
+            self::crisisAlerts($usersId),
             self::risks($usersId),
             self::treatmentActions($usersId),
             self::controlTests($usersId),
@@ -1060,6 +1062,27 @@ final class MySpaceProvider
         }
 
         return $list;
+    }
+
+    /**
+     * Issue #1897 : alertes de crise en cours où la personne est appelée et n'a pas répondu, sans droit
+     * sur le plugin. L'échéance est l'heure du lancement : l'alerte passe en tête.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function crisisAlerts(int $usersId): array
+    {
+        return array_map(
+            static fn (array $alert): array => self::candidate(
+                'crisis_alert',
+                $alert['id'],
+                $alert['name'],
+                $alert['date'],
+                $alert['url'],
+                true
+            ),
+            CrisisAlert::forUser($usersId, true)
+        );
     }
 
     /**

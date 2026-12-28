@@ -184,6 +184,12 @@
             {% endif %}
          {% endif %}
 
+         {# Issue #1897 : alertes de crise avec accusé de réception. #}
+         {% if crisis_alerts is defined and crisis_alerts is not null %}
+            <h3 class="mt-4"><i class="ti ti-urgent me-1" aria-hidden="true"></i>{{ __('Crisis alerts', 'grcmanager') }}</h3>
+            {{ include('@grcmanager/_crisis_alert_panel.html.twig', {'crisis_alerts': crisis_alerts}, false) }}
+         {% endif %}
+
          <h3 class="mt-4" id="grc-crisis-journal"><i class="ti ti-notebook me-1"></i>{{ __('Crisis log', 'grcmanager') }}</h3>
          {% if can_journal and not exercise.ended %}
             <form method="post" action="{{ action }}" class="d-flex gap-2 mb-2">

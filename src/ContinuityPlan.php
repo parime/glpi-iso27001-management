@@ -445,6 +445,7 @@ class ContinuityPlan extends ContinuityPlanBase
         $DB->delete(ContinuityPlanTables::ITEMS, [self::FK => $planId]);
         ContinuityPlanVersion::purgePlan($planId);
         $DB->delete(ContinuityPlanTables::TESTS, [self::FK => $planId]);
+        CrisisAlert::purgeFor($this);
     }
 
     /**

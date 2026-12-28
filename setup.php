@@ -459,6 +459,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ContinuityPlan::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\BusinessProcess::class],
     ]);
+    // Issue #1897 : onglet « Alertes de crise » des plans de continuité.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\CrisisAlert::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\ContinuityPlan::class],
+    ]);
     // Issue #185 : onglet « Cellule de crise » de l'incident.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\CrisisExercise::class, [
         'addtabon' => [PluginGrcmanagerSecurityIncident::class],

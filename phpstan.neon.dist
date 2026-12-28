@@ -36,6 +36,8 @@ parameters:
         # Issue #1046 : avancement de la liste de démarrage de la configuration, PHP pur.
         - src/Services/Setup
         - src/Services/Exercise/ExerciseReview.php
+        # Issue #1897 : règles de l'alerte de crise et de sa cascade, PHP pur.
+        - src/Services/Continuity/CrisisAlertRules.php
         - src/Services/Review
         # Issue #546 : règles de la fiche de conformité d'un collaborateur, PHP pur.
         - src/Services/People/PersonnelComplianceRules.php

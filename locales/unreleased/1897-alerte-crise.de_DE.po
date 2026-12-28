@@ -1,0 +1,364 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "1. Message"
+msgstr "1. Nachricht"
+
+msgid "2. People to call"
+msgstr "2. Zu alarmierende Personen"
+
+msgid "3. Call the deputies"
+msgstr "3. Vertretungen alarmieren"
+
+msgid "Account not usable"
+msgstr "Konto nicht nutzbar"
+
+msgid "Alert ended: nobody else will be called."
+msgstr "Alarm beendet: Es wird niemand mehr alarmiert."
+
+msgid "Alert launched by"
+msgstr "Alarm ausgelöst von"
+
+msgid "Alert received"
+msgstr "Alarm erhalten"
+
+msgid "Alert the crisis team and see who has confirmed. Each person receives a GLPI e-mail with a link, signs in, then answers Received, Available or Unavailable. If nobody confirms in time, the deputy is called, one level at a time."
+msgstr "Alarmieren Sie den Krisenstab und sehen Sie, wer bestätigt hat. Jede Person erhält eine GLPI-E-Mail mit einem Link, meldet sich an und antwortet mit Erhalten, Verfügbar oder Nicht verfügbar. Bestätigt niemand rechtzeitig, wird die Vertretung alarmiert, eine Stufe nach der anderen."
+
+#, php-format
+msgid "An alert can call %d people at most."
+msgstr "Ein Alarm kann höchstens %d Personen alarmieren."
+
+msgid "An alert is already in progress here: follow it or end it first."
+msgstr "Hier läuft bereits ein Alarm: Verfolgen oder beenden Sie ihn zuerst."
+
+msgid "Answer the alert"
+msgstr "Auf den Alarm antworten"
+
+msgid "Available"
+msgstr "Verfügbar"
+
+msgid "Average time to confirm"
+msgstr "Durchschnittliche Zeit bis zur Bestätigung"
+
+msgid "Both values can be changed for each alert. The automatic calls depend on the GLPI scheduled tasks."
+msgstr "Beide Werte können bei jedem Alarm geändert werden. Die automatische Alarmierung hängt von den geplanten GLPI-Aufgaben ab."
+
+msgid "Call the crisis team by GLPI e-mail and follow who has confirmed. A person who stays silent or is unavailable is replaced by their deputy."
+msgstr "Alarmieren Sie den Krisenstab per GLPI-E-Mail und verfolgen Sie, wer bestätigt hat. Wer nicht antwortet oder nicht verfügbar ist, wird durch seine Vertretung ersetzt."
+
+msgid "Call the deputies automatically after this time"
+msgstr "Vertretungen nach dieser Zeit automatisch alarmieren"
+
+msgid "Call the deputy now"
+msgstr "Vertretung jetzt alarmieren"
+
+msgid "Called on"
+msgstr "Alarmiert am"
+
+msgid "Changes the message and the people proposed below. Nothing is sent."
+msgstr "Ändert die unten vorgeschlagene Nachricht und die Personen. Es wird nichts gesendet."
+
+msgid "Choose a message and the people, check the text, then confirm. Follow the answers, call by phone those who stay silent, and end the alert when it is no longer needed. GLPI sends no SMS and makes no phone calls: the numbers shown come from the GLPI user records, for you to dial."
+msgstr "Wählen Sie eine Nachricht und die Personen, prüfen Sie den Text und bestätigen Sie. Verfolgen Sie die Antworten, rufen Sie an, wer nicht antwortet, und beenden Sie den Alarm, wenn er nicht mehr nötig ist. GLPI versendet keine SMS und tätigt keine Anrufe: Die angezeigten Nummern stammen aus den GLPI-Benutzerdaten, Sie wählen selbst."
+
+msgid "Closed automatically after 24 hours."
+msgstr "Nach 24 Stunden automatisch geschlossen."
+
+#, php-format
+msgid "Crisis alert ended: \"%s\"."
+msgstr "Krisenalarm beendet: „%s“."
+
+msgid "Crisis alert launched."
+msgstr "Krisenalarm ausgelöst."
+
+#, php-format
+msgid "Crisis alert launched: \"%s\"."
+msgstr "Krisenalarm ausgelöst: „%s“."
+
+msgid "Crisis alert to answer"
+msgstr "Zu beantwortender Krisenalarm"
+
+msgid "Crisis alerts"
+msgstr "Krisenalarme"
+
+msgid "Crisis alerts addressed to you"
+msgstr "An Sie gerichtete Krisenalarme"
+
+msgid "Crisis alerts and mobilisation time"
+msgstr "Krisenalarme und Mobilisierungszeit"
+
+msgid "Crisis alerts: calls the deputies of an alert already launched, and closes forgotten alerts"
+msgstr "Krisenalarme: alarmiert die Vertretungen eines bereits ausgelösten Alarms und schließt vergessene Alarme"
+
+msgid "Crisis team of the plan"
+msgstr "Krisenstab des Plans"
+
+msgid "Deleted user"
+msgstr "Gelöschter Benutzer"
+
+#, php-format
+msgid "Deputy %d"
+msgstr "Vertretung %d"
+
+#, php-format
+msgid "Deputy %d:"
+msgstr "Vertretung %d:"
+
+msgid "Deputy to call"
+msgstr "Vertretung zu alarmieren"
+
+msgid "Each message will say so, in its subject and first line."
+msgstr "Jede Nachricht weist im Betreff und in der ersten Zeile darauf hin."
+
+msgid "Enable the crisis alerts"
+msgstr "Krisenalarme aktivieren"
+
+msgid "End the alert"
+msgstr "Alarm beenden"
+
+msgid "End the alert? Nobody else will be called and no more answers will be accepted."
+msgstr "Alarm beenden? Es wird niemand mehr alarmiert und keine Antwort mehr angenommen."
+
+msgid "Ended by a person."
+msgstr "Von einer Person beendet."
+
+msgid "Ended with the crisis room."
+msgstr "Mit dem Krisenraum beendet."
+
+msgid "Everyone ticked reads this text, even without the right to open the incident: write only what they need. The link to answer is added automatically."
+msgstr "Alle ausgewählten Personen lesen diesen Text, auch ohne das Recht, den Vorfall zu öffnen: Schreiben Sie nur das Nötige. Der Link zum Antworten wird automatisch hinzugefügt."
+
+msgid "Exercise notice (empty for a real alert)"
+msgstr "Übungshinweis (leer bei einem echten Alarm)"
+
+msgid "Exercise: each message says so"
+msgstr "Übung: Jede Nachricht weist darauf hin"
+
+msgid "First called:"
+msgstr "Zuerst alarmiert:"
+
+msgid "Follow the alert"
+msgstr "Alarm verfolgen"
+
+msgid "How to answer"
+msgstr "So antworten Sie"
+
+msgid "I am available"
+msgstr "Ich bin verfügbar"
+
+msgid "I am unavailable"
+msgstr "Ich bin nicht verfügbar"
+
+msgid "I have checked the message and the people to call."
+msgstr "Ich habe die Nachricht und die zu alarmierenden Personen geprüft."
+
+msgid "I have received the alert"
+msgstr "Ich habe den Alarm erhalten"
+
+msgid "ISO 22301, clause 8.4.3; ISO/IEC 27001, control A.5.29"
+msgstr "ISO 22301, Abschnitt 8.4.3; ISO/IEC 27001, Maßnahme A.5.29"
+
+msgid "If you are unavailable, your deputy can be called. You can change your answer while the alert is in progress."
+msgstr "Wenn Sie nicht verfügbar sind, kann Ihre Vertretung alarmiert werden. Sie können Ihre Antwort ändern, solange der Alarm läuft."
+
+msgid "In reserve"
+msgstr "In Reserve"
+
+msgid "Incomplete"
+msgstr "Unvollständig"
+
+msgid "Is it real?"
+msgstr "Ist es ein Ernstfall?"
+
+msgid "Launch the alert"
+msgstr "Alarm auslösen"
+
+msgid "Launch the alert now? The people ticked will be called."
+msgstr "Alarm jetzt auslösen? Die ausgewählten Personen werden alarmiert."
+
+#, php-format
+msgid "Launched on %1$s by %2$s."
+msgstr "Ausgelöst am %1$s von %2$s."
+
+msgid "Lets the people in charge of continuity call the crisis team by GLPI e-mail, from a crisis room or a continuity plan, and follow who confirms. GLPI sends no SMS and makes no phone calls."
+msgstr "Ermöglicht den Verantwortlichen für die Kontinuität, den Krisenstab aus einem Krisenraum oder einem Kontinuitätsplan per GLPI-E-Mail zu alarmieren und die Bestätigungen zu verfolgen. GLPI versendet keine SMS und tätigt keine Anrufe."
+
+msgid "Mobilisation incomplete: not everyone needed has confirmed."
+msgstr "Mobilisierung unvollständig: Nicht alle erforderlichen Bestätigungen liegen vor."
+
+msgid "Mobilisation time"
+msgstr "Mobilisierungszeit"
+
+#, php-format
+msgid "Mobilisation time: %d min."
+msgstr "Mobilisierungszeit: %d Min."
+
+msgid "Mobilisation time: when every line below has at least one confirmation."
+msgstr "Mobilisierungszeit: sobald jede Zeile unten mindestens eine Bestätigung hat."
+
+msgid "No active message template: create one in Crisis message templates first."
+msgstr "Keine aktive Nachrichtenvorlage: Erstellen Sie zuerst eine unter Krisennachrichtenvorlagen."
+
+msgid "No alert launched yet."
+msgstr "Noch kein Alarm ausgelöst."
+
+msgid "No answer yet"
+msgstr "Noch keine Antwort"
+
+msgid "No crisis alert is waiting for your answer. Alerts are launched from a crisis room or a continuity plan."
+msgstr "Kein Krisenalarm wartet auf Ihre Antwort. Alarme werden aus einem Krisenraum oder einem Kontinuitätsplan ausgelöst."
+
+msgid "No e-mail: call by phone"
+msgstr "Keine E-Mail: telefonisch anrufen"
+
+msgid "No real crisis is in progress; answer as you would in a real one."
+msgstr "Es liegt keine echte Krise vor; antworten Sie wie im Ernstfall."
+
+msgid "Nobody can be alerted with this template: add users or groups to its distribution list."
+msgstr "Mit dieser Vorlage kann niemand alarmiert werden: Fügen Sie dem Verteiler Benutzer oder Gruppen hinzu."
+
+msgid "Nobody left to call"
+msgstr "Niemand mehr zu alarmieren"
+
+msgid "Nothing is sent before you check the message and the people, then confirm."
+msgstr "Es wird nichts gesendet, bevor Sie Nachricht und Personen geprüft und bestätigt haben."
+
+msgid "On-call team of the plan"
+msgstr "Bereitschaftsteam des Plans"
+
+msgid "Only the person called can answer, from their own session."
+msgstr "Nur die alarmierte Person kann antworten, aus ihrer eigenen Sitzung."
+
+msgid "Open the page below, sign in to GLPI, then answer Received, Available or Unavailable. Replying to this e-mail confirms nothing."
+msgstr "Öffnen Sie die unten stehende Seite, melden Sie sich bei GLPI an und antworten Sie mit Erhalten, Verfügbar oder Nicht verfügbar. Eine Antwort auf diese E-Mail bestätigt nichts."
+
+msgid "Otherwise the deputies are proposed and you click to call them. Each person is called only once."
+msgstr "Andernfalls werden die Vertretungen vorgeschlagen und per Klick alarmiert. Jede Person wird nur einmal alarmiert."
+
+#, php-format
+msgid "Outside GLPI, to inform yourself: %s"
+msgstr "Außerhalb von GLPI, selbst zu informieren: %s"
+
+msgid "People called"
+msgstr "Alarmierte Personen"
+
+#, php-format
+msgid "People called: %1$d; confirmed: %2$d; unavailable: %3$d."
+msgstr "Alarmierte Personen: %1$d; bestätigt: %2$d; nicht verfügbar: %3$d."
+
+msgid "Person called by the crisis alert"
+msgstr "Durch den Krisenalarm alarmierte Person"
+
+msgid "Plan owner"
+msgstr "Planverantwortlicher"
+
+msgid "Prepare an alert"
+msgstr "Alarm vorbereiten"
+
+msgid "Propose to call the deputies automatically"
+msgstr "Automatische Alarmierung der Vertretungen vorschlagen"
+
+msgid "REAL ALERT"
+msgstr "ECHTER ALARM"
+
+msgid "Real alert"
+msgstr "Echter Alarm"
+
+msgid "Say whether this is an exercise or a real alert."
+msgstr "Geben Sie an, ob es sich um eine Übung oder einen echten Alarm handelt."
+
+msgid "Scheduled task"
+msgstr "Geplante Aufgabe"
+
+msgid "THIS IS AN EXERCISE. No real crisis is in progress; answer as you would in a real one."
+msgstr "DIES IST EINE ÜBUNG. Es liegt keine echte Krise vor; antworten Sie wie im Ernstfall."
+
+msgid "The GLPI e-mail notifications are off: no e-mail will be sent. The alert will only appear in My GRC space; call the people by phone."
+msgstr "Die E-Mail-Benachrichtigungen von GLPI sind deaktiviert: Es wird keine E-Mail gesendet. Der Alarm erscheint nur in Mein GRC-Bereich; rufen Sie die Personen telefonisch an."
+
+msgid "The alert could not be launched."
+msgstr "Der Alarm konnte nicht ausgelöst werden."
+
+msgid "The crisis room is closed: no alert can be launched any more."
+msgstr "Der Krisenraum ist geschlossen: Es kann kein Alarm mehr ausgelöst werden."
+
+msgid "The deputies are called automatically by the GLPI scheduled task."
+msgstr "Die Vertretungen werden automatisch durch die geplante GLPI-Aufgabe alarmiert."
+
+msgid "The deputies are called when you click."
+msgstr "Die Vertretungen werden alarmiert, wenn Sie klicken."
+
+msgid "The people ticked below will be told that a real crisis is in progress."
+msgstr "Den unten ausgewählten Personen wird mitgeteilt, dass eine echte Krise vorliegt."
+
+msgid "The phone numbers are hidden: your profile cannot read the GLPI users."
+msgstr "Die Telefonnummern sind ausgeblendet: Ihr Profil darf die GLPI-Benutzer nicht lesen."
+
+msgid "This alert is over: no answer is expected any more."
+msgstr "Dieser Alarm ist beendet: Es wird keine Antwort mehr erwartet."
+
+msgid "This page refreshes every 30 seconds."
+msgstr "Diese Seite wird alle 30 Sekunden aktualisiert."
+
+msgid "Tick at least one person or group to alert."
+msgstr "Wählen Sie mindestens eine zu alarmierende Person oder Gruppe aus."
+
+msgid "Tick the confirmation box to launch the alert."
+msgstr "Aktivieren Sie das Bestätigungsfeld, um den Alarm auszulösen."
+
+#, php-format
+msgid "Time before the deputy: %d min."
+msgstr "Zeit bis zur Vertretung: %d Min."
+
+msgid "Time left to confirm before the deputy (minutes)"
+msgstr "Zeit zum Bestätigen vor der Vertretung (Minuten)"
+
+msgid "Time to answer"
+msgstr "Antwortzeit"
+
+msgid "Unavailable"
+msgstr "Nicht verfügbar"
+
+msgid "Use this template"
+msgstr "Diese Vorlage verwenden"
+
+msgid "Waiting for an answer"
+msgstr "Antwort ausstehend"
+
+msgid "You are not allowed to launch an alert here."
+msgstr "Sie dürfen hier keinen Alarm auslösen."
+
+msgid "Your answer"
+msgstr "Ihre Antwort"
+
+msgid "Your answer could not be recorded: the alert may be over."
+msgstr "Ihre Antwort konnte nicht gespeichert werden: Der Alarm ist möglicherweise beendet."
+
+msgid "Your answer is recorded."
+msgstr "Ihre Antwort wurde gespeichert."
+
+msgid "Crisis alert"
+msgid_plural "Crisis alerts"
+msgstr[0] "Krisenalarm"
+msgstr[1] "Krisenalarme"
+
+#, php-format
+msgid "%d person called."
+msgid_plural "%d people called."
+msgstr[0] "%d Person alarmiert."
+msgstr[1] "%d Personen alarmiert."
+
+#, php-format
+msgid "%d person is left out: account disabled, or no GLPI profile in this entity."
+msgid_plural "%d people are left out: account disabled, or no GLPI profile in this entity."
+msgstr[0] "%d Person wird ausgelassen: Konto deaktiviert oder kein GLPI-Profil in dieser Entität."
+msgstr[1] "%d Personen werden ausgelassen: Konto deaktiviert oder kein GLPI-Profil in dieser Entität."
+
+#, php-format
+msgid "%d recipient of the list is not visible to you."
+msgid_plural "%d recipients of the list are not visible to you."
+msgstr[0] "%d Empfänger des Verteilers ist für Sie nicht sichtbar."
+msgstr[1] "%d Empfänger des Verteilers sind für Sie nicht sichtbar."
