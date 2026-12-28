@@ -25,6 +25,8 @@ use GlpiPlugin\Grcmanager\Services\Control\EvidenceUploadRules;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsCommunicationRules;
 use GlpiPlugin\Grcmanager\TabLink;
 
+global $CFG_GLPI;
+
 // Issue #1866 : une communication à réaliser. Une session suffit pour ouvrir la page : l'émetteur n'a
 // souvent aucun droit sur le plugin, comme pour les autres tâches de « Mon espace GRC ». L'occurrence
 // n'est lue que par lui ou avec le droit de la rubrique dans son entité (isReadable()), et chaque
