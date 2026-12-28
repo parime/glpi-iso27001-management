@@ -14,8 +14,8 @@ msgstr "Reglamento de IA: notificación a la autoridad de vigilancia del mercado
 msgid "AI Act: role of the organisation"
 msgstr "Reglamento de IA: función de la organización"
 
-msgid "AI Act: then inform the importer or distributor and the market surveillance authority"
-msgstr "Reglamento de IA: informar después al importador o distribuidor y a la autoridad de vigilancia del mercado"
+msgid "AI Act: then inform the importer or distributor, and the authority"
+msgstr "Reglamento de IA: informar después al importador o distribuidor y a la autoridad"
 
 msgid "AI system concerned"
 msgstr "Sistema de IA afectado"
@@ -29,17 +29,29 @@ msgstr "Después de elegir un caso de incidente grave, guarde para indicar el si
 msgid "An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73."
 msgstr "Incidente o defecto de funcionamiento de un sistema de IA de alto riesgo que haya provocado, directa o indirectamente, un fallecimiento o un daño grave a la salud, una alteración grave e irreversible de una infraestructura crítica, un incumplimiento de obligaciones sobre derechos fundamentales o un daño grave a los bienes o al medio ambiente. Su equipo decide. Reglamento (UE) 2024/1689, artículos 3(49), 26 y 73."
 
+msgid "Annex I product (from 2 August 2028)"
+msgstr "Producto del anexo I (desde el 2/8/2028)"
+
+msgid "Annex III use (from 2 December 2027)"
+msgstr "Uso del anexo III (desde el 2/12/2027)"
+
 msgid "Articles 26 and 73 set no notification deadline for importers and distributors: check your own obligations in articles 23 and 24."
 msgstr "Los artículos 26 y 73 no fijan ningún plazo de notificación para importadores y distribuidores: compruebe sus propias obligaciones en los artículos 23 y 24."
 
 msgid "Choose the AI system or your role above to know what to do and by when."
 msgstr "Elija arriba el sistema de IA o su función para saber qué hacer y antes de cuándo."
 
+msgid "Critical infrastructure (2 days)"
+msgstr "Infraestructura crítica (2 días)"
+
 msgid "Death of a person (10 days)"
 msgstr "Fallecimiento de una persona (10 días)"
 
 msgid "Done (no fixed deadline)"
 msgstr "Hecho (sin plazo fijo)"
+
+msgid "General case (15 days)"
+msgstr "Caso general (15 días)"
 
 msgid "If using the system as instructed may present a risk to health, safety or fundamental rights, stop using it and tell the provider or distributor and the authority without undue delay."
 msgstr "Si el uso del sistema según sus instrucciones puede presentar un riesgo para la salud, la seguridad o los derechos fundamentales, suspenda su uso y avise sin demora al proveedor o distribuidor y a la autoridad."
@@ -59,9 +71,6 @@ msgstr "Abrir la ficha del sistema de IA"
 msgid "Open the Frameworks tab"
 msgstr "Abrir la pestaña Marcos de referencia"
 
-msgid "Product or safety component covered by Annex I (rules applicable from 2 August 2028)"
-msgstr "Producto o componente de seguridad del anexo I (normas aplicables desde el 2 de agosto de 2028)"
-
 msgid "Read the regulation on EUR-Lex"
 msgstr "Leer el reglamento en EUR-Lex"
 
@@ -74,14 +83,8 @@ msgstr "La notificación puede ser limitada o dirigirse a otra autoridad en algu
 msgid "Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up"
 msgstr "Señala con un seguimiento los plazos de notificación NIS2 / RGPD / DORA / CRA / Reglamento de IA próximos o vencidos"
 
-msgid "Serious and irreversible disruption of critical infrastructure (2 days)"
-msgstr "Alteración grave e irreversible de una infraestructura crítica (2 días)"
-
 msgid "Serious incident (AI Act)"
 msgstr "Incidente grave (Reglamento de IA)"
-
-msgid "Serious incident, general case (15 days)"
-msgstr "Incidente grave, caso general (15 días)"
 
 msgid "Serious incidents of AI systems (AI Act)"
 msgstr "Incidentes graves de sistemas de IA (Reglamento de IA)"
@@ -126,9 +129,6 @@ msgstr "Hacer de inmediato: “%1$s” (incidente detectado el %2$s)."
 
 msgid "Unticking hides them without deleting anything already entered."
 msgstr "Al desmarcar se ocultan sin borrar nada de lo ya introducido."
-
-msgid "Use listed in Annex III (rules applicable from 2 December 2027)"
-msgstr "Uso citado en el anexo III (normas aplicables desde el 2 de diciembre de 2027)"
 
 msgid "Why the system is high risk"
 msgstr "Por qué el sistema es de alto riesgo"

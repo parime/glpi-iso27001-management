@@ -14,8 +14,8 @@ msgstr "AI Act: zgłoszenie do organu nadzoru rynku"
 msgid "AI Act: role of the organisation"
 msgstr "AI Act: rola organizacji"
 
-msgid "AI Act: then inform the importer or distributor and the market surveillance authority"
-msgstr "AI Act: następnie poinformować importera lub dystrybutora oraz organ nadzoru rynku"
+msgid "AI Act: then inform the importer or distributor, and the authority"
+msgstr "AI Act: następnie poinformować importera lub dystrybutora oraz organ"
 
 msgid "AI system concerned"
 msgstr "System AI, którego dotyczy incydent"
@@ -29,17 +29,29 @@ msgstr "Po wybraniu przypadku poważnego incydentu zapisz, aby wskazać system A
 msgid "An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73."
 msgstr "Incydent lub nieprawidłowe działanie systemu AI wysokiego ryzyka, które bezpośrednio lub pośrednio doprowadziło do śmierci lub poważnego uszczerbku na zdrowiu, poważnego i nieodwracalnego zakłócenia infrastruktury krytycznej, naruszenia obowiązków chroniących prawa podstawowe albo poważnej szkody w mieniu lub środowisku. Decyduje Twój zespół. Rozporządzenie (UE) 2024/1689, artykuły 3 pkt 49, 26 i 73."
 
+msgid "Annex I product (from 2 August 2028)"
+msgstr "Produkt z zał. I (od 2.8.2028)"
+
+msgid "Annex III use (from 2 December 2027)"
+msgstr "Zastosowanie z zał. III (od 2.12.2027)"
+
 msgid "Articles 26 and 73 set no notification deadline for importers and distributors: check your own obligations in articles 23 and 24."
 msgstr "Artykuły 26 i 73 nie określają terminu zgłoszenia dla importerów i dystrybutorów: sprawdź własne obowiązki w artykułach 23 i 24."
 
 msgid "Choose the AI system or your role above to know what to do and by when."
 msgstr "Wybierz powyżej system AI lub swoją rolę, aby wiedzieć, co zrobić i do kiedy."
 
+msgid "Critical infrastructure (2 days)"
+msgstr "Infrastruktura krytyczna (2 dni)"
+
 msgid "Death of a person (10 days)"
 msgstr "Śmierć osoby (10 dni)"
 
 msgid "Done (no fixed deadline)"
 msgstr "Wykonano (brak stałego terminu)"
+
+msgid "General case (15 days)"
+msgstr "Przypadek ogólny (15 dni)"
 
 msgid "If using the system as instructed may present a risk to health, safety or fundamental rights, stop using it and tell the provider or distributor and the authority without undue delay."
 msgstr "Jeśli używanie systemu zgodnie z instrukcją może stwarzać ryzyko dla zdrowia, bezpieczeństwa lub praw podstawowych, wstrzymaj jego używanie i niezwłocznie powiadom dostawcę lub dystrybutora oraz organ."
@@ -59,9 +71,6 @@ msgstr "Otwórz kartę systemu AI"
 msgid "Open the Frameworks tab"
 msgstr "Otwórz kartę Ramy odniesienia"
 
-msgid "Product or safety component covered by Annex I (rules applicable from 2 August 2028)"
-msgstr "Produkt lub element bezpieczeństwa z załącznika I (przepisy stosowane od 2 sierpnia 2028 r.)"
-
 msgid "Read the regulation on EUR-Lex"
 msgstr "Przeczytaj rozporządzenie w EUR-Lex"
 
@@ -74,14 +83,8 @@ msgstr "W niektórych przypadkach zgłoszenie może być ograniczone lub kierowa
 msgid "Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up"
 msgstr "Sygnalizuje wpisem bliskie lub przekroczone terminy zgłoszeń NIS2 / RODO / DORA / CRA / AI Act"
 
-msgid "Serious and irreversible disruption of critical infrastructure (2 days)"
-msgstr "Poważne i nieodwracalne zakłócenie infrastruktury krytycznej (2 dni)"
-
 msgid "Serious incident (AI Act)"
 msgstr "Poważny incydent (AI Act)"
-
-msgid "Serious incident, general case (15 days)"
-msgstr "Poważny incydent, przypadek ogólny (15 dni)"
 
 msgid "Serious incidents of AI systems (AI Act)"
 msgstr "Poważne incydenty systemów AI (AI Act)"
@@ -126,9 +129,6 @@ msgstr "Do zrobienia natychmiast: „%1$s” (incydent wykryto %2$s)."
 
 msgid "Unticking hides them without deleting anything already entered."
 msgstr "Odznaczenie ukrywa je bez usuwania wprowadzonych danych."
-
-msgid "Use listed in Annex III (rules applicable from 2 December 2027)"
-msgstr "Zastosowanie wymienione w załączniku III (przepisy stosowane od 2 grudnia 2027 r.)"
 
 msgid "Why the system is high risk"
 msgstr "Dlaczego system jest wysokiego ryzyka"

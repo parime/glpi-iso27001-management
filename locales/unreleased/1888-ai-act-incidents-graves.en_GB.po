@@ -14,8 +14,8 @@ msgstr "AI Act: report to the market surveillance authority"
 msgid "AI Act: role of the organisation"
 msgstr "AI Act: role of the organisation"
 
-msgid "AI Act: then inform the importer or distributor and the market surveillance authority"
-msgstr "AI Act: then inform the importer or distributor and the market surveillance authority"
+msgid "AI Act: then inform the importer or distributor, and the authority"
+msgstr "AI Act: then inform the importer or distributor, and the authority"
 
 msgid "AI system concerned"
 msgstr "AI system concerned"
@@ -29,17 +29,29 @@ msgstr "After choosing a case of serious incident, save to enter the AI system a
 msgid "An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73."
 msgstr "An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73."
 
+msgid "Annex I product (from 2 August 2028)"
+msgstr "Annex I product (from 2 August 2028)"
+
+msgid "Annex III use (from 2 December 2027)"
+msgstr "Annex III use (from 2 December 2027)"
+
 msgid "Articles 26 and 73 set no notification deadline for importers and distributors: check your own obligations in articles 23 and 24."
 msgstr "Articles 26 and 73 set no notification deadline for importers and distributors: check your own obligations in articles 23 and 24."
 
 msgid "Choose the AI system or your role above to know what to do and by when."
 msgstr "Choose the AI system or your role above to know what to do and by when."
 
+msgid "Critical infrastructure (2 days)"
+msgstr "Critical infrastructure (2 days)"
+
 msgid "Death of a person (10 days)"
 msgstr "Death of a person (10 days)"
 
 msgid "Done (no fixed deadline)"
 msgstr "Done (no fixed deadline)"
+
+msgid "General case (15 days)"
+msgstr "General case (15 days)"
 
 msgid "If using the system as instructed may present a risk to health, safety or fundamental rights, stop using it and tell the provider or distributor and the authority without undue delay."
 msgstr "If using the system as instructed may present a risk to health, safety or fundamental rights, stop using it and tell the provider or distributor and the authority without undue delay."
@@ -59,9 +71,6 @@ msgstr "Open the AI system record"
 msgid "Open the Frameworks tab"
 msgstr "Open the Frameworks tab"
 
-msgid "Product or safety component covered by Annex I (rules applicable from 2 August 2028)"
-msgstr "Product or safety component covered by Annex I (rules applicable from 2 August 2028)"
-
 msgid "Read the regulation on EUR-Lex"
 msgstr "Read the regulation on EUR-Lex"
 
@@ -74,14 +83,8 @@ msgstr "Reporting may be limited or go to another authority in some cases (medic
 msgid "Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up"
 msgstr "Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up"
 
-msgid "Serious and irreversible disruption of critical infrastructure (2 days)"
-msgstr "Serious and irreversible disruption of critical infrastructure (2 days)"
-
 msgid "Serious incident (AI Act)"
 msgstr "Serious incident (AI Act)"
-
-msgid "Serious incident, general case (15 days)"
-msgstr "Serious incident, general case (15 days)"
 
 msgid "Serious incidents of AI systems (AI Act)"
 msgstr "Serious incidents of AI systems (AI Act)"
@@ -126,9 +129,6 @@ msgstr "To do immediately: “%1$s” (incident detected on %2$s)."
 
 msgid "Unticking hides them without deleting anything already entered."
 msgstr "Unticking hides them without deleting anything already entered."
-
-msgid "Use listed in Annex III (rules applicable from 2 December 2027)"
-msgstr "Use listed in Annex III (rules applicable from 2 December 2027)"
 
 msgid "Why the system is high risk"
 msgstr "Why the system is high risk"

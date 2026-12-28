@@ -22,7 +22,7 @@
    ai_act.case,
    ai_act.cases,
    __('Serious incident (AI Act)', 'grcmanager'),
-   {'full_width': true, 'disabled': not can_edit, 'rand': rand, 'display_emptychoice': true, 'emptylabel': __('Not a serious incident under the AI Act', 'grcmanager'), 'add_field_html': hints.hint(__('An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73.', 'grcmanager'))}
+   {'full_width': true, 'is_horizontal': false, 'disabled': not can_edit, 'rand': rand, 'display_emptychoice': true, 'emptylabel': __('Not a serious incident under the AI Act', 'grcmanager'), 'add_field_html': hints.hint(__('An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73.', 'grcmanager'))}
 ) }}
 {% if ai_act.case %}
    {{ fields.dropdownArrayField(
@@ -30,7 +30,7 @@
       ai_act.system_id,
       ai_act.systems,
       __('AI system concerned', 'grcmanager'),
-      {'full_width': true, 'disabled': not can_edit, 'rand': rand, 'display_emptychoice': true}
+      {'full_width': true, 'is_horizontal': false, 'disabled': not can_edit, 'rand': rand, 'display_emptychoice': true}
    ) }}
    <div class="col-12 mb-2 small">
       {% if ai_act.system %}
@@ -50,21 +50,21 @@
       ai_act.role,
       ai_act.roles,
       __('Your role for this AI system', 'grcmanager'),
-      {'full_width': true, 'disabled': not can_edit, 'rand': rand, 'display_emptychoice': true, 'add_field_html': hints.hint(__('Taken from the AI system record when you choose the system; change it if your role is different for this incident.', 'grcmanager'))}
+      {'full_width': true, 'is_horizontal': false, 'disabled': not can_edit, 'rand': rand, 'display_emptychoice': true, 'add_field_html': hints.hint(__('Taken from the AI system record when you choose the system; change it if your role is different for this incident.', 'grcmanager'))}
    ) }}
    {{ fields.dropdownArrayField(
       'ai_act_annex',
       ai_act.annex,
       ai_act.annexes,
       __('Why the system is high risk', 'grcmanager'),
-      {'full_width': true, 'disabled': not can_edit, 'rand': rand}
+      {'full_width': true, 'is_horizontal': false, 'disabled': not can_edit, 'rand': rand}
    ) }}
    {% if ai_act.role == 'deployer' %}
       {{ fields.checkboxField(
          'ai_act_provider_unreachable',
          ai_act.unreachable ? 1 : 0,
          __('The provider cannot be reached', 'grcmanager'),
-         {'full_width': true, 'disabled': not can_edit, 'rand': rand, 'add_field_html': hints.hint(__('You must then report the incident to the authority yourself, within the deadlines of the provider.', 'grcmanager'))}
+         {'full_width': true, 'is_horizontal': false, 'disabled': not can_edit, 'rand': rand, 'add_field_html': hints.hint(__('You must then report the incident to the authority yourself, within the deadlines of the provider.', 'grcmanager'))}
       ) }}
       <div class="col-12"><div class="alert alert-warning py-2 px-3 mb-2" role="status" data-ai-act-suspend>
          <i class="ti ti-player-pause me-1"></i>{{ __('If using the system as instructed may present a risk to health, safety or fundamental rights, stop using it and tell the provider or distributor and the authority without undue delay.', 'grcmanager') }}

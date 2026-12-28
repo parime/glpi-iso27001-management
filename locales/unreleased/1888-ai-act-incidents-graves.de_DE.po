@@ -14,8 +14,8 @@ msgstr "KI-Verordnung: Meldung an die Marktüberwachungsbehörde"
 msgid "AI Act: role of the organisation"
 msgstr "KI-Verordnung: Rolle der Organisation"
 
-msgid "AI Act: then inform the importer or distributor and the market surveillance authority"
-msgstr "KI-Verordnung: danach Einführer oder Händler und die Marktüberwachungsbehörde informieren"
+msgid "AI Act: then inform the importer or distributor, and the authority"
+msgstr "KI-Verordnung: danach Einführer oder Händler und die Behörde informieren"
 
 msgid "AI system concerned"
 msgstr "Betroffenes KI-System"
@@ -29,17 +29,29 @@ msgstr "Speichern Sie nach der Wahl eines Falls, um das KI-System anzugeben und 
 msgid "An incident or malfunction of a high-risk AI system that led, directly or indirectly, to a death or serious harm to health, a serious and irreversible disruption of critical infrastructure, a breach of fundamental rights obligations, or serious harm to property or the environment. Your team decides. Regulation (EU) 2024/1689, articles 3(49), 26 and 73."
 msgstr "Vorfall oder Fehlfunktion eines Hochrisiko-KI-Systems, die direkt oder indirekt zu einem Todesfall oder schweren Gesundheitsschaden, einer schweren und unumkehrbaren Störung kritischer Infrastruktur, einem Verstoß gegen Pflichten zum Schutz der Grundrechte oder schweren Sach- oder Umweltschäden geführt hat. Ihr Team entscheidet. Verordnung (EU) 2024/1689, Artikel 3 Nummer 49, 26 und 73."
 
+msgid "Annex I product (from 2 August 2028)"
+msgstr "Produkt nach Anhang I (ab 2.8.2028)"
+
+msgid "Annex III use (from 2 December 2027)"
+msgstr "Nutzung nach Anhang III (ab 2.12.2027)"
+
 msgid "Articles 26 and 73 set no notification deadline for importers and distributors: check your own obligations in articles 23 and 24."
 msgstr "Die Artikel 26 und 73 legen für Einführer und Händler keine Meldefrist fest: Prüfen Sie Ihre eigenen Pflichten in den Artikeln 23 und 24."
 
 msgid "Choose the AI system or your role above to know what to do and by when."
 msgstr "Wählen Sie oben das KI-System oder Ihre Rolle, um zu erfahren, was bis wann zu tun ist."
 
+msgid "Critical infrastructure (2 days)"
+msgstr "Kritische Infrastruktur (2 Tage)"
+
 msgid "Death of a person (10 days)"
 msgstr "Tod einer Person (10 Tage)"
 
 msgid "Done (no fixed deadline)"
 msgstr "Erledigt (keine feste Frist)"
+
+msgid "General case (15 days)"
+msgstr "Allgemeiner Fall (15 Tage)"
 
 msgid "If using the system as instructed may present a risk to health, safety or fundamental rights, stop using it and tell the provider or distributor and the authority without undue delay."
 msgstr "Wenn die bestimmungsgemäße Nutzung des Systems ein Risiko für Gesundheit, Sicherheit oder Grundrechte darstellen kann, setzen Sie die Nutzung aus und informieren Sie unverzüglich den Anbieter oder Händler und die Behörde."
@@ -59,9 +71,6 @@ msgstr "Eintrag des KI-Systems öffnen"
 msgid "Open the Frameworks tab"
 msgstr "Registerkarte Rahmenwerke öffnen"
 
-msgid "Product or safety component covered by Annex I (rules applicable from 2 August 2028)"
-msgstr "Produkt oder Sicherheitsbauteil nach Anhang I (Regeln gelten ab 2. August 2028)"
-
 msgid "Read the regulation on EUR-Lex"
 msgstr "Verordnung auf EUR-Lex lesen"
 
@@ -74,14 +83,8 @@ msgstr "Die Meldung kann in bestimmten Fällen eingeschränkt sein oder an eine 
 msgid "Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past with a follow-up"
 msgstr "Meldet nahe oder überschrittene Meldefristen nach NIS2 / DSGVO / DORA / CRA / KI-Verordnung mit einer Nachverfolgung"
 
-msgid "Serious and irreversible disruption of critical infrastructure (2 days)"
-msgstr "Schwere und unumkehrbare Störung kritischer Infrastruktur (2 Tage)"
-
 msgid "Serious incident (AI Act)"
 msgstr "Schwerwiegender Vorfall (KI-Verordnung)"
-
-msgid "Serious incident, general case (15 days)"
-msgstr "Schwerwiegender Vorfall, allgemeiner Fall (15 Tage)"
 
 msgid "Serious incidents of AI systems (AI Act)"
 msgstr "Schwerwiegende Vorfälle von KI-Systemen (KI-Verordnung)"
@@ -126,9 +129,6 @@ msgstr "Sofort zu erledigen: „%1$s“ (Vorfall entdeckt am %2$s)."
 
 msgid "Unticking hides them without deleting anything already entered."
 msgstr "Deaktivieren blendet sie aus, ohne bereits Eingegebenes zu löschen."
-
-msgid "Use listed in Annex III (rules applicable from 2 December 2027)"
-msgstr "In Anhang III genannte Nutzung (Regeln gelten ab 2. Dezember 2027)"
 
 msgid "Why the system is high risk"
 msgstr "Warum das System hochriskant ist"

@@ -41,15 +41,9 @@ final class AiActIncident
     public static function caseLabels(): array
     {
         return [
-            AiActDeadlines::CASE_GENERAL => __(
-                'Serious incident, general case (15 days)',
-                'grcmanager'
-            ),
+            AiActDeadlines::CASE_GENERAL => __('General case (15 days)', 'grcmanager'),
             AiActDeadlines::CASE_DEATH => __('Death of a person (10 days)', 'grcmanager'),
-            AiActDeadlines::CASE_INFRASTRUCTURE => __(
-                'Serious and irreversible disruption of critical infrastructure (2 days)',
-                'grcmanager'
-            ),
+            AiActDeadlines::CASE_INFRASTRUCTURE => __('Critical infrastructure (2 days)', 'grcmanager'),
             AiActDeadlines::CASE_WIDESPREAD => __('Widespread infringement (2 days)', 'grcmanager'),
         ];
     }
@@ -58,14 +52,8 @@ final class AiActIncident
     public static function annexLabels(): array
     {
         return [
-            AiActDeadlines::ANNEX_III => __(
-                'Use listed in Annex III (rules applicable from 2 December 2027)',
-                'grcmanager'
-            ),
-            AiActDeadlines::ANNEX_I => __(
-                'Product or safety component covered by Annex I (rules applicable from 2 August 2028)',
-                'grcmanager'
-            ),
+            AiActDeadlines::ANNEX_III => __('Annex III use (from 2 December 2027)', 'grcmanager'),
+            AiActDeadlines::ANNEX_I => __('Annex I product (from 2 August 2028)', 'grcmanager'),
         ];
     }
 
@@ -80,7 +68,7 @@ final class AiActIncident
             ),
             AiActDeadlines::INFORM_PROVIDER => __('AI Act: inform the provider of the AI system', 'grcmanager'),
             AiActDeadlines::INFORM_AUTHORITY => __(
-                'AI Act: then inform the importer or distributor and the market surveillance authority',
+                'AI Act: then inform the importer or distributor, and the authority',
                 'grcmanager'
             ),
         ];
