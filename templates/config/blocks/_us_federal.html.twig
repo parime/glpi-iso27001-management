@@ -18,8 +18,10 @@
 <div class="card mb-3" id="grc-us-federal">
    <div class="card-body">
       <h2 class="h4"><i class="ti ti-building-bank me-1" aria-hidden="true"></i>{{ __('US frameworks: NIST SP 800-53 and CMMC', 'grcmanager') }}</h2>
+      {% if can_edit_config %}
       <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      {% endif %}
          {% if us_federal.nist is not null %}
             <h3 class="h5 mt-3">NIST SP 800-53</h3>
             <ol>
@@ -53,7 +55,7 @@
          {% endif %}
          <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('The registers are in the GRC menu: Regulations, then Industries and products.', 'grcmanager') }}</p>
          {% if can_edit_config %}<button type="submit" name="update_us_federal" value="1" class="btn btn-primary">{{ __('Save') }}</button>{% endif %}
-      </form>
+      {% if can_edit_config %}</form>{% endif %}
    </div>
 </div>
 {% endif %}

@@ -26,8 +26,10 @@
       <li>{{ __('Whole organisation: the NCSC recommends it.', 'grcmanager') }}</li>
       <li>{{ __('Separate sub-set: a part with its own network and management; the reason has to be justified to the assessor.', 'grcmanager') }}</li>
     </ul>
+    {% if can_edit_config %}
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+    {% endif %}
       <div class="table-responsive">
         <table class="table table-sm table-vcenter">
           <thead>
@@ -56,7 +58,7 @@
       {% if can_edit_config %}
         <button type="submit" name="update_ce_entities" class="btn btn-primary mt-2">{{ __('Save') }}</button>
       {% endif %}
-    </form>
+    {% if can_edit_config %}</form>{% endif %}
   </div>
 </div>
 {% endif %}
