@@ -18,13 +18,13 @@
 <div id="grc-c5-evidence">
   {% for line in evidence.lines %}
     <div class="mb-1">
-      <a href="{{ line.url }}">{{ line.number }}</a> {{ line.title }}
+      <a class="text-decoration-underline" href="{{ line.url }}">{{ line.number }}</a> {{ line.title }}
       {{ include('@grcmanager/_c5_part.html.twig', {part: line.part, label: line.part_label}, with_context: false) }}
       {{ include('@grcmanager/_c5_status.html.twig', {line: line}, with_context: false) }}
     </div>
   {% endfor %}
   <div class="form-hint">
     {{ __('Indicative mapping made by this project.', 'grcmanager') }}
-    <a href="{{ evidence.url }}">{{ __('Open the BSI C5 register', 'grcmanager') }}</a>
+    <a class="text-decoration-underline" href="{{ evidence.url }}">{{ __('Open the BSI C5 register', 'grcmanager') }}</a>
   </div>
 </div>
