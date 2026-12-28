@@ -121,6 +121,12 @@ abstract class UsFederalRegister extends CommonGLPI
         return self::url('.form.php', (bool) $full);
     }
 
+    /** @return string */
+    public static function getIcon()
+    {
+        return 'ti ti-building-bank';
+    }
+
     /** @return array<string, mixed>|false */
     public static function getMenuContent()
     {

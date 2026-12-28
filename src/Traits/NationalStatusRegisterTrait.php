@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Acn\AcnRules;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Recyf\RecyfRules;
 use Session;
 
 /**
@@ -234,7 +235,7 @@ trait NationalStatusRegisterTrait
         if ($entityId === null) {
             return $card;
         }
-        $summary = self::registerRules()::summary(self::registerRows($entityId), date('Y-m-d'));
+        $summary = RecyfRules::summary(self::registerRows($entityId), date('Y-m-d'));
 
         return ['number' => (int) round($summary['rate'] ?? 0), 'url' => self::getSearchURL()] + $card;
     }
