@@ -19,9 +19,13 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use Appliance;
 use Computer;
 use GlpiPlugin\Grcmanager\Accreditation;
 use GlpiPlugin\Grcmanager\AdAttackPath;
+use GlpiPlugin\Grcmanager\ApplicationSecurity;
+use GlpiPlugin\Grcmanager\ApprovedApplication;
+use GlpiPlugin\Grcmanager\Audit;
 use GlpiPlugin\Grcmanager\BusinessProcess;
 use GlpiPlugin\Grcmanager\BusinessProcessItem;
 use GlpiPlugin\Grcmanager\BusinessProcessRecovery;
@@ -29,12 +33,14 @@ use GlpiPlugin\Grcmanager\Cartography;
 use GlpiPlugin\Grcmanager\CausalLink;
 use GlpiPlugin\Grcmanager\CloudSecurity;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
+use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\CraConformity;
 use GlpiPlugin\Grcmanager\CraProduct;
 use GlpiPlugin\Grcmanager\CustomerQuestionnaire;
 use GlpiPlugin\Grcmanager\EbiosStudy;
 use GlpiPlugin\Grcmanager\EbiosValue;
+use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\Install\AdAttackPathTables;
 use GlpiPlugin\Grcmanager\Install\CloudSecurityTables;
 use GlpiPlugin\Grcmanager\Install\Installer;
@@ -49,8 +55,10 @@ use GlpiPlugin\Grcmanager\SubProcessor;
 use GlpiPlugin\Grcmanager\TransferAssessment;
 use GlpiPlugin\Grcmanager\Waiver;
 use GlpiPlugin\Grcmanager\ZabbixMonitoring;
+use Group;
 use Location;
 use Profile_User;
+use Software;
 use Supplier;
 
 /**
@@ -341,6 +349,90 @@ final class LinkedItemReadRightsTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse((new SubProcessor())->add([
             'name' => 'PHPU-LIRE-REFUS', 'suppliers_id' => $supplierId, 'entities_id' => 0,
         ]));
+    }
+
+    public function testApplicationSheetsKeepUnreadableLinks(): void
+    {
+        $appliance = new Appliance();
+        $id = $this->create(Appliance::class, ['name' => 'PHPU-LIRE-APPLICATION']);
+        $this->assertTrue($appliance->getFromDB($id));
+        $supplierId = $this->create(Supplier::class, ['name' => 'PHPU-LIRE-FOURNISSEUR']);
+        $softwareId = $this->create(Software::class, ['name' => 'PHPU-LIRE-LOGICIEL']);
+        $waiverId = $this->create(Waiver::class, [
+            'name' => 'PHPU-LIRE-DEROGATION', 'date_end' => date('Y-m-d', strtotime('+30 days')),
+        ]);
+        $links = ['suppliers_id' => $supplierId, 'softwares_id' => $softwareId, 'waivers' => [$waiverId]];
+        $development = ['outsourced' => 1, 'environments_separated' => 'yes', 'suppliers_id' => $supplierId];
+        $this->assertNull(ApprovedApplication::saveFor($id, ['status' => 'evaluation'] + $links));
+        $this->assertNull(ApplicationSecurity::saveFor($id, $development));
+        $html = static function (string $class) use ($appliance): string {
+            ob_start();
+            $class::displayTabContentForItem($appliance);
+
+            return (string) ob_get_clean();
+        };
+        $this->assertStringContainsString('PHPU-LIRE-FOURNISSEUR', $html(ApprovedApplication::class));
+
+        $this->revoke(Supplier::$rightname, Software::$rightname, SectionRights::CONTROL);
+        foreach ([ApprovedApplication::class, ApplicationSecurity::class] as $class) {
+            $page = $html($class);
+            $this->assertNotSame('', $page);
+            foreach (['PHPU-LIRE-FOURNISSEUR', 'PHPU-LIRE-LOGICIEL', 'PHPU-LIRE-DEROGATION'] as $name) {
+                $this->assertStringNotContainsString($name, $page);
+            }
+        }
+        foreach ([[], ['suppliers_id' => 0, 'softwares_id' => 0, 'waivers' => []]] as $sent) {
+            $this->assertNull(ApprovedApplication::saveFor($id, ['status' => 'evaluation'] + $sent));
+            $this->assertNull(ApplicationSecurity::saveFor($id, $sent + ['outsourced' => 0]));
+            $sheet = (array) ApprovedApplication::getForAppliance($id);
+            $this->assertSame($supplierId, (int) $sheet['suppliers_id']);
+            $this->assertSame($softwareId, (int) $sheet['softwares_id']);
+            $this->assertSame([$waiverId], json_decode((string) $sheet['waivers'], true));
+            $this->assertSame($supplierId, (int) ApplicationSecurity::getForAppliance($id)['suppliers_id']);
+        }
+
+        // Autre application : aucun lien non lisible n'est enregistré.
+        $other = $this->create(Appliance::class, ['name' => 'PHPU-LIRE-APPLICATION-2']);
+        $this->assertNull(ApprovedApplication::saveFor($other, ['status' => 'evaluation'] + $links));
+        $this->assertNull(ApplicationSecurity::saveFor($other, $development));
+        $sheet = (array) ApprovedApplication::getForAppliance($other);
+        $this->assertSame(0, (int) $sheet['suppliers_id']);
+        $this->assertSame(0, (int) $sheet['softwares_id']);
+        $this->assertStringNotContainsString((string) $waiverId, (string) $sheet['waivers']);
+        $this->assertSame(0, (int) ApplicationSecurity::getForAppliance($other)['suppliers_id']);
+    }
+
+    public function testAuditAndContextKeepUnreadableLinks(): void
+    {
+        $supplierId = $this->create(Supplier::class, ['name' => 'PHPU-LIRE-ORGANISME']);
+        $groupId = $this->create(Group::class, ['name' => 'PHPU-LIRE-GROUPE']);
+        $auditId = $this->create(Audit::class, ['title' => 'PHPU-LIRE-AUDIT', 'suppliers_id' => $supplierId]);
+        $party = ['kind' => 'party', 'name' => 'PHPU-LIRE-PARTIE', 'relevance' => 'to_assess'];
+        $links = ['suppliers_id' => $supplierId, 'groups_id' => $groupId, 'groups_id_internal' => $groupId];
+        $partyId = $this->create(ContextItem::class, $party + $links);
+
+        $this->revoke(Supplier::$rightname, Group::$rightname);
+        $this->assertTrue((new Audit())->update(['id' => $auditId, 'suppliers_id' => 0]));
+        $this->assertSame($supplierId, (int) Audit::getById($auditId)->fields['suppliers_id']);
+        $newAudit = $this->create(Audit::class, ['title' => 'PHPU-LIRE-AUDIT-2', 'suppliers_id' => $supplierId]);
+        $this->assertSame(0, (int) Audit::getById($newAudit)->fields['suppliers_id']);
+
+        $this->assertTrue((new ContextItem())->update(['id' => $partyId] + array_fill_keys(array_keys($links), 0)));
+        $newParty = $this->create(ContextItem::class, $party + $links);
+        foreach ($links as $field => $value) {
+            $this->assertSame($value, (int) ContextItem::getById($partyId)->fields[$field], $field);
+            $this->assertSame(0, (int) ContextItem::getById($newParty)->fields[$field], $field);
+        }
+        // Le nom par défaut ne vient jamais d'un objet non lisible.
+        $this->assertFalse((new ContextItem())->update(['id' => $partyId, 'name' => '']));
+
+        // Sans session (tâche automatique, import) : seule l'existence compte.
+        $entities = $_SESSION['glpiactiveentities'];
+        unset($_SESSION['glpiactiveentities']);
+        $this->assertSame($supplierId, FormPreset::linkToSave(Supplier::class, $supplierId, 0));
+        $this->assertSame(0, FormPreset::linkToSave(Supplier::class, $supplierId + 999999, 0));
+        $this->assertFalse(FormPreset::isHidden(Supplier::class, $supplierId));
+        $_SESSION['glpiactiveentities'] = $entities;
     }
 
     public function testMonitoredServiceKeepsAProcessThePersonCannotRead(): void

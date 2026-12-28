@@ -30,12 +30,16 @@
          'add_field_html': hints.hint(__('For example "Key account customers" or "Data protection authority". Leave empty to use the name of the supplier or group chosen below.', 'grcmanager')),
       }) }}
       {{ fields.dropdownArrayField('party_type', item.fields['party_type'] ?: 'customer', party_types, __('Type of interested party', 'grcmanager')) }}
+      {% if show_supplier %}
       {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Supplier in GLPI', 'grcmanager'), {
          'add_field_html': hints.hint(__('Optional: when the party is a supplier already recorded in GLPI.', 'grcmanager')),
       }) }}
+      {% endif %}
+      {% if show_group %}
       {{ fields.dropdownField('Group', 'groups_id', item.fields['groups_id'], __('Group in GLPI', 'grcmanager'), {
          'add_field_html': hints.hint(__('Optional: when the party is a team or a department recorded as a group.', 'grcmanager')),
       }) }}
+      {% endif %}
       {{ fields.textareaField('expectations', item.fields['expectations'], __('Needs and expectations', 'grcmanager'), {
          'full_width': true,
          'add_field_html': hints.hint(__('What this party expects from you, e.g. "incident notification within 24 hours".', 'grcmanager')),
@@ -71,9 +75,11 @@
             'right': 'all',
             'add_field_html': hints.hint(__('The person allowed to contact this party on behalf of the organization (CISO, DPO, management).', 'grcmanager')),
          }) }}
+         {% if show_internal_group %}
          {{ fields.dropdownField('Group', 'groups_id_internal', item.fields['groups_id_internal'] ?? 0, __('Authorised internal group', 'grcmanager'), {
             'add_field_html': hints.hint(__('Optional: the team that can replace this person, e.g. the crisis team.', 'grcmanager')),
          }) }}
+         {% endif %}
          {{ fields.checkboxField('on_security_incident', item.fields['on_security_incident'] ?? 0, __('To contact for a security incident', 'grcmanager'), {
             'add_field_html': hints.hint(__('Shown in the "Official contacts" tab of every security incident.', 'grcmanager')),
          }) }}
