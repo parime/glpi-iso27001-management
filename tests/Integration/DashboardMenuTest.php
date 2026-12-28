@@ -193,6 +193,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
                     // Issue #615 : transferts hors EEE et sous-traitants ultérieurs, même droit RGPD.
                     \GlpiPlugin\Grcmanager\TransferAssessment::class,
                     \GlpiPlugin\Grcmanager\SubProcessor::class,
+                    // Issue #1899 : communications de données à des tiers, même droit RGPD.
+                    \GlpiPlugin\Grcmanager\DataDisclosure::class,
                 ],
                 array_keys($menu['options']),
                 'Les seules sous-pages couvertes par le droit RGPD.'

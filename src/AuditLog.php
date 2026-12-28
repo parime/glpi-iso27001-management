@@ -178,6 +178,11 @@ class AuditLog extends CommonGLPI
     public static function criteria(array $filters): array
     {
         $where = [];
+        // Issue #1899 : l'existence et le nombre des demandes d'autorités restent réservés au droit du registre.
+        // Ces lignes restent dans la chaîne et dans sa vérification.
+        if (!Session::haveRight(DataDisclosure::RIGHTNAME, READ)) {
+            $where[] = ['NOT' => ['itemtype' => DataDisclosure::class]];
+        }
         if ($filters['from'] !== '') {
             $where[] = ['date' => ['>=', $filters['from'] . ' 00:00:00']];
         }
@@ -244,6 +249,19 @@ class AuditLog extends CommonGLPI
         }
 
         return $rows;
+    }
+
+    /**
+     * Limite de l'export CSV, affichée à tout le monde sur la page et dans son aide, quels que soient les
+     * droits : elle ne dit jamais si des lignes manquent dans l'export de la personne.
+     */
+    public static function exportNotice(): string
+    {
+        return __(
+            'The CSV export only contains the entries that your filters and your rights let you see, so the chain '
+                . 'cannot be checked in this file. The "Check integrity" button checks the whole log.',
+            'grcmanager'
+        );
     }
 
     /**

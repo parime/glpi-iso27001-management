@@ -275,6 +275,9 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
 - **Data protection impact assessments (DPIA, GDPR article 35)**: one per processing, frozen once
   approved, and **data subject requests** (articles 15 to 22) with their response deadline; same right
   as the record of processing.
+- **Register of data disclosures to third parties and authorities (ISO/IEC 27701)**: request, recipient,
+  ground, data, decision and who made it, people and customer informed or the reason why not, tab on the
+  original ticket, PDF and CSV export, adjustable retention period; same right, no legal conclusion.
 - **Register of personal data breaches (GDPR, article 33.5)**: every breach is documented, notified or
   not (facts, nature, people and data concerned, processing activities, consequences, measures), with the
   72 h deadline, the reasoned decision to notify the supervisory authority or not (reasons for any delay

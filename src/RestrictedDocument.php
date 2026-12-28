@@ -113,8 +113,14 @@ class RestrictedDocument
         // Issue #615 : preuves d'une évaluation de transfert ou d'un sous-traitant ultérieur (clauses
         // signées, avis juridique) : droit « Protection des données personnelles » et entité de la fiche.
         $privacyType = (string) ($link->fields['itemtype'] ?? '');
-        if ($privacyType === TransferAssessment::class || $privacyType === SubProcessor::class) {
-            $privacy = $privacyType === TransferAssessment::class ? new TransferAssessment() : new SubProcessor();
+        // Issue #1899 : pièces d'une communication de données (demande d'une autorité), même règle.
+        $privacy = match ($privacyType) {
+            TransferAssessment::class => new TransferAssessment(),
+            SubProcessor::class       => new SubProcessor(),
+            DataDisclosure::class     => new DataDisclosure(),
+            default                   => null,
+        };
+        if ($privacy !== null) {
             if ($privacy->getFromDB((int) ($link->fields['items_id'] ?? 0))) {
                 self::registerIfAbsent((int) $link->fields['documents_id'], $privacy);
             }

@@ -12,14 +12,15 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #620 : registre des violations de données personnelles (RGPD, article 33.5), pour l'autorité de contrôle #}
+{# Registre RGPD tenu fiche par fiche (violations #620, communications #1899), voir
+   GlpiPlugin\\Grcmanager\\Services\\PrivacyRegister\\RegisterExport. #}
 {% include '@grcmanager/pdf/_pdf_style.html.twig' %}
 
 <h2>{{ __('Organisation', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-summary">
   <tr><td>{{ __('Entity', 'grcmanager') }}</td><td>{{ organisation.name }}</td></tr>
   <tr><td>{{ __('Data protection officer (DPO)', 'grcmanager') }}</td><td>{{ organisation.dpo ?: __('Not set', 'grcmanager') }}</td></tr>
-  <tr><td>{{ __('Breaches in the register', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ rows|length }}</td></tr>
+  <tr><td>{{ count_label }}</td><td class="grcmanager-pdf-summary-number">{{ rows|length }}</td></tr>
 </table>
 
 {% for row in rows %}
@@ -37,5 +38,5 @@
     </tbody>
   </table>
 {% else %}
-  <p>{{ __('The register contains no breach.', 'grcmanager') }}</p>
+  <p>{{ empty_label }}</p>
 {% endfor %}

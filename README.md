@@ -319,6 +319,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
 - **Analyses d'impact (AIPD, RGPD article 35)** : une par traitement, figée une fois approuvée, et
   **demandes d'exercice des droits** (articles 15 à 22) avec leur délai de réponse ; même droit que le
   registre des traitements.
+- **Registre des communications de données à des tiers et aux autorités (ISO/IEC 27701)** : demande,
+  destinataire, fondement, données, décision et son auteur, personnes et client informés ou motif, onglet du
+  ticket d'origine, export PDF et CSV, durée de conservation réglable ; même droit, aucune conclusion juridique.
 - **Registre des violations de données personnelles (RGPD, article 33.5)** : chaque violation est
   documentée, notifiée ou non (faits, nature, personnes et données concernées, traitements touchés,
   conséquences, mesures), avec le délai de 72 h, la décision motivée de notifier ou non l'autorité de
