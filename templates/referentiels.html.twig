@@ -420,6 +420,10 @@
 {% if care is not null %}
   {{ include('@grcmanager/referentiels_care_card.html.twig', {care: care}) }}
 {% endif %}
+{# Issue #1882 : II 901. #}
+{% if ii901 is not null %}
+  {{ include('@grcmanager/referentiels_ii901_card.html.twig', {ii901: ii901}) }}
+{% endif %}
 {% if hds is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'hds', groups: hds, source: hds_source, source_label: 'esante.gouv.fr',

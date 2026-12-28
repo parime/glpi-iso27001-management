@@ -49,6 +49,7 @@ use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Ens\EnsCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Catalog;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -96,6 +97,8 @@ final class FrameworkCodes
         FrameworkSelection::BSI_C5       => [C5CatalogDefaults::class, 'criteria'],
         // Issue #1874 : mesures de l'Annexe II de l'ENS (données dans resources/ens-rd311-2022.json).
         FrameworkSelection::ENS_ES       => [EnsCatalogDefaults::class, 'measures'],
+        // Issue #1882 : articles et règles de l'II 901 (données dans resources/ii901.json).
+        FrameworkSelection::II901        => [Ii901Catalog::class, 'rules'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */

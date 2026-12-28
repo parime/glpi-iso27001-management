@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\CustomRequirement;
 use GlpiPlugin\Grcmanager\Dl125Requirement;
 use GlpiPlugin\Grcmanager\EnsRequirement;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
+use GlpiPlugin\Grcmanager\Ii901Requirement;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\Navigation\Section\RegulationSection;
@@ -51,6 +52,7 @@ final class SectionRightsRegulationTest extends GrcmanagerIntegrationTestCase
         FrameworkAssessment::class, RecyfRequirement::class, AcnRequirement::class, Dl125Requirement::class,
         EnsRequirement::class,
         CareObjective::class,
+        Ii901Requirement::class,
         CustomFramework::class, CustomRequirement::class, AiSystem::class, Accreditation::class,
         C5Requirement::class,
     ];

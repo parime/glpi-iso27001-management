@@ -289,6 +289,18 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($care);
         }
 
+        // Issue #1882 : II 901, une mesure par règle et par système suivi.
+        $documents = self::documentValidities(Ii901Requirement::class);
+        $ii901 = Ii901Requirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($documents[$id] ?? [], $today)
+        );
+        if ($ii901 !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::II901]] = [
+                'key'   => FrameworkSelection::II901,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($ii901);
+        }
+
         return $builtin + $custom;
     }
 
@@ -616,6 +628,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();
+        }
+        if ($key === FrameworkSelection::II901) {
+            return Ii901Requirement::getSearchURL();
         }
         // Référentiel intégré : sa carte sur la page Référentiels (catalogue et correspondance).
         $cards = [

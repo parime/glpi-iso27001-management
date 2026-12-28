@@ -108,6 +108,12 @@ final class FrameworkSelection
     public const CARE = 'care';
 
     /**
+     * Issue #1882 : instruction interministérielle n° 901 (systèmes sensibles et Diffusion Restreinte),
+     * registre propre par système homologué.
+     */
+    public const II901 = 'ii901';
+
+    /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
      * installation existante ne les voit pas apparaître d'office).
      */
@@ -115,7 +121,7 @@ final class FrameworkSelection
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
         self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::SECNUMCLOUD, self::BSI_C5, self::ENS_ES, self::CARE,
+        self::SECNUMCLOUD, self::BSI_C5, self::ENS_ES, self::CARE, self::II901,
     ];
 
     /**
@@ -154,6 +160,7 @@ final class FrameworkSelection
         self::ISO20000     => 'ISO/IEC 20000-1:2018',
         self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
         self::BSI_C5       => 'BSI C5:2026',
+        self::II901        => 'II 901 (Diffusion Restreinte)',
     ];
 
     /**

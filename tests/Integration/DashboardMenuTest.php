@@ -58,8 +58,9 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // Issue #1874 : registre ENS, même place.
         // Issue #1903 : analyses de risque ciblées, sous-page de « Réglementations » avec PCI DSS.
         // Issue #1883 : registre CaRE, même place que NIS2 Portugal.
+        // Issue #1882 : registre II 901, même place.
         $frameworks = [
-            'nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'bsi_c5', 'ens_es', 'pci_dss', 'care',
+            'nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'bsi_c5', 'ens_es', 'pci_dss', 'care', 'ii901',
         ];
         foreach ($frameworks as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);

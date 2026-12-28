@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "Profile saved; %d rule record(s) created."
+msgstr "Profile saved; %d rule record(s) created."
+
+#, php-format
+msgid "%d rule updated."
+msgid_plural "%d rules updated."
+msgstr[0] "%d rule updated."
+msgstr[1] "%d rules updated."
+
+msgid "The French rules for systems that handle sensitive or Restricted information, followed for each accredited system."
+msgstr "The French rules for systems that handle sensitive or Restricted information, followed for each accredited system."
+
+msgid "Follows, system by system, the rules of French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) information systems. Never enter Restricted information here unless this GLPI instance is itself accredited for it."
+msgstr "Follows, system by system, the rules of French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) information systems. Never enter Restricted information here unless this GLPI instance is itself accredited for it."
+
+msgid "Choose the accreditation dossier of the system and its profile, choose a status for each rule and save. Click a code to name an owner, set a due date, justify an exclusion or attach evidence that is not Restricted. The accreditation itself is decided in its dossier."
+msgstr "Choose the accreditation dossier of the system and its profile, choose a status for each rule and save. Click a code to name an owner, set a due date, justify an exclusion or attach evidence that is not Restricted. The accreditation itself is decided in its dossier."
+
+msgid "Instruction no. 901/SGDSN/ANSSI of 28 January 2015, articles 4 to 19 and annex 1"
+msgstr "Instruction no. 901/SGDSN/ANSSI of 28 January 2015, articles 4 to 19 and annex 1"
+
+msgid "II 901: implementation rate (%)"
+msgstr "II 901: implementation rate (%)"
+
+msgid "II 901 rule"
+msgid_plural "II 901 rules"
+msgstr[0] "II 901 rule"
+msgstr[1] "II 901 rules"
+
+msgid "Restricted information, outside the State"
+msgstr "Restricted information, outside the State"
+
+msgid "Sensitive information, outside the State"
+msgstr "Sensitive information, outside the State"
+
+msgid "Restricted information, State administration"
+msgstr "Restricted information, State administration"
+
+msgid "A justification is required whenever a rule is not fully applicable."
+msgstr "A justification is required whenever a rule is not fully applicable."
+
+msgid "System"
+msgstr "System"
+
+#, php-format
+msgid "Status of the rules of %s"
+msgstr "Status of the rules of %s"
+
+msgid "Indicative mapping made by this project: these statuses do not change the one of this control."
+msgstr "Indicative mapping made by this project: these statuses do not change the one of this control."
+
+msgid "Open the II 901 register"
+msgstr "Open the II 901 register"
+
+#, php-format
+msgid "Only the article numbers and rule codes come from the %1$s of %2$s. Titles and mappings are written by this project, which is neither affiliated with ANSSI nor endorsed by it: the official text prevails."
+msgstr "Only the article numbers and rule codes come from the %1$s of %2$s. Titles and mappings are written by this project, which is neither affiliated with ANSSI nor endorsed by it: the official text prevails."
+
+msgid "Official text (PDF, in French)"
+msgstr "Official text (PDF, in French)"
+
+msgid "Never enter Restricted information here."
+msgstr "Never enter Restricted information here."
+
+msgid "No information marked Diffusion Restreinte may be typed or attached in GLPI unless this GLPI instance is itself accredited to process it. Describe the measure in general terms and give the reference of the document kept on the accredited system."
+msgstr "No information marked Diffusion Restreinte may be typed or attached in GLPI unless this GLPI instance is itself accredited to process it. Describe the measure in general terms and give the reference of the document kept on the accredited system."
+
+msgid "II 901 register: sensitive and Restricted systems"
+msgstr "II 901 register: sensitive and Restricted systems"
+
+msgid "No system is followed yet. A system is an accreditation dossier: choose one below, then its profile. If the list is empty, first create the dossier in Security accreditations."
+msgstr "No system is followed yet. A system is an accreditation dossier: choose one below, then its profile. If the list is empty, first create the dossier in Security accreditations."
+
+msgid "Follow another system"
+msgstr "Follow another system"
+
+msgid "Accreditation dossier"
+msgstr "Accreditation dossier"
+
+msgid "Follow this system"
+msgstr "Follow this system"
+
+msgid "The profile decides which parts of the text apply (article 4). A State administration also applies the PSSIE, which is a separate text not covered here."
+msgstr "The profile decides which parts of the text apply (article 4). A State administration also applies the PSSIE, which is a separate text not covered here."
+
+msgid "This rate only follows your own entries. It proves neither compliance nor accreditation: only the accreditation authority decides."
+msgstr "This rate only follows your own entries. It proves neither compliance nor accreditation: only the accreditation authority decides."
+
+msgid "Stop following (entries are kept)"
+msgstr "Stop following (entries are kept)"
+
+#, php-format
+msgid "%1$d of %2$d implemented"
+msgstr "%1$d of %2$d implemented"
+
+#, php-format
+msgid "Status of rule %s"
+msgstr "Status of rule %s"
+
+msgid "Save all the rules"
+msgstr "Save all the rules"
+
+#, php-format
+msgid "annex 1, objective %d"
+msgstr "annex 1, objective %d"
+
+msgid "This rule does not apply to the current profile of the system. What was entered is kept in case the profile changes."
+msgstr "This rule does not apply to the current profile of the system. What was entered is kept in case the profile changes."
+
+msgid "Required when the rule is not fully applicable. For a Restricted system, a waiver is granted by the senior defence and security official of the ministry (article 19): record it in the waivers of the plugin and give its reference here."
+msgstr "Required when the rule is not fully applicable. For a Restricted system, a waiver is granted by the senior defence and security official of the ministry (article 19): record it in the waivers of the plugin and give its reference here."
+
+msgid "Evidence goes in the Documents tab, only if it is not Restricted. Otherwise, write its reference here."
+msgstr "Evidence goes in the Documents tab, only if it is not Restricted. Otherwise, write its reference here."
+
+msgid "Related controls"
+msgstr "Related controls"
+
+msgid "Indicative mapping made by this project: nothing is filled in or deduced from it."
+msgstr "Indicative mapping made by this project: nothing is filled in or deduced from it."
+
+msgid "Back to the II 901 register"
+msgstr "Back to the II 901 register"
+
+msgid "II 901: sensitive and Restricted information systems (France)"
+msgstr "II 901: sensitive and Restricted information systems (France)"
+
+msgid "French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) systems: a register of the rules for each accredited system. Never enter Restricted information in a GLPI instance that is not itself accredited for it. Disabled by default."
+msgstr "French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) systems: a register of the rules for each accredited system. Never enter Restricted information in a GLPI instance that is not itself accredited for it. Disabled by default."
+
+msgid "Open the II 901 rules of this system"
+msgstr "Open the II 901 rules of this system"
+
+msgid "Follow the II 901 rules for this system"
+msgstr "Follow the II 901 rules for this system"

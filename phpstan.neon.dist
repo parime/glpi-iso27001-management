@@ -38,6 +38,8 @@ parameters:
         - src/Services/Ens
         # Issue #1883 : catalogue et règles du programme CaRE, PHP pur.
         - src/Services/Care
+        # Issue #1882 : catalogue et règles II 901, PHP pur.
+        - src/Services/Ii901
         - src/Services/Lifecycle
         # Issue #1046 : avancement de la liste de démarrage de la configuration, PHP pur.
         - src/Services/Setup
