@@ -55,6 +55,7 @@ final class DoraTestFindings extends CommonGLPI
         return 'ti ti-alert-octagon';
     }
 
+    /** @return string */
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if (!self::isTestItem($item) || $item->isNewItem() || !$item::canView()) {
