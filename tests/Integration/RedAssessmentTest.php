@@ -75,7 +75,9 @@ final class RedAssessmentTest extends GrcmanagerIntegrationTestCase
     private function decide(CraProduct $product): void
     {
         $this->assertTrue(RedAssessment::saveParts($product, [
-            '1' => ['applies' => 'yes', 'basis' => 'partial', 'procedure' => 'III', 'conclusion' => 'PHPUNIT-RED-CONCL'],
+            '1' => [
+                'applies' => 'yes', 'basis' => 'partial', 'procedure' => 'III', 'conclusion' => 'PHPUNIT-RED-CONCL',
+            ],
             '2' => ['applies' => 'no', 'reason' => 'Aucune donnée personnelle.'],
             '3' => ['applies' => 'no', 'reason' => 'Aucun paiement.'],
         ]));
@@ -101,7 +103,8 @@ final class RedAssessmentTest extends GrcmanagerIntegrationTestCase
         $productId = (int) $product->getID();
         $documentId = (int) (new Document())->add(['name' => 'PHPUNIT-RED-DOC', 'entities_id' => 0]);
         (new Document_Item())->add([
-            'documents_id' => $documentId, 'itemtype' => CraProduct::class, 'items_id' => $productId, 'entities_id' => 0,
+            'documents_id' => $documentId, 'itemtype' => CraProduct::class, 'items_id' => $productId,
+            'entities_id'  => 0,
         ]);
 
         // Aucune partie décidée : aucune réponse enregistrée.
@@ -169,7 +172,8 @@ final class RedAssessmentTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse(RedAssessment::reopen($product));
         $this->assertTrue(RedAssessment::saveAnswers($product, ['ACM-1' => ['status' => 'partial']]));
         $this->assertTrue(RedAssessment::approve($product, RedAssessment::pageData($product)['fingerprint']));
-        $this->assertSame([2, 1], array_map(intval(...), array_column(RedAssessment::versionsOf($productId), 'version')));
+        $numbers = array_column(RedAssessment::versionsOf($productId), 'version');
+        $this->assertSame([2, 1], array_map(intval(...), $numbers));
 
         // La première version garde son contenu.
         $first = RedAssessment::pageData($product, 1);

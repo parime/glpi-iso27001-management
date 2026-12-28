@@ -145,7 +145,8 @@ final class RedRulesTest extends TestCase
         ]);
         self::assertSame([1, 2, 3], array_keys($parts));
         self::assertSame('Fait.', $parts[1]['conclusion']);
-        self::assertSame(['applies' => '', 'basis' => '', 'procedure' => '', 'reason' => '', 'conclusion' => ''], $parts[2]);
+        $empty = array_fill_keys(['applies', 'basis', 'procedure', 'reason', 'conclusion'], '');
+        self::assertSame($empty, $parts[2]);
         self::assertSame(['1'], Rules::applicable($parts));
         self::assertSame([], Rules::applicable(Rules::parts([])));
     }
@@ -213,7 +214,8 @@ final class RedRulesTest extends TestCase
         self::assertSame('abc', $decoded['answers']['ACM-1']['document_sha1']);
         self::assertSame($parts, $decoded['parts']);
 
-        $same = Rules::snapshot(['comment' => 'b'] + $product, $parts, $rows + ['LGM-1' => ['status' => 'x']], $documents);
+        $others = $rows + ['LGM-1' => ['status' => 'x']];
+        $same = Rules::snapshot(['comment' => 'b'] + $product, $parts, $others, $documents);
         self::assertSame(Rules::fingerprint($snapshot), Rules::fingerprint($same));
         $documents[7]['sha1'] = 'def';
         self::assertNotSame($snapshot, Rules::snapshot($product, $parts, $rows, $documents));
