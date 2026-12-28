@@ -22,6 +22,8 @@
 - **Anonymisation d'un compte** (RGPD, demandes d'effacement comprises) : l'identifiant de connexion et les anciens
   noms de la personne restaient dans l'historique d'autres objets, et l'identifiant dans le journal des
   événements de GLPI. Ils sont maintenant remplacés, seulement là où GLPI les écrit lui-même.
+- **Demandes d'exercice des droits** : sous GLPI 12, le mot de passe est redemandé avant d'exporter les données d'une
+  personne ou d'anonymiser son compte, comme pour ouvrir sa fiche.
 
 ### Changed
 

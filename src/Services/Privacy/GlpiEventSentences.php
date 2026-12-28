@@ -197,7 +197,8 @@ final class GlpiEventSentences
             }
             $group = count($positions) + 1;
             $positions[$group] = preg_match('/^%(\d+)\$/', $part, $number) === 1 ? (int) $number[1] : $group;
-            $regex .= '(.+?)';
+            // Argument parfois vide : pas d'adresse IP pour une connexion en ligne de commande.
+            $regex .= '(.*?)';
         }
 
         return ['/^' . $regex . '$/us', $positions];

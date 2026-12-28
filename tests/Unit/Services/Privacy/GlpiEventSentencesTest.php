@@ -56,6 +56,7 @@ final class GlpiEventSentencesTest extends TestCase
             'jdurand log in from IP 192.0.2.1'            => 'anonymized-7 log in from IP 192.0.2.1',
             'JDurand log in from IP 192.0.2.1'            => 'anonymized-7 log in from IP 192.0.2.1',
             'Failed login for paul from IP 192.0.2.1'     => 'Failed login for anonymized-7 from IP 192.0.2.1',
+            'paul log in from IP '                        => 'anonymized-7 log in from IP ',
             'Depuis 192.0.2.1, connexion de paul'         => 'Depuis 192.0.2.1, connexion de anonymized-7',
             'paul met à jour un élément'                  => 'anonymized-7 met à jour un élément',
             'admin starts impersonating user paul'        => 'admin starts impersonating user anonymized-7',

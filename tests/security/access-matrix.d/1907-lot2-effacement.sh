@@ -53,6 +53,17 @@ if [ "$ROLE" = admin ]; then
   case $reauth in */ReAuth/*) rd_want=ReAuth ;; esac
   expect "front/retentionrule.php : comptes, mot de passe demande par GLPI 12 seulement" $rd_want \
     "$(rd_target "$RR?rule=$(id retention_accounts)")"
+  # Issue #1824 : meme regle avant d'exporter les donnees d'une personne ou d'anonymiser son compte.
+  for rd_url in "json=$(id dsr_A)" "preview=$(id dsr_A)"; do
+    expect "front/datasubjectexecution.form.php?${rd_url%%=*} : mot de passe demande par GLPI 12 seulement" $rd_want \
+      "$(rd_target "$P/datasubjectexecution.form.php?$rd_url")"
+  done
+  for rd_action in export_pdf erase; do
+    [ "$rd_want" = ReAuth ] || break
+    expect "front/datasubjectexecution.form.php, $rd_action : mot de passe demande par GLPI 12" ReAuth \
+      "$(rd_target -d "$rd_action=1&confirm=1&id=$(id dsr_A)&users_id_subject=$(id dsr_subject_A)&fingerprint=x&_glpi_csrf_token=$(csrf)" \
+        "$P/datasubjectexecution.form.php")"
+  done
   expect "front/retentionexception.form.php : compte, mot de passe demande par GLPI 12 seulement" $rd_want \
     "$(rd_target -d "save=1&rule=$(id retention_accounts)&itemtype=User&items_id=2&reason_type=other&reason=&_glpi_csrf_token=$(csrf)" "$RE")"
   if [ "$rd_want" = ReAuth ]; then
