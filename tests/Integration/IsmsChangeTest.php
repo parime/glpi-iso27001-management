@@ -235,6 +235,8 @@ final class IsmsChangeTest extends GrcmanagerIntegrationTestCase
         $change = $this->newChange([
             'itemtype' => Change::class, 'items_id' => $changeId,
             'plugin_grcmanager_managementreviews_id' => $reviewId,
+            // Demandeur distinct de la session : sinon l'auto-approbation masque les boutons.
+            'users_id_requester' => $this->createTestUser('Smsi', 'Demandeur1864'),
         ]);
         $this->assertSame(Change::class, $change->fields['itemtype']);
         $this->assertSame($reviewId, (int) $change->fields['plugin_grcmanager_managementreviews_id']);
