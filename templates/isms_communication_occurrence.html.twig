@@ -82,7 +82,7 @@
          </div>
       </form>
       <details class="card mb-3" id="grc-isms-communication-cancel">
-         <summary class="card-header">{{ __('It will not take place', 'grcmanager') }}</summary>
+         <summary class="card-header cursor-pointer"><i class="ti ti-chevron-down me-1" aria-hidden="true"></i>{{ __('It will not take place', 'grcmanager') }}</summary>
          <form method="post" action="{{ action }}" class="card-body">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="id" value="{{ id }}">

@@ -10,7 +10,7 @@ lieu.
    intéressées.
 2. Ouvrez une ligne, adaptez le texte et le **public**, choisissez la **personne qui communique**, la
    **première échéance** et le rythme (par exemple 3 et « mois » pour une fois par trimestre), puis
-   mettez **Actif** à Oui. Supprimez les lignes qui ne vous concernent pas : elles ne reviennent
+   mettez **Activé** à Oui. Supprimez les lignes qui ne vous concernent pas : elles ne reviennent
    pas. **Planifier une communication** en ajoute une autre.
 3. Avant chaque échéance, la personne désignée trouve la **communication à réaliser** dans **Mon
    espace GRC**, et dans son récapitulatif personnel si elle le reçoit. Elle communique avec ses

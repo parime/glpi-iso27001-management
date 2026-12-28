@@ -83,7 +83,7 @@ msgid "Every %1$d %2$s"
 msgstr "Intervalle de %1$d %2$s"
 
 msgid "Everything is filled in: set \"Active\" to Yes at the bottom of the form, then save."
-msgstr "Tout est rempli : mettez « Actif » à Oui en bas de la fiche, puis enregistrez."
+msgstr "Tout est rempli : mettez « Activé » à Oui en bas de la fiche, puis enregistrez."
 
 msgid "File that shows it"
 msgstr "Fichier qui le montre"

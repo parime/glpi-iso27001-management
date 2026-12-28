@@ -499,6 +499,9 @@ class IsmsCommunication extends IsmsCommunicationBase
                 $created++;
             }
         }
+        if ($created > 0) {
+            MySpace::forgetCount();
+        }
 
         return $created;
     }
