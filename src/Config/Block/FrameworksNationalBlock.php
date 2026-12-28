@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 /**
  * Issue #1053 : guides nationaux ; un seul bloc ANSSI (hygiène, MonServiceSécurisé, ReCyF et, issue
  * #1813, SecNumCloud).
+ * Issue #1872 : BSI C5 (Allemagne), hors du bloc ANSSI.
  */
 final class FrameworksNationalBlock extends FrameworkFamilyBlock
 {
@@ -58,6 +59,7 @@ final class FrameworksNationalBlock extends FrameworkFamilyBlock
                     FrameworkSelection::SECNUMCLOUD,
                 ],
             ],
+            FrameworkSelection::BSI_C5,
         ];
     }
 

@@ -283,11 +283,7 @@ class RecyfRequirement extends RecyfRequirementBase
             __('Measure', 'grcmanager'),
             __('Objective', 'grcmanager'),
             __('Summary', 'grcmanager'),
-            __('Applicability', 'grcmanager'),
-            __('Justification', 'grcmanager'),
-            __('Implementation status', 'grcmanager'),
-            __('Owner', 'grcmanager'),
-            __('Due date', 'grcmanager'),
+            ...self::trackingHeaders(),
             __('Notes', 'grcmanager'),
             'NIS2',
         ]];
@@ -299,11 +295,7 @@ class RecyfRequirement extends RecyfRequirementBase
                 $line['reference'],
                 $objective . '. ' . Catalog::objectiveTitle($objective),
                 $line['summary'],
-                $line['applicability_label'],
-                (string) ($row['justification'] ?? ''),
-                $line['status_label'],
-                $line['owner'],
-                $line['due_date'],
+                ...self::trackingCells($line, $row),
                 (string) ($row['comment'] ?? ''),
                 implode(', ', array_keys(Catalog::nis2For($line['code']))),
             ];
@@ -317,55 +309,24 @@ class RecyfRequirement extends RecyfRequirementBase
      */
     public static function reportHtml(int $entityId): string
     {
-        $dashboard = self::dashboard($entityId);
-
-        return TemplateRenderer::getInstance()->render('@grcmanager/pdf/recyf_report.html.twig', $dashboard + [
-            'report_title'       => sprintf(__('NIS2 compliance: ReCyF %s', 'grcmanager'), Catalog::VERSION),
-            'generated_at_label' => sprintf(
-                __('Generated on %s', 'grcmanager'),
-                \Html::convDateTime(date('Y-m-d H:i:s'))
-            ),
-            'perimeter'          => $dashboard['entity'],
-            'category_label'     => self::getCategories()[$dashboard['category']] ?? '',
-            'version'            => Catalog::VERSION,
-        ]);
+        return self::renderReport(
+            '@grcmanager/pdf/recyf_report.html.twig',
+            $entityId,
+            sprintf(__('NIS2 compliance: ReCyF %s', 'grcmanager'), Catalog::VERSION),
+            [
+                'category_label'     => self::getCategories()[self::categoryOf($entityId)] ?? '',
+                'version'            => Catalog::VERSION,
+            ]
+        );
     }
 
     // ------------------------------------------------------------------
     // Fiche
     // ------------------------------------------------------------------
 
-    public function rawSearchOptions()
+    protected static function codeSearchLabel(): string
     {
-        $table = self::getTable();
-        $tab = [['id' => 'common', 'name' => self::getTypeName(1)]];
-        $tab[] = [
-            'id' => 1, 'table' => $table, 'field' => 'code', 'name' => __('Measure', 'grcmanager'),
-            'datatype' => 'itemlink', 'massiveaction' => false,
-        ];
-        $tab[] = ['id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number'];
-        $tab[] = [
-            'id' => 4, 'table' => 'glpi_users', 'field' => 'name', 'linkfield' => 'users_id',
-            'name' => __('Owner', 'grcmanager'), 'datatype' => 'dropdown', 'right' => 'all',
-        ];
-        $tab[] = [
-            'id' => 5, 'table' => $table, 'field' => 'due_date', 'name' => __('Due date', 'grcmanager'),
-            'datatype' => 'date',
-        ];
-        $tab[] = [
-            'id' => 6, 'table' => $table, 'field' => 'comment', 'name' => __('Notes', 'grcmanager'),
-            'datatype' => 'text',
-        ];
-        $tab[] = [
-            'id' => 7, 'table' => $table, 'field' => 'date_mod', 'name' => __('Last update', 'grcmanager'),
-            'datatype' => 'datetime', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),
-            'datatype' => 'dropdown', 'massiveaction' => false,
-        ];
-
-        return $tab;
+        return __('Measure', 'grcmanager');
     }
 
     public function showForm($ID, array $options = []): bool

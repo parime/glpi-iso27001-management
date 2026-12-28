@@ -1,0 +1,57 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1872 : déclaration d'applicabilité BSI C5 (PDF). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Entity', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ entity }}</td></tr>
+  <tr><td>{{ __('Role', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ role_label }}</td></tr>
+  {% for part in parts %}
+    <tr><td>{{ part.name }}</td><td class="grcmanager-pdf-summary-number">{{ part.summary.rate is null ? '-' : part.summary.rate ~ ' %' }} ({{ part.summary.done }} / {{ part.summary.applicable }}, {{ __('%d not applicable', 'grcmanager')|format(part.summary.not_applicable) }})</td></tr>
+  {% endfor %}
+</table>
+
+{% for domain in domains %}
+  <h2>{{ domain.key }}. {{ domain.name }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th style="width: 9%;">{{ __('Criterion', 'grcmanager') }}</th>
+        <th style="width: 11%;">{{ __('Type', 'grcmanager') }}</th>
+        <th>{{ __('Title', 'grcmanager') }}</th>
+        <th style="width: 12%;">{{ __('Applicability', 'grcmanager') }}</th>
+        <th style="width: 22%;">{{ __('Justification', 'grcmanager') }}</th>
+        <th style="width: 13%;">{{ __('Implementation status', 'grcmanager') }}</th>
+        <th style="width: 9%;">{{ __('Documents', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in domain.lines %}
+        <tr>
+          <td><strong>{{ line.number }}</strong></td>
+          <td>{{ line.part_label }}</td>
+          <td>{{ line.title }}</td>
+          <td>{{ line.applicability_label }}</td>
+          <td>{{ line.justification }}</td>
+          <td>{{ line.status_label }}</td>
+          <td>{{ line.documents }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+
+<p style="font-size: 8px;">{{ include('@grcmanager/_c5_source.html.twig') }}</p>

@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1872 : origine et licence du catalogue. Variables : version, source_url, license, license_url. #}
+{{ __('Only the criterion numbers come from the BSI catalogue (C5:2026, version %s). Titles and mappings are written by this project, which is not affiliated with the BSI; only the official text is authentic.', 'grcmanager')|format(version) }}
+<a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Official catalogue', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
+(© BSI, <a class="text-decoration-underline" href="{{ license_url }}" target="_blank" rel="noopener noreferrer">{{ license }}</a>)

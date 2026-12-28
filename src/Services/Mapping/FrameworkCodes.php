@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Mapping;
 
 use GlpiPlugin\Grcmanager\CustomFramework;
+use GlpiPlugin\Grcmanager\Services\C5\C5CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\AiActCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\AnssiHygieneCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
@@ -87,6 +88,8 @@ final class FrameworkCodes
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
         FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
+        // Issue #1872 : critères BSI C5 (données dans resources/bsi-c5-2026.json).
+        FrameworkSelection::BSI_C5       => [C5CatalogDefaults::class, 'criteria'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */
