@@ -24,6 +24,7 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\Config\Block\ActiveStandardsBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Session;
 
@@ -228,6 +229,10 @@ final class ActiveStandards
             if (!self::isActive($standard)) {
                 $hidden[] = StandardRights::rightOf($standard);
             }
+        }
+        // Issue #1907 : effacement des données à échéance, sans objet quand le RGPD est inactif.
+        if (!self::isActive(StandardRules::GDPR)) {
+            $hidden[] = RetentionDisposal::RIGHT;
         }
         // Issue #1507 : le droit d'une rubrique propre à une norme inactive (Qualité, ISO 9001).
         foreach (SectionRights::names() as $right) {

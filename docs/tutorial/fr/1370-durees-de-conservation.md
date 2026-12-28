@@ -20,7 +20,50 @@ des durées dit, pour chaque catégorie de données, combien de temps, à partir
    exception**, donnez la justification et, si vous la connaissez, la date de fin. L'élément quitte la
    liste jusqu'à cette date ; l'onglet **Exceptions** les montre toutes.
 
-Cette page ne supprime et n'anonymise rien. Elle ne montre que les éléments que vous pouvez lire dans vos
+Effacer les données à échéance est facultatif et désactivé par défaut. Une personne lance chaque opération ;
+rien n'est jamais automatique.
+
+1. Dans le même cadre de la configuration, cochez **Autoriser l'effacement des données à échéance**.
+2. Dans **Administration > Profils**, onglet du plugin, donnez le droit **Effacer les données qui ont dépassé
+   leur durée de conservation (RGPD)** aux seules personnes chargées de ce travail : personne ne l'a au
+   départ, pas même le Super-Admin.
+3. La ligne doit être validée par votre organisme et prévoir **Suppression** pour des documents, ou
+   **Anonymisation** pour des comptes désactivés.
+4. Dans la liste des données à échéance, cliquez sur **Préparer l'effacement de cette page (aperçu)**. L'aperçu
+   montre ce qui sera traité et ce qui est gardé, avec la raison : exception en cours, élément cité par un
+   registre, une approbation, un incident ou une violation, document utilisé par un autre plugin ou joint à un
+   ticket, un problème ou un changement qui n'est pas clos, compte encore présent dans l'annuaire. Sous chaque
+   document, l'aperçu dit à quoi il est encore joint (type et nombre) : contrat, matériel, base de connaissances.
+5. Vérifiez la liste, cochez la confirmation et validez dans l'heure. Seule cette liste est traitée ; un
+   élément modifié entre-temps est écarté. Le procès-verbal reste dans la page, sans aucun nom.
+
+Un compte cité par une décision (approbation, acceptation d'un risque, revue, incident) est gardé. Un compte
+qui figure seulement dans des prises de connaissance, des formations ou des réunions ne l'est pas : l'aperçu en
+donne le nombre ; après l'anonymisation, ces lignes restent, mais le nom disparaît. Si vous devez prouver qui a
+suivi une formation, exportez ces lignes avant de confirmer.
+
+Avec GLPI 12, GLPI redemande votre mot de passe avant d'ouvrir la liste des comptes, puis toutes les 15 minutes.
+L'opération continue ensuite ; un aperçu déjà préparé n'est pas perdu.
+
+Pour un compte, l'aperçu nomme les autres plugins qui le mentionnent, mais GRC Manager ne peut pas savoir s'ils
+s'en servent comme preuve, par exemple la signature d'un bon de remise. Vérifiez ces comptes et exportez les
+documents signés avant de confirmer : le nom de la personne y sera perdu aussi.
+
+Si GRC Manager ne peut pas lire tout ce qui utilise un élément, rien n'est effacé et un message le dit. Une
+opération interrompue (panne, délai dépassé) est marquée **Interrompue** : son procès-verbal montre les éléments
+non traités. Elle ne reprend jamais ; préparez un nouvel aperçu.
+
+Les documents vont à la corbeille de GLPI, où ils restent récupérables tant que vous ne la videz pas.
+L'anonymisation d'un compte est définitive ; ses tickets et leurs statistiques restent. Les tickets
+eux-mêmes ne sont que listés.
+
+La mesure A.5.34 montre la part des échéances traitées dans les 90 jours. Ce délai est un choix de GRC Manager,
+pas une règle du RGPD, qui demande seulement de ne pas garder les données plus longtemps que nécessaire.
+
+Désinstaller le plugin supprime aussi les procès-verbaux. Avant de désinstaller, ouvrez chacun d'eux dans le
+cadre **Procès-verbaux d'effacement** et imprimez-le, ou enregistrez-le en PDF, avec votre navigateur.
+
+La liste elle-même ne change rien. Elle ne montre que les éléments que vous pouvez lire dans vos
 entités ; les tickets demandent le droit de voir tous les tickets. GLPI ne garde pas la date de
 désactivation d'un compte : la durée part de sa dernière modification. Une exception en cours sur un compte
 bloque aussi son anonymisation depuis une demande d'effacement.
