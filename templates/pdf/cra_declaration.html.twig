@@ -1,0 +1,67 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1895 : déclaration UE de conformité, dans l'ordre de l'annexe V du règlement (UE) 2024/2847. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+{% if version > 0 %}
+  <p>{{ __('Version %d', 'grcmanager')|format(version) }}</p>
+{% else %}
+  <p><strong>{{ __('Draft, not approved: this document is not a declaration of conformity.', 'grcmanager') }}</strong></p>
+{% endif %}
+
+<h2>1. {{ __('Product', 'grcmanager') }}</h2>
+<p>{{ product.name }}{% if product.product_version %} - {{ __('Version', 'grcmanager') }} {{ product.product_version }}{% endif %}{% if row.product_type|default('') %} - {{ row.product_type }}{% endif %}</p>
+
+<h2>2. {{ __('Manufacturer', 'grcmanager') }}</h2>
+<p>{{ row.manufacturer_name|default('') }}<br>{{ row.manufacturer_address|default('')|nl2br }}</p>
+
+<h2>3. {{ __('Responsibility', 'grcmanager') }}</h2>
+<p>{{ __('This declaration of conformity is issued under the sole responsibility of the manufacturer.', 'grcmanager') }}</p>
+
+<h2>4. {{ __('Object of the declaration', 'grcmanager') }}</h2>
+<p>{{ row.declaration_object|default('') ? row.declaration_object|nl2br : product.name ~ ' ' ~ product.product_version }}</p>
+
+<h2>5. {{ __('Conformity', 'grcmanager') }}</h2>
+<p>{{ __('The object of the declaration described above is in conformity with Regulation (EU) 2024/2847 (Cyber Resilience Act). Compliance with the applicable essential cybersecurity requirements of its Annex I has been demonstrated.', 'grcmanager') }}</p>
+{% if row.other_acts|default('') %}
+  <p>{{ __('It is also in conformity with the following Union harmonisation legislation:', 'grcmanager') }}<br>{{ row.other_acts|nl2br }}</p>
+{% endif %}
+
+<h2>6. {{ __('Harmonised standards, common specifications or certification schemes', 'grcmanager') }}</h2>
+<p>{{ row.standards_references|default('') ? row.standards_references|nl2br : __('None', 'grcmanager') }}</p>
+
+<h2>7. {{ __('Conformity assessment', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <tbody>
+    <tr><th style="width: 35%;">{{ __('Procedure', 'grcmanager') }}</th><td>{{ procedure }}</td></tr>
+    {% if notified_body %}<tr><th>{{ __('Notified body', 'grcmanager') }}</th><td>{{ notified_body }} ({{ row.notified_body_number }})</td></tr>{% endif %}
+    {% if has_certificate %}<tr><th>{{ __('Certificate number', 'grcmanager') }}</th><td>{{ row.certificate_number }}{{ certificate_date ? ' - ' ~ certificate_date : '' }}</td></tr>{% endif %}
+  </tbody>
+</table>
+
+<h2>8. {{ __('Additional information', 'grcmanager') }}</h2>
+<p>{{ row.additional_information|default('') ? row.additional_information|nl2br : '-' }}</p>
+
+<h2>{{ __('Signed for and on behalf of the manufacturer', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <tbody>
+    <tr><th style="width: 35%;">{{ __('Place and date of issue', 'grcmanager') }}</th><td>{{ row.issue_place|default('') }}{{ issue_date ? ', ' ~ issue_date : '' }}</td></tr>
+    <tr><th>{{ __('Name and function', 'grcmanager') }}</th><td>{{ row.signatory_name|default('') }}{{ row.signatory_function|default('') ? ', ' ~ row.signatory_function : '' }}</td></tr>
+    <tr><th>{{ __('Signature', 'grcmanager') }}</th><td style="height: 60px;"></td></tr>
+  </tbody>
+</table>
+{% if version > 0 and approver %}
+  <p>{{ __('Content approved in GLPI by %1$s on %2$s. This approval is not an electronic signature.', 'grcmanager')|format(approver, issue_date) }}</p>
+{% endif %}

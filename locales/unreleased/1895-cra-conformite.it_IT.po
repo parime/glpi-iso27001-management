@@ -1,0 +1,492 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "1. Class of the product"
+msgstr "1. Classe del prodotto"
+
+msgid "2. Conformity assessment procedure"
+msgstr "2. Procedura di valutazione della conformità"
+
+msgid "3. Notified body and certificate"
+msgstr "3. Organismo notificato e certificato"
+
+msgid "A harmonised standard counts only once its reference is published in the Official Journal for this regulation: check it."
+msgstr "Una norma armonizzata conta solo quando il suo riferimento è pubblicato nella Gazzetta ufficiale per questo regolamento: verificarlo."
+
+msgid "A third party must take part in the assessment of this class (Article 32(3) and (4))."
+msgstr "Un terzo deve partecipare alla valutazione di questa classe (articolo 32, paragrafi 3 e 4)."
+
+msgid "Additional information"
+msgstr "Informazioni supplementari"
+
+msgid "Address of the manufacturer"
+msgstr "Indirizzo del fabbricante"
+
+msgid "Advice of the plugin that day: %s"
+msgstr "Consiglio del plugin quel giorno: %s"
+
+msgid "Always due (Article 13(12))."
+msgstr "Sempre dovuta (articolo 13, paragrafo 12)."
+
+msgid "Applied in full"
+msgstr "Applicate integralmente"
+
+msgid "Applied in part"
+msgstr "Applicate in parte"
+
+msgid "Approved declaration, version %d"
+msgstr "Dichiarazione approvata, versione %d"
+
+msgid "Approved versions"
+msgstr "Versioni approvate"
+
+msgid "Assessment by a notified body, open to important products (Article 32(2) and (3))."
+msgstr "Valutazione da parte di un organismo notificato, aperta ai prodotti importanti (articolo 32, paragrafi 2 e 3)."
+
+msgid "Attach your files in the Documents tab, then choose the file and the status of each point. Keep the documentation up to date, at least during the support period."
+msgstr "Allegare i file nella scheda Documenti, poi scegliere il file e lo stato di ogni punto. Tenere aggiornata la documentazione, almeno durante il periodo di assistenza."
+
+msgid "By drawing up this declaration, the manufacturer takes responsibility for the compliance of the product (Article 28(4)). The approval freezes the PDF with its SHA-256 fingerprint; it does not replace the signature."
+msgstr "Redigendo questa dichiarazione, il fabbricante si assume la responsabilità della conformità del prodotto (articolo 28, paragrafo 4). L'approvazione congela il PDF con la sua impronta SHA-256; non sostituisce la firma."
+
+msgid "CE marking affixed on"
+msgstr "Marcatura CE apposta il"
+
+msgid "CE marking dated without an approved declaration of conformity (Article 13(12))."
+msgstr "Marcatura CE datata senza una dichiarazione di conformità approvata (articolo 13, paragrafo 12)."
+
+msgid "CRA class decision recorded"
+msgstr "Decisione sulla classe CRA registrata"
+
+msgid "CRA conformity procedure recorded"
+msgstr "Procedura di conformità CRA registrata"
+
+msgid "CRA market and CE marking dates updated"
+msgstr "Date CRA di immissione sul mercato e di marcatura CE aggiornate"
+
+msgid "Certificate issued on"
+msgstr "Certificato rilasciato il"
+
+msgid "Certificate valid until"
+msgstr "Certificato valido fino al"
+
+msgid "Class I without harmonised standards, common specifications or certification schemes fully applied: a notified body is needed (Article 32(2))."
+msgstr "Classe I senza norme armonizzate, specifiche comuni o sistemi di certificazione applicati integralmente: è necessario un organismo notificato (articolo 32, paragrafo 2)."
+
+msgid "Class and procedure"
+msgstr "Classe e procedura"
+
+msgid "Class not decided"
+msgstr "Classe non decisa"
+
+msgid "Class of the product, with its reasons"
+msgstr "Classe del prodotto, con i motivi"
+
+msgid "Commission guidance, section 6"
+msgstr "Orientamenti della Commissione, sezione 6"
+
+msgid "Conformity"
+msgstr "Conformità"
+
+msgid "Conformity assessment"
+msgstr "Valutazione della conformità"
+
+msgid "Conformity assessment procedure, with its reasons"
+msgstr "Procedura di valutazione della conformità, con i motivi"
+
+msgid "Content approved in GLPI by %1$s on %2$s. This approval is not an electronic signature."
+msgstr "Contenuto approvato in GLPI da %1$s il %2$s. Questa approvazione non è una firma elettronica."
+
+msgid "Content of the declaration"
+msgstr "Contenuto della dichiarazione"
+
+msgid "Copy of the EU declaration of conformity"
+msgstr "Copia della dichiarazione di conformità UE"
+
+msgid "Core functionality"
+msgstr "Funzionalità principale"
+
+msgid "Cybersecurity risk assessment"
+msgstr "Valutazione dei rischi di cibersicurezza"
+
+msgid "Decide the class first"
+msgstr "Decidere prima la classe"
+
+msgid "Default category"
+msgstr "Categoria predefinita"
+
+msgid "Describe the core functionality, choose the matching category or \"none\", say why, save, then choose the procedure. The plugin only advises: you decide, and each decision is kept with its author and date."
+msgstr "Descrivere la funzionalità principale, scegliere la categoria corrispondente o \"nessuna\", dire perché, salvare, poi scegliere la procedura. Il plugin consiglia soltanto: la decisione spetta alla persona e ogni decisione è conservata con autore e data."
+
+msgid "Design, development and architecture"
+msgstr "Progettazione, sviluppo e architettura"
+
+msgid "Documentation ready: %1$d of %2$d (%3$d %%)"
+msgstr "Documentazione pronta: %1$d su %2$d (%3$d %%)"
+
+msgid "Draft, not approved: this document is not a declaration of conformity."
+msgstr "Bozza non approvata: questo documento non è una dichiarazione di conformità."
+
+msgid "Drawings and diagrams, and how the software components work together."
+msgstr "Disegni e schemi, e come i componenti software funzionano insieme."
+
+msgid "EU declaration of conformity"
+msgstr "Dichiarazione di conformità UE"
+
+msgid "EU declaration of conformity approved, version %d"
+msgstr "Dichiarazione di conformità UE approvata, versione %d"
+
+msgid "EU declaration of conformity of CRA product %1$d, version %2$d"
+msgstr "Dichiarazione di conformità UE del prodotto CRA %1$d, versione %2$d"
+
+msgid "EU declaration of conformity reopened"
+msgstr "Dichiarazione di conformità UE riaperta"
+
+msgid "EU-type examination, then conformity to type (modules B and C)"
+msgstr "Esame UE del tipo, poi conformità al tipo (moduli B e C)"
+
+msgid "Electronic health record system (EHDS)"
+msgstr "Sistema di cartelle cliniche elettroniche (EHDS)"
+
+msgid "Electronic health record system: the procedure of Regulation (EU) 2025/327 applies, from the dates set in its Article 105 (Article 32(5a))."
+msgstr "Sistema di cartelle cliniche elettroniche: si applica la procedura del regolamento (UE) 2025/327, dalle date fissate nel suo articolo 105 (articolo 32, paragrafo 5 bis)."
+
+msgid "European cybersecurity certification scheme"
+msgstr "Sistema europeo di certificazione della cibersicurezza"
+
+msgid "Extra functions do not take a product out of a category either. Modules also sold separately are each a product of their own."
+msgstr "Neppure le funzioni aggiuntive fanno uscire un prodotto da una categoria. I moduli venduti anche separatamente sono ciascuno un prodotto a sé."
+
+msgid "Fill in the manufacturer and the signatory, read the PDF, then approve it. Have it signed outside GLPI and translate it if the country of sale requires it. Nothing is sent to an authority."
+msgstr "Indicare il fabbricante e il firmatario, leggere il PDF, poi approvarlo. Farlo firmare fuori da GLPI e tradurlo se il paese di vendita lo richiede. Nulla è inviato a un'autorità."
+
+msgid "For modules B and C, module H or a certification scheme only."
+msgstr "Solo per i moduli B e C, il modulo H o un sistema di certificazione."
+
+msgid "For software, the CE marking goes on the declaration of conformity or on the website of the product (Article 30(1))."
+msgstr "Per un software, la marcatura CE figura sulla dichiarazione di conformità o sul sito web del prodotto (articolo 30, paragrafo 1)."
+
+msgid "Free and open-source software of Annex III whose technical documentation is public: every procedure of Article 32(1) is open (Article 32(5))."
+msgstr "Software libero e open source dell'allegato III la cui documentazione tecnica è pubblica: tutte le procedure dell'articolo 32, paragrafo 1, sono possibili (articolo 32, paragrafo 5)."
+
+msgid "Full quality assurance (module H)"
+msgstr "Garanzia della qualità totale (modulo H)"
+
+msgid "Function of the signatory"
+msgstr "Funzione del firmatario"
+
+msgid "Give the core functionality and the reasons for the class."
+msgstr "Indicare la funzionalità principale e i motivi della classificazione."
+
+msgid "Give the reasons for the procedure."
+msgstr "Indicare i motivi della procedura."
+
+msgid "Harmonised standards, common specifications and certification schemes, and the parts applied; otherwise, how the requirements are met."
+msgstr "Norme armonizzate, specifiche comuni e sistemi di certificazione, con le parti applicate; altrimenti, come sono soddisfatti i requisiti."
+
+msgid "Harmonised standards, common specifications or certification schemes"
+msgstr "Norme armonizzate, specifiche comuni o sistemi di certificazione"
+
+msgid "Harmonised standards, common specifications or certification schemes fully applied: internal control stays possible (Article 32(2)). They must cover at least the risks of the core functionality."
+msgstr "Norme armonizzate, specifiche comuni o sistemi di certificazione applicati integralmente: il controllo interno resta possibile (articolo 32, paragrafo 2). Devono coprire almeno i rischi della funzionalità principale."
+
+msgid "Helps you decide the class of the product (default, important or critical), then shows which conformity assessment procedures this class allows, and why."
+msgstr "Aiuta a decidere la classe del prodotto (predefinita, importante o critica), poi mostra quali procedure di valutazione della conformità questa classe consente, e perché."
+
+msgid "High-risk AI system (AI Act)"
+msgstr "Sistema di IA ad alto rischio (regolamento sull'IA)"
+
+msgid "High-risk AI system: the procedure of the AI Act applies, but important and critical products assessed there by internal control stay under this regulation (Article 12(2) and (3))."
+msgstr "Sistema di IA ad alto rischio: si applica la procedura del regolamento sull'IA, ma i prodotti importanti e critici valutati in tale ambito mediante controllo interno restano soggetti al presente regolamento (articolo 12, paragrafi 2 e 3)."
+
+msgid "History of decisions"
+msgstr "Cronologia delle decisioni"
+
+msgid "How the support period was set"
+msgstr "Come è stato fissato il periodo di assistenza"
+
+msgid "Implementing Regulation (EU) 2025/2392"
+msgstr "Regolamento di esecuzione (UE) 2025/2392"
+
+msgid "Important, class I"
+msgstr "Importante, classe I"
+
+msgid "Important, class II"
+msgstr "Importante, classe II"
+
+msgid "In line with your instructions, sales documents and technical documentation."
+msgstr "In linea con le istruzioni, i documenti commerciali e la documentazione tecnica."
+
+msgid "Information and instructions for the user (Annex II)"
+msgstr "Informazioni e istruzioni per l'utilizzatore (allegato II)"
+
+msgid "Information taken into account (Article 13(8))."
+msgstr "Informazioni prese in considerazione (articolo 13, paragrafo 8)."
+
+msgid "Integrating an important component, such as a browser or a firewall, does not make the whole product important (Article 7(1))."
+msgstr "Integrare un componente importante, come un browser o un firewall, non rende importante l'intero prodotto (articolo 7, paragrafo 1)."
+
+msgid "Intended purpose"
+msgstr "Finalità prevista"
+
+msgid "Internal control (module A)"
+msgstr "Controllo interno (modulo A)"
+
+msgid "Is the product also covered by one of these EU acts?"
+msgstr "Il prodotto rientra anche in uno di questi atti dell'Unione?"
+
+msgid "It is also in conformity with the following Union harmonisation legislation:"
+msgstr "È conforme anche alla seguente normativa di armonizzazione dell'Unione:"
+
+msgid "Its technical documentation is public when it is placed on the market"
+msgstr "La sua documentazione tecnica è pubblica al momento dell'immissione sul mercato"
+
+msgid "Keep at least until %s"
+msgstr "Conservare almeno fino al %s"
+
+msgid "Keep this documentation and the declaration for ten years after the product is placed on the market, or for the support period if it is longer (Article 13(13))."
+msgstr "Conservare questa documentazione e la dichiarazione per dieci anni dopo l'immissione sul mercato del prodotto, o per il periodo di assistenza se più lungo (articolo 13, paragrafo 13)."
+
+msgid "Lists what the technical documentation of the product must contain, with the document that covers each point."
+msgstr "Elenca ciò che la documentazione tecnica del prodotto deve contenere, con il documento che copre ogni punto."
+
+msgid "Matching category"
+msgstr "Categoria corrispondente"
+
+msgid "Name and function"
+msgstr "Nome e funzione"
+
+msgid "Name of the manufacturer"
+msgstr "Nome del fabbricante"
+
+msgid "Name of the signatory"
+msgstr "Nome del firmatario"
+
+msgid "No approved EU declaration of conformity: it is due before the product is placed on the market, from 11 December 2027 (Articles 13(12) and 71)."
+msgstr "Nessuna dichiarazione di conformità UE approvata: è dovuta prima dell'immissione sul mercato del prodotto, dall'11 dicembre 2027 (articolo 13, paragrafo 12, e articolo 71)."
+
+msgid "No approved declaration yet"
+msgstr "Nessuna dichiarazione ancora approvata"
+
+msgid "No conformity assessment procedure chosen."
+msgstr "Nessuna procedura di valutazione della conformità scelta."
+
+msgid "None of the categories of Annexes III and IV"
+msgstr "Nessuna delle categorie degli allegati III e IV"
+
+msgid "Not applied, or none exists"
+msgstr "Non applicate, o inesistenti"
+
+msgid "Not known yet"
+msgstr "Non ancora noto"
+
+msgid "Not possible"
+msgstr "Non possibile"
+
+msgid "Notified body"
+msgstr "Organismo notificato"
+
+msgid "Number of the notified body"
+msgstr "Numero dell'organismo notificato"
+
+msgid "Object of the declaration"
+msgstr "Oggetto della dichiarazione"
+
+msgid "Object of the declaration, to trace the product"
+msgstr "Oggetto della dichiarazione, per rintracciare il prodotto"
+
+msgid "Only for a high-risk AI system or an electronic health record system: say it above."
+msgstr "Solo per un sistema di IA ad alto rischio o un sistema di cartelle cliniche elettroniche: indicarlo sopra."
+
+msgid "Only on a reasoned request from the authority."
+msgstr "Solo su richiesta motivata dell'autorità."
+
+msgid "Only the core functionality counts: the features without which the product would not meet its intended purpose. A product has only one."
+msgstr "Conta solo la funzionalità principale: le caratteristiche senza le quali il prodotto non soddisferebbe la sua finalità prevista. Un prodotto ne ha una sola."
+
+msgid "Only with a scheme specified by the Commission in a delegated act, at assurance level at least \"substantial\" for important products (Articles 27(9) and 32)."
+msgstr "Solo con un sistema indicato dalla Commissione in un atto delegato, con livello di affidabilità almeno \"sostanziale\" per i prodotti importanti (articolo 27, paragrafo 9, e articolo 32)."
+
+msgid "Other EU acts covered by this declaration, with their references"
+msgstr "Altri atti dell'Unione coperti da questa dichiarazione, con i riferimenti"
+
+msgid "Outside, marking and internal layout. Not applicable to software alone."
+msgstr "Esterno, marcatura e disposizione interna. Non applicabile a un software da solo."
+
+msgid "Photographs or illustrations of the hardware"
+msgstr "Fotografie o illustrazioni dell'hardware"
+
+msgid "Place and date of issue"
+msgstr "Luogo e data del rilascio"
+
+msgid "Place of issue"
+msgstr "Luogo del rilascio"
+
+msgid "Placed on the market before 11 December 2027: these obligations apply only after a substantial modification (Article 69(2)); the reporting duties of Article 14 apply in any case."
+msgstr "Immesso sul mercato prima dell'11 dicembre 2027: questi obblighi si applicano solo dopo una modifica sostanziale (articolo 69, paragrafo 2); gli obblighi di segnalazione dell'articolo 14 si applicano in ogni caso."
+
+msgid "Placed on the market on"
+msgstr "Immesso sul mercato il"
+
+msgid "Placing on the market and CE marking"
+msgstr "Immissione sul mercato e marcatura CE"
+
+msgid "Points of Annex VII, worded by this project; only the text published in the Official Journal of the EU is authentic."
+msgstr "Punti dell'allegato VII, redatti da questo progetto; fa fede solo il testo pubblicato nella Gazzetta ufficiale dell'UE."
+
+msgid "Possible as long as no delegated act imposes a European certificate on this category (Articles 8(1) and 32(4))."
+msgstr "Possibile finché nessun atto delegato impone un certificato europeo a questa categoria (articolo 8, paragrafo 1, e articolo 32, paragrafo 4)."
+
+msgid "Possible only if harmonised standards, common specifications or certification schemes are fully applied (Article 32(2)): say it above."
+msgstr "Possibile solo se norme armonizzate, specifiche comuni o sistemi di certificazione sono applicati integralmente (articolo 32, paragrafo 2): indicarlo sopra."
+
+msgid "Prepares the EU declaration of conformity of the product as a PDF and keeps each approved version with its fingerprint."
+msgstr "Prepara la dichiarazione di conformità UE del prodotto in PDF e conserva ogni versione approvata con la sua impronta."
+
+msgid "Procedure"
+msgstr "Procedura"
+
+msgid "Procedure of another EU act"
+msgstr "Procedura di un altro atto dell'Unione"
+
+msgid "Production and monitoring processes, and their validation"
+msgstr "Processi di produzione e monitoraggio, e loro convalida"
+
+msgid "Read the draft (PDF)"
+msgstr "Leggere la bozza (PDF)"
+
+msgid "Read the official descriptions (%d)"
+msgstr "Leggere le descrizioni ufficiali (%d)"
+
+msgid "Ready"
+msgstr "Pronto"
+
+msgid "References of these standards, with the parts applied"
+msgstr "Riferimenti di queste norme, con le parti applicate"
+
+msgid "Regulation (EU) 2024/2847, articles 13 and 31, Annex VII"
+msgstr "Regolamento (UE) 2024/2847, articoli 13 e 31, allegato VII"
+
+msgid "Regulation (EU) 2024/2847, articles 13, 28 and 30, Annex V"
+msgstr "Regolamento (UE) 2024/2847, articoli 13, 28 e 30, allegato V"
+
+msgid "Regulation (EU) 2024/2847, articles 7, 8, 12, 27 and 32, Annexes III, IV and VIII; Implementing Regulation (EU) 2025/2392"
+msgstr "Regolamento (UE) 2024/2847, articoli 7, 8, 12, 27 e 32, allegati III, IV e VIII; regolamento di esecuzione (UE) 2025/2392"
+
+msgid "Reopening withdraws the approval; the approved versions are kept."
+msgstr "Riaprire ritira l'approvazione; le versioni approvate sono conservate."
+
+msgid "Required if a delegated act imposes a European certificate on this category; otherwise possible with a scheme specified by the Commission (Articles 8(1), 27(9) and 32(4))."
+msgstr "Obbligatorio se un atto delegato impone un certificato europeo a questa categoria; altrimenti possibile con un sistema indicato dalla Commissione (articolo 8, paragrafo 1, articolo 27, paragrafo 9, e articolo 32, paragrafo 4)."
+
+msgid "Responsibility"
+msgstr "Responsabilità"
+
+msgid "SBOM for the market surveillance authority"
+msgstr "SBOM per l'autorità di vigilanza del mercato"
+
+msgid "SBOM, disclosure policy, proof of the reporting contact, secure distribution of updates."
+msgstr "SBOM, politica di divulgazione, prova dell'indirizzo di segnalazione, distribuzione sicura degli aggiornamenti."
+
+msgid "Save after changing the class or the answers above: the advice below is updated then."
+msgstr "Salvare dopo aver cambiato la classe o le risposte qui sopra: i consigli qui sotto vengono allora aggiornati."
+
+msgid "Save the dates"
+msgstr "Salvare le date"
+
+msgid "Signed for and on behalf of the manufacturer"
+msgstr "Firmato a nome e per conto del fabbricante"
+
+msgid "Software versions that affect compliance"
+msgstr "Versioni del software che incidono sulla conformità"
+
+msgid "Standards applied, or solutions adopted instead"
+msgstr "Norme applicate, o soluzioni adottate in alternativa"
+
+msgid "Technical documentation"
+msgstr "Documentazione tecnica"
+
+msgid "Test reports"
+msgstr "Relazioni di prova"
+
+msgid "Tests of the product and of the vulnerability handling processes."
+msgstr "Prove del prodotto e dei processi di gestione delle vulnerabilità."
+
+msgid "Texts read on EUR-Lex on %s. Category names and descriptions: official texts, © European Union. Only the Official Journal is authentic."
+msgstr "Testi letti su EUR-Lex il %s. Nomi e descrizioni delle categorie: testi ufficiali, © Unione europea. Fa fede solo la Gazzetta ufficiale."
+
+msgid "The CE marking is affixed before the product is placed on the market (Article 30(3)): check the dates."
+msgstr "La marcatura CE è apposta prima dell'immissione sul mercato del prodotto (articolo 30, paragrafo 3): verificare le date."
+
+msgid "The EU declaration of conformity is approved: reopen it first."
+msgstr "La dichiarazione di conformità UE è approvata: riaprirla prima."
+
+msgid "The approved version could not be saved as a document."
+msgstr "Impossibile salvare la versione approvata come documento."
+
+msgid "The chosen procedure is not possible for this class according to Article 32."
+msgstr "La procedura scelta non è possibile per questa classe secondo l'articolo 32."
+
+msgid "The chosen procedure is possible under conditions: check them."
+msgstr "La procedura scelta è possibile a determinate condizioni: verificarle."
+
+msgid "The class of the product is not decided."
+msgstr "La classe del prodotto non è decisa."
+
+msgid "The declaration cannot be approved yet, missing: %s"
+msgstr "La dichiarazione non può ancora essere approvata, manca: %s"
+
+msgid "The declaration changed since you opened it: read it again before approving it."
+msgstr "La dichiarazione è cambiata da quando è stata aperta: rileggerla prima di approvarla."
+
+msgid "The declaration is approved: reopen it to change this page."
+msgstr "La dichiarazione è approvata: riaprirla per modificare questa pagina."
+
+msgid "The name and version come from the product, the procedure and certificate from the \"Class and procedure\" tab."
+msgstr "Il nome e la versione provengono dal prodotto, la procedura e il certificato dalla scheda \"Classe e procedura\"."
+
+msgid "The name or version of the product changed since the declaration was approved: reopen it and approve it again."
+msgstr "Il nome o la versione del prodotto è cambiato dopo l'approvazione della dichiarazione: riaprirla e approvarla di nuovo."
+
+msgid "The object of the declaration described above is in conformity with Regulation (EU) 2024/2847 (Cyber Resilience Act). Compliance with the applicable essential cybersecurity requirements of its Annex I has been demonstrated."
+msgstr "L'oggetto della dichiarazione sopra descritto è conforme al regolamento (UE) 2024/2847 (regolamento sulla ciberresilienza). È stato dimostrato il rispetto dei requisiti essenziali di cibersicurezza applicabili del suo allegato I."
+
+msgid "The product is free and open-source software"
+msgstr "Il prodotto è un software libero e open source"
+
+msgid "The product is in no category of Annexes III and IV: the manufacturer chooses freely (Article 32(1))."
+msgstr "Il prodotto non rientra in alcuna categoria degli allegati III e IV: il fabbricante sceglie liberamente (articolo 32, paragrafo 1)."
+
+msgid "This declaration of conformity is issued under the sole responsibility of the manufacturer."
+msgstr "La presente dichiarazione di conformità è rilasciata sotto la responsabilità esclusiva del fabbricante."
+
+msgid "Type, model or batch of the product"
+msgstr "Tipo, modello o lotto del prodotto"
+
+msgid "Under conditions"
+msgstr "A determinate condizioni"
+
+msgid "Version of the product"
+msgstr "Versione del prodotto"
+
+msgid "Version or type of the product"
+msgstr "Versione o tipo del prodotto"
+
+msgid "Vulnerability handling processes"
+msgstr "Processi di gestione delle vulnerabilità"
+
+msgid "What the product is for, for whom, and its core functionality."
+msgstr "A cosa serve il prodotto, per chi, e la sua funzionalità principale."
+
+msgid "Why this category, or why none"
+msgstr "Perché questa categoria, o perché nessuna"
+
+msgid "Why this procedure"
+msgstr "Perché questa procedura"
+
+msgid "With module H, the number of the notified body follows the CE marking (Article 30(4))."
+msgstr "Con il modulo H, il numero dell'organismo notificato segue la marcatura CE (articolo 30, paragrafo 4)."
+
+msgid "With the way each requirement of Annex I, part I, applies to the product. Always due (Article 13(4))."
+msgstr "Con il modo in cui ogni requisito dell'allegato I, parte I, si applica al prodotto. Sempre dovuta (articolo 13, paragrafo 4)."
