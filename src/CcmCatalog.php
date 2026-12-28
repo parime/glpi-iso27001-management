@@ -97,16 +97,19 @@ final class CcmCatalog
     }
 
     /**
-     * Référentiels importés qui ont la structure de la CCM.
+     * Référentiels importés qui ont la structure de la CCM ; celui déjà choisi reste proposé, sinon
+     * enregistrer les entités l'effacerait.
      *
      * @return array<int, string> id => nom et version
      */
     public static function candidates(): array
     {
+        $current = self::framework()['id'];
         $candidates = [];
         foreach (CustomFramework::getList() as $row) {
-            if (CcmRules::isCcm(CustomFramework::getRequirements((int) $row['id']))) {
-                $candidates[(int) $row['id']] = trim($row['name'] . ' ' . $row['version']);
+            $id = (int) $row['id'];
+            if ($id === $current || CcmRules::isCcm(CustomFramework::getRequirements($id))) {
+                $candidates[$id] = trim($row['name'] . ' ' . $row['version']);
             }
         }
 

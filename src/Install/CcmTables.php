@@ -33,6 +33,8 @@ final class CcmTables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
+        global $DB;
+
         $common = "`date_creation` timestamp NULL DEFAULT NULL,
             `date_mod` timestamp NULL DEFAULT NULL,
             PRIMARY KEY (`id`),
@@ -60,8 +62,6 @@ final class CcmTables implements FeatureTables
                 KEY `users_id` (`users_id`),
                 KEY `due_date` (`due_date`)",
         ];
-        global $DB;
-
         foreach ($definitions as $table => $columns) {
             if (!$DB->tableExists($table)) {
                 $DB->doQuery("CREATE TABLE `$table` ($columns, $common)
