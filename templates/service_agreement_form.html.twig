@@ -1,0 +1,127 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1901 : fiche d'un accord de service. Le client se choisit à la création seulement. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': true,
+      'add_field_html': hints.hint(__('For example: IT support and hosting, 2027.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status'), {
+      'add_field_html': hints.hint(__('Reports and reviews are only scheduled for an agreement in force.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-building me-1" aria-hidden="true"></i>{{ __('Customer', 'grcmanager') }}</h4>
+   </div>
+   {% if is_new %}
+      {{ fields.dropdownArrayField('customer_type', item.fields['customer_type'], customer_types, __('The customer is', 'grcmanager'), {
+         'add_field_html': hints.hint(__('The customer cannot be changed afterwards. Prefer the GLPI entity: it separates the tickets of each customer and feeds the reports.', 'grcmanager')),
+      }) }}
+      <div class="col-12 row" data-grc-customer="entity">
+         {{ fields.dropdownField('Entity', 'customer_entity', item.fields['entities_id'], _n('Entity', 'Entities', 1), {
+            'display_emptychoice': false,
+         }) }}
+      </div>
+      {% if customer_types.supplier is defined %}
+         <div class="col-12 row" data-grc-customer="supplier">
+            {{ fields.dropdownField('Supplier', 'customer_supplier', 0, _n('Supplier', 'Suppliers', 1), {'entity': item.fields['entities_id']}) }}
+         </div>
+      {% endif %}
+      {% if customer_types.contact is defined %}
+         <div class="col-12 row" data-grc-customer="contact">
+            {{ fields.dropdownField('Contact', 'customer_contact', 0, _n('Contact', 'Contacts', 1), {'entity': item.fields['entities_id']}) }}
+         </div>
+      {% endif %}
+      <script>
+         $(function () {
+            const type = $('select[name="customer_type"]');
+            const refresh = function () {
+               $('[data-grc-customer]').each(function () {
+                  $(this).toggle($(this).data('grc-customer') === type.val());
+               });
+            };
+            type.on('change', refresh);
+            refresh();
+         });
+      </script>
+   {% else %}
+      <div class="col-12 mb-3" id="grc-service-customer">
+         {% if customer.url %}<a href="{{ customer.url }}" class="fw-bold text-decoration-underline">{{ customer.name }}</a>
+         {% elseif customer.name %}<span class="fw-bold">{{ customer.name }}</span>
+         {% else %}<span class="text-muted">{{ __('Customer not visible to you', 'grcmanager') }}</span>{% endif %}
+         <span class="text-muted small ms-1">{{ customer_label }}</span>
+         {% if not is_entity %}
+            <div class="form-hint">{{ __('The figures of the reports will be unknown: GLPI cannot tell the tickets of this customer apart.', 'grcmanager') }}</div>
+         {% endif %}
+      </div>
+   {% endif %}
+   {% if is_new or is_entity %}
+      {{ fields.dropdownYesNo('with_children', item.fields['with_children'], __('Count the child entities', 'grcmanager'), {
+         'add_field_html': hints.hint(__('For a customer that is a GLPI entity. Child entities that have their own service agreement are left out.', 'grcmanager')),
+      }) }}
+      {% if perimeter and perimeter.excluded > 0 %}
+         <div class="col-12 mb-2 text-muted small">
+            <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ _n('%d child entity left out: it belongs to another service agreement.', '%d child entities left out: they belong to other service agreements.', perimeter.excluded, 'grcmanager')|format(perimeter.excluded) }}
+         </div>
+      {% endif %}
+   {% endif %}
+   {{ fields.textareaField('customer_contacts', item.fields['customer_contacts'], __('Customer contacts', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Who to call, who receives the reports and who attends the reviews.', 'grcmanager')),
+   }) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-file-text me-1" aria-hidden="true"></i>{{ __('Agreement', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dateField('start_date', item.fields['start_date'], __('Start date'), {
+      'add_field_html': hints.hint(__('The first report and the first review are scheduled from this date.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('end_date', item.fields['end_date'], __('End date')) }}
+   {% if contract is not null and contract.name == '' %}
+      <div class="col-12 col-sm-6 mb-2 text-muted">{{ __('A contract is linked, but you cannot view it.', 'grcmanager') }}</div>
+   {% elseif can_contract %}
+      {{ fields.dropdownField('Contract', 'contracts_id', item.fields['contracts_id'], _n('Contract', 'Contracts', 1), {
+         'entity': item.fields['entities_id'],
+         'expired': true,
+      }) }}
+   {% endif %}
+   {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Owner', 'grcmanager'), {
+      'right': 'all',
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(__('Reminded in My GRC space of the reports and reviews that are due.', 'grcmanager')),
+   }) }}
+   {{ fields.numberField('report_months', item.fields['report_months'], __('A report every (months)', 'grcmanager'), {
+      'min': 0, 'max': max_months,
+      'add_field_html': hints.hint(__('0: no report is scheduled.', 'grcmanager')),
+   }) }}
+   {{ fields.numberField('review_months', item.fields['review_months'], __('A review every (months)', 'grcmanager'), {
+      'min': 0, 'max': max_months,
+      'add_field_html': hints.hint(__('0: no review is scheduled.', 'grcmanager')),
+   }) }}
+   {% if not is_new %}
+      <div class="col-12 mb-3" id="grc-service-next">
+         <span class="badge bg-info-subtle text-info-emphasis me-1"><i class="ti ti-report-analytics me-1" aria-hidden="true"></i>{{ __('Next service report', 'grcmanager') }} : {{ item.fields['next_report_date'] ? item.fields['next_report_date']|formatted_date : __('not scheduled', 'grcmanager') }}</span>
+         <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Next service review', 'grcmanager') }} : {{ item.fields['next_review_date'] ? item.fields['next_review_date']|formatted_date : __('not scheduled', 'grcmanager') }}</span>
+      </div>
+   {% endif %}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Terms and exclusions', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Service hours, limits, what is not covered, what the customer must provide.', 'grcmanager')),
+   }) }}
+{% endblock %}

@@ -73,7 +73,7 @@
                 {% endif %}
               </td>
               <td class="text-nowrap text-muted small">
-                {% if row.key in ['incidents', 'requests', 'problems', 'changes', 'releases', 'service_levels'] %}
+                {% if row.key in ['incidents', 'requests', 'problems', 'changes', 'releases', 'service_levels', 'service_reviews', 'service_reports'] %}
                   {{ _n('Last %d month', 'Last %d months', period, 'grcmanager')|format(period) }}
                 {% else %}
                   {{ __('Current state', 'grcmanager') }}

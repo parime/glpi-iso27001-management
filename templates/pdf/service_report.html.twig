@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1901 : PDF d'un rapport de service (ServiceReport::renderPdf()). #}
+{{ include('@grcmanager/pdf/_pdf_style.html.twig') }}
+<p>
+   <strong>{{ frozen ? __('Issued on %1$s by %2$s. This report can no longer change.', 'grcmanager')|format(item.fields['date_issued']|formatted_datetime, issuer ?: '-') : __('DRAFT: these figures may still change.', 'grcmanager') }}</strong>
+</p>
+<p>{{ agreement_name }}<br>{{ __('Period', 'grcmanager') }} : {{ item.fields['period_start']|formatted_date }} - {{ item.fields['period_end']|formatted_date }}</p>
+<h2>{{ __('Analysis and trends', 'grcmanager') }}</h2>
+<p>{{ item.fields['comment'] ? item.fields['comment']|nl2br : __('Not filled in', 'grcmanager') }}</p>
+{% if figures is null %}
+   <p>{{ __('The figures of this report are unknown.', 'grcmanager') }}</p>
+{% else %}
+   {{ include('@grcmanager/_service_report_figures.html.twig', {'figures': figures, 'reasons': reasons, 'table_class': 'grcmanager-pdf-table', 'pdf': true}, with_context = false) }}
+{% endif %}

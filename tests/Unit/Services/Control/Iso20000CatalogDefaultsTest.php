@@ -70,13 +70,13 @@ final class Iso20000CatalogDefaultsTest extends TestCase
         }
     }
 
-    public function testEveryIndicatorBacksAClauseEightRequirement(): void
+    public function testEveryIndicatorBacksAnOperationOrReportingRequirement(): void
     {
         foreach (Iso20000GlpiEvidence::INDICATORS as $indicator) {
             $codes = Iso20000CatalogDefaults::requirementsForIndicator($indicator);
             self::assertNotSame([], $codes, $indicator);
             foreach ($codes as $code) {
-                self::assertStringStartsWith('8.', $code, $indicator);
+                self::assertMatchesRegularExpression('/^(8\.|9\.4$)/', (string) $code, $indicator);
             }
         }
     }
