@@ -31,12 +31,11 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
      */
     private const TAB_HELPS = [
         'suppliersbom' => 'src/ProductSbom.php',
-        // Onglets d'une évaluation, dont la page front/ ne fait qu'enregistrer (#1898, #1889).
-        'legitimateinterest' => 'src/LegitimateInterest.php',
-        'aisystemimpactfria' => 'src/AiSystemImpact.php',
-        'aisystemimpactiso' => 'src/AiSystemImpact.php',
         // Aperçu de l'anonymisation RGPD, ouvert depuis le formulaire de l'onglet (#1824).
         'datasubjecterasure' => 'front/datasubjectexecution.form.php',
+        // Onglets de la fiche d'un système d'IA (#1889).
+        'aisystemimpactfria' => 'src/AiSystemImpact.php',
+        'aisystemimpactiso' => 'src/AiSystemImpact.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void
