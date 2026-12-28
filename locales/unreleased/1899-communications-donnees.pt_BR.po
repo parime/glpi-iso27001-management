@@ -1,0 +1,271 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Register of data disclosures"
+msgstr "Registro das comunicações de dados"
+
+msgid "Disclosures in the register"
+msgstr "Comunicações no registro"
+
+msgid "The register contains no disclosure."
+msgstr "O registro não contém nenhuma comunicação."
+
+msgid "Retention period saved."
+msgstr "Prazo de conservação salvo."
+
+msgid "Data disclosure"
+msgid_plural "Data disclosures"
+msgstr[0] "Comunicação de dados"
+msgstr[1] "Comunicações de dados"
+
+msgid "Public authority"
+msgstr "Autoridade pública"
+
+msgid "Other third party"
+msgstr "Outro terceiro"
+
+msgid "Not determined yet"
+msgstr "Ainda não determinado"
+
+msgid "Obligation set by law"
+msgstr "Obrigação prevista em lei"
+
+msgid "Legally binding request from an authority"
+msgstr "Solicitação juridicamente vinculante de uma autoridade"
+
+msgid "Consent of the people concerned"
+msgstr "Consentimento dos titulares"
+
+msgid "Other ground, to be detailed"
+msgstr "Outro fundamento, a detalhar"
+
+msgid "Disclosure accepted"
+msgstr "Comunicação aceita"
+
+msgid "Accepted for part of the data"
+msgstr "Aceita para uma parte dos dados"
+
+msgid "Disclosure refused"
+msgstr "Comunicação recusada"
+
+msgid "Not applicable: we are not a processor for these data"
+msgstr "Não aplicável: não somos operador destes dados"
+
+msgid "Customer not informed"
+msgstr "Cliente não informado"
+
+msgid "Data disclosed"
+msgstr "Dados comunicados"
+
+msgid "Accepted, not disclosed yet"
+msgstr "Aceita, ainda não comunicada"
+
+msgid "The ground of the disclosure is not given."
+msgstr "O fundamento da comunicação não está indicado."
+
+msgid "No processing activity is linked."
+msgstr "Nenhuma atividade de tratamento está vinculada."
+
+msgid "The data concerned are not described."
+msgstr "Os dados envolvidos não estão descritos."
+
+msgid "Data disclosed, but no decision is recorded."
+msgstr "Dados comunicados, mas nenhuma decisão está registrada."
+
+msgid "The disclosure is dated before the decision."
+msgstr "A comunicação tem data anterior à decisão."
+
+msgid "Data disclosed: record whether the people concerned are informed."
+msgstr "Dados comunicados: registre se os titulares foram informados."
+
+msgid "Record whether the customer is informed."
+msgstr "Registre se o cliente foi informado."
+
+msgid "Give the recipient of the data: choose it or enter its name."
+msgstr "Indique o destinatário dos dados: escolha-o ou digite o nome."
+
+msgid "Give the person who made the decision."
+msgstr "Indique a pessoa que tomou a decisão."
+
+msgid "Give the reason of a refusal or of a partial acceptance."
+msgstr "Indique o motivo de uma recusa ou de uma aceitação parcial."
+
+msgid "A refused disclosure has no disclosure date: correct the decision or clear the date."
+msgstr "Uma comunicação recusada não tem data de comunicação: corrija a decisão ou apague a data."
+
+msgid "The disclosure cannot be dated before the request."
+msgstr "A comunicação não pode ter data anterior à solicitação."
+
+msgid "Give the date on which the people concerned were informed."
+msgstr "Indique a data em que os titulares foram informados."
+
+msgid "Give the reason why the people concerned are not informed."
+msgstr "Indique por que os titulares não são informados."
+
+msgid "Give the date on which the customer was informed."
+msgstr "Indique a data em que o cliente foi informado."
+
+msgid "Give the reason why the customer is not informed."
+msgstr "Indique por que o cliente não é informado."
+
+msgid "Disclosure to %s"
+msgstr "Comunicação a %s"
+
+msgid "This supplier or official contact cannot be found: enter the name of the recipient instead."
+msgstr "Este fornecedor ou contato oficial não foi encontrado: digite o nome do destinatário."
+
+msgid "Disclosed on"
+msgstr "Comunicados em"
+
+msgid "Ground of the disclosure"
+msgstr "Fundamento da comunicação"
+
+msgid "Information of the customer"
+msgstr "Informação do cliente"
+
+msgid "Requested on"
+msgstr "Solicitado em"
+
+msgid "Reference of the request"
+msgstr "Referência da solicitação"
+
+msgid "Means of transmission"
+msgstr "Meio de transmissão"
+
+msgid "Details of the ground"
+msgstr "Detalhes do fundamento"
+
+msgid "Reason for the decision"
+msgstr "Motivo da decisão"
+
+msgid "People informed on"
+msgstr "Titulares informados em"
+
+msgid "Customer concerned"
+msgstr "Cliente envolvido"
+
+msgid "Customer informed on"
+msgstr "Cliente informado em"
+
+msgid "Reason for not informing the customer"
+msgstr "Motivo para não informar o cliente"
+
+msgid "Personal data actually sent to a third party or an authority: to whom, when, why, and who decided."
+msgstr "Dados pessoais realmente enviados a um terceiro ou a uma autoridade: a quem, quando, por quê e quem decidiu."
+
+msgid "Keeps a record of each one-off disclosure of personal data to a third party or an authority: the recipient, the date, the data, the ground, the decision, and whether the people concerned and the customer were informed. Usual recipients stay in the record of processing activities."
+msgstr "Mantém o registro de cada comunicação pontual de dados pessoais a um terceiro ou a uma autoridade: o destinatário, a data, os dados, o fundamento, a decisão e se os titulares e o cliente foram informados. Os destinatários habituais permanecem no registro das atividades de tratamento."
+
+msgid "Record the request when it arrives, even if you refuse it. Have it examined by the DPO, enter the decision, then the date of the disclosure. Attach the request in the Documents tab. The page reports what is missing; it never says whether a disclosure is lawful."
+msgstr "Registre a solicitação assim que chegar, mesmo que a recuse. Peça a análise do DPO, informe a decisão e depois a data da comunicação. Anexe a solicitação na aba Documentos. A página aponta o que falta; ela nunca diz se uma comunicação é lícita."
+
+msgid "ISO/IEC 27701, objectives A.1.5 and A.2.5; ISO/IEC 27001, control A.5.34"
+msgstr "ISO/IEC 27701, objetivos A.1.5 e A.2.5; ISO/IEC 27001, controle A.5.34"
+
+msgid "Entries in the register: %d"
+msgstr "Fichas no registro: %d"
+
+msgid "Data disclosed: %d"
+msgstr "Dados comunicados: %d"
+
+msgid "Decisions pending: %d"
+msgstr "Decisões pendentes: %d"
+
+msgid "Information to be decided: %d"
+msgstr "Informação a decidir: %d"
+
+msgid "Data disclosures: retention period"
+msgstr "Comunicações de dados: prazo de conservação"
+
+msgid "After this number of years from the disclosure, or from the refusal, the register shows the entry as past its retention period. Nothing is deleted automatically: a person decides, because an entry can still be needed as evidence."
+msgstr "Após este número de anos desde a comunicação, ou desde a recusa, o registro indica que a ficha ultrapassou o prazo de conservação. Nada é excluído automaticamente: uma pessoa decide, pois a ficha ainda pode ser necessária como prova."
+
+msgid "Retention period (years)"
+msgstr "Prazo de conservação (anos)"
+
+msgid "Between 0 and %d years. Default: 0 (nothing is reported)."
+msgstr "Entre 0 e %d anos. Padrão: 0 (nada é indicado)."
+
+msgid "Proposal prepared from the ticket: check and complete it, then click Add. Nothing is recorded until you do, and the ticket is not changed."
+msgstr "Proposta preparada a partir do chamado: verifique e complete, depois clique em Adicionar. Nada é registrado antes disso, e o chamado não é alterado."
+
+msgid "Past the retention period"
+msgstr "Prazo de conservação ultrapassado"
+
+msgid "Original ticket"
+msgstr "Chamado de origem"
+
+msgid "Recipient and request"
+msgstr "Destinatário e solicitação"
+
+msgid "A short description, without the names of the people concerned. If left empty, the recipient is used."
+msgstr "Uma descrição curta, sem os nomes dos titulares. Se ficar vazia, o destinatário é usado."
+
+msgid "Only for the type \"Supplier or partner\"."
+msgstr "Somente para o tipo \"Fornecedor ou parceiro\"."
+
+msgid "Only for the type \"Public authority\". Taken from the register of official contacts."
+msgstr "Somente para o tipo \"Autoridade pública\". Vem do registro de contatos oficiais."
+
+msgid "Name of the recipient"
+msgstr "Nome do destinatário"
+
+msgid "Required if you choose neither a supplier nor an official contact. Otherwise, filled in from your choice."
+msgstr "Obrigatório se você não escolher nem fornecedor nem contato oficial. Caso contrário, vem da sua escolha."
+
+msgid "Leave empty if nobody asked for the data."
+msgstr "Deixe vazio se ninguém solicitou os dados."
+
+msgid "The law, the contract clause or the document that asks for the data, as you read it."
+msgstr "A lei, a cláusula do contrato ou o documento que pede os dados, conforme a sua leitura."
+
+msgid "Decision and disclosure"
+msgstr "Decisão e comunicação"
+
+msgid "Always chosen by a person: the plugin does not say whether the disclosure is lawful."
+msgstr "Sempre escolhida por uma pessoa: o plugin não diz se a comunicação é lícita."
+
+msgid "The DPO or the person authorised to decide. Required once the decision is made."
+msgstr "O DPO ou a pessoa autorizada a decidir. Obrigatório assim que a decisão for tomada."
+
+msgid "Required for a refusal or a partial acceptance."
+msgstr "Obrigatório para uma recusa ou uma aceitação parcial."
+
+msgid "Leave empty as long as no data has been sent."
+msgstr "Deixe vazio enquanto nenhum dado tiver sido enviado."
+
+msgid "For example an encrypted file, a secure portal or a registered letter."
+msgstr "Por exemplo, um arquivo criptografado, um portal seguro ou uma carta registrada."
+
+msgid "People concerned"
+msgstr "Titulares"
+
+msgid "Some requests forbid informing people: check it before you write to them."
+msgstr "Algumas solicitações proíbem informar as pessoas: verifique antes de escrever para elas."
+
+msgid "Only if you process these data on behalf of a customer (processor)."
+msgstr "Somente se você trata estes dados em nome de um cliente (operador)."
+
+msgid "Required when the customer is not informed."
+msgstr "Obrigatório quando o cliente não é informado."
+
+msgid "Attach the evidence (the request, the proof of delivery...) in the Documents tab: only the readers of this register can open it."
+msgstr "Anexe as provas (a solicitação, o comprovante de entrega...) na aba Documentos: somente os leitores deste registro podem abri-las."
+
+msgid "%d entry is past its retention period"
+msgid_plural "%d entries are past their retention period"
+msgstr[0] "%d ficha ultrapassou o prazo de conservação"
+msgstr[1] "%d fichas ultrapassaram o prazo de conservação"
+
+msgid "(%d year). Nothing is deleted automatically: open each entry, then delete it if it is no longer needed."
+msgid_plural "(%d years). Nothing is deleted automatically: open each entry, then delete it if it is no longer needed."
+msgstr[0] "(%d ano). Nada é excluído automaticamente: abra cada ficha e exclua-a se não for mais necessária."
+msgstr[1] "(%d anos). Nada é excluído automaticamente: abra cada ficha e exclua-a se não for mais necessária."
+
+msgid "If this ticket asks for personal data (an authority, a partner), record the disclosure in the register. The ticket is not changed, and only the people with the \"Personal data protection\" right see this tab."
+msgstr "Se este chamado pede dados pessoais (uma autoridade, um parceiro), inscreva a comunicação no registro. O chamado não é alterado, e somente as pessoas com o direito \"Proteção de dados pessoais\" veem esta aba."
+
+msgid "Record a data disclosure"
+msgstr "Registrar uma comunicação de dados"
