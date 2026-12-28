@@ -252,7 +252,7 @@ class DoraClassification extends DoraClassificationBase
             $answers = self::keepAllowedFunctions($answers, (array) ($previous['functions'] ?? []));
         }
 
-        return self::insert($incident, $kind, $answers);
+        return self::insert($incident, $kind, $answers) !== false;
     }
 
     /**

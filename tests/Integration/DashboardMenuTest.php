@@ -61,9 +61,10 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // Issue #1883 : registre CaRE, même place que NIS2 Portugal.
         // Issue #1882 : registre II 901, même place.
         // Issue #1870 : registre TISAX, même place.
+        // Issue #1901 : rubrique « Accords de service » ; issue #1879 : équipements radio (RED, EN 18031).
         $frameworks = [
             'nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'bsi_c5', 'ens_es', 'pci_dss', 'care', 'ii901',
-            'tisax', 'iec62443',
+            'tisax', 'iec62443', 'iso20000', 'en18031',
         ];
         foreach ($frameworks as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);

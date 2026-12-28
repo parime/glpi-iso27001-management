@@ -23,7 +23,7 @@ use GlpiPlugin\Grcmanager\Services\Export\Csv;
 // systems_id), calculées à la demande, jamais enregistrées. Données nominatives : lecture du registre,
 // des formations et des résultats nominatifs. Cellules protégées contre l'injection de formules.
 Session::checkRight(AiSystem::RIGHTNAME, READ);
-if (!AiSystemLiteracy::canSeeNames()) {
+if (!AiSystemLiteracy::canSeeNominative()) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 $systemId = (int) ($_GET['systems_id'] ?? 0);

@@ -21,10 +21,12 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Plugin\Hooks;
+use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\CgaAuditEvidence;
 use GlpiPlugin\Grcmanager\Config\Block\CgaAuditBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 
 /**
  * Issue #1513 : page de configuration du plugin (Configuration > Plugins > GRC Manager), tous
@@ -44,6 +46,8 @@ final class SettingsPageBlocksTest extends GrcmanagerIntegrationTestCase
         // Tous les référentiels actifs : les blocs propres à un référentiel (DORA, ReCyF, ACN...)
         // sont contrôlés quelle que soit la configuration de l'instance (installation neuve en CI).
         FrameworkConfig::save(FrameworkConfig::keys());
+        // De même pour les normes : bloc de l'énergie (ISO 50001), par exemple.
+        ActiveStandards::save(StandardRules::KNOWN, false);
     }
 
     protected function tearDown(): void
@@ -51,6 +55,7 @@ final class SettingsPageBlocksTest extends GrcmanagerIntegrationTestCase
         $this->closeBlockSession();
         parent::tearDown();
         FrameworkConfig::reset();
+        ActiveStandards::reset();
     }
 
     /** Page d'un onglet, comme front/config.php l'affiche. */
