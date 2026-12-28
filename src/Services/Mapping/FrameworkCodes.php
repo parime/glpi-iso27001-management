@@ -50,6 +50,7 @@ use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Ens\EnsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Catalog;
 use GlpiPlugin\Grcmanager\Services\Tisax\TisaxCatalogDefaults;
@@ -104,6 +105,8 @@ final class FrameworkCodes
         FrameworkSelection::EN18031      => [RedCatalog::class, 'requirements'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
         FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
+        // Issue #1871 : deux volets de l'IEC 62443 (données dans resources/iec-62443.json).
+        FrameworkSelection::IEC62443     => [Iec62443CatalogDefaults::class, 'requirements'],
         // Issue #1872 : critères BSI C5 (données dans resources/bsi-c5-2026.json).
         FrameworkSelection::BSI_C5       => [C5CatalogDefaults::class, 'criteria'],
         // Issue #1874 : mesures de l'Annexe II de l'ENS (données dans resources/ens-rd311-2022.json).

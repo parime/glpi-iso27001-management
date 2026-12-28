@@ -351,6 +351,12 @@ final class FrameworkConfig
                     . 'audits, reviews and nonconformities. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1871 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::IEC62443     => __(
+                'Industrial systems (workshops, energy, water): a register with one record per requirement of the '
+                    . 'site programme and of the systems, for the GLPI entities chosen below. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #1813 : SecNumCloud, prestataire ou client.
             FrameworkSelection::SECNUMCLOUD  => __(
                 'Cloud services qualified by ANSSI: either all the SecNumCloud requirements (cloud provider) or the '

@@ -200,6 +200,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Ii901Requirement::class;
     // Issue #1255 : documents et preuves d'une exigence NIS2 Portugal (DL n.º 125/2025).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
+    // Issue #1871 : preuves d'une exigence IEC 62443.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Iec62443Requirement::class;
     // Issue #1872 : preuves d'un critère BSI C5.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\C5Requirement::class;
     // Issue #1883 : preuves d'un objectif du programme CaRE (rapports, attestations, comptes rendus).

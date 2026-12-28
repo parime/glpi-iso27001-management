@@ -54,6 +54,8 @@ final class FrameworksSectorBlock extends FrameworkFamilyBlock
             FrameworkSelection::TISAX,
             FrameworkSelection::SOC2,
             FrameworkSelection::ETSI_319401,
+            // Issue #1871 : systèmes industriels.
+            FrameworkSelection::IEC62443,
         ];
     }
 }

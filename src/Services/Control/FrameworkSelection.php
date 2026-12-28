@@ -106,6 +106,12 @@ final class FrameworkSelection
     public const BSI_C5 = 'bsi_c5';
 
     /**
+     * Issue #1871 : IEC 62443 (systèmes industriels), programme de l'exploitant (2-1) et exigences
+     * système (3-3), registre par entité (Iec62443Requirement).
+     */
+    public const IEC62443 = 'iec62443';
+
+    /**
      * Issue #1813 : SecNumCloud (ANSSI), qualification des prestataires de services cloud, vu du
      * prestataire ou du client (SecNumCloudConfig).
      */
@@ -143,8 +149,8 @@ final class FrameworkSelection
         self::HDS, self::TISAX, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::ISO27035,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::BSI_C5, self::SECNUMCLOUD, self::ENS_ES, self::CARE, self::II901, self::ISO27036, self::EN18031,
-        self::ISO23894,
+        self::BSI_C5, self::IEC62443, self::SECNUMCLOUD, self::ENS_ES, self::CARE, self::II901, self::ISO27036,
+        self::EN18031, self::ISO23894,
     ];
 
     /**
@@ -184,6 +190,7 @@ final class FrameworkSelection
         self::CRA          => 'Cyber Resilience Act (UE 2024/2847)',
         self::ISO20000     => 'ISO/IEC 20000-1:2018',
         self::BSI_C5       => 'BSI C5:2026',
+        self::IEC62443     => 'IEC 62443 (2-1:2024, 3-3:2013)',
         self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
         self::II901        => 'II 901 (Diffusion Restreinte)',
         self::ISO27036     => 'ISO/IEC 27036-2:2022',

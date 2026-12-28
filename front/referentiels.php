@@ -633,6 +633,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1255 : NIS2 Portugal (DL n.º 125/2025), déclinaison Portugal de NIS2, et son registre.
     'dl125'           => $isEnabled(FrameworkSelection::DL125_PT)
         ? \GlpiPlugin\Grcmanager\Dl125Requirement::referentialCard() : null,
+    // Issue #1871 : exigences IEC 62443 et registre par entité.
+    'iec62443'        => $isEnabled(FrameworkSelection::IEC62443)
+        ? \GlpiPlugin\Grcmanager\Iec62443Requirement::referentialCard() : null,
     // Issue #1872 : critères BSI C5 et registre par entité.
     'c5'              => $isEnabled(FrameworkSelection::BSI_C5)
         ? \GlpiPlugin\Grcmanager\C5Requirement::referentialCard() : null,

@@ -531,6 +531,10 @@ and documentation only identifies the framework the plugin helps you track.
   numbers are used; themes and summaries are written by this project and the mapping to ISO 27001
   Annex A is indicative. This project is not affiliated with ISO or IEC:
   [iso.org](https://www.iso.org/standard/81230.html).
+- **IEC 62443-2-1:2024 and 62443-3-3:2013** (optional framework): paid standard, © IEC and ISA. Only the
+  official numbers are used; the titles and the mapping to ISO 27001 Annex A are written by this project,
+  which is affiliated with neither IEC nor ISA:
+  [webstore.iec.ch](https://webstore.iec.ch/publication/7033), [isa.org](https://www.isa.org/standard/isa-62443-2-1).
 - **ISO/IEC 23894:2023**: standard protected by copyright (© ISO/IEC). Only clause and annex numbers are used;
   titles, summaries and mappings are written by this project, which is not affiliated with ISO or IEC:
   [iso.org](https://www.iso.org/standard/77304.html).

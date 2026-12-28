@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\CustomRequirement;
 use GlpiPlugin\Grcmanager\Dl125Requirement;
 use GlpiPlugin\Grcmanager\EnsRequirement;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
+use GlpiPlugin\Grcmanager\Iec62443Requirement;
 use GlpiPlugin\Grcmanager\Ii901Requirement;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Iso27035Requirement;
@@ -56,6 +57,7 @@ final class SectionRightsRegulationTest extends GrcmanagerIntegrationTestCase
         CareObjective::class,
         Ii901Requirement::class,
         CustomFramework::class, CustomRequirement::class, AiSystem::class, Accreditation::class,
+        Iec62443Requirement::class,
         C5Requirement::class,
         TisaxRequirement::class,
         Iso27035Requirement::class,
