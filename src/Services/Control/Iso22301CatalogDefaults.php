@@ -121,7 +121,7 @@ final class Iso22301CatalogDefaults
             'en'      => 'Business impact analysis (tolerable downtime and data loss) and assessment of '
                 . 'disruption risks.',
             'annex_a' => ['A.5.29', 'A.5.30'],
-            'modules' => ['impactanalysis', 'risks'],
+            'modules' => ['businessprocesses', 'impactanalysis', 'risks'],
         ],
         '8.3' => [
             'clause'  => '8',
@@ -129,7 +129,7 @@ final class Iso22301CatalogDefaults
                 . 'fournisseurs alternatifs.',
             'en'      => 'Choose continuity solutions: redundancy, backup, fallback site, alternative suppliers.',
             'annex_a' => ['A.5.30', 'A.8.13', 'A.8.14', 'A.5.21'],
-            'modules' => ['suppliers'],
+            'modules' => ['businessprocesses', 'suppliers'],
         ],
         '8.4' => [
             'clause'  => '8',

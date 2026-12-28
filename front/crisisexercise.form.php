@@ -193,6 +193,8 @@ $canRecord = \GlpiPlugin\Grcmanager\BusinessProcess::canUpdate();
 TemplateRenderer::getInstance()->display('@grcmanager/crisis_room.html.twig', $data + [
     'show_processes'      => \GlpiPlugin\Grcmanager\BusinessProcess::canView(),
     'process_recoveries'  => \GlpiPlugin\Grcmanager\BusinessProcessRecovery::forExercise($exercise),
+    // Issue #1896 : ressources à mobiliser pour les processus touchés.
+    'crisis_needs'        => \GlpiPlugin\Grcmanager\RecoveryNeeds::forCrisis($exercise, $data['recovery']),
     'recovery_processes'  => $canRecord ? \GlpiPlugin\Grcmanager\BusinessProcessRecovery::processChoices() : [],
     'recovery_url'        => \GlpiPlugin\Grcmanager\BusinessProcessRecovery::getFormURL(),
     'recovery_minutes'    => (int) $data['exercise']['duration'],

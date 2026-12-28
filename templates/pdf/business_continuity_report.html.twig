@@ -265,6 +265,14 @@
       </table>
     {% endif %}
 
+    {# Issue #1896 : niveau minimal d'activité et ressources de reprise. #}
+    <h3>{{ __('Minimum activity levels and recovery resources', 'grcmanager') }}</h3>
+    {% if sheet.needs.filled %}
+      {{ include('@grcmanager/_recovery_needs_table.html.twig', {'needs': sheet.needs, 'table_class': 'grcmanager-pdf-table', 'issue_class': 'grc-issue'}, false) }}
+    {% else %}
+      <p class="grc-muted">{{ __('No minimum activity level or resource set.', 'grcmanager') }}</p>
+    {% endif %}
+
     {% if show_risks %}
       <table class="grc-wrap"><tr><td class="grc-wrap-cell">
       <h3>{{ __('Linked risks', 'grcmanager') }}</h3>
