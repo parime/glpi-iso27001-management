@@ -28,6 +28,8 @@ use Computer;
 use Glpi\DBAL\QueryExpression;
 use Glpi\DBAL\QuerySubQuery;
 use Glpi\Form\Form;
+use GlpiPlugin\Grcmanager\ServiceAssurance;
+use GlpiPlugin\Grcmanager\ServiceAssuranceReport;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use ITILCategory;
 use Monitor;
@@ -58,7 +60,7 @@ final class Iso20000GlpiEvidence
     /** Indicateurs, dans l'ordre d'affichage (clés citées par Iso20000CatalogDefaults::requirements()). */
     public const INDICATORS = [
         'incidents', 'requests', 'problems', 'changes', 'releases', 'service_levels', 'catalogue', 'assets',
-        'configuration',
+        'configuration', 'capacity', 'availability',
     ];
 
     private const OPT_STATUS = 12;
@@ -96,6 +98,8 @@ final class Iso20000GlpiEvidence
                 'service_levels' => self::serviceLevels($since),
                 'catalogue'      => self::catalogue(),
                 'assets'         => self::assets(),
+                'capacity'       => self::capacity(),
+                'availability'   => self::availability(),
                 default          => self::configuration(),
             };
             $rows[] = $row + [
@@ -456,10 +460,78 @@ final class Iso20000GlpiEvidence
         return [['NOT' => [$field => null]], [$field => ['<>', '']]];
     }
 
+    /**
+     * Disponibilité (8.7.1) des services suivis, au dernier mois terminé (issue #1900). Un mois que personne
+     * n'a confirmé est compté à part, jamais comme atteint.
+     *
+     * @return array<string, mixed>
+     */
+    private static function availability(): array
+    {
+        $title = __('Service availability management', 'grcmanager');
+        if (!ServiceAssurance::canView()) {
+            return ['title' => $title, 'allowed' => false];
+        }
+        $totals = ServiceAssuranceReport::totals();
+        $judged = $totals['on_target'] + $totals['off_target'];
+
+        return [
+            'title' => $title,
+            'lines' => [
+                self::line(__('Services followed', 'grcmanager'), (string) $totals['total']),
+                self::rateLine(__('Services that met their target last month', 'grcmanager'), $totals['on_target'], $judged),
+                self::alertLine(__('Services with an unknown last month', 'grcmanager'), $totals['unknown'], 'warning'),
+            ],
+            'links' => [self::link(__('Appliances', 'grcmanager'), Appliance::getSearchURL())],
+            'note'  => $totals['total'] === 0 ? self::noService() : '',
+        ];
+    }
+
+    /**
+     * Capacité (8.4.3) : ressources des plans des services suivis (issue #1900).
+     *
+     * @return array<string, mixed>
+     */
+    private static function capacity(): array
+    {
+        $title = __('Capacity management', 'grcmanager');
+        if (!ServiceAssurance::canView()) {
+            return ['title' => $title, 'allowed' => false];
+        }
+        $totals = ServiceAssuranceReport::totals();
+
+        return [
+            'title' => $title,
+            'lines' => [
+                self::line(__('Resources in the capacity plans', 'grcmanager'), (string) $totals['resources']),
+                self::alertLine(__('Resources close to saturation', 'grcmanager'), $totals['to_plan'], 'danger'),
+                self::alertLine(__('Resources without a recent measure', 'grcmanager'), $totals['unmeasured'], 'warning'),
+                self::alertLine(__('Capacity plans to review', 'grcmanager'), $totals['reviews_due'], 'warning'),
+            ],
+            'links' => [self::link(__('Appliances', 'grcmanager'), Appliance::getSearchURL())],
+            'note'  => $totals['total'] === 0 ? self::noService() : '',
+        ];
+    }
+
+    private static function noService(): string
+    {
+        return __('No service is followed yet: open an appliance and set its availability target.', 'grcmanager');
+    }
+
     /** @return array{label: string, value: string, level: string} */
     private static function line(string $label, string $value): array
     {
         return ['label' => $label, 'value' => $value, 'level' => ''];
+    }
+
+    /**
+     * Compte signalé en couleur dès qu'il n'est pas nul.
+     *
+     * @return array{label: string, value: string, level: string}
+     */
+    private static function alertLine(string $label, int $count, string $level): array
+    {
+        return ['level' => $count > 0 ? $level : ''] + self::line($label, (string) $count);
     }
 
     /** @return array{label: string, value: string, level: string} */

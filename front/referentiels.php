@@ -499,6 +499,10 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         ? \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000GlpiEvidence::compute($iso20000Period) : [],
     'iso20000_period'   => $iso20000Period,
     'iso20000_periods'  => \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000EvidenceRules::PERIODS,
+    // Issue #1900 : disponibilité et capacité des services ; null sans le droit de lire les applications.
+    'service_assurance' => \GlpiPlugin\Grcmanager\ServiceAssurance::canView()
+        ? \GlpiPlugin\Grcmanager\ServiceAssuranceReport::overview() : null,
+    'appliances_url'    => Appliance::getSearchURL(),
     'iso42001'        => $isEnabled(FrameworkSelection::ISO42001) ? $isoGroups(
         Iso42001CatalogDefaults::THEMES,
         Iso42001CatalogDefaults::OBJECTIVES,

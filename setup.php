@@ -306,6 +306,8 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ApprovedApplication::class, [
         'addtabon' => [Appliance::class, Preference::class],
     ]);
+    // Issue #1900 : onglet « Disponibilité et capacité » des applications (services, ISO/IEC 20000-1).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ServiceAssurance::class, ['addtabon' => [Appliance::class]]);
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ReleaseValidation::class, ['addtabon' => [Change::class]]);
 
     // Issue #145 : onglet « Validités des preuves » sur les éléments dont les documents prouvent
