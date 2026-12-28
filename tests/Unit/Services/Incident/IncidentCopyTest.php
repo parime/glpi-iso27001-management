@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace GlpiPlugin\Grcmanager\Tests\Unit\Services\Incident;
+namespace GlpiPlugin\Grcmanager\Tests\Services\Incident;
 
 use GlpiPlugin\Grcmanager\Services\Incident\IncidentCopy;
 use GlpiPlugin\Grcmanager\Services\Incident\IncidentPhases;
