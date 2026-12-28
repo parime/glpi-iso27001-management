@@ -477,6 +477,8 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTreatmentItem::class, [
         'addtabon' => ['Project', \GlpiPlugin\Grcmanager\Policy::class],
     ]);
+    // Issue #1868 : onglet « Sécurité » de la fiche Projet (mesure A.5.8).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ProjectSecurity::class, ['addtabon' => ['Project']]);
 
     // Issue #1082 : onglet « Cartographie du SI » sur les ordinateurs, matériels réseau et processus.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Cartography::class, [
