@@ -24,6 +24,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cra', true);
 // Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).
 \Config::setConfigurationValues('plugin:grcmanager', ['supplier_report_enabled' => 1]);
+// Issue #1878 : même chose pour la grille des risques d'IA (setup.d/1878-risques-ia.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso23894', true);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
 Sections::reset();
 

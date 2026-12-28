@@ -585,6 +585,7 @@ class FrameworkAssessment extends CommonGLPI
             FrameworkSelection::ISO27017 => 'iso27017', FrameworkSelection::ISO27018 => 'iso27018',
             FrameworkSelection::ISO20000 => 'iso20000',
             FrameworkSelection::SECNUMCLOUD => 'secnumcloud',
+            FrameworkSelection::ISO23894 => 'iso23894',
         ];
         if (!isset($cards[$key])) {
             return '';

@@ -34,6 +34,7 @@ use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
@@ -87,6 +88,8 @@ final class FrameworkCodes
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
         FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
+        // Issue #1878 : articles d'ISO/IEC 23894.
+        FrameworkSelection::ISO23894     => [Iso23894CatalogDefaults::class, 'OBJECTIVES'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */

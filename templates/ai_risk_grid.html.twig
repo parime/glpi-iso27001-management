@@ -1,0 +1,138 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1878 : grille des risques d'un système d'IA (AiSystemRisk::showGrid()). Envois vers
+   front/aisystemrisk.form.php ; le niveau, le traitement et la revue viennent du registre des risques. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% macro removal(action, systems_id, topic, link_id, label, icon) %}
+   <form method="post" action="{{ action }}" class="d-inline">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+      <input type="hidden" name="systems_id" value="{{ systems_id }}">
+      <input type="hidden" name="topic" value="{{ topic }}">
+      <input type="hidden" name="links_id" value="{{ link_id }}">
+      <button type="submit" name="remove" value="1" class="btn btn-sm btn-ghost-secondary" title="{{ label }}" aria-label="{{ label }}"><i class="ti {{ icon }}" aria-hidden="true"></i></button>
+   </form>
+{% endmacro %}
+<div class="card mb-3" id="grc-ai-risk-grid">
+   <div class="card-header">
+      <h2 class="card-title h3">{{ __('Risks of %s', 'grcmanager')|format(name) }}</h2>
+      <div class="card-actions">
+         <a class="btn btn-sm btn-outline-secondary" href="{{ system_url }}">{{ __('Sheet of the system', 'grcmanager') }}</a>
+         <a class="btn btn-sm btn-outline-secondary" href="{{ list_url }}">{{ __('All the grids', 'grcmanager') }}</a>
+      </div>
+   </div>
+   <div class="card-body">
+      <p>{{ include('@grcmanager/_ai_risk_counts.html.twig', {summary: summary}, with_context = false) }}</p>
+      {% if not can_risks %}
+         <p class="text-muted">{{ __('You cannot read the risk register: ask its owner to link the risks.', 'grcmanager') }}</p>
+      {% endif %}
+      {% if main_risk %}
+         <p id="grc-ai-main-risk"><i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ __('The sheet of the system mentions the risk "%s", which is not in the grid yet.', 'grcmanager')|format(main_risk.name) }}
+            <a class="text-decoration-underline" href="{{ grid_url }}&amp;risk={{ main_risk.id }}#grc-ai-risk-answer">{{ __('Choose its point', 'grcmanager') }}</a></p>
+      {% endif %}
+   </div>
+</div>
+
+{% if can_edit %}
+   <div class="card mb-3" id="grc-ai-risk-answer">
+      <div class="card-header"><h2 class="card-title h3">{{ __('Answer a point', 'grcmanager') }}</h2></div>
+      <form method="post" action="{{ action }}" class="card-body">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="systems_id" value="{{ systems_id }}">
+         <div class="row">
+            {{ fields.dropdownArrayField('topic', chosen_topic, topics, __('Point of the grid', 'grcmanager'), {'display_emptychoice': true, 'full_width': true}) }}
+         </div>
+         <div class="row g-3">
+            {% if can_risks %}
+               <div class="col-lg-6">
+                  <h3 class="h4">{{ __('A risk exists', 'grcmanager') }}</h3>
+                  <div class="row">
+                     {{ fields.dropdownArrayField('risks_id', chosen_risk, risks, __('Risk of the register', 'grcmanager'), {'display_emptychoice': true, 'full_width': true}) }}
+                  </div>
+                  <button type="submit" name="link" value="1" class="btn btn-primary"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Link this risk', 'grcmanager') }}</button>
+                  {% if new_risk_url %}<a class="btn btn-outline-secondary" href="{{ new_risk_url }}">{{ __('Add a risk to the register', 'grcmanager') }}</a>{% endif %}
+               </div>
+            {% endif %}
+            <div class="col-lg-6">
+               <h3 class="h4">{{ __('The point does not concern this system', 'grcmanager') }}</h3>
+               <label class="form-label" for="grc-ai-risk-reason">{{ __('Why?', 'grcmanager') }}</label>
+               <textarea class="form-control mb-2" id="grc-ai-risk-reason" name="reason" rows="2" maxlength="{{ max_reason }}"></textarea>
+               <button type="submit" name="set_aside" value="1" class="btn btn-outline-secondary"><i class="ti ti-circle-minus me-1" aria-hidden="true"></i>{{ __('Set the point aside', 'grcmanager') }}</button>
+            </div>
+         </div>
+      </form>
+   </div>
+{% endif %}
+
+{% set headings = {
+   'source': __('Where can the problem come from?', 'grcmanager'),
+   'stake': __('What can it affect?', 'grcmanager'),
+} %}
+{% for group, points in groups %}
+   <div class="card mb-3">
+      <div class="card-header"><h2 class="card-title h3">{{ headings[group] }}</h2></div>
+      <div class="list-group list-group-flush">
+         {% for point in points %}
+            <div class="list-group-item" id="grc-ai-risk-{{ point.code }}" data-state="{{ point.state }}">
+               <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                     <h3 class="h4 mb-1"><code>{{ point.code }}</code> {{ point.title }}
+                        {% if point.people %}<span class="badge bg-purple-subtle text-purple-emphasis"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ __('Affects people', 'grcmanager') }}</span>{% endif %}
+                        {% if point.state == 'open' %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('No linked risk', 'grcmanager') }}</span>{% endif %}
+                     </h3>
+                     <p class="mb-1">{{ point.text }}</p>
+                  </div>
+                  {% if can_edit and not point.aside %}
+                     <a class="btn btn-sm btn-outline-primary text-nowrap" href="{{ grid_url }}&amp;topic={{ point.code|url_encode }}#grc-ai-risk-answer" aria-label="{{ __('Answer the point %s', 'grcmanager')|format(point.title) }}">{{ __('Answer', 'grcmanager') }}</a>
+                  {% endif %}
+               </div>
+               {% if point.risks is not empty %}
+                  <ul class="list-unstyled mb-1">
+                     {% for risk in point.risks %}
+                        <li class="mb-1">
+                           <a class="text-decoration-underline" href="{{ risk.url }}">{{ risk.name }}</a>
+                           {% if risk.level.label %}{{ include('@grcmanager/_badge.html.twig', risk.level, with_context = false) }}{% endif %}
+                           {% if risk.residual %}<span class="text-muted small">{{ __('after treatment:', 'grcmanager') }}</span> {{ include('@grcmanager/_badge.html.twig', risk.residual, with_context = false) }}{% endif %}
+                           <span class="badge {{ risk.decided ? 'bg-blue-subtle text-blue-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}">{{ risk.treatment }}</span>
+                           <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ risk.status }}</span>
+                           {% if risk.review %}<span class="badge {{ risk.overdue ? 'bg-danger-subtle text-danger-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}"><i class="ti ti-calendar me-1" aria-hidden="true"></i>{{ risk.overdue ? __('Review overdue: %s', 'grcmanager')|format(risk.review) : __('Review on %s', 'grcmanager')|format(risk.review) }}</span>{% endif %}
+                           {% if can_edit %}{{ _self.removal(action, systems_id, point.code, risk.link_id, __('Unlink the risk %s', 'grcmanager')|format(risk.name), 'ti-unlink') }}{% endif %}
+                        </li>
+                     {% endfor %}
+                  </ul>
+               {% endif %}
+               {% if point.has_hidden %}
+                  <p class="text-muted small mb-1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('This point relies on risks you do not have the right to see: no conclusion is possible here.', 'grcmanager') }}</p>
+               {% endif %}
+               {% if point.aside %}
+                  <p class="mb-1"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Does not concern this system', 'grcmanager') }}</span>
+                     {{ point.aside.reason }}
+                     <span class="text-muted small">{{ point.aside.author }} {{ point.aside.date }}</span>
+                     {% if can_edit %}{{ _self.removal(action, systems_id, point.code, point.aside.link_id, __('Reopen the point %s', 'grcmanager')|format(point.title), 'ti-arrow-back-up') }}{% endif %}</p>
+               {% endif %}
+               {% if point.state == 'open' and point.scenarios is not empty %}
+                  <p class="small mb-1">{{ __('Typical risks of the catalog:', 'grcmanager') }}
+                     {{ point.scenarios|join(' ; ') }}.
+                     <a class="text-decoration-underline" href="{{ catalog_url }}">{{ __('Open the catalog', 'grcmanager') }}</a></p>
+               {% endif %}
+               {% if point.related is not empty %}
+                  <p class="text-muted small mb-0">{{ __('Related (indicative):', 'grcmanager') }} {{ point.related|join(' ; ') }}</p>
+               {% endif %}
+            </div>
+         {% endfor %}
+      </div>
+   </div>
+{% endfor %}
+<p class="text-muted small"><i class="ti ti-license me-1" aria-hidden="true"></i>{{ __('Points numbered after Annexes A and B of ISO/IEC 23894:2023, a copyrighted standard. Their titles and descriptions are written by this project, which is not affiliated with ISO or IEC.', 'grcmanager') }}
+   <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">iso.org</a></p>

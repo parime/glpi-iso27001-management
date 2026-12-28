@@ -104,6 +104,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   mesures de l'Annexe A (A.2 à A.10) résumés et rassemblés par thème, reliés à l'Annexe A ISO 27001
   et aux modules du plugin (risques types d'IA, AIPD, registre, incidents, fournisseurs), références
   sur les mesures et taux de conformité ISO 42001. Complète ISO/IEC 27090 (sécurité de l'IA).
+- **Risques liés à l'IA ISO/IEC 23894:2023**, optionnel et désactivé par défaut : démarche en 23 articles
+  résumés et reliés à l'Annexe A ISO 27001, et grille par système d'IA qui relie les risques du registre à ce
+  qui peut les causer et à ce qu'ils peuvent toucher, sans second registre ni note calculée.
 - **Cartes de paiement PCI DSS v4.0.1**, optionnel et désactivé par défaut : les douze exigences
   principales résumées et rassemblées par objectif, reliées à l'Annexe A ISO 27001 et aux modules du
   plugin (flux réseau, hygiène des comptes, vulnérabilités, revues des accès, politiques,
@@ -569,6 +572,9 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   groupes de l'Annexe A sont repris ; thèmes et résumés sont rédigés par ce projet et la
   correspondance avec l'Annexe A ISO 27001 est indicative. Ce projet n'est pas affilié à l'ISO ni à
   la CEI : [iso.org](https://www.iso.org/standard/81230.html).
+- **ISO/IEC 23894:2023** : norme protégée par le droit d'auteur (© ISO/IEC). Seuls des numéros d'articles et
+  d'annexes sont repris ; intitulés, résumés et correspondances sont rédigés par ce projet. Ce projet n'est pas
+  affilié à l'ISO ni à la CEI : [iso.org](https://www.iso.org/standard/77304.html).
 - **PCI DSS v4.0.1** : standard protégé par le droit d'auteur (© PCI Security Standards Council).
   Seuls les numéros des douze exigences sont repris ; résumés et regroupement sont rédigés par ce
   projet et la correspondance avec l'Annexe A ISO 27001 est indicative. Ce projet n'est pas affilié

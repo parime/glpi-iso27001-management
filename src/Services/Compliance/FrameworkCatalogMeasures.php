@@ -35,6 +35,7 @@ use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
@@ -127,6 +128,12 @@ final class FrameworkCatalogMeasures
             ),
             FrameworkSelection::ISO42001     => self::fromEntries(
                 Iso42001CatalogDefaults::OBJECTIVES,
+                static fn (string $code): string => $code,
+                $language
+            ),
+            // Issue #1878 : articles d'ISO/IEC 23894.
+            FrameworkSelection::ISO23894     => self::fromEntries(
+                Iso23894CatalogDefaults::OBJECTIVES,
                 static fn (string $code): string => $code,
                 $language
             ),

@@ -96,6 +96,9 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   Annex A (A.2 to A.10) summarised and gathered by theme, mapped to ISO 27001 Annex A and to the
   plugin modules (typical AI risks, DPIA, record of processing, incidents, suppliers), references on
   the controls and ISO 42001 compliance rate. Complements ISO/IEC 27090 (AI security).
+- **ISO/IEC 23894:2023 AI risks**, optional and disabled by default: a method of 23 clauses summarised and
+  mapped to ISO 27001 Annex A, and a grid per AI system that links the risks of the register to what can cause
+  them and what they can affect, with no second register and no computed rating.
 - **PCI DSS v4.0.1 payment cards**, optional and disabled by default: the twelve principal
   requirements summarised and gathered by objective, mapped to ISO 27001 Annex A and to the plugin
   modules (network flows, account hygiene, vulnerabilities, access reviews, policies, trainings,
@@ -490,6 +493,9 @@ and documentation only identifies the framework the plugin helps you track.
   numbers are used; themes and summaries are written by this project and the mapping to ISO 27001
   Annex A is indicative. This project is not affiliated with ISO or IEC:
   [iso.org](https://www.iso.org/standard/81230.html).
+- **ISO/IEC 23894:2023**: standard protected by copyright (© ISO/IEC). Only clause and annex numbers are used;
+  titles, summaries and mappings are written by this project, which is not affiliated with ISO or IEC:
+  [iso.org](https://www.iso.org/standard/77304.html).
 - **PCI DSS v4.0.1**: standard protected by copyright (© PCI Security Standards Council). Only the
   numbers of the twelve requirements are used; summaries and grouping are written by this project
   and the mapping to ISO 27001 Annex A is indicative. This project is not affiliated with the PCI SSC:

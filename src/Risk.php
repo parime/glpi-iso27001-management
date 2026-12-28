@@ -1651,6 +1651,8 @@ class Risk extends RiskBase
         RiskReview::forgetRisk((int) $this->fields['id']);
         // Issue #885 : ni ses demandes de modification de cotation.
         RiskRatingRequest::forgetRisk((int) $this->fields['id']);
+        // Issue #1878 : ni par la grille d'un système d'IA.
+        AiSystemRisk::forgetRisk((int) $this->fields['id']);
         // Issue #608 : ni cité par le contexte de l'organisation.
         ContextItem::forgetLinkedItem($this);
     }

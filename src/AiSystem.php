@@ -100,11 +100,12 @@ class AiSystem extends AiSystemBase
         return 'ti ti-robot';
     }
 
-    /** Le registre suit l'activation du référentiel AI Act ou ISO/IEC 42001. */
+    /** Le registre suit l'activation du référentiel AI Act, ISO/IEC 42001 ou ISO/IEC 23894 (issue #1878). */
     public static function isModuleEnabled(): bool
     {
         return FrameworkConfig::isEnabled(FrameworkSelection::AI_ACT)
-            || FrameworkConfig::isEnabled(FrameworkSelection::ISO42001);
+            || FrameworkConfig::isEnabled(FrameworkSelection::ISO42001)
+            || FrameworkConfig::isEnabled(FrameworkSelection::ISO23894);
     }
 
     /** Obligations AI Act affichées sur la fiche seulement si ce référentiel est activé. */
@@ -382,6 +383,8 @@ class AiSystem extends AiSystemBase
                 (string) ($this->fields['risk_category'] ?? '')
             ) : null,
         ]);
+        // Issue #1878 : résumé de la grille des risques, sous la fiche (sans onglet de plus).
+        AiSystemRisk::showForSystem($this);
 
         return true;
     }

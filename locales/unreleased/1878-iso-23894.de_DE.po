@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "AI risk management: opens the AI systems register and, for each system, a grid that links the risks of the register to what can cause them and what they can affect. Disabled by default."
+msgstr "KI-Risikomanagement: öffnet das Register der KI-Systeme und für jedes System ein Raster, das die Risiken des Registers mit ihren möglichen Ursachen und Auswirkungen verknüpft. Standardmäßig deaktiviert."
+
+msgid "ISO 23894 clauses (AI risks)"
+msgstr "Abschnitte der ISO 23894 (KI-Risiken)"
+
+msgid "ISO/IEC 23894:2023: Managing the risks of AI"
+msgstr "ISO/IEC 23894:2023: KI-Risiken steuern"
+
+msgid "Guidance, not certifiable: a method to assess the risks that ISO/IEC 42001 asks you to manage. The risks of each AI system are linked in the AI risk grid; they stay in the risk register."
+msgstr "Leitfaden, nicht zertifizierbar: eine Methode zur Beurteilung der Risiken, deren Steuerung ISO/IEC 42001 verlangt. Die Risiken jedes KI-Systems werden im KI-Risikoraster verknüpft; sie bleiben im Risikoregister."
+
+msgid "ISO/IEC 23894:2023 is protected by copyright: only its clause and annex numbers are used here; themes, summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC."
+msgstr "ISO/IEC 23894:2023 ist urheberrechtlich geschützt: Hier werden nur die Nummern der Abschnitte und Anhänge verwendet; Themen, Zusammenfassungen und die Zuordnung zu Anhang A der ISO 27001 stammen von diesem Projekt, das nicht mit ISO oder IEC verbunden ist."
+
+msgid "AI risk grid"
+msgid_plural "AI risk grids"
+msgstr[0] "KI-Risikoraster"
+msgstr[1] "KI-Risikoraster"
+
+msgid "AI risk grids to complete"
+msgstr "Zu vervollständigende KI-Risikoraster"
+
+msgid "Nothing was changed: write why the point does not concern this system. A point that already has a risk cannot be set aside."
+msgstr "Es wurde nichts geändert: Schreiben Sie, warum der Punkt dieses System nicht betrifft. Ein Punkt, der bereits ein Risiko hat, kann nicht ausgeschlossen werden."
+
+msgid "Nothing was changed: choose a point and a risk you can read that is not linked to it yet. If the point was set aside, reopen it first."
+msgstr "Es wurde nichts geändert: Wählen Sie einen Punkt und ein für Sie lesbares Risiko, das noch nicht mit ihm verknüpft ist. Wurde der Punkt ausgeschlossen, öffnen Sie ihn zuerst wieder."
+
+msgid "AI risk grid, point %s: risk linked"
+msgstr "KI-Risikoraster, Punkt %s: Risiko verknüpft"
+
+msgid "AI risk grid, point %s: set aside"
+msgstr "KI-Risikoraster, Punkt %s: ausgeschlossen"
+
+msgid "AI risk grid, point %s: risk unlinked"
+msgstr "KI-Risikoraster, Punkt %s: Risikoverknüpfung entfernt"
+
+msgid "AI risk grid, point %s: reopened"
+msgstr "KI-Risikoraster, Punkt %s: wieder geöffnet"
+
+msgid "For each AI system, what can go wrong, what it can affect and the risks of the register that cover it."
+msgstr "Für jedes KI-System: was schiefgehen kann, was es betreffen kann und welche Risiken des Registers dies abdecken."
+
+msgid "Helps you not to forget a risk of an AI system. The grid asks two questions: where can the problem come from (data, automation, hardware...) and what can it affect (fairness, privacy, safety of people...). It uses the risks of your register: nothing is rated here."
+msgstr "Hilft Ihnen, kein Risiko eines KI-Systems zu vergessen. Das Raster stellt zwei Fragen: Woher kann das Problem kommen (Daten, Automatisierung, Hardware...) und was kann es betreffen (Fairness, Privatsphäre, Sicherheit von Personen...)? Es verwendet die Risiken Ihres Registers: Hier wird nichts bewertet."
+
+msgid "Open a system, then go through the points without an answer. Link a risk of the register, or write why the point does not concern the system. The level, treatment and review of each risk are read from the register and changed there."
+msgstr "Öffnen Sie ein System und gehen Sie die Punkte ohne Antwort durch. Verknüpfen Sie ein Risiko des Registers oder schreiben Sie, warum der Punkt das System nicht betrifft. Stufe, Behandlung und Überprüfung jedes Risikos werden aus dem Register gelesen und dort geändert."
+
+msgid "ISO/IEC 23894, clause 6.4.2 and Annexes A and B; ISO/IEC 42001; ISO/IEC 27001, clause 6.1.2"
+msgstr "ISO/IEC 23894, Abschnitt 6.4.2 und Anhänge A und B; ISO/IEC 42001; ISO/IEC 27001, Abschnitt 6.1.2"
+
+msgid "With a risk: %d"
+msgstr "Mit Risiko: %d"
+
+msgid "Set aside: %d"
+msgstr "Ausgeschlossen: %d"
+
+msgid "Without an answer: %d"
+msgstr "Ohne Antwort: %d"
+
+msgid "Some points rely on risks you do not have the right to see: they are left out of these figures."
+msgstr "Einige Punkte stützen sich auf Risiken, die Sie nicht sehen dürfen: Sie sind in diesen Zahlen nicht enthalten."
+
+msgid "Risks of this AI system"
+msgstr "Risiken dieses KI-Systems"
+
+msgid "Open the risk grid"
+msgstr "Risikoraster öffnen"
+
+msgid "Points without an answer"
+msgstr "Punkte ohne Antwort"
+
+msgid "Risks of %s"
+msgstr "Risiken von %s"
+
+msgid "Sheet of the system"
+msgstr "Datenblatt des Systems"
+
+msgid "All the grids"
+msgstr "Alle Raster"
+
+msgid "You cannot read the risk register: ask its owner to link the risks."
+msgstr "Sie können das Risikoregister nicht lesen: Bitten Sie die verantwortliche Person, die Risiken zu verknüpfen."
+
+msgid "The sheet of the system mentions the risk \"%s\", which is not in the grid yet."
+msgstr "Das Datenblatt des Systems nennt das Risiko „%s“, das noch nicht im Raster steht."
+
+msgid "Choose its point"
+msgstr "Punkt auswählen"
+
+msgid "Answer a point"
+msgstr "Einen Punkt beantworten"
+
+msgid "Point of the grid"
+msgstr "Punkt des Rasters"
+
+msgid "A risk exists"
+msgstr "Es gibt ein Risiko"
+
+msgid "Link this risk"
+msgstr "Dieses Risiko verknüpfen"
+
+msgid "Add a risk to the register"
+msgstr "Risiko zum Register hinzufügen"
+
+msgid "The point does not concern this system"
+msgstr "Der Punkt betrifft dieses System nicht"
+
+msgid "Why?"
+msgstr "Warum?"
+
+msgid "Set the point aside"
+msgstr "Punkt ausschließen"
+
+msgid "Where can the problem come from?"
+msgstr "Woher kann das Problem kommen?"
+
+msgid "What can it affect?"
+msgstr "Was kann es betreffen?"
+
+msgid "Affects people"
+msgstr "Betrifft Menschen"
+
+msgid "Answer the point %s"
+msgstr "Punkt %s beantworten"
+
+msgid "after treatment:"
+msgstr "nach Behandlung:"
+
+msgid "Review overdue: %s"
+msgstr "Überprüfung überfällig: %s"
+
+msgid "Review on %s"
+msgstr "Überprüfung am %s"
+
+msgid "Unlink the risk %s"
+msgstr "Verknüpfung mit dem Risiko %s entfernen"
+
+msgid "This point relies on risks you do not have the right to see: no conclusion is possible here."
+msgstr "Dieser Punkt stützt sich auf Risiken, die Sie nicht sehen dürfen: Hier ist keine Schlussfolgerung möglich."
+
+msgid "Does not concern this system"
+msgstr "Betrifft dieses System nicht"
+
+msgid "Reopen the point %s"
+msgstr "Punkt %s wieder öffnen"
+
+msgid "Typical risks of the catalog:"
+msgstr "Typische Risiken des Katalogs:"
+
+msgid "Open the catalog"
+msgstr "Katalog öffnen"
+
+msgid "Related (indicative):"
+msgstr "Verwandt (unverbindlich):"
+
+msgid "Points numbered after Annexes A and B of ISO/IEC 23894:2023, a copyrighted standard. Their titles and descriptions are written by this project, which is not affiliated with ISO or IEC."
+msgstr "Die Punkte sind nach den Anhängen A und B der urheberrechtlich geschützten Norm ISO/IEC 23894:2023 nummeriert. Titel und Beschreibungen stammen von diesem Projekt, das nicht mit ISO oder IEC verbunden ist."
+
+msgid "No AI system is recorded yet."
+msgstr "Es ist noch kein KI-System erfasst."
+
+msgid "Points of the grid"
+msgstr "Punkte des Rasters"

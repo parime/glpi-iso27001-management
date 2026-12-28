@@ -76,6 +76,8 @@ final class FrameworkSelection
      */
     public const ISO27017 = 'iso27017';
     public const ISO27018 = 'iso27018';
+    /** Issue #1878 : ISO/IEC 23894, gestion des risques liés à l'IA, avec une grille par système (AiSystemRisk). */
+    public const ISO23894 = 'iso23894';
     /**
      * Issue #1809 : Cyber Resilience Act (règlement (UE) 2024/2847), exigences de l'Annexe I évaluées
      * par produit (CraProduct).
@@ -103,6 +105,7 @@ final class FrameworkSelection
         self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
         self::SECNUMCLOUD,
+        self::ISO23894,
     ];
 
     /**
@@ -138,6 +141,7 @@ final class FrameworkSelection
         self::CRA          => 'Cyber Resilience Act (UE 2024/2847)',
         self::ISO20000     => 'ISO/IEC 20000-1:2018',
         self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
+        self::ISO23894     => 'ISO/IEC 23894:2023',
     ];
 
     /**
