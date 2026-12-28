@@ -1048,7 +1048,7 @@ class PageHelp
                     'Filter the entries, export them for an audit or a court, and check the integrity regularly: '
                         . 'each entry is sealed with the previous one.',
                     'grcmanager'
-                ),
+                ) . ' ' . AuditLog::exportNotice(),
             ],
             'securityincidentedrimport' => [
                 'purpose'  => __(

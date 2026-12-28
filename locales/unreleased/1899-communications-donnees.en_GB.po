@@ -269,3 +269,6 @@ msgstr "If this ticket asks for personal data (an authority, a partner), record 
 
 msgid "Record a data disclosure"
 msgstr "Record a data disclosure"
+
+msgid "The CSV export only contains the entries that your filters and your rights let you see, so the chain cannot be checked in this file. The \"Check integrity\" button checks the whole log."
+msgstr "The CSV export only contains the entries that your filters and your rights let you see, so the chain cannot be checked in this file. The \"Check integrity\" button checks the whole log."

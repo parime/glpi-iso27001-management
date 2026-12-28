@@ -269,3 +269,6 @@ msgstr "Wenn dieses Ticket personenbezogene Daten verlangt (eine Behörde, ein P
 
 msgid "Record a data disclosure"
 msgstr "Datenweitergabe erfassen"
+
+msgid "The CSV export only contains the entries that your filters and your rights let you see, so the chain cannot be checked in this file. The \"Check integrity\" button checks the whole log."
+msgstr "Der CSV-Export enthält nur die Einträge, die Ihre Filter und Ihre Rechte Sie sehen lassen; die Kette kann daher in dieser Datei nicht geprüft werden. Die Schaltfläche „Integrität prüfen“ prüft das gesamte Protokoll."

@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\AuditLog;
+use GlpiPlugin\Grcmanager\DataDisclosure;
 use GlpiPlugin\Grcmanager\Services\Incident\AuditChain;
 
 /**
@@ -89,6 +90,42 @@ final class AuditLogFiltersTest extends GrcmanagerIntegrationTestCase
             'from' => '', 'to' => '', 'action' => '', 'result' => '', 'incident' => 3, 'ip' => '',
         ]);
         $this->assertSame(['plugin_grcmanager_securityincidents_id' => 3], $onlyIncident);
+    }
+
+    /** Issue #1899 : seules les communications de données sont masquées, pas les lignes sans type. */
+    public function testOnlyDataDisclosuresAreHiddenWithoutTheGdprRight(): void
+    {
+        $ip = '203.0.113.' . random_int(1, 254);
+        $before = $_SERVER['REMOTE_ADDR'] ?? null;
+        $right = $_SESSION['glpiactiveprofile'][DataDisclosure::RIGHTNAME] ?? 0;
+        $visible = static fn (): int => countElementsInTable(
+            AuditLog::getTable(),
+            AuditLog::criteria(AuditLog::filtersFrom(['ip' => $ip]))
+        );
+        $_SERVER['REMOTE_ADDR'] = $ip;
+        try {
+            $this->assertTrue(AuditLog::record('config_change'));
+            $this->assertTrue(AuditLog::record('view', AuditLog::class));
+            $this->assertTrue(AuditLog::record('export', DataDisclosure::class));
+            $_SESSION['glpiactiveprofile'][DataDisclosure::RIGHTNAME] = READ;
+            $this->assertSame(3, $visible());
+            $with = AuditLog::exportNotice();
+
+            $_SESSION['glpiactiveprofile'][DataDisclosure::RIGHTNAME] = 0;
+            $this->assertSame(2, $visible(), 'La ligne sans type et celle d\'un autre type restent visibles.');
+            $this->assertSame(1, countElementsInTable(
+                AuditLog::getTable(),
+                AuditLog::criteria(AuditLog::filtersFrom(['ip' => $ip])) + ['itemtype' => '']
+            ), 'Ligne sans type visible sans le droit.');
+            $this->assertSame($with, AuditLog::exportNotice(), 'Même phrase quel que soit le droit.');
+        } finally {
+            $_SESSION['glpiactiveprofile'][DataDisclosure::RIGHTNAME] = $right;
+            if ($before === null) {
+                unset($_SERVER['REMOTE_ADDR']);
+            } else {
+                $_SERVER['REMOTE_ADDR'] = $before;
+            }
+        }
     }
 
     public function testRecordedEntryIsFoundByItsFiltersAndExported(): void

@@ -272,3 +272,6 @@ msgstr "Jeśli to zgłoszenie dotyczy przekazania danych osobowych (organ, partn
 
 msgid "Record a data disclosure"
 msgstr "Zarejestruj udostępnienie danych"
+
+msgid "The CSV export only contains the entries that your filters and your rights let you see, so the chain cannot be checked in this file. The \"Check integrity\" button checks the whole log."
+msgstr "Eksport CSV zawiera tylko wpisy widoczne przy Twoich filtrach i uprawnieniach, dlatego łańcucha nie można sprawdzić w tym pliku. Przycisk „Sprawdź integralność” sprawdza cały dziennik."

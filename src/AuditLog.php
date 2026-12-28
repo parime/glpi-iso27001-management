@@ -250,6 +250,19 @@ class AuditLog extends CommonGLPI
     }
 
     /**
+     * Limite de l'export CSV, affichée à tout le monde sur la page et dans son aide, quels que soient les
+     * droits : elle ne dit jamais si des lignes manquent dans l'export de la personne.
+     */
+    public static function exportNotice(): string
+    {
+        return __(
+            'The CSV export only contains the entries that your filters and your rights let you see, so the chain '
+                . 'cannot be checked in this file. The "Check integrity" button checks the whole log.',
+            'grcmanager'
+        );
+    }
+
+    /**
      * @return list<string>
      */
     public static function csvHeaders(): array

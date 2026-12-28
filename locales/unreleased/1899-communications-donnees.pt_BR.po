@@ -269,3 +269,6 @@ msgstr "Se este chamado pede dados pessoais (uma autoridade, um parceiro), inscr
 
 msgid "Record a data disclosure"
 msgstr "Registrar uma comunicação de dados"
+
+msgid "The CSV export only contains the entries that your filters and your rights let you see, so the chain cannot be checked in this file. The \"Check integrity\" button checks the whole log."
+msgstr "A exportação CSV contém apenas as entradas que os seus filtros e os seus direitos permitem ver; por isso, a cadeia não pode ser verificada neste arquivo. O botão \"Verificar a integridade\" verifica todo o registro."
