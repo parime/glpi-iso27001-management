@@ -63,6 +63,8 @@ if (isset($_POST['add'])) {
             'maturityassessment'    => (int) ($_GET['maturityassessment'] ?? 0),
             // Issue #835 : action proposée depuis une règle de l'audit de sécurité de l'AD.
             'adauditrule' => (int) ($_GET['adauditrule'] ?? 0),
+            // Issue #1908 : écart proposé depuis un contrôle de l'audit de Configuration GLPI Auto.
+            'cgacheck'    => is_string($_GET['cgacheck'] ?? null) ? $_GET['cgacheck'] : '',
         ]
     );
 }
