@@ -774,6 +774,11 @@ class PageHelp
                     'Plan the year\'s audits, enter the report and the findings; each nonconformity opens an action '
                         . 'plan.',
                     'grcmanager'
+                ) . ' ' . __(
+                    // Issue #1905 : relecture des feuilles de travail.
+                    'In the "Audit checklist" tab, each line filled in is a worksheet: another auditor of the team '
+                        . 'reviews it, never the person who prepared it.',
+                    'grcmanager'
                 ),
                 'reference' => IsmsWording::helpAuditReference(),
             ],

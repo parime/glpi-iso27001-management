@@ -1,0 +1,57 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1905 : relecture d'une ligne de la grille d'audit (préparateur, relecteur, validation,
+   réouverture motivée, historique). Variables : row, action, audit_id, reopen_min_length. #}
+{% set review = row.review %}
+<span class="badge {{ review.badge.class }} grc-worksheet-{{ review.state }}"><i class="ti {{ review.badge.icon }} me-1" aria-hidden="true"></i>{{ review.badge.label }}</span>
+{% if review.preparer %}<div class="small mt-1">{{ __('Prepared by %s', 'grcmanager')|format(review.preparer) }}</div>{% endif %}
+{% if review.others is not empty %}<div class="small text-muted">{{ __('Also filled in by %s', 'grcmanager')|format(review.others|join(', ')) }}</div>{% endif %}
+{% if review.reviewed %}<div class="small">{{ __('Reviewed by %1$s on %2$s', 'grcmanager')|format(review.reviewer, review.date) }}</div>{% endif %}
+{% if review.can_review %}
+   <form method="post" action="{{ action }}" class="mt-1">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+      <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
+      <input type="hidden" name="id" value="{{ row.id }}">
+      <input type="hidden" name="fingerprint" id="grc-worksheet-fingerprint-{{ row.id }}" value="{{ review.fingerprint }}">
+      <button type="submit" name="review" value="1" class="btn btn-sm btn-outline-success"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Review the worksheet', 'grcmanager') }}</button>
+      {% if row.can_raise %}<div class="form-hint">{{ __('Create or link the finding first: a reviewed line can no longer be changed.', 'grcmanager') }}</div>{% endif %}
+   </form>
+{% elseif review.why_not %}
+   <div class="small text-muted mt-1">{{ review.why_not }}</div>
+{% endif %}
+{% if review.can_reopen %}
+   <details class="mt-1">
+      <summary class="btn btn-sm btn-ghost-secondary"><i class="ti ti-lock-open me-1" aria-hidden="true"></i>{{ __('Reopen the worksheet', 'grcmanager') }}</summary>
+      <form method="post" action="{{ action }}" class="mt-1">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
+         <input type="hidden" name="id" value="{{ row.id }}">
+         <label class="form-label" for="grc-worksheet-reason-{{ row.id }}">{{ __('Reason for reopening', 'grcmanager') }}</label>
+         <textarea class="form-control form-control-sm" id="grc-worksheet-reason-{{ row.id }}" name="reason" rows="2" minlength="{{ reopen_min_length }}" required aria-describedby="grc-worksheet-reason-help-{{ row.id }}"></textarea>
+         <div class="form-hint" id="grc-worksheet-reason-help-{{ row.id }}">{{ __('The reason is kept in the security audit log and in the history of the audit.', 'grcmanager') }}</div>
+         <button type="submit" name="reopen" value="1" class="btn btn-sm btn-outline-warning mt-1">{{ __('Reopen', 'grcmanager') }}</button>
+      </form>
+   </details>
+{% endif %}
+{% if review.history is not empty %}
+   <details class="mt-1 small">
+      <summary>{{ __('History of the worksheet', 'grcmanager') }}</summary>
+      <ul class="list-unstyled mb-0 mt-1">
+         {% for event in review.history %}
+            <li>{{ event.date }}: {{ event.label }}, {{ event.user }}{% if event.reason %}<div class="text-muted">{{ event.reason|nl2br }}</div>{% endif %}</li>
+         {% endfor %}
+      </ul>
+   </details>
+{% endif %}

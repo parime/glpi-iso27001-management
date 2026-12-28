@@ -19,12 +19,15 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\BadRequestHttpException;
 use GlpiPlugin\Grcmanager\AuditChecklist;
 use GlpiPlugin\Grcmanager\AuditChecklistTemplate;
+use GlpiPlugin\Grcmanager\AuditWorksheetReview;
 
 /**
  * Issue #606 : actions de l'onglet « Grille d'audit » d'un audit. Mêmes règles d'accès que les
  * documents de l'audit : droit de modifier l'audit ET équipe de l'audit ou groupe RSSI ; la grille
  * ne change plus une fois l'audit terminé ou annulé (seul l'enregistrement comme modèle reste
- * possible). Supprimer un modèle : droit de modifier les audits dans l'entité du modèle.
+ * possible). Issue #1905 : valider une ligne ou la rouvrir est réservé à l'équipe d'audit, contrôle
+ * fait par AuditWorksheetReview ; une ligne validée ne se modifie ni ne se supprime. Supprimer
+ * un modèle : droit de modifier les audits dans l'entité du modèle.
  */
 Session::checkLoginUser();
 
@@ -63,6 +66,25 @@ if (isset($_POST['delete_template'])) {
     if (AuditChecklist::addFreeLine($audit, $_POST['code'] ?? '', $_POST['label'] ?? '', $_POST['question'] ?? '')) {
         Session::addMessageAfterRedirect(AuditChecklist::addedMessage(1));
     }
+} elseif (isset($_POST['review'])) {
+    $error = AuditWorksheetReview::review($audit, (int) ($_POST['id'] ?? 0), (string) ($_POST['fingerprint'] ?? ''));
+    Session::addMessageAfterRedirect(
+        htmlescape($error !== '' ? $error : __('Worksheet marked as reviewed.', 'grcmanager')),
+        false,
+        $error !== '' ? ERROR : INFO
+    );
+} elseif (isset($_POST['reopen'])) {
+    $error = AuditWorksheetReview::reopen($audit, (int) ($_POST['id'] ?? 0), $_POST['reason'] ?? '');
+    Session::addMessageAfterRedirect(
+        htmlescape($error !== '' ? $error : __('Worksheet reopened.', 'grcmanager')),
+        false,
+        $error !== '' ? ERROR : INFO
+    );
+} elseif (
+    (isset($_POST['update']) || isset($_POST['purge']))
+    && AuditChecklist::isFrozen($audit, (int) ($_POST['id'] ?? 0))
+) {
+    Session::addMessageAfterRedirect(htmlescape(AuditWorksheetReview::frozenMessage()), false, ERROR);
 } elseif (isset($_POST['update'])) {
     if (!AuditChecklist::updateLine($audit, (int) ($_POST['id'] ?? 0), $_POST)) {
         throw new BadRequestHttpException();

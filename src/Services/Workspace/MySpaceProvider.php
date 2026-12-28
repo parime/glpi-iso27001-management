@@ -23,8 +23,10 @@ use CommonDBTM;
 use Dropdown;
 use GlpiPlugin\Grcmanager\AccessReview;
 use GlpiPlugin\Grcmanager\Audit;
+use GlpiPlugin\Grcmanager\AuditChecklist;
 use GlpiPlugin\Grcmanager\AuditEvidenceRequest;
 use GlpiPlugin\Grcmanager\AuditorAccess;
+use GlpiPlugin\Grcmanager\AuditWorksheetReview;
 use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\Control;
@@ -105,6 +107,7 @@ final class MySpaceProvider
             self::audits($usersId),
             self::evidenceRequests($usersId),
             self::evidenceReviews($usersId),
+            self::worksheetReviews($usersId),
             self::auditAccesses($usersId),
             self::objectives($usersId),
             self::events($usersId),
@@ -891,6 +894,41 @@ final class MySpaceProvider
                 AuditEvidenceRequest::getAuditTabURL((int) $row['plugin_grcmanager_audits_id']),
                 true,
                 sprintf(__('Audit: %s', 'grcmanager'), (string) $row['audit_title'])
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1905 : audits où des feuilles de travail, préparées par un autre auditeur, attendent la
+     * relecture de la personne (droit de modifier les audits, exigé pour valider).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function worksheetReviews(int $usersId): array
+    {
+        if (!Audit::canUpdate()) {
+            return [];
+        }
+        $counts = AuditWorksheetReview::awaiting($usersId);
+        if ($counts === []) {
+            return [];
+        }
+        $list = [];
+        foreach (self::rows(Audit::class, ['id' => array_keys($counts)]) as $row) {
+            $id = (int) $row['id'];
+            $list[] = self::candidate(
+                'worksheet_review',
+                $id,
+                (string) $row['title'],
+                null,
+                AuditChecklist::getAuditTabURL($id),
+                true,
+                sprintf(
+                    _n('%d worksheet', '%d worksheets', $counts[$id], 'grcmanager'),
+                    $counts[$id]
+                )
             );
         }
 

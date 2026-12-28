@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$d of %2$d reviewed"
+msgstr "%1$d von %2$d geprüft"
+
+msgid "%d worksheet"
+msgid_plural "%d worksheets"
+msgstr[0] "%d Arbeitsblatt"
+msgstr[1] "%d Arbeitsblätter"
+
+msgid "A worksheet cannot be reviewed while impersonating another user."
+msgstr "Ein Arbeitsblatt kann nicht unter der Identität eines anderen Benutzers geprüft werden."
+
+msgid "Also filled in by %s"
+msgstr "Auch ausgefüllt von %s"
+
+msgid "Audit worksheet reopened"
+msgstr "Audit-Arbeitsblatt wieder geöffnet"
+
+msgid "Audit worksheet reviewed"
+msgstr "Audit-Arbeitsblatt geprüft"
+
+msgid "Audit worksheets to review"
+msgstr "Zu prüfende Audit-Arbeitsblätter"
+
+msgid "Create or link the finding first: a reviewed line can no longer be changed."
+msgstr "Erstellen oder verknüpfen Sie zuerst die Feststellung: Eine geprüfte Zeile kann nicht mehr geändert werden."
+
+msgid "Each line filled in on an audit checklist can be reviewed by another auditor of the team, never by the person who prepared it. A reviewed line is frozen until it is reopened with a reason."
+msgstr "Jede ausgefüllte Zeile einer Auditcheckliste kann von einem anderen Auditor des Teams geprüft werden, nie von der Person, die sie vorbereitet hat. Eine geprüfte Zeile ist gesperrt, bis sie mit einer Begründung wieder geöffnet wird."
+
+msgid "Filled in"
+msgstr "Ausgefüllt"
+
+msgid "Give the reason for reopening the worksheet (at least %d characters)."
+msgstr "Geben Sie den Grund für das Wiederöffnen des Arbeitsblatts an (mindestens %d Zeichen)."
+
+msgid "History of the worksheet"
+msgstr "Verlauf des Arbeitsblatts"
+
+msgid "In the \"Audit checklist\" tab, each line filled in is a worksheet: another auditor of the team reviews it, never the person who prepared it."
+msgstr "Auf der Registerkarte „Auditcheckliste“ ist jede ausgefüllte Zeile ein Arbeitsblatt: Ein anderer Auditor des Teams prüft es, nie die Person, die es vorbereitet hat."
+
+msgid "Nothing to review yet: give a result, or a comment that says why the item was not audited."
+msgstr "Noch nichts zu prüfen: Geben Sie ein Ergebnis an oder einen Kommentar, warum der Punkt nicht auditiert wurde."
+
+msgid "Only an auditor or the owner of this audit can reopen a worksheet."
+msgstr "Nur ein Auditor oder der Verantwortliche dieses Audits kann ein Arbeitsblatt wieder öffnen."
+
+msgid "Only an auditor or the owner of this audit can review a worksheet."
+msgstr "Nur ein Auditor oder der Verantwortliche dieses Audits kann ein Arbeitsblatt prüfen."
+
+msgid "Prepared and reviewed by"
+msgstr "Vorbereitet und geprüft von"
+
+msgid "Prepared by %s"
+msgstr "Vorbereitet von %s"
+
+msgid "Reason for reopening"
+msgstr "Grund für das Wiederöffnen"
+
+msgid "Reopen the worksheet"
+msgstr "Arbeitsblatt wieder öffnen"
+
+msgid "Reopened"
+msgstr "Wieder geöffnet"
+
+msgid "Require every line of the checklist to be reviewed before an internal audit is completed"
+msgstr "Alle Zeilen der Checkliste müssen geprüft sein, bevor ein internes Audit abgeschlossen wird"
+
+msgid "Review of the audit worksheets"
+msgstr "Prüfung der Audit-Arbeitsblätter"
+
+msgid "Review the worksheet"
+msgstr "Arbeitsblatt als geprüft bestätigen"
+
+msgid "Review: another auditor of the team marks each line filled in as reviewed. Whoever filled in the line, even in part, cannot review it. A reviewed line is frozen; reopening it requires a reason, which is logged."
+msgstr "Prüfung: Ein anderer Auditor des Teams bestätigt jede ausgefüllte Zeile. Wer die Zeile auch nur teilweise ausgefüllt hat, kann sie nicht prüfen. Eine geprüfte Zeile ist gesperrt; das Wiederöffnen erfordert eine Begründung, die protokolliert wird."
+
+msgid "Reviewed by %1$s on %2$s"
+msgstr "Geprüft von %1$s am %2$s"
+
+msgid "Someone else is changing this worksheet: try again."
+msgstr "Jemand anderes ändert dieses Arbeitsblatt gerade: Versuchen Sie es erneut."
+
+msgid "The audit cannot be completed: %d worksheet of its checklist is not reviewed yet."
+msgid_plural "The audit cannot be completed: %d worksheets of its checklist are not reviewed yet."
+msgstr[0] "Das Audit kann nicht abgeschlossen werden: %d Arbeitsblatt seiner Checkliste ist noch nicht geprüft."
+msgstr[1] "Das Audit kann nicht abgeschlossen werden: %d Arbeitsblätter seiner Checkliste sind noch nicht geprüft."
+
+msgid "The person who prepared this worksheet is not known: an auditor must complete it first."
+msgstr "Die Person, die dieses Arbeitsblatt vorbereitet hat, ist nicht bekannt: Ein Auditor muss es zuerst ergänzen."
+
+msgid "The reason is kept in the security audit log and in the history of the audit."
+msgstr "Der Grund wird im Sicherheits-Auditprotokoll und im Verlauf des Audits gespeichert."
+
+msgid "The security audit log could not be written: nothing was changed."
+msgstr "Das Sicherheits-Auditprotokoll konnte nicht geschrieben werden: Es wurde nichts geändert."
+
+msgid "The worksheet has changed since you opened the page: read it again, then review it."
+msgstr "Das Arbeitsblatt wurde seit dem Öffnen der Seite geändert: Lesen Sie es erneut und prüfen Sie es dann."
+
+msgid "This audit can only be completed once every line is reviewed."
+msgstr "Dieses Audit kann erst abgeschlossen werden, wenn alle Zeilen geprüft sind."
+
+msgid "This worksheet is already reviewed."
+msgstr "Dieses Arbeitsblatt ist bereits geprüft."
+
+msgid "This worksheet is reviewed and can no longer be changed: reopen it first, with a reason."
+msgstr "Dieses Arbeitsblatt ist geprüft und kann nicht mehr geändert werden: Öffnen Sie es zuerst mit einer Begründung wieder."
+
+msgid "This worksheet no longer exists or its state has changed."
+msgstr "Dieses Arbeitsblatt existiert nicht mehr oder sein Status hat sich geändert."
+
+msgid "Worksheet marked as reviewed."
+msgstr "Arbeitsblatt als geprüft bestätigt."
+
+msgid "Worksheet reopened."
+msgstr "Arbeitsblatt wieder geöffnet."
+
+msgid "Worksheet reopened: %1$s (%2$s)"
+msgstr "Arbeitsblatt wieder geöffnet: %1$s (%2$s)"
+
+msgid "Worksheet review"
+msgstr "Prüfung des Arbeitsblatts"
+
+msgid "Worksheet reviewed"
+msgstr "Arbeitsblatt geprüft"
+
+msgid "Worksheet reviewed: %s"
+msgstr "Arbeitsblatt geprüft: %s"
+
+msgid "Worksheet to review"
+msgstr "Arbeitsblatt zu prüfen"
+
+msgid "You filled in this worksheet: another auditor of the team must review it."
+msgstr "Sie haben dieses Arbeitsblatt ausgefüllt: Ein anderer Auditor des Teams muss es prüfen."
+
+msgid "You were interviewed for this worksheet: another auditor of the team must review it."
+msgstr "Sie wurden für dieses Arbeitsblatt befragt: Ein anderer Auditor des Teams muss es prüfen."
