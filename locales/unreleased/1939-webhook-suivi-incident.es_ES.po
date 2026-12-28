@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "If a GLPI webhook on followups or solutions is active, GLPI shows an error message when one is added to an incident: it is saved, only the webhook is not sent."
+msgstr "Si hay un webhook de GLPI activo sobre los seguimientos o las soluciones, GLPI muestra un mensaje de error al añadir uno a un incidente: se guarda correctamente, solo el webhook no se envía."
