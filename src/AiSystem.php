@@ -123,6 +123,12 @@ class AiSystem extends AiSystemBase
         return $tabs;
     }
 
+    /** Issue #1888 : incidents de sécurité liés à ce système. */
+    public function cleanDBonPurge()
+    {
+        AiActIncident::forgetSystem((int) $this->getID());
+    }
+
     // ------------------------------------------------------------------ Libellés.
 
     /** @return array<string, string> */

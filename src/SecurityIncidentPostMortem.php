@@ -175,7 +175,7 @@ class SecurityIncidentPostMortem extends CommonGLPI
                 'label'   => $labels[$row['key']] ?? $row['key'],
                 'due'     => (string) ($row['due'] ?? ''),
                 'done_at' => $row['done_at'],
-                'outcome' => PostMortem::outcomeOf($row['status'], $row['done_at'], $row['due']),
+                'outcome' => PostMortem::outcomeOf($row['status'], $row['done_at'], $row['due'], $row['reason']),
             ];
         }
 

@@ -46,7 +46,7 @@ chaque échéance devient un ticket ou une notification pour la bonne personne.
 | Tenir plusieurs normes au même endroit | ISO 9001, ISO 14001, ISO 45001, TAPA et RGPD (traitements, AIPD, demandes des personnes, violations) à côté de l'ISO 27001 |
 | Arriver serein à l'audit | Preuves datées avec rappel, demandes de preuves aux équipes, accès auditeur limité dans le temps, contrôles de cohérence, pack de preuves ZIP, export OSCAL |
 | Informer la direction | Tableaux de bord RSSI et Direction, score de maturité, dossier de revue de direction en PDF et PowerPoint |
-| Réagir vite à un incident | Incident de sécurité ITIL avec délais NIS2, RGPD, DORA et CRA, cellule de crise, exercices, rapport post-incident |
+| Réagir vite à un incident | Incident de sécurité ITIL avec délais NIS2, RGPD, DORA, CRA et AI Act, cellule de crise, exercices, rapport post-incident |
 | Réduire l'exposition du parc | CVE des logiciels installés (NVD, KEV, EPSS, CERT-FR), un ticket par logiciel, délais de correction, couverture EDR et sauvegardes, revues des accès, matrice des flux |
 | Que chacun sache quoi faire | « Mon espace GRC » liste à chaque personne ce qui l'attend, triée par échéance |
 
@@ -217,7 +217,7 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   chronométrées, rapport d'exercice archivé comme preuve (A.5.29, A.5.30).
 - **Cellule de crise** sur un incident réel : plan de réponse, reprise des éléments touchés face à
   leur RTO, journal de crise et rapport.
-- **Rapport post-incident** en PDF (chronologie, notifications NIS2, RGPD, DORA et CRA tenues ou non, enseignements), archivé
+- **Rapport post-incident** en PDF (chronologie, notifications NIS2, RGPD, DORA, CRA et AI Act tenues ou non, enseignements), archivé
   comme preuve (A.5.27).
 
 **Pilotage**
