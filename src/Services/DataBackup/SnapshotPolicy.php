@@ -30,6 +30,11 @@ final class SnapshotPolicy
 {
     public const STATUS_RUNNING = 'running';
     public const STATUS_DONE = 'done';
+    /**
+     * Issue #1860 : tables remises dans l'état de la copie (retour arrière) ; données identiques à
+     * la copie, à la version d'avant la migration : la migration suivante peut la remplacer.
+     */
+    public const STATUS_ROLLED_BACK = 'rolledback';
 
     public const ACTION_NONE = 'none';
     public const ACTION_CREATE = 'create';
@@ -52,11 +57,53 @@ final class SnapshotPolicy
         if (!$pluginTablesExist) {
             return self::ACTION_NONE;
         }
-        if ($status === null || $status === self::STATUS_DONE) {
+        if ($status === null || $status === self::STATUS_DONE || $status === self::STATUS_ROLLED_BACK) {
             return self::ACTION_CREATE;
         }
 
         return self::ACTION_KEEP;
+    }
+
+    /**
+     * Issue #1860 : version des données des tables. GLPI inscrit la nouvelle version dans
+     * `glpi_plugins` dès que les fichiers changent, avant la migration : le plugin garde donc
+     * lui-même la version de ses données (réglage noté à la fin de chaque installation et après une
+     * restauration). À défaut (installations antérieures), l'état de la copie : la version cible de
+     * la dernière migration réussie, ou la version d'origine après un retour arrière. Pendant une
+     * migration ou après son échec, le schéma est à moitié migré : version inconnue (null).
+     *
+     * @param array<string, mixed>|null $state
+     */
+    public static function dataVersion(?string $recorded, ?array $state): ?string
+    {
+        $status = $state['status'] ?? null;
+        if ($status === self::STATUS_RUNNING) {
+            return null;
+        }
+        $version = match (true) {
+            $recorded !== null && $recorded !== '' => $recorded,
+            $status === self::STATUS_DONE          => (string) ($state['to_version'] ?? ''),
+            $status === self::STATUS_ROLLED_BACK   => (string) ($state['from_version'] ?? ''),
+            default                                => '',
+        };
+
+        return $version !== '' ? $version : null;
+    }
+
+    /**
+     * Issue #1860 : version des données d'un fichier d'export. Les fichiers écrits depuis #1860
+     * portent `data_version` (vide : version inconnue, par exemple après une migration échouée) ;
+     * les plus anciens n'ont que `plugin_version`, version du code qui les a écrits.
+     *
+     * @param array<string, mixed> $header
+     */
+    public static function fileDataVersion(array $header): ?string
+    {
+        $version = array_key_exists('data_version', $header)
+            ? (string) $header['data_version']
+            : (string) ($header['plugin_version'] ?? '');
+
+        return $version !== '' ? $version : null;
     }
 
     /** Nom de la copie d'une table du plugin (64 caractères au plus, comme le nom d'origine). */

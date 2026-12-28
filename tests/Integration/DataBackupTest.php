@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Install\DataBackup;
+use GlpiPlugin\Grcmanager\Install\MigrationSnapshot;
 use GlpiPlugin\Grcmanager\Services\DataBackup\BackupFileReader;
 use GlpiPlugin\Grcmanager\Services\DataBackup\BackupFileWriter;
 use RuntimeException;
@@ -85,6 +86,8 @@ final class DataBackupTest extends GrcmanagerIntegrationTestCase
         $reader = new BackupFileReader($result['path']);
         $this->assertSame('grcmanager', $reader->header()['plugin']);
         $this->assertSame(PLUGIN_GRCMANAGER_VERSION, $reader->header()['plugin_version']);
+        // Issue #1860 : version des données à côté de celle du code.
+        $this->assertSame(MigrationSnapshot::dataVersion() ?? '', $reader->header()['data_version']);
         $rows = [];
         foreach ($reader->tables() as $section) {
             $rows[$section['table']] = iterator_count($section['rows']);
@@ -164,6 +167,101 @@ final class DataBackupTest extends GrcmanagerIntegrationTestCase
         $allowed = DataBackup::restore($path, false, [self::RISKS], true);
         $this->assertSame([], $allowed['blocking']);
         $this->assertNotSame([], $allowed['warnings']);
+    }
+
+    public function testDataVersionIsRecordedInAReservedContextAndForgotten(): void
+    {
+        global $DB;
+
+        MigrationSnapshot::recordDataVersion('2.119.0');
+        $this->assertSame('2.119.0', MigrationSnapshot::dataVersion());
+        // Hors du contexte des réglages, qui est exporté et restauré avec eux.
+        $this->assertSame(0, $DB->request([
+            'COUNT' => 'cpt',
+            'FROM'  => 'glpi_configs',
+            'WHERE' => ['context' => 'plugin:grcmanager', 'name' => MigrationSnapshot::DATA_VERSION],
+        ])->current()['cpt']);
+
+        $export = DataBackup::export($this->dir, [self::RISKS]);
+        $header = (new BackupFileReader($export['path']))->header();
+        $this->assertSame('2.119.0', $header['data_version']);
+        $this->assertSame(PLUGIN_GRCMANAGER_VERSION, $header['plugin_version']);
+
+        MigrationSnapshot::forgetDataVersion();
+        $this->assertSame(0, $DB->request([
+            'COUNT' => 'cpt',
+            'FROM'  => 'glpi_configs',
+            'WHERE' => ['context' => MigrationSnapshot::CONFIG_CONTEXT],
+        ])->current()['cpt']);
+    }
+
+    public function testRestoreComparesTheDataVersionOfTheFile(): void
+    {
+        mkdir($this->dir);
+        // Données d'une version antérieure, écrites par le code de la version installée (mise à jour
+        // non lancée) : refusé sans l'option.
+        $old = $this->dir . '/old-data.jsonl.gz';
+        $writer = new BackupFileWriter($old, [
+            'plugin'         => 'grcmanager',
+            'plugin_version' => PLUGIN_GRCMANAGER_VERSION,
+            'data_version'   => '0.0.1',
+        ]);
+        $writer->beginTable(self::RISKS, DataBackup::MODE_REPLACE, ['id', 'title']);
+        $writer->finish();
+        $this->assertNotSame([], DataBackup::restore($old, false, [self::RISKS])['blocking']);
+
+        // Version des données inconnue (migration échouée) : refusé aussi.
+        $unknown = $this->dir . '/unknown-data.jsonl.gz';
+        $writer = new BackupFileWriter($unknown, [
+            'plugin'         => 'grcmanager',
+            'plugin_version' => PLUGIN_GRCMANAGER_VERSION,
+            'data_version'   => '',
+        ]);
+        $writer->beginTable(self::RISKS, DataBackup::MODE_REPLACE, ['id', 'title']);
+        $writer->finish();
+        $this->assertNotSame([], DataBackup::restore($unknown, false, [self::RISKS])['blocking']);
+
+        // Données de la version installée, écrites par un code plus récent : accepté.
+        $same = $this->dir . '/same-data.jsonl.gz';
+        $writer = new BackupFileWriter($same, [
+            'plugin'         => 'grcmanager',
+            'plugin_version' => '99.0.0',
+            'data_version'   => PLUGIN_GRCMANAGER_VERSION,
+        ]);
+        $writer->beginTable(self::RISKS, DataBackup::MODE_REPLACE, ['id', 'title']);
+        $writer->finish();
+        $this->assertSame([], DataBackup::restore($same, false, [self::RISKS])['blocking']);
+    }
+
+    public function testRestoreRecordsTheInstalledVersionAsDataVersion(): void
+    {
+        $this->addRisk('Restore records the version');
+        $export = DataBackup::export($this->dir, [self::RISKS]);
+        MigrationSnapshot::recordDataVersion('0.0.1');
+
+        $this->assertTrue(DataBackup::restore($export['path'], true, [self::RISKS], true)['applied']);
+        $this->assertSame(PLUGIN_GRCMANAGER_VERSION, MigrationSnapshot::dataVersion());
+    }
+
+    public function testListFilesGivesTheDataVersionOfEachFile(): void
+    {
+        MigrationSnapshot::recordDataVersion('2.119.0');
+        $export = DataBackup::export($this->dir, [self::RISKS]);
+        file_put_contents($this->dir . '/grcmanager-broken.jsonl.gz', 'not a backup');
+
+        $files = [];
+        foreach (DataBackup::listFiles($this->dir) as $file) {
+            $files[$file['name']] = $file;
+        }
+        $this->assertCount(2, $files);
+        $name = basename($export['path']);
+        $this->assertTrue($files[$name]['readable']);
+        $this->assertSame('2.119.0', $files[$name]['data_version']);
+        $this->assertSame(PLUGIN_GRCMANAGER_VERSION, $files[$name]['plugin_version']);
+        $this->assertSame($export['bytes'], $files[$name]['bytes']);
+        $this->assertFalse($files['grcmanager-broken.jsonl.gz']['readable']);
+        $this->assertNull($files['grcmanager-broken.jsonl.gz']['data_version']);
+        $this->assertSame([], DataBackup::listFiles($this->dir . '/missing'));
     }
 
     public function testCoreRowsOfThePluginAreInTheExportScope(): void

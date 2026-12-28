@@ -85,6 +85,8 @@ class SupplierSecurityTab extends CommonGLPI
                     'cloud'         => CloudSecurity::supplierTabData($item->getID()),
                     // Issue #1443 : SBOM reçus du fournisseur, ou badge « SBOM absent » (A.5.21).
                     'sbom'          => self::sbomSummary($item),
+                    // Issue #1813 : qualification SecNumCloud (référentiel SecNumCloud actif).
+                    'secnumcloud'   => SupplierSecNumCloud::view($item->getID()),
                 ]
         );
 

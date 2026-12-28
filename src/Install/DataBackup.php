@@ -23,6 +23,7 @@ use Glpi\DBAL\QueryExpression;
 use Glpi\DBAL\QuerySubQuery;
 use GlpiPlugin\Grcmanager\Services\DataBackup\BackupFileReader;
 use GlpiPlugin\Grcmanager\Services\DataBackup\BackupFileWriter;
+use GlpiPlugin\Grcmanager\Services\DataBackup\SnapshotPolicy;
 use RuntimeException;
 use Throwable;
 
@@ -108,6 +109,50 @@ final class DataBackup
         ];
     }
 
+    /**
+     * Issue #1860 : fichiers d'export du dossier, du plus récent au plus ancien, avec la version de
+     * leurs données lue dans l'en-tête (null si inconnue). Un fichier illisible est listé tout de même
+     * (`readable` faux) : l'administrateur doit le voir pour le supprimer.
+     *
+     * @return list<array{
+     *     name: string,
+     *     bytes: int,
+     *     created_at: string,
+     *     data_version: string|null,
+     *     plugin_version: string,
+     *     readable: bool
+     * }>
+     */
+    public static function listFiles(?string $directory = null): array
+    {
+        $directory ??= self::directory();
+        $paths = glob($directory . '/grcmanager-*.jsonl.gz') ?: [];
+        $files = [];
+        foreach ($paths as $path) {
+            $line = [
+                'name'           => basename($path),
+                'bytes'          => (int) filesize($path),
+                'created_at'     => date('c', (int) filemtime($path)),
+                'data_version'   => null,
+                'plugin_version' => '',
+                'readable'       => false,
+            ];
+            try {
+                $header = (new BackupFileReader($path))->header();
+                $line['created_at'] = (string) ($header['created_at'] ?? $line['created_at']);
+                $line['data_version'] = SnapshotPolicy::fileDataVersion($header);
+                $line['plugin_version'] = (string) ($header['plugin_version'] ?? '');
+                $line['readable'] = ($header['plugin'] ?? '') === 'grcmanager';
+            } catch (Throwable) {
+                // Fichier tronqué ou étranger : listé comme illisible.
+            }
+            $files[] = $line;
+        }
+        usort($files, static fn (array $a, array $b): int => strcmp($b['created_at'], $a['created_at']));
+
+        return $files;
+    }
+
     /** @return list<string> tables du plugin présentes en base, triées */
     public static function pluginTables(): array
     {
@@ -147,7 +192,10 @@ final class DataBackup
 
         $writer = new BackupFileWriter($path, [
             'plugin'         => 'grcmanager',
+            // Issue #1860 : version du code qui écrit le fichier, et version des données exportées
+            // (différentes si la mise à jour n'a pas été lancée ; vide si elle a échoué).
             'plugin_version' => PLUGIN_GRCMANAGER_VERSION,
+            'data_version'   => MigrationSnapshot::dataVersion() ?? '',
             'glpi_version'   => defined('GLPI_VERSION') ? GLPI_VERSION : '',
             'created_at'     => date('c'),
             'secrets'        => 'encrypted with the GLPI key (config/glpicrypt.key)',
@@ -241,6 +289,8 @@ final class DataBackup
             $DB->rollBack();
             throw $e instanceof RuntimeException ? $e : new RuntimeException($e->getMessage(), 0, $e);
         }
+        // Issue #1860 : les données restaurées sont écrites dans le schéma de la version installée.
+        MigrationSnapshot::recordDataVersion(PLUGIN_GRCMANAGER_VERSION);
         $report['applied'] = true;
 
         return $report;
@@ -344,11 +394,13 @@ final class DataBackup
 
             return $report;
         }
-        $version = (string) ($header['plugin_version'] ?? '');
+        // Issue #1860 : comparaison sur la version des données du fichier, pas sur celle du code
+        // qui l'a écrit (les fichiers plus anciens n'ont que la seconde).
+        $version = SnapshotPolicy::fileDataVersion($header);
         if ($version !== PLUGIN_GRCMANAGER_VERSION) {
             $message = sprintf(
                 __('The file comes from version %1$s and the installed plugin is version %2$s.', 'grcmanager'),
-                $version,
+                $version ?? __('unknown', 'grcmanager'),
                 PLUGIN_GRCMANAGER_VERSION
             );
             if ($allowVersionMismatch) {

@@ -1,0 +1,44 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1813 : perspective du référentiel SecNumCloud (ANSSI), affichée quand il est actif. #}
+{% if secnumcloud.enabled %}
+<div class="card mb-3" id="grc-secnumcloud-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-cloud-lock me-1"></i>{{ __('SecNumCloud: your role', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('Choose how your organisation uses SecNumCloud. The choice changes the list shown on the Frameworks page, the references on the Annex A controls and the SecNumCloud score; nothing you entered is deleted.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <fieldset {{ can_edit_config ? '' : 'disabled' }}>
+        <legend class="visually-hidden">{{ __('SecNumCloud: your role', 'grcmanager') }}</legend>
+        <label class="form-check mb-2">
+          <input class="form-check-input" type="radio" name="secnumcloud_perspective" value="{{ secnumcloud.provider }}" {{ secnumcloud.perspective == secnumcloud.provider ? 'checked' : '' }}>
+          <span class="form-check-label"><i class="ti ti-server-2 me-1"></i><strong>{{ __('Cloud provider', 'grcmanager') }}</strong></span>
+          <span class="form-hint">{{ __('You provide a cloud service and aim for the qualification, or draw on it: all the %d requirement sections.', 'grcmanager')|format(secnumcloud.provider_count) }}</span>
+        </label>
+        <label class="form-check">
+          <input class="form-check-input" type="radio" name="secnumcloud_perspective" value="{{ secnumcloud.customer }}" {{ secnumcloud.perspective == secnumcloud.customer ? 'checked' : '' }}>
+          <span class="form-check-label"><i class="ti ti-building me-1"></i><strong>{{ __('Customer of a cloud provider', 'grcmanager') }}</strong></span>
+          <span class="form-hint">{{ __('You use a cloud service: the %d points to check at your qualified provider (qualification, service agreement, data location, non-European laws, reversibility, end of contract).', 'grcmanager')|format(secnumcloud.customer_count) }}</span>
+        </label>
+      </fieldset>
+      {% if can_edit_config %}
+        <button type="submit" name="update_secnumcloud" class="btn btn-primary mt-2">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endif %}

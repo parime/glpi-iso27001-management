@@ -45,6 +45,53 @@ final class SnapshotPolicyTest extends TestCase
         $this->assertSame(SnapshotPolicy::ACTION_KEEP, SnapshotPolicy::decide(true, SnapshotPolicy::STATUS_RUNNING));
     }
 
+    public function testMigrationAfterARollbackReplacesTheCopy(): void
+    {
+        // Issue #1860 : après un retour arrière, les tables sont identiques à la copie.
+        $this->assertSame(
+            SnapshotPolicy::ACTION_CREATE,
+            SnapshotPolicy::decide(true, SnapshotPolicy::STATUS_ROLLED_BACK)
+        );
+    }
+
+    public function testRecordedDataVersionWinsOverTheStateOfTheCopy(): void
+    {
+        $state = ['status' => SnapshotPolicy::STATUS_DONE, 'from_version' => '2.119.0', 'to_version' => '2.120.0'];
+        $this->assertSame('2.121.0', SnapshotPolicy::dataVersion('2.121.0', $state));
+        $this->assertSame('2.121.0', SnapshotPolicy::dataVersion('2.121.0', null));
+    }
+
+    public function testWithoutARecordedVersionTheStateOfTheCopyIsUsed(): void
+    {
+        $done = ['status' => SnapshotPolicy::STATUS_DONE, 'from_version' => '2.119.0', 'to_version' => '2.120.0'];
+        $this->assertSame('2.120.0', SnapshotPolicy::dataVersion(null, $done));
+        $this->assertSame('2.120.0', SnapshotPolicy::dataVersion('', $done));
+        $rolledBack = ['status' => SnapshotPolicy::STATUS_ROLLED_BACK] + $done;
+        $this->assertSame('2.119.0', SnapshotPolicy::dataVersion(null, $rolledBack));
+        $this->assertNull(SnapshotPolicy::dataVersion(null, null));
+        $this->assertNull(SnapshotPolicy::dataVersion(null, ['status' => SnapshotPolicy::STATUS_DONE]));
+    }
+
+    public function testDataVersionIsUnknownDuringOrAfterAFailedMigration(): void
+    {
+        $running = ['status' => SnapshotPolicy::STATUS_RUNNING, 'from_version' => '2.119.0', 'to_version' => '2.120.0'];
+        $this->assertNull(SnapshotPolicy::dataVersion('2.119.0', $running));
+        $this->assertNull(SnapshotPolicy::dataVersion(null, $running));
+    }
+
+    public function testDataVersionOfAFile(): void
+    {
+        $this->assertSame(
+            '2.119.0',
+            SnapshotPolicy::fileDataVersion(['plugin_version' => '2.120.0', 'data_version' => '2.119.0'])
+        );
+        // Fichier écrit après une migration échouée : version inconnue, même si le code est connu.
+        $this->assertNull(SnapshotPolicy::fileDataVersion(['plugin_version' => '2.120.0', 'data_version' => '']));
+        // Fichier écrit avant #1860 : la version du code qui l'a écrit.
+        $this->assertSame('2.120.0', SnapshotPolicy::fileDataVersion(['plugin_version' => '2.120.0']));
+        $this->assertNull(SnapshotPolicy::fileDataVersion([]));
+    }
+
     public function testCopyNamesStayWithinTheMysqlLimitAndRoundTrip(): void
     {
         $table = 'glpi_plugin_grcmanager_' . str_repeat('x', 41);

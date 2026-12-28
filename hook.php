@@ -1003,6 +1003,8 @@ function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\NonconformingOutput::forgetItem($item);
     // Issue #1507 (lot 7) : et les évaluations qualité d'un fournisseur.
     \GlpiPlugin\Grcmanager\SupplierQualityEvaluation::forgetSupplier($item);
+    // Issue #1813 : et sa qualification SecNumCloud.
+    \GlpiPlugin\Grcmanager\SupplierSecNumCloud::forgetSupplier($item);
     // Issue #1691 : un bien confié reste au registre, sans lien vers l'élément ou le fournisseur.
     \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
 }
@@ -1139,6 +1141,9 @@ function plugin_grcmanager_install(): bool
     $installed = (new Installer())->install($migration);
     if ($installed) {
         MigrationSnapshot::markMigrationTablesDone(PLUGIN_GRCMANAGER_VERSION);
+        // Issue #1860 : version des données, que GLPI ne garde pas (il note celle des fichiers dès
+        // qu'ils changent, avant la migration).
+        MigrationSnapshot::recordDataVersion(PLUGIN_GRCMANAGER_VERSION);
     }
 
     return $installed;
@@ -1156,6 +1161,7 @@ function plugin_grcmanager_uninstall(): bool
 
     $uninstalled = (new Installer())->uninstall($migration);
     MigrationSnapshot::dropCopyTablesAfterUninstall();
+    MigrationSnapshot::forgetDataVersion();
 
     return $uninstalled;
 }

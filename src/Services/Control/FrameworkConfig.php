@@ -52,6 +52,8 @@ final class FrameworkConfig
         // Issue #1689 : ISO 27017 et 27018 complètent la déclaration d'applicabilité ISO 27001.
         FrameworkSelection::ISO27017 => StandardRules::ISO27001,
         FrameworkSelection::ISO27018 => StandardRules::ISO27001,
+        // Issue #1813 : SecNumCloud reprend la structure de l'Annexe A ; état déduit de celle-ci.
+        FrameworkSelection::SECNUMCLOUD => StandardRules::ISO27001,
     ];
 
     /** @var list<string>|null lu une fois par requête, oublié à l'enregistrement */
@@ -316,6 +318,13 @@ final class FrameworkConfig
                 'Cloud services on the German market (BSI criteria catalogue): a register with one record per '
                     . 'criterion, for the GLPI entities that provide or use cloud services, chosen below. '
                     . 'Disabled by default.',
+                'grcmanager'
+            ),
+            // Issue #1813 : SecNumCloud, prestataire ou client.
+            FrameworkSelection::SECNUMCLOUD  => __(
+                'Cloud services qualified by ANSSI: either all the SecNumCloud requirements (cloud provider) or the '
+                    . 'points to check at a qualified provider (customer), with the protection against non-European '
+                    . 'laws. Requires ISO 27001. Disabled by default.',
                 'grcmanager'
             ),
             FrameworkSelection::SCF          => __(

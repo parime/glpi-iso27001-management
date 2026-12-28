@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
@@ -58,10 +59,15 @@ final class FrameworkCatalogMeasures
      * Mesures du référentiel $key, dans l'ordre du catalogue ; liste vide pour ISO 27001 (ses mesures
      * sont celles de l'Annexe A) et pour une clé sans catalogue intégré.
      *
+     * Issue #1813 : $secNumCloudPerspective, perspective de SecNumCloud (prestataire par défaut).
+     *
      * @return list<array{code: string, title: string, annex_a: list<string>}>
      */
-    public static function measures(string $key, ?string $language = null): array
-    {
+    public static function measures(
+        string $key,
+        ?string $language = null,
+        string $secNumCloudPerspective = SecNumCloudCatalogDefaults::PERSPECTIVE_PROVIDER
+    ): array {
         return match ($key) {
             FrameworkSelection::NIS2         => self::fromEntries(
                 Nis2CatalogDefaults::REQUIREMENTS,
@@ -102,6 +108,11 @@ final class FrameworkCatalogMeasures
                 static fn (string $code): string => $code,
                 $language,
                 'title_'
+            ),
+            FrameworkSelection::SECNUMCLOUD  => self::fromEntries(
+                SecNumCloudCatalogDefaults::entries($secNumCloudPerspective),
+                static fn (string $code): string => $code,
+                $language
             ),
             FrameworkSelection::ISO22301     => self::fromEntries(
                 Iso22301CatalogDefaults::REQUIREMENTS,
