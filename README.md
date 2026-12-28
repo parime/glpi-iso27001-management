@@ -299,6 +299,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   aux applications, actifs et fournisseurs GLPI et aux mesures de la SoA, avec ses écarts, une revue annuelle
   et un export PDF ou CSV pour l'autorité de contrôle. Droit dédié « Protection des données personnelles »
   (avec la lecture du droit général pour voir l'entrée dans le menu).
+- **Analyses d'intérêt légitime (RGPD, article 6.1.f)** : onglet de la fiche du traitement en trois étapes
+  (finalité, nécessité, mise en balance), avis du DPO, conclusion choisie par la personne, versions
+  approuvées figées en PDF avec leur empreinte SHA-256, écarts signalés dans le registre et la cohérence.
 - **Analyses d'impact (AIPD, RGPD article 35)** : une par traitement, figée une fois approuvée, et
   **demandes d'exercice des droits** (articles 15 à 22) avec leur délai de réponse ; même droit que le
   registre des traitements.

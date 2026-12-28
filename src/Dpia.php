@@ -23,8 +23,8 @@ use GlpiPlugin\Grcmanager\Compat\Base\DpiaBase;
 use GlpiPlugin\Grcmanager\Services\Privacy\DpiaRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
 use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
+use GlpiPlugin\Grcmanager\Traits\ProcessingActivityChildTrait;
 use Html;
-use Log;
 use Session;
 
 /**
@@ -37,6 +37,8 @@ class Dpia extends DpiaBase
 {
     // Issue #1531 : proposé seulement quand la norme RGPD est active.
     use GdprScopedTrait;
+    // Issue #1898 : droits et entité de la fiche, partagés avec l'analyse d'intérêt légitime.
+    use ProcessingActivityChildTrait;
 
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
 
@@ -124,38 +126,6 @@ class Dpia extends DpiaBase
             'measures'    => __('Planned measures', 'grcmanager'),
             'dpo_opinion' => __('Opinion of the DPO', 'grcmanager'),
         ];
-    }
-
-    public static function forActivity(int $activityId): ?self
-    {
-        $dpia = new self();
-
-        return $dpia->getFromDBByCrit([self::ACTIVITY_FK => $activityId]) ? $dpia : null;
-    }
-
-    private static function activityCan(int $activityId, int $right): bool
-    {
-        return $activityId > 0 && (new ProcessingActivity())->can($activityId, $right);
-    }
-
-    public function canViewItem(): bool
-    {
-        return self::activityCan((int) ($this->fields[self::ACTIVITY_FK] ?? 0), READ);
-    }
-
-    public function canCreateItem(): bool
-    {
-        return self::activityCan((int) ($this->input[self::ACTIVITY_FK] ?? 0), UPDATE);
-    }
-
-    public function canUpdateItem(): bool
-    {
-        return self::activityCan((int) ($this->fields[self::ACTIVITY_FK] ?? 0), UPDATE);
-    }
-
-    public function canPurgeItem(): bool
-    {
-        return $this->canUpdateItem();
     }
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
@@ -253,22 +223,6 @@ class Dpia extends DpiaBase
             'users_id_approval' => 0,
             'date_approval'     => null,
         ], __('DPIA reopened, approval withdrawn', 'grcmanager'));
-    }
-
-    /**
-     * @param array<string, mixed> $state
-     */
-    private function changeState(array $state, string $message): bool
-    {
-        if (!$this->update($state + ['id' => (int) $this->getID()])) {
-            return false;
-        }
-        $activityId = (int) $this->fields[self::ACTIVITY_FK];
-        Log::history($activityId, ProcessingActivity::class, [0, '', $message], 0, Log::HISTORY_LOG_SIMPLE_MESSAGE);
-        AuditLog::record('update', self::class, (int) $this->getID());
-        Session::addMessageAfterRedirect($message);
-
-        return true;
     }
 
     /**

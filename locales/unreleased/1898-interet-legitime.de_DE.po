@@ -1,0 +1,225 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "1. Purpose: is the interest legitimate?"
+msgstr "1. Zweck: Ist das Interesse berechtigt?"
+
+msgid "2. Necessity: is there a less intrusive way?"
+msgstr "2. Erforderlichkeit: Gibt es einen weniger einschneidenden Weg?"
+
+msgid "3. Balancing: what about the people concerned?"
+msgstr "3. Abwägung: Was ist mit den betroffenen Personen?"
+
+msgid "Answer the questions before the processing starts, ask for the opinion of the DPO, choose the conclusion yourself, then approve. If the answer to one step is no, choose another legal basis or give up the processing. Go back to it at each review of the processing activity."
+msgstr "Beantworten Sie die Fragen vor Beginn der Verarbeitung, holen Sie die Stellungnahme des DSB ein, wählen Sie das Ergebnis selbst und genehmigen Sie dann. Lautet die Antwort in einem Schritt nein, wählen Sie eine andere Rechtsgrundlage oder verzichten Sie auf die Verarbeitung. Gehen Sie bei jeder Überprüfung der Verarbeitungstätigkeit erneut darauf ein."
+
+msgid "Approve this assessment? It can no longer be changed unless it is reopened."
+msgstr "Diese Abwägung genehmigen? Sie kann danach nur geändert werden, wenn sie erneut geöffnet wird."
+
+msgid "Approved and up to date: %d"
+msgstr "Genehmigt und aktuell: %d"
+
+msgid "Approved on %1$s: %2$s"
+msgstr "Genehmigt am %1$s: %2$s"
+
+msgid "Approved versions"
+msgstr "Genehmigte Versionen"
+
+msgid "Balancing"
+msgstr "Abwägung"
+
+msgid "CNIL page on legitimate interest (in French)"
+msgstr "Seite der CNIL zum berechtigten Interesse (auf Französisch)"
+
+msgid "Compare with what the record of this processing says."
+msgstr "Vergleichen Sie mit den Angaben im Eintrag dieser Verarbeitung."
+
+msgid "EDPB guidelines 1/2024"
+msgstr "Leitlinien 1/2024 des EDSA"
+
+msgid "Example: anonymous statistics, a check on a sample, a manual check."
+msgstr "Beispiel: anonyme Statistiken, Prüfung einer Stichprobe, manuelle Prüfung."
+
+msgid "Example: detect fraudulent payments on the online shop. Avoid \"improve our services\"."
+msgstr "Beispiel: betrügerische Zahlungen im Online-Shop erkennen. Vermeiden Sie „unsere Dienste verbessern“."
+
+msgid "Example: no law forbids it, and three frauds were found last year."
+msgstr "Beispiel: Kein Gesetz verbietet es, und im letzten Jahr wurden drei Betrugsfälle festgestellt."
+
+msgid "Facts, figures or tests that show it works."
+msgstr "Fakten, Zahlen oder Tests, die zeigen, dass es funktioniert."
+
+msgid "GDPR, articles 5.2, 6.1.f and 21; ISO/IEC 27701, A.1.2"
+msgstr "DSGVO, Artikel 5.2, 6.1.f und 21; ISO/IEC 27701, A.1.2"
+
+msgid "How are they informed, and how can they object?"
+msgstr "Wie werden sie informiert, und wie können sie widersprechen?"
+
+msgid "How does the processing really serve this interest?"
+msgstr "Wie dient die Verarbeitung diesem Interesse tatsächlich?"
+
+msgid "Justifies the legal basis \"legitimate interests\" of this processing activity: is the interest legitimate, is the processing necessary, and do the rights of the people concerned not outweigh it?"
+msgstr "Begründet die Rechtsgrundlage „berechtigte Interessen“ dieser Verarbeitungstätigkeit: Ist das Interesse berechtigt, ist die Verarbeitung erforderlich, und überwiegen die Rechte der betroffenen Personen nicht?"
+
+msgid "Legitimate interest assessment"
+msgid_plural "Legitimate interest assessments"
+msgstr[0] "Interessenabwägung"
+msgstr[1] "Interessenabwägungen"
+
+msgid "Legitimate interest assessment approved"
+msgstr "Interessenabwägung genehmigt"
+
+msgid "Legitimate interest assessment of processing activity %1$d, version %2$d"
+msgstr "Interessenabwägung der Verarbeitungstätigkeit %1$d, Version %2$d"
+
+msgid "Legitimate interest assessment reopened, approval withdrawn"
+msgstr "Interessenabwägung erneut geöffnet, Genehmigung zurückgezogen"
+
+msgid "Legitimate interest assessment to complete"
+msgstr "Interessenabwägung zu vervollständigen"
+
+msgid "Legitimate interest assessments older than the processing activity"
+msgstr "Interessenabwägungen, die älter als die Verarbeitungstätigkeit sind"
+
+msgid "Legitimate interest can be relied upon"
+msgstr "Das berechtigte Interesse kann herangezogen werden"
+
+msgid "Legitimate interest can be relied upon, with the safeguards below"
+msgstr "Das berechtigte Interesse kann mit den angegebenen Garantien herangezogen werden"
+
+msgid "Legitimate interest cannot be relied upon"
+msgstr "Das berechtigte Interesse kann nicht herangezogen werden"
+
+msgid "Legitimate interest: no approved assessment"
+msgstr "Berechtigtes Interesse: keine genehmigte Abwägung"
+
+msgid "Legitimate interest: processing changed since the assessment"
+msgstr "Berechtigtes Interesse: Verarbeitung seit der Abwägung geändert"
+
+msgid "Legitimate interest: the assessment concludes against it"
+msgstr "Berechtigtes Interesse: Die Abwägung spricht dagegen"
+
+msgid "Legitimate interests without a valid approved assessment"
+msgstr "Berechtigte Interessen ohne gültige genehmigte Abwägung"
+
+msgid "Necessity"
+msgstr "Erforderlichkeit"
+
+msgid "No opinion recorded"
+msgstr "Keine Stellungnahme erfasst"
+
+msgid "No processing activity relies on legitimate interests."
+msgstr "Keine Verarbeitungstätigkeit stützt sich auf berechtigte Interessen."
+
+msgid "Open the processing activity, \"Legitimate interest assessment\" tab: answer the three steps and have the assessment approved, or choose another legal basis."
+msgstr "Öffnen Sie die Verarbeitungstätigkeit, Registerkarte „Interessenabwägung“: Beantworten Sie die drei Schritte und lassen Sie die Abwägung genehmigen, oder wählen Sie eine andere Rechtsgrundlage."
+
+msgid "Opinion and conclusion"
+msgstr "Stellungnahme und Ergebnis"
+
+msgid "Processing activities based on legitimate interests: %d"
+msgstr "Auf berechtigte Interessen gestützte Verarbeitungstätigkeiten: %d"
+
+msgid "Processing activity assessed"
+msgstr "Bewertete Verarbeitungstätigkeit"
+
+msgid "Reasons for the conclusion"
+msgstr "Gründe für das Ergebnis"
+
+msgid "Recommended. Without it, the assessment can still be approved."
+msgstr "Empfohlen. Die Abwägung kann auch ohne sie genehmigt werden."
+
+msgid "Reopen the assessment, check it against the changes made to the processing activity, then approve it again."
+msgstr "Öffnen Sie die Abwägung erneut, prüfen Sie sie anhand der Änderungen der Verarbeitungstätigkeit und genehmigen Sie sie erneut."
+
+msgid "Reopen this assessment? The approval will be withdrawn, the approved versions are kept."
+msgstr "Diese Abwägung erneut öffnen? Die Genehmigung wird zurückgezogen, die genehmigten Versionen bleiben erhalten."
+
+msgid "Safeguards"
+msgstr "Garantien"
+
+msgid "Save your changes first. The approval keeps a PDF of the assessment as it is, with its SHA-256 fingerprint."
+msgstr "Speichern Sie zuerst Ihre Änderungen. Die Genehmigung bewahrt ein PDF der Abwägung unverändert mit seinem SHA-256-Fingerabdruck auf."
+
+msgid "Say who would lose what: the organisation, its customers, a third party."
+msgstr "Sagen Sie, wer was verlieren würde: die Organisation, ihre Kunden, ein Dritter."
+
+msgid "The approved version could not be saved as a document."
+msgstr "Die genehmigte Version konnte nicht als Dokument gespeichert werden."
+
+msgid "The interest must be lawful, clearly stated, real and present. A public authority cannot rely on this legal basis for its own public tasks."
+msgstr "Das Interesse muss rechtmäßig, klar benannt, tatsächlich und gegenwärtig sein. Eine Behörde kann sich für ihre eigenen öffentlichen Aufgaben nicht auf diese Rechtsgrundlage stützen."
+
+msgid "The processing activity has changed since the approval: %s. Check that the assessment is still valid, then approve it again."
+msgstr "Die Verarbeitungstätigkeit hat sich seit der Genehmigung geändert: %s. Prüfen Sie, ob die Abwägung noch gültig ist, und genehmigen Sie sie erneut."
+
+msgid "The record mentions employees: they are in a relationship of dependence with their employer."
+msgstr "Der Eintrag nennt Beschäftigte: Sie stehen in einem Abhängigkeitsverhältnis zu ihrem Arbeitgeber."
+
+msgid "The record mentions minors: their interests weigh more in the balance."
+msgstr "Der Eintrag nennt Minderjährige: Ihre Interessen wiegen in der Abwägung schwerer."
+
+msgid "The record mentions sensitive data: a legal basis is not enough, a condition of article 9 or 10 of the GDPR is needed too."
+msgstr "Der Eintrag nennt sensible Daten: Eine Rechtsgrundlage reicht nicht aus, es ist auch eine Bedingung nach Artikel 9 oder 10 der DSGVO nötig."
+
+msgid "The right to object must be easy to use and brought to their attention at the latest at the first contact."
+msgstr "Das Widerspruchsrecht muss einfach auszuüben sein und spätestens beim ersten Kontakt mitgeteilt werden."
+
+msgid "Think of refusal of a service, surveillance, discrimination, loss of control, vulnerable people."
+msgstr "Denken Sie an Verweigerung einer Leistung, Überwachung, Diskriminierung, Kontrollverlust, schutzbedürftige Personen."
+
+msgid "This assessment cannot be approved yet, missing: %s"
+msgstr "Diese Abwägung kann noch nicht genehmigt werden, es fehlt: %s"
+
+msgid "This assessment is approved: reopen it to change it."
+msgstr "Diese Abwägung ist genehmigt: Öffnen Sie sie erneut, um sie zu ändern."
+
+msgid "This processing activity does not need this assessment any more."
+msgstr "Diese Verarbeitungstätigkeit benötigt diese Abwägung nicht mehr."
+
+msgid "This processing activity has ended or relies on another legal basis: the assessment is kept for the record."
+msgstr "Diese Verarbeitungstätigkeit ist beendet oder stützt sich auf eine andere Rechtsgrundlage: Die Abwägung wird zur Dokumentation aufbewahrt."
+
+msgid "To go further:"
+msgstr "Weiterführende Informationen:"
+
+msgid "Useful is not enough: if a less intrusive way reaches the same goal as effectively, the processing is not necessary."
+msgstr "Nützlich reicht nicht: Erreicht ein weniger einschneidender Weg dasselbe Ziel ebenso wirksam, ist die Verarbeitung nicht erforderlich."
+
+msgid "Weigh your interest against the interests, rights and freedoms of the people, from their point of view."
+msgstr "Wägen Sie Ihr Interesse gegen die Interessen, Rechte und Freiheiten der Personen aus deren Sicht ab."
+
+msgid "What effects can it have on them, how serious and how likely?"
+msgstr "Welche Auswirkungen kann sie auf sie haben, wie schwer und wie wahrscheinlich?"
+
+msgid "What would happen without this processing?"
+msgstr "Was würde ohne diese Verarbeitung geschehen?"
+
+msgid "What you do beyond what the GDPR already requires: pseudonymisation, shorter retention, objection without giving a reason..."
+msgstr "Was Sie über die Pflichten der DSGVO hinaus tun: Pseudonymisierung, kürzere Aufbewahrung, Widerspruch ohne Begründung..."
+
+msgid "Which less intrusive ways did you consider, and why not use them?"
+msgstr "Welche weniger einschneidenden Wege haben Sie geprüft, und warum nutzen Sie diese nicht?"
+
+msgid "Which precise interest do you, or a third party, pursue?"
+msgstr "Welches genaue Interesse verfolgen Sie oder ein Dritter?"
+
+msgid "Why are the data, the duration and the recipients kept to the minimum?"
+msgstr "Warum sind Daten, Dauer und Empfänger auf das Minimum beschränkt?"
+
+msgid "Why is this interest lawful, and why does it exist today?"
+msgstr "Warum ist dieses Interesse rechtmäßig, und warum besteht es heute?"
+
+msgid "Would these people reasonably expect this processing?"
+msgstr "Würden diese Personen diese Verarbeitung vernünftigerweise erwarten?"
+
+msgid "Your decision: nothing is computed from the answers."
+msgstr "Ihre Entscheidung: Aus den Antworten wird nichts berechnet."
+
+msgid "Your organisation is only a processor here: this assessment is the task of the controller."
+msgstr "Ihre Organisation ist hier nur Auftragsverarbeiter: Diese Abwägung ist Aufgabe des Verantwortlichen."
+
+msgid "Your relationship with them, how the data were collected. Informing them is not enough to make it expected."
+msgstr "Ihre Beziehung zu ihnen, die Art der Datenerhebung. Eine Information allein macht die Verarbeitung nicht erwartbar."

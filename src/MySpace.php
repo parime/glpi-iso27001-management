@@ -166,6 +166,10 @@ class MySpace extends CommonGLPI
             'rating_approval'      => [__('Risk rating change to validate', 'grcmanager'), 'ti-scale'],
             // Issue #1868 : jalon de sécurité d'un projet prêt à être visé.
             'project_signoff'      => [__('Security gate of a project to sign off', 'grcmanager'), 'ti-shield-lock'],
+            // Issue #1898 : analyse d'intérêt légitime à faire, à refaire, ou avis du DPO attendu.
+            'legitimate_interest'  => [
+                __('Legitimate interest assessment to complete', 'grcmanager'), 'ti-scale-outline',
+            ],
             'data_subject_request' => [__('Data subject request', 'grcmanager'), 'ti-user-shield'],
             'audit'                => [__('Audit', 'grcmanager'), 'ti-clipboard-check'],
             'evidence_request'     => [__('Audit evidence to provide', 'grcmanager'), 'ti-file-upload'],

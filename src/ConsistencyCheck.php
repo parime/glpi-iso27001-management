@@ -25,6 +25,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
 use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
+use GlpiPlugin\Grcmanager\Services\Privacy\LegitimateInterestRules;
 use Html;
 use Session;
 
@@ -360,6 +361,22 @@ class ConsistencyCheck extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'processing_lia_missing'               => [
+                'label' => __('Legitimate interests without a valid approved assessment', 'grcmanager'),
+                'fix'   => __(
+                    'Open the processing activity, "Legitimate interest assessment" tab: answer the three steps '
+                        . 'and have the assessment approved, or choose another legal basis.',
+                    'grcmanager'
+                ),
+            ],
+            'processing_lia_outdated'              => [
+                'label' => __('Legitimate interest assessments older than the processing activity', 'grcmanager'),
+                'fix'   => __(
+                    'Reopen the assessment, check it against the changes made to the processing activity, then '
+                        . 'approve it again.',
+                    'grcmanager'
+                ),
+            ],
             'obligation_review_overdue'            => [
                 'label' => (int) $t('obligation_review_overdue') > 0
                     ? sprintf(
@@ -666,6 +683,12 @@ class ConsistencyCheck extends CommonGLPI
             'supplier_risk_review_overdue'         => self::supplierRisks($today, $number),
             'business_process_without_rto'         => self::businessProcesses(),
             'processing_dpia_pending'              => self::processingActivities(),
+            'processing_lia_missing'               => self::legitimateInterests([
+                LegitimateInterestRules::GAP_MISSING, LegitimateInterestRules::GAP_NOT_VALID,
+            ]),
+            'processing_lia_outdated'              => self::legitimateInterests([
+                LegitimateInterestRules::GAP_OUTDATED,
+            ]),
             'obligation_review_overdue'            => self::obligations($today, $number),
             'access_review_overdue'                => self::accessReviews($today, $number),
             'asset_end_of_life'                    => self::endOfLifeAssets($today),
@@ -1362,6 +1385,56 @@ class ConsistencyCheck extends CommonGLPI
      */
     private static function processingActivities(): ?array
     {
+        $rows = self::processingRows();
+
+        return $rows === null ? null : self::collect(
+            ProcessingActivity::class,
+            $rows,
+            static fn (array $a): bool => true,
+            static fn (array $a): ?string => ConsistencyRules::dpiaPending($a)
+                ? __('DPIA required, not done', 'grcmanager')
+                : null,
+            static fn (array $a): string => (string) $a['name']
+        );
+    }
+
+    /**
+     * Issue #1898 : traitements fondés sur l'intérêt légitime qui présentent un des écarts demandés.
+     *
+     * @param list<string> $wanted
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function legitimateInterests(array $wanted): ?array
+    {
+        $rows = self::processingRows();
+        if ($rows === null) {
+            return null;
+        }
+        $labels = LegitimateInterest::getGapLabels();
+        $rows = array_values(array_filter($rows, LegitimateInterestRules::isConcerned(...)));
+        $assessments = LegitimateInterest::rowsFor(array_map('intval', array_column($rows, 'id')));
+
+        return self::collect(
+            ProcessingActivity::class,
+            $rows,
+            static fn (array $a): bool => true,
+            static function (array $a) use ($wanted, $labels, $assessments): ?string {
+                $gaps = LegitimateInterestRules::gaps($a, $assessments[(int) $a['id']] ?? null);
+                $found = array_values(array_intersect($gaps, $wanted));
+
+                return $found === [] ? null : $labels[$found[0]];
+            },
+            static fn (array $a): string => (string) $a['name']
+        );
+    }
+
+    /**
+     * Fiches du registre des traitements en cours, dans les entités de la session ; null sans le droit.
+     *
+     * @return list<array<string, mixed>>|null
+     */
+    private static function processingRows(): ?array
+    {
         global $DB;
 
         if (!ProcessingActivity::canView()) {
@@ -1369,20 +1442,12 @@ class ConsistencyCheck extends CommonGLPI
         }
         $table = ProcessingActivity::getTable();
 
-        return self::collect(
-            ProcessingActivity::class,
-            $DB->request([
-                'FROM'  => $table,
-                'WHERE' => ["$table.is_deleted" => 0, 'NOT' => ["$table.status" => 'archived']]
-                    + getEntitiesRestrictCriteria($table, '', '', true),
-                'ORDER' => 'name',
-            ]),
-            static fn (array $a): bool => true,
-            static fn (array $a): ?string => ConsistencyRules::dpiaPending($a)
-                ? __('DPIA required, not done', 'grcmanager')
-                : null,
-            static fn (array $a): string => (string) $a['name']
-        );
+        return array_values(iterator_to_array($DB->request([
+            'FROM'  => $table,
+            'WHERE' => ["$table.is_deleted" => 0, 'NOT' => ["$table.status" => 'archived']]
+                + getEntitiesRestrictCriteria($table, '', '', true),
+            'ORDER' => 'name',
+        ])));
     }
 
     /**
