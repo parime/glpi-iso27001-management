@@ -39,11 +39,7 @@ final class Iso27035Feature implements
             PluginGrcmanagerSecurityIncident::class => [
                 Iso27035Requirement::class => [
                     'after' => Playbook::class,
-                    // Sans le droit de lire tous les incidents, le registre reste ouvert depuis Référentiels.
-                    'right' => [
-                        PluginGrcmanagerSecurityIncident::RIGHTNAME,
-                        PluginGrcmanagerSecurityIncident::READALL,
-                    ],
+                    // Montré dès que la page s'ouvre ; les chiffres d'incidents ont leur propre contrôle de droit.
                 ],
             ],
         ];
