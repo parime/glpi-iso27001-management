@@ -9,4 +9,7 @@
   RGPD, DORA, CRA, AI Act), alertes déjà envoyées, classement DORA « majeur », fournisseur d'IA
   injoignable et identifiant externe. La description, la gravité, le risque lié, les autres régimes
   auxquels l'incident est soumis et la marque « exercice » sont gardés. Un incident clos peut toujours
-  être dupliqué. Les références déjà en double ne sont pas modifiées.
+  être dupliqué. Les références déjà en double ne sont pas modifiées : le compte rendu de mise à jour les
+  signale, avec le numéro des incidents.
+- **Canal d'équipe** (issue #1947) : règles d'exclusion renforcées. La copie d'un incident suit celles de
+  son original.

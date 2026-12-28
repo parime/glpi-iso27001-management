@@ -90,7 +90,7 @@ final class McpTables implements FeatureTables
     }
 
     /**
-     * Journal d'audit, jamais purgé : clé pour y lire la provenance des fiches (McpAlertOrigin) sans le
+     * Journal d'audit, jamais purgé : clé pour y lire la provenance des fiches (RestrictedOrigin) sans le
      * parcourir en entier. Une installation neuve la reçoit avec la table (Installer).
      */
     public static function migrate(Migration $migration): void
