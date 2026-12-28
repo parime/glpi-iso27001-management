@@ -17,8 +17,10 @@ CONFIG_CRIT=403
 case $ROLE in
   none|general) SEE_CRIT=non; READ_CRIT=403 ;;
   limited) EDIT_CRIT=302 ;;
-  admin) EDIT_CRIT=302; EDIT_CRIT_B=302; READ_CRIT_B=200; CONFIG_CRIT=302 ;;
+  admin) EDIT_CRIT=302; EDIT_CRIT_B=302; READ_CRIT_B=200 ;;
 esac
+# Reglages du plugin : droit de modifier la configuration (plugin_grcmanager), comme les autres blocs.
+case $ROLE in limited|general|admin) CONFIG_CRIT=302 ;; esac
 crit_tab=$(tab Supplier "$CRIT_TAB" "$(id supplier_criticality_A)")
 contains "criticite : cadre de l'onglet Securite" 'id="grc-supplier-criticality"' $SEE_CRIT "$crit_tab"
 contains "criticite : motif de la surcharge de A" "Motif criticite A" $SEE_CRIT "$crit_tab"

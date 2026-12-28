@@ -133,8 +133,6 @@ final class SupplierCriticalityBlock extends ConfigBlock
                 ERROR
             );
         }
-        Html::back();
-
-        return true;
+        Html::back(); // never : redirige vers l'onglet
     }
 }
