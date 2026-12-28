@@ -47,6 +47,8 @@ final class StandardRights
     public const ISO45001 = 'plugin_grcmanager_std_iso45001';
     /** Issue #1812 : management de l'énergie (ISO 50001). */
     public const ISO50001 = 'plugin_grcmanager_std_iso50001';
+    /** Issue #1880 : management de la conformité (ISO 37301). */
+    public const ISO37301 = 'plugin_grcmanager_std_iso37301';
     public const TAPA = 'plugin_grcmanager_std_tapa';
 
     /** Droit de périmètre de chaque norme, dans l'ordre de StandardRules::KNOWN. */
@@ -56,6 +58,7 @@ final class StandardRights
         StandardRules::ISO14001 => self::ISO14001,
         StandardRules::ISO50001 => self::ISO50001,
         StandardRules::ISO45001 => self::ISO45001,
+        StandardRules::ISO37301 => self::ISO37301,
         StandardRules::TAPA     => self::TAPA,
         StandardRules::GDPR     => Installer::GDPR_RIGHT,
     ];
@@ -81,7 +84,10 @@ final class StandardRights
      */
     public static function names(): array
     {
-        return [self::ISO27001, self::ISO9001, self::ISO14001, self::ISO45001, self::TAPA, self::ISO50001];
+        return [
+            self::ISO27001, self::ISO9001, self::ISO14001, self::ISO45001, self::TAPA, self::ISO50001,
+            self::ISO37301,
+        ];
     }
 
     /**

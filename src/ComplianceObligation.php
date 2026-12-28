@@ -75,6 +75,9 @@ class ComplianceObligation extends ComplianceObligationBase
      */
     public const REVIEW_DUE_EVENT = 'review_due';
 
+    /** Issue #1880 : mesure de la SoA qui répond à l'obligation (0 : aucune). */
+    private const CONTROL_FIELD = 'plugin_grcmanager_controls_id';
+
     /**
      * Issue #1506 : une obligation supprimée ne rend plus significatif l'aspect environnemental qui la
      * citait ; puis les rattachements aux normes (StandardFilteredTrait).
@@ -198,6 +201,33 @@ class ComplianceObligation extends ComplianceObligationBase
             );
         }
 
+        return $this->checkControl($input);
+    }
+
+    /**
+     * Issue #1880 : mesure associée. Ignorée sans l'accès à la déclaration d'applicabilité, et refusée
+     * (valeur précédente gardée) si elle n'est pas dans celle que suit l'entité de l'obligation.
+     *
+     * @param array<string, mixed> $input
+     * @return array<string, mixed>
+     */
+    private function checkControl(array $input): array
+    {
+        if (!array_key_exists(self::CONTROL_FIELD, $input)) {
+            return $input;
+        }
+        $controlId = max(0, (int) $input[self::CONTROL_FIELD]);
+        $entityId = (int) ($input['entities_id'] ?? $this->fields['entities_id'] ?? 0);
+        if (
+            !Control::canView()
+            || ($controlId > 0 && !in_array($controlId, EntityPerimeter::controlIdsByCode($entityId), true))
+        ) {
+            unset($input[self::CONTROL_FIELD]);
+
+            return $input;
+        }
+        $input[self::CONTROL_FIELD] = $controlId;
+
         return $input;
     }
 
@@ -296,6 +326,24 @@ class ComplianceObligation extends ComplianceObligationBase
             'itemtype' => self::class,
         ];
 
+        // Issue #1880 : contrôle associé, en texte libre et par une mesure de la SoA.
+        $tab[] = [
+            'id'       => 10,
+            'table'    => $this->getTable(),
+            'field'    => 'compliance_control',
+            'name'     => __('Compliance control in place', 'grcmanager'),
+            'datatype' => 'text',
+        ];
+
+        $tab[] = [
+            'id'            => 11,
+            'table'         => $this->getTable(),
+            'field'         => self::CONTROL_FIELD,
+            'name'          => __('Linked control', 'grcmanager'),
+            'datatype'      => 'specific',
+            'massiveaction' => false,
+        ];
+
         // Issue #536, lot 3 : entité de l'élément et visibilité dans les sous-entités.
         foreach (EntityPerimeter::searchOptions(self::getTable()) as $option) {
             $tab[] = $option;
@@ -322,6 +370,9 @@ class ComplianceObligation extends ComplianceObligationBase
 
             case 'plugin_grcmanager_risks_id':
                 return self::riskLink((int) ($values[$field] ?? 0));
+
+            case self::CONTROL_FIELD:
+                return self::controlLink((int) ($values[$field] ?? 0));
         }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
@@ -397,6 +448,72 @@ class ComplianceObligation extends ComplianceObligationBase
         return Fragment::link($risk->getFormURLWithID($riskId), (string) $risk->fields['title']);
     }
 
+    /**
+     * Issue #1880 : obligations lisibles par la session auxquelles il manque quelque chose
+     * (ComplianceObligationRules::gaps()), et nombre total d'obligations lisibles.
+     *
+     * @return array{total: int, rows: list<array{title: string, url: string, gaps: list<string>}>}
+     */
+    public static function withGaps(): array
+    {
+        global $DB;
+
+        $table = self::getTable();
+        $criteria = EntityPerimeter::criteria($table);
+        $criteria[] = ItemStandard::criteria(self::class, $table);
+        $withRisk = (bool) Risk::canView();
+        $rows = [];
+        $total = 0;
+        foreach ($DB->request(['FROM' => $table, 'WHERE' => $criteria, 'ORDER' => ['title', 'id']]) as $row) {
+            $total++;
+            $gaps = ComplianceObligationRules::gaps($row, $withRisk);
+            if ($gaps !== []) {
+                $rows[] = [
+                    'title' => (string) $row['title'],
+                    'url'   => self::getFormURLWithID((int) $row['id']),
+                    'gaps'  => $gaps,
+                ];
+            }
+        }
+
+        return ['total' => $total, 'rows' => $rows];
+    }
+
+    /** Issue #1880 : lien vers la mesure associée, vide sans l'accès à la mesure. */
+    private static function controlLink(int $controlId): string
+    {
+        $control = new Control();
+        if ($controlId <= 0 || !Control::canView() || !$control->getFromDB($controlId) || !$control->canViewItem()) {
+            return '';
+        }
+
+        $name = self::controlName((string) $control->fields['code']);
+
+        return Fragment::link(Control::getFormURLWithID($controlId), $name);
+    }
+
+    private static function controlName(string $code): string
+    {
+        return $code . ' ' . Control::getControlTitle($code);
+    }
+
+    /**
+     * Issue #1880 : mesures proposées, celles de la SoA que suit l'entité de l'obligation.
+     *
+     * @return array<int, string>
+     */
+    private function controlChoices(): array
+    {
+        $choices = [0 => Dropdown::EMPTY_VALUE];
+        $entityId = $this->isNewItem()
+            ? EntityPerimeter::activeEntity() : (int) ($this->fields['entities_id'] ?? 0);
+        foreach (EntityPerimeter::controlIdsByCode($entityId) as $code => $id) {
+            $choices[$id] = self::controlName((string) $code);
+        }
+
+        return $choices;
+    }
+
     public function showForm($ID, array $options = []): bool
     {
         global $DB;
@@ -430,6 +547,8 @@ class ComplianceObligation extends ComplianceObligationBase
             'statuses'       => self::getComplianceStatuses(),
             'risks'          => $riskTitles,
             'can_view_risks' => $canViewRisks,
+            // Issue #1880 : sans l'accès à la SoA, le champ est absent et le lien existant est conservé.
+            'controls'       => Control::canView() ? $this->controlChoices() : [],
             'default_type'   => ComplianceObligationRules::DEFAULT_TYPE,
             'default_status' => ComplianceObligationRules::DEFAULT_STATUS,
         ]);

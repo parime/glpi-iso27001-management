@@ -1,0 +1,44 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1880 : exigences d'ISO 37301 : obligations de conformité à compléter (registre existant, si la
+   session peut le lire), puis les exigences évaluées (gabarit commun aux normes suivies). #}
+{% if obligations is not null %}
+   <section class="card mb-3" id="grc-compliance-obligations" aria-labelledby="grc-compliance-obligations-title">
+      <div class="card-header">
+         <h3 class="card-title" id="grc-compliance-obligations-title"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Compliance obligations', 'grcmanager') }}</h3>
+         <div class="card-actions">
+            <a class="btn btn-sm btn-outline-secondary" href="{{ obligations.list_url }}">{{ __('Open the obligations register', 'grcmanager') }}</a>
+         </div>
+      </div>
+      <div class="card-body">
+         {% if obligations.total == 0 %}
+            <p class="mb-0">{{ __('No obligation recorded yet: start with the laws, contracts and commitments that apply to your activities.', 'grcmanager') }}</p>
+         {% elseif obligations.gap_count == 0 %}
+            <p class="mb-0"><i class="ti ti-circle-check text-success me-1" aria-hidden="true"></i>{{ __('All the recorded obligations are compliant and complete.', 'grcmanager') }}</p>
+         {% else %}
+            <p>{{ __('%1$d of %2$d obligations are not compliant or lack information:', 'grcmanager')|format(obligations.gap_count, obligations.total) }}</p>
+            <ul class="list-unstyled mb-0">
+               {% for obligation in obligations.rows %}
+                  <li class="mb-1">
+                     <a class="text-decoration-underline me-1" href="{{ obligation.url }}">{{ obligation.title }}</a>
+                     {% for gap in obligation.gaps %}<span class="badge {{ gap == 'non_compliant' ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }} me-1">{{ obligations.labels[gap] }}</span>{% endfor %}
+                  </li>
+               {% endfor %}
+            </ul>
+         {% endif %}
+      </div>
+   </section>
+{% endif %}
+{{ include('@grcmanager/standard_requirements.html.twig') }}
