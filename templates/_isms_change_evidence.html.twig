@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1864 : cadre de preuve de l'exigence 6.3 (planification des modifications), dans les entités de
+   la personne. Reçoit « evidence » (IsmsChange::evidence()), affiché par la fiche de l'exigence. #}
+<div id="grc-isms-change-evidence">
+   <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-arrows-exchange me-1" aria-hidden="true"></i>{{ __('Changes: %d', 'grcmanager')|format(evidence.total) }}</span>
+   <span class="badge bg-info-subtle text-info-emphasis me-1"><i class="ti ti-progress me-1" aria-hidden="true"></i>{{ __('In progress: %d', 'grcmanager')|format(evidence.open) }}</span>
+   <span class="badge {{ evidence.overdue > 0 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-calendar-due me-1" aria-hidden="true"></i>{{ __('Overdue: %d', 'grcmanager')|format(evidence.overdue) }}</span>
+   <span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-flag-check me-1" aria-hidden="true"></i>{{ __('Done: %d', 'grcmanager')|format(evidence.done) }}</span>
+   {% if evidence.complete_rate is not null %}<span class="badge {{ evidence.complete_rate < 100 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }} me-1"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Done with a complete impact analysis: %d%%', 'grcmanager')|format(evidence.complete_rate) }}</span>{% endif %}
+   <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-rosette-discount-check me-1" aria-hidden="true"></i>{{ __('Reviewed after implementation: %d', 'grcmanager')|format(evidence.reviewed) }}</span>
+   <span class="small text-muted me-2">{{ __('Last 12 months, computed on %s', 'grcmanager')|format(evidence.date) }}</span>
+   <a href="{{ evidence.url }}">{{ __('View the details', 'grcmanager') }}</a>
+</div>

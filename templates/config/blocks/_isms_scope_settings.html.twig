@@ -1,0 +1,41 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1863 : réglages du périmètre du SMSI (IsmsScopeBlock). #}
+{% set s = isms_scope_settings %}
+<div class="card mb-3" id="grc-isms-scope-config">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-focus-2 me-1"></i>{{ __('ISMS scope', 'grcmanager') }}</h2>
+    <p class="text-muted">{{ __('Review frequency of the ISMS scope and approvers proposed by default when a new version is sent to management. The scope itself is written in Governance, ISMS organisation, Requirements and scope.', 'grcmanager') }}</p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label" for="grc-isms-scope-months">{{ __('Review frequency (months)', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-isms-scope-months" name="isms_scope_review_months" min="{{ s.min }}" max="{{ s.max }}" value="{{ s.months }}" {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-text">{{ __('A reminder appears in "My GRC space" 30 days before the review date.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">{{ __('Approvers proposed by default', 'grcmanager') }}</label>
+          {{ isms_scope_approver_dropdown|raw }}
+        </div>
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex gap-2 mt-2">
+          <button type="submit" name="update_isms_scope_config" value="1" class="btn btn-primary">{{ __('Save') }}</button>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
