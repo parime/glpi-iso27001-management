@@ -47,7 +47,7 @@
                         <td>{{ row.channel }}</td>
                         <td>{{ row.sender ?: '-' }}</td>
                         {% if multi %}<td>{{ row.entity }}</td>{% endif %}
-                        <td>{{ row.badge|raw }}</td>
+                        <td>{{ include('@grcmanager/_isms_communication_state.html.twig', {'state': row.state}, with_context = false) }}</td>
                      </tr>
                   {% endfor %}
                </tbody>

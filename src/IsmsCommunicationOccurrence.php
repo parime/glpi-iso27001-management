@@ -28,8 +28,6 @@ use GlpiPlugin\Grcmanager\Compat\Base\IsmsCommunicationOccurrenceBase;
 use GlpiPlugin\Grcmanager\Install\IsmsCommunicationTables;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsCommunicationConfig as Settings;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsCommunicationRules as Rules;
-use GlpiPlugin\Grcmanager\Services\Ui\Badge;
-use Html;
 use Log;
 use Session;
 
@@ -102,17 +100,17 @@ class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
         ];
     }
 
-    /** @param array<string, mixed> $row */
-    public static function stateBadge(array $row, string $today): string
+    /**
+     * État affiché : libellé, couleur et icône (badge rendu par le gabarit).
+     *
+     * @param array<string, mixed> $row
+     * @return array{label: string, color: string, icon: string}
+     */
+    private static function stateInfo(array $row, string $today): array
     {
         $state = Rules::state($row, $today);
-        $style = Rules::stateStyle($state);
 
-        return Badge::html(
-            sprintf('bg-%1$s-subtle text-%1$s-emphasis', $style['color']),
-            $style['icon'],
-            self::stateLabels()[$state]
-        );
+        return ['label' => self::stateLabels()[$state]] + Rules::stateStyle($state);
     }
 
     // ------------------------------------------------------------------
@@ -476,7 +474,7 @@ class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
             'topic'   => (string) $row['topic'],
             'due'     => (string) $row['date_due'],
             'done'    => (string) ($row['date_done'] ?? ''),
-            'badge'   => self::stateBadge($row, $today),
+            'state'   => self::stateInfo($row, $today),
             'open'    => $row['status'] === Rules::STATUS_OPEN,
             'manual'  => (bool) $row['is_manual'],
             'comment' => (string) ($row['comment'] ?? ''),

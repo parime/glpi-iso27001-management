@@ -19,7 +19,7 @@
    <div class="card mb-3">
       <div class="card-header d-flex flex-wrap align-items-center gap-2">
          <h2 class="card-title mb-0"><i class="ti ti-speakerphone me-1" aria-hidden="true"></i>{{ row.topic }}</h2>
-         {{ row.badge|raw }}
+         {{ include('@grcmanager/_isms_communication_state.html.twig', {'state': row.state}, with_context = false) }}
          <span class="ms-auto d-flex flex-wrap gap-3">
             {% if plan_url %}<a href="{{ plan_url }}"><i class="ti ti-file-description me-1" aria-hidden="true"></i>{{ __('Open the communication in the plan', 'grcmanager') }}</a>{% endif %}
             <a href="{{ space_url }}"><i class="ti ti-user-check me-1" aria-hidden="true"></i>{{ __('My GRC space', 'grcmanager') }}</a>

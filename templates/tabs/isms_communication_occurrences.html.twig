@@ -43,7 +43,7 @@
                {% for row in rows %}
                   <tr>
                      <td>{{ row.due|formatted_date }}{% if row.manual %} <span class="text-muted small">({{ __('outside the rhythm', 'grcmanager') }})</span>{% endif %}</td>
-                     <td>{{ row.badge|raw }}</td>
+                     <td>{{ include('@grcmanager/_isms_communication_state.html.twig', {'state': row.state}, with_context = false) }}</td>
                      <td>{{ row.done ? row.done|formatted_date : '-' }}</td>
                      <td>{{ row.closer ?: '-' }}</td>
                      <td>{% for document in row.documents %}<div><a href="{{ document.url }}"><i class="ti ti-paperclip me-1" aria-hidden="true"></i>{{ document.name }}</a></div>{% else %}-{% endfor %}</td>
