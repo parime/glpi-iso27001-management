@@ -23,7 +23,7 @@
    <form method="post" action="{{ action }}">
       <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       {% for group, group_label in groups %}
-      <h3 class="mt-3 mb-2">{{ group_label }}</h3>
+      <h3 class="mt-3 mb-2" id="grc-risk-group-{{ group }}">{{ group_label }}</h3>
       {% if group == 'infrastructure' %}
          <div class="alert alert-info">
             <i class="ti ti-info-circle me-1"></i>{{ __('These risks recur from one infrastructure to another and can be spotted on a simple network diagram. Read the questions for each one and tick those that apply to you: they are added to the register with the "Identified" status and their Annex A controls, to be assessed like the others. Nothing is rated for you.', 'grcmanager') }}

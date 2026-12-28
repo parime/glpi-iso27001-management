@@ -122,6 +122,8 @@ final class StandardRightsTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(READ, $this->rightOf($profiles['none'], StandardRights::ISO9001));
         $others = [StandardRights::ISO9001, StandardRights::ISO14001, StandardRights::TAPA, StandardRights::ISO50001];
         $others[] = StandardRights::ISO37301;
+        $others[] = StandardRights::ISO37001;
+        $others[] = StandardRights::SAPIN2;
         foreach ($others as $right) {
             $this->assertSame(0, $this->rightOf($profiles['common'], $right), $right);
         }

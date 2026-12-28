@@ -104,6 +104,8 @@ final class DefaultCompetences
             StandardRules::ISO50001,
             // Issue #1880 : management de la conformité.
             StandardRules::ISO37301,
+            // Issue #1881 : management anticorruption.
+            StandardRules::ISO37001,
         ],
     ];
 
