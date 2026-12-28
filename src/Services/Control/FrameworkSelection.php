@@ -127,6 +127,12 @@ final class FrameworkSelection
     public const ISO27035 = 'iso27035';
 
     /**
+     * Issue #1879 : équipements radio (directive RED, EN 18031), évalués par produit du registre du CRA
+     * (RedAssessment) ; actif seulement avec le CRA.
+     */
+    public const EN18031 = 'en18031';
+
+    /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
      * installation existante ne les voit pas apparaître d'office).
      */
@@ -135,7 +141,7 @@ final class FrameworkSelection
         self::HDS, self::TISAX, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::ISO27035,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::SECNUMCLOUD, self::BSI_C5, self::ENS_ES, self::CARE, self::II901, self::ISO27036,
+        self::SECNUMCLOUD, self::BSI_C5, self::ENS_ES, self::CARE, self::II901, self::ISO27036, self::EN18031,
     ];
 
     /**
@@ -178,6 +184,7 @@ final class FrameworkSelection
         self::BSI_C5       => 'BSI C5:2026',
         self::II901        => 'II 901 (Diffusion Restreinte)',
         self::ISO27036     => 'ISO/IEC 27036-2:2022',
+        self::EN18031      => 'EN 18031:2024 (RED)',
     ];
 
     /**
