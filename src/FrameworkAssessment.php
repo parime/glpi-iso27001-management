@@ -253,6 +253,17 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($cra);
         }
 
+        // Issue #1875 : réponses CAIQ de l'entité, question par question.
+        $caiqDocuments = CcmAnswer::canView() ? self::documentValidities(CcmAnswer::class) : [];
+        $caiq = CcmRegister::assessmentMeasures(static fn (int $id): string
+            => FrameworkAssessmentRules::evidenceStatus($caiqDocuments[$id] ?? [], $today));
+        if ($caiq !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::CSA_CCM]] = [
+                'key'   => FrameworkSelection::CSA_CCM,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($caiq);
+        }
+
         return $builtin + $custom;
     }
 
@@ -571,6 +582,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();
+        }
+        if ($key === FrameworkSelection::CSA_CCM) {
+            return CcmAnswer::getSearchURL();
         }
         // Référentiel intégré : sa carte sur la page Référentiels (catalogue et correspondance).
         $cards = [

@@ -608,6 +608,11 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   [Licence Ouverte / Open Licence (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
   La traduction anglaise et la correspondance avec l'Annexe A sont indicatives et établies par
   ce projet ; ce projet n'est ni affilié à l'ANSSI ni approuvé par elle.
+- **CSA Cloud Controls Matrix (CCM) et CAIQ** : documents protégés par le droit d'auteur (© Cloud Security
+  Alliance), dont la version gratuite est réservée à la référence interne et ne peut être ni modifiée ni
+  redistribuée ([FAQ de licence](https://cloudsecurityalliance.org/artifacts/ccm-aicm-licensing-faq)).
+  Aucun numéro ni texte n'est livré : l'utilisateur importe son propre fichier officiel et vérifie qu'il a
+  le droit de l'utiliser. Ce projet n'est ni affilié à la Cloud Security Alliance ni approuvé par elle.
 - **ISO/IEC 27090:2026** (sécurité des systèmes d'IA) : document protégé par le droit d'auteur
   (© ISO/IEC 2026). Seuls ses numéros de section sont repris ; l'objet de chaque section, les
   risques types d'IA et la correspondance avec l'Annexe A ISO 27001 sont rédigés par ce projet,

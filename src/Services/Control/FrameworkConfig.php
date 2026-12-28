@@ -320,6 +320,13 @@ final class FrameworkConfig
                     . 'laws. Requires ISO 27001. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1875 : questions importées par l'utilisateur, réponses par entité.
+            FrameworkSelection::CSA_CCM      => __(
+                'Cloud services: your answers to the CAIQ questionnaire of the Cloud Security Alliance and who does '
+                    . 'what between provider and customer. GRC does not ship the questions: you import the official '
+                    . 'file below. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

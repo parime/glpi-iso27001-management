@@ -362,6 +362,10 @@
     rows: iso20000_evidence, period: iso20000_period, periods: iso20000_periods,
   }) }}
 {% endif %}
+{# Issue #1875 : CCM / CAIQ de la Cloud Security Alliance. #}
+{% if ccm is not null %}
+  {{ include('@grcmanager/referentiels_ccm_card.html.twig', {card: ccm}, with_context: false) }}
+{% endif %}
 {% if pci_dss is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'pci-dss', groups: pci_dss, source: pci_dss_source, source_label: 'pcisecuritystandards.org',

@@ -200,6 +200,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #1809 : preuves d'un produit du Cyber Resilience Act (analyse de risque, tests, politique).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CraProduct::class;
+    // Issue #1875 : preuves d'une réponse CAIQ.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CcmAnswer::class;
     // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
     // Issue #547 : dossier d'homologation figé, décision signée sur papier, pièces du dossier.

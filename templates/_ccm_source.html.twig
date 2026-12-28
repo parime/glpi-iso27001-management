@@ -1,0 +1,20 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1875 : origine et droits des textes de la CCM affichés. Variable : source (CcmRegister::source()). #}
+<span lang="en">© Cloud Security Alliance.</span>
+{% if source.name %}{{ __('Text read from the file you imported: %1$s, version %2$s.', 'grcmanager')|format(source.name, source.version ?: '-') }}{% endif %}
+{{ __('GRC ships no part of the CCM or the CAIQ. Their free version is for internal reference only and must not be modified or redistributed; other uses need a licence.', 'grcmanager') }}
+<a href="{{ source.licence_url }}" class="text-decoration-underline" target="_blank" rel="noopener noreferrer">{{ __('Licensing FAQ of the CSA', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
+<a href="{{ source.matrix_url }}" class="text-decoration-underline" target="_blank" rel="noopener noreferrer">{{ __('Official CCM and CAIQ', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>

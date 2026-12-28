@@ -24,6 +24,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cra', true);
 // Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).
 \Config::setConfigurationValues('plugin:grcmanager', ['supplier_report_enabled' => 1]);
+// Issue #1875 : même chose pour les réponses CAIQ (setup.d/1875-csa-ccm.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('csa_ccm', true);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
 Sections::reset();
 

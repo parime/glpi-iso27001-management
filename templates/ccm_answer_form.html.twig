@@ -1,0 +1,51 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1875 : fiche d'une réponse CAIQ (CcmAnswer::showForm()). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+  {% set wide = {'full_width': true} %}
+  {% set question_html %}
+    <span class="badge bg-blue-subtle text-blue-emphasis">{{ code }}</span>
+    {% if question %}
+      <strong>{{ question.title }}</strong>
+      {% if question.question %}<div class="mt-1">{{ question.question }}</div>{% endif %}
+      {% if question.specification %}
+        <details class="mt-1"><summary>{{ __('Requirement of control %s', 'grcmanager')|format(question.control) }}</summary><div>{{ question.specification }}</div></details>
+      {% endif %}
+    {% else %}
+      <div class="mt-1">{{ __('This question is not in the imported file any more: your answer is kept but not counted.', 'grcmanager') }}</div>
+    {% endif %}
+    <div class="mt-1"><a href="{{ register_url }}" class="text-decoration-underline"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the register', 'grcmanager') }}</a></div>
+  {% endset %}
+  {{ fields.htmlField('', question_html, _n('Question', 'Questions', 1, 'grcmanager'), wide) }}
+  {{ fields.dropdownArrayField('answer', item.fields['answer'], answers, __('Answer', 'grcmanager')) }}
+  {{ fields.dropdownArrayField('ownership', item.fields['ownership'], ownerships, __('Who implements the measure', 'grcmanager')) }}
+  {{ fields.textareaField('implementation', item.fields['implementation'], __('Implementation or justification', 'grcmanager'), wide|merge({
+    'add_field_html': hints.hint(__('How the measure is met, or what is still missing. Required when the question does not apply.', 'grcmanager')),
+  })) }}
+  {{ fields.textareaField('customer_duties', item.fields['customer_duties'], __('What the customer must do', 'grcmanager'), wide|merge({
+    'add_field_html': hints.hint(__('Settings, accounts, checks left to the customer of your service.', 'grcmanager')),
+  })) }}
+  {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {'right': 'all'}) }}
+  {{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+  {{ fields.textareaField('comment', item.fields['comment'], __('Notes', 'grcmanager'), wide|merge({
+    'add_field_html': hints.hint(__('Internal notes, never exported. Attach your evidence in the Documents tab.', 'grcmanager')),
+  })) }}
+  {% set source_html %}<span class="text-muted small">{{ include('@grcmanager/_ccm_source.html.twig', {source: source}, with_context: false) }}</span>{% endset %}
+  {{ fields.htmlField('', source_html, __('Official reference', 'grcmanager'), wide) }}
+{% endblock %}

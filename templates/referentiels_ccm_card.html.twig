@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1875 : CCM / CAIQ sur la page Référentiels (CcmRegister::referentialCard()). #}
+<div class="card mb-3" id="grcmanager-ref-ccm">
+  <div class="card-header d-flex flex-wrap align-items-center gap-2">
+    <h2 class="card-title mb-0 me-auto"><i class="ti ti-cloud-lock me-1" aria-hidden="true"></i>CSA Cloud Controls Matrix (CCM), CAIQ</h2>
+    {% if card.questions and card.register_url %}
+      <a class="btn btn-primary btn-sm" href="{{ card.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the CAIQ answers', 'grcmanager') }}</a>
+    {% elseif card.config_url %}
+      <a class="btn btn-primary btn-sm" href="{{ card.config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('File and entities', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    {% if card.questions %}
+      {{ __('%1$d questions in %2$d domains, imported on %3$s.', 'grcmanager')|format(card.questions, card.domains, card.imported ?: '-') }}
+    {% else %}
+      {{ __('No CCM file has been chosen yet. For licence reasons GRC does not ship the questions: download the official file from the CSA, import it, then choose it in the configuration of the plugin.', 'grcmanager') }}
+    {% endif %}
+  </div>
+  <div class="card-footer text-muted small">{{ include('@grcmanager/_ccm_source.html.twig', {source: card.source}, with_context: false) }}</div>
+</div>
