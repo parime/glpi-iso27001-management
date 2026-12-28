@@ -6,6 +6,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Document;
 use Document_Item;
+use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\DataDisclosure;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
@@ -195,9 +196,15 @@ final class DataDisclosureTest extends GrcmanagerIntegrationTestCase
         $this->assertNotSame('', (new DataDisclosure())->getTabNameForItem($ticket));
         $this->assertNotNull(DataDisclosure::evidence('A.5.34'));
         $this->assertNull(DataDisclosure::evidence('A.5.1'));
+        $logged = static fn (): int => countElementsInTable(
+            AuditLog::getTable(),
+            AuditLog::criteria(AuditLog::filtersFrom([])) + ['itemtype' => DataDisclosure::class, 'items_id' => $id]
+        );
+        $this->assertGreaterThan(0, $logged(), 'Création tracée.');
 
         $_SESSION['glpiactiveprofile'][DataDisclosure::RIGHTNAME] = 0;
         $this->assertFalse(DataDisclosure::canView());
+        $this->assertSame(0, $logged(), 'Journal d\'audit : lignes masquées sans le droit.');
         $this->assertFalse((new DataDisclosure())->can($id, READ));
         $this->assertFalse(DataDisclosure::getMenuContent());
         $this->assertNull(DataDisclosure::evidence('A.5.34'), 'Pas même un nombre.');
