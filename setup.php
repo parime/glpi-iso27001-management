@@ -764,6 +764,10 @@ function plugin_init_grcmanager(): void
         // des politiques (données personnelles).
         'User'                                  => 'plugin_grcmanager_forget_user',
     ];
+    // Issue #1878 : la grille des risques part avec son système d'IA. Rappel AVANT suppression : le rappel
+    // ITEM_PURGE n'accepte qu'une fonction par type d'objet.
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_PURGE]['grcmanager'][\GlpiPlugin\Grcmanager\AiSystem::class]
+        = 'plugin_grcmanager_forget_ai_system_risks';
     // Issue #1200 : un projet supprimé définitivement quitte les plans de traitement des risques
     // (les textes de la bibliothèque passent par Policy::cleanDBonPurge()).
     $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager']['Project'] = 'plugin_grcmanager_forget_treatment_item';

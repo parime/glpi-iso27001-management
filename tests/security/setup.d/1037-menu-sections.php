@@ -40,6 +40,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \Config::setConfigurationValues('plugin:grcmanager', ['supplier_report_enabled' => 1]);
 // Issue #1876 : même chose pour le registre ISO/IEC 27036 (setup.d/1876-iso-27036.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso27036', true);
+// Issue #1878 : même chose pour la grille des risques d'IA (setup.d/1878-risques-ia.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso23894', true);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();
 Sections::reset();
 

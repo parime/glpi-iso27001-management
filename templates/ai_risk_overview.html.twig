@@ -1,0 +1,46 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1878 : systèmes d'IA et avancement de leur grille de risques (AiSystemRisk::showOverview()). #}
+<div class="card mb-3" id="grc-ai-risk-overview">
+   <div class="card-body">
+      {% if systems is empty %}
+         <p class="mb-0">{{ __('No AI system is recorded yet.', 'grcmanager') }}
+            <a class="text-decoration-underline" href="{{ register_url }}">{{ __('Open the AI systems register', 'grcmanager') }}</a></p>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-hover mb-0">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ _n('AI system', 'AI systems', 1, 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Risk category', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Approval status', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Points of the grid', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for system in systems %}
+                     <tr>
+                        <td><a class="text-decoration-underline" href="{{ system.url }}">{{ system.name }}</a></td>
+                        <td>{{ include('@grcmanager/_badge.html.twig', system.category, with_context = false) }}</td>
+                        <td>{{ include('@grcmanager/_badge.html.twig', system.status, with_context = false) }}</td>
+                        <td>{{ include('@grcmanager/_ai_risk_counts.html.twig', {summary: system.summary}, with_context = false) }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

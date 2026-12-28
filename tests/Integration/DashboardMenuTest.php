@@ -76,6 +76,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         );
         // Issue #1876 : registre ISO/IEC 27036, sous-page de « Sécurité des fournisseurs ».
         \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso27036', true);
+        // Issue #1878 : grille des risques des systèmes d'IA, sous-page de « Réglementations ».
+        \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso23894', true);
         // Issue #874 : page de confiance, sous-page de « Organisation du SMSI » une fois activée.
         \GlpiPlugin\Grcmanager\TrustCenter::saveSettings([\GlpiPlugin\Grcmanager\TrustCenter::ENABLED_KEY => 1]);
         // Issue #1441 : registre des signalements, sous-page de « Organisation du SMSI » une fois le canal

@@ -19,8 +19,8 @@ use Glpi\Search\Input\QueryBuilder;
 use GlpiPlugin\Grcmanager\AiSystem;
 
 // Issue #621 : registre des systèmes d'IA (rubrique Réglementation), avec le droit général du
-// plugin, dans les entités de la session ; refusé tant que les référentiels AI Act et ISO/IEC
-// 42001 sont désactivés (AiSystem::canView()).
+// plugin, dans les entités de la session ; refusé tant que les référentiels AI Act, ISO/IEC 42001 et
+// ISO/IEC 23894 sont désactivés (AiSystem::canView()).
 Session::checkRight(AiSystem::RIGHTNAME, READ);
 if (!AiSystem::isModuleEnabled()) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();

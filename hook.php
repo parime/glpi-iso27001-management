@@ -1054,6 +1054,14 @@ function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
 }
 
 /**
+ * Issue #1878 : Hooks::PRE_ITEM_PURGE sur les systèmes d'IA (setup.php).
+ */
+function plugin_grcmanager_forget_ai_system_risks(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\AiSystemRisk::forgetSystem((int) $item->getID());
+}
+
+/**
  * Issue #540 : Hooks::ITEM_PURGE sur les contrats (setup.php) : le contrat quitte le registre DORA.
  */
 function plugin_grcmanager_forget_dora_item(CommonDBTM $item): void

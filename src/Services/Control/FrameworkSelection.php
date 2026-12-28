@@ -83,6 +83,8 @@ final class FrameworkSelection
      */
     public const ISO27017 = 'iso27017';
     public const ISO27018 = 'iso27018';
+    /** Issue #1878 : ISO/IEC 23894, gestion des risques liés à l'IA, avec une grille par système (AiSystemRisk). */
+    public const ISO23894 = 'iso23894';
     /**
      * Issue #1876 : ISO/IEC 27036 (relations avec les fournisseurs), registre par entité et étapes suivies
      * pour chaque fournisseur.
@@ -142,6 +144,7 @@ final class FrameworkSelection
         self::ISO27035,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
         self::SECNUMCLOUD, self::BSI_C5, self::ENS_ES, self::CARE, self::II901, self::ISO27036, self::EN18031,
+        self::ISO23894,
     ];
 
     /**
@@ -185,6 +188,7 @@ final class FrameworkSelection
         self::II901        => 'II 901 (Diffusion Restreinte)',
         self::ISO27036     => 'ISO/IEC 27036-2:2022',
         self::EN18031      => 'EN 18031:2024 (RED)',
+        self::ISO23894     => 'ISO/IEC 23894:2023',
     ];
 
     /**

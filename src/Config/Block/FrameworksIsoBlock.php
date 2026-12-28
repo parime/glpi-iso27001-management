@@ -57,6 +57,7 @@ final class FrameworksIsoBlock extends FrameworkFamilyBlock
             FrameworkSelection::ISO27036,
             FrameworkSelection::ISO20000,
             FrameworkSelection::ISO42001,
+            FrameworkSelection::ISO23894,
             FrameworkSelection::ISO27090,
         ];
     }

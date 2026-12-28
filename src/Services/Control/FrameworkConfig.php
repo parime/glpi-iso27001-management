@@ -223,6 +223,12 @@ final class FrameworkConfig
                     . 'to the AI risks, impact assessments and suppliers. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1878 : méthode d'appréciation des risques IA, grille par système.
+            FrameworkSelection::ISO23894     => __(
+                'AI risk management: opens the AI systems register and, for each system, a grid that links the risks '
+                    . 'of the register to what can cause them and what they can affect. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::PCI_DSS      => __(
                 'Payment cards: the twelve PCI DSS requirements, their references on the controls and links to '
                     . 'network flows, vulnerabilities and access reviews. Disabled by default.',

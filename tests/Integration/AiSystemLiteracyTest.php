@@ -269,7 +269,7 @@ final class AiSystemLiteracyTest extends GrcmanagerIntegrationTestCase
         // Registre désactivé : ni preuve, ni carte.
         FrameworkConfig::save(array_values(array_diff(
             FrameworkConfig::storedEnabled(),
-            [FrameworkSelection::AI_ACT, FrameworkSelection::ISO42001]
+            [FrameworkSelection::AI_ACT, FrameworkSelection::ISO42001, FrameworkSelection::ISO23894]
         )));
         $this->assertNull(AiSystemLiteracy::evidence(AiSystemLiteracy::CONTROL));
         $this->assertSame([], AiSystemLiteracy::statusCard()['data']);

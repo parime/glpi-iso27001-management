@@ -513,6 +513,15 @@
     footer: __('ISO/IEC 42001:2023 is protected by copyright: only its Annex A group numbers are used here; themes, summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC.', 'grcmanager'),
   }) }}
 {% endif %}
+{# Issue #1878 : gestion des risques liés à l'IA, mêmes règles de droits (docblock d'Iso23894CatalogDefaults). #}
+{% if iso23894 is not empty %}
+  {{ include('@grcmanager/referentiels_iso_card.html.twig', {
+    card_id: 'iso23894', groups: iso23894, source: iso23894_source, badge_class: 'bg-green-lt',
+    title: __('ISO/IEC 23894:2023: Managing the risks of AI', 'grcmanager'),
+    intro: __('Guidance, not certifiable: a method to assess the risks that ISO/IEC 42001 asks you to manage. The risks of each AI system are linked in the AI risk grid; they stay in the risk register.', 'grcmanager'),
+    footer: __('ISO/IEC 23894:2023 is protected by copyright: only its clause and annex numbers are used here; themes, summaries and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with ISO or IEC.', 'grcmanager'),
+  }) }}
+{% endif %}
 
 {% if iso27090 is not empty %}
 <div class="card mb-3 grcmanager-controls">

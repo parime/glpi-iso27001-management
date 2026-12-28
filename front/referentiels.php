@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
@@ -256,6 +257,9 @@ $moduleClasses = [
     'aidatasets'       => \GlpiPlugin\Grcmanager\AiDataset::class,
     // Issue #1891 : formation des utilisateurs des systèmes d'IA (AI Act art. 4, ISO/IEC 42001 A.4).
     'ailiteracy'       => \GlpiPlugin\Grcmanager\AiSystemLiteracy::class,
+    // Issue #1878 : registre des systèmes d'IA et grille de leurs risques (ISO/IEC 23894).
+    'aisystems'        => \GlpiPlugin\Grcmanager\AiSystem::class,
+    'aisystemrisks'    => \GlpiPlugin\Grcmanager\AiSystemRisk::class,
 ];
 /**
  * @param list<string> $keys
@@ -528,6 +532,15 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         false
     ) : [],
     'iso42001_source' => Iso42001CatalogDefaults::SOURCE_URL,
+    // Issue #1878 : ISO/IEC 23894, démarche de gestion des risques liés à l'IA.
+    'iso23894'        => $isEnabled(FrameworkSelection::ISO23894) ? $isoGroups(
+        Iso23894CatalogDefaults::THEMES,
+        Iso23894CatalogDefaults::OBJECTIVES,
+        'theme',
+        false,
+        'process'
+    ) : [],
+    'iso23894_source' => Iso23894CatalogDefaults::SOURCE_URL,
     'pci_dss'         => $isEnabled(FrameworkSelection::PCI_DSS) ? $isoGroups(
         PciDssCatalogDefaults::GOALS,
         PciDssCatalogDefaults::REQUIREMENTS,
