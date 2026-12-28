@@ -765,6 +765,12 @@ function plugin_grcmanager_post_itil_info_section(array $params): void
         'dora_enabled' => \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::isEnabled(
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection::DORA
         ),
+        // Issue #1894 : évaluation guidée du caractère majeur (onglet de l'incident).
+        'dora_tab_url' => $item->isNewItem() ? null : \GlpiPlugin\Grcmanager\TabLink::forItem(
+            PluginGrcmanagerSecurityIncident::class,
+            (int) $item->getID(),
+            \GlpiPlugin\Grcmanager\DoraClassification::class
+        ),
         'cra_enabled'  => \GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig::isEnabled(),
         // Issue #617 : critères d'incident important du règlement d'exécution (UE) 2024/2690 (articles 3 à 14).
         'nis2_2690_criteria' => \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::isEnabled(

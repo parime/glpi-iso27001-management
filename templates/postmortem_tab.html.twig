@@ -38,6 +38,9 @@
             {% for d in deadlines %}
                <li>{{ d.label }} : <span class="badge {{ outcomes[d.outcome][0] }}">{{ outcomes[d.outcome][1] }}</span></li>
             {% endfor %}
+            {% for row in dora %}
+               <li>{{ row.label }} : <strong>{{ row.decision ?: __('no decision recorded', 'grcmanager') }}</strong></li>
+            {% endfor %}
             <li>{{ __('Root cause', 'grcmanager') }} : {% if incident.root_cause %}<i class="ti ti-check text-green"></i>{% else %}<span class="badge bg-orange-lt">{{ __('to fill in', 'grcmanager') }}</span>{% endif %}</li>
             <li>{{ __('Lessons learned', 'grcmanager') }} : {% if incident.lessons %}<i class="ti ti-check text-green"></i>{% else %}<span class="badge bg-orange-lt">{{ __('to fill in', 'grcmanager') }}</span>{% endif %}</li>
             <li>{{ __('Decided actions', 'grcmanager') }} : <strong>{{ actions|length }}</strong></li>

@@ -391,6 +391,10 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\SecurityIncidentPostMortem::class, [
         'addtabon' => [PluginGrcmanagerSecurityIncident::class],
     ]);
+    // Issue #1894 : onglet « Classification DORA » sur les incidents de sécurité (référentiel DORA activé).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\DoraClassification::class, [
+        'addtabon' => [PluginGrcmanagerSecurityIncident::class],
+    ]);
     // Issue #843 : onglet « Contrôleur de gestion » sur les ordinateurs (iLO, iDRAC, XClarity, IPMI),
     // lecture seule.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ServerManagement::class, ['addtabon' => ['Computer']]);

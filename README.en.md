@@ -162,6 +162,10 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   required at closure) merged onto it (Annex A A.5.24-27).
 - Turning a ticket into a security incident, and **NIS2 (24 h, 72 h, 1 month) and GDPR (72 h)
   notification deadlines** tracked by a scheduled task.
+- **Guided DORA classification** (issue #1894), a tab of the incident when the DORA framework is
+  enabled: plain questions, thresholds of Delegated Regulation (EU) 2024/1772, a proposal explained
+  criterion by criterion, the reasoned decision of the person and its history; report contents
+  prefilled as CSV and PDF (Implementing Regulation (EU) 2025/302). Nothing is sent.
 - Each part of the module can be enabled/disabled independently (Configuration > Plugins).
 
 **Vulnerabilities and continuity**
@@ -482,6 +486,11 @@ and documentation only identifies the framework the plugin helps you track.
   project, not reproduced. © European Union, https://eur-lex.europa.eu/ - reuse authorised
   (Commission Decision 2011/833/EU). Only the version published in the Official Journal of the EU is
   authentic. The mapping to ISO 27001 Annex A is indicative and made by this project.
+- **DORA incident classification and reports**: Delegated Regulation (EU) 2024/1772 (criteria and
+  thresholds, summarized by this project) and Implementing Regulation (EU) 2025/302 (official field
+  titles of Annexes I and III). © European Union, https://eur-lex.europa.eu/ - reuse authorized
+  (Commission Decision 2011/833/EU). Only the version published in the Official Journal of the EU is
+  authentic.
 - **ISO/IEC 27701:2025**: standard protected by copyright (© ISO/IEC). Only the table and
   objective numbers of Annex A are used; their purpose is summarised by this project and the mapping
   to ISO 27001 Annex A is indicative. This project is not affiliated with ISO or IEC:

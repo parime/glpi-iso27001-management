@@ -111,6 +111,8 @@ final class ConfigTabsTest extends TestCase
                 'SecurityIncidents',
                 // Issue #1888 : incidents graves de l'AI Act, après les incidents de sécurité.
                 'AiActIncident',
+                // Issue #1894 : seuils internes du classement DORA, à la suite.
+                'DoraClassification',
                 'ContinuityPlan',
                 // Issue #862 : état des services, après les plans de continuité.
                 'ServiceStatus',

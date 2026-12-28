@@ -225,6 +225,8 @@ class SecurityIncidentPostMortem extends CommonGLPI
                 (new PluginGrcmanagerSecurityIncidentCost())->find($byIncident)
             ),
             'deadlines'  => $deadlines,
+            // Issue #1894 : classement DORA (vide sans évaluation ou sans le référentiel).
+            'dora'       => DoraClassification::postMortemRows((int) $id),
             'actions'    => $actions,
             'tickets'    => SecurityIncidentTicket::getTicketIdsForIncident($id),
         ];

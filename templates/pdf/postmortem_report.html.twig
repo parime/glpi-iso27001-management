@@ -59,6 +59,19 @@
 </table>
 {% endif %}
 
+{# Issue #1894 : classement DORA, avec la décision motivée. #}
+{% if dora is not empty %}
+<h2>{{ __('DORA classification', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <thead><tr><th>{{ __('Subject', 'grcmanager') }}</th><th>{{ __('Proposal', 'grcmanager') }}</th><th>{{ __('Decision', 'grcmanager') }}</th><th>{{ __('Reasons', 'grcmanager') }}</th><th>{{ __('Date', 'grcmanager') }}</th></tr></thead>
+  <tbody>
+    {% for row in dora %}
+      <tr><td>{{ row.label }}</td><td>{{ row.proposal }}</td><td>{{ row.decision ?: __('no decision recorded', 'grcmanager') }}</td><td>{{ row.justification|nl2br }}</td><td>{{ row.date }} - {{ row.user }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
 <h2>{{ __('Root cause', 'grcmanager') }}</h2>
 <p>{{ incident.root_cause ? incident.root_cause|nl2br : __('Not filled in.', 'grcmanager') }}</p>
 
