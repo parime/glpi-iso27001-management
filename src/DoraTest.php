@@ -66,6 +66,12 @@ class DoraTest extends DoraTestBase
         return _n('Digital resilience test', 'Digital resilience tests', $nb, 'grcmanager');
     }
 
+    /** Entrée de la rubrique et sous-page TLPT, trouvée même avec le seul droit dédié (src/Navigation/Section/). */
+    public static function getMenuContent()
+    {
+        return Menu::withSubPages(self::class, parent::getMenuContent());
+    }
+
     public static function getMenuName()
     {
         return __('Testing programme', 'grcmanager');

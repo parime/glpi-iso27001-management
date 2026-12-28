@@ -496,4 +496,25 @@ final class DoraTestingTest extends GrcmanagerIntegrationTestCase
         $html = TemplateRenderer::getInstance()->render(DoraTestingBlock::template(), $data);
         $this->assertStringContainsString(DoraTestingBlock::ANCHOR, $html);
     }
+
+    /** L'équipe chargée du contrôle, avec le seul droit TLPT, trouve sa page dans le menu ; sans ce droit, rien. */
+    public function testControlTeamFindsTheTlptPageInTheMenu(): void
+    {
+        $this->allow([SectionRights::REGULATION => 0, DoraTlpt::RIGHTNAME => READ]);
+        $menu = DoraTest::getMenuContent();
+        $this->assertIsArray($menu);
+        $this->assertArrayHasKey(DoraTlpt::class, $menu['options'] ?? []);
+        $this->assertNotEmpty($menu['parent_hidden'] ?? null);
+
+        $this->allow([DoraTlpt::RIGHTNAME => 0]);
+        $menu = DoraTest::getMenuContent();
+        $this->assertIsArray($menu);
+        $this->assertArrayNotHasKey(DoraTlpt::class, $menu['options'] ?? []);
+
+        FrameworkConfig::setEnabled(FrameworkSelection::DORA, false);
+        FrameworkConfig::reset();
+        Sections::reset();
+        $this->allow([]);
+        $this->assertFalse(DoraTest::getMenuContent());
+    }
 }
