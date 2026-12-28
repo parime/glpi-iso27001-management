@@ -20,5 +20,9 @@ jusqu'au 10 décembre 2027 ; le Cyber Resilience Act prend ensuite le relais.
 7. **Étape 5** : quand plus rien ne manque, cliquez sur **Approuver cette évaluation**. Une copie est gardée
    avec son empreinte. Pour corriger, cliquez sur **Rouvrir pour modifier** : les versions approuvées restent.
 
+Un certificat d'examen UE de type ou une approbation déjà obtenus pour ces règles restent valables au plus tard
+jusqu'au 11 juin 2028 (règlement (UE) 2024/2847, article 69), sauf s'ils expirent avant. Gardez-les dans l'onglet
+**Documents** du produit : ils servent encore après la bascule.
+
 La norme EN 18031 est payante et protégée : GRC ne contient que ses codes (ACM-1, SUM-2...) et des questions
 rédigées par le projet. Elles ne remplacent pas la norme.

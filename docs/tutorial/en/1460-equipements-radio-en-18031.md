@@ -20,5 +20,9 @@ Resilience Act then takes over.
 7. **Step 5**: when nothing is missing, click **Approve this assessment**. A copy is kept with its
    fingerprint. To correct it, click **Reopen to change it**: the approved versions stay.
 
+An EU-type examination certificate or approval already obtained for these rules stays valid until 11 June 2028
+at the latest (Regulation (EU) 2024/2847, article 69), unless it expires earlier. Keep it in the **Documents**
+tab of the product: it is still useful after the switch.
+
 EN 18031 is a paid, protected standard: GRC only holds its codes (ACM-1, SUM-2...) and questions written by
 the project. They do not replace the standard.

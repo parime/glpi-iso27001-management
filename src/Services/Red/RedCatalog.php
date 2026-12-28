@@ -30,7 +30,8 @@ use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
  * - règlement délégué (UE) 2022/30, articles 1 et 2 (équipements concernés et exclus) ;
  * - règlement délégué (UE) 2023/2444, article 1 : application à partir du 01/08/2025 ;
  * - règlement délégué (UE) 2026/339, article 1 : abrogation avec effet au 11/12/2027 ;
- * - décision d'exécution (UE) 2025/138, annexe : références des normes et leurs restrictions ;
+ * - décision d'exécution (UE) 2025/138, annexe : références des normes et leurs restrictions, inchangées
+ *   dans la liste consolidée au 15/11/2026 (décision (UE) 2022/2191, annexe I, lignes 164 à 166) ;
  * - directive 2014/53/UE, articles 16 et 17 (présomption, procédures d'évaluation).
  *
  * Droits : les normes EN sont protégées (CEN, CENELEC). Seuls les codes d'exigences (ACM-1...) et les
