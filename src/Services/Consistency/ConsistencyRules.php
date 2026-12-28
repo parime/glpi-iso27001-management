@@ -140,6 +140,13 @@ final class ConsistencyRules
         'processing_dpia_pending'              => [
             'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_HIGH, 'threshold' => null,
         ],
+        // Issue #1898 : intérêt légitime (RGPD, article 6.1.f) sans analyse approuvée, ou analyse à refaire.
+        'processing_lia_missing'               => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_HIGH, 'threshold' => null,
+        ],
+        'processing_lia_outdated'              => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
+        ],
         'obligation_review_overdue'            => [
             'area' => 'operations', 'clause' => 'A.5.31', 'severity' => self::SEVERITY_LOW,
             'threshold' => ['unit' => self::UNIT_DAYS, 'default' => 0, 'min' => 0, 'max' => 365],

@@ -34,11 +34,13 @@ use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\ItemStandard;
+use GlpiPlugin\Grcmanager\LegitimateInterest;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Objective;
 use GlpiPlugin\Grcmanager\PeriodicReview;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
+use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\ProjectSecurityEvidence;
 use GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement;
 use GlpiPlugin\Grcmanager\ResponsibilityVersion;
@@ -49,6 +51,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
+use GlpiPlugin\Grcmanager\Services\Privacy\LegitimateInterestRules;
 use GlpiPlugin\Grcmanager\Services\Responsibility\AcknowledgementRules;
 use GlpiPlugin\Grcmanager\Services\Review\PeriodicReviewCatalog;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
@@ -101,6 +104,7 @@ final class MySpaceProvider
             self::policyApprovals($usersId),
             self::ratingApprovals($usersId),
             self::projectSignoffs($usersId),
+            self::legitimateInterests($usersId),
             self::dataSubjectRequests($usersId),
             self::audits($usersId),
             self::evidenceRequests($usersId),
@@ -801,6 +805,54 @@ final class MySpaceProvider
                 true,
                 $onBehalf($row)
             );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1898 : traitements fondés sur l'intérêt légitime dont la personne est responsable et dont
+     * l'analyse est à faire ou à refaire, et analyses en brouillon où elle est désignée comme DPO sans
+     * avoir encore donné son avis. Il faut le droit du registre des traitements.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function legitimateInterests(int $usersId): array
+    {
+        if (!LegitimateInterest::canView()) {
+            return [];
+        }
+        $activities = [];
+        $where = ['legal_basis' => LegitimateInterestRules::LEGAL_BASIS, 'is_deleted' => 0];
+        foreach (self::rows(ProcessingActivity::class, $where) as $row) {
+            $activities[(int) $row['id']] = $row;
+        }
+        $assessments = LegitimateInterest::rowsFor(array_keys($activities));
+        $labels = LegitimateInterest::getGapLabels();
+        $list = [];
+        foreach ($activities as $id => $row) {
+            $assessment = $assessments[$id] ?? null;
+            $gaps = LegitimateInterestRules::gaps($row, $assessment);
+            if ($gaps === []) {
+                continue;
+            }
+            $detail = null;
+            if ((int) $row['users_id'] === $usersId) {
+                $detail = $labels[$gaps[0]];
+            } elseif (LegitimateInterest::awaitsOpinionOf($assessment, $usersId)) {
+                $detail = __('Opinion of the DPO', 'grcmanager');
+            }
+            if ($detail !== null) {
+                $list[] = self::candidate(
+                    'legitimate_interest',
+                    $id,
+                    (string) $row['name'],
+                    null,
+                    TabLink::forItem(ProcessingActivity::class, $id, LegitimateInterest::class),
+                    true,
+                    $detail
+                );
+            }
         }
 
         return $list;

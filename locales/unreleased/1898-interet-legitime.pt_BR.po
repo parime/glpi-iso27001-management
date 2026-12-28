@@ -1,0 +1,225 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "1. Purpose: is the interest legitimate?"
+msgstr "1. Finalidade: o interesse é legítimo?"
+
+msgid "2. Necessity: is there a less intrusive way?"
+msgstr "2. Necessidade: existe um meio menos intrusivo?"
+
+msgid "3. Balancing: what about the people concerned?"
+msgstr "3. Balanceamento: e as pessoas envolvidas?"
+
+msgid "Answer the questions before the processing starts, ask for the opinion of the DPO, choose the conclusion yourself, then approve. If the answer to one step is no, choose another legal basis or give up the processing. Go back to it at each review of the processing activity."
+msgstr "Responda às perguntas antes do início do tratamento, peça o parecer do DPO, escolha você mesmo a conclusão e depois aprove. Se a resposta a uma etapa for não, escolha outra base legal ou desista do tratamento. Retome a avaliação a cada revisão da atividade de tratamento."
+
+msgid "Approve this assessment? It can no longer be changed unless it is reopened."
+msgstr "Aprovar esta avaliação? Ela não poderá mais ser alterada, a menos que seja reaberta."
+
+msgid "Approved and up to date: %d"
+msgstr "Aprovadas e atualizadas: %d"
+
+msgid "Approved on %1$s: %2$s"
+msgstr "Aprovada em %1$s: %2$s"
+
+msgid "Approved versions"
+msgstr "Versões aprovadas"
+
+msgid "Balancing"
+msgstr "Balanceamento"
+
+msgid "CNIL page on legitimate interest (in French)"
+msgstr "Página da CNIL sobre o legítimo interesse (em francês)"
+
+msgid "Compare with what the record of this processing says."
+msgstr "Compare com o que diz a ficha deste tratamento."
+
+msgid "EDPB guidelines 1/2024"
+msgstr "Diretrizes 1/2024 do CEPD"
+
+msgid "Example: anonymous statistics, a check on a sample, a manual check."
+msgstr "Exemplo: estatísticas anônimas, verificação por amostragem, verificação manual."
+
+msgid "Example: detect fraudulent payments on the online shop. Avoid \"improve our services\"."
+msgstr "Exemplo: detectar pagamentos fraudulentos na loja online. Evite \"melhorar nossos serviços\"."
+
+msgid "Example: no law forbids it, and three frauds were found last year."
+msgstr "Exemplo: nenhuma lei o proíbe e três fraudes foram constatadas no ano passado."
+
+msgid "Facts, figures or tests that show it works."
+msgstr "Fatos, números ou testes que mostrem que funciona."
+
+msgid "GDPR, articles 5.2, 6.1.f and 21; ISO/IEC 27701, A.1.2"
+msgstr "RGPD, artigos 5.2, 6.1.f e 21; ISO/IEC 27701, A.1.2"
+
+msgid "How are they informed, and how can they object?"
+msgstr "Como elas são informadas e como podem se opor?"
+
+msgid "How does the processing really serve this interest?"
+msgstr "Como o tratamento realmente atende a este interesse?"
+
+msgid "Justifies the legal basis \"legitimate interests\" of this processing activity: is the interest legitimate, is the processing necessary, and do the rights of the people concerned not outweigh it?"
+msgstr "Justifica a base legal \"interesses legítimos\" desta atividade de tratamento: o interesse é legítimo, o tratamento é necessário e os direitos das pessoas envolvidas não prevalecem?"
+
+msgid "Legitimate interest assessment"
+msgid_plural "Legitimate interest assessments"
+msgstr[0] "Avaliação do legítimo interesse"
+msgstr[1] "Avaliações do legítimo interesse"
+
+msgid "Legitimate interest assessment approved"
+msgstr "Avaliação do legítimo interesse aprovada"
+
+msgid "Legitimate interest assessment of processing activity %1$d, version %2$d"
+msgstr "Avaliação do legítimo interesse da atividade de tratamento %1$d, versão %2$d"
+
+msgid "Legitimate interest assessment reopened, approval withdrawn"
+msgstr "Avaliação do legítimo interesse reaberta, aprovação retirada"
+
+msgid "Legitimate interest assessment to complete"
+msgstr "Avaliação do legítimo interesse a concluir"
+
+msgid "Legitimate interest assessments older than the processing activity"
+msgstr "Avaliações do legítimo interesse mais antigas que a atividade de tratamento"
+
+msgid "Legitimate interest can be relied upon"
+msgstr "O legítimo interesse pode ser invocado"
+
+msgid "Legitimate interest can be relied upon, with the safeguards below"
+msgstr "O legítimo interesse pode ser invocado, com as garantias indicadas"
+
+msgid "Legitimate interest cannot be relied upon"
+msgstr "O legítimo interesse não pode ser invocado"
+
+msgid "Legitimate interest: no approved assessment"
+msgstr "Legítimo interesse: nenhuma avaliação aprovada"
+
+msgid "Legitimate interest: processing changed since the assessment"
+msgstr "Legítimo interesse: tratamento alterado desde a avaliação"
+
+msgid "Legitimate interest: the assessment concludes against it"
+msgstr "Legítimo interesse: a avaliação conclui contra ele"
+
+msgid "Legitimate interests without a valid approved assessment"
+msgstr "Interesses legítimos sem avaliação aprovada e válida"
+
+msgid "Necessity"
+msgstr "Necessidade"
+
+msgid "No opinion recorded"
+msgstr "Nenhum parecer registrado"
+
+msgid "No processing activity relies on legitimate interests."
+msgstr "Nenhuma atividade de tratamento se baseia em interesses legítimos."
+
+msgid "Open the processing activity, \"Legitimate interest assessment\" tab: answer the three steps and have the assessment approved, or choose another legal basis."
+msgstr "Abra a atividade de tratamento, aba \"Avaliação do legítimo interesse\": responda às três etapas e faça aprovar a avaliação, ou escolha outra base legal."
+
+msgid "Opinion and conclusion"
+msgstr "Parecer e conclusão"
+
+msgid "Processing activities based on legitimate interests: %d"
+msgstr "Atividades de tratamento baseadas em interesses legítimos: %d"
+
+msgid "Processing activity assessed"
+msgstr "Atividade de tratamento avaliada"
+
+msgid "Reasons for the conclusion"
+msgstr "Motivos da conclusão"
+
+msgid "Recommended. Without it, the assessment can still be approved."
+msgstr "Recomendado. A avaliação pode ser aprovada sem ele."
+
+msgid "Reopen the assessment, check it against the changes made to the processing activity, then approve it again."
+msgstr "Reabra a avaliação, verifique-a em relação às alterações da atividade de tratamento e aprove-a novamente."
+
+msgid "Reopen this assessment? The approval will be withdrawn, the approved versions are kept."
+msgstr "Reabrir esta avaliação? A aprovação será retirada, as versões aprovadas são mantidas."
+
+msgid "Safeguards"
+msgstr "Garantias"
+
+msgid "Save your changes first. The approval keeps a PDF of the assessment as it is, with its SHA-256 fingerprint."
+msgstr "Salve primeiro suas alterações. A aprovação guarda um PDF da avaliação tal como está, com sua impressão digital SHA-256."
+
+msgid "Say who would lose what: the organisation, its customers, a third party."
+msgstr "Diga quem perderia o quê: a organização, seus clientes, um terceiro."
+
+msgid "The approved version could not be saved as a document."
+msgstr "A versão aprovada não pôde ser salva como documento."
+
+msgid "The interest must be lawful, clearly stated, real and present. A public authority cannot rely on this legal basis for its own public tasks."
+msgstr "O interesse deve ser lícito, claramente enunciado, real e atual. Uma autoridade pública não pode invocar esta base legal para suas próprias missões públicas."
+
+msgid "The processing activity has changed since the approval: %s. Check that the assessment is still valid, then approve it again."
+msgstr "A atividade de tratamento mudou desde a aprovação: %s. Verifique se a avaliação continua válida e aprove-a novamente."
+
+msgid "The record mentions employees: they are in a relationship of dependence with their employer."
+msgstr "A ficha menciona funcionários: eles estão em uma relação de dependência com o empregador."
+
+msgid "The record mentions minors: their interests weigh more in the balance."
+msgstr "A ficha menciona menores: os interesses deles pesam mais no balanceamento."
+
+msgid "The record mentions sensitive data: a legal basis is not enough, a condition of article 9 or 10 of the GDPR is needed too."
+msgstr "A ficha menciona dados sensíveis: uma base legal não basta, também é necessária uma condição do artigo 9 ou 10 do RGPD."
+
+msgid "The right to object must be easy to use and brought to their attention at the latest at the first contact."
+msgstr "O direito de oposição deve ser fácil de exercer e comunicado o mais tardar no primeiro contato."
+
+msgid "Think of refusal of a service, surveillance, discrimination, loss of control, vulnerable people."
+msgstr "Pense na recusa de um serviço, na vigilância, na discriminação, na perda de controle, nas pessoas vulneráveis."
+
+msgid "This assessment cannot be approved yet, missing: %s"
+msgstr "Esta avaliação ainda não pode ser aprovada, falta: %s"
+
+msgid "This assessment is approved: reopen it to change it."
+msgstr "Esta avaliação está aprovada: reabra-a para alterá-la."
+
+msgid "This processing activity does not need this assessment any more."
+msgstr "Esta atividade de tratamento não precisa mais desta avaliação."
+
+msgid "This processing activity has ended or relies on another legal basis: the assessment is kept for the record."
+msgstr "Esta atividade de tratamento terminou ou se baseia em outra base legal: a avaliação é mantida para registro."
+
+msgid "To go further:"
+msgstr "Para saber mais:"
+
+msgid "Useful is not enough: if a less intrusive way reaches the same goal as effectively, the processing is not necessary."
+msgstr "Ser útil não basta: se um meio menos intrusivo atinge o mesmo objetivo com a mesma eficácia, o tratamento não é necessário."
+
+msgid "Weigh your interest against the interests, rights and freedoms of the people, from their point of view."
+msgstr "Compare seu interesse com os interesses, direitos e liberdades das pessoas, do ponto de vista delas."
+
+msgid "What effects can it have on them, how serious and how likely?"
+msgstr "Quais efeitos ele pode ter sobre elas, com que gravidade e probabilidade?"
+
+msgid "What would happen without this processing?"
+msgstr "O que aconteceria sem este tratamento?"
+
+msgid "What you do beyond what the GDPR already requires: pseudonymisation, shorter retention, objection without giving a reason..."
+msgstr "O que você faz além do que o RGPD já exige: pseudonimização, retenção mais curta, oposição sem precisar justificar..."
+
+msgid "Which less intrusive ways did you consider, and why not use them?"
+msgstr "Quais meios menos intrusivos você considerou e por que não usá-los?"
+
+msgid "Which precise interest do you, or a third party, pursue?"
+msgstr "Qual interesse preciso você, ou um terceiro, busca?"
+
+msgid "Why are the data, the duration and the recipients kept to the minimum?"
+msgstr "Por que os dados, a duração e os destinatários são limitados ao mínimo?"
+
+msgid "Why is this interest lawful, and why does it exist today?"
+msgstr "Por que este interesse é lícito e por que existe hoje?"
+
+msgid "Would these people reasonably expect this processing?"
+msgstr "Essas pessoas esperariam razoavelmente este tratamento?"
+
+msgid "Your decision: nothing is computed from the answers."
+msgstr "Sua decisão: nada é calculado a partir das respostas."
+
+msgid "Your organisation is only a processor here: this assessment is the task of the controller."
+msgstr "Sua organização é apenas operadora aqui: esta avaliação cabe ao controlador."
+
+msgid "Your relationship with them, how the data were collected. Informing them is not enough to make it expected."
+msgstr "Sua relação com elas, a forma como os dados foram coletados. Informá-las não basta para tornar o tratamento esperado."
