@@ -13,6 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1900 : ajout (resource null) ou modification d'une ressource du plan de capacité. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
 {% set uid = 'grc-sa-resource-' ~ (resource.id|default(0)) %}
 <form method="post" action="{{ action }}" class="row g-2 mt-1">
    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
