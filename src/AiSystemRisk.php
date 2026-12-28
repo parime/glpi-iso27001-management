@@ -95,7 +95,7 @@ class AiSystemRisk extends CommonGLPI
     /** @return array<string, mixed>|false */
     public static function getMenuContent()
     {
-        return self::canView()
+        return self::isEnabled() && self::canView()
             ? [
                 'title' => self::getTypeName(Session::getPluralNumber()),
                 'page'  => self::getSearchURL(false),
