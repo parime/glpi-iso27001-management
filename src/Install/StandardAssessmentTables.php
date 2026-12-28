@@ -63,6 +63,7 @@ final class StandardAssessmentTables implements FeatureTables
         ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
     }
 
+    /** Installation existante ; sur une installation neuve, Installer crée le registre après, avec ces colonnes. */
     public static function migrate(Migration $migration): void
     {
         global $DB;
