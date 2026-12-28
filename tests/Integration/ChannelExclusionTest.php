@@ -125,14 +125,14 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
     {
         $fromAlert = $this->closedIncidentWithTechnician();
         $report = $this->alert(0, $fromAlert);
-        $this->assertSame(Incident::ASSIGNED, $this->status($this->copy($fromAlert)));
+        $this->assertSame(Incident::ASSIGNED, $this->statusOf($this->copy($fromAlert)));
         $this->assertSame(0, $this->mails(), 'alerte présente');
         $this->deleteAlert($report);
-        $this->assertSame(Incident::ASSIGNED, $this->status($this->copy($fromAlert)));
+        $this->assertSame(Incident::ASSIGNED, $this->statusOf($this->copy($fromAlert)));
         $this->assertSame(0, $this->mails(), 'alerte supprimée');
 
         $ordinary = $this->closedIncidentWithTechnician();
-        $this->assertSame(Incident::ASSIGNED, $this->status($this->copy($ordinary)));
+        $this->assertSame(Incident::ASSIGNED, $this->statusOf($this->copy($ordinary)));
         $this->assertSame(1, $this->mails(), 'incident ordinaire');
     }
 
@@ -277,7 +277,7 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
         return ChannelNotification::isExcluded($this->loaded(new Incident(), $incidentId));
     }
 
-    private function status(int $incidentId): int
+    private function statusOf(int $incidentId): int
     {
         return (int) $this->loaded(new Incident(), $incidentId)->fields['status'];
     }
@@ -300,7 +300,7 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
         $this->assertGreaterThan(0, (int) (new PluginGrcmanagerSecurityIncident_User())->add([
             'plugin_grcmanager_securityincidents_id' => $id, 'users_id' => 2, 'type' => CommonITILActor::ASSIGN,
         ]));
-        $this->assertSame(Incident::CLOSED, $this->status($id));
+        $this->assertSame(Incident::CLOSED, $this->statusOf($id));
 
         return $id;
     }
