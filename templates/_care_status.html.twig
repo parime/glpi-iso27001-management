@@ -1,0 +1,35 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1883 : applicabilité, état et valeur d'un objectif CaRE. Variable : line (CareObjective). #}
+{% set status_badges = {
+  'not_started': ['secondary', 'ti-player-stop'],
+  'in_progress': ['blue', 'ti-tool'],
+  'implemented': ['green', 'ti-circle-check'],
+  'verified':    ['teal', 'ti-rosette-discount-check'],
+} %}
+{% set badges = [] %}
+{% if line.applicability != 'yes' %}
+  {% set badges = badges|merge([line.applicability == 'no' ? ['secondary', 'ti-circle-minus', line.applicability_label] : ['yellow', 'ti-circle-half-2', line.applicability_label]]) %}
+{% endif %}
+{% if line.applicable %}
+  {% set badges = badges|merge([status_badges[line.status]|merge([line.status_label])]) %}
+  {% if line.value_state == 'missed' %}
+    {% set badges = badges|merge([['orange', 'ti-alert-triangle', __('Below the target', 'grcmanager')]]) %}
+  {% endif %}
+{% endif %}
+{% for badge in badges %}
+  <span class="badge bg-{{ badge[0] }}-subtle text-{{ badge[0] }}-emphasis"><i class="ti {{ badge[1] }} me-1" aria-hidden="true"></i>{{ badge[2] }}</span>
+{% endfor %}

@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Services\Mapping;
 
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\Services\C5\C5CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Care\CareCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\AiActCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\AnssiHygieneCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
@@ -80,6 +81,8 @@ final class FrameworkCodes
         FrameworkSelection::SOC2         => [Soc2CatalogDefaults::class, 'CRITERIA'],
         FrameworkSelection::AI_ACT       => [AiActCatalogDefaults::class, 'ARTICLES'],
         FrameworkSelection::HDS          => [HdsCatalogDefaults::class, 'REQUIREMENTS'],
+        // Issue #1883 : prérequis et objectifs du programme CaRE.
+        FrameworkSelection::CARE         => [CareCatalogDefaults::class, 'OBJECTIVES'],
         FrameworkSelection::ETSI_319401  => [Etsi319401CatalogDefaults::class, 'REQUIREMENTS'],
         FrameworkSelection::SCF          => [ScfCatalogDefaults::class, 'DOMAINS'],
         FrameworkSelection::NIS2_2690    => [Nis2ImplementingCatalogDefaults::class, 'REQUIREMENTS'],

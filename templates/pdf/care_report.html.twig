@@ -1,0 +1,60 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1883 : suivi des objectifs CaRE (PDF). Variable : dashboard (CareObjective::dashboard()). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Entity', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ dashboard.entity }}</td></tr>
+  <tr><td>{{ __('Kind of facility', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ dashboard.type }}</td></tr>
+  {% for domain in dashboard.domains %}
+    <tr><td>{{ domain.name }}</td><td class="grcmanager-pdf-summary-number">{{ domain.summary.rate is null ? '-' : domain.summary.rate ~ ' %' }} ({{ domain.summary.done }} / {{ domain.summary.applicable }}, {{ __('%d not applicable', 'grcmanager')|format(domain.summary.not_applicable) }})</td></tr>
+  {% endfor %}
+</table>
+
+{% for domain in dashboard.domains %}
+  <h2>{{ domain.name }}</h2>
+  <p>{% for step in domain.calendar %}{{ step.label }}: {{ step.dates }}{{ loop.last ? '.' : '; ' }}{% endfor %}</p>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th style="width: 9%;">{{ __('Objective', 'grcmanager') }}</th>
+        <th>{{ __('Title', 'grcmanager') }}</th>
+        <th style="width: 10%;">{{ __('Target value', 'grcmanager') }}</th>
+        <th style="width: 13%;">{{ __('Value reached', 'grcmanager') }}</th>
+        <th style="width: 14%;">{{ __('Implementation status', 'grcmanager') }}</th>
+        <th style="width: 20%;">{{ __('Justification or notes', 'grcmanager') }}</th>
+        <th style="width: 9%;">{{ __('Documents', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for group in domain.groups %}
+        {% for line in group.lines %}
+          <tr>
+            <td><strong>{{ line.code }}</strong></td>
+            <td>{{ line.title }}</td>
+            <td>{{ line.target ?: '-' }}</td>
+            <td>{{ line.achieved != '' ? line.achieved : '-' }}{% if line.achieved != '' and line.measured_on %} ({{ line.measured_on }}){% endif %}</td>
+            <td>{{ line.applicable ? line.status_label : line.applicability_label }}{% if line.applicable and line.value_state == 'missed' %} ({{ __('Below the target', 'grcmanager') }}){% endif %}</td>
+            <td>{{ line.justification }}{% if line.justification and line.comment %}<br>{% endif %}{{ line.comment }}</td>
+            <td>{{ line.documents }}</td>
+          </tr>
+        {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+
+<p style="font-size: 8px;">{{ include('@grcmanager/_care_source.html.twig') }}</p>

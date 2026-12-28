@@ -1,0 +1,83 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1883 : forme et domaines CaRE de chaque entité, qui créent son registre. Affiché quand le
+   référentiel est coché. #}
+{% if care_enabled %}
+<div class="card mb-3" id="grcmanager-care">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-heartbeat me-1" aria-hidden="true"></i>{{ __('CaRE: domains followed by each entity', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('Choose the kind of facility and the domains it applied for: its register follows from them. Domains 1 and 1 bis ask for the same objectives at different dates, so an entity follows one or the other. Sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter">
+          <thead>
+            <tr>
+              <th>{{ __('Entity', 'grcmanager') }}</th>
+              <th>{{ __('Kind of facility', 'grcmanager') }}</th>
+              <th>{{ __('Domain 1', 'grcmanager') }}</th>
+              <th>{{ __('Domain 2', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in care_entities|merge(can_edit_config and care_other_entities is not empty ? [{id: 'new', name: '', type: '', domains: []}] : []) %}
+              <tr>
+                <td>
+                  {% if row.id is same as('new') %}
+                    <select class="form-select form-select-sm" name="care_new_entity" aria-label="{{ __('Entity to follow', 'grcmanager') }}">
+                      <option value="">{{ __('Follow another entity...', 'grcmanager') }}</option>
+                      {% for entity in care_other_entities %}<option value="{{ entity.id }}">{{ entity.name }}</option>{% endfor %}
+                    </select>
+                  {% else %}
+                    {{ row.name }}
+                  {% endif %}
+                </td>
+                <td>
+                  <select class="form-select form-select-sm" name="care[{{ row.id }}][type]" aria-label="{{ row.name }} {{ __('Kind of facility', 'grcmanager') }}" {{ can_edit_config ? '' : 'disabled' }}>
+                    <option value="">{{ __('Not followed', 'grcmanager') }}</option>
+                    {% for value, label in care_types %}
+                      <option value="{{ value }}" {{ row.type is same as(value) ? 'selected' : '' }}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </td>
+                <td>
+                  <select class="form-select form-select-sm" name="care[{{ row.id }}][domain1]" aria-label="{{ row.name }} {{ __('Domain 1', 'grcmanager') }}" {{ can_edit_config ? '' : 'disabled' }}>
+                    <option value="">{{ __('Not followed', 'grcmanager') }}</option>
+                    {% for value, label in care_domain1 %}
+                      <option value="{{ value }}" {{ (value ~ '') in row.domains ? 'selected' : '' }}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </td>
+                <td>
+                  <label class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" name="care[{{ row.id }}][domain2]" value="2" {{ '2' in row.domains ? 'checked' : '' }} {{ can_edit_config ? '' : 'disabled' }}>
+                    <span class="form-check-label">{{ care_domain2 }}</span>
+                  </label>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_care_entities" class="btn btn-primary mt-2">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endif %}

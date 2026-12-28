@@ -609,6 +609,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1874 : mesures ENS (Espagne) et registre par entité.
     'ens'             => $isEnabled(FrameworkSelection::ENS_ES)
         ? \GlpiPlugin\Grcmanager\EnsRequirement::referentialCard() : null,
+    // Issue #1883 : programme CaRE, objectifs par domaine et registre par entité.
+    'care'            => $isEnabled(FrameworkSelection::CARE)
+        ? \GlpiPlugin\Grcmanager\CareObjective::referentialCard() : null,
     // Issue #1809 : Cyber Resilience Act, échéances, exigences de l'Annexe I et registre des produits.
     'cra'             => $isEnabled(FrameworkSelection::CRA)
         ? \GlpiPlugin\Grcmanager\CraProduct::referentialCard() : null,

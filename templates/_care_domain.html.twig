@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1883 : dates et textes d'un domaine CaRE. Variable : domain (CareObjective::domainInfos()). #}
+{% set step_states = {
+  'past':   ['secondary', 'ti-lock', __('Finished', 'grcmanager')],
+  'open':   ['green', 'ti-player-play', __('In progress', 'grcmanager')],
+  'coming': ['blue', 'ti-calendar', __('Not started yet', 'grcmanager')],
+} %}
+<ul class="list-unstyled mb-2">
+  {% for step in domain.calendar %}
+    {% set state = step_states[step.state] %}
+    <li>{{ step.label }}: {{ step.dates }} <span class="badge bg-{{ state[0] }}-subtle text-{{ state[0] }}-emphasis"><i class="ti {{ state[1] }} me-1" aria-hidden="true"></i>{{ state[2] }}</span></li>
+  {% endfor %}
+</ul>
+<div>
+  {{ __('Texts:', 'grcmanager') }}
+  {% for source in domain.sources %}
+    <a class="text-decoration-underline me-2" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
+  {% endfor %}
+</div>

@@ -277,6 +277,18 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($ens);
         }
 
+        // Issue #1883 : registre du programme CaRE, évalué sur ses propres objectifs.
+        $careDocuments = self::documentValidities(CareObjective::class);
+        $care = CareObjective::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($careDocuments[$id] ?? [], $today)
+        );
+        if ($care !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::CARE]] = [
+                'key'   => FrameworkSelection::CARE,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($care);
+        }
+
         return $builtin + $custom;
     }
 
@@ -598,6 +610,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::ENS_ES) {
             return EnsRequirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::CARE) {
+            return CareObjective::getSearchURL();
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();

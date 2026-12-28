@@ -123,6 +123,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   exigences du référentiel de certification (SMSI, clauses du contrat client, souveraineté des
   données), reliées à l'Annexe A ISO 27001 et aux modules du plugin, badges « HDS EXI n » sur les
   mesures et taux HDS.
+- **Programme CaRE (établissements de santé)**, optionnel et désactivé par défaut : prérequis et objectifs
+  des domaines 1, 1 bis et 2 suivis par entité, valeur atteinte face à la cible, preuves à réunir, liens
+  vers les écrans du plugin où elles existent déjà, dates officielles, rapport PDF et export CSV.
 - **MonServiceSécurisé (ANSSI), ETSI EN 319 401 et Secure Controls Framework**, optionnels et
   désactivés par défaut : les 135 mesures du référentiel MonServiceSécurisé v2 en 29 thèmes, les
   paragraphes 5 à 7 d'ETSI EN 319 401 V3.2.1 (prestataires de services de confiance) et les 34
@@ -603,6 +606,13 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   approuvé par l'arrêté du 26 avril 2024, document public. Les numéros d'exigences sont les numéros
   officiels ; les exigences sont résumées par ce projet et la correspondance avec l'Annexe A ISO
   27001 est indicative. Seul le référentiel publié par l'ANS fait foi.
+- **Programme CaRE** (ministère de la Santé, Agence du numérique en santé) : arrêtés du 18 mars 2024, du
+  22 janvier 2025, du 3 juillet 2025, du 8 septembre 2025 et du 27 janvier 2026, lus au Journal officiel
+  dans les [données ouvertes de la DILA](https://www.data.gouv.fr/datasets/jorf-les-donnees-de-l-edition-lois-et-decrets-du-journal-officiel),
+  sous [Licence Ouverte / Open Licence (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), et
+  documents de l'ARS Normandie. Sont repris les codes, les valeurs cibles et les dates (vérifiés le 28
+  décembre 2026) ; les libellés, les preuves et les correspondances, indicatives, sont rédigés par ce
+  projet, que l'Agence n'approuve pas. Seuls les textes officiels font foi.
 - **MonServiceSécurisé** : référentiel de mesures (version 2) publié par l'ANSSI dans le code source
   du service ([github.com/betagouv/mon-service-securise](https://github.com/betagouv/mon-service-securise)),
   sous licence [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) ; mesures RGPD issues de la

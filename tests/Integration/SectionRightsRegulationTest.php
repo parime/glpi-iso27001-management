@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\Accreditation;
 use GlpiPlugin\Grcmanager\AcnRequirement;
 use GlpiPlugin\Grcmanager\AiSystem;
 use GlpiPlugin\Grcmanager\C5Requirement;
+use GlpiPlugin\Grcmanager\CareObjective;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\CustomRequirement;
@@ -49,6 +50,7 @@ final class SectionRightsRegulationTest extends GrcmanagerIntegrationTestCase
     private const REGISTERS = [
         FrameworkAssessment::class, RecyfRequirement::class, AcnRequirement::class, Dl125Requirement::class,
         EnsRequirement::class,
+        CareObjective::class,
         CustomFramework::class, CustomRequirement::class, AiSystem::class, Accreditation::class,
         C5Requirement::class,
     ];

@@ -50,6 +50,7 @@ final class FrameworksSectorBlock extends FrameworkFamilyBlock
         return [
             FrameworkSelection::PCI_DSS,
             FrameworkSelection::HDS,
+            FrameworkSelection::CARE,
             FrameworkSelection::SOC2,
             FrameworkSelection::ETSI_319401,
         ];
