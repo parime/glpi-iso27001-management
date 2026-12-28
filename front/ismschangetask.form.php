@@ -78,8 +78,9 @@ if (isset($_POST['create_tasks'])) {
     $change->check($changeId, UPDATE);
     $item->delete(['id' => $item->getID()], true);
 } else {
+    // Ouverture directe (sans envoi) : retour à la liste des modifications.
     Session::checkRight(IsmsChangeTask::$rightname, READ);
-    $change->check($changeId, READ);
+    Html::redirect(IsmsChange::getSearchURL());
 }
 
 Html::redirect(TabLink::forItem(IsmsChange::class, $changeId, IsmsChangeTask::class));

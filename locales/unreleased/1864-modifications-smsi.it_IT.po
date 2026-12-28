@@ -1,0 +1,366 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$d of %2$d still to do"
+msgstr "%1$d su %2$d ancora da fare"
+
+#, php-format
+msgid "%d update task created."
+msgid_plural "%d update tasks created."
+msgstr[0] "%d attività di aggiornamento creata."
+msgstr[1] "%d attività di aggiornamento create."
+
+msgid "A change starts proposed and is approved with the button below. It can be marked done only when its update tasks are closed. The status never changes by itself."
+msgstr "Una modifica parte come proposta e si approva con il pulsante qui sotto. Può essere segnata come realizzata solo quando le sue attività di aggiornamento sono chiuse. Lo stato non cambia mai da solo."
+
+msgid "Abandoned or rejected"
+msgstr "Abbandonata o rifiutata"
+
+msgid "Acquisition, merger or sale of an activity"
+msgstr "Acquisizione, fusione o cessione di un'attività"
+
+msgid "Add another update task"
+msgstr "Aggiungere un'altra attività di aggiornamento"
+
+msgid "Approval comment"
+msgstr "Commento di approvazione"
+
+msgid "Approval of the ISMS changes"
+msgstr "Approvazione delle modifiche del SGSI"
+
+#, php-format
+msgid "Approved by %1$s on %2$s"
+msgstr "Approvata da %1$s il %2$s"
+
+msgid "Approved or rejected by"
+msgstr "Approvata o rifiutata da"
+
+msgid "Approvers of the ISMS changes"
+msgstr "Approvatori delle modifiche del SGSI"
+
+#, php-format
+msgid "Approvers set in the configuration: %s."
+msgstr "Approvatori impostati nella configurazione: %s."
+
+#, php-format
+msgid "Approvers: %d"
+msgstr "Approvatori: %d"
+
+msgid "Areas touched by the change"
+msgstr "Aree toccate dalla modifica"
+
+msgid "Change approved."
+msgstr "Modifica approvata."
+
+msgid "Change of hosting provider or key supplier"
+msgstr "Cambio di fornitore di hosting o di fornitore chiave"
+
+msgid "Change rejected."
+msgstr "Modifica rifiutata."
+
+msgid "Change to the management system"
+msgstr "Modifica del sistema di gestione"
+
+msgid "Changes followed"
+msgstr "Modifiche seguite"
+
+#, php-format
+msgid "Changes past their planned date: %d"
+msgstr "Modifiche con data prevista superata: %d"
+
+msgid "Changes planned, approved or done during the period, their impact analysis and the review after implementation."
+msgstr "Modifiche pianificate, approvate o realizzate nel periodo, la loro analisi d'impatto e il riesame dopo l'attuazione."
+
+msgid "Changes to the management system"
+msgstr "Modifiche del sistema di gestione"
+
+msgid "Changes to the management system itself, planned and approved, with their impact analysis."
+msgstr "Modifiche del sistema di gestione stesso, pianificate e approvate, con la loro analisi d'impatto."
+
+#, php-format
+msgid "Changes: %d"
+msgstr "Modifiche: %d"
+
+msgid "Choose a management review you can view."
+msgstr "Scegliete un riesame di direzione che potete consultare."
+
+msgid "Close every update task, or set aside with a justification those that are not needed, before marking the change done."
+msgstr "Chiudete ogni attività di aggiornamento, o scartate con una giustificazione quelle non necessarie, prima di segnare la modifica come realizzata."
+
+msgid "Communication to the people concerned"
+msgstr "Comunicazione alle persone interessate"
+
+msgid "Create the update tasks"
+msgstr "Creare le attività di aggiornamento"
+
+msgid "Date done"
+msgstr "Data di realizzazione"
+
+msgid "Departure or arrival of a key role (CISO...)"
+msgstr "Uscita o arrivo di un ruolo chiave (CISO...)"
+
+msgid "Description and purpose"
+msgstr "Descrizione e obiettivo"
+
+msgid "Did the change achieve its purpose?"
+msgstr "La modifica ha raggiunto il suo obiettivo?"
+
+msgid "Done with a complete impact analysis"
+msgstr "Realizzate con un'analisi d'impatto completa"
+
+#, php-format
+msgid "Done with a complete impact analysis: %d%%"
+msgstr "Realizzate con un'analisi d'impatto completa: %d%%"
+
+#, php-format
+msgid "Done: %d"
+msgstr "Realizzate: %d"
+
+msgid "E.g. move to a new head office, change of hosting provider, departure of the CISO, ISO 9001 added to the scope."
+msgstr "Es. trasferimento della sede, cambio di fornitore di hosting, uscita del CISO, ISO 9001 aggiunta al campo di applicazione."
+
+msgid "Every update task is closed: the change can be marked done."
+msgstr "Tutte le attività di aggiornamento sono chiuse: la modifica può essere segnata come realizzata."
+
+msgid "GLPI change or project"
+msgstr "Modifica o progetto GLPI"
+
+msgid "How security keeps being managed while the change is made: interim owner, transition period, controls kept in place."
+msgstr "Come la sicurezza continua a essere gestita durante la modifica: responsabile ad interim, periodo di transizione, controlli mantenuti."
+
+msgid "ISMS change"
+msgid_plural "ISMS changes"
+msgstr[0] "Modifica del SGSI"
+msgstr[1] "Modifiche del SGSI"
+
+msgid "ISMS change not found."
+msgstr "Modifica del SGSI non trovata."
+
+msgid "ISMS change to approve"
+msgstr "Modifica del SGSI da approvare"
+
+msgid "ISMS change update task"
+msgid_plural "ISMS change update tasks"
+msgstr[0] "Attività di aggiornamento di una modifica del SGSI"
+msgstr[1] "Attività di aggiornamento di una modifica del SGSI"
+
+msgid "ISMS changes in progress"
+msgstr "Modifiche del SGSI in corso"
+
+msgid "ISO/IEC 27001, clause 6.3; ISO 9001, clause 6.3"
+msgstr "ISO/IEC 27001, punto 6.3; ISO 9001, punto 6.3"
+
+msgid "Impact analysis not done"
+msgstr "Analisi d'impatto non eseguita"
+
+msgid "Improvement decided (review, audit, incident)"
+msgstr "Miglioramento deciso (riesame, audit, incidente)"
+
+#, php-format
+msgid "In progress: %d"
+msgstr "In corso: %d"
+
+msgid "Justification if not needed"
+msgstr "Giustificazione se non necessario"
+
+msgid "Keeping the management system working during the change"
+msgstr "Mantenimento del sistema di gestione durante la modifica"
+
+msgid "Major change of the information system"
+msgstr "Evoluzione importante del sistema informativo"
+
+msgid "New legal or contractual requirement"
+msgstr "Nuovo requisito legale o contrattuale"
+
+msgid "New site, move or site closure"
+msgstr "Nuova sede, trasferimento o chiusura di sede"
+
+msgid "New standard or framework adopted"
+msgstr "Nuova norma o nuovo framework adottato"
+
+msgid "No approver is set in the configuration: anyone who can edit this register approves, except the requester."
+msgstr "Nessun approvatore è impostato nella configurazione: chiunque possa modificare questo registro approva, tranne il richiedente."
+
+msgid "No approver set"
+msgstr "Nessun approvatore impostato"
+
+msgid "No change to the management system is open or was made during the period."
+msgstr "Nessuna modifica del sistema di gestione è aperta o è stata realizzata nel periodo."
+
+msgid "No update task yet."
+msgstr "Ancora nessuna attività di aggiornamento."
+
+msgid "Not approved."
+msgstr "Non approvata."
+
+msgid "Not needed (justified)"
+msgstr "Non necessario (giustificato)"
+
+msgid "Only a proposed change can be approved or rejected."
+msgstr "Solo una modifica proposta può essere approvata o rifiutata."
+
+msgid "Only people who can edit the \"Nonconformities and improvement\" registers in the entity of the change can approve it and are notified."
+msgstr "Solo le persone che possono modificare i registri \"Non conformità e miglioramento\" nell'entità della modifica possono approvarla e sono avvisate."
+
+msgid "Only the approvers set in the configuration of GRC Manager can approve a change."
+msgstr "Solo gli approvatori impostati nella configurazione di GRC Manager possono approvare una modifica."
+
+msgid "Open the ISMS changes"
+msgstr "Aprire le modifiche del SGSI"
+
+msgid "Optional: the GLPI change or project that carries the technical work. GLPI changes are not copied here."
+msgstr "Facoltativo: la modifica o il progetto GLPI che porta il lavoro tecnico. Le modifiche GLPI non sono copiate qui."
+
+msgid "Optional: the management review that decided or examined the change."
+msgstr "Facoltativo: il riesame di direzione che ha deciso o esaminato la modifica."
+
+msgid "Other reason"
+msgstr "Altro motivo"
+
+msgid "Other update"
+msgstr "Altro aggiornamento"
+
+msgid "People, time, budget, tools or external help."
+msgstr "Persone, tempo, budget, strumenti o aiuto esterno."
+
+msgid "Plan a change"
+msgstr "Pianificare una modifica"
+
+msgid "Planned date passed"
+msgstr "Data prevista superata"
+
+msgid "Plans the changes to the management system itself: new site, acquisition, change of hosting provider, reorganisation, new framework, departure of the CISO... For each change: why, the possible consequences, how security keeps being managed during the change, the resources, who is responsible and when. Technical changes stay in GLPI changes."
+msgstr "Pianifica le modifiche del sistema di gestione stesso: nuova sede, acquisizione, cambio di fornitore di hosting, riorganizzazione, nuovo framework, uscita del CISO... Per ogni modifica: perché, le conseguenze possibili, come la sicurezza continua a essere gestita durante la modifica, le risorse, chi è responsabile e quando. Le modifiche tecniche restano nelle modifiche GLPI."
+
+msgid "Possible consequences"
+msgstr "Conseguenze possibili"
+
+msgid "Proposed, approval expected"
+msgstr "Proposta, approvazione attesa"
+
+msgid "Record the change as soon as it is known, have it approved, then tick in the \"Impact analysis\" tab the areas it touches (scope, risks, Statement of Applicability, policies, responsibilities, training, communication): each one becomes an update task. Mark the change done once every task is closed or justified, then record the review after implementation. The approvers are set in the configuration of GRC Manager."
+msgstr "Registrate la modifica non appena è nota, fatela approvare, poi spuntate nella scheda \"Analisi d'impatto\" le aree toccate (campo di applicazione, rischi, dichiarazione di applicabilità, politiche, responsabilità, formazione, comunicazione): ognuna diventa un'attività di aggiornamento. Segnate la modifica come realizzata quando ogni attività è chiusa o giustificata, poi registrate il riesame dopo l'attuazione. Gli approvatori si impostano nella configurazione di GRC Manager."
+
+msgid "Recorded once the change is done: did it achieve its purpose, what remains to be done."
+msgstr "Registrato una volta realizzata la modifica: ha raggiunto il suo obiettivo, cosa resta da fare."
+
+#, php-format
+msgid "Rejected by %1$s on %2$s"
+msgstr "Rifiutata da %1$s il %2$s"
+
+msgid "Reorganisation or change of management"
+msgstr "Riorganizzazione o cambio di direzione"
+
+msgid "Required to reject. Save your other changes first: these buttons only record the decision."
+msgstr "Obbligatorio per rifiutare. Salvate prima le altre modifiche: questi pulsanti registrano solo la decisione."
+
+msgid "Resources needed"
+msgstr "Risorse necessarie"
+
+msgid "Responsibilities and follow-up"
+msgstr "Responsabilità e follow-up"
+
+msgid "Responsible group"
+msgstr "Gruppo responsabile"
+
+msgid "Review after implementation"
+msgstr "Riesame dopo l'attuazione"
+
+msgid "Reviewed after implementation"
+msgstr "Riesaminate dopo l'attuazione"
+
+#, php-format
+msgid "Reviewed after implementation: %d"
+msgstr "Riesaminate dopo l'attuazione: %d"
+
+msgid "Risk reassessment"
+msgstr "Rivalutazione dei rischi"
+
+msgid "Say what changes in the management system."
+msgstr "Indicate cosa cambia nel sistema di gestione."
+
+msgid "Say what must be updated."
+msgstr "Indicate cosa va aggiornato."
+
+msgid "Say why this update is not needed."
+msgstr "Indicate perché questo aggiornamento non è necessario."
+
+msgid "Some update tasks are still to do: the change cannot be marked done yet."
+msgstr "Alcune attività di aggiornamento sono ancora da fare: la modifica non può ancora essere segnata come realizzata."
+
+msgid "Statement of Applicability (new version to approve)"
+msgstr "Dichiarazione di applicabilità (nuova versione da approvare)"
+
+msgid "The people who approve the changes to the management system (new site, reorganisation, change of hosting provider...). They are notified of each proposed change and only they can approve it. Without approvers, anyone who can edit the register approves, except the requester. The requester never approves their own change."
+msgstr "Le persone che approvano le modifiche del sistema di gestione (nuova sede, riorganizzazione, cambio di fornitore di hosting...). Sono avvisate di ogni modifica proposta e solo loro possono approvarla. Senza approvatori, chiunque possa modificare il registro approva, tranne il richiedente. Il richiedente non approva mai la propria modifica."
+
+msgid "The person who carries out the change and its update tasks."
+msgstr "La persona che realizza la modifica e le sue attività di aggiornamento."
+
+msgid "The person who requested the change cannot approve it."
+msgstr "La persona che ha richiesto la modifica non può approvarla."
+
+msgid "The review after implementation is recorded once the change is done."
+msgstr "Il riesame dopo l'attuazione si registra una volta realizzata la modifica."
+
+msgid "This status change is not possible."
+msgstr "Questo cambio di stato non è possibile."
+
+msgid "Tick at least one area touched by the change."
+msgstr "Spuntate almeno un'area toccata dalla modifica."
+
+msgid "Tick the parts of the management system that the change touches: each ticked area becomes an update task with an owner and a due date. The change can be marked done only when every task is updated, or set aside with a justification."
+msgstr "Spuntate le parti del sistema di gestione toccate dalla modifica: ogni area spuntata diventa un'attività di aggiornamento con un responsabile e una scadenza. La modifica può essere segnata come realizzata solo quando ogni attività è aggiornata o scartata con una giustificazione."
+
+msgid "Training and awareness"
+msgstr "Formazione e sensibilizzazione"
+
+msgid "Update tasks"
+msgstr "Attività di aggiornamento"
+
+#, php-format
+msgid "Update tasks closed: %d"
+msgstr "Attività di aggiornamento chiuse: %d"
+
+#, php-format
+msgid "Update tasks to do: %d"
+msgstr "Attività di aggiornamento da fare: %d"
+
+msgid "Updated"
+msgstr "Aggiornato"
+
+msgid "Use the \"Approve\" button: the status list cannot approve a change."
+msgstr "Usate il pulsante \"Approva\": l'elenco degli stati non può approvare una modifica."
+
+msgid "What changes and why"
+msgstr "Cosa cambia e perché"
+
+msgid "What changes, why, and what the change must achieve."
+msgstr "Cosa cambia, perché e cosa deve ottenere la modifica."
+
+msgid "What could go wrong or be affected: risks, controls, contracts, people, customers."
+msgstr "Cosa potrebbe andare storto o essere coinvolto: rischi, controlli, contratti, persone, clienti."
+
+msgid "What must be updated"
+msgstr "Cosa va aggiornato"
+
+msgid "What worked, what did not, and what remains to be done. Record it a few weeks after the change."
+msgstr "Cosa ha funzionato, cosa no e cosa resta da fare. Da annotare qualche settimana dopo la modifica."
+
+msgid "When the change takes effect. Past this date, an open change is shown late."
+msgstr "Quando la modifica entra in vigore. Superata questa data, una modifica aperta è segnalata in ritardo."
+
+msgctxt "isms change"
+msgid "Approved"
+msgstr "Approvata"
+
+msgctxt "isms change"
+msgid "Done"
+msgstr "Realizzata"
+
+msgctxt "isms change"
+msgid "In progress"
+msgstr "In corso"
