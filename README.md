@@ -608,6 +608,12 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   [Licence Ouverte / Open Licence (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
   La traduction anglaise et la correspondance avec l'Annexe A sont indicatives et établies par
   ce projet ; ce projet n'est ni affilié à l'ANSSI ni approuvé par elle.
+- **ENS, Esquema Nacional de Seguridad (Espagne)** : Real Decreto 311/2022, texte consolidé à caractère
+  informatif mis à jour le 6 novembre 2024
+  ([boe.es](https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191)). Basado en datos de la Agencia Estatal
+  Boletín Oficial del Estado. Sont repris les numéros des mesures et des renforts de l'Annexe II et les
+  niveaux où ils sont exigés ; les libellés et les correspondances, indicatives, sont rédigés par ce
+  projet, que l'Agence n'approuve ni ne parraine. Seul le texte publié au journal officiel fait foi.
 - **ISO/IEC 27090:2026** (sécurité des systèmes d'IA) : document protégé par le droit d'auteur
   (© ISO/IEC 2026). Seuls ses numéros de section sont repris ; l'objet de chaque section, les
   risques types d'IA et la correspondance avec l'Annexe A ISO 27001 sont rédigés par ce projet,

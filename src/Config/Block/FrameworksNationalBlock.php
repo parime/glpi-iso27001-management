@@ -60,6 +60,8 @@ final class FrameworksNationalBlock extends FrameworkFamilyBlock
                 ],
             ],
             FrameworkSelection::BSI_C5,
+            // Issue #1874 : Espagne, hors du bloc ANSSI et sans lien d'activation avec NIS2.
+            FrameworkSelection::ENS_ES,
         ];
     }
 

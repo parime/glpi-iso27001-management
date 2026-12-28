@@ -194,6 +194,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AcnRequirement::class;
     // Issue #599 : documents et preuves d'une mesure du ReCyF (procédures, plans, comptes rendus).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RecyfRequirement::class;
+    // Issue #1874 : preuves d'une mesure ENS (Espagne).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\EnsRequirement::class;
     // Issue #1255 : documents et preuves d'une exigence NIS2 Portugal (DL n.º 125/2025).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
     // Issue #1872 : preuves d'un critère BSI C5.

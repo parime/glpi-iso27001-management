@@ -1,0 +1,1493 @@
+{
+  "org.1": {
+    "section": "3.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Ligne directrice de l'organisation, approuvée, avec les responsables désignés",
+    "en": "Organisation-wide direction, approved, with named people in charge",
+    "es": "Directrices de la organización, aprobadas y con responsables designados",
+    "annex_a": [
+      "A.5.1",
+      "A.5.2",
+      "A.5.4"
+    ],
+    "nis2": [
+      "20.1",
+      "21.2.a"
+    ]
+  },
+  "org.2": {
+    "section": "3.2",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 1,
+    "fr": "Règles d'usage : ce qui est permis, interdit et sanctionné",
+    "en": "Rules of use: what is allowed, forbidden and sanctioned",
+    "es": "Reglas de uso: qué se permite, qué se prohíbe y qué se sanciona",
+    "annex_a": [
+      "A.5.1",
+      "A.5.10",
+      "A.6.4"
+    ],
+    "nis2": [
+      "21.2.a",
+      "21.2.g"
+    ]
+  },
+  "org.3": {
+    "section": "3.3",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 1,
+    "fr": "Modes opératoires écrits pour les tâches courantes",
+    "en": "Written instructions for everyday tasks",
+    "es": "Instrucciones escritas para las tareas habituales",
+    "annex_a": [
+      "A.5.37"
+    ],
+    "nis2": [
+      "21.2.a"
+    ]
+  },
+  "org.4": {
+    "section": "3.4",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Accord formel avant toute mise en service ou tout nouvel usage",
+    "en": "Formal approval before anything new is put to use",
+    "es": "Visto bueno formal antes de cualquier uso nuevo",
+    "annex_a": [
+      "A.5.9",
+      "A.5.10",
+      "A.7.10",
+      "A.8.19",
+      "A.8.32"
+    ],
+    "nis2": [
+      "21.2.a",
+      "21.2.i"
+    ]
+  },
+  "op.pl.1": {
+    "section": "4.1.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R2"
+    },
+    "reinforcements": 2,
+    "fr": "Étude des risques du système, tenue à jour",
+    "en": "Risk study of the system, kept up to date",
+    "es": "Estudio de los riesgos del sistema, siempre al día",
+    "annex_a": [
+      "A.5.7",
+      "A.5.8"
+    ],
+    "nis2": [
+      "21.2.a"
+    ]
+  },
+  "op.pl.2": {
+    "section": "4.1.2",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1+R2+R3"
+    },
+    "reinforcements": 3,
+    "fr": "Description du système et de ses lignes de défense",
+    "en": "Description of the system and its lines of defence",
+    "es": "Descripción del sistema y de sus líneas de defensa",
+    "annex_a": [
+      "A.5.8",
+      "A.8.20",
+      "A.8.27"
+    ],
+    "nis2": [
+      "21.2.a",
+      "21.2.e"
+    ]
+  },
+  "op.pl.3": {
+    "section": "4.1.3",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Achats de matériel et de logiciels planifiés avec leurs exigences de sécurité",
+    "en": "Hardware and software purchases planned with their security needs",
+    "es": "Compras de equipos y programas planificadas con sus exigencias de seguridad",
+    "annex_a": [
+      "A.5.8",
+      "A.5.20",
+      "A.8.26"
+    ],
+    "nis2": [
+      "21.2.d",
+      "21.2.e"
+    ]
+  },
+  "op.pl.4": {
+    "section": "4.1.4",
+    "dimensions": "D",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1"
+    },
+    "reinforcements": 1,
+    "fr": "Ressources techniques et humaines suffisantes, estimées à l'avance",
+    "en": "Enough technical and human resources, estimated in advance",
+    "es": "Medios técnicos y humanos suficientes, estimados de antemano",
+    "annex_a": [
+      "A.8.6"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "op.pl.5": {
+    "section": "4.1.5",
+    "dimensions": "",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 2,
+    "fr": "Produits de sécurité évalués, choisis dans le catalogue du CCN",
+    "en": "Evaluated security products, chosen from the CCN catalogue",
+    "es": "Productos de seguridad evaluados, elegidos en el catálogo del CCN",
+    "annex_a": [
+      "A.5.8",
+      "A.5.21",
+      "A.8.26"
+    ],
+    "nis2": [
+      "21.2.d",
+      "21.2.e"
+    ]
+  },
+  "op.acc.1": {
+    "section": "4.2.1",
+    "dimensions": "TA",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1"
+    },
+    "reinforcements": 1,
+    "fr": "Un compte propre à chaque personne, processus ou appareil",
+    "en": "One account of its own for each person, process or device",
+    "es": "Una cuenta propia para cada persona, proceso o dispositivo",
+    "annex_a": [
+      "A.5.16"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "op.acc.2": {
+    "section": "4.2.2",
+    "dimensions": "CITA",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": "R1"
+    },
+    "reinforcements": 2,
+    "fr": "Ressources ouvertes aux seules personnes habilitées",
+    "en": "Resources open only to people who were granted access",
+    "es": "Recursos abiertos solo a quien tiene permiso",
+    "annex_a": [
+      "A.5.15",
+      "A.8.3",
+      "A.8.2"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "op.acc.3": {
+    "section": "4.2.3",
+    "dimensions": "CITA",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": "R1"
+    },
+    "reinforcements": 3,
+    "fr": "Fonctions sensibles réparties entre plusieurs personnes",
+    "en": "Sensitive duties split between several people",
+    "es": "Tareas sensibles repartidas entre varias personas",
+    "annex_a": [
+      "A.5.3"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "op.acc.4": {
+    "section": "4.2.4",
+    "dimensions": "CITA",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Droits accordés au strict besoin, revus et retirés à temps",
+    "en": "Rights granted on strict need, reviewed and withdrawn in time",
+    "es": "Permisos concedidos según la necesidad, revisados y retirados a tiempo",
+    "annex_a": [
+      "A.5.15",
+      "A.5.18",
+      "A.8.2"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "op.acc.5": {
+    "section": "4.2.5",
+    "dimensions": "CITA",
+    "levels": {
+      "B": "R1|R2|R3|R4",
+      "M": "R2|R3|R4+R5",
+      "A": "R2|R3|R4+R5"
+    },
+    "reinforcements": 7,
+    "fr": "Connexion des usagers extérieurs à l'organisation",
+    "en": "Sign-in of users outside the organisation",
+    "es": "Inicio de sesión de los usuarios ajenos a la organización",
+    "annex_a": [
+      "A.5.17",
+      "A.8.5"
+    ],
+    "nis2": [
+      "21.2.i",
+      "21.2.j"
+    ]
+  },
+  "op.acc.6": {
+    "section": "4.2.6",
+    "dimensions": "CITA",
+    "levels": {
+      "B": "R1|R2|R3|R4+R8+R9",
+      "M": "R1|R2|R3|R4+R5+R8+R9",
+      "A": "R1|R2|R3|R4+R5+R6+R7+R8+R9"
+    },
+    "reinforcements": 9,
+    "fr": "Connexion du personnel et des intervenants de l'organisation",
+    "en": "Sign-in of staff and contractors",
+    "es": "Inicio de sesión del personal propio y contratado",
+    "annex_a": [
+      "A.5.17",
+      "A.6.7",
+      "A.8.5"
+    ],
+    "nis2": [
+      "21.2.i",
+      "21.2.j"
+    ]
+  },
+  "op.exp.1": {
+    "section": "4.3.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 4,
+    "fr": "Liste à jour des éléments du système et de leur responsable",
+    "en": "Up-to-date list of the system components and who is in charge of each",
+    "es": "Lista actualizada de los elementos del sistema y de su responsable",
+    "annex_a": [
+      "A.5.9"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "op.exp.2": {
+    "section": "4.3.2",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Équipements durcis avant leur mise en service",
+    "en": "Equipment hardened before it goes live",
+    "es": "Equipos bastionados antes de su entrada en servicio",
+    "annex_a": [
+      "A.8.9"
+    ],
+    "nis2": [
+      "21.2.e",
+      "21.2.g"
+    ]
+  },
+  "op.exp.3": {
+    "section": "4.3.3",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1+R2+R3"
+    },
+    "reinforcements": 5,
+    "fr": "Réglages de sécurité maintenus dans la durée",
+    "en": "Security settings maintained over time",
+    "es": "Ajustes de seguridad mantenidos en el tiempo",
+    "annex_a": [
+      "A.8.9",
+      "A.8.19"
+    ],
+    "nis2": [
+      "21.2.e"
+    ]
+  },
+  "op.exp.4": {
+    "section": "4.3.4",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1+R2"
+    },
+    "reinforcements": 4,
+    "fr": "Correctifs suivis, priorisés et appliqués",
+    "en": "Patches tracked, prioritised and applied",
+    "es": "Parches seguidos, priorizados y aplicados",
+    "annex_a": [
+      "A.7.13",
+      "A.8.8",
+      "A.8.19"
+    ],
+    "nis2": [
+      "21.2.e"
+    ]
+  },
+  "op.exp.5": {
+    "section": "4.3.5",
+    "dimensions": "",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": "R1"
+    },
+    "reinforcements": 1,
+    "fr": "Modifications évaluées, testées et tracées",
+    "en": "Modifications assessed, tested and recorded",
+    "es": "Modificaciones evaluadas, probadas y registradas",
+    "annex_a": [
+      "A.8.32"
+    ],
+    "nis2": [
+      "21.2.e"
+    ]
+  },
+  "op.exp.6": {
+    "section": "4.3.6",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1+R2",
+      "A": "R1+R2+R3+R4"
+    },
+    "reinforcements": 5,
+    "fr": "Défense contre les logiciels malveillants",
+    "en": "Defence against malware",
+    "es": "Defensa contra los programas maliciosos",
+    "annex_a": [
+      "A.8.7"
+    ],
+    "nis2": [
+      "21.2.g"
+    ]
+  },
+  "op.exp.7": {
+    "section": "4.3.7",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1+R2",
+      "A": "R1+R2+R3"
+    },
+    "reinforcements": 4,
+    "fr": "Traitement des incidents, du signalement à la reprise",
+    "en": "Dealing with incidents, from report to recovery",
+    "es": "Tratamiento de los incidentes, del aviso a la recuperación",
+    "annex_a": [
+      "A.5.24",
+      "A.5.25",
+      "A.5.26",
+      "A.5.27",
+      "A.6.8"
+    ],
+    "nis2": [
+      "21.2.b"
+    ]
+  },
+  "op.exp.8": {
+    "section": "4.3.8",
+    "dimensions": "T",
+    "levels": {
+      "B": "",
+      "M": "R1+R2+R3+R4",
+      "A": "R1+R2+R3+R4+R5"
+    },
+    "reinforcements": 5,
+    "fr": "Journaux : qui a fait quoi, et quand",
+    "en": "Logs: who did what, and when",
+    "es": "Trazas: quién hizo qué y cuándo",
+    "annex_a": [
+      "A.8.15",
+      "A.8.17"
+    ],
+    "nis2": [
+      "21.2.b"
+    ]
+  },
+  "op.exp.9": {
+    "section": "4.3.9",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Historique des incidents et des preuves recueillies",
+    "en": "History of incidents and of the evidence collected",
+    "es": "Historial de los incidentes y de las pruebas recogidas",
+    "annex_a": [
+      "A.5.26",
+      "A.5.28"
+    ],
+    "nis2": [
+      "21.2.b"
+    ]
+  },
+  "op.exp.10": {
+    "section": "4.3.10",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1"
+    },
+    "reinforcements": 2,
+    "fr": "Clés de chiffrement protégées, de leur création à leur destruction",
+    "en": "Encryption keys protected from creation to destruction",
+    "es": "Claves de cifrado a salvo, desde su creación hasta su eliminación",
+    "annex_a": [
+      "A.8.24"
+    ],
+    "nis2": [
+      "21.2.h"
+    ]
+  },
+  "op.ext.1": {
+    "section": "4.4.1",
+    "dimensions": "",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Contrats qui fixent responsabilités et qualité de service attendue",
+    "en": "Contracts that set responsibilities and the expected quality of service",
+    "es": "Contratos que fijan responsabilidades y calidad esperada",
+    "annex_a": [
+      "A.5.19",
+      "A.5.20"
+    ],
+    "nis2": [
+      "21.2.d"
+    ]
+  },
+  "op.ext.2": {
+    "section": "4.4.2",
+    "dimensions": "",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Suivi régulier des prestataires",
+    "en": "Regular follow-up of providers",
+    "es": "Seguimiento regular de los proveedores",
+    "annex_a": [
+      "A.5.22"
+    ],
+    "nis2": [
+      "21.2.d"
+    ]
+  },
+  "op.ext.3": {
+    "section": "4.4.3",
+    "dimensions": "",
+    "levels": {
+      "B": null,
+      "M": null,
+      "A": ""
+    },
+    "reinforcements": 3,
+    "fr": "Risques venant des fournisseurs et de leurs sous-traitants",
+    "en": "Risks coming from suppliers and their subcontractors",
+    "es": "Riesgos procedentes de los proveedores y de sus subcontratistas",
+    "annex_a": [
+      "A.5.19",
+      "A.5.21"
+    ],
+    "nis2": [
+      "21.2.d"
+    ]
+  },
+  "op.ext.4": {
+    "section": "4.4.4",
+    "dimensions": "",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": "R1"
+    },
+    "reinforcements": 1,
+    "fr": "Liaisons avec d'autres systèmes autorisées et décrites",
+    "en": "Links with other systems authorised and described",
+    "es": "Enlaces con otros sistemas autorizados y descritos",
+    "annex_a": [
+      "A.5.14",
+      "A.5.19",
+      "A.8.20",
+      "A.8.21"
+    ],
+    "nis2": [
+      "21.2.d",
+      "21.2.i"
+    ]
+  },
+  "op.nub.1": {
+    "section": "4.5.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1+R2"
+    },
+    "reinforcements": 2,
+    "fr": "Garanties exigées des fournisseurs cloud",
+    "en": "Guarantees required from cloud providers",
+    "es": "Garantías exigidas a los proveedores cloud",
+    "annex_a": [
+      "A.5.23"
+    ],
+    "nis2": [
+      "21.2.d"
+    ]
+  },
+  "op.cont.1": {
+    "section": "4.6.1",
+    "dimensions": "D",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Services critiques et durée d'arrêt supportable",
+    "en": "Critical services and how long they can be down",
+    "es": "Servicios críticos y parada máxima soportable",
+    "annex_a": [
+      "A.5.29",
+      "A.5.30"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "op.cont.2": {
+    "section": "4.6.2",
+    "dimensions": "D",
+    "levels": {
+      "B": null,
+      "M": null,
+      "A": ""
+    },
+    "reinforcements": 2,
+    "fr": "Organisation prévue pour continuer après un sinistre",
+    "en": "Arrangements to keep going after a disaster",
+    "es": "Organización prevista para seguir tras un desastre",
+    "annex_a": [
+      "A.5.29",
+      "A.5.30"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "op.cont.3": {
+    "section": "4.6.3",
+    "dimensions": "D",
+    "levels": {
+      "B": null,
+      "M": null,
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Exercices de reprise, avec leurs enseignements",
+    "en": "Recovery exercises and the lessons drawn from them",
+    "es": "Ejercicios de recuperación y sus lecciones",
+    "annex_a": [
+      "A.5.30"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "op.cont.4": {
+    "section": "4.6.4",
+    "dimensions": "D",
+    "levels": {
+      "B": null,
+      "M": null,
+      "A": ""
+    },
+    "reinforcements": 1,
+    "fr": "Moyens de secours prêts à prendre le relais",
+    "en": "Backup resources ready to take over",
+    "es": "Recursos de reserva listos para tomar el relevo",
+    "annex_a": [
+      "A.5.30",
+      "A.7.5",
+      "A.8.14"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "op.mon.1": {
+    "section": "4.7.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1+R2"
+    },
+    "reinforcements": 3,
+    "fr": "Repérage des tentatives d'intrusion",
+    "en": "Spotting of break-in attempts",
+    "es": "Localización de los intentos de intrusión",
+    "annex_a": [
+      "A.8.16"
+    ],
+    "nis2": [
+      "21.2.b"
+    ]
+  },
+  "op.mon.2": {
+    "section": "4.7.2",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1+R2",
+      "A": "R1+R2"
+    },
+    "reinforcements": 2,
+    "fr": "Indicateurs de l'état de la sécurité",
+    "en": "Indicators of the state of security",
+    "es": "Indicadores del estado de la seguridad",
+    "annex_a": [
+      "A.5.36"
+    ],
+    "nis2": [
+      "21.2.f"
+    ]
+  },
+  "op.mon.3": {
+    "section": "4.7.3",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1+R2",
+      "A": "R1+R2+R3+R4+R5+R6"
+    },
+    "reinforcements": 7,
+    "fr": "Surveillance continue des événements et des vulnérabilités",
+    "en": "Continuous watch over events and vulnerabilities",
+    "es": "Observación continua de los eventos y las vulnerabilidades",
+    "annex_a": [
+      "A.5.7",
+      "A.8.8",
+      "A.8.15",
+      "A.8.16"
+    ],
+    "nis2": [
+      "21.2.b",
+      "21.2.e",
+      "21.2.f"
+    ]
+  },
+  "mp.if.1": {
+    "section": "5.1.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Locaux techniques isolés, avec entrée contrôlée",
+    "en": "Isolated technical rooms with a controlled entrance",
+    "es": "Salas técnicas aisladas y con entrada vigilada",
+    "annex_a": [
+      "A.7.1",
+      "A.7.2",
+      "A.7.3"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.if.2": {
+    "section": "5.1.2",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Entrées et sorties des personnes connues et tracées",
+    "en": "People entering and leaving are known and recorded",
+    "es": "Entradas y salidas de personas conocidas y anotadas",
+    "annex_a": [
+      "A.7.2"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.if.3": {
+    "section": "5.1.3",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Température, humidité et câblage adaptés au matériel",
+    "en": "Temperature, humidity and cabling suited to the equipment",
+    "es": "Temperatura, humedad y cableado adecuados para los equipos",
+    "annex_a": [
+      "A.7.5",
+      "A.7.8",
+      "A.7.11",
+      "A.7.12"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "mp.if.4": {
+    "section": "5.1.4",
+    "dimensions": "D",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1"
+    },
+    "reinforcements": 1,
+    "fr": "Alimentation électrique stable et de secours",
+    "en": "Stable power supply, with a backup",
+    "es": "Alimentación eléctrica estable y de respaldo",
+    "annex_a": [
+      "A.7.11"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "mp.if.5": {
+    "section": "5.1.5",
+    "dimensions": "D",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Prévention et extinction du feu",
+    "en": "Fire prevention and extinction",
+    "es": "Prevención y extinción del fuego",
+    "annex_a": [
+      "A.7.5"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "mp.if.6": {
+    "section": "5.1.6",
+    "dimensions": "D",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Prévention des dégâts des eaux",
+    "en": "Prevention of water damage",
+    "es": "Prevención de los daños por agua",
+    "annex_a": [
+      "A.7.5"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "mp.if.7": {
+    "section": "5.1.7",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Mouvements de matériel autorisés et notés",
+    "en": "Equipment moves authorised and written down",
+    "es": "Movimientos de equipos autorizados y anotados",
+    "annex_a": [
+      "A.7.9",
+      "A.7.10"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.per.1": {
+    "section": "5.2.1",
+    "dimensions": "",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 1,
+    "fr": "Exigences de sécurité de chaque poste, vérifiées à l'embauche",
+    "en": "Security requirements of each position, checked on hiring",
+    "es": "Exigencias de seguridad de cada puesto, comprobadas al contratar",
+    "annex_a": [
+      "A.5.2",
+      "A.6.1",
+      "A.6.2"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.per.2": {
+    "section": "5.2.2",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1"
+    },
+    "reinforcements": 1,
+    "fr": "Engagements du personnel, pendant et après le contrat",
+    "en": "Commitments of staff, during and after the contract",
+    "es": "Compromisos del personal, durante y después del contrato",
+    "annex_a": [
+      "A.5.4",
+      "A.6.2",
+      "A.6.4",
+      "A.6.5",
+      "A.6.6"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.per.3": {
+    "section": "5.2.3",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Rappels réguliers des bons réflexes",
+    "en": "Regular reminders of the right reflexes",
+    "es": "Recordatorios periódicos de las buenas prácticas",
+    "annex_a": [
+      "A.6.3",
+      "A.6.8"
+    ],
+    "nis2": [
+      "20.2",
+      "21.2.g"
+    ]
+  },
+  "mp.per.4": {
+    "section": "5.2.4",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Compétences de sécurité entretenues selon le métier",
+    "en": "Security skills kept up according to the job",
+    "es": "Competencias de seguridad al día según el puesto",
+    "annex_a": [
+      "A.6.3"
+    ],
+    "nis2": [
+      "20.2",
+      "21.2.g"
+    ]
+  },
+  "mp.eq.1": {
+    "section": "5.3.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1"
+    },
+    "reinforcements": 1,
+    "fr": "Bureau rangé, sans document sensible à la vue",
+    "en": "Tidy desk with no sensitive document in sight",
+    "es": "Mesa recogida, sin documentos sensibles a la vista",
+    "annex_a": [
+      "A.7.7"
+    ],
+    "nis2": [
+      "21.2.g"
+    ]
+  },
+  "mp.eq.2": {
+    "section": "5.3.2",
+    "dimensions": "A",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": "R1"
+    },
+    "reinforcements": 1,
+    "fr": "Verrouillage des sessions laissées sans surveillance",
+    "en": "Locking of unattended sessions",
+    "es": "Cierre de las sesiones desatendidas",
+    "annex_a": [
+      "A.7.7",
+      "A.8.1"
+    ],
+    "nis2": [
+      "21.2.g",
+      "21.2.i"
+    ]
+  },
+  "mp.eq.3": {
+    "section": "5.3.3",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": "R1+R2"
+    },
+    "reinforcements": 2,
+    "fr": "Ordinateurs et téléphones emportés hors des locaux",
+    "en": "Computers and phones taken off the premises",
+    "es": "Ordenadores y teléfonos fuera de las instalaciones",
+    "annex_a": [
+      "A.6.7",
+      "A.7.9",
+      "A.8.1"
+    ],
+    "nis2": [
+      "21.2.g",
+      "21.2.i"
+    ]
+  },
+  "mp.eq.4": {
+    "section": "5.3.4",
+    "dimensions": "C",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1"
+    },
+    "reinforcements": 2,
+    "fr": "Imprimantes, caméras et autres objets connectés",
+    "en": "Printers, cameras and other connected objects",
+    "es": "Impresoras, cámaras y demás objetos conectados",
+    "annex_a": [
+      "A.8.1",
+      "A.8.9",
+      "A.8.20"
+    ],
+    "nis2": [
+      "21.2.g",
+      "21.2.i"
+    ]
+  },
+  "mp.com.1": {
+    "section": "5.4.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Trafic entrant et sortant filtré",
+    "en": "Incoming and outgoing traffic filtered",
+    "es": "Tráfico entrante y saliente filtrado",
+    "annex_a": [
+      "A.8.20",
+      "A.8.21"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.com.2": {
+    "section": "5.4.2",
+    "dimensions": "C",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1+R2+R3"
+    },
+    "reinforcements": 5,
+    "fr": "Échanges chiffrés hors du domaine maîtrisé",
+    "en": "Encrypted exchanges outside the controlled domain",
+    "es": "Intercambios cifrados fuera del dominio propio",
+    "annex_a": [
+      "A.5.14",
+      "A.8.20",
+      "A.8.24"
+    ],
+    "nis2": [
+      "21.2.h"
+    ]
+  },
+  "mp.com.3": {
+    "section": "5.4.3",
+    "dimensions": "IA",
+    "levels": {
+      "B": "",
+      "M": "R1+R2",
+      "A": "R1+R2+R3+R4"
+    },
+    "reinforcements": 5,
+    "fr": "Échanges protégés contre l'altération et l'usurpation",
+    "en": "Exchanges protected against tampering and impersonation",
+    "es": "Intercambios a prueba de alteración y suplantación",
+    "annex_a": [
+      "A.5.14",
+      "A.8.20",
+      "A.8.24"
+    ],
+    "nis2": [
+      "21.2.h",
+      "21.2.j"
+    ]
+  },
+  "mp.com.4": {
+    "section": "5.4.4",
+    "dimensions": "",
+    "levels": {
+      "B": null,
+      "M": "R1|R2|R3",
+      "A": "R2|R3+R4"
+    },
+    "reinforcements": 4,
+    "fr": "Réseau découpé en zones",
+    "en": "Network divided into zones",
+    "es": "Red dividida en zonas",
+    "annex_a": [
+      "A.8.22"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.si.1": {
+    "section": "5.5.1",
+    "dimensions": "C",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 1,
+    "fr": "Supports étiquetés selon leur sensibilité",
+    "en": "Media labelled according to their sensitivity",
+    "es": "Soportes etiquetados según su sensibilidad",
+    "annex_a": [
+      "A.5.13",
+      "A.7.10"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.si.2": {
+    "section": "5.5.2",
+    "dimensions": "CI",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": "R1+R2"
+    },
+    "reinforcements": 2,
+    "fr": "Contenu des supports amovibles chiffré",
+    "en": "Content of removable media encrypted",
+    "es": "Contenido cifrado en los soportes extraíbles",
+    "annex_a": [
+      "A.7.10",
+      "A.8.24"
+    ],
+    "nis2": [
+      "21.2.h"
+    ]
+  },
+  "mp.si.3": {
+    "section": "5.5.3",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Supports gardés sous contrôle, dans de bonnes conditions",
+    "en": "Media kept under control, in good conditions",
+    "es": "Soportes guardados bajo control y en buenas condiciones",
+    "annex_a": [
+      "A.7.10"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.si.4": {
+    "section": "5.5.4",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Supports suivis pendant leurs déplacements",
+    "en": "Media tracked while on the move",
+    "es": "Soportes controlados durante sus traslados",
+    "annex_a": [
+      "A.5.14",
+      "A.7.10"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.si.5": {
+    "section": "5.5.5",
+    "dimensions": "C",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1"
+    },
+    "reinforcements": 2,
+    "fr": "Données effacées avant réemploi ou mise au rebut",
+    "en": "Data wiped before reuse or disposal",
+    "es": "Datos eliminados antes de reutilizar o desechar",
+    "annex_a": [
+      "A.7.10",
+      "A.7.14",
+      "A.8.10"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.sw.1": {
+    "section": "5.6.1",
+    "dimensions": "",
+    "levels": {
+      "B": null,
+      "M": "R1+R2+R3+R4",
+      "A": "R1+R2+R3+R4"
+    },
+    "reinforcements": 5,
+    "fr": "Logiciels conçus de façon sûre, à l'écart de la production",
+    "en": "Software designed securely, away from production",
+    "es": "Programas diseñados de forma segura, lejos de producción",
+    "annex_a": [
+      "A.8.25",
+      "A.8.26",
+      "A.8.27",
+      "A.8.28",
+      "A.8.31",
+      "A.8.33"
+    ],
+    "nis2": [
+      "21.2.e"
+    ]
+  },
+  "mp.sw.2": {
+    "section": "5.6.2",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1"
+    },
+    "reinforcements": 2,
+    "fr": "Vérifications avant le passage en production",
+    "en": "Checks before going live",
+    "es": "Comprobaciones antes de pasar a producción",
+    "annex_a": [
+      "A.8.29",
+      "A.8.31"
+    ],
+    "nis2": [
+      "21.2.e"
+    ]
+  },
+  "mp.info.1": {
+    "section": "5.7.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Respect des règles de protection de la vie privée",
+    "en": "Compliance with privacy rules",
+    "es": "Respeto de las normas de privacidad",
+    "annex_a": [
+      "A.5.34"
+    ],
+    "nis2": [
+      "21.2.a"
+    ]
+  },
+  "mp.info.2": {
+    "section": "5.7.2",
+    "dimensions": "C",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Information classée selon sa sensibilité",
+    "en": "Information classified according to its sensitivity",
+    "es": "Información clasificada según su sensibilidad",
+    "annex_a": [
+      "A.5.12",
+      "A.5.13"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.info.3": {
+    "section": "5.7.3",
+    "dimensions": "IA",
+    "levels": {
+      "B": "",
+      "M": "R1+R2+R3",
+      "A": "R1+R2+R3+R4"
+    },
+    "reinforcements": 5,
+    "fr": "Documents signés de façon électronique et vérifiable",
+    "en": "Documents signed electronically and verifiably",
+    "es": "Documentos firmados por medios electrónicos y verificables",
+    "annex_a": [
+      "A.8.24"
+    ],
+    "nis2": [
+      "21.2.h"
+    ]
+  },
+  "mp.info.4": {
+    "section": "5.7.4",
+    "dimensions": "T",
+    "levels": {
+      "B": null,
+      "M": null,
+      "A": ""
+    },
+    "reinforcements": 1,
+    "fr": "Date et heure prouvables des documents",
+    "en": "Provable date and time of documents",
+    "es": "Fecha y hora demostrables de los documentos",
+    "annex_a": [
+      "A.8.17",
+      "A.8.24"
+    ],
+    "nis2": [
+      "21.2.h"
+    ]
+  },
+  "mp.info.5": {
+    "section": "5.7.5",
+    "dimensions": "C",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Données cachées retirées avant diffusion",
+    "en": "Hidden data removed before release",
+    "es": "Datos ocultos retirados antes de difundir",
+    "annex_a": [
+      "A.8.10",
+      "A.8.12"
+    ],
+    "nis2": [
+      "21.2.i"
+    ]
+  },
+  "mp.info.6": {
+    "section": "5.7.6",
+    "dimensions": "D",
+    "levels": {
+      "B": "",
+      "M": "R1",
+      "A": "R1+R2"
+    },
+    "reinforcements": 2,
+    "fr": "Copies de secours faites, protégées et restaurables",
+    "en": "Backup copies made, protected and restorable",
+    "es": "Copias de respaldo hechas, protegidas y recuperables",
+    "annex_a": [
+      "A.8.13"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  },
+  "mp.s.1": {
+    "section": "5.8.1",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": ""
+    },
+    "reinforcements": 0,
+    "fr": "Messagerie : contenu, usages et indésirables",
+    "en": "Email: content, use and unwanted messages",
+    "es": "Mensajería: contenido, uso y mensajes no deseados",
+    "annex_a": [
+      "A.5.14",
+      "A.8.7",
+      "A.8.23"
+    ],
+    "nis2": [
+      "21.2.g",
+      "21.2.j"
+    ]
+  },
+  "mp.s.2": {
+    "section": "5.8.2",
+    "dimensions": "",
+    "levels": {
+      "B": "R1|R2",
+      "M": "R1|R2",
+      "A": "R2+R3"
+    },
+    "reinforcements": 3,
+    "fr": "Sites et applications en ligne résistants aux attaques",
+    "en": "Online sites and applications that withstand attacks",
+    "es": "Sitios y aplicaciones en línea resistentes a los ataques",
+    "annex_a": [
+      "A.8.26",
+      "A.8.29"
+    ],
+    "nis2": [
+      "21.2.e"
+    ]
+  },
+  "mp.s.3": {
+    "section": "5.8.3",
+    "dimensions": "",
+    "levels": {
+      "B": "",
+      "M": "",
+      "A": "R1"
+    },
+    "reinforcements": 2,
+    "fr": "Usage du web encadré et filtré",
+    "en": "Use of the web governed and filtered",
+    "es": "Uso de internet regulado y filtrado",
+    "annex_a": [
+      "A.8.23"
+    ],
+    "nis2": [
+      "21.2.g"
+    ]
+  },
+  "mp.s.4": {
+    "section": "5.8.4",
+    "dimensions": "D",
+    "levels": {
+      "B": null,
+      "M": "",
+      "A": "R1"
+    },
+    "reinforcements": 2,
+    "fr": "Tenue du service face aux saturations volontaires",
+    "en": "Service able to withstand deliberate overload",
+    "es": "Servicio preparado contra la saturación deliberada",
+    "annex_a": [
+      "A.8.6",
+      "A.8.14",
+      "A.8.20"
+    ],
+    "nis2": [
+      "21.2.c"
+    ]
+  }
+}

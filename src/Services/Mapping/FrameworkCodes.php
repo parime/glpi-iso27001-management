@@ -47,6 +47,7 @@ use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Ens\EnsCatalogDefaults;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -90,6 +91,8 @@ final class FrameworkCodes
         FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
         // Issue #1872 : critères BSI C5 (données dans resources/bsi-c5-2026.json).
         FrameworkSelection::BSI_C5       => [C5CatalogDefaults::class, 'criteria'],
+        // Issue #1874 : mesures de l'Annexe II de l'ENS (données dans resources/ens-rd311-2022.json).
+        FrameworkSelection::ENS_ES       => [EnsCatalogDefaults::class, 'measures'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */

@@ -1,0 +1,63 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1874 : ENS sur la page Référentiels. Variable : ens (EnsRequirement::referentialCard()). #}
+<div class="card mb-3 grcmanager-controls" id="grcmanager-ens-body">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="card-title mb-0"><i class="ti ti-flag me-1" aria-hidden="true"></i>{{ __('ENS: Spanish national security framework (%s)', 'grcmanager')|format(ens.law) }}</h2>
+    {% if ens.has_register %}
+      <a class="btn btn-primary btn-sm" href="{{ ens.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the ENS register', 'grcmanager') }}</a>
+    {% elseif ens.can_configure %}
+      <a class="btn btn-primary btn-sm" href="{{ ens.config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Rate the security dimensions', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <p class="text-muted mb-2">
+      {{ __('Each measure has its own record in the register of the entity. The letters are the security dimensions that decide on the measure (none: the category of the system). R1, R2...: reinforcements required at that level; brackets give a choice. The controls on the right are an indicative mapping to ISO 27001 Annex A.', 'grcmanager') }}
+    </p>
+    {% for family in ens.families %}
+      <details class="mb-2">
+        <summary class="fw-bold">{{ family.key }}. {{ family.name }} ({{ family.measures|length }})</summary>
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter mb-0">
+            <thead>
+              <tr>
+                <th>{{ __('Measure', 'grcmanager') }}</th>
+                <th>{{ __('Title', 'grcmanager') }}</th>
+                <th>{{ __('Dimensions', 'grcmanager') }}</th>
+                {% for category in ens.categories %}<th>{{ category }}</th>{% endfor %}
+                <th>ISO 27001</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for measure in family.measures %}
+                <tr>
+                  <td class="text-nowrap"><code>{{ measure.code }}</code></td>
+                  <td>{{ measure.title }}</td>
+                  <td>{{ measure.dimensions|join(' ') ?: '-' }}</td>
+                  {% for level in measure.levels %}
+                    <td>{{ level is null ? __('Not required', 'grcmanager') : (level ?: __('Required', 'grcmanager')) }}</td>
+                  {% endfor %}
+                  <td>{{ measure.annex_a|join(', ') }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+  <div class="card-footer text-muted small">{{ include('@grcmanager/_ens_source.html.twig', ens, with_context: false) }}</div>
+</div>
