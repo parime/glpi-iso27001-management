@@ -220,6 +220,11 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
         $exerciseId = CrisisExercise::launch('outage');
         $exercise = new CrisisExercise();
         $this->assertTrue($exercise->getFromDB($exerciseId));
+        // Constat noté pendant l'exercice : la cellule de crise d'un vrai incident n'en accepte pas.
+        $findingId = CrisisExerciseReview::addFinding($exercise, 'PHPUnit 1947 constat', 'Fictif.', 'minor');
+        $type = CrisisExerciseReview::ACTION_NONCONFORMITY;
+        $fromFinding = CrisisExerciseReview::createAction($exercise, $findingId, $type, 0, '');
+        $this->assertGreaterThan(0, $fromFinding);
         // Cellule de crise d'un vrai incident, issu d'une alerte supprimée depuis.
         $incidentId = $this->incident();
         $this->deleteAlert($this->alert(0, $incidentId));
@@ -229,11 +234,6 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
             ['id' => $exerciseId]
         );
         $this->assertTrue($exercise->getFromDB($exerciseId));
-
-        $findingId = CrisisExerciseReview::addFinding($exercise, 'PHPUnit 1947 constat', 'Fictif.', 'minor');
-        $type = CrisisExerciseReview::ACTION_NONCONFORMITY;
-        $fromFinding = CrisisExerciseReview::createAction($exercise, $findingId, $type, 0, '');
-        $this->assertGreaterThan(0, $fromFinding);
         // Lien vers l'incident retiré : la provenance reste connue par le constat.
         $DB->update(Nonconformity::getTable(), [DataBreach::INCIDENT_FK => 0], ['id' => $fromFinding]);
         $this->assertTrue(ChannelNotification::isExcluded($this->loaded(new Nonconformity(), $fromFinding)));
