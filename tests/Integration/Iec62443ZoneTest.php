@@ -296,7 +296,7 @@ final class Iec62443ZoneTest extends GrcmanagerIntegrationTestCase
         }
         $this->assertSame(7, substr_count($list, '0 / 2'));
         $this->assertSame(14, substr_count($form, '_levels['));
-        $this->assertStringContainsString('name="' . Iec62443Zone::ENDS[1] . '"', $new);
+        $this->assertMatchesRegularExpression('/<select name=.' . Iec62443Zone::ENDS[1] . './', $new);
         $this->assertSame(7, substr_count($new, 'value="2" selected'), 'Niveau visé par l\'entité proposé.');
         $empty = $twig->render(
             '@grcmanager/iec62443_zones.html.twig',

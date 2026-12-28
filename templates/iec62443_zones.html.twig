@@ -68,13 +68,12 @@
                   {% for number in 1..7 %}<th class="text-center text-nowrap">FR {{ number }}</th>{% endfor %}
                   <th>{{ section.key == 'zones' ? __('Devices', 'grcmanager') : __('Protections', 'grcmanager') }}</th>
                   <th>{{ __('Owner', 'grcmanager') }}</th>
-                  <th>{{ __('Entity', 'grcmanager') }}</th>
                 </tr>
               </thead>
               <tbody>
                 {% for row in section.rows %}
                   <tr>
-                    <td><a class="fw-bold text-decoration-underline" href="{{ row.url }}">{{ row.name }}</a></td>
+                    <td><a class="fw-bold text-decoration-underline" href="{{ row.url }}">{{ row.name }}</a><div class="small text-muted"><span class="visually-hidden">{{ __('Entity', 'grcmanager') }} </span>{{ row.entity }}</div></td>
                     {% if section.key == 'conduits' %}
                       <td>{% for end in row.ends %}{% if end.url %}<a class="text-decoration-underline" href="{{ end.url }}">{{ end.name }}</a>{% else %}<span class="text-muted">{{ end.name }}</span>{% endif %}{% if not loop.last %} <i class="ti ti-arrows-left-right mx-1" aria-hidden="true"></i> {% endif %}{% endfor %}</td>
                     {% endif %}
@@ -90,7 +89,6 @@
                       {% endif %}
                     </td>
                     <td>{{ row.owner ?: '-' }}</td>
-                    <td>{{ row.entity }}</td>
                   </tr>
                 {% endfor %}
               </tbody>

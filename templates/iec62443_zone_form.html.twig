@@ -70,7 +70,7 @@
                         <td>
                            <select class="form-select form-select-sm" name="{{ field }}[{{ number }}]" aria-label="{{ line.group }}, {{ field == 'target_levels' ? __('Level aimed for', 'grcmanager') : __('Level reached', 'grcmanager') }}">
                               {% for level, label in level_choices %}
-                                 <option value="{{ level }}"{{ level == value ? ' selected' : '' }}>{{ label }}</option>
+                                 <option value="{{ level }}"{{ level == value ? ' selected' : '' }}>{{ level == 0 and field == 'achieved_levels' ? 'SL 0' : label }}</option>
                               {% endfor %}
                            </select>
                         </td>
