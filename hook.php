@@ -804,6 +804,8 @@ function plugin_grcmanager_purge_security_incident_links(CommonDBTM $item): void
         plugin_grcmanager_audit_purge($item);
     }
 
+    // Issue #1907 : un ticket supprimé définitivement emporte son exception de conservation.
+    \GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions::forgetItem($item);
     // Issue #375 : un incident ou un ticket supprimé définitivement n'est plus cité par le registre.
     \GlpiPlugin\Grcmanager\ProcessingActivity::forgetItem($item);
     // Issue #620 : la violation reste au registre, sans lien vers l'incident supprimé.
@@ -934,6 +936,8 @@ function plugin_grcmanager_restricted_documents_where(array $params): array
 function plugin_grcmanager_forget_restricted_document(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\RestrictedDocument::forget($item);
+    // Issue #1907 : et son exception de conservation.
+    \GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions::forgetItem($item);
     // Issue #1691 : un document confié reste au registre des biens confiés, sans lien.
     \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
 }
@@ -977,6 +981,8 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
 function plugin_grcmanager_forget_user(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\PolicyConsultation::purgeUser((int) $item->getID());
+    // Issue #1907 : et son exception de conservation.
+    \GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions::forgetItem($item);
     // Issue #1823 : et ses téléchargements de documents notés (journal facultatif).
     \GlpiPlugin\Grcmanager\DocumentDownload::purgeUser((int) $item->getID());
 }

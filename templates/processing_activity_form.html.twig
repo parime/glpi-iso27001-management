@@ -89,6 +89,13 @@
    }) }}
 
    {{ fields.smallTitle(__('Retention and security', 'grcmanager'), 'ti ti-lock', '', '', 2) }}
+   {# Issue #1907 : lignes du référentiel des durées ; le texte libre reste, en complément. #}
+   {{ fields.dropdownArrayField(retention.field, '', retention.choices, __('Retention schedule', 'grcmanager'), {
+      'multiple': true, 'values': retention.values, 'full_width': true,
+      'add_field_html': hints.hint(retention.hidden > 0
+         ? __('Lines of the retention schedule that apply to this processing. %d other linked line is not shown to you and stays linked.', 'grcmanager')|format(retention.hidden)
+         : __('Lines of the retention schedule that apply to this processing. The text below stays as a comment.', 'grcmanager')),
+   }) }}
    {{ fields.textareaField('retention_period', item.fields['retention_period'], __('Retention period', 'grcmanager'), {
       'full_width': true,
       'add_field_html': hints.hint(__('Per category of data if needed (e.g. "5 years after the employee leaves, then archived").', 'grcmanager')),

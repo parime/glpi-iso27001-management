@@ -179,10 +179,15 @@ final class ProcessingActivityRules
      *
      * @param array<string, mixed> $fields      champs de la fiche (listes en JSON)
      * @param bool                 $hasControls au moins une mesure de la SoA liée
+     * @param bool                 $hasPeriod   au moins une durée fixée du référentiel liée (issue #1907)
      * @return list<string>
      */
-    public static function checks(array $fields, string $today, bool $hasControls = false): array
-    {
+    public static function checks(
+        array $fields,
+        string $today,
+        bool $hasControls = false,
+        bool $hasPeriod = false
+    ): array {
         if (($fields['status'] ?? self::DEFAULT_STATUS) === 'archived') {
             return [];
         }
@@ -202,7 +207,7 @@ final class ProcessingActivityRules
         if (self::decodeList($fields['data_categories'] ?? '', self::DATA_CATEGORIES) === [] && $sensitive === []) {
             $checks[] = self::CHECK_NO_DATA_CATEGORIES;
         }
-        if ($blank('retention_period')) {
+        if ($blank('retention_period') && !$hasPeriod) {
             $checks[] = self::CHECK_NO_RETENTION;
         }
         if ($blank('security_measures') && !$hasControls) {

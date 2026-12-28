@@ -350,6 +350,7 @@ class ProcessingActivity extends ProcessingActivityBase
     {
         parent::post_addItem();
         $this->syncLinkedItemsFromInput();
+        $this->syncRetentionRulesFromInput();
         AuditLog::record('create', self::class, (int) $this->getID());
     }
 
@@ -357,6 +358,7 @@ class ProcessingActivity extends ProcessingActivityBase
     {
         parent::post_updateItem($history);
         $this->syncLinkedItemsFromInput();
+        $this->syncRetentionRulesFromInput();
         if ($this->updates !== []) {
             AuditLog::record('update', self::class, (int) $this->getID(), 0, 'success', [
                 'fields' => array_values($this->updates),
@@ -383,10 +385,23 @@ class ProcessingActivity extends ProcessingActivityBase
         parent::post_purgeItem();
         $DB->delete(self::ITEMS_TABLE, ['plugin_grcmanager_processingactivities_id' => (int) $this->getID()]);
         (new Dpia())->deleteByCriteria([Dpia::ACTIVITY_FK => (int) $this->getID()]);
+        // Issue #1907 : liens avec le référentiel des durées de conservation (ses lignes restent).
+        RetentionRule::forgetActivity((int) $this->getID());
         (new LegitimateInterest())->deleteByCriteria([LegitimateInterest::ACTIVITY_FK => (int) $this->getID()]);
         // Issue #620 : plus citée par le registre des violations (les violations restent).
         DataBreach::forgetActivity((int) $this->getID());
         AuditLog::record('purge', self::class, (int) $this->getID());
+    }
+
+    /** Issue #1907 : durées de conservation choisies ; une liste vide n'envoie rien, d'où le marqueur. */
+    private function syncRetentionRulesFromInput(): void
+    {
+        if (isset($this->input[self::LISTS_MARKER]) || isset($this->input[RetentionRule::ACTIVITY_FIELD])) {
+            RetentionRule::syncActivity(
+                (int) $this->getID(),
+                $this->input[RetentionRule::ACTIVITY_FIELD] ?? []
+            );
+        }
     }
 
     public static function linkedFieldName(string $itemtype): string
@@ -588,25 +603,33 @@ class ProcessingActivity extends ProcessingActivityBase
     }
 
     /**
-     * @return list<string>
-     */
-    public function getChecks(): array
-    {
-        return self::checksOf($this->fields);
-    }
-
-    /**
-     * Écarts d'une ligne du registre : complétude de la fiche, puis analyse d'intérêt légitime (issue #1898).
+     * Écarts d'une fiche, avec ce qui lui est relié : mesures de la SoA, durées de conservation (issue #1907)
+     * et analyse d'intérêt légitime (issue #1898).
      *
      * @param array<string, mixed> $fields
      * @return list<string>
      */
     private static function checksOf(array $fields): array
     {
+        $id = (int) ($fields['id'] ?? 0);
+
         return array_merge(
-            Rules::checks($fields, date('Y-m-d'), self::hasLinkedControls((int) ($fields['id'] ?? 0))),
+            Rules::checks(
+                $fields,
+                date('Y-m-d'),
+                self::hasLinkedControls($id),
+                RetentionRule::hasPeriodFor($id)
+            ),
             LegitimateInterest::gapsOf($fields)
         );
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getChecks(): array
+    {
+        return self::checksOf($this->fields);
     }
 
     public function rawSearchOptions()
@@ -803,6 +826,8 @@ class ProcessingActivity extends ProcessingActivityBase
             'control_choices'  => $controlChoices,
             'control_values'   => $controls,
             'hidden_links'     => $links['hidden'],
+            // Issue #1907 : lignes du référentiel des durées de conservation.
+            'retention'        => RetentionRule::activityForm($activityId),
             'checks_html'      => $activityId > 0 ? self::checksHtml($this->getChecks()) : '',
         ]);
 
@@ -1094,7 +1119,7 @@ class ProcessingActivity extends ProcessingActivityBase
                 'recipients'        => (string) $row['recipients'],
                 'transfers'         => $transfer,
                 'transfer_documentation' => (string) ($row['transfer_documentation'] ?? ''),
-                'retention_period'  => (string) $row['retention_period'],
+                'retention_period'  => RetentionRule::retentionText((string) $row['retention_period'], $id),
                 'security_measures' => trim((string) $row['security_measures']
                     . ($controls !== [] ? "\n" . implode("\n", $controls) : '')),
                 'items'             => implode("\n", $items),

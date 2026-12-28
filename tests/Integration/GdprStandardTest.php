@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Dpia;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Navigation\Section\PrivacySection;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
+use GlpiPlugin\Grcmanager\RetentionRule;
 use GlpiPlugin\Grcmanager\Profile;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
@@ -49,6 +50,7 @@ final class GdprStandardTest extends GrcmanagerIntegrationTestCase
         DataSubjectRequest::class,
         DataBreach::class,
         Dpia::class,
+        RetentionRule::class,
         TransferAssessment::class,
         SubProcessor::class,
     ];

@@ -33,6 +33,14 @@ final class ProcessingActivityRulesTest extends TestCase
         ];
     }
 
+    /** Issue #1907 : une durée du référentiel remplace le texte libre, qui reste facultatif. */
+    public function testARetentionScheduleLineCountsAsARetentionPeriod(): void
+    {
+        $fields = ['retention_period' => ''] + self::complete();
+        self::assertSame([Rules::CHECK_NO_RETENTION], Rules::checks($fields, '2026-11-03'));
+        self::assertSame([], Rules::checks($fields, '2026-11-03', false, true));
+    }
+
     public function testUnknownValuesFallBackToDefaults(): void
     {
         self::assertSame('controller', Rules::normalizeRole('chef'));
