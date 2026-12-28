@@ -130,7 +130,8 @@ final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
             );
             $this->assertStringContainsString('data-cga-validity="' . $state . '"', $html);
             $this->assertStringNotContainsString('<img src=x', $html);
-            $this->assertSame($state === 'valid', str_contains($html, 'bg-danger-subtle text-danger-emphasis me-1"><i'));
+            $red = 'bg-danger-subtle text-danger-emphasis me-1"><i';
+            $this->assertSame($state === 'valid', str_contains($html, $red));
         }
 
         $html = TemplateRenderer::getInstance()->render(CgaAuditBlock::template(), CgaAuditBlock::data() + [
@@ -151,7 +152,11 @@ final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
         $now = $this->freezeClock();
 
         $this->assertTrue((CgaAuditEvidence::evidence('A.5.17') ?? [])['empty'], 'aucun audit enregistré');
-        $this->audit($now, 1, [self::CHECK => 'critical', 'weak_password_policy' => 'ok', 'blueprint_drift' => 'warning']);
+        $this->audit($now, 1, [
+            self::CHECK            => 'critical',
+            'weak_password_policy' => 'ok',
+            'blueprint_drift'      => 'warning',
+        ]);
         $html = $this->render('A.5.17');
         $this->assertStringContainsString(self::MARKER, $html);
         $this->assertStringContainsString('data-cga-validity="valid"', $html);
@@ -207,7 +212,10 @@ final class CgaAuditEvidenceTest extends GrcmanagerIntegrationTestCase
             $this->render('A.5.17')
         );
         $form = $this->newNonconformityForm(self::CHECK);
-        $this->assertStringContainsString('name="' . CgaAuditEvidence::DRAFT_INPUT . '" value="' . self::CHECK . '"', $form);
+        $this->assertStringContainsString(
+            'name="' . CgaAuditEvidence::DRAFT_INPUT . '" value="' . self::CHECK . '"',
+            $form
+        );
         $this->assertStringContainsString('A.5.17, A.8.2, A.8.5', $form);
         $this->assertSame($before, countElementsInTable(Nonconformity::getTable()), 'rien n\'est créé avant');
         // Alerte seulement, contrôle inconnu, clé mal formée : aucune proposition.
