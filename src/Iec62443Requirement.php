@@ -474,16 +474,14 @@ class Iec62443Requirement extends Iec62443RequirementBase
     {
         $lines = [[
             __('Requirement', 'grcmanager'), __('Theme', 'grcmanager'), __('Title', 'grcmanager'),
-            __('From level', 'grcmanager'), __('Applicability', 'grcmanager'), __('Justification', 'grcmanager'),
-            __('Implementation status', 'grcmanager'), __('Owner', 'grcmanager'), __('Due date', 'grcmanager'),
+            __('From level', 'grcmanager'), ...self::trackingHeaders(),
             __('Notes', 'grcmanager'), __('Documents', 'grcmanager'), 'ISO 27001',
         ]];
         foreach (self::lines(self::registerRows($entityId), self::documentCounts()) as $line) {
             $group = Catalog::groupOf($line['code']);
             $lines[] = [
                 $line['code'], $group . '. ' . Catalog::groupTitle($group), $line['title'],
-                self::levelText($line['level'], $line['confirm']), $line['applicability_label'], $line['justification'],
-                $line['status_label'], $line['owner'], $line['due_date'],
+                self::levelText($line['level'], $line['confirm']), ...self::trackingCells($line, $line),
                 $line['comment'], (string) $line['documents'], implode(', ', Catalog::annexAFor($line['code'])),
             ];
         }
@@ -494,48 +492,17 @@ class Iec62443Requirement extends Iec62443RequirementBase
     /** Déclaration d'applicabilité en PDF (HTML pour PdfRenderer). */
     public static function reportHtml(int $entityId): string
     {
-        $context = self::dashboard($entityId) + self::context();
-        $context['perimeter'] = $context['entity'];
-        $context['report_title'] = __('IEC 62443 statement of applicability', 'grcmanager');
-        $context['generated_at_label'] = sprintf(
-            __('Generated on %s', 'grcmanager'),
-            \Html::convDateTime(date('Y-m-d H:i:s'))
+        return self::renderReport(
+            '@grcmanager/pdf/iec62443_report.html.twig',
+            $entityId,
+            __('IEC 62443 statement of applicability', 'grcmanager'),
+            self::context()
         );
-
-        return TemplateRenderer::getInstance()->render('@grcmanager/pdf/iec62443_report.html.twig', $context);
     }
 
     // ------------------------------------------------------------------
     // Fiche
     // ------------------------------------------------------------------
-
-    public function rawSearchOptions()
-    {
-        $own = [
-            1 => ['code', self::codeSearchLabel(), 'itemlink'],
-            2 => ['id', __('ID'), 'number'],
-            5 => ['due_date', __('Due date', 'grcmanager'), 'date'],
-            6 => ['comment', __('Notes', 'grcmanager'), 'text'],
-            7 => ['date_mod', __('Last update', 'grcmanager'), 'datetime'],
-        ];
-        $options = [['id' => 'common', 'name' => self::getTypeName(1)]];
-        foreach ($own as $id => [$field, $name, $datatype]) {
-            $options[] = [
-                'id' => $id, 'table' => self::getTable(), 'field' => $field, 'name' => $name,
-                'datatype' => $datatype, 'massiveaction' => in_array($field, ['due_date', 'comment'], true),
-            ];
-        }
-        $options[] = [
-            'id' => 4, 'table' => 'glpi_users', 'field' => 'name', 'linkfield' => 'users_id',
-            'name' => __('Owner', 'grcmanager'), 'datatype' => 'dropdown', 'right' => 'all',
-        ];
-        $options[] = [
-            'id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),
-            'datatype' => 'dropdown', 'massiveaction' => false,
-        ];
-
-        return $options;
-    }
 
     /**
      * Mesures de l'Annexe A liées, dans la SoA suivie par l'entité ; aucune si ISO 27001 est inactif.
