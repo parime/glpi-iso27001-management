@@ -1,0 +1,103 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1871 : zones et conduits IEC 62443. Voir front/iec62443zone.php et Iec62443Zone::overview(). #}
+{% macro levels(line) %}
+  {% for level in line.levels %}
+    <td class="text-center text-nowrap">
+      {%- if level.target == 0 -%}
+        <span class="text-muted">-</span>
+      {%- else -%}
+        <span class="badge {{ level.gap ? 'bg-orange-subtle text-orange-emphasis' : 'bg-green-subtle text-green-emphasis' }}">{{ level.achieved }} / {{ level.target }}</span>
+      {%- endif -%}
+    </td>
+  {% endfor %}
+{% endmacro %}
+{% import _self as zone %}
+
+<div class="container-fluid">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="mb-0"><i class="ti ti-topology-star-3 me-2" aria-hidden="true"></i>{{ __('Zones and conduits', 'grcmanager') }}</h2>
+    {% if can_create %}
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{{ form_url }}?kind=zone"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a zone', 'grcmanager') }}</a>
+        {% if zones|length > 1 %}
+          <a class="btn btn-outline-secondary" href="{{ form_url }}?kind=conduit"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a conduit', 'grcmanager') }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% if zones is empty and conduits is empty %}
+    <div class="alert alert-info">{{ __('No zone yet. Start with a simple division, for example: office network, workshop supervision, production line controllers.', 'grcmanager') }}</div>
+  {% else %}
+    {% if gaps > 0 %}
+      <div class="alert alert-warning"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ _n('%d zone or conduit does not reach the level aimed for.', '%d zones or conduits do not reach the level aimed for.', gaps, 'grcmanager')|format(gaps) }}</div>
+    {% endif %}
+    {% if truncated %}
+      <div class="alert alert-info">{{ __('Only the first %d records are shown.', 'grcmanager')|format(max_rows) }}</div>
+    {% endif %}
+    <p class="text-muted">{{ __('Each column FR 1 to FR 7 shows the level reached / the level aimed for, from 0 to 4. A dash means that no level is aimed for.', 'grcmanager') }}</p>
+    {% for section in [
+      {key: 'zones', title: __('Zones', 'grcmanager'), rows: zones},
+      {key: 'conduits', title: __('Conduits', 'grcmanager'), rows: conduits},
+    ] %}
+      <div class="card mb-3" id="grcmanager-iec62443-{{ section.key }}">
+        <div class="card-header"><h3 class="card-title mb-0">{{ section.title }}</h3></div>
+        {% if section.rows is empty %}
+          <div class="card-body text-muted">{{ section.key == 'zones' ? __('No zone.', 'grcmanager') : __('No conduit. Add one for each link between two zones.', 'grcmanager') }}</div>
+        {% else %}
+          <div class="table-responsive" tabindex="0" role="region" aria-label="{{ section.title }}">
+            <table class="table table-sm table-vcenter card-table">
+              <thead>
+                <tr>
+                  <th>{{ __('Name') }}</th>
+                  {% if section.key == 'conduits' %}<th>{{ __('Linked zones', 'grcmanager') }}</th>{% endif %}
+                  <th>{{ __('Status', 'grcmanager') }}</th>
+                  {% for number in 1..7 %}<th class="text-center text-nowrap">FR {{ number }}</th>{% endfor %}
+                  <th>{{ section.key == 'zones' ? __('Devices', 'grcmanager') : __('Protections', 'grcmanager') }}</th>
+                  <th>{{ __('Owner', 'grcmanager') }}</th>
+                  <th>{{ __('Entity', 'grcmanager') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in section.rows %}
+                  <tr>
+                    <td><a class="fw-bold text-decoration-underline" href="{{ row.url }}">{{ row.name }}</a></td>
+                    {% if section.key == 'conduits' %}
+                      <td>{% for end in row.ends %}{% if end.url %}<a class="text-decoration-underline" href="{{ end.url }}">{{ end.name }}</a>{% else %}<span class="text-muted">{{ end.name }}</span>{% endif %}{% if not loop.last %} <i class="ti ti-arrows-left-right mx-1" aria-hidden="true"></i> {% endif %}{% endfor %}</td>
+                    {% endif %}
+                    <td>{{ include('@grcmanager/_iec62443_zone_state.html.twig', {state: row.state}, with_context: false) }}</td>
+                    {{ zone.levels(row) }}
+                    <td>
+                      {% if section.key == 'conduits' %}
+                        {{ row.protections ?: __('Not described', 'grcmanager') }}
+                      {% elseif row.has_items %}
+                        <i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Attached', 'grcmanager') }}
+                      {% else %}
+                        <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('No device', 'grcmanager') }}
+                      {% endif %}
+                    </td>
+                    <td>{{ row.owner ?: '-' }}</td>
+                    <td>{{ row.entity }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>

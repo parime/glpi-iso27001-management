@@ -1,0 +1,93 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1871 : fiche d'une zone ou d'un conduit IEC 62443, voir Iec62443Zone::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   <input type="hidden" name="kind" value="{{ kind }}">
+   <div class="col-12 mb-3 d-flex flex-wrap align-items-center gap-2">
+      <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti {{ kind == 'zone' ? 'ti-box-multiple' : 'ti-arrows-left-right' }} me-1" aria-hidden="true"></i>{{ kind_label }}</span>
+      {% if state %}{{ include('@grcmanager/_iec62443_zone_state.html.twig', {state: state}, with_context: false) }}{% endif %}
+      <a class="text-decoration-underline" href="{{ zones_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to zones and conduits', 'grcmanager') }}</a>
+   </div>
+
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': true,
+      'add_field_html': hints.hint(kind == 'zone'
+         ? __('Devices with the same security needs, e.g. "Bottling line controllers".', 'grcmanager')
+         : __('The link between two zones, e.g. "Supervision to controllers".', 'grcmanager')),
+   }) }}
+   {% if owner_hidden %}
+      {{ fields.htmlField('', __('Item not visible', 'grcmanager')|e, __('Owner', 'grcmanager')) }}
+   {% else %}
+      {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {
+         'right': 'all',
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+   {% for field, end in ends %}
+      {{ fields.dropdownArrayField(field, end.value, end.choices, loop.first ? __('First zone', 'grcmanager') : __('Second zone', 'grcmanager'), {'required': true}) }}
+   {% endfor %}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Description', 'grcmanager'), {'full_width': true}) }}
+   {{ fields.textareaField('protections', item.fields['protections'], __('Protections in place', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(kind == 'zone'
+         ? __('What protects the zone: locked cabinet, named accounts, controlled USB sticks...', 'grcmanager')
+         : __('What filters the link: firewall, allowed protocols, one-way gateway, supervised remote maintenance...', 'grcmanager')),
+   }) }}
+
+   {{ fields.smallTitle(__('Security levels', 'grcmanager'), 'ti ti-shield') }}
+   <div class="col-12">
+      <p class="text-muted">{{ __('For each theme, choose the level aimed for from your risk assessment, then the level reached today. SL 1 covers mistakes, SL 4 the strongest attackers.', 'grcmanager') }}</p>
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter">
+            <thead>
+               <tr>
+                  <th>{{ __('Theme', 'grcmanager') }}</th>
+                  <th>{{ __('Level aimed for', 'grcmanager') }}</th>
+                  <th>{{ __('Level reached', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for number, line in levels %}
+                  <tr>
+                     <td><span class="fw-bold">{{ line.group }}.</span> {{ line.name }}{% if line.gap and state %} <i class="ti ti-target-arrow" aria-hidden="true"></i><span class="visually-hidden">{{ __('Level aimed for not reached', 'grcmanager') }}</span>{% endif %}</td>
+                     {% for field, value in {'target_levels': line.target, 'achieved_levels': line.achieved} %}
+                        <td>
+                           <select class="form-select form-select-sm" name="{{ field }}[{{ number }}]" aria-label="{{ line.group }}, {{ field == 'target_levels' ? __('Level aimed for', 'grcmanager') : __('Level reached', 'grcmanager') }}">
+                              {% for level, label in level_choices %}
+                                 <option value="{{ level }}"{{ level == value ? ' selected' : '' }}>{{ label }}</option>
+                              {% endfor %}
+                           </select>
+                        </td>
+                     {% endfor %}
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   </div>
+
+   {% if conduits is not empty %}
+      {{ fields.smallTitle(__('Conduits of this zone', 'grcmanager'), 'ti ti-arrows-left-right') }}
+      <div class="col-12" id="grcmanager-iec62443-zone-conduits">
+         {% for conduit in conduits %}
+            <div class="mb-1"><a class="text-decoration-underline" href="{{ conduit.url }}">{{ conduit.name }}</a> {{ include('@grcmanager/_iec62443_zone_state.html.twig', {state: conduit.state}, with_context: false) }}</div>
+         {% endfor %}
+      </div>
+   {% endif %}
+{% endblock %}

@@ -67,6 +67,19 @@ final class Iec62443Feature implements
                 'grcmanager'
             ),
             'reference' => 'IEC 62443-2-1:2024, IEC 62443-3-3:2013',
+        ], 'iec62443zone' => [
+            'purpose'   => __(
+                'Divides an industrial site into zones (devices with the same security needs) and conduits (the '
+                    . 'links between two zones), and shows where the security level aimed for is not reached yet.',
+                'grcmanager'
+            ),
+            'expected'  => __(
+                'Create your zones first, then the conduits between them. For each one, give the level aimed for and '
+                    . 'the level reached on the seven themes, and attach its devices. The Gaps tab then lists what '
+                    . 'to look at and lets you create the risk. No level changes by itself.',
+                'grcmanager'
+            ),
+            'reference' => 'IEC 62443-3-2:2020, IEC 62443-3-3:2013',
         ]];
     }
 

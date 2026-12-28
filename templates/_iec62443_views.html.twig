@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1871 : les deux vues de la page IEC 62443. Variables : active, register_url, zones_url. #}
+<nav class="btn-group mb-3" aria-label="{{ __('IEC 62443 views', 'grcmanager') }}">
+  <a class="btn {{ active == 'requirements' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ register_url }}"{% if active == 'requirements' %} aria-current="page"{% endif %}><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Requirements', 'grcmanager') }}</a>
+  <a class="btn {{ active == 'zones' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ zones_url }}"{% if active == 'zones' %} aria-current="page"{% endif %}><i class="ti ti-topology-star-3 me-1" aria-hidden="true"></i>{{ __('Zones and conduits', 'grcmanager') }}</a>
+</nav>

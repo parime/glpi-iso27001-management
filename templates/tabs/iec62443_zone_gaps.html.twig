@@ -1,0 +1,84 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1871 : écarts d'une zone ou d'un conduit, voir Iec62443Zone::displayTabContentForItem(). #}
+<div class="mb-3">{{ include('@grcmanager/_iec62443_zone_state.html.twig', {state: state}, with_context: false) }}</div>
+
+{% if lines is empty %}
+  <p class="text-muted">{{ state == 'ok' ? __('Every level aimed for is reached.', 'grcmanager') : __('Choose the levels aimed for in the main tab: the gaps then appear here.', 'grcmanager') }}</p>
+{% else %}
+  {% if not has_register %}
+    <div class="alert alert-info">{{ __('The entity of this zone does not follow IEC 62443: the requirements to look at cannot be listed.', 'grcmanager') }}</div>
+  {% endif %}
+  {% for line in lines %}
+    <div class="card mb-3">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+        <h3 class="card-title mb-0">{{ line.group }}. {{ line.name }}</h3>
+        <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ __('Level reached: %1$d of %2$d', 'grcmanager')|format(line.achieved, line.target) }}</span>
+      </div>
+      {% if has_register %}
+        <div class="card-body">
+          {% if line.requirements is empty %}
+            <p class="mb-0">{{ __('The register has no requirement left to implement between these two levels. Check the level reached, or what is specific to this zone.', 'grcmanager') }}</p>
+          {% else %}
+            <h4 class="h5">{{ __('Requirements of the register to look at', 'grcmanager') }}</h4>
+            <ul class="list-unstyled">
+              {% for requirement in line.requirements %}
+                <li class="mb-1">
+                  <a class="text-decoration-underline" href="{{ requirement.url }}">{{ requirement.code }}</a>
+                  {{ include('@grcmanager/_iec62443_level.html.twig', requirement, with_context: false) }}
+                  {{ requirement.title }}
+                  {{ include('@grcmanager/_iec62443_status.html.twig', {line: requirement}, with_context: false) }}
+                </li>
+              {% endfor %}
+            </ul>
+            {% if line.controls is not empty %}
+              <h4 class="h5">{{ __('Related controls', 'grcmanager') }}</h4>
+              <ul class="list-unstyled mb-0">
+                {% for control in line.controls %}
+                  <li>{% if control.url %}<a class="text-decoration-underline" href="{{ control.url }}">{{ control.code }}</a>{% else %}{{ control.code }}{% endif %} {{ control.title }}</li>
+                {% endfor %}
+              </ul>
+              <div class="form-hint">{{ __('Indicative mapping made by this project.', 'grcmanager') }}</div>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% endif %}
+{% if has_register %}
+  <p><a class="text-decoration-underline" href="{{ register_url }}">{{ __('Open the IEC 62443 register', 'grcmanager') }}</a></p>
+{% endif %}
+
+{% if can_view_risks and (lines is not empty or risks is not empty) %}
+  <div class="card">
+    <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Linked risks', 'grcmanager') }}</h3></div>
+    <div class="card-body">
+      {% for risk in risks %}
+        <div class="mb-1"><a class="text-decoration-underline" href="{{ risk.url }}">{{ risk.name }}</a> {{ include('@grcmanager/_badge.html.twig', risk.level, with_context: false) }}</div>
+      {% else %}
+        <p>{{ __('No risk is linked yet: the gap is not explained by the risk register.', 'grcmanager') }}</p>
+      {% endfor %}
+      {% if can_propose and lines is not empty %}
+        <form method="post" action="{{ form_url }}" class="mt-2">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+          <input type="hidden" name="id" value="{{ zone_id }}">
+          <button type="submit" name="propose_risk" value="1" class="btn btn-outline-secondary"><i class="ti ti-shield-plus me-1" aria-hidden="true"></i>{{ __('Create the risk of this gap', 'grcmanager') }}</button>
+        </form>
+      {% endif %}
+      <div class="form-hint">{{ __('To link a risk that already exists, open it and choose this zone or conduit in its form.', 'grcmanager') }}</div>
+    </div>
+  </div>
+{% endif %}

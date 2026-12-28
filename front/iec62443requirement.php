@@ -20,6 +20,7 @@ use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\Iec62443Requirement;
+use GlpiPlugin\Grcmanager\Iec62443Zone;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 
@@ -38,6 +39,9 @@ Menu::header(Iec62443Requirement::class, Iec62443Requirement::getTypeName(Sessio
 Menu::showSection(Iec62443Requirement::class);
 \GlpiPlugin\Grcmanager\PageHelp::show('iec62443requirement');
 
+\Glpi\Application\View\TemplateRenderer::getInstance()->display('@grcmanager/_iec62443_views.html.twig', [
+    'active' => 'requirements', 'register_url' => $url, 'zones_url' => Iec62443Zone::getSearchURL(),
+]);
 \Glpi\Application\View\TemplateRenderer::getInstance()->display('@grcmanager/iec62443_register.html.twig', [
     'registers'      => $registers,
     'entity_id'      => $entityId,
