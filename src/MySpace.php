@@ -160,6 +160,8 @@ class MySpace extends CommonGLPI
             'training_renewal'     => [__('Training to renew', 'grcmanager'), 'ti-school'],
             'supplier_review'      => [__('Supplier risk to review', 'grcmanager'), 'ti-truck'],
             'obligation_review'    => [__('Obligation to review', 'grcmanager'), 'ti-scale'],
+            // Issue #1890 : obligation AI Act d'un système d'IA à haut risque, confiée à la personne.
+            'ai_act_obligation'    => [__('AI Act obligation', 'grcmanager'), 'ti-robot'],
             'soa_approval'         => [__('SoA approval', 'grcmanager'), 'ti-signature'],
             'policy_approval'      => [__('Policy to approve', 'grcmanager'), 'ti-signature'],
             // Issue #885 : modifications de cotation de risque à valider.

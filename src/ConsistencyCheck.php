@@ -384,6 +384,14 @@ class ConsistencyCheck extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'aisystem_obligations_open'            => [
+                'label' => __('High-risk AI systems with open AI Act obligations', 'grcmanager'),
+                'fix'   => __(
+                    'Open the AI system, "AI Act obligations" tab: give each obligation an owner and a due date, then '
+                        . 'mark it done or not applicable with your reasons.',
+                    'grcmanager'
+                ),
+            ],
             'asset_end_of_life'                    => [
                 'label' => __(
                     'Assets running software, a system or a firmware that is no longer supported',
@@ -652,6 +660,7 @@ class ConsistencyCheck extends CommonGLPI
             'processing_dpia_pending'              => self::processingActivities(),
             'obligation_review_overdue'            => self::obligations($today, $number),
             'access_review_overdue'                => self::accessReviews($today, $number),
+            'aisystem_obligations_open'            => self::aiSystemObligations($today),
             'asset_end_of_life'                    => self::endOfLifeAssets($today),
             'hardware_warranty_expired'            => self::expiredWarranties($today),
             'hardware_end_of_life_reached'         => self::hardwareEndOfLife($today),
@@ -1391,6 +1400,30 @@ class ConsistencyCheck extends CommonGLPI
                 ? self::reviewDetail($o['review_date'], 'overdue')
                 : null,
             static fn (array $o): string => (string) $o['title']
+        );
+    }
+
+    /**
+     * Issue #1890 : systèmes d'IA à haut risque dont des obligations AI Act restent ouvertes ; null sans le
+     * droit du registre ou référentiel AI Act désactivé.
+     *
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function aiSystemObligations(string $today): ?array
+    {
+        if (!AiSystemObligation::canView()) {
+            return null;
+        }
+
+        return self::collect(
+            AiSystem::class,
+            array_map(
+                static fn (array $entry): array => $entry['system'] + ['_summary' => $entry['summary']],
+                AiSystemObligation::followUp($today)
+            ),
+            static fn (array $a): bool => true,
+            static fn (array $a): ?string => AiSystemObligation::openDetail($a['_summary']),
+            static fn (array $a): string => (string) $a['name']
         );
     }
 

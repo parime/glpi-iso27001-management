@@ -33,6 +33,8 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
         'suppliersbom' => 'src/ProductSbom.php',
         // Aperçu de l'anonymisation RGPD, ouvert depuis le formulaire de l'onglet (#1824).
         'datasubjecterasure' => 'front/datasubjectexecution.form.php',
+        // Obligations AI Act d'un système d'IA (#1890).
+        'aisystemobligation' => 'src/AiSystemObligation.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void

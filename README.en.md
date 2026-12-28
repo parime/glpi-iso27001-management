@@ -107,7 +107,8 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
 - **AI Act (Regulation (EU) 2024/1689)**, optional and disabled by default: consolidated version of
   27/07/2026 (digital omnibus 2026/1744 included), obligations by role (any organisation, deployers,
   providers of high-risk systems) with their application date, mapped to ISO 27001 Annex A and to the
-  plugin modules, references on the controls and AI Act rate.
+  plugin modules, references on the controls and AI Act rate. Each high-risk AI system has its own
+  follow-up: provider and deployer obligations with a justified status, owner, due date and evidence.
 - **HDS v2.0 (French health data hosting)**, optional and disabled by default: the 31 requirements
   of the certification framework (ISMS, customer contract clauses, data sovereignty), mapped to ISO
   27001 Annex A and to the plugin modules, "HDS EXI n" badges on the controls and HDS rate.

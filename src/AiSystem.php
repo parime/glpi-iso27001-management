@@ -119,6 +119,8 @@ class AiSystem extends AiSystemBase
         $this->addDefaultFormTab($tabs)
             ->addStandardTab(Document_Item::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
+        // Issue #1890 : obligations du fournisseur et du déployeur (AI Act, système à haut risque).
+        $this->addStandardTab(AiSystemObligation::class, $tabs, $options);
 
         return $tabs;
     }
@@ -381,6 +383,9 @@ class AiSystem extends AiSystemBase
                 (string) $this->fields['org_role'],
                 (string) ($this->fields['risk_category'] ?? '')
             ) : null,
+            // Issue #1890 : lien vers le suivi, seulement pour un système à haut risque enregistré.
+            'follow_up_url'   => AiSystemObligation::isConcerned($this)
+                ? AiSystemObligation::tabURL((int) $this->getID()) : '',
         ]);
 
         return true;
@@ -479,6 +484,13 @@ class AiSystem extends AiSystemBase
         }
 
         return str_replace('/FR/', '/' . strtoupper($language) . '/', AiActCatalogDefaults::SOURCE_URL);
+    }
+
+    /** Issue #1890 : le suivi des obligations AI Act suit la suppression définitive de la fiche. */
+    public function post_deleteFromDB()
+    {
+        parent::post_deleteFromDB();
+        AiSystemObligation::forgetSystem((int) $this->getID());
     }
 
     // ------------------------------------------------------------------ Recherche.

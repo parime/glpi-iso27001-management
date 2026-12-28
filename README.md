@@ -115,7 +115,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
 - **AI Act (règlement (UE) 2024/1689)**, optionnel et désactivé par défaut : version consolidée du
   27/07/2026 (omnibus numérique 2026/1744 compris), obligations par rôle (toute organisation,
   déployeurs, fournisseurs de systèmes à haut risque) avec leur date d'application, reliées à
-  l'Annexe A ISO 27001 et aux modules du plugin, références sur les mesures et taux AI Act.
+  l'Annexe A ISO 27001 et aux modules du plugin, références sur les mesures et taux AI Act. Chaque
+  système d'IA à haut risque a son suivi : obligations du fournisseur et du déployeur avec état
+  justifié, responsable, échéance et preuve.
 - **HDS v2.0 (Hébergeur de données de santé)**, optionnel et désactivé par défaut : les 31
   exigences du référentiel de certification (SMSI, clauses du contrat client, souveraineté des
   données), reliées à l'Annexe A ISO 27001 et aux modules du plugin, badges « HDS EXI n » sur les

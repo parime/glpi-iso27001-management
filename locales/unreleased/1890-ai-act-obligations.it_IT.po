@@ -1,0 +1,276 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "High-risk AI systems with open AI Act obligations"
+msgstr "Sistemi di IA ad alto rischio con obblighi dell'AI Act aperti"
+
+msgid "Open the AI system, \"AI Act obligations\" tab: give each obligation an owner and a due date, then mark it done or not applicable with your reasons."
+msgstr "Aprite il sistema di IA, scheda «Obblighi dell'AI Act»: assegnate a ogni obbligo un responsabile e una scadenza, poi segnatelo come completato o non applicabile con la vostra motivazione."
+
+msgid "AI Act obligation"
+msgstr "Obbligo dell'AI Act"
+
+msgid "Track these obligations: status, owner, due date, evidence"
+msgstr "Seguire questi obblighi: stato, responsabile, scadenza, evidenza"
+
+msgid "AI Act obligations saved."
+msgstr "Obblighi dell'AI Act salvati."
+
+msgid "AI Act obligations"
+msgstr "Obblighi dell'AI Act"
+
+msgid "Not specified yet"
+msgstr "Non ancora specificato"
+
+msgid "Annex III: listed use (recruitment, credit, education...)"
+msgstr "Allegato III: uso elencato (assunzioni, credito, istruzione...)"
+
+msgid "Annex I: product or safety component (medical device, machinery...)"
+msgstr "Allegato I: prodotto o componente di sicurezza (dispositivo medico, macchina...)"
+
+msgid "Provider named on the system"
+msgstr "Fornitore indicato sul sistema"
+
+msgid "Name or trade mark and contact address, on the system or in its documentation."
+msgstr "Nome o marchio e indirizzo di contatto, sul sistema o nella sua documentazione."
+
+msgid "Accessibility"
+msgstr "Accessibilità"
+
+msgid "The system meets the accessibility requirements of the Union directives."
+msgstr "Il sistema rispetta i requisiti di accessibilità delle direttive dell'Unione."
+
+msgid "Documents kept for ten years"
+msgstr "Documenti conservati per dieci anni"
+
+msgid "Technical documentation, quality management documents, declaration of conformity and decisions of the notified body, kept at the disposal of the authorities."
+msgstr "Documentazione tecnica, documenti di gestione della qualità, dichiarazione di conformità e decisioni dell'organismo notificato, a disposizione delle autorità."
+
+msgid "Logs kept by the provider"
+msgstr "Log conservati dal fornitore"
+
+msgid "Logs under your control kept for a period suited to the use, six months at least unless the law says otherwise."
+msgstr "Log sotto il vostro controllo, conservati per un periodo adeguato all'uso: almeno sei mesi, salvo diversa disposizione di legge."
+
+msgid "Conformity assessment"
+msgstr "Valutazione della conformità"
+
+msgid "Procedure carried out before the system is placed on the market, and again after a substantial modification: internal control or notified body, depending on the system."
+msgstr "Procedura svolta prima dell'immissione del sistema sul mercato e di nuovo dopo una modifica sostanziale: controllo interno o organismo notificato, a seconda del sistema."
+
+msgid "EU declaration of conformity"
+msgstr "Dichiarazione di conformità UE"
+
+msgid "Written, signed, kept up to date and kept for ten years. Attach it as evidence."
+msgstr "Scritta, firmata, aggiornata e conservata per dieci anni. Allegatela come evidenza."
+
+msgid "CE marking"
+msgstr "Marcatura CE"
+
+msgid "Visible on the system, or on its packaging or documentation; digital if needed."
+msgstr "Visibile sul sistema, sull'imballaggio o nella documentazione; digitale se necessario."
+
+msgid "Registration by the provider in the EU database"
+msgstr "Registrazione da parte del fornitore nella banca dati dell'UE"
+
+msgid "The provider and the system are registered before it is placed on the market. Critical infrastructure systems are registered at national level."
+msgstr "Il fornitore e il sistema sono registrati prima dell'immissione sul mercato. I sistemi delle infrastrutture critiche sono registrati a livello nazionale."
+
+msgid "Corrective actions and information"
+msgstr "Misure correttive e informazione"
+
+msgid "You can correct, withdraw, disable or recall a system that does not comply, and inform the distributors, the deployers and the authorities."
+msgstr "Potete correggere, ritirare, disattivare o richiamare un sistema non conforme e informare i distributori, i deployer e le autorità."
+
+msgid "Use according to the instructions"
+msgstr "Uso conforme alle istruzioni"
+
+msgid "Technical and organisational measures so that the instructions for use are followed."
+msgstr "Misure tecniche e organizzative affinché le istruzioni per l'uso siano seguite."
+
+msgid "Human oversight given to designated people"
+msgstr "Sorveglianza umana affidata a persone designate"
+
+msgid "They have the competence, the training, the authority and the support they need."
+msgstr "Hanno la competenza, la formazione, l'autorità e il sostegno necessari."
+
+msgid "Suitable input data"
+msgstr "Dati di input adeguati"
+
+msgid "If you control the input data: relevant and representative enough for the use."
+msgstr "Se controllate i dati di input: pertinenti e sufficientemente rappresentativi per l'uso."
+
+msgid "Monitoring of the use"
+msgstr "Monitoraggio dell'uso"
+
+msgid "Operation monitored with the instructions; in case of risk, the use is suspended and the provider or distributor and the authority are informed."
+msgstr "Funzionamento monitorato secondo le istruzioni; in caso di rischio, l'uso è sospeso e il fornitore o distributore e l'autorità sono informati."
+
+msgid "Logs kept by the deployer"
+msgstr "Log conservati dal deployer"
+
+msgid "Workers informed"
+msgstr "Lavoratori informati"
+
+msgid "Use at the workplace: the workers concerned and their representatives are informed beforehand."
+msgstr "Uso sul luogo di lavoro: i lavoratori interessati e i loro rappresentanti sono informati prima."
+
+msgid "Registration of the use in the EU database"
+msgstr "Registrazione dell'uso nella banca dati dell'UE"
+
+msgid "Public authorities and Union bodies only: the use is registered, and a system missing from the database is not used."
+msgstr "Solo autorità pubbliche e organismi dell'Unione: l'uso è registrato e un sistema assente dalla banca dati non è usato."
+
+msgid "People concerned informed"
+msgstr "Persone interessate informate"
+
+msgid "The system makes decisions about people or helps to make them: they are told that it is used."
+msgstr "Il sistema prende decisioni sulle persone o aiuta a prenderle: esse sono informate del suo uso."
+
+msgid "Explanation of individual decisions"
+msgstr "Spiegazione delle decisioni individuali"
+
+msgid "You can explain the role of the system in a decision to a person affected by it who asks."
+msgstr "Potete spiegare il ruolo del sistema in una decisione alla persona interessata che lo chiede."
+
+msgid "Written agreement with the suppliers of components"
+msgstr "Accordo scritto con i fornitori di componenti"
+
+msgid "Information, technical access and assistance that they give you."
+msgstr "Informazioni, accesso tecnico e assistenza che vi forniscono."
+
+msgid "DPIA done with the information of the provider"
+msgstr "DPIA svolta con le informazioni del fornitore"
+
+msgid "When the processing of personal data requires a DPIA."
+msgstr "Quando il trattamento di dati personali richiede una DPIA."
+
+msgid "As a provider"
+msgstr "Come fornitore"
+
+msgid "As a deployer"
+msgstr "Come deployer"
+
+msgid "Training of the users of this system"
+msgstr "Formazione degli utenti di questo sistema"
+
+msgid "Impact assessment of this system"
+msgstr "Valutazione d'impatto di questo sistema"
+
+msgid "Supplier of this system (contracts and documents)"
+msgstr "Fornitore di questo sistema (contratti e documenti)"
+
+msgid "DPIA of the linked processing activity"
+msgstr "DPIA del trattamento collegato"
+
+msgid "AI Act information changed"
+msgstr "Informazioni AI Act modificate"
+
+msgid "give your reasons before marking it done or not applicable."
+msgstr "indicate la motivazione prima di segnarlo come completato o non applicabile."
+
+msgid "unknown status."
+msgstr "stato sconosciuto."
+
+msgid "choose a document attached to the AI system."
+msgstr "scegliete un documento allegato al sistema di IA."
+
+msgid "this person cannot be found."
+msgstr "questa persona non è stata trovata."
+
+#, php-format
+msgid "AI Act obligations open: %1$d, of which overdue: %2$d"
+msgstr "Obblighi dell'AI Act aperti: %1$d, di cui in ritardo: %2$d"
+
+msgid "Follows what the AI Act asks for this high-risk system, as a provider and as a deployer. For each obligation: status, owner, due date, evidence and reasons. What GRC already follows elsewhere (training, serious incidents, impact assessments, suppliers) is a link, not a second entry."
+msgstr "Segue ciò che l'AI Act richiede per questo sistema ad alto rischio, come fornitore e come deployer. Per ogni obbligo: stato, responsabile, scadenza, evidenza e motivazione. Ciò che GRC segue già altrove (formazione, incidenti gravi, valutazioni d'impatto, fornitori) è un collegamento, non un secondo inserimento."
+
+msgid "Say why the system is high risk, check your roles, then handle the obligations one by one. You decide each status and give your reasons: nothing is concluded for you and nothing is sent to the authorities. An owner sees the open obligations in My GRC space."
+msgstr "Indicate perché il sistema è ad alto rischio, verificate i vostri ruoli, poi trattate gli obblighi uno per uno. Decidete voi ogni stato e ne date la motivazione: nulla è concluso al vostro posto e nulla è inviato alle autorità. Un responsabile vede gli obblighi aperti in Il mio spazio GRC."
+
+msgid "Regulation (EU) 2024/1689, articles 4, 9 to 20, 25 to 27, 43, 47 to 50, 72, 73 and 86"
+msgstr "Regolamento (UE) 2024/1689, articoli 4, da 9 a 20, da 25 a 27, 43, da 47 a 50, 72, 73 e 86"
+
+msgid "AI Act obligations of high-risk AI systems"
+msgstr "Obblighi dell'AI Act dei sistemi di IA ad alto rischio"
+
+msgid "Status given by the people in charge of each system. These are facts, not an opinion on compliance."
+msgstr "Stato indicato dai responsabili di ogni sistema. Sono fatti, non un parere sulla conformità."
+
+msgid "Obligations done"
+msgstr "Obblighi completati"
+
+msgid "This article only concerns Annex III systems: yours is recorded under Annex I."
+msgstr "Questo articolo riguarda solo i sistemi dell'allegato III: il vostro è registrato nell'allegato I."
+
+#, php-format
+msgid "%1$d of %2$d obligations done (%3$d%%)"
+msgstr "%1$d obblighi completati su %2$d (%3$d %%)"
+
+#, php-format
+msgid "The rules for high-risk systems apply to this one from %s."
+msgstr "Le regole per i sistemi ad alto rischio si applicano a questo dal %s."
+
+#, php-format
+msgid "The rules for high-risk systems apply from %1$s (Annex III) or %2$s (Annex I): say below which annex concerns this system."
+msgstr "Le regole per i sistemi ad alto rischio si applicano dal %1$s (allegato III) o dal %2$s (allegato I): indicate sotto quale allegato riguarda questo sistema."
+
+msgid "A system already on the market or in use before this date is only concerned if its design changes significantly from then on, except when it is intended for public authorities: 2 August 2030 at the latest (article 111)."
+msgstr "Un sistema già sul mercato o in servizio prima di questa data è interessato solo se in seguito la sua progettazione cambia in modo significativo, salvo se è destinato ad autorità pubbliche: 2 agosto 2030 al più tardi (articolo 111)."
+
+msgid "About this system"
+msgstr "Informazioni su questo sistema"
+
+msgid "We are also its provider"
+msgstr "Siamo anche il suo fornitore"
+
+msgid "We are also its deployer"
+msgstr "Siamo anche il suo deployer"
+
+msgid "You also become the provider if you put your name on the system, change it substantially or change its purpose so that it becomes high risk (article 25)."
+msgstr "Diventate anche fornitore se apponete il vostro nome sul sistema, lo modificate in modo sostanziale o ne cambiate la finalità al punto che diventi ad alto rischio (articolo 25)."
+
+msgid "Why it is high risk"
+msgstr "Perché è ad alto rischio"
+
+msgid "Number or address in the EU database"
+msgstr "Numero o indirizzo nella banca dati dell'UE"
+
+msgid "Entry of the system in the database of article 71, once registered."
+msgstr "Voce del sistema nella banca dati dell'articolo 71, una volta registrato."
+
+msgid "Date of the EU declaration of conformity"
+msgstr "Data della dichiarazione di conformità UE"
+
+msgid "Logs kept for (months)"
+msgstr "Log conservati per (mesi)"
+
+#, php-format
+msgid "0: not specified. The regulation asks for at least %d months, unless the law says otherwise."
+msgstr "0: non specificato. Il regolamento richiede almeno %d mesi, salvo diversa disposizione di legge."
+
+msgid "Where the logs are kept"
+msgstr "Luogo di conservazione dei log"
+
+msgid "People in charge of human oversight"
+msgstr "Persone incaricate della sorveglianza umana"
+
+#, php-format
+msgid "The logs are kept for less than %d months: note the law that allows it in the reasons of the obligation."
+msgstr "I log sono conservati per meno di %d mesi: indicate nella motivazione dell'obbligo la norma che lo consente."
+
+msgid "Reasons"
+msgstr "Motivazione"
+
+msgid "Expected for \"Done\" and \"Not applicable\": what was done or checked, by whom, or why the article does not concern you."
+msgstr "Richiesta per «Completata» e «Non applicabile»: cosa è stato fatto o verificato, da chi, o perché l'articolo non vi riguarda."
+
+msgid "Attach evidence to the system"
+msgstr "Allegare un'evidenza al sistema"
+
+msgid "Followed on another screen of GRC"
+msgstr "Seguito in un'altra schermata di GRC"
+
+msgid "Main obligations, summarised by this project. Not listed here: requests from the authorities (articles 21 and 26(12)), the authorised representative of a provider outside the Union (article 22) and remote biometric identification (article 26(10)). Only the text published in the Official Journal of the EU is authentic."
+msgstr "Obblighi principali, riassunti da questo progetto. Non elencati qui: le richieste delle autorità (articoli 21 e 26, paragrafo 12), il rappresentante autorizzato di un fornitore esterno all'Unione (articolo 22) e l'identificazione biometrica remota (articolo 26, paragrafo 10). Fa fede solo il testo pubblicato nella Gazzetta ufficiale dell'UE."
