@@ -116,6 +116,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   27/07/2026 (omnibus numérique 2026/1744 compris), obligations par rôle (toute organisation,
   déployeurs, fournisseurs de systèmes à haut risque) avec leur date d'application, reliées à
   l'Annexe A ISO 27001 et aux modules du plugin, références sur les mesures et taux AI Act.
+- **Évaluations d'impact des systèmes d'IA (AI Act, article 27 ; ISO/IEC 42001)** : onglets de la fiche du
+  système, questions guidées, renvoi à l'AIPD au lieu de la recopier, conclusion choisie par la personne,
+  versions approuvées figées en PDF avec leur empreinte SHA-256, écarts signalés dans la cohérence.
 - **HDS v2.0 (Hébergeur de données de santé)**, optionnel et désactivé par défaut : les 31
   exigences du référentiel de certification (SMSI, clauses du contrat client, souveraineté des
   données), reliées à l'Annexe A ISO 27001 et aux modules du plugin, badges « HDS EXI n » sur les

@@ -45,6 +45,9 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
         'ismscommunicationoccurrence' => 'front/ismscommunicationoccurrence.form.php',
         // Versions et validations d'un modèle d'IA (#1892).
         'aimodelversion' => 'src/AiModelVersion.php',
+        // Onglets de la fiche d'un système d'IA (#1889).
+        'aisystemimpactfria' => 'src/AiSystemImpact.php',
+        'aisystemimpactiso' => 'src/AiSystemImpact.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void

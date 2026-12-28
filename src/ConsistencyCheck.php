@@ -23,6 +23,7 @@ use Config;
 use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Services\AiSystem\AiImpactRules;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
 use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
 use GlpiPlugin\Grcmanager\Services\Privacy\LegitimateInterestRules;
@@ -377,6 +378,21 @@ class ConsistencyCheck extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'aisystem_impact_missing'              => [
+                'label' => __('High-risk AI systems without a favourable approved impact assessment', 'grcmanager'),
+                'fix'   => __(
+                    'Open the AI system, "Fundamental rights" or "AI impact" tab: answer the questions and have the '
+                        . 'assessment approved, or record there why article 27 does not concern you.',
+                    'grcmanager'
+                ),
+            ],
+            'aisystem_impact_outdated'             => [
+                'label' => __('Impact assessments older than the AI system sheet', 'grcmanager'),
+                'fix'   => __(
+                    'Reopen the assessment, check it against the changes made to the sheet, then approve it again.',
+                    'grcmanager'
+                ),
+            ],
             'obligation_review_overdue'            => [
                 'label' => (int) $t('obligation_review_overdue') > 0
                     ? sprintf(
@@ -689,6 +705,10 @@ class ConsistencyCheck extends CommonGLPI
             'processing_lia_outdated'              => self::legitimateInterests([
                 LegitimateInterestRules::GAP_OUTDATED,
             ]),
+            'aisystem_impact_missing'              => self::aiSystemImpacts([
+                AiImpactRules::GAP_FRIA_MISSING, AiImpactRules::GAP_ISO_MISSING, AiImpactRules::GAP_NOT_ACCEPTABLE,
+            ]),
+            'aisystem_impact_outdated'             => self::aiSystemImpacts([AiImpactRules::GAP_OUTDATED]),
             'obligation_review_overdue'            => self::obligations($today, $number),
             'access_review_overdue'                => self::accessReviews($today, $number),
             'asset_end_of_life'                    => self::endOfLifeAssets($today),
@@ -1424,6 +1444,39 @@ class ConsistencyCheck extends CommonGLPI
 
                 return $found === [] ? null : $labels[$found[0]];
             },
+            static fn (array $a): string => (string) $a['name']
+        );
+    }
+
+    /**
+     * Issue #1889 : systèmes d'IA dont une évaluation d'impact est attendue ou approuvée, et qui présentent
+     * un des écarts demandés ; null sans le droit du registre ou registre désactivé.
+     *
+     * @param list<string> $wanted
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function aiSystemImpacts(array $wanted): ?array
+    {
+        if (!AiSystemImpact::canView()) {
+            return null;
+        }
+        $systems = [];
+        $details = [];
+        foreach (AiSystemImpact::followUp() as $row) {
+            if ($row['expected']) {
+                $systems[] = $row['system'];
+                $details[(int) $row['system']['id']] = implode(', ', array_intersect_key(
+                    AiSystemImpact::getGapLabels(),
+                    array_flip(array_intersect($row['gaps'], $wanted))
+                ));
+            }
+        }
+
+        return self::collect(
+            AiSystem::class,
+            $systems,
+            static fn (array $a): bool => true,
+            static fn (array $a): ?string => $details[(int) $a['id']] ?: null,
             static fn (array $a): string => (string) $a['name']
         );
     }

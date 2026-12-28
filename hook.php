@@ -982,6 +982,14 @@ function plugin_grcmanager_forget_user(CommonDBTM $item): void
 }
 
 /**
+ * Issue #1889 : Hooks::ITEM_PURGE sur les systèmes d'IA (setup.php).
+ */
+function plugin_grcmanager_forget_ai_system(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\AiSystemImpact::forgetSystem((int) $item->getID());
+}
+
+/**
  * Issue #777 : Hooks::ITEM_PURGE sur les changements (setup.php).
  */
 function plugin_grcmanager_forget_release_validation(CommonDBTM $item): void

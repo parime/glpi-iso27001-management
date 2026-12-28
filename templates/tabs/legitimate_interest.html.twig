@@ -18,23 +18,7 @@
 {% set editable = can_edit and not is_approved and is_concerned %}
 {% set off = editable ? '' : 'disabled' %}
 
-<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-  {% if is_approved %}
-    <span class="badge bg-success-subtle text-success-emphasis fs-5"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approved', 'grcmanager') }}</span>
-    <span class="text-muted">{{ approval_name }}{{ approval_date ? ' - ' ~ approval_date : '' }}</span>
-  {% elseif exists %}
-    <span class="badge bg-warning-subtle text-warning-emphasis fs-5"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('Draft', 'grcmanager') }}</span>
-  {% else %}
-    <span class="badge bg-secondary-subtle text-secondary-emphasis fs-5"><i class="ti ti-circle-dashed me-1" aria-hidden="true"></i>{{ __('Not started', 'grcmanager') }}</span>
-  {% endif %}
-  {% if conclusion %}
-    <span class="badge {{ conclusions[conclusion].class }} fs-5"><i class="ti {{ conclusions[conclusion].icon }} me-1" aria-hidden="true"></i>{{ conclusions[conclusion].label }}</span>
-  {% endif %}
-  {% if last_review %}<span class="text-muted">{{ __('Last review', 'grcmanager') }} : {{ last_review }}</span>{% endif %}
-  {% if exists %}
-    <a href="{{ report_url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Report (PDF)', 'grcmanager') }}</a>
-  {% endif %}
-</div>
+{{ include('@grcmanager/_assessment_status.html.twig') }}
 
 {% if not is_concerned %}
   <div class="alert alert-info" id="grc-lia-not-concerned">
@@ -61,17 +45,7 @@
   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="{{ fk }}" value="{{ activity.getID() }}">
 
-  {% for step in steps %}
-    <h2 class="h3 mt-4"><i class="ti {{ step.icon }} me-1" aria-hidden="true"></i>{{ step.title }}</h2>
-    <p class="text-muted">{{ step.help }}</p>
-    {% for key, question in step.questions %}
-      <div class="mb-3">
-        <label class="form-label" for="grc-lia-{{ key }}">{{ question.label }}</label>
-        <textarea id="grc-lia-{{ key }}" name="answers[{{ key }}]" class="form-control" rows="2" aria-describedby="grc-lia-{{ key }}-hint" {{ off }}>{{ answers[key] }}</textarea>
-        <div class="form-hint" id="grc-lia-{{ key }}-hint">{{ question.hint }}</div>
-      </div>
-    {% endfor %}
-  {% endfor %}
+  {{ include('@grcmanager/_assessment_steps.html.twig', {'prefix': 'grc-lia', 'points': {}}) }}
   <div class="mb-3">
     <label class="form-label" for="grc-lia-safeguards">{{ __('Safeguards', 'grcmanager') }}</label>
     <textarea id="grc-lia-safeguards" name="safeguards" class="form-control" rows="2" aria-describedby="grc-lia-safeguards-hint" {{ off }}>{{ assessment.safeguards|default('') }}</textarea>
@@ -93,18 +67,7 @@
       <textarea id="grc-lia-opinion" name="dpo_opinion" class="form-control" rows="3" aria-describedby="grc-lia-opinion-hint" {{ off }}>{{ assessment.dpo_opinion|default('') }}</textarea>
       <div class="form-hint" id="grc-lia-opinion-hint">{{ opinion_date ?: __('Recommended. Without it, the assessment can still be approved.', 'grcmanager') }}</div>
     </div>
-    <div class="col-md-4">
-      <label class="form-label" for="grc-lia-conclusion">{{ __('Conclusion', 'grcmanager') }}</label>
-      <select id="grc-lia-conclusion" name="conclusion" class="form-select" {{ off }}>
-        <option value="">{{ constant('Dropdown::EMPTY_VALUE') }}</option>
-        {% for key, item in conclusions %}<option value="{{ key }}" {{ key == conclusion ? 'selected' : '' }}>{{ item.label }}</option>{% endfor %}
-      </select>
-      <div class="form-hint">{{ __('Your decision: nothing is computed from the answers.', 'grcmanager') }}</div>
-    </div>
-    <div class="col-md-8">
-      <label class="form-label" for="grc-lia-detail">{{ __('Reasons for the conclusion', 'grcmanager') }}</label>
-      <textarea id="grc-lia-detail" name="conclusion_detail" class="form-control" rows="3" {{ off }}>{{ assessment.conclusion_detail|default('') }}</textarea>
-    </div>
+    {{ include('@grcmanager/_assessment_conclusion.html.twig', {'prefix': 'grc-lia'}) }}
   </div>
 
   {% if editable %}
@@ -114,49 +77,9 @@
   {% endif %}
 </form>
 
-{% if can_edit and exists and (is_approved or is_concerned) %}
-  <hr>
-  <h2 class="h3"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approval by the data controller', 'grcmanager') }}</h2>
-  {% if not is_approved %}
-    {% if missing is not empty %}
-      <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Still missing before approval:', 'grcmanager') }} {{ missing|join(', ') }}</p>
-    {% else %}
-      <p class="text-muted">{{ __('Save your changes first. The approval keeps a PDF of the assessment as it is, with its SHA-256 fingerprint.', 'grcmanager') }}</p>
-    {% endif %}
-  {% endif %}
-  <form method="post" action="{{ form_url }}" class="d-inline" onsubmit="return confirm('{{ (is_approved ? __('Reopen this assessment? The approval will be withdrawn, the approved versions are kept.', 'grcmanager') : __('Approve this assessment? It can no longer be changed unless it is reopened.', 'grcmanager'))|e('js') }}');">
-    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
-    <input type="hidden" name="{{ fk }}" value="{{ activity.getID() }}">
-    {% if is_approved %}
-      <button type="submit" name="reopen" value="1" class="btn btn-outline-warning"><i class="ti ti-lock-open me-1" aria-hidden="true"></i>{{ __('Reopen', 'grcmanager') }}</button>
-    {% else %}
-      <button type="submit" name="approve" value="1" class="btn btn-success" {{ missing is empty ? '' : 'disabled' }}><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approve', 'grcmanager') }}</button>
-    {% endif %}
-  </form>
-{% endif %}
-
-{% if versions is not empty %}
-  <h2 class="h3 mt-4"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('Approved versions', 'grcmanager') }}</h2>
-  <div class="table-responsive">
-    <table class="table table-sm table-vcenter card-table" id="grc-lia-versions">
-      <thead>
-        <tr>
-          <th>{{ __('Version', 'grcmanager') }}</th>
-          <th>{{ __('Approval', 'grcmanager') }}</th>
-          <th>{{ __('Conclusion', 'grcmanager') }}</th>
-          <th>{{ __('SHA-256 fingerprint', 'grcmanager') }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for row in versions %}
-          <tr>
-            <td><a class="text-decoration-underline" href="{{ row.url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Version %d', 'grcmanager')|format(row.version) }}</a></td>
-            <td>{{ row.user }} - {{ row.date }}</td>
-            <td>{{ row.conclusion }}</td>
-            <td><code class="text-break">{{ row.sha256 }}</code></td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-{% endif %}
+{{ include('@grcmanager/_assessment_approval.html.twig', {
+   'can_approve': is_concerned,
+   'approval_title': __('Approval by the data controller', 'grcmanager'),
+   'hidden': {(fk): activity.getID()},
+   'prefix': 'grc-lia',
+}) }}

@@ -46,7 +46,7 @@ final class Iso42001CatalogDefaults
     /** Modules du plugin qu'un groupe peut citer (liens résolus par front/referentiels.php). */
     public const MODULES = [
         'riskcatalog', 'risks', 'dpia', 'processing', 'incidents', 'suppliers', 'aitools',
-        'aimodels', 'aidatasets',
+        'aimodels', 'aidatasets', 'aiimpact',
     ];
 
     /**
@@ -87,7 +87,7 @@ final class Iso42001CatalogDefaults
                 . 'et la société.',
             'en'      => 'Assess and document the impacts of an AI system on individuals, groups and society.',
             'annex_a' => ['A.5.34'],
-            'modules' => ['dpia', 'riskcatalog'],
+            'modules' => ['aiimpact', 'dpia', 'riskcatalog'],
         ],
         'A.6' => [
             'theme'   => 'system',

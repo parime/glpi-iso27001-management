@@ -19,10 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Traits;
 
-use GlpiPlugin\Grcmanager\AuditLog;
+use CommonDBTM;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
-use Log;
-use Session;
 
 /**
  * Analyse rattachée à une fiche du registre des traitements, une seule par fiche (AIPD, issue #375 ;
@@ -31,51 +29,22 @@ use Session;
  */
 trait ProcessingActivityChildTrait
 {
+    use ParentItemTrait;
+
+    private static function newParent(): CommonDBTM
+    {
+        return new ProcessingActivity();
+    }
+
+    private static function parentKey(): string
+    {
+        return self::ACTIVITY_FK;
+    }
+
     public static function forActivity(int $activityId): ?self
     {
         $item = new self();
 
         return $item->getFromDBByCrit([self::ACTIVITY_FK => $activityId]) ? $item : null;
-    }
-
-    private static function activityCan(int $activityId, int $right): bool
-    {
-        return $activityId > 0 && (new ProcessingActivity())->can($activityId, $right);
-    }
-
-    public function canViewItem(): bool
-    {
-        return self::activityCan((int) ($this->fields[self::ACTIVITY_FK] ?? 0), READ);
-    }
-
-    public function canCreateItem(): bool
-    {
-        return self::activityCan((int) ($this->input[self::ACTIVITY_FK] ?? 0), UPDATE);
-    }
-
-    public function canUpdateItem(): bool
-    {
-        return self::activityCan((int) ($this->fields[self::ACTIVITY_FK] ?? 0), UPDATE);
-    }
-
-    public function canPurgeItem(): bool
-    {
-        return $this->canUpdateItem();
-    }
-
-    /**
-     * @param array<string, mixed> $state
-     */
-    protected function changeState(array $state, string $message): bool
-    {
-        if (!$this->update($state + ['id' => (int) $this->getID()])) {
-            return false;
-        }
-        $activityId = (int) $this->fields[self::ACTIVITY_FK];
-        Log::history($activityId, ProcessingActivity::class, [0, '', $message], 0, Log::HISTORY_LOG_SIMPLE_MESSAGE);
-        AuditLog::record('update', self::class, (int) $this->getID());
-        Session::addMessageAfterRedirect($message);
-
-        return true;
     }
 }

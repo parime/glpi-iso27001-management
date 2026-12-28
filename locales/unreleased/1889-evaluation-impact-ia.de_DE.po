@@ -1,0 +1,297 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "AI impact (ISO 42001)"
+msgstr "KI-Auswirkungen (ISO 42001)"
+
+msgid "AI system changed since its impact assessment"
+msgstr "KI-System seit seiner Folgenabschätzung geändert"
+
+msgid "AI system impact assessment"
+msgid_plural "AI system impact assessments"
+msgstr[0] "Folgenabschätzung des KI-Systems"
+msgstr[1] "Folgenabschätzungen der KI-Systeme"
+
+msgid "AI system impact assessment approved"
+msgstr "Folgenabschätzung des KI-Systems genehmigt"
+
+msgid "AI system impact assessment reopened, approval withdrawn"
+msgstr "Folgenabschätzung des KI-Systems wieder geöffnet, Genehmigung zurückgezogen"
+
+msgid "AI systems concerned: %d"
+msgstr "Betroffene KI-Systeme: %d"
+
+msgid "Answer the questions before the first use, choose the conclusion yourself, then approve: a PDF of the version is kept with its fingerprint. Go back to it when the use of the system changes, and at each review. Nothing is computed from the answers and nothing is sent to anyone."
+msgstr "Beantworten Sie die Fragen vor der ersten Nutzung, wählen Sie das Ergebnis selbst und genehmigen Sie dann: Ein PDF der Version wird mit seinem Fingerabdruck aufbewahrt. Kommen Sie darauf zurück, wenn sich die Nutzung des Systems ändert, und bei jeder Überprüfung. Aus den Antworten wird nichts berechnet und nichts wird versendet."
+
+msgid "Article 27 asks you to notify the results to the market surveillance authority, with the template of the AI Office. The plugin sends nothing: do it yourself, then write down the date."
+msgstr "Artikel 27 verlangt, die Ergebnisse der Marktüberwachungsbehörde mit dem Muster des Büros für Künstliche Intelligenz mitzuteilen. Das Plugin versendet nichts: Tun Sie es selbst und vermerken Sie dann das Datum."
+
+msgid "Authority and reference"
+msgstr "Behörde und Aktenzeichen"
+
+msgid "Check too that its impact assessment is still right, and approve it again if needed."
+msgstr "Prüfen Sie auch, ob seine Folgenabschätzung noch stimmt, und genehmigen Sie sie bei Bedarf erneut."
+
+msgid "Creditworthiness or credit score of people"
+msgstr "Kreditwürdigkeit oder Bonitätsbewertung von Personen"
+
+msgid "Describe your own use, not the brochure of the provider."
+msgstr "Beschreiben Sie Ihre eigene Nutzung, nicht die Broschüre des Anbieters."
+
+msgid "Describes how the AI system may affect the fundamental rights of people. The AI Act requires it from public bodies, from private entities providing public services and from the deployers of credit scoring or life and health insurance pricing systems, when the system is at high risk under Annex III. If you are not concerned, record it here with your reasons."
+msgstr "Beschreibt, wie das KI-System die Grundrechte von Personen berühren kann. Der AI Act verlangt dies von Einrichtungen des öffentlichen Rechts, von privaten Einrichtungen, die öffentliche Dienste erbringen, und von Betreibern von Systemen zur Bonitätsbewertung oder zur Preisbildung bei Lebens- und Krankenversicherungen, wenn das System nach Anhang III ein hohes Risiko birgt. Wenn Sie nicht betroffen sind, vermerken Sie es hier mit Ihren Gründen."
+
+msgid "Describes the effects the AI system may have on people, groups and society, and what you do about them. It concerns every AI system of the management system, high risk or not."
+msgstr "Beschreibt die Auswirkungen, die das KI-System auf Personen, Gruppen und die Gesellschaft haben kann, und was Sie dagegen tun. Sie betrifft alle KI-Systeme des Managementsystems, mit hohem Risiko oder nicht."
+
+msgid "Do not type the same answers twice: tick \"The DPIA answers this question\" under the questions it covers. It only deals with personal data: add the other harms. Its content is shown only to the people allowed to read it."
+msgstr "Geben Sie dieselben Antworten nicht zweimal ein: Haken Sie „Die DSFA beantwortet diese Frage“ unter den Fragen an, die sie abdeckt. Sie behandelt nur personenbezogene Daten: Ergänzen Sie die anderen Schäden. Ihr Inhalt wird nur Personen gezeigt, die sie lesen dürfen."
+
+msgid "Effective remedy and rights of defence"
+msgstr "Wirksamer Rechtsbehelf und Verteidigungsrechte"
+
+msgid "Employment, access to services, quality of information, environment..."
+msgstr "Beschäftigung, Zugang zu Diensten, Qualität der Information, Umwelt..."
+
+msgid "Equality and non-discrimination"
+msgstr "Gleichheit und Nichtdiskriminierung"
+
+msgid "Example: from March, every working day, about 200 files a month."
+msgstr "Beispiel: ab März, an jedem Arbeitstag, etwa 200 Vorgänge im Monat."
+
+msgid "Example: housing applications; the system suggests an order, an officer decides."
+msgstr "Beispiel: Wohnungsanträge; das System schlägt eine Reihenfolge vor, ein Sachbearbeiter entscheidet."
+
+msgid "Example: stop the system, review the decisions, inform the people and the provider."
+msgstr "Beispiel: System anhalten, Entscheidungen überprüfen, Personen und Anbieter informieren."
+
+msgid "Fair working conditions"
+msgstr "Gerechte Arbeitsbedingungen"
+
+msgid "Follow the instructions for use of the provider, and say how these people are trained."
+msgstr "Befolgen Sie die Betriebsanleitung des Anbieters und geben Sie an, wie diese Personen geschult werden."
+
+msgid "For each category, what harm could the system cause?"
+msgstr "Welchen Schaden könnte das System für jede Kategorie verursachen?"
+
+msgid "For the high-risk systems of Annex III, this article applies from %s. Safety components of critical infrastructure are excluded."
+msgstr "Für die Hochrisiko-Systeme des Anhangs III gilt dieser Artikel ab dem %s. Sicherheitsbauteile kritischer Infrastruktur sind ausgenommen."
+
+msgid "Freedom of expression and information"
+msgstr "Freiheit der Meinungsäußerung und Informationsfreiheit"
+
+msgid "Fundamental rights (AI Act)"
+msgstr "Grundrechte (AI Act)"
+
+msgid "Fundamental rights at stake"
+msgstr "Berührte Grundrechte"
+
+msgid "Give a role, a contact and a response time."
+msgstr "Geben Sie eine Funktion, einen Kontakt und eine Antwortfrist an."
+
+msgid "Give a valid date, not in the future."
+msgstr "Geben Sie ein gültiges Datum an, das nicht in der Zukunft liegt."
+
+msgid "Good administration"
+msgstr "Gute Verwaltung"
+
+msgid "Health and social protection"
+msgstr "Gesundheit und soziale Sicherheit"
+
+msgid "High-risk AI systems without a favourable approved impact assessment"
+msgstr "Hochrisiko-KI-Systeme ohne genehmigte und positive Folgenabschätzung"
+
+msgid "Human dignity"
+msgstr "Würde des Menschen"
+
+msgid "If you are not concerned, only the reasons are needed: save, then approve."
+msgstr "Wenn Sie nicht betroffen sind, genügen die Gründe: speichern und dann genehmigen."
+
+msgid "Impact assessment of AI system %1$d, version %2$d: %3$s"
+msgstr "Folgenabschätzung des KI-Systems %1$d, Version %2$d: %3$s"
+
+msgid "Impact assessment, version %1$d: notification recorded on %2$s"
+msgstr "Folgenabschätzung, Version %1$d: Mitteilung am %2$s vermerkt"
+
+msgid "Impact assessments older than the AI system sheet"
+msgstr "Folgenabschätzungen, die älter sind als das Blatt des KI-Systems"
+
+msgid "In which process is the system used, and what does it produce?"
+msgstr "In welchem Prozess wird das System genutzt, und was liefert es?"
+
+msgid "Include vulnerable people: minors, older people, people with disabilities, employees..."
+msgstr "Nennen Sie auch schutzbedürftige Personen: Minderjährige, ältere Menschen, Menschen mit Behinderung, Beschäftigte..."
+
+msgid "Inclusion of people with disabilities"
+msgstr "Integration von Menschen mit Behinderung"
+
+msgid "Life or health insurance: risk assessment and pricing"
+msgstr "Lebens- oder Krankenversicherung: Risikobewertung und Preisbildung"
+
+msgid "Look beyond each person, and beyond the intended use."
+msgstr "Blicken Sie über die einzelne Person und über die vorgesehene Nutzung hinaus."
+
+msgid "No approved ISO/IEC 42001 impact assessment"
+msgstr "Keine genehmigte Folgenabschätzung nach ISO/IEC 42001"
+
+msgid "No approved fundamental rights impact assessment"
+msgstr "Keine genehmigte Grundrechte-Folgenabschätzung"
+
+msgid "No high-risk AI system, and no approved impact assessment."
+msgstr "Kein Hochrisiko-KI-System und keine genehmigte Folgenabschätzung."
+
+msgid "No notification recorded for this version"
+msgstr "Keine Mitteilung für diese Version vermerkt"
+
+msgid "Not concerned by article 27"
+msgstr "Nicht von Artikel 27 betroffen"
+
+msgid "Not required, done voluntarily"
+msgstr "Nicht vorgeschrieben, freiwillig durchgeführt"
+
+msgid "Notification date"
+msgstr "Datum der Mitteilung"
+
+msgid "Notification date of the impact assessment removed"
+msgstr "Mitteilungsdatum der Folgenabschätzung entfernt"
+
+msgid "Notified on %s"
+msgstr "Mitgeteilt am %s"
+
+msgid "One line per category. Example: applicants with a foreign diploma, ranked lower without reason. Use the information given by the provider."
+msgstr "Eine Zeile pro Kategorie. Beispiel: Bewerber mit ausländischem Abschluss, grundlos niedriger eingestuft. Nutzen Sie die Informationen des Anbieters."
+
+msgid "Open the AI system, \"Fundamental rights\" or \"AI impact\" tab: answer the questions and have the assessment approved, or record there why article 27 does not concern you."
+msgstr "Öffnen Sie das KI-System, Reiter „Grundrechte“ oder „KI-Auswirkungen“: Beantworten Sie die Fragen und lassen Sie die Folgenabschätzung genehmigen, oder vermerken Sie dort, warum Artikel 27 Sie nicht betrifft."
+
+msgid "Optional reminder. In brackets: articles of the Charter of Fundamental Rights of the European Union."
+msgstr "Freiwillige Gedächtnisstütze. In Klammern: Artikel der Charta der Grundrechte der Europäischen Union."
+
+msgid "Optional: people affected or their representatives, DPO, experts, and what they said."
+msgstr "Freiwillig: betroffene Personen oder ihre Vertreter, DSB, Fachleute und was sie gesagt haben."
+
+msgid "Over what period and how often is it used?"
+msgstr "Über welchen Zeitraum und wie oft wird es genutzt?"
+
+msgid "People affected"
+msgstr "Betroffene Personen"
+
+msgid "People concerned"
+msgstr "Betroffene (Datenschutz)"
+
+msgid "People consulted"
+msgstr "Befragte Personen"
+
+msgid "Private life and personal data"
+msgstr "Privatleben und personenbezogene Daten"
+
+msgid "Read article 27 on EUR-Lex"
+msgstr "Artikel 27 auf EUR-Lex lesen"
+
+msgid "Reasons for this choice"
+msgstr "Gründe für diese Wahl"
+
+msgid "Record the date"
+msgstr "Datum vermerken"
+
+msgid "Regulation (EU) 2024/1689, article 27"
+msgstr "Verordnung (EU) 2024/1689, Artikel 27"
+
+msgid "Reopen the assessment, check it against the changes made to the sheet, then approve it again."
+msgstr "Öffnen Sie die Folgenabschätzung erneut, prüfen Sie sie anhand der Änderungen des Blatts und genehmigen Sie sie erneut."
+
+msgid "Rights of the child"
+msgstr "Rechte des Kindes"
+
+msgid "Risks after measures"
+msgstr "Risiken nach den Maßnahmen"
+
+msgid "See the DPIA of the processing activity linked to this system."
+msgstr "Siehe die DSFA der mit diesem System verknüpften Verarbeitungstätigkeit."
+
+msgid "Set the risk category on the sheet first: article 27 only concerns high-risk systems."
+msgstr "Legen Sie zuerst die Risikokategorie im Blatt fest: Artikel 27 betrifft nur Hochrisiko-Systeme."
+
+msgid "Situation under article 27"
+msgstr "Lage nach Artikel 27"
+
+msgid "Society and misuse"
+msgstr "Gesellschaft und Fehlgebrauch"
+
+msgid "Some answers are proposed from the sheet of the system or from its other assessment. Check them: nothing is kept until you save."
+msgstr "Einige Antworten werden aus dem Blatt des Systems oder aus seiner anderen Folgenabschätzung vorgeschlagen. Prüfen Sie sie: Erst beim Speichern wird etwas übernommen."
+
+msgid "The DPIA answers this question"
+msgstr "Die DSFA beantwortet diese Frage"
+
+msgid "The DPIA has changed since this assessment was approved: check the questions it answers."
+msgstr "Die DSFA hat sich seit der Genehmigung dieser Folgenabschätzung geändert: Prüfen Sie die Fragen, die sie beantwortet."
+
+msgid "The impact assessment concludes against the use"
+msgstr "Die Folgenabschätzung spricht gegen die Nutzung"
+
+msgid "The sheet of the system has changed since the approval: %s. Check that the assessment is still right, then approve it again."
+msgstr "Das Blatt des Systems hat sich seit der Genehmigung geändert: %s. Prüfen Sie, ob die Folgenabschätzung noch stimmt, und genehmigen Sie sie erneut."
+
+msgid "The system can be used"
+msgstr "Das System darf genutzt werden"
+
+msgid "The system can be used under conditions"
+msgstr "Das System darf unter Bedingungen genutzt werden"
+
+msgid "The system must not be used as it is"
+msgstr "Das System darf so nicht genutzt werden"
+
+msgid "Think of the people the results are about, even if they never use the system."
+msgstr "Denken Sie an die Personen, um die es in den Ergebnissen geht, auch wenn sie das System nie nutzen."
+
+msgid "This sheet says deployer and high risk: article 27 may apply to you. Check your situation below."
+msgstr "Dieses Blatt nennt Betreiber und hohes Risiko: Artikel 27 kann für Sie gelten. Prüfen Sie unten Ihre Lage."
+
+msgid "Use"
+msgstr "Nutzung"
+
+msgid "We are a body governed by public law"
+msgstr "Wir sind eine Einrichtung des öffentlichen Rechts"
+
+msgid "We are a private entity providing public services"
+msgstr "Wir sind eine private Einrichtung, die öffentliche Dienste erbringt"
+
+msgid "What could an error or a misuse lead to?"
+msgstr "Wozu könnte ein Fehler oder ein Fehlgebrauch führen?"
+
+msgid "What do you do if one of these harms happens?"
+msgstr "Was tun Sie, wenn einer dieser Schäden eintritt?"
+
+msgid "What effects, good or bad, could it have on society?"
+msgstr "Welche guten oder schlechten Auswirkungen könnte es auf die Gesellschaft haben?"
+
+msgid "What is in place, or will be before the first use."
+msgstr "Was vorhanden ist oder vor der ersten Nutzung vorhanden sein wird."
+
+msgid "What the DPIA says"
+msgstr "Was die DSFA sagt"
+
+msgid "Which categories of people or groups can be affected?"
+msgstr "Welche Kategorien von Personen oder Gruppen können betroffen sein?"
+
+msgid "Who is responsible internally, and how can people complain?"
+msgstr "Wer ist intern verantwortlich, und wie können sich Personen beschweren?"
+
+msgid "Who oversees the system, and how can they stop or overrule it?"
+msgstr "Wer beaufsichtigt das System, und wie kann diese Person es anhalten oder übersteuern?"
+
+msgid "With the role and the category of this sheet, article 27 does not seem to apply. You can still do this assessment voluntarily."
+msgstr "Mit der Rolle und der Kategorie dieses Blatts scheint Artikel 27 nicht zu gelten. Sie können diese Abschätzung trotzdem freiwillig durchführen."
+
+msgid "Wrong results, use for another purpose, results followed without checking them."
+msgstr "Falsche Ergebnisse, Nutzung zu einem anderen Zweck, ungeprüft übernommene Ergebnisse."
+
+msgid "Your situation"
+msgstr "Ihre Lage"
+
+msgid "an approved DPIA that you can read"
+msgstr "eine genehmigte DSFA, die Sie lesen dürfen"

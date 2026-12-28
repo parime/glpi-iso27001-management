@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1889 : état d'une évaluation à approuver (FrozenApprovalTrait::approvalView()), conclusion et rapport. Reçoit
+   aussi « conclusion », « conclusions » et « last_review ». #}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  {% if is_approved %}
+    <span class="badge bg-success-subtle text-success-emphasis fs-5"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Approved', 'grcmanager') }}</span>
+    <span class="text-muted">{{ approval_name }}{{ approval_date ? ' - ' ~ approval_date : '' }}</span>
+  {% elseif exists %}
+    <span class="badge bg-warning-subtle text-warning-emphasis fs-5"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('Draft', 'grcmanager') }}</span>
+  {% else %}
+    <span class="badge bg-secondary-subtle text-secondary-emphasis fs-5"><i class="ti ti-circle-dashed me-1" aria-hidden="true"></i>{{ __('Not started', 'grcmanager') }}</span>
+  {% endif %}
+  {% if conclusion %}
+    <span class="badge {{ conclusions[conclusion].class }} fs-5"><i class="ti {{ conclusions[conclusion].icon }} me-1" aria-hidden="true"></i>{{ conclusions[conclusion].label }}</span>
+  {% endif %}
+  {% if last_review %}<span class="text-muted">{{ __('Last review', 'grcmanager') }} : {{ last_review }}</span>{% endif %}
+  {% if exists %}
+    <a href="{{ report_url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Report (PDF)', 'grcmanager') }}</a>
+  {% endif %}
+</div>

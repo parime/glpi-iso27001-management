@@ -147,6 +147,13 @@ final class ConsistencyRules
         'processing_lia_outdated'              => [
             'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
         ],
+        // Issue #1889 : système d'IA à haut risque sans évaluation d'impact approuvée, ou évaluation à refaire.
+        'aisystem_impact_missing'              => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_HIGH, 'threshold' => null,
+        ],
+        'aisystem_impact_outdated'             => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
+        ],
         'obligation_review_overdue'            => [
             'area' => 'operations', 'clause' => 'A.5.31', 'severity' => self::SEVERITY_LOW,
             'threshold' => ['unit' => self::UNIT_DAYS, 'default' => 0, 'min' => 0, 'max' => 365],

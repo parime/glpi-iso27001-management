@@ -108,6 +108,9 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   27/07/2026 (digital omnibus 2026/1744 included), obligations by role (any organisation, deployers,
   providers of high-risk systems) with their application date, mapped to ISO 27001 Annex A and to the
   plugin modules, references on the controls and AI Act rate.
+- **AI system impact assessments (AI Act, article 27; ISO/IEC 42001)**: tabs of the system sheet, guided
+  questions, reference to the DPIA instead of copying it, conclusion chosen by the person, approved versions
+  frozen as PDF with their SHA-256 fingerprint, gaps shown in the consistency checks.
 - **HDS v2.0 (French health data hosting)**, optional and disabled by default: the 31 requirements
   of the certification framework (ISMS, customer contract clauses, data sovereignty), mapped to ISO
   27001 Annex A and to the plugin modules, "HDS EXI n" badges on the controls and HDS rate.
