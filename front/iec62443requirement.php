@@ -21,7 +21,6 @@ use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\Iec62443Requirement;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 
 // Issue #1871 : registre IEC 62443 de l'entité active (ou d'une entité de la session qui le suit).
@@ -37,7 +36,7 @@ $url = Iec62443Requirement::getSearchURL();
 
 Menu::header(Iec62443Requirement::class, Iec62443Requirement::getTypeName(Session::getPluralNumber()), $url);
 Menu::showSection(Iec62443Requirement::class);
-PageHelp::show('iec62443requirement');
+\GlpiPlugin\Grcmanager\PageHelp::show('iec62443requirement');
 
 \Glpi\Application\View\TemplateRenderer::getInstance()->display('@grcmanager/iec62443_register.html.twig', [
     'registers'      => $registers,
