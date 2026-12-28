@@ -97,7 +97,7 @@ final class AiResourceTest extends GrcmanagerIntegrationTestCase
     }
 
     /** @return array<string, mixed> */
-    private function result(string $result = 'passed'): array
+    private function sample(string $result = 'passed'): array
     {
         return [
             'kind' => 'validation', 'criteria' => 'PHPU-1892-CRITERIA', 'result' => $result,
@@ -122,8 +122,8 @@ final class AiResourceTest extends GrcmanagerIntegrationTestCase
         $id = (int) $model->getID();
         $versionId = $this->version($model, 'v1');
         $this->assertNotNull(AiModelVersion::saveVersion($model, 0, ['name' => 'V1']), 'version en double');
-        $this->assertNotNull(AiModelVersion::addRecord($model, $versionId, ['criteria' => ''] + $this->result()));
-        $this->assertNull(AiModelVersion::addRecord($model, $versionId, ['users_id' => 99] + $this->result()));
+        $this->assertNotNull(AiModelVersion::addRecord($model, $versionId, ['criteria' => ''] + $this->sample()));
+        $this->assertNull(AiModelVersion::addRecord($model, $versionId, ['users_id' => 99] + $this->sample()));
 
         $this->assertSame(Rules::RESULT_PASSED, AiModelVersion::describeAll([$id])[0]['state_key']);
         $before = $DB->request([
@@ -145,7 +145,7 @@ final class AiResourceTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue((new AiModel())->getFromDB($id));
 
         // Une correction s'ajoute ; la première ligne n'a pas changé.
-        $this->assertNull(AiModelVersion::addRecord($model, $versionId, $this->result('failed')));
+        $this->assertNull(AiModelVersion::addRecord($model, $versionId, $this->sample('failed')));
         $this->assertSame(Rules::RESULT_FAILED, AiModelVersion::describeAll([$id])[0]['state_key']);
         $this->assertSame($before, $DB->request([
             'FROM' => Tables::RECORDS, 'WHERE' => ['id' => (int) $before['id']],
@@ -156,7 +156,7 @@ final class AiResourceTest extends GrcmanagerIntegrationTestCase
     {
         $versionId = $this->version($this->model('PHPU-1892-ONE'), 'v1');
         $other = $this->model('PHPU-1892-TWO');
-        $this->assertNotNull(AiModelVersion::addRecord($other, $versionId, $this->result()));
+        $this->assertNotNull(AiModelVersion::addRecord($other, $versionId, $this->sample()));
         $this->assertNotNull(AiModelVersion::saveVersion($other, $versionId, ['name' => 'v9']));
         $this->assertNotNull(AiModelVersion::deleteVersion($other, $versionId));
         $this->assertFalse(AiSystemResource::addModel(
@@ -170,7 +170,7 @@ final class AiResourceTest extends GrcmanagerIntegrationTestCase
         $model = $this->model('PHPU-1892-DOC');
         $versionId = $this->version($model, 'v1');
         $documentId = (int) (new Document())->add(['name' => 'PHPU-1892-REPORT', 'entities_id' => 0]);
-        $input = ['documents_id' => $documentId] + $this->result();
+        $input = ['documents_id' => $documentId] + $this->sample();
         $this->assertNotNull(AiModelVersion::addRecord($model, $versionId, $input), 'document non joint');
 
         (new Document_Item())->add([

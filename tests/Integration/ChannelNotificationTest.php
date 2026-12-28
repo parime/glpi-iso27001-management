@@ -119,14 +119,14 @@ final class ChannelNotificationTest extends GrcmanagerIntegrationTestCase
         $incident = $this->incident(['status' => PluginGrcmanagerSecurityIncident::INCOMING]);
         self::assertSame([], $this->mails(), 'incident nouveau');
 
-        $this->status($incident, PluginGrcmanagerSecurityIncident::ASSIGNED);
+        $this->changeStatus($incident, PluginGrcmanagerSecurityIncident::ASSIGNED);
         $mails = $this->mails();
         self::assertCount(1, $mails);
         $this->assertMinimal($mails[0], (int) $incident->getID());
 
-        $this->status($incident, PluginGrcmanagerSecurityIncident::WAITING);
-        $this->status($incident, PluginGrcmanagerSecurityIncident::INCOMING);
-        $this->status($incident, PluginGrcmanagerSecurityIncident::ASSIGNED);
+        $this->changeStatus($incident, PluginGrcmanagerSecurityIncident::WAITING);
+        $this->changeStatus($incident, PluginGrcmanagerSecurityIncident::INCOMING);
+        $this->changeStatus($incident, PluginGrcmanagerSecurityIncident::ASSIGNED);
         self::assertCount(1, $this->mails(), 'déjà signalé');
 
         $id = (int) $incident->getID();
@@ -406,7 +406,7 @@ final class ChannelNotificationTest extends GrcmanagerIntegrationTestCase
         return $this->incident($input + ['status' => PluginGrcmanagerSecurityIncident::ASSIGNED]);
     }
 
-    private function status(PluginGrcmanagerSecurityIncident $incident, int $status): void
+    private function changeStatus(PluginGrcmanagerSecurityIncident $incident, int $status): void
     {
         self::assertTrue($incident->update(['id' => $incident->getID(), 'status' => $status]));
         $incident->getFromDB($incident->getID());
