@@ -187,6 +187,8 @@ class MySpace extends CommonGLPI
             'audit'                => [__('Audit', 'grcmanager'), 'ti-clipboard-check'],
             'evidence_request'     => [__('Audit evidence to provide', 'grcmanager'), 'ti-file-upload'],
             'evidence_review'      => [__('Audit evidence to review', 'grcmanager'), 'ti-file-search'],
+            // Issue #1905 : feuilles de travail d'un audit préparées par un autre auditeur.
+            'worksheet_review'     => [__('Audit worksheets to review', 'grcmanager'), 'ti-eye-check'],
             'audit_access'         => [__('Audit to consult as auditor', 'grcmanager'), 'ti-eye-check'],
             'objective'            => [__('Security objective', 'grcmanager'), 'ti-target'],
             'event'                => [__('Compliance event', 'grcmanager'), 'ti-calendar-event'],

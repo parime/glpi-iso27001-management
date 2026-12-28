@@ -95,6 +95,9 @@ class AuditLog extends CommonGLPI
             'gdpr_erasure'      => __('Personal data erased (GDPR)', 'grcmanager'),
             // Issue #1897 : alerte de crise lancée, appel d'un suppléant, réponse, fin.
             'crisis_alert'      => _n('Crisis alert', 'Crisis alerts', 1, 'grcmanager'),
+            // Issue #1905 : feuilles de travail d'un audit validées par un relecteur, rouvertes avec un motif.
+            AuditWorksheetReview::ACTION_REVIEW => __('Audit worksheet reviewed', 'grcmanager'),
+            AuditWorksheetReview::ACTION_REOPEN => __('Audit worksheet reopened', 'grcmanager'),
         ];
     }
 

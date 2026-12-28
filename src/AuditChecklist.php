@@ -24,6 +24,8 @@ use Document;
 use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Audit\ChecklistRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Audit\ProgrammeRules;
+use GlpiPlugin\Grcmanager\Services\Audit\WorksheetReviewRules;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
@@ -559,18 +561,44 @@ class AuditChecklist extends CommonGLPI
         ]);
     }
 
+    /** Issue #1905 : ligne de cet audit validée par un relecteur, donc figée jusqu'à sa réouverture. */
+    public static function isFrozen(Audit $audit, int $lineId): bool
+    {
+        $line = self::getLine($lineId);
+
+        return $line !== null && (int) $line['plugin_grcmanager_audits_id'] === $audit->getID()
+            && WorksheetReviewRules::isReviewed($line);
+    }
+
     /**
-     * Saisie de l'auditeur sur une ligne de cet audit. Les documents ne peuvent être que ceux de
-     * l'audit ; le constat lié, qu'une non-conformité de cet audit (0 pour délier).
+     * Saisie de l'auditeur sur une ligne de cet audit, refusée si elle est validée (issue #1905) ; le
+     * préparateur, le relecteur et la date de validation ne se lisent jamais dans $input. Les documents
+     * ne peuvent être que ceux de l'audit ; le constat lié, qu'une non-conformité de cet audit (0 pour
+     * délier).
      *
      * @param array<string, mixed> $input
      */
     public static function updateLine(Audit $audit, int $lineId, array $input): bool
     {
+        return AuditWorksheetReview::locked(
+            $lineId,
+            static fn (): bool => self::saveLine($audit, $lineId, $input),
+            false
+        );
+    }
+
+    /**
+     * @param array<string, mixed> $input
+     */
+    private static function saveLine(Audit $audit, int $lineId, array $input): bool
+    {
         global $DB;
 
         $line = self::getLine($lineId);
-        if ($line === null || (int) $line['plugin_grcmanager_audits_id'] !== $audit->getID()) {
+        if (
+            $line === null || (int) $line['plugin_grcmanager_audits_id'] !== $audit->getID()
+            || WorksheetReviewRules::isReviewed($line)
+        ) {
             return false;
         }
         $auditee = max(0, (int) ($input['users_id_auditee'] ?? 0));
@@ -601,6 +629,10 @@ class AuditChecklist extends CommonGLPI
             array_unique(array_map('intval', (array) ($input['documents'] ?? []))),
             array_keys(self::auditDocuments($audit->getID()))
         );
+        $previous = self::lineDocuments([$lineId])[$lineId] ?? [];
+        if (WorksheetReviewRules::isContribution($line, $fields, $previous, array_values($documents))) {
+            AuditWorksheetReview::recordContribution($line);
+        }
         $DB->delete(self::DOCUMENTS_TABLE, ['plugin_grcmanager_auditchecklistitems_id' => $lineId]);
         foreach ($documents as $documentsId) {
             $DB->insert(self::DOCUMENTS_TABLE, [
@@ -613,18 +645,25 @@ class AuditChecklist extends CommonGLPI
         return true;
     }
 
+    /** Une ligne validée ne se supprime pas : il faut d'abord la rouvrir (issue #1905). */
     public static function deleteLine(Audit $audit, int $lineId): bool
     {
-        global $DB;
+        return AuditWorksheetReview::locked($lineId, static function () use ($audit, $lineId): bool {
+            global $DB;
 
-        $line = self::getLine($lineId);
-        if ($line === null || (int) $line['plugin_grcmanager_audits_id'] !== $audit->getID()) {
-            return false;
-        }
-        // Le constat éventuellement créé depuis la ligne reste au registre des non-conformités.
-        $DB->delete(self::DOCUMENTS_TABLE, ['plugin_grcmanager_auditchecklistitems_id' => $lineId]);
+            $line = self::getLine($lineId);
+            if (
+                $line === null || (int) $line['plugin_grcmanager_audits_id'] !== $audit->getID()
+                || WorksheetReviewRules::isReviewed($line)
+            ) {
+                return false;
+            }
+            // Le constat éventuellement créé depuis la ligne reste au registre des non-conformités.
+            $DB->delete(self::DOCUMENTS_TABLE, ['plugin_grcmanager_auditchecklistitems_id' => $lineId]);
+            AuditWorksheetReview::forgetLines([$lineId]);
 
-        return (bool) $DB->delete(self::TABLE, ['id' => $lineId]);
+            return (bool) $DB->delete(self::TABLE, ['id' => $lineId]);
+        }, false);
     }
 
     private static function userName(int $usersId): string
@@ -662,7 +701,10 @@ class AuditChecklist extends CommonGLPI
     public static function findingDraft(int $lineId): ?array
     {
         $line = self::getLine($lineId);
-        if ($line === null || (int) $line['plugin_grcmanager_nonconformities_id'] > 0) {
+        if (
+            $line === null || (int) $line['plugin_grcmanager_nonconformities_id'] > 0
+            || WorksheetReviewRules::isReviewed($line)
+        ) {
             return null;
         }
         $preset = Rules::findingPreset((string) $line['result']);
@@ -702,9 +744,18 @@ class AuditChecklist extends CommonGLPI
 
     /**
      * Après l'enregistrement par l'utilisateur d'un constat ouvert depuis une ligne : la ligne est
-     * liée à ce constat s'il est de son audit et si la ligne n'en a pas déjà un.
+     * liée à ce constat s'il est de son audit et si la ligne n'en a pas déjà un ni n'est validée.
      */
     public static function attachFinding(int $lineId, Nonconformity $finding): bool
+    {
+        return AuditWorksheetReview::locked(
+            $lineId,
+            static fn (): bool => self::linkFinding($lineId, $finding),
+            false
+        );
+    }
+
+    private static function linkFinding(int $lineId, Nonconformity $finding): bool
     {
         global $DB;
 
@@ -715,9 +766,11 @@ class AuditChecklist extends CommonGLPI
             || (int) $line['plugin_grcmanager_nonconformities_id'] > 0
             || (int) ($finding->fields['plugin_grcmanager_audits_id'] ?? 0) !== $audit->getID()
             || !self::canEditFor($audit)
+            || WorksheetReviewRules::isReviewed($line)
         ) {
             return false;
         }
+        AuditWorksheetReview::recordContribution($line);
 
         return (bool) $DB->update(
             self::TABLE,
@@ -767,11 +820,12 @@ class AuditChecklist extends CommonGLPI
         return $lines;
     }
 
-    /** Constat purgé : les lignes restent, sans lien. */
+    /** Constat purgé : les lignes restent, sans lien (tracé au journal pour une ligne validée). */
     public static function unlinkFinding(int $findingId): void
     {
         global $DB;
 
+        AuditWorksheetReview::logRemovedFinding($findingId);
         $DB->update(self::TABLE, ['plugin_grcmanager_nonconformities_id' => 0], [
             'plugin_grcmanager_nonconformities_id' => $findingId,
         ]);
@@ -784,6 +838,7 @@ class AuditChecklist extends CommonGLPI
 
         $ids = array_column(self::getLines($auditId), 'id');
         if ($ids !== []) {
+            AuditWorksheetReview::forgetLines($ids);
             $DB->delete(self::DOCUMENTS_TABLE, ['plugin_grcmanager_auditchecklistitems_id' => $ids]);
             $DB->delete(self::TABLE, ['id' => $ids]);
         }
@@ -806,6 +861,7 @@ class AuditChecklist extends CommonGLPI
         $findings = self::auditFindings($auditId);
         $results = self::getResults();
         $types = self::getRefTypes();
+        $reviews = AuditWorksheetReview::present(self::loadAudit($auditId), $lines, $links);
         $rows = [];
         foreach ($lines as $line) {
             $id = (int) $line['id'];
@@ -846,6 +902,8 @@ class AuditChecklist extends CommonGLPI
                 'can_raise'     => Rules::canRaiseFinding($resultKey) && !isset($findings[$findingId]),
                 'updated'       => Html::convDateTime($line['date_mod']),
                 'updater'       => self::userName((int) $line['users_id_lastupdater']),
+                // Issue #1905 : préparateur, relecteur, validation.
+                'review'        => $reviews[$id],
             ];
         }
 
@@ -913,6 +971,9 @@ class AuditChecklist extends CommonGLPI
             'results'          => self::getResults(),
             'result_labels'    => self::getResultLabels(),
             'can_edit'         => $canEdit,
+            'reviewed_count'   => self::countReviewed($rows),
+            'closure_needs_review' => AuditProgramme::isInternal($audit) && AuditWorksheetReview::closureNeedsReview(),
+            'reopen_min_length' => ProgrammeRules::MIN_JUSTIFICATION_LENGTH,
             'is_closed'        => Rules::isAuditClosed((string) $audit->fields['status']),
             'can_create_finding' => $canEdit && Nonconformity::canCreate(),
             'finding_url'      => Nonconformity::getFormURL(),
@@ -933,13 +994,25 @@ class AuditChecklist extends CommonGLPI
     /**
      * Lignes du rapport PDF de l'audit.
      *
-     * @return array{rows: list<array<string, mixed>>, summary: array<string, mixed>}
+     * @return array{rows: list<array<string, mixed>>, summary: array<string, mixed>, reviewed: int}
      */
     public static function reportData(int $auditId): array
     {
         $rows = self::present($auditId);
 
-        return ['rows' => $rows, 'summary' => Rules::summary(array_column($rows, 'result'))];
+        return [
+            'rows'     => $rows,
+            'summary'  => Rules::summary(array_column($rows, 'result')),
+            'reviewed' => self::countReviewed($rows),
+        ];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows lignes de present()
+     */
+    private static function countReviewed(array $rows): int
+    {
+        return count(array_filter($rows, static fn (array $row): bool => $row['review']['reviewed']));
     }
 
     // ---------------------------------------------------------------------------------------------

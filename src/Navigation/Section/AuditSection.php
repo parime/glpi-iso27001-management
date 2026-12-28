@@ -65,7 +65,9 @@ final class AuditSection extends AbstractSection
 
     public static function todoSources(): array
     {
-        return ['audit', 'audit_access', 'evidence', 'evidence_request', 'evidence_review'];
+        return [
+            'audit', 'audit_access', 'evidence', 'evidence_request', 'evidence_review', 'worksheet_review',
+        ];
     }
 
     public static function pages(): array
