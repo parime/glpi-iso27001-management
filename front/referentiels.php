@@ -645,6 +645,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1870 : questions du VDA ISA (TISAX) et registre par entité.
     'tisax'           => $isEnabled(FrameworkSelection::TISAX)
         ? \GlpiPlugin\Grcmanager\TisaxRequirement::referentialCard() : null,
+    // Issue #1884 : exigences Cyber Essentials et registre par entité.
+    'ce'              => $isEnabled(FrameworkSelection::CYBER_ESSENTIALS)
+        ? \GlpiPlugin\Grcmanager\CeRequirement::referentialCard() : null,
     // Issue #1809 : Cyber Resilience Act, échéances, exigences de l'Annexe I et registre des produits.
     'cra'             => $isEnabled(FrameworkSelection::CRA)
         ? \GlpiPlugin\Grcmanager\CraProduct::referentialCard() : null,

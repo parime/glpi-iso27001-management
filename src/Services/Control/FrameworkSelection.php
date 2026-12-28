@@ -134,6 +134,9 @@ final class FrameworkSelection
      */
     public const EN18031 = 'en18031';
 
+    /** Issue #1884 : Cyber Essentials (NCSC, Royaume-Uni), registre par entité. */
+    public const CYBER_ESSENTIALS = 'cyber_essentials';
+
     /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
      * installation existante ne les voit pas apparaître d'office).
@@ -144,7 +147,7 @@ final class FrameworkSelection
         self::ISO27035,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
         self::BSI_C5, self::SECNUMCLOUD, self::ENS_ES, self::CARE, self::II901, self::ISO27036, self::EN18031,
-        self::ISO23894,
+        self::ISO23894, self::CYBER_ESSENTIALS,
     ];
 
     /**
@@ -189,6 +192,7 @@ final class FrameworkSelection
         self::ISO27036     => 'ISO/IEC 27036-2:2022',
         self::EN18031      => 'EN 18031:2024 (RED)',
         self::ISO23894     => 'ISO/IEC 23894:2023',
+        self::CYBER_ESSENTIALS => 'Cyber Essentials v3.3 (NCSC)',
     ];
 
     /**

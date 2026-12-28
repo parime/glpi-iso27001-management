@@ -450,6 +450,10 @@
 {% if tisax is not null %}
   {{ include('@grcmanager/referentiels_tisax_card.html.twig', {tisax: tisax}) }}
 {% endif %}
+{# Issue #1884 : Cyber Essentials (Royaume-Uni). #}
+{% if ce is not null %}
+  {{ include('@grcmanager/referentiels_ce_card.html.twig', {ce: ce}) }}
+{% endif %}
 {% if hds is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'hds', groups: hds, source: hds_source, source_label: 'esante.gouv.fr',

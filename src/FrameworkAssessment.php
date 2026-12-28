@@ -249,16 +249,22 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($dl125);
         }
 
-        // Issue #1872 : registre BSI C5, évalué sur ses propres critères.
-        $c5Documents = self::documentValidities(C5Requirement::class);
-        $c5 = C5Requirement::assessmentMeasures(
-            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($c5Documents[$id] ?? [], $today)
-        );
-        if ($c5 !== null) {
-            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::BSI_C5]] = [
-                'key'   => FrameworkSelection::BSI_C5,
-                'basis' => self::BASIS_OWN,
-            ] + FrameworkAssessmentRules::assessMeasures($c5);
+        // Registres nationaux évalués sur leurs propres fiches : BSI C5 (#1872), Cyber Essentials (#1884).
+        $registers = [
+            FrameworkSelection::BSI_C5           => C5Requirement::class,
+            FrameworkSelection::CYBER_ESSENTIALS => CeRequirement::class,
+        ];
+        foreach ($registers as $registerKey => $register) {
+            $validities = self::documentValidities($register);
+            $measures = $register::assessmentMeasures(
+                static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($validities[$id] ?? [], $today)
+            );
+            if ($measures !== null) {
+                $builtin[FrameworkSelection::FRAMEWORKS[$registerKey]] = [
+                    'key'   => $registerKey,
+                    'basis' => self::BASIS_OWN,
+                ] + FrameworkAssessmentRules::assessMeasures($measures);
+            }
         }
 
         // Issue #1870 : registre TISAX / VDA ISA, évalué sur ses propres questions.
@@ -683,6 +689,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::ISO27035) {
             return Iso27035Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::CYBER_ESSENTIALS) {
+            return CeRequirement::getSearchURL();
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();

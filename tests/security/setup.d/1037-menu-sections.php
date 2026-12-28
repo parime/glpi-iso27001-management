@@ -28,6 +28,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('care', true);
 // Issue #1882 : même chose pour le registre II 901 (setup.d/1882-ii-901.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('ii901', true);
+// Issue #1884 : même chose pour le registre Cyber Essentials (setup.d/1884-cyber-essentials.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cyber_essentials', true);
 // Issue #1809 : même chose pour les produits du Cyber Resilience Act (setup.d/1809-cra.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cra', true);
 // Issue #1903 : même chose pour les analyses de risque ciblées de PCI DSS (setup.d/1903-pci-tra.php).

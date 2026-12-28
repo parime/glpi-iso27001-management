@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#, php-format
+msgid "%d requirement updated."
+msgid_plural "%d requirements updated."
+msgstr[0] "%d requisito atualizado."
+msgstr[1] "%d requisitos atualizados."
+
+#, php-format
+msgid "%d asset(s) with an unsupported system or program"
+msgstr "%d ativo(s) com sistema ou programa sem suporte"
+
+#, php-format
+msgid "%d asset(s) close to the end of support"
+msgstr "%d ativo(s) próximo(s) do fim do suporte"
+
+#, php-format
+msgid "%1$d of %2$d watched commercial programs with a licence"
+msgstr "%1$d de %2$d programas comerciais monitorados com licença"
+
+#, php-format
+msgid "%1$d of %2$d computers late on security patches"
+msgstr "%1$d de %2$d computadores com correções de segurança atrasadas"
+
+#, php-format
+msgid "%d computer(s) with an unknown patch date"
+msgstr "%d computador(es) com data de correção desconhecida"
+
+#, php-format
+msgid "Lateness uses the time limits set in the plugin (%1$s days); Cyber Essentials asks for %2$d days."
+msgstr "O atraso usa os prazos definidos no plugin (%1$s dias); o Cyber Essentials exige %2$d dias."
+
+#, php-format
+msgid "%1$d of %2$d computers with an active EDR agent"
+msgstr "%1$d de %2$d computadores com um agente EDR ativo"
+
+#, php-format
+msgid "%1$d of %2$d computers without an active, up to date antivirus in the inventory"
+msgstr "%1$d de %2$d computadores sem antivírus ativo e atualizado no inventário"
+
+#, php-format
+msgid "%1$d active GLPI account(s) expired, deleted from the directory or unused for %2$d days"
+msgstr "%1$d conta(s) GLPI ativa(s) expirada(s), excluída(s) do diretório ou sem uso há %2$d dias"
+
+#, php-format
+msgid "Access review campaigns: %1$d closed, %2$d open"
+msgstr "Campanhas de revisão de acessos: %1$d encerradas, %2$d abertas"
+
+#, php-format
+msgid "Applications: %1$d approved, %2$d refused"
+msgstr "Aplicativos: %1$d aprovados, %2$d recusados"
+
+#, php-format
+msgid "%d application review(s) overdue"
+msgstr "%d revisão(ões) de aplicativo atrasada(s)"
+
+msgid "Whole organisation"
+msgstr "Toda a organização"
+
+msgid "Separate sub-set, justified"
+msgstr "Subconjunto separado, justificado"
+
+msgid "Cyber Essentials: status of the requirements"
+msgstr "Cyber Essentials: situação dos requisitos"
+
+msgid "Cyber Essentials requirement"
+msgid_plural "Cyber Essentials requirements"
+msgstr[0] "Requisito Cyber Essentials"
+msgstr[1] "Requisitos Cyber Essentials"
+
+#, php-format
+msgid "Scope saved; %d requirement record(s) created."
+msgstr "Escopo salvo; %d ficha(s) de requisito criada(s)."
+
+msgid "The five basic technical protections expected in the United Kingdom, with the figures GLPI already has to help you answer."
+msgstr "As cinco proteções técnicas básicas esperadas no Reino Unido, com os números que o GLPI já conhece para ajudar você a responder."
+
+msgid "Follows the Cyber Essentials requirements of the British NCSC: firewalls, secure configuration, security updates, accounts and malware protection. Some British public contracts ask for this certification."
+msgstr "Acompanha os requisitos Cyber Essentials do NCSC britânico: firewalls, configuração segura, atualizações de segurança, contas e proteção contra malware. Alguns contratos públicos britânicos exigem essa certificação."
+
+msgid "Choose a status for each line and save. Click a code to see the figures already known in GLPI, name an owner, attach the evidence or justify that the requirement does not apply. The figures never change a status: you decide. Cloud services and user devices cannot be left out of the scope."
+msgstr "Escolha uma situação para cada linha e salve. Clique em um código para ver os números já conhecidos no GLPI, nomear um responsável, anexar as evidências ou justificar que o requisito não se aplica. Os números nunca mudam uma situação: você decide. Os serviços em nuvem e os dispositivos dos usuários não podem ficar fora do escopo."
+
+msgid "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3"
+msgstr "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3"
+
+msgid "Cyber Essentials: implementation rate (%)"
+msgstr "Cyber Essentials: taxa de implementação (%)"
+
+msgid "Basic technical protections asked for by some public contracts in the United Kingdom (NCSC): a register with one record per requirement, for the GLPI entities chosen below. Disabled by default."
+msgstr "Proteções técnicas básicas exigidas por alguns contratos públicos no Reino Unido (NCSC): um registro com uma ficha por requisito, para as entidades GLPI escolhidas abaixo. Desativado por padrão."
+
+msgid "Open the Cyber Essentials register"
+msgstr "Abrir o registro Cyber Essentials"
+
+#, php-format
+msgid "Based on \"Cyber Essentials: Requirements for IT Infrastructure\" version %s of the NCSC, whose five themes are numbered but not its requirements: the codes (FW-01, UM-04...), the wording and the mappings are made by this project, which is not affiliated with the NCSC or IASME. Only the official text is authentic."
+msgstr "Com base em “Cyber Essentials: Requirements for IT Infrastructure”, versão %s, do NCSC, cujos cinco temas são numerados, mas não os requisitos: os códigos (FW-01, UM-04...), a redação e as correspondências são deste projeto, que não é afiliado ao NCSC nem à IASME. Somente o texto oficial é autêntico."
+
+msgid "Official requirements"
+msgstr "Requisitos oficiais"
+
+msgid "contains public sector information licensed under the"
+msgstr "contém informações do setor público sob a licença"
+
+msgid "Cyber Essentials register"
+msgstr "Registro Cyber Essentials"
+
+msgid "Choose the entities to follow"
+msgstr "Escolher as entidades acompanhadas"
+
+msgid "No entity has a Cyber Essentials register yet. In the plugin configuration, choose the entities to follow: their register is then created."
+msgstr "Nenhuma entidade tem ainda um registro Cyber Essentials. Na configuração do plugin, escolha as entidades acompanhadas: o registro delas é então criado."
+
+msgid "This follow-up helps you prepare; it does not certify anything. Only a certification body can issue a Cyber Essentials certificate."
+msgstr "Este acompanhamento ajuda na preparação; não certifica nada. Somente um organismo de certificação pode emitir um certificado Cyber Essentials."
+
+#, php-format
+msgid "Status of requirement %s"
+msgstr "Situação do requisito %s"
+
+msgid "This entity is no longer followed for Cyber Essentials. The record is kept in case it is chosen again."
+msgstr "Esta entidade não é mais acompanhada para o Cyber Essentials. A ficha é mantida caso ela seja escolhida novamente."
+
+msgid "Suggested evidence"
+msgstr "Evidências sugeridas"
+
+msgid "Figures of the entities of your session, from existing GLPI pages. They are clues, not a conclusion: check them, then choose the status yourself."
+msgstr "Números das entidades da sua sessão, de páginas existentes do GLPI. São indícios, não uma conclusão: verifique-os e escolha você mesmo a situação."
+
+msgid "No figure to suggest: nothing has been read yet, or your profile cannot see it."
+msgstr "Nenhum número a sugerir: nada foi lido ainda, ou seu perfil não pode vê-lo."
+
+msgid "GLPI does not measure this requirement: attach your own evidence in the Documents tab."
+msgstr "O GLPI não mede este requisito: anexe suas próprias evidências na aba Documentos."
+
+msgid "Already known in GLPI"
+msgstr "Já conhecido no GLPI"
+
+msgid "Required when the requirement is not fully applicable. It appears in the exports."
+msgstr "Obrigatória quando o requisito não é totalmente aplicável. Aparece nas exportações."
+
+msgid "Back to the Cyber Essentials register"
+msgstr "Voltar ao registro Cyber Essentials"
+
+msgid "Cyber Essentials: entities to follow"
+msgstr "Cyber Essentials: entidades acompanhadas"
+
+msgid "Choose the scope assessed for each entity to follow. Its register is created right away; sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered."
+msgstr "Escolha o escopo avaliado de cada entidade acompanhada. O registro é criado imediatamente; subentidades sem escolha seguem a entidade superior. Alterar ou remover uma escolha nunca apaga o que foi inserido."
+
+msgid "Whole organisation: the NCSC recommends it."
+msgstr "Toda a organização: é o que o NCSC recomenda."
+
+msgid "Separate sub-set: a part with its own network and management; the reason has to be justified to the assessor."
+msgstr "Subconjunto separado: uma parte com rede e gestão próprias; o motivo deve ser justificado ao avaliador."
+
+msgid "Cyber Essentials: basic technical protections (United Kingdom)"
+msgstr "Cyber Essentials: proteções técnicas básicas (Reino Unido)"
+
+msgid "Each requirement has its own record in the register of the entity. The controls on the right are an indicative mapping to ISO 27001 Annex A."
+msgstr "Cada requisito tem sua própria ficha no registro da entidade. Os controles à direita são uma correspondência indicativa com o Anexo A da ISO 27001."

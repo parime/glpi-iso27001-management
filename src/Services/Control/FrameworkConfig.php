@@ -365,6 +365,13 @@ final class FrameworkConfig
                     . 'Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1884 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::CYBER_ESSENTIALS => __(
+                'Basic technical protections asked for by some public contracts in the United Kingdom (NCSC): a '
+                    . 'register with one record per requirement, for the GLPI entities chosen below. Disabled by '
+                    . 'default.',
+                'grcmanager'
+            ),
             // Issue #1882 : registre propre, par dossier d'homologation, sans passer par l'Annexe A.
             FrameworkSelection::II901        => __(
                 'French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) systems: a register '

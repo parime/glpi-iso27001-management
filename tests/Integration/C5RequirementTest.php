@@ -23,7 +23,6 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\C5Requirement;
 use GlpiPlugin\Grcmanager\Config\Block\C5Block;
 use GlpiPlugin\Grcmanager\Control;
-use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Feature\C5Feature;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
@@ -33,83 +32,16 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
  * Issue #1872 : registre BSI C5 par entité GLPI. Données fictives ; assertions sur les codes et les
  * compteurs, jamais sur des libellés traduits.
  */
-final class C5RequirementTest extends GrcmanagerIntegrationTestCase
+final class C5RequirementTest extends NationalRegisterTestCase
 {
-    /** @var array<string, mixed> */
-    private array $savedSession = [];
-
-    /** @var list<string> */
-    private array $savedFrameworks = [];
-
-    private int $head = 0;
-
-    private int $site = 0;
-
-    private int $other = 0;
-
-    protected function setUp(): void
+    protected static function register(): string
     {
-        parent::setUp();
-
-        $keys = ['glpiactiveentities', 'glpiactiveentities_string', 'glpiactive_entity', 'glpiparententities'];
-        foreach ($keys as $key) {
-            $this->savedSession[$key] = $_SESSION[$key] ?? null;
-        }
-        $this->savedFrameworks = FrameworkConfig::storedEnabled();
-        FrameworkConfig::save(array_merge($this->savedFrameworks, [FrameworkSelection::BSI_C5]));
-
-        // Rôles de l'instance écartées (annulé avec la transaction) : registres de ce test seulement.
-        global $DB;
-        $DB->delete(C5Requirement::ENTITIES_TABLE, ['id' => ['>', 0]]);
-
-        $_SESSION['glpiactive_entity'] = 0;
-        $this->head = $this->createTestEntity(0, 'PHPUnit C5 head');
-        $this->site = $this->createTestEntity($this->head, 'PHPUnit C5 site');
-        // Sous-entité : ses ancêtres comprennent la filiale (droits sur les fiches récursives).
-        $DB->update(
-            'glpi_entities',
-            ['level' => 2, 'ancestors_cache' => json_encode([0 => 0, $this->head => $this->head])],
-            ['id' => $this->site]
-        );
-        $this->other = $this->createTestEntity(0, 'PHPUnit C5 other');
-        EntityPerimeter::reset();
-        C5Requirement::resetCategories();
+        return C5Requirement::class;
     }
 
-    protected function tearDown(): void
+    protected static function framework(): string
     {
-        foreach ($this->savedSession as $key => $value) {
-            if ($value === null) {
-                unset($_SESSION[$key]);
-            } else {
-                $_SESSION[$key] = $value;
-            }
-        }
-        FrameworkConfig::save($this->savedFrameworks);
-        EntityPerimeter::reset();
-        C5Requirement::resetCategories();
-
-        parent::tearDown();
-    }
-
-    /**
-     * @param list<int> $parents entités parentes (vue d'une sous-entité)
-     */
-    private function limitTo(int $entityId, array $parents = [0]): void
-    {
-        $_SESSION['glpiactive_entity'] = $entityId;
-        $_SESSION['glpiactiveentities'] = [$entityId];
-        $_SESSION['glpiactiveentities_string'] = (string) $entityId;
-        $_SESSION['glpiparententities'] = $entityId === 0 ? [] : $parents;
-        EntityPerimeter::reset();
-    }
-
-    private function requirementId(int $entityId, string $code): int
-    {
-        $requirement = new C5Requirement();
-        $this->assertTrue($requirement->getFromDBByCrit(['entities_id' => $entityId, 'code' => $code]));
-
-        return (int) $requirement->getID();
+        return FrameworkSelection::BSI_C5;
     }
 
     public function testDisabledByDefaultAndHiddenEverywhereWhenDisabled(): void
