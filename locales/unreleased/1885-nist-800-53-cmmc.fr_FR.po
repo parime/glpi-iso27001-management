@@ -536,8 +536,8 @@ msgstr "Téléchargez ce fichier dans le dossier officiel du NIST :"
 msgid "Import it as a custom framework"
 msgstr "Importez-le comme référentiel personnalisé"
 
-msgid "Leave that framework disabled: it only provides the texts."
-msgstr "Laissez ce référentiel désactivé : il ne fournit que les textes."
+msgid "Do not activate it: it only provides the texts."
+msgstr "Ne l'activez pas : il ne fournit que les textes."
 
 msgid "Choose it below with your baseline, then save."
 msgstr "Choisissez-le ci-dessous avec votre ligne de base, puis enregistrez."

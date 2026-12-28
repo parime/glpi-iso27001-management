@@ -26,7 +26,7 @@
             <h3 class="h5 mt-3">NIST SP 800-53</h3>
             <ol>
                <li>{{ __('Download this file from the official folder of the NIST:', 'grcmanager') }} <a class="text-decoration-underline" href="{{ us_federal.nist.files_url }}" target="_blank" rel="noopener noreferrer">{{ us_federal.nist.file }}</a></li>
-               <li>{% if us_federal.nist.import_url != '' %}<a class="text-decoration-underline" href="{{ us_federal.nist.import_url }}">{{ __('Import it as a custom framework', 'grcmanager') }}</a>{% else %}{{ __('Import it as a custom framework', 'grcmanager') }}{% endif %}. {{ __('Leave that framework disabled: it only provides the texts.', 'grcmanager') }}</li>
+               <li>{% if us_federal.nist.import_url != '' %}<a class="text-decoration-underline" href="{{ us_federal.nist.import_url }}">{{ __('Import it as a custom framework', 'grcmanager') }}</a>{% else %}{{ __('Import it as a custom framework', 'grcmanager') }}{% endif %}. {{ __('Do not activate it: it only provides the texts.', 'grcmanager') }}</li>
                <li>{{ __('Choose it below with your baseline, then save.', 'grcmanager') }}</li>
             </ol>
             <div class="mb-3">

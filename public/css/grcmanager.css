@@ -261,15 +261,18 @@
 }
 
 /*
- * Issue #1114 : barre d'onglets d'une rubrique (et sa barre de pages repliées) : onglets serrés,
- * libellés sans retour à la ligne, pour tenir sur une ligne. Si elle est plus large que l'écran, les
- * derniers onglets passent à la ligne : tous restent visibles, l'onglet courant aussi, sans défilement,
- * et l'ordre du clavier ne change pas.
+ * Issue #1114 : barre d'onglets d'une rubrique (et sa barre de pages repliées) toujours sur une
+ * seule ligne, même à 1280 px de large ou avec des libellés traduits plus longs : onglets plus
+ * serrés, libellés sans retour à la ligne, et défilement horizontal de la barre si elle déborde
+ * (le focus clavier fait défiler jusqu'à l'onglet atteint).
  */
 .grcmanager-section-nav,
 .grcmanager-section-subnav,
 #grc-config-tabs {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
 }
 
 .grcmanager-section-nav > .nav-item,

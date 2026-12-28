@@ -540,8 +540,8 @@ msgstr "Pobierz ten plik z oficjalnego folderu NIST:"
 msgid "Import it as a custom framework"
 msgstr "Zaimportuj go jako własne ramy odniesienia"
 
-msgid "Leave that framework disabled: it only provides the texts."
-msgstr "Pozostaw te ramy wyłączone: dostarczają tylko tekstów."
+msgid "Do not activate it: it only provides the texts."
+msgstr "Nie włączaj ich: dostarczają tylko tekstów."
 
 msgid "Choose it below with your baseline, then save."
 msgstr "Wybierz go poniżej wraz z poziomem bazowym, a potem zapisz."
