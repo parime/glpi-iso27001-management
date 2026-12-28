@@ -28,7 +28,11 @@ foreach (['A' => [$a, 770011], 'B' => [$b, 770022]] as $suffix1865 => [$entity18
     ]);
     $DB->update(
         IsmsResourceTables::BUDGETS,
-        ['budget' => $budget1865, 'internal_fte' => 1.5, 'comment' => 'Accord ' . $budget1865],
+        // date_mod : comme après un enregistrement à l'écran, sinon le lecteur ne voit pas l'enveloppe.
+        [
+            'budget' => $budget1865, 'internal_fte' => 1.5, 'comment' => 'Accord ' . $budget1865,
+            'date_mod' => date('Y-m-d H:i:s'),
+        ],
         ['id' => $ids['resource_budget_' . $suffix1865]]
     );
 }
