@@ -176,7 +176,10 @@ final class DoraClassificationTest extends GrcmanagerIntegrationTestCase
         foreach (['dora_initial_at', 'dora_intermediate_at', 'dora_final_at'] as $field) {
             $incident = $this->newIncident([$field => '2026-12-01 11:00:00']);
             DoraClassification::saveAssessment($incident, self::MAJOR);
-            $this->assertFalse(DoraClassification::isReportAvailable($incident, 'reclassification'), "$field : à décider");
+            $this->assertFalse(
+                DoraClassification::isReportAvailable($incident, 'reclassification'),
+                "$field : à décider"
+            );
             $this->assertTrue($this->decide($incident, Rules::NOT_MAJOR));
             $this->assertTrue(DoraClassification::isReportAvailable($incident, 'reclassification'), $field);
             $this->assertStringContainsString('report=reclassification', $this->tab($incident));
