@@ -60,9 +60,9 @@ final class CraDeclaration extends CommonGLPI
         return 'ti ti-certificate';
     }
 
-    private static function helpKey(): string
+    private static function showHelp(): void
     {
-        return 'cradeclaration';
+        PageHelp::show('cradeclaration');
     }
 
     private static function template(): string

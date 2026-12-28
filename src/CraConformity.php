@@ -67,9 +67,9 @@ final class CraConformity extends CommonGLPI
         return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/craconformity.form.php';
     }
 
-    private static function helpKey(): string
+    private static function showHelp(): void
     {
-        return 'craconformity';
+        PageHelp::show('craconformity');
     }
 
     private static function template(): string

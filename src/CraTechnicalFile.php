@@ -50,9 +50,9 @@ final class CraTechnicalFile extends CommonGLPI
         return 'ti ti-folder';
     }
 
-    private static function helpKey(): string
+    private static function showHelp(): void
     {
-        return 'cratechnicalfile';
+        PageHelp::show('cratechnicalfile');
     }
 
     private static function template(): string

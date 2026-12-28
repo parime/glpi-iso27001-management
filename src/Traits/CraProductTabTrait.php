@@ -22,7 +22,6 @@ namespace GlpiPlugin\Grcmanager\Traits;
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\CraProduct;
-use GlpiPlugin\Grcmanager\PageHelp;
 
 /**
  * Issue #1895 : onglet de la fiche d'un produit du Cyber Resilience Act. Droits et entité du produit ; rien
@@ -31,7 +30,7 @@ use GlpiPlugin\Grcmanager\PageHelp;
 trait CraProductTabTrait
 {
     /** Clé de l'aide de l'onglet (PageHelp). */
-    abstract private static function helpKey(): string;
+    abstract private static function showHelp(): void;
 
     abstract private static function template(): string;
 
@@ -59,7 +58,7 @@ trait CraProductTabTrait
         ) {
             return false;
         }
-        PageHelp::show(self::helpKey());
+        self::showHelp();
         TemplateRenderer::getInstance()->display(self::template(), self::tabData($item));
 
         return true;
