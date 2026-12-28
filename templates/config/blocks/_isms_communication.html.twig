@@ -1,0 +1,46 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1866 : réglages du plan de communication (exigence 7.4), enregistrés par la configuration
+   (IsmsCommunicationBlock). #}
+{% set d = isms_communication %}
+<div class="card mb-3" id="grc-isms-communication-config">
+  <div class="card-body">
+    <h2 class="h4 d-flex align-items-center">
+      <i class="ti ti-speakerphone me-2" aria-hidden="true"></i>{{ __('Communication plan reminders', 'grcmanager') }}
+    </h2>
+    <p class="text-muted">
+      {{ __('Each planned communication appears in "My GRC space" of the person who communicates, and in their personal digest if they receive it. Nothing is ever sent to the audience.', 'grcmanager') }}
+      <a href="{{ d.list_url }}">{{ __('Open the communication plan', 'grcmanager') }}</a>
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="mb-3">
+        <label class="form-label" for="grc-isms-communication-lead">{{ __('Days of notice before the due date', 'grcmanager') }}</label>
+        <input type="number" class="form-control" style="max-width: 8rem" id="grc-isms-communication-lead" name="isms_communication_lead_days" min="{{ d.min_lead }}" max="{{ d.max_lead }}" value="{{ d.lead_days }}" required>
+        <div class="form-hint">{{ __('The communication appears this many days before its due date.', 'grcmanager') }}</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-check">
+          <input type="checkbox" class="form-check-input" name="isms_communication_attachment_required" value="1" {{ d.attachment ? 'checked' : '' }}>
+          <span class="form-check-label">{{ __('A file is required to record a communication as made', 'grcmanager') }}</span>
+        </label>
+        <div class="form-hint">{{ __('Without a file, only the date and the name of the person show that the communication took place.', 'grcmanager') }}</div>
+      </div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_isms_communication_config" value="1" class="btn btn-primary">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>

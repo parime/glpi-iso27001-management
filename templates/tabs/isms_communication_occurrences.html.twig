@@ -1,0 +1,58 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1866 : communications à faire et faites d'une ligne du plan, et ajout d'une communication
+   ponctuelle. Voir IsmsCommunicationOccurrence::displayTabContentForItem(). #}
+<div class="p-2" id="grc-isms-communication-occurrences">
+   {% if can_add %}
+      <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-2 mb-3">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="{{ fk }}" value="{{ communication_id }}">
+         <div>
+            <label class="form-label" for="grc-communication-extra">{{ __('Add a communication outside the rhythm', 'grcmanager') }}</label>
+            <input type="date" class="form-control" id="grc-communication-extra" name="date_due" value="{{ today }}" required>
+         </div>
+         <button type="submit" name="add" value="1" class="btn btn-outline-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ _x('button', 'Add') }}</button>
+      </form>
+   {% endif %}
+   {% if rows is empty %}
+      <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>
+         {% if active %}{{ __('Nothing to make for now: the next communication will appear here before its due date.', 'grcmanager') }}
+         {% else %}{{ __('This communication is not active: no due date is created. Activate it on its form.', 'grcmanager') }}{% endif %}
+      </div>
+   {% else %}
+      <div class="table-responsive">
+         <table class="table table-sm">
+            <thead><tr>
+               <th>{{ __('Due date', 'grcmanager') }}</th><th>{{ __('Status') }}</th>
+               <th>{{ __('Date on which it took place', 'grcmanager') }}</th><th>{{ __('Recorded by', 'grcmanager') }}</th>
+               <th>{{ __('Attached files', 'grcmanager') }}</th><th>{{ __('Comments') }}</th><th></th>
+            </tr></thead>
+            <tbody>
+               {% for row in rows %}
+                  <tr>
+                     <td>{{ row.due|formatted_date }}{% if row.manual %} <span class="text-muted small">({{ __('outside the rhythm', 'grcmanager') }})</span>{% endif %}</td>
+                     <td>{{ row.badge|raw }}</td>
+                     <td>{{ row.done ? row.done|formatted_date : '-' }}</td>
+                     <td>{{ row.closer ?: '-' }}</td>
+                     <td>{% for document in row.documents %}<div><a href="{{ document.url }}"><i class="ti ti-paperclip me-1" aria-hidden="true"></i>{{ document.name }}</a></div>{% else %}-{% endfor %}</td>
+                     <td>{{ row.comment|nl2br }}</td>
+                     <td><a href="{{ row.url }}">{{ row.open ? __('Record', 'grcmanager') : __('Open', 'grcmanager') }}</a></td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

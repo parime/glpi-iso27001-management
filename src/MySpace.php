@@ -180,6 +180,8 @@ class MySpace extends CommonGLPI
             // Issue #1415 : version de la matrice à approuver, revue annuelle de la matrice.
             'responsibility_approval' => [__('Responsibility matrix to approve', 'grcmanager'), 'ti-signature'],
             'responsibility_review'   => [__('Responsibility matrix to review', 'grcmanager'), 'ti-calendar-due'],
+            // Issue #1866 : communication du plan à réaliser par la personne (exigence 7.4).
+            'isms_communication'      => [__('Communication to make', 'grcmanager'), 'ti-speakerphone'],
         ];
     }
 
