@@ -22,6 +22,7 @@ use GlpiPlugin\Grcmanager\DoraArrangement;
 use GlpiPlugin\Grcmanager\DoraFunction;
 use GlpiPlugin\Grcmanager\DoraProvider;
 use GlpiPlugin\Grcmanager\DoraRegister;
+use GlpiPlugin\Grcmanager\FormPreset;
 
 /**
  * Issue #540 : saisie du registre d'informations DORA. Toutes les actions exigent le droit de
@@ -46,7 +47,7 @@ $readable = static function (string $class, int $id): CommonDBTM {
     if ($id <= 0 || !$item->getFromDB($id)) {
         throw new BadRequestHttpException();
     }
-    if (!$item->canViewItem() || (isset($item->fields['is_deleted']) && (int) $item->fields['is_deleted'] === 1)) {
+    if (!$item->can($id, READ) || (isset($item->fields['is_deleted']) && (int) $item->fields['is_deleted'] === 1)) {
         throw new AccessDeniedHttpException();
     }
 
@@ -103,6 +104,10 @@ if (isset($_POST['exclude'])) {
 } elseif (isset($_POST['save_arrangement'])) {
     $item = new DoraArrangement();
     $input = DoraArrangement::sanitize($_POST, DoraRegister::contractSupplierIds($contractsId));
+    // Prestataire enregistré que la personne ne peut pas lire : gardé.
+    if (FormPreset::isHidden(Supplier::class, (int) $arrangement['suppliers_id'])) {
+        $input['suppliers_id'] = (int) $arrangement['suppliers_id'];
+    }
     if ($item->update(['id' => (int) $arrangement['id']] + $input)) {
         $saved();
     }
@@ -112,7 +117,11 @@ if (isset($_POST['exclude'])) {
         $saved();
     }
 } elseif (isset($_POST['remove_function'])) {
-    DoraArrangement::removeFunction($contractsId, (int) ($_POST['plugin_grcmanager_businessprocesses_id'] ?? 0));
+    $processId = (int) ($_POST['plugin_grcmanager_businessprocesses_id'] ?? 0);
+    if (FormPreset::isHidden(BusinessProcess::class, $processId)) {
+        throw new AccessDeniedHttpException();
+    }
+    DoraArrangement::removeFunction($contractsId, $processId);
     $saved();
 } elseif (isset($_POST['add_subcontractor'])) {
     $supplier = $readable(Supplier::class, (int) ($_POST['suppliers_id'] ?? 0));
@@ -126,7 +135,11 @@ if (isset($_POST['exclude'])) {
         );
     }
 } elseif (isset($_POST['remove_subcontractor'])) {
-    DoraArrangement::removeSubcontractor($contractsId, (int) ($_POST['suppliers_id'] ?? 0));
+    $suppliersId = (int) ($_POST['suppliers_id'] ?? 0);
+    if (FormPreset::isHidden(Supplier::class, $suppliersId)) {
+        throw new AccessDeniedHttpException();
+    }
+    DoraArrangement::removeSubcontractor($contractsId, $suppliersId);
     $saved();
 }
 Html::back();

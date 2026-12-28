@@ -148,21 +148,21 @@ class ApplicationSecurity extends ApplicationSecurityBase
 
     /**
      * Valeurs reçues du formulaire, toutes filtrées : listes fermées, cases à 0 ou 1, adresse de
-     * dépôt http(s) ou ssh, responsable existant. L'application elle-même n'est jamais prise ici.
+     * dépôt http(s) ou ssh, responsable existant, fournisseur lisible. L'application elle-même n'est
+     * jamais prise ici. Un fournisseur enregistré que la personne ne peut pas lire est gardé.
      *
      * @param array<string, mixed> $input
+     * @param array<string, mixed> $existing fiche déjà enregistrée
      * @return array<string, mixed>
      */
-    public static function sanitize(array $input): array
+    public static function sanitize(array $input, array $existing = []): array
     {
         $owner = (int) ($input['users_id_owner'] ?? 0);
         if ($owner > 0 && !(new User())->getFromDB($owner)) {
             $owner = 0;
         }
-        $supplier = (int) ($input['suppliers_id'] ?? 0);
-        if ($supplier > 0 && !(new Supplier())->getFromDB($supplier)) {
-            $supplier = 0;
-        }
+        $current = (int) ($existing['suppliers_id'] ?? 0);
+        $supplier = FormPreset::linkToSave(Supplier::class, (int) ($input['suppliers_id'] ?? $current), $current);
         $outsourced = Rules::flag($input['outsourced'] ?? 0);
         $clean = [
             'users_id_owner'           => max(0, $owner),
@@ -177,7 +177,8 @@ class ApplicationSecurity extends ApplicationSecurityBase
             'architecture_principles'  => trim((string) ($input['architecture_principles'] ?? '')),
             'outsourced'               => $outsourced,
             // Prestataire, clauses et suivi n'ont de sens que pour un développement externalisé.
-            'suppliers_id'             => $outsourced === 1 ? max(0, $supplier) : 0,
+            'suppliers_id'             => $outsourced === 1 || FormPreset::isHidden(Supplier::class, $supplier)
+                ? $supplier : 0,
             'outsourcing_clauses'      => $outsourced === 1 ? Rules::flag($input['outsourcing_clauses'] ?? 0) : 0,
             'outsourcing_oversight'    => $outsourced === 1
                 ? trim((string) ($input['outsourcing_oversight'] ?? ''))
@@ -198,14 +199,14 @@ class ApplicationSecurity extends ApplicationSecurityBase
      */
     public static function saveFor(int $appliancesId, array $input): ?string
     {
-        $values = self::sanitize($input);
+        $existing = self::getForAppliance($appliancesId);
+        $values = self::sanitize($input, $existing ?? []);
         if (Rules::justificationMissing($values['environments_separated'], $values['separation_justification'])) {
             return __(
                 'Explain why the environments are not separated (accepted risk, compensating measure).',
                 'grcmanager'
             );
         }
-        $existing = self::getForAppliance($appliancesId);
         $profile = new self();
         $saved = $existing !== null
             ? $profile->update(['id' => (int) $existing['id']] + $values)
@@ -276,9 +277,8 @@ class ApplicationSecurity extends ApplicationSecurityBase
             'no_requirements' => $profile !== null && Rules::withoutRequirements($profile),
             'no_architecture' => $profile !== null && Rules::withoutArchitecture($profile),
             'outsourcing_gap' => $profile !== null && Rules::outsourcingGap($profile),
-            'supplier_name'   => (int) ($profile['suppliers_id'] ?? 0) > 0
-                ? (string) \Dropdown::getDropdownName('glpi_suppliers', (int) $profile['suppliers_id'])
-                : '',
+            'supplier_name'   => FormPreset::linkName(Supplier::class, (int) ($profile['suppliers_id'] ?? 0)),
+            'can_supplier'    => FormPreset::canChoose(Supplier::class, (int) ($profile['suppliers_id'] ?? 0)),
             'repository_link' => $profile !== null && Rules::isWebLink((string) $profile['repository_url']),
             'owner_name'      => $owner > 0 ? getUserName($owner) : '',
             'tech_owner_name' => $techOwner > 0 ? getUserName($techOwner) : '',

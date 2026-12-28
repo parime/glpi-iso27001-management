@@ -158,7 +158,7 @@ class UptimeKumaMonitoring extends CommonGLPI
     {
         return [
             Rules::CERT_EXPIRED  => [
-                'label' => __('Expired', 'grcmanager'), 'color' => 'danger', 'icon' => 'ti ti-lock-x',
+                'label' => _x('masculine', 'Expired', 'grcmanager'), 'color' => 'danger', 'icon' => 'ti ti-lock-x',
             ],
             Rules::CERT_INVALID  => [
                 'label' => __('Not valid', 'grcmanager'), 'color' => 'danger', 'icon' => 'ti ti-lock-exclamation',
@@ -1069,9 +1069,13 @@ class UptimeKumaMonitoring extends CommonGLPI
         }
         if ($processId > 0) {
             $process = new BusinessProcess();
-            if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (!$process->can($processId, READ)) {
                 return false;
             }
+        }
+        // Un processus déjà rattaché que la personne ne peut pas lire n'est ni remplacé ni retiré.
+        if (FormPreset::isHidden(BusinessProcess::class, (int) $monitor['process_id'])) {
+            return false;
         }
         $ok = self::saveLink($monitor['key'], ['plugin_grcmanager_businessprocesses_id' => max(0, $processId)]);
         self::reset();

@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use Config;
+use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Feature\FeatureRegistry;
 use GlpiPlugin\Grcmanager\Install\IsmsScopeTables;
 use GlpiPlugin\Grcmanager\IsmsRequirement;
@@ -32,6 +34,9 @@ use GlpiPlugin\Grcmanager\Services\Scope\IsmsScopeRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Workspace\MySpaceProvider;
 use GlpiPlugin\Grcmanager\StandardRights;
 use GlpiPlugin\Grcmanager\SupplierRisk;
+use GlpiPlugin\Grcmanager\TrustCenter;
+use GlpiPlugin\Grcmanager\WhistleblowChannel;
+use GlpiPlugin\Grcmanager\WhistleblowReport;
 use Location;
 use Profile_User;
 use Supplier;
@@ -65,10 +70,7 @@ final class IsmsScopeTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(IsmsScope::canView());
         $this->assertNotNull(IsmsRequirement::getLinkedModule('4.3'));
         // Repliée avec les exigences : la rubrique garde 7 onglets au plus.
-        $this->assertLessThanOrEqual(
-            Sections::MAX_PAGES,
-            Sections::tabCount(\GlpiPlugin\Grcmanager\ContextItem::class)
-        );
+        $this->assertSectionBarFits();
     }
 
     public function testRightsFollowTheSectionAndTheIsmsStandard(): void
@@ -251,5 +253,26 @@ final class IsmsScopeTest extends GrcmanagerIntegrationTestCase
         $this->assertSame([3], IsmsScope::defaultApprovers());
         IsmsScope::saveConfig(12, []);
         $this->assertSame(12, IsmsScope::reviewMonths());
+    }
+
+    /**
+     * Barre de la rubrique, page principale comprise, avec le centre de confiance et les alertes
+     * internes activés : 7 onglets au plus.
+     */
+    private function assertSectionBarFits(): void
+    {
+        $keys = [TrustCenter::ENABLED_KEY, WhistleblowChannel::ENABLED_KEY];
+        $saved = Config::getConfigurationValues(TrustCenter::CONFIG_CONTEXT, $keys) + array_fill_keys($keys, 0);
+        try {
+            Config::setConfigurationValues(TrustCenter::CONFIG_CONTEXT, array_fill_keys($keys, 1));
+            Sections::reset();
+            $pages = Sections::pages(ContextItem::class);
+            $this->assertTrue($pages[TrustCenter::class]['active']);
+            $this->assertTrue($pages[WhistleblowReport::class]['active']);
+            $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(ContextItem::class) + 1);
+        } finally {
+            Config::setConfigurationValues(TrustCenter::CONFIG_CONTEXT, $saved);
+            Sections::reset();
+        }
     }
 }

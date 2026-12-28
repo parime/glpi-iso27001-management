@@ -96,7 +96,7 @@
                   </td>
                   <td>
                      {% if line.severity %}<span class="badge bg-{{ line.severity.color }}-subtle text-{{ line.severity.color }}-emphasis mb-1">{{ line.severity.label }}</span>{% endif %}
-                     {% for finding in line.findings %}<div class="small"><i class="ti ti-point-filled text-{{ finding.color }} me-1"></i>{{ finding.label }}</div>{% else %}<span class="text-muted">-</span>{% endfor %}
+                     {% for finding in line.findings %}<div class="small"><i class="ti ti-point text-{{ finding.color }} me-1"></i>{{ finding.label }}</div>{% else %}<span class="text-muted">-</span>{% endfor %}
                   </td>
                   <td>
                      {% if line.suggestion %}<span class="badge bg-{{ line.suggestion.color }}-subtle text-{{ line.suggestion.color }}-emphasis"><i class="{{ line.suggestion.icon }} me-1"></i>{{ line.suggestion.short }}</span>{% endif %}

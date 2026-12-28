@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Compat\ReAuthentication;
 use GlpiPlugin\Grcmanager\DataSubjectExecution;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
@@ -29,12 +30,20 @@ use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataEraser;
 // tout POST. L'anonymisation exige en plus le droit de supprimer définitivement dans le registre RGPD,
 // le droit de modifier le compte, la confirmation explicite et l'empreinte de l'aperçu affiché.
 $request = new DataSubjectRequest();
+// GLPI 12 : mot de passe ressaisi avant de lire ou de modifier un compte, comme sur sa fiche. Appelé après le
+// contrôle du droit sur la demande et avant toute action : GLPI rejoue ensuite la même requête.
+$askPassword = static function (): void {
+    if (User::canView()) {
+        ReAuthentication::check(User::class);
+    }
+};
 $tabUrl = static fn(int $id): string => DataSubjectRequest::getFormURLWithID($id)
     . '&forcetab=' . rawurlencode(DataSubjectExecution::class . '$1');
 
 if (isset($_POST['set_subject'])) {
     $id = (int) ($_POST['id'] ?? 0);
     $request->check($id, UPDATE);
+    $askPassword();
     if (!DataSubjectExecution::setSubject($request, (int) ($_POST['users_id_subject'] ?? 0))) {
         Session::addMessageAfterRedirect(
             htmlescape(__('This user account cannot be chosen.', 'grcmanager')),
@@ -46,6 +55,7 @@ if (isset($_POST['set_subject'])) {
 } elseif (isset($_POST['export_pdf'])) {
     $id = (int) ($_POST['id'] ?? 0);
     $request->check($id, UPDATE);
+    $askPassword();
     $subjectId = DataSubjectExecution::subjectOf($id);
     if (!Document::canCreate() || DataSubjectExecution::readableUser($subjectId) === null) {
         throw new \Glpi\Exception\Http\AccessDeniedHttpException();
@@ -62,6 +72,12 @@ if (isset($_POST['set_subject'])) {
 } elseif (isset($_POST['erase'])) {
     $id = (int) ($_POST['id'] ?? 0);
     $request->check($id, UPDATE);
+    $askPassword();
+    // Compte désigné mais non lisible : refus, comme pour l'aperçu.
+    $subjectId = DataSubjectExecution::subjectOf($id);
+    if ($subjectId > 0 && DataSubjectExecution::readableUser($subjectId) === null) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
     if (empty($_POST['confirm'])) {
         Session::addMessageAfterRedirect(
             htmlescape(__('Tick the confirmation box to anonymize the account.', 'grcmanager')),
@@ -92,6 +108,7 @@ if (isset($_POST['set_subject'])) {
 } elseif (isset($_GET['json'])) {
     $id = (int) $_GET['json'];
     $request->check($id, UPDATE);
+    $askPassword();
     $subjectId = DataSubjectExecution::subjectOf($id);
     if (DataSubjectExecution::readableUser($subjectId) === null) {
         throw new \Glpi\Exception\Http\AccessDeniedHttpException();
@@ -110,8 +127,12 @@ if (isset($_POST['set_subject'])) {
         Html::redirect(DataSubjectRequest::getSearchURL());
     }
     $request->check($id, UPDATE);
+    $askPassword();
     $subjectId = DataSubjectExecution::subjectOf($id);
     $subject = DataSubjectExecution::readableUser($subjectId);
+    if ($subject === null && $subjectId > 0) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
     if ($subject === null) {
         Session::addMessageAfterRedirect(
             htmlescape(__('Choose first the GLPI account of the person on the request.', 'grcmanager')),

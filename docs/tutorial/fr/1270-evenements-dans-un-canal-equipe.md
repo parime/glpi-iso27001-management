@@ -39,7 +39,7 @@ des registres sensibles sont sans détail, et celui d'une non-conformité rattac
 envoyé.
 
 Ne partent jamais vers le canal : les incidents avec violation de données personnelles ou liés à un
-signalement d'alerte, les exercices, les indicateurs tirés d'une recherche enregistrée, et tout ce qui vient
+signalement d'alerte, les copies de ces incidents, les exercices, les indicateurs tirés d'une recherche enregistrée, et tout ce qui vient
 des registres des données personnelles, des violations, des signalements et des demandes d'autorités.
 
 Une baisse de l'appétence peut faire dépasser plusieurs risques d'un coup : le canal reçoit alors un message

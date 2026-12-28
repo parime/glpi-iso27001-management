@@ -20,7 +20,9 @@ Une entité financière doit déclarer ses incidents informatiques **majeurs**. 
 
 De nouveaux faits ? Refaites l'évaluation puis décidez à nouveau : l'historique garde tout. Si l'incident
 n'est finalement pas majeur alors que l'autorité a déjà été prévenue, GRC rappelle de lui signaler le
-reclassement.
+reclassement. Le rapport **Incident majeur reclassé comme non majeur** apparaît alors sous **Contenu du
+rapport** : il demande une décision « non majeur » prise après une décision « majeur », ou alors qu'une
+notification (initiale, intermédiaire ou finale) porte déjà une date.
 
 Une attaque menace sans avoir eu lieu ? La partie **Cybermenace importante** aide à préparer une
 notification volontaire, sans délai.

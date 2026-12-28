@@ -17,7 +17,7 @@
    Voir GlpiPlugin\Grcmanager\ContinuityPlan::showRegister(). #}
 {% set summary = coverage.summary %}
 <div class="d-flex flex-wrap align-items-center gap-2 mb-3" id="grc-continuity-plan-summary">
-   <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-file-shield me-1" aria-hidden="true"></i>{{ _n('%d plan', '%d plans', summary.plans, 'grcmanager')|format(summary.plans) }}</span>
+   <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-file-text-shield me-1" aria-hidden="true"></i>{{ _n('%d plan', '%d plans', summary.plans, 'grcmanager')|format(summary.plans) }}</span>
    <span class="badge {{ summary.not_approved > 0 ? 'bg-orange-subtle text-orange-emphasis' : 'bg-green-subtle text-green-emphasis' }}"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ _n('%d plan not approved', '%d plans not approved', summary.not_approved, 'grcmanager')|format(summary.not_approved) }}</span>
    <span class="badge {{ summary.review_overdue > 0 ? 'bg-red-subtle text-red-emphasis' : 'bg-green-subtle text-green-emphasis' }}"><i class="ti ti-calendar-exclamation me-1" aria-hidden="true"></i>{{ _n('%d review overdue', '%d reviews overdue', summary.review_overdue, 'grcmanager')|format(summary.review_overdue) }}</span>
    <span class="badge {{ summary.untested > 0 ? 'bg-yellow-subtle text-yellow-emphasis' : 'bg-green-subtle text-green-emphasis' }}"><i class="ti ti-test-pipe me-1" aria-hidden="true"></i>{{ _n('%d plan not tested within a year', '%d plans not tested within a year', summary.untested, 'grcmanager')|format(summary.untested) }}</span>

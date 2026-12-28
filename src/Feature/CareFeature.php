@@ -41,8 +41,8 @@ final class CareFeature implements
                 CareObjective::class => [
                     'after'            => RegulationSection::DL125,
                     // Registres des autorités nationales, repliés sous un onglet (7 onglets au plus).
-                    'tab_group'        => __('National implementation', 'grcmanager'),
-                    'tab_group_icon'   => 'ti ti-flag',
+                    'tab_group'        => __('National guides', 'grcmanager'),
+                    'tab_group_icon'   => 'ti ti-map-pin',
                     'card_title'       => CareObjective::getTypeName(2),
                     'card_description' => __(
                         'The cybersecurity programme for French hospitals: prerequisites and objectives of each '

@@ -1,0 +1,168 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1885 : registre du NIST SP 800-53 ou du CMMC (UsFederalRegister::data()), une famille à la fois :
+   synthèse, évaluation d'une mesure (?code=), puis les familles et les statuts de la famille ouverte. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set token = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
+{% set nist = nist|default(null) %}
+{% set cmmc = cmmc|default(null) %}
+<div id="grc-us-register">
+   <div class="alert alert-warning d-flex" id="grc-us-cui">
+      <i class="ti ti-alert-triangle me-2 mt-1" aria-hidden="true"></i>
+      <div>{{ __('Never write or attach classified information or controlled unclassified information (CUI) in GLPI. Say what is done and where the evidence is kept, without copying it.', 'grcmanager') }}</div>
+   </div>
+
+   <div class="card mb-3">
+      <div class="card-body">
+         {% if nist is not null %}{{ include('@grcmanager/_nist80053_summary.html.twig') }}{% endif %}
+         {% if cmmc is not null %}{{ include('@grcmanager/_cmmc_summary.html.twig') }}{% endif %}
+         {% if families is not empty %}
+            <div class="mb-2">
+               <span class="badge bg-{{ level }}-subtle text-{{ level }}-emphasis me-1"><i class="ti ti-gauge me-1" aria-hidden="true"></i>
+                  {% if summary.assessed > 0 and summary.rate is not null %}{{ __('Compliance: %d %%', 'grcmanager')|format(summary.rate) }}{% else %}{{ __('Not assessed yet', 'grcmanager') }}{% endif %}</span>
+               {% for status, count in summary.counts %}
+                  {% if count > 0 %}<span class="badge {{ classes[status] }} me-1">{{ statuses[status] }}<span class="fw-bold ms-1">{{ count }}</span></span>{% endif %}
+               {% endfor %}
+               <span class="badge bg-blue-subtle text-blue-emphasis">{{ __('With evidence: %1$d of %2$d', 'grcmanager')|format(summary.proven, summary.applicable) }}</span>
+            </div>
+         {% endif %}
+         {% if entity != '' %}
+            <p class="mb-2"><i class="ti ti-building me-1" aria-hidden="true"></i>
+               {% if is_own %}{{ __('Assessment of the entity %s.', 'grcmanager')|format(entity) }}{% else %}{{ __('The entity %1$s follows the assessment of %2$s.', 'grcmanager')|format(entity, followed) }}{% endif %}</p>
+            {% if can_create %}
+               <form method="post" action="{{ action }}" class="mb-2">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
+                  <button type="submit" name="create_own" value="1" class="btn btn-sm btn-outline-secondary">{{ __('Create the own assessment of this entity', 'grcmanager') }}</button>
+               </form>
+            {% endif %}
+         {% endif %}
+         <p class="text-muted mb-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('This page helps you prepare. It proves neither compliance nor certification: a person checks the evidence and concludes. The references to ISO 27001 and to the NIST CSF are indicative.', 'grcmanager') }}</p>
+         <div class="d-flex flex-wrap gap-2">
+            {% if families is not empty %}<a class="btn btn-sm btn-outline-secondary" href="{{ export_url }}"><i class="ti ti-download me-1" aria-hidden="true"></i>{{ __('Export the list (CSV)', 'grcmanager') }}</a>{% endif %}
+            {% if config_url != '' %}<a class="btn btn-sm btn-outline-secondary" href="{{ config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ nist is not null ? __('Change the baseline', 'grcmanager') : __('Change the level', 'grcmanager') }}</a>{% endif %}
+         </div>
+      </div>
+   </div>
+
+   {% if selected is not null %}
+      <form method="post" action="{{ action }}" class="card mb-3 border-primary" id="grc-us-form">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
+         <input type="hidden" name="entities_id" value="{{ entities_id }}">
+         <input type="hidden" name="code" value="{{ selected.code }}">
+         <div class="card-header"><h3 class="card-title">{{ selected.code }} <span{% if nist is not null %} lang="en"{% endif %}>{{ selected.title }}</span></h3></div>
+         <div class="card-body">
+            {% if selected.text != '' %}<div class="mb-3 border-start ps-3" lang="en">{{ selected.text|nl2br }}</div>{% endif %}
+            <div class="mb-3">
+               <label class="form-label" for="grc-us-status">{{ __('Status', 'grcmanager') }}</label>
+               <select class="form-select" id="grc-us-status" name="status">
+                  {% for value, label in selected.choices %}<option value="{{ value }}"{% if value == selected.status %} selected{% endif %}>{{ label }}</option>{% endfor %}
+               </select>
+               <div class="form-hint">
+                  {% if cmmc is null %}{{ __('"Not applicable" must be justified below.', 'grcmanager') }}
+                  {% elseif selected.choices.partial is defined and selected.source == '3.5.3' %}{{ __('Partial means: multifactor authentication is in place for remote and privileged users only.', 'grcmanager') }}
+                  {% elseif selected.choices.partial is defined %}{{ __('Partial means: encryption is used, but it is not FIPS-validated.', 'grcmanager') }}
+                  {% else %}{{ __('No partial answer here: a requirement that is only partly in place is not met. "Not applicable" must be justified below.', 'grcmanager') }}{% endif %}
+               </div>
+            </div>
+            <div class="mb-3">
+               <label class="form-label" for="grc-us-comment">{{ __('Justification or notes', 'grcmanager') }}</label>
+               <textarea class="form-control" id="grc-us-comment" name="comment" rows="4" maxlength="5000" aria-describedby="grc-us-cui">{{ selected.comment }}</textarea>
+            </div>
+            {{ fields.dropdownField('Document', 'documents_id', selected.documents_id, __('Evidence', 'grcmanager'), {'is_horizontal': false, 'full_width': true, 'rand': 'grcusfederal', 'aria_label': __('Evidence', 'grcmanager')}) }}
+         </div>
+         <div class="card-footer">
+            <button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save the assessment', 'grcmanager') }}</button>
+            <a class="btn btn-outline-secondary ms-1" href="{{ page_url }}?family={{ open }}">{{ __('Cancel', 'grcmanager') }}</a>
+         </div>
+      </form>
+   {% endif %}
+
+   {% if families is not empty %}
+   <div class="row g-3" id="grc-us-requirements">
+      <nav class="col-12 col-lg-3" aria-label="{{ __('Families', 'grcmanager') }}">
+         <div class="list-group">
+            {% for family in families %}
+               <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center{{ family.key == open ? ' active' : '' }}" href="{{ family.url }}#grc-us-requirements"{% if family.key == open %} aria-current="true"{% endif %}>
+                  <span><span class="fw-semibold">{{ family.key|upper }}</span> {{ family.name }}</span>
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2" title="{{ __('Assessed', 'grcmanager') }}">{{ family.summary.assessed }}/{{ family.summary.total }}</span>
+               </a>
+            {% endfor %}
+         </div>
+      </nav>
+      <div class="col-12 col-lg-9">
+         {% if can_edit %}
+         <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
+            <input type="hidden" name="entities_id" value="{{ entities_id }}">
+            <input type="hidden" name="family" value="{{ open }}">
+         {% endif %}
+         <div class="card" id="grc-us-family">
+            <div class="card-header"><h3 class="card-title">{{ open|upper }} {{ open_name }}</h3></div>
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table mb-0">
+                  <thead>
+                     <tr>
+                        <th scope="col" class="w-1">{{ __('Number', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('In short', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Status', 'grcmanager') }}</th>
+                        <th scope="col">{{ __('Evidence', 'grcmanager') }}</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {% for row in lines %}
+                        <tr id="{{ row.anchor }}">
+                           <td class="text-nowrap fw-semibold">{{ row.code }}</td>
+                           <td>
+                              <span{% if nist is not null %} lang="en"{% endif %}>{{ row.title }}</span>
+                              {% if row.text != '' %}<details class="small"><summary>{{ __('Text of the control', 'grcmanager') }}</summary><div lang="en">{{ row.text|nl2br }}</div></details>{% endif %}
+                              {% if row.comment != '' %}<div class="small text-muted">{{ row.comment|nl2br }}</div>{% endif %}
+                              <div>
+                                 {% if cmmc is not null and cmmc.level == 2 %}<span class="badge bg-orange-subtle text-orange-emphasis me-1">{% if row.points > 0 %}{{ _n('%d point', '%d points', row.points, 'grcmanager')|format(row.points) }}{% else %}{{ __('Required to get a score', 'grcmanager') }}{% endif %}</span>{% endif %}
+                                 {% if show_isms %}{% for code in row.annex_a %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">ISO 27001 {{ code }}</span>{% endfor %}{% endif %}
+                                 {% if show_csf %}{% for code in row.csf %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">CSF {{ code }}</span>{% endfor %}{% endif %}
+                              </div>
+                           </td>
+                           <td>
+                              {% if can_edit %}
+                                 <input type="hidden" name="before[{{ row.code }}]" value="{{ row.status }}">
+                                 <select class="form-select form-select-sm" name="status[{{ row.code }}]" aria-label="{{ __('Status of %s', 'grcmanager')|format(row.code) }}">
+                                    {% for value, label in row.choices %}<option value="{{ value }}"{% if value == row.status %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                                 </select>
+                                 <a class="btn btn-sm btn-outline-secondary mt-1" href="{{ page_url }}?code={{ row.code|url_encode }}#grc-us-form" aria-label="{{ __('Assess requirement %s', 'grcmanager')|format(row.code) }}">{{ __('Assess', 'grcmanager') }}</a>
+                              {% else %}
+                                 <span class="badge {{ classes[row.status] }}">{{ row.choices[row.status]|default(statuses[row.status]) }}</span>
+                              {% endif %}
+                              {% if row.date %}<div class="small text-muted">{{ row.date }}{% if row.user %}, {{ row.user }}{% endif %}</div>{% endif %}
+                           </td>
+                           <td>
+                              {% if row.document_url %}<a class="text-decoration-underline" href="{{ row.document_url }}"><i class="ti ti-file me-1" aria-hidden="true"></i>{{ row.document_name }}</a>
+                              {% elseif row.has_document %}<span class="text-muted">{{ __('Attached, not open to your profile', 'grcmanager') }}</span>{% endif %}
+                           </td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            {% if can_edit %}
+               <div class="card-footer">
+                  <button type="submit" name="save_family" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save the statuses of this family', 'grcmanager') }}</button>
+               </div>
+            {% endif %}
+         </div>
+         {% if can_edit %}</form>{% endif %}
+      </div>
+   </div>
+   {% endif %}
+</div>

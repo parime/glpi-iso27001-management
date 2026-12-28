@@ -3,8 +3,8 @@
 The responsibility matrix is an ISMS document: management approves it, it is reviewed at least once
 a year and after each change to the organisation, and its revisions are recorded.
 
-1. Open **GRC & Compliance > ISMS organisation > Matrix approval** (or the **Approval and revision
-   history** button at the top of the matrix). The banner shows whether the matrix is **approved**,
+1. Open **GRC & Compliance > ISMS organisation > Responsibilities > Matrix approval** (or the
+   **Approval and revision history** button at the top of the matrix). The banner shows whether the matrix is **approved**,
    **changed** since the approved version or **never approved**, and the next review date.
 2. In **Have the matrix approved by management**, enter the **reason for the revision** (for
    example "Annual review"), choose the approvers, keep the proposed next review (one year) or pick

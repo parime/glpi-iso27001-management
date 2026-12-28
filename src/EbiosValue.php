@@ -17,6 +17,8 @@
 
 namespace GlpiPlugin\Grcmanager;
 
+use Session;
+
 /**
  * Issue #376, atelier 1 : valeur métier (ce que l'organisation doit protéger), éventuellement
  * reliée à un processus métier du registre (issue #377) et aux données métier qu'elle recouvre
@@ -42,7 +44,23 @@ class EbiosValue extends EbiosElement
     protected function normalize(array $input)
     {
         if (isset($input['plugin_grcmanager_businessprocesses_id'])) {
-            $processId = (int) $input['plugin_grcmanager_businessprocesses_id'];
+            $processId = max(0, (int) $input['plugin_grcmanager_businessprocesses_id']);
+            $current = $this->isNewItem() ? 0 : (int) ($this->fields['plugin_grcmanager_businessprocesses_id'] ?? 0);
+            if (FormPreset::isHidden(BusinessProcess::class, $current)) {
+                // Processus déjà relié que la personne ne peut pas lire : gardé.
+                unset($input['plugin_grcmanager_businessprocesses_id']);
+
+                return $input;
+            }
+            if ($processId > 0 && $processId !== $current && !(new BusinessProcess())->can($processId, READ)) {
+                Session::addMessageAfterRedirect(
+                    htmlescape(__('A linked item cannot be found.', 'grcmanager')),
+                    false,
+                    ERROR
+                );
+
+                return false;
+            }
             $input['plugin_grcmanager_businessprocesses_id'] = $processId;
         }
 

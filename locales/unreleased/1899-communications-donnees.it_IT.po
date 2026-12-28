@@ -176,8 +176,8 @@ msgstr "Decisioni in sospeso: %d"
 msgid "Information to be decided: %d"
 msgstr "Informazione da decidere: %d"
 
-msgid "Data disclosures: retention period"
-msgstr "Comunicazioni di dati: periodo di conservazione"
+msgid "How long to keep the register of data disclosures"
+msgstr "Periodo di conservazione del registro delle comunicazioni di dati"
 
 msgid "After this number of years from the disclosure, or from the refusal, the register shows the entry as past its retention period. Nothing is deleted automatically: a person decides, because an entry can still be needed as evidence."
 msgstr "Trascorso questo numero di anni dalla comunicazione, o dal rifiuto, il registro segnala che la scheda ha superato il periodo di conservazione. Nulla viene eliminato automaticamente: decide una persona, perché una scheda può ancora servire come prova."
@@ -239,8 +239,8 @@ msgstr "Lasciate vuoto finché nessun dato è stato inviato."
 msgid "For example an encrypted file, a secure portal or a registered letter."
 msgstr "Per esempio un file cifrato, un portale sicuro o una raccomandata."
 
-msgid "People concerned"
-msgstr "Interessati"
+msgid "Are the people concerned informed?"
+msgstr "Gli interessati vengono informati?"
 
 msgid "Some requests forbid informing people: check it before you write to them."
 msgstr "Alcune richieste vietano di informare le persone: verificatelo prima di scrivere loro."

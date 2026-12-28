@@ -113,42 +113,123 @@ final class PersonalDataErasureRules
     }
 
     /**
-     * Réécriture d'une ligne de l'historique de GLPI (glpi_logs) : le nom de la personne, tel que
-     * GLPI l'écrit (« Nom Prénom (id) »), est remplacé dans l'auteur et dans les valeurs ; un auteur
-     * qui n'est que cette personne sous un ancien nom (« Ancien nom (id) ») est remplacé en entier.
-     * Un auteur qui nomme aussi quelqu'un d'autre (prise d'identité) garde l'autre nom.
+     * Noms sous lesquels GLPI a pu écrire la personne : identifiants, noms de famille seuls ou avec un prénom,
+     * dans les deux ordres, actuels et passés, et noms déjà vus comme auteur. Les plus longs d'abord.
      *
-     * @param array{user_name?: mixed, old_value?: mixed, new_value?: mixed} $row
+     * @param list<string> $logins
+     * @param list<string> $realnames
+     * @param list<string> $firstnames
+     * @param list<string> $authors
+     * @param list<string> $neutral valeurs de l'anonymisation, jamais remplacées
+     * @return list<string>
+     */
+    public static function knownNames(
+        array $logins,
+        array $realnames,
+        array $firstnames,
+        array $authors,
+        array $neutral
+    ): array {
+        $names = array_merge($logins, $realnames, $authors);
+        foreach ($realnames as $realname) {
+            foreach ($firstnames as $firstname) {
+                $names[] = "$realname $firstname";
+                $names[] = "$firstname $realname";
+            }
+        }
+        $names = array_values(array_unique(array_filter(
+            array_map('trim', $names),
+            static fn (string $name): bool => $name !== '' && !in_array($name, $neutral, true)
+        )));
+        usort($names, static fn (string $a, string $b): int => strlen($b) <=> strlen($a));
+
+        return $names;
+    }
+
+    /** Nom d'un auteur de l'historique, sans son numéro ; vide si l'auteur n'est pas cette seule personne. */
+    public static function authorName(string $author, int $usersId): string
+    {
+        return preg_match('/^([^()]+) \(' . $usersId . '\)$/u', $author, $match) === 1 ? $match[1] : '';
+    }
+
+    /**
+     * Réécriture d'une ligne de l'historique de GLPI (glpi_logs) : la personne, telle que GLPI l'écrit
+     * (« nom (id) »), est remplacée dans l'auteur et dans les valeurs, sous son nom actuel, un ancien nom ou
+     * son identifiant ; un auteur qui n'est que cette personne sous un autre nom est remplacé en entier.
+     * Un auteur qui nomme aussi quelqu'un d'autre (prise d'identité) garde l'autre nom. Une valeur qui n'est
+     * pas de la forme « nom (id) », ou qui désigne un autre type d'objet, n'est jamais modifiée.
+     *
+     * @param array{user_name?: mixed, old_value?: mixed, new_value?: mixed, itemtype_link?: mixed} $row
+     * @param list<string> $names knownNames()
      * @return array<string, string> champs modifiés seulement
      */
-    public static function rewriteLogRow(array $row, string $oldName, string $newName, int $usersId): array
+    public static function rewriteLogRow(array $row, array $names, string $newName, int $usersId): array
     {
         $changes = [];
-        $suffix = '(' . $usersId . ')';
-        $replace = static function (string $value) use ($oldName, $newName, $suffix): string {
-            if ($oldName === '' || !str_ends_with($oldName, $suffix)) {
-                return $value;
-            }
-
-            return str_replace($oldName, $newName, $value);
-        };
         $author = (string) ($row['user_name'] ?? '');
-        $newAuthor = $replace($author);
-        if ($newAuthor === $author && preg_match('/^[^()]+ \(' . $usersId . '\)$/u', $author) === 1) {
-            $newAuthor = $newName;
-        }
+        $newAuthor = self::authorName($author, $usersId) !== ''
+            ? $newName : self::replaceName($author, $names, $newName, $usersId, true);
         if ($newAuthor !== $author) {
             $changes['user_name'] = $newAuthor;
         }
+        $linked = (string) ($row['itemtype_link'] ?? '');
+        if ($linked !== '' && !str_contains($linked, 'User')) {
+            return $changes;
+        }
         foreach (['old_value', 'new_value'] as $field) {
             $value = (string) ($row[$field] ?? '');
-            $rewritten = $replace($value);
+            $rewritten = self::replaceName($value, $names, $newName, $usersId, false);
             if ($rewritten !== $value) {
                 $changes[$field] = $rewritten;
             }
         }
 
         return $changes;
+    }
+
+    /**
+     * Remplace « nom (id) » en début de texte ou après une ponctuation. « Saint Paul (7) » n'est donc pas
+     * « Paul (7) ». Dans un champ qui ne contient que des personnes, un mot peut précéder le nom.
+     *
+     * @param list<string> $names
+     */
+    public static function replaceName(
+        string $value,
+        array $names,
+        string $newName,
+        int $usersId,
+        bool $onlyPeople
+    ): string {
+        if ($names === [] || !str_contains($value, '(' . $usersId . ')')) {
+            return $value;
+        }
+        $before = $onlyPeople ? '(^|[^\p{L}\p{N}_.@-])' : '(^|[:;,>(\[]\s*)';
+        $quoted = implode('|', array_map(static fn (string $name): string => preg_quote($name, '/'), $names));
+
+        return preg_replace_callback(
+            '/' . $before . '(?:' . $quoted . ') \(' . $usersId . '\)/u',
+            static fn (array $match): string => $match[1] . $newName,
+            $value
+        ) ?? $value;
+    }
+
+    /**
+     * Remplace un argument d'une phrase du journal des événements s'il est l'identifiant de la personne, sans
+     * tenir compte des majuscules, ou son nom suivi de son numéro.
+     *
+     * @param list<string> $logins
+     * @param list<string> $names
+     */
+    public static function replaceEventArgument(
+        string $value,
+        array $logins,
+        array $names,
+        string $newLogin,
+        string $newName,
+        int $usersId
+    ): string {
+        return in_array(mb_strtolower($value), array_map(mb_strtolower(...), $logins), true)
+            ? $newLogin : self::replaceName($value, $names, $newName, $usersId, false);
     }
 
     /**

@@ -113,6 +113,12 @@ class ComplianceObligation extends ComplianceObligationBase
         );
     }
 
+    /** Nom court du menu et de l'onglet : la barre de la rubrique tient sur une ligne. */
+    public static function getMenuName()
+    {
+        return __('Compliance obligations', 'grcmanager');
+    }
+
     public static function getIcon()
     {
         return 'ti ti-gavel';

@@ -14,7 +14,7 @@ session.
 
 | Écran | Ancien emplacement | Nouvel emplacement |
 |---|---|---|
-| Évaluation par référentiel | GRC > Tableau de bord | GRC > Réglementations |
+| Évaluation par référentiel | GRC > Tableau de bord | GRC > Réglementations, onglet **Évaluations** |
 | Score de maturité, maturité par mesure, calendrier de conformité, contrôles de cohérence, préparation à la certification | GRC > Tableau de bord | GRC > Tableau de bord (inchangé) |
 | Points de défaillance uniques (analyses d'impact), effet domino, études EBIOS RM, indicateurs de risque (KRI) | GRC > Risques | GRC > Analyses de risques |
 | Risques fournisseurs | GRC > Risques | Gestion > Sécurité des fournisseurs (et onglet **Sécurité** de la fiche du fournisseur) |
@@ -27,7 +27,7 @@ session.
 | Référentiels | GRC > Conformité | GRC > Réglementations (activation : Configuration, onglet Référentiels) |
 | Mesures ReCyF, exigences NIS2 Italie (ACN) et NIS2 Portugal | hors menu (lien de la configuration) | GRC > Réglementations, si le référentiel est activé |
 | Exigences SMSI, enjeux et parties intéressées, matrice des responsabilités, contacts officiels, obligations | GRC > Conformité | GRC > Organisation du SMSI |
-| Décisions déléguées | Outils | GRC > Organisation du SMSI |
+| Décisions déléguées | Outils | GRC > Organisation du SMSI, onglet **Responsabilités** |
 | Registre des traitements, demandes d'exercice des droits, registre des violations | GRC > Conformité | GRC > Vie privée (RGPD) |
 | Politiques, modèles de politiques, procédures d'exploitation, couverture des mesures par les politiques | GRC > Conformité | GRC > Politiques et procédures |
 | Preuves, dossier de preuves, couverture des preuves | GRC > Conformité | GRC > Audits et preuves |

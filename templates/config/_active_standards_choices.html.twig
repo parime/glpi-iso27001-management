@@ -23,14 +23,14 @@
                name="{{ active_standards.field }}[]" value="{{ row.key }}" {{ row.active ? 'checked' : '' }}>
         <span class="form-selectgroup-label d-flex align-items-start p-3 text-start">
           <i class="ti {{ row.icon }} fs-2 me-2" aria-hidden="true"></i>
-          <span>
+          <span class="me-2">
             <strong class="d-block">{{ row.label }}</strong>
             <span class="text-muted small">{{ row.description }}</span>
           </span>
           {% if row.active %}
-            <span class="badge bg-success-subtle text-success-emphasis ms-auto"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ _x('feminine', 'Active', 'grcmanager') }}</span>
+            <span class="badge bg-success-subtle text-success-emphasis ms-auto flex-shrink-0"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ _x('feminine', 'Active', 'grcmanager') }}</span>
           {% else %}
-            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-auto"><i class="ti ti-circle-off me-1" aria-hidden="true"></i>{{ _x('feminine', 'Not active', 'grcmanager') }}</span>
+            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-auto flex-shrink-0"><i class="ti ti-circle-off me-1" aria-hidden="true"></i>{{ _x('feminine', 'Not active', 'grcmanager') }}</span>
           {% endif %}
         </span>
       </label>

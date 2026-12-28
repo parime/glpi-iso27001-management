@@ -21,11 +21,12 @@ namespace GlpiPlugin\Grcmanager\Feature;
 
 use GlpiPlugin\Grcmanager\Accreditation;
 use GlpiPlugin\Grcmanager\AiSystem;
+use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\Referentials;
 
 /**
  * Issue #547 : homologations de sécurité (RGS, PSSIE). Sous-page de la rubrique « Réglementations »
- * (classe parente Referentials), après le registre des systèmes d'IA, et aide de la page. Le dossier
+ * (classe parente Referentials), dans l'onglet « Évaluations », et aide de la page. Le dossier
  * lui-même s'ouvre aussi depuis l'onglet « Homologation » de l'application de GLPI.
  */
 final class AccreditationFeature implements MenuPagesProvider, PageHelpProvider
@@ -36,6 +37,8 @@ final class AccreditationFeature implements MenuPagesProvider, PageHelpProvider
             Referentials::class => [
                 Accreditation::class => [
                     'after'            => AiSystem::class,
+                    'tab_group'        => FrameworkAssessment::tabGroup(),
+                    'tab_group_icon'   => FrameworkAssessment::getIcon(),
                     'card_title'       => Accreditation::getTypeName(2),
                     'card_description' => __(
                         'The formal decision to put an information system into service knowing its residual '

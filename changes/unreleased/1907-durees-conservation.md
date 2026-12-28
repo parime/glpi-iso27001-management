@@ -11,7 +11,6 @@
 - **Données GLPI à échéance**, en lecture seule : tickets clos, comptes désactivés et documents d'une rubrique
   qui ont dépassé leur durée, limités à ce que la personne peut lire dans ses entités. Une exception
   justifiée (contentieux, gel légal, obligation plus longue) garde un élément au-delà de sa durée ; en
-  cours sur un compte, elle bloque aussi son anonymisation demandée par la personne concernée. Rien
-  n'est supprimé ni anonymisé par cette page.
+  cours sur un compte, elle bloque aussi son anonymisation demandée par la personne concernée.
 - La mesure A.5.34 montre les durées fixées, leur validation depuis moins d'un an et la part des traitements
   reliés.

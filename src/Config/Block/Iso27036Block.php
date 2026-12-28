@@ -39,7 +39,7 @@ final class Iso27036Block extends ConfigBlock
 
     public static function order(): int
     {
-        return 76;
+        return 79;
     }
 
     public static function template(): string

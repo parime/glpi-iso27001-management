@@ -188,7 +188,7 @@ class BackupCoverage extends CommonGLPI
             Rules::STATUS_OK      => [
                 'label' => __('Recent backup', 'grcmanager'),
                 'color' => 'success',
-                'icon'  => 'ti ti-database-check',
+                'icon'  => 'ti ti-database',
                 'help'  => __('The last successful backup is within the maximum age allowed.', 'grcmanager'),
             ],
         ];

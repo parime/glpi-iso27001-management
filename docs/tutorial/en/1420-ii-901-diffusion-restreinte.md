@@ -12,8 +12,8 @@ the accredited system.
    **II 901 (Diffusion Restreinte)** and click **Save**.
 2. A followed system is an accreditation dossier. If it does not exist yet, create it:
    {{step:0760-homologation-securite}}.
-3. Open **Regulations > II 901 rules**. Choose the dossier, then the profile of the system: it decides which
-   parts of the text apply. Click **Follow this system**.
+3. Open **Regulations > National guides > II 901 rules**. Choose the dossier, then the profile of the
+   system: it decides which parts of the text apply. Click **Follow this system**.
 4. Unfold a theme, choose the status of each rule, then click **Save all the rules**.
 5. Click the code of a rule to name an owner, set a due date, justify an exclusion or attach evidence that is
    not Restricted.

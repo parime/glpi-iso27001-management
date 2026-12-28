@@ -68,7 +68,7 @@
             <select class="form-select form-select-sm w-auto" id="grcmanager-ii901-system" name="system">
               {% for id, other in systems %}<option value="{{ id }}" {{ id == system_id ? 'selected' : '' }}>{{ other.name }}</option>{% endfor %}
             </select>
-            <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Open', 'grcmanager') }}</button>
+            <button type="submit" class="btn btn-sm btn-outline-secondary">{{ _x('verb', 'Open', 'grcmanager') }}</button>
           </form>
         {% endif %}
         <div class="ms-auto d-flex gap-2">
@@ -113,7 +113,7 @@
               {% for value, label in profiles %}<option value="{{ value }}" {{ value == system.profile ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
               <option value="">{{ __('Stop following (entries are kept)', 'grcmanager') }}</option>
             </select>
-            <button type="submit" name="set_profile" value="1" class="btn btn-sm btn-outline-secondary">{{ __('Change', 'grcmanager') }}</button>
+            <button type="submit" name="set_profile" value="1" class="btn btn-sm btn-outline-secondary">{{ __('Edit', 'grcmanager') }}</button>
           </form>
         {% endif %}
       </div>
@@ -150,7 +150,7 @@
                     <td>
                       {% if dashboard.can_edit and line.applicable %}
                         <input type="hidden" name="before[{{ line.id }}]" value="{{ line.status }}">
-                        <select class="form-select form-select-sm" name="statuses[{{ line.id }}]" aria-label="{{ __('Status of rule %s', 'grcmanager')|format(line.code) }}">
+                        <select class="form-select form-select-sm" style="min-width: 11rem" name="statuses[{{ line.id }}]" aria-label="{{ __('Status of rule %s', 'grcmanager')|format(line.code) }}">
                           {% for value, label in statuses %}<option value="{{ value }}" {{ value == line.status ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
                         </select>
                       {% else %}

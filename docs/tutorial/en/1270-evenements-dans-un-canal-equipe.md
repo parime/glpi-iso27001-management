@@ -37,9 +37,9 @@ The **title** is not sent by default, because it is free text that can name a pe
 add it in the same frame. The title of a risk stays hidden as long as the e-mails of the sensitive registers
 are without details, and the title of a non-conformity attached to a standard is never sent.
 
-Never sent to the channel: incidents with a personal data breach or linked to an alert report, exercises,
-indicators taken from a saved search, and everything from the registers of personal data, breaches, alert
-reports and requests from authorities.
+Never sent to the channel: incidents with a personal data breach or linked to an alert report, copies of these
+incidents, exercises, indicators taken from a saved search, and everything from the registers of personal
+data, breaches, alert reports and requests from authorities.
 
 Lowering the appetite can push several risks above it at once: the channel then receives one message per
 risk. Every change of these settings is written to the audit log.

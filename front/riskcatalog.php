@@ -16,6 +16,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\AntiBriberyRequirements;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Risk\InfrastructureRiskCatalog;
@@ -106,7 +107,10 @@ TemplateRenderer::getInstance()->display('@grcmanager/risk_catalog.html.twig', [
         InfrastructureRiskCatalog::GROUP_AI             => $iso27090Enabled
             ? __('AI systems (ISO/IEC 27090)', 'grcmanager')
             : __('AI systems', 'grcmanager'),
-    ],
+    ] + (AntiBriberyRequirements::hasStandard() ? [
+        // Issue #1881 : seulement avec ISO 37001 ou la loi Sapin II.
+        InfrastructureRiskCatalog::GROUP_BRIBERY => __('Corruption and influence peddling', 'grcmanager'),
+    ] : []),
     'group_of'   => array_combine(
         InfrastructureRiskCatalog::keys(),
         array_map([InfrastructureRiskCatalog::class, 'group'], InfrastructureRiskCatalog::keys())

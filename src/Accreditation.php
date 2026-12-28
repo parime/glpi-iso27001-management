@@ -688,7 +688,7 @@ class Accreditation extends AccreditationBase
     }
 
     /**
-     * Issue #1552 : un élément d'une autre rubrique (risque, étude EBIOS RM, processus, application)
+     * Issue #1552 : un élément d'une autre rubrique (risque, mesure, dérogation, étude, application...)
      * n'entre dans le dossier qu'avec le droit de lecture de sa rubrique ET son entité : canViewItem()
      * seul ne vérifie que l'entité.
      */
@@ -809,7 +809,11 @@ class Accreditation extends AccreditationBase
         $implementation = Control::getImplementationStatuses();
         foreach ($controls as $controlId => $riskTitles) {
             $control = new Control();
-            if (!$control->getFromDB($controlId) || !$control->canViewItem()) {
+            if (!$control->getFromDB($controlId)) {
+                continue;
+            }
+            if (!self::canRead($control)) {
+                $hidden++;
                 continue;
             }
             $code = (string) $control->fields['code'];
@@ -836,7 +840,7 @@ class Accreditation extends AccreditationBase
             if (!$waiver->getFromDB($waiverId)) {
                 continue;
             }
-            if (!$waiver->canViewItem()) {
+            if (!self::canRead($waiver)) {
                 $hidden++;
                 continue;
             }

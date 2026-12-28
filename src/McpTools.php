@@ -42,7 +42,7 @@ use PluginGrcmanagerSecurityIncident;
  *   miens » et groupe sécurité des incidents, document ET élément porteur d'une preuve) ;
  * - une fiche introuvable et une fiche invisible donnent la même réponse ;
  * - un risque ou un incident créé depuis une alerte interne n'est jamais renvoyé, même à qui peut
- *   le lire à l'écran : il en reprend le texte (McpAlertOrigin) ;
+ *   le lire à l'écran : il en reprend le texte (RestrictedOrigin) ;
  * - les noms de personnes sont masqués sauf réglage contraire (McpToolkit::person()) ;
  * - rien n'est écrit, hormis la trace de consultation d'un incident (journal d'audit, comme
  *   l'ouverture de sa fiche).
@@ -420,7 +420,7 @@ final class McpTools extends McpToolkit
             }
             $where = ['itemtype' => Control::class, 'items_id' => $ids === [] ? [0] : $ids];
         }
-        $documents = McpAlertOrigin::documents($this->fromAlerts(), !$this->exposed(Rules::SCOPE_INCIDENTS));
+        $documents = RestrictedOrigin::documents($this->fromAlerts(), !$this->exposed(Rules::SCOPE_INCIDENTS));
         if ($documents !== []) {
             $where[] = ['NOT' => ['documents_id' => $documents]];
         }

@@ -9,9 +9,9 @@ jamais si vous pouvez être financé et n'envoie rien à l'Agence du numérique 
 2. Dans le même onglet, cadre **CaRE : domaines suivis par chaque entité** : choisissez l'entité, la forme
    de l'établissement et les domaines où vous avez candidaté, puis enregistrez. Les domaines 1 et 1 bis
    demandent la même chose à des dates différentes : choisissez l'un ou l'autre.
-3. Ouvrez **Réglementations > CaRE (santé)**. En haut de chaque domaine, les dates officielles indiquent ce
-   qui est terminé, en cours ou à venir. Choisissez l'état de chaque objectif, puis cliquez sur
-   **Enregistrer tous les objectifs**.
+3. Ouvrez **Réglementations > Guides nationaux > CaRE (santé)**. En haut de chaque domaine, les dates
+   officielles indiquent ce qui est terminé, en cours ou à venir. Choisissez l'état de chaque objectif,
+   puis cliquez sur **Enregistrer tous les objectifs**.
 4. Cliquez sur le code d'un objectif, par exemple **D1.O3**. La fiche dit quelles preuves réunir et où elles
    se trouvent déjà dans le plugin : exercices de crise, audits de l'annuaire, sauvegardes. Entrez la
    **valeur atteinte**, nommez un responsable et joignez les documents (onglet **Documents**).

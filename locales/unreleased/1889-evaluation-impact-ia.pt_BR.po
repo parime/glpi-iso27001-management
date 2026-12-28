@@ -179,9 +179,6 @@ msgstr "Durante que período e com que frequência é usado?"
 msgid "People affected"
 msgstr "Pessoas afetadas"
 
-msgid "People concerned"
-msgstr "Titulares dos dados"
-
 msgid "People consulted"
 msgstr "Pessoas consultadas"
 

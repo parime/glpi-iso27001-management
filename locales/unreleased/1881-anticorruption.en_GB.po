@@ -1,0 +1,387 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Corruption and influence peddling"
+msgstr "Corruption and influence peddling"
+
+msgid "ISO 37001: anti-corruption"
+msgstr "ISO 37001: anti-corruption"
+
+msgid "Anti-bribery management system: requirements assessed with their evidence, typical corruption risks, integrity questionnaire for third parties."
+msgstr "Anti-bribery management system: requirements assessed with their evidence, typical corruption risks, integrity questionnaire for third parties."
+
+msgid "Sapin II law: anti-corruption measures (France)"
+msgstr "Sapin II law: anti-corruption measures (France)"
+
+msgid "The eight measures of article 17 of the French law of 9 December 2016, with their evidence. It is up to you to decide whether the law applies."
+msgstr "The eight measures of article 17 of the French law of 9 December 2016, with their evidence. It is up to you to decide whether the law applies."
+
+msgid "The integrity questionnaire could not be created."
+msgstr "The integrity questionnaire could not be created."
+
+msgid "Integrity questionnaire created: review its questions before use."
+msgstr "Integrity questionnaire created: review its questions before use."
+
+msgid "Typical corruption risks added to the risk register"
+msgstr "Typical corruption risks added to the risk register"
+
+msgid "Integrity questionnaire for third parties"
+msgstr "Integrity questionnaire for third parties"
+
+msgid "Integrity of a third party (anti-corruption)"
+msgstr "Integrity of a third party (anti-corruption)"
+
+msgid "Starting point written by GRC Manager, to adapt to your risks. The score never decides for you: a person examines the answers and concludes."
+msgstr "Starting point written by GRC Manager, to adapt to your risks. The score never decides for you: a person examines the answers and concludes."
+
+msgid "Do you have a code of conduct or an anti-corruption policy known to your staff?"
+msgstr "Do you have a code of conduct or an anti-corruption policy known to your staff?"
+
+msgid "Can you name the people who ultimately own or control your company?"
+msgstr "Can you name the people who ultimately own or control your company?"
+
+msgid "In the last five years, has your company or one of its managers been sanctioned for corruption, influence peddling or fraud?"
+msgstr "In the last five years, has your company or one of its managers been sanctioned for corruption, influence peddling or fraud?"
+
+msgid "Is a public official, or someone close to one, among your owners or managers?"
+msgstr "Is a public official, or someone close to one, among your owners or managers?"
+
+msgid "Will you use an agent, an intermediary or a subcontractor for our contract?"
+msgstr "Will you use an agent, an intermediary or a subcontractor for our contract?"
+
+msgid "Do you train the staff most exposed to corruption risks?"
+msgstr "Do you train the staff most exposed to corruption risks?"
+
+msgid "Can your staff report a concern in confidence, without fear of retaliation?"
+msgstr "Can your staff report a concern in confidence, without fear of retaliation?"
+
+msgid "Will all payments go to an account in the name of your company, in the country where it is established or where the work is done?"
+msgstr "Will all payments go to an account in the name of your company, in the country where it is established or where the work is done?"
+
+msgid "Do you accept an anti-corruption clause that allows the contract to be ended?"
+msgstr "Do you accept an anti-corruption clause that allows the contract to be ended?"
+
+msgid "Shows how far the organisation meets ISO 37001 (fight against bribery): each requirement in short, in our own words, with its status, its evidence and the screen of GRC Manager that helps answer it."
+msgstr "Shows how far the organisation meets ISO 37001 (fight against bribery): each requirement in short, in our own words, with its status, its evidence and the screen of GRC Manager that helps answer it."
+
+msgid "Start with the bribery risks (4.5), then click Assess on each requirement: choose its status, write what is done and attach the evidence. Never write the name of a person who reported something, nor the facts of a case."
+msgstr "Start with the bribery risks (4.5), then click Assess on each requirement: choose its status, write what is done and attach the evidence. Never write the name of a person who reported something, nor the facts of a case."
+
+msgid "ISO 37001:2025, clauses 4 to 10 (numbers only)"
+msgstr "ISO 37001:2025, clauses 4 to 10 (numbers only)"
+
+msgid "Helps follow the eight anti-corruption measures of article 17 of the French Sapin II law and keep their evidence. GRC Manager does not say whether the law applies to you or whether you comply with it."
+msgstr "Helps follow the eight anti-corruption measures of article 17 of the French Sapin II law and keep their evidence. GRC Manager does not say whether the law applies to you or whether you comply with it."
+
+msgid "Have the person in charge conclude whether the law applies and write it down in the obligations register. Then assess each measure, starting with the risk map, on which the others rest. Never write the name of a person who reported something, nor the facts of a case."
+msgstr "Have the person in charge conclude whether the law applies and write it down in the obligations register. Then assess each measure, starting with the risk map, on which the others rest. Never write the name of a person who reported something, nor the facts of a case."
+
+msgid "French law 2016-1691 of 9 December 2016, article 17; guidelines of the French Anti-Corruption Agency (AFA)"
+msgstr "French law 2016-1691 of 9 December 2016, article 17; guidelines of the French Anti-Corruption Agency (AFA)"
+
+msgid "ISO 37001 compliance rate (%)"
+msgstr "ISO 37001 compliance rate (%)"
+
+msgid "Sapin II measures: progress according to your assessment (%)"
+msgstr "Sapin II measures: progress according to your assessment (%)"
+
+msgid "ISO 37001 requirements"
+msgstr "ISO 37001 requirements"
+
+msgid "Know the internal and external issues that expose the organisation to bribery"
+msgstr "Know the internal and external issues that expose the organisation to bribery"
+
+msgid "Know the interested parties and what they expect in the fight against bribery"
+msgstr "Know the interested parties and what they expect in the fight against bribery"
+
+msgid "Set the boundaries of the anti-bribery management system: entities, activities, sites"
+msgstr "Set the boundaries of the anti-bribery management system: entities, activities, sites"
+
+msgid "Set up, run and keep improving the anti-bribery management system"
+msgstr "Set up, run and keep improving the anti-bribery management system"
+
+msgid "Assess the bribery risks, rank them and review them regularly"
+msgstr "Assess the bribery risks, rank them and review them regularly"
+
+msgid "The governing body approves the policy and oversees the system"
+msgstr "The governing body approves the policy and oversees the system"
+
+msgid "Top management carries the system and gives it the means it needs"
+msgstr "Top management carries the system and gives it the means it needs"
+
+msgid "Build a culture that rejects bribery, starting with the example set by managers"
+msgstr "Build a culture that rejects bribery, starting with the example set by managers"
+
+msgid "Write, approve and share a policy that forbids bribery"
+msgstr "Write, approve and share a policy that forbids bribery"
+
+msgid "Say who answers for what, at every level"
+msgstr "Say who answers for what, at every level"
+
+msgid "Appoint an anti-bribery function with competence, independence and direct access to management"
+msgstr "Appoint an anti-bribery function with competence, independence and direct access to management"
+
+msgid "Frame delegated decisions where the bribery risk is not low, and avoid conflicts of interest"
+msgstr "Frame delegated decisions where the bribery risk is not low, and avoid conflicts of interest"
+
+msgid "Plan how to handle bribery risks and opportunities, and check that the actions work"
+msgstr "Plan how to handle bribery risks and opportunities, and check that the actions work"
+
+msgid "Set anti-bribery objectives and plan how to reach them"
+msgstr "Set anti-bribery objectives and plan how to reach them"
+
+msgid "Prepare changes to the anti-bribery system instead of undergoing them"
+msgstr "Prepare changes to the anti-bribery system instead of undergoing them"
+
+msgid "Provide the people, budget and tools the anti-bribery system needs"
+msgstr "Provide the people, budget and tools the anti-bribery system needs"
+
+msgid "Make sure the people who influence the anti-bribery results are competent"
+msgstr "Make sure the people who influence the anti-bribery results are competent"
+
+msgid "Take bribery risk into account when hiring, moving, rewarding and disciplining staff"
+msgstr "Take bribery risk into account when hiring, moving, rewarding and disciplining staff"
+
+msgid "Make staff aware of the policy, of their role and of how to report a concern"
+msgstr "Make staff aware of the policy, of their role and of how to report a concern"
+
+msgid "Train staff according to the bribery risks of their job"
+msgstr "Train staff according to the bribery risks of their job"
+
+msgid "Train or inform the business partners who present a bribery risk"
+msgstr "Train or inform the business partners who present a bribery risk"
+
+msgid "Plan the awareness and training actions, keep records and update them"
+msgstr "Plan the awareness and training actions, keep records and update them"
+
+msgid "Decide what to communicate about the fight against bribery, to whom, when and how"
+msgstr "Decide what to communicate about the fight against bribery, to whom, when and how"
+
+msgid "Keep the documents the anti-bribery system needs"
+msgstr "Keep the documents the anti-bribery system needs"
+
+msgid "Identify, review and approve the anti-bribery documents"
+msgstr "Identify, review and approve the anti-bribery documents"
+
+msgid "Control the anti-bribery documents: access, versions, retention"
+msgstr "Control the anti-bribery documents: access, versions, retention"
+
+msgid "Run the activities exposed to bribery under set criteria, including outsourced ones"
+msgstr "Run the activities exposed to bribery under set criteria, including outsourced ones"
+
+msgid "Look closely at the transactions, partners and positions whose bribery risk is not low"
+msgstr "Look closely at the transactions, partners and positions whose bribery risk is not low"
+
+msgid "Put financial controls in place: separate duties, approvals, traceable payments"
+msgstr "Put financial controls in place: separate duties, approvals, traceable payments"
+
+msgid "Put controls in place in purchasing, sales, human resources and other sensitive processes"
+msgstr "Put controls in place in purchasing, sales, human resources and other sensitive processes"
+
+msgid "Ask controlled entities and business partners for controls in keeping with their risk"
+msgstr "Ask controlled entities and business partners for controls in keeping with their risk"
+
+msgid "Get anti-bribery commitments from the partners who present a risk"
+msgstr "Get anti-bribery commitments from the partners who present a risk"
+
+msgid "Set rules on gifts, hospitality, donations and similar benefits"
+msgstr "Set rules on gifts, hospitality, donations and similar benefits"
+
+msgid "Decide what to do when the controls of a partner or project are not enough: change, suspend, stop"
+msgstr "Decide what to do when the controls of a partner or project are not enough: change, suspend, stop"
+
+msgid "Let people report a suspicion in good faith, in confidence and without retaliation"
+msgstr "Let people report a suspicion in good faith, in confidence and without retaliation"
+
+msgid "Investigate suspicions with independent people and take the measures needed"
+msgstr "Investigate suspicions with independent people and take the measures needed"
+
+msgid "Monitor and measure how well the anti-bribery system works"
+msgstr "Monitor and measure how well the anti-bribery system works"
+
+msgid "Audit the anti-bribery system at planned intervals"
+msgstr "Audit the anti-bribery system at planned intervals"
+
+msgid "Plan the anti-bribery audits: frequency, methods, responsibilities"
+msgstr "Plan the anti-bribery audits: frequency, methods, responsibilities"
+
+msgid "Adapt the audits to the risk and look for signs of bribery and weak controls"
+msgstr "Adapt the audits to the risk and look for signs of bribery and weak controls"
+
+msgid "Entrust the audits to people who do not audit their own work"
+msgstr "Entrust the audits to people who do not audit their own work"
+
+msgid "Top management and the governing body review the anti-bribery system at planned intervals"
+msgstr "Top management and the governing body review the anti-bribery system at planned intervals"
+
+msgid "Prepare the anti-bribery review: past actions, changes, risks, audits, reports"
+msgstr "Prepare the anti-bribery review: past actions, changes, risks, audits, reports"
+
+msgid "Record the decisions of the anti-bribery review and follow them up"
+msgstr "Record the decisions of the anti-bribery review and follow them up"
+
+msgid "The anti-bribery function checks that the system is suitable and applied, and reports on it"
+msgstr "The anti-bribery function checks that the system is suitable and applied, and reports on it"
+
+msgid "Keep improving the anti-bribery system"
+msgstr "Keep improving the anti-bribery system"
+
+msgid "Handle anti-bribery nonconformities: correct, find the cause, prevent recurrence"
+msgstr "Handle anti-bribery nonconformities: correct, find the cause, prevent recurrence"
+
+msgid "Anti-corruption"
+msgstr "Anti-corruption"
+
+msgid "Corruption through an agent or intermediary"
+msgstr "Corruption through an agent or intermediary"
+
+msgid "An agent, consultant or reseller is paid to win a contract or obtain an authorisation, without anyone knowing exactly what the money is for."
+msgstr "An agent, consultant or reseller is paid to win a contract or obtain an authorisation, without anyone knowing exactly what the money is for."
+
+msgid "Part of the commission is passed on to a decision-maker, and the organisation answers for it."
+msgstr "Part of the commission is passed on to a decision-maker, and the organisation answers for it."
+
+msgid "Does every intermediary have a written contract, a real service and a justified price?"
+msgstr "Does every intermediary have a written contract, a real service and a justified price?"
+
+msgid "Is their integrity assessed before signing, then regularly?"
+msgstr "Is their integrity assessed before signing, then regularly?"
+
+msgid "Favouritism or kickbacks in purchasing"
+msgstr "Favouritism or kickbacks in purchasing"
+
+msgid "One person alone chooses the supplier, approves the order and accepts the service."
+msgstr "One person alone chooses the supplier, approves the order and accepts the service."
+
+msgid "Supplier chosen in exchange for a benefit, inflated prices, fictitious services."
+msgstr "Supplier chosen in exchange for a benefit, inflated prices, fictitious services."
+
+msgid "Do at least two people take part in the choice and the approval?"
+msgstr "Do at least two people take part in the choice and the approval?"
+
+msgid "Are purchases without competition listed and justified?"
+msgstr "Are purchases without competition listed and justified?"
+
+msgid "Gifts, hospitality or donations that influence a decision"
+msgstr "Gifts, hospitality or donations that influence a decision"
+
+msgid "Gifts, meals, trips, sponsorship or donations are given or received without a rule or a trace."
+msgstr "Gifts, meals, trips, sponsorship or donations are given or received without a rule or a trace."
+
+msgid "A decision is bought, or seems to be, and the reputation of the organisation suffers."
+msgstr "A decision is bought, or seems to be, and the reputation of the organisation suffers."
+
+msgid "Is there a rule with a threshold and an approval, known to everyone?"
+msgstr "Is there a rule with a threshold and an approval, known to everyone?"
+
+msgid "Are gifts and invitations given and received recorded?"
+msgstr "Are gifts and invitations given and received recorded?"
+
+msgid "Undue payment asked by a public official"
+msgstr "Undue payment asked by a public official"
+
+msgid "Permits, customs, inspections or public contracts depend on officials, in France or abroad."
+msgstr "Permits, customs, inspections or public contracts depend on officials, in France or abroad."
+
+msgid "A payment is asked to obtain or speed up a decision that is due."
+msgstr "A payment is asked to obtain or speed up a decision that is due."
+
+msgid "Do exposed staff know how to refuse, and whom to tell?"
+msgstr "Do exposed staff know how to refuse, and whom to tell?"
+
+msgid "Are the contacts with officials and the related expenses traced?"
+msgstr "Are the contacts with officials and the related expenses traced?"
+
+msgid "Payments hidden in the accounts"
+msgstr "Payments hidden in the accounts"
+
+msgid "Unusual entries, cash payments or expenses without supporting documents are not checked."
+msgstr "Unusual entries, cash payments or expenses without supporting documents are not checked."
+
+msgid "The books hide the payment of a bribe, and nobody notices."
+msgstr "The books hide the payment of a bribe, and nobody notices."
+
+msgid "Are sensitive entries checked by someone other than the person who records them?"
+msgstr "Are sensitive entries checked by someone other than the person who records them?"
+
+msgid "Is every payment backed by a document and made to the account of the real supplier?"
+msgstr "Is every payment backed by a document and made to the account of the real supplier?"
+
+msgid "Sapin II measures"
+msgstr "Sapin II measures"
+
+msgid "Prevention and detection measures (article 17, II)"
+msgstr "Prevention and detection measures (article 17, II)"
+
+msgid "Short summaries written by GRC Manager: only the text of the law counts. The rate sums up the answers entered here. It does not say that the law applies to you, nor that you comply with it. The related references are indicative."
+msgstr "Short summaries written by GRC Manager: only the text of the law counts. The rate sums up the answers entered here. It does not say that the law applies to you, nor that you comply with it. The related references are indicative."
+
+msgid "Status chosen by the person who assesses, not by GRC Manager. \"Not applicable\" must be justified below."
+msgstr "Status chosen by the person who assesses, not by GRC Manager. \"Not applicable\" must be justified below."
+
+msgid "Have a code of conduct, in the internal rules, that defines and illustrates the behaviours to ban"
+msgstr "Have a code of conduct, in the internal rules, that defines and illustrates the behaviours to ban"
+
+msgid "Have an internal channel that collects reports of conduct contrary to the code"
+msgstr "Have an internal channel that collects reports of conduct contrary to the code"
+
+msgid "Map the corruption risks, rank them by activity and region, and keep the map up to date"
+msgstr "Map the corruption risks, rank them by activity and region, and keep the map up to date"
+
+msgid "Assess customers, first-tier suppliers and intermediaries in the light of the risk map"
+msgstr "Assess customers, first-tier suppliers and intermediaries in the light of the risk map"
+
+msgid "Have accounting controls, internal or external, that keep the books from hiding corruption"
+msgstr "Have accounting controls, internal or external, that keep the books from hiding corruption"
+
+msgid "Train managers and the staff most exposed to corruption risks"
+msgstr "Train managers and the staff most exposed to corruption risks"
+
+msgid "Have disciplinary rules that allow a breach of the code of conduct to be sanctioned"
+msgstr "Have disciplinary rules that allow a breach of the code of conduct to be sanctioned"
+
+msgid "Check and assess internally the measures put in place"
+msgstr "Check and assess internally the measures put in place"
+
+msgid "Anti-corruption, ISO 37001 and Sapin II law (assessments)"
+msgstr "Anti-corruption, ISO 37001 and Sapin II law (assessments)"
+
+msgid "Does article 17 apply to you?"
+msgstr "Does article 17 apply to you?"
+
+msgid "The law targets the managers of companies and of public industrial and commercial bodies which meet all these criteria, alone or through their group:"
+msgstr "The law targets the managers of companies and of public industrial and commercial bodies which meet all these criteria, alone or through their group:"
+
+msgid "the company, or the parent company of its group, has its registered office in France;"
+msgstr "the company, or the parent company of its group, has its registered office in France;"
+
+msgid "at least %d employees;"
+msgstr "at least %d employees;"
+
+msgid "more than %d million euros of turnover (consolidated turnover for a group)."
+msgstr "more than %d million euros of turnover (consolidated turnover for a group)."
+
+msgid "Since 15 June 2025, it also targets the managers of operators of certain port facilities (Transport Code, article L. 5332-16, 2°), with no size criterion."
+msgstr "Since 15 June 2025, it also targets the managers of operators of certain port facilities (Transport Code, article L. 5332-16, 2°), with no size criterion."
+
+msgid "GRC Manager does not conclude for you. The person in charge decides, with legal advice if needed, and writes the conclusion and its reasons in the obligations register."
+msgstr "GRC Manager does not conclude for you. The person in charge decides, with legal advice if needed, and writes the conclusion and its reasons in the obligations register."
+
+msgid "Companies concerned (AFA)"
+msgstr "Companies concerned (AFA)"
+
+msgid "AFA guidelines (not binding)"
+msgstr "AFA guidelines (not binding)"
+
+msgid "Your registers"
+msgstr "Your registers"
+
+msgid "Work in the existing registers. To count a policy, an obligation, an audit, a nonconformity or a management review here, tick this standard in its Standards tab."
+msgstr "Work in the existing registers. To count a policy, an obligation, an audit, a nonconformity or a management review here, tick this standard in its Standards tab."
+
+msgid "Create the integrity questionnaire for third parties"
+msgstr "Create the integrity questionnaire for third parties"
+
+msgid "Text of the law"
+msgstr "Text of the law"

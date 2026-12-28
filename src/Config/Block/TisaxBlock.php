@@ -42,7 +42,7 @@ final class TisaxBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 76;
+        return 80;
     }
 
     public static function template(): string

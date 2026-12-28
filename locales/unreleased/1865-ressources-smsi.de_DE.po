@@ -241,7 +241,7 @@ msgid "proposed"
 msgstr "vorgeschlagen"
 
 msgid "Requirements and scope"
-msgstr "Anforderungen und Geltungsbereich"
+msgstr "Anforderungen und Umfang"
 
 msgid "%d finished line has a planned cost but no actual cost: it is not counted as spent."
 msgid_plural "%d finished lines have a planned cost but no actual cost: they are not counted as spent."

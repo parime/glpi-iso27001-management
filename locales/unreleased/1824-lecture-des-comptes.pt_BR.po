@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Your profile cannot read GLPI user accounts: ask someone who has this right to carry out this request."
+msgstr "Seu perfil não pode ler as contas de usuário do GLPI: peça a alguém que tenha esse direito para executar esta solicitação."
+
+msgid "Anyone who can read this request can open the attached report."
+msgstr "Qualquer pessoa que possa ler esta solicitação poderá abrir o relatório anexado."

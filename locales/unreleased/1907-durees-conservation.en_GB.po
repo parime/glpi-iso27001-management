@@ -40,9 +40,6 @@ msgstr "How long each category of data is kept and why, and the GLPI data past i
 msgid "Shows how long each category of personal data is kept, the text that justifies it, and the GLPI data past this period: closed tickets, disabled accounts, documents of a heading."
 msgstr "Shows how long each category of personal data is kept, the text that justifies it, and the GLPI data past this period: closed tickets, disabled accounts, documents of a heading."
 
-msgid "Set and validate the periods in the plugin configuration, link them to the processing activities, then open the list of each line. Record an exception for the data you must keep longer. This page is read-only: it never deletes or anonymizes GLPI data."
-msgstr "Set and validate the periods in the plugin configuration, link them to the processing activities, then open the list of each line. Record an exception for the data you must keep longer. This page is read-only: it never deletes or anonymizes GLPI data."
-
 msgid "GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34"
 msgstr "GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34"
 
@@ -255,8 +252,8 @@ msgstr "See the due data"
 msgid "Kept outside GLPI"
 msgstr "Kept outside GLPI"
 
-msgid "GDPR: retention schedule"
-msgstr "GDPR: retention schedule"
+msgid "GDPR: how long to keep each category of personal data"
+msgstr "GDPR: how long to keep each category of personal data"
 
 msgid "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
 msgstr "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
@@ -284,9 +281,6 @@ msgstr "For example: departure of the employee"
 
 msgid "No upper limit. Empty: to be set."
 msgstr "No upper limit. Empty: to be set."
-
-msgid "Written for information: the plugin carries out nothing."
-msgstr "Written for information: the plugin carries out nothing."
 
 msgid "Law, framework (Qualiopi, labour code...) or internal policy that justifies the period."
 msgstr "Law, framework (Qualiopi, labour code...) or internal policy that justifies the period."
@@ -332,9 +326,6 @@ msgstr "No retention period yet. Add them in the plugin configuration, or load t
 
 msgid "At the end: %s"
 msgstr "At the end: %s"
-
-msgid "This list is for information only: the plugin does not delete or anonymize anything. Only the items you can read in your entities are listed."
-msgstr "This list is for information only: the plugin does not delete or anonymize anything. Only the items you can read in your entities are listed."
 
 msgid "Exception for %s"
 msgstr "Exception for %s"

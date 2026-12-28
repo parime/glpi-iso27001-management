@@ -260,7 +260,7 @@ msgid "Regulatory changes to qualify"
 msgstr "Mudanças regulatórias a qualificar"
 
 msgid "Regulatory watch"
-msgstr "Monitoramento regulatório"
+msgstr "Monitoramento normativo"
 
 msgid "Regulatory watch action"
 msgid_plural "Regulatory watch actions"

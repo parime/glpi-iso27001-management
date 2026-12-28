@@ -1,0 +1,104 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1907, lot 2 : aperçu d'un effacement à confirmer, ou procès-verbal une fois exécuté. Reçoit
+   « operation » (RetentionDisposal::view()), « form_url » et « back_url » (front/retentiondisposal.php). #}
+<div class="grcmanager-regpriv" hidden></div>
+{% set o = operation %}
+{% set anonymize = o.action == 'anonymize' %}
+<div class="card mb-3" id="grc-retention-disposal">
+   <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h2 class="card-title mb-0">
+         <i class="ti {{ o.is_preview ? 'ti-eye-check' : 'ti-file-certificate' }} me-1" aria-hidden="true"></i>{{ o.is_preview ? __('Preview of the disposal', 'grcmanager') : __('Disposal report no. %d', 'grcmanager')|format(o.id) }}
+      </h2>
+      <a href="{{ back_url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the schedule', 'grcmanager') }}</a>
+   </div>
+   <div class="card-body">
+      <dl class="row mb-2">
+         <dt class="col-sm-3">{{ __('Category of data', 'grcmanager') }}</dt><dd class="col-sm-9">{{ o.rule_name }}</dd>
+         <dt class="col-sm-3">{{ __('Period', 'grcmanager') }}</dt><dd class="col-sm-9">{{ o.period }}</dd>
+         <dt class="col-sm-3">{{ __('Reference text', 'grcmanager') }}</dt><dd class="col-sm-9">{{ o.reference }}</dd>
+         <dt class="col-sm-3">{{ __('Operation', 'grcmanager') }}</dt><dd class="col-sm-9">{{ anonymize ? __('Anonymization of accounts', 'grcmanager') : __('Documents moved to the trash', 'grcmanager') }}</dd>
+         <dt class="col-sm-3">{{ __('Launched by', 'grcmanager') }}</dt><dd class="col-sm-9">{{ o.author }}, {{ o.date }}</dd>
+      </dl>
+      <p>
+         {% if o.counts.pending > 0 %}<span class="badge bg-orange-subtle text-orange-emphasis me-1">{{ (not o.interrupted ? __('To be handled: %d', 'grcmanager') : __('Not handled: %d', 'grcmanager'))|format(o.counts.pending) }}</span>{% endif %}
+         {% if not o.is_preview %}<span class="badge bg-green-subtle text-green-emphasis me-1">{{ __('Handled: %d', 'grcmanager')|format(o.counts.done) }}</span>{% endif %}
+         <span class="badge bg-blue-subtle text-blue-emphasis me-1">{{ __('Kept: %d', 'grcmanager')|format(o.counts.skipped) }}</span>
+      </p>
+      {% if o.interrupted %}
+         <div class="alert alert-danger" role="alert" id="grc-retention-interrupted"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('This operation was interrupted before the end. The items marked as not handled in the list below were left as they were. It cannot be resumed: prepare a new preview for them.', 'grcmanager') }}</div>
+      {% elseif o.status == 'running' %}
+         <div class="alert alert-info" role="status">{{ __('This operation is in progress. Reload the page to see its result.', 'grcmanager') }}</div>
+      {% endif %}
+      {% if o.warning %}
+         <div class="alert alert-danger" role="alert"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ o.warning }}</div>
+      {% endif %}
+      {% if o.is_preview and anonymize %}
+         <div class="alert alert-warning" role="note" id="grc-retention-other-plugins"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('GRC Manager cannot tell whether another plugin uses an account as proof, for example the signature of a handover form. Before confirming, check the accounts mentioned by other plugins and export the signed documents: the name of the person will be lost there too.', 'grcmanager') }}</div>
+      {% endif %}
+      <div class="table-responsive">
+         <table class="table table-hover">
+            <thead>
+               <tr>
+                  <th scope="col">{{ o.type }}</th>
+                  <th scope="col">{{ __('Period started on', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Due on', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Result', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for row in o.rows %}
+                  <tr>
+                     <td>{% if row.name %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ __('ID') }} {{ row.id }}{% endif %}{% if row.used %}<div class="text-secondary small">{{ (anonymize ? __('Mentioned by other plugins: %s', 'grcmanager') : __('Still attached to: %s', 'grcmanager'))|format(row.used) }}</div>{% endif %}{% if row.acknowledged > 0 %}<div class="text-secondary small">{{ _n('This account appears in %d acknowledgement, training or meeting: the line stays, the name disappears.', 'This account appears in %d acknowledgements, trainings or meetings: the lines stay, the name disappears.', row.acknowledged, 'grcmanager')|format(row.acknowledged) }}</div>{% endif %}</td>
+                     <td>{{ row.start }}</td>
+                     <td>{{ row.due }}</td>
+                     <td>
+                        {% if row.result == 'done' %}
+                           <span class="badge bg-green-subtle text-green-emphasis">{{ row.label }}</span>
+                        {% elseif row.result == 'started' %}
+                           <span class="badge bg-orange-subtle text-orange-emphasis text-wrap text-start">{{ row.label }}</span>
+                        {% elseif row.result %}
+                           <span class="badge bg-blue-subtle text-blue-emphasis text-wrap text-start">{{ row.label }}</span>
+                        {% else %}
+                           <span class="badge bg-orange-subtle text-orange-emphasis">{{ o.interrupted ? __('Not handled', 'grcmanager') : __('To be handled', 'grcmanager') }}</span>
+                        {% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+      {% if o.confirm %}
+         <form method="post" action="{{ form_url }}" class="border border-danger rounded p-3" id="grc-retention-confirm">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+            <input type="hidden" name="id" value="{{ o.id }}">
+            <p>
+               {% if anonymize %}
+                  {{ __('The anonymization cannot be undone. The tickets and equipment of these accounts keep their links and statistics; the names, contact details and connection secrets are lost.', 'grcmanager') }}
+               {% else %}
+                  {{ __('The documents go to the trash of GLPI, where they can be restored. Empty the trash yourself to delete them permanently.', 'grcmanager') }}
+               {% endif %}
+            </p>
+            <label class="form-check">
+               <input class="form-check-input" type="checkbox" name="confirm" value="1" required>
+               <span class="form-check-label">{{ __('I have checked the list and I confirm the operation on the %d items to be handled.', 'grcmanager')|format(o.counts.pending) }}</span>
+            </label>
+            <button type="submit" name="execute" value="1" class="btn btn-danger mt-2"><i class="ti {{ anonymize ? 'ti-user-off' : 'ti-trash' }} me-1" aria-hidden="true"></i>{{ anonymize ? __('Anonymize these accounts', 'grcmanager') : __('Move these documents to the trash', 'grcmanager') }}</button>
+         </form>
+      {% elseif o.is_preview %}
+         <div class="alert alert-info" role="note">{{ __('Nothing can be confirmed: no item is to be handled, or the preview is more than an hour old.', 'grcmanager') }}</div>
+      {% endif %}
+   </div>
+</div>

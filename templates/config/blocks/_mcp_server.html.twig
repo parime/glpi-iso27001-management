@@ -17,7 +17,7 @@
 {% set action = config('root_doc') ~ '/plugins/grcmanager/front/config.php' %}
 {% set states = {
   'active':  ['bg-success-subtle text-success-emphasis', 'ti-circle-check', __('Active', 'grcmanager')],
-  'expired': ['bg-warning-subtle text-warning-emphasis', 'ti-clock-x', __('Expired', 'grcmanager')],
+  'expired': ['bg-warning-subtle text-warning-emphasis', 'ti-clock-x', _x('masculine', 'Expired', 'grcmanager')],
   'revoked': ['bg-secondary-subtle text-secondary-emphasis', 'ti-ban', __('Revoked', 'grcmanager')]
 } %}
 {% macro token_table(tokens, states, action, csrf_token, show_owner) %}

@@ -181,9 +181,6 @@ msgstr "Przez jaki okres i jak często jest używany?"
 msgid "People affected"
 msgstr "Osoby, na które system wpływa"
 
-msgid "People concerned"
-msgstr "Osoby, których dane dotyczą"
-
 msgid "People consulted"
 msgstr "Osoby, z którymi się konsultowano"
 

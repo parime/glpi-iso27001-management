@@ -62,6 +62,8 @@
       <h2 class="card-title h3 mb-0">{{ value.name }}</h2>
       {% if processes[value.plugin_grcmanager_businessprocesses_id] is defined and value.plugin_grcmanager_businessprocesses_id %}
         <span class="badge bg-secondary-lt">{{ processes[value.plugin_grcmanager_businessprocesses_id] }}</span>
+      {% elseif value.process_hidden|default(false) %}
+        <span class="badge bg-secondary-lt"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Item not visible', 'grcmanager') }}</span>
       {% endif %}
       {% if can_edit %}
         <form method="post" action="{{ form_url }}" class="ms-auto" onsubmit="return confirm('{{ __('Remove this business value and what depends on it?', 'grcmanager')|e('js') }}');">

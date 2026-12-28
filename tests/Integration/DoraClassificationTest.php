@@ -147,6 +147,57 @@ final class DoraClassificationTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('Coûts revus', $report[0]['justification']);
     }
 
+    /** Le rapport de reclassement suppose une décision « majeur » ou une notification déjà envoyée. */
+    public function testReclassificationReportNeedsAnEarlierMajorDecisionOrANotification(): void
+    {
+        $incident = $this->newIncident();
+        DoraClassification::saveAssessment($incident, self::MAJOR);
+        $this->assertFalse(DoraClassification::isReportAvailable($incident, 'reclassification'), 'aucune décision');
+
+        $this->assertTrue($this->decide($incident, Rules::NOT_MAJOR));
+        $this->assertFalse(DoraClassification::isReportAvailable($incident, 'reclassification'), 'jamais majeur');
+        $html = $this->tab($incident);
+        $this->assertStringContainsString('report=initial', $html);
+        $this->assertStringNotContainsString('report=reclassification', $html);
+
+        $this->assertTrue($this->decide($incident, Rules::MAJOR, ['classified_at' => '2026-12-01T10:00']));
+        $this->assertFalse(DoraClassification::isReportAvailable($incident, 'reclassification'), 'encore majeur');
+
+        $this->assertTrue($this->decide($incident, Rules::NOT_MAJOR));
+        $this->assertTrue(DoraClassification::isReportAvailable($incident, 'reclassification'));
+        $this->assertStringContainsString('report=reclassification', $this->tab($incident));
+        $this->assertTrue(DoraClassification::isReportAvailable($incident, 'initial'));
+        $this->assertFalse(DoraClassification::isReportAvailable($incident, 'unknown'));
+    }
+
+    /** L'autorité déjà prévenue doit l'être du reclassement ; la copie de l'incident repart sans ces dates (#1947). */
+    public function testANotifiedIncidentCanBeReportedAsReclassified(): void
+    {
+        foreach (['dora_initial_at', 'dora_intermediate_at', 'dora_final_at'] as $field) {
+            $incident = $this->newIncident([$field => '2026-12-01 11:00:00']);
+            DoraClassification::saveAssessment($incident, self::MAJOR);
+            $this->assertFalse(
+                DoraClassification::isReportAvailable($incident, 'reclassification'),
+                "$field : à décider"
+            );
+            $this->assertTrue($this->decide($incident, Rules::NOT_MAJOR));
+            $this->assertTrue(DoraClassification::isReportAvailable($incident, 'reclassification'), $field);
+            $this->assertStringContainsString('report=reclassification', $this->tab($incident));
+
+            $copy = new PluginGrcmanagerSecurityIncident();
+            $this->assertTrue($copy->getFromDB((int) $incident->clone()));
+            $this->assertEmpty($copy->fields[$field]);
+            $this->assertFalse(DoraClassification::isReportAvailable($copy, 'reclassification'), "$field : copie");
+            DoraClassification::saveAssessment($copy, self::MAJOR);
+            $this->assertTrue($this->decide($copy, Rules::NOT_MAJOR));
+            $this->assertFalse(
+                DoraClassification::isReportAvailable($copy, 'reclassification'),
+                "$field : copie décidée"
+            );
+            $this->assertStringNotContainsString('report=reclassification', $this->tab($copy));
+        }
+    }
+
     public function testHistoryCannotBeRewritten(): void
     {
         $incident = $this->newIncident();

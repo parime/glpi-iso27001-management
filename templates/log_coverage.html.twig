@@ -48,6 +48,7 @@
             </label>
          </div>
       </div>
+      {% if obligations is not empty and not decl.obligation_hidden|default(false) %}
       <div class="my-2">
          <label class="form-label">{{ __('Obligation that imposes a retention', 'grcmanager') }}
             <select class="form-select" name="plugin_grcmanager_complianceobligations_id">
@@ -57,6 +58,7 @@
          </label>
          <div class="form-text">{{ __('For example a law, a regulation or a contract listed in the register of obligations.', 'grcmanager') }}</div>
       </div>
+      {% endif %}
       <div class="d-flex flex-wrap align-items-center gap-3">
          <label class="form-check mb-0">
             <input class="form-check-input" type="checkbox" name="is_ntp_declared" value="1" {{ decl.ntp ? 'checked' }}>
@@ -278,7 +280,7 @@
                   {% if decl.entity is not empty %}<span class="small text-muted">{{ decl.entity }}</span>{% endif %}
                   <span class="badge bg-{{ ret.color }}-subtle text-{{ ret.color }}-emphasis"><i class="{{ ret.icon }} me-1"></i>{{ ret.label }}</span>
                   <span class="small">{{ decl.retention_days > 0 ? __('%d days kept', 'grcmanager')|format(decl.retention_days) : __('Retention not declared', 'grcmanager') }} · {{ __('%d days required', 'grcmanager')|format(decl.required_days) }}</span>
-                  {% if decl.obligation is not empty %}<a class="small" href="{{ decl.obligation_url }}"><i class="ti ti-scale me-1"></i>{{ decl.obligation }}</a>{% endif %}
+                  {% if decl.obligation is not empty %}<a class="small" href="{{ decl.obligation_url }}"><i class="ti ti-scale me-1"></i>{{ decl.obligation }}</a>{% elseif decl.obligation_hidden|default(false) %}<span class="small text-muted"><i class="ti ti-eye-off me-1"></i>{{ __('Item not visible', 'grcmanager') }}</span>{% endif %}
                   {% if decl.ntp %}
                      <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-clock-check me-1"></i>{{ __('Clocks synchronized', 'grcmanager') }}{% if decl.ntp_server is not empty %} ({{ decl.ntp_server }}){% endif %}</span>
                   {% else %}

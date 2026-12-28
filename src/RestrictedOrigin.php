@@ -24,7 +24,9 @@ use GlpiPlugin\Grcmanager\Install\WhistleblowingTables;
 use PluginGrcmanagerSecurityIncident;
 
 /**
- * Issue #876 : fiches dont le texte vient d'une alerte interne, que le serveur MCP ne transmet pas.
+ * Provenance des fiches issues d'un registre sensible : issue #876, fiches dont le texte vient d'une alerte
+ * interne, que le serveur MCP ne transmet pas (ids()) ; issue #1947, même provenance pour une seule fiche,
+ * par des requêtes ciblées, pour les exclusions du canal d'équipe (ChannelNotification::isExcluded()).
  *
  * - Risques et incidents créés depuis une alerte (WhistleblowReport::createRisk() et
  *   createIncident()), d'après les alertes présentes et le journal d'audit du plugin, jamais purgé,
@@ -38,7 +40,7 @@ use PluginGrcmanagerSecurityIncident;
  * Toutes les entités sont lues : seuls des identifiants à écarter sortent d'ici. Un texte recopié à
  * la main ou réimporté n'a pas de provenance enregistrée : il n'est pas reconnu (dit à l'écran).
  */
-final class McpAlertOrigin
+final class RestrictedOrigin
 {
     private const RISK = 'plugin_grcmanager_risks_id';
     private const INCIDENT = 'plugin_grcmanager_securityincidents_id';
@@ -149,6 +151,116 @@ final class McpAlertOrigin
         }
 
         return self::clean($documents);
+    }
+
+    /**
+     * Issue #1947 : cet incident, puis l'original dont il est la copie, l'original de celui-ci, etc. Un
+     * original supprimé définitivement y figure encore : le journal d'audit garde son numéro.
+     *
+     * @return list<int>
+     */
+    public static function lineage(int $incidentId): array
+    {
+        global $DB;
+
+        $lineage = [];
+        while ($incidentId > 0 && !in_array($incidentId, $lineage, true)) {
+            $lineage[] = $incidentId;
+            $source = 0;
+            foreach (
+                $DB->request([
+                    'SELECT' => ['details'],
+                    'FROM'   => AuditLog::getTable(),
+                    'WHERE'  => [
+                        self::INCIDENT => $incidentId,
+                        'itemtype'     => PluginGrcmanagerSecurityIncident::class,
+                        'items_id'     => $incidentId,
+                        'action'       => 'create',
+                        'details'      => ['LIKE', '%"' . self::CLONED_FROM . '":%'],
+                    ],
+                    'LIMIT'  => 1,
+                ]) as $row
+            ) {
+                $details = json_decode((string) $row['details'], true);
+                $source = is_array($details) ? (int) ($details[self::CLONED_FROM] ?? 0) : 0;
+            }
+            $incidentId = $source;
+        }
+
+        return $lineage;
+    }
+
+    /**
+     * Issue #1947 : un de ces incidents est ou a été lié à une alerte interne ou à une violation de données
+     * du registre. Le journal d'audit répond encore quand l'alerte ou la violation n'existe plus.
+     *
+     * @param list<int> $incidents
+     */
+    public static function hasSensitiveIncident(array $incidents): bool
+    {
+        if ($incidents === []) {
+            return false;
+        }
+
+        return countElementsInTable(DataBreach::getTable(), [self::INCIDENT => $incidents]) > 0
+            || countElementsInTable(WhistleblowingTables::REPORTS, [self::INCIDENT => $incidents]) > 0
+            || countElementsInTable(AuditLog::getTable(), [
+                self::INCIDENT => $incidents,
+                'itemtype'     => [WhistleblowReport::class, DataBreach::class],
+                'action'       => ['create', 'update'],
+            ]) > 0;
+    }
+
+    /** Issue #1947 : risque créé depuis une alerte interne, même supprimée depuis. */
+    public static function isRiskFromAlert(int $riskId): bool
+    {
+        global $DB;
+
+        if ($riskId <= 0) {
+            return false;
+        }
+        if (countElementsInTable(WhistleblowingTables::REPORTS, [self::RISK => $riskId]) > 0) {
+            return true;
+        }
+        foreach (
+            $DB->request([
+                'SELECT' => ['details'],
+                'FROM'   => AuditLog::getTable(),
+                'WHERE'  => [
+                    'itemtype' => WhistleblowReport::class,
+                    'action'   => 'update',
+                    'details'  => ['LIKE', '%"risk":' . $riskId . '%'],
+                ],
+            ]) as $row
+        ) {
+            $details = json_decode((string) $row['details'], true);
+            if (is_array($details) && (int) ($details['risk'] ?? 0) === $riskId) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Issue #1947 : exercices ou cellules de crise dont vient cette non-conformité, par un constat ou par un
+     * test de plan.
+     *
+     * @return list<int>
+     */
+    public static function exercisesOfNonconformity(int $nonconformityId): array
+    {
+        if ($nonconformityId <= 0) {
+            return [];
+        }
+        $where = [
+            'itemtype' => Nonconformity::class, 'items_id' => $nonconformityId, self::EXERCISE => ['>', 0],
+        ];
+
+        return self::clean(array_merge(
+            self::column(CrisisExerciseReview::FINDINGS_TABLE, self::EXERCISE, $where),
+            self::column(ContinuityPlanTables::TESTS, self::EXERCISE, $where)
+        ));
     }
 
     /**

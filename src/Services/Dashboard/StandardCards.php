@@ -56,8 +56,10 @@ final class StandardCards
         StandardRules::ISO50001,
         StandardRules::ISO45001,
         StandardRules::ISO37301,
+        StandardRules::ISO37001,
         StandardRules::TAPA,
         StandardRules::GDPR,
+        StandardRules::SAPIN2,
     ];
 
     /** Jeu de cartes : suffixe de l'identifiant => fournisseur sécurisé et forme par défaut. */

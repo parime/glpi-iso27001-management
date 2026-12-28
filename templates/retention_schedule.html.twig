@@ -12,9 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #1907 : durées de conservation et données GLPI à échéance. Lecture seule : seules les exceptions
-   s'enregistrent ici, aucune donnée GLPI n'est modifiée. Reçoit « rows », « rule » et « list »
-   (front/retentionrule.php). #}
+{# Issue #1907 : durées de conservation et données GLPI à échéance. Seules les exceptions
+   s'enregistrent ici ; l'effacement (lot 2) passe par un aperçu à confirmer (front/retentiondisposal.php).
+   Reçoit « rows », « rule », « list » et « reports » (front/retentionrule.php). #}
 <div class="grcmanager-regpriv" hidden></div>
 {% macro exception(e) %}
    <span class="badge {{ e.is_active ? 'bg-blue-subtle text-blue-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ e.type_label }}</span>
@@ -55,7 +55,7 @@
             {{ __('At the end: %s', 'grcmanager')|format(list.action) }}
          </p>
          <div class="alert alert-info" role="note">
-            <i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('This list is for information only: the plugin does not delete or anonymize anything. Only the items you can read in your entities are listed.', 'grcmanager') }}
+            <i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('This list changes nothing: any disposal is prepared, checked and confirmed by a person. Only the items you can read in your entities are listed.', 'grcmanager') }}
          </div>
 
          {% if list.target %}
@@ -141,6 +141,21 @@
                      </table>
                   </div>
                {% endif %}
+               {% if list.view == 'due' and list.page.rows is not empty %}
+                  <div class="border rounded p-3 mb-3" id="grc-retention-dispose">
+                     {% if list.refusal %}
+                        <i class="ti ti-lock me-1" aria-hidden="true"></i>{{ list.refusal }}
+                     {% else %}
+                        <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/retentiondisposal.form.php">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                           <input type="hidden" name="rule" value="{{ rule.id }}">
+                           <input type="hidden" name="start" value="{{ list.page.start }}">
+                           <button type="submit" name="prepare" value="1" class="btn btn-outline-danger"><i class="ti ti-eye-check me-1" aria-hidden="true"></i>{{ __('Prepare the disposal of this page (preview)', 'grcmanager') }}</button>
+                           <div class="form-hint">{{ __('The preview shows what would be done and what is kept, with the reason. Nothing is done at this step.', 'grcmanager') }}</div>
+                        </form>
+                     {% endif %}
+                  </div>
+               {% endif %}
                {% if list.page.previous is not null or list.page.next is not null %}
                   <nav class="d-flex gap-2" aria-label="{{ __('Pages of the list', 'grcmanager') }}">
                      {% if list.page.previous is not null %}
@@ -153,6 +168,35 @@
                {% endif %}
             {% endif %}
          {% endif %}
+      </div>
+   </div>
+{% endif %}
+{% if not rule and reports is not empty %}
+   <div class="card mb-3" id="grc-retention-reports">
+      <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-file-certificate me-1" aria-hidden="true"></i>{{ __('Disposal reports', 'grcmanager') }}</h2></div>
+      <div class="table-responsive">
+         <table class="table table-hover table-card">
+            <thead>
+               <tr>
+                  <th scope="col">{{ __('Report', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Date', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Category of data', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Operation', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Launched by', 'grcmanager') }}</th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for report in reports %}
+                  <tr>
+                     <td><a href="{{ config('root_doc') }}/plugins/grcmanager/front/retentiondisposal.php?id={{ report.id }}" class="text-decoration-underline">{{ __('Report no. %d', 'grcmanager')|format(report.id) }}</a>{% if report.interrupted %} <span class="badge bg-red-subtle text-red-emphasis">{{ __('Interrupted', 'grcmanager') }}</span>{% endif %}</td>
+                     <td>{{ report.date }}</td>
+                     <td>{{ report.rule }}</td>
+                     <td>{{ report.action == 'anonymize' ? __('Anonymization of accounts', 'grcmanager') : __('Documents moved to the trash', 'grcmanager') }}</td>
+                     <td>{{ report.author }}</td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
       </div>
    </div>
 {% endif %}

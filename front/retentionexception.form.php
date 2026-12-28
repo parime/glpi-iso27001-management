@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\Compat\ReAuthentication;
 use GlpiPlugin\Grcmanager\RetentionRule;
 use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
 
@@ -35,6 +36,10 @@ if (!isset($_POST['save']) && !isset($_POST['remove'])) {
 Session::checkRight(RetentionRule::RIGHTNAME, UPDATE);
 $itemtype = is_string($_POST['itemtype'] ?? null) ? $_POST['itemtype'] : '';
 $itemsId = (int) ($_POST['items_id'] ?? 0);
+if ($itemtype === 'User' && User::canView()) {
+    // GLPI 12 : mot de passe ressaisi avant de lire un compte, sinon il paraît introuvable.
+    ReAuthentication::check(User::class);
+}
 
 if (isset($_POST['remove'])) {
     $error = RetentionExceptions::remove($itemtype, $itemsId)

@@ -163,7 +163,7 @@
                 </div>
               {% endif %}
               <div class="col-12">
-                <label class="form-label" for="{{ prefix }}-justification">{{ __('Reasons', 'grcmanager') }}</label>
+                <label class="form-label" for="{{ prefix }}-justification">{{ __('Reasons for the decision', 'grcmanager') }}</label>
                 <textarea class="form-control" name="justification" id="{{ prefix }}-justification" rows="3" maxlength="5000" required></textarea>
                 {% if not threat %}<div class="form-hint">{{ __('Your decision ticks or unticks "Major ICT-related incident (DORA)" on the incident, which starts or stops its deadlines.', 'grcmanager') }}</div>{% endif %}
               </div>
@@ -217,7 +217,7 @@
           <summary class="h4"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('History', 'grcmanager') }} ({{ view.history|length }})</summary>
           <div class="table-responsive">
             <table class="table table-sm">
-              <thead><tr><th>{{ __('Date', 'grcmanager') }}</th><th>{{ __('User', 'grcmanager') }}</th><th>{{ __('Proposal', 'grcmanager') }}</th><th>{{ __('Decision', 'grcmanager') }}</th><th>{{ __('Reasons', 'grcmanager') }}</th></tr></thead>
+              <thead><tr><th>{{ __('Date', 'grcmanager') }}</th><th>{{ __('User', 'grcmanager') }}</th><th>{{ __('Proposal', 'grcmanager') }}</th><th>{{ __('Decision', 'grcmanager') }}</th><th>{{ __('Reasons for the decision', 'grcmanager') }}</th></tr></thead>
               <tbody>
                 {% for row in view.history %}
                   <tr>

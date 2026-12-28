@@ -42,7 +42,7 @@ final class ServiceAgreementBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 78;
+        return 82;
     }
 
     public static function template(): string

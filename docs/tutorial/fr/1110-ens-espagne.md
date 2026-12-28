@@ -10,9 +10,9 @@ texte complet reste au journal officiel espagnol (BOE), en accès libre.
    le niveau de chaque dimension selon la gravité d'un incident, et enregistrez. Le niveau le plus élevé
    donne la catégorie du système : BÁSICA, MEDIA ou ALTA. Laissez **Non affecté** pour une dimension sans enjeu.
    Pour deux systèmes de niveaux différents, utilisez deux entités.
-3. Ouvrez **Réglementations > ENS (Espagne)**. Dépliez une famille, choisissez l'état de chaque mesure,
-   cochez les renforts en place (R1, R2...), puis cliquez sur **Enregistrer toutes les mesures**. Des
-   crochets, par exemple [R1 / R2], indiquent qu'un seul renfort suffit.
+3. Ouvrez **Réglementations > Guides nationaux > ENS (Espagne)**. Dépliez une famille, choisissez l'état de
+   chaque mesure, cochez les renforts en place (R1, R2...), puis cliquez sur **Enregistrer toutes les
+   mesures**. Des crochets, par exemple [R1 / R2], indiquent qu'un seul renfort suffit.
 4. Cliquez sur le numéro d'une mesure pour nommer un responsable, fixer une échéance et joindre les preuves
    (onglet **Documents**). Si vous faites autrement, décrivez la **mesure compensatoire**.
 5. Le bouton **Déclaration d'applicabilité (PDF)** produit le document que le responsable de la sécurité

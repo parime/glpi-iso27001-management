@@ -20,8 +20,10 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
+use Dropdown;
 use Entity;
 use Session;
+use Supplier;
 
 /**
  * Issue #1534 : valeurs d'un formulaire de création préremplies depuis l'URL. Un objet lié
@@ -71,6 +73,80 @@ final class FormPreset
         }
 
         return $id;
+    }
+
+    /**
+     * L'objet existe mais la personne ne peut pas le lire : un lien vers lui est gardé tel quel, sans
+     * être nommé. Un objet supprimé n'est pas « caché » ; sans session (tâche automatique), rien ne l'est.
+     *
+     * Droit du type puis entité, sans can() : sous GLPI 12, can() refuse aussi les groupes et les comptes
+     * tant que le mot de passe n'a pas été ressaisi, ce qui n'est pas un défaut de droit.
+     *
+     * @param class-string $itemtype
+     */
+    public static function isHidden(string $itemtype, int $id): bool
+    {
+        if ($id <= 0 || !EntityPerimeter::hasSession() || self::readableId($itemtype, $id) > 0) {
+            return false;
+        }
+
+        return self::linkExists($itemtype, $id);
+    }
+
+    /**
+     * Lien à enregistrer : la valeur actuelle si la personne ne peut pas la lire ou ne la change pas, la
+     * valeur reçue si elle est lisible, sinon 0. Sans session (tâche automatique, import), seule
+     * l'existence de l'objet est demandée.
+     *
+     * @param class-string $itemtype
+     */
+    public static function linkToSave(string $itemtype, int $posted, int $current): int
+    {
+        if ($posted === $current || self::isHidden($itemtype, $current)) {
+            return $current;
+        }
+        if (!EntityPerimeter::hasSession()) {
+            return self::linkExists($itemtype, $posted) ? $posted : 0;
+        }
+
+        return self::readableId($itemtype, $posted);
+    }
+
+    /**
+     * Nom d'un objet lié : vide sans objet, « non visible » si la personne ne peut pas le lire.
+     *
+     * @param class-string<CommonDBTM> $itemtype
+     */
+    public static function linkName(string $itemtype, int $id): string
+    {
+        if ($id <= 0) {
+            return '';
+        }
+        if (self::isHidden($itemtype, $id)) {
+            return $itemtype === Supplier::class
+                ? __('Supplier not visible', 'grcmanager') : __('Item not visible', 'grcmanager');
+        }
+
+        return (string) Dropdown::getDropdownName($itemtype::getTable(), $id);
+    }
+
+    /**
+     * Liste de choix d'un lien : montrée avec le droit de lire le type, sauf si l'objet déjà lié est
+     * caché (la liste native de GLPI affiche son nom sans contrôler les droits).
+     *
+     * @param class-string<CommonDBTM> $itemtype
+     */
+    public static function canChoose(string $itemtype, int $current): bool
+    {
+        return (bool) $itemtype::canView() && !self::isHidden($itemtype, $current);
+    }
+
+    /** @param class-string $itemtype */
+    private static function linkExists(string $itemtype, int $id): bool
+    {
+        $item = $id > 0 ? getItemForItemtype($itemtype) : false;
+
+        return $item instanceof CommonDBTM && $item->getFromDB($id);
     }
 
     /**

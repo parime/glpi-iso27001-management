@@ -24,5 +24,6 @@ What is missing is shown at the top of the entry. The list can be filtered and e
 export is logged. Control A.5.34 shows the state of the register, and the ISO/IEC 27701 card of the frameworks
 links to it.
 
-The retention period is set in **Setup > Plugins > GRC Manager**, box **Data disclosures: retention period**.
+The retention period is set in **Setup > Plugins > GRC Manager**, box
+**How long to keep the register of data disclosures**.
 Entries past this period are shown above the list: nothing is deleted without you.

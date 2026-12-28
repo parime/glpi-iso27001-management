@@ -257,11 +257,8 @@ msgid "People in charge of human oversight"
 msgstr "People in charge of human oversight"
 
 #, php-format
-msgid "The logs are kept for less than %d months: note the law that allows it in the reasons of the obligation."
-msgstr "The logs are kept for less than %d months: note the law that allows it in the reasons of the obligation."
-
-msgid "Reasons"
-msgstr "Reasons"
+msgid "The logs are kept for less than %d months: note the law that allows it in the justification of the obligation."
+msgstr "The logs are kept for less than %d months: note the law that allows it in the justification of the obligation."
 
 msgid "Expected for \"Done\" and \"Not applicable\": what was done or checked, by whom, or why the article does not concern you."
 msgstr "Expected for \"Done\" and \"Not applicable\": what was done or checked, by whom, or why the article does not concern you."

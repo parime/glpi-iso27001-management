@@ -157,7 +157,7 @@ msgid "Remove from the scope"
 msgstr "Aus dem Geltungsbereich entfernen"
 
 msgid "Requirements and scope"
-msgstr "Anforderungen und Geltungsbereich"
+msgstr "Anforderungen und Umfang"
 
 msgid "Review frequency (months)"
 msgstr "Überprüfungsintervall (Monate)"

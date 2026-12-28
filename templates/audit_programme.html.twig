@@ -46,7 +46,7 @@
             {% for key, count in {'done': p.covered, 'planned': p.planned, 'late': p.late, 'none': p.uncovered} %}
                <div class="col-6 col-md-3">
                   <div class="card card-sm"><div class="card-body d-flex align-items-center gap-3">
-                     <span class="avatar {{ states[key][0] }}"><i class="ti {{ states[key][1] }}"></i></span>
+                     <span class="avatar flex-shrink-0 {{ states[key][0] }}"><i class="ti {{ states[key][1] }}"></i></span>
                      <div><div class="fw-bold fs-3" id="grc-programme-{{ key }}">{{ count }}</div><div class="text-muted small">{{ states[key][2] }}</div></div>
                   </div></div>
                </div>

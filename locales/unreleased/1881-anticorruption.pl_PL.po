@@ -1,0 +1,387 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Corruption and influence peddling"
+msgstr "Korupcja i handel wpływami"
+
+msgid "ISO 37001: anti-corruption"
+msgstr "ISO 37001: przeciwdziałanie korupcji"
+
+msgid "Anti-bribery management system: requirements assessed with their evidence, typical corruption risks, integrity questionnaire for third parties."
+msgstr "System zarządzania działaniami antykorupcyjnymi: wymagania ocenione wraz z dowodem, typowe ryzyka korupcji, kwestionariusz uczciwości stron trzecich."
+
+msgid "Sapin II law: anti-corruption measures (France)"
+msgstr "Ustawa Sapin II: środki antykorupcyjne (Francja)"
+
+msgid "The eight measures of article 17 of the French law of 9 December 2016, with their evidence. It is up to you to decide whether the law applies."
+msgstr "Osiem środków z artykułu 17 francuskiej ustawy z 9 grudnia 2016 r. wraz z dowodami. To Państwo decydują, czy ustawa ma zastosowanie."
+
+msgid "The integrity questionnaire could not be created."
+msgstr "Nie udało się utworzyć kwestionariusza uczciwości."
+
+msgid "Integrity questionnaire created: review its questions before use."
+msgstr "Utworzono kwestionariusz uczciwości: przed użyciem należy sprawdzić pytania."
+
+msgid "Typical corruption risks added to the risk register"
+msgstr "Typowe ryzyka korupcji dodane do rejestru ryzyk"
+
+msgid "Integrity questionnaire for third parties"
+msgstr "Kwestionariusz uczciwości stron trzecich"
+
+msgid "Integrity of a third party (anti-corruption)"
+msgstr "Uczciwość strony trzeciej (przeciwdziałanie korupcji)"
+
+msgid "Starting point written by GRC Manager, to adapt to your risks. The score never decides for you: a person examines the answers and concludes."
+msgstr "Punkt wyjścia przygotowany przez GRC Manager, do dostosowania do własnych ryzyk. Wynik nigdy nie decyduje za Państwa: odpowiedzi analizuje i ocenia człowiek."
+
+msgid "Do you have a code of conduct or an anti-corruption policy known to your staff?"
+msgstr "Czy mają Państwo kodeks postępowania lub politykę antykorupcyjną znaną pracownikom?"
+
+msgid "Can you name the people who ultimately own or control your company?"
+msgstr "Czy mogą Państwo wskazać osoby, które ostatecznie są właścicielami firmy lub ją kontrolują?"
+
+msgid "In the last five years, has your company or one of its managers been sanctioned for corruption, influence peddling or fraud?"
+msgstr "Czy w ciągu ostatnich pięciu lat firma lub członek jej kierownictwa zostali ukarani za korupcję, handel wpływami lub oszustwo?"
+
+msgid "Is a public official, or someone close to one, among your owners or managers?"
+msgstr "Czy wśród właścicieli lub kierownictwa jest funkcjonariusz publiczny lub osoba mu bliska?"
+
+msgid "Will you use an agent, an intermediary or a subcontractor for our contract?"
+msgstr "Czy przy realizacji naszej umowy skorzystają Państwo z agenta, pośrednika lub podwykonawcy?"
+
+msgid "Do you train the staff most exposed to corruption risks?"
+msgstr "Czy szkolą Państwo pracowników najbardziej narażonych na ryzyko korupcji?"
+
+msgid "Can your staff report a concern in confidence, without fear of retaliation?"
+msgstr "Czy pracownicy mogą poufnie zgłosić wątpliwości bez obawy przed odwetem?"
+
+msgid "Will all payments go to an account in the name of your company, in the country where it is established or where the work is done?"
+msgstr "Czy wszystkie płatności trafią na rachunek firmy w kraju, w którym ma ona siedzibę lub w którym wykonywana jest praca?"
+
+msgid "Do you accept an anti-corruption clause that allows the contract to be ended?"
+msgstr "Czy akceptują Państwo klauzulę antykorupcyjną umożliwiającą rozwiązanie umowy?"
+
+msgid "Shows how far the organisation meets ISO 37001 (fight against bribery): each requirement in short, in our own words, with its status, its evidence and the screen of GRC Manager that helps answer it."
+msgstr "Pokazuje, w jakim stopniu organizacja spełnia ISO 37001 (walka z korupcją): każde wymaganie w skrócie, naszymi słowami, wraz ze statusem, dowodem i ekranem GRC Manager, który pomaga na nie odpowiedzieć."
+
+msgid "Start with the bribery risks (4.5), then click Assess on each requirement: choose its status, write what is done and attach the evidence. Never write the name of a person who reported something, nor the facts of a case."
+msgstr "Zacznij od ryzyk korupcji (4.5), a następnie przy każdym wymaganiu kliknij Oceń: wybierz status, opisz, co jest robione, i dołącz dowód. Nigdy nie wpisuj nazwiska osoby zgłaszającej ani faktów dotyczących sprawy."
+
+msgid "ISO 37001:2025, clauses 4 to 10 (numbers only)"
+msgstr "ISO 37001:2025, rozdziały 4 do 10 (tylko numery)"
+
+msgid "Helps follow the eight anti-corruption measures of article 17 of the French Sapin II law and keep their evidence. GRC Manager does not say whether the law applies to you or whether you comply with it."
+msgstr "Pomaga śledzić osiem środków antykorupcyjnych z artykułu 17 francuskiej ustawy Sapin II i przechowywać dowody. GRC Manager nie mówi, czy ustawa Państwa dotyczy ani czy jest przestrzegana."
+
+msgid "Have the person in charge conclude whether the law applies and write it down in the obligations register. Then assess each measure, starting with the risk map, on which the others rest. Never write the name of a person who reported something, nor the facts of a case."
+msgstr "Osoba odpowiedzialna powinna rozstrzygnąć, czy ustawa ma zastosowanie, i zapisać to w rejestrze obowiązków. Następnie oceń każdy środek, zaczynając od mapy ryzyk, na której opierają się pozostałe. Nigdy nie wpisuj nazwiska osoby zgłaszającej ani faktów dotyczących sprawy."
+
+msgid "French law 2016-1691 of 9 December 2016, article 17; guidelines of the French Anti-Corruption Agency (AFA)"
+msgstr "Francuska ustawa 2016-1691 z 9 grudnia 2016 r., artykuł 17; zalecenia Francuskiej Agencji Antykorupcyjnej (AFA)"
+
+msgid "ISO 37001 compliance rate (%)"
+msgstr "Wskaźnik zgodności z ISO 37001 (%)"
+
+msgid "Sapin II measures: progress according to your assessment (%)"
+msgstr "Środki Sapin II: postęp według własnej oceny (%)"
+
+msgid "ISO 37001 requirements"
+msgstr "Wymagania ISO 37001"
+
+msgid "Know the internal and external issues that expose the organisation to bribery"
+msgstr "Znać czynniki wewnętrzne i zewnętrzne narażające organizację na korupcję"
+
+msgid "Know the interested parties and what they expect in the fight against bribery"
+msgstr "Znać strony zainteresowane i ich oczekiwania w walce z korupcją"
+
+msgid "Set the boundaries of the anti-bribery management system: entities, activities, sites"
+msgstr "Określić granice systemu zarządzania działaniami antykorupcyjnymi: jednostki, działalność, lokalizacje"
+
+msgid "Set up, run and keep improving the anti-bribery management system"
+msgstr "Wdrożyć, prowadzić i stale doskonalić system zarządzania działaniami antykorupcyjnymi"
+
+msgid "Assess the bribery risks, rank them and review them regularly"
+msgstr "Oceniać ryzyka korupcji, ustalać ich priorytety i regularnie je przeglądać"
+
+msgid "The governing body approves the policy and oversees the system"
+msgstr "Organ zarządzający zatwierdza politykę i nadzoruje system"
+
+msgid "Top management carries the system and gives it the means it needs"
+msgstr "Najwyższe kierownictwo wspiera system i zapewnia mu potrzebne środki"
+
+msgid "Build a culture that rejects bribery, starting with the example set by managers"
+msgstr "Budować kulturę odrzucającą korupcję, począwszy od przykładu kierowników"
+
+msgid "Write, approve and share a policy that forbids bribery"
+msgstr "Opracować, zatwierdzić i rozpowszechnić politykę zakazującą korupcji"
+
+msgid "Say who answers for what, at every level"
+msgstr "Określić, kto za co odpowiada na każdym szczeblu"
+
+msgid "Appoint an anti-bribery function with competence, independence and direct access to management"
+msgstr "Wyznaczyć funkcję antykorupcyjną: kompetentną, niezależną i z bezpośrednim dostępem do kierownictwa"
+
+msgid "Frame delegated decisions where the bribery risk is not low, and avoid conflicts of interest"
+msgstr "Uregulować decyzje delegowane, gdy ryzyko korupcji nie jest niskie, i unikać konfliktów interesów"
+
+msgid "Plan how to handle bribery risks and opportunities, and check that the actions work"
+msgstr "Zaplanować postępowanie z ryzykami korupcji i szansami oraz sprawdzać skuteczność działań"
+
+msgid "Set anti-bribery objectives and plan how to reach them"
+msgstr "Ustalić cele antykorupcyjne i zaplanować ich osiągnięcie"
+
+msgid "Prepare changes to the anti-bribery system instead of undergoing them"
+msgstr "Przygotowywać zmiany w systemie antykorupcyjnym, zamiast im ulegać"
+
+msgid "Provide the people, budget and tools the anti-bribery system needs"
+msgstr "Zapewnić ludzi, budżet i narzędzia potrzebne systemowi antykorupcyjnemu"
+
+msgid "Make sure the people who influence the anti-bribery results are competent"
+msgstr "Zapewnić kompetencje osób wpływających na wyniki działań antykorupcyjnych"
+
+msgid "Take bribery risk into account when hiring, moving, rewarding and disciplining staff"
+msgstr "Uwzględniać ryzyko korupcji przy zatrudnianiu, przenoszeniu, nagradzaniu i karaniu pracowników"
+
+msgid "Make staff aware of the policy, of their role and of how to report a concern"
+msgstr "Uświadamiać pracownikom politykę, ich rolę i sposób zgłaszania wątpliwości"
+
+msgid "Train staff according to the bribery risks of their job"
+msgstr "Szkolić pracowników odpowiednio do ryzyk korupcji na ich stanowisku"
+
+msgid "Train or inform the business partners who present a bribery risk"
+msgstr "Szkolić lub informować partnerów biznesowych stwarzających ryzyko korupcji"
+
+msgid "Plan the awareness and training actions, keep records and update them"
+msgstr "Planować działania uświadamiające i szkolenia, dokumentować je i aktualizować"
+
+msgid "Decide what to communicate about the fight against bribery, to whom, when and how"
+msgstr "Zdecydować, co komunikować o walce z korupcją, komu, kiedy i jak"
+
+msgid "Keep the documents the anti-bribery system needs"
+msgstr "Prowadzić dokumenty potrzebne systemowi antykorupcyjnemu"
+
+msgid "Identify, review and approve the anti-bribery documents"
+msgstr "Identyfikować, przeglądać i zatwierdzać dokumenty antykorupcyjne"
+
+msgid "Control the anti-bribery documents: access, versions, retention"
+msgstr "Nadzorować dokumenty antykorupcyjne: dostęp, wersje, przechowywanie"
+
+msgid "Run the activities exposed to bribery under set criteria, including outsourced ones"
+msgstr "Prowadzić działalność narażoną na korupcję według ustalonych kryteriów, także zlecaną na zewnątrz"
+
+msgid "Look closely at the transactions, partners and positions whose bribery risk is not low"
+msgstr "Dokładnie badać transakcje, partnerów i stanowiska, których ryzyko korupcji nie jest niskie"
+
+msgid "Put financial controls in place: separate duties, approvals, traceable payments"
+msgstr "Wprowadzić kontrole finansowe: rozdział obowiązków, zatwierdzanie, identyfikowalne płatności"
+
+msgid "Put controls in place in purchasing, sales, human resources and other sensitive processes"
+msgstr "Wprowadzić kontrole w zakupach, sprzedaży, kadrach i innych wrażliwych procesach"
+
+msgid "Ask controlled entities and business partners for controls in keeping with their risk"
+msgstr "Wymagać od jednostek kontrolowanych i partnerów kontroli odpowiednich do ich ryzyka"
+
+msgid "Get anti-bribery commitments from the partners who present a risk"
+msgstr "Uzyskać zobowiązania antykorupcyjne od partnerów stwarzających ryzyko"
+
+msgid "Set rules on gifts, hospitality, donations and similar benefits"
+msgstr "Ustalić zasady dotyczące prezentów, gościnności, darowizn i podobnych korzyści"
+
+msgid "Decide what to do when the controls of a partner or project are not enough: change, suspend, stop"
+msgstr "Zdecydować, co robić, gdy kontrole partnera lub projektu nie wystarczają: zmienić, zawiesić, przerwać"
+
+msgid "Let people report a suspicion in good faith, in confidence and without retaliation"
+msgstr "Umożliwić zgłaszanie podejrzeń w dobrej wierze, poufnie i bez odwetu"
+
+msgid "Investigate suspicions with independent people and take the measures needed"
+msgstr "Badać podejrzenia z udziałem niezależnych osób i podejmować potrzebne działania"
+
+msgid "Monitor and measure how well the anti-bribery system works"
+msgstr "Monitorować i mierzyć skuteczność systemu antykorupcyjnego"
+
+msgid "Audit the anti-bribery system at planned intervals"
+msgstr "Audytować system antykorupcyjny w zaplanowanych odstępach czasu"
+
+msgid "Plan the anti-bribery audits: frequency, methods, responsibilities"
+msgstr "Planować audyty antykorupcyjne: częstotliwość, metody, odpowiedzialność"
+
+msgid "Adapt the audits to the risk and look for signs of bribery and weak controls"
+msgstr "Dostosować audyty do ryzyka i szukać oznak korupcji oraz słabych kontroli"
+
+msgid "Entrust the audits to people who do not audit their own work"
+msgstr "Powierzać audyty osobom, które nie kontrolują własnej pracy"
+
+msgid "Top management and the governing body review the anti-bribery system at planned intervals"
+msgstr "Kierownictwo i organ zarządzający przeglądają system antykorupcyjny w zaplanowanych odstępach"
+
+msgid "Prepare the anti-bribery review: past actions, changes, risks, audits, reports"
+msgstr "Przygotować przegląd antykorupcyjny: wcześniejsze działania, zmiany, ryzyka, audyty, zgłoszenia"
+
+msgid "Record the decisions of the anti-bribery review and follow them up"
+msgstr "Zapisywać decyzje z przeglądu antykorupcyjnego i śledzić ich realizację"
+
+msgid "The anti-bribery function checks that the system is suitable and applied, and reports on it"
+msgstr "Funkcja antykorupcyjna sprawdza, czy system jest odpowiedni i stosowany, i składa sprawozdanie"
+
+msgid "Keep improving the anti-bribery system"
+msgstr "Stale doskonalić system antykorupcyjny"
+
+msgid "Handle anti-bribery nonconformities: correct, find the cause, prevent recurrence"
+msgstr "Obsługiwać niezgodności antykorupcyjne: korygować, znaleźć przyczynę, zapobiec powtórzeniu"
+
+msgid "Anti-corruption"
+msgstr "Przeciwdziałanie korupcji"
+
+msgid "Corruption through an agent or intermediary"
+msgstr "Korupcja za pośrednictwem agenta lub pośrednika"
+
+msgid "An agent, consultant or reseller is paid to win a contract or obtain an authorisation, without anyone knowing exactly what the money is for."
+msgstr "Agent, konsultant lub sprzedawca otrzymuje zapłatę za zdobycie kontraktu lub zezwolenia, a nikt nie wie dokładnie, na co idą pieniądze."
+
+msgid "Part of the commission is passed on to a decision-maker, and the organisation answers for it."
+msgstr "Część prowizji trafia do osoby decyzyjnej, a organizacja ponosi za to odpowiedzialność."
+
+msgid "Does every intermediary have a written contract, a real service and a justified price?"
+msgstr "Czy każdy pośrednik ma pisemną umowę, świadczy rzeczywistą usługę i ma uzasadnioną cenę?"
+
+msgid "Is their integrity assessed before signing, then regularly?"
+msgstr "Czy ich uczciwość jest oceniana przed podpisaniem umowy, a potem regularnie?"
+
+msgid "Favouritism or kickbacks in purchasing"
+msgstr "Faworyzowanie lub łapówki w zakupach"
+
+msgid "One person alone chooses the supplier, approves the order and accepts the service."
+msgstr "Jedna osoba wybiera dostawcę, zatwierdza zamówienie i odbiera usługę."
+
+msgid "Supplier chosen in exchange for a benefit, inflated prices, fictitious services."
+msgstr "Wybór dostawcy w zamian za korzyść, zawyżone ceny, fikcyjne usługi."
+
+msgid "Do at least two people take part in the choice and the approval?"
+msgstr "Czy w wyborze i zatwierdzaniu uczestniczą co najmniej dwie osoby?"
+
+msgid "Are purchases without competition listed and justified?"
+msgstr "Czy zakupy bez konkurencji są wykazywane i uzasadniane?"
+
+msgid "Gifts, hospitality or donations that influence a decision"
+msgstr "Prezenty, gościnność lub darowizny wpływające na decyzję"
+
+msgid "Gifts, meals, trips, sponsorship or donations are given or received without a rule or a trace."
+msgstr "Prezenty, posiłki, wyjazdy, sponsoring lub darowizny są wręczane albo przyjmowane bez zasad i bez śladu."
+
+msgid "A decision is bought, or seems to be, and the reputation of the organisation suffers."
+msgstr "Decyzja zostaje kupiona lub tak to wygląda, a reputacja organizacji na tym cierpi."
+
+msgid "Is there a rule with a threshold and an approval, known to everyone?"
+msgstr "Czy istnieje znana wszystkim zasada z progiem i zatwierdzaniem?"
+
+msgid "Are gifts and invitations given and received recorded?"
+msgstr "Czy wręczone i otrzymane prezenty oraz zaproszenia są rejestrowane?"
+
+msgid "Undue payment asked by a public official"
+msgstr "Nienależna zapłata żądana przez funkcjonariusza publicznego"
+
+msgid "Permits, customs, inspections or public contracts depend on officials, in France or abroad."
+msgstr "Pozwolenia, cło, kontrole lub zamówienia publiczne zależą od urzędników we Francji lub za granicą."
+
+msgid "A payment is asked to obtain or speed up a decision that is due."
+msgstr "Żąda się zapłaty za uzyskanie lub przyspieszenie należnej decyzji."
+
+msgid "Do exposed staff know how to refuse, and whom to tell?"
+msgstr "Czy narażeni pracownicy wiedzą, jak odmówić i komu to zgłosić?"
+
+msgid "Are the contacts with officials and the related expenses traced?"
+msgstr "Czy kontakty z urzędnikami i związane z nimi wydatki są dokumentowane?"
+
+msgid "Payments hidden in the accounts"
+msgstr "Płatności ukryte w księgach"
+
+msgid "Unusual entries, cash payments or expenses without supporting documents are not checked."
+msgstr "Nietypowe zapisy, płatności gotówkowe lub wydatki bez dokumentów nie są sprawdzane."
+
+msgid "The books hide the payment of a bribe, and nobody notices."
+msgstr "Księgi ukrywają wypłatę łapówki i nikt tego nie zauważa."
+
+msgid "Are sensitive entries checked by someone other than the person who records them?"
+msgstr "Czy wrażliwe zapisy sprawdza inna osoba niż ta, która je wprowadza?"
+
+msgid "Is every payment backed by a document and made to the account of the real supplier?"
+msgstr "Czy każda płatność ma dokument i trafia na konto rzeczywistego dostawcy?"
+
+msgid "Sapin II measures"
+msgstr "Środki Sapin II"
+
+msgid "Prevention and detection measures (article 17, II)"
+msgstr "Środki zapobiegania i wykrywania (artykuł 17, II)"
+
+msgid "Short summaries written by GRC Manager: only the text of the law counts. The rate sums up the answers entered here. It does not say that the law applies to you, nor that you comply with it. The related references are indicative."
+msgstr "Krótkie streszczenia przygotowane przez GRC Manager: liczy się tylko tekst ustawy. Wskaźnik podsumowuje wpisane tu odpowiedzi. Nie oznacza, że ustawa Państwa dotyczy ani że jest przestrzegana. Powiązania są orientacyjne."
+
+msgid "Status chosen by the person who assesses, not by GRC Manager. \"Not applicable\" must be justified below."
+msgstr "Status wybiera osoba oceniająca, a nie GRC Manager. „Nie dotyczy” należy uzasadnić poniżej."
+
+msgid "Have a code of conduct, in the internal rules, that defines and illustrates the behaviours to ban"
+msgstr "Mieć w regulaminie wewnętrznym kodeks postępowania, który definiuje i ilustruje zakazane zachowania"
+
+msgid "Have an internal channel that collects reports of conduct contrary to the code"
+msgstr "Mieć wewnętrzny kanał zgłaszania zachowań sprzecznych z kodeksem"
+
+msgid "Map the corruption risks, rank them by activity and region, and keep the map up to date"
+msgstr "Sporządzić mapę ryzyk korupcji, uszeregować je według działalności i regionu oraz aktualizować mapę"
+
+msgid "Assess customers, first-tier suppliers and intermediaries in the light of the risk map"
+msgstr "Oceniać klientów, dostawców pierwszego rzędu i pośredników w świetle mapy ryzyk"
+
+msgid "Have accounting controls, internal or external, that keep the books from hiding corruption"
+msgstr "Mieć wewnętrzne lub zewnętrzne kontrole księgowe, które nie pozwalają ukryć korupcji w księgach"
+
+msgid "Train managers and the staff most exposed to corruption risks"
+msgstr "Szkolić kierowników i pracowników najbardziej narażonych na ryzyko korupcji"
+
+msgid "Have disciplinary rules that allow a breach of the code of conduct to be sanctioned"
+msgstr "Mieć zasady dyscyplinarne pozwalające karać naruszenia kodeksu postępowania"
+
+msgid "Check and assess internally the measures put in place"
+msgstr "Wewnętrznie kontrolować i oceniać wdrożone środki"
+
+msgid "Anti-corruption, ISO 37001 and Sapin II law (assessments)"
+msgstr "Przeciwdziałanie korupcji, ISO 37001 i ustawa Sapin II (oceny)"
+
+msgid "Does article 17 apply to you?"
+msgstr "Czy artykuł 17 Państwa dotyczy?"
+
+msgid "The law targets the managers of companies and of public industrial and commercial bodies which meet all these criteria, alone or through their group:"
+msgstr "Ustawa dotyczy kierujących spółkami oraz publicznymi podmiotami przemysłowymi i handlowymi, które samodzielnie lub w ramach grupy spełniają wszystkie te kryteria:"
+
+msgid "the company, or the parent company of its group, has its registered office in France;"
+msgstr "spółka lub spółka dominująca jej grupy ma siedzibę we Francji;"
+
+msgid "at least %d employees;"
+msgstr "co najmniej %d pracowników;"
+
+msgid "more than %d million euros of turnover (consolidated turnover for a group)."
+msgstr "ponad %d mln euro obrotu (w przypadku grupy obrót skonsolidowany)."
+
+msgid "Since 15 June 2025, it also targets the managers of operators of certain port facilities (Transport Code, article L. 5332-16, 2°), with no size criterion."
+msgstr "Od 15 czerwca 2025 r. dotyczy także kierujących operatorami niektórych obiektów portowych (francuski kodeks transportu, artykuł L. 5332-16, 2°), bez kryterium wielkości."
+
+msgid "GRC Manager does not conclude for you. The person in charge decides, with legal advice if needed, and writes the conclusion and its reasons in the obligations register."
+msgstr "GRC Manager nie rozstrzyga za Państwa. Decyduje osoba odpowiedzialna, w razie potrzeby z poradą prawną, i zapisuje wniosek wraz z uzasadnieniem w rejestrze obowiązków."
+
+msgid "Companies concerned (AFA)"
+msgstr "Przedsiębiorstwa objęte ustawą (AFA)"
+
+msgid "AFA guidelines (not binding)"
+msgstr "Zalecenia AFA (niewiążące)"
+
+msgid "Your registers"
+msgstr "Państwa rejestry"
+
+msgid "Work in the existing registers. To count a policy, an obligation, an audit, a nonconformity or a management review here, tick this standard in its Standards tab."
+msgstr "Pracuj w istniejących rejestrach. Aby policzyć tu politykę, obowiązek, audyt, niezgodność lub przegląd zarządzania, zaznacz tę normę w zakładce Normy danego obiektu."
+
+msgid "Create the integrity questionnaire for third parties"
+msgstr "Utwórz kwestionariusz uczciwości stron trzecich"
+
+msgid "Text of the law"
+msgstr "Tekst ustawy"

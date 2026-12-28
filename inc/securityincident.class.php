@@ -18,6 +18,7 @@
 use Glpi\ContentTemplates\Parameters\CommonITILObjectParameters;
 use GlpiPlugin\Grcmanager\AiActIncident;
 use GlpiPlugin\Grcmanager\Compat\Base\SecurityIncidentBase;
+use GlpiPlugin\Grcmanager\Services\Incident\IncidentCopy;
 use GlpiPlugin\Grcmanager\Services\Incident\IncidentPhases;
 use GlpiPlugin\Grcmanager\Services\Incident\AiActReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig;
@@ -67,6 +68,12 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 {
     /** Issue #1906 : objet créé depuis un signalement, jamais envoyé au canal d'équipe à sa création. */
     public bool $channelRestricted = false;
+
+    /** Issue #1947 : incident en cours de copie, posé par clone() et lu par prepareInputForClone(). */
+    private static ?self $copySource = null;
+
+    /** Issue #1947 : numéro de l'original quand cet objet est la copie que GLPI est en train de créer. */
+    private int $copiedFrom = 0;
 
     public const USERLINKCLASS = PluginGrcmanagerSecurityIncident_User::class;
     public const GROUPLINKCLASS = PluginGrcmanagerSecurityIncident_Group::class;
@@ -614,6 +621,17 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 
     public function post_addItem()
     {
+        // Issue #876 : l'original est noté au journal d'audit, pour qu'une copie garde sa provenance
+        // (RestrictedOrigin). Issue #1947 : avant toute notification, et avant que GLPI ne copie le
+        // technicien attribué, ce qui passe la copie « En cours » ; post_clone() vient trop tard.
+        if ($this->copiedFrom > 0) {
+            $id = (int) $this->getID();
+            \GlpiPlugin\Grcmanager\AuditLog::record('create', self::class, $id, $id, 'success', [
+                \GlpiPlugin\Grcmanager\RestrictedOrigin::CLONED_FROM => $this->copiedFrom,
+            ]);
+            $this->copiedFrom = 0;
+        }
+
         parent::post_addItem();
 
         // Issue #372 : référence lisible, attribuée une fois pour toutes.
@@ -625,16 +643,58 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     }
 
     /**
-     * Issue #876 : copie par l'action « Dupliquer » de GLPI : l'original est noté au journal d'audit, pour
-     * qu'une copie garde la provenance de son original (McpAlertOrigin).
+     * Issue #1947 : GLPI ne dit pas à la copie de quel incident elle vient avant post_clone(). L'original est
+     * porté par la classe le temps de la copie, jamais lu dans les données reçues, qu'un appel peut forger.
+     *
+     * @param array<string, mixed> $override_input
+     * @param bool $history
+     * @param bool $clone_as_template
+     * @param bool $clean_mapper
+     * @return false|int
+     */
+    public function clone(
+        array $override_input = [],
+        bool $history = true,
+        bool $clone_as_template = false,
+        bool $clean_mapper = true
+    ) {
+        $previous = self::$copySource;
+        self::$copySource = $this;
+        try {
+            return parent::clone($override_input, $history, $clone_as_template, $clean_mapper);
+        } finally {
+            self::$copySource = $previous;
+        }
+    }
+
+    /**
+     * Issue #1947 : une copie est un nouvel incident ouvert, avec sa propre référence (post_addItem()).
+     */
+    public function prepareInputForClone($input)
+    {
+        $this->copiedFrom = self::$copySource !== null ? (int) self::$copySource->getID() : 0;
+
+        return IncidentCopy::prepare(parent::prepareInputForClone($input));
+    }
+
+    /**
+     * Issue #1947 : CommonITILObject::post_clone() réécrit en base le statut et le dernier intervenant de
+     * l'original ; ceux de la copie sont remis (« Nouveau », ou « En cours » si un technicien est attribué).
      */
     public function post_clone($source, $history)
     {
-        parent::post_clone($source, $history);
+        global $DB;
+
         $id = (int) $this->getID();
-        \GlpiPlugin\Grcmanager\AuditLog::record('create', self::class, $id, $id, 'success', [
-            \GlpiPlugin\Grcmanager\McpAlertOrigin::CLONED_FROM => (int) $source->getID(),
-        ]);
+        $own = $DB->request([
+            'SELECT' => ['status', 'users_id_lastupdater'],
+            'FROM'   => self::getTable(),
+            'WHERE'  => ['id' => $id],
+        ])->current();
+        parent::post_clone($source, $history);
+        if (is_array($own)) {
+            $DB->update(self::getTable(), $own, ['id' => $id]);
+        }
     }
 
     public function post_updateItem($history = true)

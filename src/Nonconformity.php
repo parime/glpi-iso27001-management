@@ -63,6 +63,9 @@ class Nonconformity extends NonconformityBase
     /** Issue #1906 : rattachée à une norme juste après sa création, donc sans titre dans le canal d'équipe. */
     public bool $channelRestricted = false;
 
+    /** Issue #1947 : jamais envoyée au canal d'équipe à sa création, son lien d'origine étant écrit après. */
+    public bool $channelExcluded = false;
+
     public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     /**

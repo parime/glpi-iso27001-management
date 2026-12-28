@@ -15,7 +15,7 @@ msgid "A member of senior management. Must be able to open this page."
 msgstr "Ein Mitglied der Geschäftsleitung. Muss diese Seite öffnen können."
 
 msgid "Add a requirement"
-msgstr "Anforderung hinzufügen"
+msgstr "Eine Anforderung hinzufügen"
 
 msgid "Analyses"
 msgstr "Analysen"

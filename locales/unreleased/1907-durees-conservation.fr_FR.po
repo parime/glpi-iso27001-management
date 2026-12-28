@@ -40,9 +40,6 @@ msgstr "Combien de temps chaque catégorie de données est conservée et pourquo
 msgid "Shows how long each category of personal data is kept, the text that justifies it, and the GLPI data past this period: closed tickets, disabled accounts, documents of a heading."
 msgstr "Montre combien de temps chaque catégorie de données personnelles est conservée, le texte qui le justifie, et les données GLPI au-delà de cette durée : tickets clos, comptes désactivés, documents d'une rubrique."
 
-msgid "Set and validate the periods in the plugin configuration, link them to the processing activities, then open the list of each line. Record an exception for the data you must keep longer. This page is read-only: it never deletes or anonymizes GLPI data."
-msgstr "Fixez et validez les durées dans la configuration du plugin, reliez-les aux traitements, puis ouvrez la liste de chaque ligne. Enregistrez une exception pour les données à garder plus longtemps. Cette page est en lecture seule : elle ne supprime et n'anonymise jamais les données de GLPI."
-
 msgid "GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34"
 msgstr "RGPD, article 5.1.e ; ISO/IEC 27001, mesure A.5.34"
 
@@ -255,8 +252,8 @@ msgstr "Voir les données à échéance"
 msgid "Kept outside GLPI"
 msgstr "Conservées hors de GLPI"
 
-msgid "GDPR: retention schedule"
-msgstr "RGPD : référentiel des durées de conservation"
+msgid "GDPR: how long to keep each category of personal data"
+msgstr "RGPD : durée de conservation de chaque catégorie de données personnelles"
 
 msgid "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
 msgstr "Une ligne par catégorie de données personnelles : combien de temps elle est conservée, à partir de quand, et le texte qui le justifie. Le jeu de départ est une base à valider et à adapter, pas un avis juridique. Il cite des sources officielles ; les lignes sans durée vérifiée restent à fixer."
@@ -284,9 +281,6 @@ msgstr "Par exemple : départ du salarié"
 
 msgid "No upper limit. Empty: to be set."
 msgstr "Sans plafond. Vide : à fixer."
-
-msgid "Written for information: the plugin carries out nothing."
-msgstr "Écrit pour information : le plugin n'exécute rien."
 
 msgid "Law, framework (Qualiopi, labour code...) or internal policy that justifies the period."
 msgstr "Loi, référentiel (Qualiopi, code du travail...) ou politique interne qui justifie la durée."
@@ -322,7 +316,7 @@ msgid "(ended)"
 msgstr "(terminée)"
 
 msgid "Until %s"
-msgstr "Jusqu'au %s"
+msgstr "Jusqu’au %s"
 
 msgid "Set the periods"
 msgstr "Régler les durées"
@@ -332,9 +326,6 @@ msgstr "Aucune durée de conservation pour l'instant. Ajoutez-les dans la config
 
 msgid "At the end: %s"
 msgstr "À l'échéance : %s"
-
-msgid "This list is for information only: the plugin does not delete or anonymize anything. Only the items you can read in your entities are listed."
-msgstr "Cette liste est donnée pour information : le plugin ne supprime et n'anonymise rien. Seuls les éléments que vous pouvez lire dans vos entités sont listés."
 
 msgid "Exception for %s"
 msgstr "Exception pour %s"

@@ -210,7 +210,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
             return null;
         }
         $item = getItemForItemtype($itemtype);
-        if (!$item instanceof CommonDBTM || !$item->getFromDB($itemsId) || !$item->canViewItem()) {
+        if (!$item instanceof CommonDBTM || !$item->can($itemsId, READ)) {
             return null;
         }
 

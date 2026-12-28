@@ -150,8 +150,8 @@ msgstr "Damage: what the attacker obtains"
 msgid "Data altered"
 msgstr "Data altered"
 
-msgid "Data disclosed"
-msgstr "Data disclosed"
+msgid "Data exposed"
+msgstr "Data exposed"
 
 msgid "Description of the method"
 msgstr "Description of the method"

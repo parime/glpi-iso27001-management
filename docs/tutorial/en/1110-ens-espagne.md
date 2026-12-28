@@ -10,9 +10,9 @@ text stays in the Spanish official gazette (BOE), free to read.
    each dimension according to how serious an incident would be, and save. The highest level gives the
    category of the system: BÁSICA, MEDIA or ALTA. Leave a dimension that is not at stake on **Not
    affected**. For two systems with different levels, use two entities.
-3. Open **Regulations > ENS (Spain)**. Unfold a family, choose the status of each measure, tick the
-   reinforcements in place (R1, R2...), then click **Save all the measures**. Brackets, for example
-   [R1 / R2], mean that one reinforcement is enough.
+3. Open **Regulations > National guides > ENS (Spain)**. Unfold a family, choose the status of each
+   measure, tick the reinforcements in place (R1, R2...), then click **Save all the measures**. Brackets,
+   for example [R1 / R2], mean that one reinforcement is enough.
 4. Click the number of a measure to name an owner, set a due date and attach the evidence (**Documents**
    tab). If you do it another way, describe the **compensatory measure**.
 5. The **Statement of applicability (PDF)** button produces the document that the security officer signs

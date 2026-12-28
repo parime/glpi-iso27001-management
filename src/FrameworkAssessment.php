@@ -93,6 +93,12 @@ class FrameworkAssessment extends CommonGLPI
         return (bool) Session::haveRight(self::RIGHTNAME, READ);
     }
 
+    /** Onglet replié de la rubrique « Réglementations » : nom court, la barre tient sur une ligne. */
+    public static function tabGroup(): string
+    {
+        return __('Assessments', 'grcmanager');
+    }
+
     public static function getMenuContent()
     {
         if (!self::canView()) {
@@ -249,16 +255,22 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($dl125);
         }
 
-        // Issue #1872 : registre BSI C5, évalué sur ses propres critères.
-        $c5Documents = self::documentValidities(C5Requirement::class);
-        $c5 = C5Requirement::assessmentMeasures(
-            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($c5Documents[$id] ?? [], $today)
-        );
-        if ($c5 !== null) {
-            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::BSI_C5]] = [
-                'key'   => FrameworkSelection::BSI_C5,
-                'basis' => self::BASIS_OWN,
-            ] + FrameworkAssessmentRules::assessMeasures($c5);
+        // Registres nationaux évalués sur leurs propres fiches : BSI C5 (#1872), Cyber Essentials (#1884).
+        $registers = [
+            FrameworkSelection::BSI_C5           => C5Requirement::class,
+            FrameworkSelection::CYBER_ESSENTIALS => CeRequirement::class,
+        ];
+        foreach ($registers as $registerKey => $register) {
+            $validities = self::documentValidities($register);
+            $measures = $register::assessmentMeasures(
+                static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($validities[$id] ?? [], $today)
+            );
+            if ($measures !== null) {
+                $builtin[FrameworkSelection::FRAMEWORKS[$registerKey]] = [
+                    'key'   => $registerKey,
+                    'basis' => self::BASIS_OWN,
+                ] + FrameworkAssessmentRules::assessMeasures($measures);
+            }
         }
 
         // Issue #1870 : registre TISAX / VDA ISA, évalué sur ses propres questions.
@@ -363,6 +375,12 @@ class FrameworkAssessment extends CommonGLPI
                 'key'   => FrameworkSelection::EN18031,
                 'basis' => self::BASIS_OWN,
             ] + FrameworkAssessmentRules::assessMeasures($red);
+        }
+
+        // Issue #1885 : registres du SP 800-53 et du CMMC, évalués par entité.
+        foreach (UsFederalFrameworks::measures() as $key => $measures) {
+            $builtin[FrameworkSelection::FRAMEWORKS[$key]] = ['key' => $key, 'basis' => self::BASIS_OWN]
+                + FrameworkAssessmentRules::assessMeasures($measures);
         }
 
         return $builtin + $custom;
@@ -696,6 +714,9 @@ class FrameworkAssessment extends CommonGLPI
         if ($key === FrameworkSelection::ISO27035) {
             return Iso27035Requirement::getSearchURL();
         }
+        if ($key === FrameworkSelection::CYBER_ESSENTIALS) {
+            return CeRequirement::getSearchURL();
+        }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();
         }
@@ -710,6 +731,10 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::EN18031) {
             return RedAssessment::url();
+        }
+        $register = UsFederalFrameworks::registerUrl($key);
+        if ($register !== null) {
+            return $register;
         }
         // Référentiel intégré : sa carte sur la page Référentiels (catalogue et correspondance).
         $cards = [

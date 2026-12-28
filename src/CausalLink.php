@@ -220,7 +220,7 @@ class CausalLink extends CausalLinkBase
                 return false;
             }
             $item = new $itemtype();
-            if (!$item->getFromDB((int) $id) || !$item->canViewItem()) {
+            if (!$item->can((int) $id, READ)) {
                 return false;
             }
             $input['itemtype_' . $side] = $itemtype;

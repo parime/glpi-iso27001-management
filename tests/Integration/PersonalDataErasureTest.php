@@ -188,6 +188,55 @@ final class PersonalDataErasureTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, PersonalDataEraser::plan($usersId)['total']);
     }
 
+    public function testLoginAndFormerNamesLeaveTheHistoryAndTheEvents(): void
+    {
+        global $DB;
+
+        $usersId = $this->person();
+        $user = new User();
+        $user->getFromDB($usersId);
+        $login = (string) $user->fields['name'];
+        $computer = ['itemtype' => 'Computer', 'items_id' => 1, 'user_name' => 'glpi (2)', 'id_search_option' => 0];
+        $DB->insert('glpi_logs', [
+            'itemtype' => 'User', 'items_id' => $usersId, 'id_search_option' => 34, 'user_name' => 'glpi (2)',
+            'old_value' => 'Anciennom', 'new_value' => 'Fictif',
+        ]);
+        $ids = [];
+        foreach (["$login ($usersId)", "Anciennom ($usersId)", "Autre $login ($usersId)", $login] as $value) {
+            $DB->insert('glpi_logs', $computer + ['new_value' => $value]);
+            $ids[$value] = (int) $DB->insertId();
+        }
+        $events = [];
+        foreach (["$login log in from IP 192.0.2.1", "Sauvegarde de $login"] as $message) {
+            $DB->insert('glpi_events', [
+                'items_id' => 0, 'type' => 'system', 'service' => 'login', 'level' => 3, 'message' => $message,
+                'date' => date('Y-m-d H:i:s'),
+            ]);
+            $events[$message] = (int) $DB->insertId();
+        }
+
+        $plan = PersonalDataEraser::plan($usersId);
+        $this->assertSame(1, array_column($plan['operations'], 'count', 'key')[PersonalDataEraser::OP_EVENTS]);
+        $this->assertTrue(PersonalDataEraser::execute($usersId, $plan['fingerprint'])['done']);
+
+        $neutral = PersonalDataEraser::anonymizedLabel() . " ($usersId)";
+        $read = static fn (string $table, string $field, int $id): string => (string) $DB->request([
+            'FROM' => $table, 'WHERE' => ['id' => $id],
+        ])->current()[$field];
+        $this->assertSame($neutral, $read('glpi_logs', 'new_value', $ids["$login ($usersId)"]));
+        $this->assertSame($neutral, $read('glpi_logs', 'new_value', $ids["Anciennom ($usersId)"]));
+        // Un autre texte n'est pas abîmé.
+        foreach (["Autre $login ($usersId)", $login] as $value) {
+            $this->assertSame($value, $read('glpi_logs', 'new_value', $ids[$value]));
+        }
+        $this->assertStringStartsWith(
+            $plan['login'] . ' ',
+            $read('glpi_events', 'message', $events["$login log in from IP 192.0.2.1"])
+        );
+        $this->assertSame("Sauvegarde de $login", $read('glpi_events', 'message', $events["Sauvegarde de $login"]));
+        $this->assertSame(0, PersonalDataEraser::plan($usersId)['total']);
+    }
+
     public function testErasureIsRefusedForAnotherTypeOrOneself(): void
     {
         $usersId = $this->person();
@@ -209,5 +258,32 @@ final class PersonalDataErasureTest extends GrcmanagerIntegrationTestCase
 
         $user->getFromDB($usersId);
         $this->assertSame('Fictif', $user->fields['realname']);
+    }
+
+    /** Le droit sur les demandes ne donne pas accès aux comptes : il faut aussi celui de GLPI sur les comptes. */
+    public function testAccountIsUnreadableWithoutTheRightOnUsers(): void
+    {
+        $usersId = $this->person();
+        $request = $this->request('access');
+        $this->assertTrue(DataSubjectExecution::setSubject($request, $usersId));
+        $this->assertNotNull(DataSubjectExecution::readableUser($usersId));
+
+        $saved = $_SESSION['glpiactiveprofile'];
+        try {
+            $_SESSION['glpiactiveprofile'][User::$rightname] = 0;
+            $this->assertTrue($request->can((int) $request->getID(), UPDATE));
+            $this->assertNull(DataSubjectExecution::readableUser($usersId));
+            $this->assertFalse(DataSubjectExecution::setSubject($request, $usersId));
+            $this->assertFalse(DataSubjectExecution::setSubject($request, 0));
+            $this->assertSame($usersId, DataSubjectExecution::subjectOf((int) $request->getID()));
+            ob_start();
+            DataSubjectExecution::displayTabContentForItem($request);
+            $html = (string) ob_get_clean();
+            $this->assertStringNotContainsString('Fictif', $html);
+            $this->assertStringNotContainsString('export_pdf', $html);
+            $this->assertStringNotContainsString('set_subject', $html);
+        } finally {
+            $_SESSION['glpiactiveprofile'] = $saved;
+        }
     }
 }

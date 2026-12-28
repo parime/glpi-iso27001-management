@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\AcnRequirement;
 use GlpiPlugin\Grcmanager\AiSystem;
 use GlpiPlugin\Grcmanager\C5Requirement;
 use GlpiPlugin\Grcmanager\CareObjective;
+use GlpiPlugin\Grcmanager\CeRequirement;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\CustomRequirement;
@@ -59,6 +60,7 @@ final class SectionRightsRegulationTest extends GrcmanagerIntegrationTestCase
         CustomFramework::class, CustomRequirement::class, AiSystem::class, Accreditation::class,
         Iec62443Requirement::class,
         C5Requirement::class,
+        CeRequirement::class,
         TisaxRequirement::class,
         Iso27035Requirement::class,
     ];

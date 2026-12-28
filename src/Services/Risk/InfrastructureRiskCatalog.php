@@ -27,11 +27,15 @@ namespace GlpiPlugin\Grcmanager\Services\Risk;
  * Les clés ai_* sont les risques types des systèmes d'IA (groupe « ai »), rattachés aux sections
  * d'ISO/IEC 27090:2026 (Iso27090CatalogDefaults) : pensés pour une organisation qui utilise
  * l'IA plus qu'elle n'en développe.
+ *
+ * Issue #1881 : les clés bribery_* sont les risques types de corruption (groupe « bribery »), proposés
+ * seulement avec ISO 37001 ou la loi Sapin II (RiskCatalog::isOffered()).
  */
 final class InfrastructureRiskCatalog
 {
     public const GROUP_INFRASTRUCTURE = 'infrastructure';
     public const GROUP_AI = 'ai';
+    public const GROUP_BRIBERY = 'bribery';
 
     /**
      * Clé => catégorie du registre, mesures de l'Annexe A ISO/IEC 27001:2022 concernées et, pour les
@@ -88,11 +92,31 @@ final class InfrastructureRiskCatalog
             'controls' => ['A.5.9', 'A.8.15', 'A.8.16'],
             'iso27090' => ['5.2', '7.5'],
         ],
+        // Issue #1881 : corruption et trafic d'influence.
+        'bribery_intermediary'    => ['category' => 'third_party', 'controls' => ['A.5.19', 'A.5.20']],
+        'bribery_purchasing'      => ['category' => 'process', 'controls' => ['A.5.3', 'A.5.19']],
+        'bribery_gifts'           => ['category' => 'people', 'controls' => ['A.6.3', 'A.6.4']],
+        'bribery_public_official' => ['category' => 'people', 'controls' => ['A.5.31', 'A.6.3']],
+        'bribery_accounting'      => ['category' => 'process', 'controls' => ['A.5.3', 'A.5.33']],
     ];
 
     public static function group(string $key): string
     {
-        return str_starts_with($key, 'ai_') ? self::GROUP_AI : self::GROUP_INFRASTRUCTURE;
+        return match (true) {
+            str_starts_with($key, 'ai_')      => self::GROUP_AI,
+            str_starts_with($key, 'bribery_') => self::GROUP_BRIBERY,
+            default                           => self::GROUP_INFRASTRUCTURE,
+        };
+    }
+
+    /**
+     * Clés d'un groupe.
+     *
+     * @return list<string>
+     */
+    public static function keysOf(string $group): array
+    {
+        return array_values(array_filter(self::keys(), static fn (string $key): bool => self::group($key) === $group));
     }
 
     /**

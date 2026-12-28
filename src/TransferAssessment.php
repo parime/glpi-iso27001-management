@@ -322,15 +322,26 @@ class TransferAssessment extends TransferAssessmentBase
         }
         $links = [
             self::ACTIVITY_FK     => ProcessingActivity::class,
-            'suppliers_id'        => Supplier::class,
+            // Avant le fournisseur, qui en est repris.
             self::SUBPROCESSOR_FK => SubProcessor::class,
+            'suppliers_id'        => Supplier::class,
         ];
         foreach ($links as $field => $itemtype) {
             if (!array_key_exists($field, $input)) {
                 continue;
             }
             $input[$field] = max(0, (int) $input[$field]);
-            if ($input[$field] > 0 && !self::canSee($itemtype, $input[$field])) {
+            $current = $isAdd ? 0 : (int) ($this->fields[$field] ?? 0);
+            if (FormPreset::isHidden($itemtype, $current)) {
+                // Lien enregistré que la personne ne peut pas lire : gardé.
+                unset($input[$field]);
+                continue;
+            }
+            if ($field === 'suppliers_id' && (int) ($input[self::SUBPROCESSOR_FK] ?? 0) > 0) {
+                // Repris plus bas du sous-traitant ultérieur, déjà contrôlé.
+                continue;
+            }
+            if ($input[$field] > 0 && $input[$field] !== $current && !self::canSee($itemtype, $input[$field])) {
                 return self::refuse(
                     __('A linked processing activity, supplier or sub-processor cannot be found.', 'grcmanager')
                 );
@@ -384,7 +395,7 @@ class TransferAssessment extends TransferAssessmentBase
             default                   => new Supplier(),
         };
 
-        return $item->getFromDB($id) && $item->canViewItem();
+        return $item->can($id, READ);
     }
 
     private static function refuse(string $message): false
@@ -786,8 +797,12 @@ class TransferAssessment extends TransferAssessmentBase
                 if (!$supplier->getFromDB($suppliersId) || !$supplier->canViewItem()) {
                     continue;
                 }
+                // Entité lisible : les sous-traitants du registre RGPD restent montrés, le fournisseur
+                // n'est nommé qu'avec le droit de lire les fournisseurs.
+                $supplierName = $supplier->can($suppliersId, READ)
+                    ? (string) $supplier->fields['name'] : __('Supplier not visible', 'grcmanager');
                 foreach (SubProcessor::viewRows($suppliersId) as $row) {
-                    $subprocessors[] = $row + ['supplier' => (string) $supplier->fields['name']];
+                    $subprocessors[] = $row + ['supplier' => $supplierName];
                 }
             }
         }
@@ -945,7 +960,7 @@ class TransferAssessment extends TransferAssessmentBase
                 && $activity->getFromDB((int) $fields[self::ACTIVITY_FK]) && $activity->canViewItem()
                 ? (string) $activity->fields['name'] : '',
             'supplier'           => (int) $fields['suppliers_id'] > 0
-                && $supplier->getFromDB((int) $fields['suppliers_id']) && $supplier->canViewItem()
+                && $supplier->can((int) $fields['suppliers_id'], READ)
                 ? (string) $supplier->fields['name'] : '',
             'subprocessor'       => (int) $fields[self::SUBPROCESSOR_FK] > 0
                 && $sub->getFromDB((int) $fields[self::SUBPROCESSOR_FK]) && $sub->canViewItem()

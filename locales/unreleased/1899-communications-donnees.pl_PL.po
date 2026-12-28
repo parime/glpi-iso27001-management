@@ -177,8 +177,8 @@ msgstr "Oczekujące decyzje: %d"
 msgid "Information to be decided: %d"
 msgstr "Informowanie do rozstrzygnięcia: %d"
 
-msgid "Data disclosures: retention period"
-msgstr "Udostępnienia danych: okres przechowywania"
+msgid "How long to keep the register of data disclosures"
+msgstr "Okres przechowywania rejestru udostępnień danych"
 
 msgid "After this number of years from the disclosure, or from the refusal, the register shows the entry as past its retention period. Nothing is deleted automatically: a person decides, because an entry can still be needed as evidence."
 msgstr "Po tej liczbie lat od udostępnienia lub od odmowy rejestr wskazuje, że okres przechowywania wpisu minął. Nic nie jest usuwane automatycznie: decyduje osoba, ponieważ wpis może być nadal potrzebny jako dowód."
@@ -240,8 +240,8 @@ msgstr "Pozostaw puste, dopóki żadne dane nie zostały wysłane."
 msgid "For example an encrypted file, a secure portal or a registered letter."
 msgstr "Na przykład zaszyfrowany plik, bezpieczny portal lub list polecony."
 
-msgid "People concerned"
-msgstr "Osoby, których dane dotyczą"
+msgid "Are the people concerned informed?"
+msgstr "Czy osoby, których dane dotyczą, są informowane?"
 
 msgid "Some requests forbid informing people: check it before you write to them."
 msgstr "Niektóre żądania zabraniają informowania osób: sprawdź to, zanim do nich napiszesz."

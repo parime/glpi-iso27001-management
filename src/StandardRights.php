@@ -49,6 +49,9 @@ final class StandardRights
     public const ISO50001 = 'plugin_grcmanager_std_iso50001';
     /** Issue #1880 : management de la conformité (ISO 37301). */
     public const ISO37301 = 'plugin_grcmanager_std_iso37301';
+    /** Issue #1881 : anticorruption (ISO 37001) et loi Sapin II. */
+    public const ISO37001 = 'plugin_grcmanager_std_iso37001';
+    public const SAPIN2 = 'plugin_grcmanager_std_sapin2';
     public const TAPA = 'plugin_grcmanager_std_tapa';
 
     /** Droit de périmètre de chaque norme, dans l'ordre de StandardRules::KNOWN. */
@@ -59,8 +62,10 @@ final class StandardRights
         StandardRules::ISO50001 => self::ISO50001,
         StandardRules::ISO45001 => self::ISO45001,
         StandardRules::ISO37301 => self::ISO37301,
+        StandardRules::ISO37001 => self::ISO37001,
         StandardRules::TAPA     => self::TAPA,
         StandardRules::GDPR     => Installer::GDPR_RIGHT,
+        StandardRules::SAPIN2   => self::SAPIN2,
     ];
 
     /**
@@ -86,7 +91,7 @@ final class StandardRights
     {
         return [
             self::ISO27001, self::ISO9001, self::ISO14001, self::ISO45001, self::TAPA, self::ISO50001,
-            self::ISO37301,
+            self::ISO37301, self::ISO37001, self::SAPIN2,
         ];
     }
 

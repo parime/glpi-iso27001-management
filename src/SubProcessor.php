@@ -131,6 +131,11 @@ class SubProcessor extends SubProcessorBase
                 return self::refuse(__('Give the name of the sub-processor.', 'grcmanager'));
             }
         }
+        $currentSupplier = $isAdd ? 0 : (int) ($this->fields['suppliers_id'] ?? 0);
+        if (FormPreset::isHidden(Supplier::class, $currentSupplier)) {
+            // Fournisseur enregistré que la personne ne peut pas lire : gardé.
+            unset($input['suppliers_id']);
+        }
         if ($isAdd || array_key_exists('suppliers_id', $input)) {
             $input['suppliers_id'] = (int) ($input['suppliers_id'] ?? 0);
             if (!self::canSeeSupplier($input['suppliers_id'])) {
@@ -198,7 +203,7 @@ class SubProcessor extends SubProcessorBase
     {
         $supplier = new Supplier();
 
-        return $suppliersId > 0 && $supplier->getFromDB($suppliersId) && $supplier->canViewItem();
+        return $suppliersId > 0 && $supplier->can($suppliersId, READ);
     }
 
     private static function refuse(string $message): false

@@ -15,6 +15,10 @@ expect "front/doraclassification.export.php : PDF de A" $dora_read \
   "$(code "$P/doraclassification.export.php?id=$(id incident_A)&report=initial&format=pdf")"
 expect "front/doraclassification.export.php : incident de B" $DENY \
   "$(code "$P/doraclassification.export.php?id=$(id incident_B)&report=initial&format=csv")"
+# A est classe majeur, jamais decide non majeur : le rapport de reclassement n'existe pas.
+dora_reclass=403; [ "$SEE_INCIDENTS" = oui ] && dora_reclass=404
+expect "front/doraclassification.export.php : reclassement de A, jamais reclasse" $dora_reclass \
+  "$(code "$P/doraclassification.export.php?id=$(id incident_A)&report=reclassification&format=csv")"
 expect "front/doraclassification.form.php : sans envoi" 400 "$(code "$P/doraclassification.form.php")"
 
 dora_save() { # incident

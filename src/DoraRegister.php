@@ -1091,6 +1091,7 @@ class DoraRegister extends CommonGLPI
             $chain[] = [
                 'id'        => $sub['suppliers_id'],
                 'name'      => $names[$sub['suppliers_id']] ?? __('Supplier not visible', 'grcmanager'),
+                'hidden'    => FormPreset::isHidden(Supplier::class, (int) $sub['suppliers_id']),
                 'url'       => self::tabURL(Supplier::getFormURLWithID($sub['suppliers_id']), self::TAB_PROVIDER),
                 'rank'      => $ranks[$sub['suppliers_id']] ?? 2,
                 'recipient' => $sub['recipient'] > 0

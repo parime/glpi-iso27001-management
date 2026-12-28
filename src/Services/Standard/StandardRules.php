@@ -35,8 +35,12 @@ final class StandardRules
     public const ISO50001 = 'iso50001';
     /** Issue #1880 : management de la conformité. */
     public const ISO37301 = 'iso37301';
+    /** Issue #1881 : management anticorruption. */
+    public const ISO37001 = 'iso37001';
     public const TAPA = 'tapa';
     public const GDPR = 'gdpr';
+    /** Issue #1881 : loi française Sapin II, article 17 (une loi, pas une norme certifiable). */
+    public const SAPIN2 = 'sapin2';
 
     /** Normes connues, dans l'ordre d'affichage. */
     public const KNOWN = [
@@ -46,8 +50,10 @@ final class StandardRules
         self::ISO50001,
         self::ISO45001,
         self::ISO37301,
+        self::ISO37001,
         self::TAPA,
         self::GDPR,
+        self::SAPIN2,
     ];
 
     /** Réglage d'une installation où rien n'a encore été choisi : le SMSI, comme avant. */

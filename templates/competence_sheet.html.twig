@@ -125,7 +125,7 @@
                   <td>{{ declaration.acquired }}</td>
                   <td>
                      {{ declaration.expiry }}
-                     {% if not declaration.valid %}<span class="badge bg-danger-subtle text-danger-emphasis ms-1">{{ __('Expired', 'grcmanager') }}</span>{% endif %}
+                     {% if not declaration.valid %}<span class="badge bg-danger-subtle text-danger-emphasis ms-1">{{ _x('feminine', 'Expired', 'grcmanager') }}</span>{% endif %}
                   </td>
                </tr>
             {% endfor %}

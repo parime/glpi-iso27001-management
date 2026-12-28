@@ -12,7 +12,7 @@ d'ISO 27001. Le catalogue a été proposé par le contributeur spyki77.
    chaque entité GLPI concernée (entité essentielle, importante, ou entité publique pertinente du
    groupe A ou B), puis **Sauvegarder**. Le registre de l'entité est créé ; une sous-entité sans
    catégorie suit sa parente.
-3. Ouvrez **Réglementations > Exigences NIS2 Portugal** : la synthèse par thème donne le taux de
+3. Ouvrez **Réglementations > NIS2 par pays > Exigences NIS2 Portugal** : la synthèse par thème donne le taux de
    mise en œuvre, les échéances dépassées et les exigences sans responsable.
 4. Ouvrez une exigence : indiquez son applicabilité (justification obligatoire si elle n'est pas
    pleinement applicable), son état, son responsable et son échéance, et joignez les preuves dans

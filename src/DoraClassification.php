@@ -192,6 +192,28 @@ class DoraClassification extends DoraClassificationBase
     }
 
     /**
+     * Reclassement à notifier : la dernière décision est « non majeur », et une décision « majeur » l'a
+     * précédée ou une notification DORA a déjà été envoyée à l'autorité (date saisie sur l'incident).
+     *
+     * @param list<array<string, mixed>> $history
+     * @param array<string, mixed> $fields champs de l'incident
+     */
+    public static function isReclassified(array $history, array $fields): bool
+    {
+        return (self::decisionOf($history)['decision'] ?? '') === Rules::NOT_MAJOR
+            && (in_array(Rules::MAJOR, array_column($history, 'decision'), true)
+                || !empty($fields['dora_initial_at']) || !empty($fields['dora_intermediate_at'])
+                || !empty($fields['dora_final_at']));
+    }
+
+    /** Rapport proposé pour cet incident : le reclassement seulement s'il a eu lieu (écran et export direct). */
+    public static function isReportAvailable(PluginGrcmanagerSecurityIncident $incident, string $report): bool
+    {
+        return DoraIncidentReport::exists($report) && ($report !== 'reclassification'
+            || self::isReclassified(self::history((int) $incident->getID()), $incident->fields));
+    }
+
+    /**
      * Lignes du rapport post-incident : décision motivée (ou évaluation sans décision) par type.
      *
      * @return list<array{label: string, decision: string, proposal: string, justification: string,
@@ -506,8 +528,8 @@ class DoraClassification extends DoraClassificationBase
         );
         $exports = [];
         foreach (DoraClassificationForm::reportLabels($kind) as $report => $label) {
-            // Le reclassement ne se notifie qu'après une décision « non majeur ».
-            if ($report !== 'reclassification' || ($decision['decision'] ?? '') === Rules::NOT_MAJOR) {
+            // Même condition que l'export direct (isReportAvailable()), sur l'historique déjà lu.
+            if ($report !== 'reclassification' || self::isReclassified($history, $incident->fields)) {
                 $exports[] = [
                     'label' => $label,
                     'csv'   => self::getExportURL($id, $report, 'csv'),
