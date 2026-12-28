@@ -185,7 +185,8 @@ final class IsmsScopeRules
         $before ??= [];
         $texts = [];
         foreach (self::TEXT_FIELDS as $field) {
-            if (self::normalize((string) ($before[$field] ?? '')) !== self::normalize((string) ($after[$field] ?? ''))) {
+            $oldText = self::normalize((string) ($before[$field] ?? ''));
+            if ($oldText !== self::normalize((string) ($after[$field] ?? ''))) {
                 $texts[] = $field;
             }
         }
@@ -234,7 +235,11 @@ final class IsmsScopeRules
      * Date de prochaine revue saisie : une date valide postérieure à aujourd'hui, sinon la date par
      * défaut.
      */
-    public static function chosenReviewDate(mixed $input, string $today, int $months = self::DEFAULT_REVIEW_MONTHS): string
+    public static function chosenReviewDate(
+        mixed $input,
+        string $today,
+        int $months = self::DEFAULT_REVIEW_MONTHS
+    ): string
     {
         $date = is_string($input) ? self::validDate(trim($input)) : null;
 

@@ -237,7 +237,8 @@ class IsmsScope extends CommonDBTM
 
         $entityId ??= self::activeEntity();
         $draft = array_fill_keys(Rules::TEXT_FIELDS, '') + ['id' => 0, 'date_mod' => null, 'users_id_lastupdater' => 0];
-        foreach ($DB->request(['FROM' => Tables::SCOPES, 'WHERE' => ['entities_id' => $entityId], 'LIMIT' => 1]) as $row) {
+        $rows = $DB->request(['FROM' => Tables::SCOPES, 'WHERE' => ['entities_id' => $entityId], 'LIMIT' => 1]);
+        foreach ($rows as $row) {
             foreach (Rules::TEXT_FIELDS as $field) {
                 $draft[$field] = (string) ($row[$field] ?? '');
             }
@@ -354,7 +355,10 @@ class IsmsScope extends CommonDBTM
     public static function errorMessage(string $error): string
     {
         return match ($error) {
-            Rules::ERROR_TARGET        => __('Choose a GLPI object or describe the element in the text field.', 'grcmanager'),
+            Rules::ERROR_TARGET        => __(
+                'Choose a GLPI object or describe the element in the text field.',
+                'grcmanager'
+            ),
             Rules::ERROR_JUSTIFICATION => __('An exclusion must be justified.', 'grcmanager'),
             Rules::ERROR_NATURE        => __('Describe the nature of the exchange or dependency.', 'grcmanager'),
             default                    => __('Invalid element type.', 'grcmanager'),
@@ -383,6 +387,8 @@ class IsmsScope extends CommonDBTM
             $itemtype = (string) $row['itemtype'];
             $itemsId = (int) $row['items_id'];
             $object = $itemtype !== '' ? self::readableObject($itemtype, $itemsId) : null;
+            $storedName = $itemtype !== ''
+                ? (string) Dropdown::getDropdownName(getTableForItemType($itemtype), $itemsId) : '';
             $items[] = [
                 'id'            => (int) $row['id'],
                 'kind'          => (string) $row['kind'],
@@ -391,7 +397,7 @@ class IsmsScope extends CommonDBTM
                 'type_label'    => $itemtype !== '' ? ($types[$itemtype] ?? $itemtype) : '',
                 'name'          => $object !== null
                     ? (string) $object->getName()
-                    : ($itemtype !== '' ? (string) Dropdown::getDropdownName(getTableForItemType($itemtype), $itemsId) : ''),
+                    : $storedName,
                 'url'           => $object !== null ? (string) $object->getLinkURL() : '',
                 'label'         => (string) $row['label'],
                 'justification' => (string) ($row['justification'] ?? ''),

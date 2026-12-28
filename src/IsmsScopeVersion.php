@@ -222,14 +222,21 @@ class IsmsScopeVersion extends CommonDBTM
         }
         $reason = trim($reason);
         if ($reason === '') {
-            Session::addMessageAfterRedirect(__('Give the reason for this revision of the scope.', 'grcmanager'), false, ERROR);
+            Session::addMessageAfterRedirect(
+                __('Give the reason for this revision of the scope.', 'grcmanager'),
+                false,
+                ERROR
+            );
 
             return 0;
         }
         $snapshot = IsmsScope::currentSnapshot();
         if (Rules::missing($snapshot) !== []) {
             Session::addMessageAfterRedirect(
-                __('Write the scope statement and add at least one included element before asking for approval.', 'grcmanager'),
+                __(
+                    'Write the scope statement and add at least one included element before asking for approval.',
+                    'grcmanager'
+                ),
                 false,
                 ERROR
             );
