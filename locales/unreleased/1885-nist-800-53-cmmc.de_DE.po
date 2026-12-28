@@ -1,0 +1,614 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "CMMC requirements"
+msgstr "CMMC-Anforderungen"
+
+msgid "Level 1: federal contract information (FCI), 15 requirements"
+msgstr "Stufe 1: Vertragsinformationen des Bundes (FCI), 15 Anforderungen"
+
+msgid "Level 2: controlled unclassified information (CUI), 110 requirements of NIST SP 800-171 Rev. 2"
+msgstr "Stufe 2: kontrollierte, nicht eingestufte Informationen (CUI), 110 Anforderungen aus NIST SP 800-171 Rev. 2"
+
+msgid "Escort visitors, log physical access and manage keys and badges"
+msgstr "Besucher begleiten, physische Zutritte protokollieren, Schlüssel und Ausweise verwalten"
+
+msgid "Awareness and training"
+msgstr "Sensibilisierung und Schulung"
+
+msgid "Audit logs and accountability"
+msgstr "Protokollierung und Nachvollziehbarkeit"
+
+msgid "Security assessment and authorisation"
+msgstr "Sicherheitsbewertung und Freigabe"
+
+msgid "Contingency planning"
+msgstr "Notfallplanung"
+
+msgid "Identification and authentication"
+msgstr "Identifizierung und Authentifizierung"
+
+msgid "Incident response"
+msgstr "Reaktion auf Vorfälle"
+
+msgid "System maintenance"
+msgstr "Wartung der Systeme"
+
+msgid "Media protection"
+msgstr "Schutz von Datenträgern"
+
+msgid "Physical and environmental protection"
+msgstr "Physischer Schutz und Umgebungsschutz"
+
+msgid "Security planning"
+msgstr "Sicherheitsplanung"
+
+msgid "Security programme management"
+msgstr "Steuerung des Sicherheitsprogramms"
+
+msgid "Personnel security"
+msgstr "Personalsicherheit"
+
+msgid "Processing of personal data and transparency"
+msgstr "Verarbeitung personenbezogener Daten und Transparenz"
+
+msgid "Acquisition of systems and services"
+msgstr "Beschaffung von Systemen und Diensten"
+
+msgid "Protection of systems and communications"
+msgstr "Schutz von Systemen und Kommunikation"
+
+msgid "Integrity of systems and information"
+msgstr "Integrität von Systemen und Informationen"
+
+msgid "Supply chain risks"
+msgstr "Risiken der Lieferkette"
+
+msgid "Give system access only to authorised people, processes and devices"
+msgstr "Systemzugang nur für berechtigte Personen, Prozesse und Geräte"
+
+msgid "Let each user run only the functions they are authorised to use"
+msgstr "Jedem nur die Funktionen geben, für die er berechtigt ist"
+
+msgid "Control where controlled information may flow, inside and outside"
+msgstr "Steuern, wohin kontrollierte Informationen fließen, intern und extern"
+
+msgid "Split sensitive duties between several people"
+msgstr "Kritische Aufgaben auf mehrere Personen verteilen"
+
+msgid "Give everyone the least privilege they need, administrators included"
+msgstr "Jedem nur die nötigen Rechte geben, auch Administratoren"
+
+msgid "Use an ordinary account for everything that is not administration"
+msgstr "Für alles außer Administration ein gewöhnliches Konto verwenden"
+
+msgid "Block privileged functions for ordinary users and log their use"
+msgstr "Privilegierte Funktionen für normale Benutzer sperren und ihre Nutzung protokollieren"
+
+msgid "Limit failed sign-in attempts"
+msgstr "Fehlgeschlagene Anmeldeversuche begrenzen"
+
+msgid "Show the required security and privacy notices at sign-in"
+msgstr "Bei der Anmeldung die vorgeschriebenen Sicherheits- und Datenschutzhinweise zeigen"
+
+msgid "Lock idle sessions behind a screen that hides the data"
+msgstr "Inaktive Sitzungen mit einem Bildschirm sperren, der die Daten verdeckt"
+
+msgid "End user sessions automatically under set conditions"
+msgstr "Benutzersitzungen unter festgelegten Bedingungen automatisch beenden"
+
+msgid "Monitor and control remote access"
+msgstr "Fernzugriffe überwachen und steuern"
+
+msgid "Encrypt remote access sessions"
+msgstr "Fernzugriffssitzungen verschlüsseln"
+
+msgid "Route remote access through managed entry points"
+msgstr "Fernzugriffe über verwaltete Zugangspunkte leiten"
+
+msgid "Authorise remote administration and remote access to security data"
+msgstr "Fernadministration und Fernzugriff auf Sicherheitsdaten genehmigen"
+
+msgid "Authorise wireless access before it is used"
+msgstr "Drahtlosen Zugang vor der Nutzung genehmigen"
+
+msgid "Protect wireless networks with authentication and encryption"
+msgstr "Drahtlose Netze durch Authentifizierung und Verschlüsselung schützen"
+
+msgid "Control the connection of mobile devices"
+msgstr "Anbindung mobiler Geräte steuern"
+
+msgid "Encrypt controlled information on mobile devices"
+msgstr "Kontrollierte Informationen auf mobilen Geräten verschlüsseln"
+
+msgid "Check and limit connections to external systems"
+msgstr "Verbindungen zu externen Systemen prüfen und begrenzen"
+
+msgid "Limit the use of your portable storage on external systems"
+msgstr "Nutzung Ihrer tragbaren Speicher an externen Systemen begrenzen"
+
+msgid "Control what is published on systems open to the public"
+msgstr "Prüfen, was auf öffentlich zugänglichen Systemen veröffentlicht wird"
+
+msgid "Make managers, administrators and users aware of the risks and rules"
+msgstr "Führungskräfte, Administratoren und Benutzer für Risiken und Regeln sensibilisieren"
+
+msgid "Train staff for the security duties they are given"
+msgstr "Personal für die übertragenen Sicherheitsaufgaben schulen"
+
+msgid "Teach staff to recognise and report signs of an insider threat"
+msgstr "Personal lehren, Anzeichen einer Bedrohung von innen zu erkennen und zu melden"
+
+msgid "Create and keep the logs needed to detect and investigate misuse"
+msgstr "Nötige Protokolle erstellen und aufbewahren, um Missbrauch zu erkennen und zu untersuchen"
+
+msgid "Make every action traceable to one user"
+msgstr "Jede Aktion einem einzelnen Benutzer zuordnen können"
+
+msgid "Review the list of logged events and keep it up to date"
+msgstr "Liste der protokollierten Ereignisse prüfen und aktuell halten"
+
+msgid "Raise an alert when logging fails"
+msgstr "Alarm auslösen, wenn die Protokollierung ausfällt"
+
+msgid "Correlate the logs to investigate suspicious activity"
+msgstr "Protokolle verknüpfen, um verdächtige Aktivitäten zu untersuchen"
+
+msgid "Be able to filter logs and produce reports on demand"
+msgstr "Protokolle filtern und Berichte auf Abruf erstellen können"
+
+msgid "Synchronise clocks with a reference time source"
+msgstr "Uhren mit einer Referenzzeitquelle synchronisieren"
+
+msgid "Protect logs and logging tools from access, change and deletion"
+msgstr "Protokolle und ihre Werkzeuge vor Zugriff, Änderung und Löschung schützen"
+
+msgid "Reserve log management for a few privileged users"
+msgstr "Verwaltung der Protokolle wenigen privilegierten Benutzern vorbehalten"
+
+msgid "Keep reference configurations and an inventory of the systems"
+msgstr "Referenzkonfigurationen und ein Verzeichnis der Systeme führen"
+
+msgid "Set and enforce secure settings on the products in use"
+msgstr "Sichere Einstellungen der eingesetzten Produkte festlegen und durchsetzen"
+
+msgid "Track, review, approve and log system changes"
+msgstr "Systemänderungen verfolgen, prüfen, genehmigen und protokollieren"
+
+msgid "Analyse the security impact of a change before making it"
+msgstr "Auswirkung einer Änderung auf die Sicherheit vorher analysieren"
+
+msgid "Restrict who can change the systems, physically and logically"
+msgstr "Einschränken, wer die Systeme physisch und logisch ändern darf"
+
+msgid "Configure systems to provide only the essential functions"
+msgstr "Systeme so einrichten, dass sie nur wesentliche Funktionen bieten"
+
+msgid "Disable unneeded programs, functions, ports, protocols and services"
+msgstr "Unnötige Programme, Funktionen, Ports, Protokolle und Dienste deaktivieren"
+
+msgid "Block unauthorised software, or allow only an approved list"
+msgstr "Nicht genehmigte Software sperren oder nur eine genehmigte Liste zulassen"
+
+msgid "Control and monitor software installed by users"
+msgstr "Von Benutzern installierte Software steuern und überwachen"
+
+msgid "Identify users, processes and devices"
+msgstr "Benutzer, Prozesse und Geräte identifizieren"
+
+msgid "Verify each identity before giving access"
+msgstr "Jede Identität prüfen, bevor Zugang gewährt wird"
+
+msgid "Require multifactor authentication for administrators and network access"
+msgstr "Mehrfaktor-Authentifizierung für Administratoren und Netzwerkzugänge verlangen"
+
+msgid "Use authentication that resists replay"
+msgstr "Authentifizierung nutzen, die gegen Wiedereinspielung schützt"
+
+msgid "Do not reuse an identifier for a set period"
+msgstr "Eine Kennung für einen festgelegten Zeitraum nicht wiederverwenden"
+
+msgid "Disable identifiers after a set period without use"
+msgstr "Kennungen nach festgelegter Zeit ohne Nutzung deaktivieren"
+
+msgid "Enforce password complexity and real changes of characters"
+msgstr "Komplexe Passwörter und echte Zeichenänderungen erzwingen"
+
+msgid "Forbid the reuse of recent passwords"
+msgstr "Wiederverwendung der letzten Passwörter verbieten"
+
+msgid "Force a temporary password to be changed at first sign-in"
+msgstr "Änderung eines vorläufigen Passworts bei der ersten Anmeldung erzwingen"
+
+msgid "Store and send passwords only in protected form"
+msgstr "Passwörter nur geschützt speichern und übertragen"
+
+msgid "Hide authentication information while it is typed"
+msgstr "Authentifizierungsdaten bei der Eingabe verbergen"
+
+msgid "Be able to handle incidents from preparation to recovery"
+msgstr "Vorfälle von der Vorbereitung bis zur Wiederherstellung behandeln können"
+
+msgid "Track incidents and report them inside and outside the organisation"
+msgstr "Vorfälle verfolgen und intern wie extern melden"
+
+msgid "Test the incident response"
+msgstr "Reaktion auf Vorfälle testen"
+
+msgid "Carry out the maintenance of the systems"
+msgstr "Wartung der Systeme durchführen"
+
+msgid "Control the tools, methods and people used for maintenance"
+msgstr "Werkzeuge, Methoden und Personen der Wartung steuern"
+
+msgid "Erase controlled information before equipment leaves for repair"
+msgstr "Kontrollierte Informationen löschen, bevor Geräte zur Reparatur gehen"
+
+msgid "Scan diagnostic media for malicious code before use"
+msgstr "Diagnosedatenträger vor der Nutzung auf Schadcode prüfen"
+
+msgid "Require multifactor authentication for remote maintenance, then close the session"
+msgstr "Mehrfaktor-Authentifizierung für Fernwartung verlangen, danach die Sitzung schließen"
+
+msgid "Supervise maintenance staff who have no access authorisation"
+msgstr "Wartungspersonal ohne Zugangsberechtigung beaufsichtigen"
+
+msgid "Store media holding controlled information securely, paper included"
+msgstr "Datenträger mit kontrollierten Informationen sicher lagern, auch Papier"
+
+msgid "Limit access to controlled information on media"
+msgstr "Zugriff auf kontrollierte Informationen auf Datenträgern begrenzen"
+
+msgid "Erase or destroy media before disposal or reuse"
+msgstr "Datenträger vor Entsorgung oder Wiederverwendung löschen oder vernichten"
+
+msgid "Mark media with the required markings"
+msgstr "Datenträger mit den vorgeschriebenen Kennzeichnungen versehen"
+
+msgid "Keep track of media during transport"
+msgstr "Datenträger beim Transport nachverfolgen"
+
+msgid "Encrypt digital media during transport, or protect them physically"
+msgstr "Digitale Datenträger beim Transport verschlüsseln oder physisch schützen"
+
+msgid "Control the use of removable media"
+msgstr "Nutzung von Wechseldatenträgern steuern"
+
+msgid "Forbid portable storage without a known owner"
+msgstr "Tragbare Speicher ohne bekannten Besitzer verbieten"
+
+msgid "Protect the confidentiality of backups"
+msgstr "Vertraulichkeit der Datensicherungen schützen"
+
+msgid "Screen people before giving them access"
+msgstr "Personen überprüfen, bevor sie Zugang erhalten"
+
+msgid "Protect the systems when people leave or change position"
+msgstr "Systeme schützen, wenn Personen ausscheiden oder die Stelle wechseln"
+
+msgid "Limit physical access to authorised people"
+msgstr "Physischen Zutritt auf berechtigte Personen begrenzen"
+
+msgid "Protect and monitor the premises and their utilities"
+msgstr "Räume und ihre Versorgungseinrichtungen schützen und überwachen"
+
+msgid "Escort visitors and watch what they do"
+msgstr "Besucher begleiten und ihre Tätigkeit beobachten"
+
+msgid "Keep a log of physical access"
+msgstr "Physische Zutritte protokollieren"
+
+msgid "Manage keys, badges and other access devices"
+msgstr "Schlüssel, Ausweise und andere Zutrittsmittel verwalten"
+
+msgid "Apply protective measures at other work places, home included"
+msgstr "Schutzmaßnahmen an anderen Arbeitsorten anwenden, auch zu Hause"
+
+msgid "Assess the risks of the systems regularly"
+msgstr "Risiken der Systeme regelmäßig bewerten"
+
+msgid "Scan systems and applications for vulnerabilities, regularly and when new ones appear"
+msgstr "Systeme und Anwendungen regelmäßig und bei neuen Meldungen auf Schwachstellen prüfen"
+
+msgid "Fix vulnerabilities according to the risk"
+msgstr "Schwachstellen je nach Risiko beheben"
+
+msgid "Check regularly that the security measures work"
+msgstr "Regelmäßig prüfen, ob die Sicherheitsmaßnahmen wirken"
+
+msgid "Plan the actions that correct the gaps"
+msgstr "Maßnahmen zur Behebung der Lücken planen"
+
+msgid "Monitor the security measures continuously"
+msgstr "Sicherheitsmaßnahmen laufend überwachen"
+
+msgid "Keep an up-to-date system security plan"
+msgstr "Den Sicherheitsplan des Systems aktuell halten"
+
+msgid "Monitor and protect communications at the network boundaries"
+msgstr "Kommunikation an den Netzgrenzen überwachen und schützen"
+
+msgid "Design and develop systems with security in mind"
+msgstr "Systeme mit Blick auf Sicherheit entwerfen und entwickeln"
+
+msgid "Separate user functions from administration functions"
+msgstr "Benutzerfunktionen von Verwaltungsfunktionen trennen"
+
+msgid "Prevent leaks through shared system resources"
+msgstr "Abfluss über gemeinsam genutzte Systemressourcen verhindern"
+
+msgid "Put publicly accessible systems on a separate network"
+msgstr "Öffentlich zugängliche Systeme in ein getrenntes Netz stellen"
+
+msgid "Deny network traffic by default and allow only what is needed"
+msgstr "Netzverkehr standardmäßig sperren und nur Nötiges erlauben"
+
+msgid "Prevent split tunnelling on remote devices"
+msgstr "Split-Tunneling auf entfernten Geräten verhindern"
+
+msgid "Encrypt controlled information in transit, or protect it physically"
+msgstr "Kontrollierte Informationen bei der Übertragung verschlüsseln oder physisch schützen"
+
+msgid "Close network connections at the end of the session or when idle"
+msgstr "Netzverbindungen am Sitzungsende oder bei Inaktivität schließen"
+
+msgid "Manage cryptographic keys"
+msgstr "Kryptografische Schlüssel verwalten"
+
+msgid "Use FIPS-validated cryptography for controlled information"
+msgstr "FIPS-validierte Kryptografie für kontrollierte Informationen verwenden"
+
+msgid "Prevent remote activation of cameras and microphones and show when they are on"
+msgstr "Fernaktivierung von Kameras und Mikrofonen verhindern und anzeigen, wenn sie an sind"
+
+msgid "Control and monitor mobile code"
+msgstr "Mobilen Code steuern und überwachen"
+
+msgid "Control and monitor voice over IP"
+msgstr "Voice over IP steuern und überwachen"
+
+msgid "Protect the authenticity of communication sessions"
+msgstr "Echtheit der Kommunikationssitzungen schützen"
+
+msgid "Protect stored controlled information"
+msgstr "Gespeicherte kontrollierte Informationen schützen"
+
+msgid "Find, report and correct system flaws in time"
+msgstr "Systemfehler rechtzeitig finden, melden und beheben"
+
+msgid "Protect the systems against malicious code"
+msgstr "Systeme vor Schadcode schützen"
+
+msgid "Follow security alerts and act on them"
+msgstr "Sicherheitswarnungen verfolgen und darauf reagieren"
+
+msgid "Keep malicious code protection up to date"
+msgstr "Schutz vor Schadcode aktuell halten"
+
+msgid "Scan systems regularly and external files in real time"
+msgstr "Systeme regelmäßig und externe Dateien in Echtzeit prüfen"
+
+msgid "Monitor systems and traffic to detect attacks"
+msgstr "Systeme und Datenverkehr überwachen, um Angriffe zu erkennen"
+
+msgid "Identify unauthorised use of the systems"
+msgstr "Unbefugte Nutzung der Systeme erkennen"
+
+msgid "This framework is not NIST SP 800-53 Rev. 5: import the official OSCAL file, then choose it."
+msgstr "Dieses Rahmenwerk ist nicht NIST SP 800-53 Rev. 5: Importieren Sie die offizielle OSCAL-Datei und wählen Sie sie dann aus."
+
+msgid "US frameworks: settings saved."
+msgstr "US-Rahmenwerke: Einstellungen gespeichert."
+
+msgid "The security controls expected by US federal agencies, for the impact baseline you chose."
+msgstr "Die Sicherheitsmaßnahmen, die US-Bundesbehörden erwarten, für die gewählte Baseline."
+
+msgid "What the US Department of Defense expects from its contractors and their subcontractors."
+msgstr "Was das US-Verteidigungsministerium von seinen Auftragnehmern und deren Unterauftragnehmern erwartet."
+
+msgid "Follows the security controls of NIST SP 800-53, asked by US federal agencies. The baseline (LOW, MODERATE or HIGH), chosen in the configuration of the plugin, decides which controls apply to you. Their text comes from the official file imported by an administrator."
+msgstr "Verfolgt die Sicherheitsmaßnahmen aus NIST SP 800-53, die US-Bundesbehörden verlangen. Die Baseline (LOW, MODERATE oder HIGH), gewählt in der Konfiguration des Plugins, bestimmt, welche Maßnahmen für Sie gelten. Ihr Text stammt aus der offiziellen Datei, die ein Administrator importiert hat."
+
+msgid "Open a family on the left, choose a status for each control and save. Click Assess to write how the control is met, or why it does not apply, and to attach the evidence. The export gives the list with its justifications."
+msgstr "Öffnen Sie links eine Familie, wählen Sie für jede Maßnahme einen Status und speichern Sie. Klicken Sie auf Bewerten, um zu beschreiben, wie die Maßnahme erfüllt ist oder warum sie nicht gilt, und um den Nachweis anzuhängen. Der Export liefert die Liste mit den Begründungen."
+
+msgid "NIST SP 800-53 Rev. 5, release 5.2.0; baselines of NIST SP 800-53B"
+msgstr "NIST SP 800-53 Rev. 5, Ausgabe 5.2.0; Baselines aus NIST SP 800-53B"
+
+msgid "Prepares the self-assessment of the CMMC, the cybersecurity programme of the US Department of Defense for its contractors and subcontractors. Level 1 protects contract information, level 2 protects controlled unclassified information (CUI)."
+msgstr "Bereitet die Selbstbewertung für CMMC vor, das Cybersicherheitsprogramm des US-Verteidigungsministeriums für Auftragnehmer und Unterauftragnehmer. Stufe 1 schützt Vertragsinformationen, Stufe 2 kontrollierte, nicht eingestufte Informationen (CUI)."
+
+msgid "Open a family on the left, choose a status for each requirement and save, then attach the evidence with Assess. At level 2 the score is computed from your answers. It is only a help: a person concludes, and nothing is sent to the US administration."
+msgstr "Öffnen Sie links eine Familie, wählen Sie für jede Anforderung einen Status und speichern Sie, dann hängen Sie mit Bewerten den Nachweis an. Auf Stufe 2 wird die Punktzahl aus Ihren Antworten berechnet. Sie ist nur eine Hilfe: Ein Mensch entscheidet, und nichts wird an die US-Verwaltung gesendet."
+
+msgid "32 CFR part 170 (levels, scoring, action plans); 48 CFR 52.204-21; NIST SP 800-171 Rev. 2"
+msgstr "32 CFR Teil 170 (Stufen, Punktzahl, Maßnahmenpläne); 48 CFR 52.204-21; NIST SP 800-171 Rev. 2"
+
+msgid "NIST SP 800-53: compliance rate (%)"
+msgstr "NIST SP 800-53: Erfüllungsgrad (%)"
+
+msgid "CMMC: requirements in place (%)"
+msgstr "CMMC: umgesetzte Anforderungen (%)"
+
+msgid "NIST SP 800-53 controls"
+msgstr "Maßnahmen aus NIST SP 800-53"
+
+msgid "LOW: limited harm if the system is compromised"
+msgstr "LOW: begrenzter Schaden, wenn das System kompromittiert wird"
+
+msgid "MODERATE: serious harm"
+msgstr "MODERATE: erheblicher Schaden"
+
+msgid "HIGH: severe or catastrophic harm"
+msgstr "HIGH: schwerer oder katastrophaler Schaden"
+
+msgid "The OSCAL profile applied to the imported file"
+msgstr "Das auf die importierte Datei angewendete OSCAL-Profil"
+
+msgid "Not saved: %s. \"Not applicable\" needs a justification: click Assess on the row to write it."
+msgstr "Nicht gespeichert: %s. „Nicht anwendbar“ braucht eine Begründung: Klicken Sie in der Zeile auf Bewerten, um sie zu schreiben."
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Last assessment"
+msgstr "Letzte Bewertung"
+
+msgid "%d status saved."
+msgid_plural "%d statuses saved."
+msgstr[0] "%d Status gespeichert."
+msgstr[1] "%d Status gespeichert."
+
+msgid "No score yet: the rule gives none without a system security plan. Assess CA.L2-3.12.4 as compliant once your plan is written."
+msgstr "Noch keine Punktzahl: Ohne Sicherheitsplan des Systems vergibt die Vorschrift keine. Bewerten Sie CA.L2-3.12.4 als konform, sobald Ihr Plan geschrieben ist."
+
+msgid "Estimated score: %1$d out of %2$d"
+msgstr "Geschätzte Punktzahl: %1$d von %2$d"
+
+msgid "Each requirement that is not met removes 1, 3 or 5 points from %d; the score can be negative. \"Not applicable\" counts as met."
+msgstr "Jede nicht erfüllte Anforderung zieht 1, 3 oder 5 Punkte von %d ab; die Punktzahl kann negativ sein. „Nicht anwendbar“ zählt als erfüllt."
+
+msgid "A conditional status needs at least %1$d points and an action plan closed within %2$d days. Some requirements cannot wait in that plan."
+msgstr "Ein bedingter Status verlangt mindestens %1$d Punkte und einen Maßnahmenplan, der innerhalb von %2$d Tagen abgeschlossen ist. Manche Anforderungen dürfen nicht in diesem Plan stehen."
+
+msgid "Met: %1$d of %2$d. Level 1 has no score and no action plan: every requirement must be met, or not applicable."
+msgstr "Erfüllt: %1$d von %2$d. Stufe 1 kennt weder Punktzahl noch Maßnahmenplan: Jede Anforderung muss erfüllt oder nicht anwendbar sein."
+
+msgid "The programme is being phased in: phase %1$d since %2$s, next phase on %3$s."
+msgstr "Das Programm wird schrittweise eingeführt: Phase %1$d seit %2$s, nächste Phase am %3$s."
+
+msgid "The programme applies in full since %s."
+msgstr "Das Programm gilt seit %s vollständig."
+
+msgid "Your contract says which level is required, and whether an accredited assessor must check it instead of yourself."
+msgstr "Ihr Vertrag nennt die verlangte Stufe und ob ein akkreditierter Prüfer sie statt Ihnen prüfen muss."
+
+msgid "Official numbers, but titles summarised in our own words: read the text of the rule for the exact requirement. Level 3 is not covered."
+msgstr "Offizielle Nummern, aber Titel in unseren eigenen Worten: Lesen Sie die Vorschrift für die genaue Anforderung. Stufe 3 ist nicht abgedeckt."
+
+msgid "Provisional: %d requirement not assessed yet counts as not met."
+msgid_plural "Provisional: %d requirements not assessed yet count as not met."
+msgstr[0] "Vorläufig: %d noch nicht bewertete Anforderung zählt als nicht erfüllt."
+msgstr[1] "Vorläufig: %d noch nicht bewertete Anforderungen zählen als nicht erfüllt."
+
+msgid "%d unmet requirement cannot be put in an action plan"
+msgid_plural "%d unmet requirements cannot be put in an action plan"
+msgstr[0] "%d nicht erfüllte Anforderung darf nicht in einen Maßnahmenplan"
+msgstr[1] "%d nicht erfüllte Anforderungen dürfen nicht in einen Maßnahmenplan"
+
+msgid "The controls are not there yet"
+msgstr "Die Maßnahmen sind noch nicht da"
+
+msgid "GRC reads them in the official file of the NIST, so that you always have its exact text. An administrator does this once:"
+msgstr "GRC liest sie aus der offiziellen Datei des NIST, damit Sie immer den genauen Text haben. Ein Administrator erledigt das einmal:"
+
+msgid "download the catalog from the site of the NIST (link in the configuration);"
+msgstr "den Katalog von der Website des NIST herunterladen (Link in der Konfiguration);"
+
+msgid "import it in the custom frameworks;"
+msgstr "ihn bei den eigenen Rahmenwerken importieren;"
+
+msgid "choose it in the settings of the US frameworks, with the baseline."
+msgstr "ihn in den Einstellungen der US-Rahmenwerke mit der Baseline auswählen."
+
+msgid "Texts from the imported framework %s."
+msgstr "Texte aus dem importierten Rahmenwerk %s."
+
+msgid "Official publication"
+msgstr "Offizielle Veröffentlichung"
+
+msgid "No OSCAL profile is applied to the imported framework: apply one, or choose another baseline."
+msgstr "Auf das importierte Rahmenwerk ist kein OSCAL-Profil angewendet: Wenden Sie eines an oder wählen Sie eine andere Baseline."
+
+msgid "%d control of the baseline is missing from the imported file."
+msgid_plural "%d controls of the baseline are missing from the imported file."
+msgstr[0] "%d Maßnahme der Baseline fehlt in der importierten Datei."
+msgstr[1] "%d Maßnahmen der Baseline fehlen in der importierten Datei."
+
+msgid "US frameworks: NIST SP 800-53 and CMMC"
+msgstr "US-Rahmenwerke: NIST SP 800-53 und CMMC"
+
+msgid "Download this file from the official folder of the NIST:"
+msgstr "Laden Sie diese Datei aus dem offiziellen Ordner des NIST herunter:"
+
+msgid "Import it as a custom framework"
+msgstr "Importieren Sie sie als eigenes Rahmenwerk"
+
+msgid "Leave that framework disabled: it only provides the texts."
+msgstr "Lassen Sie dieses Rahmenwerk deaktiviert: Es liefert nur die Texte."
+
+msgid "Choose it below with your baseline, then save."
+msgstr "Wählen Sie es unten mit Ihrer Baseline aus und speichern Sie."
+
+msgid "Imported framework"
+msgstr "Importiertes Rahmenwerk"
+
+msgid "No import of NIST SP 800-53 Rev. 5 found"
+msgstr "Kein Import von NIST SP 800-53 Rev. 5 gefunden"
+
+msgid "Baseline"
+msgstr "Baseline"
+
+msgid "It depends on the harm a loss of confidentiality, integrity or availability would cause; your customer usually states it. Changing it never deletes an assessment."
+msgstr "Sie hängt vom Schaden ab, den ein Verlust von Vertraulichkeit, Integrität oder Verfügbarkeit verursachen würde; meist gibt Ihr Kunde sie vor. Eine Änderung löscht nie eine Bewertung."
+
+msgid "Level required by your contracts"
+msgstr "Von Ihren Verträgen verlangte Stufe"
+
+msgid "Never write or attach classified information or controlled unclassified information (CUI) in GLPI. Say what is done and where the evidence is kept, without copying it."
+msgstr "Schreiben oder hängen Sie niemals eingestufte Informationen oder kontrollierte, nicht eingestufte Informationen (CUI) in GLPI an. Sagen Sie, was getan wird und wo der Nachweis liegt, ohne ihn zu kopieren."
+
+msgid "This page helps you prepare. It proves neither compliance nor certification: a person checks the evidence and concludes. The references to ISO 27001 and to the NIST CSF are indicative."
+msgstr "Diese Seite hilft Ihnen bei der Vorbereitung. Sie beweist weder Konformität noch Zertifizierung: Ein Mensch prüft die Nachweise und entscheidet. Die Verweise auf ISO 27001 und NIST CSF sind Hinweise."
+
+msgid "Export the list (CSV)"
+msgstr "Liste exportieren (CSV)"
+
+msgid "Change the baseline"
+msgstr "Baseline ändern"
+
+msgid "Change the level"
+msgstr "Stufe ändern"
+
+msgid "\"Not applicable\" must be justified below."
+msgstr "„Nicht anwendbar“ muss unten begründet werden."
+
+msgid "Partial means: multifactor authentication is in place for remote and privileged users only."
+msgstr "Teilweise bedeutet: Mehrfaktor-Authentifizierung gibt es nur für entfernte und privilegierte Benutzer."
+
+msgid "Partial means: encryption is used, but it is not FIPS-validated."
+msgstr "Teilweise bedeutet: Es wird verschlüsselt, aber nicht FIPS-validiert."
+
+msgid "No partial answer here: a requirement that is only partly in place is not met. \"Not applicable\" must be justified below."
+msgstr "Hier gibt es keine Teilantwort: Eine nur teilweise umgesetzte Anforderung ist nicht erfüllt. „Nicht anwendbar“ muss unten begründet werden."
+
+msgid "Families"
+msgstr "Familien"
+
+msgid "Text of the control"
+msgstr "Text der Maßnahme"
+
+msgid "Required to get a score"
+msgstr "Nötig für eine Punktzahl"
+
+msgid "Status of %s"
+msgstr "Status von %s"
+
+msgid "Save the statuses of this family"
+msgstr "Status dieser Familie speichern"
+
+msgid "%d point"
+msgid_plural "%d points"
+msgstr[0] "%d Punkt"
+msgstr[1] "%d Punkte"
+
+msgid "Industries and products"
+msgstr "Branchen und Produkte"
+
+msgid "US federal agencies and their suppliers: the controls of the LOW, MODERATE or HIGH baseline, assessed entity by entity. You import the official catalog file of the NIST below. Disabled by default."
+msgstr "US-Bundesbehörden und ihre Lieferanten: die Maßnahmen der Baseline LOW, MODERATE oder HIGH, je Entität bewertet. Die offizielle Katalogdatei des NIST importieren Sie unten. Standardmäßig deaktiviert."
+
+msgid "Contractors and subcontractors of the US Department of Defense: the CMMC level 1 or 2 requirements, assessed entity by entity, with the level 2 score. GRC certifies nothing. Disabled by default."
+msgstr "Auftragnehmer und Unterauftragnehmer des US-Verteidigungsministeriums: die CMMC-Anforderungen der Stufe 1 oder 2, je Entität bewertet, mit der Punktzahl der Stufe 2. GRC zertifiziert nichts. Standardmäßig deaktiviert."

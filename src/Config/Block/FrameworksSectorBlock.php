@@ -22,7 +22,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\Config\FrameworkFamilyBlock;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 
-/** Issue #1053 : référentiels sectoriels (paiement, santé, rapports d'assurance, services de confiance). */
+/** Issue #1053 : référentiels sectoriels (paiement, santé, rapports d'assurance, services de confiance, défense). */
 final class FrameworksSectorBlock extends FrameworkFamilyBlock
 {
     public static function order(): int
@@ -52,6 +52,8 @@ final class FrameworksSectorBlock extends FrameworkFamilyBlock
             FrameworkSelection::HDS,
             FrameworkSelection::SOC2,
             FrameworkSelection::ETSI_319401,
+            // Issue #1885 : sous-traitants de la défense américaine.
+            FrameworkSelection::CMMC,
         ];
     }
 }

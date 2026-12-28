@@ -22,6 +22,9 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dl125_pt', true);
 // Issue #1809 : même chose pour les produits du Cyber Resilience Act (setup.d/1809-cra.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cra', true);
+// Issue #1885 : même chose pour les registres NIST SP 800-53 et CMMC (setup.d/1885-nist-800-53-cmmc.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('nist_80053', true);
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cmmc', true);
 // Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).
 \Config::setConfigurationValues('plugin:grcmanager', ['supplier_report_enabled' => 1]);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();

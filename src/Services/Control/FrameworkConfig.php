@@ -320,6 +320,17 @@ final class FrameworkConfig
                     . 'laws. Requires ISO 27001. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1885 : référentiels américains, évalués par entité sans passer par l'Annexe A.
+            FrameworkSelection::NIST_80053   => __(
+                'US federal agencies and their suppliers: the controls of the LOW, MODERATE or HIGH baseline, assessed '
+                    . 'entity by entity. You import the official catalog file of the NIST below. Disabled by default.',
+                'grcmanager'
+            ),
+            FrameworkSelection::CMMC         => __(
+                'Contractors and subcontractors of the US Department of Defense: the CMMC level 1 or 2 requirements, '
+                    . 'assessed entity by entity, with the level 2 score. GRC certifies nothing. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

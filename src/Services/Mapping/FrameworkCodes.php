@@ -46,6 +46,7 @@ use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\UsFederal\CmmcCatalog;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -87,6 +88,8 @@ final class FrameworkCodes
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
         FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
+        // Issue #1885 : exigences du niveau 2 du CMMC (numéros seulement).
+        FrameworkSelection::CMMC         => [CmmcCatalog::class, 'REQUIREMENTS'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */
