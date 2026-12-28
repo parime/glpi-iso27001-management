@@ -55,10 +55,10 @@ final class Iso27036RulesTest extends TestCase
                 '2-7.1' => 'met', '2-7.2' => 'bogus', '2-7.5' => 'na', '2-7.4' => ['met'],
                 '2-6.1.1' => 'met', 'x' => 'met',
             ],
-            ['2-7.1' => '  Note  ', '2-7.2' => ['tableau'], '2-7.3' => 'sans état']
+            ['2-7.1' => '  xyz-1  ', '2-7.2' => ['tableau'], '2-7.3' => 'sans état']
         );
         self::assertSame(['2-7.1', '2-7.2', '2-7.4', '2-7.5'], array_keys($steps));
-        self::assertSame(['state' => 'met', 'comment' => 'Note'], $steps['2-7.1']);
+        self::assertSame(['state' => 'met', 'comment' => 'xyz-1'], $steps['2-7.1']);
         self::assertSame(['state' => '', 'comment' => ''], $steps['2-7.2']);
         self::assertSame('', $steps['2-7.4']['state']);
         self::assertSame(['2-7.5'], Iso27036Rules::unjustified($steps));

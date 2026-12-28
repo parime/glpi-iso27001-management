@@ -103,7 +103,7 @@ class Iso27036Requirement extends Iso27036RequirementBase
     /** Sous-page de « Sécurité des fournisseurs » (Iso27036Feature), absente si le référentiel est désactivé. */
     public static function getMenuContent()
     {
-        return self::canView()
+        return self::isFrameworkEnabled() && self::canView()
             ? ['title' => 'ISO/IEC 27036', 'page' => self::getSearchURL(false), 'icon' => self::getIcon()]
             : false;
     }
