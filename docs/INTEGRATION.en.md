@@ -65,7 +65,7 @@ Read from `$item->fields` after the right check on the object.
 |---|---|
 | `Risk` | `id`, `entities_id`, `title`, `users_id`, `risk_level`, `residual_level` |
 | `SupplierRisk` | `id`, `entities_id`, `title`, `suppliers_id`, `risk_level`, `users_id` |
-| `Control` | `id`, `code` |
+| `Control` | `id`, `code`, `applicability`, `implementation_status` |
 | `ControlTest` | `id`, `plugin_grcmanager_controls_id`, `test_date`, `result` |
 | `BusinessProcess` | `id`, `entities_id`, `name`, `users_id`, `groups_id`, `businesscriticities_id`, `plugin_grcmanager_businessprocesscategories_id`, `mtpd_hours`, `rto_hours`, `rpo_hours` |
 | `BusinessProcessCategory` | `id`, `name`, `comment` |
@@ -90,6 +90,47 @@ Only the keys are stable. Labels are translated and may change: never compare th
   `Risk::getRiskLevels()`. `residual_level` is empty until the residual risk is assessed.
 - **Test results** (`result` of `ControlTest`): `effective`, `partial`, `ineffective`.
   Source: `Services\Control\ControlTestRules::RESULTS` and the keys of `ControlTest::getResults()`.
+- **Control applicability** (`applicability` of `Control`, since issue #1848):
+  `yes`, `no`, `partial`. Source: the keys of `Control::getApplicabilities()`.
+- **Control implementation status** (`implementation_status` of `Control`, since issue #1848):
+  `not_started`, `in_progress`, `implemented`, `verified`. Source: the keys of
+  `Control::getImplementationStatuses()`.
+
+## Control applicability and implementation (SoA)
+
+After `$control->can($id, READ)` on a `Control` (which loads the control, like
+`$control->getFromDB($id)`), two fields of `$control->fields` describe the Statement of
+Applicability row. For a list, check `Control::canView()`, read the controls with the class methods
+(`find()`), then keep only those for which `can($id, READ)` is true.
+
+`applicability`: is the control selected?
+
+| Value | Meaning |
+|---|---|
+| `yes` | applicable: the whole control is selected (default value of a control never reviewed) |
+| `partial` | partially applicable: part of the control is excluded, with a justification |
+| `no` | not applicable: the control is excluded from the SoA, with a justification |
+
+A justification is mandatory for `partial` and `no`: the class refuses to save without it. Both
+values count as exclusions (`Services\Control\SoaSelectionRules::isExclusion()`).
+
+`implementation_status`: how far is the implementation?
+
+| Value | Meaning |
+|---|---|
+| `not_started` | not started (default value) |
+| `in_progress` | being implemented |
+| `implemented` | implemented, without up-to-date proof of effectiveness |
+| `verified` | implemented and verified by the latest effectiveness test (`ControlTest`) |
+
+GRC Manager moves between `implemented` and `verified` on its own: an `effective` test (once
+approved, if it awaits review) turns an `implemented` control into `verified`; a `partial` or
+`ineffective` test, or an overdue next test, brings it back to `implemented`. A `not_started` or
+`in_progress` control never changes status because of a test.
+
+So a `no` control is "not applicable", while a `yes` or `partial` control still `not_started` is
+applicable but "not covered". The two fields are independent: always read both. As for the rest of
+this page, any change to these fields or values is announced in `CHANGELOG.md`.
 
 ## Business continuity: RTO, RPO and MTPD of a process
 
