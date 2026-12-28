@@ -2652,6 +2652,7 @@ final class Installer
                 KEY `date` (`date`),
                 KEY `users_id` (`users_id`),
                 KEY `action` (`action`),
+                KEY `itemtype_action` (`itemtype`, `action`),
                 KEY `plugin_grcmanager_securityincidents_id` (`plugin_grcmanager_securityincidents_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
 

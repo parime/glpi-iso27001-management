@@ -175,9 +175,15 @@ final class McpSupplierTools extends McpToolkit
             ];
         }
         $linked = [];
-        foreach ($data['general_risks'] ?? [] as $general) {
-            $linked[] = ['title' => (string) $general['title'], 'risk_level' => self::coded(
-                $general['risk_level'],
+        // Risques du registre général : seulement si leur domaine est exposé, relus un à un.
+        $general = $this->exposed(Rules::SCOPE_RISKS) ? Risk::getRisksLinkedToSupplier($id) : [];
+        foreach ($general as $row) {
+            $risk = new Risk();
+            if (in_array($row['id'], $this->fromAlerts()['risks'], true) || !$risk->can($row['id'], READ)) {
+                continue;
+            }
+            $linked[] = ['title' => (string) $row['title'], 'risk_level' => self::coded(
+                $row['risk_level'],
                 Risk::getRiskLevels()
             )];
         }
