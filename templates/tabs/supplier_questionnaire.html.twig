@@ -89,9 +89,13 @@
                   <label class="form-label" for="grc-evaluation-template">{{ __('Questionnaire template', 'grcmanager') }}</label>
                   <select class="form-select" name="plugin_grcmanager_supplierquestionnairetemplates_id" id="grc-evaluation-template" required>
                      {% for id, name in templates %}
-                        <option value="{{ id }}">{{ name }}</option>
+                        <option value="{{ id }}"{% if id == tier_template|default(0) %} selected{% endif %}>{{ name }}</option>
                      {% endfor %}
                   </select>
+                  {# Issue #1867 : modèle proposé par le niveau de criticité du fournisseur. #}
+                  {% if tier|default(null) and templates[tier_template] is defined %}
+                     <div class="form-hint">{{ __('Proposed for the tier "%s" of this supplier; you can choose another one.', 'grcmanager')|format(tier.label) }}</div>
+                  {% endif %}
                </div>
                <div class="col-md-4">
                   <label class="form-label" for="grc-evaluation-name">{{ __('Name') }}</label>

@@ -494,6 +494,8 @@ class Evidence extends EvidenceBase
         $result = self::runReminders(date('Y-m-d'));
         // Issue #886 : rappels des preuves récurrentes (notification seule, sans ticket).
         $result['notified'] += EvidenceRecurrence::runReminders(date('Y-m-d'));
+        // Issue #1867 : certifications et pièces de sécurité des fournisseurs, même délai d'alerte.
+        $result['tickets'] += SupplierCertification::runReminders(date('Y-m-d'));
         $task->addVolume($result['notified'] + $result['tickets']);
         $task->log(sprintf(
             __('%d reminder(s), %d renewal ticket(s).', 'grcmanager'),

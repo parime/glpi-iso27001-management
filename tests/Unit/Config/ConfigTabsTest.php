@@ -107,6 +107,8 @@ final class ConfigTabsTest extends TestCase
                 'MonteCarlo',
                 'RiskAppetite', 'RiskTaxonomy',
                 'KriAlert',
+                // Issue #1867 : criticité inhérente des fournisseurs.
+                'SupplierCriticality',
                 'ConsistencyRules',
                 'SecurityIncidents',
                 'ContinuityPlan',

@@ -81,6 +81,9 @@ class SupplierSecurityTab extends CommonGLPI
                 + [
                     'subprocessors' => (bool) SubProcessor::canView()
                         ? SubProcessor::supplierTabData($item->getID()) : null,
+                    // Issue #1867 : criticité inhérente, certifications et pièces de sécurité.
+                    'criticality'    => SupplierCriticality::view($item->getID(), SupplierCriticality::today()),
+                    'certifications' => SupplierCertification::view($item->getID(), SupplierCriticality::today()),
                     // Issue #857 : comptes cloud liés au fournisseur et leurs constats ouverts.
                     'cloud'         => CloudSecurity::supplierTabData($item->getID()),
                     // Issue #1443 : SBOM reçus du fournisseur, ou badge « SBOM absent » (A.5.21).

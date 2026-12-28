@@ -928,6 +928,8 @@ function plugin_grcmanager_forget_restricted_document(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\RestrictedDocument::forget($item);
     // Issue #1691 : un document confié reste au registre des biens confiés, sans lien.
     \GlpiPlugin\Grcmanager\EntrustedProperty::forgetItem($item);
+    // Issue #1867 : la criticité et les certifications d'un fournisseur partent avec lui.
+    \GlpiPlugin\Grcmanager\SupplierCriticality::forgetSupplier($item);
 }
 
 /**

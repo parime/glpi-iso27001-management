@@ -25,6 +25,8 @@ parameters:
         - src/Services/Dora
         # Issue #869 : lecture des nomenclatures (SBOM) et règles VEX, PHP pur.
         - src/Services/Sbom
+        # Issue #1867 : criticité inhérente et certifications des fournisseurs, PHP pur.
+        - src/Services/Supplier
         - src/Services/Consistency
         - src/Services/Perimeter
         - src/Services/Acn
