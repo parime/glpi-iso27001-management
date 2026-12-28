@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\CrisisContinuity;
 use GlpiPlugin\Grcmanager\CrisisExercise;
 use GlpiPlugin\Grcmanager\CrisisMessageTemplate;
 use GlpiPlugin\Grcmanager\CrisisScenario;
+use GlpiPlugin\Grcmanager\Iso27035Requirement;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
 use GlpiPlugin\Grcmanager\Playbook;
@@ -58,7 +59,11 @@ final class AssistanceSectionsTest extends GrcmanagerIntegrationTestCase
     public function testSecurityIncidentToolsAreTabsOfTheirSection(): void
     {
         $pages = array_keys(Sections::pages(PluginGrcmanagerSecurityIncident::class));
-        $this->assertSame([Playbook::class, SecurityIncidentEdrImport::class, AuditLog::class], $pages);
+        // Issue #1877 : registre ISO/IEC 27035, montré quand le référentiel est activé.
+        $this->assertSame(
+            [Playbook::class, Iso27035Requirement::class, SecurityIncidentEdrImport::class, AuditLog::class],
+            $pages
+        );
         foreach ($pages as $page) {
             $this->assertSame(
                 ['helpdesk', PluginGrcmanagerSecurityIncident::class, $page],

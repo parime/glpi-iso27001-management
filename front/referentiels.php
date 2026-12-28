@@ -470,6 +470,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         true,
         '8.6'
     ) : [],
+    // Issue #1877 : ISO/IEC 27035, points par phase et registre de l'entité.
+    'iso27035'          => $isEnabled(FrameworkSelection::ISO27035)
+        ? \GlpiPlugin\Grcmanager\Iso27035Requirement::referentialCard() : null,
     'iso20000_source'   => Iso20000CatalogDefaults::SOURCE_URL,
     'iso20000_evidence' => $isEnabled(FrameworkSelection::ISO20000)
         ? \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000GlpiEvidence::compute($iso20000Period) : [],

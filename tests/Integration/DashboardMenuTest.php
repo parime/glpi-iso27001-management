@@ -57,6 +57,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         foreach (['nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra'] as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);
         }
+        // Issue #1877 : registre ISO/IEC 27035, sous-page de « Incidents de sécurité ».
+        \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso27035', true);
         // Issue #856 : surface d'attaque externe, sous-page de « Sécurité du parc » une fois le module activé.
         \GlpiPlugin\Grcmanager\ExternalAttackSurface::saveSettings(
             true,

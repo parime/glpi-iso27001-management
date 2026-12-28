@@ -22,6 +22,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dl125_pt', true);
 // Issue #1809 : même chose pour les produits du Cyber Resilience Act (setup.d/1809-cra.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cra', true);
+// Issue #1877 : même chose pour le registre ISO/IEC 27035 (setup.d/1877-iso-27035.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('iso27035', true);
 // Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).
 \Config::setConfigurationValues('plugin:grcmanager', ['supplier_report_enabled' => 1]);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();

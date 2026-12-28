@@ -45,6 +45,7 @@ use GlpiPlugin\Grcmanager\Services\Control\NistCsfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Incident\Iso27035Catalog;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -82,6 +83,8 @@ final class FrameworkCodes
         FrameworkSelection::NIS2_2690    => [Nis2ImplementingCatalogDefaults::class, 'REQUIREMENTS'],
         FrameworkSelection::ISO27017     => [Iso27017CatalogDefaults::class, 'OBJECTIVES'],
         FrameworkSelection::ISO27018     => [Iso27018CatalogDefaults::class, 'OBJECTIVES'],
+        // Issue #1877 : points ISO/IEC 27035 (données dans resources/iso27035.json).
+        FrameworkSelection::ISO27035     => [Iso27035Catalog::class, 'requirements'],
         // Issue #1809 : exigences de l'Annexe I du Cyber Resilience Act.
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).

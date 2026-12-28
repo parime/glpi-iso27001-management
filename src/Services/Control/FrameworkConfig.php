@@ -304,6 +304,12 @@ final class FrameworkConfig
                     . 'Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1877 : registre propre, par entité, et indicateurs lus dans le module des incidents.
+            FrameworkSelection::ISO27035     => __(
+                'Management of security incidents: one register per GLPI entity chosen below, from getting ready to '
+                    . 'drawing lessons, with figures read from the security incidents. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #1810 : services IT, preuves tirées des objets ITIL de GLPI.
             FrameworkSelection::ISO20000     => __(
                 'IT service management (SMS): ISO/IEC 20000-1 requirements by process, evidence computed from the '

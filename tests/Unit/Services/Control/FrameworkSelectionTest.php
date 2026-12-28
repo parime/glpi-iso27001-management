@@ -43,6 +43,7 @@ final class FrameworkSelectionTest extends TestCase
             [FrameworkSelection::ISO27001, FrameworkSelection::NIST_CSF, FrameworkSelection::CIS_CONTROLS,
                 FrameworkSelection::ISO27090, FrameworkSelection::DORA,
                 FrameworkSelection::ISO27701, FrameworkSelection::ISO22301,
+                FrameworkSelection::ISO27035,
                 FrameworkSelection::ISO42001, FrameworkSelection::PCI_DSS,
                 FrameworkSelection::SOC2, FrameworkSelection::AI_ACT, FrameworkSelection::HDS,
                 FrameworkSelection::ACN_IT, FrameworkSelection::MSS, FrameworkSelection::ETSI_319401,
