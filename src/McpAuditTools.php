@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpToolError;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpToolResult;
+use PluginGrcmanagerSecurityIncident;
 
 /**
  * Issue #1433 : outils MCP en lecture seule sur les audits (ISO 27001, 9.2 et 10.2) : programme
@@ -42,6 +43,10 @@ final class McpAuditTools extends McpToolkit
     private const MAX_FINDINGS = 100;
     /** Processus du programme renvoyés au plus par grc_audit_programme. */
     private const MAX_PROCESSES = 200;
+    /** Textes libres d'un constat. */
+    private const FINDING_TEXTS = [
+        'title', 'description', 'root_cause', 'correction', 'corrective_action', 'preventive_action',
+    ];
 
     protected const TOOLS = [
         'grc_audit_programme' => [
@@ -242,7 +247,7 @@ final class McpAuditTools extends McpToolkit
      */
     private function listFindings(array $args): McpToolResult
     {
-        $where = [];
+        $where = self::without($this->fromAlerts()['nonconformities']);
         foreach (['status', 'finding_type', 'severity'] as $field) {
             if (isset($args[$field])) {
                 $where[$field] = $args[$field];
@@ -284,7 +289,8 @@ final class McpAuditTools extends McpToolkit
         global $DB;
 
         $table = Nonconformity::getTable();
-        $where = ['plugin_grcmanager_audits_id' => $auditId];
+        $where = ['plugin_grcmanager_audits_id' => $auditId]
+            + self::without($this->fromAlerts()['nonconformities']);
         if ($DB->fieldExists($table, 'entities_id')) {
             $where[] = getEntitiesRestrictCriteria($table, '', '', $DB->fieldExists($table, 'is_recursive'));
         }
@@ -330,7 +336,8 @@ final class McpAuditTools extends McpToolkit
     }
 
     /**
-     * Constats non levés de l'audit, dans les entités de la session (0 sans le droit de les voir).
+     * Constats non levés de l'audit, dans les entités de la session (0 sans le droit de les voir), comptés
+     * comme les constats transmis.
      */
     private function openFindings(int $auditId): int
     {
@@ -344,7 +351,8 @@ final class McpAuditTools extends McpToolkit
             array_keys(Nonconformity::getStatuses()),
             [CertificationAuditRules::class, 'isOpen']
         ));
-        $where = ['plugin_grcmanager_audits_id' => $auditId, 'status' => $open];
+        $where = ['plugin_grcmanager_audits_id' => $auditId, 'status' => $open]
+            + self::without($this->fromAlerts()['nonconformities']);
         if ($DB->fieldExists($table, 'entities_id')) {
             $where[] = getEntitiesRestrictCriteria($table, '', '', $DB->fieldExists($table, 'is_recursive'));
         }
@@ -373,20 +381,22 @@ final class McpAuditTools extends McpToolkit
                 : null;
         }
 
+        $texts = $this->findingTexts($f);
+
         return [
             'id'                        => (int) $f['id'],
-            'title'                     => (string) $f['title'],
+            'title'                     => $texts['title'],
             'finding_type'              => self::coded($f['finding_type'] ?? '', Nonconformity::getFindingTypes()),
             'severity'                  => self::coded($f['severity'] ?? '', Nonconformity::getSeverities()),
             'status'                    => self::coded($status, Nonconformity::getStatuses()),
             'is_open'                   => $open,
             'audit'                     => $audit,
             'requirement_reference'     => (string) ($f['requirement_reference'] ?? ''),
-            'description'               => self::text($f['description'] ?? '', 1500),
-            'root_cause'                => self::text($f['root_cause'] ?? '', 1500),
-            'correction'                => self::text($f['correction'] ?? '', 1500),
-            'corrective_action'         => self::text($f['corrective_action'] ?? '', 1500),
-            'preventive_action'         => self::text($f['preventive_action'] ?? '', 1500),
+            'description'               => $texts['description'],
+            'root_cause'                => $texts['root_cause'],
+            'correction'                => $texts['correction'],
+            'corrective_action'         => $texts['corrective_action'],
+            'preventive_action'         => $texts['preventive_action'],
             'owner'                     => $this->userName((int) ($f['users_id'] ?? 0)),
             'due_date'                  => $due,
             'is_overdue'                => $open && $due !== '' && $due < $this->today,
@@ -394,6 +404,38 @@ final class McpAuditTools extends McpToolkit
             'entity'                    => self::entityName((int) ($f['entities_id'] ?? 0)),
             'url'                       => self::url(Nonconformity::class, (int) $f['id']),
         ];
+    }
+
+    /**
+     * Textes d'un constat, sans le nom de l'incident auquel il est rattaché quand les incidents ne
+     * sont pas exposés ou que celui-ci n'est pas lisible (Nonconformity::presetFromCve() l'écrit dans
+     * le titre et la description).
+     *
+     * @param array<string, mixed> $f
+     * @return array<string, string>
+     */
+    private function findingTexts(array $f): array
+    {
+        $raw = [];
+        foreach (self::FINDING_TEXTS as $field) {
+            $raw[$field] = (string) ($f[$field] ?? '');
+        }
+        $incidentId = (int) ($f['plugin_grcmanager_securityincidents_id'] ?? 0);
+        if ($incidentId > 0) {
+            $incident = new PluginGrcmanagerSecurityIncident();
+            $found = $incident->getFromDB($incidentId);
+            if (!$found || !$this->exposed(Rules::SCOPE_INCIDENTS) || !$incident->can($incidentId, READ)) {
+                $raw = Rules::maskIncidentName(
+                    $raw,
+                    $found ? (string) $incident->fields['name'] : '',
+                    (string) ($f['cve_id'] ?? '')
+                );
+            }
+        }
+        $texts = array_map(static fn (string $text): string => self::text($text, 1500), $raw);
+        $texts['title'] = $raw['title'];
+
+        return $texts;
     }
 
     /**

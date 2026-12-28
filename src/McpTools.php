@@ -420,6 +420,10 @@ final class McpTools extends McpToolkit
             }
             $where = ['itemtype' => Control::class, 'items_id' => $ids === [] ? [0] : $ids];
         }
+        $documents = McpAlertOrigin::documents($this->fromAlerts(), !$this->exposed(Rules::SCOPE_INCIDENTS));
+        if ($documents !== []) {
+            $where[] = ['NOT' => ['documents_id' => $documents]];
+        }
         $validities = [];
         $wanted = $args['validity'] ?? null;
 

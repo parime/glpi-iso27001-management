@@ -12,11 +12,11 @@
 ### Security
 
 - **Assistant IA (MCP) : les fiches issues d'une alerte interne ne sont plus transmises** (issue
-  #876). Un risque ou un incident créé depuis un signalement en reprend le texte et pouvait être lu
-  par l'assistant d'une personne qui a le droit de voir cette fiche. Il est désormais écarté partout,
-  même après la suppression du signalement.
+  #876) : risques, incidents et leurs copies, non-conformités et documents de ces fiches, notes des
+  tests de continuité liés, même après la suppression du signalement. L'écran et le tutoriel disent sur
+  quoi repose ce tri et ses limites.
 - **Assistant IA (MCP) : une famille de données décochée n'est plus citée par une autre** : nom d'un
-  incident dans un test de continuité, fournisseur ou audit porteur d'une preuve, risques liés dans
-  la fiche d'un fournisseur. Un réglage illisible n'expose plus aucune donnée.
+  incident dans un test de continuité ou une non-conformité, fournisseur ou audit porteur d'une
+  preuve, risques liés dans la fiche d'un fournisseur. Un réglage illisible n'expose plus aucune donnée.
 - **Assistant IA (MCP) : chaque accès est tracé** dans Administration > Journaux, quel que soit le
   niveau de journalisation choisi dans GLPI, et la taille d'une réponse est plafonnée.

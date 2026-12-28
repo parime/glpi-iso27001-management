@@ -19,9 +19,14 @@ activé.
   GRC Manager présente ces textes comme des données et le rappelle à l'assistant, mais aucun assistant
   n'est à l'abri. Relisez ses réponses et ne le laissez pas agir seul dans d'autres outils
   (messagerie, fichiers, web) pendant qu'il lit ces données.
-- **Certaines données ne sont jamais transmises** : les alertes internes, les risques et incidents
-  créés à partir d'une alerte (même si vous les voyez à l'écran), les mots de passe et clés des
-  connecteurs, le contenu des fichiers. Une liste donnée par l'assistant peut donc être incomplète.
+- **Certaines données ne sont jamais transmises** : les alertes internes, les mots de passe et clés des
+  connecteurs, le contenu des fichiers.
+- **Les fiches issues d'une alerte interne sont écartées**, même si vous les voyez à l'écran : risques,
+  incidents et leurs copies, non-conformités de ces incidents, notes des tests de continuité faits
+  pendant leur cellule de crise. Une liste donnée par l'assistant peut donc être incomplète. GRC Manager
+  s'appuie sur les liens enregistrés : un texte recopié à la main, une fiche réimportée, un lien retiré
+  ou une copie d'incident faite avant cette version ne sont pas reconnus. En cas de doute, n'exposez
+  pas la famille concernée.
 
 1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Connecteurs**, bloc **Assistant IA
    (MCP)**.

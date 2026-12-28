@@ -20,6 +20,10 @@ case $ROLE in
     alert_risk=$(mcp1434_tool "$token" grc_get_risk "{\"id\":$(id mcp_alert_risk)}")
     contains "front/mcp.php : risque issu d'une alerte refuse" '"isError":true' oui "$alert_risk"
     contains "front/mcp.php : risque issu d'une alerte sans contenu" "Alerte MCP" non "$alert_risk"
+    expect "front/nonconformity.form.php : ecart issu d'une alerte lisible a l'ecran" 200 \
+      "$(code "$P/nonconformity.form.php?id=$(id mcp_alert_nc)")"
+    contains "front/mcp.php : ecart issu d'une alerte absent des constats" "Alerte MCP ecart" non \
+      "$(mcp1434_tool "$token" grc_list_findings '{"open":true,"limit":50}')"
     owned=$(mcp1434_tool "$token" grc_get_risk "{\"id\":$(id mcp_owned_risk)}")
     contains "front/mcp.php : risque ordinaire transmis" "Proprietaire MCP risque securite" oui "$owned"
     contains "front/mcp.php : nom du proprietaire masque" '"owner":"[name hidden]"' oui "$owned"

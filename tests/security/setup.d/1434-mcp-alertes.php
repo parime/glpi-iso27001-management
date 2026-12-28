@@ -29,3 +29,9 @@ $insertOnce('glpi_plugin_grcmanager_whistleblowreports', [
     'plugin_grcmanager_risks_id'             => $ids['mcp_alert_risk'],
     'plugin_grcmanager_securityincidents_id' => $ids['mcp_alert_incident'],
 ]);
+// Second degré : non-conformité rattachée à l'incident issu de l'alerte.
+$ids['mcp_alert_nc'] = $add(new \GlpiPlugin\Grcmanager\Nonconformity(), [
+    'title' => 'Alerte MCP ecart securite', 'description' => 'Situation fictive', 'severity' => 'minor',
+    'status' => 'open', 'entities_id' => $a,
+    'plugin_grcmanager_securityincidents_id' => $ids['mcp_alert_incident'],
+]);

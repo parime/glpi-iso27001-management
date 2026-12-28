@@ -35,6 +35,7 @@ final class McpTables implements FeatureTables
 {
     public const TOKENS = 'glpi_plugin_grcmanager_mcptokens';
     public const THROTTLES = 'glpi_plugin_grcmanager_mcpthrottles';
+    private const AUDIT_LOGS = 'glpi_plugin_grcmanager_auditlogs';
 
     public const ENABLED_KEY = 'mcp_enabled';
     public const SCOPE_KEY = 'mcp_scope';
@@ -88,8 +89,18 @@ final class McpTables implements FeatureTables
         }
     }
 
+    /**
+     * Journal d'audit, jamais purgé : clé pour y lire la provenance des fiches (McpAlertOrigin) sans le
+     * parcourir en entier. Une installation neuve la reçoit avec la table (Installer).
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if ($DB->tableExists(self::AUDIT_LOGS)) {
+            $migration->addKey(self::AUDIT_LOGS, ['itemtype', 'action'], 'itemtype_action');
+            $migration->migrationOneTable(self::AUDIT_LOGS);
+        }
     }
 
     public static function uninstall(Migration $migration): void

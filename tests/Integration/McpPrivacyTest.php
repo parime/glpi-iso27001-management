@@ -27,7 +27,11 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\BusinessProcess;
 use GlpiPlugin\Grcmanager\BusinessProcessRecovery;
 use GlpiPlugin\Grcmanager\ContinuityPlan;
+use GlpiPlugin\Grcmanager\ContinuityPlanTesting;
+use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\CrisisExercise;
+use GlpiPlugin\Grcmanager\CrisisExerciseReview;
+use GlpiPlugin\Grcmanager\Install\ContinuityPlanTables;
 use GlpiPlugin\Grcmanager\Install\McpTables;
 use GlpiPlugin\Grcmanager\Install\WhistleblowingTables;
 use GlpiPlugin\Grcmanager\McpAlertOrigin;
@@ -36,6 +40,8 @@ use GlpiPlugin\Grcmanager\McpSettings;
 use GlpiPlugin\Grcmanager\McpToken;
 use GlpiPlugin\Grcmanager\McpToolkit;
 use GlpiPlugin\Grcmanager\McpTools;
+use GlpiPlugin\Grcmanager\Nonconformity;
+use GlpiPlugin\Grcmanager\RestrictedDocument;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpRules;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpToolError;
@@ -46,7 +52,7 @@ use Supplier;
 
 /**
  * Issue #876 : ce que le serveur MCP ne transmet pas, même à une personne qui le lit à l'écran :
- * risques et incidents créés depuis une alerte interne (aussi après la purge de l'alerte), noms de
+ * fiches dont le texte vient d'une alerte interne (aussi après la purge de l'alerte), noms de
  * personnes sans le réglage dédié, éléments d'un domaine qui n'est pas exposé. Un accès est tracé
  * quel que soit le niveau de journalisation de GLPI. Aucune assertion sur un libellé traduit.
  */
@@ -313,5 +319,235 @@ final class McpPrivacyTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, countElementsInTable('glpi_events', $where + [
             'message' => ['LIKE', '%' . substr($token, -64) . '%'],
         ]), 'Le jeton n\'est jamais recopié au journal.');
+    }
+
+    private function nonconformity(string $suffix, int $incidentId, array $extra = []): int
+    {
+        $id = (int) (new Nonconformity())->add([
+            'title' => $this->marker . ' ' . $suffix, 'description' => $this->marker . ' ' . $suffix,
+            'severity' => 'minor', 'status' => 'open', 'entities_id' => 0,
+            'plugin_grcmanager_securityincidents_id' => $incidentId,
+        ] + $extra);
+        $this->assertGreaterThan(0, $id);
+
+        return $id;
+    }
+
+    /**
+     * @param list<string> $scopes
+     * @return list<int>
+     */
+    private static function findings(array $scopes = McpRules::SCOPES): array
+    {
+        return array_column(self::tools($scopes)->call('grc_list_findings', ['limit' => 50])->data['items'], 'id');
+    }
+
+    public function testNonconformitiesOfAnIncidentCreatedFromAnAlertAreNeverReturned(): void
+    {
+        global $DB;
+
+        $audit = (int) (new Audit())->add(['title' => $this->marker . ' audit', 'entities_id' => 0]);
+        $ordinary = $this->nonconformity('ordinary', $this->incident('ordinary'), [
+            'plugin_grcmanager_audits_id' => $audit,
+        ]);
+        $alertIncident = $this->incident('from alert');
+        $hidden = $this->nonconformity('from alert', $alertIncident, ['plugin_grcmanager_audits_id' => $audit]);
+        $read = static fn (): array => self::tools()->call('grc_get_audit', ['id' => $audit])->data['audit'];
+        $this->assertSame(2, $read()['open_findings'], 'Avant l\'alerte, les deux sont comptées.');
+
+        $reportId = $this->alert(0, $alertIncident);
+        $this->assertTrue(AuditLog::record('update', WhistleblowReport::class, $reportId, $alertIncident, 'success', [
+            'action' => 'create_incident',
+        ]));
+        $check = function () use ($read, $ordinary, $hidden, $audit): void {
+            $this->assertTrue((new Nonconformity())->can($hidden, READ), 'Lisible à l\'écran.');
+            $this->assertSame([$ordinary], array_column($read()['findings'], 'id'));
+            $this->assertSame(1, $read()['open_findings']);
+            $this->assertContains($ordinary, self::findings());
+            $this->assertNotContains($hidden, self::findings());
+            $list = self::tools()->call('grc_list_findings', ['audit_id' => $audit])->data['items'];
+            $this->assertSame([$ordinary], array_column($list, 'id'));
+        };
+        $check();
+
+        // Alerte puis incident supprimés : le lien et le journal gardent la provenance.
+        $DB->delete(WhistleblowingTables::REPORTS, ['id' => $reportId]);
+        $this->assertTrue((new PluginGrcmanagerSecurityIncident())->delete(['id' => $alertIncident], true));
+        $check();
+    }
+
+    public function testACopyOfAnIncidentKeepsTheOriginOfItsOriginal(): void
+    {
+        $original = $this->incident('original');
+        $incident = new PluginGrcmanagerSecurityIncident();
+        $this->assertTrue($incident->getFromDB($original));
+        $copy = (int) $incident->clone();
+        $this->assertGreaterThan(0, $copy);
+        $this->assertTrue($incident->getFromDB($copy));
+        $second = (int) $incident->clone();
+        $this->assertGreaterThan(0, $second);
+        $finding = $this->nonconformity('from the copy', $second);
+        $this->assertNotContains($copy, McpAlertOrigin::ids()['incidents'], 'Copie d\'un incident ordinaire.');
+        $this->assertContains($finding, self::findings());
+
+        $this->alert(0, $original);
+        $ids = McpAlertOrigin::ids();
+        $this->assertContains($copy, $ids['incidents']);
+        $this->assertContains($second, $ids['incidents']);
+        $this->assertRefused(self::tools(), 'grc_get_security_incident', $second);
+        $this->assertNotContains($finding, self::findings());
+    }
+
+    public function testExerciseFindingsAndTestsOfSuchAnIncidentGiveNoText(): void
+    {
+        global $DB;
+
+        $exerciseId = CrisisExercise::launch('outage');
+        $exercise = new CrisisExercise();
+        $this->assertTrue($exercise->getFromDB($exerciseId));
+
+        // Constat d'exercice devenu non-conformité, dont le lien vers l'incident a été retiré.
+        $findingId = CrisisExerciseReview::addFinding($exercise, $this->marker . ' finding', 'Fictitious.', 'minor');
+        $type = CrisisExerciseReview::ACTION_NONCONFORMITY;
+        $fromFinding = CrisisExerciseReview::createAction($exercise, $findingId, $type, 0, '');
+        $this->assertGreaterThan(0, $fromFinding);
+        $DB->update(
+            Nonconformity::getTable(),
+            ['plugin_grcmanager_securityincidents_id' => 0],
+            ['id' => $fromFinding]
+        );
+
+        // Test de plan et sa non-conformité, test de reprise.
+        $plan = new ContinuityPlan();
+        $planId = (int) $plan->add([
+            'name' => $this->marker . ' plan', 'plan_type' => 'pri', 'entities_id' => 0,
+        ]);
+        $this->assertTrue($plan->getFromDB($planId));
+        $testId = ContinuityPlanTesting::add($plan, [
+            'test_date' => date('Y-m-d'), 'summary' => $this->marker . ' summary', 'gaps' => $this->marker . ' gap',
+            BusinessProcessRecovery::EXERCISE_FIELD => $exerciseId,
+        ]);
+        $this->assertGreaterThan(0, $testId);
+        $fromTest = ContinuityPlanTesting::createNonconformity($plan, $testId);
+        $this->assertGreaterThan(0, $fromTest);
+        $process = (int) (new BusinessProcess())->add([
+            'name' => $this->marker . ' process', 'entities_id' => 0, 'rto_hours' => 4,
+        ]);
+        $this->assertGreaterThan(0, (int) (new BusinessProcessRecovery())->add([
+            'plugin_grcmanager_businessprocesses_id' => $process,
+            BusinessProcessRecovery::EXERCISE_FIELD   => $exerciseId,
+            'test_date' => date('Y-m-d'), 'measured_minutes' => 60, 'comment' => $this->marker . ' comment',
+        ]));
+
+        $planTest = static fn (): array => self::tools()
+            ->call('grc_get_continuity_plan', ['id' => $planId])->data['plan']['tests'][0];
+        $recovery = static fn (): array => self::tools()
+            ->call('grc_get_business_process', ['id' => $process])->data['process'];
+        $this->assertSame($this->marker . ' gap', $planTest()['gaps']);
+        $this->assertSame($this->marker . ' comment', $recovery()['tests'][0]['comment']);
+        $this->assertContains($fromFinding, self::findings());
+        $this->assertContains($fromTest, self::findings());
+
+        $check = function () use ($planTest, $recovery, $fromTest): void {
+            $this->assertSame(['', ''], [$planTest()['summary'], $planTest()['gaps']]);
+            $this->assertSame('', $recovery()['tests'][0]['comment']);
+            $this->assertSame('', $recovery()['last_recovery_test']['comment']);
+            $this->assertSame(60, $recovery()['tests'][0]['measured_minutes'], 'Les mesures restent données.');
+            $this->assertNotContains($fromTest, self::findings());
+        };
+        $reportId = $this->alert(0, (int) $exercise->fields['plugin_grcmanager_securityincidents_id']);
+        $check();
+        $this->assertNotContains($fromFinding, self::findings());
+
+        // Exercice introuvable : provenance invérifiable, textes écartés même sans alerte connue.
+        $DB->delete(WhistleblowingTables::REPORTS, ['id' => $reportId]);
+        $this->assertSame($this->marker . ' gap', $planTest()['gaps']);
+        $DB->delete(CrisisExercise::getTable(), ['id' => $exerciseId]);
+        $check();
+        $this->assertSame(1, countElementsInTable(ContinuityPlanTables::TESTS, ['id' => $testId]));
+    }
+
+    public function testAFindingNeverNamesAnIncidentThatIsNotExposed(): void
+    {
+        $incidentId = $this->incident('secret name');
+        $name = $this->marker . ' secret name';
+        $cve = 'CVE-2026-12345';
+        $texts = [
+            'title' => 'Fix ' . $cve . ' (incident "' . $name . '")',
+            'description' => 'Plan, incident "' . $name . '".' . "\n\nVendor text.",
+        ];
+        $finding = $this->nonconformity('cve', $incidentId, ['cve_id' => $cve]);
+        $this->assertTrue((new Nonconformity())->update(['id' => $finding] + $texts));
+        $read = static function (array $scopes) use ($finding): array {
+            $items = self::tools($scopes)->call('grc_list_findings', ['limit' => 50])->data['items'];
+
+            return array_column($items, null, 'id')[$finding];
+        };
+
+        $shown = $read([McpRules::SCOPE_AUDITS, McpRules::SCOPE_INCIDENTS]);
+        $this->assertSame($texts['title'], $shown['title']);
+        $hidden = $read([McpRules::SCOPE_AUDITS]);
+        $this->assertStringNotContainsString('secret name', (string) json_encode($hidden));
+        $this->assertStringContainsString('Vendor text.', $hidden['description']);
+
+        // Incident renommé, puis supprimé : l'ancien nom ne sort pas davantage.
+        $this->assertTrue((new PluginGrcmanagerSecurityIncident())->update([
+            'id' => $incidentId, 'name' => $this->marker . ' other',
+        ]));
+        $this->assertStringNotContainsString('secret name', (string) json_encode($read([McpRules::SCOPE_AUDITS])));
+        $this->assertTrue((new PluginGrcmanagerSecurityIncident())->delete(['id' => $incidentId], true));
+        $gone = $read(McpRules::SCOPES);
+        $this->assertStringNotContainsString('secret name', (string) json_encode($gone));
+        $this->assertSame($cve, $gone['title']);
+    }
+
+    public function testADocumentOfSuchAnIncidentIsNotListedAsEvidence(): void
+    {
+        global $DB;
+
+        $control = (int) ($DB->request([
+            'SELECT' => ['id'], 'FROM' => Control::getTable(), 'WHERE' => Control::getSystemSQLCriteria(),
+            'ORDER' => 'id ASC', 'LIMIT' => 1,
+        ])->current()['id'] ?? 0);
+        $this->assertGreaterThan(0, $control);
+        $incidentId = $this->incident('with a document');
+        $file = 'mcp876-' . uniqid() . '.txt';
+        file_put_contents(GLPI_TMP_DIR . '/' . $file, 'Fictitious');
+        $document = (int) (new Document())->add([
+            'name' => $this->marker, 'entities_id' => 0, '_filename' => [$file], '_tag_filename' => [$file],
+        ]);
+        $this->documents[] = $document;
+        foreach ([[Control::class, $control], [PluginGrcmanagerSecurityIncident::class, $incidentId]] as [$type, $id]) {
+            $this->assertGreaterThan(0, (int) (new Document_Item())->add([
+                'documents_id' => $document, 'itemtype' => $type, 'items_id' => $id,
+            ]));
+        }
+        $listed = static fn (array $scopes): array => array_column(
+            self::tools($scopes)->call('grc_list_evidence', ['limit' => 50])->data['items'],
+            'document_id'
+        );
+        $this->assertContains($document, $listed([McpRules::SCOPE_EVIDENCE]));
+
+        // Document généré depuis l'incident : il en porte le nom.
+        $DB->insert(RestrictedDocument::TABLE, [
+            'documents_id' => $document, 'itemtype' => PluginGrcmanagerSecurityIncident::class,
+            'items_id' => $incidentId,
+        ]);
+        $this->assertNotContains($document, $listed([McpRules::SCOPE_EVIDENCE]));
+        $DB->delete(RestrictedDocument::TABLE, ['documents_id' => $document]);
+
+        $this->alert(0, $incidentId);
+        $this->assertNotContains($document, $listed(McpRules::SCOPES));
+    }
+
+    public function testTheOriginIsReadInTheAuditLogWithItsOwnKey(): void
+    {
+        $this->assertTrue(isIndex(AuditLog::getTable(), 'itemtype_action'));
+        $class = WhistleblowReport::class;
+        $before = McpAlertOrigin::ids();
+        foreach (['acknowledge', 'reply', 'feedback', 'close'] as $action) {
+            AuditLog::record('update', $class, 987654321, 0, 'success', ['action' => $action]);
+        }
+        $this->assertSame($before, McpAlertOrigin::ids(), 'Ces actions ne créent aucune fiche.');
     }
 }

@@ -57,7 +57,12 @@ abstract class McpToolkit implements McpToolProvider
     /** @var list<array<string, mixed>>|null */
     private ?array $definitions = null;
 
-    /** @var array{risks: list<int>, incidents: list<int>}|null */
+    /**
+     * @var array{
+     *     risks: list<int>, incidents: list<int>, nonconformities: list<int>,
+     *     recovery_tests: list<int>, plan_tests: list<int>
+     * }|null
+     */
     private ?array $fromAlerts = null;
 
     /**
@@ -387,9 +392,12 @@ abstract class McpToolkit implements McpToolProvider
     }
 
     /**
-     * Risques et incidents créés depuis une alerte interne : jamais transmis (McpAlertOrigin).
+     * Fiches dont le texte vient d'une alerte interne : jamais transmises (McpAlertOrigin).
      *
-     * @return array{risks: list<int>, incidents: list<int>}
+     * @return array{
+     *     risks: list<int>, incidents: list<int>, nonconformities: list<int>,
+     *     recovery_tests: list<int>, plan_tests: list<int>
+     * }
      */
     protected function fromAlerts(): array
     {

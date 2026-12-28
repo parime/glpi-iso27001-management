@@ -56,6 +56,8 @@ final class McpRules
     public const AUTH_FAILURES_WINDOW = 300;
     /** Fenêtre de la limitation de débit d'un jeton (appels par minute). */
     public const RATE_WINDOW = 60;
+    /** Nom d'un incident non transmis, dans le texte d'une non-conformité qui le cite. */
+    public const HIDDEN_INCIDENT = '[incident name hidden]';
     /** Taille maximale d'un message reçu (octets). */
     public const MAX_BODY_BYTES = 65536;
     /** Taille maximale des données d'une réponse, en JSON (octets), en plus des pages bornées. */
@@ -253,5 +255,39 @@ final class McpRules
             'allowed'      => $hits <= $limit,
             'retry_after'  => max(1, (int) strtotime($start) + $windowSeconds - $nowTs),
         ];
+    }
+
+    /**
+     * Textes d'une non-conformité (title, description, etc.) sans le nom de l'incident auquel elle
+     * est rattachée. Celle créée depuis une CVE d'un incident cite ce nom dans son titre et dans le
+     * premier paragraphe de sa description : si le nom actuel n'y est pas (incident renommé ou
+     * supprimé, titre coupé), le titre devient la CVE et ce paragraphe est retiré.
+     *
+     * @param array<string, string> $texts
+     * @return array<string, string>
+     */
+    public static function maskIncidentName(array $texts, string $incidentName, string $cveId): array
+    {
+        $name = trim($incidentName);
+        $masked = $texts;
+        if ($name !== '') {
+            $pattern = '/(?<![\p{L}\p{N}])' . preg_quote($name, '/') . '(?![\p{L}\p{N}])/iu';
+            foreach ($texts as $field => $text) {
+                // Un texte que l'expression ne sait pas lire (UTF-8 invalide) n'est pas transmis.
+                $masked[$field] = preg_replace($pattern, self::HIDDEN_INCIDENT, $text) ?? '';
+            }
+        }
+        if ($cveId === '') {
+            return $masked;
+        }
+        if (isset($texts['title']) && $masked['title'] === $texts['title']) {
+            $masked['title'] = $cveId;
+        }
+        if (isset($texts['description']) && $masked['description'] === $texts['description']) {
+            $parts = preg_split('/\R\s*\R/u', $texts['description'], 2) ?: [];
+            $masked['description'] = trim($parts[1] ?? '');
+        }
+
+        return $masked;
     }
 }

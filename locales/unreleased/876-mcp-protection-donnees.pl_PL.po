@@ -14,8 +14,11 @@ msgstr "Jeśli asystent jest usługą internetową, wszystko, co tu odczyta, tra
 msgid "The records contain texts typed by many people. One of them could hide an instruction meant for the assistant: check its answers, and do not let it act on its own in other tools after reading these data."
 msgstr "Rekordy zawierają teksty wpisane przez wiele osób. Jeden z nich może ukrywać polecenie przeznaczone dla asystenta: sprawdzaj jego odpowiedzi i nie pozwalaj mu działać samodzielnie w innych narzędziach po odczytaniu tych danych."
 
-msgid "Never given to the assistant: internal alerts, the risks and incidents created from them, passwords and keys of the connectors, and the content of files."
-msgstr "Nigdy nieprzekazywane asystentowi: zgłoszenia wewnętrzne, utworzone na ich podstawie ryzyka i incydenty, hasła i klucze konektorów oraz zawartość plików."
+msgid "Never given to the assistant: internal alerts, passwords and keys of the connectors, and the content of files."
+msgstr "Nigdy nieprzekazywane asystentowi: zgłoszenia wewnętrzne, hasła i klucze konektorów oraz zawartość plików."
+
+msgid "The records GLPI knows to come from an internal alert are left out too: risks, incidents and their nonconformities, notes of continuity tests. A text copied by hand or a record imported again keeps no link with its alert: it is read like any other."
+msgstr "Pomijane są również wpisy, o których GLPI wie, że pochodzą ze zgłoszenia wewnętrznego: ryzyka, incydenty i ich niezgodności, notatki z testów ciągłości. Tekst skopiowany ręcznie lub wpis zaimportowany ponownie nie zachowuje powiązania ze zgłoszeniem: jest odczytywany jak każdy inny."
 
 msgid "Give the names of people (owners, auditors, managers)"
 msgstr "Przekazuj nazwiska osób (właściciele, audytorzy, osoby odpowiedzialne)"

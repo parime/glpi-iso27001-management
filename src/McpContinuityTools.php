@@ -240,7 +240,9 @@ final class McpContinuityTools extends McpToolkit
             'rto_exceeded'      => (bool) $test['exceeds'],
             'rpo_exceeded'      => (bool) $test['rpo_exceeds'],
             'result'            => self::coded((string) $test['result'], $labels),
-            'comment'           => self::text((string) $test['comment'], 300),
+            // Texte saisi pendant la crise d'un incident issu d'une alerte interne : jamais transmis.
+            'comment'           => in_array((int) $test['id'], $this->fromAlerts()['recovery_tests'], true)
+                ? '' : self::text((string) $test['comment'], 300),
         ];
     }
 
@@ -312,13 +314,15 @@ final class McpContinuityTools extends McpToolkit
         }
         $tests = [];
         foreach (array_slice(ContinuityPlanTesting::forPlan($plan), 0, self::MAX_TESTS) as $test) {
+            // Textes saisis pendant la crise d'un incident issu d'une alerte interne : jamais transmis.
+            $hidden = in_array((int) $test['id'], $this->fromAlerts()['plan_tests'], true);
             $tests[] = [
                 'date'     => (string) $test['test_date'],
                 'type'     => (string) $test['type'],
                 'exercise' => $this->exercise($test),
                 'result'   => ['code' => (string) $test['result'], 'label' => (string) $test['result_label']],
-                'summary'  => self::text((string) $test['summary'], 1000),
-                'gaps'     => self::text((string) $test['gaps'], 1000),
+                'summary'  => $hidden ? '' : self::text((string) $test['summary'], 1000),
+                'gaps'     => $hidden ? '' : self::text((string) $test['gaps'], 1000),
             ];
         }
 
