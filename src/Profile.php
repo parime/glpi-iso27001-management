@@ -263,6 +263,18 @@ class Profile extends CommonGLPI
                 'label'    => __('Alert channel reports (anonymous whistleblowing)', 'grcmanager'),
                 'field'    => WhistleblowReport::RIGHTNAME,
             ],
+            // Issue #1893 : TLPT (DORA), à la seule équipe chargée du contrôle. Le droit n'existe qu'une fois
+            // l'établissement déclaré désigné (configuration du plugin, onglet Référentiels).
+            ...(DoraTestingConfig::tlptEnabled() ? [[
+                'rights'   => [
+                    READ   => __('Read'),
+                    UPDATE => __('Update'),
+                    CREATE => __('Create'),
+                    PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
+                ],
+                'label'    => __('Threat-led penetration tests (DORA), confidential', 'grcmanager'),
+                'field'    => DoraTlpt::RIGHTNAME,
+            ]] : []),
             [
                 'itemtype' => PluginGrcmanagerSecurityIncident::class,
                 'label'    => PluginGrcmanagerSecurityIncident::getTypeName(Session::getPluralNumber()),

@@ -431,6 +431,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     'nis2'         => $isEnabled(FrameworkSelection::NIS2) ? $nis2 : [],
     'nis2_source'  => Nis2CatalogDefaults::SOURCE_URL,
     'dora'         => $isEnabled(FrameworkSelection::DORA) ? $dora : [],
+    // Issue #1893 : preuves calculées des articles 24 à 27, selon les droits de la personne.
+    'dora_testing' => $isEnabled(FrameworkSelection::DORA)
+        ? \GlpiPlugin\Grcmanager\DoraTestingOverview::regulationEvidence() : null,
     'dora_source'  => DoraCatalogDefaults::SOURCE_URL,
     'iso27701'        => $isEnabled(FrameworkSelection::ISO27701) ? $isoGroups(
         Iso27701CatalogDefaults::TABLES,

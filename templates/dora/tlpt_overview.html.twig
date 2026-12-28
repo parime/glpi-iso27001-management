@@ -1,0 +1,62 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #540 : registre d'informations DORA : entité qui le tient, complétude, accords, export. #}
+{# Issue #1893 : cycle des tests de pénétration fondés sur la menace, par entité lisible : dernier test, échéance
+   du suivant, test en cours. Voir DoraTlpt::cycles(). #}
+<section id="grc-dora-tlpt-cycles" class="mb-3" aria-label="{{ __('TLPT cycle', 'grcmanager') }}">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <span class="text-muted"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Confidential: only the profiles with the dedicated right open this page.', 'grcmanager') }}</span>
+      {% if add_url %}
+         <a class="btn btn-primary ms-auto" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Prepare a TLPT', 'grcmanager') }}</a>
+      {% endif %}
+   </div>
+   {% if cycles is empty %}
+      <div class="alert alert-info mb-0">{{ __('No TLPT recorded yet. Create one as soon as the authority notifies it, or record the last one to follow the due date of the next.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="card"><div class="table-responsive">
+         <table class="table table-vcenter card-table">
+            <thead><tr>
+               <th>{{ __('Entity') }}</th>
+               <th>{{ __('Last TLPT', 'grcmanager') }}</th>
+               <th>{{ __('Next TLPT due', 'grcmanager') }}</th>
+               <th>{{ __('TLPT in progress', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+               {% for cycle in cycles %}
+                  <tr>
+                     <td>{{ cycle.entity }}</td>
+                     <td>
+                        {% if cycle.last %}
+                           <a href="{{ cycle.last.url }}">{{ cycle.last.name }}</a> <span class="text-muted">({{ cycle.last.date }})</span>
+                           {% if not cycle.last.attested %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-certificate-off me-1" aria-hidden="true"></i>{{ __('No attestation yet', 'grcmanager') }}</span>{% endif %}
+                        {% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}
+                     </td>
+                     <td>
+                        {% if cycle.last and cycle.last.due %}
+                           <span class="badge bg-{{ cycle.last.status_style.color }}-subtle text-{{ cycle.last.status_style.color }}-emphasis"><i class="ti {{ cycle.last.status_style.icon }} me-1" aria-hidden="true"></i>{{ cycle.last.due }} - {{ cycle.last.status_label }}</span>
+                        {% else %}<span class="text-muted">-</span>{% endif %}
+                     </td>
+                     <td>
+                        {% if cycle.ongoing %}
+                           <a href="{{ cycle.ongoing.url }}">{{ cycle.ongoing.name }}</a> <span class="badge bg-blue-subtle text-blue-emphasis">{{ cycle.ongoing.phase }}</span>
+                        {% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}
+                     </td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div></div>
+   {% endif %}
+</section>

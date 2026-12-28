@@ -1,0 +1,148 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #540 : registre d'informations DORA : entité qui le tient, complétude, accords, export. #}
+{# Issue #1893 : fiche d'un test de pénétration fondé sur la menace (DORA, articles 26 et 27 ; règlement
+   délégué (UE) 2025/1190) : phase, équipe, testeurs, jalons et délais, attestation, échéance suivante. Voir
+   DoraTlpt::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% macro milestone(field, row, value) %}
+   {% import 'components/form/fields_macros.html.twig' as fields %}
+   {% set hint %}
+      <div class="form-hint">
+         {% if row.due %}
+            <span class="badge bg-{{ row.late ? 'red' : (row.done ? 'green' : 'blue') }}-subtle text-{{ row.late ? 'red' : (row.done ? 'green' : 'blue') }}-emphasis"><i class="ti {{ row.late ? 'ti-alert-triangle' : (row.done ? 'ti-check' : 'ti-calendar-due') }} me-1" aria-hidden="true"></i>{{ row.late ? __('Late, due by %s', 'grcmanager')|format(row.due) : __('Due by %s', 'grcmanager')|format(row.due) }}</span>
+         {% endif %}
+         {{ __('Article %s of the delegated regulation', 'grcmanager')|format(row.article) }}
+      </div>
+   {% endset %}
+   {{ fields.dateField(field, value, row.label, {'add_field_html': hint}) }}
+{% endmacro %}
+
+{% block form_fields %}
+   {% set is_new = item.isNewItem() %}
+   <div class="col-12 mb-2">
+      <div class="alert alert-info mb-0"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Confidential: before the closure phase, do not mention this test outside the control team, in GLPI or elsewhere.', 'grcmanager') }}</div>
+   </div>
+   {% if not is_new %}
+      <div class="col-12 mb-2 d-flex flex-wrap gap-2 align-items-center">
+         {% for label in phases %}
+            {% set step = loop.index0 %}
+            <span class="badge bg-{{ step < phase_index ? 'green' : (step == phase_index ? 'blue' : 'secondary') }}-subtle text-{{ step < phase_index ? 'green' : (step == phase_index ? 'blue' : 'secondary') }}-emphasis"{% if step == phase_index %} aria-current="step"{% endif %}><i class="ti {{ step < phase_index ? 'ti-check' : (step == phase_index ? 'ti-player-play' : 'ti-clock') }} me-1" aria-hidden="true"></i>{{ label }}</span>
+         {% endfor %}
+      </div>
+      {% if next_due %}
+         <div class="col-12 mb-2">
+            <span class="badge bg-{{ status_style.color }}-subtle text-{{ status_style.color }}-emphasis fs-4"><i class="ti {{ status_style.icon }} me-1" aria-hidden="true"></i>{{ __('Next TLPT by %s', 'grcmanager')|format(next_due) }} - {{ status_label }}</span>
+         </div>
+      {% endif %}
+      {% if warnings is not empty %}
+         <div class="col-12 mb-2">
+            <div class="alert alert-warning mb-0">
+               <div class="fw-bold"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('To check', 'grcmanager') }}</div>
+               <ul class="mb-0">{% for warning in warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+            </div>
+         </div>
+      {% endif %}
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ __('Test and control team', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Code name', 'grcmanager'), {
+      'required': true,
+      'add_field_html': hints.hint(__('A neutral name that does not reveal the test.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('phase', item.fields['phase'], phases, __('Phase', 'grcmanager')) }}
+   {{ fields.dropdownField('User', 'users_id_lead', item.fields['users_id_lead'], __('Control team lead', 'grcmanager'), {
+      'right': 'all',
+      'add_field_html': hints.hint(__('Receives the reminder before the next test, if their profile can open these tests.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('authority', item.fields['authority'], __('Competent authority', 'grcmanager')) }}
+   {{ fields.textareaField('scope', item.fields['scope'], __('Scope', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Production systems tested, ICT service providers included. The authority validates the scope.', 'grcmanager')),
+   }) }}
+   {% if can_functions %}
+      <input type="hidden" name="_functions_sent" value="1">
+      {{ fields.dropdownArrayField('_functions', null, function_choices, __('Functions tested', 'grcmanager'), {
+         'multiple': true, 'values': function_values, 'full_width': true,
+         'add_field_html': hints.hint(__('A TLPT covers several critical or important functions, or all of them.', 'grcmanager')),
+      }) }}
+      {% if functions is not empty %}
+         <div class="col-12 mb-2 d-flex flex-wrap gap-2">
+            {% for function in functions %}
+               <a class="badge bg-{{ function.critical ? 'red' : 'secondary' }}-subtle text-{{ function.critical ? 'red' : 'secondary' }}-emphasis" href="{{ function.url }}"><i class="ti {{ function.critical ? 'ti-star' : 'ti-topology-star-3' }} me-1" aria-hidden="true"></i>{{ function.name }}</a>
+            {% endfor %}
+         </div>
+      {% endif %}
+   {% endif %}
+   {% if functions_hidden > 0 %}
+      <div class="col-12 mb-2 small text-muted"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ _n('%d function that you cannot view is also linked.', '%d functions that you cannot view are also linked.', functions_hidden, 'grcmanager')|format(functions_hidden) }}</div>
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ __('Testers', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownArrayField('tester', item.fields['tester'], testers, __('Testers', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Internal testers need the approval of the authority. Significant credit institutions use external testers only.', 'grcmanager')),
+   }) }}
+   {% if can_suppliers %}
+      {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Provider of the external testers', 'grcmanager'), {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('Check references, certification, independence and professional indemnity insurance (article 27).', 'grcmanager')),
+      }) }}
+      {{ fields.dropdownField('Supplier', 'suppliers_id_intelligence', item.fields['suppliers_id_intelligence'], __('Threat intelligence provider', 'grcmanager'), {
+         'entity': item.fields['entities_id'],
+         'add_field_html': hints.hint(__('Always external to your entity.', 'grcmanager')),
+      }) }}
+   {% endif %}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-timeline me-1" aria-hidden="true"></i>{{ __('Steps', 'grcmanager') }}</h4>
+      <div class="form-hint">{{ __('Record each step when it is done. The due dates are computed from the dates below.', 'grcmanager') }}</div>
+   </div>
+   {{ fields.dateField('notification_date', item.fields['notification_date'], __('Notification by the authority', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Starts the deadlines of the preparation phase.', 'grcmanager')),
+   }) }}
+   {{ _self.milestone('charter_date', milestones.charter_date, item.fields['charter_date']) }}
+   {{ _self.milestone('scope_date', milestones.scope_date, item.fields['scope_date']) }}
+   {{ fields.dateField('red_start_date', item.fields['red_start_date'], __('Start of the active test', 'grcmanager')) }}
+   {{ fields.dateField('red_end_date', item.fields['red_end_date'], __('End of the active test', 'grcmanager'), {
+      'add_field_html': hints.hint(__('At least 12 weeks after its start. The next TLPT is counted from this date.', 'grcmanager')),
+   }) }}
+   {{ _self.milestone('red_report_date', milestones.red_report_date, item.fields['red_report_date']) }}
+   {{ _self.milestone('blue_report_date', milestones.blue_report_date, item.fields['blue_report_date']) }}
+   {{ _self.milestone('replay_date', milestones.replay_date, item.fields['replay_date']) }}
+   {{ fields.dateField('closure_notice_date', item.fields['closure_notice_date'], __('Reports accepted by the authority', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Date the authority tells you that the reports are complete: starts the two deadlines below.', 'grcmanager')),
+   }) }}
+   {{ _self.milestone('summary_date', milestones.summary_date, item.fields['summary_date']) }}
+   {{ _self.milestone('plan_date', milestones.plan_date, item.fields['plan_date']) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-certificate me-1" aria-hidden="true"></i>{{ __('Attestation and next test', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dateField('attestation_date', item.fields['attestation_date'], __('Date of the attestation', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Attach the attestation in the Documents tab.', 'grcmanager')),
+   }) }}
+   {{ fields.numberField('frequency_months', item.fields['frequency_months'], __('Next test after (months)', 'grcmanager'), {
+      'min': 1,
+      'max': max_months,
+      'add_field_html': hints.hint(__('Counted from the end of the active test. 36 months unless the authority has set another frequency.', 'grcmanager')),
+   }) }}
+{% endblock %}

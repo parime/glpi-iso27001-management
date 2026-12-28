@@ -92,6 +92,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
 - **Référentiel DORA** (règlement (UE) 2022/2554, secteur financier), optionnel et désactivé par
   défaut : exigences de 19 articles clés (5 à 45) résumées, reliées à l'Annexe A, références affichées sur les
   mesures et taux de conformité DORA.
+- **Programme de tests DORA** (issue #1893, articles 24 à 27) : tests annuels par fonction critique ou
+  importante, constats suivis en non-conformités, et cycle des TLPT pour les entités désignées, sous un
+  droit dédié.
 - **Vie privée ISO/IEC 27701:2025**, optionnel et désactivé par défaut : objectifs de l'Annexe A par
   rôle (responsable de traitement, sous-traitant, sécurité commune) résumés, reliés à l'Annexe A
   ISO 27001 et aux modules RGPD du plugin (registre, AIPD, demandes des personnes, incidents,

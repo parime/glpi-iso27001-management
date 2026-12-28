@@ -1,0 +1,60 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #540 : registre d'informations DORA : entité qui le tient, complétude, accords, export. #}
+{# Issue #1893 : réglages des tests DORA (DoraTestingBlock) : désignation pour les tests de pénétration fondés
+   sur la menace, fréquence fixée par l'autorité, délai du rappel. #}
+{% set t = dora_testing %}
+<div class="card mb-3" id="grc-dora-testing-settings">
+  <div class="card-body">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-target-arrow" aria-hidden="true"></i>{{ __('Threat-led penetration tests (TLPT)', 'grcmanager') }}
+      {% if t.designated %}
+        <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Designated entity', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-minus me-1" aria-hidden="true"></i>{{ __('Not concerned', 'grcmanager') }}</span>
+      {% endif %}
+    </h2>
+    <p class="small mb-2">{{ __('Only the financial entities designated by their competent authority carry out these tests (DORA, article 26). Leave this off if you have not been designated: the yearly testing programme does not depend on it.', 'grcmanager') }}</p>
+    {% if t.nobody %}
+      <div class="alert alert-warning"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Nobody can open these tests yet. For confidentiality, no profile receives this right by default, not even Super-Admin: give it to the control team only, in the GRC Manager tab of a profile.', 'grcmanager') }}
+        {% if t.profiles_url %}<a class="alert-link" href="{{ t.profiles_url }}">{{ __('Open the profiles', 'grcmanager') }}</a>{% endif %}
+      </div>
+    {% endif %}
+    <form method="post" action="{{ path('/plugins/grcmanager/front/config.php') }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <fieldset class="row g-3 m-0 p-0" {{ can_edit_config ? '' : 'disabled' }}>
+        <div class="col-12">
+          <div class="form-check form-switch">
+            <input type="checkbox" class="form-check-input" role="switch" id="grc-dora-designated" name="tlpt_designated" value="1" {{ t.designated ? 'checked' }}>
+            <label class="form-check-label" for="grc-dora-designated">{{ __('Our entity has been designated to carry out threat-led penetration tests', 'grcmanager') }}</label>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label" for="grc-dora-tlpt-months">{{ __('One test every (months)', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-dora-tlpt-months" name="tlpt_months" min="1" max="{{ t.max_months }}" value="{{ t.months }}">
+          <div class="form-hint">{{ __('36 months (three years) by default. Change it if your authority has set another frequency. Used for the new tests.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label" for="grc-dora-tlpt-alert">{{ __('Reminder before the due date (days)', 'grcmanager') }}</label>
+          <input type="number" class="form-control" id="grc-dora-tlpt-alert" name="tlpt_alert_days" min="1" max="{{ t.max_alert_days }}" value="{{ t.alert_days }}">
+          <div class="form-hint">{{ __('An email is sent to the control team lead, then every 30 days until the next test is started.', 'grcmanager') }}</div>
+        </div>
+      </fieldset>
+      {% if can_edit_config %}
+        <button type="submit" name="save_dora_testing" value="1" class="btn btn-primary mt-2"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
