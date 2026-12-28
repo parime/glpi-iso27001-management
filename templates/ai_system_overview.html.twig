@@ -25,6 +25,13 @@
       </div>
    </div>
 {% endif %}
+{# Issue #1891 : systèmes dont les utilisateurs restent à former, en nombres. #}
+{% if literacy %}
+   <details class="card mb-3" id="grc-ai-system-literacy">
+      <summary class="card-header"><i class="ti ti-school me-1" aria-hidden="true"></i>{{ __('Training of AI system users', 'grcmanager') }}</summary>
+      <div class="card-body">{{ include('@grcmanager/_ai_literacy_evidence.html.twig', {'evidence': literacy, 'in_register': true}, with_context = false) }}</div>
+   </details>
+{% endif %}
 <div class="row g-3 mb-3">
    <div class="col-lg-6">
       <div class="card h-100" id="grc-ai-system-categories">

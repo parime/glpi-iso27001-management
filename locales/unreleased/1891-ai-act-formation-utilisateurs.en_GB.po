@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d person outside your entities is counted but not named."
+msgid_plural "%d people outside your entities are counted but not named."
+msgstr[0] "%d person outside your entities is counted but not named."
+msgstr[1] "%d people outside your entities are counted but not named."
+
+msgid "%d person registered for the training."
+msgid_plural "%d people registered for the training."
+msgstr[0] "%d person registered for the training."
+msgstr[1] "%d people registered for the training."
+
+msgid "Everyone is trained or exempted"
+msgstr "Everyone is trained or exempted"
+
+msgid "Expected training"
+msgstr "Expected training"
+
+msgid "Expected trainings"
+msgstr "Expected trainings"
+
+msgid "Groups and expected trainings saved."
+msgstr "Groups and expected trainings saved."
+
+msgid "Groups or trainings to choose"
+msgstr "Groups or trainings to choose"
+
+msgid "It shows whether the people who use this AI system were trained. Choose their groups and the trainings they should follow: the rate is read from the training register. The AI Act (article 4) asks providers and deployers to take measures that support AI literacy, without setting a level: this tab gives facts, it does not say whether you comply."
+msgstr "It shows whether the people who use this AI system were trained. Choose their groups and the trainings they should follow: the rate is read from the training register. The AI Act (article 4) asks providers and deployers to take measures that support AI literacy, without setting a level: this tab gives facts, it does not say whether you comply."
+
+msgid "Names are shown only to people who may read the trainings and their results by name."
+msgstr "Names are shown only to people who may read the trainings and their results by name."
+
+msgid "No active person in the groups"
+msgstr "No active person in the groups"
+
+msgid "Nobody to train with the groups and trainings chosen."
+msgstr "Nobody to train with the groups and trainings chosen."
+
+msgid "Not registered"
+msgstr "Not registered"
+
+msgid "Once registered, people see the training in My GRC space. Open the training to start a cycle: its programme then sends the reminders."
+msgstr "Once registered, people see the training in My GRC space. Open the training to start a cycle: its programme then sends the reminders."
+
+msgid "Only the first %d people are shown: the CSV export contains them all."
+msgstr "Only the first %d people are shown: the CSV export contains them all."
+
+msgid "Operator"
+msgstr "Operator"
+
+msgid "Operator groups"
+msgstr "Operator groups"
+
+msgid "People in the groups of each AI system who followed the expected trainings. These are facts, not an opinion on compliance: the regulation asks for measures and sets no level."
+msgstr "People in the groups of each AI system who followed the expected trainings. These are facts, not an opinion on compliance: the regulation asks for measures and sets no level."
+
+msgid "People still to train"
+msgstr "People still to train"
+
+msgid "People who run or supervise the system: administration, settings, human oversight."
+msgstr "People who run or supervise the system: administration, settings, human oversight."
+
+msgid "People who use the system in their work. Only the direct members of a group are counted: also choose its sub-groups if needed."
+msgstr "People who use the system in their work. Only the direct members of a group are counted: also choose its sub-groups if needed."
+
+msgid "Record each AI system, classify it and justify the category, link it to its supplier, software, processing activity and risk, attach the evidence in the Documents tab, then review it when due (a review ticket is opened for its owner). Nothing is changed automatically. In the User training tab, choose the groups that use the system and the trainings they should follow to know who is trained."
+msgstr "Record each AI system, classify it and justify the category, link it to its supplier, software, processing activity and risk, attach the evidence in the Documents tab, then review it when due (a review ticket is opened for its owner). Nothing is changed automatically. In the User training tab, choose the groups that use the system and the trainings they should follow to know who is trained."
+
+msgid "Register %d person"
+msgid_plural "Register %d people"
+msgstr[0] "Register %d person"
+msgstr[1] "Register %d people"
+
+msgid "Registered, not done yet"
+msgstr "Registered, not done yet"
+
+msgid "Too few people to show a rate"
+msgstr "Too few people to show a rate"
+
+msgid "Trained"
+msgstr "Trained"
+
+msgid "Trained people"
+msgstr "Trained people"
+
+msgid "Training of AI system users"
+msgstr "Training of AI system users"
+
+msgid "Trainings of the register. A session of the training counts as the training."
+msgstr "Trainings of the register. A session of the training counts as the training."
+
+msgid "Trainings to follow"
+msgstr "Trainings to follow"
+
+msgid "User groups"
+msgstr "User groups"
+
+msgid "User groups or expected trainings changed"
+msgstr "User groups or expected trainings changed"
+
+msgid "User training"
+msgstr "User training"
+
+msgid "Who uses the system and which trainings are expected"
+msgstr "Who uses the system and which trainings are expected"
+
+msgid "exempted: %d"
+msgstr "exempted: %d"

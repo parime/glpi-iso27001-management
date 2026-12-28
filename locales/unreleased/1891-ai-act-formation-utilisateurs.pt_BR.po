@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%d person outside your entities is counted but not named."
+msgid_plural "%d people outside your entities are counted but not named."
+msgstr[0] "%d pessoa fora das suas entidades é contada, mas não nomeada."
+msgstr[1] "%d pessoas fora das suas entidades são contadas, mas não nomeadas."
+
+msgid "%d person registered for the training."
+msgid_plural "%d people registered for the training."
+msgstr[0] "%d pessoa inscrita no treinamento."
+msgstr[1] "%d pessoas inscritas no treinamento."
+
+msgid "Everyone is trained or exempted"
+msgstr "Todos estão treinados ou dispensados"
+
+msgid "Expected training"
+msgstr "Treinamento esperado"
+
+msgid "Expected trainings"
+msgstr "Treinamentos esperados"
+
+msgid "Groups and expected trainings saved."
+msgstr "Grupos e treinamentos esperados salvos."
+
+msgid "Groups or trainings to choose"
+msgstr "Grupos ou treinamentos a escolher"
+
+msgid "It shows whether the people who use this AI system were trained. Choose their groups and the trainings they should follow: the rate is read from the training register. The AI Act (article 4) asks providers and deployers to take measures that support AI literacy, without setting a level: this tab gives facts, it does not say whether you comply."
+msgstr "Mostra se as pessoas que usam este sistema de IA foram treinadas. Escolha os grupos delas e os treinamentos que devem seguir: a taxa é lida no registro de treinamentos. O AI Act (artigo 4) pede aos fornecedores e aos responsáveis pela implantação medidas que favoreçam o letramento em IA, sem fixar um nível: esta aba apresenta fatos, não diz se você está em conformidade."
+
+msgid "Names are shown only to people who may read the trainings and their results by name."
+msgstr "Os nomes são mostrados apenas a quem pode ler os treinamentos e seus resultados nominais."
+
+msgid "No active person in the groups"
+msgstr "Nenhuma pessoa ativa nos grupos"
+
+msgid "Nobody to train with the groups and trainings chosen."
+msgstr "Ninguém a treinar com os grupos e treinamentos escolhidos."
+
+msgid "Not registered"
+msgstr "Não inscrito"
+
+msgid "Once registered, people see the training in My GRC space. Open the training to start a cycle: its programme then sends the reminders."
+msgstr "Depois de inscritas, as pessoas veem o treinamento em Meu espaço GRC. Abra o treinamento para iniciar um ciclo: o programa envia depois os lembretes."
+
+msgid "Only the first %d people are shown: the CSV export contains them all."
+msgstr "Apenas as primeiras %d pessoas são exibidas: a exportação CSV contém todas."
+
+msgid "Operator"
+msgstr "Operador"
+
+msgid "Operator groups"
+msgstr "Grupos de operadores"
+
+msgid "People in the groups of each AI system who followed the expected trainings. These are facts, not an opinion on compliance: the regulation asks for measures and sets no level."
+msgstr "Pessoas dos grupos de cada sistema de IA que seguiram os treinamentos esperados. São fatos, não uma opinião sobre a conformidade: o regulamento pede medidas e não fixa nenhum nível."
+
+msgid "People still to train"
+msgstr "Pessoas ainda a treinar"
+
+msgid "People who run or supervise the system: administration, settings, human oversight."
+msgstr "Pessoas que operam ou supervisionam o sistema: administração, configurações, supervisão humana."
+
+msgid "People who use the system in their work. Only the direct members of a group are counted: also choose its sub-groups if needed."
+msgstr "Pessoas que usam o sistema no trabalho. Só contam os membros diretos de um grupo: escolha também os subgrupos, se necessário."
+
+msgid "Record each AI system, classify it and justify the category, link it to its supplier, software, processing activity and risk, attach the evidence in the Documents tab, then review it when due (a review ticket is opened for its owner). Nothing is changed automatically. In the User training tab, choose the groups that use the system and the trainings they should follow to know who is trained."
+msgstr "Registre cada sistema de IA, classifique-o e justifique a categoria, vincule-o ao fornecedor, software, atividade de tratamento e risco, anexe as evidências na aba Documentos e revise-o no vencimento (um chamado de revisão é aberto para o responsável). Nada é alterado automaticamente. Na aba Treinamento dos usuários, escolha os grupos que usam o sistema e os treinamentos a seguir para saber quem está treinado."
+
+msgid "Register %d person"
+msgid_plural "Register %d people"
+msgstr[0] "Inscrever %d pessoa"
+msgstr[1] "Inscrever %d pessoas"
+
+msgid "Registered, not done yet"
+msgstr "Inscrito, ainda não feito"
+
+msgid "Too few people to show a rate"
+msgstr "Poucas pessoas para mostrar uma taxa"
+
+msgid "Trained"
+msgstr "Treinado"
+
+msgid "Trained people"
+msgstr "Pessoas treinadas"
+
+msgid "Training of AI system users"
+msgstr "Treinamento dos usuários de sistemas de IA"
+
+msgid "Trainings of the register. A session of the training counts as the training."
+msgstr "Treinamentos do registro. Uma sessão do treinamento conta como o treinamento."
+
+msgid "Trainings to follow"
+msgstr "Treinamentos a seguir"
+
+msgid "User groups"
+msgstr "Grupos de usuários"
+
+msgid "User groups or expected trainings changed"
+msgstr "Grupos de usuários ou treinamentos esperados alterados"
+
+msgid "User training"
+msgstr "Treinamento dos usuários"
+
+msgid "Who uses the system and which trainings are expected"
+msgstr "Quem usa o sistema e quais treinamentos são esperados"
+
+msgid "exempted: %d"
+msgstr "dispensadas: %d"

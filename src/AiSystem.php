@@ -117,6 +117,8 @@ class AiSystem extends AiSystemBase
     {
         $tabs = [];
         $this->addDefaultFormTab($tabs)
+            // Issue #1891 : formation des personnes qui utilisent le système (AI Act, article 4).
+            ->addStandardTab(AiSystemLiteracy::class, $tabs, $options)
             ->addStandardTab(Document_Item::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
 
@@ -238,6 +240,13 @@ class AiSystem extends AiSystemBase
         unset($input['review_tickets_id']);
 
         return $this->checkInput($input, false);
+    }
+
+    /** Issue #1891 : groupes et formations attendues du système supprimé. */
+    public function post_purgeItem()
+    {
+        parent::post_purgeItem();
+        AiSystemLiteracy::forgetSystem((int) $this->getID());
     }
 
     /**
@@ -655,6 +664,8 @@ class AiSystem extends AiSystemBase
         TemplateRenderer::getInstance()->display('@grcmanager/ai_system_overview.html.twig', [
             // Issue #1825 : outils d'IA repérés sur le parc hors registre.
             'detected'    => AiToolUsage::overview(),
+            // Issue #1891 : formation des utilisateurs de chaque système (nombres seulement).
+            'literacy'    => AiSystemLiteracy::evidence(AiSystemLiteracy::CONTROL),
             'indicators'  => $indicators,
             'by_category' => $byCategory,
             'attention'   => $attention,

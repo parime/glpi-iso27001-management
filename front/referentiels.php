@@ -245,6 +245,8 @@ $moduleClasses = [
     'trainings'        => Training::class,
     // Issue #1825 : usages d'IA repérés sur le parc (AI Act art. 26, ISO/IEC 42001 A.4).
     'aitools'          => \GlpiPlugin\Grcmanager\AiToolUsage::class,
+    // Issue #1891 : formation des utilisateurs des systèmes d'IA (AI Act art. 4, ISO/IEC 42001 A.4).
+    'ailiteracy'       => \GlpiPlugin\Grcmanager\AiSystemLiteracy::class,
 ];
 /**
  * @param list<string> $keys

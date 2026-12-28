@@ -79,7 +79,8 @@ final class AiSystemFeature implements MenuPagesProvider, PageHelpProvider, Dash
                     'Record each AI system, classify it and justify the category, link it to its supplier, '
                         . 'software, processing activity and risk, attach the evidence in the Documents tab, then '
                         . 'review it when due (a review ticket is opened for its owner). Nothing is changed '
-                        . 'automatically.',
+                        . 'automatically. In the User training tab, choose the groups that use the system and the '
+                        . 'trainings they should follow to know who is trained.',
                     'grcmanager'
                 ),
                 'reference' => __(
