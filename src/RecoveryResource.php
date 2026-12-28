@@ -116,7 +116,11 @@ class RecoveryResource extends RecoveryResourceBase
                 (int) $item->getID(),
                 BusinessProcessRecovery::class
             ),
-            'items_url'    => TabLink::forItem(BusinessProcess::class, (int) $item->getID(), BusinessProcessItem::class),
+            'items_url'    => TabLink::forItem(
+                BusinessProcess::class,
+                (int) $item->getID(),
+                BusinessProcessItem::class
+            ),
         ]);
 
         return true;
