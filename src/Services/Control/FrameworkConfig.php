@@ -320,6 +320,13 @@ final class FrameworkConfig
                     . 'laws. Requires ISO 27001. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1882 : registre propre, par dossier d'homologation, sans passer par l'Annexe A.
+            FrameworkSelection::II901        => __(
+                'French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) systems: a register '
+                    . 'of the rules for each accredited system. Never enter Restricted information in a GLPI '
+                    . 'instance that is not itself accredited for it. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

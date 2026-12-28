@@ -608,6 +608,12 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   [Licence Ouverte / Open Licence (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
   La traduction anglaise et la correspondance avec l'Annexe A sont indicatives et établies par
   ce projet ; ce projet n'est ni affilié à l'ANSSI ni approuvé par elle.
+- **II 901 (systèmes sensibles et Diffusion Restreinte)** : instruction interministérielle
+  n° 901/SGDSN/ANSSI du 28 janvier 2015, lue dans la copie publiée par la
+  [direction générale de l'armement](https://armement.defense.gouv.fr/sites/default/files/2022-03/7.%20IGI%20901%20du%2028%2001%2015%20pour%20les%20SI%20sensibles_0.pdf).
+  Seuls les numéros d'article et les codes des règles sont repris ; les libellés et les
+  correspondances, indicatives, sont rédigés par ce projet, qui n'est ni affilié à l'ANSSI ni
+  approuvé par elle. Seul le texte officiel fait foi.
 - **ISO/IEC 27090:2026** (sécurité des systèmes d'IA) : document protégé par le droit d'auteur
   (© ISO/IEC 2026). Seuls ses numéros de section sont repris ; l'objet de chaque section, les
   risques types d'IA et la correspondance avec l'Annexe A ISO 27001 sont rédigés par ce projet,

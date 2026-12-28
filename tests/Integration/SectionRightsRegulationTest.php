@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\CustomRequirement;
 use GlpiPlugin\Grcmanager\Dl125Requirement;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
+use GlpiPlugin\Grcmanager\Ii901Requirement;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\Navigation\Section\RegulationSection;
@@ -46,6 +47,7 @@ final class SectionRightsRegulationTest extends GrcmanagerIntegrationTestCase
 
     private const REGISTERS = [
         FrameworkAssessment::class, RecyfRequirement::class, AcnRequirement::class, Dl125Requirement::class,
+        Ii901Requirement::class,
         CustomFramework::class, CustomRequirement::class, AiSystem::class, Accreditation::class,
     ];
 

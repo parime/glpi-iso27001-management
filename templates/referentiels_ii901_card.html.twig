@@ -1,0 +1,34 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1882 : II 901 sur la page Référentiels. Variable : ii901 (Ii901Requirement::referentialCard()). #}
+<div class="card mb-3 grcmanager-controls" id="grcmanager-ii901-body">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="card-title mb-0"><i class="ti ti-lock-access me-1" aria-hidden="true"></i>{{ __('II 901: sensitive and Restricted information systems (France)', 'grcmanager') }}</h2>
+    <a class="btn btn-primary btn-sm" href="{{ ii901.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the II 901 register', 'grcmanager') }}</a>
+  </div>
+  <div class="card-body">
+    {{ include('@grcmanager/_ii901_warning.html.twig', with_context: false) }}
+    {% for theme in ii901.themes %}
+      <details class="mb-2">
+        <summary class="fw-bold">{{ theme.name }} ({{ theme.rules|length }})</summary>
+        <ul class="list-unstyled mb-0">
+          {% for rule in theme.rules %}<li><code>{{ rule.code }}</code> {{ rule.title }} (ISO 27001 {{ rule.annex_a|join(', ') }})</li>{% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
+  </div>
+  <div class="card-footer text-muted small">{{ include('@grcmanager/_ii901_source.html.twig', ii901, with_context: false) }}</div>
+</div>
