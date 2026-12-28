@@ -53,7 +53,7 @@ final class IsmsScopeBlock extends ConfigBlock
 
     public static function template(): string
     {
-        return '@grcmanager/config/blocks/_isms_scope.html.twig';
+        return '@grcmanager/config/blocks/_isms_scope_settings.html.twig';
     }
 
     public static function anchors(): array

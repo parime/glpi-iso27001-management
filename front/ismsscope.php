@@ -23,7 +23,6 @@ use GlpiPlugin\Grcmanager\IsmsScope;
 use GlpiPlugin\Grcmanager\IsmsScopeVersion;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\MySpace;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Scope\IsmsScopeRules;
 
@@ -136,7 +135,7 @@ if (isset($_POST['answer'])) {
 
 Menu::header(IsmsScope::class, IsmsScope::getTypeName(1), $selfUrl);
 Menu::showSection(IsmsScope::class);
-PageHelp::show('ismsscope');
+\GlpiPlugin\Grcmanager\PageHelp::show('ismsscope');
 
 $canEdit = $canRead && IsmsScope::canUpdate();
 $snapshot = $canRead ? IsmsScope::currentSnapshot() : [];
