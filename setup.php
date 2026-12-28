@@ -225,6 +225,10 @@ function plugin_init_grcmanager(): void
     // la fiche (RestrictedDocument::onDocumentItemAdd()).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\DoraTest::class;
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\DoraTlpt::class;
+    // Issue #1901 : accord signé, pièces d'un rapport de service, compte rendu signé d'une revue.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\ServiceAgreement::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\ServiceReport::class;
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\ServiceReview::class;
     // Issue #544 : fichier d'origine d'un questionnaire client (classeur, PDF) et réponse envoyée.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CustomerQuestionnaire::class;
     // Issue #547 : dossier d'homologation figé, décision signée sur papier, pièces du dossier.

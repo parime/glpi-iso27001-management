@@ -1,0 +1,109 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1901 : services couverts (applications) et engagements (SLA) d'un accord de service. Voir
+   ServiceAgreement::displayTabContentForItem() ; envois vers front/serviceagreement.form.php. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+<div id="grc-service-items">
+   <p class="text-muted">
+      <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('What the customer gets: the services, described as GLPI appliances, and the promises, described as GLPI SLAs with the share of tickets to handle in time.', 'grcmanager') }}
+   </p>
+
+   <h2 class="h4"><i class="ti ti-apps me-1" aria-hidden="true"></i>{{ __('Services covered', 'grcmanager') }}</h2>
+   {% if services is empty %}
+      <p class="text-muted">{{ __('No service yet.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="table-responsive mb-2">
+         <table class="table table-vcenter card-table">
+            <thead><tr><th>{{ __('Name') }}</th>{% if can_edit %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}</tr></thead>
+            <tbody>
+               {% for link in services %}
+                  <tr>
+                     <td>{% if link.url %}<a href="{{ link.url }}" class="text-decoration-underline">{{ link.name }}</a>{% else %}<span class="text-muted">{{ __('Item not visible to you', 'grcmanager') }}</span>{% endif %}</td>
+                     {% if can_edit %}
+                        <td>
+                           <form method="post" action="{{ action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                              <input type="hidden" name="id" value="{{ agreement.getID() }}">
+                              <button type="submit" name="delete_link" value="{{ link.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the agreement', 'grcmanager') }}" aria-label="{{ __('Remove from the agreement', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                           </form>
+                        </td>
+                     {% endif %}
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+
+   {% if can_edit and can_appliance %}
+      <form method="post" action="{{ action }}" class="row g-2 mb-4">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="id" value="{{ agreement.getID() }}">
+         <div class="col-md-6">
+            {{ fields.dropdownField('Appliance', 'appliances_id', 0, _n('Appliance', 'Appliances', 1), {
+               'entity': agreement.fields['entities_id'], 'full_width': true, 'is_horizontal': false,
+            }) }}
+         </div>
+         <div class="col-12"><button type="submit" name="add_service" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add the service', 'grcmanager') }}</button></div>
+      </form>
+   {% endif %}
+
+   <h2 class="h4"><i class="ti ti-target-arrow me-1" aria-hidden="true"></i>{{ __('Service levels promised', 'grcmanager') }}</h2>
+   {% if commitments is empty %}
+      <p class="text-muted">{{ __('No SLA yet: the reports cannot say whether the promises are kept.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="table-responsive mb-2">
+         <table class="table table-vcenter card-table">
+            <thead><tr><th>{{ __('Name') }}</th><th>{{ __('Target', 'grcmanager') }}</th>{% if can_edit %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}</tr></thead>
+            <tbody>
+               {% for link in commitments %}
+                  <tr>
+                     <td>{% if link.url %}<a href="{{ link.url }}" class="text-decoration-underline">{{ link.name }}</a>{% else %}<span class="text-muted">{{ __('Item not visible to you', 'grcmanager') }}</span>{% endif %}</td>
+                     <td>{% if link.target_rate is null %}{{ __('No target', 'grcmanager') }}{% else %}{{ __('%s %% of tickets in time', 'grcmanager')|format(link.target_rate) }}{% endif %}</td>
+                     {% if can_edit %}
+                        <td>
+                           <form method="post" action="{{ action }}" class="d-inline">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                              <input type="hidden" name="id" value="{{ agreement.getID() }}">
+                              <button type="submit" name="delete_link" value="{{ link.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the agreement', 'grcmanager') }}" aria-label="{{ __('Remove from the agreement', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                           </form>
+                        </td>
+                     {% endif %}
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+
+   {% if can_edit and can_sla %}
+      <form method="post" action="{{ action }}" class="row g-2">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="id" value="{{ agreement.getID() }}">
+         <div class="col-md-6">
+            {{ fields.dropdownField('SLA', 'slas_id', 0, __('SLA'), {
+               'entity': agreement.fields['entities_id'], 'full_width': true, 'is_horizontal': false,
+            }) }}
+            <div class="form-hint"><a href="{{ slm_url }}" class="text-decoration-underline">{{ __('Create or change the SLAs in GLPI', 'grcmanager') }}</a></div>
+         </div>
+         <div class="col-md-3">
+            <label class="form-label" for="grc-service-target">{{ __('Tickets in time (%)', 'grcmanager') }}</label>
+            <input type="number" class="form-control" id="grc-service-target" name="target_rate" min="0.01" max="100" step="0.01" value="{{ default_target }}">
+         </div>
+         <div class="col-12"><button type="submit" name="add_commitment" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add the service level', 'grcmanager') }}</button></div>
+      </form>
+   {% endif %}
+</div>

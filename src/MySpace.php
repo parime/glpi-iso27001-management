@@ -180,6 +180,9 @@ class MySpace extends CommonGLPI
             'pci_tra_approval'     => [__('Targeted risk analysis to approve', 'grcmanager'), 'ti-signature'],
             // Issue #1900 : plan de capacité d'un service confié à la personne.
             'capacity_review'      => [__('Capacity plan of a service to review', 'grcmanager'), 'ti-gauge'],
+            // Issue #1901 : rapport à produire, revue à tenir avec un client.
+            'service_report'       => [__('Service report to produce', 'grcmanager'), 'ti-report-analytics'],
+            'service_review'       => [__('Service review to hold', 'grcmanager'), 'ti-users-group'],
             'data_subject_request' => [__('Data subject request', 'grcmanager'), 'ti-user-shield'],
             'audit'                => [__('Audit', 'grcmanager'), 'ti-clipboard-check'],
             'evidence_request'     => [__('Audit evidence to provide', 'grcmanager'), 'ti-file-upload'],

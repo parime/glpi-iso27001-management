@@ -54,7 +54,9 @@ use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
 use GlpiPlugin\Grcmanager\ServiceAssuranceReport;
+use GlpiPlugin\Grcmanager\ServiceAgreement;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
+use GlpiPlugin\Grcmanager\Services\Itsm\ServiceAgreementRules;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
 use GlpiPlugin\Grcmanager\Services\Pci\PciTraRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
@@ -118,6 +120,7 @@ final class MySpaceProvider
             self::pciAnalyses($usersId),
             self::regulatoryWatch($usersId),
             self::capacityReviews($usersId),
+            self::serviceAgreements($usersId),
             self::dataSubjectRequests($usersId),
             self::audits($usersId),
             self::evidenceRequests($usersId),
@@ -241,6 +244,32 @@ final class MySpaceProvider
             'detail'    => $detail,
             'open_task' => $openTask,
         ];
+    }
+
+    /**
+     * Issue #1901 : rapports de service à produire et revues à tenir, pour le responsable d'un accord
+     * en vigueur qu'il peut lire. Rien n'est envoyé au client.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function serviceAgreements(int $usersId): array
+    {
+        if (!ServiceAgreement::canView()) {
+            return [];
+        }
+        $items = [];
+        $where = ['status' => ServiceAgreementRules::STATUS_ACTIVE, 'users_id_owner' => $usersId];
+        foreach (self::rows(ServiceAgreement::class, $where) as $row) {
+            $url = ServiceAgreement::getFormURLWithID((int) $row['id']);
+            $dates = ['service_report' => 'next_report_date', 'service_review' => 'next_review_date'];
+            foreach ($dates as $key => $date) {
+                if ($row[$date] !== null) {
+                    $items[] = self::candidate($key, (int) $row['id'], (string) $row['name'], $row[$date], $url);
+                }
+            }
+        }
+
+        return $items;
     }
 
     /** Texte libre ramené à une ligne courte. */

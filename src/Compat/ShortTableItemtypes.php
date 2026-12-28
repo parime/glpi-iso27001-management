@@ -46,6 +46,12 @@ final class ShortTableItemtypes
             => 'PluginGrcmanagerSecurityIncidentTemplatePredefinedField',
         'glpi_plugin_grcmanager_secincidenttemplates_readonlyfields'
             => 'PluginGrcmanagerSecurityIncidentTemplateReadonlyField',
+        'glpi_plugin_grcmanager_serviceagreements'
+            => 'GlpiPlugin\\Grcmanager\\ServiceAgreement',
+        'glpi_plugin_grcmanager_servicereports'
+            => 'GlpiPlugin\\Grcmanager\\ServiceReport',
+        'glpi_plugin_grcmanager_servicereviews'
+            => 'GlpiPlugin\\Grcmanager\\ServiceReview',
         'glpi_plugin_grcmanager_energyuses'
             => 'GlpiPlugin\\Grcmanager\\EnergyUse',
         'glpi_plugin_grcmanager_energyindicators'

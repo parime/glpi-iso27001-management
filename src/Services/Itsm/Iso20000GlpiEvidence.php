@@ -61,6 +61,7 @@ final class Iso20000GlpiEvidence
     public const INDICATORS = [
         'incidents', 'requests', 'problems', 'changes', 'releases', 'service_levels', 'catalogue', 'assets',
         'configuration', 'capacity', 'availability',
+        'service_agreements', 'service_reviews', 'service_reports',
     ];
 
     private const OPT_STATUS = 12;
@@ -100,6 +101,9 @@ final class Iso20000GlpiEvidence
                 'assets'         => self::assets(),
                 'capacity'       => self::capacity(),
                 'availability'   => self::availability(),
+                'service_agreements' => ServiceAgreementEvidence::agreements(),
+                'service_reviews'    => ServiceAgreementEvidence::reviews($since),
+                'service_reports'    => ServiceAgreementEvidence::reports($since),
                 default          => self::configuration(),
             };
             $rows[] = $row + [
