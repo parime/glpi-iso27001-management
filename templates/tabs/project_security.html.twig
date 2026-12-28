@@ -1,0 +1,288 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1868 : onglet « Sécurité » d'un projet GLPI (mesure A.5.8), voir
+   GlpiPlugin\\Grcmanager\\ProjectSecurity::viewData(). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set csrf = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
+{% set task_states = {
+   'todo': {'label': __('No task yet', 'grcmanager'), 'class': 'bg-secondary-subtle text-secondary-emphasis', 'icon': 'ti-circle-dashed'},
+   'open': {'label': __('To do', 'grcmanager'), 'class': 'bg-warning-subtle text-warning-emphasis', 'icon': 'ti-loader'},
+   'done': {'label': __('Completed', 'grcmanager'), 'class': 'bg-success-subtle text-success-emphasis', 'icon': 'ti-circle-check'}
+} %}
+<div class="container-fluid" id="grc-project-security">
+   <div class="alert alert-info py-2 mb-3">
+      <i class="ti ti-help-circle me-1" aria-hidden="true"></i><strong>{{ __('What is this tab for?', 'grcmanager') }}</strong>
+      {{ __('It builds security into the project from the start. Answer a few questions: they give the level of security of the project, what has to be done, and when the CISO signs off. Nothing is created without a click from you.', 'grcmanager') }}
+      <span class="text-muted">{{ __('ISO/IEC 27001, control A.5.8', 'grcmanager') }}</span>
+   </div>
+   {% if not in_scope %}
+      <p class="text-muted" id="grc-project-out-of-scope"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('This type of project does not have to be qualified. You can still do it; the project is not counted in the indicators.', 'grcmanager') }}</p>
+   {% endif %}
+
+   <div class="card mb-3">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
+         <h2 class="card-title h3 mb-0"><i class="ti ti-clipboard-list me-1" aria-hidden="true"></i>{{ __('1. Qualification', 'grcmanager') }}</h2>
+         {% if level is null %}
+            <span class="badge bg-warning-subtle text-warning-emphasis" id="grc-project-level"><i class="ti ti-help-circle me-1" aria-hidden="true"></i>{{ __('Not qualified', 'grcmanager') }}</span>
+         {% else %}
+            <span class="badge {{ level.class }}" id="grc-project-level"><i class="ti {{ level.icon }} me-1" aria-hidden="true"></i>{{ level.label }}</span>
+            <span class="text-muted small">{{ __('By %1$s on %2$s', 'grcmanager')|format(author, qualification.date_qualification|formatted_datetime) }}</span>
+         {% endif %}
+      </div>
+      <div class="card-body">
+         {% if level is not null %}
+            <p>{{ level.help }}</p>
+            <ul class="list-unstyled mb-2">
+               {% for key, label in questions %}
+                  {% set answer = answers[key]|default('') %}
+                  <li><span class="text-muted">{{ label }}</span>
+                     <strong>{{ answer == '' ? __('No answer', 'grcmanager') : (key == choice_question ? classification[answer] : (answer == 'yes' ? __('Yes') : __('No'))) }}</strong>
+                  </li>
+               {% endfor %}
+            </ul>
+            {% if qualification.comment %}<p class="mb-2"><strong>{{ __('Comments') }} :</strong> {{ qualification.comment|nl2br }}</p>{% endif %}
+         {% endif %}
+         {% if frozen %}
+            <p class="text-muted mb-0"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('The answers are locked because a gate is signed off. The CISO can reopen the last sign-off.', 'grcmanager') }}</p>
+         {% elseif can_edit %}
+            {% if level is not null %}<details><summary class="mb-2">{{ __('Change the answers', 'grcmanager') }}</summary>{% endif %}
+            <form method="post" action="{{ action }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+               <input type="hidden" name="projects_id" value="{{ projects_id }}">
+               {% for key, label in questions %}
+                  <fieldset class="mb-3">
+                     <legend class="form-label fs-4 mb-1">{{ label }}</legend>
+                     {% set choices = key == choice_question ? classification : {'yes': __('Yes'), 'no': __('No')} %}
+                     {% for value, text in choices %}
+                        <label class="form-check form-check-inline">
+                           <input type="radio" class="form-check-input" name="answers[{{ key }}]" value="{{ value }}" required {{ answers[key]|default('') == value ? 'checked' : '' }}>
+                           <span class="form-check-label">{{ text }}</span>
+                        </label>
+                     {% endfor %}
+                  </fieldset>
+               {% endfor %}
+               <label class="form-label" for="grc-project-comment">{{ __('Comments') }}</label>
+               <textarea class="form-control" id="grc-project-comment" name="comment" rows="2">{{ qualification.comment|default('') }}</textarea>
+               <button type="submit" name="qualify" value="1" class="btn btn-primary mt-2"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Compute the level of security', 'grcmanager') }}</button>
+            </form>
+            {% if level is not null %}</details>{% endif %}
+         {% elseif level is null %}
+            <p class="text-muted mb-0">{{ __('You can view this project but not qualify it: ask the person in charge of security.', 'grcmanager') }}</p>
+         {% endif %}
+      </div>
+   </div>
+
+   {% if gates is not empty %}
+      <div class="card mb-3">
+         <div class="card-header d-flex flex-wrap align-items-center gap-2">
+            <h2 class="card-title h3 mb-0"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('2. Requirements and sign-offs', 'grcmanager') }}</h2>
+            {% if can_task and missing_tasks > 0 %}
+               <form method="post" action="{{ action }}" class="ms-auto">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                  <input type="hidden" name="projects_id" value="{{ projects_id }}">
+                  <button type="submit" name="create_tasks" value="1" class="btn btn-sm btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ _n('Create %d project task', 'Create %d project tasks', missing_tasks, 'grcmanager')|format(missing_tasks) }}</button>
+               </form>
+            {% endif %}
+         </div>
+         <div class="card-body">
+            <p class="text-muted">{{ __('Each requirement becomes a task of the project: it is met when its task is finished (100% or a final state). The sign-offs are given in order.', 'grcmanager') }}</p>
+            {% if not ciso_group_set %}
+               <div class="alert alert-warning py-2" id="grc-project-no-ciso"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Nobody can sign off yet: an administrator must choose the CISO group in Setup > Plugins > GRC Manager.', 'grcmanager') }}</div>
+            {% endif %}
+            {% for gate in gates %}
+               <section class="border rounded p-3 mb-3" id="grc-gate-{{ gate.key }}">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                     <h3 class="h4 mb-0"><i class="ti ti-flag me-1" aria-hidden="true"></i>{{ gate.label }}</h3>
+                     {% if gate.decision is not null %}
+                        <span class="badge {{ gate.decision.info.class }}"><i class="ti {{ gate.decision.info.icon }} me-1" aria-hidden="true"></i>{{ gate.decision.info.label }}</span>
+                        <span class="text-muted small">{{ __('By %1$s on %2$s', 'grcmanager')|format(gate.decision.author, gate.decision.date|formatted_datetime) }}</span>
+                     {% elseif gate.is_next %}
+                        <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Awaiting the sign-off of the CISO', 'grcmanager') }}</span>
+                     {% else %}
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-circle-dashed me-1" aria-hidden="true"></i>{{ __('After the previous gate', 'grcmanager') }}</span>
+                     {% endif %}
+                  </div>
+                  {% if gate.decision is not null and gate.decision.comment %}<p><strong>{{ __('Reason or comment', 'grcmanager') }} :</strong> {{ gate.decision.comment|nl2br }}</p>{% endif %}
+                  {% if gate.requirements is empty %}
+                     <p class="text-muted mb-2">{{ __('No requirement for this gate.', 'grcmanager') }}</p>
+                  {% else %}
+                     <ul class="list-unstyled mb-2">
+                        {% for requirement in gate.requirements %}
+                           {% set state = task_states[requirement.state] %}
+                           <li class="mb-1">
+                              <span class="badge {{ state.class }} me-1"><i class="ti {{ state.icon }} me-1" aria-hidden="true"></i>{{ state.label }}{% if requirement.state == 'open' and requirement.percent > 0 %} ({{ requirement.percent }} %){% endif %}</span>
+                              {% if requirement.url %}<a href="{{ requirement.url }}">{{ requirement.label }}</a>{% else %}{{ requirement.label }}{% endif %}
+                           </li>
+                        {% endfor %}
+                     </ul>
+                  {% endif %}
+                  {% if gate.can_sign %}
+                     <form method="post" action="{{ action }}" class="border-top pt-2">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                        <input type="hidden" name="projects_id" value="{{ projects_id }}">
+                        <input type="hidden" name="gate" value="{{ gate.key }}">
+                        {% if on_behalf_of %}<p class="text-muted mb-1"><i class="ti ti-user-share me-1" aria-hidden="true"></i>{{ __('You decide on behalf of %s, absent. Both names are recorded.', 'grcmanager')|format(on_behalf_of) }}</p>{% endif %}
+                        {% if gate.open > 0 %}<p class="text-warning-emphasis mb-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ _n('%d requirement is not completed: only a sign-off with reservations or a refusal is possible.', '%d requirements are not completed: only a sign-off with reservations or a refusal is possible.', gate.open, 'grcmanager')|format(gate.open) }}</p>{% endif %}
+                        <label class="form-label" for="grc-gate-comment-{{ gate.key }}">{{ __('Reason or comment (mandatory with reservations or for a refusal)', 'grcmanager') }}</label>
+                        <textarea class="form-control" id="grc-gate-comment-{{ gate.key }}" name="comment" rows="2"></textarea>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                           <button type="submit" name="sign" value="approved" class="btn btn-success" {{ gate.open > 0 ? 'disabled' : '' }}><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Sign off', 'grcmanager') }}</button>
+                           <button type="submit" name="sign" value="approved_reserved" class="btn btn-outline-secondary"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Sign off with reservations', 'grcmanager') }}</button>
+                           <button type="submit" name="sign" value="rejected" class="btn btn-outline-danger"><i class="ti ti-circle-x me-1" aria-hidden="true"></i>{{ __('Refuse', 'grcmanager') }}</button>
+                        </div>
+                     </form>
+                  {% endif %}
+                  {% if gate.can_reopen %}
+                     <form method="post" action="{{ action }}">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                        <input type="hidden" name="projects_id" value="{{ projects_id }}">
+                        <input type="hidden" name="gate" value="{{ gate.key }}">
+                        <button type="submit" name="reopen" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Reopen this sign-off', 'grcmanager') }}</button>
+                     </form>
+                  {% endif %}
+               </section>
+            {% endfor %}
+         </div>
+      </div>
+   {% endif %}
+
+   {% if links is not empty %}
+      <div class="card mb-3" id="grc-project-links">
+         <div class="card-header"><h2 class="card-title h3 mb-0"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Linked items', 'grcmanager') }}</h2></div>
+         <div class="card-body">
+            <p class="text-muted">{{ __('According to your answers, these items have their own security file. Link them to follow their state here.', 'grcmanager') }}</p>
+            <ul class="list-unstyled mb-3">
+               {% for link in links %}
+                  <li class="mb-1"><strong>{{ link.label }} :</strong>
+                     {% if link.hidden %}
+                        <span class="text-muted">{{ __('linked, but not visible to you', 'grcmanager') }}</span>
+                     {% elseif link.items_id == 0 %}
+                        <span class="text-muted">{{ __('none linked', 'grcmanager') }}</span>
+                     {% else %}
+                        {{ link.name }}
+                        {% if link.state is not null %}<a href="{{ link.state.url }}" class="badge {{ link.state.class }} ms-1"><i class="ti {{ link.state.icon }} me-1" aria-hidden="true"></i>{{ link.state.label }}</a>{% endif %}
+                     {% endif %}
+                  </li>
+               {% endfor %}
+            </ul>
+            {% set editable = links|filter(link => link.editable) %}
+            {% if can_edit and editable is not empty %}
+               <form method="post" action="{{ action }}" class="mb-2">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                  <input type="hidden" name="projects_id" value="{{ projects_id }}">
+                  <div class="row">
+                     {% for link in editable %}
+                        {{ fields.dropdownField(link.itemtype, link.field, link.items_id, link.label, {
+                           'entity': project.fields['entities_id'],
+                           'is_horizontal': false,
+                           'full_width': true,
+                        }) }}
+                     {% endfor %}
+                  </div>
+                  <button type="submit" name="save_links" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save the links', 'grcmanager') }}</button>
+               </form>
+            {% endif %}
+            {% if can_dpia %}
+               <form method="post" action="{{ action }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                  <input type="hidden" name="projects_id" value="{{ projects_id }}">
+                  <button type="submit" name="create_dpia" value="1" class="btn btn-outline-primary"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Open a DPIA for this project', 'grcmanager') }}</button>
+                  <span class="form-hint">{{ __('Creates the processing activity in the register if none is linked, then its DPIA.', 'grcmanager') }}</span>
+               </form>
+            {% endif %}
+         </div>
+      </div>
+   {% endif %}
+
+   {% if risks is not null %}
+      <div class="card mb-3" id="grc-project-risks">
+         <div class="card-header"><h2 class="card-title h3 mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Risks of the project', 'grcmanager') }}</h2></div>
+         <div class="card-body">
+            {% if risks is empty %}
+               <p class="text-muted">{{ __('No risk of the register is linked to this project.', 'grcmanager') }}</p>
+            {% else %}
+               <ul class="list-unstyled">
+                  {% for risk in risks %}
+                     <li class="mb-1">{% set level_badge_html = risk.level_badge_html %}{{ level_badge_html|raw }} <a href="{{ risk.risk_url }}">{{ risk.risk_title }}</a></li>
+                  {% endfor %}
+               </ul>
+            {% endif %}
+            {% if can_risk %}
+               <details>
+                  <summary class="mb-2">{{ __('Add a risk of this project to the register', 'grcmanager') }}</summary>
+                  <form method="post" action="{{ action }}" class="row g-2">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                     <input type="hidden" name="projects_id" value="{{ projects_id }}">
+                     <div class="col-12">
+                        <label class="form-label" for="grc-project-risk-title">{{ __('What could happen?', 'grcmanager') }}</label>
+                        <input type="text" class="form-control" id="grc-project-risk-title" name="title" maxlength="255" required placeholder="{{ __('E.g. "Customer data exposed during the migration"', 'grcmanager') }}">
+                     </div>
+                     <div class="col-md-6">
+                        <label class="form-label" for="grc-project-risk-probability">{{ __('Probability', 'grcmanager') }}</label>
+                        <select class="form-select" id="grc-project-risk-probability" name="probability" required>
+                           <option value="">-----</option>
+                           {% for key, label in probabilities %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                        </select>
+                     </div>
+                     <div class="col-md-6">
+                        <label class="form-label" for="grc-project-risk-impact">{{ __('Impact', 'grcmanager') }}</label>
+                        <select class="form-select" id="grc-project-risk-impact" name="impact" required>
+                           <option value="">-----</option>
+                           {% for key, label in impacts %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                        </select>
+                     </div>
+                     <div class="col-12">
+                        <label class="form-label" for="grc-project-risk-description">{{ __('Description') }}</label>
+                        <textarea class="form-control" id="grc-project-risk-description" name="description" rows="2"></textarea>
+                     </div>
+                     <div class="col-12">
+                        <button type="submit" name="create_risk" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Create the risk', 'grcmanager') }}</button>
+                        <span class="form-hint">{{ __('The risk is created in the entity of the project, and the project becomes an action of its treatment plan.', 'grcmanager') }}</span>
+                     </div>
+                  </form>
+               </details>
+            {% endif %}
+         </div>
+      </div>
+   {% endif %}
+
+   {% if journal is not empty %}
+      <details class="mb-3" id="grc-project-journal">
+         <summary>{{ __('All the decisions, from the latest to the oldest', 'grcmanager') }}</summary>
+         <div class="table-responsive">
+            <table class="table table-sm table-vcenter">
+               <thead><tr>
+                  <th scope="col">{{ __('Date') }}</th>
+                  <th scope="col">{{ __('Gate', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Decision', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Author', 'grcmanager') }}</th>
+                  <th scope="col">{{ __('Reason or comment', 'grcmanager') }}</th>
+               </tr></thead>
+               <tbody>
+                  {% for row in journal %}
+                     <tr>
+                        <td>{{ row.date|formatted_datetime }}</td>
+                        <td>{{ row.gate }}</td>
+                        <td><span class="badge {{ row.info.class }}"><i class="ti {{ row.info.icon }} me-1" aria-hidden="true"></i>{{ row.info.label }}</span></td>
+                        <td>{{ row.author }}</td>
+                        <td>{{ row.comment|nl2br }}</td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </details>
+   {% endif %}
+</div>
