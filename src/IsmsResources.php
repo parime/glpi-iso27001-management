@@ -334,8 +334,8 @@ class IsmsResources extends CommonGLPI
 
     /**
      * Coûts des projets GLPI liés, lus dans le projet et répartis entre les actions données qui y sont
-     * reliées, par exercice (date de début du coût, sinon sa date de saisie). Un projet hors des
-     * entités de la session n'est pas lu.
+     * reliées, par exercice (date de début du coût, sinon sa date de fin, sinon le début ou la
+     * création du projet). Un projet hors des entités de la session n'est pas lu.
      *
      * @param array<int, array<string, mixed>> $actions
      * @return array<int, array<int, float>> action => exercice => coût
@@ -357,15 +357,19 @@ class IsmsResources extends CommonGLPI
         $totals = [];
         foreach (
             $DB->request([
-                'SELECT' => ['projects_id', 'begin_date', 'date_creation', 'cost'],
+                'SELECT' => ['projects_id', 'begin_date', 'end_date', 'cost'],
                 'FROM'   => 'glpi_projectcosts',
                 'WHERE'  => ['projects_id' => array_keys($byProject)],
             ]) as $row
         ) {
-            $year = Rules::yearOf($row['begin_date'], $month)
-                ?? Rules::yearOf($row['date_creation'], $month)
-                ?? Settings::currentYear();
             $project = (int) $row['projects_id'];
+            $item = RiskTreatmentItem::loadItem(\Project::class, $project) ?? [];
+            // glpi_projectcosts n'a pas de date de saisie sur GLPI 11.
+            $year = Rules::yearOf($row['begin_date'], $month)
+                ?? Rules::yearOf($row['end_date'], $month)
+                ?? Rules::yearOf($item['plan_start_date'] ?? null, $month)
+                ?? Rules::yearOf($item['date_creation'] ?? null, $month)
+                ?? Settings::currentYear();
             $totals[$project][$year] = ($totals[$project][$year] ?? 0.0) + (float) $row['cost'];
         }
         $costs = [];

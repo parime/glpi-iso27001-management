@@ -165,9 +165,6 @@ msgstr "Not funded"
 msgid "Open actions or controls without any cost"
 msgstr "Open actions or controls without any cost"
 
-msgid "Open the page"
-msgstr "Open the page"
-
 msgid "Planned cost"
 msgstr "Planned cost"
 

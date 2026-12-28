@@ -236,7 +236,10 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $DB->insert('glpi_projects', ['name' => 'PHPUNIT projet', 'entities_id' => $this->entity, 'is_recursive' => 0]);
+        $DB->insert('glpi_projects', [
+            'name' => 'PHPUNIT projet', 'entities_id' => $this->entity, 'is_recursive' => 0,
+            'plan_start_date' => (self::YEAR + 1) . '-02-01 00:00:00',
+        ]);
         $projectId = (int) $DB->insertId();
         foreach (['-02-01' => 600, '-03-01' => 400] as $day => $cost) {
             $DB->insert('glpi_projectcosts', [
@@ -247,6 +250,10 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
         $DB->insert('glpi_projectcosts', [
             'projects_id' => $projectId, 'name' => 'PHPUNIT', 'begin_date' => (self::YEAR + 1) . '-01-05', 'cost' => 50,
             'entities_id' => $this->entity,
+        ]);
+        // Coût sans date : exercice du début du projet.
+        $DB->insert('glpi_projectcosts', [
+            'projects_id' => $projectId, 'name' => 'PHPUNIT', 'cost' => 10, 'entities_id' => $this->entity,
         ]);
         $ids = [];
         $risks = [$this->risk('PHPUNIT-RES-3'), $this->risk('PHPUNIT-RES-4')];
@@ -267,14 +274,14 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
         ]));
         $amounts = IsmsResources::overview(self::YEAR)['summary']['amounts'];
         $this->assertSame(self::money(1000), $amounts['spent']);
-        // 1 400 prévus - 1 000 dépensés dans l'exercice - 50 dans le suivant.
-        $this->assertSame(self::money(350), $amounts['committed']);
+        // 1 400 prévus - 1 000 dépensés dans l'exercice - 60 dans le suivant.
+        $this->assertSame(self::money(340), $amounts['committed']);
         $this->assertSame(
-            self::money(50),
+            self::money(60),
             IsmsResources::overview(self::YEAR + 1)['summary']['amounts']['spent']
         );
         // Même part dans l'onglet du risque que dans la page.
-        $this->assertSame('525', IsmsResourceTab::riskData($risks[0])['rows'][0]['actual']);
+        $this->assertSame('530', IsmsResourceTab::riskData($risks[0])['rows'][0]['actual']);
         // Projet hors des entités de la session : ses coûts ne sont pas lus.
         $elsewhere = $this->createTestEntity(0, 'PHPUNIT autre');
         $DB->update('glpi_projects', ['entities_id' => $elsewhere], ['id' => $projectId]);

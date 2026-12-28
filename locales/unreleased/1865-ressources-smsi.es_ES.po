@@ -165,9 +165,6 @@ msgstr "Sin financiación"
 msgid "Open actions or controls without any cost"
 msgstr "Acciones abiertas o controles sin ningún coste"
 
-msgid "Open the page"
-msgstr "Abrir la página"
-
 msgid "Planned cost"
 msgstr "Coste previsto"
 

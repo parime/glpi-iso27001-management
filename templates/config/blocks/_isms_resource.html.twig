@@ -16,9 +16,7 @@
 <div class="card mb-3" id="grc-isms-resource-config">
   <div class="card-body">
     <h2 class="h4"><i class="ti ti-coins me-1"></i>{{ __('ISMS resources', 'grcmanager') }}</h2>
-    <p class="text-muted">{{ __('Used to sort the budget, the costs and the effort by budget year (ISMS organisation, ISMS resources).', 'grcmanager') }}
-      {% if isms_resource.page_url %}<a href="{{ isms_resource.page_url }}">{{ __('Open the page', 'grcmanager') }}</a>{% endif %}
-    </p>
+    <p class="text-muted">{{ __('Used to sort the budget, the costs and the effort by budget year (ISMS organisation, ISMS resources).', 'grcmanager') }}</p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="row g-3">

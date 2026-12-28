@@ -23,7 +23,6 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Install\Installer;
-use GlpiPlugin\Grcmanager\IsmsResources;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsResourceRules;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsResourceSettings;
 use GlpiPlugin\Grcmanager\Services\Risk\FinancialEstimateSettings;
@@ -73,7 +72,6 @@ final class IsmsResourceBlock extends ConfigBlock
                 'working_days' => IsmsResourceSettings::workingDays(),
                 'min_days'     => IsmsResourceRules::MIN_WORKING_DAYS,
                 'max_days'     => IsmsResourceRules::MAX_WORKING_DAYS,
-                'page_url'     => IsmsResources::canView() ? IsmsResources::getSearchURL() : '',
             ],
         ];
     }

@@ -19,7 +19,6 @@ use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\IsmsResources;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsResourceRules;
 use GlpiPlugin\Grcmanager\Services\Governance\IsmsResourceSettings;
 
@@ -50,7 +49,7 @@ $year = IsmsResourceRules::normalizeYear($_GET['year'] ?? null) ?? IsmsResourceS
 
 Menu::header(IsmsResources::class, IsmsResources::getTypeName(1), $selfUrl);
 Menu::showSection(IsmsResources::class);
-PageHelp::show('ismsresources');
+\GlpiPlugin\Grcmanager\PageHelp::show('ismsresources');
 
 TemplateRenderer::getInstance()->display('@grcmanager/isms_resources.html.twig', IsmsResources::overview($year) + [
     'years'    => IsmsResources::years() + [
