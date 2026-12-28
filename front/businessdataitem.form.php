@@ -37,7 +37,7 @@ if (isset($_POST['add'])) {
         // $itemtype est borné par la liste blanche des types liables juste avant l'instanciation.
         // nosemgrep: php.lang.security.injection.tainted-object-instantiation.tainted-object-instantiation
         $item = new $itemtype();
-        if (!$item->getFromDB($itemsId) || !$item->canViewItem()) {
+        if (!$item->can($itemsId, READ)) {
             throw new \Glpi\Exception\Http\NotFoundHttpException();
         }
     }

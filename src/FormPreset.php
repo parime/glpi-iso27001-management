@@ -74,6 +74,22 @@ final class FormPreset
     }
 
     /**
+     * L'objet existe mais la personne ne peut pas le lire : un lien vers lui est gardé tel quel, sans
+     * être nommé. Un objet supprimé n'est pas « caché ».
+     *
+     * @param class-string $itemtype
+     */
+    public static function isHidden(string $itemtype, int $id): bool
+    {
+        if ($id <= 0 || self::readableId($itemtype, $id) > 0) {
+            return false;
+        }
+        $item = getItemForItemtype($itemtype);
+
+        return $item instanceof CommonDBTM && $item->getFromDB($id);
+    }
+
+    /**
      * L'entité reçue existe-t-elle et fait-elle partie des entités de la session ?
      */
     public static function isSessionEntity(int $entityId): bool

@@ -380,7 +380,7 @@ final class AdAttackPath
         $paths = (int) $import['path_count'];
         $riskId = (int) $import['plugin_grcmanager_risks_id'];
         $risk = new Risk();
-        $hasRisk = $riskId > 0 && $risk->getFromDB($riskId) && $risk->canViewItem();
+        $hasRisk = $riskId > 0 && $risk->can($riskId, READ);
         $data = [
             'id'        => (int) $import['id'],
             'domain'    => (string) $import['domain'],
@@ -396,6 +396,7 @@ final class AdAttackPath
             'file'      => (string) $import['file_name'],
             'entity'    => (string) Dropdown::getDropdownName('glpi_entities', (int) $import['entities_id']),
             'risk_url'  => $hasRisk ? Risk::getFormURLWithID($riskId) : '',
+            'risk_hidden' => FormPreset::isHidden(Risk::class, $riskId),
             'risk_name' => $hasRisk ? (string) $risk->fields['title'] : '',
             'url'       => AdSecurityAudit::getSearchURL() . '?path=' . (int) $import['id'] . '#grc-ad-paths',
         ];

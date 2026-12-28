@@ -116,7 +116,9 @@
                      <td>
                         {% if account.supplier_url %}
                            <a href="{{ account.supplier_url }}"><i class="ti ti-building-store me-1" aria-hidden="true"></i>{{ account.supplier_name }}</a>
-                        {% elseif can_manage %}
+                        {% elseif account.supplier_hidden %}
+                           <span class="text-muted"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Supplier not visible', 'grcmanager') }}</span>
+                        {% elseif can_link %}
                            <form method="post" action="{{ action }}" class="d-flex align-items-center gap-2">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="account" value="{{ account.id }}">

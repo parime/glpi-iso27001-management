@@ -129,7 +129,7 @@
                               {% if process.exceeded %}<span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-clock-exclamation me-1"></i>{{ __('Outage longer than the RTO', 'grcmanager') }}</span>{% endif %}
                            </div>
                         {% endfor %}
-                        {% if can_manage and process_choices is not empty %}
+                        {% if monitor.process_hidden|default(false) %}<span class="small text-muted"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Item not visible', 'grcmanager') }}</span>{% elseif can_manage and process_choices is not empty %}
                            <form method="post" action="{{ action }}" class="d-flex gap-1 mt-1">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="uptimekuma_monitor" value="{{ monitor.id }}">

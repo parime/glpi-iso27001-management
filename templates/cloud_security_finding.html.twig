@@ -32,7 +32,7 @@
       <div class="card-body">
          <dl class="row mb-0">
             <dt class="col-sm-3">{{ __('Account', 'grcmanager') }}</dt>
-            <dd class="col-sm-9">{% if account %}{{ cs.account(account) }}{% if account.supplier_url %}<div class="small"><a href="{{ account.supplier_url }}"><i class="ti ti-building-store me-1" aria-hidden="true"></i>{{ account.supplier_name }}</a></div>{% endif %}{% endif %}</dd>
+            <dd class="col-sm-9">{% if account %}{{ cs.account(account) }}{% if account.supplier_url %}<div class="small"><a href="{{ account.supplier_url }}"><i class="ti ti-building-store me-1" aria-hidden="true"></i>{{ account.supplier_name }}</a></div>{% elseif account.supplier_hidden %}<div class="small text-muted"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Supplier not visible', 'grcmanager') }}</div>{% endif %}{% endif %}</dd>
             <dt class="col-sm-3">{{ __('Tool and check', 'grcmanager') }}</dt>
             <dd class="col-sm-9">{{ f.tool_label }} · <span class="text-break">{{ f.check_id }}</span></dd>
             {% if f.service or f.region %}

@@ -543,7 +543,14 @@ class EbiosStudy extends EbiosStudyBase
     {
         $values = [];
         foreach (EbiosValue::getForStudy($studyId) as $value) {
-            $values[(int) $value['id']] = $value + ['events' => [], 'supports' => []];
+            $values[(int) $value['id']] = $value + [
+                'events'         => [],
+                'supports'       => [],
+                'process_hidden' => FormPreset::isHidden(
+                    BusinessProcess::class,
+                    (int) ($value['plugin_grcmanager_businessprocesses_id'] ?? 0)
+                ),
+            ];
         }
         foreach (EbiosFearedEvent::getForStudy($studyId) as $event) {
             $values[(int) $event['plugin_grcmanager_ebiosvalues_id']]['events'][] = $event;
@@ -552,7 +559,8 @@ class EbiosStudy extends EbiosStudyBase
             $values[(int) $support['plugin_grcmanager_ebiosvalues_id']]['supports'][] = $support;
         }
         $processes = [0 => \Dropdown::EMPTY_VALUE];
-        foreach ((new BusinessProcess())->find([], ['name ASC']) as $row) {
+        $rows = BusinessProcess::canView() ? (new BusinessProcess())->find([], ['name ASC']) : [];
+        foreach ($rows as $row) {
             $process = new BusinessProcess();
             if ($process->getFromDB((int) $row['id']) && $process->canViewItem()) {
                 $processes[(int) $row['id']] = (string) $row['name'];

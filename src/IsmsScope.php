@@ -287,7 +287,16 @@ class IsmsScope extends CommonDBTM
             return null;
         }
         $object = getItemForItemtype($itemtype);
-        if (!$object instanceof CommonDBTM || !$object->getFromDB($itemsId) || !$object->canViewItem()) {
+        if (!$object instanceof CommonDBTM || !$object->getFromDB($itemsId)) {
+            return null;
+        }
+        // Le nom d'une entité de la session est connu de tous (sélecteur d'entité de GLPI). Pour le
+        // reste, droit de lecture du type puis entité, sans can() : sous GLPI 12 il refuse les groupes
+        // tant que le mot de passe n'a pas été ressaisi.
+        $readable = $object instanceof Entity
+            ? $object->canViewItem()
+            : FormPreset::readableId($itemtype, $itemsId) > 0;
+        if (!$readable) {
             return null;
         }
 
@@ -310,7 +319,7 @@ class IsmsScope extends CommonDBTM
         $justification = trim((string) ($input['justification'] ?? ''));
         $nature = trim((string) ($input['nature'] ?? ''));
         if ($itemsId > 0 && self::readableObject($itemtype, $itemsId) === null) {
-            // Objet inconnu ou hors des entités de la personne : jamais enregistré.
+            // Objet inconnu, hors des entités de la personne ou sans droit de lecture : jamais enregistré.
             $itemtype = '';
             $itemsId = 0;
         }
@@ -366,7 +375,8 @@ class IsmsScope extends CommonDBTM
     }
 
     /**
-     * Éléments de l'entité, avec le nom et le lien de l'objet GLPI quand la personne peut le lire.
+     * Éléments de l'entité, avec le nom et le lien de l'objet GLPI quand la personne peut le lire ;
+     * sinon le nom figé par la version approuvée, ou « élément non visible » et son numéro.
      *
      * @return list<array<string, mixed>>
      */
@@ -377,6 +387,7 @@ class IsmsScope extends CommonDBTM
         $entityId ??= self::activeEntity();
         $types = self::getItemtypes();
         $items = [];
+        $approved = null;
         foreach (
             $DB->request([
                 'FROM'  => Tables::ITEMS,
@@ -387,8 +398,15 @@ class IsmsScope extends CommonDBTM
             $itemtype = (string) $row['itemtype'];
             $itemsId = (int) $row['items_id'];
             $object = $itemtype !== '' ? self::readableObject($itemtype, $itemsId) : null;
-            $storedName = $itemtype !== ''
-                ? (string) Dropdown::getDropdownName(getTableForItemType($itemtype), $itemsId) : '';
+            $storedName = '';
+            if ($object === null && $itemtype !== '') {
+                $approved ??= self::approvedNames($entityId);
+                $storedName = $approved[$itemtype . ':' . $itemsId] ?? sprintf(
+                    __('%1$s (%2$s)'),
+                    __('Item not visible', 'grcmanager'),
+                    '#' . $itemsId
+                );
+            }
             $items[] = [
                 'id'            => (int) $row['id'],
                 'kind'          => (string) $row['kind'],
@@ -406,6 +424,26 @@ class IsmsScope extends CommonDBTM
         }
 
         return $items;
+    }
+
+    /**
+     * Noms figés par la dernière version approuvée de l'entité (trace du document).
+     *
+     * @return array<string, string> « itemtype:id » => nom
+     */
+    private static function approvedNames(int $entityId): array
+    {
+        $version = IsmsScopeVersion::latest(Approval::VERSION_APPROVED, $entityId);
+        $names = [];
+        $snapshot = $version === null ? [] : IsmsScopeVersion::decode($version, 'snapshot');
+        foreach ((array) ($snapshot['items'] ?? []) as $item) {
+            $name = is_array($item) ? trim((string) ($item['name'] ?? '')) : '';
+            if ($name !== '') {
+                $names[($item['itemtype'] ?? '') . ':' . (int) ($item['items_id'] ?? 0)] = $name;
+            }
+        }
+
+        return $names;
     }
 
     /**

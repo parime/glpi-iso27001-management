@@ -50,7 +50,7 @@ $notFound = false;
 if ($itemtype !== '' && $itemsId > 0) {
     // Le type est borné par la liste blanche des points de départ avant toute instanciation.
     $item = in_array($itemtype, Cartography::startItemtypes(), true) ? getItemForItemtype($itemtype) : false;
-    if ($item instanceof CommonDBTM && $item->getFromDB($itemsId) && $item->canViewItem()) {
+    if ($item instanceof CommonDBTM && $item->can($itemsId, READ)) {
         $map = Cartography::map($item, $direction, [
             'flows'       => $flows,
             'layers'      => $layers,
