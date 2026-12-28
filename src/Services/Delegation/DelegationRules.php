@@ -39,6 +39,8 @@ final class DelegationRules
     public const TYPE_POLICY_APPROVAL = 'policy_approval';
     // Issue #1361 : validation d'une étape d'une modification de cotation de risque (#885).
     public const TYPE_RATING_APPROVAL = 'rating_approval';
+    // Issue #1868 : visa du RSSI sur un jalon de sécurité d'un projet.
+    public const TYPE_PROJECT_SIGNOFF = 'project_signoff';
 
     /** Types de décisions délégables, dans l'ordre d'affichage. */
     public const TYPES = [
@@ -46,6 +48,7 @@ final class DelegationRules
         self::TYPE_SOA_APPROVAL,
         self::TYPE_POLICY_APPROVAL,
         self::TYPE_RATING_APPROVAL,
+        self::TYPE_PROJECT_SIGNOFF,
     ];
 
     /**
