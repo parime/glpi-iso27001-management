@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\Feature\ControlEvidenceProvider;
 use GlpiPlugin\Grcmanager\Feature\FeatureRegistry;
@@ -29,6 +30,7 @@ use GlpiPlugin\Grcmanager\IsmsResources;
 use GlpiPlugin\Grcmanager\IsmsResourceTab;
 use GlpiPlugin\Grcmanager\ManagementReview;
 use GlpiPlugin\Grcmanager\ManagementReviewDossier;
+use GlpiPlugin\Grcmanager\Navigation\Sections;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskFinancialEstimate;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
@@ -140,6 +142,17 @@ final class IsmsResourcesTest extends GrcmanagerIntegrationTestCase
             IsmsResourceFeature::class,
             FeatureRegistry::implementing(ControlEvidenceProvider::class)
         );
+        // La page suit les exigences, dans le même onglet replié ; la barre reste à 7 onglets au plus.
+        $pages = Sections::pages(ContextItem::class);
+        $keys = array_keys($pages);
+        $position = array_search(IsmsRequirement::class, $keys, true);
+        $this->assertSame(0, $position);
+        $this->assertContains(IsmsResources::class, $keys);
+        $this->assertSame(
+            $pages[IsmsRequirement::class]['tab_group'],
+            $pages[IsmsResources::class]['tab_group']
+        );
+        $this->assertLessThanOrEqual(Sections::MAX_PAGES, Sections::tabCount(ContextItem::class));
         $this->assertSame(
             IsmsResources::getSearchURL(),
             IsmsRequirement::getLinkedModule('7.1')['url'] ?? null

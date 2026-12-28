@@ -43,7 +43,8 @@ final class IsmsResourceFeature implements MenuPagesProvider, PageHelpProvider, 
 
         return [
             ContextItem::class => [
-                IsmsRequirement::class => ['after' => ContextItem::class] + $group,
+                // Déjà déclarée par la rubrique : elle garde sa place et rejoint l'onglet replié.
+                IsmsRequirement::class => $group,
                 IsmsResources::class   => ['after' => IsmsRequirement::class] + $group,
             ],
         ];
