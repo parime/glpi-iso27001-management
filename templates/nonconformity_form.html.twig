@@ -65,6 +65,13 @@
          <div class="alert alert-info mb-0" id="grc-ad-audit-draft"><i class="ti ti-sitemap me-1"></i>{{ __('Action proposed from the Active Directory security audit (rule %s): review and adapt each field, set an owner and a due date, then click "Add". Nothing is created before, and the rule is linked to this action once it is saved.', 'grcmanager')|format(ad_audit_draft.rule_title) }}</div>
       </div>
    {% endif %}
+   {# Issue #1908 : écart proposé depuis l'audit de configuration de GLPI (Configuration GLPI Auto). #}
+   {% if cga_audit_draft is defined and cga_audit_draft %}
+      <input type="hidden" name="_grcmanager_cgacheck" value="{{ cga_audit_draft.check_key }}">
+      <div class="col-12 mb-2">
+         <div class="alert alert-info mb-0" id="grc-cga-audit-draft"><i class="ti ti-adjustments-check me-1"></i>{{ __('Gap proposed from the GLPI configuration audit (%s): review and adapt each field, set an owner and a due date, then click "Add". Nothing is created before; once saved, the gap is shown on the controls concerned.', 'grcmanager')|format(cga_audit_draft.check_label) }}</div>
+      </div>
+   {% endif %}
    {% if physical_lines is not empty %}
       {% set physical_html %}
          {% for line in physical_lines %}

@@ -1,0 +1,451 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s, on behalf of %2$s"
+msgstr "%1$s, on behalf of %2$s"
+
+msgid "%d requirement is not completed: only a sign-off with reservations or a refusal is possible."
+msgid_plural "%d requirements are not completed: only a sign-off with reservations or a refusal is possible."
+msgstr[0] "%d requirement is not completed: only a sign-off with reservations or a refusal is possible."
+msgstr[1] "%d requirements are not completed: only a sign-off with reservations or a refusal is possible."
+
+msgid "%d task created."
+msgid_plural "%d tasks created."
+msgstr[0] "%d task created."
+msgstr[1] "%d tasks created."
+
+msgid "1. Qualification"
+msgstr "1. Qualification"
+
+msgid "2. Requirements and sign-offs"
+msgstr "2. Requirements and sign-offs"
+
+msgid "A few requirements, with a sign-off at framing and before go-live."
+msgstr "A few requirements, with a sign-off at framing and before go-live."
+
+msgid "A gate is signed off: the CISO must reopen it before the answers can change."
+msgstr "A gate is signed off: the CISO must reopen it before the answers can change."
+
+msgid "A project without specific security has no requirement. For light security, which has no design gate, the requirements of the design gate are due before go-live."
+msgstr "A project without specific security has no requirement. For light security, which has no design gate, the requirements of the design gate are due before go-live."
+
+msgid "A task could not be created."
+msgstr "A task could not be created."
+
+msgid "According to your answers, these items have their own security file. Link them to follow their state here."
+msgstr "According to your answers, these items have their own security file. Link them to follow their state here."
+
+msgid "Add a question answered by yes or no"
+msgstr "Add a question answered by yes or no"
+
+msgid "Add a requirement"
+msgstr "Add a requirement"
+
+msgid "Add a risk of this project to the register"
+msgstr "Add a risk of this project to the register"
+
+msgid "Added question: empty the text to remove it."
+msgstr "Added question: empty the text to remove it."
+
+msgid "Added requirement: empty the text to remove it."
+msgstr "Added requirement: empty the text to remove it."
+
+msgid "After the previous gate"
+msgstr "After the previous gate"
+
+msgid "All projects, whatever their type"
+msgstr "All projects, whatever their type"
+
+msgid "All requirements, with a sign-off at framing, at design and before go-live."
+msgstr "All requirements, with a sign-off at framing, at design and before go-live."
+
+msgid "All the decisions, from the latest to the oldest"
+msgstr "All the decisions, from the latest to the oldest"
+
+msgid "Answer every question to qualify the project."
+msgstr "Answer every question to qualify the project."
+
+msgid "Application or online service"
+msgstr "Application or online service"
+
+msgid "Applies to"
+msgstr "Applies to"
+
+msgid "Asked"
+msgstr "Asked"
+
+msgid "Assess the security of the supplier and add security clauses to the contract"
+msgstr "Assess the security of the supplier and add security clauses to the contract"
+
+msgid "Awaiting the sign-off of the CISO"
+msgstr "Awaiting the sign-off of the CISO"
+
+msgid "Before go-live"
+msgstr "Before go-live"
+
+msgid "Before go-live, remove test accounts and data and hand over the documentation"
+msgstr "Before go-live, remove test accounts and data and hand over the documentation"
+
+msgid "By %1$s on %2$s"
+msgstr "By %1$s on %2$s"
+
+msgid "Change the answers"
+msgstr "Change the answers"
+
+msgid "Choose an item you can view."
+msgstr "Choose an item you can view."
+
+msgid "Choose the impact of the risk."
+msgstr "Choose the impact of the risk."
+
+msgid "Choose the probability of the risk."
+msgstr "Choose the probability of the risk."
+
+msgid "Compute the level of security"
+msgstr "Compute the level of security"
+
+msgid "Create %d project task"
+msgid_plural "Create %d project tasks"
+msgstr[0] "Create %d project task"
+msgstr[1] "Create %d project tasks"
+
+msgid "Creates the processing activity in the register if none is linked, then its DPIA."
+msgstr "Creates the processing activity in the register if none is linked, then its DPIA."
+
+msgid "DPIA opened: complete it here."
+msgstr "DPIA opened: complete it here."
+
+msgid "Define accounts, roles and access rights, limited to what each person needs"
+msgstr "Define accounts, roles and access rights, limited to what each person needs"
+
+msgid "Describe the risk in a few words."
+msgstr "Describe the risk in a few words."
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Does the project change premises (move, works, new site)?"
+msgstr "Does the project change premises (move, works, new site)?"
+
+msgid "Does the project introduce a new application or online service (SaaS)?"
+msgstr "Does the project introduce a new application or online service (SaaS)?"
+
+msgid "Does the project process personal data?"
+msgstr "Does the project process personal data?"
+
+msgid "Does the project rely on a new supplier?"
+msgstr "Does the project rely on a new supplier?"
+
+msgid "E.g. \"Customer data exposed during the migration\""
+msgstr "E.g. \"Customer data exposed during the migration\""
+
+msgid "Each requirement becomes a task of the project: it is met when its task is finished (100% or a final state). The sign-offs are given in order."
+msgstr "Each requirement becomes a task of the project: it is met when its task is finished (100% or a final state). The sign-offs are given in order."
+
+msgid "Every requirement already has its task: nothing was created."
+msgstr "Every requirement already has its task: nothing was created."
+
+msgid "Finished without the sign-off before go-live"
+msgstr "Finished without the sign-off before go-live"
+
+msgid "Framing"
+msgstr "Framing"
+
+msgid "Full security"
+msgstr "Full security"
+
+msgid "Full security only"
+msgstr "Full security only"
+
+msgid "Gate"
+msgstr "Gate"
+
+msgid "Give the reason for the reservations or the refusal."
+msgstr "Give the reason for the reservations or the refusal."
+
+msgid "Have the application or online service approved in the register of approved applications"
+msgstr "Have the application or online service approved in the register of approved applications"
+
+msgid "ISO/IEC 27001, control A.5.8"
+msgstr "ISO/IEC 27001, control A.5.8"
+
+msgid "Identify the security risks of the project and record them in the risk register"
+msgstr "Identify the security risks of the project and record them in the risk register"
+
+msgid "If yes to: %s"
+msgstr "If yes to: %s"
+
+msgid "It builds security into the project from the start. Answer a few questions: they give the level of security of the project, what has to be done, and when the CISO signs off. Nothing is created without a click from you."
+msgstr "It builds security into the project from the start. Answer a few questions: they give the level of security of the project, what has to be done, and when the CISO signs off. Nothing is created without a click from you."
+
+msgid "Level given by a \"yes\""
+msgstr "Level given by a \"yes\""
+
+msgid "Light and full security"
+msgstr "Light and full security"
+
+msgid "Light security"
+msgstr "Light security"
+
+msgid "Linked items saved."
+msgstr "Linked items saved."
+
+msgid "Medium: light security. High: full security."
+msgstr "Medium: light security. High: full security."
+
+msgid "Name the person in charge of security in the project"
+msgstr "Name the person in charge of security in the project"
+
+msgid "No project opened in the last twelve months has to be qualified. Projects are qualified in their Security tab (Tools > Projects)."
+msgstr "No project opened in the last twelve months has to be qualified. Projects are qualified in their Security tab (Tools > Projects)."
+
+msgid "No requirement and no sign-off: the usual rules are enough."
+msgstr "No requirement and no sign-off: the usual rules are enough."
+
+msgid "No requirement for this gate."
+msgstr "No requirement for this gate."
+
+msgid "No risk of the register is linked to this project."
+msgstr "No risk of the register is linked to this project."
+
+msgid "No specific security"
+msgstr "No specific security"
+
+msgid "No task yet"
+msgstr "No task yet"
+
+msgid "Nobody can sign off yet: an administrator must choose the CISO group in Setup > Plugins > GRC Manager."
+msgstr "Nobody can sign off yet: an administrator must choose the CISO group in Setup > Plugins > GRC Manager."
+
+msgid "Not in the register of approved applications"
+msgstr "Not in the register of approved applications"
+
+msgid "Not qualified"
+msgstr "Not qualified"
+
+msgid "Only the CISO, or the substitute of an absent CISO, can sign off a gate."
+msgstr "Only the CISO, or the substitute of an absent CISO, can sign off a gate."
+
+msgid "Only the last sign-off given can be reopened."
+msgstr "Only the last sign-off given can be reopened."
+
+msgid "Open a DPIA for this project"
+msgstr "Open a DPIA for this project"
+
+msgid "Otherwise, untick the box and choose the types:"
+msgstr "Otherwise, untick the box and choose the types:"
+
+msgid "Plan the physical security of the premises (access, alarm, network and server rooms)"
+msgstr "Plan the physical security of the premises (access, alarm, network and server rooms)"
+
+msgid "Processing activity and DPIA"
+msgstr "Processing activity and DPIA"
+
+msgid "Project qualified."
+msgstr "Project qualified."
+
+msgid "Projects finished without security sign-off"
+msgstr "Projects finished without security sign-off"
+
+msgid "Projects opened in the last twelve months and qualified: %1$d of %2$d (%3$d%%)"
+msgstr "Projects opened in the last twelve months and qualified: %1$d of %2$d (%3$d%%)"
+
+msgid "Projects qualified for security (%)"
+msgstr "Projects qualified for security (%)"
+
+msgid "Projects to follow up"
+msgstr "Projects to follow up"
+
+msgid "Projects to qualify"
+msgstr "Projects to qualify"
+
+msgid "Projects without a type"
+msgstr "Projects without a type"
+
+msgid "Qualified, no specific security"
+msgstr "Qualified, no specific security"
+
+msgid "Qualified, sign-offs in progress"
+msgstr "Qualified, sign-offs in progress"
+
+msgid "Qualify the project first."
+msgstr "Qualify the project first."
+
+msgid "Question no longer asked"
+msgstr "Question no longer asked"
+
+msgid "Reason or comment (mandatory with reservations or for a refusal)"
+msgstr "Reason or comment (mandatory with reservations or for a refusal)"
+
+msgid "Record the processing of personal data and carry out the DPIA if it is required"
+msgstr "Record the processing of personal data and carry out the DPIA if it is required"
+
+msgid "Refuse"
+msgstr "Refuse"
+
+msgid "Reopen this sign-off"
+msgstr "Reopen this sign-off"
+
+msgid "Required"
+msgstr "Required"
+
+msgid "Requirements of this gate are not completed: sign off with reservations and give the reason, or refuse."
+msgstr "Requirements of this gate are not completed: sign off with reservations and give the reason, or refuse."
+
+msgid "Risk created in the register and linked to the project."
+msgstr "Risk created in the register and linked to the project."
+
+msgid "Risks of the project"
+msgstr "Risks of the project"
+
+msgid "Save the links"
+msgstr "Save the links"
+
+msgid "Security gate of a project to sign off"
+msgstr "Security gate of a project to sign off"
+
+msgid "Security in projects"
+msgstr "Security in projects"
+
+msgid "Security of the project, gate \"%1$s\": %2$s, by %3$s"
+msgstr "Security of the project, gate \"%1$s\": %2$s, by %3$s"
+
+msgid "Security of the project: %d requirement tasks created"
+msgstr "Security of the project: %d requirement tasks created"
+
+msgid "Security of the project: DPIA opened"
+msgstr "Security of the project: DPIA opened"
+
+msgid "Security of the project: qualified, level \"%s\""
+msgstr "Security of the project: qualified, level \"%s\""
+
+msgid "Security of the project: risk created in the register (%s)"
+msgstr "Security of the project: risk created in the register (%s)"
+
+msgid "Security of the supplier assessed"
+msgstr "Security of the supplier assessed"
+
+msgid "Security of the supplier not assessed yet"
+msgstr "Security of the supplier not assessed yet"
+
+msgid "Security requirement of the project, to satisfy for the gate: %s."
+msgstr "Security requirement of the project, to satisfy for the gate: %s."
+
+msgid "Security sign-off of projects"
+msgstr "Security sign-off of projects"
+
+msgid "Set up hardening, logging and monitoring"
+msgstr "Set up hardening, logging and monitoring"
+
+msgid "Set up the backup and test the recovery"
+msgstr "Set up the backup and test the recovery"
+
+msgid "Sign off"
+msgstr "Sign off"
+
+msgid "Sign off the previous gate first."
+msgstr "Sign off the previous gate first."
+
+msgid "Sign off with reservations"
+msgstr "Sign off with reservations"
+
+msgid "Sign-off refused"
+msgstr "Sign-off refused"
+
+msgid "Sign-off reopened"
+msgstr "Sign-off reopened"
+
+msgid "Signed off"
+msgstr "Signed off"
+
+msgid "Signed off after go-live"
+msgstr "Signed off after go-live"
+
+msgid "Signed off before go-live"
+msgstr "Signed off before go-live"
+
+msgid "Signed off with reservations"
+msgstr "Signed off with reservations"
+
+msgid "Someone else is changing the security of this project: try again."
+msgstr "Someone else is changing the security of this project: try again."
+
+msgid "Test the security of what is exposed to the Internet and fix the findings"
+msgstr "Test the security of what is exposed to the Internet and fix the findings"
+
+msgid "The Security tab of each GLPI project asks these questions. The highest level given by a \"yes\" becomes the level of the project; the requirements of that level become tasks, to finish before the sign-offs of the CISO. A change here does not change the level of projects already qualified."
+msgstr "The Security tab of each GLPI project asks these questions. The highest level given by a \"yes\" becomes the level of the project; the requirements of that level become tasks, to finish before the sign-offs of the CISO. A change here does not change the level of projects already qualified."
+
+msgid "The answers are locked because a gate is signed off. The CISO can reopen the last sign-off."
+msgstr "The answers are locked because a gate is signed off. The CISO can reopen the last sign-off."
+
+msgid "The linked items could not be saved."
+msgstr "The linked items could not be saved."
+
+msgid "The processing activity could not be created."
+msgstr "The processing activity could not be created."
+
+msgid "The project does not process personal data, according to its qualification."
+msgstr "The project does not process personal data, according to its qualification."
+
+msgid "The qualification could not be saved."
+msgstr "The qualification could not be saved."
+
+msgid "The risk could not be linked to the project."
+msgstr "The risk could not be linked to the project."
+
+msgid "The risk is created in the entity of the project, and the project becomes an action of its treatment plan."
+msgstr "The risk is created in the entity of the project, and the project becomes an action of its treatment plan."
+
+msgid "The substitute signs off the security gates of the projects he can view, for the absent member of the CISO group."
+msgstr "The substitute signs off the security gates of the projects he can view, for the absent member of the CISO group."
+
+msgid "This gate is already signed off: reopen it first."
+msgstr "This gate is already signed off: reopen it first."
+
+msgid "This gate is not needed for this project."
+msgstr "This gate is not needed for this project."
+
+msgid "This project already has its DPIA."
+msgstr "This project already has its DPIA."
+
+msgid "This risk is already linked to the project: nothing was created."
+msgstr "This risk is already linked to the project: nothing was created."
+
+msgid "This type of project does not have to be qualified. You can still do it; the project is not counted in the indicators."
+msgstr "This type of project does not have to be qualified. You can still do it; the project is not counted in the indicators."
+
+msgid "What could happen?"
+msgstr "What could happen?"
+
+msgid "What is the highest classification level of the information handled by the project?"
+msgstr "What is the highest classification level of the information handled by the project?"
+
+msgid "Will something be reachable from the Internet (website, remote access, API)?"
+msgstr "Will something be reachable from the Internet (website, remote access, API)?"
+
+msgid "Would a failure of the result stop an essential activity?"
+msgstr "Would a failure of the result stop an essential activity?"
+
+msgid "You can view this project but not qualify it: ask the person in charge of security."
+msgstr "You can view this project but not qualify it: ask the person in charge of security."
+
+msgid "You cannot add a risk to the register for this project."
+msgstr "You cannot add a risk to the register for this project."
+
+msgid "You cannot add tasks to this project."
+msgstr "You cannot add tasks to this project."
+
+msgid "You cannot create a DPIA for this project."
+msgstr "You cannot create a DPIA for this project."
+
+msgid "You decide on behalf of %s, absent. Both names are recorded."
+msgstr "You decide on behalf of %s, absent. Both names are recorded."
+
+msgid "linked, but not visible to you"
+msgstr "linked, but not visible to you"
+
+msgid "none linked"
+msgstr "none linked"

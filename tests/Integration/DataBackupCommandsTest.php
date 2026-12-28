@@ -20,8 +20,10 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Console\BackupExportCommand;
+use GlpiPlugin\Grcmanager\Console\BackupListCommand;
 use GlpiPlugin\Grcmanager\Console\BackupRestoreCommand;
 use GlpiPlugin\Grcmanager\Install\DataBackup;
+use GlpiPlugin\Grcmanager\Install\MigrationSnapshot;
 use GlpiPlugin\Grcmanager\Services\DataBackup\BackupFileWriter;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -72,6 +74,24 @@ final class DataBackupCommandsTest extends GrcmanagerIntegrationTestCase
         $files = glob($this->dir . '/*.jsonl.gz') ?: [];
         $this->assertCount(1, $files);
         $this->assertStringContainsString($files[0], $tester->getDisplay());
+    }
+
+    public function testListCommandShowsEachFileWithTheVersionOfItsData(): void
+    {
+        MigrationSnapshot::recordDataVersion('2.119.0');
+        $export = DataBackup::export($this->dir, [self::RISKS]);
+
+        $tester = new CommandTester(new BackupListCommand());
+        $tester->execute(['--dir' => $this->dir]);
+        $this->assertSame(0, $tester->getStatusCode());
+        $display = $tester->getDisplay();
+        $this->assertStringContainsString(basename($export['path']), $display);
+        $this->assertStringContainsString('2.119.0', $display);
+
+        // Dossier vide : la commande ne signale aucune erreur.
+        $empty = new CommandTester(new BackupListCommand());
+        $empty->execute(['--dir' => $this->dir . '/missing']);
+        $this->assertSame(0, $empty->getStatusCode());
     }
 
     public function testRestoreCommandSimulatesFirstThenWrites(): void

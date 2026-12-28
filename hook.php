@@ -1114,6 +1114,8 @@ function plugin_grcmanager_forget_treatment_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\RiskTreatmentItem::forgetItem($item);
     // Issue #1690 : un projet supprimé n'est plus lié aux dossiers de conception (ISO 9001, 8.3).
     \GlpiPlugin\Grcmanager\DesignProject::forgetProject($item);
+    // Issue #1868 : qualification, visas et liens des tâches de sécurité du projet.
+    \GlpiPlugin\Grcmanager\ProjectSecurity::forgetItem($item);
 }
 
 function plugin_grcmanager_install(): bool
@@ -1139,6 +1141,9 @@ function plugin_grcmanager_install(): bool
     $installed = (new Installer())->install($migration);
     if ($installed) {
         MigrationSnapshot::markMigrationTablesDone(PLUGIN_GRCMANAGER_VERSION);
+        // Issue #1860 : version des données, que GLPI ne garde pas (il note celle des fichiers dès
+        // qu'ils changent, avant la migration).
+        MigrationSnapshot::recordDataVersion(PLUGIN_GRCMANAGER_VERSION);
     }
 
     return $installed;
@@ -1156,6 +1161,7 @@ function plugin_grcmanager_uninstall(): bool
 
     $uninstalled = (new Installer())->uninstall($migration);
     MigrationSnapshot::dropCopyTablesAfterUninstall();
+    MigrationSnapshot::forgetDataVersion();
 
     return $uninstalled;
 }

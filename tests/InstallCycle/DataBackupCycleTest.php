@@ -117,10 +117,22 @@ final class DataBackupCycleTest extends TestCase
         $this->assertSame($risks, self::rowCount(self::RISKS));
         $this->assertSame(0, self::rowCount(self::RISKS, ['title' => 'Written by the failed migration']));
         $this->assertSame($tables, DataBackup::pluginTables());
+        // Issue #1860 : données revenues à la version d'avant la migration, notée comme telle ; la
+        // migration suivante en part et remplace la copie.
+        $state = MigrationSnapshot::state();
+        $this->assertSame(SnapshotPolicy::STATUS_ROLLED_BACK, $state['status'] ?? null);
+        $from = (string) ($state['from_version'] ?? '');
+        $this->assertSame($from !== '' ? $from : null, MigrationSnapshot::dataVersion());
+        MigrationSnapshot::recordDataVersion('2.119.0');
+        $next = MigrationSnapshot::beforeMigrationTables(PLUGIN_GRCMANAGER_VERSION);
+        $this->assertSame(SnapshotPolicy::ACTION_CREATE, $next['action']);
+        $this->assertSame('2.119.0', MigrationSnapshot::state()['from_version'] ?? null);
+        $this->assertNull(MigrationSnapshot::dataVersion(), 'Unknown while the migration runs');
 
         // Nouvel essai réussi : la copie pourra être remplacée à la migration suivante.
         MigrationSnapshot::markMigrationTablesDone(PLUGIN_GRCMANAGER_VERSION);
         $this->assertSame(SnapshotPolicy::STATUS_DONE, MigrationSnapshot::state()['status'] ?? null);
+        MigrationSnapshot::recordDataVersion(PLUGIN_GRCMANAGER_VERSION);
     }
 
     public function testUninstallIsRefusedWhenTheExportFails(): void
@@ -152,9 +164,12 @@ final class DataBackupCycleTest extends TestCase
         $files = array_values(array_diff(glob(DataBackup::directory() . '/*.jsonl.gz') ?: [], $before));
         $this->assertCount(1, $files, 'One export file written by the uninstallation');
         $this->assertSame([], MigrationSnapshot::copyTables(), 'Copies removed with the plugin');
+        // Issue #1860 : version des données retirée avec le plugin, notée de nouveau à l'installation.
+        $this->assertSame(0, self::rowCount('glpi_configs', ['context' => MigrationSnapshot::CONFIG_CONTEXT]));
 
         $DB->clearSchemaCache();
         $this->assertTrue(plugin_grcmanager_install());
+        $this->assertSame(PLUGIN_GRCMANAGER_VERSION, MigrationSnapshot::dataVersion());
         $this->assertSame(0, self::rowCount(self::RISKS, ['title' => 'Kept through uninstall']));
 
         $simulation = DataBackup::restore($files[0], false);
