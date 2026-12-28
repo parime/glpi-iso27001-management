@@ -1,0 +1,24 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1892 : modèles et jeux de données d'IA, en nombres, sur une mesure. Reçoit « evidence »
+   (AiSystemResource::evidence()). #}
+<div id="grc-ai-resource-evidence">
+   <span class="badge bg-blue-subtle text-blue-emphasis me-1">{{ __('Models: %d', 'grcmanager')|format(evidence.models) }}</span>
+   <span class="badge {{ evidence.validated == evidence.production ? 'bg-green-subtle text-green-emphasis' : 'bg-orange-subtle text-orange-emphasis' }} me-1">{{ __('Versions in production validated: %1$d of %2$d', 'grcmanager')|format(evidence.validated, evidence.production) }}</span>
+   <span class="badge {{ evidence.complete == evidence.datasets ? 'bg-green-subtle text-green-emphasis' : 'bg-orange-subtle text-orange-emphasis' }} me-1">{{ __('Datasets documented and checked: %1$d of %2$d', 'grcmanager')|format(evidence.complete, evidence.datasets) }}</span>
+   <span class="small text-muted me-2">{{ __('Computed on %s', 'grcmanager')|format(evidence.date) }}</span>
+   <a class="text-decoration-underline me-2" href="{{ evidence.models_url }}">{{ _n('AI model', 'AI models', 2, 'grcmanager') }}</a>
+   <a class="text-decoration-underline" href="{{ evidence.datasets_url }}">{{ _n('AI dataset', 'AI datasets', 2, 'grcmanager') }}</a>
+</div>

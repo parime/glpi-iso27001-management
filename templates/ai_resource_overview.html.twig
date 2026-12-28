@@ -1,0 +1,42 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1892 : en-tête du registre des modèles ou des jeux de données d'IA : nombres, puis ce qui reste à faire. #}
+<div class="card mb-3" id="{{ id }}">
+   <div class="card-header">
+      <h2 class="card-title"><i class="{{ icon }} me-1" aria-hidden="true"></i>{{ title }}</h2>
+      {% if can_create %}
+         <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ add_label }}</a>
+         </div>
+      {% endif %}
+   </div>
+   <div class="card-body">
+      <div class="mb-2">
+         {% for count in counts %}<span class="badge bg-blue-subtle text-blue-emphasis me-1">{{ count }}</span>{% endfor %}
+      </div>
+      {% if rows is empty %}
+         <p class="text-muted mb-0"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ empty }}</p>
+      {% else %}
+         <ul class="list-unstyled mb-0">
+            {% for row in rows %}
+               <li class="mb-1">
+                  <a class="text-decoration-underline" href="{{ row.url }}">{{ row.label }}</a>
+                  {% for badge in row.badges %}<span class="badge {{ badge.class }} ms-1"><i class="ti {{ badge.icon }} me-1" aria-hidden="true"></i>{{ badge.label }}</span>{% endfor %}
+               </li>
+            {% endfor %}
+         </ul>
+      {% endif %}
+   </div>
+</div>

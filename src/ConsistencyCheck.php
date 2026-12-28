@@ -429,6 +429,22 @@ class ConsistencyCheck extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'aisystem_model_not_validated'         => [
+                'label' => __('Approved AI systems without a validated model version', 'grcmanager'),
+                'fix'   => __(
+                    'Open the AI system, "AI models and datasets" section: link the model and the version in use, '
+                        . 'then record its validation on the sheet of the model.',
+                    'grcmanager'
+                ),
+            ],
+            'aidataset_without_processing'         => [
+                'label' => __('AI datasets with personal data and no processing activity', 'grcmanager'),
+                'fix'   => __(
+                    'Open the dataset and link it to its activity in the record of processing, or create the '
+                        . 'activity first.',
+                    'grcmanager'
+                ),
+            ],
         ];
     }
 
@@ -657,6 +673,8 @@ class ConsistencyCheck extends CommonGLPI
             'hardware_end_of_life_reached'         => self::hardwareEndOfLife($today),
             'software_license_gap'                 => self::softwareLicenseGaps($today),
             'operating_procedure_uncovered'        => OperatingProcedure::consistencyGaps($today),
+            'aisystem_model_not_validated'         => self::aiCheck(AiSystem::class, AiSystemResource::modelCheck()),
+            'aidataset_without_processing'         => self::aiCheck(AiDataset::class, AiDataset::processingCheck()),
             default                               => null,
         };
     }
@@ -1418,6 +1436,23 @@ class ConsistencyCheck extends CommonGLPI
                 ? self::dueDetail($c['due_date'])
                 : null,
             static fn (array $c): string => (string) $c['name']
+        );
+    }
+
+    /**
+     * Issue #1892 : écarts déjà calculés par le registre des systèmes d'IA ; null sans le droit de le lire.
+     *
+     * @param array{rows: array<int, array<string, mixed>>, details: array<int, string>}|null $check
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function aiCheck(string $itemtype, ?array $check): ?array
+    {
+        return $check === null ? null : self::collect(
+            $itemtype,
+            $check['rows'],
+            static fn (array $row): bool => true,
+            static fn (array $row): ?string => $check['details'][(int) $row['id']] ?? null,
+            static fn (array $row): string => (string) $row['name']
         );
     }
 

@@ -120,6 +120,9 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   report of the rejected lines. It can be enabled like the others, is measured through the Annex A
   controls it cites, and each requirement can be self-assessed; a new version of the file updates it
   without losing the statuses already entered.
+- **Models and datasets of AI systems (ISO/IEC 42001)**: provenance, licence, versions, verifications and
+  validations kept without any later change, quality and bias checks, link to the record of processing; the
+  same model or dataset serves several systems.
 - **Security of AI systems (ISO/IEC 27090:2026)**: sections of the standard mapped to Annex A, and
   typical AI risks (public AI services, prompt injection, data leaks, supply chain, poisoning,
   model theft, unlisted AI systems) to import into the register from the risk catalog.

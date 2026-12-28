@@ -35,6 +35,8 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
         'datasubjecterasure' => 'front/datasubjectexecution.form.php',
         // Une communication à réaliser n'a pas de liste, seulement sa page (#1866).
         'ismscommunicationoccurrence' => 'front/ismscommunicationoccurrence.form.php',
+        // Versions et validations d'un modèle d'IA (#1892).
+        'aimodelversion' => 'src/AiModelVersion.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void
