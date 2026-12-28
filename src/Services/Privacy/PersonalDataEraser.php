@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Privacy;
 use Auth;
 use Config;
 use User;
+use UserEmail;
 
 /**
  * Issue #1824 : anonymisation d'un compte GLPI (droit à l'effacement, RGPD article 17).
@@ -201,9 +202,7 @@ final class PersonalDataEraser
                 $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
                 $DB->update('glpi_users', $changes + ['date_mod' => $now], ['id' => $usersId]);
             }
-            if ($counts[self::OP_EMAILS] > 0) {
-                $DB->delete('glpi_useremails', ['users_id' => $usersId]);
-            }
+            self::deleteEmails($usersId);
             foreach (self::ACTOR_TABLES as $table) {
                 if ($DB->tableExists($table)) {
                     $DB->update($table, ['alternative_email' => ''], self::actorEmailCriteria($usersId));
@@ -231,6 +230,21 @@ final class PersonalDataEraser
         }
 
         return ['done' => true, 'reason' => '', 'counts' => $counts];
+    }
+
+    /** Adresses du compte, par l'objet de GLPI ; sans historique, qui recopierait l'adresse effacée. */
+    private static function deleteEmails(int $usersId): void
+    {
+        global $DB;
+
+        $ids = array_column(iterator_to_array($DB->request([
+            'SELECT' => ['id'], 'FROM' => UserEmail::getTable(), 'WHERE' => ['users_id' => $usersId],
+        ]), false), 'id');
+        foreach ($ids as $id) {
+            if (!(new UserEmail())->delete(['id' => (int) $id], true, false)) {
+                throw new \RuntimeException('user email');
+            }
+        }
     }
 
     /**

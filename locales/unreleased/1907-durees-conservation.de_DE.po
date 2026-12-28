@@ -40,9 +40,6 @@ msgstr "Wie lange und warum jede Datenkategorie aufbewahrt wird, und die GLPI-Da
 msgid "Shows how long each category of personal data is kept, the text that justifies it, and the GLPI data past this period: closed tickets, disabled accounts, documents of a heading."
 msgstr "Zeigt, wie lange jede Kategorie personenbezogener Daten aufbewahrt wird, den begründenden Text und die GLPI-Daten nach Ablauf dieser Frist: geschlossene Tickets, deaktivierte Konten, Dokumente einer Rubrik."
 
-msgid "Set and validate the periods in the plugin configuration, link them to the processing activities, then open the list of each line. Record an exception for the data you must keep longer. This page is read-only: it never deletes or anonymizes GLPI data."
-msgstr "Legen Sie die Fristen in der Plugin-Konfiguration fest und bestätigen Sie sie, verknüpfen Sie sie mit den Verarbeitungstätigkeiten und öffnen Sie dann die Liste jeder Zeile. Erfassen Sie eine Ausnahme für Daten, die länger aufzubewahren sind. Diese Seite ist schreibgeschützt: Sie löscht oder anonymisiert niemals GLPI-Daten."
-
 msgid "GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34"
 msgstr "DSGVO, Artikel 5 Abs. 1 Buchst. e; ISO/IEC 27001, Maßnahme A.5.34"
 
@@ -285,9 +282,6 @@ msgstr "Zum Beispiel: Ausscheiden des Mitarbeiters"
 msgid "No upper limit. Empty: to be set."
 msgstr "Keine Obergrenze. Leer: festzulegen."
 
-msgid "Written for information: the plugin carries out nothing."
-msgstr "Nur zur Information: Das Plugin führt nichts aus."
-
 msgid "Law, framework (Qualiopi, labour code...) or internal policy that justifies the period."
 msgstr "Gesetz, Regelwerk (Qualiopi, Arbeitsgesetzbuch...) oder interne Richtlinie, die die Frist begründet."
 
@@ -332,9 +326,6 @@ msgstr "Noch keine Aufbewahrungsfrist. Fügen Sie sie in der Plugin-Konfiguratio
 
 msgid "At the end: %s"
 msgstr "Nach Ablauf: %s"
-
-msgid "This list is for information only: the plugin does not delete or anonymize anything. Only the items you can read in your entities are listed."
-msgstr "Diese Liste dient nur zur Information: Das Plugin löscht oder anonymisiert nichts. Es werden nur Elemente aufgelistet, die Sie in Ihren Entitäten lesen dürfen."
 
 msgid "Exception for %s"
 msgstr "Ausnahme für %s"

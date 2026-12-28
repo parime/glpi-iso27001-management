@@ -19,7 +19,24 @@ category of data, how long, from when and why.
    justification and, if you know it, the end date. The item leaves the list until that date; the
    **Exceptions** tab shows them all.
 
-This page never deletes or anonymizes anything. It only shows the items you can read in your entities; the
+Disposing of due data is optional and disabled by default. A person launches each operation; nothing is ever
+automatic.
+
+1. In the same frame of the configuration, tick **Allow the disposal of due data**.
+2. In **Administration > Profiles**, tab of the plugin, give the right **Dispose of data past their retention
+   period (GDPR)** only to the people in charge: nobody has it at first, not even the Super-Admin.
+3. The line must be validated by your organisation and its final action must be **Deletion** for documents,
+   or **Anonymization** for disabled accounts.
+4. In the list of due data, click **Prepare the disposal of this page (preview)**. The preview shows what
+   will be handled and what is kept, with the reason: exception in progress, item cited by a register, an
+   approval, an incident or a data breach, account still in the directory.
+5. Check the list, tick the confirmation and confirm within the hour. Only this list is handled; an item
+   changed in the meantime is left out. The report stays in the page, without any name.
+
+The documents go to the trash of GLPI, where they can be restored until you empty it. The anonymization of an
+account is permanent; its tickets and their statistics are kept. The tickets themselves are only listed.
+
+The list itself changes nothing. It only shows the items you can read in your entities; the
 tickets need the right to see all tickets. GLPI does not keep the date an account was disabled: the period
 runs from its last change. An exception in progress on an account also blocks its anonymization from an
 erasure request.

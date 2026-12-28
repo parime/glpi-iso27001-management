@@ -1,0 +1,556 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * GLPI GRC Manager plugin for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/glpi-grc-manager
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+declare(strict_types=1);
+
+namespace GlpiPlugin\Grcmanager\Services\Retention;
+
+use Config;
+use Document;
+use GlpiPlugin\Grcmanager\AuditLog;
+use GlpiPlugin\Grcmanager\Install\RetentionTables;
+use GlpiPlugin\Grcmanager\RetentionRule;
+use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataEraser;
+use GlpiPlugin\Grcmanager\Services\Privacy\RetentionDisposalRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Privacy\RetentionPeriod;
+use Html;
+use Profile_User;
+use Session;
+use User;
+
+/**
+ * Issue #1907, lot 2 : effacement des données GLPI arrivées à échéance, toujours lancé par une personne.
+ *
+ * - Désactivé par défaut ; droit dédié, accordé à personne à l'installation ; ligne validée par l'organisme.
+ * - prepare() enregistre un aperçu : la liste exacte, l'échéance de chaque élément et ce qui est écarté.
+ * - execute() ne traite que cette liste, une seule fois, après avoir tout revérifié élément par élément. Un
+ *   élément modifié, protégé par une exception ou cité comme preuve est écarté avec la raison.
+ * - Documents : corbeille de GLPI (Document::delete()), jamais de suppression définitive. Comptes désactivés :
+ *   moteur d'anonymisation de #1824, les tickets et leurs statistiques restent.
+ * - L'opération exécutée est le procès-verbal : identifiants techniques et résultats, jamais de nom.
+ */
+final class RetentionDisposal
+{
+    public const RIGHT = 'plugin_grcmanager_gdpr_disposal';
+
+    /** Droit d'effacer : la colonne « Supprimer définitivement » de la matrice des profils. */
+    public const EXECUTE = PURGE;
+
+    public const CONFIG_CONTEXT = 'plugin:grcmanager';
+
+    public const ENABLED_KEY = 'retention_disposal_enabled';
+
+    public const PREVIEW = 'preview';
+
+    public const RUNNING = 'running';
+
+    public const DONE = 'done';
+
+    private const DISPOSAL_FK = 'plugin_grcmanager_retentiondisposals_id';
+
+    /** Champs dont dépend l'effacement d'un élément : tout changement depuis l'aperçu l'écarte. */
+    private const STATE_FIELDS = [
+        'Document' => [
+            'name', 'filename', 'filepath', 'sha1sum', 'link', 'entities_id', 'is_recursive',
+            'documentcategories_id', 'is_deleted', 'date_creation', 'date_mod',
+        ],
+        'User'     => [
+            'name', 'authtype', 'auths_id', 'user_dn', 'is_deleted_ldap', 'is_active', 'is_deleted', 'date_mod',
+        ],
+    ];
+
+    // ------------------------------------------------------------------ Réglage et droits.
+
+    public static function isEnabled(): bool
+    {
+        $values = Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::ENABLED_KEY]);
+
+        return (string) ($values[self::ENABLED_KEY] ?? '') === '1';
+    }
+
+    /** L'appelant a vérifié le droit de régler le plugin et le registre RGPD. */
+    public static function setEnabled(bool $enabled): void
+    {
+        if ($enabled === self::isEnabled()) {
+            return;
+        }
+        Config::setConfigurationValues(self::CONFIG_CONTEXT, [self::ENABLED_KEY => $enabled ? '1' : '0']);
+        AuditLog::record('config_change', 'Config', 0, 0, 'success', [
+            'changes' => [self::ENABLED_KEY => $enabled ? 1 : 0],
+        ]);
+    }
+
+    public static function canExecute(): bool
+    {
+        return RetentionRule::canView() && (bool) Session::haveRight(self::RIGHT, self::EXECUTE);
+    }
+
+    /** Opération prévue par la ligne, vide si le plugin ne sait pas la faire. */
+    public static function actionOf(RetentionRule $rule): string
+    {
+        return Rules::actionFor((string) $rule->fields['source'], (string) $rule->fields['final_action']);
+    }
+
+    /** Raison pour laquelle aucune opération n'est possible sur cette ligne, vide si elle l'est. */
+    public static function refusal(RetentionRule $rule): string
+    {
+        return match (true) {
+            !self::isEnabled() => __(
+                'The disposal of due data is disabled. It is enabled in the plugin configuration.',
+                'grcmanager'
+            ),
+            !self::canExecute() => __(
+                'Your profile does not have the right to dispose of due data.',
+                'grcmanager'
+            ),
+            (string) $rule->fields['source'] === 'ticket' => __(
+                'Tickets are only listed: GLPI has no clean way to anonymize them without losing their statistics. '
+                    . 'Anonymize the disabled account of the requester instead: the ticket keeps its links.',
+                'grcmanager'
+            ),
+            self::actionOf($rule) === '' => __(
+                'Only two final actions are available: "Deletion" for documents (moved to the trash) and '
+                    . '"Anonymization" for disabled accounts.',
+                'grcmanager'
+            ),
+            $rule->fields['last_review_date'] === null => __(
+                'Your organisation must validate this period first (validation date of the line).',
+                'grcmanager'
+            ),
+            default => RetentionDueItems::unavailable($rule, RetentionDueItems::VIEW_DUE) === ''
+                ? '' : __('The due data of this line are not available to you.', 'grcmanager'),
+        };
+    }
+
+    // ------------------------------------------------------------------ Aperçu.
+
+    /**
+     * Enregistre l'aperçu de la page de la liste qui commence à $start. Aucune donnée GLPI n'est modifiée.
+     *
+     * @return array{id: int, error: string}
+     */
+    public static function prepare(RetentionRule $rule, int $start): array
+    {
+        global $DB;
+
+        $error = self::refusal($rule);
+        if ($error !== '') {
+            return ['id' => 0, 'error' => $error];
+        }
+        $action = self::actionOf($rule);
+        $itemtype = RetentionPeriod::SOURCES[(string) $rule->fields['source']];
+        $ids = array_column(RetentionDueItems::page($rule, RetentionDueItems::VIEW_DUE, $start)['rows'], 'id');
+        $cited = RetentionCitations::of($itemtype, $ids);
+        $items = [];
+        $left = Rules::LIMITS[$action];
+        foreach ($ids as $id) {
+            $startDate = RetentionDueItems::startOf($rule, $id);
+            $reason = self::obstacle($itemtype, $id, isset($cited[$id]), $startDate);
+            if ($reason === '' && $left-- <= 0) {
+                continue;
+            }
+            $items[] = [
+                'itemtype'    => $itemtype,
+                'items_id'    => $id,
+                'start_date'  => $startDate,
+                'due_date'    => $startDate === null ? null : self::dueDate($rule, $startDate),
+                'state_hash'  => $reason === '' ? self::stateOf($itemtype, $id) : '',
+                'fingerprint' => $reason === '' && $action === Rules::ANONYMIZE
+                    ? PersonalDataEraser::plan($id)['fingerprint'] : '',
+                'result'      => $reason,
+            ];
+        }
+        if ($items === []) {
+            return ['id' => 0, 'error' => __('No item to dispose of on this page of the list.', 'grcmanager')];
+        }
+        self::discardPreviews();
+        $DB->insert(RetentionTables::DISPOSALS, [
+            'plugin_grcmanager_retentionrules_id' => (int) $rule->getID(),
+            'entities_id'   => Session::getActiveEntity(),
+            'action'        => $action,
+            'status'        => self::PREVIEW,
+            'rule_hash'     => Rules::ruleHash($rule->fields),
+            'rule_snapshot' => (string) json_encode(array_intersect_key($rule->fields, [
+                'name' => 1, 'reference' => 1, 'start_point' => 1, 'duration_value' => 1, 'duration_unit' => 1,
+                'final_action' => 1, 'last_review_date' => 1,
+            ]), JSON_UNESCAPED_UNICODE),
+            'users_id'      => (int) Session::getLoginUserID(),
+            'date_creation' => date('Y-m-d H:i:s'),
+        ]);
+        $id = (int) $DB->insertId();
+        foreach ($items as $item) {
+            $DB->insert(RetentionTables::DISPOSAL_ITEMS, [self::DISPOSAL_FK => $id] + $item);
+        }
+
+        return ['id' => $id, 'error' => ''];
+    }
+
+    /** Aperçus jamais confirmés de la personne connectée, et ceux de plus d'un jour : rien n'a été fait. */
+    private static function discardPreviews(): void
+    {
+        global $DB;
+
+        $ids = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id'],
+                'FROM'   => RetentionTables::DISPOSALS,
+                'WHERE'  => [
+                    'status' => self::PREVIEW,
+                    'OR'     => [
+                        ['users_id' => (int) Session::getLoginUserID()],
+                        ['date_creation' => ['<', date('Y-m-d H:i:s', time() - DAY_TIMESTAMP)]],
+                    ],
+                ],
+            ]) as $row
+        ) {
+            $ids[] = (int) $row['id'];
+        }
+        if ($ids !== []) {
+            $DB->delete(RetentionTables::DISPOSAL_ITEMS, [self::DISPOSAL_FK => $ids]);
+            $DB->delete(RetentionTables::DISPOSALS, ['id' => $ids, 'status' => self::PREVIEW]);
+        }
+    }
+
+    // ------------------------------------------------------------------ Exécution.
+
+    /**
+     * Exécute l'aperçu confirmé. L'appelant a vérifié le jeton CSRF et la confirmation explicite ; les
+     * droits, l'auteur, l'âge de l'aperçu et chaque élément sont revérifiés ici.
+     *
+     * @return string raison du refus (rien n'a été fait), vide si l'opération a eu lieu
+     */
+    public static function execute(int $id): string
+    {
+        global $DB;
+
+        $operation = self::readable($id);
+        if (
+            $operation === null || $operation['status'] !== self::PREVIEW
+            || (int) $operation['users_id'] !== (int) Session::getLoginUserID()
+            || !Rules::isPreviewValid((string) $operation['date_creation'], date('Y-m-d H:i:s'))
+        ) {
+            return __('This preview can no longer be confirmed: prepare a new one.', 'grcmanager');
+        }
+        $ruleId = (int) $operation['plugin_grcmanager_retentionrules_id'];
+        $rule = new RetentionRule();
+        $sameRule = $rule->can($ruleId, READ)
+            && hash_equals((string) $operation['rule_hash'], Rules::ruleHash($rule->fields));
+        $error = $sameRule ? self::refusal($rule) : (self::isEnabled() && self::canExecute() ? '' : __(
+            'The disposal is disabled, or your profile does not have the right.',
+            'grcmanager'
+        ));
+        if ($error !== '') {
+            AuditLog::record('retention_disposal', RetentionRule::class, $ruleId, 0, 'denied', ['operation' => $id]);
+
+            return $error;
+        }
+        // Une seule exécution, même si le formulaire est envoyé deux fois.
+        $DB->update(
+            RetentionTables::DISPOSALS,
+            ['status' => self::RUNNING, 'date_execution' => date('Y-m-d H:i:s')],
+            ['id' => $id, 'status' => self::PREVIEW]
+        );
+        if ($DB->affectedRows() !== 1) {
+            return __('This preview can no longer be confirmed: prepare a new one.', 'grcmanager');
+        }
+
+        $pending = array_values(array_filter(
+            self::items($id),
+            static fn (array $item): bool => (string) $item['result'] === ''
+        ));
+        $done = [];
+        foreach ($pending as $item) {
+            $result = $sameRule ? self::dispose($rule, $item) : 'rule_changed';
+            $DB->update(RetentionTables::DISPOSAL_ITEMS, ['result' => $result], ['id' => (int) $item['id']]);
+            if ($result === self::DONE) {
+                $done[] = (int) $item['items_id'];
+            }
+        }
+        $DB->update(RetentionTables::DISPOSALS, ['status' => self::DONE], ['id' => $id]);
+        AuditLog::record('retention_disposal', RetentionRule::class, $ruleId, 0, 'success', [
+            'operation' => $id, 'action' => (string) $operation['action'], 'done' => $done,
+            'skipped'   => count($pending) - count($done),
+        ]);
+
+        return '';
+    }
+
+    /**
+     * Traite un élément de l'aperçu, revérifié juste avant.
+     *
+     * @param array<string, mixed> $item
+     * @return string DONE, ou la raison pour laquelle il est écarté
+     */
+    private static function dispose(RetentionRule $rule, array $item): string
+    {
+        $itemtype = (string) $item['itemtype'];
+        $id = (int) $item['items_id'];
+        $startDate = RetentionDueItems::startOf($rule, $id);
+        $cited = isset(RetentionCitations::of($itemtype, [$id])[$id]);
+        $reason = self::obstacle($itemtype, $id, $cited, $startDate);
+        if ($reason !== '') {
+            return $reason;
+        }
+        if (
+            $startDate !== (string) $item['start_date']
+            || !hash_equals((string) $item['state_hash'], self::stateOf($itemtype, $id))
+        ) {
+            return 'changed';
+        }
+        if ($itemtype === 'User') {
+            $result = PersonalDataEraser::execute($id, (string) $item['fingerprint']);
+
+            return $result['done'] ? self::DONE : ($result['reason'] === 'changed' ? 'changed' : 'error');
+        }
+
+        // Corbeille de GLPI : le document et son fichier restent récupérables.
+        return (new Document())->delete(['id' => $id], false) ? self::DONE : 'error';
+    }
+
+    /**
+     * Raison qui empêche d'effacer un élément à l'instant présent, vide sinon.
+     *
+     * @param string|null $startDate point de départ relu, null si l'élément n'est plus à échéance
+     */
+    private static function obstacle(string $itemtype, int $id, bool $cited, ?string $startDate): string
+    {
+        $item = RetentionExceptions::readable($itemtype, $id);
+
+        return match (true) {
+            $item === null                                => 'not_found',
+            RetentionExceptions::isActive($itemtype, $id) => 'exception',
+            $cited                                        => 'evidence',
+            $item instanceof User                         => self::accountObstacle($item),
+            !$item->can($id, DELETE)                      => 'no_right',
+            default                                       => '',
+        } ?: ($startDate === null ? 'changed' : '');
+    }
+
+    /** Un compte se modifie dans toutes ses entités à la fois : il faut avoir accès à chacune. */
+    private static function accountObstacle(User $account): string
+    {
+        global $CFG_GLPI;
+
+        $id = (int) $account->getID();
+        if ($id === (int) Session::getLoginUserID() || $id === (int) ($CFG_GLPI['system_user'] ?? 0)) {
+            return 'protected';
+        }
+        if (
+            !$account->can($id, UPDATE)
+            || !Session::haveAccessToAllOfEntities(Profile_User::getUserEntities($id, false))
+        ) {
+            return 'no_right';
+        }
+        // Encore présent dans l'annuaire : la synchronisation recréerait la personne.
+        if (!empty($account->fields['user_dn']) && (int) ($account->fields['is_deleted_ldap'] ?? 0) !== 1) {
+            return 'directory';
+        }
+
+        return '';
+    }
+
+    private static function stateOf(string $itemtype, int $id): string
+    {
+        $item = RetentionExceptions::readable($itemtype, $id);
+
+        return $item === null ? '' : Rules::stateHash($item->fields, self::STATE_FIELDS[$itemtype]);
+    }
+
+    private static function dueDate(RetentionRule $rule, string $startDate): ?string
+    {
+        return RetentionPeriod::dueDate(
+            $startDate,
+            (int) $rule->fields['duration_value'],
+            (string) $rule->fields['duration_unit']
+        );
+    }
+
+    // ------------------------------------------------------------------ Lecture (aperçu et procès-verbal).
+
+    /**
+     * Opération que la personne peut lire : la sienne, ou celle d'une de ses entités une fois exécutée.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function readable(int $id): ?array
+    {
+        global $DB;
+
+        if ($id <= 0 || !RetentionRule::canView()) {
+            return null;
+        }
+        $row = $DB->request(['FROM' => RetentionTables::DISPOSALS, 'WHERE' => ['id' => $id]])->current();
+        if (!is_array($row)) {
+            return null;
+        }
+        $own = (int) $row['users_id'] === (int) Session::getLoginUserID();
+        $shared = $row['status'] !== self::PREVIEW && Session::haveAccessToEntity((int) $row['entities_id']);
+
+        return $own || $shared ? $row : null;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private static function items(int $id): array
+    {
+        global $DB;
+
+        return array_values(iterator_to_array($DB->request([
+            'FROM'  => RetentionTables::DISPOSAL_ITEMS,
+            'WHERE' => [self::DISPOSAL_FK => $id],
+            'ORDER' => ['due_date', 'id'],
+        ]), false));
+    }
+
+    /**
+     * Opération prête à afficher. Les noms ne sont lus que pour un aperçu, jamais enregistrés.
+     *
+     * @param array<string, mixed> $operation
+     * @return array<string, mixed>
+     */
+    public static function view(array $operation): array
+    {
+        $preview = $operation['status'] === self::PREVIEW;
+        $rule = json_decode((string) $operation['rule_snapshot'], true);
+        $rule = is_array($rule) ? $rule : [];
+        $reasons = self::results();
+        $rows = [];
+        $counts = ['pending' => 0, 'done' => 0, 'skipped' => 0];
+        foreach (self::items((int) $operation['id']) as $item) {
+            $result = (string) $item['result'];
+            $counts[$result === '' ? 'pending' : ($result === self::DONE ? 'done' : 'skipped')]++;
+            $object = $preview
+                ? RetentionExceptions::readable((string) $item['itemtype'], (int) $item['items_id']) : null;
+            $rows[] = [
+                'id'     => (int) $item['items_id'],
+                'name'   => $object === null ? '' : RetentionDueItems::nameOf($object),
+                'url'    => $object === null ? '' : $object::getFormURLWithID((int) $item['items_id']),
+                'start'  => (string) Html::convDate($item['start_date']),
+                'due'    => (string) Html::convDate($item['due_date']),
+                'result' => $result,
+                'label'  => $reasons[$result] ?? '',
+            ];
+        }
+
+        return [
+            'id'         => (int) $operation['id'],
+            'status'     => (string) $operation['status'],
+            'is_preview' => $preview,
+            'confirm'    => $preview && $counts['pending'] > 0
+                && Rules::isPreviewValid((string) $operation['date_creation'], date('Y-m-d H:i:s')),
+            'action'     => (string) $operation['action'],
+            'rule_id'    => (int) $operation['plugin_grcmanager_retentionrules_id'],
+            'rule_name'  => (string) ($rule['name'] ?? ''),
+            'reference'  => (string) ($rule['reference'] ?? ''),
+            'period'     => RetentionRule::periodLabel($rule),
+            'author'     => (string) getUserName((int) $operation['users_id']),
+            'date'       => (string) Html::convDateTime($operation['date_execution'] ?? $operation['date_creation']),
+            'type'       => (string) ($operation['action'] === Rules::ANONYMIZE
+                ? User::getTypeName(Session::getPluralNumber()) : Document::getTypeName(Session::getPluralNumber())),
+            'rows'       => $rows,
+            'counts'     => $counts,
+        ];
+    }
+
+    /**
+     * Procès-verbaux des entités de la session, les plus récents d'abord.
+     *
+     * @return list<array{id: int, date: string, rule: string, action: string, author: string}>
+     */
+    public static function reports(int $limit = 20): array
+    {
+        global $DB;
+
+        if (!RetentionRule::canView()) {
+            return [];
+        }
+        $table = RetentionTables::DISPOSALS;
+        $rows = [];
+        foreach (
+            $DB->request([
+                'FROM'  => $table,
+                'WHERE' => ['NOT' => ['status' => self::PREVIEW]] + getEntitiesRestrictCriteria($table),
+                'ORDER' => 'id DESC',
+                'LIMIT' => $limit,
+            ]) as $row
+        ) {
+            $rule = json_decode((string) $row['rule_snapshot'], true);
+            $rows[] = [
+                'id'     => (int) $row['id'],
+                'date'   => (string) Html::convDateTime($row['date_execution']),
+                'rule'   => (string) (is_array($rule) ? $rule['name'] ?? '' : ''),
+                'action' => (string) $row['action'],
+                'author' => (string) getUserName((int) $row['users_id']),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Échéances traitées depuis un an, et celles traitées dans les 90 jours (preuve A.5.34).
+     *
+     * @return array{handled: int, on_time: int}
+     */
+    public static function evidence(): array
+    {
+        global $DB;
+
+        $items = RetentionTables::DISPOSAL_ITEMS;
+        $operations = RetentionTables::DISPOSALS;
+        $handled = 0;
+        $onTime = 0;
+        foreach (
+            $DB->request([
+                'SELECT'     => ["$items.due_date", "$operations.date_execution"],
+                'FROM'       => $items,
+                'INNER JOIN' => [$operations => ['ON' => [$items => self::DISPOSAL_FK, $operations => 'id']]],
+                'WHERE'      => [
+                    "$items.result"              => self::DONE,
+                    "$operations.date_execution" => ['>=', date('Y-m-d', time() - 365 * DAY_TIMESTAMP)],
+                ] + getEntitiesRestrictCriteria($operations),
+            ]) as $row
+        ) {
+            $handled++;
+            $limit = RetentionPeriod::dueDate((string) $row['due_date'], Rules::ON_TIME_DAYS, RetentionPeriod::DAY);
+            $onTime += $limit !== null && substr((string) $row['date_execution'], 0, 10) <= $limit ? 1 : 0;
+        }
+
+        return ['handled' => $handled, 'on_time' => $onTime];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function results(): array
+    {
+        return [
+            self::DONE     => __('Done', 'grcmanager'),
+            'exception'    => __('Kept: a retention exception is in progress', 'grcmanager'),
+            'evidence'     => __('Kept: cited by a register, an approval, an incident or a data breach', 'grcmanager'),
+            'no_right'     => __('Kept: your profile or your entities do not allow this change', 'grcmanager'),
+            'protected'    => __('Kept: your own account, or an account GLPI needs', 'grcmanager'),
+            'directory'    => __('Kept: the account is still in the directory (LDAP)', 'grcmanager'),
+            'changed'      => __('Kept: changed since the preview, or no longer due', 'grcmanager'),
+            'rule_changed' => __('Kept: the line of the schedule changed since the preview', 'grcmanager'),
+            'not_found'    => __('Kept: item not found, or you can no longer read it', 'grcmanager'),
+            'error'        => __('Kept: GLPI refused the operation', 'grcmanager'),
+        ];
+    }
+}

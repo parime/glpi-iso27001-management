@@ -32,6 +32,7 @@ use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\RetentionRule;
 use GlpiPlugin\Grcmanager\Profile;
 use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\SubProcessor;
 use GlpiPlugin\Grcmanager\TransferAssessment;
@@ -127,6 +128,7 @@ final class GdprStandardTest extends GrcmanagerIntegrationTestCase
         $this->assertEmpty(ProcessingActivity::getMenuContent());
         $this->assertFalse(PrivacyRegisterActorsBlock::canView());
         $this->assertNotContains(Installer::GDPR_RIGHT, $this->rightFields());
+        $this->assertNotContains(RetentionDisposal::RIGHT, $this->rightFields());
         $this->assertContains(Installer::RIGHT_NAME, $this->rightFields());
         $this->assertSame(ProcessingActivity::class, PrivacySection::parent());
         $this->assertTrue(Risk::canView());

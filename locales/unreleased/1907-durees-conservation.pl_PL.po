@@ -42,9 +42,6 @@ msgstr "Jak długo i dlaczego przechowywana jest każda kategoria danych oraz da
 msgid "Shows how long each category of personal data is kept, the text that justifies it, and the GLPI data past this period: closed tickets, disabled accounts, documents of a heading."
 msgstr "Pokazuje, jak długo przechowywana jest każda kategoria danych osobowych, tekst, który to uzasadnia, oraz dane GLPI po upływie tego okresu: zamknięte zgłoszenia, wyłączone konta, dokumenty z danej kategorii."
 
-msgid "Set and validate the periods in the plugin configuration, link them to the processing activities, then open the list of each line. Record an exception for the data you must keep longer. This page is read-only: it never deletes or anonymizes GLPI data."
-msgstr "Ustal i zatwierdź okresy w konfiguracji wtyczki, powiąż je z czynnościami przetwarzania, a następnie otwórz listę każdego wiersza. Zapisz wyjątek dla danych, które trzeba przechowywać dłużej. Ta strona jest tylko do odczytu: nigdy nie usuwa ani nie anonimizuje danych GLPI."
-
 msgid "GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34"
 msgstr "RODO, artykuł 5 ust. 1 lit. e; ISO/IEC 27001, zabezpieczenie A.5.34"
 
@@ -288,9 +285,6 @@ msgstr "Na przykład: odejście pracownika"
 msgid "No upper limit. Empty: to be set."
 msgstr "Bez górnej granicy. Puste: do ustalenia."
 
-msgid "Written for information: the plugin carries out nothing."
-msgstr "Zapis informacyjny: wtyczka niczego nie wykonuje."
-
 msgid "Law, framework (Qualiopi, labour code...) or internal policy that justifies the period."
 msgstr "Ustawa, wymagania (Qualiopi, kodeks pracy...) lub polityka wewnętrzna uzasadniająca okres."
 
@@ -335,9 +329,6 @@ msgstr "Brak okresów przechowywania. Dodaj je w konfiguracji wtyczki lub wczyta
 
 msgid "At the end: %s"
 msgstr "Po upływie okresu: %s"
-
-msgid "This list is for information only: the plugin does not delete or anonymize anything. Only the items you can read in your entities are listed."
-msgstr "Ta lista ma charakter informacyjny: wtyczka niczego nie usuwa ani nie anonimizuje. Pokazuje tylko elementy, które możesz odczytać w swoich jednostkach."
 
 msgid "Exception for %s"
 msgstr "Wyjątek dla %s"

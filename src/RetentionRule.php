@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Install\RetentionTables;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataBreachRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\RetentionPeriod as Period;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use GlpiPlugin\Grcmanager\Services\Retention\RetentionStarterSet;
 use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
@@ -40,7 +41,8 @@ use Session;
  *
  * Réglée dans la page de configuration du plugin (RetentionScheduleBlock), lue dans la rubrique « Vie
  * privée (RGPD) » (front/retentionrule.php) avec le droit du registre des traitements et l'entité de la
- * ligne. Le sort final est une indication : le plugin ne supprime et n'anonymise rien.
+ * ligne. Le sort final est une indication : rien n'est
+ * effacé sans un aperçu préparé et confirmé par une personne (RetentionDisposal).
  */
 class RetentionRule extends RetentionRuleBase
 {
@@ -538,6 +540,6 @@ class RetentionRule extends RetentionRuleBase
                 ]),
             ]),
             'url'        => self::getSearchURL(),
-        ];
+        ] + RetentionDisposal::evidence();
     }
 }

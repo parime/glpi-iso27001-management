@@ -93,6 +93,8 @@ class AuditLog extends CommonGLPI
             'evidence_renewal'  => __('Evidence renewal from a watched source', 'grcmanager'),
             // Issue #1824 : anonymisation d'un compte GLPI sur une demande d'effacement (RGPD, article 17).
             'gdpr_erasure'      => __('Personal data erased (GDPR)', 'grcmanager'),
+            // Issue #1907 : documents mis à la corbeille ou comptes anonymisés à leur échéance.
+            'retention_disposal' => __('Due data disposed of (GDPR)', 'grcmanager'),
         ];
     }
 

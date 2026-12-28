@@ -20,7 +20,26 @@ des durées dit, pour chaque catégorie de données, combien de temps, à partir
    exception**, donnez la justification et, si vous la connaissez, la date de fin. L'élément quitte la
    liste jusqu'à cette date ; l'onglet **Exceptions** les montre toutes.
 
-Cette page ne supprime et n'anonymise rien. Elle ne montre que les éléments que vous pouvez lire dans vos
+Effacer les données à échéance est facultatif et désactivé par défaut. Une personne lance chaque opération ;
+rien n'est jamais automatique.
+
+1. Dans le même cadre de la configuration, cochez **Autoriser l'effacement des données à échéance**.
+2. Dans **Administration > Profils**, onglet du plugin, donnez le droit **Effacer les données qui ont dépassé
+   leur durée de conservation (RGPD)** aux seules personnes chargées de ce travail : personne ne l'a au
+   départ, pas même le Super-Admin.
+3. La ligne doit être validée par votre organisme et prévoir **Suppression** pour des documents, ou
+   **Anonymisation** pour des comptes désactivés.
+4. Dans la liste des données à échéance, cliquez sur **Préparer l'effacement de cette page (aperçu)**. L'aperçu
+   montre ce qui sera traité et ce qui est gardé, avec la raison : exception en cours, élément cité par un
+   registre, une approbation, un incident ou une violation, compte encore présent dans l'annuaire.
+5. Vérifiez la liste, cochez la confirmation et validez dans l'heure. Seule cette liste est traitée ; un
+   élément modifié entre-temps est écarté. Le procès-verbal reste dans la page, sans aucun nom.
+
+Les documents vont à la corbeille de GLPI, où ils restent récupérables tant que vous ne la videz pas.
+L'anonymisation d'un compte est définitive ; ses tickets et leurs statistiques restent. Les tickets
+eux-mêmes ne sont que listés.
+
+La liste elle-même ne change rien. Elle ne montre que les éléments que vous pouvez lire dans vos
 entités ; les tickets demandent le droit de voir tous les tickets. GLPI ne garde pas la date de
 désactivation d'un compte : la durée part de sa dernière modification. Une exception en cours sur un compte
 bloque aussi son anonymisation depuis une demande d'effacement.

@@ -1,0 +1,18 @@
+### Added
+
+- **Effacement des données GLPI à échéance** (RGPD, issue #1907), désactivé par défaut et jamais automatique :
+  documents d'une rubrique mis à la corbeille de GLPI, comptes désactivés anonymisés avec le moteur des
+  demandes d'effacement. Un droit dédié est nécessaire, accordé à aucun profil à l'installation, en plus des
+  droits de GLPI sur chaque élément et chaque entité. L'aperçu montre la liste exacte, l'échéance de chaque
+  élément et ce qui est gardé avec la raison ; après confirmation, seule cette liste est traitée, 25
+  documents ou 10 comptes à la fois. Un élément modifié depuis, protégé par une exception, ou cité par un
+  registre, une approbation, un incident ou une violation est écarté.
+- **Procès-verbal** de chaque effacement : auteur, date, ligne appliquée, résultat de chaque élément,
+  identifiants techniques sans aucun nom ; l'opération figure aussi au journal d'audit. La mesure A.5.34
+  montre la part des échéances traitées dans les 90 jours.
+- Les tickets restent en lecture seule : GLPI ne sait pas les anonymiser sans perdre leurs statistiques.
+
+### Changed
+
+- L'anonymisation d'un compte supprime ses adresses de courriel par l'objet de GLPI, et non plus directement
+  dans la table.

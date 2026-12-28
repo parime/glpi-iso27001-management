@@ -20,6 +20,7 @@ namespace GlpiPlugin\Grcmanager;
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use PluginGrcmanagerSecurityIncident;
 use Profile as GlpiProfile;
 use RulePluginGrcmanagerSecurityIncident;
@@ -241,6 +242,17 @@ class Profile extends CommonGLPI
                 ],
                 'label'    => __('Personal data protection (GDPR record of processing)', 'grcmanager'),
                 'field'    => Installer::GDPR_RIGHT,
+            ],
+            [
+                // Issue #1907 : effacement des données GLPI à échéance. Accordé à aucun profil par défaut,
+                // Super-Admin compris.
+                'rights'   => [
+                    RetentionDisposal::EXECUTE => [
+                        'short' => __('Purge'), 'long' => _x('button', 'Delete permanently'),
+                    ],
+                ],
+                'label'    => __('Dispose of data past their retention period (GDPR)', 'grcmanager'),
+                'field'    => RetentionDisposal::RIGHT,
             ],
             [
                 // Issue #1426 : note et résultat de chaque participant des formations. Sans ce droit,

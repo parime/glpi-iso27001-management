@@ -119,6 +119,21 @@ final class RetentionDueItems
         return $page;
     }
 
+    /** Point de départ (AAAA-MM-JJ) d'un élément encore à échéance pour la ligne à cet instant, null sinon. */
+    public static function startOf(RetentionRule $rule, int $itemsId): ?string
+    {
+        global $DB;
+
+        $criteria = self::unavailable($rule, self::VIEW_DUE) === '' ? self::criteria($rule, self::VIEW_DUE) : null;
+        if ($criteria === null) {
+            return null;
+        }
+        $criteria['WHERE'][] = [$criteria['FROM'] . '.id' => $itemsId];
+        $row = $DB->request($criteria)->current();
+
+        return is_array($row) ? substr((string) $row['start_date'], 0, 10) : null;
+    }
+
     /**
      * @param array<string, mixed>|null $exception
      * @return array<string, mixed>
@@ -198,6 +213,11 @@ final class RetentionDueItems
                     'users_id_subject',
                     // Issue #1824 : compte déjà anonymisé, plus rien à traiter.
                     ['action' => DataSubjectExecution::ACTION_ERASURE]
+                )]];
+                $where[] = ['NOT' => ["$table.id" => self::ids(
+                    RetentionTables::DISPOSAL_ITEMS,
+                    'items_id',
+                    ['itemtype' => 'User', 'result' => RetentionDisposal::DONE]
                 )]];
             }
         }

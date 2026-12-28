@@ -19,13 +19,16 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use Config;
 use GlpiPlugin\Grcmanager\RetentionRule;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use Migration;
+use ProfileRight;
 
 /**
- * Issue #1907 : référentiel des durées de conservation (RGPD, article 5.1.e). Trois tables : les lignes
- * du référentiel, leurs liens avec les traitements du registre, et les exceptions justifiées qui
- * suspendent l'échéance d'un ticket, d'un compte ou d'un document. Le texte libre « conservation » des
+ * Issue #1907 : référentiel des durées de conservation (RGPD, article 5.1.e). Les lignes du
+ * référentiel, leurs liens avec les traitements du registre, les exceptions justifiées qui suspendent
+ * l'échéance d'un ticket, d'un compte ou d'un document, et les opérations d'effacement (lot 2). Le texte libre « conservation » des
  * traitements n'est ni repris ni modifié.
  */
 final class RetentionTables implements FeatureTables
@@ -33,6 +36,9 @@ final class RetentionTables implements FeatureTables
     public const RULES = 'glpi_plugin_grcmanager_retentionrules';
     public const ACTIVITIES = 'glpi_plugin_grcmanager_retentionrules_processingactivities';
     public const EXCEPTIONS = 'glpi_plugin_grcmanager_retentionexceptions';
+    /** Lot 2 : aperçus et procès-verbaux d'effacement, puis leurs éléments (identifiants techniques). */
+    public const DISPOSALS = 'glpi_plugin_grcmanager_retentiondisposals';
+    public const DISPOSAL_ITEMS = 'glpi_plugin_grcmanager_retentiondisposals_items';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -91,6 +97,43 @@ final class RetentionTables implements FeatureTables
             KEY `date_end` (`date_end`),
             KEY `date_creation` (`date_creation`),
             KEY `date_mod` (`date_mod`)");
+        $create(self::DISPOSALS, "
+            `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+            `plugin_grcmanager_retentionrules_id` int {$keySign} NOT NULL DEFAULT 0,
+            `entities_id` int {$keySign} NOT NULL DEFAULT 0,
+            `action` varchar(16) NOT NULL DEFAULT '' COMMENT 'trash, anonymize',
+            `status` varchar(16) NOT NULL DEFAULT 'preview' COMMENT 'preview, running, done',
+            `rule_hash` varchar(64) NOT NULL DEFAULT '',
+            `rule_snapshot` text COMMENT 'Ligne du referentiel appliquee (JSON)',
+            `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Personne qui a lance l operation',
+            `date_creation` timestamp NULL DEFAULT NULL,
+            `date_execution` timestamp NULL DEFAULT NULL,
+            PRIMARY KEY (`id`),
+            KEY `plugin_grcmanager_retentionrules_id` (`plugin_grcmanager_retentionrules_id`),
+            KEY `entities_id` (`entities_id`),
+            KEY `users_id` (`users_id`),
+            KEY `status` (`status`),
+            KEY `date_creation` (`date_creation`),
+            KEY `date_execution` (`date_execution`)");
+        $create(self::DISPOSAL_ITEMS, "
+            `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+            `plugin_grcmanager_retentiondisposals_id` int {$keySign} NOT NULL DEFAULT 0,
+            `itemtype` varchar(100) NOT NULL DEFAULT '' COMMENT 'User, Document',
+            `items_id` int {$keySign} NOT NULL DEFAULT 0,
+            `start_date` date DEFAULT NULL,
+            `due_date` date DEFAULT NULL,
+            `state_hash` varchar(64) NOT NULL DEFAULT '' COMMENT 'Etat de l element a l apercu',
+            `fingerprint` varchar(64) NOT NULL DEFAULT '' COMMENT 'Apercu de l anonymisation (#1824)',
+            `result` varchar(16) NOT NULL DEFAULT '' COMMENT 'Vide : a traiter, done, sinon raison',
+            PRIMARY KEY (`id`),
+            KEY `plugin_grcmanager_retentiondisposals_id` (`plugin_grcmanager_retentiondisposals_id`),
+            KEY `item` (`itemtype`, `items_id`),
+            KEY `due_date` (`due_date`)");
+        // Droit d'effacer : créé à 0 pour tous les profils, Super-Admin compris.
+        $right = ['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => RetentionDisposal::RIGHT], 'LIMIT' => 1];
+        if ($DB->request($right)->count() === 0) {
+            ProfileRight::addProfileRights([RetentionDisposal::RIGHT]);
+        }
     }
 
     public static function migrate(Migration $migration): void
@@ -99,9 +142,12 @@ final class RetentionTables implements FeatureTables
 
     public static function uninstall(Migration $migration): void
     {
-        foreach ([self::EXCEPTIONS, self::ACTIVITIES, self::RULES] as $table) {
+        $tables = [self::DISPOSAL_ITEMS, self::DISPOSALS, self::EXCEPTIONS, self::ACTIVITIES, self::RULES];
+        foreach ($tables as $table) {
             $migration->dropTable($table);
         }
+        ProfileRight::deleteProfileRights([RetentionDisposal::RIGHT]);
+        Config::deleteConfigurationValues(RetentionDisposal::CONFIG_CONTEXT, [RetentionDisposal::ENABLED_KEY]);
     }
 
     public static function pluginClasses(): array

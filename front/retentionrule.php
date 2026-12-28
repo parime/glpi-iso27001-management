@@ -19,13 +19,14 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Config\Block\RetentionScheduleBlock;
 use GlpiPlugin\Grcmanager\RetentionRule;
 use GlpiPlugin\Grcmanager\Services\Privacy\RetentionPeriod;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use GlpiPlugin\Grcmanager\Services\Retention\RetentionDueItems;
 use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
 
 // Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
 \GlpiPlugin\Grcmanager\ActiveStandards::checkFor(RetentionRule::class);
 
-// Issue #1907 : durées de conservation et données GLPI à échéance (lecture seule). Droit du registre des
+// Issue #1907 : durées de conservation et données GLPI à échéance (aucune donnée GLPI n'est modifiée ici). Droit du registre des
 // traitements ; les données GLPI ne sont lues que pour la ligne demandée, une page à la fois.
 Session::checkRight(RetentionRule::RIGHTNAME, READ);
 
@@ -45,6 +46,7 @@ if ($ruleId > 0) {
         'unavailable' => RetentionDueItems::unavailable($rule, $view),
         'page'        => RetentionDueItems::page($rule, $view, (int) ($_GET['start'] ?? 0)),
         'itemtype'    => $itemtype,
+        'refusal'     => RetentionDisposal::refusal($rule),
         'can_except'  => $canExcept,
         'period'      => RetentionRule::periodLabel($rule->fields),
         'action'      => RetentionRule::getFinalActions()[(string) $rule->fields['final_action']] ?? '',
@@ -70,6 +72,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/retention_schedule.html.tw
     'rows'       => RetentionRule::viewRows(),
     'rule'       => $rule?->fields,
     'list'       => $list,
+    'reports'    => $rule === null ? RetentionDisposal::reports() : [],
     'page_url'   => RetentionRule::getSearchURL(),
     'config_url' => RetentionScheduleBlock::canView() ? RetentionScheduleBlock::url() : '',
 ]);

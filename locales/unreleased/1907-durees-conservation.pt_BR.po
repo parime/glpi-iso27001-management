@@ -40,9 +40,6 @@ msgstr "Por quanto tempo e por que cada categoria de dados é conservada, e os d
 msgid "Shows how long each category of personal data is kept, the text that justifies it, and the GLPI data past this period: closed tickets, disabled accounts, documents of a heading."
 msgstr "Mostra por quanto tempo cada categoria de dados pessoais é conservada, o texto que justifica isso e os dados do GLPI além desse prazo: chamados fechados, contas desativadas, documentos de uma categoria."
 
-msgid "Set and validate the periods in the plugin configuration, link them to the processing activities, then open the list of each line. Record an exception for the data you must keep longer. This page is read-only: it never deletes or anonymizes GLPI data."
-msgstr "Defina e valide os prazos na configuração do plugin, vincule-os às atividades de tratamento e abra a lista de cada linha. Registre uma exceção para os dados que precisam ser mantidos por mais tempo. Esta página é somente leitura: ela nunca exclui nem anonimiza dados do GLPI."
-
 msgid "GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34"
 msgstr "RGPD, artigo 5.1.e; ISO/IEC 27001, controle A.5.34"
 
@@ -285,9 +282,6 @@ msgstr "Por exemplo: saída do funcionário"
 msgid "No upper limit. Empty: to be set."
 msgstr "Sem limite máximo. Vazio: a definir."
 
-msgid "Written for information: the plugin carries out nothing."
-msgstr "Escrito a título informativo: o plugin não executa nada."
-
 msgid "Law, framework (Qualiopi, labour code...) or internal policy that justifies the period."
 msgstr "Lei, referencial (Qualiopi, código do trabalho...) ou política interna que justifica o prazo."
 
@@ -332,9 +326,6 @@ msgstr "Ainda não há nenhum prazo de conservação. Adicione-os na configuraç
 
 msgid "At the end: %s"
 msgstr "No vencimento: %s"
-
-msgid "This list is for information only: the plugin does not delete or anonymize anything. Only the items you can read in your entities are listed."
-msgstr "Esta lista é apenas informativa: o plugin não exclui nem anonimiza nada. Somente os itens que você pode ler em suas entidades são listados."
 
 msgid "Exception for %s"
 msgstr "Exceção para %s"

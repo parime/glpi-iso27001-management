@@ -22,7 +22,9 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
+use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\RetentionRule;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use Session;
@@ -100,6 +102,9 @@ final class RetentionScheduleBlock extends ConfigBlock
                 'actions'      => RetentionRule::getFinalActions(),
                 'sources'      => RetentionRule::getSources(),
                 'new_url'      => self::url(),
+                'disposal'     => RetentionDisposal::isEnabled(),
+                'can_dispose'  => (bool) Session::haveRight(Installer::RIGHT_NAME, UPDATE)
+                    && (bool) RetentionRule::canUpdate(),
             ],
         ];
     }
@@ -107,7 +112,10 @@ final class RetentionScheduleBlock extends ConfigBlock
     public static function handle(): bool
     {
         $action = array_values(array_intersect(
-            ['load_retention_starter', 'add_retention_rule', 'update_retention_rule', 'purge_retention_rule'],
+            [
+                'load_retention_starter', 'add_retention_rule', 'update_retention_rule', 'purge_retention_rule',
+                'update_retention_disposal',
+            ],
             array_keys($_POST)
         ))[0] ?? '';
         if ($action === '') {
@@ -122,6 +130,12 @@ final class RetentionScheduleBlock extends ConfigBlock
         $target = 0;
 
         switch ($action) {
+            case 'update_retention_disposal':
+                Session::checkRight(Installer::RIGHT_NAME, UPDATE);
+                Session::checkRight(RetentionRule::RIGHTNAME, UPDATE);
+                RetentionDisposal::setEnabled(!empty($_POST['disposal_enabled']));
+                self::message(__('Settings saved.', 'grcmanager'));
+                break;
             case 'load_retention_starter':
                 Session::checkRight(RetentionRule::RIGHTNAME, CREATE);
                 $added = RetentionRule::loadStarterSet();

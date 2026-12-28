@@ -1,0 +1,160 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Tick the confirmation box: nothing was done."
+msgstr "Cochez la case de confirmation : rien n'a été fait."
+
+msgid "Operation finished: its report is below."
+msgstr "Opération terminée : son procès-verbal est ci-dessous."
+
+msgid "Due data disposed of (GDPR)"
+msgstr "Données à échéance effacées (RGPD)"
+
+msgid "Set and validate the periods in the plugin configuration, link them to the processing activities, then open the list of each line. Record an exception for the data you must keep longer. Nothing is erased automatically: a disposal is prepared, checked and confirmed."
+msgstr "Fixez et validez les durées dans la configuration du plugin, reliez-les aux traitements, puis ouvrez la liste de chaque ligne. Enregistrez une exception pour les données à garder plus longtemps. Rien n'est effacé automatiquement : un effacement se prépare, se vérifie et se confirme."
+
+msgid "Preview, then report, of a disposal of data past their retention period: documents moved to the trash, disabled accounts anonymized."
+msgstr "Aperçu, puis procès-verbal, d'un effacement de données qui ont dépassé leur durée de conservation : documents mis à la corbeille, comptes désactivés anonymisés."
+
+msgid "Check each item, its due date and the items kept with the reason, then confirm within the hour. Only this exact list is handled: an item changed since the preview is left out. The report keeps the technical identifiers, never the names."
+msgstr "Vérifiez chaque élément, son échéance et les éléments gardés avec la raison, puis confirmez dans l'heure. Seule cette liste exacte est traitée : un élément modifié depuis l'aperçu est écarté. Le procès-verbal garde les identifiants techniques, jamais les noms."
+
+msgid "Dispose of data past their retention period (GDPR)"
+msgstr "Effacer les données qui ont dépassé leur durée de conservation (RGPD)"
+
+msgid "The disposal of due data is disabled. It is enabled in the plugin configuration."
+msgstr "L'effacement des données à échéance est désactivé. Il s'active dans la configuration du plugin."
+
+msgid "Your profile does not have the right to dispose of due data."
+msgstr "Votre profil n'a pas le droit d'effacer les données à échéance."
+
+msgid "Tickets are only listed: GLPI has no clean way to anonymize them without losing their statistics. Anonymize the disabled account of the requester instead: the ticket keeps its links."
+msgstr "Les tickets sont seulement listés : GLPI n'a pas de moyen propre de les anonymiser sans perdre leurs statistiques. Anonymisez plutôt le compte désactivé du demandeur : le ticket garde ses liens."
+
+msgid "Only two final actions are available: \"Deletion\" for documents (moved to the trash) and \"Anonymization\" for disabled accounts."
+msgstr "Deux sorts prévus seulement sont possibles : « Suppression » pour les documents (mis à la corbeille) et « Anonymisation » pour les comptes désactivés."
+
+msgid "Your organisation must validate this period first (validation date of the line)."
+msgstr "Votre organisme doit d'abord valider cette durée (date de validation de la ligne)."
+
+msgid "The due data of this line are not available to you."
+msgstr "Les données à échéance de cette ligne ne vous sont pas accessibles."
+
+msgid "No item to dispose of on this page of the list."
+msgstr "Aucun élément à effacer sur cette page de la liste."
+
+msgid "This preview can no longer be confirmed: prepare a new one."
+msgstr "Cet aperçu ne peut plus être confirmé : préparez-en un nouveau."
+
+msgid "The disposal is disabled, or your profile does not have the right."
+msgstr "L'effacement est désactivé, ou votre profil n'en a pas le droit."
+
+msgid "Kept: a retention exception is in progress"
+msgstr "Gardé : une exception de conservation est en cours"
+
+msgid "Kept: cited by a register, an approval, an incident or a data breach"
+msgstr "Gardé : cité par un registre, une approbation, un incident ou une violation de données"
+
+msgid "Kept: your profile or your entities do not allow this change"
+msgstr "Gardé : votre profil ou vos entités ne permettent pas cette modification"
+
+msgid "Kept: your own account, or an account GLPI needs"
+msgstr "Gardé : votre propre compte, ou un compte nécessaire à GLPI"
+
+msgid "Kept: the account is still in the directory (LDAP)"
+msgstr "Gardé : le compte est encore dans l'annuaire (LDAP)"
+
+msgid "Kept: changed since the preview, or no longer due"
+msgstr "Gardé : modifié depuis l'aperçu, ou plus à échéance"
+
+msgid "Kept: the line of the schedule changed since the preview"
+msgstr "Gardé : la ligne du référentiel a changé depuis l'aperçu"
+
+msgid "Kept: item not found, or you can no longer read it"
+msgstr "Gardé : élément introuvable, ou que vous ne pouvez plus lire"
+
+msgid "Kept: GLPI refused the operation"
+msgstr "Gardé : GLPI a refusé l'opération"
+
+msgid "Due data handled within 90 days, over the last year: %1$d of %2$d"
+msgstr "Données à échéance traitées dans les 90 jours, depuis un an : %1$d sur %2$d"
+
+msgid "Allow the disposal of due data"
+msgstr "Autoriser l'effacement des données à échéance"
+
+msgid "Disabled by default. A person who has the dedicated right (GRC Manager tab of the profiles, given to nobody at installation) can then prepare a preview and confirm it: documents go to the trash, disabled accounts are anonymized. Nothing is ever done automatically."
+msgstr "Désactivé par défaut. Une personne qui a le droit dédié (onglet GRC Manager des profils, accordé à personne à l'installation) peut alors préparer un aperçu puis le confirmer : les documents vont à la corbeille, les comptes désactivés sont anonymisés. Rien n'est jamais fait automatiquement."
+
+msgid "Nothing is done without a person who prepares and confirms it."
+msgstr "Rien n'est fait sans une personne qui le prépare et le confirme."
+
+msgid "Preview of the disposal"
+msgstr "Aperçu de l'effacement"
+
+msgid "Disposal report no. %d"
+msgstr "Procès-verbal d'effacement n° %d"
+
+msgid "Back to the schedule"
+msgstr "Retour au référentiel"
+
+msgid "Anonymization of accounts"
+msgstr "Anonymisation de comptes"
+
+msgid "Documents moved to the trash"
+msgstr "Documents mis à la corbeille"
+
+msgid "Launched by"
+msgstr "Lancé par"
+
+msgid "To be handled: %d"
+msgstr "À traiter : %d"
+
+msgid "Not handled: %d"
+msgstr "Non traités : %d"
+
+msgid "Handled: %d"
+msgstr "Traités : %d"
+
+msgid "Kept: %d"
+msgstr "Gardés : %d"
+
+msgid "This operation is in progress or was interrupted: the items without a result were not recorded as handled. Prepare a new preview for them."
+msgstr "Cette opération est en cours ou a été interrompue : les éléments sans résultat n'ont pas été enregistrés comme traités. Préparez un nouvel aperçu pour eux."
+
+msgid "Not handled"
+msgstr "Non traité"
+
+msgid "The anonymization cannot be undone. The tickets and equipment of these accounts keep their links and statistics; the names, contact details and connection secrets are lost."
+msgstr "L'anonymisation est irréversible. Les tickets et le matériel de ces comptes gardent leurs liens et leurs statistiques ; les noms, les coordonnées et les secrets de connexion sont perdus."
+
+msgid "The documents go to the trash of GLPI, where they can be restored. Empty the trash yourself to delete them permanently."
+msgstr "Les documents vont à la corbeille de GLPI, où ils peuvent être restaurés. Videz vous-même la corbeille pour les supprimer définitivement."
+
+msgid "I have checked the list and I confirm the operation on the %d items to be handled."
+msgstr "J'ai vérifié la liste et je confirme l'opération sur les %d éléments à traiter."
+
+msgid "Anonymize these accounts"
+msgstr "Anonymiser ces comptes"
+
+msgid "Move these documents to the trash"
+msgstr "Mettre ces documents à la corbeille"
+
+msgid "Nothing can be confirmed: no item is to be handled, or the preview is more than an hour old."
+msgstr "Rien à confirmer : aucun élément n'est à traiter, ou l'aperçu date de plus d'une heure."
+
+msgid "This list changes nothing: any disposal is prepared, checked and confirmed by a person. Only the items you can read in your entities are listed."
+msgstr "Cette liste ne change rien : tout effacement est préparé, vérifié et confirmé par une personne. Seuls les éléments que vous pouvez lire dans vos entités sont listés."
+
+msgid "Prepare the disposal of this page (preview)"
+msgstr "Préparer l'effacement de cette page (aperçu)"
+
+msgid "The preview shows what would be done and what is kept, with the reason. Nothing is done at this step."
+msgstr "L'aperçu montre ce qui serait fait et ce qui est gardé, avec la raison. Rien n'est fait à cette étape."
+
+msgid "Disposal reports"
+msgstr "Procès-verbaux d'effacement"
+
+msgid "Report no. %d"
+msgstr "Procès-verbal n° %d"
