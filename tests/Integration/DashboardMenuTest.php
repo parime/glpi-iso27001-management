@@ -54,7 +54,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // Issue #1255 : registre NIS2 Portugal, même place.
         // Issue #621 : systèmes d'IA, sous-page de « Réglementations » avec AI Act.
         // Issue #1809 : produits CRA, sous-page de « Réglementations » avec le Cyber Resilience Act.
-        foreach (['nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra'] as $framework) {
+        // Issue #1874 : registre ENS, même place.
+        foreach (['nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'ens_es'] as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);
         }
         // Issue #856 : surface d'attaque externe, sous-page de « Sécurité du parc » une fois le module activé.

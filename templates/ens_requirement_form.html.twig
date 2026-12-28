@@ -92,7 +92,7 @@
       {{ fields.smallTitle(__('Related references', 'grcmanager'), 'ti ti-arrows-exchange') }}
       {% set related_html %}
          {% for control in annex_a %}
-            <div>{% if control.url %}<a href="{{ control.url }}">{{ control.code }}</a>{% else %}{{ control.code }}{% endif %} {{ control.title }}</div>
+            <div>{% if control.url %}<a class="text-decoration-underline" href="{{ control.url }}">{{ control.code }}</a>{% else %}{{ control.code }}{% endif %} {{ control.title }}</div>
          {% endfor %}
          {% for key, text in nis2 %}<div>NIS2 {{ key }}: {{ text }}</div>{% endfor %}
          {% for framework in national %}
@@ -105,6 +105,6 @@
       }) }}
    {% endif %}
 
-   {% set back_html %}<a href="{{ register_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the ENS register', 'grcmanager') }}</a>{% endset %}
+   {% set back_html %}<a class="text-decoration-underline" href="{{ register_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the ENS register', 'grcmanager') }}</a>{% endset %}
    {{ fields.htmlField('', back_html, '', {'full_width': true}) }}
 {% endblock %}

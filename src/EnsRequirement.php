@@ -93,7 +93,7 @@ class EnsRequirement extends EnsRequirementBase
     /** Sous-page de « Réglementations » (EnsFeature), absente tant que le référentiel est désactivé. */
     public static function getMenuContent()
     {
-        if (!self::canView()) {
+        if (!self::isFrameworkEnabled() || !self::canView()) {
             return false;
         }
 
@@ -526,7 +526,7 @@ class EnsRequirement extends EnsRequirementBase
 
     public static function configUrl(): string
     {
-        return Config\ConfigTabs::anchorUrl(Config\Block\EnsBlock::ANCHOR);
+        return Config\ConfigTabs::anchorUrl(Rules::CONFIG_ANCHOR);
     }
 
     /** @return array{law: string, source_url: string} */

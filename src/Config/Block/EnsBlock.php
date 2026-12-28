@@ -35,9 +35,6 @@ use Session;
  */
 final class EnsBlock extends ConfigBlock
 {
-    /** Cadre du réglage dans l'onglet Référentiels de la configuration. */
-    public const ANCHOR = 'grcmanager-ens';
-
     public static function tab(): string
     {
         return 'frameworks';
@@ -55,7 +52,7 @@ final class EnsBlock extends ConfigBlock
 
     public static function anchors(): array
     {
-        return [self::ANCHOR];
+        return [EnsRules::CONFIG_ANCHOR];
     }
 
     /**

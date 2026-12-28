@@ -37,6 +37,9 @@ use GlpiPlugin\Grcmanager\Services\Recyf\RecyfRules;
  */
 final class EnsRules implements NationalRegisterRules
 {
+    /** Cadre du réglage dans l'onglet Référentiels de la configuration. */
+    public const CONFIG_ANCHOR = 'grcmanager-ens';
+
     /** Confidentialité, intégrité, traçabilité, authenticité, disponibilité (initiales officielles). */
     public const DIMENSIONS = ['C', 'I', 'T', 'A', 'D'];
 
