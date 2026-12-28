@@ -109,7 +109,10 @@ final class ChannelNotificationBlock extends ConfigBlock
             ''       => __('Team channel settings saved.', 'grcmanager'),
             'email'  => __('This email address is not valid: nothing was saved.', 'grcmanager'),
             'entity' => __('You do not have access to this whole entity: nothing was saved.', 'grcmanager'),
-            default  => __('Another entity uses this team channel: only its administrators can change it.', 'grcmanager'),
+            default  => __(
+                'Another entity uses this team channel: only its administrators can change it.',
+                'grcmanager'
+            ),
         };
         Session::addMessageAfterRedirect(htmlescape($message), false, $error === '' ? INFO : ERROR);
         MovedSettings::redirect(self::ANCHOR);

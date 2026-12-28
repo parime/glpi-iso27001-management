@@ -367,7 +367,8 @@ final class ChannelNotification
 
     /**
      * Objet lié à un registre sensible (violation de données personnelles, signalement d'une alerte
-     * interne), exercice, preuve dont l'objet a disparu, ou indicateur tiré d'une recherche enregistrée (données quelconques).
+     * interne), exercice, preuve dont l'objet a disparu, ou indicateur tiré d'une recherche enregistrée
+     * (données quelconques).
      */
     public static function isExcluded(CommonDBTM $item): bool
     {
