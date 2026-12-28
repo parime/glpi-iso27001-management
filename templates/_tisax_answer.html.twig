@@ -1,0 +1,24 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1870 : réponse à une question TISAX en badge (« line » : TisaxRequirement::lineFor()). #}
+{% if not line.applicable %}
+  <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-circle-minus me-1" aria-hidden="true"></i>{{ __('Not applicable', 'grcmanager') }}</span>
+{% elseif not line.assessed %}
+  <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-help-circle me-1" aria-hidden="true"></i>{{ line.value_label }}</span>
+{% elseif line.reached %}
+  <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ line.value_label }}</span>
+{% else %}
+  <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ line.value_label }}</span>
+{% endif %}

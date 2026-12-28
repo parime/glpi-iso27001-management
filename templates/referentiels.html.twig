@@ -424,6 +424,10 @@
 {% if ii901 is not null %}
   {{ include('@grcmanager/referentiels_ii901_card.html.twig', {ii901: ii901}) }}
 {% endif %}
+{# Issue #1870 : TISAX / VDA ISA (automobile). #}
+{% if tisax is not null %}
+  {{ include('@grcmanager/referentiels_tisax_card.html.twig', {tisax: tisax}) }}
+{% endif %}
 {% if hds is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'hds', groups: hds, source: hds_source, source_label: 'esante.gouv.fr',

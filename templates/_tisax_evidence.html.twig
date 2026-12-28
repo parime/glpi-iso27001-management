@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1870 : questions TISAX / VDA ISA reliées à une mesure de l'Annexe A et leur réponse dans le
+   registre de l'entité. Reçoit « evidence » (TisaxRequirement::evidence()). #}
+<div id="grc-tisax-evidence">
+  {% for line in evidence.lines %}
+    <div class="mb-1">
+      <a href="{{ line.url }}">{{ line.code }}</a> {{ line.title }}
+      {{ include('@grcmanager/_tisax_answer.html.twig', {line: line}, with_context: false) }}
+    </div>
+  {% endfor %}
+  <div class="form-hint">
+    {{ __('Indicative mapping made by this project.', 'grcmanager') }}
+    <a href="{{ evidence.url }}">{{ __('Open the TISAX register', 'grcmanager') }}</a>
+  </div>
+</div>

@@ -612,6 +612,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1883 : programme CaRE, objectifs par domaine et registre par entité.
     'care'            => $isEnabled(FrameworkSelection::CARE)
         ? \GlpiPlugin\Grcmanager\CareObjective::referentialCard() : null,
+    // Issue #1870 : questions du VDA ISA (TISAX) et registre par entité.
+    'tisax'           => $isEnabled(FrameworkSelection::TISAX)
+        ? \GlpiPlugin\Grcmanager\TisaxRequirement::referentialCard() : null,
     // Issue #1809 : Cyber Resilience Act, échéances, exigences de l'Annexe I et registre des produits.
     'cra'             => $isEnabled(FrameworkSelection::CRA)
         ? \GlpiPlugin\Grcmanager\CraProduct::referentialCard() : null,

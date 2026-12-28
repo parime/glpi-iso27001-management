@@ -37,6 +37,7 @@ use GlpiPlugin\Grcmanager\Navigation\Section\RegulationSection;
 use GlpiPlugin\Grcmanager\RecyfRequirement;
 use GlpiPlugin\Grcmanager\Referentials;
 use GlpiPlugin\Grcmanager\SectionRights;
+use GlpiPlugin\Grcmanager\TisaxRequirement;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 
 /**
@@ -55,6 +56,7 @@ final class SectionRightsRegulationTest extends GrcmanagerIntegrationTestCase
         Ii901Requirement::class,
         CustomFramework::class, CustomRequirement::class, AiSystem::class, Accreditation::class,
         C5Requirement::class,
+        TisaxRequirement::class,
     ];
 
     /** @var array<string, mixed>|null */

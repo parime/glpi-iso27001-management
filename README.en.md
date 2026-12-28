@@ -480,6 +480,12 @@ and documentation only identifies the framework the plugin helps you track.
   summarised. © European Union, https://eur-lex.europa.eu/ - reuse authorised (Commission
   Decision 2011/833/EU). Only the version published in the Official Journal of the EU is
   authentic. The mapping to ISO 27001 Annex A is indicative and made by this project.
+- **TISAX / VDA ISA** (optional framework): VDA ISA questionnaire version 2027.1 of 30 September 2026,
+  © ENX Association, published by the VDA under the CC BY-ND 4.0 licence
+  ([official page](https://enx.com/en-US/TISAX/ISA/)). Only the question numbers are taken from it;
+  the short labels and the mappings (ISO 27001, ISO 27701, GDPR) are written by this project, which is
+  neither affiliated with nor approved by ENX or the VDA. Only the official questionnaire is
+  authentic. TISAX is a registered trademark of the ENX Association.
 - **NIS2 Portugal** (optional national implementation): Decree-Law 125/2025 of 4 December 2025
   ([Diário da República](https://diariodarepublica.pt/dr/detalhe/decreto-lei/125-2025-962603401),
   1st series, no. 234), which approves the Regime Jurídico da Cibersegurança, and CNCS Regulation

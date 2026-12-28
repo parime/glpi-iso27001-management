@@ -1,0 +1,821 @@
+{
+    "1.1.1": {
+        "annex_a": [
+            "A.5.1"
+        ],
+        "fr": "Politiques de sécurité écrites, approuvées et tenues à jour",
+        "en": "Written, approved and maintained security policies",
+        "clauses": [
+            "5.2"
+        ]
+    },
+    "1.2.1": {
+        "annex_a": [
+            "A.5.4"
+        ],
+        "fr": "Pilotage du SMSI par la direction",
+        "en": "Steering of the ISMS by management",
+        "clauses": [
+            "4.3",
+            "4.4",
+            "5.1",
+            "9.3"
+        ]
+    },
+    "1.2.2": {
+        "annex_a": [
+            "A.5.2",
+            "A.5.3"
+        ],
+        "fr": "Rôles de sécurité attribués, sans cumul à risque",
+        "en": "Security roles assigned, without risky combinations",
+        "needs": [
+            "high"
+        ],
+        "clauses": [
+            "5.3"
+        ]
+    },
+    "1.2.3": {
+        "annex_a": [
+            "A.5.8"
+        ],
+        "fr": "Sécurité prise en compte dès le lancement des projets",
+        "en": "Security built into projects from the start",
+        "needs": [
+            "high"
+        ]
+    },
+    "1.3.1": {
+        "annex_a": [
+            "A.5.9"
+        ],
+        "fr": "Inventaire des informations et de leurs supports",
+        "en": "Inventory of information and of what carries it"
+    },
+    "1.3.2": {
+        "annex_a": [
+            "A.5.10",
+            "A.5.12",
+            "A.5.13"
+        ],
+        "fr": "Classification de l'information et règles de manipulation",
+        "en": "Information classification and handling rules"
+    },
+    "1.3.3": {
+        "annex_a": [
+            "A.5.23"
+        ],
+        "fr": "Services informatiques externes autorisés avant usage",
+        "en": "External IT services cleared before use"
+    },
+    "1.3.4": {
+        "annex_a": [
+            "A.5.32",
+            "A.8.19"
+        ],
+        "fr": "Logiciels autorisés avant installation",
+        "en": "Software cleared before installation",
+        "needs": [
+            "very_high"
+        ]
+    },
+    "1.4.1": {
+        "annex_a": [
+            "A.5.7"
+        ],
+        "fr": "Appréciation et traitement des risques",
+        "en": "Risk assessment and treatment",
+        "clauses": [
+            "6.1",
+            "8.2",
+            "8.3"
+        ]
+    },
+    "1.5.1": {
+        "annex_a": [
+            "A.5.36"
+        ],
+        "fr": "Contrôle du respect des règles sur le terrain",
+        "en": "Checks that the rules are followed in practice",
+        "clauses": [
+            "9.1",
+            "9.2"
+        ]
+    },
+    "1.5.2": {
+        "annex_a": [
+            "A.5.35"
+        ],
+        "fr": "Regard extérieur et impartial sur le SMSI",
+        "en": "Outside, impartial look at the ISMS",
+        "clauses": [
+            "9.2"
+        ]
+    },
+    "1.6.1": {
+        "annex_a": [
+            "A.6.8"
+        ],
+        "fr": "Signalement des événements de sécurité",
+        "en": "Reporting channel for security events",
+        "needs": [
+            "very_high"
+        ]
+    },
+    "1.6.2": {
+        "annex_a": [
+            "A.5.24",
+            "A.5.25",
+            "A.5.26",
+            "A.5.27"
+        ],
+        "fr": "Traitement des événements signalés, de la qualification au retour d'expérience",
+        "en": "Handling of reported events, from triage to lessons learned",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "1.6.3": {
+        "annex_a": [
+            "A.5.24",
+            "A.5.29"
+        ],
+        "fr": "Préparation à la crise",
+        "en": "Crisis readiness",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "2.1.1": {
+        "annex_a": [
+            "A.6.1"
+        ],
+        "fr": "Vérifications avant de confier un poste sensible",
+        "en": "Checks before assigning a sensitive position",
+        "clauses": [
+            "7.2"
+        ]
+    },
+    "2.1.2": {
+        "annex_a": [
+            "A.6.2",
+            "A.6.5",
+            "A.6.6"
+        ],
+        "fr": "Engagements de sécurité dans les contrats de travail",
+        "en": "Security commitments in employment contracts"
+    },
+    "2.1.3": {
+        "annex_a": [
+            "A.6.3"
+        ],
+        "fr": "Sensibilisation et formation, encadrement compris",
+        "en": "Awareness and training, managers included",
+        "clauses": [
+            "7.2",
+            "7.3"
+        ]
+    },
+    "2.1.4": {
+        "annex_a": [
+            "A.6.7",
+            "A.8.1"
+        ],
+        "fr": "Règles du télétravail et du travail en déplacement",
+        "en": "Rules for teleworking and working on the move",
+        "needs": [
+            "high"
+        ]
+    },
+    "3.1.1": {
+        "annex_a": [
+            "A.7.1",
+            "A.7.2",
+            "A.7.3",
+            "A.7.4",
+            "A.7.5",
+            "A.7.6"
+        ],
+        "fr": "Zones protégées et accès aux locaux",
+        "en": "Protected zones and access to premises",
+        "needs": [
+            "high"
+        ]
+    },
+    "3.1.3": {
+        "annex_a": [
+            "A.5.11",
+            "A.7.9",
+            "A.7.10",
+            "A.7.14"
+        ],
+        "fr": "Cycle de vie des équipements et supports",
+        "en": "Life cycle of equipment and media",
+        "needs": [
+            "high"
+        ]
+    },
+    "3.1.4": {
+        "annex_a": [
+            "A.7.9",
+            "A.7.10",
+            "A.8.1"
+        ],
+        "fr": "Protection des appareils et supports mobiles",
+        "en": "Protection of mobile devices and removable media",
+        "needs": [
+            "high"
+        ]
+    },
+    "4.1.1": {
+        "annex_a": [
+            "A.5.16",
+            "A.7.2"
+        ],
+        "fr": "Badges, clés, jetons et autres moyens d'identification",
+        "en": "Badges, keys, tokens and other means of identification",
+        "needs": [
+            "high"
+        ]
+    },
+    "4.1.2": {
+        "annex_a": [
+            "A.5.15",
+            "A.8.5"
+        ],
+        "fr": "Authentification adaptée au risque",
+        "en": "Authentication matched to the risk",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "4.1.3": {
+        "annex_a": [
+            "A.5.16",
+            "A.5.17",
+            "A.5.18"
+        ],
+        "fr": "Gestion des comptes et des secrets de connexion",
+        "en": "Management of accounts and login secrets"
+    },
+    "4.2.1": {
+        "annex_a": [
+            "A.5.15",
+            "A.5.18",
+            "A.8.2",
+            "A.8.3"
+        ],
+        "fr": "Attribution, revue et retrait des droits",
+        "en": "Granting, review and removal of rights",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "5.1.1": {
+        "annex_a": [
+            "A.8.24"
+        ],
+        "fr": "Règles de chiffrement et gestion des clés",
+        "en": "Encryption rules and key management",
+        "needs": [
+            "high"
+        ]
+    },
+    "5.1.2": {
+        "annex_a": [
+            "A.5.14",
+            "A.8.20",
+            "A.8.24"
+        ],
+        "fr": "Sécurité des échanges d'information",
+        "en": "Security of information exchanges",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "5.2.1": {
+        "annex_a": [
+            "A.8.32"
+        ],
+        "fr": "Maîtrise des changements",
+        "en": "Change control",
+        "needs": [
+            "high"
+        ]
+    },
+    "5.2.2": {
+        "annex_a": [
+            "A.8.31"
+        ],
+        "fr": "Cloisonnement du développement, des tests et de la production",
+        "en": "Segregation of development, testing and production"
+    },
+    "5.2.3": {
+        "annex_a": [
+            "A.8.7"
+        ],
+        "fr": "Défense contre les codes malveillants",
+        "en": "Defence against malicious code"
+    },
+    "5.2.4": {
+        "annex_a": [
+            "A.8.15",
+            "A.8.16",
+            "A.8.17"
+        ],
+        "fr": "Journalisation et exploitation des journaux",
+        "en": "Logging and use of the logs",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "5.2.5": {
+        "annex_a": [
+            "A.8.8"
+        ],
+        "fr": "Veille et correction des vulnérabilités",
+        "en": "Vulnerability watch and remediation"
+    },
+    "5.2.6": {
+        "annex_a": [
+            "A.5.36",
+            "A.8.8",
+            "A.8.34"
+        ],
+        "fr": "Audits techniques des systèmes",
+        "en": "Technical audits of the systems",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "5.2.7": {
+        "annex_a": [
+            "A.8.20",
+            "A.8.22"
+        ],
+        "fr": "Exploitation et segmentation des réseaux",
+        "en": "Network operation and segmentation",
+        "needs": [
+            "high"
+        ]
+    },
+    "5.2.8": {
+        "annex_a": [
+            "A.5.30",
+            "A.8.14"
+        ],
+        "fr": "Continuité des services informatiques",
+        "en": "Continuity of IT services",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "5.2.9": {
+        "annex_a": [
+            "A.8.13"
+        ],
+        "fr": "Sauvegardes et tests de restauration",
+        "en": "Backups and restoration tests",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "5.3.1": {
+        "annex_a": [
+            "A.8.25",
+            "A.8.26",
+            "A.8.27",
+            "A.8.29"
+        ],
+        "fr": "Sécurité à l'acquisition et au développement des services",
+        "en": "Security when buying or developing services",
+        "needs": [
+            "very_high"
+        ]
+    },
+    "5.3.2": {
+        "annex_a": [
+            "A.8.21"
+        ],
+        "fr": "Exigences de sécurité des services réseau",
+        "en": "Security expectations for network services",
+        "needs": [
+            "high"
+        ]
+    },
+    "5.3.3": {
+        "annex_a": [
+            "A.5.11",
+            "A.5.23",
+            "A.8.10"
+        ],
+        "fr": "Récupération et effacement des données en quittant un service externe",
+        "en": "Getting data back and erased when leaving an external service"
+    },
+    "5.3.4": {
+        "annex_a": [
+            "A.5.23",
+            "A.8.22"
+        ],
+        "fr": "Séparation des données dans les services externes mutualisés",
+        "en": "Data separation in multi-tenant external services"
+    },
+    "6.1.1": {
+        "annex_a": [
+            "A.5.19",
+            "A.5.20",
+            "A.5.21",
+            "A.5.22"
+        ],
+        "fr": "Sécurité des sous-traitants et partenaires",
+        "en": "Security of subcontractors and partners",
+        "needs": [
+            "high",
+            "very_high"
+        ]
+    },
+    "6.1.2": {
+        "annex_a": [
+            "A.5.14",
+            "A.6.6"
+        ],
+        "fr": "Accords de confidentialité avant tout échange",
+        "en": "Confidentiality agreements before any exchange"
+    },
+    "6.1.3": {
+        "annex_a": [
+            "A.5.20",
+            "A.5.23"
+        ],
+        "fr": "Partage des tâches de sécurité avec les fournisseurs informatiques",
+        "en": "Split of security tasks with IT suppliers",
+        "needs": [
+            "high"
+        ]
+    },
+    "7.1.1": {
+        "annex_a": [
+            "A.5.31",
+            "A.5.32",
+            "A.5.33"
+        ],
+        "fr": "Obligations légales et contractuelles recensées et suivies",
+        "en": "Legal and contractual duties listed and followed up"
+    },
+    "7.1.2": {
+        "annex_a": [
+            "A.5.34"
+        ],
+        "fr": "Données personnelles intégrées au dispositif de sécurité",
+        "en": "Personal data covered by the security arrangements"
+    },
+    "8.1.1": {
+        "annex_a": [
+            "A.5.1",
+            "A.5.2"
+        ],
+        "fr": "Règles et responsables de la protection des prototypes",
+        "en": "Rules and owners for protecting prototypes"
+    },
+    "8.1.2": {
+        "annex_a": [
+            "A.5.20",
+            "A.5.31"
+        ],
+        "fr": "Consignes du client propres à chaque commande",
+        "en": "Customer instructions specific to each order"
+    },
+    "8.1.3": {
+        "annex_a": [
+            "A.6.3"
+        ],
+        "fr": "Formation des équipes qui manipulent les prototypes",
+        "en": "Training of the teams handling prototypes"
+    },
+    "8.1.4": {
+        "annex_a": [
+            "A.6.1"
+        ],
+        "fr": "Choix du personnel des zones prototypes",
+        "en": "Selection of staff for prototype areas",
+        "clauses": [
+            "7.2"
+        ]
+    },
+    "8.1.5": {
+        "annex_a": [
+            "A.6.6"
+        ],
+        "fr": "Accords de confidentialité couvrant les prototypes",
+        "en": "Confidentiality agreements covering prototypes"
+    },
+    "8.1.6": {
+        "annex_a": [
+            "A.5.19",
+            "A.5.20",
+            "A.5.21"
+        ],
+        "fr": "Sous-traitance autorisée et encadrée",
+        "en": "Authorised and supervised subcontracting"
+    },
+    "8.1.7": {
+        "annex_a": [
+            "A.5.18",
+            "A.7.2"
+        ],
+        "fr": "Autorisations d'entrée en zone protégée",
+        "en": "Entry authorisations for protected areas"
+    },
+    "8.1.8": {
+        "annex_a": [
+            "A.7.2"
+        ],
+        "fr": "Accueil et accompagnement des visiteurs",
+        "en": "Reception and escort of visitors"
+    },
+    "8.1.9": {
+        "annex_a": [
+            "A.7.6",
+            "A.8.1"
+        ],
+        "fr": "Téléphones et appareils photo en zone protégée",
+        "en": "Phones and cameras in protected areas"
+    },
+    "8.1.10": {
+        "annex_a": [
+            "A.5.10",
+            "A.7.6"
+        ],
+        "fr": "Prises de vue autorisées et images protégées",
+        "en": "Authorised shooting and protected pictures"
+    },
+    "8.1.11": {
+        "annex_a": [
+            "A.5.24",
+            "A.5.26",
+            "A.6.8"
+        ],
+        "fr": "Réaction aux incidents touchant un prototype",
+        "en": "Response to incidents affecting a prototype"
+    },
+    "8.1.12": {
+        "annex_a": [
+            "A.5.9",
+            "A.7.10"
+        ],
+        "fr": "Suivi des véhicules et pièces tout au long de leur vie",
+        "en": "Tracking of vehicles and parts throughout their life"
+    },
+    "8.1.13": {
+        "annex_a": [
+            "A.5.11",
+            "A.7.14"
+        ],
+        "fr": "Destruction, recyclage ou restitution des pièces et outillages",
+        "en": "Destruction, recycling or return of parts and tooling"
+    },
+    "8.2.1": {
+        "annex_a": [
+            "A.7.1",
+            "A.7.5"
+        ],
+        "fr": "Concept de sûreté du site",
+        "en": "Site security concept"
+    },
+    "8.2.2": {
+        "annex_a": [
+            "A.7.1"
+        ],
+        "fr": "Protection du périmètre du site",
+        "en": "Protection of the site boundary"
+    },
+    "8.2.3": {
+        "annex_a": [
+            "A.7.1",
+            "A.7.3"
+        ],
+        "fr": "Résistance des façades, portes et fenêtres",
+        "en": "Resistance of walls, doors and windows"
+    },
+    "8.2.4": {
+        "annex_a": [
+            "A.7.3"
+        ],
+        "fr": "Occultation des zones protégées",
+        "en": "Screening of protected areas from view"
+    },
+    "8.2.5": {
+        "annex_a": [
+            "A.7.2"
+        ],
+        "fr": "Contrôle des accès physiques",
+        "en": "Physical access control"
+    },
+    "8.2.6": {
+        "annex_a": [
+            "A.7.4"
+        ],
+        "fr": "Détection d'intrusion et intervention",
+        "en": "Intrusion detection and response"
+    },
+    "8.2.7": {
+        "annex_a": [
+            "A.7.3",
+            "A.7.6"
+        ],
+        "fr": "Séparation des clients sur un même site",
+        "en": "Separation of customers on one site"
+    },
+    "9.1.1": {
+        "annex_a": [
+            "A.5.1",
+            "A.5.34"
+        ],
+        "fr": "Politique de protection des données",
+        "en": "Data protection policy",
+        "iso27701": [
+            "A.3"
+        ],
+        "gdpr": [
+            "24"
+        ]
+    },
+    "9.2.1": {
+        "annex_a": [
+            "A.5.2",
+            "A.5.34"
+        ],
+        "fr": "Délégué à la protection des données et relais",
+        "en": "Data protection officer and contacts",
+        "iso27701": [
+            "A.3"
+        ],
+        "gdpr": [
+            "37",
+            "38",
+            "39"
+        ]
+    },
+    "9.3.1": {
+        "annex_a": [
+            "A.5.9",
+            "A.5.34"
+        ],
+        "fr": "Registre des traitements",
+        "en": "Record of processing activities",
+        "iso27701": [
+            "A.1.2",
+            "A.2.2"
+        ],
+        "gdpr": [
+            "30"
+        ]
+    },
+    "9.4.1": {
+        "annex_a": [
+            "A.5.34"
+        ],
+        "fr": "Analyses d'impact des traitements à risque",
+        "en": "Impact assessments for risky processing",
+        "iso27701": [
+            "A.1.2"
+        ],
+        "gdpr": [
+            "35",
+            "36"
+        ]
+    },
+    "9.5.1": {
+        "annex_a": [
+            "A.5.14",
+            "A.5.34"
+        ],
+        "fr": "Cadre des transmissions de données",
+        "en": "Framework for passing data on",
+        "iso27701": [
+            "A.2.4",
+            "A.2.5"
+        ],
+        "gdpr": [
+            "28",
+            "44"
+        ]
+    },
+    "9.5.2": {
+        "annex_a": [
+            "A.5.20",
+            "A.5.21"
+        ],
+        "fr": "Obligations répercutées aux sous-traitants ultérieurs",
+        "en": "Duties carried over to sub-processors",
+        "iso27701": [
+            "A.2.5"
+        ],
+        "gdpr": [
+            "28"
+        ]
+    },
+    "9.5.3": {
+        "annex_a": [
+            "A.5.14",
+            "A.5.31"
+        ],
+        "fr": "Transferts hors de l'Union européenne",
+        "en": "Transfers outside the European Union",
+        "iso27701": [
+            "A.1.5",
+            "A.2.5"
+        ],
+        "gdpr": [
+            "44",
+            "45",
+            "46"
+        ]
+    },
+    "9.6.1": {
+        "annex_a": [
+            "A.5.34"
+        ],
+        "fr": "Réponse aux demandes des personnes",
+        "en": "Answers to requests from individuals",
+        "iso27701": [
+            "A.1.3",
+            "A.2.3"
+        ],
+        "gdpr": [
+            "12",
+            "15",
+            "28"
+        ]
+    },
+    "9.6.2": {
+        "annex_a": [
+            "A.5.24",
+            "A.5.26",
+            "A.5.34"
+        ],
+        "fr": "Violations de données personnelles",
+        "en": "Personal data breaches",
+        "iso27701": [
+            "A.3"
+        ],
+        "gdpr": [
+            "33",
+            "34"
+        ]
+    },
+    "9.7.1": {
+        "annex_a": [
+            "A.6.2",
+            "A.6.6"
+        ],
+        "fr": "Confidentialité signée par le personnel",
+        "en": "Confidentiality signed by staff",
+        "iso27701": [
+            "A.3"
+        ],
+        "gdpr": [
+            "28",
+            "29",
+            "32"
+        ]
+    },
+    "9.7.2": {
+        "annex_a": [
+            "A.6.3"
+        ],
+        "fr": "Formation du personnel à la protection des données",
+        "en": "Staff training in data protection",
+        "iso27701": [
+            "A.3"
+        ],
+        "gdpr": [
+            "39"
+        ]
+    },
+    "9.8.1": {
+        "annex_a": [
+            "A.5.20",
+            "A.5.34"
+        ],
+        "fr": "Suivi des instructions du responsable de traitement",
+        "en": "Follow-up of the controller's instructions",
+        "iso27701": [
+            "A.2.2"
+        ],
+        "gdpr": [
+            "28",
+            "29"
+        ]
+    }
+}

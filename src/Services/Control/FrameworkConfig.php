@@ -256,6 +256,12 @@ final class FrameworkConfig
                     . 'and objectives, for the GLPI entities whose domains are chosen below. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1870 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::TISAX        => __(
+                'Automotive industry (VDA ISA questionnaire of the TISAX assessments): a register with one record per '
+                    . 'question, for the GLPI entities and modules chosen below. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #703 : registre propre, par entité GLPI, sans passer par l'Annexe A.
             FrameworkSelection::ACN_IT       => __(
                 'Italian NIS2 basic security measures (ACN determination 379907/2025): a register with one record per '
