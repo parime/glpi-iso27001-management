@@ -167,18 +167,18 @@ final class ConsistencyCheckRulesTest extends GrcmanagerIntegrationTestCase
 
         $results = ConsistencyCheck::run();
 
-        $this->assertSame(array_keys(ConsistencyRules::RULES), array_keys($results));
+        $this->assertSame(array_keys(ConsistencyCheck::availableRules()), array_keys($results));
         foreach ($results as $rule => $result) {
             $this->assertFalse($result['evaluated'], $rule);
             $this->assertSame([], $result['gaps'], $rule);
         }
-        $this->assertSame(count(ConsistencyRules::RULES), ConsistencyCheck::summarize($results)['not_evaluated']);
+        $this->assertSame(count($results), ConsistencyCheck::summarize($results)['not_evaluated']);
     }
 
     public function testConfigurationRowsAndSettings(): void
     {
         $rows = ConsistencyCheck::getConfigRows();
-        $this->assertSame(array_keys(ConsistencyRules::RULES), array_column($rows, 'key'));
+        $this->assertSame(array_keys(ConsistencyCheck::availableRules()), array_column($rows, 'key'));
         foreach ($rows as $row) {
             $spec = ConsistencyRules::RULES[$row['key']]['threshold'];
             $this->assertSame($spec['unit'] ?? '', $row['unit'], $row['key']);

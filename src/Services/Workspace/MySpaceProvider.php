@@ -38,6 +38,7 @@ use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\LegitimateInterest;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Objective;
+use GlpiPlugin\Grcmanager\PciTra;
 use GlpiPlugin\Grcmanager\PeriodicReview;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
@@ -52,6 +53,7 @@ use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
+use GlpiPlugin\Grcmanager\Services\Pci\PciTraRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\LegitimateInterestRules;
@@ -108,6 +110,7 @@ final class MySpaceProvider
             self::ratingApprovals($usersId),
             self::projectSignoffs($usersId),
             self::legitimateInterests($usersId),
+            self::pciAnalyses($usersId),
             self::regulatoryWatch($usersId),
             self::dataSubjectRequests($usersId),
             self::audits($usersId),
@@ -784,6 +787,34 @@ final class MySpaceProvider
                     ? sprintf(__('%1$s, on behalf of %2$s', 'grcmanager'), $row['gate'], getUserName($row['holder']))
                     : $row['gate']
             );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1903 : analyses de risque ciblées de PCI DSS à revoir par leur responsable, ou à approuver
+     * par l'approbateur désigné.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function pciAnalyses(int $usersId): array
+    {
+        if (!PciTra::canView()) {
+            return [];
+        }
+        $list = [];
+        $where = ['OR' => ['users_id_owner' => $usersId, 'users_id_approver' => $usersId]];
+        foreach (self::rows(PciTra::class, $where) as $row) {
+            $id = (int) $row['id'];
+            $name = (string) $row['name'];
+            $url = PciTra::getFormURLWithID($id);
+            if ((int) $row['users_id_owner'] === $usersId) {
+                $list[] = self::candidate('pci_tra_review', $id, $name, $row['next_review_date'], $url);
+            }
+            if ((int) $row['users_id_approver'] === $usersId && PciTraRules::awaitsApproval($row)) {
+                $list[] = self::candidate('pci_tra_approval', $id, $name, null, $url, true);
+            }
         }
 
         return $list;

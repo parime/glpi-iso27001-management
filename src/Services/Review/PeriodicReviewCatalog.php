@@ -55,6 +55,8 @@ final class PeriodicReviewCatalog
         'security_logs'       => ['months' => 1, 'controls' => ['A.8.15', 'A.8.16']],
         // Issue #375 : revue annuelle du registre des traitements (RGPD, article 30).
         'processing_register' => ['months' => 12, 'controls' => ['A.5.34']],
+        // Issue #1903 : revue des analyses de risque ciblées, proposée avec le référentiel PCI DSS.
+        'pci_tra'             => ['months' => 12, 'controls' => ['PCI DSS 12.3.1', 'PCI DSS 12.3.2']],
     ];
 
     /**

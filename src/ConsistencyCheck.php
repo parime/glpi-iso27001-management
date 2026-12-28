@@ -224,6 +224,14 @@ class ConsistencyCheck extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'pci_tra_not_current'                  => [
+                'label' => __('PCI DSS requirements without an up-to-date targeted risk analysis', 'grcmanager'),
+                'fix'   => __(
+                    'Open "Regulations > Targeted risk analyses (PCI DSS)": write, complete, review or have approved '
+                        . 'the analysis of the requirement, or record why none is needed.',
+                    'grcmanager'
+                ),
+            ],
             'risk_accepted_without_approval'       => [
                 'label' => sprintf(
                     __('Risks of level %s or above accepted without a formal approval', 'grcmanager'),
@@ -482,6 +490,23 @@ class ConsistencyCheck extends CommonGLPI
     }
 
     /**
+     * Issue #1903 : règles proposées. Celle d'un référentiel désactivé n'apparaît ni dans la configuration
+     * ni dans les résultats ; son réglage enregistré est conservé.
+     *
+     * @return array<string, array{area: string, clause: string, severity: string,
+     *     threshold: ?array{unit: string, default: int|string, min?: int, max?: int}}>
+     */
+    public static function availableRules(): array
+    {
+        $rules = ConsistencyRules::RULES;
+        if (!PciTra::isModuleEnabled()) {
+            unset($rules['pci_tra_not_current']);
+        }
+
+        return $rules;
+    }
+
+    /**
      * Unité d'un seuil, pour le formulaire de configuration.
      *
      * @return array<string, string>
@@ -516,7 +541,10 @@ class ConsistencyCheck extends CommonGLPI
     public static function saveSettings(array $posted): bool
     {
         $before = self::getSettings();
-        $after = ConsistencyRules::fromForm($posted);
+        $after = array_replace(
+            $before,
+            array_intersect_key(ConsistencyRules::fromForm($posted), self::availableRules())
+        );
         Config::setConfigurationValues(AuditTeam::CONFIG_CONTEXT, [self::CONFIG_KEY => json_encode($after)]);
 
         return $before !== $after;
@@ -535,7 +563,7 @@ class ConsistencyCheck extends CommonGLPI
         $severities = self::getSeverities();
         $units = self::getUnitLabels();
         $rows = [];
-        foreach (ConsistencyRules::RULES as $key => $rule) {
+        foreach (self::availableRules() as $key => $rule) {
             $spec = $rule['threshold'];
             $rows[] = [
                 'key'        => $key,
@@ -573,7 +601,7 @@ class ConsistencyCheck extends CommonGLPI
         $settings = self::getSettings();
         $cache = [];
         $results = [];
-        foreach (ConsistencyRules::RULES as $key => $rule) {
+        foreach (self::availableRules() as $key => $rule) {
             $result = ['evaluated' => false, 'total' => 0, 'gaps' => []];
             if ($settings[$key]['enabled'] && ($only === null || in_array($key, $only, true))) {
                 $evaluated = self::evaluateOnce($key, $settings[$key]['threshold'], $today, $cache);
@@ -680,6 +708,7 @@ class ConsistencyCheck extends CommonGLPI
             'control_without_approved_policy'      => PolicyCoverage::consistencyGaps($today),
             'risk_without_owner', 'risk_review_overdue', 'risk_without_decision', 'risk_accepted_without_approval'
                                                    => self::riskRule($cache, $key, $today, $number, $level),
+            'pci_tra_not_current'                  => PciTra::consistencyGaps($today),
             'control_exclusion_weak_justification' => self::weakExclusions($cache, $number),
             'control_applicable_without_risk'      => Risk::canView() ? self::controlsWithoutRisk($cache) : null,
             'soa_not_approved'                     => self::soaApproval(),

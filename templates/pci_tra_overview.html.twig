@@ -1,0 +1,92 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1903 : en tête du registre des analyses de risque ciblées de PCI DSS : exigences à fréquence
+   ou méthode libre avec l'état de leur analyse, puis exigences en approche personnalisée. #}
+{% macro analyses(list) %}
+   {% for tra in list %}
+      <div class="mb-1">
+         <a class="text-decoration-underline" href="{{ tra.url }}">{{ tra.name }}</a>
+         {% if tra.decision %}<span class="text-muted">: {{ tra.decision }}</span>{% endif %}
+         <span class="badge {{ tra.state.class }} ms-1"><i class="ti {{ tra.state.icon }} me-1" aria-hidden="true"></i>{{ tra.state.label }}</span>
+         {% if tra.missing is not empty %}<div class="small text-muted">{{ __('To complete: %s', 'grcmanager')|format(tra.missing|join(', ')) }}</div>{% endif %}
+      </div>
+   {% endfor %}
+{% endmacro %}
+<div class="card mb-3" id="grc-pci-tra-overview">
+   <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <h2 class="card-title mb-0"><i class="ti ti-credit-card me-1" aria-hidden="true"></i>{{ __('Requirements whose frequency you choose', 'grcmanager') }}</h2>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+         <span class="badge {{ coverage.covered == coverage.total ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}"><i class="ti ti-gauge me-1" aria-hidden="true"></i>{{ __('%1$d of %2$d up to date (%3$d %%)', 'grcmanager')|format(coverage.covered, coverage.total, coverage.rate) }}</span>
+         {% if pdf_url %}
+            <a class="btn btn-sm btn-outline-secondary" href="{{ pdf_url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('PDF for the assessor', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+   </div>
+   <div class="table-responsive">
+      <table class="table table-sm table-vcenter mb-0">
+         <thead>
+            <tr>
+               <th scope="col">{{ __('Requirement', 'grcmanager') }}</th>
+               <th scope="col">{{ __('What the analysis justifies', 'grcmanager') }}</th>
+               <th scope="col">{{ __('State', 'grcmanager') }}</th>
+               <th scope="col">{{ __('Analyses', 'grcmanager') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            {% for row in rows %}
+               <tr>
+                  <td class="text-nowrap"><span class="badge bg-blue-subtle text-blue-emphasis">{{ row.code }}</span></td>
+                  <td>{{ row.topic }}{% if row.exemption %}<div class="small text-muted">{{ row.exemption }}</div>{% endif %}</td>
+                  <td class="text-nowrap"><span class="badge {{ row.state.class }}"><i class="ti {{ row.state.icon }} me-1" aria-hidden="true"></i>{{ row.state.label }}</span></td>
+                  <td>
+                     {{ _self.analyses(row.analyses) }}
+                     {% if row.analyses is empty and can_create %}
+                        <a class="btn btn-sm btn-primary mb-1" href="{{ row.add_url }}" aria-label="{{ __('Write the analysis', 'grcmanager') }} {{ row.code }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Write the analysis', 'grcmanager') }}</a>
+                        {% if row.exemption %}
+                           <a class="btn btn-sm btn-outline-secondary mb-1" href="{{ row.exempt_url }}" aria-label="{{ __('No analysis needed', 'grcmanager') }} {{ row.code }}">{{ __('No analysis needed', 'grcmanager') }}</a>
+                        {% endif %}
+                     {% endif %}
+                  </td>
+               </tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   </div>
+   <div class="card-footer text-muted small">
+      {{ __('Only the requirement numbers come from PCI DSS (© PCI Security Standards Council); the descriptions are written by this project.', 'grcmanager') }}
+      <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('PCI SSC document library', 'grcmanager') }}</a>,
+      <a class="text-decoration-underline" href="{{ guidance_url }}" target="_blank" rel="noopener noreferrer">{{ __('PCI SSC guidance on targeted risk analysis', 'grcmanager') }}</a>
+   </div>
+</div>
+<div class="card mb-3" id="grc-pci-tra-customized">
+   <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <h2 class="card-title mb-0"><i class="ti ti-adjustments me-1" aria-hidden="true"></i>{{ __('Requirements met with the customized approach', 'grcmanager') }}</h2>
+      {% if can_create %}
+         <a class="btn btn-sm btn-primary" href="{{ customized_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a requirement', 'grcmanager') }}</a>
+      {% endif %}
+   </div>
+   <div class="card-body">
+      {% if customized is empty %}
+         <p class="text-muted mb-0"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('None. Add a requirement here only if you meet it with a control of your own instead of the one PCI DSS describes.', 'grcmanager') }}</p>
+      {% else %}
+         {% for tra in customized %}
+            <div class="d-flex align-items-start gap-2">
+               <span class="badge bg-blue-subtle text-blue-emphasis">{{ tra.requirement }}</span>
+               <div>{{ _self.analyses([tra]) }}</div>
+            </div>
+         {% endfor %}
+      {% endif %}
+   </div>
+</div>

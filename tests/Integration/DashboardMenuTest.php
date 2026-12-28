@@ -56,7 +56,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         // Issue #1809 : produits CRA, sous-page de « Réglementations » avec le Cyber Resilience Act.
         // Issue #1872 : registre BSI C5, même place que les registres nationaux.
         // Issue #1874 : registre ENS, même place.
-        $frameworks = ['nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'bsi_c5', 'ens_es'];
+        // Issue #1903 : analyses de risque ciblées, sous-page de « Réglementations » avec PCI DSS.
+        $frameworks = ['nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'bsi_c5', 'ens_es', 'pci_dss'];
         foreach ($frameworks as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);
         }

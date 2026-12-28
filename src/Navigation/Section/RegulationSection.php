@@ -82,9 +82,10 @@ final class RegulationSection extends AbstractSection
         );
     }
 
+    /** Veille réglementaire (issue #1869) et analyses de risque ciblées de PCI DSS (issue #1903). */
     public static function todoSources(): array
     {
-        return ['regulatory_qualification', 'regulatory_action'];
+        return ['regulatory_qualification', 'regulatory_action', 'pci_tra_review', 'pci_tra_approval'];
     }
 
     public static function pages(): array
