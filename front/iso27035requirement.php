@@ -21,7 +21,6 @@ use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Iso27035Requirement;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Incident\Iso27035Catalog;
 use GlpiPlugin\Grcmanager\Services\Itsm\Iso20000EvidenceRules;
@@ -40,7 +39,7 @@ $period = Iso20000EvidenceRules::period($_GET['period'] ?? null);
 
 Menu::header(Iso27035Requirement::class, 'ISO/IEC 27035', Iso27035Requirement::getSearchURL());
 Menu::showSection(Iso27035Requirement::class);
-PageHelp::show('iso27035requirement');
+\GlpiPlugin\Grcmanager\PageHelp::show('iso27035requirement');
 
 TemplateRenderer::getInstance()->display('@grcmanager/iso27035_register.html.twig', [
     'registers'      => $registers,
