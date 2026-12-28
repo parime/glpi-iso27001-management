@@ -125,14 +125,14 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
     {
         $fromAlert = $this->closedIncidentWithTechnician();
         $report = $this->alert(0, $fromAlert);
-        $this->assertSame(Incident::ASSIGNED, $this->status($this->copy($fromAlert)));
+        $this->assertSame(Incident::ASSIGNED, $this->statusOf($this->copy($fromAlert)));
         $this->assertSame(0, $this->mails(), 'alerte présente');
         $this->deleteAlert($report);
-        $this->assertSame(Incident::ASSIGNED, $this->status($this->copy($fromAlert)));
+        $this->assertSame(Incident::ASSIGNED, $this->statusOf($this->copy($fromAlert)));
         $this->assertSame(0, $this->mails(), 'alerte supprimée');
 
         $ordinary = $this->closedIncidentWithTechnician();
-        $this->assertSame(Incident::ASSIGNED, $this->status($this->copy($ordinary)));
+        $this->assertSame(Incident::ASSIGNED, $this->statusOf($this->copy($ordinary)));
         $this->assertSame(1, $this->mails(), 'incident ordinaire');
     }
 
@@ -220,6 +220,11 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
         $exerciseId = CrisisExercise::launch('outage');
         $exercise = new CrisisExercise();
         $this->assertTrue($exercise->getFromDB($exerciseId));
+        // Constat noté pendant l'exercice : la cellule de crise d'un vrai incident n'en accepte pas.
+        $findingId = CrisisExerciseReview::addFinding($exercise, 'PHPUnit 1947 constat', 'Fictif.', 'minor');
+        $type = CrisisExerciseReview::ACTION_NONCONFORMITY;
+        $fromFinding = CrisisExerciseReview::createAction($exercise, $findingId, $type, 0, '');
+        $this->assertGreaterThan(0, $fromFinding);
         // Cellule de crise d'un vrai incident, issu d'une alerte supprimée depuis.
         $incidentId = $this->incident();
         $this->deleteAlert($this->alert(0, $incidentId));
@@ -229,11 +234,6 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
             ['id' => $exerciseId]
         );
         $this->assertTrue($exercise->getFromDB($exerciseId));
-
-        $findingId = CrisisExerciseReview::addFinding($exercise, 'PHPUnit 1947 constat', 'Fictif.', 'minor');
-        $type = CrisisExerciseReview::ACTION_NONCONFORMITY;
-        $fromFinding = CrisisExerciseReview::createAction($exercise, $findingId, $type, 0, '');
-        $this->assertGreaterThan(0, $fromFinding);
         // Lien vers l'incident retiré : la provenance reste connue par le constat.
         $DB->update(Nonconformity::getTable(), [DataBreach::INCIDENT_FK => 0], ['id' => $fromFinding]);
         $this->assertTrue(ChannelNotification::isExcluded($this->loaded(new Nonconformity(), $fromFinding)));
@@ -277,7 +277,7 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
         return ChannelNotification::isExcluded($this->loaded(new Incident(), $incidentId));
     }
 
-    private function status(int $incidentId): int
+    private function statusOf(int $incidentId): int
     {
         return (int) $this->loaded(new Incident(), $incidentId)->fields['status'];
     }
@@ -300,7 +300,7 @@ final class ChannelExclusionTest extends GrcmanagerIntegrationTestCase
         $this->assertGreaterThan(0, (int) (new PluginGrcmanagerSecurityIncident_User())->add([
             'plugin_grcmanager_securityincidents_id' => $id, 'users_id' => 2, 'type' => CommonITILActor::ASSIGN,
         ]));
-        $this->assertSame(Incident::CLOSED, $this->status($id));
+        $this->assertSame(Incident::CLOSED, $this->statusOf($id));
 
         return $id;
     }
