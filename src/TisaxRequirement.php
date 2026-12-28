@@ -85,7 +85,7 @@ class TisaxRequirement extends TisaxRequirementBase
     /** Sous-page de « Réglementations » (TisaxFeature), absente tant que le référentiel est désactivé. */
     public static function getMenuContent()
     {
-        if (!self::canView()) {
+        if (!self::isFrameworkEnabled() || !self::canView()) {
             return false;
         }
 
