@@ -56,6 +56,7 @@ final class RetentionCitations
     public static function label(string $itemtype, array $counts): string
     {
         $labels = [];
+        unset($counts[CitationScan::OWN_PLUGIN]);
         foreach ($counts as $key => $count) {
             $labels[] = $itemtype === 'Document'
                 ? sprintf('%s (%d)', self::typeName($key, $count), $count) : self::pluginName($key);

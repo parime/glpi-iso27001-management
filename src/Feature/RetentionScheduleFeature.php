@@ -73,9 +73,10 @@ final class RetentionScheduleFeature implements MenuPagesProvider, PageHelpProvi
                 'expected'  => __(
                     'Check each item, its due date and the items kept with the reason, then confirm within the hour. '
                         . 'Only this exact list is handled: an item changed since the preview is left out. The report '
-                        . 'keeps the technical identifiers, never the names. The 90 days of the control measure are a '
-                        . 'choice of GRC Manager, not a rule of the GDPR. Uninstalling the plugin deletes the reports: '
-                        . 'print them or save them as PDF first.',
+                        . 'keeps the technical identifiers, never the names. An account that approved or decided is kept; '
+                        . 'one that only appears in acknowledgements or trainings is not: its lines stay, its name '
+                        . 'disappears. The 90 days of the control measure are a choice of GRC Manager, not a '
+                        . 'rule of the GDPR. Uninstalling the plugin deletes the reports: print them or save them as PDF first.',
                     'grcmanager'
                 ),
                 'reference' => __('GDPR, article 5.1.e; ISO/IEC 27001, control A.5.34', 'grcmanager'),

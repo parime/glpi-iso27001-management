@@ -21,3 +21,8 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         'date_execution' => '2026-01-05 10:05:00',
     ]);
 }
+// Ligne qui suit les comptes : GLPI 12 fait ressaisir le mot de passe avant de les lire.
+$ids['retention_accounts'] = $insertOnce('glpi_plugin_grcmanager_retentionrules', [
+    'name' => 'Conservation comptes securite', 'entities_id' => 0, 'is_recursive' => 1, 'duration_value' => 5,
+    'duration_unit' => 'year', 'final_action' => 'anonymize', 'source' => 'user',
+]);

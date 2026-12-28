@@ -37,3 +37,30 @@ if [ "$ROLE" = limited ]; then
     "$(curl -s -c "$JAR" -b "$JAR" "$P/retentionrule.php?rule=$(id retention_root)")"
 fi
 expect "front/config.php : interdire de nouveau l'effacement" $rd_config "$(rd_config "")"
+# GLPI 12 fait ressaisir le mot de passe avant de lire un compte : la page et l'envoi y conduisent, puis le
+# formulaire est rejoue avec ses donnees. Session neuve, car celle de la matrice l'a deja ressaisi.
+if [ "$ROLE" = admin ]; then
+  rd_jar=$JAR; JAR=$(mktemp); rm -f "$JAR"
+  rd_token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+  curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=$LOGIN" --data-urlencode "login_password=$PASSWORD" \
+    --data-urlencode "_glpi_csrf_token=$rd_token" -d noAUTO=1 "$BASE/front/login.php"
+  rd_target() { # arguments de curl : « ReAuth » ou « direct »
+    case $(curl -s -o /dev/null -w '%{redirect_url}' -c "$JAR" -b "$JAR" -H 'Sec-Fetch-Site: same-origin' "$@") in
+      */ReAuth/*) echo ReAuth ;; *) echo direct ;;
+    esac
+  }
+  rd_want=direct
+  case $reauth in */ReAuth/*) rd_want=ReAuth ;; esac
+  expect "front/retentionrule.php : comptes, mot de passe demande par GLPI 12 seulement" $rd_want \
+    "$(rd_target "$RR?rule=$(id retention_accounts)")"
+  expect "front/retentionexception.form.php : compte, mot de passe demande par GLPI 12 seulement" $rd_want \
+    "$(rd_target -d "save=1&rule=$(id retention_accounts)&itemtype=User&items_id=2&reason_type=other&reason=&_glpi_csrf_token=$(csrf)" "$RE")"
+  if [ "$rd_want" = ReAuth ]; then
+    rd_replay=$(curl -s -c "$JAR" -b "$JAR" -H 'Sec-Fetch-Site: same-origin' --data-urlencode "user_input=$PASSWORD" \
+      -d "_glpi_csrf_token=x" "$BASE/ReAuth/Verify")
+    contains "mot de passe ressaisi : le formulaire est rejoue" "retentionexception.form.php" oui "$rd_replay"
+    contains "mot de passe ressaisi : ses donnees sont gardees" 'name="itemtype" value="User"' oui "$rd_replay"
+    expect "mot de passe ressaisi : la liste des comptes s'ouvre" 200 "$(code "$RR?rule=$(id retention_accounts)")"
+  fi
+  rm -f "$JAR"; JAR=$rd_jar
+fi

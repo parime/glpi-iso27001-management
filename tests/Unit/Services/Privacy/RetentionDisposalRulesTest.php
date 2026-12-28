@@ -121,7 +121,16 @@ final class RetentionDisposalRulesTest extends TestCase
             ['users_id_approver'],
             Rules::citationColumns('User', 'continuityplans', ['users_id', 'users_id_approver'])
         );
-        self::assertSame([], Rules::citationColumns('User', 'trainings_users', ['users_id']));
+        // Acceptation d'un risque, revues, essais, dérogations : la personne a jugé ou décidé.
+        $columns = ['users_id', 'users_id_acceptance', 'users_id_lastreviewer', 'users_id_qualification'];
+        self::assertSame(array_slice($columns, 1), Rules::citationColumns('User', 'risks', $columns));
+        foreach (['riskreviews', 'accessreviews', 'controltests', 'parkcveexclusions', 'vexstatements'] as $table) {
+            self::assertSame(['users_id'], Rules::citationColumns('User', $table, ['users_id']), $table);
+        }
+        // Comptes revus, prises de connaissance, formations, présences : jamais un blocage.
+        foreach (['accessreviews_users', ...Rules::ACKNOWLEDGEMENT_TABLES] as $table) {
+            self::assertSame([], Rules::citationColumns('User', $table, ['id', 'users_id']), $table);
+        }
         self::assertSame([], Rules::citationColumns('User', 'auditlogs', ['users_id', 'users_id_real']));
         self::assertSame([], Rules::citationColumns('User', 'risks_items', ['itemtype', 'items_id']));
     }

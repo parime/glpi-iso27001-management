@@ -61,7 +61,7 @@
             <tbody>
                {% for row in o.rows %}
                   <tr>
-                     <td>{% if row.name %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ __('ID') }} {{ row.id }}{% endif %}{% if row.used %}<div class="text-secondary small">{{ (anonymize ? __('Mentioned by other plugins: %s', 'grcmanager') : __('Still attached to: %s', 'grcmanager'))|format(row.used) }}</div>{% endif %}</td>
+                     <td>{% if row.name %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ __('ID') }} {{ row.id }}{% endif %}{% if row.used %}<div class="text-secondary small">{{ (anonymize ? __('Mentioned by other plugins: %s', 'grcmanager') : __('Still attached to: %s', 'grcmanager'))|format(row.used) }}</div>{% endif %}{% if row.acknowledged > 0 %}<div class="text-secondary small">{{ _n('This account appears in %d acknowledgement, training or meeting: the line stays, the name disappears.', 'This account appears in %d acknowledgements, trainings or meetings: the lines stay, the name disappears.', row.acknowledged, 'grcmanager')|format(row.acknowledged) }}</div>{% endif %}</td>
                      <td>{{ row.start }}</td>
                      <td>{{ row.due }}</td>
                      <td>

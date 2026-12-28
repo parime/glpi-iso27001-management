@@ -52,11 +52,24 @@ final class RetentionDisposalRules
         'retentiondisposals_items',
     ];
 
-    /** Approbations, décisions, versions figées, incidents et violations, d'après le nom de la table. */
+    /** Approbations, décisions, revues, versions figées, incidents et violations, d'après le nom de la table. */
     private const EVIDENCE_TABLES = '/version|incident|breach|approv|decision|validation|dossier|dpia'
-        . '|legitimateinterest|accreditation|waiver|riskappetite|riskcategor|evidence|whistleblow/';
+        . '|legitimateinterest|accreditation|waiver|riskappetite|riskcategor|evidence|whistleblow'
+        // Revues, essais et exclusions : la personne citée est celle qui a jugé. « accessreviews_users » n'y est
+        // pas : ce sont les comptes revus.
+        . '|riskreview|threatreview|exercisereview|accessreviews$|controltest|exclusion|vexstatement'
+        . '|ignoredsoftware|calibrationrecord|supplier(quality)?evaluations$|transferassessment/';
 
-    private const EVIDENCE_COLUMNS = '/approv|decision|decider|validator|authority|dpo/';
+    private const EVIDENCE_COLUMNS = '/approv|accept|decision|decider|validator|authority|dpo|review|qualification'
+        . '|recorder|verifier|grantor|revoke|cancel/';
+
+    /**
+     * Prises de connaissance, formations et présences : elles ne bloquent pas l'anonymisation d'un compte,
+     * sinon presque aucun ne pourrait l'être. L'aperçu les compte.
+     */
+    public const ACKNOWLEDGEMENT_TABLES = [
+        'responsibilityacknowledgements', 'policycampaigns_users', 'trainings_users', 'managementreviews_users',
+    ];
 
     /** Opération permise pour une ligne, vide sinon. */
     public static function actionFor(string $source, string $finalAction): string

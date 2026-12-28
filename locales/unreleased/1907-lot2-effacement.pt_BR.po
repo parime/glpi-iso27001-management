@@ -18,11 +18,17 @@ msgstr "Defina e valide os prazos na configuração do plugin, vincule-os às at
 msgid "Preview, then report, of a disposal of data past their retention period: documents moved to the trash, disabled accounts anonymized."
 msgstr "Prévia, depois relatório, de uma eliminação de dados que ultrapassaram seu prazo de conservação: documentos movidos para a lixeira, contas desativadas anonimizadas."
 
-msgid "Check each item, its due date and the items kept with the reason, then confirm within the hour. Only this exact list is handled: an item changed since the preview is left out. The report keeps the technical identifiers, never the names. The 90 days of the control measure are a choice of GRC Manager, not a rule of the GDPR. Uninstalling the plugin deletes the reports: print them or save them as PDF first."
-msgstr "Verifique cada item, seu vencimento e os itens mantidos com o motivo, e confirme dentro de uma hora. Somente esta lista exata é tratada: um item modificado desde a prévia é deixado de fora. O relatório mantém os identificadores técnicos, nunca os nomes. Os 90 dias da medida são uma escolha do GRC Manager, não uma regra do RGPD. A desinstalação do plugin exclui os relatórios: imprima-os ou salve-os em PDF antes."
+msgid "Check each item, its due date and the items kept with the reason, then confirm within the hour. Only this exact list is handled: an item changed since the preview is left out. The report keeps the technical identifiers, never the names. An account that approved or decided is kept; one that only appears in acknowledgements or trainings is not: its lines stay, its name disappears. The 90 days of the control measure are a choice of GRC Manager, not a rule of the GDPR. Uninstalling the plugin deletes the reports: print them or save them as PDF first."
+msgstr "Verifique cada item, seu vencimento e os itens mantidos com o motivo, e confirme dentro de uma hora. Somente esta lista exata é tratada: um item modificado desde a prévia é deixado de fora. O relatório mantém os identificadores técnicos, nunca os nomes. Uma conta que aprovou ou decidiu é mantida; uma que só aparece em confirmações de leitura ou treinamentos não: suas linhas permanecem, seu nome desaparece. Os 90 dias da medida são uma escolha do GRC Manager, não uma regra do RGPD. A desinstalação do plugin exclui os relatórios: imprima-os ou salve-os em PDF antes."
 
 msgid "Dispose of data past their retention period (GDPR)"
 msgstr "Eliminar os dados que ultrapassaram seu prazo de conservação (RGPD)"
+
+msgid "History of GLPI: login, current and former names of the person replaced by the neutral label"
+msgstr "Histórico do GLPI: login, nomes atuais e anteriores da pessoa substituídos pelo rótulo neutro"
+
+msgid "Event log of GLPI: login replaced in the sentences written by GLPI, in English or in your language. Not changed: sentences in another language or written by a plugin, and the log files of the server"
+msgstr "Registro de eventos do GLPI: login substituído nas frases escritas pelo GLPI, em inglês ou no seu idioma. Não alterados: as frases em outro idioma ou escritas por um plugin e os arquivos de log do servidor"
 
 msgid "The disposal of due data is disabled. It is enabled in the plugin configuration."
 msgstr "A eliminação dos dados vencidos está desativada. Ela é ativada na configuração do plugin."
@@ -53,6 +59,9 @@ msgstr "A eliminação está desativada, ou seu perfil não tem o direito."
 
 msgid "The operation was interrupted: its report lists the items that were not handled."
 msgstr "A operação foi interrompida: seu relatório lista os itens que não foram tratados."
+
+msgid "GLPI asks for your password again before reading accounts. Nothing was done; an existing preview is kept. Open the list again and enter your password."
+msgstr "O GLPI pede sua senha novamente antes de ler contas. Nada foi feito; uma prévia existente é mantida. Abra a lista novamente e digite sua senha."
 
 msgid "Nothing was erased: GRC Manager could not check everything that uses these items (list of tables, columns or query unavailable). Try again later, or ask your administrator to check the database."
 msgstr "Nada foi apagado: o GRC Manager não conseguiu verificar tudo o que usa estes itens (lista de tabelas, colunas ou consulta indisponível). Tente novamente mais tarde ou peça ao administrador para verificar o banco de dados."
@@ -152,6 +161,11 @@ msgstr "Mencionada por outros plugins: %s"
 
 msgid "Still attached to: %s"
 msgstr "Ainda anexado a: %s"
+
+msgid "This account appears in %d acknowledgement, training or meeting: the line stays, the name disappears."
+msgid_plural "This account appears in %d acknowledgements, trainings or meetings: the lines stay, the name disappears."
+msgstr[0] "Esta conta aparece em %d confirmação de leitura, treinamento ou reunião: a linha permanece, o nome desaparece."
+msgstr[1] "Esta conta aparece em %d confirmações de leitura, treinamentos ou reuniões: as linhas permanecem, o nome desaparece."
 
 msgid "Not handled"
 msgstr "Não tratado"

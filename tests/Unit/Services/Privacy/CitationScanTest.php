@@ -47,6 +47,10 @@ final class CitationScanTest extends TestCase
             self::WITNESS => [['id' => 1]],
             'glpi_plugin_grcmanager_policyversions' => [['id' => 1, 'documents_id' => 1, 'users_id' => 51]],
             'glpi_plugin_grcmanager_lossevents' => [['id' => 1, 'problems_id' => 8]],
+            'glpi_plugin_grcmanager_trainings_users' => [
+                ['id' => 1, 'users_id' => 54], ['id' => 2, 'users_id' => 54], ['id' => 3, 'users_id' => 52],
+            ],
+            'glpi_plugin_grcmanager_responsibilityacknowledgements' => [['id' => 1, 'users_id' => 54]],
             'glpi_plugin_assetsign_handovers' => [
                 ['id' => 1, 'documents_id' => 2, 'users_id' => 52, 'users_id_tech' => 53],
                 ['id' => 2, 'documents_id' => 1, 'users_id' => 52, 'users_id_tech' => 53],
@@ -137,7 +141,11 @@ final class CitationScanTest extends TestCase
     {
         self::assertSame([51 => CitationScan::EVIDENCE], self::scan()->reasons('User', [51, 52, 53, 54]));
         self::assertEquals(
-            [52 => ['assetsign' => 1, 'fictif' => 1], 53 => ['assetsign' => 1]],
+            [
+                52 => ['assetsign' => 1, 'fictif' => 1, CitationScan::OWN_PLUGIN => 1],
+                53 => ['assetsign' => 1],
+                54 => [CitationScan::OWN_PLUGIN => 3], // Prises de connaissance et formations : signalées.
+            ],
             self::scan()->context('User', [51, 52, 53, 54])
         );
     }

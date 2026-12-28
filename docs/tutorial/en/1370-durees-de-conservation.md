@@ -35,6 +35,14 @@ automatic.
 5. Check the list, tick the confirmation and confirm within the hour. Only this list is handled; an item
    changed in the meantime is left out. The report stays in the page, without any name.
 
+An account cited by a decision (approval, risk acceptance, review, incident) is kept. An account that only
+appears in acknowledgements, trainings or meetings is not: the preview gives their number; after the
+anonymization, these lines stay but the name disappears. If you must prove who followed a training, export these
+lines before confirming.
+
+With GLPI 12, GLPI asks for your password again before opening the list of accounts, then every 15 minutes. The
+operation then goes on; a preview already prepared is not lost.
+
 For an account, the preview names the other plugins that mention it, but GRC Manager cannot tell whether they
 use it as proof, for example the signature of a handover form. Check these accounts and export the signed
 documents before confirming: the name of the person will be lost there too.

@@ -17,7 +17,9 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Grcmanager\Compat\ReAuthentication;
 use GlpiPlugin\Grcmanager\RetentionRule;
+use GlpiPlugin\Grcmanager\Services\Privacy\RetentionDisposalRules;
 use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 
 // Issue #1531 : page du RGPD, refusée avec un message clair tant que la norme n'est pas active.
@@ -30,6 +32,12 @@ Session::checkRight(RetentionRule::RIGHTNAME, READ);
 $operation = RetentionDisposal::readable((int) ($_GET['id'] ?? 0));
 if ($operation === null) {
     throw new AccessDeniedHttpException();
+}
+$isAccountPreview = $operation['status'] === RetentionDisposal::PREVIEW
+    && $operation['action'] === RetentionDisposalRules::ANONYMIZE;
+if ($isAccountPreview && User::canView()) {
+    // GLPI 12 : mot de passe ressaisi avant de lire un compte, sinon l'aperçu perd les noms.
+    ReAuthentication::check(User::class);
 }
 
 \GlpiPlugin\Grcmanager\Menu::header(

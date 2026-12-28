@@ -19,5 +19,10 @@ request helps to handle it.
    disabled and renamed according to the model set in **Setup > Plugins > GRC Manager**, **People**
    tab. A report is attached to the request and the action is recorded in the audit log.
 
+The login and the names of the person, current and former, are replaced in the history of GLPI. In the event
+log, only the sentences written by GLPI in English or in your language are. Sentences in another language or
+written by a plugin, and the log files of the server, do not change: GLPI deletes old events according to its own
+period, and your administrator manages the files.
+
 You need the right to update the request; the anonymization also needs the right to permanently
 delete in the GDPR register and the right to update the account.

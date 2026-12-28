@@ -37,6 +37,14 @@ rien n'est jamais automatique.
 5. Vérifiez la liste, cochez la confirmation et validez dans l'heure. Seule cette liste est traitée ; un
    élément modifié entre-temps est écarté. Le procès-verbal reste dans la page, sans aucun nom.
 
+Un compte cité par une décision (approbation, acceptation d'un risque, revue, incident) est gardé. Un compte
+qui figure seulement dans des prises de connaissance, des formations ou des réunions ne l'est pas : l'aperçu en
+donne le nombre ; après l'anonymisation, ces lignes restent, mais le nom disparaît. Si vous devez prouver qui a
+suivi une formation, exportez ces lignes avant de confirmer.
+
+Avec GLPI 12, GLPI redemande votre mot de passe avant d'ouvrir la liste des comptes, puis toutes les 15 minutes.
+L'opération continue ensuite ; un aperçu déjà préparé n'est pas perdu.
+
 Pour un compte, l'aperçu nomme les autres plugins qui le mentionnent, mais GRC Manager ne peut pas savoir s'ils
 s'en servent comme preuve, par exemple la signature d'un bon de remise. Vérifiez ces comptes et exportez les
 documents signés avant de confirmer : le nom de la personne y sera perdu aussi.

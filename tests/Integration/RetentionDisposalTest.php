@@ -352,6 +352,51 @@ final class RetentionDisposalTest extends GrcmanagerIntegrationTestCase
         }
     }
 
+    public function testTheOperationIsLoggedBeforeItStarts(): void
+    {
+        global $DB;
+
+        $rule = $this->rule();
+        $this->document();
+        $operation = $this->prepare($rule);
+        $this->assertSame('', Disposal::execute($operation));
+        $states = [];
+        foreach (
+            $DB->request([
+                'FROM'  => 'glpi_plugin_grcmanager_auditlogs',
+                'WHERE' => ['action' => 'retention_disposal', 'items_id' => $rule->getID()],
+                'ORDER' => 'id',
+            ]) as $row
+        ) {
+            $details = json_decode((string) $row['details'], true);
+            $this->assertSame($operation, $details['operation']);
+            $states[] = $details['state'];
+        }
+        $this->assertSame(['started', 'finished'], $states);
+    }
+
+    public function testADecisionKeepsTheAccountButATrainingIsOnlyReported(): void
+    {
+        global $DB;
+
+        $rule = $this->accountRule();
+        $accepted = $this->account('Acceptation1907b');
+        $trained = $this->account('Formation1907b');
+        $DB->insert('glpi_plugin_grcmanager_risks', ['title' => 'PHPUNIT-1907b', 'users_id_acceptance' => $accepted]);
+        foreach ([1, 2] as $training) {
+            $DB->insert('glpi_plugin_grcmanager_trainings_users', [
+                'plugin_grcmanager_trainings_id' => $training, 'users_id' => $trained,
+            ]);
+        }
+        $operation = $this->prepare($rule);
+        $results = $this->results($operation);
+        $this->assertSame('evidence', $results[$accepted]);
+        $this->assertSame('', $results[$trained]);
+        $rows = Disposal::view((array) Disposal::readable($operation))['rows'];
+        $this->assertSame(2, array_column($rows, 'acknowledged', 'id')[$trained]);
+        $this->assertSame('', array_column($rows, 'used', 'id')[$trained], 'Pas un autre plugin.');
+    }
+
     public function testNothingIsErasedWhenTheCitationsCannotBeRead(): void
     {
         $rule = $this->rule();

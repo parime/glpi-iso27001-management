@@ -8,13 +8,20 @@
   documents ou 10 comptes à la fois. Un élément modifié depuis, protégé par une exception, ou cité par un
   registre, une approbation, un incident ou une violation est écarté. Un document utilisé par un autre plugin, ou
   joint à un ticket, un problème ou un changement non clos, est gardé aussi ; l'aperçu montre à quoi chaque
-  document est encore joint et quels autres plugins mentionnent un compte. Si ces vérifications échouent, rien
+  document est encore joint, quels autres plugins mentionnent un compte et dans combien de prises de connaissance
+  ou de formations il figure. Si ces vérifications échouent, rien
   n'est effacé.
 - **Procès-verbal** de chaque effacement : auteur, date, ligne appliquée, résultat de chaque élément,
   identifiants techniques sans aucun nom. Une opération interrompue est signalée avec les éléments non traités et
   ne peut pas être relancée ; l'opération figure aussi au journal d'audit. La mesure A.5.34
   montre la part des échéances traitées dans les 90 jours.
 - Les tickets restent en lecture seule : GLPI ne sait pas les anonymiser sans perdre leurs statistiques.
+
+### Fixed
+
+- **Anonymisation d'un compte** (RGPD, demandes d'effacement comprises) : l'identifiant de connexion et les anciens
+  noms de la personne restaient dans l'historique d'autres objets, et l'identifiant dans le journal des
+  événements de GLPI. Ils sont maintenant remplacés, seulement là où GLPI les écrit lui-même.
 
 ### Changed
 

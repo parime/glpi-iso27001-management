@@ -17,6 +17,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Config\Block\RetentionScheduleBlock;
+use GlpiPlugin\Grcmanager\Compat\ReAuthentication;
 use GlpiPlugin\Grcmanager\RetentionRule;
 use GlpiPlugin\Grcmanager\Services\Privacy\RetentionPeriod;
 use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
@@ -39,6 +40,10 @@ if ($ruleId > 0) {
     $view = ($_GET['view'] ?? '') === RetentionDueItems::VIEW_EXCEPTIONS
         ? RetentionDueItems::VIEW_EXCEPTIONS : RetentionDueItems::VIEW_DUE;
     $itemtype = RetentionPeriod::SOURCES[(string) $rule->fields['source']] ?? '';
+    if ($itemtype === 'User' && User::canView()) {
+        // GLPI 12 : mot de passe ressaisi avant de lire un compte, sinon la liste paraît vide.
+        ReAuthentication::check(User::class);
+    }
     $canExcept = (bool) RetentionRule::canUpdate();
     $target = $canExcept ? RetentionExceptions::readable($itemtype, (int) ($_GET['except'] ?? 0)) : null;
     $list = [

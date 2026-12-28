@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Retention;
 use Config;
 use Document;
 use GlpiPlugin\Grcmanager\AuditLog;
+use GlpiPlugin\Grcmanager\Compat\ReAuthentication;
 use GlpiPlugin\Grcmanager\Install\RetentionTables;
 use GlpiPlugin\Grcmanager\RetentionRule;
 use GlpiPlugin\Grcmanager\Services\Privacy\CitationScan;
@@ -163,6 +164,9 @@ final class RetentionDisposal
         }
         $action = self::actionOf($rule);
         $itemtype = RetentionPeriod::SOURCES[(string) $rule->fields['source']];
+        if (self::isPasswordNeeded($itemtype)) {
+            return ['id' => 0, 'error' => self::passwordMessage()];
+        }
         $ids = array_column(RetentionDueItems::page($rule, RetentionDueItems::VIEW_DUE, $start)['rows'], 'id');
         $scan ??= RetentionCitations::scan();
         try {
@@ -263,6 +267,10 @@ final class RetentionDisposal
         ) {
             return __('This preview can no longer be confirmed: prepare a new one.', 'grcmanager');
         }
+        // GLPI 12 : sans mot de passe ressaisi, chaque compte paraîtrait introuvable et l'aperçu serait perdu.
+        if ($operation['action'] === Rules::ANONYMIZE && self::isPasswordNeeded('User')) {
+            return self::passwordMessage();
+        }
         $ruleId = (int) $operation['plugin_grcmanager_retentionrules_id'];
         $rule = new RetentionRule();
         $sameRule = $rule->can($ruleId, READ)
@@ -325,6 +333,12 @@ final class RetentionDisposal
         if ($DB->affectedRows() !== 1) {
             return __('This preview can no longer be confirmed: prepare a new one.', 'grcmanager');
         }
+        // Première ligne du journal : elle reste même si l'opération est coupée avant la fin.
+        $ruleId = (int) $operation['plugin_grcmanager_retentionrules_id'];
+        $details = ['operation' => $id, 'action' => (string) $operation['action']];
+        AuditLog::record('retention_disposal', RetentionRule::class, $ruleId, 0, 'success', $details + [
+            'state' => 'started', 'items' => count($pending),
+        ]);
         $done = [];
         $handled = 0;
         $error = '';
@@ -347,10 +361,9 @@ final class RetentionDisposal
                 'grcmanager'
             );
         }
-        $ruleId = (int) $operation['plugin_grcmanager_retentionrules_id'];
-        AuditLog::record('retention_disposal', RetentionRule::class, $ruleId, 0, 'success', [
-            'operation' => $id, 'action' => (string) $operation['action'], 'done' => $done,
-            'skipped'   => $handled - count($done), 'not_handled' => count($pending) - $handled,
+        AuditLog::record('retention_disposal', RetentionRule::class, $ruleId, 0, 'success', $details + [
+            'state'   => $error === '' ? 'finished' : 'interrupted', 'done' => $done,
+            'skipped' => $handled - count($done), 'not_handled' => count($pending) - $handled,
             'interrupted_by' => $cause,
         ]);
 
@@ -393,6 +406,20 @@ final class RetentionDisposal
         $DB->releaseLock($lock);
 
         return $status === self::RUNNING;
+    }
+
+    private static function isPasswordNeeded(string $itemtype): bool
+    {
+        return $itemtype === 'User' && User::canView() && ReAuthentication::isNeeded(User::class);
+    }
+
+    private static function passwordMessage(): string
+    {
+        return __(
+            'GLPI asks for your password again before reading accounts. Nothing was done; an existing preview is '
+                . 'kept. Open the list again and enter your password.',
+            'grcmanager'
+        );
     }
 
     private static function unverifiedMessage(): string
@@ -594,6 +621,7 @@ final class RetentionDisposal
                     (string) $item['itemtype'],
                     $context[(int) $item['items_id']] ?? []
                 ),
+                'acknowledged' => $context[(int) $item['items_id']][CitationScan::OWN_PLUGIN] ?? 0,
             ];
         }
 

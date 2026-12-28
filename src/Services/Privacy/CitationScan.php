@@ -40,6 +40,9 @@ final class CitationScan
     /** Joint à un ticket, un problème ou un changement qui n'est pas clos. */
     public const OPEN_ITIL = 'open_itil';
 
+    /** Clé de context() pour les prises de connaissance et formations d'un compte, tenues par GRC. */
+    public const OWN_PLUGIN = 'grcmanager';
+
     private const PREFIX = 'glpi_plugin_';
 
     private const OWN_PREFIX = 'glpi_plugin_grcmanager_';
@@ -129,7 +132,8 @@ final class CitationScan
 
     /**
      * Ce qui mentionne encore chaque élément, à montrer dans l'aperçu : type d'objet et nombre pour un
-     * document, plugin et nombre de tables pour un compte. Aucun objet n'est nommé.
+     * document ; pour un compte, plugin et nombre de tables, et OWN_PLUGIN et nombre de prises de connaissance
+     * ou de formations. Aucun objet n'est nommé.
      *
      * @param list<int> $ids
      * @return array<int, array<string, int>>
@@ -150,7 +154,11 @@ final class CitationScan
                 }
             }
         } else {
-            foreach ($this->others($this->tables(), $itemtype, $ids) as $table => $found) {
+            $tables = $this->tables();
+            foreach ($this->acknowledgements($tables, $ids) as $id => $count) {
+                $context[$id][self::OWN_PLUGIN] = $count;
+            }
+            foreach ($this->others($tables, $itemtype, $ids) as $table => $found) {
                 $plugin = explode('_', substr($table, strlen(self::PREFIX)))[0];
                 foreach ($found as $id) {
                     $context[$id][$plugin] = ($context[$id][$plugin] ?? 0) + 1;
@@ -203,6 +211,27 @@ final class CitationScan
         }
 
         return $found;
+    }
+
+    /**
+     * @param list<string> $tables
+     * @param list<int> $ids
+     * @return array<int, int> compte => nombre de prises de connaissance, formations et présences
+     */
+    private function acknowledgements(array $tables, array $ids): array
+    {
+        $counts = [];
+        foreach (RetentionDisposalRules::ACKNOWLEDGEMENT_TABLES as $name) {
+            $table = self::OWN_PREFIX . $name;
+            if (in_array($table, $tables, true)) {
+                foreach ($this->rows($table, ['id', 'users_id'], ['users_id' => $ids]) as $row) {
+                    $id = self::int($row, 'users_id');
+                    $counts[$id] = ($counts[$id] ?? 0) + 1;
+                }
+            }
+        }
+
+        return $counts;
     }
 
     /**
