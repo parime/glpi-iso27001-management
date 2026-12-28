@@ -23,6 +23,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     throw new \Glpi\Exception\Http\BadRequestHttpException();
 }
 
+// Droit de modifier la rubrique ; le système lui-même est vérifié ensuite dans handle().
+Session::checkRight(AiSystem::$rightname, UPDATE);
+
 // Issue #1892 : modèles et jeux de données d'un système d'IA. Droit de modifier le système, entité comprise,
 // et de lire l'élément lié, vérifiés par handle() avant toute écriture ; jeton CSRF vérifié par GLPI.
 Html::redirect(AiSystem::getFormURLWithID(AiSystemResource::handle($_POST)) . '#grc-ai-system-resources');
