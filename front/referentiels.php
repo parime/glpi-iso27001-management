@@ -489,6 +489,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         false
     ) : [],
     'pci_dss_source'  => PciDssCatalogDefaults::SOURCE_URL,
+    // Issue #1903 : couverture des analyses de risque ciblées (exigence 12.3.1).
+    'pci_tra'         => \GlpiPlugin\Grcmanager\PciTra::canView()
+        ? \GlpiPlugin\Grcmanager\PciTra::referentialCard() : null,
     'soc2'            => $isEnabled(FrameworkSelection::SOC2) ? $isoGroups(
         Soc2CatalogDefaults::CATEGORIES,
         Soc2CatalogDefaults::CRITERIA,

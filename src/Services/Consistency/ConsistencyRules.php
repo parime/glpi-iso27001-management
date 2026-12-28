@@ -86,6 +86,11 @@ final class ConsistencyRules
             'area' => 'risk_assessment', 'clause' => '6.1.2 e)', 'severity' => self::SEVERITY_HIGH,
             'threshold' => ['unit' => self::UNIT_LEVEL, 'default' => 'high'],
         ],
+        // Issue #1903 : exigence PCI DSS sans analyse de risque ciblée à jour (référentiel PCI DSS activé).
+        'pci_tra_not_current'                  => [
+            'area' => 'risk_assessment', 'clause' => 'PCI DSS 12.3.1', 'severity' => self::SEVERITY_MEDIUM,
+            'threshold' => null,
+        ],
         'risk_accepted_without_approval'       => [
             'area' => 'risk_treatment', 'clause' => '6.1.3 f)', 'severity' => self::SEVERITY_HIGH,
             'threshold' => ['unit' => self::UNIT_LEVEL, 'default' => 'high'],

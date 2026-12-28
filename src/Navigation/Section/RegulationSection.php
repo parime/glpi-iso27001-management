@@ -82,6 +82,12 @@ final class RegulationSection extends AbstractSection
         );
     }
 
+    /** Issue #1903 : analyses de risque ciblées de PCI DSS à revoir ou à approuver. */
+    public static function todoSources(): array
+    {
+        return ['pci_tra_review', 'pci_tra_approval'];
+    }
+
     public static function pages(): array
     {
         // Issue #1448 : registres nationaux de NIS2 repliés sous un onglet (barre de 7 onglets au plus,

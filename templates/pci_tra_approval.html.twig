@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1903 : approbation d'une analyse de risque ciblée par l'approbateur désigné, sur le contenu
+   enregistré (empreinte) ; sous la fiche, dans son propre formulaire. #}
+<div class="card mt-3" id="grc-pci-tra-approval">
+   <div class="card-body">
+      <h3 class="card-title"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ __('Your approval is expected', 'grcmanager') }}</h3>
+      <p>{{ __('Read the saved analysis above, then approve it. If it changes later, your approval will be asked again.', 'grcmanager') }}</p>
+      <form method="post" action="{{ action }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="id" value="{{ item_id }}">
+         <input type="hidden" name="content_hash" value="{{ content_hash }}">
+         <button type="submit" name="approve" value="1" class="btn btn-primary"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('Approve the analysis', 'grcmanager') }}</button>
+      </form>
+   </div>
+</div>

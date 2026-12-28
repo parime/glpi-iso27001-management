@@ -370,6 +370,9 @@
     intro: __('The twelve principal requirements, gathered by objective by this project. The last column links to the modules of this plugin that already help meet them.', 'grcmanager'),
     footer: __('PCI DSS is protected by copyright (PCI Security Standards Council): only its requirement numbers are used here; summaries, grouping and the mapping to ISO 27001 Annex A are written by this project, which is not affiliated with the PCI SSC.', 'grcmanager'),
   }) }}
+  {% if pci_tra %}
+    {{ include('@grcmanager/_pci_tra_card.html.twig', {pci_tra: pci_tra}) }}
+  {% endif %}
 {% endif %}
 {% if soc2 is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {

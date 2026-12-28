@@ -1,0 +1,223 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Targeted risk analysis (PCI DSS)"
+msgid_plural "Targeted risk analyses (PCI DSS)"
+msgstr[0] "Ukierunkowana analiza ryzyka (PCI DSS)"
+msgstr[1] "Ukierunkowane analizy ryzyka (PCI DSS)"
+msgstr[2] "Ukierunkowanych analiz ryzyka (PCI DSS)"
+
+msgid "%1$d of %2$d up to date (%3$d %%)"
+msgstr "Aktualne: %1$d z %2$d (%3$d %%)"
+
+msgid "A member of senior management. Must be able to open this page."
+msgstr "Członek kierownictwa. Musi mieć możliwość otwarcia tej strony."
+
+msgid "Add a requirement"
+msgstr "Dodaj wymaganie"
+
+msgid "Analyses"
+msgstr "Analizy"
+
+msgid "Approve the analysis"
+msgstr "Zatwierdź analizę"
+
+msgid "Approved by %1$s on %2$s"
+msgstr "Zatwierdzona przez: %1$s, %2$s"
+
+msgid "Approved on"
+msgstr "Zatwierdzono dnia"
+
+msgid "Assets or processes protected"
+msgstr "Chronione aktywa lub procesy"
+
+msgid "Changed since its approval"
+msgstr "Zmieniona od zatwierdzenia"
+
+msgid "Check that each frequency chosen is still right, given the changes and incidents of the year"
+msgstr "Sprawdzić, czy każda wybrana częstotliwość jest nadal właściwa, biorąc pod uwagę zmiany i incydenty z całego roku"
+
+msgid "Choose the PCI DSS requirement in the list."
+msgstr "Proszę wybrać wymaganie PCI DSS z listy."
+
+msgid "Customized approach (12.3.2)"
+msgstr "Podejście dostosowane (12.3.2)"
+
+msgid "Customized control and its tests"
+msgstr "Dostosowane zabezpieczenie i jego testy"
+
+msgid "Date of the analysis or of its last review"
+msgstr "Data analizy lub jej ostatniego przeglądu"
+
+msgid "For each requirement, write the analysis or record why none is needed. Attach the evidence in the Documents tab, have the analysis approved, then review it at least once every twelve months. The PDF gathers everything for the assessor."
+msgstr "Dla każdego wymagania proszę napisać analizę lub podać, dlaczego nie jest potrzebna. Dowody dołącza się na karcie Dokumenty; analizę należy dać do zatwierdzenia, a potem przeglądać co najmniej raz na dwanaście miesięcy. Plik PDF zbiera wszystko dla asesora."
+
+msgid "For example: every month."
+msgstr "Na przykład: co miesiąc."
+
+msgid "Frequency or method chosen"
+msgstr "Wybrana częstotliwość lub metoda"
+
+msgid "Frequency or method to justify (12.3.1)"
+msgstr "Częstotliwość lub metoda do uzasadnienia (12.3.1)"
+
+msgid "Give the analysis a name."
+msgstr "Proszę nadać analizie nazwę."
+
+msgid "Give the number of the PCI DSS requirement (1 to 12), for example 8.3.6."
+msgstr "Proszę podać numer wymagania PCI DSS (od 1 do 12), na przykład 8.3.6."
+
+msgid "Have the customized approach analyses approved again if they changed"
+msgstr "Dać ponownie do zatwierdzenia zmienione analizy podejścia dostosowanego"
+
+msgid "Incomplete"
+msgstr "Niekompletna"
+
+msgid "Industries and products"
+msgstr "Branże i produkty"
+
+msgid "Internet exposure, staff turnover, past incidents, other controls in place..."
+msgstr "Dostępność z Internetu, rotacja personelu, wcześniejsze incydenty, inne zabezpieczenia..."
+
+msgid "Likelihood or impact factors"
+msgstr "Czynniki prawdopodobieństwa lub skutku"
+
+msgid "No analysis"
+msgstr "Brak analizy"
+
+msgid "No analysis needed"
+msgstr "Analiza niepotrzebna"
+
+msgid "No analysis needed for this requirement"
+msgstr "Analiza niepotrzebna dla tego wymagania"
+
+msgid "None. Add a requirement here only if you meet it with a control of your own instead of the one PCI DSS describes."
+msgstr "Brak. Wymaganie dodaje się tutaj tylko wtedy, gdy spełnia je własne zabezpieczenie zamiast opisanego w PCI DSS."
+
+msgid "Number of cards handled, critical system, time needed to notice..."
+msgstr "Liczba obsługiwanych kart, system krytyczny, czas do wykrycia..."
+
+msgid "Number of the requirement you meet with your own control, for example 8.3.6. Check in the standard that the customized approach is allowed for it."
+msgstr "Numer wymagania spełnianego własnym zabezpieczeniem, na przykład 8.3.6. Proszę sprawdzić w standardzie, czy podejście dostosowane jest dla niego dozwolone."
+
+msgid "Only the requirement numbers come from PCI DSS (© PCI Security Standards Council); the descriptions are written by this project."
+msgstr "Z PCI DSS (© PCI Security Standards Council) pochodzą tylko numery wymagań; opisy opracował ten projekt."
+
+msgid "Open \"Regulations > Targeted risk analyses (PCI DSS)\": write, complete, review or have approved the analysis of the requirement, or record why none is needed."
+msgstr "Proszę otworzyć „Regulacje > Ukierunkowane analizy ryzyka (PCI DSS)”: napisać, uzupełnić, przejrzeć lub dać do zatwierdzenia analizę wymagania albo podać, dlaczego nie jest potrzebna."
+
+msgid "Open the targeted risk analyses"
+msgstr "Otwórz ukierunkowane analizy ryzyka"
+
+msgid "Optional. Must be able to open this page."
+msgstr "Opcjonalnie. Osoba musi mieć możliwość otwarcia tej strony."
+
+msgid "Optional: the risk of your register that this analysis details."
+msgstr "Opcjonalnie: ryzyko z rejestru, które ta analiza uszczegóławia."
+
+msgid "PCI DSS requirement"
+msgstr "Wymaganie PCI DSS"
+
+msgid "PCI DSS requirements without an up-to-date targeted risk analysis"
+msgstr "Wymagania PCI DSS bez aktualnej ukierunkowanej analizy ryzyka"
+
+msgid "PCI DSS v4.0.1, requirements 12.3.1 and 12.3.2"
+msgstr "PCI DSS v4.0.1, wymagania 12.3.1 i 12.3.2"
+
+msgid "PCI SSC document library"
+msgstr "Biblioteka dokumentów PCI SSC"
+
+msgid "PCI SSC guidance on targeted risk analysis"
+msgstr "Wytyczne PCI SSC dotyczące ukierunkowanej analizy ryzyka"
+
+msgid "PDF for the assessor"
+msgstr "PDF dla asesora"
+
+msgid "Read the saved analysis above, then approve it. If it changes later, your approval will be asked again."
+msgstr "Proszę przeczytać zapisaną powyżej analizę, a następnie ją zatwierdzić. Jeśli później się zmieni, zatwierdzenie będzie wymagane ponownie."
+
+msgid "Reminded of the yearly review in \"My GRC space\"."
+msgstr "Otrzymuje przypomnienie o corocznym przeglądzie w „Moja przestrzeń GRC”."
+
+msgid "Requirements met with the customized approach"
+msgstr "Wymagania spełnione w podejściu dostosowanym"
+
+msgid "Requirements whose frequency you choose"
+msgstr "Wymagania z częstotliwością do wyboru"
+
+msgid "Review of the PCI DSS targeted risk analyses"
+msgstr "Przegląd ukierunkowanych analiz ryzyka PCI DSS"
+
+msgid "Some PCI DSS requirements let you choose how often a control runs, provided a documented risk analysis justifies it. This page lists these requirements, shows which ones have an up-to-date analysis, and holds the analyses of the requirements you meet with the customized approach."
+msgstr "Niektóre wymagania PCI DSS pozwalają wybrać częstotliwość kontroli, pod warunkiem że uzasadnia ją udokumentowana analiza ryzyka. Ta strona wymienia te wymagania, pokazuje, które mają aktualną analizę, i zawiera analizy wymagań spełnianych w podejściu dostosowanym."
+
+msgid "Targeted risk analyses: %1$d of %2$d requirements up to date."
+msgstr "Ukierunkowane analizy ryzyka: aktualne wymagania %1$d z %2$d."
+
+msgid "Targeted risk analysis to approve"
+msgstr "Ukierunkowana analiza ryzyka do zatwierdzenia"
+
+msgid "Targeted risk analysis to review"
+msgstr "Ukierunkowana analiza ryzyka do przeglądu"
+
+msgid "The analysis changed or is not ready: read it again before approving it."
+msgstr "Analiza zmieniła się lub nie jest gotowa: proszę przeczytać ją ponownie przed zatwierdzeniem."
+
+msgid "The analysis is approved."
+msgstr "Analiza została zatwierdzona."
+
+msgid "The date of the analysis cannot be in the future."
+msgstr "Data analizy nie może być przyszła."
+
+msgid "The next review must take place within twelve months of the analysis, by %s."
+msgstr "Następny przegląd musi odbyć się w ciągu dwunastu miesięcy od analizy, najpóźniej %s."
+
+msgid "To complete: %s"
+msgstr "Do uzupełnienia: %s"
+
+msgid "Twelve months after the analysis at the latest."
+msgstr "Najpóźniej dwanaście miesięcy po analizie."
+
+msgid "Type of analysis"
+msgstr "Rodzaj analizy"
+
+msgid "Update the analyses that are no longer valid and date the review of each one"
+msgstr "Zaktualizować nieaktualne analizy i wpisać datę przeglądu każdej z nich"
+
+msgid "Waiting for approval"
+msgstr "Oczekuje na zatwierdzenie"
+
+msgid "What makes the impact higher or lower"
+msgstr "Co zwiększa lub zmniejsza skutek"
+
+msgid "What makes the threat more or less likely"
+msgstr "Co czyni zagrożenie bardziej lub mniej prawdopodobnym"
+
+msgid "What the analysis justifies"
+msgstr "Co uzasadnia analiza"
+
+msgid "What the control protects against: malware, intruder, tampered terminal..."
+msgstr "Przed czym chroni kontrola: złośliwe oprogramowanie, intruz, zmanipulowany terminal..."
+
+msgid "What the control protects: payment servers, logs, terminals, passwords..."
+msgstr "Co chroni kontrola: serwery płatności, dzienniki, terminale, hasła..."
+
+msgid "What you do instead, who does it, how you check that it works. Attach the controls matrix and the test results in the Documents tab."
+msgstr "Co robi się zamiast tego, kto to robi i jak sprawdza się skuteczność. Matrycę zabezpieczeń i wyniki testów dołącza się na karcie Dokumenty."
+
+msgid "When no analysis is needed, only the justification is expected."
+msgstr "Gdy analiza nie jest potrzebna, oczekiwane jest tylko uzasadnienie."
+
+msgid "Why each PCI DSS control that leaves you the choice runs at the frequency you chose."
+msgstr "Dlaczego każda kontrola PCI DSS, która pozostawia wybór, odbywa się z wybraną częstotliwością."
+
+msgid "Why this choice keeps the risk low enough, or why no analysis is needed."
+msgstr "Dlaczego ten wybór utrzymuje ryzyko na dostatecznie niskim poziomie lub dlaczego analiza nie jest potrzebna."
+
+msgid "Write the analysis"
+msgstr "Napisz analizę"
+
+msgid "Your approval is expected"
+msgstr "Oczekiwane jest Państwa zatwierdzenie"

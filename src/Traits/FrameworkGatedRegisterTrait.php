@@ -20,6 +20,8 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Traits;
 
 use CommonDBTM;
+use Dropdown;
+use GlpiPlugin\Grcmanager\EntityPerimeter;
 use Session;
 use User;
 
@@ -97,5 +99,33 @@ trait FrameworkGatedRegisterTrait
         $item = getItemForItemtype($itemtype);
 
         return $item instanceof CommonDBTM && $item->getFromDB($id) && $item->canViewItem();
+    }
+
+    /**
+     * Choix d'une liste d'éléments du plugin dans les entités de la session ; la valeur actuelle
+     * reste choisie même hors de la liste (affichée par son numéro).
+     *
+     * @return array<int, string>
+     */
+    private static function choices(string $table, string $field, int $current): array
+    {
+        global $DB;
+
+        $choices = [0 => Dropdown::EMPTY_VALUE];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', $field],
+                'FROM'   => $table,
+                'WHERE'  => EntityPerimeter::criteria($table),
+                'ORDER'  => $field,
+            ]) as $row
+        ) {
+            $choices[(int) $row['id']] = (string) $row[$field];
+        }
+        if ($current > 0 && !isset($choices[$current])) {
+            $choices[$current] = '#' . $current;
+        }
+
+        return $choices;
     }
 }
