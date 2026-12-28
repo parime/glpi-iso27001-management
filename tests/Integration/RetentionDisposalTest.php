@@ -23,10 +23,12 @@ use Document;
 use DocumentCategory;
 use GlpiPlugin\Grcmanager\Install\RetentionTables;
 use GlpiPlugin\Grcmanager\RetentionRule;
+use GlpiPlugin\Grcmanager\Services\Privacy\CitationScan;
 use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal as Disposal;
 use GlpiPlugin\Grcmanager\Services\Retention\RetentionDueItems as Due;
 use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
 use Session;
+use Ticket;
 use User;
 
 /**
@@ -122,6 +124,41 @@ final class RetentionDisposalTest extends GrcmanagerIntegrationTestCase
         $this->assertGreaterThan(0, $prepared['id']);
 
         return $prepared['id'];
+    }
+
+    private function attach(int $document, string $itemtype, int $itemsId): void
+    {
+        global $DB;
+
+        $DB->insert('glpi_documents_items', [
+            'documents_id' => $document, 'itemtype' => $itemtype, 'items_id' => $itemsId,
+        ]);
+    }
+
+    private function ticket(int $status): int
+    {
+        global $DB;
+
+        $DB->insert('glpi_tickets', [
+            'name' => 'PHPUNIT-1907b', 'content' => 'fictif', 'entities_id' => 0, 'status' => $status,
+        ]);
+
+        return (int) $DB->insertId();
+    }
+
+    /**
+     * Recherche de citations dont la liste des tables devient vide après $good lectures.
+     */
+    private function failingScan(int $good): CitationScan
+    {
+        return new CitationScan(
+            static function () use (&$good): array {
+                return $good-- > 0 ? [RetentionTables::DISPOSALS] : [];
+            },
+            static fn (string $table): array => ['id'],
+            static fn (string $table, array $columns, array $where): array => [],
+            []
+        );
     }
 
     private function isDeleted(int $document): bool
@@ -257,11 +294,8 @@ final class RetentionDisposalTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         $document = $this->document();
-        $DB->insert('glpi_tickets', ['name' => 'PHPUNIT-1907b', 'content' => 'fictif', 'entities_id' => 0]);
-        $ticket = (int) $DB->insertId();
-        $DB->insert('glpi_documents_items', [
-            'documents_id' => $document, 'itemtype' => 'Ticket', 'items_id' => $ticket,
-        ]);
+        $ticket = $this->ticket(Ticket::CLOSED);
+        $this->attach($document, 'Ticket', $ticket);
         $rule = $this->rule();
         $operation = $this->prepare($rule);
         $this->assertSame('', $this->results($operation)[$document]);
@@ -269,6 +303,122 @@ final class RetentionDisposalTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('', Disposal::execute($operation));
         $this->assertSame('evidence', $this->results($operation)[$document]);
         $this->assertFalse($this->isDeleted($document));
+    }
+
+    public function testDocumentsOfOtherPluginsAndOfOpenTicketsAreKept(): void
+    {
+        global $DB;
+
+        $documents = [];
+        foreach (['ancien', 'recent', 'resolu', 'suivi', 'clos', 'contrat', 'ajoute'] as $case) {
+            $documents[$case] = $this->document();
+        }
+        $this->attach($documents['ancien'], 'PluginFictifHandover', 1);
+        $this->attach($documents['resolu'], 'Ticket', $this->ticket(Ticket::SOLVED));
+        $DB->insert('glpi_itilfollowups', [
+            'itemtype' => 'Ticket', 'items_id' => $this->ticket(Ticket::INCOMING), 'content' => 'fictif',
+        ]);
+        $this->attach($documents['suivi'], 'ITILFollowup', (int) $DB->insertId());
+        $this->attach($documents['clos'], 'Ticket', $this->ticket(Ticket::CLOSED));
+        $this->attach($documents['contrat'], 'Contract', 1);
+        $this->attach($documents['contrat'], 'Contract', 2);
+
+        $operation = $this->prepare($this->rule());
+        $results = $this->results($operation);
+        $this->assertSame('other_plugin', $results[$documents['ancien']]);
+        $this->assertSame('open_itil', $results[$documents['resolu']]);
+        $this->assertSame('open_itil', $results[$documents['suivi']]);
+        foreach (['recent', 'clos', 'contrat', 'ajoute'] as $case) {
+            $this->assertSame('', $results[$documents[$case]], $case);
+        }
+        $used = array_column(Disposal::view((array) Disposal::readable($operation))['rows'], 'used', 'id');
+        $this->assertStringContainsString('(2)', $used[$documents['contrat']], 'Type et nombre, sans nom.');
+        $this->assertStringContainsString('PluginFictifHandover (1)', $used[$documents['ancien']]);
+        $this->assertSame('', $used[$documents['recent']]);
+
+        // Liens ajoutés depuis l'aperçu.
+        $this->attach($documents['recent'], 'GlpiPlugin\\Fictif\\Handover', 1);
+        $this->attach($documents['ajoute'], 'Contract', 1);
+        $this->assertSame('', Disposal::execute($operation));
+        $results = $this->results($operation);
+        $this->assertSame('other_plugin', $results[$documents['recent']]);
+        $this->assertSame('changed', $results[$documents['ajoute']], 'Joint à un objet que l\'aperçu ne montrait pas.');
+        foreach (['clos', 'contrat'] as $case) {
+            $this->assertSame(Disposal::DONE, $results[$documents[$case]], $case);
+            $this->assertTrue($this->isDeleted($documents[$case]), $case);
+        }
+        foreach (['ancien', 'recent', 'resolu', 'suivi', 'ajoute'] as $case) {
+            $this->assertFalse($this->isDeleted($documents[$case]), $case);
+        }
+    }
+
+    public function testNothingIsErasedWhenTheCitationsCannotBeRead(): void
+    {
+        $rule = $this->rule();
+        $document = $this->document();
+        $prepared = Disposal::prepare($rule, 0, $this->failingScan(0));
+        $this->assertSame(0, $prepared['id']);
+        $this->assertNotSame('', $prepared['error']);
+
+        // Illisible avant de commencer : rien n'est fait et l'aperçu reste confirmable.
+        $operation = $this->prepare($rule);
+        $this->assertNotSame('', Disposal::execute($operation, $this->failingScan(0)));
+        $this->assertSame([$document => ''], $this->results($operation));
+        $this->assertSame(Disposal::PREVIEW, ((array) Disposal::readable($operation))['status']);
+        $this->assertFalse($this->isDeleted($document));
+
+        // Illisible en cours de route : l'élément est gardé.
+        $this->assertSame('', Disposal::execute($operation, $this->failingScan(1)));
+        $this->assertSame([$document => 'unverified'], $this->results($operation));
+        $this->assertFalse($this->isDeleted($document));
+    }
+
+    public function testAnUnreadableContextForbidsTheConfirmation(): void
+    {
+        $rule = $this->accountRule();
+        $this->account('Contexte1907b');
+        $operation = (array) Disposal::readable($this->prepare($rule));
+        $this->assertSame('', Disposal::view($operation)['warning']);
+        $view = Disposal::view($operation, $this->failingScan(0));
+        $this->assertNotSame('', $view['warning']);
+        $this->assertFalse($view['confirm']);
+    }
+
+    public function testAnInterruptedOperationSaysSoAndNeverResumes(): void
+    {
+        global $DB;
+
+        $rule = $this->rule();
+        [$handled, $started, $waiting] = [$this->document(), $this->document(), $this->document()];
+        $operation = $this->prepare($rule);
+        // État laissé par un arrêt brutal pendant le deuxième élément.
+        $DB->update(
+            RetentionTables::DISPOSALS,
+            ['status' => Disposal::RUNNING, 'date_execution' => date('Y-m-d H:i:s')],
+            ['id' => $operation]
+        );
+        foreach ([$handled => Disposal::DONE, $started => Disposal::STARTED] as $document => $result) {
+            $DB->update(RetentionTables::DISPOSAL_ITEMS, ['result' => $result], [
+                'plugin_grcmanager_retentiondisposals_id' => $operation, 'items_id' => $document,
+            ]);
+        }
+
+        $view = Disposal::view((array) Disposal::readable($operation));
+        $this->assertTrue($view['interrupted']);
+        $this->assertFalse($view['confirm']);
+        $this->assertSame(['pending' => 2, 'done' => 1, 'skipped' => 0], $view['counts']);
+        $rows = array_column($view['rows'], 'result', 'id');
+        $this->assertSame('', $rows[$waiting]);
+        $this->assertSame(Disposal::STARTED, $rows[$started]);
+        $this->assertTrue(array_column(Disposal::reports(), 'interrupted', 'id')[$operation]);
+
+        $this->assertNotSame('', Disposal::execute($operation), 'Jamais relancée.');
+        $this->assertSame('', $this->results($operation)[$waiting]);
+        $this->assertFalse($this->isDeleted($waiting));
+
+        // Un nouvel aperçu reprend ce qui reste ; le procès-verbal interrompu est gardé.
+        $this->assertSame('', $this->results($this->prepare($rule))[$waiting]);
+        $this->assertNotNull(Disposal::readable($operation));
     }
 
     public function testAChangedRuleLeavesEveryItemOut(): void

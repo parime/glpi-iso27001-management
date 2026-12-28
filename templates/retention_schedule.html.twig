@@ -188,7 +188,7 @@
             <tbody>
                {% for report in reports %}
                   <tr>
-                     <td><a href="{{ config('root_doc') }}/plugins/grcmanager/front/retentiondisposal.php?id={{ report.id }}" class="text-decoration-underline">{{ __('Report no. %d', 'grcmanager')|format(report.id) }}</a></td>
+                     <td><a href="{{ config('root_doc') }}/plugins/grcmanager/front/retentiondisposal.php?id={{ report.id }}" class="text-decoration-underline">{{ __('Report no. %d', 'grcmanager')|format(report.id) }}</a>{% if report.interrupted %} <span class="badge bg-red-subtle text-red-emphasis">{{ __('Interrupted', 'grcmanager') }}</span>{% endif %}</td>
                      <td>{{ report.date }}</td>
                      <td>{{ report.rule }}</td>
                      <td>{{ report.action == 'anonymize' ? __('Anonymization of accounts', 'grcmanager') : __('Documents moved to the trash', 'grcmanager') }}</td>

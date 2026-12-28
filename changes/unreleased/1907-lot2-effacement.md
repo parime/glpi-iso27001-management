@@ -6,9 +6,13 @@
   droits de GLPI sur chaque élément et chaque entité. L'aperçu montre la liste exacte, l'échéance de chaque
   élément et ce qui est gardé avec la raison ; après confirmation, seule cette liste est traitée, 25
   documents ou 10 comptes à la fois. Un élément modifié depuis, protégé par une exception, ou cité par un
-  registre, une approbation, un incident ou une violation est écarté.
+  registre, une approbation, un incident ou une violation est écarté. Un document utilisé par un autre plugin, ou
+  joint à un ticket, un problème ou un changement non clos, est gardé aussi ; l'aperçu montre à quoi chaque
+  document est encore joint et quels autres plugins mentionnent un compte. Si ces vérifications échouent, rien
+  n'est effacé.
 - **Procès-verbal** de chaque effacement : auteur, date, ligne appliquée, résultat de chaque élément,
-  identifiants techniques sans aucun nom ; l'opération figure aussi au journal d'audit. La mesure A.5.34
+  identifiants techniques sans aucun nom. Une opération interrompue est signalée avec les éléments non traités et
+  ne peut pas être relancée ; l'opération figure aussi au journal d'audit. La mesure A.5.34
   montre la part des échéances traitées dans les 90 jours.
 - Les tickets restent en lecture seule : GLPI ne sait pas les anonymiser sans perdre leurs statistiques.
 

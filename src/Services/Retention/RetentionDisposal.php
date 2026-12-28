@@ -24,12 +24,16 @@ use Document;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Install\RetentionTables;
 use GlpiPlugin\Grcmanager\RetentionRule;
+use GlpiPlugin\Grcmanager\Services\Privacy\CitationScan;
+use GlpiPlugin\Grcmanager\Services\Privacy\CitationsUnavailableException;
 use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataEraser;
 use GlpiPlugin\Grcmanager\Services\Privacy\RetentionDisposalRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Privacy\RetentionPeriod;
 use Html;
 use Profile_User;
+use RuntimeException;
 use Session;
+use Throwable;
 use User;
 
 /**
@@ -38,7 +42,9 @@ use User;
  * - Désactivé par défaut ; droit dédié, accordé à personne à l'installation ; ligne validée par l'organisme.
  * - prepare() enregistre un aperçu : la liste exacte, l'échéance de chaque élément et ce qui est écarté.
  * - execute() ne traite que cette liste, une seule fois, après avoir tout revérifié élément par élément. Un
- *   élément modifié, protégé par une exception ou cité comme preuve est écarté avec la raison.
+ *   élément modifié, protégé par une exception, cité comme preuve ou utilisé par un autre plugin est écarté
+ *   avec la raison. Si les citations ne peuvent pas être lues, rien n'est effacé.
+ * - Une opération interrompue ne reprend jamais : son procès-verbal liste ce qui n'a pas été traité.
  * - Documents : corbeille de GLPI (Document::delete()), jamais de suppression définitive. Comptes désactivés :
  *   moteur d'anonymisation de #1824, les tickets et leurs statistiques restent.
  * - L'opération exécutée est le procès-verbal : identifiants techniques et résultats, jamais de nom.
@@ -59,6 +65,9 @@ final class RetentionDisposal
     public const RUNNING = 'running';
 
     public const DONE = 'done';
+
+    /** Résultat provisoire, écrit juste avant l'effacement : il ne reste que si l'opération est interrompue. */
+    public const STARTED = 'started';
 
     private const DISPOSAL_FK = 'plugin_grcmanager_retentiondisposals_id';
 
@@ -141,9 +150,10 @@ final class RetentionDisposal
     /**
      * Enregistre l'aperçu de la page de la liste qui commence à $start. Aucune donnée GLPI n'est modifiée.
      *
+     * @param CitationScan|null $scan recherche des citations, remplacée seulement par les tests
      * @return array{id: int, error: string}
      */
-    public static function prepare(RetentionRule $rule, int $start): array
+    public static function prepare(RetentionRule $rule, int $start, ?CitationScan $scan = null): array
     {
         global $DB;
 
@@ -154,12 +164,18 @@ final class RetentionDisposal
         $action = self::actionOf($rule);
         $itemtype = RetentionPeriod::SOURCES[(string) $rule->fields['source']];
         $ids = array_column(RetentionDueItems::page($rule, RetentionDueItems::VIEW_DUE, $start)['rows'], 'id');
-        $cited = RetentionCitations::of($itemtype, $ids);
+        $scan ??= RetentionCitations::scan();
+        try {
+            $cited = $scan->reasons($itemtype, $ids);
+            $context = $scan->context($itemtype, $ids);
+        } catch (CitationsUnavailableException) {
+            return ['id' => 0, 'error' => self::unverifiedMessage()];
+        }
         $items = [];
         $left = Rules::LIMITS[$action];
         foreach ($ids as $id) {
             $startDate = RetentionDueItems::startOf($rule, $id);
-            $reason = self::obstacle($itemtype, $id, isset($cited[$id]), $startDate);
+            $reason = self::obstacle($itemtype, $id, $cited[$id] ?? '', $startDate);
             if ($reason === '' && $left-- <= 0) {
                 continue;
             }
@@ -168,7 +184,7 @@ final class RetentionDisposal
                 'items_id'    => $id,
                 'start_date'  => $startDate,
                 'due_date'    => $startDate === null ? null : self::dueDate($rule, $startDate),
-                'state_hash'  => $reason === '' ? self::stateOf($itemtype, $id) : '',
+                'state_hash'  => $reason === '' ? self::stateOf($itemtype, $id, $context[$id] ?? []) : '',
                 'fingerprint' => $reason === '' && $action === Rules::ANONYMIZE
                     ? PersonalDataEraser::plan($id)['fingerprint'] : '',
                 'result'      => $reason,
@@ -232,9 +248,10 @@ final class RetentionDisposal
      * Exécute l'aperçu confirmé. L'appelant a vérifié le jeton CSRF et la confirmation explicite ; les
      * droits, l'auteur, l'âge de l'aperçu et chaque élément sont revérifiés ici.
      *
-     * @return string raison du refus (rien n'a été fait), vide si l'opération a eu lieu
+     * @param CitationScan|null $scan recherche des citations, remplacée seulement par les tests
+     * @return string raison du refus ou de l'interruption, vide si l'opération a eu lieu en entier
      */
-    public static function execute(int $id): string
+    public static function execute(int $id, ?CitationScan $scan = null): string
     {
         global $DB;
 
@@ -259,7 +276,47 @@ final class RetentionDisposal
 
             return $error;
         }
-        // Une seule exécution, même si le formulaire est envoyé deux fois.
+        $pending = array_values(array_filter(
+            self::items($id),
+            static fn (array $item): bool => (string) $item['result'] === ''
+        ));
+        $scan ??= RetentionCitations::scan();
+        if ($sameRule && $pending !== []) {
+            try {
+                // Avant de commencer : si les citations sont illisibles, l'aperçu reste confirmable.
+                $scan->reasons(
+                    (string) $pending[0]['itemtype'],
+                    array_map('intval', array_column($pending, 'items_id'))
+                );
+            } catch (CitationsUnavailableException) {
+                return self::unverifiedMessage();
+            }
+        }
+        // Verrou tenu par la connexion : s'il est libre alors que l'opération est « en cours », elle a été
+        // interrompue. Une seule exécution, même si le formulaire est envoyé deux fois.
+        $lock = self::lockName($id);
+        if (!$DB->getLock($lock)) {
+            return __('This preview can no longer be confirmed: prepare a new one.', 'grcmanager');
+        }
+        try {
+            return self::run($operation, $sameRule ? $rule : null, $pending, $scan);
+        } finally {
+            $DB->releaseLock($lock);
+        }
+    }
+
+    /**
+     * Passe l'aperçu en exécution, une seule fois, puis traite ses éléments.
+     *
+     * @param array<string, mixed> $operation
+     * @param RetentionRule|null $rule null si la ligne du référentiel a changé : tout est écarté
+     * @param list<array<string, mixed>> $pending
+     */
+    private static function run(array $operation, ?RetentionRule $rule, array $pending, CitationScan $scan): string
+    {
+        global $DB;
+
+        $id = (int) $operation['id'];
         $DB->update(
             RetentionTables::DISPOSALS,
             ['status' => self::RUNNING, 'date_execution' => date('Y-m-d H:i:s')],
@@ -268,26 +325,83 @@ final class RetentionDisposal
         if ($DB->affectedRows() !== 1) {
             return __('This preview can no longer be confirmed: prepare a new one.', 'grcmanager');
         }
-
-        $pending = array_values(array_filter(
-            self::items($id),
-            static fn (array $item): bool => (string) $item['result'] === ''
-        ));
         $done = [];
-        foreach ($pending as $item) {
-            $result = $sameRule ? self::dispose($rule, $item) : 'rule_changed';
-            $DB->update(RetentionTables::DISPOSAL_ITEMS, ['result' => $result], ['id' => (int) $item['id']]);
-            if ($result === self::DONE) {
-                $done[] = (int) $item['items_id'];
+        $handled = 0;
+        $error = '';
+        $cause = '';
+        try {
+            foreach ($pending as $item) {
+                $result = $rule === null ? 'rule_changed' : self::dispose($rule, $item, $scan);
+                self::record($item, $result);
+                $handled++;
+                if ($result === self::DONE) {
+                    $done[] = (int) $item['items_id'];
+                }
             }
+            $DB->update(RetentionTables::DISPOSALS, ['status' => self::DONE], ['id' => $id]);
+        } catch (Throwable $e) {
+            $cause = $e::class;
+            // L'opération reste « en cours » sans verrou : son procès-verbal la dit interrompue.
+            $error = __(
+                'The operation was interrupted: its report lists the items that were not handled.',
+                'grcmanager'
+            );
         }
-        $DB->update(RetentionTables::DISPOSALS, ['status' => self::DONE], ['id' => $id]);
+        $ruleId = (int) $operation['plugin_grcmanager_retentionrules_id'];
         AuditLog::record('retention_disposal', RetentionRule::class, $ruleId, 0, 'success', [
             'operation' => $id, 'action' => (string) $operation['action'], 'done' => $done,
-            'skipped'   => count($pending) - count($done),
+            'skipped'   => $handled - count($done), 'not_handled' => count($pending) - $handled,
+            'interrupted_by' => $cause,
         ]);
 
-        return '';
+        return $error;
+    }
+
+    /** @param array<string, mixed> $item */
+    private static function record(array $item, string $result): void
+    {
+        global $DB;
+
+        if (!$DB->update(RetentionTables::DISPOSAL_ITEMS, ['result' => $result], ['id' => (int) $item['id']])) {
+            throw new RuntimeException('result');
+        }
+    }
+
+    private static function lockName(int $id): string
+    {
+        return 'grcmanager_disposal_' . $id;
+    }
+
+    /**
+     * Opération restée « en cours » alors que plus aucune connexion n'y travaille (erreur, délai dépassé,
+     * arrêt du serveur). Elle ne reprend jamais : execute() n'accepte qu'un aperçu.
+     *
+     * @param array<string, mixed> $operation
+     */
+    private static function isInterrupted(array $operation): bool
+    {
+        global $DB;
+
+        $lock = self::lockName((int) $operation['id']);
+        if ($operation['status'] !== self::RUNNING || !$DB->getLock($lock)) {
+            return false;
+        }
+        // Relu sous le verrou : l'opération a pu se terminer depuis la lecture de $operation.
+        $status = $DB->request([
+            'SELECT' => ['status'], 'FROM' => RetentionTables::DISPOSALS, 'WHERE' => ['id' => (int) $operation['id']],
+        ])->current()['status'] ?? '';
+        $DB->releaseLock($lock);
+
+        return $status === self::RUNNING;
+    }
+
+    private static function unverifiedMessage(): string
+    {
+        return __(
+            'Nothing was erased: GRC Manager could not check everything that uses these items (list of tables, '
+                . 'columns or query unavailable). Try again later, or ask your administrator to check the database.',
+            'grcmanager'
+        );
     }
 
     /**
@@ -296,22 +410,28 @@ final class RetentionDisposal
      * @param array<string, mixed> $item
      * @return string DONE, ou la raison pour laquelle il est écarté
      */
-    private static function dispose(RetentionRule $rule, array $item): string
+    private static function dispose(RetentionRule $rule, array $item, CitationScan $scan): string
     {
         $itemtype = (string) $item['itemtype'];
         $id = (int) $item['items_id'];
         $startDate = RetentionDueItems::startOf($rule, $id);
-        $cited = isset(RetentionCitations::of($itemtype, [$id])[$id]);
+        try {
+            $cited = $scan->reasons($itemtype, [$id])[$id] ?? '';
+            $context = $scan->context($itemtype, [$id])[$id] ?? [];
+        } catch (CitationsUnavailableException) {
+            return 'unverified';
+        }
         $reason = self::obstacle($itemtype, $id, $cited, $startDate);
         if ($reason !== '') {
             return $reason;
         }
         if (
             $startDate !== (string) $item['start_date']
-            || !hash_equals((string) $item['state_hash'], self::stateOf($itemtype, $id))
+            || !hash_equals((string) $item['state_hash'], self::stateOf($itemtype, $id, $context))
         ) {
             return 'changed';
         }
+        self::record($item, self::STARTED);
         if ($itemtype === 'User') {
             $result = PersonalDataEraser::execute($id, (string) $item['fingerprint']);
 
@@ -325,16 +445,17 @@ final class RetentionDisposal
     /**
      * Raison qui empêche d'effacer un élément à l'instant présent, vide sinon.
      *
+     * @param string $cited raison de CitationScan::reasons(), vide si rien ne cite l'élément
      * @param string|null $startDate point de départ relu, null si l'élément n'est plus à échéance
      */
-    private static function obstacle(string $itemtype, int $id, bool $cited, ?string $startDate): string
+    private static function obstacle(string $itemtype, int $id, string $cited, ?string $startDate): string
     {
         $item = RetentionExceptions::readable($itemtype, $id);
 
         return match (true) {
             $item === null                                => 'not_found',
             RetentionExceptions::isActive($itemtype, $id) => 'exception',
-            $cited                                        => 'evidence',
+            $cited !== ''                                 => $cited,
             $item instanceof User                         => self::accountObstacle($item),
             !$item->can($id, DELETE)                      => 'no_right',
             default                                       => '',
@@ -364,11 +485,15 @@ final class RetentionDisposal
         return '';
     }
 
-    private static function stateOf(string $itemtype, int $id): string
+    /** @param array<string, int> $context ce qui mentionne l'élément : un lien ajouté depuis l'aperçu l'écarte */
+    private static function stateOf(string $itemtype, int $id, array $context): string
     {
         $item = RetentionExceptions::readable($itemtype, $id);
 
-        return $item === null ? '' : Rules::stateHash($item->fields, self::STATE_FIELDS[$itemtype]);
+        return $item === null ? '' : Rules::stateHash(
+            ['_context' => (string) json_encode($context)] + $item->fields,
+            [...self::STATE_FIELDS[$itemtype], '_context']
+        );
     }
 
     private static function dueDate(RetentionRule $rule, string $startDate): ?string
@@ -422,19 +547,39 @@ final class RetentionDisposal
      * Opération prête à afficher. Les noms ne sont lus que pour un aperçu, jamais enregistrés.
      *
      * @param array<string, mixed> $operation
+     * @param CitationScan|null $scan recherche des citations, remplacée seulement par les tests
      * @return array<string, mixed>
      */
-    public static function view(array $operation): array
+    public static function view(array $operation, ?CitationScan $scan = null): array
     {
         $preview = $operation['status'] === self::PREVIEW;
+        $interrupted = self::isInterrupted($operation);
+        $items = self::items((int) $operation['id']);
+        $context = [];
+        $warning = '';
+        if ($preview && $items !== []) {
+            try {
+                $context = ($scan ?? RetentionCitations::scan())->context(
+                    (string) $items[0]['itemtype'],
+                    array_map('intval', array_column($items, 'items_id'))
+                );
+            } catch (CitationsUnavailableException) {
+                $warning = self::unverifiedMessage();
+            }
+        }
         $rule = json_decode((string) $operation['rule_snapshot'], true);
         $rule = is_array($rule) ? $rule : [];
         $reasons = self::results();
         $rows = [];
         $counts = ['pending' => 0, 'done' => 0, 'skipped' => 0];
-        foreach (self::items((int) $operation['id']) as $item) {
+        foreach ($items as $item) {
             $result = (string) $item['result'];
-            $counts[$result === '' ? 'pending' : ($result === self::DONE ? 'done' : 'skipped')]++;
+            $result = $result === self::STARTED && !$interrupted ? '' : $result;
+            $counts[match ($result) {
+                '', self::STARTED => 'pending',
+                self::DONE        => 'done',
+                default           => 'skipped',
+            }]++;
             $object = $preview
                 ? RetentionExceptions::readable((string) $item['itemtype'], (int) $item['items_id']) : null;
             $rows[] = [
@@ -445,6 +590,10 @@ final class RetentionDisposal
                 'due'    => (string) Html::convDate($item['due_date']),
                 'result' => $result,
                 'label'  => $reasons[$result] ?? '',
+                'used'   => RetentionCitations::label(
+                    (string) $item['itemtype'],
+                    $context[(int) $item['items_id']] ?? []
+                ),
             ];
         }
 
@@ -452,7 +601,9 @@ final class RetentionDisposal
             'id'         => (int) $operation['id'],
             'status'     => (string) $operation['status'],
             'is_preview' => $preview,
-            'confirm'    => $preview && $counts['pending'] > 0
+            'interrupted' => $interrupted,
+            'warning'    => $warning,
+            'confirm'    => $preview && $warning === '' && $counts['pending'] > 0
                 && Rules::isPreviewValid((string) $operation['date_creation'], date('Y-m-d H:i:s')),
             'action'     => (string) $operation['action'],
             'rule_id'    => (int) $operation['plugin_grcmanager_retentionrules_id'],
@@ -471,7 +622,7 @@ final class RetentionDisposal
     /**
      * Procès-verbaux des entités de la session, les plus récents d'abord.
      *
-     * @return list<array{id: int, date: string, rule: string, action: string, author: string}>
+     * @return list<array{id: int, date: string, rule: string, action: string, author: string, interrupted: bool}>
      */
     public static function reports(int $limit = 20): array
     {
@@ -497,6 +648,7 @@ final class RetentionDisposal
                 'rule'   => (string) (is_array($rule) ? $rule['name'] ?? '' : ''),
                 'action' => (string) $row['action'],
                 'author' => (string) getUserName((int) $row['users_id']),
+                'interrupted' => self::isInterrupted($row),
             ];
         }
 
@@ -543,7 +695,17 @@ final class RetentionDisposal
         return [
             self::DONE     => __('Done', 'grcmanager'),
             'exception'    => __('Kept: a retention exception is in progress', 'grcmanager'),
-            'evidence'     => __('Kept: cited by a register, an approval, an incident or a data breach', 'grcmanager'),
+            CitationScan::EVIDENCE     => __(
+                'Kept: cited by a register, an approval, an incident or a data breach',
+                'grcmanager'
+            ),
+            CitationScan::OTHER_PLUGIN => __('Kept: used by another plugin', 'grcmanager'),
+            CitationScan::OPEN_ITIL    => __(
+                'Kept: attached to a ticket, a problem or a change that is not closed',
+                'grcmanager'
+            ),
+            'unverified'   => __('Kept: what uses this item could not be checked', 'grcmanager'),
+            self::STARTED  => __('Interrupted while being handled: check this item yourself', 'grcmanager'),
             'no_right'     => __('Kept: your profile or your entities do not allow this change', 'grcmanager'),
             'protected'    => __('Kept: your own account, or an account GLPI needs', 'grcmanager'),
             'directory'    => __('Kept: the account is still in the directory (LDAP)', 'grcmanager'),

@@ -31,13 +31,29 @@ rien n'est jamais automatique.
    **Anonymisation** pour des comptes désactivés.
 4. Dans la liste des données à échéance, cliquez sur **Préparer l'effacement de cette page (aperçu)**. L'aperçu
    montre ce qui sera traité et ce qui est gardé, avec la raison : exception en cours, élément cité par un
-   registre, une approbation, un incident ou une violation, compte encore présent dans l'annuaire.
+   registre, une approbation, un incident ou une violation, document utilisé par un autre plugin ou joint à un
+   ticket, un problème ou un changement qui n'est pas clos, compte encore présent dans l'annuaire. Sous chaque
+   document, l'aperçu dit à quoi il est encore joint (type et nombre) : contrat, matériel, base de connaissances.
 5. Vérifiez la liste, cochez la confirmation et validez dans l'heure. Seule cette liste est traitée ; un
    élément modifié entre-temps est écarté. Le procès-verbal reste dans la page, sans aucun nom.
+
+Pour un compte, l'aperçu nomme les autres plugins qui le mentionnent, mais GRC Manager ne peut pas savoir s'ils
+s'en servent comme preuve, par exemple la signature d'un bon de remise. Vérifiez ces comptes et exportez les
+documents signés avant de confirmer : le nom de la personne y sera perdu aussi.
+
+Si GRC Manager ne peut pas lire tout ce qui utilise un élément, rien n'est effacé et un message le dit. Une
+opération interrompue (panne, délai dépassé) est marquée **Interrompue** : son procès-verbal montre les éléments
+non traités. Elle ne reprend jamais ; préparez un nouvel aperçu.
 
 Les documents vont à la corbeille de GLPI, où ils restent récupérables tant que vous ne la videz pas.
 L'anonymisation d'un compte est définitive ; ses tickets et leurs statistiques restent. Les tickets
 eux-mêmes ne sont que listés.
+
+La mesure A.5.34 montre la part des échéances traitées dans les 90 jours. Ce délai est un choix de GRC Manager,
+pas une règle du RGPD, qui demande seulement de ne pas garder les données plus longtemps que nécessaire.
+
+Désinstaller le plugin supprime aussi les procès-verbaux. Avant de désinstaller, ouvrez chacun d'eux dans le
+cadre **Procès-verbaux d'effacement** et imprimez-le, ou enregistrez-le en PDF, avec votre navigateur.
 
 La liste elle-même ne change rien. Elle ne montre que les éléments que vous pouvez lire dans vos
 entités ; les tickets demandent le droit de voir tous les tickets. GLPI ne garde pas la date de

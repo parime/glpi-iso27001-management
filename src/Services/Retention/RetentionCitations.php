@@ -19,93 +19,103 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Retention;
 
-use GlpiPlugin\Grcmanager\Services\Privacy\RetentionDisposalRules as Rules;
+use Change;
+use CommonDBTM;
+use GlpiPlugin\Grcmanager\Services\Privacy\CitationScan;
+use Plugin;
+use Problem;
+use RuntimeException;
+use Ticket;
 
 /**
- * Issue #1907, lot 2 : éléments GLPI cités par les registres du plugin (preuve, approbation figée, incident,
- * violation), à ne jamais effacer. Toutes les tables du plugin sont lues : un futur registre est pris en
- * compte sans rien changer ici. En cas de doute, l'élément est gardé.
+ * Issue #1907, lot 2 : lecture dans GLPI de ce qui cite un élément, pour CitationScan. Toute lecture en échec
+ * lève une exception : dans le doute, rien n'est effacé.
  */
 final class RetentionCitations
 {
-    private const PREFIX = 'glpi_plugin_grcmanager_';
-
-    /** Objets d'assistance dont la citation protège aussi les documents joints. */
-    private const ITIL_TYPES = ['Ticket', 'Problem', 'Change'];
-
-    /**
-     * @param list<int> $ids
-     * @return array<int, true> éléments cités
-     */
-    public static function of(string $itemtype, array $ids): array
+    public static function scan(): CitationScan
     {
-        if ($ids === []) {
-            return [];
-        }
-
-        return self::citedByPlugin($itemtype, $ids)
-            + ($itemtype === 'Document' ? self::citedThroughLinks($ids) : []);
+        return new CitationScan(
+            self::tables(...),
+            self::columns(...),
+            self::select(...),
+            [
+                'Ticket'  => array_values(array_map('intval', Ticket::getClosedStatusArray())),
+                'Problem' => array_values(array_map('intval', Problem::getClosedStatusArray())),
+                'Change'  => array_values(array_map('intval', Change::getClosedStatusArray())),
+            ]
+        );
     }
 
     /**
-     * @param list<int> $ids
-     * @return array<int, true>
-     */
-    private static function citedByPlugin(string $itemtype, array $ids): array
-    {
-        global $DB;
-
-        $cited = [];
-        foreach ($DB->listTables('glpi\_plugin\_grcmanager\_%') as $row) {
-            $table = (string) ($row['TABLE_NAME'] ?? reset($row));
-            $columns = array_map('strval', array_keys($DB->listFields($table) ?: []));
-            foreach (Rules::citationColumns($itemtype, substr($table, strlen(self::PREFIX)), $columns) as $column) {
-                $where = [$column => $ids] + ($column === 'items_id' ? ['itemtype' => $itemtype] : []);
-                foreach (
-                    $DB->request([
-                        'SELECT' => [$column], 'DISTINCT' => true, 'FROM' => $table, 'WHERE' => $where,
-                    ]) as $hit
-                ) {
-                    $cited[(int) $hit[$column]] = true;
-                }
-            }
-        }
-
-        return $cited;
-    }
-
-    /**
-     * Documents joints à un objet du plugin, ou à un ticket, problème ou changement que le plugin cite.
+     * Phrase courte de l'aperçu : « Contrat (2), Ordinateur (1) » pour un document, noms des plugins pour un
+     * compte. Aucun objet n'est nommé : la personne n'a peut-être pas le droit de le lire.
      *
-     * @param list<int> $ids
-     * @return array<int, true>
+     * @param array<string, int> $counts CitationScan::context() d'un élément
      */
-    private static function citedThroughLinks(array $ids): array
+    public static function label(string $itemtype, array $counts): string
+    {
+        $labels = [];
+        foreach ($counts as $key => $count) {
+            $labels[] = $itemtype === 'Document'
+                ? sprintf('%s (%d)', self::typeName($key, $count), $count) : self::pluginName($key);
+        }
+
+        return implode(', ', $labels);
+    }
+
+    /** @return list<string> */
+    private static function tables(): array
     {
         global $DB;
 
-        $cited = [];
-        $links = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['documents_id', 'itemtype', 'items_id'],
-                'FROM'   => 'glpi_documents_items',
-                'WHERE'  => ['documents_id' => $ids],
-            ]) as $row
-        ) {
-            $itemtype = (string) $row['itemtype'];
-            if (stripos($itemtype, 'grcmanager') !== false) {
-                $cited[(int) $row['documents_id']] = true;
-            } elseif (in_array($itemtype, self::ITIL_TYPES, true)) {
-                $links[$itemtype][(int) $row['items_id']][] = (int) $row['documents_id'];
-            }
+        $rows = $DB->listTables('glpi\_plugin\_%');
+        if ($rows->isFailed()) {
+            throw new RuntimeException('tables');
         }
-        foreach ($links as $itemtype => $documents) {
-            foreach (array_keys(self::citedByPlugin($itemtype, array_keys($documents))) as $itemsId) {
-                $cited += array_fill_keys($documents[$itemsId] ?? [], true);
-            }
+        $tables = [];
+        foreach ($rows as $row) {
+            $tables[] = (string) ($row['TABLE_NAME'] ?? reset($row));
         }
 
-        return $cited;
+        return $tables;
+    }
+
+    /** @return list<string> */
+    private static function columns(string $table): array
+    {
+        global $DB;
+
+        return array_map('strval', array_keys($DB->listFields($table) ?: []));
+    }
+
+    /**
+     * @param list<string> $columns
+     * @param array<string, mixed> $where
+     * @return list<array<string, mixed>>
+     */
+    private static function select(string $table, array $columns, array $where): array
+    {
+        global $DB;
+
+        $rows = $DB->request(['SELECT' => $columns, 'DISTINCT' => true, 'FROM' => $table, 'WHERE' => $where]);
+        if ($rows->isFailed()) {
+            throw new RuntimeException($table);
+        }
+
+        return array_values(iterator_to_array($rows, false));
+    }
+
+    /** Type d'objet lisible ; son nom technique si son plugin n'est pas chargé. */
+    private static function typeName(string $itemtype, int $count): string
+    {
+        return is_subclass_of($itemtype, CommonDBTM::class) ? (string) $itemtype::getTypeName($count) : $itemtype;
+    }
+
+    private static function pluginName(string $directory): string
+    {
+        $plugin = new Plugin();
+
+        return $plugin->getFromDBByCrit(['directory' => $directory]) ? (string) $plugin->fields['name'] : $directory;
     }
 }

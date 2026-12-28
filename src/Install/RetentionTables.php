@@ -124,7 +124,7 @@ final class RetentionTables implements FeatureTables
             `due_date` date DEFAULT NULL,
             `state_hash` varchar(64) NOT NULL DEFAULT '' COMMENT 'Etat de l element a l apercu',
             `fingerprint` varchar(64) NOT NULL DEFAULT '' COMMENT 'Apercu de l anonymisation (#1824)',
-            `result` varchar(16) NOT NULL DEFAULT '' COMMENT 'Vide : a traiter, done, sinon raison',
+            `result` varchar(16) NOT NULL DEFAULT '' COMMENT 'Vide : a traiter, started, done, sinon raison',
             PRIMARY KEY (`id`),
             KEY `plugin_grcmanager_retentiondisposals_id` (`plugin_grcmanager_retentiondisposals_id`),
             KEY `item` (`itemtype`, `items_id`),

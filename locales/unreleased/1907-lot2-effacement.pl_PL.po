@@ -18,8 +18,8 @@ msgstr "Ustal i zatwierdź okresy w konfiguracji wtyczki, powiąż je z czynnoś
 msgid "Preview, then report, of a disposal of data past their retention period: documents moved to the trash, disabled accounts anonymized."
 msgstr "Podgląd, a następnie protokół usunięcia danych po upływie okresu przechowywania: dokumenty przeniesione do kosza, wyłączone konta zanonimizowane."
 
-msgid "Check each item, its due date and the items kept with the reason, then confirm within the hour. Only this exact list is handled: an item changed since the preview is left out. The report keeps the technical identifiers, never the names."
-msgstr "Sprawdź każdy element, jego termin oraz zachowane elementy wraz z powodem, a następnie potwierdź w ciągu godziny. Obsługiwana jest tylko ta dokładna lista: element zmieniony od czasu podglądu jest pomijany. Protokół zachowuje identyfikatory techniczne, nigdy nazwiska."
+msgid "Check each item, its due date and the items kept with the reason, then confirm within the hour. Only this exact list is handled: an item changed since the preview is left out. The report keeps the technical identifiers, never the names. The 90 days of the control measure are a choice of GRC Manager, not a rule of the GDPR. Uninstalling the plugin deletes the reports: print them or save them as PDF first."
+msgstr "Sprawdź każdy element, jego termin oraz zachowane elementy wraz z powodem, a następnie potwierdź w ciągu godziny. Obsługiwana jest tylko ta dokładna lista: element zmieniony od czasu podglądu jest pomijany. Protokół zachowuje identyfikatory techniczne, nigdy nazwiska. 90 dni w tym środku to wybór GRC Manager, a nie zasada RODO. Odinstalowanie wtyczki usuwa protokoły: najpierw je wydrukuj lub zapisz jako PDF."
 
 msgid "Dispose of data past their retention period (GDPR)"
 msgstr "Usuwanie danych po upływie okresu przechowywania (RODO)"
@@ -51,11 +51,29 @@ msgstr "Tego podglądu nie można już potwierdzić: przygotuj nowy."
 msgid "The disposal is disabled, or your profile does not have the right."
 msgstr "Usuwanie jest wyłączone lub Twój profil nie ma do niego prawa."
 
+msgid "The operation was interrupted: its report lists the items that were not handled."
+msgstr "Operacja została przerwana: jej protokół zawiera listę elementów, które nie zostały obsłużone."
+
+msgid "Nothing was erased: GRC Manager could not check everything that uses these items (list of tables, columns or query unavailable). Try again later, or ask your administrator to check the database."
+msgstr "Nic nie zostało usunięte: GRC Manager nie mógł sprawdzić wszystkiego, co używa tych elementów (lista tabel, kolumny lub zapytanie niedostępne). Spróbuj ponownie później lub poproś administratora o sprawdzenie bazy danych."
+
 msgid "Kept: a retention exception is in progress"
 msgstr "Zachowano: trwa wyjątek od okresu przechowywania"
 
 msgid "Kept: cited by a register, an approval, an incident or a data breach"
 msgstr "Zachowano: przywołane w rejestrze, zatwierdzeniu, incydencie lub naruszeniu danych"
+
+msgid "Kept: used by another plugin"
+msgstr "Zachowano: używane przez inną wtyczkę"
+
+msgid "Kept: attached to a ticket, a problem or a change that is not closed"
+msgstr "Zachowano: dołączone do zgłoszenia, problemu lub zmiany, które nie są zamknięte"
+
+msgid "Kept: what uses this item could not be checked"
+msgstr "Zachowano: nie udało się sprawdzić, co używa tego elementu"
+
+msgid "Interrupted while being handled: check this item yourself"
+msgstr "Przerwano w trakcie obsługi: sprawdź ten element samodzielnie"
 
 msgid "Kept: your profile or your entities do not allow this change"
 msgstr "Zachowano: Twój profil lub jednostki nie pozwalają na tę zmianę"
@@ -120,8 +138,20 @@ msgstr "Obsłużone: %d"
 msgid "Kept: %d"
 msgstr "Zachowane: %d"
 
-msgid "This operation is in progress or was interrupted: the items without a result were not recorded as handled. Prepare a new preview for them."
-msgstr "Ta operacja trwa lub została przerwana: elementy bez wyniku nie zostały zapisane jako obsłużone. Przygotuj dla nich nowy podgląd."
+msgid "This operation was interrupted before the end. The items marked as not handled in the list below were left as they were. It cannot be resumed: prepare a new preview for them."
+msgstr "Ta operacja została przerwana przed końcem. Elementy oznaczone na poniższej liście jako nieobsłużone pozostały bez zmian. Nie można jej wznowić: przygotuj dla nich nowy podgląd."
+
+msgid "This operation is in progress. Reload the page to see its result."
+msgstr "Ta operacja jest w toku. Odśwież stronę, aby zobaczyć wynik."
+
+msgid "GRC Manager cannot tell whether another plugin uses an account as proof, for example the signature of a handover form. Before confirming, check the accounts mentioned by other plugins and export the signed documents: the name of the person will be lost there too."
+msgstr "GRC Manager nie może stwierdzić, czy inna wtyczka używa konta jako dowodu, na przykład podpisu protokołu przekazania. Przed potwierdzeniem sprawdź konta wymienione przez inne wtyczki i wyeksportuj podpisane dokumenty: nazwisko osoby zostanie utracone także tam."
+
+msgid "Mentioned by other plugins: %s"
+msgstr "Wymienione przez inne wtyczki: %s"
+
+msgid "Still attached to: %s"
+msgstr "Nadal dołączone do: %s"
 
 msgid "Not handled"
 msgstr "Nieobsłużony"
@@ -158,3 +188,6 @@ msgstr "Protokoły usunięcia"
 
 msgid "Report no. %d"
 msgstr "Protokół nr %d"
+
+msgid "Interrupted"
+msgstr "Przerwana"

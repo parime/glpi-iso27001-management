@@ -98,6 +98,26 @@ final class RetentionDisposalRules
     }
 
     /**
+     * Colonnes d'une table de plugin qui désignent un élément : documents_id, users_id_approver..., ou un
+     * couple itemtype et items_id, avec le même préfixe ou suffixe.
+     *
+     * @param list<string> $columns
+     * @return list<string>
+     */
+    public static function referenceColumns(string $itemtype, array $columns): array
+    {
+        $key = [
+            'Document' => 'documents_id', 'User' => 'users_id', 'Ticket' => 'tickets_id',
+            'Problem'  => 'problems_id', 'Change' => 'changes_id',
+        ][$itemtype] ?? '';
+
+        return array_values(array_filter($columns, static fn (string $column): bool =>
+            ($key !== '' && preg_match('/(^|_)' . $key . '(_|$)/', $column) === 1)
+            || (str_contains($column, 'items_id')
+                && in_array(str_replace('items_id', 'itemtype', $column), $columns, true))));
+    }
+
+    /**
      * Colonnes d'une table du plugin qui citent un élément comme preuve. Documents et tickets : toute
      * citation compte. Comptes : seulement les approbations, décisions, versions figées, incidents et
      * violations, sinon aucun compte ne pourrait jamais être anonymisé.
@@ -111,14 +131,7 @@ final class RetentionDisposalRules
         if (in_array($table, self::TECHNICAL_TABLES, true)) {
             return [];
         }
-        $key = ['Document' => 'documents_id', 'User' => 'users_id', 'Ticket' => 'tickets_id'][$itemtype] ?? '';
-        $found = $key === '' ? [] : array_values(array_filter(
-            $columns,
-            static fn (string $column): bool => preg_match('/(^|_)' . $key . '(_|$)/', $column) === 1
-        ));
-        if (in_array('itemtype', $columns, true) && in_array('items_id', $columns, true)) {
-            $found[] = 'items_id';
-        }
+        $found = self::referenceColumns($itemtype, $columns);
         if ($itemtype !== 'User' || preg_match(self::EVIDENCE_TABLES, $table) === 1) {
             return $found;
         }

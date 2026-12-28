@@ -18,8 +18,8 @@ msgstr "Set and validate the periods in the plugin configuration, link them to t
 msgid "Preview, then report, of a disposal of data past their retention period: documents moved to the trash, disabled accounts anonymized."
 msgstr "Preview, then report, of a disposal of data past their retention period: documents moved to the trash, disabled accounts anonymized."
 
-msgid "Check each item, its due date and the items kept with the reason, then confirm within the hour. Only this exact list is handled: an item changed since the preview is left out. The report keeps the technical identifiers, never the names."
-msgstr "Check each item, its due date and the items kept with the reason, then confirm within the hour. Only this exact list is handled: an item changed since the preview is left out. The report keeps the technical identifiers, never the names."
+msgid "Check each item, its due date and the items kept with the reason, then confirm within the hour. Only this exact list is handled: an item changed since the preview is left out. The report keeps the technical identifiers, never the names. The 90 days of the control measure are a choice of GRC Manager, not a rule of the GDPR. Uninstalling the plugin deletes the reports: print them or save them as PDF first."
+msgstr "Check each item, its due date and the items kept with the reason, then confirm within the hour. Only this exact list is handled: an item changed since the preview is left out. The report keeps the technical identifiers, never the names. The 90 days of the control measure are a choice of GRC Manager, not a rule of the GDPR. Uninstalling the plugin deletes the reports: print them or save them as PDF first."
 
 msgid "Dispose of data past their retention period (GDPR)"
 msgstr "Dispose of data past their retention period (GDPR)"
@@ -51,11 +51,29 @@ msgstr "This preview can no longer be confirmed: prepare a new one."
 msgid "The disposal is disabled, or your profile does not have the right."
 msgstr "The disposal is disabled, or your profile does not have the right."
 
+msgid "The operation was interrupted: its report lists the items that were not handled."
+msgstr "The operation was interrupted: its report lists the items that were not handled."
+
+msgid "Nothing was erased: GRC Manager could not check everything that uses these items (list of tables, columns or query unavailable). Try again later, or ask your administrator to check the database."
+msgstr "Nothing was erased: GRC Manager could not check everything that uses these items (list of tables, columns or query unavailable). Try again later, or ask your administrator to check the database."
+
 msgid "Kept: a retention exception is in progress"
 msgstr "Kept: a retention exception is in progress"
 
 msgid "Kept: cited by a register, an approval, an incident or a data breach"
 msgstr "Kept: cited by a register, an approval, an incident or a data breach"
+
+msgid "Kept: used by another plugin"
+msgstr "Kept: used by another plugin"
+
+msgid "Kept: attached to a ticket, a problem or a change that is not closed"
+msgstr "Kept: attached to a ticket, a problem or a change that is not closed"
+
+msgid "Kept: what uses this item could not be checked"
+msgstr "Kept: what uses this item could not be checked"
+
+msgid "Interrupted while being handled: check this item yourself"
+msgstr "Interrupted while being handled: check this item yourself"
 
 msgid "Kept: your profile or your entities do not allow this change"
 msgstr "Kept: your profile or your entities do not allow this change"
@@ -120,8 +138,20 @@ msgstr "Handled: %d"
 msgid "Kept: %d"
 msgstr "Kept: %d"
 
-msgid "This operation is in progress or was interrupted: the items without a result were not recorded as handled. Prepare a new preview for them."
-msgstr "This operation is in progress or was interrupted: the items without a result were not recorded as handled. Prepare a new preview for them."
+msgid "This operation was interrupted before the end. The items marked as not handled in the list below were left as they were. It cannot be resumed: prepare a new preview for them."
+msgstr "This operation was interrupted before the end. The items marked as not handled in the list below were left as they were. It cannot be resumed: prepare a new preview for them."
+
+msgid "This operation is in progress. Reload the page to see its result."
+msgstr "This operation is in progress. Reload the page to see its result."
+
+msgid "GRC Manager cannot tell whether another plugin uses an account as proof, for example the signature of a handover form. Before confirming, check the accounts mentioned by other plugins and export the signed documents: the name of the person will be lost there too."
+msgstr "GRC Manager cannot tell whether another plugin uses an account as proof, for example the signature of a handover form. Before confirming, check the accounts mentioned by other plugins and export the signed documents: the name of the person will be lost there too."
+
+msgid "Mentioned by other plugins: %s"
+msgstr "Mentioned by other plugins: %s"
+
+msgid "Still attached to: %s"
+msgstr "Still attached to: %s"
 
 msgid "Not handled"
 msgstr "Not handled"
@@ -158,3 +188,6 @@ msgstr "Disposal reports"
 
 msgid "Report no. %d"
 msgstr "Report no. %d"
+
+msgid "Interrupted"
+msgstr "Interrupted"

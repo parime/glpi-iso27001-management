@@ -14,7 +14,12 @@ foreach (['report' => 'done', 'preview' => 'preview'] as $key => $status) {
     ]);
 }
 $DB->insert('glpi_documents', ['name' => $canary, 'entities_id' => 0]);
+$disposalDocument = (int) $DB->insertId();
+// Type d'objet inconnu : son nom technique est affiché dans l'aperçu.
+$DB->insert('glpi_documents_items', [
+    'documents_id' => $disposalDocument, 'itemtype' => 'Plugin' . $canary, 'items_id' => 1,
+]);
 $insert('retentiondisposals_items', [
     'plugin_grcmanager_retentiondisposals_id' => (int) $out['disposal_preview'],
-    'itemtype' => 'Document', 'items_id' => (int) $DB->insertId(), 'due_date' => '2016-01-05',
+    'itemtype' => 'Document', 'items_id' => $disposalDocument, 'due_date' => '2016-01-05',
 ]);

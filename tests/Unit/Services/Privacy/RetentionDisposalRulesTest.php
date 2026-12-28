@@ -90,6 +90,23 @@ final class RetentionDisposalRulesTest extends TestCase
         self::assertSame([], Rules::citationColumns('Problem', 'risks', ['users_id', 'documents_id']));
     }
 
+    public function testReferenceColumnsOfAnyPlugin(): void
+    {
+        $columns = [
+            'id', 'users_id', 'users_id_holder', 'documents_id', 'signed_documents_id', 'items_id', 'itemtype',
+            'items_id_target', 'itemtype_target', 'sourceitems_id', 'documents_ids',
+        ];
+        self::assertSame(
+            ['documents_id', 'signed_documents_id', 'items_id', 'items_id_target'],
+            Rules::referenceColumns('Document', $columns)
+        );
+        self::assertSame(
+            ['users_id', 'users_id_holder', 'items_id', 'items_id_target'],
+            Rules::referenceColumns('User', $columns)
+        );
+        self::assertSame(['changes_id'], Rules::referenceColumns('Change', ['changes_id', 'problems_id']));
+    }
+
     public function testAccountsAreProtectedByApprovalsIncidentsAndBreachesOnly(): void
     {
         foreach (

@@ -33,12 +33,20 @@
          <dt class="col-sm-3">{{ __('Launched by', 'grcmanager') }}</dt><dd class="col-sm-9">{{ o.author }}, {{ o.date }}</dd>
       </dl>
       <p>
-         {% if o.counts.pending > 0 %}<span class="badge bg-orange-subtle text-orange-emphasis me-1">{{ (o.is_preview ? __('To be handled: %d', 'grcmanager') : __('Not handled: %d', 'grcmanager'))|format(o.counts.pending) }}</span>{% endif %}
+         {% if o.counts.pending > 0 %}<span class="badge bg-orange-subtle text-orange-emphasis me-1">{{ (not o.interrupted ? __('To be handled: %d', 'grcmanager') : __('Not handled: %d', 'grcmanager'))|format(o.counts.pending) }}</span>{% endif %}
          {% if not o.is_preview %}<span class="badge bg-green-subtle text-green-emphasis me-1">{{ __('Handled: %d', 'grcmanager')|format(o.counts.done) }}</span>{% endif %}
          <span class="badge bg-blue-subtle text-blue-emphasis me-1">{{ __('Kept: %d', 'grcmanager')|format(o.counts.skipped) }}</span>
       </p>
-      {% if o.status == 'running' %}
-         <div class="alert alert-warning" role="alert"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('This operation is in progress or was interrupted: the items without a result were not recorded as handled. Prepare a new preview for them.', 'grcmanager') }}</div>
+      {% if o.interrupted %}
+         <div class="alert alert-danger" role="alert" id="grc-retention-interrupted"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('This operation was interrupted before the end. The items marked as not handled in the list below were left as they were. It cannot be resumed: prepare a new preview for them.', 'grcmanager') }}</div>
+      {% elseif o.status == 'running' %}
+         <div class="alert alert-info" role="status">{{ __('This operation is in progress. Reload the page to see its result.', 'grcmanager') }}</div>
+      {% endif %}
+      {% if o.warning %}
+         <div class="alert alert-danger" role="alert"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ o.warning }}</div>
+      {% endif %}
+      {% if o.is_preview and anonymize %}
+         <div class="alert alert-warning" role="note" id="grc-retention-other-plugins"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('GRC Manager cannot tell whether another plugin uses an account as proof, for example the signature of a handover form. Before confirming, check the accounts mentioned by other plugins and export the signed documents: the name of the person will be lost there too.', 'grcmanager') }}</div>
       {% endif %}
       <div class="table-responsive">
          <table class="table table-hover">
@@ -53,16 +61,18 @@
             <tbody>
                {% for row in o.rows %}
                   <tr>
-                     <td>{% if row.name %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ __('ID') }} {{ row.id }}{% endif %}</td>
+                     <td>{% if row.name %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ __('ID') }} {{ row.id }}{% endif %}{% if row.used %}<div class="text-secondary small">{{ (anonymize ? __('Mentioned by other plugins: %s', 'grcmanager') : __('Still attached to: %s', 'grcmanager'))|format(row.used) }}</div>{% endif %}</td>
                      <td>{{ row.start }}</td>
                      <td>{{ row.due }}</td>
                      <td>
                         {% if row.result == 'done' %}
                            <span class="badge bg-green-subtle text-green-emphasis">{{ row.label }}</span>
+                        {% elseif row.result == 'started' %}
+                           <span class="badge bg-orange-subtle text-orange-emphasis text-wrap text-start">{{ row.label }}</span>
                         {% elseif row.result %}
                            <span class="badge bg-blue-subtle text-blue-emphasis text-wrap text-start">{{ row.label }}</span>
                         {% else %}
-                           <span class="badge bg-orange-subtle text-orange-emphasis">{{ o.is_preview ? __('To be handled', 'grcmanager') : __('Not handled', 'grcmanager') }}</span>
+                           <span class="badge bg-orange-subtle text-orange-emphasis">{{ o.interrupted ? __('Not handled', 'grcmanager') : __('To be handled', 'grcmanager') }}</span>
                         {% endif %}
                      </td>
                   </tr>
