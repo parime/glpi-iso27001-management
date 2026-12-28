@@ -1,0 +1,37 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1902 : équation d'une référence normalisée, calculée ou validée : phrase simple, équation, R²,
+   nombre de mois, effet et plage de chaque variable, raisons de se méfier. Variable : model. #}
+{% if model.equation is defined %}
+   <p class="mb-1">{{ __('These variables explain %1$s %% of the changes in consumption over %2$d months.', 'grcmanager')|format(model.r2, model.months) }}</p>
+   <p class="mb-1"><code>{{ model.equation }}</code></p>
+   <p class="mb-2">
+      <span class="badge bg-blue-subtle text-blue-emphasis">{{ __('R²: %s %%', 'grcmanager')|format(model.r2) }}</span>
+      <span class="badge bg-blue-subtle text-blue-emphasis">{{ __('Months used: %d', 'grcmanager')|format(model.months) }}</span>
+      <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Probability of such a fit if the variables had no effect (p): %s', 'grcmanager')|format(model.model_p) }}</span>
+   </p>
+   <ul class="small mb-2">
+      {% for variable in model.variables %}
+         <li>{{ __('%1$s: %2$s kWh for each extra unit (%3$s), p: %4$s, observed from %5$s to %6$s', 'grcmanager')|format(variable.name, variable.effect, variable.unit ?: '-', variable.p, variable.min, variable.max) }}</li>
+      {% endfor %}
+   </ul>
+{% endif %}
+{% if model.reasons is not empty %}
+   <ul class="mb-2">
+      {% for reason in model.reasons %}
+         <li>{{ reason }}</li>
+      {% endfor %}
+   </ul>
+{% endif %}

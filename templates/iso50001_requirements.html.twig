@@ -60,7 +60,9 @@
                   {% for row in clause.rows %}
                      <tr>
                         <td class="text-nowrap fw-semibold">{{ row.code }}</td>
-                        <td>{{ row.title }}</td>
+                        <td>{{ row.title }}
+                           {% if row.evidence %}<div class="small text-muted"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ row.evidence }}</div>{% endif %}
+                        </td>
                         <td>
                            {% if row.screen is not null %}
                               <a href="{{ row.screen.url }}"><i class="ti {{ row.screen.own ? 'ti-bolt' : 'ti-arrow-right' }} me-1" aria-hidden="true"></i>{{ row.screen.name }}</a>

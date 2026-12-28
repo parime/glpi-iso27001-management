@@ -1,0 +1,53 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1902 : courbes mesurée et attendue, avec echarts fourni par GLPI, comme la trajectoire d'un
+   risque. Variables : chart_id, chart (voir EnergyNormalisation::chart()). Le tableau qui suit donne
+   les mêmes chiffres aux lecteurs d'écran. #}
+<div id="{{ chart_id }}" style="height: 300px;" role="img" aria-label="{{ __('Measured and expected consumption, month by month', 'grcmanager') }}"
+     data-chart="{{ chart|json_encode }}"></div>
+<script>
+   (function () {
+      const node = document.getElementById('{{ chart_id }}');
+      if (!node) {
+         return;
+      }
+      const draw = function () {
+         const data = JSON.parse(node.dataset.chart);
+         const line = function (name, values, color, type) {
+            return {name: name, type: 'line', data: values, connectNulls: false, symbolSize: 6,
+               lineStyle: {type: type, width: 2}, itemStyle: {color: color}};
+         };
+         const expected = line(data.expected_label, data.expected, '#206bc4', 'dashed');
+         expected.markArea = {silent: true, itemStyle: {color: 'rgba(102, 115, 130, 0.12)'},
+            data: [[{name: data.baseline_label, xAxis: 0}, {xAxis: data.baseline_months - 1}]]};
+         window.echarts.init(node).setOption({
+            grid: {left: 80, right: 30, top: 30, bottom: 60},
+            legend: {bottom: 0},
+            tooltip: {trigger: 'axis'},
+            xAxis: {type: 'category', data: data.months},
+            yAxis: {type: 'value', name: 'kWh'},
+            series: [line(data.measured_label, data.measured, '#d9480f', 'solid'), expected]
+         });
+      };
+      if (typeof window.echarts === 'undefined') {
+         const script = document.createElement('script');
+         script.src = '{{ config('root_doc') }}/lib/echarts.min.js';
+         script.onload = draw;
+         document.head.appendChild(script);
+      } else {
+         draw();
+      }
+   })();
+</script>
