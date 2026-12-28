@@ -260,6 +260,11 @@ class Nonconformity extends NonconformityBase
         if ($adRuleId > 0) {
             AdSecurityAudit::attachFinding($adRuleId, $this);
         }
+        // Issue #1908 : écart enregistré depuis un contrôle de l'audit de Configuration GLPI Auto.
+        $cgaCheck = (string) ($this->input[CgaAuditEvidence::DRAFT_INPUT] ?? '');
+        if ($cgaCheck !== '') {
+            CgaAuditEvidence::attachFinding($cgaCheck, $this);
+        }
     }
 
     /** Issue #606 : constat purgé, les lignes de grille qui le citaient restent sans lien. */
@@ -271,6 +276,7 @@ class Nonconformity extends NonconformityBase
         PhysicalSecurityCheck::unlinkFinding($this->getID());
         MaturityAssessment::unlinkFinding($this->getID());
         AdSecurityAudit::unlinkFinding($this->getID());
+        CgaAuditEvidence::unlinkFinding((int) $this->getID());
         // Issue #1832 : plus suivie par les tableaux QRQC d'équipe.
         QrqcBoard::forgetNonconformity((int) $this->getID());
     }
@@ -854,6 +860,21 @@ class Nonconformity extends NonconformityBase
                 }
             }
         }
+        // Issue #1908 : « Proposer un écart » depuis un contrôle de l'audit de configuration de GLPI qui
+        // reste en échec : fiche pré-remplie, relue et enregistrée par l'utilisateur.
+        $cgaDraft = null;
+        if ($this->isNewItem() && (string) ($options[CgaAuditEvidence::DRAFT_PARAM] ?? '') !== '') {
+            $cgaDraft = CgaAuditEvidence::findingDraft((string) $options[CgaAuditEvidence::DRAFT_PARAM]);
+            if ($cgaDraft !== null) {
+                $preset = [
+                    'entities_id', 'is_recursive', 'requirement_reference', 'title', 'description', 'finding_type',
+                    'severity',
+                ];
+                foreach ($preset as $field) {
+                    $this->fields[$field] = $cgaDraft[$field];
+                }
+            }
+        }
 
         $auditTitles = [0 => Dropdown::EMPTY_VALUE];
         // Issue #536 : audits des entités de la session seulement.
@@ -913,6 +934,8 @@ class Nonconformity extends NonconformityBase
             'maturity_lines'  => $this->isNewItem() ? [] : MaturityAssessment::linesForFinding($this->getID()),
             // Issue #835 : action proposée depuis une règle de l'audit de sécurité de l'AD.
             'ad_audit_draft'  => $adAuditDraft,
+            // Issue #1908 : écart proposé depuis l'audit de configuration de GLPI.
+            'cga_audit_draft' => $cgaDraft,
             'physical_lines'  => $this->isNewItem() ? [] : PhysicalSecurityCheck::linesForFinding($this->getID()),
             'corrective_hint' => CapaRequirementService::isCapaMandatory($findingType)
                 ? __('Required to close or verify this non-conformity.', 'grcmanager')

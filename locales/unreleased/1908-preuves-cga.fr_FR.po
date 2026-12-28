@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A check without any control is not used as evidence."
+msgstr "Un contrôle sans aucune mesure ne sert pas de preuve."
+
+msgid "After that, the audit is shown as expired and no longer counts. It is renewed each time the audit page is opened, or by its periodic report."
+msgstr "Au-delà, l'audit est affiché comme expiré et ne compte plus. Il est renouvelé à chaque ouverture de la page d'audit, ou par son rapport périodique."
+
+msgid "An audit counts as evidence for (days)"
+msgstr "Durée pendant laquelle un audit compte comme preuve (jours)"
+
+msgid "Annex A controls covered by each check"
+msgstr "Mesures de l'Annexe A couvertes par chaque contrôle"
+
+msgid "Check failed"
+msgstr "En échec"
+
+msgid "Check not assessed"
+msgstr "Non évalué"
+
+msgid "Check of the GLPI configuration audit: %s"
+msgstr "Contrôle de l'audit de configuration de GLPI : %s"
+
+msgid "Check passed"
+msgstr "Réussi"
+
+msgid "Critical failure since the audit of %1$s, still present at the audit of %2$s."
+msgstr "Échec critique depuis l'audit du %1$s, toujours présent à l'audit du %2$s."
+
+msgid "Details and recommendation: audit page of the Configuration GLPI Auto plugin."
+msgstr "Détail et recommandation : page d'audit du plugin Configuration GLPI Auto."
+
+msgid "GLPI configuration audit (Configuration GLPI Auto)"
+msgstr "Audit de configuration de GLPI (Configuration GLPI Auto)"
+
+msgid "GLPI configuration: %s"
+msgstr "Configuration de GLPI : %s"
+
+msgid "Gap already open"
+msgstr "Écart déjà ouvert"
+
+msgid "Gap proposed from the GLPI configuration audit (%s): review and adapt each field, set an owner and a due date, then click \"Add\". Nothing is created before; once saved, the gap is shown on the controls concerned."
+msgstr "Écart proposé depuis l'audit de configuration de GLPI (%s) : relisez et adaptez chaque champ, choisissez un responsable et une échéance, puis cliquez sur « Ajouter ». Rien n'est créé avant ; une fois enregistré, l'écart est cité sur les mesures concernées."
+
+msgid "Hardening score of GLPI: %d%%"
+msgstr "Note de durcissement de GLPI : %d %%"
+
+msgid "Last audit: %s"
+msgstr "Dernier audit : %s"
+
+msgid "No Blueprint has been applied: there is nothing to compare GLPI with."
+msgstr "Aucun Blueprint n'a été appliqué : il n'y a rien à quoi comparer GLPI."
+
+msgid "No configuration audit has been recorded yet: open the audit page once to run it."
+msgstr "Aucun audit de configuration n'a encore été enregistré : ouvrez une fois la page d'audit pour le lancer."
+
+msgid "No configuration audit recorded"
+msgstr "Aucun audit de configuration enregistré"
+
+msgid "Nothing assessed for this control"
+msgstr "Rien d'évalué pour cette mesure"
+
+msgid "Open the configuration audit"
+msgstr "Ouvrir l'audit de configuration"
+
+msgid "Propose a gap"
+msgstr "Proposer un écart"
+
+msgid "Restore the default controls"
+msgstr "Rétablir les mesures par défaut"
+
+msgid "Show the latest configuration audit as evidence on the controls"
+msgstr "Montrer le dernier audit de configuration comme preuve sur les mesures"
+
+msgid "The Configuration GLPI Auto plugin audits the settings of GLPI itself: passwords, two-factor authentication, privileged accounts, logging, drift from the applied Blueprint. Its latest audit is shown as evidence on the Annex A controls chosen below. GRC only reads it: nothing is changed in the other plugin and no gap is created without you."
+msgstr "Le plugin Configuration GLPI Auto audite les réglages de GLPI lui-même : mots de passe, double authentification, comptes à privilèges, journalisation, dérive par rapport au Blueprint appliqué. Son dernier audit est montré comme preuve sur les mesures de l'Annexe A choisies ci-dessous. GRC ne fait que le lire : rien n'est modifié dans l'autre plugin et aucun écart n'est créé sans vous."
+
+msgid "This evidence reveals the weaknesses of GLPI: it is only shown to profiles that can open the audit page (read access to the GLPI configuration and to Configuration GLPI Auto)."
+msgstr "Cette preuve révèle les faiblesses de GLPI : elle n'est montrée qu'aux profils qui peuvent ouvrir la page d'audit (lecture de la configuration de GLPI et de Configuration GLPI Auto)."
+
+msgid "since the audit of %s"
+msgstr "depuis l'audit du %s"
+
+msgid "This audit is more than %d day old: it no longer counts as evidence. Open the configuration audit to run it again, or enable its periodic report."
+msgid_plural "This audit is more than %d days old: it no longer counts as evidence. Open the configuration audit to run it again, or enable its periodic report."
+msgstr[0] "Cet audit a plus de %d jour : il ne compte plus comme preuve. Ouvrez l'audit de configuration pour le refaire, ou activez son rapport périodique."
+msgstr[1] "Cet audit a plus de %d jours : il ne compte plus comme preuve. Ouvrez l'audit de configuration pour le refaire, ou activez son rapport périodique."
