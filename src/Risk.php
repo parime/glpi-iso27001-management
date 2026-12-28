@@ -61,12 +61,12 @@ use User;
  */
 class Risk extends RiskBase
 {
-    /** Issue #1906 : objet créé depuis un signalement, jamais envoyé au canal d'équipe à sa création. */
-    public bool $channelRestricted = false;
-
     use RiskAssessmentTrait {
         getCategories as private traitCategories;
     }
+
+    /** Issue #1906 : objet créé depuis un signalement, jamais envoyé au canal d'équipe à sa création. */
+    public bool $channelRestricted = false;
 
     // Issue #1481 : droit de la rubrique « Risques » (repris du droit des registres sensibles).
     public const RIGHTNAME = SectionRights::RISK;

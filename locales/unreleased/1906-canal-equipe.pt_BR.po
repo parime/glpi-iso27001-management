@@ -66,8 +66,8 @@ msgstr "Canal da equipe"
 msgid "Team channel settings saved."
 msgstr "Configurações do canal da equipe salvas."
 
-msgid "Tell a team channel (Microsoft Teams, for example) that something needs attention, by an e-mail to the address of that channel. The message only gives the event, the type, the identifier, the level or status and the link: everyone opens the record in GLPI with their own rights."
-msgstr "Avisar um canal da equipe (Microsoft Teams, por exemplo) de que algo requer atenção, por um e-mail para o endereço desse canal. A mensagem informa apenas o evento, o tipo, o identificador, o nível ou status e o link: cada pessoa abre o registro no GLPI com seus próprios direitos."
+msgid "Tell a team channel (Microsoft Teams, for example) that something needs attention, by an e-mail to the address of that channel. The message only gives the event, the type, the identifier, the level or status and the link."
+msgstr "Avisar um canal da equipe (Microsoft Teams, por exemplo) de que algo requer atenção, por um e-mail para o endereço desse canal. A mensagem informa apenas o evento, o tipo, o identificador, o nível ou status e o link."
 
 msgid "The details stay in GLPI: open the link and sign in to read them with your own rights."
 msgstr "Os detalhes ficam no GLPI: abra o link e faça login para lê-los com seus próprios direitos."
