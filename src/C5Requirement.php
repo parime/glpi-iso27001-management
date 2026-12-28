@@ -448,11 +448,7 @@ class C5Requirement extends C5RequirementBase
             __('Sub-criteria', 'grcmanager'),
             __('Theme', 'grcmanager'),
             __('Title', 'grcmanager'),
-            __('Applicability', 'grcmanager'),
-            __('Justification', 'grcmanager'),
-            __('Implementation status', 'grcmanager'),
-            __('Owner', 'grcmanager'),
-            __('Due date', 'grcmanager'),
+            ...self::trackingHeaders(),
             __('Notes', 'grcmanager'),
             __('Documents', 'grcmanager'),
             'ISO 27001',
@@ -471,11 +467,7 @@ class C5Requirement extends C5RequirementBase
                 implode(', ', Catalog::subcriteria($line['code'])),
                 $domain . '. ' . Catalog::domainTitle($domain),
                 $line['title'],
-                $line['applicability_label'],
-                $line['justification'],
-                $line['status_label'],
-                $line['owner'],
-                $line['due_date'],
+                ...self::trackingCells($line, $row),
                 (string) ($row['comment'] ?? ''),
                 (string) $line['documents'],
                 implode(', ', Catalog::annexAFor($line['code'])),
@@ -490,53 +482,21 @@ class C5Requirement extends C5RequirementBase
     /** Déclaration d'applicabilité en PDF (HTML pour PdfRenderer). */
     public static function reportHtml(int $entityId): string
     {
-        $dashboard = self::dashboard($entityId);
-
-        return TemplateRenderer::getInstance()->render('@grcmanager/pdf/c5_report.html.twig', $dashboard + [
-            'report_title'       => __('BSI C5:2026 statement of applicability', 'grcmanager'),
-            'generated_at_label' => sprintf(
-                __('Generated on %s', 'grcmanager'),
-                \Html::convDateTime(date('Y-m-d H:i:s'))
-            ),
-            'perimeter'          => $dashboard['entity'],
-        ] + self::sources());
+        return self::renderReport(
+            '@grcmanager/pdf/c5_report.html.twig',
+            $entityId,
+            __('BSI C5:2026 statement of applicability', 'grcmanager'),
+            self::sources()
+        );
     }
 
     // ------------------------------------------------------------------
     // Fiche
     // ------------------------------------------------------------------
 
-    public function rawSearchOptions()
+    protected static function codeSearchLabel(): string
     {
-        $table = self::getTable();
-        $tab = [['id' => 'common', 'name' => self::getTypeName(1)]];
-        $tab[] = [
-            'id' => 1, 'table' => $table, 'field' => 'code', 'name' => __('Criterion', 'grcmanager'),
-            'datatype' => 'itemlink', 'massiveaction' => false,
-        ];
-        $tab[] = ['id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number'];
-        $tab[] = [
-            'id' => 4, 'table' => 'glpi_users', 'field' => 'name', 'linkfield' => 'users_id',
-            'name' => __('Owner', 'grcmanager'), 'datatype' => 'dropdown', 'right' => 'all',
-        ];
-        $tab[] = [
-            'id' => 5, 'table' => $table, 'field' => 'due_date', 'name' => __('Due date', 'grcmanager'),
-            'datatype' => 'date',
-        ];
-        $tab[] = [
-            'id' => 6, 'table' => $table, 'field' => 'comment', 'name' => __('Notes', 'grcmanager'),
-            'datatype' => 'text',
-        ];
-        $tab[] = [
-            'id' => 7, 'table' => $table, 'field' => 'date_mod', 'name' => __('Last update', 'grcmanager'),
-            'datatype' => 'datetime', 'massiveaction' => false,
-        ];
-        $tab[] = [
-            'id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),
-            'datatype' => 'dropdown', 'massiveaction' => false,
-        ];
-
-        return $tab;
+        return __('Criterion', 'grcmanager');
     }
 
     public function showForm($ID, array $options = []): bool
