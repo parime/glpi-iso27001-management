@@ -260,8 +260,9 @@ final class TisaxRequirementTest extends GrcmanagerIntegrationTestCase
         $item->showForm($id);
         $html = (string) ob_get_clean();
         $this->assertStringContainsString('5.2.9', $html);
-        $this->assertStringContainsString('name="maturity"', $html);
-        $this->assertStringNotContainsString('name="answer"', $html);
+        // Guillemets simples ou doubles selon la version de GLPI.
+        $this->assertMatchesRegularExpression('/name=["\']maturity["\']/', $html);
+        $this->assertDoesNotMatchRegularExpression('/name=["\']answer["\']/', $html);
         $this->assertSame(2, substr_count($html, 'ti-shield-plus'), 'Besoins élevés et très élevés.');
 
         $evidence = TisaxRequirement::evidence('A.8.13');

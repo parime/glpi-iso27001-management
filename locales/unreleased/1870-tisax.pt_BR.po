@@ -92,6 +92,9 @@ msgstr "ISO 27001, cláusula %s"
 msgid "Implementation and reference documents"
 msgstr "Implementação e documentos de referência"
 
+msgid "Industries and products"
+msgstr "Setores e produtos"
+
 msgid "Modules"
 msgstr "Módulos"
 
@@ -174,3 +177,6 @@ msgstr "A autoavaliação pedida pelas montadoras e seus fornecedores: responda 
 
 msgid "VDA ISA questionnaire, published by the VDA and maintained by the ENX Association"
 msgstr "Questionário VDA ISA, publicado pela VDA e mantido pela ENX Association"
+
+msgid "Your answer"
+msgstr "Sua resposta"

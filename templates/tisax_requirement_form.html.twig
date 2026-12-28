@@ -33,7 +33,7 @@
    {% if uses_maturity %}
       {{ fields.dropdownArrayField('maturity', item.fields['maturity'], maturities, __('Maturity level', 'grcmanager')) }}
    {% else %}
-      {{ fields.dropdownArrayField('answer', item.fields['answer'], answers, __('Answer', 'grcmanager')) }}
+      {{ fields.dropdownArrayField('answer', item.fields['answer'], answers, __('Your answer', 'grcmanager')) }}
    {% endif %}
    {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
       'full_width': true,

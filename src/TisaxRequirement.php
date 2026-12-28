@@ -507,7 +507,7 @@ class TisaxRequirement extends TisaxRequirementBase
             __('Title', 'grcmanager'),
             __('Applicability', 'grcmanager'),
             __('Justification', 'grcmanager'),
-            __('Answer', 'grcmanager'),
+            __('Your answer', 'grcmanager'),
             __('Target level', 'grcmanager'),
             __('Extra requirements', 'grcmanager'),
             __('Implementation and reference documents', 'grcmanager'),

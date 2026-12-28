@@ -19,7 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Feature;
 
-use GlpiPlugin\Grcmanager\FrameworkAssessment;
+use GlpiPlugin\Grcmanager\CraProduct;
 use GlpiPlugin\Grcmanager\Referentials;
 use GlpiPlugin\Grcmanager\TisaxRequirement;
 
@@ -39,7 +39,9 @@ final class TisaxFeature implements
         return [
             Referentials::class => [
                 TisaxRequirement::class => [
-                    'after'            => FrameworkAssessment::class,
+                    'after'            => CraProduct::class,
+                    'tab_group'        => CraProductFeature::industryGroup()['label'],
+                    'tab_group_icon'   => CraProductFeature::industryGroup()['icon'],
                     'card_title'       => TisaxRequirement::getTypeName(2),
                     'card_description' => __(
                         'The self-assessment asked by car manufacturers and their suppliers: answer each '

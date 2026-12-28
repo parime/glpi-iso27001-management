@@ -10,7 +10,7 @@ questionnaire, to be downloaded from the ENX website.
    assessment level requested by your customer and the modules (information security, prototype
    protection, personal data protection), then **Save**. A sub-entity without a choice follows its
    parent.
-3. Open **Regulations > TISAX**. For each question choose your level, from 0 to 5, then **Save all
+3. Open **Regulations > TISAX** (**Industries and products** tab). For each question choose your level, from 0 to 5, then **Save all
    the answers**. The level to reach is 3 everywhere, whatever the assessment level; the assessment
    level changes the extra requirements, shown under the question.
 4. Click the number of a question to describe what is in place, name an owner, set a due date and

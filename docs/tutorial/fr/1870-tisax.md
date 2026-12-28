@@ -10,7 +10,7 @@ questionnaire officiel, à télécharger sur le site de l'ENX.
    concernée, le niveau d'évaluation demandé par votre client et les modules (sécurité de
    l'information, protection des prototypes, protection des données personnelles), puis
    **Sauvegarder**. Une sous-entité sans choix suit sa parente.
-3. Ouvrez **Réglementations > TISAX**. Pour chaque question, choisissez votre niveau, de 0 à 5, puis
+3. Ouvrez **Réglementations > TISAX** (onglet **Filières et produits**). Pour chaque question, choisissez votre niveau, de 0 à 5, puis
    **Enregistrer toutes les réponses**. Le niveau à atteindre est 3 partout, quel que soit le niveau
    d'évaluation ; celui-ci change les exigences supplémentaires, signalées sous la question.
 4. Cliquez sur le numéro d'une question pour décrire ce qui est en place, nommer un responsable, fixer

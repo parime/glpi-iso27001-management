@@ -92,6 +92,9 @@ msgstr "ISO 27001, punto %s"
 msgid "Implementation and reference documents"
 msgstr "Attuazione e documenti di riferimento"
 
+msgid "Industries and products"
+msgstr "Settori e prodotti"
+
 msgid "Modules"
 msgstr "Moduli"
 
@@ -174,3 +177,6 @@ msgstr "L'autovalutazione richiesta dai costruttori automobilistici e dai loro f
 
 msgid "VDA ISA questionnaire, published by the VDA and maintained by the ENX Association"
 msgstr "Questionario VDA ISA, pubblicato dal VDA e mantenuto da ENX Association"
+
+msgid "Your answer"
+msgstr "La vostra risposta"
