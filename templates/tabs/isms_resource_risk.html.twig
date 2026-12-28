@@ -1,0 +1,90 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1865 : onglet « Ressources » d'un risque : coût, charge, exercice et financement de chaque
+   action de son plan de traitement. Sans le droit « Budget du SMSI », les montants ne sont pas rendus. #}
+<div class="card mb-3" id="grc-resource-risk">
+  <div class="card-body">
+    <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('What each treatment action needs. The planned cost is the same as in the "Financial estimate" tab. An action counts in the budget year of its due date, unless you choose another one.', 'grcmanager') }}
+      {% if page_url %}<a href="{{ page_url }}">{{ __('ISMS resources', 'grcmanager') }}</a>{% endif %}
+    </p>
+    {% if not can_amounts %}<div class="alert alert-info"><i class="ti ti-lock me-1"></i>{{ __('The amounts are only shown to people with the "ISMS budget" right.', 'grcmanager') }}</div>{% endif %}
+    {% if rows is empty %}
+      <p class="text-muted mb-0">
+        {% if plan_relevant %}{{ __('No treatment action yet: add them in the treatment plan of the main tab, then give their cost here.', 'grcmanager') }}
+        {% else %}{{ __('No treatment plan for this risk: the treatment decision is not "mitigate" or "transfer".', 'grcmanager') }}{% endif %}
+      </p>
+    {% else %}
+      <form method="post" action="{{ form_action }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+        <input type="hidden" name="itemtype" value="risk">
+        <input type="hidden" name="items_id" value="{{ items_id }}">
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter">
+            <thead><tr>
+              <th>{{ __('Action', 'grcmanager') }}</th>
+              <th>{{ __('Status', 'grcmanager') }}</th>
+              {% if can_amounts %}
+                <th>{{ __('Planned cost', 'grcmanager') }} ({{ currency }})</th>
+                <th>{{ __('Actual cost', 'grcmanager') }} ({{ currency }})</th>
+              {% endif %}
+              <th>{{ __('Effort (days)', 'grcmanager') }}</th>
+              <th>{{ __('Budget year', 'grcmanager') }}</th>
+              <th>{{ __('Funding granted', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+              {% for row in rows %}
+                {% set name = 'resource[' ~ row.id ~ ']' %}
+                <tr>
+                  <td>{{ row.description }}{% if row.project %} <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-layout-kanban me-1"></i>{{ _n('Project', 'Projects', 1) }}</span>{% endif %}</td>
+                  <td>{% include '@grcmanager/_badge.html.twig' with row.status only %}</td>
+                  {% if can_amounts %}
+                    <td><input type="number" min="0" step="0.01" class="form-control form-control-sm" name="{{ name }}[planned]" value="{{ row.planned }}" aria-label="{{ __('Planned cost', 'grcmanager') }} - {{ row.description }}" {{ can_edit ? '' : 'disabled' }}></td>
+                    <td>
+                      {% if row.project %}
+                        {{ row.actual_text ?: '-' }}
+                        <div class="small text-muted">{% if row.project_url %}<a href="{{ row.project_url }}">{{ __('Costs of the GLPI project', 'grcmanager') }}</a>{% else %}{{ __('Costs of the GLPI project', 'grcmanager') }}{% endif %}</div>
+                      {% else %}
+                        <input type="number" min="0" step="0.01" class="form-control form-control-sm" name="{{ name }}[actual]" value="{{ row.actual }}" aria-label="{{ __('Actual cost', 'grcmanager') }} - {{ row.description }}" {{ can_edit ? '' : 'disabled' }}>
+                      {% endif %}
+                    </td>
+                  {% endif %}
+                  <td><input type="number" min="0" step="0.5" class="form-control form-control-sm" name="{{ name }}[effort]" value="{{ row.effort }}" aria-label="{{ __('Effort (days)', 'grcmanager') }} - {{ row.description }}" {{ can_edit ? '' : 'disabled' }}></td>
+                  <td>
+                    <select class="form-select form-select-sm" style="min-width: 13rem" name="{{ name }}[year]" aria-label="{{ __('Budget year', 'grcmanager') }} - {{ row.description }}" {{ can_edit ? '' : 'disabled' }}>
+                      <option value="">{{ row.due_year ? __('By due date (%s)', 'grcmanager')|format(years[row.due_year] ?? row.due_year) : __('By due date (none)', 'grcmanager') }}</option>
+                      {% for value, label in years %}<option value="{{ value }}" {{ value == row.year ? 'selected' }}>{{ label }}</option>{% endfor %}
+                      {% if row.year and years[row.year] is not defined %}<option value="{{ row.year }}" selected>{{ row.year }}</option>{% endif %}
+                    </select>
+                  </td>
+                  <td>
+                    <div class="form-check mb-0">
+                      <input type="checkbox" class="form-check-input" name="{{ name }}[funded]" value="1" aria-label="{{ __('Funding granted', 'grcmanager') }} - {{ row.description }}" {{ row.funded ? 'checked' }} {{ can_edit ? '' : 'disabled' }}>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot><tr class="fw-bold">
+              <td colspan="2">{{ __('Total') }}</td>
+              {% if can_amounts %}<td>{{ total_planned }}</td><td>{{ total_spent }}</td>{% endif %}
+              <td>{{ total_effort }}</td><td colspan="2"></td>
+            </tr></tfoot>
+          </table>
+        </div>
+        {% if can_edit %}<button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>{% endif %}
+      </form>
+    {% endif %}
+  </div>
+</div>

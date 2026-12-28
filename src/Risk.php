@@ -1641,6 +1641,11 @@ class Risk extends RiskBase
         // existe déjà pour ITEMS_LINK_TABLE ci-dessus, le coût marginal d'un second $DB->delete()
         // est nul, et une action de traitement orpheline ne serait, elle, plus jamais visible ni
         // supprimable (aucun menu, aucun écran de recherche propre à cet itemtype).
+        // Issue #1865 : ni les ressources (coût réel, charge, financement) saisies sur ces actions.
+        IsmsResourceTab::forget(RiskTreatmentAction::class, array_map(
+            'intval',
+            array_column(RiskTreatmentAction::getActionsForRisk((int) $this->fields['id']), 'id')
+        ));
         $DB->delete(
             RiskTreatmentAction::getTable(),
             ['plugin_grcmanager_risks_id' => $this->fields['id']]
