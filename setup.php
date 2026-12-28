@@ -490,6 +490,11 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTreatmentItem::class, [
         'addtabon' => ['Project', \GlpiPlugin\Grcmanager\Policy::class],
     ]);
+    // Issue #1869 : onglet « Veille réglementaire » d'une obligation ; pièces d'une évolution réglementaire.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\RegulatoryChange::class, [
+        'addtabon' => [\GlpiPlugin\Grcmanager\ComplianceObligation::class],
+    ]);
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RegulatoryChange::class;
     // Issue #1868 : onglet « Sécurité » de la fiche Projet (mesure A.5.8).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\ProjectSecurity::class, ['addtabon' => ['Project']]);
 

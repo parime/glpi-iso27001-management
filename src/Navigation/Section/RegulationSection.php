@@ -82,6 +82,11 @@ final class RegulationSection extends AbstractSection
         );
     }
 
+    public static function todoSources(): array
+    {
+        return ['regulatory_qualification', 'regulatory_action'];
+    }
+
     public static function pages(): array
     {
         // Issue #1448 : registres nationaux de NIS2 repliés sous un onglet (barre de 7 onglets au plus,
@@ -89,7 +94,11 @@ final class RegulationSection extends AbstractSection
         $national = __('National implementation', 'grcmanager');
 
         return [
-            FrameworkAssessment::class,
+            // Issue #1869 : évaluation et correspondances sous un même onglet (barre de 7 onglets au plus).
+            FrameworkAssessment::class => [
+                'tab_group'      => FrameworkAssessment::getTypeName(),
+                'tab_group_icon' => FrameworkAssessment::getIcon(),
+            ],
             self::RECYF => [
                 'title'          => RecyfRequirement::getTypeName(2),
                 'page'           => '/plugins/grcmanager/front/recyfrequirement.php',

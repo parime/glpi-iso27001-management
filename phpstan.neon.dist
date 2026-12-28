@@ -64,6 +64,9 @@ parameters:
         - src/Services/Physical/TapaRules.php
         # Issue #1800 : format du fichier d'export des données et règle de la copie avant migration, PHP pur.
         - src/Services/DataBackup
+        # Issue #1869 : règles et lecture des flux de la veille réglementaire, PHP pur.
+        - src/Services/Regulatory/RegulatoryChangeRules.php
+        - src/Services/Regulatory/RegulatoryFeedRules.php
     excludePaths:
         # Issue #539 : lit les registres du plugin via le $DB global, Session et les classes
         # CommonDBTM du plugin, même raison que RiskMatrixConfig.php ci-dessous. MySpaceRules.php,

@@ -1,0 +1,130 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-iso27001-management
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1869 : fiche d'une évolution réglementaire : le texte, le résumé de la personne, la qualification
+   (applicable ou non), les obligations et référentiels concernés, la clôture. Voir
+   RegulatoryChange::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if not is_new %}
+      <div class="col-12 mb-3 d-flex flex-wrap align-items-center gap-2" id="grc-regulatory-state">
+         {{ status_badge_html|raw }}
+         {% if overdue %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Qualification overdue', 'grcmanager') }}</span>{% endif %}
+         {% if tasks_open > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('Open actions: %d', 'grcmanager')|format(tasks_open) }}</span>{% endif %}
+         {% if origin %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-rss me-1" aria-hidden="true"></i>{{ origin }}</span>{% endif %}
+         {% if link %}<a href="{{ link }}" target="_blank" rel="noopener noreferrer" class="small"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Open the official text', 'grcmanager') }}</a>{% endif %}
+      </div>
+   {% endif %}
+
+   <div class="col-12 mt-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-news me-1" aria-hidden="true"></i>{{ __('What changes', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.textField('name', item.fields['name'], __('Title', 'grcmanager'), {
+      'required': true,
+      'full_width': true,
+      'add_field_html': hints.hint(__('E.g. implementing act on incident reporting, national transposition of a directive, new guide of the authority.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('nature', item.fields['nature'] ?: 'other', natures, __('Kind of change', 'grcmanager')) }}
+   {{ fields.textField('authority', item.fields['authority'], __('Issued by', 'grcmanager')) }}
+   {{ fields.textField('reference', item.fields['reference'], __('Text concerned', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Number of the text and articles, e.g. Regulation (EU) 2016/679, article 33.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('url', item.fields['url'], __('Official link', 'grcmanager'), {
+      'type': 'url',
+      'add_field_html': hints.hint(__('Address of the text on the site of the authority. The text itself is not copied here.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('date_publication', item.fields['date_publication'], __('Publication date', 'grcmanager')) }}
+   {{ fields.dateField('date_application', item.fields['date_application'], __('Applies from', 'grcmanager')) }}
+   {{ fields.textareaField('summary', item.fields['summary'], __('Summary in your own words', 'grcmanager'), {'full_width': true}) }}
+
+   <div class="col-12 mt-3 mb-2">
+      <h4 class="mb-0"><i class="ti ti-zoom-question me-1" aria-hidden="true"></i>{{ __('Is it applicable to the organisation?', 'grcmanager') }}</h4>
+   </div>
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], _x('owner', 'Owner', 'grcmanager'), {
+      'right': 'all',
+      'add_field_html': hints.hint(__('The person who qualifies the change; it appears in their GRC space.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('Group', 'groups_id', item.fields['groups_id'], __('Responsible group', 'grcmanager'), {'entity': item.fields['entities_id']}) }}
+   {{ fields.dateField('date_qualify_by', item.fields['date_qualify_by'], __('To qualify before', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('frameworks', null, frameworks, __('Frameworks concerned', 'grcmanager'), {
+      'multiple': true,
+      'values': selected_frameworks,
+   }) }}
+   {% if can_view_obligations %}
+      {{ fields.dropdownArrayField('_obligations', null, obligations, __('Obligations concerned', 'grcmanager'), {
+         'multiple': true,
+         'values': selected_obligations,
+         'full_width': true,
+         'add_field_html': hints.hint(__('Obligations of the register to update. Their compliance status never changes by itself.', 'grcmanager')),
+      }) }}
+      {% if linked_obligations is not empty %}
+         <div class="col-12 mb-2 d-flex flex-wrap gap-2">
+            {% for obligation in linked_obligations %}<a href="{{ obligation.url }}"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ obligation.name }}</a>{% endfor %}
+         </div>
+      {% endif %}
+   {% endif %}
+   {{ fields.textareaField('impact', item.fields['impact'], __('Impact on the organisation', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required if applicable: what has to change, for whom, by when.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('reason', item.fields['reason'], __('Reason if not applicable', 'grcmanager'), {'full_width': true}) }}
+   {% if isms_changes is not null %}
+      {{ fields.dropdownArrayField(isms_change_fk, item.fields[isms_change_fk], isms_changes, __('Change to the management system (6.3)', 'grcmanager'), {
+         'add_field_html': hints.hint(__('Optional: the planned change that carries a major evolution.', 'grcmanager')),
+      }) }}
+      {% if isms_change is not null %}
+         <div class="col-12 mb-2"><a href="{{ isms_change.url }}"><i class="ti ti-arrows-exchange me-1" aria-hidden="true"></i>{{ isms_change.name }}</a></div>
+      {% endif %}
+   {% endif %}
+
+   {% if not is_new %}
+      <div class="col-12 mb-2" id="grc-regulatory-decision">
+         {% if qualification is not null %}
+            <p class="mb-2"><i class="ti ti-user-check me-1" aria-hidden="true"></i>{{ __('Qualified by %1$s on %2$s', 'grcmanager')|format(qualification.user, qualification.date) }}</p>
+         {% endif %}
+         {% if can_edit and status != 'closed' %}
+            <div class="d-flex flex-wrap gap-2">
+               {% if status != 'applicable' %}<button type="submit" name="qualify" value="applicable" class="btn btn-success"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Applicable', 'grcmanager') }}</button>{% endif %}
+               {% if status != 'not_applicable' %}<button type="submit" name="qualify" value="not_applicable" class="btn btn-outline-secondary"><i class="ti ti-circle-minus me-1" aria-hidden="true"></i>{{ _x('regulatory change', 'Not applicable', 'grcmanager') }}</button>{% endif %}
+            </div>
+            <div class="form-hint">{{ __('These buttons save the form and record your decision, with your name and the date.', 'grcmanager') }}</div>
+         {% endif %}
+      </div>
+
+      {% if status == 'applicable' or status == 'closed' %}
+         <div class="col-12 mt-3 mb-2">
+            <h4 class="mb-0"><i class="ti ti-flag-check me-1" aria-hidden="true"></i>{{ __('Actions and closure', 'grcmanager') }}</h4>
+         </div>
+         <div class="col-12 mb-2" id="grc-regulatory-closure">
+            <p class="mb-2">
+               {{ tasks_total == 0 ? __('No action yet.', 'grcmanager') : __('%1$d of %2$d still to do', 'grcmanager')|format(tasks_open, tasks_total) }}
+               <a href="{{ tasks_url }}" class="ms-1"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the actions', 'grcmanager') }}</a>
+            </p>
+            {% if status == 'closed' %}
+               <p class="mb-2">{{ __('Closed on %s', 'grcmanager')|format(date_closed) }}</p>
+               {% if item.fields['closing_comment'] %}<p class="mb-2">{{ item.fields['closing_comment']|nl2br }}</p>{% endif %}
+               {% if can_edit %}<button type="submit" name="reopen_change" value="1" class="btn btn-outline-secondary"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Reopen', 'grcmanager') }}</button>{% endif %}
+            {% elseif can_edit and tasks_open == 0 %}
+               <label class="form-label" for="grc-regulatory-closing-comment">{{ __('Closing comment', 'grcmanager') }}</label>
+               <textarea id="grc-regulatory-closing-comment" name="closing_comment" class="form-control mb-1" rows="2"></textarea>
+               <div class="form-hint mb-2">{{ __('Required without any action: why nothing had to be done.', 'grcmanager') }}</div>
+               <button type="submit" name="close_change" value="1" class="btn btn-success"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Close this change', 'grcmanager') }}</button>
+            {% endif %}
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}

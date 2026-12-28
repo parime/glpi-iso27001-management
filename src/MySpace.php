@@ -160,6 +160,9 @@ class MySpace extends CommonGLPI
             'training_renewal'     => [__('Training to renew', 'grcmanager'), 'ti-school'],
             'supplier_review'      => [__('Supplier risk to review', 'grcmanager'), 'ti-truck'],
             'obligation_review'    => [__('Obligation to review', 'grcmanager'), 'ti-scale'],
+            // Issue #1869 : veille réglementaire, évolutions à qualifier et actions qui en découlent.
+            'regulatory_qualification' => [__('Regulatory change to qualify', 'grcmanager'), 'ti-news'],
+            'regulatory_action'    => [RegulatoryChangeTask::getTypeName(1), 'ti-list-check'],
             'soa_approval'         => [__('SoA approval', 'grcmanager'), 'ti-signature'],
             'policy_approval'      => [__('Policy to approve', 'grcmanager'), 'ti-signature'],
             // Issue #885 : modifications de cotation de risque à valider.

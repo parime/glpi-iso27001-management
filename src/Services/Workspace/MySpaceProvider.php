@@ -43,6 +43,8 @@ use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\ProjectSecurityEvidence;
+use GlpiPlugin\Grcmanager\RegulatoryChange;
+use GlpiPlugin\Grcmanager\RegulatoryChangeTask;
 use GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement;
 use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 use GlpiPlugin\Grcmanager\Risk;
@@ -106,6 +108,7 @@ final class MySpaceProvider
             self::ratingApprovals($usersId),
             self::projectSignoffs($usersId),
             self::legitimateInterests($usersId),
+            self::regulatoryWatch($usersId),
             self::dataSubjectRequests($usersId),
             self::audits($usersId),
             self::evidenceRequests($usersId),
@@ -720,6 +723,40 @@ final class MySpaceProvider
                     (int) $row['current_step'],
                     (int) $row['total_steps']
                 )
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1869 : évolutions réglementaires à qualifier et actions ouvertes confiées à la personne.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function regulatoryWatch(int $usersId): array
+    {
+        $list = [];
+        foreach (RegulatoryChange::awaiting($usersId) as $row) {
+            // Sans échéance réglée, l'évolution reste à faire.
+            $list[] = self::candidate(
+                'regulatory_qualification',
+                $row['id'],
+                $row['name'],
+                $row['due'],
+                $row['url'],
+                true
+            );
+        }
+        foreach (RegulatoryChangeTask::awaiting($usersId) as $row) {
+            $list[] = self::candidate(
+                'regulatory_action',
+                $row['id'],
+                $row['name'],
+                $row['due'],
+                $row['url'],
+                true,
+                self::excerpt($row['change'])
             );
         }
 
