@@ -561,6 +561,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1255 : NIS2 Portugal (DL n.º 125/2025), déclinaison Portugal de NIS2, et son registre.
     'dl125'           => $isEnabled(FrameworkSelection::DL125_PT)
         ? \GlpiPlugin\Grcmanager\Dl125Requirement::referentialCard() : null,
+    // Issue #1870 : questions du VDA ISA (TISAX) et registre par entité.
+    'tisax'           => $isEnabled(FrameworkSelection::TISAX)
+        ? \GlpiPlugin\Grcmanager\TisaxRequirement::referentialCard() : null,
     // Issue #1809 : Cyber Resilience Act, échéances, exigences de l'Annexe I et registre des produits.
     'cra'             => $isEnabled(FrameworkSelection::CRA)
         ? \GlpiPlugin\Grcmanager\CraProduct::referentialCard() : null,

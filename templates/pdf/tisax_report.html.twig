@@ -1,0 +1,73 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1870 : auto-évaluation TISAX / VDA ISA d'une entité, avec l'applicabilité justifiée. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Entity', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ entity }}</td></tr>
+  <tr><td>{{ __('Assessment level', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ perimeter }}</td></tr>
+</table>
+
+<table class="grcmanager-pdf-table">
+  <thead>
+    <tr>
+      <th>{{ __('Module', 'grcmanager') }}</th>
+      <th>{{ __('Assessed questions', 'grcmanager') }}</th>
+      <th>{{ __('At the target level', 'grcmanager') }}</th>
+      <th>{{ __('Result (out of %d)', 'grcmanager')|format(target) }}</th>
+      <th>{{ __('Not applicable', 'grcmanager') }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for module in modules %}
+      <tr>
+        <td>{{ module.name }}</td>
+        <td>{{ module.summary.assessed }} / {{ module.summary.applicable }}</td>
+        <td>{{ module.summary.reached }} / {{ module.summary.applicable }}</td>
+        <td>{{ module.maturity and module.summary.score is not null ? module.summary.score : '-' }}</td>
+        <td>{{ module.summary.not_applicable }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% for chapter in chapters %}
+  <h2>{{ chapter.number }}. {{ chapter.name }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th style="width: 10%;">{{ __('Question', 'grcmanager') }}</th>
+        <th>{{ __('Title', 'grcmanager') }}</th>
+        <th style="width: 34%;">{{ __('Answer', 'grcmanager') }}</th>
+        <th style="width: 14%;">{{ __('Owner', 'grcmanager') }}</th>
+        <th style="width: 11%;">{{ __('Due date', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in chapter.lines %}
+        <tr>
+          <td><strong>{{ line.code }}</strong></td>
+          <td>{{ line.title }}</td>
+          <td>{% if line.applicable %}{{ line.value_label }}{% else %}{{ __('Not applicable', 'grcmanager') }}<br>{{ line.justification }}{% endif %}</td>
+          <td>{{ line.owner }}</td>
+          <td>{{ line.due_date }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+
+<p style="font-size: 8px; color: #6c757d;">{{ include('@grcmanager/_tisax_source.html.twig') }}</p>

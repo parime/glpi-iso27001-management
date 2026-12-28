@@ -1,0 +1,66 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1870 : fiche d'une question TISAX / VDA ISA. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set header_html %}
+      <div><strong>{{ code }}</strong> {{ title }}</div>
+      <div>{{ module_label }}, {{ chapter }}</div>
+      {% for need in needs %}<div><i class="ti ti-shield-plus me-1" aria-hidden="true"></i>{{ need }}</div>{% endfor %}
+      <div class="mt-1"><a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Read the full requirements in the official questionnaire', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a></div>
+   {% endset %}
+   {{ fields.htmlField('', header_html, __('Question', 'grcmanager'), {'full_width': true}) }}
+   {% if not in_scope %}
+      <div class="col-12"><div class="alert alert-warning">{{ __('The module of this question is not selected for this entity: the question is not part of its register. It is kept in case the module is selected again.', 'grcmanager') }}</div></div>
+   {% endif %}
+
+   {{ fields.dropdownArrayField('applicability', item.fields['applicability'] ?: 'yes', applicabilities, __('Applicability', 'grcmanager')) }}
+   {% if uses_maturity %}
+      {{ fields.dropdownArrayField('maturity', item.fields['maturity'], maturities, __('Maturity level', 'grcmanager')) }}
+   {% else %}
+      {{ fields.dropdownArrayField('answer', item.fields['answer'], answers, __('Answer', 'grcmanager')) }}
+   {% endif %}
+   {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required when the question is not applicable: explain why to the auditor.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Implementation and reference documents', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('How you meet the requirements, and where it is written. Attach the evidence in the Documents tab: it counts in the assessment by framework.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {'right': 'all'}) }}
+   {{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+
+   {% set mapping_html %}
+      {% for control in annex_a %}
+         {% if control.url %}<a class="me-2 text-decoration-underline" href="{{ control.url }}" title="{{ control.title }}">{{ control.code }}</a>{% else %}<span class="me-2" title="{{ control.title }}">{{ control.code }}</span>{% endif %}
+      {% endfor %}
+      {% for ref in clauses %}<span class="me-2">{{ __('ISO 27001, clause %s', 'grcmanager')|format(ref) }}</span>{% endfor %}
+      {% for ref in iso27701 %}<span class="me-2">ISO 27701 {{ ref }}</span>{% endfor %}
+      {% for ref in gdpr %}<span class="me-2">{{ __('GDPR art. %s', 'grcmanager')|format(ref) }}</span>{% endfor %}
+   {% endset %}
+   {% if annex_a is not empty or iso27701 is not empty or gdpr is not empty %}
+      {{ fields.htmlField('', mapping_html, __('Related references', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('Indicative mapping made by this project.', 'grcmanager')),
+      }) }}
+   {% endif %}
+
+   {% set back_html %}<a class="text-decoration-underline" href="{{ register_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the TISAX register', 'grcmanager') }}</a>{% endset %}
+   {{ fields.htmlField('', back_html, '', {'full_width': true}) }}
+{% endblock %}

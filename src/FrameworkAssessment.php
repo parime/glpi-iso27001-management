@@ -242,6 +242,18 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($dl125);
         }
 
+        // Issue #1870 : registre TISAX / VDA ISA, évalué sur ses propres questions.
+        $tisaxDocuments = self::documentValidities(TisaxRequirement::class);
+        $tisax = TisaxRequirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($tisaxDocuments[$id] ?? [], $today)
+        );
+        if ($tisax !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::TISAX]] = [
+                'key'   => FrameworkSelection::TISAX,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($tisax);
+        }
+
         // Issue #1809 : Cyber Resilience Act, exigences de l'Annexe I évaluées pour chaque produit.
         $cra = self::craMeasures();
         if ($cra !== null) {
@@ -566,6 +578,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::DL125_PT) {
             return Dl125Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::TISAX) {
+            return TisaxRequirement::getSearchURL();
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();

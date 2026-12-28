@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1$d of %2$d at the target level"
+msgstr "%1$d sur %2$d au niveau visé"
+
+msgid "%d answer updated."
+msgid_plural "%d answers updated."
+msgstr[0] "%d réponse mise à jour."
+msgstr[1] "%d réponses mises à jour."
+
+msgid "0: nothing in place, or it does not work"
+msgstr "0 : rien en place, ou cela ne fonctionne pas"
+
+msgid "1: done, but informally"
+msgstr "1 : fait, mais sans formalisme"
+
+msgid "2: documented and followed"
+msgstr "2 : documenté et suivi"
+
+msgid "3: standard practice, proven over time (target)"
+msgstr "3 : pratique courante, éprouvée dans la durée (visé)"
+
+msgid "4: measured with indicators"
+msgstr "4 : mesuré par des indicateurs"
+
+msgid "5: continuously improved"
+msgstr "5 : amélioré en continu"
+
+msgid "A justification is required when a question is not applicable."
+msgstr "Une justification est obligatoire quand une question n'est pas applicable."
+
+msgid "AL 1: self-assessment only"
+msgstr "AL 1 : auto-évaluation seulement"
+
+msgid "AL 2: high protection needs"
+msgstr "AL 2 : besoins de protection élevés"
+
+msgid "AL 3: very high protection needs"
+msgstr "AL 3 : besoins de protection très élevés"
+
+msgid "Answer to question %s"
+msgstr "Réponse à la question %s"
+
+msgid "Assessed questions"
+msgstr "Questions évaluées"
+
+msgid "Assessment level"
+msgstr "Niveau d'évaluation"
+
+msgid "At the target level"
+msgstr "Au niveau visé"
+
+msgid "Automotive industry (VDA ISA questionnaire of the TISAX assessments): a register with one record per question, for the GLPI entities and modules chosen below. Disabled by default."
+msgstr "Filière automobile (questionnaire VDA ISA des évaluations TISAX) : un registre avec une fiche par question, pour les entités GLPI et les modules choisis plus bas. Désactivé par défaut."
+
+msgid "Back to the TISAX register"
+msgstr "Retour au registre TISAX"
+
+msgid "Chapter"
+msgstr "Chapitre"
+
+msgid "Choose the entities and modules"
+msgstr "Choisir les entités et les modules"
+
+msgid "Compliant or not"
+msgstr "Conforme ou non"
+
+msgid "Extra requirements"
+msgstr "Exigences supplémentaires"
+
+msgid "Extra requirements: high needs"
+msgstr "Exigences supplémentaires : besoins élevés"
+
+msgid "Extra requirements: very high needs"
+msgstr "Exigences supplémentaires : besoins très élevés"
+
+msgid "Follows the self-assessment of the VDA ISA questionnaire, on which TISAX assessments in the automotive industry are based: your level for each question, the gaps to the target level and the result of each module."
+msgstr "Suit l'auto-évaluation du questionnaire VDA ISA, sur lequel reposent les évaluations TISAX de la filière automobile : votre niveau pour chaque question, les écarts avec le niveau visé et le résultat de chaque module."
+
+msgid "For each GLPI entity that must answer the questionnaire, choose the assessment level requested by your customer and the modules concerned. Its register is created right away; sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered."
+msgstr "Pour chaque entité GLPI qui doit répondre au questionnaire, choisissez le niveau d'évaluation demandé par votre client et les modules concernés. Son registre est créé aussitôt ; les sous-entités sans choix suivent leur parente. Changer ou retirer un choix ne supprime jamais ce qui a été saisi."
+
+msgid "How you meet the requirements, and where it is written. Attach the evidence in the Documents tab: it counts in the assessment by framework."
+msgstr "Comment vous répondez aux exigences, et où c'est écrit. Joignez les preuves dans l'onglet Documents : elles comptent dans l'évaluation par référentiel."
+
+msgid "ISO 27001, clause %s"
+msgstr "ISO 27001, clause %s"
+
+msgid "Implementation and reference documents"
+msgstr "Mise en œuvre et documents de référence"
+
+msgid "Modules"
+msgstr "Modules"
+
+msgid "No entity has a TISAX register yet. In the plugin configuration, choose the assessment level and the modules of each entity concerned: its register is then created."
+msgstr "Aucune entité n'a encore de registre TISAX. Dans la configuration du plugin, choisissez le niveau d'évaluation et les modules de chaque entité concernée : son registre est alors créé."
+
+msgid "Not concerned (or follows its parent)"
+msgstr "Non concernée (ou suit sa parente)"
+
+msgid "Official questionnaire"
+msgstr "Questionnaire officiel"
+
+msgid "Open the TISAX register"
+msgstr "Ouvrir le registre TISAX"
+
+msgid "Open the official questionnaire next to this page: it holds the full requirements. Choose your level for each question and save. Click a number to name an owner, set a due date, attach the evidence or justify that the question does not apply."
+msgstr "Ouvrez le questionnaire officiel à côté de cette page : il contient les exigences complètes. Choisissez votre niveau pour chaque question et enregistrez. Cliquez sur un numéro pour nommer un responsable, fixer une échéance, joindre les preuves ou justifier que la question ne s'applique pas."
+
+msgid "Personal data protection always comes with information security. Without any module ticked, information security is used."
+msgstr "La protection des données personnelles va toujours avec la sécurité de l'information. Sans module coché, la sécurité de l'information est retenue."
+
+msgid "Prototype protection"
+msgstr "Protection des prototypes"
+
+msgid "Read the full requirements in the official questionnaire"
+msgstr "Lire les exigences complètes dans le questionnaire officiel"
+
+msgid "Required when the question is not applicable: explain why to the auditor."
+msgstr "Obligatoire quand la question n'est pas applicable : expliquez pourquoi à l'auditeur."
+
+msgid "Result (out of %d)"
+msgstr "Résultat (sur %d)"
+
+msgid "Result: average of your levels, each capped at %d as in the questionnaire, on the assessed questions only. Complete the assessment before relying on it: only an audit provider approved by ENX can deliver a TISAX result."
+msgstr "Résultat : moyenne de vos niveaux, chacun plafonné à %d comme dans le questionnaire, sur les seules questions évaluées. Terminez l'évaluation avant de vous y fier : seul un prestataire d'audit approuvé par l'ENX peut délivrer un résultat TISAX."
+
+msgid "Save all the answers"
+msgstr "Enregistrer toutes les réponses"
+
+msgid "Self-assessment of the automotive industry. The labels below only help you find a question: the requirements are in the official questionnaire. The links to ISO 27001, ISO 27701 and the GDPR are indicative."
+msgstr "Auto-évaluation de la filière automobile. Les libellés ci-dessous aident seulement à retrouver une question : les exigences sont dans le questionnaire officiel. Les liens avec ISO 27001, ISO 27701 et le RGPD sont indicatifs."
+
+msgid "Source: VDA ISA questionnaire %s, © ENX Association, published by the VDA. Only the question numbers are taken from it; the short labels and the mappings are written by this project, which is neither affiliated with nor approved by ENX or the VDA. Only the official questionnaire is authentic. TISAX is a registered trademark of the ENX Association."
+msgstr "Source : questionnaire VDA ISA %s, © ENX Association, publié par le VDA. Seuls les numéros des questions en sont repris ; les libellés courts et les correspondances sont écrits par ce projet, sans lien avec l'ENX ni le VDA et sans leur approbation. Seul le questionnaire officiel fait foi. TISAX est une marque déposée de l'ENX Association."
+
+msgid "TISAX participant handbook"
+msgstr "Manuel du participant TISAX"
+
+msgid "TISAX question"
+msgid_plural "TISAX questions"
+msgstr[0] "Question TISAX"
+msgstr[1] "Questions TISAX"
+
+msgid "TISAX register (VDA ISA %s)"
+msgstr "Registre TISAX (VDA ISA %s)"
+
+msgid "TISAX scope saved; %d question record(s) created."
+msgstr "Périmètre TISAX enregistré ; %d fiche(s) de question créée(s)."
+
+msgid "TISAX self-assessment (VDA ISA %s)"
+msgstr "Auto-évaluation TISAX (VDA ISA %s)"
+
+msgid "TISAX: VDA ISA questionnaire %s"
+msgstr "TISAX : questionnaire VDA ISA %s"
+
+msgid "TISAX: entities and modules"
+msgstr "TISAX : entités et modules"
+
+msgid "TISAX: questions at the target level (%)"
+msgstr "TISAX : questions au niveau visé (%)"
+
+msgid "The assessment level changes how the auditor checks and which extra requirements apply. The level to reach stays 3 for every question."
+msgstr "Le niveau d'évaluation change la méthode de vérification de l'auditeur et les exigences supplémentaires. Le niveau à atteindre reste 3 pour toutes les questions."
+
+msgid "The module of this question is not selected for this entity: the question is not part of its register. It is kept in case the module is selected again."
+msgstr "Le module de cette question n'est pas retenu pour cette entité : la question ne fait pas partie de son registre. Elle est gardée au cas où le module serait de nouveau choisi."
+
+msgid "The self-assessment asked by car manufacturers and their suppliers: answer each question, see the gaps and prepare the TISAX assessment."
+msgstr "L'auto-évaluation demandée par les constructeurs automobiles et leurs fournisseurs : répondez à chaque question, voyez les écarts et préparez l'évaluation TISAX."
+
+msgid "VDA ISA questionnaire, published by the VDA and maintained by the ENX Association"
+msgstr "Questionnaire VDA ISA, publié par le VDA et tenu à jour par l'ENX Association"

@@ -22,6 +22,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dl125_pt', true);
 // Issue #1809 : même chose pour les produits du Cyber Resilience Act (setup.d/1809-cra.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cra', true);
+// Issue #1870 : même chose pour le registre TISAX (setup.d/1870-tisax.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('tisax', true);
 // Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).
 \Config::setConfigurationValues('plugin:grcmanager', ['supplier_report_enabled' => 1]);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::reset();

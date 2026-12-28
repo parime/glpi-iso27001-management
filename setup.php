@@ -196,6 +196,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RecyfRequirement::class;
     // Issue #1255 : documents et preuves d'une exigence NIS2 Portugal (DL n.º 125/2025).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
+    // Issue #1870 : preuves d'une question TISAX / VDA ISA.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\TisaxRequirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #1809 : preuves d'un produit du Cyber Resilience Act (analyse de risque, tests, politique).

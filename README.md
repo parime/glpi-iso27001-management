@@ -530,6 +530,12 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   les articles 20 et 23 sont résumés. © Union européenne, https://eur-lex.europa.eu/ - réutilisation autorisée
   (décision 2011/833/UE de la Commission). Seule la version publiée au Journal officiel de l'UE
   fait foi. La correspondance avec l'Annexe A ISO 27001 est indicative et établie par ce projet.
+- **TISAX / VDA ISA** (référentiel facultatif) : questionnaire VDA ISA version 2027.1 du 30 septembre
+  2026, © ENX Association, publié par le VDA sous licence CC BY-ND 4.0
+  ([page officielle](https://enx.com/en-US/TISAX/ISA/)). Seuls les numéros des questions sont repris ;
+  les libellés courts et les correspondances (ISO 27001, ISO 27701, RGPD) sont écrits par ce projet,
+  sans lien avec l'ENX ni le VDA et sans leur approbation. Seul le questionnaire officiel fait foi.
+  TISAX est une marque déposée de l'ENX Association.
 - **NIS2 Portugal** (déclinaison facultative) : Decreto-Lei n.º 125/2025 du 4 décembre 2025
   ([Diário da República](https://diariodarepublica.pt/dr/detalhe/decreto-lei/125-2025-962603401),
   1.ª série, n.º 234), qui approuve le Regime Jurídico da Cibersegurança, et Regulamento
