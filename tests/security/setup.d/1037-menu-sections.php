@@ -22,6 +22,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('dl125_pt', true);
 // Issue #1872 : même chose pour le registre BSI C5 (setup.d/1872-bsi-c5.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('bsi_c5', true);
+// Issue #1884 : même chose pour le registre Cyber Essentials (setup.d/1884-cyber-essentials.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cyber_essentials', true);
 // Issue #1809 : même chose pour les produits du Cyber Resilience Act (setup.d/1809-cra.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cra', true);
 // Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).

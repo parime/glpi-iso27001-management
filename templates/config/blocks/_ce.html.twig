@@ -1,0 +1,62 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1884 : entités suivies pour Cyber Essentials et périmètre évalué, qui crée leur registre.
+   Affiché quand le référentiel est coché. #}
+{% if ce_enabled %}
+<div class="card mb-3" id="grcmanager-ce">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-shield-half-filled me-1" aria-hidden="true"></i>{{ __('Cyber Essentials: entities to follow', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('Choose the scope assessed for each entity to follow. Its register is created right away; sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered.', 'grcmanager') }}
+    </p>
+    <ul class="text-muted">
+      <li>{{ __('Whole organisation: the NCSC recommends it.', 'grcmanager') }}</li>
+      <li>{{ __('Separate sub-set: a part with its own network and management; the reason has to be justified to the assessor.', 'grcmanager') }}</li>
+    </ul>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter">
+          <thead>
+            <tr>
+              <th>{{ __('Entity', 'grcmanager') }}</th>
+              <th>{{ __('Scope', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in ce_entities %}
+              <tr>
+                <td><label for="grc-ce-{{ row.id }}">{{ row.name }}</label></td>
+                <td>
+                  <select class="form-select form-select-sm" id="grc-ce-{{ row.id }}" name="ce_scope[{{ row.id }}]" {{ can_edit_config ? '' : 'disabled' }}>
+                    <option value="">{{ __('Not followed (or follows its parent)', 'grcmanager') }}</option>
+                    {% for value, label in ce_scopes %}
+                      <option value="{{ value }}" {{ row.category == value ? 'selected' : '' }}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_ce_entities" class="btn btn-primary mt-2">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endif %}

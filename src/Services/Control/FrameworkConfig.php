@@ -320,6 +320,13 @@ final class FrameworkConfig
                     . 'Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1884 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::CYBER_ESSENTIALS => __(
+                'Basic technical protections asked for by some public contracts in the United Kingdom (NCSC): a '
+                    . 'register with one record per requirement, for the GLPI entities chosen below. Disabled by '
+                    . 'default.',
+                'grcmanager'
+            ),
             // Issue #1813 : SecNumCloud, prestataire ou client.
             FrameworkSelection::SECNUMCLOUD  => __(
                 'Cloud services qualified by ANSSI: either all the SecNumCloud requirements (cloud provider) or the '

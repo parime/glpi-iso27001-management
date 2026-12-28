@@ -198,6 +198,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
     // Issue #1872 : preuves d'un critère BSI C5.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\C5Requirement::class;
+    // Issue #1884 : preuves d'une exigence Cyber Essentials.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CeRequirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #1809 : preuves d'un produit du Cyber Resilience Act (analyse de risque, tests, politique).

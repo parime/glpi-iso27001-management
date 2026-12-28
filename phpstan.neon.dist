@@ -34,6 +34,8 @@ parameters:
         - src/Services/Dl125
         # Issue #1872 : catalogue et règles BSI C5, PHP pur.
         - src/Services/C5
+        # Issue #1884 : catalogue et règles Cyber Essentials, PHP pur.
+        - src/Services/CyberEssentials
         - src/Services/Lifecycle
         # Issue #1046 : avancement de la liste de démarrage de la configuration, PHP pur.
         - src/Services/Setup

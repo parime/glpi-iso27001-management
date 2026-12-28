@@ -97,6 +97,9 @@ final class FrameworkSelection
      */
     public const SECNUMCLOUD = 'secnumcloud';
 
+    /** Issue #1884 : Cyber Essentials (NCSC, Royaume-Uni), registre par entité. */
+    public const CYBER_ESSENTIALS = 'cyber_essentials';
+
     /**
      * Issue #379 : référentiels sectoriels, désactivés tant que personne ne les a activés (une
      * installation existante ne les voit pas apparaître d'office).
@@ -105,7 +108,7 @@ final class FrameworkSelection
         self::DORA, self::ISO27701, self::ISO22301, self::ISO42001, self::PCI_DSS, self::SOC2, self::AI_ACT,
         self::HDS, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::BSI_C5, self::SECNUMCLOUD,
+        self::BSI_C5, self::SECNUMCLOUD, self::CYBER_ESSENTIALS,
     ];
 
     /**
@@ -142,6 +145,7 @@ final class FrameworkSelection
         self::ISO20000     => 'ISO/IEC 20000-1:2018',
         self::BSI_C5       => 'BSI C5:2026',
         self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
+        self::CYBER_ESSENTIALS => 'Cyber Essentials v3.3 (NCSC)',
     ];
 
     /**

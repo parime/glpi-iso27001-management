@@ -98,6 +98,12 @@ trait NationalRegisterTrait
         self::$registerCategories = null;
     }
 
+    /** Catégorie connue du registre, '' sinon (saisie de la configuration). */
+    public static function normalizeCategory(mixed $value): string
+    {
+        return self::registerRules()::normalizeCategory($value);
+    }
+
     public static function categoryOf(int $entityId): string
     {
         return self::categories()[$entityId] ?? '';

@@ -598,6 +598,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1872 : critères BSI C5 et registre par entité.
     'c5'              => $isEnabled(FrameworkSelection::BSI_C5)
         ? \GlpiPlugin\Grcmanager\C5Requirement::referentialCard() : null,
+    // Issue #1884 : exigences Cyber Essentials et registre par entité.
+    'ce'              => $isEnabled(FrameworkSelection::CYBER_ESSENTIALS)
+        ? \GlpiPlugin\Grcmanager\CeRequirement::referentialCard() : null,
     // Issue #1809 : Cyber Resilience Act, échéances, exigences de l'Annexe I et registre des produits.
     'cra'             => $isEnabled(FrameworkSelection::CRA)
         ? \GlpiPlugin\Grcmanager\CraProduct::referentialCard() : null,
