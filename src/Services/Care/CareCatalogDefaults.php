@@ -241,7 +241,8 @@ final class CareCatalogDefaults
                 . 'health agency (SILENE does not qualify here): the latest is at most one month old when you '
                 . 'declare, the previous one was made 45 to 60 days before (guide of domain 1).',
             'target' => ['<=', 0, 'vulnerabilities'],
-            'measure_fr' => 'Vulnérabilités critiques (score CVSS au-dessus de 9) trouvées sur les deux derniers audits.',
+            'measure_fr' => 'Vulnérabilités critiques (score CVSS au-dessus de 9) trouvées sur les deux derniers '
+                . 'audits.',
             'measure_en' => 'Critical vulnerabilities (CVSS score above 9) found on the last two audits.',
             'annex_a' => ['A.8.8', 'A.8.20', 'A.8.21'],
             'nis2' => ['21.2.e'],
@@ -254,7 +255,8 @@ final class CareCatalogDefaults
                 . 'prestataire, de l\'ARS ou du GRADeS. Exercice fait depuis le 1er janvier 2023 (domaine 1) ou 2025 '
                 . '(domaine 1 bis).',
             'evidence_en' => 'Exercise report based on the template of the agency kits, or attestation of the '
-                . 'provider, the regional health agency (ARS) or the GRADeS. Exercise held since 1 January 2023 (domain 1) '
+                . 'provider, the regional health agency (ARS) or the GRADeS. Exercise held since 1 January 2023 '
+                . '(domain 1) '
                 . 'or 2025 (domain 1 bis).',
             'target' => ['>=', 100, 'percent'],
             'measure_fr' => 'Part des établissements qui ont fait un exercice (entités juridiques dans le public, '
@@ -268,7 +270,8 @@ final class CareCatalogDefaults
         'D1.O4' => [
             'fr' => 'Remplir l\'observatoire national oSIS : budget numérique et 43 mesures prioritaires.',
             'en' => 'Fill in the national oSIS observatory: digital budget and 43 priority measures.',
-            'evidence_fr' => 'Saisie dans oSIS, capture d\'écran possible. Seule la saisie complète est vérifiée, aucun '
+            'evidence_fr' => 'Saisie dans oSIS, capture d\'écran possible. Seule la saisie complète est vérifiée, '
+                . 'aucun '
                 . 'niveau n\'est demandé.',
             'evidence_en' => 'Entry in oSIS, a screenshot may be provided. Only the completeness is checked, no level '
                 . 'is requested.',
@@ -287,9 +290,11 @@ final class CareCatalogDefaults
             'evidence_en' => 'Entry in oSIS for every legal entity, a screenshot may be provided. Write the positions '
                 . '(full-time equivalents) in the notes of the record.',
             'target' => ['', 0, 'percent'],
-            'measure_fr' => 'Dépenses numériques rapportées à toutes les dépenses, sur 2023 (guide du domaine 1). Le texte demande '
+            'measure_fr' => 'Dépenses numériques rapportées à toutes les dépenses, sur 2023 (guide du domaine 1). '
+                . 'Le texte demande '
                 . 'le calcul, sans fixer de seuil.',
-            'measure_en' => 'Digital spending divided by the total spending, for 2023 (guide of domain 1). The text asks for the '
+            'measure_en' => 'Digital spending divided by the total spending, for 2023 (guide of domain 1). The '
+                . 'text asks for the '
                 . 'figure and sets no threshold.',
             'annex_a' => ['A.5.4'],
             'nis2' => ['20.1'],
@@ -338,7 +343,8 @@ final class CareCatalogDefaults
             'modules' => ['policies'],
         ],
         'D2.P2' => [
-            'fr' => 'Équipe et pilotage prévus pour construire le plan de continuité et de reprise, puis le tenir à jour.',
+            'fr' => 'Équipe et pilotage prévus pour construire le plan de continuité et de reprise, puis le tenir '
+                . 'à jour.',
             'en' => 'Team and steering planned to build the continuity and recovery plan, then keep it up to date.',
             'evidence_fr' => 'Document présentant l\'équipe projet et son pilotage. Nommer un responsable de la '
                 . 'continuité est conseillé, pas exigé ici.',
@@ -378,10 +384,12 @@ final class CareCatalogDefaults
                 . 'the most critical administrative process.',
             'evidence_fr' => 'Un bilan d\'impact par périmètre (ou le motif de son absence), la liste des activités '
                 . 'critiques et leurs plans.',
-            'evidence_en' => 'One impact analysis per scope (or the reason why it is missing), the list of the critical '
+            'evidence_en' => 'One impact analysis per scope (or the reason why it is missing), the list of the '
+                . 'critical '
                 . 'activities and their plans.',
             'target' => ['>=', 66, 'percent'],
-            'measure_fr' => 'Avec plusieurs établissements : part de l\'activité combinée portée par ceux qui ont leurs '
+            'measure_fr' => 'Avec plusieurs établissements : part de l\'activité combinée portée par ceux qui ont '
+                . 'leurs '
                 . 'bilans d\'impact et leurs plans. Avec un seul établissement, laissez la valeur vide.',
             'measure_en' => 'With several facilities: share of the combined activity held by those that have their '
                 . 'impact analyses and plans. With a single facility, leave the value empty.',
@@ -411,12 +419,15 @@ final class CareCatalogDefaults
             'evidence_fr' => 'Politique (données, priorités, fréquence, conservation, rôles, protection) ; contrat et '
                 . 'plan d\'assurance sécurité du prestataire s\'il y en a un ; planning d\'harmonisation sur 18 mois '
                 . 'pour les systèmes partagés.',
-            'evidence_en' => 'Policy (data, priorities, frequency, retention, roles, protection); contract and security '
+            'evidence_en' => 'Policy (data, priorities, frequency, retention, roles, protection); contract and '
+                . 'security '
                 . 'assurance plan of the provider if there is one; 18-month harmonisation schedule for shared systems.',
             'target' => ['<=', 36, 'months'],
-            'measure_fr' => 'Ancienneté de la dernière mise à jour au 16 juillet 2025 (publication de l\'arrêté) ; 0 si '
+            'measure_fr' => 'Ancienneté de la dernière mise à jour au 16 juillet 2025 (publication de l\'arrêté) ; '
+                . '0 si '
                 . 'elle a été faite depuis.',
-            'measure_en' => 'Age of the last update on 16 July 2025 (publication of the order); 0 if it was made since.',
+            'measure_en' => 'Age of the last update on 16 July 2025 (publication of the order); 0 if it was made '
+                . 'since.',
             'annex_a' => ['A.5.1', 'A.5.20', 'A.8.13'],
             'nis2' => ['21.2.a', '21.2.c', '21.2.d'],
             'modules' => ['policies', 'backups'],
@@ -456,7 +467,8 @@ final class CareCatalogDefaults
                 . 'urgence.',
             'en' => 'Backups isolated from the rest of the network, or a path to get there, and a way to cut them off '
                 . 'in an emergency.',
-            'evidence_fr' => 'Schéma d\'architecture avec les flux, planning si la cible n\'est pas atteinte, procédure '
+            'evidence_fr' => 'Schéma d\'architecture avec les flux, planning si la cible n\'est pas atteinte, '
+                . 'procédure '
                 . 'd\'isolement ou d\'arrêt.',
             'evidence_en' => 'Architecture diagram with the flows, schedule if the target is not reached, isolation or '
                 . 'shutdown procedure.',
@@ -469,10 +481,12 @@ final class CareCatalogDefaults
         ],
         'D2.O3.C' => [
             'fr' => 'Trajectoire et jalons vers la règle 3-2-1, avec une copie non modifiable hors ligne ou hors site.',
-            'en' => 'Path and milestones towards the 3-2-1 rule, with a copy that cannot be altered, offline or off site.',
+            'en' => 'Path and milestones towards the 3-2-1 rule, with a copy that cannot be altered, offline or '
+                . 'off site.',
             'evidence_fr' => 'Schéma d\'architecture actuel et, si besoin, schéma cible avec ses jalons ; contrat et '
                 . 'plan d\'assurance sécurité de l\'hébergeur s\'il y en a un.',
-            'evidence_en' => 'Current architecture diagram and, if needed, target diagram with its milestones; contract '
+            'evidence_en' => 'Current architecture diagram and, if needed, target diagram with its milestones; '
+                . 'contract '
                 . 'and security assurance plan of the hosting provider if there is one.',
             'target' => null,
             'annex_a' => ['A.8.13', 'A.8.14'],
@@ -480,9 +494,11 @@ final class CareCatalogDefaults
             'modules' => ['backups'],
         ],
         'D2.O3.D' => [
-            'fr' => 'Suivi des sauvegardes, avec la marche à suivre en cas d\'échec (alertes centralisées dans un GHT).',
+            'fr' => 'Suivi des sauvegardes, avec la marche à suivre en cas d\'échec (alertes centralisées dans un '
+                . 'GHT).',
             'en' => 'Backup monitoring, with what to do on failure (centralised alerts in a hospital group).',
-            'evidence_fr' => 'Exemples d\'états de sauvegarde, procédure de traitement des alertes, contrôle par le GHT.',
+            'evidence_fr' => 'Exemples d\'états de sauvegarde, procédure de traitement des alertes, contrôle par '
+                . 'le GHT.',
             'evidence_en' => 'Samples of backup reports, alert handling procedure, control by the hospital group.',
             'target' => null,
             'annex_a' => ['A.8.13', 'A.8.16'],
