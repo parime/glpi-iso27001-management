@@ -253,6 +253,50 @@ class CustomFramework extends CustomFrameworkBase
     }
 
     /**
+     * Issue #1873 : import confirmé (référentiel créé ou mis à jour, puis ses exigences) dans une seule
+     * transaction. Un grand catalogue ne coûte plus une écriture disque par exigence, et une erreur en
+     * cours de route n'enregistre rien. L'erreur d'origine est toujours celle qui remonte : MySQL a pu
+     * annuler lui-même la transaction (interblocage), et l'annulation échoue alors à son tour.
+     *
+     * @param int $frameworkId référentiel à mettre à jour, 0 pour en créer un
+     * @param array<string, mixed> $info champs du référentiel
+     * @param list<array{line: int, code: string, theme: string, title: string, description: string,
+     *     annex_a: list<string>, oscal_id?: string, oscal_parent?: string, oscal_params?: string,
+     *     levels?: string}> $rows lignes valides du fichier
+     * @return array{id: int, summary: array<string, int>} id 0 : référentiel refusé, rien d'enregistré
+     */
+    public static function import(int $frameworkId, array $info, array $rows): array
+    {
+        global $DB;
+
+        $framework = new self();
+        $DB->beginTransaction();
+        try {
+            if ($frameworkId > 0) {
+                $framework->update(['id' => $frameworkId] + $info);
+            } else {
+                $frameworkId = (int) $framework->add($info);
+            }
+            // Plan recalculé sur l'état présent de la base (une autre saisie a pu passer entre-temps).
+            $plan = $frameworkId > 0
+                ? CustomFrameworkSync::plan(self::getExistingForSync($frameworkId), $rows) : [];
+            self::applyPlan($frameworkId, $plan);
+            $DB->commit();
+        } catch (\Throwable $exception) {
+            try {
+                $DB->rollBack();
+            } catch (\Throwable $rollback) {
+                trigger_error('Import rollback failed: ' . $rollback->getMessage(), E_USER_WARNING);
+            }
+            FrameworkConfig::reset();
+
+            throw $exception;
+        }
+
+        return ['id' => max(0, $frameworkId), 'summary' => CustomFrameworkSync::summary($plan)];
+    }
+
+    /**
      * Applique un plan de CustomFrameworkSync. Le statut et le commentaire ne sont jamais envoyés :
      * ce qui a été saisi reste.
      *
@@ -480,6 +524,12 @@ class CustomFramework extends CustomFrameworkBase
             // Issue #1432 : formats XML et YAML, profils imbriqués.
             OscalDocumentReader::ERROR_INVALID_XML    => __('The file is not valid XML.', 'grcmanager'),
             OscalDocumentReader::ERROR_INVALID_YAML   => __('The file is not valid YAML.', 'grcmanager'),
+            // Issue #1873 : taille et nombre d'éléments bornés.
+            OscalDocumentReader::ERROR_TOO_LARGE      => sprintf(
+                __('The OSCAL file is too large or too complex: %1$d MB at most, %2$d MB in YAML.', 'grcmanager'),
+                intdiv(OscalDocumentReader::MAX_SIZE, 1024 * 1024),
+                intdiv(OscalDocumentReader::MAX_YAML_SIZE, 1024 * 1024)
+            ),
             OscalDocumentReader::ERROR_XML_DOCTYPE    => __(
                 'XML files with a DOCTYPE or entity declaration are refused (protection against external entities).',
                 'grcmanager'
