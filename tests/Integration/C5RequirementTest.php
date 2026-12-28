@@ -19,8 +19,10 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\C5Requirement;
 use GlpiPlugin\Grcmanager\Config\Block\C5Block;
+use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Feature\C5Feature;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
@@ -262,5 +264,42 @@ final class C5RequirementTest extends GrcmanagerIntegrationTestCase
 
         $this->limitTo($this->other);
         $this->assertArrayNotHasKey($label, FrameworkAssessment::assessAll([]), 'Registre d\'une autre entité.');
+    }
+
+    public function testPagesAreRendered(): void
+    {
+        $canary = '<b>c5</b>';
+        C5Requirement::setCategory($this->head, 'provider_plus');
+        $id = $this->requirementId($this->head, 'CRY-05');
+        $this->assertTrue((new C5Requirement())->update([
+            'id' => $id, 'applicability' => 'partial', 'justification' => $canary,
+        ]));
+        $this->limitTo($this->head);
+        $twig = TemplateRenderer::getInstance();
+        $page = [
+            'registers' => C5Requirement::availableRegisters(), 'entity_id' => $this->head,
+            'dashboard' => C5Requirement::dashboard($this->head), 'roles' => C5Requirement::roleLabels(),
+            'statuses' => Control::getImplementationStatuses(), 'register_url' => '/r', 'form_url' => '/f',
+            'export_url' => '/e', 'config_url' => '/c', 'can_configure' => true, 'assessment_url' => '/a',
+            'csrf_token' => 'x',
+        ] + C5Requirement::sources();
+
+        $html = $twig->render('@grcmanager/c5_register.html.twig', $page);
+        $this->assertSame(247, substr_count($html, 'name="statuses['));
+        $this->assertSame(247, substr_count($html, 'name="before['));
+        $this->assertStringNotContainsString($canary, $html);
+        $this->assertStringContainsString(htmlescape($canary), $html);
+        $readOnly = ['dashboard' => ['can_edit' => false] + $page['dashboard']] + $page;
+        $html = $twig->render('@grcmanager/c5_register.html.twig', $readOnly);
+        $this->assertStringNotContainsString('save_statuses', $html);
+        $html = $twig->render('@grcmanager/c5_register.html.twig', ['dashboard' => null] + $page);
+        $this->assertStringNotContainsString('<form', $html, 'Aucun registre : explication seulement.');
+
+        $html = $twig->render('@grcmanager/referentiels_c5_card.html.twig', ['c5' => C5Requirement::referentialCard()]);
+        $this->assertStringContainsString('PSS-12', $html);
+        $html = $twig->render(C5Block::template(), C5Block::data() + ['csrf_token' => 'x', 'can_edit_config' => true]);
+        $this->assertStringContainsString('name="c5_role[' . $this->head . ']"', $html);
+        $html = $twig->render('@grcmanager/_c5_evidence.html.twig', ['evidence' => C5Requirement::evidence('A.8.24')]);
+        $this->assertStringContainsString('CRY-05', $html);
     }
 }
