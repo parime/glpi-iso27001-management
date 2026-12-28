@@ -17,3 +17,15 @@ des tickets, des problèmes et des changements :
    page **Import des alertes EDR**, au-dessus des alertes à examiner.
 
 Le menu est gardé dans la session : la nouvelle organisation apparaît à la connexion suivante.
+
+**Message d'erreur du webhook sur un suivi ou une solution.** Si un webhook de GLPI est actif sur les
+suivis ou les solutions, GLPI affiche en rouge un message « ... erreur est survenue lors du déclenchement
+du webhook... » quand un suivi ou une solution est ajouté, modifié ou supprimé sur un incident de sécurité, à
+la main ou par GRC Manager. **Le suivi ou la solution est bien enregistré** : seul le webhook ne part pas.
+
+- **Pourquoi** : pour un suivi ou une solution, les webhooks de GLPI connaissent seulement les tickets, les
+  changements et les problèmes. GRC Manager ne peut pas y ajouter ses incidents, ni retirer ce message sans risquer d'en cacher un autre.
+- **Pour l'éviter** : un webhook suit seulement les éléments de son entité, et de ses sous-entités si
+  l'option est cochée. Placez les incidents de sécurité dans une entité que le webhook ne couvre pas, ou
+  désactivez les webhooks sur les suivis et les solutions s'ils ne servent pas. Un filtre sur le webhook ne
+  suffit pas : GLPI l'applique après l'erreur.

@@ -1225,6 +1225,10 @@ class PageHelp
                     'Declare the incident, qualify it, follow up the actions and meet the notification deadlines '
                         . 'shown on the record.',
                     'grcmanager'
+                ) . ' ' . __(
+                    'If a GLPI webhook on followups or solutions is active, GLPI shows an error message when one is '
+                        . 'added to an incident: it is saved, only the webhook is not sent.',
+                    'grcmanager'
                 ),
                 'reference' => __('ISO 27001, Annex A 5.24 to 5.28', 'grcmanager'),
             ],
