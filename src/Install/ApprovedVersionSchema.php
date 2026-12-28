@@ -25,16 +25,26 @@ namespace GlpiPlugin\Grcmanager\Install;
  */
 final class ApprovedVersionSchema
 {
-    public static function create(string $table, string $keySign, string $charset, string $collation): void
-    {
+    /**
+     * Les commentaires des colonnes d'une table déjà publiée ne changent pas : une mise à jour doit
+     * donner le même schéma qu'une installation neuve.
+     */
+    public static function create(
+        string $table,
+        string $keySign,
+        string $charset,
+        string $collation,
+        string $fingerprintComment = 'Empreinte du contenu fige',
+        string $snapshotComment = 'Copie JSON figee du contenu'
+    ): void {
         SimpleTable::createTable($table, [
             'id'               => 'int %u NOT NULL AUTO_INCREMENT',
             'entities_id'      => 'int %u NOT NULL DEFAULT 0',
             'is_recursive'     => 'tinyint NOT NULL DEFAULT 1',
             'version'          => 'int NOT NULL DEFAULT 0',
             'status'           => "varchar(20) NOT NULL DEFAULT 'pending'",
-            'fingerprint'      => "varchar(64) NOT NULL DEFAULT '' COMMENT 'Empreinte du contenu fige'",
-            'snapshot'         => "longtext COMMENT 'Copie JSON figee du contenu'",
+            'fingerprint'      => "varchar(64) NOT NULL DEFAULT '' COMMENT '{$fingerprintComment}'",
+            'snapshot'         => "longtext COMMENT '{$snapshotComment}'",
             'changes'          => "longtext COMMENT 'JSON des changements depuis la version approuvee'",
             'reason'           => "text COMMENT 'Motif de la revision'",
             'comment'          => "text COMMENT 'Message aux approbateurs'",

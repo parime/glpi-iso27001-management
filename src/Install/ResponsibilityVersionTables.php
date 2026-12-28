@@ -35,7 +35,14 @@ final class ResponsibilityVersionTables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        ApprovedVersionSchema::create(self::VERSIONS, $keySign, $charset, $collation);
+        ApprovedVersionSchema::create(
+            self::VERSIONS,
+            $keySign,
+            $charset,
+            $collation,
+            'Empreinte des activites et affectations',
+            'Copie JSON figee de la matrice'
+        );
     }
 
     public static function migrate(Migration $migration): void
