@@ -51,6 +51,10 @@ final class EnsCatalogDefaults
 {
     public const LAW = 'Real Decreto 311/2022';
     public const SOURCE_URL = 'https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191';
+    /** Citation demandée par le BOE pour une table tirée de ses textes (condition de réutilisation 4). */
+    public const ATTRIBUTION = 'Basado en datos de la Agencia Estatal Boletín Oficial del Estado.';
+    /** Date de la version consolidée lue. */
+    public const LAST_UPDATE = '06/11/2024';
     /** Annexe II dans le texte consolidé. */
     public const ANNEX_URL = self::SOURCE_URL . '#ai-2';
 

@@ -532,7 +532,12 @@ class EnsRequirement extends EnsRequirementBase
     /** @return array{law: string, source_url: string} */
     public static function sources(): array
     {
-        return ['law' => Catalog::LAW, 'source_url' => Catalog::ANNEX_URL];
+        return [
+            'law'         => Catalog::LAW,
+            'source_url'  => Catalog::ANNEX_URL,
+            'attribution' => Catalog::ATTRIBUTION,
+            'last_update' => Catalog::LAST_UPDATE,
+        ];
     }
 
     /**

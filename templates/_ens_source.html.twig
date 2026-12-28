@@ -13,6 +13,9 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Issue #1874 : origine du catalogue ENS. Variables : law, source_url. #}
-{{ __('Only the measure and reinforcement numbers come from Annex II of the %s. Titles and mappings are written by this project; only the Spanish text published in the BOE is authentic.', 'grcmanager')|format(law) }}
+{# Issue #1874 : origine du catalogue ENS. Variables : law, source_url, attribution,
+   last_update (EnsRequirement::sources()). #}
+{{ __('Only the measure and reinforcement numbers come from Annex II of the %s. Titles and mappings are written by this project, which is not endorsed by the BOE.', 'grcmanager')|format(law) }}
+{{ __('The linked consolidated version (last updated %s) is for information only: the text published in the official gazette is the authentic one.', 'grcmanager')|format(last_update) }}
+<span lang="es">{{ attribution }}</span>
 <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Official text (BOE)', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
