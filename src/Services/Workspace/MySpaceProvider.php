@@ -39,6 +39,7 @@ use GlpiPlugin\Grcmanager\Objective;
 use GlpiPlugin\Grcmanager\PeriodicReview;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
+use GlpiPlugin\Grcmanager\ProjectSecurityEvidence;
 use GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement;
 use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 use GlpiPlugin\Grcmanager\Risk;
@@ -99,6 +100,7 @@ final class MySpaceProvider
             self::soaApprovals($usersId),
             self::policyApprovals($usersId),
             self::ratingApprovals($usersId),
+            self::projectSignoffs($usersId),
             self::dataSubjectRequests($usersId),
             self::audits($usersId),
             self::evidenceRequests($usersId),
@@ -693,6 +695,32 @@ final class MySpaceProvider
                     (int) $row['current_step'],
                     (int) $row['total_steps']
                 )
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1868 : jalons de sécurité des projets prêts à être visés par la personne, RSSI ou suppléant
+     * d'un RSSI absent.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function projectSignoffs(int $usersId): array
+    {
+        $list = [];
+        foreach (ProjectSecurityEvidence::awaiting($usersId) as $row) {
+            $list[] = self::candidate(
+                'project_signoff',
+                $row['id'],
+                $row['name'],
+                null,
+                $row['url'],
+                true,
+                $row['holder'] > 0
+                    ? sprintf(__('%1$s, on behalf of %2$s', 'grcmanager'), $row['gate'], getUserName($row['holder']))
+                    : $row['gate']
             );
         }
 

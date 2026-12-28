@@ -1,0 +1,54 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Cloud services qualified by ANSSI: either all the SecNumCloud requirements (cloud provider) or the points to check at a qualified provider (customer), with the protection against non-European laws. Requires ISO 27001. Disabled by default."
+msgstr "Servizi cloud qualificati dall’ANSSI: tutti i requisiti SecNumCloud (fornitore cloud) oppure i punti da verificare presso un fornitore qualificato (cliente), con la protezione dal diritto extraeuropeo. Richiede ISO 27001. Disattivato per impostazione predefinita."
+
+#, php-format
+msgid "Basis: %s."
+msgstr "Fondamento: %s."
+
+msgid "Non-European laws"
+msgstr "Diritto extraeuropeo"
+
+msgid "SecNumCloud requirements"
+msgstr "Requisiti SecNumCloud"
+
+msgid "SecNumCloud v3.2 (ANSSI): points to check at your cloud provider"
+msgstr "SecNumCloud v3.2 (ANSSI): punti da verificare presso il fornitore cloud"
+
+msgid "SecNumCloud v3.2 (ANSSI): requirements for cloud providers"
+msgstr "SecNumCloud v3.2 (ANSSI): requisiti per i fornitori cloud"
+
+msgid "Customer view: what to check at a SecNumCloud qualified provider, each point with the letters of the framework it rests on (A2 = annex 2, recommendations to customers). The provider view lists all the requirements."
+msgstr "Vista cliente: cosa verificare presso un fornitore qualificato SecNumCloud, ogni punto con le lettere del referenziale su cui si fonda (A2 = allegato 2, raccomandazioni ai committenti). La vista fornitore elenca tutti i requisiti."
+
+msgid "Provider view: the requirements of sections 5.1 to 19.6, summarised with the letters of the framework. Requirements marked as protection against non-European laws are what sets SecNumCloud apart from ISO 27001. A customer of a qualified provider can switch to the customer view."
+msgstr "Vista fornitore: i requisiti delle sezioni da 5.1 a 19.6, riassunti con le lettere del referenziale. I requisiti segnati come protezione dal diritto extraeuropeo sono ciò che distingue SecNumCloud da ISO 27001. Il cliente di un fornitore qualificato può passare alla vista cliente."
+
+msgid "Choose the view (provider or customer)"
+msgstr "Scegliere la vista (fornitore o cliente)"
+
+msgid "Source: SecNumCloud requirements framework v3.2 of 8 March 2022, ANSSI; public document without a stated licence. Section numbers and letters are those of the framework; summaries and the mapping to ISO 27001:2022 Annex A (built from the 2013 Annex A structure the framework follows) are made by this project. Only the framework published by ANSSI is authentic."
+msgstr "Fonte: referenziale dei requisiti SecNumCloud v3.2 dell’8 marzo 2022, ANSSI; documento pubblico senza licenza indicata. Numeri di sezione e lettere sono quelli del referenziale; i riassunti e la corrispondenza con l’Allegato A della ISO 27001:2022 (ricavata dalla struttura dell’Allegato A 2013 seguita dal referenziale) sono di questo progetto. Fa fede solo il referenziale pubblicato dall’ANSSI."
+
+msgid "SecNumCloud: your role"
+msgstr "SecNumCloud: il suo ruolo"
+
+msgid "Choose how your organisation uses SecNumCloud. The choice changes the list shown on the Frameworks page, the references on the Annex A controls and the SecNumCloud score; nothing you entered is deleted."
+msgstr "Scelga come la sua organizzazione usa SecNumCloud. La scelta cambia l’elenco della pagina Referenziali, i riferimenti sui controlli dell’Allegato A e il punteggio SecNumCloud; nulla di quanto inserito viene eliminato."
+
+msgid "Cloud provider"
+msgstr "Fornitore cloud"
+
+#, php-format
+msgid "You provide a cloud service and aim for the qualification, or draw on it: all the %d requirement sections."
+msgstr "Fornisce un servizio cloud e punta alla qualificazione, o vi si ispira: tutte le %d sezioni di requisiti."
+
+msgid "Customer of a cloud provider"
+msgstr "Cliente di un fornitore cloud"
+
+#, php-format
+msgid "You use a cloud service: the %d points to check at your qualified provider (qualification, service agreement, data location, non-European laws, reversibility, end of contract)."
+msgstr "Usa un servizio cloud: i %d punti da verificare presso il fornitore qualificato (qualificazione, accordo di servizio, ubicazione dei dati, diritto extraeuropeo, reversibilità, fine del contratto)."

@@ -15,7 +15,8 @@
 
 {# Issue #379 : carte d'un référentiel protégé dont seuls les numéros sont repris (ISO 27701, 22301,
    42001, PCI DSS). Variables : card_id, title, intro, footer, source, source_label (iso.org par
-   défaut ; vide : pas de lien, issue #537), badge_class et groups, une liste de
+   défaut ; vide : pas de lien, issue #537), badge_class, intro_link_url et intro_link_label
+   (facultatifs, issue #1813) et groups, une liste de
    {code, title, open, rows: [{code, text, controls: [{code, id}], modules: [{label, url}]}]}. #}
 <div class="card mb-3 grcmanager-controls">
   <div class="card-header d-flex justify-content-between align-items-center">
@@ -25,7 +26,10 @@
            aria-label="{{ __('Filter: %s', 'grcmanager')|format(title) }}">
   </div>
   <div class="card-body" id="grcmanager-{{ card_id }}-body">
-    <p class="text-muted small">{{ intro }}</p>
+    <p class="text-muted small">{{ intro }}
+      {# Issue #1813 : lien facultatif sous l'introduction (réglage du référentiel). #}
+      {% if intro_link_url|default('') %}<a href="{{ intro_link_url }}"><i class="ti ti-settings me-1"></i>{{ intro_link_label }}</a>{% endif %}
+    </p>
     {% for group in groups %}
       <details class="mb-2"{% if group.open %} open{% endif %}>
         <summary class="fw-bold">{% if group.code %}{{ group.code }} - {% endif %}{{ group.title }}</summary>
@@ -33,7 +37,7 @@
           <tbody>
             {% for row in group.rows %}
               <tr>
-                <td class="text-nowrap"><code>{{ row.code }}</code></td>
+                <td class="text-nowrap"><code>{{ row.code }}</code>{% if row.flag|default('') %}<br><span class="badge bg-red-lt mt-1"><i class="ti ti-world me-1"></i>{{ row.flag }}</span>{% endif %}</td>
                 <td>{{ row.text }}</td>
                 <td>
                   {% for control in row.controls %}

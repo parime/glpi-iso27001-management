@@ -211,6 +211,8 @@ function plugin_init_grcmanager(): void
     // Issue #140 : pièces d'un audit interne et de ses constats.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Audit::class;
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Nonconformity::class;
+    // Issue #1864 : pièces d'une modification du SMSI (étude, décision, plan de transition).
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsChange::class;
     // Issue #113 : preuves des exigences du SMSI, même mécanisme.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\IsmsRequirement::class;
     // Issue #127 : preuves de l'évaluation d'un fournisseur (questionnaire signé, certificats).
@@ -477,6 +479,8 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskTreatmentItem::class, [
         'addtabon' => ['Project', \GlpiPlugin\Grcmanager\Policy::class],
     ]);
+    // Issue #1868 : onglet « Sécurité » de la fiche Projet (mesure A.5.8).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ProjectSecurity::class, ['addtabon' => ['Project']]);
 
     // Issue #1082 : onglet « Cartographie du SI » sur les ordinateurs, matériels réseau et processus.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Cartography::class, [

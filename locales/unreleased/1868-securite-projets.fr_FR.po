@@ -1,0 +1,451 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1$s, on behalf of %2$s"
+msgstr "%1$s, pour le compte de %2$s"
+
+msgid "%d requirement is not completed: only a sign-off with reservations or a refusal is possible."
+msgid_plural "%d requirements are not completed: only a sign-off with reservations or a refusal is possible."
+msgstr[0] "%d exigence n'est pas terminée : seul un visa avec réserves ou un refus est possible."
+msgstr[1] "%d exigences ne sont pas terminées : seul un visa avec réserves ou un refus est possible."
+
+msgid "%d task created."
+msgid_plural "%d tasks created."
+msgstr[0] "%d tâche créée."
+msgstr[1] "%d tâches créées."
+
+msgid "1. Qualification"
+msgstr "1. Qualification"
+
+msgid "2. Requirements and sign-offs"
+msgstr "2. Exigences et visas"
+
+msgid "A few requirements, with a sign-off at framing and before go-live."
+msgstr "Quelques exigences, avec un visa au cadrage et avant la mise en service."
+
+msgid "A gate is signed off: the CISO must reopen it before the answers can change."
+msgstr "Un jalon est visé : le RSSI doit le rouvrir avant de pouvoir changer les réponses."
+
+msgid "A project without specific security has no requirement. For light security, which has no design gate, the requirements of the design gate are due before go-live."
+msgstr "Un projet sans sécurité particulière n'a pas d'exigence. En sécurité légère, qui n'a pas de jalon de conception, les exigences de ce jalon sont dues avant la mise en service."
+
+msgid "A task could not be created."
+msgstr "Une tâche n'a pas pu être créée."
+
+msgid "According to your answers, these items have their own security file. Link them to follow their state here."
+msgstr "D'après vos réponses, ces éléments ont leur propre dossier de sécurité. Reliez-les pour suivre leur état ici."
+
+msgid "Add a question answered by yes or no"
+msgstr "Ajouter une question à réponse oui ou non"
+
+msgid "Add a requirement"
+msgstr "Ajouter une exigence"
+
+msgid "Add a risk of this project to the register"
+msgstr "Ajouter un risque de ce projet au registre"
+
+msgid "Added question: empty the text to remove it."
+msgstr "Question ajoutée : videz le texte pour la retirer."
+
+msgid "Added requirement: empty the text to remove it."
+msgstr "Exigence ajoutée : videz le texte pour la retirer."
+
+msgid "After the previous gate"
+msgstr "Après le jalon précédent"
+
+msgid "All projects, whatever their type"
+msgstr "Tous les projets, quel que soit leur type"
+
+msgid "All requirements, with a sign-off at framing, at design and before go-live."
+msgstr "Toutes les exigences, avec un visa au cadrage, à la conception et avant la mise en service."
+
+msgid "All the decisions, from the latest to the oldest"
+msgstr "Toutes les décisions, de la plus récente à la plus ancienne"
+
+msgid "Answer every question to qualify the project."
+msgstr "Répondez à toutes les questions pour qualifier le projet."
+
+msgid "Application or online service"
+msgstr "Application ou service en ligne"
+
+msgid "Applies to"
+msgstr "S'applique à"
+
+msgid "Asked"
+msgstr "Posée"
+
+msgid "Assess the security of the supplier and add security clauses to the contract"
+msgstr "Évaluer la sécurité du fournisseur et ajouter des clauses de sécurité au contrat"
+
+msgid "Awaiting the sign-off of the CISO"
+msgstr "En attente du visa du RSSI"
+
+msgid "Before go-live"
+msgstr "Avant la mise en service"
+
+msgid "Before go-live, remove test accounts and data and hand over the documentation"
+msgstr "Avant la mise en service, retirer les comptes et données de test et remettre la documentation"
+
+msgid "By %1$s on %2$s"
+msgstr "Par %1$s le %2$s"
+
+msgid "Change the answers"
+msgstr "Modifier les réponses"
+
+msgid "Choose an item you can view."
+msgstr "Choisissez un élément que vous pouvez voir."
+
+msgid "Choose the impact of the risk."
+msgstr "Choisissez l'impact du risque."
+
+msgid "Choose the probability of the risk."
+msgstr "Choisissez la probabilité du risque."
+
+msgid "Compute the level of security"
+msgstr "Calculer le niveau de sécurité"
+
+msgid "Create %d project task"
+msgid_plural "Create %d project tasks"
+msgstr[0] "Créer %d tâche de projet"
+msgstr[1] "Créer %d tâches de projet"
+
+msgid "Creates the processing activity in the register if none is linked, then its DPIA."
+msgstr "Crée la fiche du registre des traitements si aucune n'est reliée, puis son AIPD."
+
+msgid "DPIA opened: complete it here."
+msgstr "AIPD ouverte : complétez-la ici."
+
+msgid "Define accounts, roles and access rights, limited to what each person needs"
+msgstr "Définir les comptes, les rôles et les droits d'accès, limités au besoin de chacun"
+
+msgid "Describe the risk in a few words."
+msgstr "Décrivez le risque en quelques mots."
+
+msgid "Design"
+msgstr "Conception"
+
+msgid "Does the project change premises (move, works, new site)?"
+msgstr "Le projet change-t-il des locaux (déménagement, travaux, nouveau site) ?"
+
+msgid "Does the project introduce a new application or online service (SaaS)?"
+msgstr "Le projet introduit-il une nouvelle application ou un nouveau service en ligne (SaaS) ?"
+
+msgid "Does the project process personal data?"
+msgstr "Le projet traite-t-il des données personnelles ?"
+
+msgid "Does the project rely on a new supplier?"
+msgstr "Le projet fait-il appel à un nouveau fournisseur ?"
+
+msgid "E.g. \"Customer data exposed during the migration\""
+msgstr "Ex. : « Données clients exposées pendant la migration »"
+
+msgid "Each requirement becomes a task of the project: it is met when its task is finished (100% or a final state). The sign-offs are given in order."
+msgstr "Chaque exigence devient une tâche du projet : elle est satisfaite quand sa tâche est terminée (100% ou un état final). Les visas se donnent dans l'ordre."
+
+msgid "Every requirement already has its task: nothing was created."
+msgstr "Chaque exigence a déjà sa tâche : rien n'a été créé."
+
+msgid "Finished without the sign-off before go-live"
+msgstr "Terminé sans le visa avant mise en service"
+
+msgid "Framing"
+msgstr "Cadrage"
+
+msgid "Full security"
+msgstr "Sécurité complète"
+
+msgid "Full security only"
+msgstr "Sécurité complète seulement"
+
+msgid "Gate"
+msgstr "Jalon"
+
+msgid "Give the reason for the reservations or the refusal."
+msgstr "Indiquez le motif des réserves ou du refus."
+
+msgid "Have the application or online service approved in the register of approved applications"
+msgstr "Faire approuver l'application ou le service en ligne dans le registre des applications approuvées"
+
+msgid "ISO/IEC 27001, control A.5.8"
+msgstr "ISO/IEC 27001, mesure A.5.8"
+
+msgid "Identify the security risks of the project and record them in the risk register"
+msgstr "Identifier les risques de sécurité du projet et les inscrire au registre des risques"
+
+msgid "If yes to: %s"
+msgstr "Si oui à : %s"
+
+msgid "It builds security into the project from the start. Answer a few questions: they give the level of security of the project, what has to be done, and when the CISO signs off. Nothing is created without a click from you."
+msgstr "Il intègre la sécurité au projet dès le départ. Répondez à quelques questions : elles donnent le niveau de sécurité du projet, ce qu'il faut faire et quand le RSSI donne son visa. Rien n'est créé sans un clic de votre part."
+
+msgid "Level given by a \"yes\""
+msgstr "Niveau donné par un « oui »"
+
+msgid "Light and full security"
+msgstr "Sécurité légère et complète"
+
+msgid "Light security"
+msgstr "Sécurité légère"
+
+msgid "Linked items saved."
+msgstr "Éléments liés enregistrés."
+
+msgid "Medium: light security. High: full security."
+msgstr "Moyen : sécurité légère. Élevé : sécurité complète."
+
+msgid "Name the person in charge of security in the project"
+msgstr "Désigner la personne responsable de la sécurité dans le projet"
+
+msgid "No project opened in the last twelve months has to be qualified. Projects are qualified in their Security tab (Tools > Projects)."
+msgstr "Aucun projet ouvert ces douze derniers mois n'est à qualifier. Les projets se qualifient dans leur onglet Sécurité (Outils > Projets)."
+
+msgid "No requirement and no sign-off: the usual rules are enough."
+msgstr "Ni exigence ni visa : les règles habituelles suffisent."
+
+msgid "No requirement for this gate."
+msgstr "Aucune exigence pour ce jalon."
+
+msgid "No risk of the register is linked to this project."
+msgstr "Aucun risque du registre n'est relié à ce projet."
+
+msgid "No specific security"
+msgstr "Pas de sécurité particulière"
+
+msgid "No task yet"
+msgstr "Pas encore de tâche"
+
+msgid "Nobody can sign off yet: an administrator must choose the CISO group in Setup > Plugins > GRC Manager."
+msgstr "Personne ne peut encore viser : un administrateur doit choisir le groupe RSSI dans Configuration > Plugins > GRC Manager."
+
+msgid "Not in the register of approved applications"
+msgstr "Absente du registre des applications approuvées"
+
+msgid "Not qualified"
+msgstr "Non qualifié"
+
+msgid "Only the CISO, or the substitute of an absent CISO, can sign off a gate."
+msgstr "Seul le RSSI, ou le suppléant d'un RSSI absent, peut viser un jalon."
+
+msgid "Only the last sign-off given can be reopened."
+msgstr "Seul le dernier visa donné peut être rouvert."
+
+msgid "Open a DPIA for this project"
+msgstr "Ouvrir une AIPD pour ce projet"
+
+msgid "Otherwise, untick the box and choose the types:"
+msgstr "Sinon, décochez la case et choisissez les types :"
+
+msgid "Plan the physical security of the premises (access, alarm, network and server rooms)"
+msgstr "Prévoir la sécurité physique des locaux (accès, alarme, locaux réseau et serveurs)"
+
+msgid "Processing activity and DPIA"
+msgstr "Fiche de traitement et AIPD"
+
+msgid "Project qualified."
+msgstr "Projet qualifié."
+
+msgid "Projects finished without security sign-off"
+msgstr "Projets terminés sans visa de sécurité"
+
+msgid "Projects opened in the last twelve months and qualified: %1$d of %2$d (%3$d%%)"
+msgstr "Projets ouverts ces douze derniers mois et qualifiés : %1$d sur %2$d (%3$d%%)"
+
+msgid "Projects qualified for security (%)"
+msgstr "Projets qualifiés pour la sécurité (%)"
+
+msgid "Projects to follow up"
+msgstr "Projets à suivre"
+
+msgid "Projects to qualify"
+msgstr "Projets à qualifier"
+
+msgid "Projects without a type"
+msgstr "Projets sans type"
+
+msgid "Qualified, no specific security"
+msgstr "Qualifié, sans sécurité particulière"
+
+msgid "Qualified, sign-offs in progress"
+msgstr "Qualifié, visas en cours"
+
+msgid "Qualify the project first."
+msgstr "Qualifiez d'abord le projet."
+
+msgid "Question no longer asked"
+msgstr "Question qui n'est plus posée"
+
+msgid "Reason or comment (mandatory with reservations or for a refusal)"
+msgstr "Motif ou commentaire (obligatoire avec réserves ou pour un refus)"
+
+msgid "Record the processing of personal data and carry out the DPIA if it is required"
+msgstr "Inscrire le traitement de données personnelles au registre et mener l'AIPD si elle est requise"
+
+msgid "Refuse"
+msgstr "Refuser"
+
+msgid "Reopen this sign-off"
+msgstr "Rouvrir ce visa"
+
+msgid "Required"
+msgstr "Exigée"
+
+msgid "Requirements of this gate are not completed: sign off with reservations and give the reason, or refuse."
+msgstr "Des exigences de ce jalon ne sont pas terminées : visez avec réserves en indiquant le motif, ou refusez."
+
+msgid "Risk created in the register and linked to the project."
+msgstr "Risque créé dans le registre et relié au projet."
+
+msgid "Risks of the project"
+msgstr "Risques du projet"
+
+msgid "Save the links"
+msgstr "Enregistrer les liens"
+
+msgid "Security gate of a project to sign off"
+msgstr "Jalon de sécurité d'un projet à viser"
+
+msgid "Security in projects"
+msgstr "Sécurité dans les projets"
+
+msgid "Security of the project, gate \"%1$s\": %2$s, by %3$s"
+msgstr "Sécurité du projet, jalon « %1$s » : %2$s, par %3$s"
+
+msgid "Security of the project: %d requirement tasks created"
+msgstr "Sécurité du projet : %d tâches d'exigence créées"
+
+msgid "Security of the project: DPIA opened"
+msgstr "Sécurité du projet : AIPD ouverte"
+
+msgid "Security of the project: qualified, level \"%s\""
+msgstr "Sécurité du projet : qualifié, niveau « %s »"
+
+msgid "Security of the project: risk created in the register (%s)"
+msgstr "Sécurité du projet : risque créé dans le registre (%s)"
+
+msgid "Security of the supplier assessed"
+msgstr "Sécurité du fournisseur évaluée"
+
+msgid "Security of the supplier not assessed yet"
+msgstr "Sécurité du fournisseur pas encore évaluée"
+
+msgid "Security requirement of the project, to satisfy for the gate: %s."
+msgstr "Exigence de sécurité du projet, à satisfaire pour le jalon : %s."
+
+msgid "Security sign-off of projects"
+msgstr "Visa de sécurité des projets"
+
+msgid "Set up hardening, logging and monitoring"
+msgstr "Mettre en place le durcissement, la journalisation et la supervision"
+
+msgid "Set up the backup and test the recovery"
+msgstr "Mettre en place la sauvegarde et tester la reprise"
+
+msgid "Sign off"
+msgstr "Viser"
+
+msgid "Sign off the previous gate first."
+msgstr "Visez d'abord le jalon précédent."
+
+msgid "Sign off with reservations"
+msgstr "Viser avec réserves"
+
+msgid "Sign-off refused"
+msgstr "Visa refusé"
+
+msgid "Sign-off reopened"
+msgstr "Visa rouvert"
+
+msgid "Signed off"
+msgstr "Visé"
+
+msgid "Signed off after go-live"
+msgstr "Visé après la mise en service"
+
+msgid "Signed off before go-live"
+msgstr "Visé avant la mise en service"
+
+msgid "Signed off with reservations"
+msgstr "Visé avec réserves"
+
+msgid "Someone else is changing the security of this project: try again."
+msgstr "Une autre personne modifie la sécurité de ce projet : réessayez."
+
+msgid "Test the security of what is exposed to the Internet and fix the findings"
+msgstr "Tester la sécurité de ce qui est exposé à Internet et corriger les constats"
+
+msgid "The Security tab of each GLPI project asks these questions. The highest level given by a \"yes\" becomes the level of the project; the requirements of that level become tasks, to finish before the sign-offs of the CISO. A change here does not change the level of projects already qualified."
+msgstr "L'onglet Sécurité de chaque projet GLPI pose ces questions. Le niveau le plus haut donné par un « oui » devient celui du projet ; les exigences de ce niveau deviennent des tâches, à terminer avant les visas du RSSI. Un changement ici ne modifie pas le niveau des projets déjà qualifiés."
+
+msgid "The answers are locked because a gate is signed off. The CISO can reopen the last sign-off."
+msgstr "Les réponses sont verrouillées, car un jalon est visé. Le RSSI peut rouvrir le dernier visa."
+
+msgid "The linked items could not be saved."
+msgstr "Les éléments liés n'ont pas pu être enregistrés."
+
+msgid "The processing activity could not be created."
+msgstr "La fiche de traitement n'a pas pu être créée."
+
+msgid "The project does not process personal data, according to its qualification."
+msgstr "D'après sa qualification, le projet ne traite pas de données personnelles."
+
+msgid "The qualification could not be saved."
+msgstr "La qualification n'a pas pu être enregistrée."
+
+msgid "The risk could not be linked to the project."
+msgstr "Le risque n'a pas pu être relié au projet."
+
+msgid "The risk is created in the entity of the project, and the project becomes an action of its treatment plan."
+msgstr "Le risque est créé dans l'entité du projet, et le projet devient une action de son plan de traitement."
+
+msgid "The substitute signs off the security gates of the projects he can view, for the absent member of the CISO group."
+msgstr "Le suppléant vise les jalons de sécurité des projets qu'il peut voir, à la place du membre absent du groupe RSSI."
+
+msgid "This gate is already signed off: reopen it first."
+msgstr "Ce jalon est déjà visé : rouvrez-le d'abord."
+
+msgid "This gate is not needed for this project."
+msgstr "Ce jalon n'est pas nécessaire pour ce projet."
+
+msgid "This project already has its DPIA."
+msgstr "Ce projet a déjà son AIPD."
+
+msgid "This risk is already linked to the project: nothing was created."
+msgstr "Ce risque est déjà relié au projet : rien n'a été créé."
+
+msgid "This type of project does not have to be qualified. You can still do it; the project is not counted in the indicators."
+msgstr "Ce type de projet n'a pas à être qualifié. Vous pouvez quand même le faire ; le projet n'est pas compté dans les indicateurs."
+
+msgid "What could happen?"
+msgstr "Que pourrait-il arriver ?"
+
+msgid "What is the highest classification level of the information handled by the project?"
+msgstr "Quel est le plus haut niveau de classification des informations manipulées par le projet ?"
+
+msgid "Will something be reachable from the Internet (website, remote access, API)?"
+msgstr "Quelque chose sera-t-il accessible depuis Internet (site, accès distant, API) ?"
+
+msgid "Would a failure of the result stop an essential activity?"
+msgstr "Une panne du résultat arrêterait-elle une activité essentielle ?"
+
+msgid "You can view this project but not qualify it: ask the person in charge of security."
+msgstr "Vous pouvez voir ce projet, mais pas le qualifier : adressez-vous à la personne chargée de la sécurité."
+
+msgid "You cannot add a risk to the register for this project."
+msgstr "Vous ne pouvez pas ajouter de risque au registre pour ce projet."
+
+msgid "You cannot add tasks to this project."
+msgstr "Vous ne pouvez pas ajouter de tâche à ce projet."
+
+msgid "You cannot create a DPIA for this project."
+msgstr "Vous ne pouvez pas créer d'AIPD pour ce projet."
+
+msgid "You decide on behalf of %s, absent. Both names are recorded."
+msgstr "Vous décidez pour le compte de %s, absent. Les deux noms sont enregistrés."
+
+msgid "linked, but not visible to you"
+msgstr "relié, mais non visible pour vous"
+
+msgid "none linked"
+msgstr "aucun élément relié"

@@ -258,7 +258,11 @@ final class OscalExport
             if ($key === FrameworkSelection::ISO27001 || !in_array($key, $enabled, true)) {
                 continue;
             }
-            $measures = FrameworkCatalogMeasures::measures($key);
+            $measures = FrameworkCatalogMeasures::measures(
+                $key,
+                null,
+                \GlpiPlugin\Grcmanager\Services\Control\SecNumCloudConfig::perspective()
+            );
             if ($measures !== []) {
                 $frameworks[] = ['key' => $key, 'title' => $name, 'controls' => $measures];
             }

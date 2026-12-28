@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Services\Compliance\FrameworkCatalogMeasures;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudConfig;
 use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Cra\CraRules;
 use GlpiPlugin\Grcmanager\Services\Dashboard\PilotageCards;
@@ -216,7 +217,8 @@ class FrameworkAssessment extends CommonGLPI
                     continue;
                 }
             }
-            $catalog = FrameworkCatalogMeasures::measures($key);
+            // Issue #1813 : SecNumCloud mesuré dans la perspective choisie (prestataire ou client).
+            $catalog = FrameworkCatalogMeasures::measures($key, null, SecNumCloudConfig::perspective());
             if (!$isoEnabled) {
                 // ISO 27001 désactivé : l'Annexe A ne sert pas de base, le référentiel n'a pas d'état.
                 $builtin[$label] = ['key' => $key, 'basis' => self::BASIS_NONE, 'measures' => count($catalog)]
@@ -582,6 +584,7 @@ class FrameworkAssessment extends CommonGLPI
             FrameworkSelection::SCF => 'scf', FrameworkSelection::NIS2_2690 => 'nis2-2690',
             FrameworkSelection::ISO27017 => 'iso27017', FrameworkSelection::ISO27018 => 'iso27018',
             FrameworkSelection::ISO20000 => 'iso20000',
+            FrameworkSelection::SECNUMCLOUD => 'secnumcloud',
         ];
         if (!isset($cards[$key])) {
             return '';
