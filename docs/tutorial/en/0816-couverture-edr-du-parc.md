@@ -1,7 +1,7 @@
 ### Follow the EDR coverage of the fleet, whatever the vendor
 
 Once at least one EDR connector has been read (SentinelOne, Sophos Central, ESET PROTECT,
-CrowdStrike Falcon, or Microsoft Defender for Endpoint through workstation compliance), the plugin
+CrowdStrike Falcon, Trend Vision One, or Microsoft Defender for Endpoint through workstation compliance), the plugin
 brings their agents together to answer a simple question: which computers are really protected?
 
 1. Open Assets > Asset security > **EDR coverage** (Monitoring group). The first frame gives the

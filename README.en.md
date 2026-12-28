@@ -322,6 +322,9 @@ Besides importing an EDR / XDR CSV file, the plugin can read the SentinelOne con
 token. No other role is needed. The token is encrypted with the GLPI key, never displayed again nor
 logged; the "Test the connection" button warns about an accepted token that sees nothing.
 
+**Trend Vision One** has its own optional read-only connector (Workbench alerts proposed as security
+incidents, endpoints matched with the computers, coverage as evidence of A.8.7 and A.8.16).
+
 ## Menu layout
 
 The **GRC & Conformité** menu has six sections, in the order of the ISMS cycle. Each section opens

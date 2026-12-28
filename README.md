@@ -169,6 +169,8 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   tableau de bord « couverture Wazuh ». Sans le plugin, rien ne change.
 - **Connecteur SentinelOne** (optionnel, lecture seule, voir « Connecteur SentinelOne » plus bas) :
   agents actifs et part des ordinateurs couverts comme preuve des mesures A.8.16 et A.8.7.
+- **Connecteur Trend Vision One** (optionnel, lecture seule) : alertes Workbench proposées comme
+  incidents de sécurité, postes rapprochés des ordinateurs et couverture en preuve des mêmes mesures.
 - Avec le plugin [Inventaire Docker](https://github.com/parime/glpi-docker-inventory) (optionnel,
   lecture seule) : services, stacks, nœuds et dernier import réussi de chaque connexion sur A.5.9 ;
   écarts de version et vulnérabilités Harbor des images sur A.8.8 ; configuration des services et

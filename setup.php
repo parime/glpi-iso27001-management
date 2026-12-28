@@ -381,6 +381,8 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig::SECURED,
         // Issue #850 : secret du client d'API de CrowdStrike Falcon.
         \GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig::SECURED,
+        // Issue #1918 : clé d'API de Trend Vision One.
+        \GlpiPlugin\Grcmanager\Services\Incident\TrendVisionOneConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\OktaMfaConfig::SECURED,
         \GlpiPlugin\Grcmanager\Services\Access\GoogleMfaConfig::SECURED,
