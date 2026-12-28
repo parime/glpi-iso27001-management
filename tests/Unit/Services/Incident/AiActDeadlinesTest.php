@@ -141,7 +141,10 @@ final class AiActDeadlinesTest extends TestCase
     public function testApplicationDatesDependOnTheAnnex(): void
     {
         $status = static fn (string $date, string $annex): string
-            => self::rows(['date' => $date, 'ai_act_annex' => $annex], (int) strtotime($date))[AiActDeadlines::REPORT]['status'];
+            => self::rows(
+                ['date' => $date, 'ai_act_annex' => $annex],
+                (int) strtotime($date)
+            )[AiActDeadlines::REPORT]['status'];
 
         $no = RegulatoryDeadlines::STATUS_NOT_APPLICABLE;
         $yes = RegulatoryDeadlines::STATUS_PENDING;

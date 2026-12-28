@@ -163,12 +163,13 @@ final class RegulatoryDeadlines
             $reason = null;
             $start = null;
             $due = null;
-            if ($isAiAct && $detected < (int) strtotime(AiActDeadlines::applicableFrom($fields))) {
-                $reason = AiActDeadlines::REASON_BEFORE_HIGH_RISK_RULES;
+            $from = $isAiAct ? AiActDeadlines::applicableFrom($fields) : (self::APPLICABLE_FROM[$flag] ?? null);
+            if ($from !== null && $detected < (int) strtotime($from)) {
+                $reason = $isAiAct
+                    ? AiActDeadlines::REASON_BEFORE_HIGH_RISK_RULES
+                    : self::REASON_BEFORE_APPLICATION;
             } elseif ($isAiAct) {
                 [$start, $due, $reason] = AiActDeadlines::window($key, $fields, $detected);
-            } elseif (isset(self::APPLICABLE_FROM[$flag]) && $detected < (int) strtotime(self::APPLICABLE_FROM[$flag])) {
-                $reason = self::REASON_BEFORE_APPLICATION;
             } else {
                 [$start, $due] = self::window($key, $fields, $detected, $steps);
                 if ($due === null) {

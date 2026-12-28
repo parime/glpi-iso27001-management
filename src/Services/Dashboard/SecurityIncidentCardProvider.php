@@ -487,7 +487,12 @@ final class SecurityIncidentCardProvider
         $select = ["$table.id", "$table.name", "$table.date", "$table.nis2_applicable", "$table.personal_data_breach"];
         // Issue #600 : cases et points de départ DORA / CRA.
         // Issue #1888 : cas, rôle et annexe de l'AI Act.
-        $regimeFields = ['dora_major', 'cra_report_type', ...RegulatoryDeadlines::START_FIELDS, ...AiActDeadlines::FIELDS];
+        $regimeFields = [
+            'dora_major',
+            'cra_report_type',
+            ...RegulatoryDeadlines::START_FIELDS,
+            ...AiActDeadlines::FIELDS,
+        ];
         foreach ($regimeFields as $field) {
             $select[] = "$table.$field";
         }

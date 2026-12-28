@@ -1005,7 +1005,9 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     {
         return array_map(
             // Issue #1888 : AI Act seulement si son référentiel et son option sont activés.
-            static fn (array $fields): array => AiActReportingConfig::restrict(CraReportingConfig::restrict($fields)),
+            static fn (array $fields): array => AiActReportingConfig::restrict(
+                CraReportingConfig::restrict($fields)
+            ),
             array_values(\GlpiPlugin\Grcmanager\DataBreach::withAuthorityDecisions($incidents))
         );
     }
