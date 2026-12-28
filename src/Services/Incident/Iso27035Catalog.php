@@ -28,7 +28,9 @@ use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
  * Droits : documents protégés (© ISO/IEC, reproduction interdite sans licence). Seuls les numéros
  * d'articles sont repris ; leur objet est résumé avec les mots de ce projet, jamais le texte ni les
  * intitulés de la norme. Numéros vérifiés le 28/12/2026 sur les sommaires publiés par le DIN pour ces
- * deux éditions (TOC_URLS) ; éditions vérifiées sur les pages ISO (SOURCE_URLS).
+ * deux éditions (TOC_URLS). Les fiches ISO (SOURCE_URLS) refusent la lecture automatique : éditions des
+ * parties 1, 3 et 4 relevées par un moteur de recherche qui les cite (iso.org/standard/78973, 74033 et
+ * 80973), celle de la partie 2 par son sommaire.
  *
  * Choix du projet, à ne pas lire comme la norme :
  * - les articles de la partie 2 sont rangés dans la phase qu'ils servent le plus ;
