@@ -1139,6 +1139,9 @@ function plugin_grcmanager_install(): bool
     $installed = (new Installer())->install($migration);
     if ($installed) {
         MigrationSnapshot::markMigrationTablesDone(PLUGIN_GRCMANAGER_VERSION);
+        // Issue #1860 : version des données, que GLPI ne garde pas (il note celle des fichiers dès
+        // qu'ils changent, avant la migration).
+        MigrationSnapshot::recordDataVersion(PLUGIN_GRCMANAGER_VERSION);
     }
 
     return $installed;
@@ -1156,6 +1159,7 @@ function plugin_grcmanager_uninstall(): bool
 
     $uninstalled = (new Installer())->uninstall($migration);
     MigrationSnapshot::dropCopyTablesAfterUninstall();
+    MigrationSnapshot::forgetDataVersion();
 
     return $uninstalled;
 }

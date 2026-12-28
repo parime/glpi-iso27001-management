@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use Config;
 use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Services\DataBackup\SnapshotPolicy;
 use Plugin;
@@ -51,6 +52,10 @@ use RuntimeException;
  */
 final class MigrationSnapshot
 {
+    /** Issue #1860 : contexte réservé à la version des données (voir recordDataVersion()). */
+    public const CONFIG_CONTEXT = 'plugin:grcmanager:backup';
+    public const DATA_VERSION = 'data_version';
+
     /**
      * Avant la migration : copie les tables, ou garde la copie d'un essai qui a échoué.
      *
@@ -72,9 +77,10 @@ final class MigrationSnapshot
             return $result;
         }
 
-        // Version d'origine : celle de la dernière migration réussie (GLPI a déjà remplacé la
-        // version enregistrée du plugin par celle des fichiers avant d'appeler l'installation).
-        $fromVersion = (string) ($state['to_version'] ?? '');
+        // Version d'origine : celle des données (GLPI a déjà remplacé la version enregistrée du
+        // plugin par celle des fichiers avant d'appeler l'installation). Issue #1860 : après un
+        // retour arrière, c'est la version d'avant la migration annulée, pas sa version cible.
+        $fromVersion = self::dataVersion() ?? '';
         self::installStateTables();
         $copied = self::copyPluginTables();
         self::writeStateTable([
@@ -113,6 +119,41 @@ final class MigrationSnapshot
             'status'   => SnapshotPolicy::STATUS_DONE,
             'date_mod' => date('Y-m-d H:i:s'),
         ], ['id' => 1]);
+    }
+
+    /**
+     * Issue #1860 : version des données des tables du plugin, null si elle n'est pas connue
+     * (migration en cours ou échouée). Voir SnapshotPolicy::dataVersion().
+     */
+    public static function dataVersion(): ?string
+    {
+        $recorded = Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::DATA_VERSION]);
+
+        return SnapshotPolicy::dataVersion(
+            isset($recorded[self::DATA_VERSION]) ? (string) $recorded[self::DATA_VERSION] : null,
+            self::state()
+        );
+    }
+
+    /**
+     * Issue #1860 : note la version des données (fin d'installation, restauration, retour arrière).
+     * Contexte réservé, hors de celui des réglages (`plugin:grcmanager`) : ni exporté ni restauré
+     * avec eux, la version des données d'un fichier est portée par son en-tête.
+     */
+    public static function recordDataVersion(string $version): void
+    {
+        if ($version === '') {
+            self::forgetDataVersion();
+
+            return;
+        }
+        Config::setConfigurationValues(self::CONFIG_CONTEXT, [self::DATA_VERSION => $version]);
+    }
+
+    /** Issue #1860 : retire la version des données (désinstallation). */
+    public static function forgetDataVersion(): void
+    {
+        Config::deleteConfigurationValues(self::CONFIG_CONTEXT, [self::DATA_VERSION]);
     }
 
     /** @return array<string, mixed>|null état de la copie, null s'il n'y en a pas */
@@ -180,6 +221,13 @@ final class MigrationSnapshot
             self::restoreTableFromCopy($table, $record['definition'], $record['copied']);
         }
         $DB->clearSchemaCache();
+        // Issue #1860 : les données sont revenues à la version d'avant la migration (identiques à la
+        // copie) ; la prochaine migration part de cette version, pas de la cible de celle annulée.
+        $DB->update(SnapshotPolicy::STATE_TABLE, [
+            'status'   => SnapshotPolicy::STATUS_ROLLED_BACK,
+            'date_mod' => date('Y-m-d H:i:s'),
+        ], ['id' => 1]);
+        self::recordDataVersion((string) ($state['from_version'] ?? ''));
         if ($markPluginToUpdate) {
             // Le schéma est revenu à la version d'origine : GLPI doit relancer la mise à jour (ou
             // les fichiers de la version d'origine doivent être remis) avant toute utilisation.
