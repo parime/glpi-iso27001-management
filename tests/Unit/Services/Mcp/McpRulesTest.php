@@ -79,6 +79,8 @@ final class McpRulesTest extends TestCase
         $this->assertSame(McpRules::DEFAULT_SCOPES, McpRules::decodeScopes(null));
         $this->assertNotContains(McpRules::SCOPE_INCIDENTS, McpRules::DEFAULT_SCOPES, 'Incidents : choix explicite.');
         $this->assertSame([], McpRules::decodeScopes('[]'));
+        $this->assertSame([], McpRules::decodeScopes('{abîmé'), 'Réglage illisible : rien n\'est exposé.');
+        $this->assertSame([], McpRules::decodeScopes('"risks"'));
         $this->assertSame(['risks', 'incidents'], McpRules::decodeScopes('["incidents","users","risks"]'));
         $this->assertSame(60, McpRules::bounded('x', 60, 1, 600));
         $this->assertSame(600, McpRules::bounded(10000, 60, 1, 600));

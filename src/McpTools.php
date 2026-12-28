@@ -41,6 +41,9 @@ use PluginGrcmanagerSecurityIncident;
  *   CommonDBTM::can(READ), le contrôle de la fiche dans l'interface (entité, droit « voir les
  *   miens » et groupe sécurité des incidents, document ET élément porteur d'une preuve) ;
  * - une fiche introuvable et une fiche invisible donnent la même réponse ;
+ * - un risque ou un incident créé depuis une alerte interne n'est jamais renvoyé, même à qui peut
+ *   le lire à l'écran : il en reprend le texte (McpAlertOrigin) ;
+ * - les noms de personnes sont masqués sauf réglage contraire (McpToolkit::person()) ;
  * - rien n'est écrit, hormis la trace de consultation d'un incident (journal d'audit, comme
  *   l'ouverture de sa fiche).
  *
@@ -128,9 +131,9 @@ final class McpTools extends McpToolkit
     private function domains(): array
     {
         return $this->domains ??= [
-            new McpAuditTools($this->scopes, $this->today),
-            new McpSupplierTools($this->scopes, $this->today),
-            new McpContinuityTools($this->scopes, $this->today),
+            new McpAuditTools($this->scopes, $this->today, $this->names),
+            new McpSupplierTools($this->scopes, $this->today, $this->names),
+            new McpContinuityTools($this->scopes, $this->today, $this->names),
         ];
     }
 
@@ -220,7 +223,7 @@ final class McpTools extends McpToolkit
      */
     private function listRisks(array $args): McpToolResult
     {
-        $where = [];
+        $where = self::without($this->fromAlerts()['risks']);
         foreach (['status', 'risk_level', 'category', 'treatment'] as $field) {
             if (isset($args[$field])) {
                 $where[$field] = $args[$field];
@@ -238,7 +241,7 @@ final class McpTools extends McpToolkit
     private function getRisk(int $id): McpToolResult
     {
         $risk = new Risk();
-        if (!$risk->can($id, READ)) {
+        if (!$risk->can($id, READ) || in_array($id, $this->fromAlerts()['risks'], true)) {
             throw new McpToolError(sprintf('Risk %d not found or not visible with your rights.', $id));
         }
         $f = $risk->fields;
@@ -276,7 +279,7 @@ final class McpTools extends McpToolkit
             'residual_level' => self::coded($f['residual_level'] ?? '', $levels),
             'category'       => self::coded($f['category'] ?? '', Risk::getCategories()),
             'treatment'      => self::coded($f['treatment'] ?? '', Risk::getTreatments()),
-            'owner'          => self::userName((int) ($f['users_id'] ?? 0)),
+            'owner'          => $this->userName((int) ($f['users_id'] ?? 0)),
             'review_date'    => (string) ($f['review_date'] ?? ''),
             'entity'         => self::entityName((int) ($f['entities_id'] ?? 0)),
             'date_mod'       => (string) ($f['date_mod'] ?? ''),
@@ -398,7 +401,12 @@ final class McpTools extends McpToolkit
     {
         global $DB;
 
-        $where = ['itemtype' => EvidenceValidity::ITEMTYPES];
+        // Un fournisseur ou un audit n'est cité que si son propre domaine est exposé.
+        $hidden = array_merge(
+            $this->exposed(Rules::SCOPE_SUPPLIERS) ? [] : [SupplierRisk::class],
+            $this->exposed(Rules::SCOPE_AUDITS) ? [] : [Audit::class]
+        );
+        $where = ['itemtype' => array_values(array_diff(EvidenceValidity::ITEMTYPES, $hidden))];
         if (isset($args['control_code']) && $args['control_code'] !== '') {
             $ids = [];
             foreach (
@@ -474,7 +482,7 @@ final class McpTools extends McpToolkit
      */
     private function listIncidents(array $args): McpToolResult
     {
-        $where = ['is_deleted' => 0];
+        $where = ['is_deleted' => 0] + self::without($this->fromAlerts()['incidents']);
         foreach (['severity', 'category'] as $field) {
             if (isset($args[$field])) {
                 $where[$field] = $args[$field];
@@ -499,7 +507,11 @@ final class McpTools extends McpToolkit
     private function getIncident(int $id): McpToolResult
     {
         $incident = new PluginGrcmanagerSecurityIncident();
-        if (!$incident->can($id, READ) || (int) $incident->fields['is_deleted'] === 1) {
+        if (
+            !$incident->can($id, READ)
+            || (int) $incident->fields['is_deleted'] === 1
+            || in_array($id, $this->fromAlerts()['incidents'], true)
+        ) {
             throw new McpToolError(sprintf('Security incident %d not found or not visible with your rights.', $id));
         }
         $f = $incident->fields;

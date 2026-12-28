@@ -40,7 +40,11 @@ final class McpTables implements FeatureTables
     public const SCOPE_KEY = 'mcp_scope';
     public const RATE_KEY = 'mcp_rate_limit';
     public const DAYS_KEY = 'mcp_token_days';
-    public const CONFIG_KEYS = [self::ENABLED_KEY, self::SCOPE_KEY, self::RATE_KEY, self::DAYS_KEY];
+    /** Noms de personnes transmis à l'assistant (absent ou 0 : masqués). */
+    public const NAMES_KEY = 'mcp_person_names';
+    public const CONFIG_KEYS = [
+        self::ENABLED_KEY, self::SCOPE_KEY, self::RATE_KEY, self::DAYS_KEY, self::NAMES_KEY,
+    ];
 
     public static function install(string $keySign, string $charset, string $collation): void
     {

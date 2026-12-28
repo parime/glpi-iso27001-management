@@ -83,6 +83,15 @@
         <p class="mb-0">{{ __('What the assistant does with the data depends on the assistant: choose one whose data handling suits your organisation.', 'grcmanager') }}</p>
       </div>
     </div>
+    <div class="alert alert-warning d-flex" role="note">
+      <i class="ti ti-alert-triangle me-2 fs-2"></i>
+      <div>
+        <strong>{{ __('The data read can leave your organisation', 'grcmanager') }}</strong>
+        <p class="mb-1">{{ __('If the assistant is an online service, everything it reads here is sent to its provider, sometimes outside your country. With an assistant installed on your own machines, the data stays there.', 'grcmanager') }}</p>
+        <p class="mb-1">{{ __('The records contain texts typed by many people. One of them could hide an instruction meant for the assistant: check its answers, and do not let it act on its own in other tools after reading these data.', 'grcmanager') }}</p>
+        <p class="mb-0">{{ __('Never given to the assistant: internal alerts, the risks and incidents created from them, passwords and keys of the connectors, and the content of files.', 'grcmanager') }}</p>
+      </div>
+    </div>
 
     <h3 class="h5 mt-3"><i class="ti ti-settings me-1"></i>{{ __('Settings', 'grcmanager') }}</h3>
     <form method="post" action="{{ action }}">
@@ -101,6 +110,11 @@
         {% endfor %}
         <div class="form-hint">{{ __('Even for a domain exposed here, each person only gets what their GLPI rights already show them.', 'grcmanager') }}</div>
       </fieldset>
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="grc-mcp-names" name="mcp_person_names" value="1" aria-describedby="grc-mcp-names-hint" {{ mcp.names ? 'checked' }} {{ mcp.can_configure ? '' : 'disabled' }}>
+        <label class="form-check-label" for="grc-mcp-names">{{ __('Give the names of people (owners, auditors, managers)', 'grcmanager') }}</label>
+        <div class="form-hint" id="grc-mcp-names-hint">{{ __('Unticked: the assistant only knows that someone is designated. Names typed inside a text are still read.', 'grcmanager') }}</div>
+      </div>
       <div class="row g-3">
         <div class="col-md-6">
           <label class="form-label" for="grc-mcp-rate">{{ __('Calls allowed per minute and per token', 'grcmanager') }}</label>

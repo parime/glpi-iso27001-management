@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Services\Mcp;
 
 use GlpiPlugin\Grcmanager\Services\Mcp\McpProtocol;
+use GlpiPlugin\Grcmanager\Services\Mcp\McpRules;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpServer;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpToolError;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpToolProvider;
@@ -193,6 +194,28 @@ final class McpServerTest extends TestCase
         $this->assertTrue($decoded['result']['isError']);
         $this->assertSame('Invalid location: give a city name.', $decoded['result']['content'][0]['text']);
         $this->assertTrue($response->toolError);
+    }
+
+    public function testAnOversizedResultIsRefusedWithoutItsContent(): void
+    {
+        $tools = new class implements McpToolProvider {
+            public function tools(): array
+            {
+                return [['name' => 'get_weather', 'inputSchema' => ['type' => 'object']]];
+            }
+
+            public function call(string $name, array $arguments): McpToolResult
+            {
+                return new McpToolResult(['text' => str_repeat('x', McpRules::MAX_RESULT_BYTES)], 1);
+            }
+        };
+        $server = new McpServer($tools, ['name' => 'test', 'version' => '1']);
+        $response = $server->handle('POST', self::modernHeaders('tools/call', 'get_weather'), self::CALL_TOOL);
+        $this->assertSame(200, $response->status);
+        $this->assertTrue($response->toolError);
+        $this->assertSame(0, $response->resultCount);
+        $this->assertTrue(self::decode($response->body)['result']['isError']);
+        $this->assertLessThan(2000, strlen($response->body));
     }
 
     public function testUnknownToolIsAProtocolError(): void

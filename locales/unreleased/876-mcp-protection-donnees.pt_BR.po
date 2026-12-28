@@ -1,0 +1,24 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Security incidents, including those marked as a personal data breach"
+msgstr "Incidentes de segurança, incluindo os marcados como violação de dados pessoais"
+
+msgid "The data read can leave your organisation"
+msgstr "Os dados lidos podem sair da sua organização"
+
+msgid "If the assistant is an online service, everything it reads here is sent to its provider, sometimes outside your country. With an assistant installed on your own machines, the data stays there."
+msgstr "Se o assistente for um serviço on-line, tudo o que ele lê aqui é enviado ao seu fornecedor, às vezes para fora do seu país. Com um assistente instalado nas suas próprias máquinas, os dados permanecem nelas."
+
+msgid "The records contain texts typed by many people. One of them could hide an instruction meant for the assistant: check its answers, and do not let it act on its own in other tools after reading these data."
+msgstr "Os registros contêm textos digitados por muitas pessoas. Um deles pode esconder uma instrução destinada ao assistente: verifique as respostas e não o deixe agir sozinho em outras ferramentas depois de ler esses dados."
+
+msgid "Never given to the assistant: internal alerts, the risks and incidents created from them, passwords and keys of the connectors, and the content of files."
+msgstr "Nunca transmitidos ao assistente: os alertas internos, os riscos e incidentes criados a partir deles, as senhas e chaves dos conectores, e o conteúdo dos arquivos."
+
+msgid "Give the names of people (owners, auditors, managers)"
+msgstr "Fornecer os nomes das pessoas (proprietários, auditores, responsáveis)"
+
+msgid "Unticked: the assistant only knows that someone is designated. Names typed inside a text are still read."
+msgstr "Desmarcado: o assistente sabe apenas que alguém está designado. Os nomes digitados em um texto ainda são lidos."

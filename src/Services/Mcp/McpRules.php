@@ -58,6 +58,8 @@ final class McpRules
     public const RATE_WINDOW = 60;
     /** Taille maximale d'un message reçu (octets). */
     public const MAX_BODY_BYTES = 65536;
+    /** Taille maximale des données d'une réponse, en JSON (octets), en plus des pages bornées. */
+    public const MAX_RESULT_BYTES = 2097152;
 
     /** Jeton : préfixe reconnaissable (outils de détection de secrets), numéro de ligne, secret. */
     public const TOKEN_PREFIX = 'glpigrc_';
@@ -170,7 +172,8 @@ final class McpRules
     }
 
     /**
-     * Domaines exposés lus du réglage enregistré (liste JSON) ; inconnus ignorés.
+     * Domaines exposés lus du réglage enregistré (liste JSON) ; inconnus ignorés. Réglage absent :
+     * domaines par défaut ; réglage illisible : rien n'est exposé, plutôt qu'un domaine décoché.
      *
      * @return list<string>
      */
@@ -180,11 +183,8 @@ final class McpRules
             return self::DEFAULT_SCOPES;
         }
         $decoded = json_decode($stored, true);
-        if (!is_array($decoded)) {
-            return self::DEFAULT_SCOPES;
-        }
 
-        return self::normalizeScopes($decoded);
+        return is_array($decoded) ? self::normalizeScopes($decoded) : [];
     }
 
     /**

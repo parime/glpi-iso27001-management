@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * Issue #876 : serveur MCP, fiches créées depuis une alerte interne et noms de personnes. Fragment
+ * inclus par tests/security/setup.php (jeu de données), après 1433-mcp-domains.php ; lu par
+ * access-matrix.d/1434-mcp-alertes.sh.
+ * - risque et incident de l'entité A issus d'une alerte interne : lisibles à l'écran par le
+ *   super-admin (et le risque par le lecteur de A), jamais par le serveur MCP ;
+ * - noms de personnes masqués (réglage par défaut).
+ */
+
+use GlpiPlugin\Grcmanager\Install\McpTables;
+
+\Config::setConfigurationValues('plugin:grcmanager', [McpTables::NAMES_KEY => 0]);
+$ids['mcp_alert_risk'] = $add(new \GlpiPlugin\Grcmanager\Risk(), [
+    'title' => 'Alerte MCP risque securite', 'entities_id' => $a, 'users_id' => (int) $ids['manager'],
+]);
+$ids['mcp_alert_incident'] = $add(new PluginGrcmanagerSecurityIncident(), [
+    'name' => 'Alerte MCP incident securite', 'content' => 'Situation fictive', 'entities_id' => $a,
+]);
+$ids['mcp_owned_risk'] = $add(new \GlpiPlugin\Grcmanager\Risk(), [
+    'title' => 'Proprietaire MCP risque securite', 'entities_id' => $a, 'users_id' => (int) $ids['manager'],
+]);
+$insertOnce('glpi_plugin_grcmanager_whistleblowreports', [
+    'name'        => 'Signalement MCP securite',
+    'entities_id' => $a,
+    'status'      => 'received',
+    'code_hash'   => hash('sha256', 'signalement-mcp-securite'),
+    'plugin_grcmanager_risks_id'             => $ids['mcp_alert_risk'],
+    'plugin_grcmanager_securityincidents_id' => $ids['mcp_alert_incident'],
+]);
