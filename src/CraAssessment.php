@@ -25,8 +25,8 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\CraTables;
 use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults as Catalog;
 use GlpiPlugin\Grcmanager\Services\Cra\CraRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\CraChecklistTrait;
 use Html;
-use Session;
 
 /**
  * Issue #1809 : onglet « Évaluation de l'Annexe I » d'un produit du Cyber Resilience Act
@@ -39,6 +39,8 @@ use Session;
  */
 final class CraAssessment extends CommonGLPI
 {
+    use CraChecklistTrait;
+
     public static function getTypeName($nb = 0)
     {
         return __('Annex I assessment', 'grcmanager');
@@ -186,62 +188,14 @@ final class CraAssessment extends CommonGLPI
      */
     public static function save(int $productId, array $input): array
     {
-        global $DB;
-
-        $existing = CraProduct::assessmentsOf($productId);
-        $documents = CraProduct::documentsOf($productId);
-        $userId = (int) Session::getLoginUserID();
-        $now = (string) ($_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'));
-        $refused = [];
-        foreach (Catalog::codes() as $code) {
-            $values = $input[$code] ?? null;
-            if (!is_array($values)) {
-                continue;
-            }
-            $status = $values['status'] ?? '';
-            $justification = is_scalar($values['justification'] ?? null) ? (string) $values['justification'] : '';
-            $justification = mb_substr(trim($justification), 0, 5000);
-            $documentId = max(0, (int) ($values['documents_id'] ?? 0));
-            $error = Rules::check($code, $status, $justification);
-            if ($error === null && $documentId > 0 && !isset($documents[$documentId])) {
-                $error = 'document';
-            }
-            if ($error !== null) {
-                $refused[] = ['code' => $code, 'error' => $error];
-                continue;
-            }
-            $fields = [
-                'status'        => (string) $status,
-                'justification' => $justification,
-                'documents_id'  => $documentId,
-            ];
-            $before = $existing[$code] ?? null;
-            if ($before !== null) {
-                $unchanged = (string) $before['status'] === $fields['status']
-                    && (string) ($before['justification'] ?? '') === $fields['justification']
-                    && (int) $before['documents_id'] === $fields['documents_id'];
-                if (!$unchanged) {
-                    $DB->update(
-                        CraTables::ASSESSMENTS,
-                        $fields + ['users_id' => $userId, 'date_mod' => $now],
-                        ['id' => (int) $before['id']]
-                    );
-                }
-                continue;
-            }
-            $empty = $fields['status'] === Rules::STATUS_NOT_ASSESSED && $fields['justification'] === '';
-            if ($empty && $documentId === 0) {
-                continue;
-            }
-            $DB->insert(CraTables::ASSESSMENTS, $fields + [
-                'plugin_grcmanager_craproducts_id' => $productId,
-                'code'                             => $code,
-                'users_id'                         => $userId,
-                'date_mod'                         => $now,
-            ]);
-        }
-
-        return $refused;
+        return self::saveChecklist(
+            CraTables::ASSESSMENTS,
+            $productId,
+            Catalog::codes(),
+            $input,
+            CraProduct::assessmentsOf($productId),
+            Rules::check(...)
+        );
     }
 
     /** Message d'un refus de save(). */

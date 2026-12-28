@@ -1,0 +1,25 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1895 : points à signaler sur la mise en conformité d'un produit CRA (variable alerts). #}
+{% set styles = {
+   'danger': ['alert-danger', 'ti-alert-circle'],
+   'warning': ['alert-warning', 'ti-alert-triangle'],
+   'info': ['alert-info', 'ti-info-circle'],
+} %}
+<div id="grc-cra-alerts">
+   {% for alert in alerts %}
+      <div class="alert {{ styles[alert.level][0] }} py-2 mb-2" data-alert="{{ alert.key }}"><i class="ti {{ styles[alert.level][1] }} me-1" aria-hidden="true"></i>{{ alert.text }}</div>
+   {% endfor %}
+</div>

@@ -95,7 +95,10 @@ class CraProduct extends CraProductBase
     {
         $tabs = [];
         $this->addDefaultFormTab($tabs)
+            ->addStandardTab(CraConformity::class, $tabs, $options)
             ->addStandardTab(CraAssessment::class, $tabs, $options)
+            ->addStandardTab(CraTechnicalFile::class, $tabs, $options)
+            ->addStandardTab(CraDeclaration::class, $tabs, $options)
             ->addStandardTab(Document_Item::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
 
@@ -161,12 +164,13 @@ class CraProduct extends CraProductBase
         return $input;
     }
 
-    /** Les évaluations du produit partent avec lui. */
+    /** Les évaluations du produit partent avec lui, comme sa mise en conformité et ses déclarations. */
     public function cleanDBonPurge()
     {
         global $DB;
 
         $DB->delete(CraTables::ASSESSMENTS, ['plugin_grcmanager_craproducts_id' => $this->getID()]);
+        CraConformity::purgeFor((int) $this->getID());
     }
 
     // ------------------------------------------------------------------ Fiche.
@@ -197,6 +201,11 @@ class CraProduct extends CraProductBase
             'summary'         => $this->isNewItem() ? null : self::summaryOf($this->fields, $today),
             'evidence'        => $this->isNewItem() ? [] : self::evidenceLinks($this->fields, $today),
             'assess_url'      => $this->isNewItem() ? '' : self::assessUrl((int) $this->getID()),
+            'conformity'      => $this->isNewItem() ? null : CraConformity::overviewOf(
+                CraConformity::rowOf((int) $this->getID()),
+                $this->fields,
+                $today
+            ),
         ]);
 
         return true;
@@ -554,6 +563,7 @@ class CraProduct extends CraProductBase
     public static function rows(array $products, string $today): array
     {
         $list = [];
+        $conformities = CraConformity::rowsFor(array_map(intval(...), array_column($products, 'id')));
         foreach ($products as $product) {
             $list[] = [
                 'name'       => (string) $product['name'],
@@ -561,6 +571,7 @@ class CraProduct extends CraProductBase
                 'url'        => self::getFormURLWithID((int) $product['id']),
                 'assess_url' => self::assessUrl((int) $product['id']),
                 'summary'    => self::summaryOf($product, $today),
+                'conformity' => CraConformity::overviewOf($conformities[(int) $product['id']] ?? [], $product, $today),
             ];
         }
 
