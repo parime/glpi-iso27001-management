@@ -18,6 +18,7 @@
 use Glpi\ContentTemplates\Parameters\CommonITILObjectParameters;
 use GlpiPlugin\Grcmanager\AiActIncident;
 use GlpiPlugin\Grcmanager\Compat\Base\SecurityIncidentBase;
+use GlpiPlugin\Grcmanager\Services\Incident\IncidentCopy;
 use GlpiPlugin\Grcmanager\Services\Incident\IncidentPhases;
 use GlpiPlugin\Grcmanager\Services\Incident\AiActReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig;
@@ -625,13 +626,34 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     }
 
     /**
+     * Issue #1947 : une copie est un nouvel incident ouvert, avec sa propre référence (post_addItem()).
+     */
+    public function prepareInputForClone($input)
+    {
+        return IncidentCopy::prepare(parent::prepareInputForClone($input));
+    }
+
+    /**
      * Issue #876 : copie par l'action « Dupliquer » de GLPI : l'original est noté au journal d'audit, pour
      * qu'une copie garde la provenance de son original (McpAlertOrigin).
+     *
+     * Issue #1947 : CommonITILObject::post_clone() réécrit en base le statut et le dernier intervenant de
+     * l'original ; ceux de la copie sont remis (« Nouveau », ou « En cours » si un technicien est attribué).
      */
     public function post_clone($source, $history)
     {
-        parent::post_clone($source, $history);
+        global $DB;
+
         $id = (int) $this->getID();
+        $own = $DB->request([
+            'SELECT' => ['status', 'users_id_lastupdater'],
+            'FROM'   => self::getTable(),
+            'WHERE'  => ['id' => $id],
+        ])->current();
+        parent::post_clone($source, $history);
+        if (is_array($own)) {
+            $DB->update(self::getTable(), $own, ['id' => $id]);
+        }
         \GlpiPlugin\Grcmanager\AuditLog::record('create', self::class, $id, $id, 'success', [
             \GlpiPlugin\Grcmanager\McpAlertOrigin::CLONED_FROM => (int) $source->getID(),
         ]);
