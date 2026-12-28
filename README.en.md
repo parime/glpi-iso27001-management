@@ -256,6 +256,9 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
 - **Retention periods (GDPR, article 5.1.e)**: adjustable schedule with no upper limit (days, months, years),
   starter set with its sources, link to the processing activities, read-only list of the closed tickets, disabled
   accounts and documents past their period, justified exceptions (litigation, legal hold). Nothing is deleted.
+- **Legitimate interest assessments (GDPR, article 6.1.f)**: tab of the processing activity in three steps
+  (purpose, necessity, balancing), opinion of the DPO, conclusion chosen by the person, approved versions
+  frozen as PDF with their SHA-256 fingerprint, gaps shown in the register and the consistency checks.
 - **Data protection impact assessments (DPIA, GDPR article 35)**: one per processing, frozen once
   approved, and **data subject requests** (articles 15 to 22) with their response deadline; same right
   as the record of processing.

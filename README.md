@@ -295,6 +295,9 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
 - **Durées de conservation (RGPD, article 5.1.e)** : référentiel réglable sans plafond (jours, mois, années), jeu
   de départ aux sources citées, lien avec les traitements, liste en lecture seule des tickets, comptes désactivés
   et documents GLPI à échéance, exceptions justifiées (contentieux, gel légal). Rien n'est supprimé.
+- **Analyses d'intérêt légitime (RGPD, article 6.1.f)** : onglet de la fiche du traitement en trois étapes
+  (finalité, nécessité, mise en balance), avis du DPO, conclusion choisie par la personne, versions
+  approuvées figées en PDF avec leur empreinte SHA-256, écarts signalés dans le registre et la cohérence.
 - **Analyses d'impact (AIPD, RGPD article 35)** : une par traitement, figée une fois approuvée, et
   **demandes d'exercice des droits** (articles 15 à 22) avec leur délai de réponse ; même droit que le
   registre des traitements.

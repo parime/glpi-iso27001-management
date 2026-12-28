@@ -94,6 +94,8 @@ class ProcessingActivity extends ProcessingActivityBase
         $tabs = [];
         $this->addDefaultFormTab($tabs)
             ->addStandardTab(Dpia::class, $tabs, $options)
+            // Issue #1898 : seulement pour un traitement fondé sur l'intérêt légitime.
+            ->addStandardTab(LegitimateInterest::class, $tabs, $options)
             // Issue #615 : évaluations des transferts hors EEE et sous-traitants ultérieurs concernés.
             ->addStandardTab(TransferAssessment::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
@@ -236,7 +238,7 @@ class ProcessingActivity extends ProcessingActivityBase
             Rules::CHECK_SENSITIVE_WITHOUT_DPIA     => __('Sensitive data: DPIA decision missing', 'grcmanager'),
             Rules::CHECK_DPIA_PENDING               => __('DPIA to be carried out', 'grcmanager'),
             Rules::CHECK_REVIEW_OVERDUE             => __('Not reviewed for more than a year', 'grcmanager'),
-            default                                 => $check,
+            default                                 => LegitimateInterest::getGapLabels()[$check] ?? $check,
         };
     }
 
@@ -385,6 +387,7 @@ class ProcessingActivity extends ProcessingActivityBase
         (new Dpia())->deleteByCriteria([Dpia::ACTIVITY_FK => (int) $this->getID()]);
         // Issue #1907 : liens avec le référentiel des durées de conservation (ses lignes restent).
         RetentionRule::forgetActivity((int) $this->getID());
+        (new LegitimateInterest())->deleteByCriteria([LegitimateInterest::ACTIVITY_FK => (int) $this->getID()]);
         // Issue #620 : plus citée par le registre des violations (les violations restent).
         DataBreach::forgetActivity((int) $this->getID());
         AuditLog::record('purge', self::class, (int) $this->getID());
@@ -600,7 +603,8 @@ class ProcessingActivity extends ProcessingActivityBase
     }
 
     /**
-     * Écarts d'une fiche, avec ce qui lui est relié : mesures de la SoA et durées de conservation.
+     * Écarts d'une fiche, avec ce qui lui est relié : mesures de la SoA, durées de conservation (issue #1907)
+     * et analyse d'intérêt légitime (issue #1898).
      *
      * @param array<string, mixed> $fields
      * @return list<string>
@@ -609,11 +613,14 @@ class ProcessingActivity extends ProcessingActivityBase
     {
         $id = (int) ($fields['id'] ?? 0);
 
-        return Rules::checks(
-            $fields,
-            date('Y-m-d'),
-            self::hasLinkedControls($id),
-            RetentionRule::hasPeriodFor($id)
+        return array_merge(
+            Rules::checks(
+                $fields,
+                date('Y-m-d'),
+                self::hasLinkedControls($id),
+                RetentionRule::hasPeriodFor($id)
+            ),
+            LegitimateInterest::gapsOf($fields)
         );
     }
 
@@ -1117,6 +1124,7 @@ class ProcessingActivity extends ProcessingActivityBase
                     . ($controls !== [] ? "\n" . implode("\n", $controls) : '')),
                 'items'             => implode("\n", $items),
                 'dpia_status'       => self::getDpiaStatuses()[(string) $row['dpia_status']] ?? '',
+                'legitimate_interest' => LegitimateInterest::registerText($row),
                 'last_review_date'  => $row['last_review_date']
                     ? (string) Html::convDate((string) $row['last_review_date']) : '',
                 'checks'            => implode(', ', array_map(self::getCheckLabel(...), $checks)),
@@ -1164,6 +1172,7 @@ class ProcessingActivity extends ProcessingActivityBase
             'security_measures' => __('Security measures', 'grcmanager'),
             'items'             => __('Applications, assets and suppliers', 'grcmanager'),
             'dpia_status'       => __('DPIA', 'grcmanager'),
+            'legitimate_interest' => LegitimateInterest::getTypeName(1),
             'last_review_date'  => __('Last review', 'grcmanager'),
             'checks'            => __('Checks', 'grcmanager'),
         ];
