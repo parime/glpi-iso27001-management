@@ -159,7 +159,8 @@ final class DoraClassificationTest extends GrcmanagerIntegrationTestCase
         // Conclusion et auteur recalculés : la saisie ne les fournit pas.
         $id = (int) (new DoraClassification())->add([
             'plugin_grcmanager_securityincidents_id' => (int) $incident->getID(),
-            'kind' => ClassificationAnswers::INCIDENT, 'answers' => '[]', 'proposal' => Rules::MAJOR, 'users_id' => 9999,
+            'kind' => ClassificationAnswers::INCIDENT, 'answers' => '[]', 'proposal' => Rules::MAJOR,
+            'users_id' => 9999,
         ]);
         $this->assertTrue($row->getFromDB($id));
         $this->assertSame(Rules::UNKNOWN, $row->fields['proposal']);

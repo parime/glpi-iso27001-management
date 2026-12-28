@@ -560,6 +560,12 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
         $task = new PluginGrcmanagerSecurityIncidentTask();
         $task->deleteByCriteria(['plugin_grcmanager_securityincidents_id' => $this->fields['id']]);
 
+        // Issue #1894 : classe CommonDBTM, que deleteChildrenAndRelationsFromDb() ne nettoie pas.
+        (new \GlpiPlugin\Grcmanager\DoraClassification())->deleteByCriteria(
+            ['plugin_grcmanager_securityincidents_id' => $this->fields['id']],
+            true
+        );
+
         $this->deleteChildrenAndRelationsFromDb([
             PluginGrcmanagerSecurityIncident_Item::class,
             \GlpiPlugin\Grcmanager\SecurityIncidentCve::class,
@@ -569,7 +575,6 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             \GlpiPlugin\Grcmanager\SecurityIncidentPlaybookTask::class,
             \GlpiPlugin\Grcmanager\SecurityIncidentEdrImport::class,
             \GlpiPlugin\Grcmanager\SecurityIncidentTeam::class,
-            \GlpiPlugin\Grcmanager\DoraClassification::class,
             PluginGrcmanagerSecurityIncidentCost::class,
         ]);
 
