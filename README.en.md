@@ -147,6 +147,11 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   vulnerable images (critical or high) also appear on the park vulnerabilities page. You only see
   what you see in the Docker inventory (rights, active entities). Without the plugin, nothing
   changes.
+- With the [Configuration GLPI Auto](https://github.com/parime/Configuration-glpi-auto) plugin 1.30.0
+  or later (optional, read only): latest audit of the GLPI configuration (hardening score, passed
+  and failed checks, drift from the Blueprint) as evidence for controls A.5.17, A.8.2, A.8.5, A.8.9,
+  A.8.15 and A.8.32, among others. The mapping and the validity period can be changed. Without the
+  plugin, nothing changes.
 
 **Security incidents**
 - A full ITIL object in the Assistance menu (actors, workflow, tasks, notifications, CVE
