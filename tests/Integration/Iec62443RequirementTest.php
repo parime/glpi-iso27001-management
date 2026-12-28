@@ -99,7 +99,7 @@ final class Iec62443RequirementTest extends GrcmanagerIntegrationTestCase
         return $item;
     }
 
-    private function status(string $code): string
+    private function statusOf(string $code): string
     {
         return (string) $this->record($code)->fields['implementation_status'];
     }
@@ -147,7 +147,7 @@ final class Iec62443RequirementTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, $count());
         Iec62443Block::save([$this->site => '0'], [$this->site => 'on']);
         $this->assertSame(87, $count());
-        $this->assertSame('verified', $this->status('NET 1.1'), 'Changer de volet ne perd rien.');
+        $this->assertSame('verified', $this->statusOf('NET 1.1'), 'Changer de volet ne perd rien.');
     }
 
     public function testSubEntityFollowsItsParentAndOtherEntitiesCannotRead(): void
@@ -163,7 +163,7 @@ final class Iec62443RequirementTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse((new Iec62443Requirement())->can($id, READ));
         $this->assertSame([], Iec62443Requirement::availableRegisters());
         $this->assertSame(0, Iec62443Requirement::saveStatuses([$id => 'verified']));
-        $this->assertSame('not_started', $this->status('SR 1.1'));
+        $this->assertSame('not_started', $this->statusOf('SR 1.1'));
         $this->assertNull(Iec62443Requirement::assessmentMeasures(static fn (int $id): string => 'none'));
     }
 
@@ -188,7 +188,7 @@ final class Iec62443RequirementTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, Iec62443Requirement::saveStatuses([$id => 'not_started'], [$id => 'not_started']));
         $this->assertSame(0, Iec62443Requirement::saveStatuses([$id => 'bogus', 0 => 'verified']));
         $this->assertSame(0, Iec62443Requirement::saveStatuses([$id => ['verified']]));
-        $this->assertSame('in_progress', $this->status('SR 1.1'));
+        $this->assertSame('in_progress', $this->statusOf('SR 1.1'));
     }
 
     public function testSummaryShowsTheLevelReachedPerFoundationalRequirement(): void

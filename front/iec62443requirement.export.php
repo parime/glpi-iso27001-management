@@ -26,7 +26,8 @@ Session::checkRight(Iec62443Requirement::$rightname, READ);
 if (!Iec62443Requirement::isFrameworkEnabled()) {
     throw new AccessDeniedHttpException();
 }
-$entityId = Iec62443Requirement::selectedRegister(Iec62443Requirement::availableRegisters(), $_GET['entities_id'] ?? null);
+$registers = Iec62443Requirement::availableRegisters();
+$entityId = Iec62443Requirement::selectedRegister($registers, $_GET['entities_id'] ?? null);
 if ($entityId === null) {
     throw new AccessDeniedHttpException();
 }

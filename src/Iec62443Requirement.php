@@ -96,7 +96,7 @@ class Iec62443Requirement extends Iec62443RequirementBase
     /** Sous-page de « Réglementations » (Iec62443Feature), absente tant que le référentiel est désactivé. */
     public static function getMenuContent()
     {
-        if (!self::canView()) {
+        if (!self::isFrameworkEnabled() || !self::canView()) {
             return false;
         }
 
