@@ -1,0 +1,365 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$d of %2$d still to do"
+msgstr "%1$d of %2$d still to do"
+
+msgid "Actions and closure"
+msgstr "Actions and closure"
+
+msgid "Actions and closure are only for a change qualified as applicable."
+msgstr "Actions and closure are only for a change qualified as applicable."
+
+msgid "Adapt a control"
+msgstr "Adapt a control"
+
+msgid "Adapt supplier contracts"
+msgstr "Adapt supplier contracts"
+
+msgid "Add another action"
+msgstr "Add another action"
+
+msgid "Address of the text on the site of the authority. The text itself is not copied here."
+msgstr "Address of the text on the site of the authority. The text itself is not copied here."
+
+msgid "Amendment of a text"
+msgstr "Amendment of a text"
+
+msgid "Applicable, actions in progress"
+msgstr "Applicable, actions in progress"
+
+msgid "Applicable, handled"
+msgstr "Applicable, handled"
+
+#, php-format
+msgid "Applicable: %d"
+msgstr "Applicable: %d"
+
+msgid "Change to the management system (6.3)"
+msgstr "Change to the management system (6.3)"
+
+msgid "Changes are recorded by hand. You can also have GLPI read once a day the public feeds ticked below: their publications wait to be sorted by a person and never enter the register by themselves. Nothing is sent to these sites, and nothing is read while no source is ticked."
+msgstr "Changes are recorded by hand. You can also have GLPI read once a day the public feeds ticked below: their publications wait to be sorted by a person and never enter the register by themselves. Nothing is sent to these sites, and nothing is read while no source is ticked."
+
+msgid "Changes in the laws, regulations and customer requirements: what applies, what is still to qualify and the actions in progress."
+msgstr "Changes in the laws, regulations and customer requirements: what applies, what is still to qualify and the actions in progress."
+
+#, php-format
+msgid "Changes recorded: %d"
+msgstr "Changes recorded: %d"
+
+msgid "Close this change"
+msgstr "Close this change"
+
+msgid "Closing comment"
+msgstr "Closing comment"
+
+msgid "Court ruling or sanction"
+msgstr "Court ruling or sanction"
+
+msgid "Create the actions"
+msgstr "Create the actions"
+
+msgid "Days to qualify a change (0: no limit)"
+msgstr "Days to qualify a change (0: no limit)"
+
+msgid "Describe the impact of an applicable change."
+msgstr "Describe the impact of an applicable change."
+
+msgctxt "regulatory action"
+msgid "Done"
+msgstr "Done"
+
+msgid "E.g. implementing act on incident reporting, national transposition of a directive, new guide of the authority."
+msgstr "E.g. implementing act on incident reporting, national transposition of a directive, new guide of the authority."
+
+msgid "Filtered by keywords"
+msgstr "Filtered by keywords"
+
+msgid "For the sources that cover all fields of law, only the publications that mention one of these words are kept. Leave empty to keep everything."
+msgstr "For the sources that cover all fields of law, only the publications that mention one of these words are kept. Leave empty to keep everything."
+
+msgid "Frameworks concerned"
+msgstr "Frameworks concerned"
+
+msgid "Guidance or recommendation of an authority"
+msgstr "Guidance or recommendation of an authority"
+
+msgid "ISO/IEC 27001, clause 4.2 and control A.5.31"
+msgstr "ISO/IEC 27001, clause 4.2 and control A.5.31"
+
+msgid "Impact on the organisation"
+msgstr "Impact on the organisation"
+
+msgid "Implementing or delegated act, decree"
+msgstr "Implementing or delegated act, decree"
+
+msgid "Inform or train the people concerned"
+msgstr "Inform or train the people concerned"
+
+msgid "Is it applicable to the organisation?"
+msgstr "Is it applicable to the organisation?"
+
+msgid "Issued by"
+msgstr "Issued by"
+
+msgid "Justification if not needed"
+msgstr "Justification if not needed"
+
+msgid "Keeps a record of what changes in the laws, regulations and customer requirements: new text, amendment, implementing act, national transposition, guidance. The obligations themselves stay in the obligations register."
+msgstr "Keeps a record of what changes in the laws, regulations and customer requirements: new text, amendment, implementing act, national transposition, guidance. The obligations themselves stay in the obligations register."
+
+msgid "Keywords (one per line)"
+msgstr "Keywords (one per line)"
+
+msgid "Kind of change"
+msgstr "Kind of change"
+
+msgid "National transposition"
+msgstr "National transposition"
+
+msgid "New and amended laws, standards and guidance: who decides whether they apply, and what has to be updated."
+msgstr "New and amended laws, standards and guidance: who decides whether they apply, and what has to be updated."
+
+msgid "New requirement of a customer or contract"
+msgstr "New requirement of a customer or contract"
+
+msgid "New text"
+msgstr "New text"
+
+msgid "No action yet."
+msgstr "No action yet."
+
+msgid "No recorded change cites this obligation."
+msgstr "No recorded change cites this obligation."
+
+msgid "No regulatory change was recorded during the period or is still in progress."
+msgstr "No regulatory change was recorded during the period or is still in progress."
+
+msgctxt "regulatory change"
+msgid "Not applicable"
+msgstr "Not applicable"
+
+msgid "Not needed (justified)"
+msgstr "Not needed (justified)"
+
+#, php-format
+msgid "Not qualified in time: %d"
+msgstr "Not qualified in time: %d"
+
+msgid "Nothing to sort."
+msgstr "Nothing to sort."
+
+msgid "Number of the text and articles, e.g. Regulation (EU) 2016/679, article 33."
+msgstr "Number of the text and articles, e.g. Regulation (EU) 2016/679, article 33."
+
+msgid "Obligations concerned"
+msgstr "Obligations concerned"
+
+msgid "Obligations of the register to update. Their compliance status never changes by itself."
+msgstr "Obligations of the register to update. Their compliance status never changes by itself."
+
+msgid "Official link"
+msgstr "Official link"
+
+msgid "Open actions"
+msgstr "Open actions"
+
+#, php-format
+msgid "Open actions: %d"
+msgstr "Open actions: %d"
+
+msgid "Open the actions"
+msgstr "Open the actions"
+
+msgid "Open the official text"
+msgstr "Open the official text"
+
+msgid "Optional: the planned change that carries a major evolution."
+msgstr "Optional: the planned change that carries a major evolution."
+
+msgid "Public sources"
+msgstr "Public sources"
+
+#, php-format
+msgid "Public sources read: %d"
+msgstr "Public sources read: %d"
+
+msgid "Publication to sort"
+msgid_plural "Publications to sort"
+msgstr[0] "Publication to sort"
+msgstr[1] "Publications to sort"
+
+msgid "Put back"
+msgstr "Put back"
+
+msgid "Qualification overdue"
+msgstr "Qualification overdue"
+
+msgid "Qualified by"
+msgstr "Qualified by"
+
+#, php-format
+msgid "Qualified by %1$s on %2$s"
+msgstr "Qualified by %1$s on %2$s"
+
+msgid "Qualified in time"
+msgstr "Qualified in time"
+
+#, php-format
+msgid "Qualified in time: %d%%"
+msgstr "Qualified in time: %d%%"
+
+msgid "Qualified on"
+msgstr "Qualified on"
+
+msgid "Read from the public sources chosen in the configuration, for all entities. Follow a publication to add it to the register in your entity, or set it aside. Nothing is added by itself."
+msgstr "Read from the public sources chosen in the configuration, for all entities. Follow a publication to add it to the register in your entity, or set it aside. Nothing is added by itself."
+
+#, php-format
+msgid "Read on %1$s, new publications: %2$d"
+msgstr "Read on %1$s, new publications: %2$d"
+
+#, php-format
+msgid "Reading failed on %1$s: %2$s"
+msgstr "Reading failed on %1$s: %2$s"
+
+msgid "Reads the public sources ticked for the regulatory watch (none by default)"
+msgstr "Reads the public sources ticked for the regulatory watch (none by default)"
+
+msgid "Reason if not applicable"
+msgstr "Reason if not applicable"
+
+msgid "Reassess the risks"
+msgstr "Reassess the risks"
+
+msgid "Record a regulatory change"
+msgstr "Record a regulatory change"
+
+msgid "Record each change with its official link and a summary in your own words. The owner decides whether it is applicable, with the impact or the reason. If it is, tick the actions to create (obligation, policy, control, Statement of Applicability...), then close the change once they are done."
+msgstr "Record each change with its official link and a summary in your own words. The owner decides whether it is applicable, with the impact or the reason. If it is, tick the actions to create (obligation, policy, control, Statement of Applicability...), then close the change once they are done."
+
+msgid "Recorded during the period"
+msgstr "Recorded during the period"
+
+msgid "Regulatory change"
+msgid_plural "Regulatory changes"
+msgstr[0] "Regulatory change"
+msgstr[1] "Regulatory changes"
+
+msgid "Regulatory change not found."
+msgstr "Regulatory change not found."
+
+msgid "Regulatory change to qualify"
+msgstr "Regulatory change to qualify"
+
+msgid "Regulatory changes to qualify"
+msgstr "Regulatory changes to qualify"
+
+msgid "Regulatory watch"
+msgstr "Regulatory watch"
+
+msgid "Regulatory watch action"
+msgid_plural "Regulatory watch actions"
+msgstr[0] "Regulatory watch action"
+msgstr[1] "Regulatory watch actions"
+
+msgid "Reopen this change before editing its decision."
+msgstr "Reopen this change before editing its decision."
+
+msgid "Repeal"
+msgstr "Repeal"
+
+msgid "Required if applicable: what has to change, for whom, by when."
+msgstr "Required if applicable: what has to change, for whom, by when."
+
+msgid "Required without any action: why nothing had to be done."
+msgstr "Required without any action: why nothing had to be done."
+
+msgid "Responsible group"
+msgstr "Responsible group"
+
+msgid "Review the Statement of Applicability"
+msgstr "Review the Statement of Applicability"
+
+msgid "Revise a policy or procedure"
+msgstr "Revise a policy or procedure"
+
+msgid "Say what changes in the regulation."
+msgstr "Say what changes in the regulation."
+
+msgid "Say what must be done."
+msgstr "Say what must be done."
+
+msgid "Say why the change is not applicable."
+msgstr "Say why the change is not applicable."
+
+msgid "Say why this action is not needed."
+msgstr "Say why this action is not needed."
+
+#, php-format
+msgid "Set aside by %s"
+msgstr "Set aside by %s"
+
+#, php-format
+msgid "Set aside: %d"
+msgstr "Set aside: %d"
+
+msgid "Some actions are still open: mark them done, or not needed with a justification, first."
+msgstr "Some actions are still open: mark them done, or not needed with a justification, first."
+
+msgid "Summary in your own words"
+msgstr "Summary in your own words"
+
+msgid "Text concerned"
+msgstr "Text concerned"
+
+msgid "The official link must be a complete http or https address."
+msgstr "The official link must be a complete http or https address."
+
+msgid "The person who qualifies the change; it appears in their GRC space."
+msgstr "The person who qualifies the change; it appears in their GRC space."
+
+msgid "These buttons save the form and record your decision, with your name and the date."
+msgstr "These buttons save the form and record your decision, with your name and the date."
+
+msgid "This status change is not possible."
+msgstr "This status change is not possible."
+
+msgid "Tick at least one action to create."
+msgstr "Tick at least one action to create."
+
+msgid "Tick what has to be updated: each choice becomes an action with an owner and a due date, shown in their GRC space. Closing an action changes nothing in the other registers: make the update there."
+msgstr "Tick what has to be updated: each choice becomes an action with an owner and a due date, shown in their GRC space. Closing an action changes nothing in the other registers: make the update there."
+
+msgid "To qualify"
+msgstr "To qualify"
+
+msgid "To qualify before"
+msgstr "To qualify before"
+
+#, php-format
+msgid "To sort: %d"
+msgstr "To sort: %d"
+
+#, php-format
+msgid "Update the obligation: %s"
+msgstr "Update the obligation: %s"
+
+msgid "Update the obligations register"
+msgstr "Update the obligations register"
+
+msgid "What changes"
+msgstr "What changes"
+
+msgid "What must be done"
+msgstr "What must be done"
+
+msgid "What must be updated"
+msgstr "What must be updated"
+
+msgid "Without any action, say in the closing comment why nothing had to be done."
+msgstr "Without any action, say in the closing comment why nothing had to be done."

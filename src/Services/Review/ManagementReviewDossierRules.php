@@ -35,6 +35,8 @@ final class ManagementReviewDossierRules
     public const SECTIONS = [
         'previous_actions' => ['9.3.2 a', 'ti-list-check'],
         'context'          => ['9.3.2 b, c, e', 'ti-world'],
+        // Issue #1869 : veille réglementaire (évolutions à qualifier, applicables, actions).
+        'regulatory_watch' => ['9.3.2 c', 'ti-news'],
         'nonconformities'  => ['9.3.2 d 1', 'ti-alert-hexagon'],
         'measurement'      => ['9.3.2 d 2', 'ti-activity-heartbeat'],
         'audits'           => ['9.3.2 d 3', 'ti-clipboard-check'],

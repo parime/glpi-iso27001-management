@@ -82,10 +82,10 @@ final class RegulationSection extends AbstractSection
         );
     }
 
-    /** Issue #1903 : analyses de risque ciblées de PCI DSS à revoir ou à approuver. */
+    /** Veille réglementaire (issue #1869) et analyses de risque ciblées de PCI DSS (issue #1903). */
     public static function todoSources(): array
     {
-        return ['pci_tra_review', 'pci_tra_approval'];
+        return ['regulatory_qualification', 'regulatory_action', 'pci_tra_review', 'pci_tra_approval'];
     }
 
     public static function pages(): array
@@ -95,7 +95,11 @@ final class RegulationSection extends AbstractSection
         $national = __('National implementation', 'grcmanager');
 
         return [
-            FrameworkAssessment::class,
+            // Issue #1869 : évaluation et correspondances sous un même onglet (barre de 7 onglets au plus).
+            FrameworkAssessment::class => [
+                'tab_group'      => FrameworkAssessment::getTypeName(),
+                'tab_group_icon' => FrameworkAssessment::getIcon(),
+            ],
             self::RECYF => [
                 'title'          => RecyfRequirement::getTypeName(2),
                 'page'           => '/plugins/grcmanager/front/recyfrequirement.php',

@@ -1,0 +1,368 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#, php-format
+msgid "%1$d of %2$d still to do"
+msgstr "%1$d z %2$d do wykonania"
+
+msgid "Actions and closure"
+msgstr "Działania i zamknięcie"
+
+msgid "Actions and closure are only for a change qualified as applicable."
+msgstr "Działania i zamknięcie dotyczą tylko zmiany uznanej za mającą zastosowanie."
+
+msgid "Adapt a control"
+msgstr "Dostosować zabezpieczenie"
+
+msgid "Adapt supplier contracts"
+msgstr "Dostosować umowy z dostawcami"
+
+msgid "Add another action"
+msgstr "Dodaj inne działanie"
+
+msgid "Address of the text on the site of the authority. The text itself is not copied here."
+msgstr "Adres tekstu na stronie organu. Sam tekst nie jest tu kopiowany."
+
+msgid "Amendment of a text"
+msgstr "Zmiana tekstu"
+
+msgid "Applicable, actions in progress"
+msgstr "Ma zastosowanie, działania w toku"
+
+msgid "Applicable, handled"
+msgstr "Ma zastosowanie, obsłużona"
+
+#, php-format
+msgid "Applicable: %d"
+msgstr "Mające zastosowanie: %d"
+
+msgid "Change to the management system (6.3)"
+msgstr "Zmiana w systemie zarządzania (6.3)"
+
+msgid "Changes are recorded by hand. You can also have GLPI read once a day the public feeds ticked below: their publications wait to be sorted by a person and never enter the register by themselves. Nothing is sent to these sites, and nothing is read while no source is ticked."
+msgstr "Zmiany zapisuje się ręcznie. GLPI może też raz dziennie czytać zaznaczone poniżej kanały publiczne: ich publikacje czekają na przejrzenie przez osobę i nigdy same nie trafiają do rejestru. Nic nie jest wysyłane do tych stron i nic nie jest czytane, dopóki nie zaznaczono żadnego źródła."
+
+msgid "Changes in the laws, regulations and customer requirements: what applies, what is still to qualify and the actions in progress."
+msgstr "Zmiany w przepisach, regulacjach i wymaganiach klientów: co ma zastosowanie, co pozostaje do oceny i jakie działania trwają."
+
+#, php-format
+msgid "Changes recorded: %d"
+msgstr "Zapisane zmiany: %d"
+
+msgid "Close this change"
+msgstr "Zamknij tę zmianę"
+
+msgid "Closing comment"
+msgstr "Komentarz zamknięcia"
+
+msgid "Court ruling or sanction"
+msgstr "Orzeczenie sądu lub sankcja"
+
+msgid "Create the actions"
+msgstr "Utwórz działania"
+
+msgid "Days to qualify a change (0: no limit)"
+msgstr "Dni na ocenę zmiany (0: bez limitu)"
+
+msgid "Describe the impact of an applicable change."
+msgstr "Opisz wpływ zmiany mającej zastosowanie."
+
+msgctxt "regulatory action"
+msgid "Done"
+msgstr "Wykonane"
+
+msgid "E.g. implementing act on incident reporting, national transposition of a directive, new guide of the authority."
+msgstr "Np. akt wykonawczy o zgłaszaniu incydentów, krajowa transpozycja dyrektywy, nowy przewodnik organu."
+
+msgid "Filtered by keywords"
+msgstr "Filtrowane według słów kluczowych"
+
+msgid "For the sources that cover all fields of law, only the publications that mention one of these words are kept. Leave empty to keep everything."
+msgstr "W źródłach obejmujących wszystkie dziedziny prawa zachowywane są tylko publikacje zawierające jedno z tych słów. Pozostaw puste, aby zachować wszystko."
+
+msgid "Frameworks concerned"
+msgstr "Powiązane ramy odniesienia"
+
+msgid "Guidance or recommendation of an authority"
+msgstr "Wytyczne lub zalecenie organu"
+
+msgid "ISO/IEC 27001, clause 4.2 and control A.5.31"
+msgstr "ISO/IEC 27001, punkt 4.2 i zabezpieczenie A.5.31"
+
+msgid "Impact on the organisation"
+msgstr "Wpływ na organizację"
+
+msgid "Implementing or delegated act, decree"
+msgstr "Akt wykonawczy lub delegowany, rozporządzenie"
+
+msgid "Inform or train the people concerned"
+msgstr "Poinformować lub przeszkolić zainteresowane osoby"
+
+msgid "Is it applicable to the organisation?"
+msgstr "Czy ma zastosowanie do organizacji?"
+
+msgid "Issued by"
+msgstr "Wydane przez"
+
+msgid "Justification if not needed"
+msgstr "Uzasadnienie, jeśli niepotrzebne"
+
+msgid "Keeps a record of what changes in the laws, regulations and customer requirements: new text, amendment, implementing act, national transposition, guidance. The obligations themselves stay in the obligations register."
+msgstr "Zapisuje, co zmienia się w przepisach, regulacjach i wymaganiach klientów: nowy tekst, zmiana, akt wykonawczy, krajowa transpozycja, zalecenie. Same obowiązki pozostają w rejestrze obowiązków."
+
+msgid "Keywords (one per line)"
+msgstr "Słowa kluczowe (jedno w wierszu)"
+
+msgid "Kind of change"
+msgstr "Rodzaj zmiany"
+
+msgid "National transposition"
+msgstr "Krajowa transpozycja"
+
+msgid "New and amended laws, standards and guidance: who decides whether they apply, and what has to be updated."
+msgstr "Nowe i zmienione przepisy, normy i wytyczne: kto decyduje, czy mają zastosowanie, i co trzeba zaktualizować."
+
+msgid "New requirement of a customer or contract"
+msgstr "Nowe wymaganie klienta lub umowy"
+
+msgid "New text"
+msgstr "Nowy tekst"
+
+msgid "No action yet."
+msgstr "Brak działań."
+
+msgid "No recorded change cites this obligation."
+msgstr "Żadna zapisana zmiana nie wskazuje tego obowiązku."
+
+msgid "No regulatory change was recorded during the period or is still in progress."
+msgstr "W tym okresie nie zapisano żadnej zmiany przepisów i żadna nie jest w toku."
+
+msgctxt "regulatory change"
+msgid "Not applicable"
+msgstr "Nie dotyczy"
+
+msgid "Not needed (justified)"
+msgstr "Niepotrzebne (uzasadnione)"
+
+#, php-format
+msgid "Not qualified in time: %d"
+msgstr "Nieocenione w terminie: %d"
+
+msgid "Nothing to sort."
+msgstr "Brak publikacji do przejrzenia."
+
+msgid "Number of the text and articles, e.g. Regulation (EU) 2016/679, article 33."
+msgstr "Numer tekstu i artykuły, np. rozporządzenie (UE) 2016/679, artykuł 33."
+
+msgid "Obligations concerned"
+msgstr "Powiązane obowiązki"
+
+msgid "Obligations of the register to update. Their compliance status never changes by itself."
+msgstr "Obowiązki z rejestru do aktualizacji. Ich status zgodności nigdy nie zmienia się sam."
+
+msgid "Official link"
+msgstr "Oficjalny link"
+
+msgid "Open actions"
+msgstr "Otwarte działania"
+
+#, php-format
+msgid "Open actions: %d"
+msgstr "Otwarte działania: %d"
+
+msgid "Open the actions"
+msgstr "Otwórz działania"
+
+msgid "Open the official text"
+msgstr "Otwórz oficjalny tekst"
+
+msgid "Optional: the planned change that carries a major evolution."
+msgstr "Opcjonalnie: zaplanowana zmiana, która realizuje istotną nowość."
+
+msgid "Public sources"
+msgstr "Źródła publiczne"
+
+#, php-format
+msgid "Public sources read: %d"
+msgstr "Czytane źródła publiczne: %d"
+
+msgid "Publication to sort"
+msgid_plural "Publications to sort"
+msgstr[0] "Publikacja do przejrzenia"
+msgstr[1] "Publikacje do przejrzenia"
+msgstr[2] "Publikacji do przejrzenia"
+
+msgid "Put back"
+msgstr "Przywróć"
+
+msgid "Qualification overdue"
+msgstr "Ocena po terminie"
+
+msgid "Qualified by"
+msgstr "Ocenione przez"
+
+#, php-format
+msgid "Qualified by %1$s on %2$s"
+msgstr "Ocenione przez %1$s dnia %2$s"
+
+msgid "Qualified in time"
+msgstr "Ocenione w terminie"
+
+#, php-format
+msgid "Qualified in time: %d%%"
+msgstr "Ocenione w terminie: %d%%"
+
+msgid "Qualified on"
+msgstr "Data oceny"
+
+msgid "Read from the public sources chosen in the configuration, for all entities. Follow a publication to add it to the register in your entity, or set it aside. Nothing is added by itself."
+msgstr "Odczytane ze źródeł publicznych wybranych w konfiguracji, dla wszystkich jednostek. Obserwuj publikację, aby dodać ją do rejestru w swojej jednostce, albo ją odłóż. Nic nie dodaje się samo."
+
+#, php-format
+msgid "Read on %1$s, new publications: %2$d"
+msgstr "Odczytano %1$s, nowe publikacje: %2$d"
+
+#, php-format
+msgid "Reading failed on %1$s: %2$s"
+msgstr "Odczyt nieudany %1$s: %2$s"
+
+msgid "Reads the public sources ticked for the regulatory watch (none by default)"
+msgstr "Czyta źródła publiczne zaznaczone do monitorowania przepisów (domyślnie żadne)"
+
+msgid "Reason if not applicable"
+msgstr "Uzasadnienie, jeśli nie dotyczy"
+
+msgid "Reassess the risks"
+msgstr "Ponownie ocenić ryzyka"
+
+msgid "Record a regulatory change"
+msgstr "Zapisz zmianę przepisów"
+
+msgid "Record each change with its official link and a summary in your own words. The owner decides whether it is applicable, with the impact or the reason. If it is, tick the actions to create (obligation, policy, control, Statement of Applicability...), then close the change once they are done."
+msgstr "Zapisz każdą zmianę z oficjalnym linkiem i streszczeniem własnymi słowami. Osoba odpowiedzialna decyduje, czy ma ona zastosowanie, podając wpływ lub uzasadnienie. Jeśli tak, zaznacz działania do utworzenia (obowiązek, polityka, zabezpieczenie, Deklaracja stosowania...), a po ich wykonaniu zamknij zmianę."
+
+msgid "Recorded during the period"
+msgstr "Zapisane w tym okresie"
+
+msgid "Regulatory change"
+msgid_plural "Regulatory changes"
+msgstr[0] "Zmiana przepisów"
+msgstr[1] "Zmiany przepisów"
+msgstr[2] "Zmian przepisów"
+
+msgid "Regulatory change not found."
+msgstr "Nie znaleziono zmiany przepisów."
+
+msgid "Regulatory change to qualify"
+msgstr "Zmiana przepisów do oceny"
+
+msgid "Regulatory changes to qualify"
+msgstr "Zmiany przepisów do oceny"
+
+msgid "Regulatory watch"
+msgstr "Monitorowanie przepisów"
+
+msgid "Regulatory watch action"
+msgid_plural "Regulatory watch actions"
+msgstr[0] "Działanie z monitorowania przepisów"
+msgstr[1] "Działania z monitorowania przepisów"
+msgstr[2] "Działań z monitorowania przepisów"
+
+msgid "Reopen this change before editing its decision."
+msgstr "Otwórz tę zmianę ponownie, zanim zmienisz decyzję."
+
+msgid "Repeal"
+msgstr "Uchylenie"
+
+msgid "Required if applicable: what has to change, for whom, by when."
+msgstr "Wymagane, jeśli ma zastosowanie: co musi się zmienić, dla kogo, do kiedy."
+
+msgid "Required without any action: why nothing had to be done."
+msgstr "Wymagane, gdy brak działań: dlaczego nic nie trzeba było robić."
+
+msgid "Responsible group"
+msgstr "Grupa odpowiedzialna"
+
+msgid "Review the Statement of Applicability"
+msgstr "Przejrzeć Deklarację stosowania"
+
+msgid "Revise a policy or procedure"
+msgstr "Zmienić politykę lub procedurę"
+
+msgid "Say what changes in the regulation."
+msgstr "Podaj, co zmienia się w przepisach."
+
+msgid "Say what must be done."
+msgstr "Podaj, co trzeba zrobić."
+
+msgid "Say why the change is not applicable."
+msgstr "Podaj, dlaczego zmiana nie ma zastosowania."
+
+msgid "Say why this action is not needed."
+msgstr "Podaj, dlaczego to działanie jest zbędne."
+
+#, php-format
+msgid "Set aside by %s"
+msgstr "Odłożone przez %s"
+
+#, php-format
+msgid "Set aside: %d"
+msgstr "Odłożone: %d"
+
+msgid "Some actions are still open: mark them done, or not needed with a justification, first."
+msgstr "Niektóre działania są nadal otwarte: najpierw oznacz je jako wykonane albo zbędne z uzasadnieniem."
+
+msgid "Summary in your own words"
+msgstr "Streszczenie własnymi słowami"
+
+msgid "Text concerned"
+msgstr "Tekst, którego dotyczy"
+
+msgid "The official link must be a complete http or https address."
+msgstr "Oficjalny link musi być pełnym adresem http lub https."
+
+msgid "The person who qualifies the change; it appears in their GRC space."
+msgstr "Osoba, która ocenia zmianę; pojawia się ona w jej przestrzeni GRC."
+
+msgid "These buttons save the form and record your decision, with your name and the date."
+msgstr "Te przyciski zapisują formularz i Twoją decyzję wraz z nazwiskiem i datą."
+
+msgid "This status change is not possible."
+msgstr "Ta zmiana statusu nie jest możliwa."
+
+msgid "Tick at least one action to create."
+msgstr "Zaznacz co najmniej jedno działanie do utworzenia."
+
+msgid "Tick what has to be updated: each choice becomes an action with an owner and a due date, shown in their GRC space. Closing an action changes nothing in the other registers: make the update there."
+msgstr "Zaznacz, co trzeba zaktualizować: każdy wybór staje się działaniem z osobą odpowiedzialną i terminem, widocznym w jej przestrzeni GRC. Zamknięcie działania nie zmienia nic w innych rejestrach: tam wprowadź aktualizację."
+
+msgid "To qualify"
+msgstr "Do oceny"
+
+msgid "To qualify before"
+msgstr "Do oceny przed"
+
+#, php-format
+msgid "To sort: %d"
+msgstr "Do przejrzenia: %d"
+
+#, php-format
+msgid "Update the obligation: %s"
+msgstr "Zaktualizować obowiązek: %s"
+
+msgid "Update the obligations register"
+msgstr "Zaktualizować rejestr obowiązków"
+
+msgid "What changes"
+msgstr "Co się zmienia"
+
+msgid "What must be done"
+msgstr "Co trzeba zrobić"
+
+msgid "What must be updated"
+msgstr "Co należy zaktualizować"
+
+msgid "Without any action, say in the closing comment why nothing had to be done."
+msgstr "Gdy brak działań, podaj w komentarzu zamknięcia, dlaczego nic nie trzeba było robić."

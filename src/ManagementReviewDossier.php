@@ -100,6 +100,14 @@ class ManagementReviewDossier extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'regulatory_watch' => [
+                'title'   => RegulatoryChange::getMenuName(),
+                'summary' => __(
+                    'Changes in the laws, regulations and customer requirements: what applies, what is still to '
+                        . 'qualify and the actions in progress.',
+                    'grcmanager'
+                ),
+            ],
             'nonconformities'  => [
                 'title'   => __('Nonconformities and corrective actions', 'grcmanager'),
                 'summary' => __(
@@ -358,6 +366,7 @@ class ManagementReviewDossier extends CommonGLPI
         $builders = [
             'previous_actions' => static fn (): ?array => self::previousActions($review, $start, $end),
             'context'          => static fn (): ?array => self::context($start),
+            'regulatory_watch' => static fn (): ?array => RegulatoryChange::managementReviewSummary($start, $end),
             'nonconformities'  => static fn (): ?array => self::nonconformities($start, $end),
             'measurement'      => static fn (): ?array => self::measurement($start, $end),
             'audits'           => static fn (): ?array => self::audits($start, $end),
@@ -840,6 +849,7 @@ class ManagementReviewDossier extends CommonGLPI
     {
         return match ($part) {
             'context'                           => (bool) ContextItem::canView(),
+            'regulatory_watch'                  => (bool) RegulatoryChange::canView(),
             'nonconformities'                   => (bool) Nonconformity::canView(),
             'measurement.kri', 'risks', 'trend' => (bool) Risk::canView(),
             'measurement.incidents'             => (bool) \PluginGrcmanagerSecurityIncident::canView(),
