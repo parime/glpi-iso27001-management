@@ -1,0 +1,54 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Cloud services qualified by ANSSI: either all the SecNumCloud requirements (cloud provider) or the points to check at a qualified provider (customer), with the protection against non-European laws. Requires ISO 27001. Disabled by default."
+msgstr "Serviços em nuvem qualificados pela ANSSI: todos os requisitos SecNumCloud (provedor de nuvem) ou os pontos a verificar em um provedor qualificado (cliente), com a proteção contra leis extraeuropeias. Requer ISO 27001. Desativado por padrão."
+
+#, php-format
+msgid "Basis: %s."
+msgstr "Fundamento: %s."
+
+msgid "Non-European laws"
+msgstr "Leis extraeuropeias"
+
+msgid "SecNumCloud requirements"
+msgstr "Requisitos SecNumCloud"
+
+msgid "SecNumCloud v3.2 (ANSSI): points to check at your cloud provider"
+msgstr "SecNumCloud v3.2 (ANSSI): pontos a verificar no seu provedor de nuvem"
+
+msgid "SecNumCloud v3.2 (ANSSI): requirements for cloud providers"
+msgstr "SecNumCloud v3.2 (ANSSI): requisitos para provedores de nuvem"
+
+msgid "Customer view: what to check at a SecNumCloud qualified provider, each point with the letters of the framework it rests on (A2 = annex 2, recommendations to customers). The provider view lists all the requirements."
+msgstr "Visão do cliente: o que verificar em um provedor qualificado SecNumCloud, cada ponto com as letras do referencial em que se baseia (A2 = anexo 2, recomendações aos contratantes). A visão do provedor lista todos os requisitos."
+
+msgid "Provider view: the requirements of sections 5.1 to 19.6, summarised with the letters of the framework. Requirements marked as protection against non-European laws are what sets SecNumCloud apart from ISO 27001. A customer of a qualified provider can switch to the customer view."
+msgstr "Visão do provedor: os requisitos das seções 5.1 a 19.6, resumidos com as letras do referencial. Os requisitos marcados como proteção contra leis extraeuropeias são o que diferencia o SecNumCloud da ISO 27001. O cliente de um provedor qualificado pode mudar para a visão do cliente."
+
+msgid "Choose the view (provider or customer)"
+msgstr "Escolher a visão (provedor ou cliente)"
+
+msgid "Source: SecNumCloud requirements framework v3.2 of 8 March 2022, ANSSI; public document without a stated licence. Section numbers and letters are those of the framework; summaries and the mapping to ISO 27001:2022 Annex A (built from the 2013 Annex A structure the framework follows) are made by this project. Only the framework published by ANSSI is authentic."
+msgstr "Fonte: referencial de requisitos SecNumCloud v3.2 de 8 de março de 2022, ANSSI; documento público sem licença indicada. Os números de seção e as letras são os do referencial; os resumos e a correspondência com o Anexo A da ISO 27001:2022 (feita a partir da estrutura do Anexo A de 2013 que o referencial segue) são deste projeto. Só tem validade o referencial publicado pela ANSSI."
+
+msgid "SecNumCloud: your role"
+msgstr "SecNumCloud: seu papel"
+
+msgid "Choose how your organisation uses SecNumCloud. The choice changes the list shown on the Frameworks page, the references on the Annex A controls and the SecNumCloud score; nothing you entered is deleted."
+msgstr "Escolha como sua organização usa o SecNumCloud. A escolha muda a lista da página Referenciais, as referências nos controles do Anexo A e a pontuação SecNumCloud; nada do que você inseriu é excluído."
+
+msgid "Cloud provider"
+msgstr "Provedor de nuvem"
+
+#, php-format
+msgid "You provide a cloud service and aim for the qualification, or draw on it: all the %d requirement sections."
+msgstr "Você presta um serviço em nuvem e busca a qualificação, ou se inspira nela: as %d seções de requisitos."
+
+msgid "Customer of a cloud provider"
+msgstr "Cliente de um provedor de nuvem"
+
+#, php-format
+msgid "You use a cloud service: the %d points to check at your qualified provider (qualification, service agreement, data location, non-European laws, reversibility, end of contract)."
+msgstr "Você usa um serviço em nuvem: os %d pontos a verificar no seu provedor qualificado (qualificação, acordo de serviço, localização dos dados, leis extraeuropeias, reversibilidade, fim do contrato)."

@@ -44,6 +44,7 @@ use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\NistCsfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443CatalogDefaults;
 
@@ -156,6 +157,13 @@ final class FrameworkCodes
         }
         if ($key === FrameworkSelection::MSS) {
             return self::mssMeasures();
+        }
+        if ($key === FrameworkSelection::SECNUMCLOUD) {
+            // Issue #1813 : codes des deux perspectives (prestataire et client).
+            return array_map(
+                static fn (array $entry): string => self::title($entry),
+                SecNumCloudCatalogDefaults::allEntries()
+            );
         }
         if (!isset(self::CATALOGS[$key])) {
             return null;
