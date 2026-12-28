@@ -22,7 +22,7 @@
 {% block form_fields %}
    {% if not is_new %}
       <div class="col-12 mb-3 d-flex flex-wrap align-items-center gap-2" id="grc-isms-change-state">
-         {{ status_badge|raw }}
+         {{ status_badge_html|raw }}
          {% if overdue %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Planned date passed', 'grcmanager') }}</span>{% endif %}
          {% if tasks_total == 0 %}
             <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-list-search me-1" aria-hidden="true"></i>{{ __('Impact analysis not done', 'grcmanager') }}</span>

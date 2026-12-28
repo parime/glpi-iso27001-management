@@ -80,7 +80,8 @@
                               <input type="text" name="name" value="{{ row.name }}" class="form-control form-control-sm" maxlength="255" required aria-label="{{ __('What must be updated', 'grcmanager') }} - {{ row.area_label }}">
                               <textarea name="justification" class="form-control form-control-sm mt-1" rows="1" placeholder="{{ __('Justification if not needed', 'grcmanager') }}" aria-label="{{ __('Justification if not needed', 'grcmanager') }} - {{ row.area_label }}">{{ row.justification }}</textarea>
                            </div>
-                           <div class="col-lg-3">{{ row.user_dropdown|raw }}</div>
+                           {% set row_user_dropdown = row.user_dropdown %}
+                           <div class="col-lg-3">{{ row_user_dropdown|raw }}</div>
                            <div class="col-lg-2">
                               <input type="date" name="date_due" value="{{ row.date_due }}" class="form-control form-control-sm" aria-label="{{ __('Due date', 'grcmanager') }} - {{ row.area_label }}">
                               {% if row.overdue %}<span class="badge bg-danger-subtle text-danger-emphasis mt-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Overdue', 'grcmanager') }}</span>{% endif %}

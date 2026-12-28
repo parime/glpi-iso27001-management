@@ -33,7 +33,8 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="mb-2">
         <div class="form-label">{{ __('Approvers', 'grcmanager') }}</div>
-        {{ d.user_dropdown|raw }}
+        {% set user_dropdown = d.user_dropdown %}
+        {{ user_dropdown|raw }}
         <div class="form-hint">{{ __('Only people who can edit the "Nonconformities and improvement" registers in the entity of the change can approve it and are notified.', 'grcmanager') }}</div>
       </div>
       {% if can_edit_config %}

@@ -510,7 +510,7 @@ class IsmsChange extends IsmsChangeBase
             'params'          => $options,
             'is_new'          => $isNew,
             'status'          => $status,
-            'status_badge'    => self::statusBadge($status),
+            'status_badge_html' => self::statusBadge($status),
             'statuses'        => self::statusChoices($status),
             'reasons'         => self::reasonLabels(),
             'link_itemtypes'  => self::readableLinkItemtypes(),
