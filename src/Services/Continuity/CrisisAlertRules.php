@@ -229,9 +229,9 @@ final class CrisisAlertRules
         ));
         $delays = [];
         foreach ($people as $row) {
+            $called = (string) ($row['notified_at'] ?? $startedAt);
             $minutes = in_array($row['state'], self::CONFIRMED, true)
-                ? ExerciseRules::minutesSince((string) ($row['notified_at'] ?? $startedAt), $row['confirmed_at'] ?? null)
-                : null;
+                ? ExerciseRules::minutesSince($called, $row['confirmed_at'] ?? null) : null;
             if ($minutes !== null) {
                 $delays[] = $minutes;
             }

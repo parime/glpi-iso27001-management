@@ -157,8 +157,7 @@ final class CrisisAlertTest extends GrcmanagerIntegrationTestCase
         CrisisExercise|ContinuityPlan $source,
         int $templateId,
         array $input = []
-    ): CrisisAlert
-    {
+    ): CrisisAlert {
         $id = CrisisAlert::launch($source, self::input($source, $templateId, $input));
         $this->assertIsInt($id, (string) $id);
         $alert = new CrisisAlert();
@@ -402,6 +401,9 @@ final class CrisisAlertTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(1, $this->queued('Suppleant'));
         $this->assertNotSame('', (new CrisisAlert())->getTabNameForItem($plan));
 
+        CrisisAlert::saveSettings([]);
+        $this->assertSame('', (new CrisisAlert())->getTabNameForItem($plan), 'Fonction désactivée.');
+
         // Compte puis plan supprimés définitivement.
         CrisisAlert::forgetUser($titular);
         $this->assertSame(0, countElementsInTable(Tables::RECIPIENTS, ['users_id' => $titular]));
@@ -459,7 +461,7 @@ final class CrisisAlertTest extends GrcmanagerIntegrationTestCase
         $data = static function (int $exercise): array {
             $alert = new CrisisAlert();
             $alert->fields = [
-                'id' => 7, 'entities_id' => 0, 'subject' => 'Objet', 'message' => 'Texte', 'users_id' => 2,
+                'id' => 7, 'entities_id' => 0, 'subject' => 'sujet-1897', 'message' => 'corps-1897', 'users_id' => 2,
                 'is_exercise' => $exercise, 'started_at' => '2026-03-10 09:00:00',
             ];
             $target = new NotificationTargetCrisisAlert(0, CrisisAlert::EVENT, $alert);
@@ -469,10 +471,10 @@ final class CrisisAlertTest extends GrcmanagerIntegrationTestCase
         };
         $real = $data(0);
         $drill = $data(1);
-        $this->assertSame('Objet', $real['##crisisalert.subject##']);
-        $this->assertSame('Texte', $real['##crisisalert.message##']);
+        $this->assertSame('sujet-1897', $real['##crisisalert.subject##']);
+        $this->assertSame('corps-1897', $real['##crisisalert.message##']);
         $this->assertSame('', $real['##crisisalert.exercise##']);
-        $this->assertNotSame('Objet', $drill['##crisisalert.subject##']);
+        $this->assertNotSame('sujet-1897', $drill['##crisisalert.subject##']);
         $this->assertStringStartsWith($drill['##crisisalert.exercise##'], $drill['##crisisalert.message##']);
         $this->assertStringEndsWith('/front/crisisalert.form.php?id=7', $real['##crisisalert.url##']);
     }

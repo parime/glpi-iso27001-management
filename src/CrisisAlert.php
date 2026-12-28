@@ -1106,7 +1106,10 @@ class CrisisAlert extends CommonDBTM
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof ContinuityPlan || $item->isNewItem() || self::panel($item) === null) {
+        if (
+            !self::isEnabled() || !$item instanceof ContinuityPlan || $item->isNewItem()
+            || self::panel($item) === null
+        ) {
             return '';
         }
 
