@@ -115,6 +115,35 @@
       <td><span class="num">{{ d.climate ? __('Yes', 'grcmanager') : __('No', 'grcmanager') }}</span>{{ __('Climate change question answered', 'grcmanager') }}</td>
     </tr></table>
 
+  {% elseif s.key == 'isms_changes' %}
+    {# Issue #1864 : modifications du SMSI (exigence 6.3). #}
+    <table class="kpis"><tr>
+      <td><span class="num">{{ d.summary.total }}</span>{{ __('Changes followed', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.summary.open }}</span>{{ __('Still open', 'grcmanager') }}</td>
+      <td><span class="num {{ d.summary.overdue > 0 ? 'num-bad' }}">{{ d.summary.overdue }}</span>{{ __('Overdue', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.summary.done }}</span>{{ __('Done', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.summary.complete_rate is null ? '-' : d.summary.complete_rate ~ ' %' }}</span>{{ __('Done with a complete impact analysis', 'grcmanager') }}</td>
+      <td><span class="num">{{ d.summary.reviewed }}</span>{{ __('Reviewed after implementation', 'grcmanager') }}</td>
+    </tr></table>
+    {% if d.changes is empty %}
+      <p class="muted">{{ __('No change to the management system is open or was made during the period.', 'grcmanager') }}</p>
+    {% else %}
+      <table class="grcmanager-pdf-table">
+        <thead><tr><th>{{ __('Change to the management system', 'grcmanager') }}</th><th>{{ __('Reason for the change', 'grcmanager') }}</th><th>{{ __('Planned date', 'grcmanager') }}</th><th>{{ __('Status', 'grcmanager') }}</th><th>{{ __('Update tasks', 'grcmanager') }}</th></tr></thead>
+        <tbody>
+          {% for c in d.changes %}
+            <tr>
+              <td>{{ c.name }}</td>
+              <td>{{ c.reason }}</td>
+              <td class="nowrap">{{ c.planned ?: '-' }}{% if c.overdue %}<br>{{ m.pill(__('Overdue', 'grcmanager'), 'bad') }}{% endif %}</td>
+              <td>{{ c.status }}{% if c.reviewed %}<br>{{ m.pill(__('Reviewed after implementation', 'grcmanager'), 'ok') }}{% endif %}</td>
+              <td>{{ c.tasks == 0 ? __('Impact analysis not done', 'grcmanager') : __('%1$d of %2$d still to do', 'grcmanager')|format(c.tasks_open, c.tasks) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+
   {% elseif s.key == 'nonconformities' %}
     <table class="kpis"><tr>
       {% for r in d.raised %}<td><span class="num">{{ r.number }}</span>{{ __('Raised during the period', 'grcmanager') }}: {{ r.label }}</td>{% endfor %}

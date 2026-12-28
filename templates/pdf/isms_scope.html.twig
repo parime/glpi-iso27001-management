@@ -1,0 +1,95 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1863 : périmètre du SMSI (version figée ou brouillon), document du SMSI. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+<style>
+  .grc-fp { font-family: monospace; font-size: 7px; color: #495057; }
+  .grc-text { white-space: pre-wrap; }
+  .grc-draft { color: #a61e1e; font-weight: bold; }
+</style>
+
+{% if version is null %}
+  <p class="grc-draft">{{ __('Draft: this document has not been approved by management.', 'grcmanager') }}</p>
+{% else %}
+  <h2>{{ __('Version', 'grcmanager') }}</h2>
+  <table class="grcmanager-pdf-summary">
+    <tr><td>{{ __('Version', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version.number }}</td></tr>
+    <tr><td>{{ __('Status') }}</td><td class="grcmanager-pdf-summary-number">{{ version.status }}</td></tr>
+    <tr><td>{{ __('Author of the revision', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version.author }}</td></tr>
+    <tr><td>{{ __('Reason for the revision', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version.reason }}</td></tr>
+    <tr><td>{{ __('Next review of the scope', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ version.next_review }}</td></tr>
+  </table>
+  <p class="grc-fp">SHA-256 {{ version.fingerprint }}</p>
+
+  <h2>{{ __('Approvers', 'grcmanager') }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead><tr><th>{{ __('Approver', 'grcmanager') }}</th><th>{{ __('Status') }}</th><th>{{ __('Date') }}</th><th>{{ __('Comment') }}</th></tr></thead>
+    <tbody>
+      {% for approver in version.approvers %}
+        <tr><td>{{ approver.name }}</td><td>{{ approver.status_label }}</td><td>{{ approver.date_answered }}</td><td>{{ approver.comment }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+{% for t in texts %}
+  {% if t.text is not empty %}
+    <h2>{{ t.label }}</h2>
+    <p class="grc-text">{{ t.text }}</p>
+  {% endif %}
+{% endfor %}
+
+{% for kind, rows in groups %}
+  <h2>{{ kinds[kind] }}</h2>
+  {% if rows is empty %}
+    <p>{{ __('Nothing recorded yet.', 'grcmanager') }}</p>
+  {% else %}
+    <table class="grcmanager-pdf-table">
+      <thead>
+        <tr>
+          <th>{{ __('Type') }}</th>
+          <th>{{ __('Element', 'grcmanager') }}</th>
+          {% if kind == 'excluded' %}<th>{{ __('Justification', 'grcmanager') }}</th>{% endif %}
+          {% if kind == 'interface' %}<th>{{ __('Nature of the exchange or dependency', 'grcmanager') }}</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.type_label }}</td>
+            <td>{{ row.name }}{% if row.name is not empty and row.label is not empty %} ({{ row.label }}){% elseif row.label is not empty %}{{ row.label }}{% endif %}</td>
+            {% if kind == 'excluded' %}<td>{{ row.justification }}</td>{% endif %}
+            {% if kind == 'interface' %}<td>{{ row.nature }}</td>{% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endfor %}
+
+{% if version is not null and version.changes is not empty %}
+  <h2>{{ __('Changes since the approved version', 'grcmanager') }}</h2>
+  <table class="grcmanager-pdf-table">
+    <tbody>
+      {% for c in version.changes %}
+        <tr>
+          <td>{{ c.change == 'added' ? __('Added', 'grcmanager') : (c.change == 'removed' ? __('Removed', 'grcmanager') : __('Modified', 'grcmanager')) }}</td>
+          <td>{{ c.kind }}</td>
+          <td>{{ c.label }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
