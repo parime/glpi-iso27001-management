@@ -45,7 +45,7 @@ final class UsFederalBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 79;
+        return 85;
     }
 
     public static function template(): string

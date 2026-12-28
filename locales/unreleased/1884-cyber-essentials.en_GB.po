@@ -163,3 +163,6 @@ msgstr "Cyber Essentials: basic technical protections (United Kingdom)"
 
 msgid "Each requirement has its own record in the register of the entity. The controls on the right are an indicative mapping to ISO 27001 Annex A."
 msgstr "Each requirement has its own record in the register of the entity. The controls on the right are an indicative mapping to ISO 27001 Annex A."
+
+msgid "NIS2 by country"
+msgstr "NIS2 by country"

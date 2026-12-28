@@ -150,7 +150,7 @@ msgstr "Szkody: co uzyskuje atakujący"
 msgid "Data altered"
 msgstr "Zmienione dane"
 
-msgid "Data disclosed"
+msgid "Data exposed"
 msgstr "Ujawnione dane"
 
 msgid "Description of the method"

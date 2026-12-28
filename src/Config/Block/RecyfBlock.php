@@ -31,7 +31,7 @@ final class RecyfBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 80;
+        return 86;
     }
 
     public static function template(): string

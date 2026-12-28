@@ -252,8 +252,8 @@ msgstr "See the due data"
 msgid "Kept outside GLPI"
 msgstr "Kept outside GLPI"
 
-msgid "GDPR: retention schedule"
-msgstr "GDPR: retention schedule"
+msgid "GDPR: how long to keep each category of personal data"
+msgstr "GDPR: how long to keep each category of personal data"
 
 msgid "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
 msgstr "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."

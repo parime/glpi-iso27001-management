@@ -31,7 +31,7 @@ final class CeBlock extends EntityRegisterBlock
 {
     public static function order(): int
     {
-        return 76;
+        return 77;
     }
 
     public static function template(): string

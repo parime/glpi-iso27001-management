@@ -19,10 +19,17 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\C5Requirement;
+use GlpiPlugin\Grcmanager\CareObjective;
+use GlpiPlugin\Grcmanager\CeRequirement;
+use GlpiPlugin\Grcmanager\EnsRequirement;
+use GlpiPlugin\Grcmanager\Ii901Requirement;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Navigation\MenuSection;
+use GlpiPlugin\Grcmanager\Navigation\Section\RegulationSection;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
+use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 
 /**
  * Issue #1037 : chaque rubrique déclarée dans src/Navigation/Section/ est valide (secteur connu, droit
@@ -162,6 +169,44 @@ final class MenuSectionsTest extends GrcmanagerIntegrationTestCase
                 $this->assertGreaterThan(Sections::MAX_PAGES, $count, "$section : exemption devenue inutile.");
             }
         }
+    }
+
+    /** Issue #1884 : la limite tient aussi quand tous les référentiels sont activés. */
+    public function testNoSectionHasTooManySubPagesWithEveryFramework(): void
+    {
+        $this->enableEveryFramework();
+        $this->testNoSectionHasTooManySubPages();
+    }
+
+    /** Issue #1884 : registres d'un pays en deux groupes, ceux de NIS2 et les autres. */
+    public function testNationalRegistersAreSplitInTwoGroups(): void
+    {
+        $this->enableEveryFramework();
+        $groups = array_values(array_filter(
+            Sections::tabGroups(RegulationSection::parent()),
+            static fn (array $keys): bool => array_intersect($keys, [
+                RegulationSection::RECYF, C5Requirement::class,
+            ]) !== []
+        ));
+        $this->assertCount(2, $groups);
+        $this->assertEqualsCanonicalizing(
+            [RegulationSection::RECYF, RegulationSection::ACN, RegulationSection::DL125],
+            $groups[0]
+        );
+        $this->assertEqualsCanonicalizing(
+            [
+                C5Requirement::class, CareObjective::class, CeRequirement::class, EnsRequirement::class,
+                Ii901Requirement::class,
+            ],
+            $groups[1]
+        );
+    }
+
+    private function enableEveryFramework(): void
+    {
+        FrameworkConfig::save(array_keys(FrameworkSelection::FRAMEWORKS));
+        FrameworkConfig::reset();
+        Sections::reset();
     }
 
     public function testInactiveOrForbiddenSubPagesAreNeverShown(): void

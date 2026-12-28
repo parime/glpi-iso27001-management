@@ -545,8 +545,8 @@ msgstr "Primary contact person name"
 msgid "Primary contact person telephone"
 msgstr "Primary contact person telephone"
 
-msgid "Reasons"
-msgstr "Reasons"
+msgid "Reasons for the decision"
+msgstr "Reasons for the decision"
 
 msgid "Recurring incidents"
 msgstr "Recurring incidents"

@@ -9,8 +9,8 @@ GLPI already knows; the text of the requirements (version 3.3, April 2026) is fr
 2. In the same tab, **Cyber Essentials: entities to follow** box: choose **Whole organisation** or
    **Separate sub-set, justified**, then save. Cloud services and user devices always stay in scope. A
    sub-entity without a choice follows its parent.
-3. Open **Regulations > Cyber Essentials**. Choose the status of each requirement, then click **Save all
-   the statuses**.
+3. Open **Regulations > National guides > Cyber Essentials**. Choose the status of each requirement, then
+   click **Save all the statuses**.
 4. Click the code of a requirement, for example **UM-04** (updates within 14 days). The **Suggested
    evidence** box shows the figures already known, with a link to the page they come from. Check them:
    they cover the entities of your session and never change the status.

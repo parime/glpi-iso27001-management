@@ -43,7 +43,7 @@ final class CareBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 79;
+        return 84;
     }
 
     public static function template(): string

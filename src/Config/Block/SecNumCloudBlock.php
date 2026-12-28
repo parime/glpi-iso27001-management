@@ -40,7 +40,7 @@ final class SecNumCloudBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 75;
+        return 76;
     }
 
     public static function template(): string

@@ -261,7 +261,7 @@ final class RiskScoringLabels
         $f = Owasp::FACTORS[Owasp::TECHNICAL];
 
         return [
-            'confidentiality' => self::factor(__('Data disclosed', 'grcmanager'), $f['confidentiality'], [
+            'confidentiality' => self::factor(__('Data exposed', 'grcmanager'), $f['confidentiality'], [
                 __('A little, not sensitive', 'grcmanager'),
                 __('A little critical data, or a lot that is not sensitive', 'grcmanager'),
                 __('A lot of critical data', 'grcmanager'),

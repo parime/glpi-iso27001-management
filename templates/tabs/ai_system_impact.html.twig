@@ -56,7 +56,7 @@
           <dl class="mt-2 mb-0">
             {% for label, text in {
                (__('Description')): dpia.description,
-               (__('People concerned', 'grcmanager')): dpia.subjects,
+               (__('Data subjects', 'grcmanager')): dpia.subjects,
                (__('Planned measures', 'grcmanager')): dpia.measures,
             } %}
               {% if text %}<dt>{{ label }}</dt><dd>{{ text|nl2br }}</dd>{% endif %}

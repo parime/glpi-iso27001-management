@@ -252,8 +252,8 @@ msgstr "Ver los datos vencidos"
 msgid "Kept outside GLPI"
 msgstr "Conservados fuera de GLPI"
 
-msgid "GDPR: retention schedule"
-msgstr "RGPD: calendario de conservación"
+msgid "GDPR: how long to keep each category of personal data"
+msgstr "RGPD: plazo de conservación de cada categoría de datos personales"
 
 msgid "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
 msgstr "Una línea por categoría de datos personales: cuánto tiempo se conserva, desde cuándo y el texto que lo justifica. El juego inicial es un punto de partida que debe validar y adaptar, no un asesoramiento jurídico. Cita fuentes oficiales; las líneas sin plazo verificado quedan por fijar."

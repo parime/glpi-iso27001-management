@@ -255,8 +255,8 @@ msgstr "Zobacz dane po terminie"
 msgid "Kept outside GLPI"
 msgstr "Przechowywane poza GLPI"
 
-msgid "GDPR: retention schedule"
-msgstr "RODO: harmonogram przechowywania danych"
+msgid "GDPR: how long to keep each category of personal data"
+msgstr "RODO: okres przechowywania każdej kategorii danych osobowych"
 
 msgid "One line per category of personal data: how long it is kept, from when, and the text that justifies it. The starter set is a starting point to validate and adapt, not legal advice. It cites official sources; the lines without a verified period are left to be set."
 msgstr "Jeden wiersz na kategorię danych osobowych: jak długo jest przechowywana, od kiedy, oraz tekst, który to uzasadnia. Zestaw początkowy to punkt wyjścia do zatwierdzenia i dostosowania, a nie porada prawna. Przytacza oficjalne źródła; wiersze bez sprawdzonego okresu pozostają do ustalenia."

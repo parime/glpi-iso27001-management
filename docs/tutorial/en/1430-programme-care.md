@@ -9,9 +9,9 @@ whether you can be funded, and sends nothing to the French digital health agency
 2. In the same tab, **CaRE: domains followed by each entity** block: choose the entity, the kind of facility
    and the domains you applied for, then save. Domains 1 and 1 bis ask for the same things at different
    dates: choose one or the other.
-3. Open **Regulations > CaRE (health)**. At the top of each domain, the official dates show what is finished,
-   in progress or not started yet. Choose a status for each objective, then click **Save all the
-   objectives**.
+3. Open **Regulations > National guides > CaRE (health)**. At the top of each domain, the official dates
+   show what is finished, in progress or not started yet. Choose a status for each objective, then click
+   **Save all the objectives**.
 4. Click the code of an objective, for example **D1.O3**. The record says which evidence to gather and where
    it already is in the plugin: crisis exercises, directory audits, backups. Enter the **value reached**,
    name an owner and attach the documents (**Documents** tab).

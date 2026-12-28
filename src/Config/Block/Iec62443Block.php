@@ -40,7 +40,7 @@ final class Iec62443Block extends ConfigBlock
 
     public static function order(): int
     {
-        return 76;
+        return 78;
     }
 
     public static function template(): string

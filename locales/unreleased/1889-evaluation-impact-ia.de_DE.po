@@ -179,9 +179,6 @@ msgstr "Über welchen Zeitraum und wie oft wird es genutzt?"
 msgid "People affected"
 msgstr "Betroffene Personen"
 
-msgid "People concerned"
-msgstr "Betroffene (Datenschutz)"
-
 msgid "People consulted"
 msgstr "Befragte Personen"
 

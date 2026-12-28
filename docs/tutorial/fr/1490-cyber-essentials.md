@@ -11,8 +11,8 @@ sur le site du NCSC.
    l'organisation** ou **Sous-ensemble séparé, justifié**, puis enregistrez. Les services cloud et les
    appareils des utilisateurs restent toujours dans le périmètre. Une sous-entité sans choix suit sa
    parente.
-3. Ouvrez **Réglementations > Cyber Essentials**. Choisissez l'état de chaque exigence, puis cliquez sur
-   **Enregistrer tous les états**.
+3. Ouvrez **Réglementations > Guides nationaux > Cyber Essentials**. Choisissez l'état de chaque exigence,
+   puis cliquez sur **Enregistrer tous les états**.
 4. Cliquez sur le code d'une exigence, par exemple **UM-04** (mises à jour en 14 jours). Le cadre
    **Preuves proposées** montre les chiffres déjà connus, avec un lien vers la page d'origine.
    Vérifiez-les : ils couvrent les entités de votre session et ne changent jamais l'état.

@@ -132,7 +132,7 @@
             {% endif %}
             {% if short_logs %}
                <div class="alert alert-warning mt-3 mb-0" role="status"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>
-                  <div>{{ __('The logs are kept for less than %d months: note the law that allows it in the reasons of the obligation.', 'grcmanager')|format(min_months) }}</div>
+                  <div>{{ __('The logs are kept for less than %d months: note the law that allows it in the justification of the obligation.', 'grcmanager')|format(min_months) }}</div>
                </div>
             {% endif %}
          </div>
@@ -187,7 +187,7 @@
                                  </select>
                               </div>
                               <div class="col-12">
-                                 <label class="form-label" for="{{ id }}-justification">{{ __('Reasons', 'grcmanager') }}</label>
+                                 <label class="form-label" for="{{ id }}-justification">{{ __('Justification', 'grcmanager') }}</label>
                                  <textarea class="form-control" rows="2" id="{{ id }}-justification" name="{{ field }}[justification]">{{ item.justification }}</textarea>
                                  {{ hints.hint(__('Expected for "Done" and "Not applicable": what was done or checked, by whom, or why the article does not concern you.', 'grcmanager')) }}
                               </div>

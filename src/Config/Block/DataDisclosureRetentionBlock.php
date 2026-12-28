@@ -43,7 +43,7 @@ final class DataDisclosureRetentionBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 95;
+        return 96;
     }
 
     public static function template(): string

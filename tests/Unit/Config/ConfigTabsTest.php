@@ -14,6 +14,21 @@ final class ConfigTabsTest extends TestCase
 {
     private const ROOT = __DIR__ . '/../../..';
 
+    /** Deux blocs du même rang seraient rangés par nom de fichier, sans que personne l'ait choisi. */
+    public function testFrameworkAndPeopleBlocksHaveDistinctRanks(): void
+    {
+        foreach (['frameworks', 'people'] as $tab) {
+            $ranks = [];
+            foreach (ConfigTabs::blocksOf($tab) as $block) {
+                if ($block::after() === '') {
+                    $ranks[$block::order()][] = $block::key();
+                }
+            }
+            $this->assertNotSame([], $ranks);
+            $this->assertSame([], array_filter($ranks, static fn (array $keys): bool => count($keys) > 1), $tab);
+        }
+    }
+
     public function testTheSevenTabsAreDiscoveredInOrder(): void
     {
         $keys = array_map(static fn (string $tab): string => $tab::key(), ConfigTabs::tabClasses());

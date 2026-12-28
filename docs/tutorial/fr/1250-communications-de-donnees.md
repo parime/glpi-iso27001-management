@@ -24,6 +24,6 @@ Les points qui manquent s'affichent en haut de la fiche. La liste se filtre et s
 chaque export est tracé. La mesure A.5.34 montre l'état du registre, et la carte ISO/IEC 27701 des référentiels
 y mène directement.
 
-La durée de conservation se règle dans **Configuration > Plugins > GRC Manager**, cadre **Communications de
-données : durée de conservation**. Les fiches qui l'ont dépassée sont signalées au-dessus de la liste : rien
-n'est supprimé sans vous.
+La durée de conservation se règle dans **Configuration > Plugins > GRC Manager**, cadre **Durée de
+conservation du registre des communications de données**. Les fiches qui l'ont dépassée sont signalées
+au-dessus de la liste : rien n'est supprimé sans vous.

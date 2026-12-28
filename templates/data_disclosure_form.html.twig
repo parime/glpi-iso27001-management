@@ -121,7 +121,7 @@
    }) }}
 
    {{ fields.smallTitle(__('Information of the people concerned', 'grcmanager'), 'ti ti-mail', '', '', 2) }}
-   {{ fields.dropdownArrayField('subjects_decision', item.fields['subjects_decision'] ?: 'pending', subjects_decisions, __('People concerned', 'grcmanager'), {
+   {{ fields.dropdownArrayField('subjects_decision', item.fields['subjects_decision'] ?: 'pending', subjects_decisions, __('Are the people concerned informed?', 'grcmanager'), {
       'add_field_html': hints.hint(__('Some requests forbid informing people: check it before you write to them.', 'grcmanager')),
    }) }}
    {{ fields.dateField('date_subjects_informed', item.fields['date_subjects_informed'], __('People informed on', 'grcmanager')) }}

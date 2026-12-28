@@ -3,9 +3,9 @@
 Le RGPD demande de ne pas garder les données personnelles plus longtemps que nécessaire. Le référentiel
 des durées dit, pour chaque catégorie de données, combien de temps, à partir de quand et pourquoi.
 
-1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Personnes**, cadre **RGPD : référentiel des
-   durées de conservation**. Cliquez sur **Charger le jeu de départ** : il ajoute des lignes à votre
-   entité active, sans toucher à celles qui existent.
+1. Ouvrez **Configuration > Plugins > GRC Manager**, onglet **Personnes**, cadre
+   **RGPD : durée de conservation de chaque catégorie de données personnelles**. Cliquez sur **Charger le
+   jeu de départ** : il ajoute des lignes à votre entité active, sans toucher à celles qui existent.
 2. Ouvrez chaque ligne avec **Modifier**. Vérifiez la durée, le point de départ et le texte de référence,
    adaptez-les, puis remplissez **Validée par votre organisme le**. Le jeu de départ est une base à
    valider, pas un avis juridique. Une ligne marquée **Durée à fixer** n'a pas de durée officielle

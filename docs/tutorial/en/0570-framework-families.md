@@ -15,3 +15,7 @@ and custom frameworks. Each family shows how many of its frameworks are active (
 
 Each framework keeps its own data and its own score. The assessment by framework and the form of an
 Annex A control use the same families, the Italian implementation being shown under NIS2.
+
+In the **Regulations** menu, the registers of these countries are in the **NIS2 by country** tab. The other
+registers of a country (France, Germany, Spain, United Kingdom) are in the **National guides** tab. A tab only
+appears when one of its frameworks is enabled.

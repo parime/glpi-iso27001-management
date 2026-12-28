@@ -42,7 +42,7 @@ final class EnsBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 78;
+        return 81;
     }
 
     public static function template(): string

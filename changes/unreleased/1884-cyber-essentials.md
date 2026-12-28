@@ -12,3 +12,9 @@
   correspondances indicatives avec l'Annexe A d'ISO 27001, CIS Controls v8 et le guide d'hygiène de
   l'ANSSI. Le document du NCSC ne numérote que ses thèmes : les repères (FW-01...) et les libellés sont
   ceux du projet, qui n'est affilié ni au NCSC ni à IASME.
+
+### Changed
+
+- **Réglementations : registres d'un pays en deux onglets** (issue #1884). « NIS2 par pays » (France, Italie,
+  Portugal) et « Guides nationaux » (BSI C5, CaRE, Cyber Essentials, ENS, II 901), comme dans la
+  configuration, au lieu d'un seul onglet qui dépassait 7 pages.
