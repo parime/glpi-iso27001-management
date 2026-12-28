@@ -1,0 +1,110 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1874 : fiche d'une mesure ENS. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {{ fields.smallTitle(__('Measure', 'grcmanager'), 'ti ti-flag') }}
+   {% set header_html %}
+      <div><span class="fw-bold">{{ code }}</span> {{ title }}</div>
+      <div class="text-muted">{{ family }}</div>
+   {% endset %}
+   {{ fields.htmlField('', header_html, __('Measure', 'grcmanager'), {'full_width': true}) }}
+   {% set level_html %}
+      <div class="d-flex flex-wrap gap-1 mb-1">{{ include('@grcmanager/_ens_profile.html.twig', {profile: profile}, with_context: false) }}</div>
+      <div>
+         {% if dimensions is empty %}
+            {{ __('Required according to the category of the system.', 'grcmanager') }}
+         {% else %}
+            {{ __('Required according to the level of: %s.', 'grcmanager')|format(dimensions|join(', ')) }}
+         {% endif %}
+         {% if in_scope %}
+            {{ required ? __('Reinforcements required: %s.', 'grcmanager')|format(required) : __('No reinforcement required.', 'grcmanager') }}
+         {% endif %}
+      </div>
+   {% endset %}
+   {{ fields.htmlField('', level_html, __('Requirement level', 'grcmanager'), {'full_width': true}) }}
+   {% set source_html %}
+      <div>{{ __('Read in the official text: Annex II, section %s', 'grcmanager')|format(section) }}</div>
+      <div class="small">{{ include('@grcmanager/_ens_source.html.twig') }}</div>
+   {% endset %}
+   {{ fields.htmlField('', source_html, __('Official reference', 'grcmanager'), {'full_width': true}) }}
+   {% if not in_scope %}
+      <div class="col-12">
+         <div class="alert alert-warning">
+            {{ __('This measure is not required at the current levels of the entity. It is kept in case the levels change.', 'grcmanager') }}
+         </div>
+      </div>
+   {% endif %}
+
+   {{ fields.smallTitle(__('Compliance', 'grcmanager'), 'ti ti-list-check') }}
+   {{ fields.dropdownArrayField('applicability', item.fields['applicability'] ?: 'yes', applicabilities, __('Applicability', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('implementation_status', item.fields['implementation_status'] ?: 'not_started', statuses, __('Implementation status', 'grcmanager')) }}
+   {% if reinforcements is not empty %}
+      {% set reinforcements_html %}
+         <input type="hidden" name="reinforcements[]" value="">
+         {% for option in reinforcements %}
+            <label class="form-check form-check-inline">
+               <input class="form-check-input" type="checkbox" name="reinforcements[]" value="{{ option }}" {{ option in in_place ? 'checked' : '' }}>
+               <span class="form-check-label {{ option in options ? 'fw-bold' : '' }}">{{ option }}</span>
+            </label>
+         {% endfor %}
+         {% if missing %}
+            <div><span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Missing reinforcements: %s', 'grcmanager')|format(missing) }}</span></div>
+         {% endif %}
+      {% endset %}
+      {{ fields.htmlField('', reinforcements_html, __('Reinforcements in place', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('In bold: those your levels require (one is enough when several are given as a choice). Tick the others if your risk analysis led you to add them.', 'grcmanager')),
+      }) }}
+   {% endif %}
+   {{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required when the measure is not fully applicable, for example because the asset does not exist. It appears in the statement of applicability.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('compensation', item.fields['compensation'], __('Compensatory measure', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('What you do instead, and why it protects at least as well (article 28.3). The security officer approves it with the statement of applicability.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {'right': 'all'}) }}
+   {{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Notes', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Procedures, plans and evidence go in the Documents tab: they are counted as evidence in the assessment by framework.', 'grcmanager')),
+   }) }}
+
+   {% if annex_a is not empty or nis2 is not empty or national is not empty %}
+      {{ fields.smallTitle(__('Related references', 'grcmanager'), 'ti ti-arrows-exchange') }}
+      {% set related_html %}
+         {% for control in annex_a %}
+            <div>{% if control.url %}<a href="{{ control.url }}">{{ control.code }}</a>{% else %}{{ control.code }}{% endif %} {{ control.title }}</div>
+         {% endfor %}
+         {% for key, text in nis2 %}<div>NIS2 {{ key }}: {{ text }}</div>{% endfor %}
+         {% for framework in national %}
+            <details><summary>{{ framework.name }} ({{ framework.references|length }})</summary>{{ framework.references|join(', ') }}</details>
+         {% endfor %}
+      {% endset %}
+      {{ fields.htmlField('', related_html, __('Related controls', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('Indicative mapping made by this project.', 'grcmanager')),
+      }) }}
+   {% endif %}
+
+   {% set back_html %}<a href="{{ register_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the ENS register', 'grcmanager') }}</a>{% endset %}
+   {{ fields.htmlField('', back_html, '', {'full_width': true}) }}
+{% endblock %}

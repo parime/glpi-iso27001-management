@@ -1,0 +1,18 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1874 : origine du catalogue ENS. Variables : law, source_url. #}
+{{ __('Only the measure and reinforcement numbers come from Annex II of the %s. Titles and mappings are written by this project; only the Spanish text published in the BOE is authentic.', 'grcmanager')|format(law) }}
+<a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Official text (BOE)', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>

@@ -45,6 +45,7 @@ use GlpiPlugin\Grcmanager\Services\Control\NistCsfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Ens\EnsCatalogDefaults;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -86,6 +87,8 @@ final class FrameworkCodes
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
         FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
+        // Issue #1874 : mesures de l'Annexe II de l'ENS (données dans resources/ens-rd311-2022.json).
+        FrameworkSelection::ENS_ES       => [EnsCatalogDefaults::class, 'measures'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */

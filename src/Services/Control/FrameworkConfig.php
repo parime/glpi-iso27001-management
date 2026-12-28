@@ -277,6 +277,13 @@ final class FrameworkConfig
                     . 'per requirement, per GLPI entity classified below. Requires NIS2.',
                 'grcmanager'
             ),
+            // Issue #1874 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::ENS_ES       => __(
+                'Spanish public sector and its suppliers (Esquema Nacional de Seguridad, Royal Decree 311/2022): a '
+                    . 'register with one record per Annex II measure, for the GLPI entities whose security '
+                    . 'dimensions are rated below. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #617 : règlement d'exécution de NIS2, fournisseurs de services numériques.
             FrameworkSelection::NIS2_2690    => __(
                 'Digital service providers under NIS2 (cloud, data centres, managed services, DNS, trust '

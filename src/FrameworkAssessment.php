@@ -251,6 +251,18 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($cra);
         }
 
+        // Issue #1874 : registre ENS (Espagne), évalué sur ses propres mesures.
+        $ensDocuments = self::documentValidities(EnsRequirement::class);
+        $ens = EnsRequirement::assessmentMeasures(
+            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($ensDocuments[$id] ?? [], $today)
+        );
+        if ($ens !== null) {
+            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::ENS_ES]] = [
+                'key'   => FrameworkSelection::ENS_ES,
+                'basis' => self::BASIS_OWN,
+            ] + FrameworkAssessmentRules::assessMeasures($ens);
+        }
+
         return $builtin + $custom;
     }
 
@@ -566,6 +578,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::DL125_PT) {
             return Dl125Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::ENS_ES) {
+            return EnsRequirement::getSearchURL();
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();
