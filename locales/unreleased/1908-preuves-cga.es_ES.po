@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A check without any control is not used as evidence."
+msgstr "Una comprobación sin ningún control no se usa como evidencia."
+
+msgid "After that, the audit is shown as expired and no longer counts. It is renewed each time the audit page is opened, or by its periodic report."
+msgstr "Después, la auditoría se muestra como caducada y deja de contar. Se renueva cada vez que se abre la página de auditoría, o mediante su informe periódico."
+
+msgid "An audit counts as evidence for (days)"
+msgstr "Una auditoría cuenta como evidencia durante (días)"
+
+msgid "Annex A controls covered by each check"
+msgstr "Controles del Anexo A cubiertos por cada comprobación"
+
+msgid "Check failed"
+msgstr "Fallida"
+
+msgid "Check not assessed"
+msgstr "No evaluada"
+
+msgid "Check of the GLPI configuration audit: %s"
+msgstr "Comprobación de la auditoría de configuración de GLPI: %s"
+
+msgid "Check passed"
+msgstr "Superada"
+
+msgid "Critical failure since the audit of %1$s, still present at the audit of %2$s."
+msgstr "Fallo crítico desde la auditoría del %1$s, todavía presente en la auditoría del %2$s."
+
+msgid "Details and recommendation: audit page of the Configuration GLPI Auto plugin."
+msgstr "Detalle y recomendación: página de auditoría del plugin Configuration GLPI Auto."
+
+msgid "GLPI configuration audit (Configuration GLPI Auto)"
+msgstr "Auditoría de configuración de GLPI (Configuration GLPI Auto)"
+
+msgid "GLPI configuration: %s"
+msgstr "Configuración de GLPI: %s"
+
+msgid "Gap already open"
+msgstr "Desviación ya abierta"
+
+msgid "Gap proposed from the GLPI configuration audit (%s): review and adapt each field, set an owner and a due date, then click \"Add\". Nothing is created before; once saved, the gap is shown on the controls concerned."
+msgstr "Desviación propuesta desde la auditoría de configuración de GLPI (%s): revise y adapte cada campo, elija un responsable y una fecha límite, y haga clic en «Añadir». No se crea nada antes; una vez guardada, la desviación se muestra en los controles afectados."
+
+msgid "Hardening score of GLPI: %d%%"
+msgstr "Nota de refuerzo de GLPI: %d %%"
+
+msgid "Last audit: %s"
+msgstr "Última auditoría: %s"
+
+msgid "No Blueprint has been applied: there is nothing to compare GLPI with."
+msgstr "No se ha aplicado ningún Blueprint: no hay nada con lo que comparar GLPI."
+
+msgid "No configuration audit has been recorded yet: open the audit page once to run it."
+msgstr "Todavía no se ha registrado ninguna auditoría de configuración: abra una vez la página de auditoría para ejecutarla."
+
+msgid "No configuration audit recorded"
+msgstr "Ninguna auditoría de configuración registrada"
+
+msgid "Nothing assessed for this control"
+msgstr "Nada evaluado para este control"
+
+msgid "Open the configuration audit"
+msgstr "Abrir la auditoría de configuración"
+
+msgid "Propose a gap"
+msgstr "Proponer una desviación"
+
+msgid "Restore the default controls"
+msgstr "Restablecer los controles predeterminados"
+
+msgid "Show the latest configuration audit as evidence on the controls"
+msgstr "Mostrar la última auditoría de configuración como evidencia en los controles"
+
+msgid "The Configuration GLPI Auto plugin audits the settings of GLPI itself: passwords, two-factor authentication, privileged accounts, logging, drift from the applied Blueprint. Its latest audit is shown as evidence on the Annex A controls chosen below. GRC only reads it: nothing is changed in the other plugin and no gap is created without you."
+msgstr "El plugin Configuration GLPI Auto audita los ajustes del propio GLPI: contraseñas, doble autenticación, cuentas con privilegios, registros, desviación respecto al Blueprint aplicado. Su última auditoría se muestra como evidencia en los controles del Anexo A elegidos abajo. GRC solo la lee: no se modifica nada en el otro plugin y no se crea ninguna desviación sin usted."
+
+msgid "This evidence reveals the weaknesses of GLPI: it is only shown to profiles that can open the audit page (read access to the GLPI configuration and to Configuration GLPI Auto)."
+msgstr "Esta evidencia revela las debilidades de GLPI: solo se muestra a los perfiles que pueden abrir la página de auditoría (lectura de la configuración de GLPI y de Configuration GLPI Auto)."
+
+msgid "since the audit of %s"
+msgstr "desde la auditoría del %s"
+
+msgid "This audit is more than %d day old: it no longer counts as evidence. Open the configuration audit to run it again, or enable its periodic report."
+msgid_plural "This audit is more than %d days old: it no longer counts as evidence. Open the configuration audit to run it again, or enable its periodic report."
+msgstr[0] "Esta auditoría tiene más de %d día: ya no cuenta como evidencia. Abra la auditoría de configuración para repetirla, o active su informe periódico."
+msgstr[1] "Esta auditoría tiene más de %d días: ya no cuenta como evidencia. Abra la auditoría de configuración para repetirla, o active su informe periódico."
