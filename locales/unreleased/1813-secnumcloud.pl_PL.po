@@ -1,0 +1,54 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Cloud services qualified by ANSSI: either all the SecNumCloud requirements (cloud provider) or the points to check at a qualified provider (customer), with the protection against non-European laws. Requires ISO 27001. Disabled by default."
+msgstr "Usługi chmurowe kwalifikowane przez ANSSI: wszystkie wymagania SecNumCloud (dostawca chmury) albo punkty do sprawdzenia u kwalifikowanego dostawcy (klient), z ochroną przed prawem spoza Europy. Wymaga ISO 27001. Domyślnie wyłączone."
+
+#, php-format
+msgid "Basis: %s."
+msgstr "Podstawa: %s."
+
+msgid "Non-European laws"
+msgstr "Prawo spoza Europy"
+
+msgid "SecNumCloud requirements"
+msgstr "Wymagania SecNumCloud"
+
+msgid "SecNumCloud v3.2 (ANSSI): points to check at your cloud provider"
+msgstr "SecNumCloud v3.2 (ANSSI): punkty do sprawdzenia u dostawcy chmury"
+
+msgid "SecNumCloud v3.2 (ANSSI): requirements for cloud providers"
+msgstr "SecNumCloud v3.2 (ANSSI): wymagania dla dostawców chmury"
+
+msgid "Customer view: what to check at a SecNumCloud qualified provider, each point with the letters of the framework it rests on (A2 = annex 2, recommendations to customers). The provider view lists all the requirements."
+msgstr "Widok klienta: co sprawdzić u dostawcy kwalifikowanego SecNumCloud, każdy punkt z literami ramy, na których się opiera (A2 = załącznik 2, zalecenia dla zleceniodawców). Widok dostawcy zawiera wszystkie wymagania."
+
+msgid "Provider view: the requirements of sections 5.1 to 19.6, summarised with the letters of the framework. Requirements marked as protection against non-European laws are what sets SecNumCloud apart from ISO 27001. A customer of a qualified provider can switch to the customer view."
+msgstr "Widok dostawcy: wymagania sekcji od 5.1 do 19.6, streszczone z literami ramy. Wymagania oznaczone jako ochrona przed prawem spoza Europy odróżniają SecNumCloud od ISO 27001. Klient kwalifikowanego dostawcy może przejść do widoku klienta."
+
+msgid "Choose the view (provider or customer)"
+msgstr "Wybierz widok (dostawca lub klient)"
+
+msgid "Source: SecNumCloud requirements framework v3.2 of 8 March 2022, ANSSI; public document without a stated licence. Section numbers and letters are those of the framework; summaries and the mapping to ISO 27001:2022 Annex A (built from the 2013 Annex A structure the framework follows) are made by this project. Only the framework published by ANSSI is authentic."
+msgstr "Źródło: rama wymagań SecNumCloud v3.2 z 8 marca 2022 r., ANSSI; dokument publiczny bez wskazanej licencji. Numery sekcji i litery pochodzą z ramy; streszczenia i powiązanie z załącznikiem A ISO 27001:2022 (oparte na strukturze załącznika A z 2013 r., którą stosuje rama) przygotował ten projekt. Wiążąca jest wyłącznie rama opublikowana przez ANSSI."
+
+msgid "SecNumCloud: your role"
+msgstr "SecNumCloud: Twoja rola"
+
+msgid "Choose how your organisation uses SecNumCloud. The choice changes the list shown on the Frameworks page, the references on the Annex A controls and the SecNumCloud score; nothing you entered is deleted."
+msgstr "Wybierz, jak Twoja organizacja korzysta z SecNumCloud. Wybór zmienia listę na stronie Ramy, odniesienia przy zabezpieczeniach załącznika A i wynik SecNumCloud; nic z wprowadzonych danych nie jest usuwane."
+
+msgid "Cloud provider"
+msgstr "Dostawca chmury"
+
+#, php-format
+msgid "You provide a cloud service and aim for the qualification, or draw on it: all the %d requirement sections."
+msgstr "Świadczysz usługę chmurową i dążysz do kwalifikacji lub się na niej wzorujesz: wszystkie %d sekcji wymagań."
+
+msgid "Customer of a cloud provider"
+msgstr "Klient dostawcy chmury"
+
+#, php-format
+msgid "You use a cloud service: the %d points to check at your qualified provider (qualification, service agreement, data location, non-European laws, reversibility, end of contract)."
+msgstr "Korzystasz z usługi chmurowej: %d punktów do sprawdzenia u kwalifikowanego dostawcy (kwalifikacja, umowa o świadczenie usług, lokalizacja danych, prawo spoza Europy, odwracalność, koniec umowy)."
