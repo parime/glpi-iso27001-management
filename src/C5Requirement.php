@@ -53,9 +53,6 @@ class C5Requirement extends C5RequirementBase
 
     public const ENTITIES_TABLE = C5Tables::ENTITIES;
 
-    /** Cadre du réglage dans l'onglet Référentiels de la configuration. */
-    public const CONFIG_ANCHOR = 'grcmanager-c5';
-
     public static function getTable($classname = null)
     {
         return C5Tables::REQUIREMENTS;
@@ -88,7 +85,7 @@ class C5Requirement extends C5RequirementBase
     /** Sous-page de « Réglementations » (C5Feature), absente tant que le référentiel est désactivé. */
     public static function getMenuContent()
     {
-        if (!self::canView()) {
+        if (!self::isFrameworkEnabled() || !self::canView()) {
             return false;
         }
 
@@ -424,7 +421,7 @@ class C5Requirement extends C5RequirementBase
 
     public static function configUrl(): string
     {
-        return Config\ConfigTabs::anchorUrl(self::CONFIG_ANCHOR);
+        return Config\ConfigTabs::anchorUrl(Rules::CONFIG_ANCHOR);
     }
 
     /** @return array{version: string, source_url: string, license: string, license_url: string} */

@@ -30,6 +30,9 @@ use GlpiPlugin\Grcmanager\Services\Recyf\RecyfRules;
  */
 final class C5Rules implements NationalRegisterRules
 {
+    /** Cadre du réglage dans l'onglet Référentiels de la configuration. */
+    public const CONFIG_ANCHOR = 'grcmanager-c5';
+
     public static function normalizeCategory(mixed $value): string
     {
         return is_string($value) && in_array($value, Catalog::ROLES, true) ? $value : '';

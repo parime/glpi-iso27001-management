@@ -50,7 +50,7 @@ final class C5Block extends ConfigBlock
 
     public static function anchors(): array
     {
-        return [C5Requirement::CONFIG_ANCHOR];
+        return [C5Rules::CONFIG_ANCHOR];
     }
 
     public static function data(): array
