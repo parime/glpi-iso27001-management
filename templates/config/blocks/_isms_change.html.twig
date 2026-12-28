@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1864 : approbateurs des modifications du SMSI (exigence 6.3), enregistrés par la configuration
+   (IsmsChangeBlock). #}
+{% set d = isms_change %}
+<div class="card mb-3" id="grc-isms-change-config">
+  <div class="card-body">
+    <h2 class="h4 d-flex align-items-center">
+      <i class="ti ti-arrows-exchange me-2" aria-hidden="true"></i>{{ __('Approval of the ISMS changes', 'grcmanager') }}
+      {% if d.approvers is not empty %}
+        <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-users me-1" aria-hidden="true"></i>{{ __('Approvers: %d', 'grcmanager')|format(d.approvers|length) }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2"><i class="ti ti-user-question me-1" aria-hidden="true"></i>{{ __('No approver set', 'grcmanager') }}</span>
+      {% endif %}
+    </h2>
+    <p class="text-muted">
+      {{ __('The people who approve the changes to the management system (new site, reorganisation, change of hosting provider...). They are notified of each proposed change and only they can approve it. Without approvers, anyone who can edit the register approves, except the requester. The requester never approves their own change.', 'grcmanager') }}
+      {{ __('The changes themselves are managed in GRC & Compliance > Nonconformities and improvement > ISMS changes.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="mb-2">
+        <div class="form-label">{{ __('Approvers', 'grcmanager') }}</div>
+        {% set user_dropdown = d.user_dropdown %}
+        {{ user_dropdown|raw }}
+        <div class="form-hint">{{ __('Only people who can edit the "Nonconformities and improvement" registers in the entity of the change can approve it and are notified.', 'grcmanager') }}</div>
+      </div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_isms_change_config" value="1" class="btn btn-primary">{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
