@@ -15,9 +15,6 @@ msgstr "Open the training"
 msgid "Training date"
 msgstr "Training date"
 
-msgid "You have been enrolled in this training."
-msgstr "You have been enrolled in this training."
-
 msgid "Open the training first, then take its quiz."
 msgstr "Open the training first, then take its quiz."
 

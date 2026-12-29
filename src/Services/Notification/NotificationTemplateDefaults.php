@@ -1477,7 +1477,6 @@ final class NotificationTemplateDefaults
     private static function trainingEnrolment(callable $t, \Closure $line, \Closure $head): array
     {
         $title = $head('##training.action##', '##training.title##');
-        $intro = $t('You have been enrolled in this training.');
         $details = [
             'training.description' => '##training.description##',
             'training.format'      => $line('Format', '##training.format##'),
@@ -1490,8 +1489,8 @@ final class NotificationTemplateDefaults
             'training.quizurl'   => $t('Online quiz'),
         ];
 
-        $text = $title . "\n\n" . $intro . "\n\n";
-        $blocks = [NotificationHtml::strong($title), NotificationHtml::lines([$intro])];
+        $text = $title . "\n\n";
+        $blocks = [NotificationHtml::strong($title)];
         foreach ($details as $tag => $detail) {
             $text .= "##IF{$tag}##{$detail}\n##ENDIF{$tag}##";
             $blocks[] = NotificationHtml::when($tag, NotificationHtml::lines([$detail]));
