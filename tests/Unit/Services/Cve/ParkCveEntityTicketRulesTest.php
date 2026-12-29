@@ -61,7 +61,7 @@ final class ParkCveEntityTicketRulesTest extends TestCase
         ];
     }
 
-    private static function never(): callable
+    private static function noTicketElsewhere(): callable
     {
         return static fn (int $canonicalId, string $cveId, int $entityId): bool => false;
     }
@@ -72,7 +72,7 @@ final class ParkCveEntityTicketRulesTest extends TestCase
             self::row(1, self::CVE, [1 => [10, 11], 2 => [20]]),
             self::row(2, self::CVE, [1 => [11, 12]]),
             self::row(1, 'CVE-2099-0002', [1 => [10]]),
-        ], [], [], self::never());
+        ], [], [], self::noTicketElsewhere());
 
         $this->assertSame([
             Rules::key(self::CVE, 1),
@@ -95,7 +95,7 @@ final class ParkCveEntityTicketRulesTest extends TestCase
         $groups = Rules::groups([
             self::row(1, self::CVE, [1 => [10], 2 => [20]]),
             self::row(2, self::CVE, [1 => [12]]),
-        ], $excluded, [], self::never());
+        ], $excluded, [], self::noTicketElsewhere());
 
         $this->assertSame([12], array_column(
             Rules::machines($groups[Rules::key(self::CVE, 1)]['lists']),
