@@ -499,7 +499,7 @@ class Iec62443Zone extends Iec62443ZoneBase
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof self || $item->isNewItem() || !self::canView()) {
+        if (!$item instanceof self || $item->isNewItem() || !self::isModuleEnabled() || !self::canView()) {
             return '';
         }
         $gaps = array_filter(array_column(
