@@ -39,7 +39,11 @@ if (isset($_POST['acknowledge'])) {
         );
         Html::back();
     }
-    $error = PolicyAcknowledgement::acknowledge((int) ($_POST['lines_id'] ?? 0), $usersId);
+    // Sans ligne : personne arrivée dans le public après le lancement de la campagne.
+    $lineId = (int) ($_POST['lines_id'] ?? 0);
+    $error = $lineId > 0
+        ? PolicyAcknowledgement::acknowledge($lineId, $usersId)
+        : PolicyAcknowledgement::acknowledgeCampaign((int) ($_POST['campaigns_id'] ?? 0), $usersId);
     if ($error === '') {
         Session::addMessageAfterRedirect(__('Thank you: your acknowledgement has been recorded.', 'grcmanager'));
     } else {

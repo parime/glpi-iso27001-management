@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\DependencyTrack;
 use GlpiPlugin\Grcmanager\Install\Installer;
@@ -66,7 +67,7 @@ final class DependencyTrackBlock extends ConfigBlock
 
     public static function data(): array
     {
-        return ['dtrack' => DependencyTrack::configData()];
+        return ['dtrack' => ConnectorDraft::apply(self::ANCHOR, DependencyTrack::configData())];
     }
 
     public static function handle(): bool
@@ -95,6 +96,15 @@ final class DependencyTrackBlock extends ConfigBlock
             !empty($_POST['dtrack_allow_http']),
             (string) ($_POST['dtrack_timeout'] ?? '')
         );
+        $typed = [
+            'enabled'    => !empty($_POST['dtrack_enabled']),
+            'url'        => (string) ($_POST['dtrack_url'] ?? ''),
+            'allow_http' => !empty($_POST['dtrack_allow_http']),
+            'timeout'    => (string) ($_POST['dtrack_timeout'] ?? ''),
+        ];
+        if (ConnectorDraft::refused($result['invalid'][0] ?? '', self::ANCHOR, $typed)) {
+            return;
+        }
         // La tâche automatique suit l'interrupteur : désactivée tant que le connecteur l'est.
         DependencyTrack::syncCronState(DependencyTrackConfig::isEnabled());
         if ($result['changes'] !== []) {

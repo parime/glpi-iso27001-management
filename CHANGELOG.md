@@ -7,6 +7,85 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.122.1] - 2026-12-29
+
+### Changed
+
+- **Canal d'alerte anonyme, affluence** : au-dessus de 60 signalements en une heure, le canal reste
+  ouvert. Les suivants sont acceptés et marqués **À modérer** (filtre dans la liste, bouton sur la fiche),
+  et l'avis groupé suivant le dit une fois. Un signalement n'est refusé qu'au-dessus de 10 par heure
+  depuis une même adresse, ou de 1 000 par heure au total. Si GLPI est derrière un mandataire inverse,
+  réglez l'adresse réelle des visiteurs dans le serveur web : le tutoriel du canal explique comment.
+
+- **Taux et relances de prise de connaissance** : une personne arrivée en cours de campagne reçoit la
+  demande de lecture au passage quotidien de l'action automatique `policyacknowledgementreminder`,
+  avec le même délai compté depuis son arrivée. Une personne sortie sans avoir confirmé n'est plus
+  attendue ni relancée ; sa ligne reste, signalée « N'est plus dans le public ». Toutes les
+  confirmations sont conservées. À la clôture, le public est figé avec le rapport.
+- **À vérifier après la mise à jour** : le public défini sur chaque politique diffusée (onglet
+  « Prise de connaissance »), qui décide désormais de l'accès, et que l'action automatique
+  `policyacknowledgementreminder` est active. Les taux des campagnes ouvertes peuvent changer, et les
+  personnes arrivées depuis leur lancement recevront une demande de lecture.
+
+### Fixed
+
+- **Limites de débit** : les limites horaires des pages publiques (canal d'alerte, liens fournisseurs,
+  centre de confiance) et du serveur MCP sont comptées exactement, même quand beaucoup de requêtes
+  arrivent ensemble ou au changement d'heure. Les compteurs d'accès de ces liens et jetons sont exacts
+  eux aussi.
+
+- **Décisions prises une seule fois** : accepter, relier ou refuser un signalement (fournisseurs, risques
+  signalés, canal d'alerte), importer les incidents EDR proposés, enregistrer les réponses d'un
+  fournisseur, répondre à une revue des accès, à une demande de notation ou à une approbation de
+  politique, et créer un ticket, un risque ou une non-conformité depuis un élément. Deux requêtes
+  simultanées donnent un seul résultat, et rien n'est enregistré si la création échoue.
+- **Journal d'audit** : les entrées écrites au même moment par plusieurs personnes s'enchaînent l'une
+  après l'autre ; la vérification d'intégrité ne signale plus de rupture dans ce cas.
+
+### Security
+
+- **Canal d'alerte anonyme, avis groupé** : les personnes habilitées sont prévenues une fois par jour, à
+  partir de 8 h, par un seul courriel par entité. Il donne le nombre de signalements et de messages reçus
+  les jours précédents et un lien vers la liste, à la place d'un courriel par signalement. La file de
+  notifications de GLPI ne garde plus ni heure exacte ni numéro de signalement ; la mise à jour en retire
+  les entrées laissées par les versions précédentes. **À vérifier : l'action automatique
+  `whistleblowdigest` est active et le cron de GLPI tourne.** Les modèles de notification en place restent
+  utilisables : la balise `##whistleblow.id##` donne maintenant le nombre de signalements ou de messages.
+  Une notification filtrée par une recherche enregistrée est à revoir : l'avis ne porte plus sur un
+  signalement précis.
+
+- **Connecteurs : un secret enregistré reste lié à son serveur.** Changer l'adresse, le protocole, le
+  port, la région ou le serveur d'un connecteur, ou désactiver la vérification du certificat, demande
+  de saisir de nouveau le mot de passe, le jeton ou la clé ; sinon rien n'est enregistré et les champs
+  saisis restent à l'écran. Vider l'adresse efface aussi le secret. Une même adresse écrite autrement
+  est acceptée. Rien à refaire pour les connecteurs en service ; seul un secret enregistré sans
+  adresse est à saisir de nouveau.
+- **Réglages en fichier (YAML)** : le fichier ne change plus l'adresse d'un connecteur dont le secret
+  est enregistré. La ligne est refusée avec sa raison ; faites le changement dans l'écran du
+  connecteur.
+
+- Bibliothèque `masterminds/html5`, utilisée pour produire les PDF, passée de 2.13.0 à 2.15.1 (avis publiés le
+  28/12/2026).
+
+- **Journal d'audit par entité** : chaque nouvelle entrée porte son entité, scellée dans la chaîne
+  d'intégrité. La page, ses filtres et l'export CSV montrent seulement les entrées des entités
+  sélectionnées dans la session. Les entrées sans entité connue (réglages généraux, comptes, et toutes
+  celles écrites avant cette version) demandent l'accès récursif à l'entité racine. La vérification
+  d'intégrité porte toujours sur tout le journal ; sans accès à tout le journal, elle ne donne que le
+  résultat, et l'export CSV n'a pas d'empreintes. Rien ne change avec une seule entité. **À vérifier après
+  la mise à jour** : les personnes qui doivent lire les anciennes entrées ont un profil sur l'entité
+  racine, avec ses sous-entités.
+
+- **Politiques : l'accès suit le public du moment.** Le texte et les documents d'une politique
+  diffusée sont remis aux personnes qui font partie de son public (groupes, profils, entités) au
+  moment où elles l'ouvrent, et non plus à celles du lancement de la campagne. Une personne sortie du
+  public ne peut plus l'ouvrir ni la confirmer ; une personne arrivée depuis peut la lire et la
+  confirmer sans attendre une nouvelle campagne.
+- **Confirmations de versions remplacées** : le texte de la version en vigueur n'y est plus associé.
+  C'est celui de la version confirmée quand le circuit d'approbation l'a figé, aucun sinon.
+- **Politique liée à un article de la base de connaissances** : son titre n'est montré qu'aux
+  personnes qui peuvent lire la politique ; les autres voient seulement « Politique de sécurité ».
+
 ## [2.122.0] - 2026-12-29
 
 ### Added

@@ -23,6 +23,7 @@ use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ContinuityPlanTables;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Continuity\ContinuityPlanRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Continuity\CrisisScenarioRules;
 use Html;
@@ -221,6 +222,20 @@ class ContinuityPlanTesting extends CommonGLPI
      * @return int identifiant de la non-conformité, 0 si refusé
      */
     public static function createNonconformity(ContinuityPlan $plan, int $testId): int
+    {
+        return SourceLock::run(
+            ContinuityPlanTables::TESTS,
+            $testId,
+            static fn (): int => self::createNonconformityLocked($plan, $testId)
+        ) ?? 0;
+    }
+
+    /**
+     * Corps de createNonconformity(), exécuté sous le verrou de l'élément source.
+     *
+     * @return int identifiant de la non-conformité, 0 si refusé
+     */
+    private static function createNonconformityLocked(ContinuityPlan $plan, int $testId): int
     {
         global $DB;
 

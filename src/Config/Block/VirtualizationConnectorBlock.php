@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections;
@@ -83,7 +84,7 @@ final class VirtualizationConnectorBlock extends ConfigBlock
         $connections = [];
         foreach (VirtualizationConnections::all() as $connection) {
             $last = VirtualizationConnections::lastRead($connection['id']);
-            $connections[] = [
+            $connections[] = ConnectorDraft::apply(self::ANCHOR . '-' . $connection['id'], [
                 'id'                => $connection['id'],
                 'name'              => $connection['name'],
                 'source'            => $connection['source'],
@@ -104,7 +105,7 @@ final class VirtualizationConnectorBlock extends ConfigBlock
                 'last_vms'          => $last['vms'],
                 'last_error'        => $last['error'] !== ''
                     ? Virtualization::errorMessage($last['error'], $connection['source']) : '',
-            ];
+            ]);
         }
 
         return [
@@ -174,6 +175,17 @@ final class VirtualizationConnectorBlock extends ConfigBlock
             'use_common_entity' => !$ownEntity,
             'entities_id'       => $entity,
         ]);
+        $typed = [
+            'name'              => (string) ($_POST['virt_name'] ?? ''),
+            'url_parts'         => ConnectorAddress::partsFromPost($_POST, 'virt_url'),
+            'identity'          => (string) ($_POST['virt_identity'] ?? ''),
+            'verify_tls'        => !empty($_POST['virt_verify_tls']),
+            'use_common_entity' => !$ownEntity,
+            'entities_id'       => $entity,
+        ];
+        if (ConnectorDraft::refused($saved['error'], self::ANCHOR . '-' . $id, $typed)) {
+            return;
+        }
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(match ($saved['error']) {
                 VirtualizationConnections::ERROR_IDENTITY => __(
@@ -188,10 +200,6 @@ final class VirtualizationConnectorBlock extends ConfigBlock
                 VirtualizationConnections::ERROR_URL => __(
                     'Not saved: the address must start with https:// (or http:// when internal addresses are '
                         . 'allowed), without user name, password or parameters.',
-                    'grcmanager'
-                ),
-                VirtualizationConnections::ERROR_SECRET_REQUIRED => __(
-                    'Not saved: enter the secret again, the address of the server changed.',
                     'grcmanager'
                 ),
                 default => __('You are not allowed to do this.', 'grcmanager'),

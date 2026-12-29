@@ -20,6 +20,8 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #850 : réglages du connecteur ESET PROTECT (contexte plugin:grcmanager).
@@ -30,7 +32,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
  * journalisé. Pas d'adresse à saisir : seule la région se choisit, les domaines de chaque région
  * sont fixés par la documentation (voir EsetProtectClient).
  */
-final class EsetProtectConfig
+final class EsetProtectConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'eset_enabled';
@@ -49,6 +51,16 @@ final class EsetProtectConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::PASSWORD_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [self::PASSWORD_KEY => SecretBinding::setting(
+            self::REGION_KEY,
+            static fn (string $region): string => EsetProtectClient::tokenUrl(
+                EsetProtectClient::normalizeRegion($region) ?? EsetProtectClient::DEFAULT_REGION
+            )
+        )];
+    }
 
     /** Profondeur de la première lecture des détections, en jours. */
     public const FIRST_RUN_DAYS = 30;
@@ -160,7 +172,10 @@ final class EsetProtectConfig
      * jamais réaffiché) ; $clearPassword l'efface. Renvoie les changements (sans valeur secrète)
      * pour le journal d'audit.
      *
-     * @return array<string, int|string>
+     * null : autre région (donc autre serveur) sans saisir de nouveau le secret, rien n'est enregistré
+     * (SecretBinding).
+     *
+     * @return array<string, int|string>|null
      */
     public static function save(
         bool $enabled,
@@ -170,7 +185,7 @@ final class EsetProtectConfig
         bool $clearPassword,
         int $entityId,
         mixed $timeout
-    ): array {
+    ): ?array {
         $before = [
             'enabled'  => self::isEnabled(),
             'region'   => self::region(),
@@ -202,7 +217,9 @@ final class EsetProtectConfig
         }
         $configured = $username !== '' && ($password !== '' || (!$clearPassword && self::hasPassword()));
         $values[self::ENABLED_KEY] = $enabled && $configured ? '1' : '0';
-        self::store()->write($values);
+        if (!self::store()->writeSettings($values)) {
+            return null;
+        }
 
         return array_filter([
             'eset_enabled'     => $before['enabled'] !== self::isEnabled() ? (int) self::isEnabled() : null,

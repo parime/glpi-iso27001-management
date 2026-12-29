@@ -12,11 +12,11 @@ plugin to declare, read and import.
    **Outgoing connections**, allow internal addresses (the page reminds you until it is done).
 3. Open Technical security > **Server management controllers**. In **Declare a controller read by
    Redfish**, enter its name, its `https://` address, the account and its password. The password is
-   encrypted by GLPI and never shown again; it must be entered again if the address or the account
-   changes. Leave **Server in GLPI** empty to match the server by its serial number.
+   encrypted by GLPI and never shown again; it must be entered again if the address, protocol, port
+   or account changes. Leave **Server in GLPI** empty to match the server by its serial number.
 4. A controller with a self-signed certificate is refused until you tick **Accept a self-signed
    certificate for this controller**: the option is off by default, applies to this controller only,
-   and the "Certificate not verified" gap stays reported.
+   requires the password again when you tick it, and the "Certificate not verified" gap stays reported.
 5. Click **Read now**. The plugin reads the model, the firmware of the controller, the BIOS, the
    serial number and the health of the server, the open protocols, the HTTPS certificate, Secure
    Boot and the local accounts. A failed reading does not replace the previous one: the cause is

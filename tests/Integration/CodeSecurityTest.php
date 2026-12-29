@@ -266,7 +266,7 @@ final class CodeSecurityTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('github.example.test', CodeSecurityConfig::githubHost());
         $this->assertSame('https://gitlab.com', CodeSecurityConfig::gitlabUrl());
         // Un jeton vide garde celui enregistré ; une adresse refusée n'est pas enregistrée.
-        CodeSecurityConfig::save('', '', false, '', '', false, false);
+        CodeSecurityConfig::save('https://github.example.test', '', false, '', '', false, false);
         $this->assertTrue(CodeSecurityConfig::hasGithubToken());
         $this->assertFalse(CodeSecurityConfig::save('ftp://x.example.test', '', false, '', '', false, false)['saved']);
         CodeSecurityConfig::save('', '', true, '', '', false, false);

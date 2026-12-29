@@ -57,6 +57,7 @@
                   <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-3 mt-2">
                      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="lines_id" value="{{ row.line_id }}">
+                     <input type="hidden" name="campaigns_id" value="{{ row.campaigns_id }}">
                      <label class="form-check mb-0">
                         <input class="form-check-input" type="checkbox" name="confirm_read" value="1" required>
                         <span class="form-check-label">{{ __('I have read and understood version %s of this policy.', 'grcmanager')|format(row.version) }}</span>

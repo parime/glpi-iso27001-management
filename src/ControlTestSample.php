@@ -25,6 +25,7 @@ use CommonITILObject;
 use Computer;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
 use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Control\SampleRules;
 use Html;
@@ -653,7 +654,7 @@ class ControlTestSample extends CommonGLPI
         AuditLog::record('purge', self::class, (int) $sample['id'], 0, 'success', [
             'control' => (int) $sample['plugin_grcmanager_controls_id'],
             'seed'    => (string) $sample['seed'],
-        ]);
+        ], AuditEntity::of(Control::class, (int) $sample['plugin_grcmanager_controls_id']));
 
         return true;
     }

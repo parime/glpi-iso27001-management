@@ -23,6 +23,7 @@ use CommonGLPI;
 use Config;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\MailDomainTables;
+use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
 use GlpiPlugin\Grcmanager\Services\MailDomain\DnsReader;
 use GlpiPlugin\Grcmanager\Services\MailDomain\MailDomainRules as Rules;
 use GlpiPlugin\Grcmanager\Services\MailDomain\SystemDnsReader;
@@ -482,8 +483,9 @@ class MailDomainSecurity extends CommonGLPI
         if (!self::canManage() || self::domain($id) === null) {
             return false;
         }
+        $entityId = AuditEntity::of(self::class, $id);
         $ok = (bool) $DB->delete(MailDomainTables::DOMAINS, ['id' => $id]);
-        AuditLog::record('purge', self::class, $id, 0, 'success');
+        AuditLog::record('purge', self::class, $id, entitiesId: $entityId);
 
         return $ok;
     }

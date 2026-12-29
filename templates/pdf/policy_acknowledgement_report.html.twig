@@ -56,7 +56,7 @@
   <thead><tr><th>{{ __('Person', 'grcmanager') }}</th><th>{{ __('Entity', 'grcmanager') }}</th><th>{{ __('Confirmed on', 'grcmanager') }}</th></tr></thead>
   <tbody>
     {% for l in lines %}
-      <tr><td>{{ l.user_name }}</td><td>{{ l.entity }}</td><td>{{ l.date_acknowledged ? l.date_acknowledged|formatted_datetime : (l.late ? __('Late', 'grcmanager') : __('Waiting', 'grcmanager')) }}</td></tr>
+      <tr><td>{{ l.user_name }}</td><td>{{ l.entity }}</td><td>{{ l.date_acknowledged ? l.date_acknowledged|formatted_datetime : (l.left ? __('No longer in the audience', 'grcmanager') : (l.late ? __('Late', 'grcmanager') : __('Waiting', 'grcmanager'))) }}</td></tr>
     {% endfor %}
   </tbody>
 </table>

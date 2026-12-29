@@ -445,7 +445,7 @@ class DataDisclosure extends DataDisclosureBase
 
         parent::post_purgeItem();
         $DB->delete(self::ACTIVITIES_TABLE, [self::getForeignKeyField() => (int) $this->getID()]);
-        AuditLog::record('purge', self::class, (int) $this->getID());
+        AuditLog::record('purge', self::class, (int) $this->getID(), entitiesId: (int) $this->fields['entities_id']);
     }
 
     // ------------------------------------------------------------------ Ticket d'origine.

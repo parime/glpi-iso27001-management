@@ -23,6 +23,8 @@ use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Services\Logging\LogApiRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #924 : réglages de la lecture par API de Graylog, d'Elastic ou d'OpenSearch et de Splunk
@@ -33,7 +35,7 @@ use GlpiPlugin\Grcmanager\Services\Logging\LogApiRules as Rules;
  * les chiffre avec sa clé à l'enregistrement et les masque dans l'historique ; ils ne sont déchiffrés
  * qu'au moment de l'appel et ne sont jamais renvoyés au navigateur ni journalisés.
  */
-final class LogApiConfig
+final class LogApiConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
 
@@ -45,6 +47,19 @@ final class LogApiConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = ['logapi_graylog_secret', 'logapi_elastic_secret', 'logapi_splunk_secret'];
+
+    public static function secretDestinations(): array
+    {
+        $destinations = [];
+        foreach (Rules::PLATFORMS as $platform) {
+            $destinations[self::key($platform, 'secret')] = SecretBinding::setting(
+                self::key($platform, 'url'),
+                static fn (string $url): ?string => Rules::normalizeBaseUrl($url, true)
+            );
+        }
+
+        return $destinations;
+    }
 
     /** Options texte de chaque plateforme (clé courte => normalisation). */
     private const OPTIONS = [
@@ -134,7 +149,10 @@ final class LogApiConfig
      * jamais réaffiché) ; $clearSecret l'efface. Une adresse ou une option refusée n'enregistre rien.
      *
      * @param array<string, mixed> $options
-     * @return array{saved: bool, changes: array<string, string>}
+     * Changer de serveur sans saisir de nouveau le secret : refusé, error = « secret_required »
+     * (SecretBinding). Une adresse vidée efface aussi le secret.
+     *
+     * @return array{saved: bool, changes: array<string, string>, error?: string}
      */
     public static function save(
         string $platform,
@@ -185,6 +203,11 @@ final class LogApiConfig
             // Seulement le fait qu'il ait changé, jamais sa valeur.
             $changes[$secretKey] = 'changed';
         }
+        $erased = SecretBinding::guard($current, $values);
+        if ($erased === null) {
+            return ['saved' => false, 'changes' => [], 'error' => SecretBinding::ERROR_SECRET_REQUIRED];
+        }
+        $changes += array_fill_keys($erased, 'changed');
         if ($values !== []) {
             Config::setConfigurationValues(self::CONTEXT, $values);
         }

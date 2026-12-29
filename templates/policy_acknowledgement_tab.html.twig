@@ -28,7 +28,7 @@
          </div>
          <div class="card-body">
             <p><span class="badge bg-blue-lt" id="grc-ack-members"><i class="ti ti-user me-1"></i>{{ __('%d person(s) currently match', 'grcmanager')|format(members_count) }}</span></p>
-            <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('Who must read this policy: every active account in one of these groups, with one of these profiles or with an authorization in one of these entities. The audience is frozen when a campaign is launched.', 'grcmanager') }}</p>
+            <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('Who must read this policy: every active account in one of these groups, with one of these profiles or with an authorization in one of these entities. The audience is followed during a campaign: a person who joins it can read and confirm the policy, a person who leaves it can no longer open it. Confirmations already given are kept.', 'grcmanager') }}</p>
             {% if audience is empty %}
                <div class="alert alert-warning" id="grc-ack-no-audience"><i class="ti ti-alert-circle me-1"></i>{{ __('No audience defined yet: add at least one group, profile or entity.', 'grcmanager') }}</div>
             {% else %}
@@ -175,6 +175,8 @@
                               <td>
                                  {% if l.date_acknowledged %}
                                     <span class="badge bg-green-lt"><i class="ti ti-circle-check me-1"></i>{{ __('Read on %s', 'grcmanager')|format(l.date_acknowledged|formatted_datetime) }}</span>
+                                 {% elseif l.left %}
+                                    <span class="badge bg-secondary-lt"><i class="ti ti-user-minus me-1"></i>{{ __('No longer in the audience', 'grcmanager') }}</span>
                                  {% elseif l.late %}
                                     <span class="badge bg-red-lt"><i class="ti ti-alarm me-1"></i>{{ __('Late', 'grcmanager') }}</span>
                                  {% else %}

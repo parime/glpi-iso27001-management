@@ -22,6 +22,8 @@ namespace GlpiPlugin\Grcmanager\Services\Monitoring;
 use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #836 : réglages du connecteur Zabbix (contexte plugin:grcmanager, supprimés à la
@@ -37,7 +39,7 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  *
  * Issue #1284 : LibreNMS et PRTG ; leur jeton ou clé d'API suit la même règle.
  */
-final class ZabbixConfig
+final class ZabbixConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const URL_KEY = 'zabbix_url';
@@ -73,6 +75,18 @@ final class ZabbixConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::TOKEN_KEY, self::OPMANAGER_KEY_KEY, self::LIBRENMS_TOKEN_KEY, self::PRTG_KEY_KEY];
+
+    public static function secretDestinations(): array
+    {
+        $base = static fn (string $url): ?string => OpManagerDriver::normalizeBaseUrl($url, true);
+
+        return [
+            self::TOKEN_KEY          => SecretBinding::setting(self::URL_KEY, $base),
+            self::OPMANAGER_KEY_KEY  => SecretBinding::setting(self::OPMANAGER_URL_KEY, $base),
+            self::LIBRENMS_TOKEN_KEY => SecretBinding::setting(self::LIBRENMS_URL_KEY, $base),
+            self::PRTG_KEY_KEY       => SecretBinding::setting(self::PRTG_URL_KEY, $base),
+        ];
+    }
 
     public static function rawUrl(): string
     {
@@ -255,7 +269,10 @@ final class ZabbixConfig
      * Enregistre la connexion. Un jeton vide garde celui déjà enregistré (il n'est jamais réaffiché) ;
      * $clearToken l'efface. Une adresse refusée n'est pas enregistrée : saved = false.
      *
-     * @return array{saved: bool, changes: array<string, string>}
+     * Changer de serveur sans saisir de nouveau le secret : refusé, error = « secret_required »
+     * (SecretBinding). Une adresse vidée efface aussi le secret.
+     *
+     * @return array{saved: bool, changes: array<string, string>, error?: string}
      */
     public static function save(
         string $url,
@@ -313,6 +330,11 @@ final class ZabbixConfig
             $values[self::ENABLED_KEY] = $enabled ? '1' : '0';
             $changes[self::ENABLED_KEY] = $enabled ? '1' : '0';
         }
+        $erased = SecretBinding::guard(self::values(), $values);
+        if ($erased === null) {
+            return ['saved' => false, 'changes' => [], 'error' => SecretBinding::ERROR_SECRET_REQUIRED];
+        }
+        $changes += array_fill_keys($erased, 'changed');
         if ($values !== []) {
             Config::setConfigurationValues(self::CONTEXT, $values);
         }

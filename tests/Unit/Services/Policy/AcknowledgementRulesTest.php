@@ -117,4 +117,33 @@ final class AcknowledgementRulesTest extends TestCase
             'confirmé'
         );
     }
+
+    public function testDeadlineOfAPersonWhoJoinedLaterIsShifted(): void
+    {
+        $due = static fn (?string $launch, ?string $joined): string
+            => AcknowledgementRules::lineDueDate($launch, '2026-12-01', $joined);
+
+        self::assertSame('2026-12-01', $due('2026-11-01 09:00:00', '2026-11-01 09:00:00'), 'présente au lancement');
+        self::assertSame('2026-12-11', $due('2026-11-01 23:59:00', '2026-11-11 00:01:00'), 'arrivée 10 jours après');
+        self::assertSame('2026-12-01', $due('2026-11-01', '2026-10-20'), 'date antérieure au lancement');
+        self::assertSame('2026-12-01', $due(null, '2026-11-11'));
+        self::assertSame('2026-12-01', $due('2026-11-01', null));
+    }
+
+    public function testAPersonWhoLeftIsNoLongerExpectedButAConfirmationStillCounts(): void
+    {
+        $lines = [
+            ['entities_id' => 1, 'date_acknowledged' => '2026-11-05 10:00:00', 'left' => true],
+            ['entities_id' => 1, 'date_acknowledged' => null, 'left' => false],
+            ['entities_id' => 1, 'date_acknowledged' => null, 'left' => false, 'due_date' => '2026-12-01'],
+            ['entities_id' => 2, 'date_acknowledged' => null, 'left' => true],
+        ];
+
+        $progress = AcknowledgementRules::progress($lines, '2026-11-10', '2026-11-20');
+        self::assertSame([3, 1, 2, 1], [
+            $progress['total'], $progress['done'], $progress['pending'], $progress['late'],
+        ]);
+        self::assertSame([1], array_keys(AcknowledgementRules::progressByEntity($lines, '2026-11-10', '2026-11-20')));
+        self::assertSame([$lines[1]], AcknowledgementRules::latecomers($lines, '2026-11-10', '2026-11-20'));
+    }
 }

@@ -21,9 +21,11 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Incident\TrendVisionOneConfig;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 use GlpiPlugin\Grcmanager\TrendVisionOneAlert;
 use Session;
 
@@ -65,7 +67,7 @@ final class TrendVisionOneBlock extends ConfigBlock
 
     public static function data(): array
     {
-        return ['trendv1' => TrendVisionOneAlert::configData()];
+        return ['trendv1' => ConnectorDraft::apply(self::ANCHOR, TrendVisionOneAlert::configData())];
     }
 
     public static function handle(): bool
@@ -97,6 +99,16 @@ final class TrendVisionOneBlock extends ConfigBlock
             Session::haveAccessToEntity($entity) ? $entity : $current,
             (string) ($_POST['trendv1_timeout'] ?? '')
         );
+        if ($changes === null) {
+            ConnectorDraft::refused(SecretBinding::ERROR_SECRET_REQUIRED, self::ANCHOR, [
+                'enabled'     => !empty($_POST['trendv1_enabled']),
+                'region'      => (string) ($_POST['trendv1_region'] ?? ''),
+                'entities_id' => Session::haveAccessToEntity($entity) ? $entity : $current,
+                'timeout'     => (string) ($_POST['trendv1_timeout'] ?? ''),
+            ]);
+
+            return;
+        }
         // La tâche automatique suit l'interrupteur : désactivée tant que le connecteur l'est.
         TrendVisionOneAlert::syncCronState(TrendVisionOneConfig::isEnabled());
         if ($changes !== []) {

@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\Compat\Csrf;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\PolicyVersionBase;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyConditionalText;
@@ -194,6 +195,40 @@ class PolicyVersion extends PolicyVersionBase
         }
 
         return $labels;
+    }
+
+    /**
+     * Texte figé des versions approuvées par le circuit, par politique puis par numéro de version.
+     * Une version sans texte figé (approuvée hors circuit ou avant lui) n'y figure pas.
+     *
+     * @param list<int> $policyIds
+     * @return array<int, array<string, string>>
+     */
+    public static function approvedTexts(array $policyIds): array
+    {
+        global $DB;
+
+        $texts = [];
+        if ($policyIds === []) {
+            return $texts;
+        }
+        foreach (
+            $DB->request([
+                'SELECT' => ['plugin_grcmanager_policies_id', 'version', 'rendered_text'],
+                'FROM'   => self::getTable(),
+                'WHERE'  => [
+                    'plugin_grcmanager_policies_id' => $policyIds,
+                    'status'                        => PolicyApprovalRules::VERSION_APPROVED,
+                    'NOT'                           => ['rendered_text' => null],
+                ],
+                'ORDER'  => 'id DESC',
+            ]) as $row
+        ) {
+            $texts[(int) $row['plugin_grcmanager_policies_id']][trim((string) $row['version'])]
+                ??= (string) $row['rendered_text'];
+        }
+
+        return $texts;
     }
 
     /**
@@ -678,6 +713,21 @@ class PolicyVersion extends PolicyVersionBase
         string $comment,
         int $substituteId = 0
     ): bool {
+        return SourceLock::run(
+            self::getTable(),
+            $versionId,
+            static fn (): bool => self::answerLocked($versionId, $usersId, $approve, $comment, $substituteId)
+        ) ?? false;
+    }
+
+    /** Corps de answer(), exécuté sous le verrou de l'élément source. */
+    private static function answerLocked(
+        int $versionId,
+        int $usersId,
+        bool $approve,
+        string $comment,
+        int $substituteId = 0
+    ): bool {
         global $DB;
 
         $comment = trim($comment);
@@ -763,6 +813,16 @@ class PolicyVersion extends PolicyVersionBase
 
     /** Retire une demande encore en attente (le contenu redevient modifiable). */
     public static function withdraw(int $versionId): bool
+    {
+        return SourceLock::run(
+            self::getTable(),
+            $versionId,
+            static fn (): bool => self::withdrawLocked($versionId)
+        ) ?? false;
+    }
+
+    /** Corps de withdraw(), exécuté sous le verrou de l'élément source. */
+    private static function withdrawLocked(int $versionId): bool
     {
         $version = new self();
         if (!$version->getFromDB($versionId) || $version->fields['status'] !== PolicyApprovalRules::VERSION_PENDING) {

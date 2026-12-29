@@ -19,7 +19,9 @@ Refused lines are listed with their reason and never applied: key unknown on thi
 import creates no setting and never writes the GLPI configuration; open and save the box of the
 module first), invalid value, secret typed in the file, missing group or entity, or another matrix
 size (change it first with **Change the matrix size**, **Risks** tab). The marker of a secret keeps
-the value in place: enter the production secrets in their boxes. Identifiers of groups, entities or
+the value in place: enter the production secrets in their boxes. The address, the region or the
+certificate verification of a connector whose secret is already saved cannot be changed by the file:
+do it in the box of the connector, entering the secret again. Identifiers of groups, entities or
 processes refer to the objects of the source instance: check them in the preview.
 
 Applying a file also requires the rights to update the general configuration of GLPI and the

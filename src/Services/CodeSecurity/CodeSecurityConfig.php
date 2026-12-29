@@ -23,6 +23,8 @@ use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #858 : réglages de la lecture des alertes de GitHub et de GitLab, et (#1106) des tickets de
@@ -33,7 +35,7 @@ use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityRules as Rules;
  * GLPI les chiffre avec sa clé à l'enregistrement et les masque dans l'historique ; ils ne sont
  * déchiffrés qu'au moment de l'appel et ne sont jamais renvoyés au navigateur ni journalisés.
  */
-final class CodeSecurityConfig
+final class CodeSecurityConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const GITHUB_TOKEN_KEY = 'codesecurity_github_token';
@@ -56,6 +58,21 @@ final class CodeSecurityConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::GITHUB_TOKEN_KEY, self::GITLAB_TOKEN_KEY, self::FORGEJO_TOKEN_KEY];
+
+    public static function secretDestinations(): array
+    {
+        $server = static fn (string $default): \Closure => static fn (string $url): ?string => $url === ''
+            ? $default : Rules::normalizeServerUrl($url, true);
+
+        return [
+            self::GITHUB_TOKEN_KEY  => SecretBinding::setting(
+                self::GITHUB_URL_KEY,
+                $server(CodeSecurityClient::GITHUB_API)
+            ),
+            self::GITLAB_TOKEN_KEY  => SecretBinding::setting(self::GITLAB_URL_KEY, $server(self::DEFAULT_GITLAB)),
+            self::FORGEJO_TOKEN_KEY => SecretBinding::setting(self::FORGEJO_URL_KEY, $server('')),
+        ];
+    }
 
     public static function rawGithubUrl(): string
     {
@@ -176,7 +193,10 @@ final class CodeSecurityConfig
      * $clear… l'efface. Une adresse refusée n'est pas enregistrée : saved = false. Forgejo / Gitea
      * (#1106) : null garde la valeur enregistrée (appel sans ces champs).
      *
-     * @return array{saved: bool, changes: array<string, string>}
+     * Changer de serveur sans saisir de nouveau le secret : refusé, error = « secret_required »
+     * (SecretBinding). Une adresse vidée efface aussi le secret.
+     *
+     * @return array{saved: bool, changes: array<string, string>, error?: string}
      */
     public static function save(
         string $githubUrl,
@@ -249,6 +269,11 @@ final class CodeSecurityConfig
             $values[self::ENABLED_KEY] = $enabled ? '1' : '0';
             $changes[self::ENABLED_KEY] = $enabled ? '1' : '0';
         }
+        $erased = SecretBinding::guard(self::values(), $values);
+        if ($erased === null) {
+            return ['saved' => false, 'changes' => [], 'error' => SecretBinding::ERROR_SECRET_REQUIRED];
+        }
+        $changes += array_fill_keys($erased, 'changed');
         if ($values !== []) {
             Config::setConfigurationValues(self::CONTEXT, $values);
         }

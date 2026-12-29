@@ -28,7 +28,10 @@
 7. Le texte de la procédure peut être un **article de la base de connaissances** de GLPI : sur la
    fiche de la procédure, onglet « Base de connaissances », liez l'article (par exemple « Sauvegarde
    des serveurs : pas à pas (fictif) »). Le registre affiche l'article et les documents joints sous
-   le titre ; une procédure sans article ni document porte le badge « Sans contenu ».
+   le titre ; une procédure sans article ni document porte le badge « Sans contenu ». L'article suit
+   ses propres règles de visibilité, pas celles de la procédure : vérifiez ses cibles avant d'y
+   écrire un texte réservé. Sous GLPI 11, un lecteur de l'article qui n'a pas accès à la politique ou
+   à la procédure liée voit qu'un document est lié, avec ses dates, mais pas son titre.
 8. Chaque année, relisez la procédure avec son responsable. Si elle reste juste, cliquez sur
    **Enregistrer la revue** sur sa fiche : la date du jour et votre nom sont tracés, sans nouvelle
    version, et la prochaine revue passe à un an (ou à la date que vous avez saisie). Le registre

@@ -20,6 +20,8 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Virtualization;
 
 use Config;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationRules as Rules;
 
 /**
@@ -36,7 +38,7 @@ use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationRules as Rules;
  * première connexion puis les supprime. Restent ici l'entité commune des lectures, la lecture
  * automatique et l'âge maximal des instantanés.
  */
-final class VirtualizationConfig
+final class VirtualizationConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
 
@@ -61,6 +63,21 @@ final class VirtualizationConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::PROXMOX_SECRET_KEY, self::VCENTER_PASSWORD_KEY];
+
+    public static function secretDestinations(): array
+    {
+        // Anciens réglages uniques, repris par la mise à jour (VirtualizationConnections).
+        $base = static fn (string $url): ?string => Rules::normalizeBaseUrl($url, true);
+
+        return [
+            self::PROXMOX_SECRET_KEY   => [
+                'tls' => self::PROXMOX_VERIFY_KEY,
+            ] + SecretBinding::setting(self::PROXMOX_URL_KEY, $base),
+            self::VCENTER_PASSWORD_KEY => [
+                'tls' => self::VCENTER_VERIFY_KEY,
+            ] + SecretBinding::setting(self::VCENTER_URL_KEY, $base),
+        ];
+    }
 
     /** Noms de produits (non traduits). */
     public const SOURCE_NAMES = [

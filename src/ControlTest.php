@@ -25,6 +25,7 @@ use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\ControlTestBase;
+use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
 use GlpiPlugin\Grcmanager\Services\Compliance\ComplianceAuditScore;
 use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Control\EvidenceUploadRules;
@@ -518,7 +519,7 @@ class ControlTest extends ControlTestBase
             'control' => (int) $this->fields['plugin_grcmanager_controls_id'],
             'result'  => (string) $this->fields['result'],
             'date'    => (string) $this->fields['test_date'],
-        ]);
+        ], AuditEntity::of(Control::class, (int) $this->fields['plugin_grcmanager_controls_id']));
     }
 
     /**

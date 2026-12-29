@@ -26,6 +26,8 @@ use Config;
 use CronTask;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ControlAutoTestTables;
+use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Control\ControlAutoTestRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
 use Group_Ticket;
@@ -407,7 +409,7 @@ class ControlAutoTest extends CommonDBTM
         AuditLog::record('purge', self::class, (int) $this->getID(), 0, 'success', [
             'control' => (int) $this->fields['plugin_grcmanager_controls_id'],
             'kri'     => (int) $this->fields['plugin_grcmanager_riskindicators_id'],
-        ]);
+        ], AuditEntity::of(Control::class, (int) $this->fields['plugin_grcmanager_controls_id']));
     }
 
     // ----------------------------------------------------------------------------------------
@@ -619,6 +621,20 @@ class ControlAutoTest extends CommonDBTM
      * @return int id du ticket, 0 si rien à faire ou refusé
      */
     public function createTicket(): int
+    {
+        return SourceLock::run(self::getTable(), (int) $this->getID(), function (): int {
+            $this->getFromDB((int) $this->getID());
+
+            return $this->createTicketLocked();
+        }) ?? 0;
+    }
+
+    /**
+     * Corps de createTicket(), exécuté sous le verrou de l'élément source.
+     *
+     * @return int id du ticket, 0 si rien à faire ou refusé
+     */
+    private function createTicketLocked(): int
     {
         global $DB;
 

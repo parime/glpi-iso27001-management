@@ -35,6 +35,7 @@ use Symfony\Component\Yaml\Yaml;
  *
  * Aucun secret n'est écrit : une valeur chiffrée par GLPI (SECURED_CONFIGS) ou dont le nom désigne
  * un secret est remplacée par SECRET_PLACEHOLDER ; à l'import, ce repère garde la valeur en place.
+ * L'adresse d'un connecteur dont le secret est en place n'est donc pas changée par le fichier.
  *
  * À l'import, seules les clés déjà connues de l'instance sont acceptées (jamais une clé nouvelle,
  * jamais un autre contexte que celui du plugin) ; une valeur doit garder la nature de la valeur en
@@ -72,6 +73,7 @@ final class SettingsFile
     public const REASON_SECRET = 'secret';
     public const REASON_SCALE_SIZE = 'scale_size';
     public const REASON_MISSING_ITEM = 'missing_item';
+    public const REASON_SECRET_BOUND = 'secret_bound';
 
     /** Erreurs du fichier entier (libellés : SettingsFileStore::errorLabels()). */
     public const ERROR_SIZE = 'size';
@@ -226,6 +228,8 @@ final class SettingsFile
      * @param list<string> $securedKeys
      * @param array{size: int, matrix: array<mixed>, labels: array<mixed>} $risk
      * @param (callable(string, int): bool)|null $itemExists l'objet de GLPI existe-t-il ?
+     * @param (callable(string, string): bool)|null $movesSecret ce réglage (clé, valeur) enverrait-il un
+     *     secret en place à une autre destination ?
      * @return array{
      *     lines: list<array{key: string, section: string, name: string, status: string, reason: string,
      *         old: string, new: string, value: mixed}>,
@@ -238,7 +242,8 @@ final class SettingsFile
         array $settings,
         array $securedKeys,
         array $risk,
-        ?callable $itemExists = null
+        ?callable $itemExists = null,
+        ?callable $movesSecret = null
     ): array {
         $result = ['lines' => [], 'unchanged' => 0, 'secrets_kept' => 0];
         foreach ($document as $section => $content) {
@@ -248,7 +253,15 @@ final class SettingsFile
             }
             if ($section === self::SECTION_SETTINGS && is_array($content)) {
                 foreach ($content as $key => $value) {
-                    self::compareSetting($result, (string) $key, $value, $settings, $securedKeys, $itemExists);
+                    self::compareSetting(
+                        $result,
+                        (string) $key,
+                        $value,
+                        $settings,
+                        $securedKeys,
+                        $itemExists,
+                        $movesSecret
+                    );
                 }
                 continue;
             }
@@ -294,6 +307,7 @@ final class SettingsFile
      * @param array<string, mixed> $settings
      * @param list<string> $securedKeys
      * @param (callable(string, int): bool)|null $itemExists
+     * @param (callable(string, string): bool)|null $movesSecret
      */
     private static function compareSetting(
         array &$result,
@@ -301,7 +315,8 @@ final class SettingsFile
         mixed $value,
         array $settings,
         array $securedKeys,
-        ?callable $itemExists
+        ?callable $itemExists,
+        ?callable $movesSecret
     ): void {
         $name = self::SECTION_SETTINGS . '.' . $key;
         if (preg_match('/^[a-z0-9_]{1,100}$/', $key) !== 1) {
@@ -346,6 +361,12 @@ final class SettingsFile
         if (self::canonical($before) === self::canonical($value)) {
             // Valeur identique : rien à écrire, même si elle désigne un objet disparu depuis.
             $result['unchanged']++;
+
+            return;
+        }
+        if ($movesSecret !== null && $movesSecret($key, self::storeValue($value))) {
+            // L'adresse d'un connecteur dont le secret est en place se change dans son écran.
+            $result['lines'][] = self::refused(self::SECTION_SETTINGS, $key, self::REASON_SECRET_BOUND, $value);
 
             return;
         }

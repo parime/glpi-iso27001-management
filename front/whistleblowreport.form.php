@@ -42,6 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         Session::addMessageAfterRedirect(htmlescape(__('Report deleted with its messages.', 'grcmanager')));
         Html::redirect(WhistleblowReport::getSearchURL());
+    } elseif (isset($_POST['moderated'])) {
+        $error = $report->markModerated();
     } elseif (isset($_POST['acknowledge'])) {
         $error = $report->acknowledge($_POST['message'] ?? '');
         $done = __('Acknowledgement of receipt recorded: the author sees it with their code.', 'grcmanager');

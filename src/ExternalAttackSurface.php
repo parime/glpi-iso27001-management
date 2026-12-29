@@ -319,7 +319,9 @@ class ExternalAttackSurface extends CommonGLPI
         }
         $DB->delete(AttackSurfaceTables::HOSTS, ['plugin_grcmanager_attacksurfacedomains_id' => $id]);
         $DB->delete(AttackSurfaceTables::DOMAINS, ['id' => $id]);
-        AuditLog::record('purge', self::class, $id, 0, 'success', ['domain' => (string) $row['name']]);
+        AuditLog::record('purge', self::class, $id, 0, 'success', [
+            'domain' => (string) $row['name'],
+        ], (int) $row['entities_id']);
 
         return true;
     }
@@ -674,7 +676,7 @@ class ExternalAttackSurface extends CommonGLPI
         ], ['id' => $id]);
         AuditLog::record('review', self::class, $id, 0, 'success', [
             'hostname' => (string) $row['hostname'], 'reviewed' => $reviewed ? 1 : 0,
-        ]);
+        ], (int) $row['entities_id']);
 
         return true;
     }

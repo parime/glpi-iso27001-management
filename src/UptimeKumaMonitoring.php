@@ -27,6 +27,7 @@ use CronTask;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\UptimeKumaTables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaConfig;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaRules as Rules;
@@ -1010,6 +1011,16 @@ class UptimeKumaMonitoring extends CommonGLPI
      * panne), rattaché à l'actif. Renvoie l'identifiant de l'incident, 0 sinon.
      */
     public static function proposeIncident(int $monitorId): int
+    {
+        return SourceLock::run(UptimeKumaTables::MONITORS, $monitorId, static function () use ($monitorId): int {
+            self::reset();
+
+            return self::proposeIncidentLocked($monitorId);
+        }) ?? 0;
+    }
+
+    /** Corps de proposeIncident(), exécuté sous le verrou de l'élément source. */
+    private static function proposeIncidentLocked(int $monitorId): int
     {
         if (!self::canView() || !PluginGrcmanagerSecurityIncident::canCreate()) {
             return 0;

@@ -117,6 +117,26 @@ class Policy extends PolicyBase
         return 'title';
     }
 
+    /**
+     * GLPI 11 affiche ce lien dans les éléments associés d'un article de la base de connaissances,
+     * sans contrôler le droit de lecture de l'élément lié. Sans droit sur la politique ni accès par
+     * « Mes politiques », seul le type est montré, sans titre.
+     *
+     * @param array<string, mixed> $options
+     */
+    public function getLink($options = [])
+    {
+        if (
+            $this->isNewItem()
+            || $this->can($this->getID(), READ)
+            || PolicyLibrary::canSeeTitle($this, (int) Session::getLoginUserID())
+        ) {
+            return parent::getLink($options);
+        }
+
+        return htmlescape(self::getTypeName(1));
+    }
+
     public static function getIcon()
     {
         return 'ti ti-shield-lock';

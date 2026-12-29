@@ -326,7 +326,9 @@ class SupplierPosture extends CommonGLPI
         if (trim($value) === '') {
             if ($row !== null) {
                 $DB->delete(SupplierPostureTables::POSTURES, ['id' => $row['id']]);
-                AuditLog::record('purge', self::class, (int) $row['id'], 0, 'success', ['supplier' => $suppliersId]);
+                AuditLog::record('purge', self::class, (int) $row['id'], 0, 'success', [
+                    'supplier' => $suppliersId,
+                ], (int) $supplier->fields['entities_id']);
             }
 
             return '';

@@ -21,10 +21,12 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\EsetProtectAlert;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Incident\EsetProtectConfig;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 use Session;
 
 /**
@@ -66,7 +68,7 @@ final class EsetProtectBlock extends ConfigBlock
 
     public static function data(): array
     {
-        return ['eset' => EsetProtectAlert::configData()];
+        return ['eset' => ConnectorDraft::apply(self::ANCHOR, EsetProtectAlert::configData())];
     }
 
     public static function handle(): bool
@@ -100,6 +102,17 @@ final class EsetProtectBlock extends ConfigBlock
             $entity,
             (string) ($_POST['eset_timeout'] ?? '')
         );
+        if ($changes === null) {
+            ConnectorDraft::refused(SecretBinding::ERROR_SECRET_REQUIRED, self::ANCHOR, [
+                'enabled'     => !empty($_POST['eset_enabled']),
+                'region'      => (string) ($_POST['eset_region'] ?? ''),
+                'username'    => (string) ($_POST['eset_username'] ?? ''),
+                'entities_id' => $entity,
+                'timeout'     => (string) ($_POST['eset_timeout'] ?? ''),
+            ]);
+
+            return;
+        }
         // La tâche automatique suit l'interrupteur : désactivée tant que le connecteur l'est.
         EsetProtectAlert::syncCronState(EsetProtectConfig::isEnabled());
         if ($changes !== []) {

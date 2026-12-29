@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Services\Access\AdAuditReports;
 use GlpiPlugin\Grcmanager\Services\Access\AdAuditRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Access\CloudPostureReport;
 use GlpiPlugin\Grcmanager\Services\Access\PingCastleReport;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use Html;
 use Session;
 use Ticket;
@@ -607,7 +608,9 @@ class AdSecurityAudit extends CommonGLPI
         if ($documentsId > 0 && $document->getFromDB($documentsId)) {
             $document->delete(['id' => $documentsId], true);
         }
-        AuditLog::record('purge', self::class, $auditId, 0, 'success', ['domain' => (string) $audit['domain']]);
+        AuditLog::record('purge', self::class, $auditId, 0, 'success', [
+            'domain' => (string) $audit['domain'],
+        ], (int) $audit['entities_id']);
 
         return true;
     }
@@ -731,6 +734,12 @@ class AdSecurityAudit extends CommonGLPI
      * Ticket proposé sur clic pour une règle (jamais automatiquement), lié à la règle.
      */
     public static function createTicket(int $ruleId): int
+    {
+        return SourceLock::run(Tables::RULES, $ruleId, static fn (): int => self::createTicketLocked($ruleId)) ?? 0;
+    }
+
+    /** Corps de createTicket(), exécuté sous le verrou de l'élément source. */
+    private static function createTicketLocked(int $ruleId): int
     {
         global $DB;
 

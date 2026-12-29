@@ -826,7 +826,10 @@ ne mène à aucune certification.
 7. Le texte de la procédure peut être un **article de la base de connaissances** de GLPI : sur la
    fiche de la procédure, onglet « Base de connaissances », liez l'article (par exemple « Sauvegarde
    des serveurs : pas à pas (fictif) »). Le registre affiche l'article et les documents joints sous
-   le titre ; une procédure sans article ni document porte le badge « Sans contenu ».
+   le titre ; une procédure sans article ni document porte le badge « Sans contenu ». L'article suit
+   ses propres règles de visibilité, pas celles de la procédure : vérifiez ses cibles avant d'y
+   écrire un texte réservé. Sous GLPI 11, un lecteur de l'article qui n'a pas accès à la politique ou
+   à la procédure liée voit qu'un document est lié, avec ses dates, mais pas son titre.
 8. Chaque année, relisez la procédure avec son responsable. Si elle reste juste, cliquez sur
    **Enregistrer la revue** sur sa fiche : la date du jour et votre nom sont tracés, sans nouvelle
    version, et la prochaine revue passe à un an (ou à la date que vous avez saisie). Le registre
@@ -1859,11 +1862,12 @@ ordinateurs ; le droit de modifier le plugin pour déclarer, lire et importer.
 3. Ouvrez Sécurité technique > **Contrôleurs de gestion des serveurs**. Dans **Déclarer un
    contrôleur lu par Redfish**, saisissez son nom, son adresse `https://`, le compte et son mot de
    passe. Le mot de passe est chiffré par GLPI et n'est jamais réaffiché ; il faut le ressaisir si
-   l'adresse ou le compte changent. Laissez **Serveur dans GLPI** vide pour rapprocher le serveur
+   l'adresse, le protocole, le port ou le compte changent. Laissez **Serveur dans GLPI** vide pour rapprocher le serveur
    par son numéro de série.
 4. Un contrôleur au certificat auto-signé est refusé tant que vous ne cochez pas **Accepter un
    certificat auto-signé pour ce contrôleur** : l'option est désactivée par défaut, vaut pour ce
-   seul contrôleur, et l'écart « Certificat non vérifié » reste signalé.
+   seul contrôleur, demande de ressaisir le mot de passe quand vous la cochez,
+   et l'écart « Certificat non vérifié » reste signalé.
 5. Cliquez sur **Lire maintenant**. Le plugin lit le modèle, le firmware du contrôleur, le BIOS, le
    numéro de série et la santé du serveur, les protocoles ouverts, le certificat HTTPS, le démarrage
    sécurisé et les comptes locaux. Une lecture en échec ne remplace pas la précédente : la cause est
@@ -2802,6 +2806,11 @@ des tickets, des problèmes et des changements :
    liste ouvrent les outils de l'incident : **Playbooks de remédiation**, **Import des alertes EDR**
    (fichier CSV d'une console EDR ou XDR, et revue des alertes SentinelOne) et **Journal d'audit de
    sécurité**. Les notifications aux autorités se font depuis la fiche de l'incident.
+   Le journal d'audit montre les entrées des entités sélectionnées dans la session. Les entrées sans
+   entité connue (réglages généraux, entrées écrites avant la version qui enregistre l'entité)
+   demandent un profil donné sur l'entité racine avec ses sous-entités. **Vérifier l'intégrité** porte
+   toujours sur tout le journal ; sans accès à tout le journal, seul le résultat est affiché et
+   l'export CSV ne contient pas les empreintes.
 2. **Assistance > Crise et continuité** s'ouvre sur une page d'accueil à cartes groupées :
    **Se préparer** (processus métier et BIA, scénarios de crise), **S'entraîner** (exercices de
    crise, programme des tests de reprise, avec les tests en retard ou en échec) et **Communiquer**
@@ -4754,7 +4763,10 @@ pas ouvert.
 5. Une personne ouvre cette adresse, choisit le sujet, écrit ce qui s'est passé et envoie. Elle
    reçoit un **code de suivi** à noter : il n'est montré qu'une fois et personne ne peut le lui
    redonner.
-6. Les gestionnaires reçoivent un courriel interne qui ne contient qu'un numéro et un lien. Dans
+6. Les gestionnaires reçoivent chaque matin, à partir de 8 h, un courriel interne qui donne seulement le
+   nombre de nouveaux signalements et de nouveaux messages de la veille et un lien vers la liste. Un envoi
+   immédiat laisserait l'heure exacte de chaque signalement dans la file d'envoi de GLPI. La tâche
+   automatique **whistleblowdigest** doit être active (**Configuration > Actions automatiques**). Dans
    **GRC > Organisation du SMSI > Signalements d'alerte**, ils voient les badges des délais :
    **accusé de réception sous 7 jours**, **retour d'information sous 3 mois**.
 7. Sur la fiche, **Accuser réception**, puis **Répondre à l'auteur** (cochez la case quand le
@@ -4762,6 +4774,19 @@ pas ouvert.
    tout avec son code, sans voir votre nom.
 8. Si le signalement relève de la sécurité, **Créer un incident de sécurité** ou **Créer un risque** :
    relisez le texte et retirez tout détail qui pourrait identifier l'auteur avant de créer.
+
+**En cas d'affluence.** Le canal reste ouvert : au-delà de 60 signalements en une heure, les suivants
+sont acceptés et portent le badge **À modérer** (filtre en tête de la liste, bouton **Marquer comme
+vérifié** sur la fiche) ; le courriel du lendemain le dit une fois. Un envoi n'est refusé qu'au-delà de
+10 signalements par heure depuis la même adresse, ou de 1 000 par heure au total.
+
+**Serveur derrière un mandataire (proxy inverse).** La limite par adresse compte l'adresse que le serveur
+web donne à PHP. Si c'est celle du mandataire, tous les visiteurs partagent la même limite. Réglez la
+vraie adresse dans le serveur web, en ne faisant confiance qu'à votre mandataire : `mod_remoteip` pour
+Apache (`RemoteIPHeader X-Forwarded-For` et `RemoteIPInternalProxy <adresse du mandataire>`),
+`ngx_http_realip_module` pour nginx (`set_real_ip_from <adresse du mandataire>` et
+`real_ip_header X-Forwarded-For`). GRC Manager ne lit jamais cet en-tête lui-même : n'importe quel
+visiteur peut l'écrire.
 
 Chaque consultation et chaque action est inscrite au journal d'audit, au nom du gestionnaire.
 Supprimez un signalement clos dès qu'il n'est plus utile de le garder.
@@ -4880,7 +4905,9 @@ cette instance (l'import ne crée aucun réglage et n'écrit jamais la configura
 et enregistrez d'abord le cadre du module concerné), valeur invalide, secret saisi dans le fichier,
 groupe ou entité absent, ou autre taille de matrice (changez-la d'abord avec **Changer la taille de
 la matrice**, onglet **Risques**). Le repère d'un secret garde la valeur en place : saisissez les
-secrets de la production dans leurs cadres. Les identifiants de groupes, d'entités ou de processus
+secrets de la production dans leurs cadres. L'adresse, la région ou la vérification du certificat
+d'un connecteur dont le secret est déjà enregistré ne se changent pas par le fichier : faites-le
+dans le cadre du connecteur, en saisissant de nouveau le secret. Les identifiants de groupes, d'entités ou de processus
 désignent les objets de l'instance d'origine : vérifiez-les dans l'aperçu.
 
 Appliquer un fichier exige aussi les droits de modifier la configuration générale de GLPI et les
@@ -6067,8 +6094,9 @@ qui lui sont destinées, dans leur version en vigueur, sans aucun droit sur le p
 3. Choisissez sa **Confidentialité** :
    - **Publique** : toute personne connectée de l'entité la voit, même sans diffusion (charte,
      politique de sécurité générale, santé et sécurité au travail) ;
-   - **Interne** (par défaut) : seules les personnes qui ont reçu sa diffusion la voient ;
-   - **Restreinte** : ses destinataires, son responsable et les personnes qui peuvent modifier les
+   - **Interne** (par défaut) : seules les personnes de son public la voient, une fois la politique
+     diffusée ;
+   - **Restreinte** : les personnes de son public, son responsable et les personnes qui peuvent modifier les
      politiques.
 4. Pour une politique sensible, cochez **Journaliser les consultations** : chaque ouverture est
    alors notée (qui, quand, quelle version) dans l'onglet **Journal de consultation** de la
@@ -6086,6 +6114,16 @@ Dans « Mes politiques », les lecteurs cherchent par code, par nom ou par un mo
 tenir compte des majuscules ni des accents) et filtrent par type. Un extrait montre le passage
 trouvé. Seules les politiques qui leur sont destinées sont cherchées : une politique réservée à la
 direction n'apparaît jamais, ni en résultat ni dans les compteurs.
+
+Le public (groupes, profils et entités de l'onglet **Prise de connaissance**) est celui du moment :
+
+- une personne qui entre dans le groupe après le lancement de la campagne lit la politique et la
+  confirme ; elle reçoit la demande le lendemain au plus tard, avec le même délai compté depuis son
+  arrivée ;
+- une personne qui en sort ne peut plus ouvrir ni le texte ni les documents. Ses confirmations
+  restent enregistrées ; si elle n'avait pas confirmé, elle n'est plus comptée dans le taux ni
+  relancée ;
+- pour retirer l'accès à une politique, il suffit donc de modifier son public.
 
 ### Étape 197 : Piloter l'énergie avec ISO 50001
 
@@ -8356,7 +8394,10 @@ certification.
 7. The text of the procedure can be a GLPI **knowledge base article**: on the procedure, "Knowledge
    base" tab, link the article (for instance "Server backup: step by step (fictitious)"). The
    register shows the article and the attached documents under the title; a procedure with neither
-   shows the "No content" badge.
+   shows the "No content" badge. The article follows its own visibility rules, not those of the
+   procedure: check its targets before writing a restricted text in it. In GLPI 11, a reader of the
+   article who has no access to the linked policy or procedure sees that a document is linked, with
+   its dates, but not its title.
 8. Every year, read the procedure again with its owner. If it is still right, click **Record the
    review** on its record: today's date and your name are kept, without a new version, and the next
    review moves one year later (or to the date you set). The register shows "Reviewed on ... by ..."
@@ -9334,11 +9375,11 @@ plugin to declare, read and import.
    **Outgoing connections**, allow internal addresses (the page reminds you until it is done).
 3. Open Technical security > **Server management controllers**. In **Declare a controller read by
    Redfish**, enter its name, its `https://` address, the account and its password. The password is
-   encrypted by GLPI and never shown again; it must be entered again if the address or the account
-   changes. Leave **Server in GLPI** empty to match the server by its serial number.
+   encrypted by GLPI and never shown again; it must be entered again if the address, protocol, port
+   or account changes. Leave **Server in GLPI** empty to match the server by its serial number.
 4. A controller with a self-signed certificate is refused until you tick **Accept a self-signed
    certificate for this controller**: the option is off by default, applies to this controller only,
-   and the "Certificate not verified" gap stays reported.
+   requires the password again when you tick it, and the "Certificate not verified" gap stays reported.
 5. Click **Read now**. The plugin reads the model, the firmware of the controller, the BIOS, the
    serial number and the health of the server, the open protocols, the HTTPS certificate, Secure
    Boot and the local accounts. A failed reading does not replace the previous one: the cause is
@@ -10241,6 +10282,10 @@ problems and changes:
    open the incident tools: **Remediation playbooks**, **EDR alerts import** (CSV file from an EDR
    or XDR console, and review of the SentinelOne alerts) and **Security audit log**. Notifications
    to the authorities are made from the incident form.
+   The audit log shows the entries of the entities selected in the session. Entries without a known
+   entity (general settings, entries written before the version that records the entity) require a
+   profile on the root entity with its sub-entities. **Check integrity** always covers the whole log;
+   without access to the whole log, only the result is shown and the CSV export has no fingerprints.
 2. **Assistance > Crisis and continuity** opens on an overview page with grouped cards:
    **Prepare** (business processes and BIA, crisis scenarios), **Train** (crisis exercises, recovery
    test programme, with the tests overdue or failed) and **Communicate** (crisis message
@@ -12104,14 +12149,28 @@ neither IP address, nor browser, nor name. It stays closed until an administrato
 4. Publish the **address to share** on your intranet, with the rules of the channel.
 5. A person opens this address, chooses the subject, writes what happened and sends. They receive a
    **follow-up code** to write down: it is shown only once and nobody can give it to them again.
-6. The handlers receive an internal email that contains only a number and a link. In **GRC > ISMS
-   organisation > Alert reports**, they see the deadline badges: **acknowledgement of receipt within
+6. The handlers receive every morning, from 8 am, an internal email that gives only the number of new
+   reports and new messages of the previous day and a link to the list. An immediate email would leave
+   the exact time of each report in the mail queue of GLPI. The automatic action **whistleblowdigest**
+   must be enabled (**Setup > Automatic actions**). In **GRC > ISMS organisation > Alert reports**, they see the deadline badges: **acknowledgement of receipt within
    7 days**, **feedback within 3 months**.
 7. On the report, **Acknowledge receipt**, then **Answer the author** (tick the box when the message
    informs them of the action taken) and **Close the report** with its outcome. The author reads
    everything with their code, without seeing your name.
 8. If the report concerns security, **Create a security incident** or **Create a risk**: check the
    text and remove any detail that could identify the author before creating.
+
+**When many reports arrive.** The channel stays open: above 60 reports in an hour, the next ones are
+accepted and carry the **To moderate** badge (filter at the top of the list, **Mark as checked** button
+on the report); the email of the next day says so once. A report is refused only above 10 reports per
+hour from the same address, or 1,000 per hour in total.
+
+**Server behind a reverse proxy.** The limit per address counts the address that the web server gives to
+PHP. If it is the address of the proxy, all visitors share the same limit. Set the real address in the
+web server, trusting only your own proxy: `mod_remoteip` for Apache (`RemoteIPHeader X-Forwarded-For`
+and `RemoteIPInternalProxy <address of the proxy>`), `ngx_http_realip_module` for nginx
+(`set_real_ip_from <address of the proxy>` and `real_ip_header X-Forwarded-For`). GRC Manager never
+reads this header itself: any visitor can write it.
 
 Each consultation and each action is written in the audit log, in the name of the handler. Delete a
 closed report as soon as it no longer needs to be kept.
@@ -12223,7 +12282,9 @@ Refused lines are listed with their reason and never applied: key unknown on thi
 import creates no setting and never writes the GLPI configuration; open and save the box of the
 module first), invalid value, secret typed in the file, missing group or entity, or another matrix
 size (change it first with **Change the matrix size**, **Risks** tab). The marker of a secret keeps
-the value in place: enter the production secrets in their boxes. Identifiers of groups, entities or
+the value in place: enter the production secrets in their boxes. The address, the region or the
+certificate verification of a connector whose secret is already saved cannot be changed by the file:
+do it in the box of the connector, entering the secret again. Identifiers of groups, entities or
 processes refer to the objects of the source instance: check them in the preview.
 
 Applying a file also requires the rights to update the general configuration of GLPI and the
@@ -13369,8 +13430,9 @@ their version in force, without any right on the plugin.
 3. Choose its **Confidentiality**:
    - **Public**: every person logged in to the entity sees it, even without a distribution (IT
      charter, general security policy, health and safety);
-   - **Internal** (default): only the people who received its distribution see it;
-   - **Restricted**: its recipients, its owner and the people who can edit policies.
+   - **Internal** (default): only the people in its audience see it, once the policy has been
+     distributed;
+   - **Restricted**: the people in its audience, its owner and the people who can edit policies.
 4. For a sensitive policy, tick **Log consultations**: each opening is then recorded (who, when,
    which version) in the **Consultation log** tab of the policy. These are personal data: tell the
    readers; the reading page reminds them.
@@ -13386,6 +13448,16 @@ In "My policies", readers search by code, by name or by a word of the text (case
 ignored) and filter by type. An excerpt shows the passage found. Only the policies meant for them
 are searched: a policy reserved for top management never appears, neither in the results nor in
 the counts.
+
+The audience (groups, profiles and entities of the **Reading acknowledgement** tab) is the current
+one:
+
+- a person who joins the group after the campaign was launched reads the policy and confirms it;
+  they receive the request the next day at the latest, with the same period counted from their
+  arrival;
+- a person who leaves it can no longer open the text or the documents. Their confirmations remain
+  recorded; if they had not confirmed, they are no longer counted in the rate nor reminded;
+- to withdraw access to a policy, simply change its audience.
 
 ### Step 197: Managing energy with ISO 50001
 

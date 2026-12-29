@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\LogCoverage;
 use GlpiPlugin\Grcmanager\Services\Logging\LogApiConfig;
@@ -75,7 +76,7 @@ final class LogApiConnectorBlock extends ConfigBlock
         $platforms = [];
         foreach (LogApiRules::PLATFORMS as $platform) {
             $lastRead = LogApiConfig::lastRead($platform);
-            $platforms[$platform] = [
+            $platforms[$platform] = ConnectorDraft::apply(self::ANCHOR . '-' . $platform, [
                 'platform'   => $platform,
                 'label'      => $labels[$platform],
                 // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
@@ -87,7 +88,7 @@ final class LogApiConnectorBlock extends ConfigBlock
                 'last_read'  => $lastRead['date'] !== '' ? (string) Html::convDateTime($lastRead['date']) : '',
                 'last_error' => $lastRead['error'] !== ''
                     ? LogCoverage::apiErrorMessage($lastRead['error'], $platform) : '',
-            ];
+            ]);
         }
 
         return [
@@ -137,20 +138,28 @@ final class LogApiConnectorBlock extends ConfigBlock
     private static function save(string $platform): void
     {
         $field = 'logapi_' . $platform;
+        $options = [
+            'auth'       => $_POST[$field . '_auth'] ?? '',
+            'username'   => $_POST[$field . '_username'] ?? '',
+            'index'      => $_POST[$field . '_index'] ?? '',
+            'host_field' => $_POST[$field . '_host_field'] ?? '',
+            'time_field' => $_POST[$field . '_time_field'] ?? '',
+            'field'      => $_POST[$field . '_field'] ?? '',
+        ];
         $saved = LogApiConfig::save(
             $platform,
             ConnectorAddress::fromPost($_POST, $field . '_url'),
             (string) ($_POST[$field . '_secret'] ?? ''),
             !empty($_POST[$field . '_clear_secret']),
-            [
-                'auth'       => $_POST[$field . '_auth'] ?? '',
-                'username'   => $_POST[$field . '_username'] ?? '',
-                'index'      => $_POST[$field . '_index'] ?? '',
-                'host_field' => $_POST[$field . '_host_field'] ?? '',
-                'time_field' => $_POST[$field . '_time_field'] ?? '',
-                'field'      => $_POST[$field . '_field'] ?? '',
-            ]
+            $options
         );
+        $typed = [
+            'url_parts' => ConnectorAddress::partsFromPost($_POST, $field . '_url'),
+            'options'   => array_map(static fn (mixed $v): string => is_scalar($v) ? (string) $v : '', $options),
+        ];
+        if (ConnectorDraft::refused($saved['error'] ?? '', self::ANCHOR . '-' . $platform, $typed)) {
+            return;
+        }
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'Not saved: check the address (https://, or http:// when internal addresses are allowed, without user '

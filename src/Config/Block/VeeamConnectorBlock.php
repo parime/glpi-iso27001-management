@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\BackupCoverage;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamClient;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig;
@@ -74,7 +75,7 @@ final class VeeamConnectorBlock extends ConfigBlock
         $lastRead = BackupCoverage::lastVeeamRead();
 
         return [
-            'veeam' => [
+            'veeam' => ConnectorDraft::apply(self::ANCHOR, [
                 // Le mot de passe n'est jamais renvoyé, seulement sa présence.
                 'url'          => VeeamConfig::rawUrl(),
                 // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
@@ -94,7 +95,7 @@ final class VeeamConnectorBlock extends ConfigBlock
                 'lookback'     => VeeamClient::LOOKBACK_DAYS,
                 'last_read'    => $lastRead !== '' ? (string) Html::convDateTime($lastRead) : '',
                 'page_path'    => AssetSecurity::menuPath(BackupCoverage::getTypeName(2)),
-            ],
+            ]),
         ];
     }
 
@@ -198,6 +199,15 @@ final class VeeamConnectorBlock extends ConfigBlock
             !empty($_POST['veeam_clear_password']),
             !empty($_POST['veeam_bypass_proxy'])
         );
+        $typed = [
+            'url_parts'    => ConnectorAddress::partsFromPost($_POST, 'veeam_url'),
+            'username'     => (string) ($_POST['veeam_username'] ?? ''),
+            'api_version'  => (string) ($_POST['veeam_api_version'] ?? ''),
+            'bypass_proxy' => !empty($_POST['veeam_bypass_proxy']),
+        ];
+        if (ConnectorDraft::refused($saved['error'] ?? '', self::ANCHOR, $typed)) {
+            return;
+        }
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'Not saved: the address must start with https:// (for example https://veeam.example.test:9419) and '

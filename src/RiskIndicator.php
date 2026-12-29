@@ -26,6 +26,7 @@ use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\RiskIndicatorBase;
 use GlpiPlugin\Grcmanager\Feature\FeatureRegistry;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
 use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
@@ -979,6 +980,20 @@ class RiskIndicator extends RiskIndicatorBase
      * @return int id du ticket, 0 si rien à faire ou refusé
      */
     public function createTicket(): int
+    {
+        return SourceLock::run(self::getTable(), (int) $this->getID(), function (): int {
+            $this->getFromDB((int) $this->getID());
+
+            return $this->createTicketLocked();
+        }) ?? 0;
+    }
+
+    /**
+     * Corps de createTicket(), exécuté sous le verrou de l'élément source.
+     *
+     * @return int id du ticket, 0 si rien à faire ou refusé
+     */
+    private function createTicketLocked(): int
     {
         global $DB;
 

@@ -22,6 +22,7 @@ use Dropdown;
 use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\DataSubjectRequestBase;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules as Rules;
 use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
@@ -250,7 +251,7 @@ class DataSubjectRequest extends DataSubjectRequestBase
     {
         parent::post_purgeItem();
         DataSubjectExecution::forgetRequest((int) $this->getID());
-        AuditLog::record('purge', self::class, (int) $this->getID());
+        AuditLog::record('purge', self::class, (int) $this->getID(), entitiesId: (int) $this->fields['entities_id']);
     }
 
     /**
@@ -284,6 +285,16 @@ class DataSubjectRequest extends DataSubjectRequestBase
      * titre libre : un ticket est lu par bien plus de monde que le registre RGPD.
      */
     public function createTicket(): int
+    {
+        return SourceLock::run(self::getTable(), (int) $this->getID(), function (): int {
+            $this->getFromDB((int) $this->getID());
+
+            return $this->createTicketLocked();
+        }) ?? 0;
+    }
+
+    /** Corps de createTicket(), exécuté sous le verrou de l'élément source. */
+    private function createTicketLocked(): int
     {
         global $DB;
 

@@ -345,7 +345,9 @@ class IsmsResourceTab extends CommonGLPI
             }
         }
         if ($updates !== []) {
-            AuditLog::record('update', self::class, $risk->getID(), 0, 'success', ['actions' => array_keys($updates)]);
+            AuditLog::record('update', self::class, $risk->getID(), 0, 'success', [
+                'actions' => array_keys($updates),
+            ], (int) $risk->fields['entities_id']);
         }
 
         return true;
@@ -430,7 +432,9 @@ class IsmsResourceTab extends CommonGLPI
             }
         }
         if ($rows !== []) {
-            AuditLog::record('update', self::class, $control->getID(), 0, 'success', ['lines' => count($rows)]);
+            AuditLog::record('update', self::class, $control->getID(), 0, 'success', [
+                'lines' => count($rows),
+            ], (int) $control->fields['entities_id']);
         }
 
         return true;
@@ -456,7 +460,9 @@ class IsmsResourceTab extends CommonGLPI
         if (!isset(self::controlResources($control->getID())[$id])) {
             return false;
         }
-        AuditLog::record('purge', self::class, $control->getID(), 0, 'success', ['lines' => 1]);
+        AuditLog::record('purge', self::class, $control->getID(), 0, 'success', [
+            'lines' => 1,
+        ], (int) $control->fields['entities_id']);
 
         return (bool) $DB->delete(Tables::RESOURCES, ['id' => $id]);
     }

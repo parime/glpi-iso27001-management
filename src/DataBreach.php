@@ -380,7 +380,7 @@ class DataBreach extends DataBreachBase
         $DB->delete(self::ACTIVITIES_TABLE, ['plugin_grcmanager_databreaches_id' => (int) $this->getID()]);
         // Issue #771, lot 2 : prises de contact tracées avec les contacts officiels pour cette violation.
         OfficialContactNotification::forgetItem($this);
-        AuditLog::record('purge', self::class, (int) $this->getID());
+        AuditLog::record('purge', self::class, (int) $this->getID(), entitiesId: (int) $this->fields['entities_id']);
     }
 
     /**

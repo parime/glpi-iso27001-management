@@ -35,6 +35,11 @@ final class AuditChain
         'plugin_grcmanager_securityincidents_id', 'ip', 'result', 'details',
     ];
 
+    /** Entrées écrites avant que l'entité ne soit enregistrée : leur empreinte se calcule comme avant. */
+    public const VERSION_LEGACY = 1;
+    /** L'entité et la version elle-même sont scellées avec le reste. */
+    public const VERSION = 2;
+
     /**
      * @param array<string, mixed> $entry
      */
@@ -43,6 +48,11 @@ final class AuditChain
         $values = [$previousHash];
         foreach (self::SEALED as $field) {
             $values[] = (string) ($entry[$field] ?? '');
+        }
+        $version = (int) ($entry['chain_version'] ?? self::VERSION_LEGACY);
+        if ($version > self::VERSION_LEGACY) {
+            $values[] = (string) $version;
+            $values[] = (string) ($entry['entities_id'] ?? '');
         }
 
         return hash('sha256', (string) json_encode($values, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
@@ -60,7 +70,12 @@ final class AuditChain
         $checked = 0;
         foreach ($entries as $entry) {
             $expected = self::hash($previousHash, $entry);
-            if (($entry['prev_hash'] ?? '') !== $previousHash || ($entry['hash'] ?? '') !== $expected) {
+            // Une ancienne entrée n'a pas d'entité : celle qu'elle porterait n'est pas scellée.
+            $unsealed = (int) ($entry['chain_version'] ?? self::VERSION_LEGACY) <= self::VERSION_LEGACY
+                && ($entry['entities_id'] ?? null) !== null;
+            if (
+                $unsealed || ($entry['prev_hash'] ?? '') !== $previousHash || ($entry['hash'] ?? '') !== $expected
+            ) {
                 return [
                     'valid'     => false,
                     'checked'   => $checked,

@@ -21,7 +21,9 @@ cette instance (l'import ne crée aucun réglage et n'écrit jamais la configura
 et enregistrez d'abord le cadre du module concerné), valeur invalide, secret saisi dans le fichier,
 groupe ou entité absent, ou autre taille de matrice (changez-la d'abord avec **Changer la taille de
 la matrice**, onglet **Risques**). Le repère d'un secret garde la valeur en place : saisissez les
-secrets de la production dans leurs cadres. Les identifiants de groupes, d'entités ou de processus
+secrets de la production dans leurs cadres. L'adresse, la région ou la vérification du certificat
+d'un connecteur dont le secret est déjà enregistré ne se changent pas par le fichier : faites-le
+dans le cadre du connecteur, en saisissant de nouveau le secret. Les identifiants de groupes, d'entités ou de processus
 désignent les objets de l'instance d'origine : vérifiez-les dans l'aperçu.
 
 Appliquer un fichier exige aussi les droits de modifier la configuration générale de GLPI et les

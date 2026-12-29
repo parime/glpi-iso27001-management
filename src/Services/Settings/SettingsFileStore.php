@@ -146,17 +146,33 @@ final class SettingsFileStore
      */
     public static function diff(array $document): array
     {
+        $settings = self::settings();
+
         return SettingsFile::compare(
             $document,
-            self::settings(),
+            $settings,
             self::securedKeys(),
             self::risk(),
             static function (string $itemtype, int $id): bool {
                 $item = getItemForItemtype($itemtype);
 
                 return $item !== false && $item->getFromDB($id);
-            }
+            },
+            static fn (string $key, string $value): bool => self::movesSecret($settings, $key, $value)
         );
+    }
+
+    /**
+     * Ce réglage changerait-il la destination d'un secret en place (SecretBinding) ? Le fichier ne
+     * contient aucun secret : il ne peut ni le saisir de nouveau, ni l'effacer.
+     *
+     * @param array<string, mixed> $settings
+     */
+    private static function movesSecret(array $settings, string $key, string $value): bool
+    {
+        $values = [$key => $value];
+
+        return SecretBinding::guard($settings, $values) !== [];
     }
 
     /**
@@ -179,9 +195,12 @@ final class SettingsFileStore
                 continue;
             }
             if ($line['section'] === SettingsFile::SECTION_SETTINGS) {
-                Config::setConfigurationValues(self::CONTEXT, [
-                    (string) $line['name'] => SettingsFile::storeValue($line['value']),
-                ]);
+                $value = SettingsFile::storeValue($line['value']);
+                // Vérifié de nouveau : une ligne déjà appliquée a pu changer l'effet de celle-ci.
+                if (self::movesSecret(self::settings(), (string) $line['name'], $value)) {
+                    continue;
+                }
+                Config::setConfigurationValues(self::CONTEXT, [(string) $line['name'] => $value]);
             } elseif ($line['name'] === 'matrix' && is_array($line['value'])) {
                 RiskMatrixConfig::save($line['value']);
             } elseif ($line['name'] === 'labels' && is_array($line['value'])) {
@@ -214,6 +233,10 @@ final class SettingsFileStore
             ),
             SettingsFile::REASON_SCALE_SIZE   => __(
                 'Other matrix size: change it with the dedicated screen first',
+                'grcmanager'
+            ),
+            SettingsFile::REASON_SECRET_BOUND => __(
+                'A saved secret is tied to this address: change it in the connector screen, entering the secret again',
                 'grcmanager'
             ),
             SettingsFile::REASON_MISSING_ITEM => __(
