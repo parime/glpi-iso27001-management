@@ -1,7 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgctxt "verb"
-msgid "Set aside"
-msgstr "Zurückstellen"

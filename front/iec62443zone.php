@@ -20,7 +20,6 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\Iec62443Requirement;
 use GlpiPlugin\Grcmanager\Iec62443Zone;
 use GlpiPlugin\Grcmanager\Menu;
-use GlpiPlugin\Grcmanager\PageHelp;
 
 // Issue #1871 : zones et conduits IEC 62443 des entités de la session. Page ouverte depuis le registre,
 // dans la même sous-page de « Réglementations » ; refusée tant que le référentiel est désactivé.
@@ -31,7 +30,7 @@ if (!Iec62443Zone::isModuleEnabled()) {
 
 Menu::header(Iec62443Requirement::class, Iec62443Zone::getTypeName(2), Iec62443Zone::getSearchURL());
 Menu::showSection(Iec62443Requirement::class);
-PageHelp::show('iec62443zone');
+\GlpiPlugin\Grcmanager\PageHelp::show('iec62443zone');
 
 $twig = TemplateRenderer::getInstance();
 $twig->display('@grcmanager/_iec62443_views.html.twig', [
