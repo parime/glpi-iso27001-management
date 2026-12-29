@@ -275,8 +275,6 @@ class Menu extends CommonGLPI
 
     private static function showSectionTabs(string $active, string $parent): void
     {
-        global $CFG_GLPI;
-
         if (!class_exists($parent)) {
             return;
         }
@@ -297,11 +295,36 @@ class Menu extends CommonGLPI
         if (count($pages) < 2) {
             return;
         }
+        [$tabs, $subTabs] = self::buildTabs($parent, $pages, $active);
+        TemplateRenderer::getInstance()->display(
+            '@grcmanager/_section_nav.html.twig',
+            ['tabs' => $tabs, 'sub_tabs' => $subTabs]
+        );
+    }
+
+    /**
+     * Onglets de la barre d'une rubrique et de sa barre de pages repliées, pour les pages que
+     * l'utilisateur peut ouvrir ($pages : clé de page => entrée de menu, page parente comprise).
+     *
+     * @param array<string, array<string, mixed>> $pages
+     * @return array{0: list<array<string, mixed>>, 1: list<array<string, mixed>>}
+     */
+    public static function buildTabs(string $parent, array $pages, string $active): array
+    {
+        global $CFG_GLPI;
+
+        $declared = Sections::pages($parent);
+        // Issue #1949 : libellés courts, pour une barre sur une ligne ; le titre complet est en infobulle.
+        $section = Sections::sectionOf($parent);
+        $short = $section !== null && is_a($section, AbstractSection::class, true) ? $section::tabLabels() : [];
         $tabs = [];
         foreach ($pages as $key => $page) {
+            // Le parent peut porter, dans sa barre, un nom de page distinct du nom de la rubrique.
+            $title = (string) ($key === $parent ? ($page['section_label'] ?? $page['title']) : $page['title']);
+            $group = (string) ($declared[$key]['tab_group'] ?? '');
             $tabs[] = [
-                // Le parent peut porter, dans sa barre, un nom de page distinct du nom de la rubrique.
-                'label'  => (string) ($key === $parent ? ($page['section_label'] ?? $page['title']) : $page['title']),
+                'label'  => $short[$key] ?? $title,
+                'title'  => $title,
                 'icon'   => (string) ($page['icon'] ?? ''),
                 // Page parente d'une rubrique avec page d'accueil : son adresse propre (#1038).
                 'url'    => $CFG_GLPI['root_doc']
@@ -310,15 +333,13 @@ class Menu extends CommonGLPI
                 // Groupe d'onglets facultatif de la sous-page (option « group » de sa rubrique).
                 'group'  => (string) ($declared[$key]['group'] ?? ''),
                 // Issue #1039 : onglet replié de la sous-page (option « tab_group »).
-                'tab_group'      => (string) ($declared[$key]['tab_group'] ?? ''),
-                'tab_group_icon' => (string) ($declared[$key]['tab_group_icon'] ?? ''),
+                'tab_group'       => $group,
+                'tab_group_label' => $short[$group] ?? $group,
+                'tab_group_icon'  => (string) ($declared[$key]['tab_group_icon'] ?? ''),
             ];
         }
-        [$tabs, $subTabs] = self::foldTabGroups($tabs);
-        TemplateRenderer::getInstance()->display(
-            '@grcmanager/_section_nav.html.twig',
-            ['tabs' => $tabs, 'sub_tabs' => $subTabs]
-        );
+
+        return self::foldTabGroups($tabs);
     }
 
     /**
@@ -343,7 +364,8 @@ class Menu extends CommonGLPI
             if (!isset($members[$group])) {
                 $members[$group] = [];
                 $folded[] = [
-                    'label'  => $group,
+                    'label'  => (string) ($tab['tab_group_label'] ?? $group),
+                    'title'  => $group,
                     'icon'   => (string) ($tab['tab_group_icon'] ?? '') ?: (string) ($tab['icon'] ?? ''),
                     'url'    => (string) $tab['url'],
                     'active' => false,

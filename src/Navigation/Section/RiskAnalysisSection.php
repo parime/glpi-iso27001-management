@@ -19,11 +19,13 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
+use GlpiPlugin\Grcmanager\Cartography;
 use GlpiPlugin\Grcmanager\CausalLink;
 use GlpiPlugin\Grcmanager\EbiosStudy;
 use GlpiPlugin\Grcmanager\ImpactAnalysis;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\RiskCommitteeReport;
 use GlpiPlugin\Grcmanager\RiskIndicator;
 
 /**
@@ -68,6 +70,17 @@ final class RiskAnalysisSection extends AbstractSection
             // Issue #376 : études EBIOS Risk Manager.
             EbiosStudy::class,
             RiskIndicator::class,
+        ];
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            Cartography::class         => _x('tab', 'IT map', 'grcmanager'),
+            EbiosStudy::class          => 'EBIOS RM',
+            RiskIndicator::class       => _x('tab', 'Indicators', 'grcmanager'),
+            RiskCommitteeReport::class => _x('tab', 'Committee report', 'grcmanager'),
         ];
     }
 }

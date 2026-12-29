@@ -569,7 +569,10 @@ class Accreditation extends AccreditationBase
             'params'          => $options,
             'frameworks'      => self::frameworkLabels(),
             'summary'         => $this->isNewItem() ? null : $this->summary(),
-            'show_appliances' => (bool) Appliance::canView(),
+            'show_appliances' => FormPreset::canChoose(
+                Appliance::class,
+                (int) ($this->fields['appliances_id'] ?? 0)
+            ),
             'processes'       => self::singleChoices(
                 BusinessProcess::class,
                 'name',
@@ -707,6 +710,9 @@ class Accreditation extends AccreditationBase
     public function dossier(): array
     {
         $hidden = 0;
+        // Parties du dossier où un élément lié n'est pas montré à la personne.
+        $missing = ['appliance' => false, 'process' => false, 'study' => false, 'risks' => false,
+            'measures' => false, 'waivers' => false];
         $appliance = null;
         $applianceId = (int) ($this->fields['appliances_id'] ?? 0);
         $applianceItem = new Appliance();
@@ -723,6 +729,7 @@ class Accreditation extends AccreditationBase
                         ? (string) getUserName((int) $applianceItem->fields['users_id_tech']) : '',
                 ];
             } else {
+                $missing['appliance'] = true;
                 $hidden++;
             }
         }
@@ -737,6 +744,7 @@ class Accreditation extends AccreditationBase
                     'url'  => BusinessProcess::getFormURLWithID($processId),
                 ];
             } else {
+                $missing['process'] = true;
                 $hidden++;
             }
         }
@@ -757,6 +765,7 @@ class Accreditation extends AccreditationBase
                     'treatments' => Risk::getTreatments(),
                 ];
             } else {
+                $missing['study'] = true;
                 $hidden++;
             }
         }
@@ -779,6 +788,7 @@ class Accreditation extends AccreditationBase
                 continue;
             }
             if (!self::canRead($risk)) {
+                $missing['risks'] = true;
                 $hidden++;
                 continue;
             }
@@ -813,6 +823,7 @@ class Accreditation extends AccreditationBase
                 continue;
             }
             if (!self::canRead($control)) {
+                $missing['measures'] = true;
                 $hidden++;
                 continue;
             }
@@ -841,6 +852,7 @@ class Accreditation extends AccreditationBase
                 continue;
             }
             if (!self::canRead($waiver)) {
+                $missing['waivers'] = true;
                 $hidden++;
                 continue;
             }
@@ -865,6 +877,7 @@ class Accreditation extends AccreditationBase
             'accepted'  => $accepted,
             'measures'  => $measures,
             'waivers'   => $waivers,
+            'missing'   => $missing,
             'hidden'    => $hidden,
         ];
     }
@@ -1232,8 +1245,7 @@ class Accreditation extends AccreditationBase
             $list[] = [
                 'name'      => (string) $row['name'],
                 'url'       => self::getFormURLWithID((int) $row['id']),
-                'appliance' => $applianceId > 0
-                    ? (string) Dropdown::getDropdownName('glpi_appliances', $applianceId) : '',
+                'appliance' => FormPreset::linkName(Appliance::class, $applianceId),
                 'state'     => self::stateBadge(self::stateOf($row, $today)),
                 'framework' => self::frameworkLabels()[Rules::sanitizeFramework($row['framework'] ?? '')],
                 'decision'  => self::displayDate($row['decision_date'] ?? null),
@@ -1359,7 +1371,7 @@ class Accreditation extends AccreditationBase
         $isAuthority = $this->isAuthority();
         $documentId = (int) ($this->fields['documents_id'] ?? 0);
         $document = new Document();
-        $documentUrl = $documentId > 0 && $document->getFromDB($documentId) && $document->canViewItem()
+        $documentUrl = $documentId > 0 && $document->can($documentId, READ)
             && RestrictedDocument::canReadSource($documentId)
             ? Document::getFormURLWithID($documentId) : '';
 

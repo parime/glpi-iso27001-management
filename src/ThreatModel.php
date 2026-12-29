@@ -97,7 +97,7 @@ class ThreatModel extends CommonGLPI
         }
         $appliance = new Appliance();
 
-        return $appliance->getFromDB($appliancesId) && !$appliance->isDeleted() && $appliance->canViewItem();
+        return $appliance->can($appliancesId, READ) && !$appliance->isDeleted();
     }
 
     /** @return array<string, string> noms des catégories STRIDE */

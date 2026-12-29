@@ -19,9 +19,9 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Traits;
 
-use CommonDBTM;
 use Dropdown;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
+use GlpiPlugin\Grcmanager\FormPreset;
 use Session;
 use User;
 
@@ -96,9 +96,19 @@ trait FrameworkGatedRegisterTrait
         if ($itemtype === User::class) {
             return (new User())->getFromDB($id);
         }
-        $item = getItemForItemtype($itemtype);
 
-        return $item instanceof CommonDBTM && $item->getFromDB($id) && $item->canViewItem();
+        return FormPreset::readableId($itemtype, $id) > 0;
+    }
+
+    /**
+     * Lien inchangé, ou vers un objet que la personne ne peut pas lire : la valeur enregistrée est gardée.
+     * Un responsable, choisi dans la liste des utilisateurs de GLPI, se remplace toujours.
+     *
+     * @param class-string $itemtype
+     */
+    private static function keepsLink(string $itemtype, int $posted, int $current): bool
+    {
+        return $itemtype === User::class ? $posted === $current : FormPreset::keepsLink($itemtype, $posted, $current);
     }
 
     /**

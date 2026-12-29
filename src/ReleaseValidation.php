@@ -397,12 +397,13 @@ class ReleaseValidation extends ReleaseValidationBase
         $releaseState = $released ? Rules::releaseState($validation, self::releaseDate($item->fields)) : null;
         $applications = array_map(static function (array $application): array {
             $appliance = new Appliance();
-            $visible = $appliance->getFromDB($application['id']) && $appliance->canViewItem();
+            $visible = $appliance->can($application['id'], READ);
 
-            return $application + [
+            // Le nom remplacé doit l'emporter sur celui de la ligne.
+            return [
                 'url'  => $visible ? Appliance::getFormURLWithID($application['id']) : '',
                 'name' => $visible ? $application['name'] : __('Application not visible to you', 'grcmanager'),
-            ];
+            ] + $application;
         }, self::linkedApplications($changesId));
 
         TemplateRenderer::getInstance()->display('@grcmanager/release_validation_tab.html.twig', [

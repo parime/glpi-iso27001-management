@@ -134,4 +134,14 @@ final class RiskSection extends AbstractSection
             Waiver::class => ['group' => $decisions],
         ];
     }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            self::HEATMAP       => _x('tab', 'Risk heatmap', 'grcmanager'),
+            self::CATALOG       => _x('tab', 'Risk catalog', 'grcmanager'),
+            RiskAppetite::class => _x('tab', 'Risk appetite', 'grcmanager'),
+        ];
+    }
 }

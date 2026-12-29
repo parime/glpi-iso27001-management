@@ -212,6 +212,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Iso27035Requirement::class;
     // Issue #1884 : preuves d'une exigence Cyber Essentials.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CeRequirement::class;
+    // Issue #1886 : preuves d'une mesure Swift CSCF.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\SwiftRequirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #1892 : preuves d'un modèle (rapport de validation, licence) et d'un jeu de données d'IA.
@@ -295,7 +297,8 @@ function plugin_init_grcmanager(): void
     ];
     // Issue #1076 : messages annoncés aux lecteurs d'écran (zones role=status et role=alert, filtres
     // des listes), sur toutes les pages pour les onglets GRC des fiches du cœur.
-    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js'];
+    // Issue #1949 : onglet courant visible dans une barre d'onglets qui défile.
+    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js', 'js/grcmanager-tabs.js'];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture
     // seule sur la fiche de chaque actif potentiellement lié (voir

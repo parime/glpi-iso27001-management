@@ -483,7 +483,8 @@ class CodeSecurity extends CommonGLPI
     // ------------------------------------------------------------------ Calcul.
 
     /**
-     * Applications lisibles (non supprimées) : entités de la session, ou périmètre donné (KRI).
+     * Applications (non supprimées) des entités de la session, ou d'un périmètre donné (KRI). Sans le
+     * droit de lire les applications, elles restent comptées mais ne sont pas nommées.
      *
      * @param list<int>|null $entities
      * @return array<int, array{name: string, entities_id: int}>
@@ -499,9 +500,15 @@ class CodeSecurity extends CommonGLPI
             $where['entities_id'] = $entities === [] ? -1 : $entities;
         }
         $out = [];
+        $named = !EntityPerimeter::hasSession() || (bool) Appliance::canView();
         $criteria = ['SELECT' => ['id', 'name', 'entities_id'], 'FROM' => 'glpi_appliances', 'WHERE' => $where];
         foreach ($DB->request($criteria) as $row) {
-            $out[(int) $row['id']] = ['name' => (string) $row['name'], 'entities_id' => (int) $row['entities_id']];
+            $name = $named ? (string) $row['name'] : sprintf(
+                __('%1$s (%2$s)'),
+                __('Item not visible', 'grcmanager'),
+                '#' . (int) $row['id']
+            );
+            $out[(int) $row['id']] = ['name' => $name, 'entities_id' => (int) $row['entities_id']];
         }
 
         return $out;

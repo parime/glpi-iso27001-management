@@ -78,7 +78,7 @@
    <div class="card mb-3">
       <div class="card-header">
          <h2 class="card-title h3"><i class="ti ti-apps me-1"></i>{{ __('Register of applications developed or maintained in-house', 'grcmanager') }}</h2>
-         <div class="card-actions"><a href="{{ appliances_url }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-plus me-1"></i>{{ __('Add an application', 'grcmanager') }}</a></div>
+         {% if can_see_apps %}<div class="card-actions"><a href="{{ appliances_url }}" class="btn btn-sm btn-outline-primary"><i class="ti ti-plus me-1"></i>{{ __('Add an application', 'grcmanager') }}</a></div>{% endif %}
       </div>
       {% if not can_see_apps %}
          <div class="card-body text-muted">{{ __('Requires the right to read the applications of GLPI.', 'grcmanager') }}</div>

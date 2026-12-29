@@ -410,6 +410,7 @@ class EbiosStudy extends EbiosStudyBase
             'scenarios'    => $scenarios,
             'sources'      => array_filter($sources, static fn(array $s): bool => (int) $s['is_retained'] === 1),
             'events'       => $events,
+            'show_supplier' => (bool) Supplier::canView(),
             'categories'   => EbiosStakeholder::getCategories(),
             'severities'   => self::getSeverityLabels(),
         ];

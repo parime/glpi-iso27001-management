@@ -20,7 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Workspace;
 
 use CommonDBTM;
-use Dropdown;
+use Document;
 use GlpiPlugin\Grcmanager\AccessReview;
 use GlpiPlugin\Grcmanager\AiSystemObligation;
 use GlpiPlugin\Grcmanager\Audit;
@@ -37,6 +37,7 @@ use GlpiPlugin\Grcmanager\CrisisAlert;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Evidence;
+use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\IsmsCommunicationOccurrence;
 use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\LegitimateInterest;
@@ -71,6 +72,7 @@ use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
 use GlpiPlugin\Grcmanager\PolicyVersion;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use GlpiPlugin\Grcmanager\SupplierRisk;
+use GlpiPlugin\Grcmanager\SwiftAttestation;
 use GlpiPlugin\Grcmanager\TabLink;
 use GlpiPlugin\Grcmanager\Training;
 use GlpiPlugin\Grcmanager\TrainingQuiz;
@@ -121,6 +123,7 @@ final class MySpaceProvider
             self::projectSignoffs($usersId),
             self::legitimateInterests($usersId),
             self::pciAnalyses($usersId),
+            self::swiftAttestations($usersId, $today),
             self::regulatoryWatch($usersId),
             self::capacityReviews($usersId),
             self::serviceAgreements($usersId),
@@ -430,7 +433,7 @@ final class MySpaceProvider
             $list[] = self::candidate(
                 'evidence',
                 (int) $row['id'],
-                (string) Dropdown::getDropdownName('glpi_documents', (int) $row['documents_id']),
+                FormPreset::linkName(Document::class, (int) $row['documents_id']),
                 $row['valid_until'],
                 $parent::getFormURLWithID($parent->getID()),
                 false,
@@ -877,6 +880,23 @@ final class MySpaceProvider
         }
 
         return $list;
+    }
+
+    /**
+     * Issue #1886 : attestation annuelle à envoyer à Swift, dès l'ouverture de la campagne.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function swiftAttestations(int $usersId, string $today): array
+    {
+        return array_map(static fn (array $row): array => self::candidate(
+            'swift_attestation',
+            $row['id'],
+            $row['name'],
+            $row['due'],
+            $row['url'],
+            true
+        ), SwiftAttestation::remindersOf($usersId, $today));
     }
 
     /**

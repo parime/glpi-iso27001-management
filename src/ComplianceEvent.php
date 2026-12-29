@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Grcmanager;
 
 use CronTask;
+use Document;
 use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
@@ -29,6 +30,7 @@ use Log;
 use NotificationEvent;
 use Planning;
 use Session;
+use Supplier;
 
 /**
  * Issue #142 : calendrier de conformité. Deux choses à la fois :
@@ -187,6 +189,14 @@ class ComplianceEvent extends ComplianceEventBase
         if (array_key_exists('status', $input)) {
             $input['status'] = ComplianceCalendarRules::normalizeStatus($input['status']);
         }
+        if (array_key_exists('suppliers_id', $input)) {
+            // Prestataire lisible ; celui déjà enregistré est gardé si la personne ne peut pas le lire.
+            $input['suppliers_id'] = FormPreset::linkToSave(
+                Supplier::class,
+                (int) $input['suppliers_id'],
+                $this->isNewItem() ? 0 : (int) ($this->fields['suppliers_id'] ?? 0)
+            );
+        }
         if (array_key_exists('date_begin', $input) || array_key_exists('date_end', $input)) {
             $range = ComplianceCalendarRules::normalizeRange(
                 $input['date_begin'] ?? $this->fields['date_begin'] ?? null,
@@ -274,6 +284,8 @@ class ComplianceEvent extends ComplianceEventBase
         TemplateRenderer::getInstance()->display('@grcmanager/compliance_event_form.html.twig', [
             'item'           => $this,
             'params'         => $options,
+            'show_supplier'  => FormPreset::canChoose(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
+            'supplier_name'  => FormPreset::linkName(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
             'types'          => self::getEventTypes(),
             'statuses'       => self::getStatuses(),
             'default_type'   => ComplianceCalendarRules::DEFAULT_EVENT_TYPE,
@@ -656,7 +668,7 @@ class ComplianceEvent extends ComplianceEventBase
             $list[] = self::deadline(
                 'evidence',
                 (int) $row['id'],
-                (string) Dropdown::getDropdownName('glpi_documents', (int) $row['documents_id']),
+                FormPreset::linkName(Document::class, (int) $row['documents_id']),
                 ComplianceCalendarRules::dayRange($row['valid_until']),
                 (int) $row['users_id'],
                 $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/evidence.php'

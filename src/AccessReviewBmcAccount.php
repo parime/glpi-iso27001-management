@@ -21,7 +21,6 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Computer;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\AccessReviewBmcTables;
 use GlpiPlugin\Grcmanager\Install\ServerManagementTables;
@@ -266,8 +265,9 @@ final class AccessReviewBmcAccount extends CommonGLPI
                 'id'             => (int) $row['id'],
                 'controller'     => (string) $row['controller_name'],
                 'server'         => (int) $row['computers_id'] > 0 ? [
-                    'name' => (string) Dropdown::getDropdownName(Computer::getTable(), (int) $row['computers_id']),
-                    'url'  => Computer::getFormURLWithID((int) $row['computers_id']),
+                    'name' => FormPreset::linkName(Computer::class, (int) $row['computers_id']),
+                    'url'  => FormPreset::readableId(Computer::class, (int) $row['computers_id']) > 0
+                        ? Computer::getFormURLWithID((int) $row['computers_id']) : '',
                 ] : null,
                 'username'       => (string) $row['username'],
                 'role'           => (string) $row['role'],

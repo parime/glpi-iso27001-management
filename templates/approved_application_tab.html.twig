@@ -13,6 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #622 : fiche « usage autorisé » d'une application (onglet de l'application). #}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
 <div class="container-fluid" id="grc-approved-application">
@@ -103,6 +104,8 @@
                'rand': 'grcappoksupplier',
                'add_field_html': hints.hint(__('Supplier of GLPI (Management > Suppliers): its overall risk is assessed in the supplier risk register.', 'grcmanager')),
             }) }}
+            {% elseif sheet.suppliers_id|default(0) > 0 %}
+               {{ hidden.field(__('Supplier')) }}
             {% endif %}
             {% if can_software %}
             {{ fields.dropdownField('Software', 'softwares_id', sheet.softwares_id|default(0), __('Software', 'grcmanager'), {
@@ -110,6 +113,8 @@
                'rand': 'grcappoksoftware',
                'add_field_html': hints.hint(__('Software of the GLPI inventory that corresponds to this application: used to find where it is installed.', 'grcmanager')),
             }) }}
+            {% elseif sheet.softwares_id|default(0) > 0 %}
+               {{ hidden.field(__('Software', 'grcmanager')) }}
             {% endif %}
             {{ fields.dropdownField('User', 'users_id_owner', sheet.users_id_owner|default(0), __('Application owner', 'grcmanager'), {
                'right': 'all',

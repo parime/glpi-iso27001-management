@@ -12,6 +12,7 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 {# Issue #547 : onglet « Contenu du dossier » d'une homologation : ce que le dossier assemble à partir
    des objets existants (application, processus, étude EBIOS RM, risques et leurs mesures, risques
    résiduels acceptés, dérogations), et le téléchargement du dossier en PDF. #}
@@ -36,9 +37,9 @@
       <h3 class="h4"><i class="ti ti-apps me-1" aria-hidden="true"></i>{{ __('System to accredit', 'grcmanager') }}</h3>
       <ul class="mb-3">
          <li>{{ _n('Appliance', 'Appliances', 1) }} :
-            {% if d.appliance %}<a href="{{ d.appliance.url }}">{{ d.appliance.name }}</a>{% if d.appliance.tech %} ({{ __('technical owner: %s', 'grcmanager')|format(d.appliance.tech) }}){% endif %}{% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}</li>
+            {% if d.appliance %}<a href="{{ d.appliance.url }}">{{ d.appliance.name }}</a>{% if d.appliance.tech %} ({{ __('technical owner: %s', 'grcmanager')|format(d.appliance.tech) }}){% endif %}{% else %}<span class="text-muted">{{ d.missing.appliance ? __('Item not visible', 'grcmanager') : __('None', 'grcmanager') }}</span>{% endif %}</li>
          <li>{{ __('Business process', 'grcmanager') }} :
-            {% if d.process %}<a href="{{ d.process.url }}">{{ d.process.name }}</a>{% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}</li>
+            {% if d.process %}<a href="{{ d.process.url }}">{{ d.process.name }}</a>{% else %}<span class="text-muted">{{ d.missing.process ? __('Item not visible', 'grcmanager') : __('None', 'grcmanager') }}</span>{% endif %}</li>
       </ul>
 
       <h3 class="h4"><i class="ti ti-sitemap me-1" aria-hidden="true"></i>{{ __('EBIOS RM study', 'grcmanager') }}</h3>
@@ -69,14 +70,14 @@
             </table>
          {% endif %}
       {% else %}
-         <p class="text-muted">{{ __('No EBIOS RM study chosen.', 'grcmanager') }}</p>
+         <p class="text-muted">{{ d.missing.study ? __('Item not visible', 'grcmanager') : __('No EBIOS RM study chosen.', 'grcmanager') }}</p>
       {% endif %}
 
       <h3 class="h4"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Risks of the system', 'grcmanager') }}</h3>
       {% if not risk_readable %}
          <p class="text-muted">{{ __('You cannot read the risk register: the risks of the dossier are not shown.', 'grcmanager') }}</p>
       {% elseif d.risks is empty %}
-         <p class="text-muted">{{ __('No risk in the dossier yet.', 'grcmanager') }}</p>
+         <p class="text-muted">{{ d.missing.risks ? hidden.incomplete() : __('No risk in the dossier yet.', 'grcmanager') }}</p>
       {% else %}
          <table class="table table-sm table-vcenter mb-3">
             <thead><tr>
@@ -102,7 +103,7 @@
 
       <h3 class="h4"><i class="ti ti-shield-check me-1" aria-hidden="true"></i>{{ __('Security measures', 'grcmanager') }}</h3>
       {% if d.measures is empty %}
-         <p class="text-muted">{{ __('No Annex A control is linked to the risks of the dossier.', 'grcmanager') }}</p>
+         <p class="text-muted">{{ d.missing.risks or d.missing.measures ? hidden.incomplete() : __('No Annex A control is linked to the risks of the dossier.', 'grcmanager') }}</p>
       {% else %}
          <table class="table table-sm table-vcenter mb-3">
             <thead><tr>
@@ -124,7 +125,7 @@
 
       <h3 class="h4"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Accepted residual risks', 'grcmanager') }}</h3>
       {% if d.accepted is empty %}
-         <p class="text-muted">{{ __('No accepted risk in the dossier.', 'grcmanager') }}</p>
+         <p class="text-muted">{{ d.missing.risks ? hidden.incomplete() : __('No accepted risk in the dossier.', 'grcmanager') }}</p>
       {% else %}
          <ul class="mb-3">
             {% for r in d.accepted %}
@@ -135,7 +136,7 @@
 
       <h3 class="h4"><i class="ti ti-file-alert me-1" aria-hidden="true"></i>{{ __('Waivers', 'grcmanager') }}</h3>
       {% if d.waivers is empty %}
-         <p class="text-muted mb-0">{{ __('No waiver in the dossier.', 'grcmanager') }}</p>
+         <p class="text-muted mb-0">{{ d.missing.waivers ? hidden.incomplete() : __('No waiver in the dossier.', 'grcmanager') }}</p>
       {% else %}
          <ul class="mb-0">
             {% for w in d.waivers %}

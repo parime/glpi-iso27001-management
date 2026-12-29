@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\Services\CyberEssentials\CeRules as Rules;
 use GlpiPlugin\Grcmanager\Traits\NationalCodeRegisterTrait;
 use GlpiPlugin\Grcmanager\Traits\NationalRegisterTrait;
 use GlpiPlugin\Grcmanager\Traits\NationalStatusRegisterTrait;
+use GlpiPlugin\Grcmanager\Traits\ThemedRegisterTrait;
 
 /**
  * Issue #1884 : registre Cyber Essentials (NCSC), une fiche par exigence pour chaque entité GLPI suivie,
@@ -45,6 +46,7 @@ class CeRequirement extends CeRequirementBase
     use NationalRegisterTrait;
     use NationalCodeRegisterTrait;
     use NationalStatusRegisterTrait;
+    use ThemedRegisterTrait;
 
     public const RIGHTNAME = SectionRights::REGULATION;
 
@@ -68,31 +70,12 @@ class CeRequirement extends CeRequirementBase
         return 'ti ti-shield-half';
     }
 
-    public static function getSearchURL($full = true)
-    {
-        global $CFG_GLPI;
-
-        return ($full ? $CFG_GLPI['root_doc'] : '') . self::PAGE;
-    }
-
-    public static function getFormURL($full = true)
-    {
-        global $CFG_GLPI;
-
-        return ($full ? $CFG_GLPI['root_doc'] : '') . self::FORM;
-    }
-
     /** Sous-page de « Réglementations » (CeFeature), absente tant que le référentiel est désactivé. */
     public static function getMenuContent()
     {
         return self::isFrameworkEnabled() && self::canView()
             ? ['title' => 'Cyber Essentials', 'page' => self::PAGE, 'icon' => self::getIcon()]
             : false;
-    }
-
-    public static function getNameField()
-    {
-        return 'code';
     }
 
     public static function isFrameworkEnabled(): bool
@@ -119,24 +102,9 @@ class CeRequirement extends CeRequirementBase
         return Rules::class;
     }
 
-    protected static function missingRegisterCodes(array $existing): array
+    protected static function themedCatalog(): string
     {
-        return Rules::missingCodes($existing);
-    }
-
-    protected static function annexACodesOf(string $code): array
-    {
-        return Catalog::annexAFor($code);
-    }
-
-    protected static function codeSearchLabel(): string
-    {
-        return __('Requirement', 'grcmanager');
-    }
-
-    protected static function justificationRequiredMessage(): string
-    {
-        return __('A justification is required whenever a requirement is not fully applicable.', 'grcmanager');
+        return Catalog::class;
     }
 
     protected static function lineFor(array $row, string $today, array $documents = []): array
@@ -155,26 +123,12 @@ class CeRequirement extends CeRequirementBase
     {
         $today = date('Y-m-d');
         $rows = self::registerRows($entityId);
-        $documents = self::documentCounts();
-        $themes = [];
-        foreach (array_keys(Catalog::THEMES) as $theme) {
-            $own = array_values(array_filter(
-                $rows,
-                static fn (array $row): bool => Catalog::themeOf((string) $row['code']) === $theme
-            ));
-            $themes[] = [
-                'key'     => $theme,
-                'name'    => Catalog::themeTitle($theme),
-                'summary' => Rules::summary($own, $today),
-                'lines'   => array_map(static fn (array $row): array => self::lineFor($row, $today, $documents), $own),
-            ];
-        }
 
         return [
             'entity'      => Dropdown::getDropdownName(Entity::getTable(), $entityId),
             'scope_label' => self::scopeLabels()[self::categoryOf($entityId)] ?? '',
             'summary'     => Rules::summary($rows, $today),
-            'themes'      => $themes,
+            'themes'      => self::themeSections($rows, $today),
             'can_edit'    => $rows !== [] && (new self())->can((int) $rows[0]['id'], UPDATE),
         ];
     }
@@ -186,16 +140,7 @@ class CeRequirement extends CeRequirementBase
      */
     public static function referentialCard(): array
     {
-        $themes = [];
-        foreach (Catalog::codes() as $code) {
-            $theme = Catalog::themeOf($code);
-            $themes[$theme] ??= ['name' => Catalog::themeTitle($theme), 'lines' => []];
-            $themes[$theme]['lines'][] = [
-                'code' => $code, 'title' => Catalog::title($code), 'annex_a' => Catalog::annexAFor($code),
-            ];
-        }
-
-        return ['themes' => array_values($themes)] + self::cardAccess() + self::sources();
+        return ['themes' => self::catalogThemes()] + self::cardAccess() + self::sources();
     }
 
     /** @return array{version: string, source_url: string, license: string, license_url: string} */
