@@ -146,7 +146,9 @@
                      <input type="text" class="form-control" id="grc-tc-cert-issuer" name="issuer" maxlength="255"></div>
                   <div class="col-md-3"><label class="form-label" for="grc-tc-cert-date">{{ __('Valid until', 'grcmanager') }}</label>
                      <input type="date" class="form-control" id="grc-tc-cert-date" name="date_expiration"></div>
+                  {% if can_document %}
                   <div class="col-md-6">{{ fields.dropdownField('Document', 'documents_id', 0, __('Certificate to download (optional)', 'grcmanager'), {'is_horizontal': false, 'full_width': true, 'rand': 'grctccert', 'aria_label': __('Certificate to download (optional)', 'grcmanager')}) }}</div>
+                  {% endif %}
                   <div class="col-md-6"><label class="form-label" for="grc-tc-cert-desc">{{ __('Public text', 'grcmanager') }}</label>
                      <textarea class="form-control" id="grc-tc-cert-desc" name="description" rows="2" maxlength="4000"></textarea></div>
                   {{ _self.audience_choice('grc-tc-cert') }}
@@ -180,7 +182,9 @@
                         <select class="form-select" id="grc-tc-policy" name="items_id" required>
                            {% for id, label in policies %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
                         </select></div>
+                     {% if can_document %}
                      <div class="col-md-6">{{ fields.dropdownField('Document', 'documents_id', 0, __('Document to download (optional)', 'grcmanager'), {'is_horizontal': false, 'full_width': true, 'rand': 'grctcpolicy', 'aria_label': __('Document to download (optional)', 'grcmanager')}) }}</div>
+                     {% endif %}
                      <div class="col-md-6"><label class="form-label" for="grc-tc-policy-desc">{{ __('Public text', 'grcmanager') }}</label>
                         <textarea class="form-control" id="grc-tc-policy-desc" name="description" rows="2" maxlength="4000"></textarea></div>
                      {{ _self.audience_choice('grc-tc-policy') }}
@@ -209,6 +213,7 @@
                {% endif %}
             </details>
 
+            {% if can_document %}
             <details class="mb-2" id="grc-trust-add-document">
                <summary class="fw-bold"><i class="ti {{ kind_icons.document }} me-1"></i>{{ __('A document', 'grcmanager') }}</summary>
                <form method="post" action="{{ action }}" class="row g-2 mt-1">
@@ -224,6 +229,7 @@
                </form>
                <div class="form-hint">{{ __('For example a penetration test summary or a business continuity overview. Without an access link, a reserved document is only named on the page.', 'grcmanager') }}</div>
             </details>
+            {% endif %}
          </div>
       </div>
    {% endif %}

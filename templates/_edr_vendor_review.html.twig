@@ -75,6 +75,9 @@
               <td>
                 {% if row.computer_url %}
                   <a href="{{ row.computer_url }}"><i class="ti ti-device-desktop me-1"></i>{{ row.computer }}</a>
+                {% elseif row.computer %}
+                  {{ row.hostname ?: '-' }}
+                  <div class="small text-muted">{{ row.computer }}</div>
                 {% else %}
                   {{ row.hostname ?: '-' }}
                   <div><span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Not found in GLPI', 'grcmanager') }}</span></div>

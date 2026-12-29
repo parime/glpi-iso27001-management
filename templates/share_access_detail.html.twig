@@ -182,7 +182,7 @@
                               <select class="form-select form-select-sm w-auto" name="decision" aria-label="{{ __('Decision', 'grcmanager') }}">
                                  {% for value in ['keep', 'modify', 'remove'] %}<option value="{{ value }}"{% if ace.decision == value %} selected{% endif %}>{{ decisions[value] }}</option>{% endfor %}
                               </select>
-                              <input type="text" class="form-control form-control-sm w-auto" name="decision_comment" value="{{ ace.comment }}" maxlength="2000" placeholder="{{ __('Comment (required to change or remove)', 'grcmanager') }}">
+                              <input type="text" class="form-control form-control-sm w-auto" name="decision_comment" value="{{ ace.comment }}" maxlength="2000" placeholder="{{ __('Comment (required to change or remove)', 'grcmanager') }}" aria-label="{{ __('Comment (required to change or remove)', 'grcmanager') }}">
                               <button type="submit" class="btn btn-sm btn-outline-primary" name="decide" value="1"><i class="ti ti-check me-1"></i>{{ __('Record', 'grcmanager') }}</button>
                            </form>
                         {% endif %}

@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #167 : veille de sécurité d'un fournisseur (avis CERT-FR et vulnérabilités du parc) #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 <div class="container-fluid">
    {% if keywords is empty %}
       <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('Choose this risk\'s supplier to follow the security advisories about it.', 'grcmanager') }}</div>

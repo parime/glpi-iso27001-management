@@ -107,7 +107,7 @@ class SupplierCertification extends SupplierCertificationBase
     {
         $supplier = $this->getSupplier();
 
-        return $supplier !== null && (bool) $supplier->canViewItem();
+        return $supplier !== null && (bool) $supplier->can($supplier->getID(), READ);
     }
 
     public function canCreateItem(): bool
@@ -339,7 +339,7 @@ class SupplierCertification extends SupplierCertificationBase
         $supplier = new Supplier();
         if (
             !(bool) SupplierRisk::canView() || $suppliersId <= 0
-            || !$supplier->getFromDB($suppliersId) || !$supplier->canViewItem()
+            || !$supplier->can($suppliersId, READ)
         ) {
             return null;
         }

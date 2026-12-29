@@ -16,6 +16,8 @@
    GlpiPlugin\\Grcmanager\\DataSubjectExecution::displayTabContentForItem(). #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 {% set csrf = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
 
 <div class="alert alert-info" role="note">

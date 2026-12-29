@@ -32,7 +32,7 @@ $report = ConsistencyCheck::report($filters, $results);
 ConsistencyCheck::snapshot($report['summary']);
 $texts = ConsistencyCheck::getRuleTexts();
 $ruleOptions = [];
-foreach (ConsistencyRules::RULES as $key => $rule) {
+foreach (array_keys(ConsistencyCheck::availableRules()) as $key) {
     if ($results[$key]['enabled'] && $results[$key]['evaluated']) {
         $ruleOptions[$key] = $texts[$key]['label'];
     }

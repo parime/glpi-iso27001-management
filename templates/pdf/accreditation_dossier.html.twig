@@ -12,6 +12,7 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 {# Issue #547 : dossier d'homologation de sécurité en PDF : système, analyse de risque (étude EBIOS RM
    et risques du registre), mesures, risques résiduels acceptés, dérogations, puis décision de
    l'autorité (ou cadre de la décision quand elle reste à prendre). #}
@@ -24,8 +25,8 @@
   <tr><td>{{ __('Status') }}</td><td>{{ status }}</td></tr>
   <tr><td>{{ __('Dossier owner', 'grcmanager') }}</td><td>{{ people.owner }}</td></tr>
   <tr><td>{{ __('Accreditation authority', 'grcmanager') }}</td><td>{{ people.authority }}{% if item.authority_title %} ({{ item.authority_title }}){% endif %}</td></tr>
-  <tr><td>{{ _n('Appliance', 'Appliances', 1) }}</td><td>{{ d.appliance ? d.appliance.name : __('None', 'grcmanager') }}{% if d.appliance and d.appliance.tech %} ({{ __('technical owner: %s', 'grcmanager')|format(d.appliance.tech) }}){% endif %}</td></tr>
-  <tr><td>{{ __('Business process', 'grcmanager') }}</td><td>{{ d.process ? d.process.name : __('None', 'grcmanager') }}</td></tr>
+  <tr><td>{{ _n('Appliance', 'Appliances', 1) }}</td><td>{{ d.appliance ? d.appliance.name : (d.missing.appliance ? __('Item not visible', 'grcmanager') : __('None', 'grcmanager')) }}{% if d.appliance and d.appliance.tech %} ({{ __('technical owner: %s', 'grcmanager')|format(d.appliance.tech) }}){% endif %}</td></tr>
+  <tr><td>{{ __('Business process', 'grcmanager') }}</td><td>{{ d.process ? d.process.name : (d.missing.process ? __('Item not visible', 'grcmanager') : __('None', 'grcmanager')) }}</td></tr>
 </table>
 {% if item.scope %}
   <h2>{{ __('Scope of the system', 'grcmanager') }}</h2>
@@ -51,12 +52,12 @@
     <p>{{ __('No operational scenario in this study yet.', 'grcmanager') }}</p>
   {% endif %}
 {% else %}
-  <p>{{ __('No EBIOS RM study chosen.', 'grcmanager') }}</p>
+  <p>{{ d.missing.study ? __('Item not visible', 'grcmanager') : __('No EBIOS RM study chosen.', 'grcmanager') }}</p>
 {% endif %}
 
 <h2>{{ __('Risks of the system', 'grcmanager') }}</h2>
 {% if d.risks is empty %}
-  <p>{{ __('No risk in the dossier yet.', 'grcmanager') }}</p>
+  <p>{{ d.missing.risks ? hidden.incomplete() : __('No risk in the dossier yet.', 'grcmanager') }}</p>
 {% else %}
   <table class="grcmanager-pdf-table">
     <thead><tr><th>{{ __('Risk', 'grcmanager') }}</th><th>{{ __('Initial level', 'grcmanager') }}</th><th>{{ __('Treatment', 'grcmanager') }}</th><th>{{ __('Residual level', 'grcmanager') }}</th><th>{{ __('Owner', 'grcmanager') }}</th><th>{{ __('Origin', 'grcmanager') }}</th></tr></thead>
@@ -70,7 +71,7 @@
 
 <h2>{{ __('Security measures', 'grcmanager') }}</h2>
 {% if d.measures is empty %}
-  <p>{{ __('No Annex A control is linked to the risks of the dossier.', 'grcmanager') }}</p>
+  <p>{{ d.missing.risks or d.missing.measures ? hidden.incomplete() : __('No Annex A control is linked to the risks of the dossier.', 'grcmanager') }}</p>
 {% else %}
   <table class="grcmanager-pdf-table">
     <thead><tr><th>{{ __('Control', 'grcmanager') }}</th><th>{{ __('Implementation', 'grcmanager') }}</th><th>{{ __('Risks treated', 'grcmanager') }}</th></tr></thead>
@@ -84,7 +85,7 @@
 
 <h2>{{ __('Accepted residual risks', 'grcmanager') }}</h2>
 {% if d.accepted is empty %}
-  <p>{{ __('No accepted risk in the dossier.', 'grcmanager') }}</p>
+  <p>{{ d.missing.risks ? hidden.incomplete() : __('No accepted risk in the dossier.', 'grcmanager') }}</p>
 {% else %}
   <table class="grcmanager-pdf-table">
     <thead><tr><th>{{ __('Risk', 'grcmanager') }}</th><th>{{ __('Residual level', 'grcmanager') }}</th><th>{{ __('Owner', 'grcmanager') }}</th><th>{{ __('Justification', 'grcmanager') }}</th></tr></thead>
@@ -98,7 +99,7 @@
 
 <h2>{{ __('Waivers', 'grcmanager') }}</h2>
 {% if d.waivers is empty %}
-  <p>{{ __('No waiver in the dossier.', 'grcmanager') }}</p>
+  <p>{{ d.missing.waivers ? hidden.incomplete() : __('No waiver in the dossier.', 'grcmanager') }}</p>
 {% else %}
   <table class="grcmanager-pdf-table">
     <thead><tr><th>{{ __('Name') }}</th><th>{{ __('Status') }}</th><th>{{ __('End date', 'grcmanager') }}</th><th>{{ __('Compensating controls', 'grcmanager') }}</th></tr></thead>

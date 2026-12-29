@@ -431,7 +431,7 @@ class TransferAssessment extends TransferAssessmentBase
     }
 
     /**
-     * Sous-traitants ultérieurs visibles, avec leur fournisseur.
+     * Sous-traitants ultérieurs visibles, avec leur fournisseur (nommé seulement s'il est lisible).
      *
      * @return array<int, string>
      */
@@ -440,17 +440,19 @@ class TransferAssessment extends TransferAssessmentBase
         global $DB;
 
         $table = SubProcessor::getTable();
+        $suppliers = [];
         $choices = [0 => Dropdown::EMPTY_VALUE];
         foreach (
             $DB->request([
-                'SELECT'    => ["$table.id", "$table.name", 'glpi_suppliers.name AS supplier'],
-                'FROM'      => $table,
-                'LEFT JOIN' => ['glpi_suppliers' => ['ON' => ['glpi_suppliers' => 'id', $table => 'suppliers_id']]],
-                'WHERE'     => getEntitiesRestrictCriteria($table, '', '', true),
-                'ORDER'     => ["$table.name"],
+                'SELECT' => ['id', 'name', 'suppliers_id'],
+                'FROM'   => $table,
+                'WHERE'  => getEntitiesRestrictCriteria($table, '', '', true),
+                'ORDER'  => ['name'],
             ]) as $row
         ) {
-            $choices[(int) $row['id']] = sprintf(__('%1$s (%2$s)'), (string) $row['name'], (string) $row['supplier']);
+            $suppliersId = (int) $row['suppliers_id'];
+            $suppliers[$suppliersId] ??= FormPreset::linkName(Supplier::class, $suppliersId);
+            $choices[(int) $row['id']] = sprintf(__('%1$s (%2$s)'), (string) $row['name'], $suppliers[$suppliersId]);
         }
 
         return $choices;
@@ -523,6 +525,8 @@ class TransferAssessment extends TransferAssessmentBase
             'alerts'         => $this->isNewItem() ? [] : self::alertViews(
                 Rules::assessmentAlerts($this->fields, date('Y-m-d'))
             ),
+            'show_supplier'  => FormPreset::canChoose(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
+            'supplier_name'  => FormPreset::linkName(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
             'adequacy_as_of' => Rules::ADEQUACY_AS_OF,
             'adequacy_url'   => Rules::ADEQUACY_SOURCE,
             'scc_url'        => Rules::SCC_SOURCE,
@@ -852,7 +856,7 @@ class TransferAssessment extends TransferAssessmentBase
             $view = SubProcessor::viewRow($row, in_array((int) $row['id'], $assessed, true));
             if ($view['alerts'] !== []) {
                 $subprocessors[] = $view + [
-                    'supplier' => Dropdown::getDropdownName('glpi_suppliers', (int) $row['suppliers_id']),
+                    'supplier' => FormPreset::linkName(Supplier::class, (int) $row['suppliers_id']),
                 ];
             }
         }

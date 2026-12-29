@@ -16,6 +16,7 @@
    (public/css/grcmanager-a11y.css). #}
 <div class="grcmanager-parc" hidden></div>
 {# Issue #777 : fiche « développement sécurisé » d'une application (onglet de l'application). #}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
 <div class="container-fluid" id="grc-application-security">
@@ -183,6 +184,8 @@
                'rand': 'grcappsecsupplier',
                'add_field_html': hints.hint(__('Supplier of GLPI (Management > Suppliers). Ignored when the development is not outsourced.', 'grcmanager')),
             }) }}
+            {% elseif profile.suppliers_id|default(0) > 0 %}
+               {{ hidden.field(__('Supplier')) }}
             {% endif %}
             {{ fields.textareaField('outsourcing_oversight', profile.outsourcing_oversight|default(''), __('Supervision of the supplier', 'grcmanager'), {
                'rows': 2,

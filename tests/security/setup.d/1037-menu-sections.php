@@ -43,6 +43,8 @@ use GlpiPlugin\Grcmanager\Navigation\Sections;
 // Issue #1885 : même chose pour les registres NIST SP 800-53 et CMMC (setup.d/1885-nist-800-53-cmmc.php).
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('nist_80053', true);
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('cmmc', true);
+// Issue #1886 : même chose pour le registre Swift CSCF (setup.d/1886-swift-cscf.php).
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('swift_cscf', true);
 // Issue #1445 : même chose pour les signalements des fournisseurs (setup.d/1445-supplier-report.php).
 \Config::setConfigurationValues('plugin:grcmanager', ['supplier_report_enabled' => 1]);
 // Issue #1876 : même chose pour le registre ISO/IEC 27036 (setup.d/1876-iso-27036.php).

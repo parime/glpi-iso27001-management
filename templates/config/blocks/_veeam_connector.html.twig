@@ -93,14 +93,14 @@
     {# Issue #958 : lecture planifiée (action automatique désactivée par défaut), entité des résultats. #}
     {% set sch = v.schedule %}
     <hr class="my-3">
-    <h5 class="d-flex align-items-center flex-wrap gap-2" id="grc-veeam-schedule">
+    <h3 class="h5 d-flex align-items-center flex-wrap gap-2" id="grc-veeam-schedule">
       <i class="ti ti-calendar-repeat"></i>{{ __('Scheduled reading', 'grcmanager') }}
       {% if sch.enabled %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-    </h5>
+    </h3>
     <p class="small mb-2">
       {{ __('GLPI reads Veeam by itself, like the "Read now from Veeam" button, and replaces the Veeam results of the chosen entity. The same address, account, REST API revision and proxy option are used. The frequency is set in Setup > Automatic actions.', 'grcmanager') }}
       <a href="{{ sch.cron_url }}"><i class="ti ti-clock-cog me-1"></i>{{ __('Automatic action', 'grcmanager') }}</a>

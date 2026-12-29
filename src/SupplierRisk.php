@@ -153,7 +153,13 @@ class SupplierRisk extends SupplierRiskBase
      */
     private function validateSupplierAndComputeRiskLevel(array $input)
     {
-        $suppliersId = (int) ($input['suppliers_id'] ?? ($this->fields['suppliers_id'] ?? 0));
+        $current = $this->isNewItem() ? 0 : (int) ($this->fields['suppliers_id'] ?? 0);
+        $suppliersId = $current;
+        if (array_key_exists('suppliers_id', $input)) {
+            // Fournisseur lisible ; celui déjà enregistré est gardé si la personne ne peut pas le lire.
+            $suppliersId = FormPreset::linkToSave(Supplier::class, (int) $input['suppliers_id'], $current);
+            $input['suppliers_id'] = $suppliersId;
+        }
 
         if ($suppliersId <= 0) {
             Session::addMessageAfterRedirect(
@@ -366,6 +372,9 @@ class SupplierRisk extends SupplierRiskBase
             'params'            => $options,
             'is_new'            => $this->isNewID($ID),
             'supplier_label'    => Supplier::getTypeName(1),
+            'show_supplier'     => FormPreset::canChoose(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
+            // Sans droit sur les fournisseurs, un nouveau risque ne peut pas être ajouté : pas de bouton.
+            'no_form_buttons'   => $this->isNewID($ID) && !Supplier::canView(),
             'categories'        => self::getCategories(),
             'probabilities'     => self::getProbabilities(),
             'impacts'           => self::getImpacts(),

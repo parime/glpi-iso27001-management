@@ -201,6 +201,14 @@ class Nonconformity extends NonconformityBase
     private function assignEntity(array $input, bool $isNew)
     {
         $session = EntityPerimeter::hasSession();
+        $currentAudit = $isNew ? 0 : (int) ($this->fields['plugin_grcmanager_audits_id'] ?? 0);
+        if (
+            array_key_exists('plugin_grcmanager_audits_id', $input)
+            && FormPreset::isHidden(Audit::class, $currentAudit)
+        ) {
+            // Audit enregistré que la personne ne peut pas lire : gardé.
+            $input['plugin_grcmanager_audits_id'] = $currentAudit;
+        }
         $auditId = (int) ($input['plugin_grcmanager_audits_id'] ?? 0);
         $auditChanged = array_key_exists('plugin_grcmanager_audits_id', $input)
             && ($isNew || $auditId !== (int) ($this->fields['plugin_grcmanager_audits_id'] ?? 0));
@@ -722,6 +730,9 @@ class Nonconformity extends NonconformityBase
         if ($title === '') {
             return '';
         }
+        if (FormPreset::isHidden(Audit::class, $auditId)) {
+            return htmlescape(FormPreset::linkName(Audit::class, $auditId));
+        }
 
         return Fragment::link(Audit::getFormURLWithID($auditId), $title);
     }
@@ -822,7 +833,10 @@ class Nonconformity extends NonconformityBase
         }
         // Issue #140 : « Ajouter un constat » depuis l'onglet Constats d'un audit.
         if ($this->isNewItem() && (int) ($options['audit'] ?? 0) > 0) {
-            $this->fields['plugin_grcmanager_audits_id'] = (int) $options['audit'];
+            $this->fields['plugin_grcmanager_audits_id'] = FormPreset::readableId(
+                Audit::class,
+                (int) $options['audit']
+            );
         }
         // Issue #606 : « Créer le constat » depuis une ligne de la grille d'audit : fiche pré-remplie,
         // relue et enregistrée par l'utilisateur (rien n'est créé avant).
@@ -898,16 +912,20 @@ class Nonconformity extends NonconformityBase
         }
 
         $auditTitles = [0 => Dropdown::EMPTY_VALUE];
-        // Issue #536 : audits des entités de la session seulement.
-        foreach (
-            $DB->request([
-                'SELECT' => ['id', 'title'],
-                'FROM'   => Audit::getTable(),
-                'WHERE'  => EntityPerimeter::criteria(Audit::getTable()),
-                'ORDER'  => 'title',
-            ]) as $row
-        ) {
+        // Issue #536 : audits des entités de la session seulement, avec le droit de les lire.
+        $audits = !Audit::canView() ? [] : $DB->request([
+            'SELECT' => ['id', 'title'],
+            'FROM'   => Audit::getTable(),
+            'WHERE'  => EntityPerimeter::criteria(Audit::getTable()),
+            'ORDER'  => 'title',
+        ]);
+        foreach ($audits as $row) {
             $auditTitles[(int) $row['id']] = $row['title'];
+        }
+        // Audit enregistré que la personne ne peut pas lire : proposé sans son nom, pour garder le lien.
+        $currentAudit = (int) ($this->fields['plugin_grcmanager_audits_id'] ?? 0);
+        if (FormPreset::isHidden(Audit::class, $currentAudit)) {
+            $auditTitles[$currentAudit] = FormPreset::linkName(Audit::class, $currentAudit);
         }
         $incident = null;
         $incidentId = (int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0);

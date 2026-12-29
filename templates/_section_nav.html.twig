@@ -16,13 +16,15 @@
 {# Issue #1037 : barre accessible au clavier (rôle tablist, focus visible, onglet courant annoncé). #}
 <ul class="nav nav-tabs mb-3 grcmanager-section-nav" role="tablist">
    {% for tab in tabs %}
-      {# Libellé du groupe d'onglets (option « group » de la rubrique), au premier onglet du groupe. #}
+      {# Groupe d'onglets (option « group » de la rubrique) : un trait avant son premier onglet ; son nom,
+         trop large pour la barre (issue #1949), reste sur la page d'accueil et pour les lecteurs d'écran. #}
       {% if tab.group is defined and tab.group != '' and (loop.first or tabs[loop.index0 - 1].group != tab.group) %}
-         <li class="nav-item d-flex align-items-center ms-2 me-1 text-secondary small" role="presentation">{{ tab.group }}</li>
+         <li class="grcmanager-tab-separator" role="presentation"><span class="visually-hidden">{{ tab.group }}</span></li>
       {% endif %}
       <li class="nav-item" role="presentation">
          <a class="nav-link{{ tab.active ? ' active' : '' }}" href="{{ tab.url }}" role="tab"
-            aria-selected="{{ tab.active ? 'true' : 'false' }}"{% if tab.active %} aria-current="page"{% endif %}>
+            aria-selected="{{ tab.active ? 'true' : 'false' }}"{% if tab.active %} aria-current="page"{% endif %}
+            {%- if tab.title|default(tab.label) != tab.label %} title="{{ tab.title }}"{% endif %}>
             {% if tab.icon %}<i class="{{ tab.icon }} me-1" aria-hidden="true"></i>{% endif %}{{ tab.label }}
          </a>
       </li>
@@ -30,11 +32,13 @@
 </ul>
 {# Issue #1039 : pages de l'onglet replié ouvert (option « tab_group » de la rubrique). #}
 {% if sub_tabs is defined and sub_tabs is not empty %}
-<ul class="nav nav-pills mb-3 grcmanager-section-subnav" role="tablist" aria-label="{{ (tabs|filter(t => t.active)|first).label|default('') }}">
+{% set active_tab = tabs|filter(t => t.active)|first %}
+<ul class="nav nav-pills mb-3 grcmanager-section-subnav" role="tablist" aria-label="{{ active_tab.title|default(active_tab.label|default('')) }}">
    {% for tab in sub_tabs %}
       <li class="nav-item" role="presentation">
          <a class="nav-link py-1{{ tab.active ? ' active' : '' }}" href="{{ tab.url }}" role="tab"
-            aria-selected="{{ tab.active ? 'true' : 'false' }}"{% if tab.active %} aria-current="page"{% endif %}>
+            aria-selected="{{ tab.active ? 'true' : 'false' }}"{% if tab.active %} aria-current="page"{% endif %}
+            {%- if tab.title|default(tab.label) != tab.label %} title="{{ tab.title }}"{% endif %}>
             {% if tab.icon %}<i class="{{ tab.icon }} me-1" aria-hidden="true"></i>{% endif %}{{ tab.label }}
          </a>
       </li>

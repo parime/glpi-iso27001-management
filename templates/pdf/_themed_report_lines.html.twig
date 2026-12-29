@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# État des exigences, thème par thème (PDF). Variable : themes. #}
+{% for theme in themes %}
+  <h2>{{ theme.name }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th style="width: 9%;">{{ __('Requirement', 'grcmanager') }}</th>
+        <th>{{ __('Title', 'grcmanager') }}</th>
+        {% if (theme.lines|first).level is defined %}<th style="width: 11%;">{{ __('Mandatory or advisory', 'grcmanager') }}</th>{% endif %}
+        <th style="width: 12%;">{{ __('Applicability', 'grcmanager') }}</th>
+        <th style="width: 24%;">{{ __('Justification', 'grcmanager') }}</th>
+        <th style="width: 14%;">{{ __('Implementation status', 'grcmanager') }}</th>
+        <th style="width: 10%;">{{ __('Documents', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in theme.lines %}
+        <tr>
+          <td><strong>{{ line.code }}</strong></td>
+          <td>{{ line.title }}</td>
+          {% if line.level is defined %}<td>{{ line.level_label }}</td>{% endif %}
+          <td>{{ line.applicability_label }}</td>
+          <td>{{ line.justification }}</td>
+          <td>{{ line.status_label }}</td>
+          <td>{{ line.documents }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}

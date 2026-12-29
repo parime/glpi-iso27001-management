@@ -31,15 +31,13 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
-use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
-use GlpiPlugin\Grcmanager\Services\Red\RedCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
-use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\MonServiceSecuriseCatalogDefaults;
@@ -50,13 +48,16 @@ use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
-use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443CatalogDefaults;
-use GlpiPlugin\Grcmanager\Services\Ens\EnsCatalogDefaults;
-use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Catalog;
-use GlpiPlugin\Grcmanager\Services\Tisax\TisaxCatalogDefaults;
-use GlpiPlugin\Grcmanager\Services\Risk\Iso27036Catalog;
-use GlpiPlugin\Grcmanager\Services\Incident\Iso27035Catalog;
+use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\CyberEssentials\CeCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Ens\EnsCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Catalog;
+use GlpiPlugin\Grcmanager\Services\Incident\Iso27035Catalog;
+use GlpiPlugin\Grcmanager\Services\Red\RedCatalog;
+use GlpiPlugin\Grcmanager\Services\Risk\Iso27036Catalog;
+use GlpiPlugin\Grcmanager\Services\Swift\SwiftCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Tisax\TisaxCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\UsFederal\CmmcCatalog;
 
 /**
@@ -121,6 +122,8 @@ final class FrameworkCodes
         FrameworkSelection::ISO23894     => [Iso23894CatalogDefaults::class, 'OBJECTIVES'],
         // Issue #1884 : repères de ce plugin, le texte du NCSC ne numérote pas ses exigences.
         FrameworkSelection::CYBER_ESSENTIALS => [CeCatalogDefaults::class, 'REQUIREMENTS'],
+        // Issue #1886 : identifiants du CSCF de Swift, libellés du projet.
+        FrameworkSelection::SWIFT_CSCF   => [SwiftCatalogDefaults::class, 'REQUIREMENTS'],
         // Issue #1885 : exigences du niveau 2 du CMMC (numéros seulement).
         FrameworkSelection::CMMC         => [CmmcCatalog::class, 'REQUIREMENTS'],
     ];

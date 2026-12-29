@@ -247,6 +247,7 @@ abstract class UsFederalRegister extends CommonGLPI
             'comment'       => (string) ($stored['comment'] ?? ''),
             'documents_id'  => $hasDocument ? $documentId : 0,
             'has_document'  => $hasDocument,
+            'can_document'  => (bool) Document::canView() && (!$hasDocument || $readable),
             'document_name' => $readable ? (string) $document->fields['name'] : '',
             'document_url'  => $readable ? Document::getFormURLWithID($documentId) : '',
             'date'          => isset($stored['date_mod']) ? (string) Html::convDate((string) $stored['date_mod']) : '',

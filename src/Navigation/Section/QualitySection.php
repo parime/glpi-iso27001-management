@@ -21,8 +21,13 @@ namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\CalibrationPlan;
+use GlpiPlugin\Grcmanager\CustomerFeedback;
+use GlpiPlugin\Grcmanager\DesignProject;
+use GlpiPlugin\Grcmanager\EntrustedProperty;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
+use GlpiPlugin\Grcmanager\NonconformingOutput;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
+use GlpiPlugin\Grcmanager\SupplierQualityEvaluation;
 
 /**
  * Issue #1507 : rubrique « Qualité (ISO 9001) » du menu GRC, sous son propre droit
@@ -77,5 +82,18 @@ final class QualitySection extends AbstractSection
     public static function enabled(): bool
     {
         return ActiveStandards::isActive(StandardRules::ISO9001);
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            CalibrationPlan::class           => _x('tab', 'Measuring equipment', 'grcmanager'),
+            CustomerFeedback::class          => _x('tab', 'Customer satisfaction', 'grcmanager'),
+            DesignProject::class             => _x('tab', 'Design', 'grcmanager'),
+            EntrustedProperty::class         => _x('tab', 'Entrusted property', 'grcmanager'),
+            NonconformingOutput::class       => _x('tab', 'Nonconforming outputs', 'grcmanager'),
+            SupplierQualityEvaluation::class => _x('tab', 'Supplier quality', 'grcmanager'),
+        ];
     }
 }

@@ -372,6 +372,10 @@ class DataDisclosure extends DataDisclosureBase
         ];
         foreach ($links as $field => [$linkType, $itemtype]) {
             $id = $type === $linkType ? max(0, (int) ($merged[$field] ?? 0)) : 0;
+            if ($type === $linkType && FormPreset::isHidden($itemtype, (int) ($current[$field] ?? 0))) {
+                // Destinataire enregistré que la personne ne peut pas lire : gardé.
+                $id = (int) $current[$field];
+            }
             $input[$field] = $id;
             if ($id === 0) {
                 continue;
@@ -576,6 +580,11 @@ class DataDisclosure extends DataDisclosureBase
         TemplateRenderer::getInstance()->display('@grcmanager/data_disclosure_form.html.twig', [
             'item'               => $this,
             'params'             => $options,
+            'show_supplier'      => FormPreset::canChoose(
+                Supplier::class,
+                (int) ($this->fields['suppliers_id'] ?? 0)
+            ),
+            'supplier_name'      => FormPreset::linkName(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
             'prefilled'          => $prefill !== [],
             'state'              => self::stateOf($this->fields),
             'checks'             => $isNew ? [] : array_map(

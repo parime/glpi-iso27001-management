@@ -20,10 +20,15 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
 use GlpiPlugin\Grcmanager\AcnRequirement;
+use GlpiPlugin\Grcmanager\CmmcRegister;
 use GlpiPlugin\Grcmanager\Dl125Requirement;
+use GlpiPlugin\Grcmanager\Feature\AiSystemFeature;
+use GlpiPlugin\Grcmanager\Feature\CraProductFeature;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
+use GlpiPlugin\Grcmanager\Nist80053Register;
 use GlpiPlugin\Grcmanager\Nonconformity;
+use GlpiPlugin\Grcmanager\PciTra;
 use GlpiPlugin\Grcmanager\RecyfRequirement;
 use GlpiPlugin\Grcmanager\Referentials;
 use GlpiPlugin\Grcmanager\SectionRights;
@@ -82,10 +87,12 @@ final class RegulationSection extends AbstractSection
         );
     }
 
-    /** Veille réglementaire (issue #1869) et analyses de risque ciblées de PCI DSS (issue #1903). */
+    /** Veille réglementaire (#1869), analyses de risque ciblées de PCI DSS (#1903), attestation Swift (#1886). */
     public static function todoSources(): array
     {
-        return ['regulatory_qualification', 'regulatory_action', 'pci_tra_review', 'pci_tra_approval'];
+        return [
+            'regulatory_qualification', 'regulatory_action', 'pci_tra_review', 'pci_tra_approval', 'swift_attestation',
+        ];
     }
 
     public static function pages(): array
@@ -126,6 +133,20 @@ final class RegulationSection extends AbstractSection
                 'tab_group'      => $nis2,
                 'tab_group_icon' => 'ti ti-flag',
             ],
+        ];
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            Referentials::class                         => _x('tab', 'Frameworks', 'grcmanager'),
+            CraProductFeature::industryGroup()['label'] => _x('tab', 'Industries', 'grcmanager'),
+            AiSystemFeature::aiGroup()['label']         => _x('tab', 'Artificial intelligence', 'grcmanager'),
+            PciTra::class                               => _x('tab', 'PCI DSS analyses', 'grcmanager'),
+            // Noms propres, identiques dans toutes les langues.
+            Nist80053Register::class                    => 'NIST 800-53',
+            CmmcRegister::class                         => 'CMMC',
         ];
     }
 }

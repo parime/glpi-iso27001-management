@@ -88,4 +88,16 @@ final class AuditSection extends AbstractSection
             CoverageRule::class => ['group' => $evidence],
         ];
     }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            AuditProgramme::class        => _x('tab', 'Programme', 'grcmanager'),
+            CertificationFinding::class  => _x('tab', 'Past findings', 'grcmanager'),
+            CertificationSampling::class => _x('tab', 'Certification plan', 'grcmanager'),
+            EvidencePack::class          => _x('tab', 'Evidence pack', 'grcmanager'),
+            CoverageRule::class          => _x('tab', 'Coverage', 'grcmanager'),
+        ];
+    }
 }

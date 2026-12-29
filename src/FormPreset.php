@@ -22,8 +22,10 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use Dropdown;
 use Entity;
+use Group;
 use Session;
 use Supplier;
+use User;
 
 /**
  * Issue #1534 : valeurs d'un formulaire de création préremplies depuis l'URL. Un objet lié
@@ -68,11 +70,16 @@ final class FormPreset
             return 0;
         }
         $item = getItemForItemtype($itemtype);
-        if (!$item instanceof CommonDBTM || !$item->getFromDB($id) || !$item->canViewItem()) {
+        if (!$item instanceof CommonDBTM) {
             return 0;
         }
+        // can() applique aussi les restrictions des plugins (documents restreints), sauf pour les types que
+        // GLPI 12 protège par la ressaisie du mot de passe : voir isHidden().
+        $readable = $item instanceof User || $item instanceof Group
+            ? $item->getFromDB($id) && $item->canViewItem()
+            : $item->can($id, READ);
 
-        return $id;
+        return $readable ? $id : 0;
     }
 
     /**
@@ -102,7 +109,7 @@ final class FormPreset
      */
     public static function linkToSave(string $itemtype, int $posted, int $current): int
     {
-        if ($posted === $current || self::isHidden($itemtype, $current)) {
+        if (self::keepsLink($itemtype, $posted, $current)) {
             return $current;
         }
         if (!EntityPerimeter::hasSession()) {
@@ -110,6 +117,16 @@ final class FormPreset
         }
 
         return self::readableId($itemtype, $posted);
+    }
+
+    /**
+     * Le lien enregistré reste-t-il tel quel : la personne ne le change pas, ou ne peut pas lire l'objet ?
+     *
+     * @param class-string $itemtype
+     */
+    public static function keepsLink(string $itemtype, int $posted, int $current): bool
+    {
+        return $posted === $current || self::isHidden($itemtype, $current);
     }
 
     /**

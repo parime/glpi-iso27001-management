@@ -14,6 +14,8 @@
  #}
 {# Issue #377 : processus métier liés à un risque, voir
    GlpiPlugin\\Grcmanager\\BusinessProcessRisk::displayTabContentForItem(). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 {% if processes is empty %}
   <p class="text-muted">{{ __('No business process you can see is linked to this risk.', 'grcmanager') }}</p>
 {% else %}

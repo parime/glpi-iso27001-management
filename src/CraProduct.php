@@ -156,7 +156,10 @@ class CraProduct extends CraProductBase
                 continue;
             }
             $input[$field] = max(0, (int) $input[$field]);
-            if ($input[$field] > 0 && !self::canSeeLinkedItem($itemtype, $input[$field])) {
+            $current = $isAdd ? 0 : (int) ($this->fields[$field] ?? 0);
+            if (self::keepsLink($itemtype, $input[$field], $current)) {
+                $input[$field] = $current;
+            } elseif ($input[$field] > 0 && !self::canSeeLinkedItem($itemtype, $input[$field])) {
                 return self::refuse(__('A linked item cannot be found.', 'grcmanager'));
             }
         }
@@ -197,8 +200,8 @@ class CraProduct extends CraProductBase
         TemplateRenderer::getInstance()->display('@grcmanager/cra_product_form.html.twig', [
             'item'            => $this,
             'params'          => $options,
-            'show_software'   => (bool) Software::canView(),
-            'show_appliances' => (bool) Appliance::canView(),
+            'show_software'   => FormPreset::canChoose(Software::class, (int) ($this->fields['softwares_id'] ?? 0)),
+            'show_appliances' => FormPreset::canChoose(Appliance::class, (int) ($this->fields['appliances_id'] ?? 0)),
             'summary'         => $this->isNewItem() ? null : self::summaryOf($this->fields, $today),
             'evidence'        => $this->isNewItem() ? [] : self::evidenceLinks($this->fields, $today),
             'assess_url'      => $this->isNewItem() ? '' : self::assessUrl((int) $this->getID()),

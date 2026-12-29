@@ -1,0 +1,34 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Exigences d'un référentiel par thème, avec les mesures de l'Annexe A reliées. Variable : themes. #}
+{% for theme in themes %}
+  <details class="mb-2">
+    <summary class="fw-bold">{{ theme.name }}</summary>
+    <div class="table-responsive">
+      <table class="table table-sm table-vcenter mb-0">
+        <tbody>
+          {% for line in theme.lines %}
+            <tr>
+              <td class="text-nowrap"><code>{{ line.code }}</code></td>
+              <td>{{ line.title }}</td>
+              <td>{% for control in line.annex_a %}<span class="badge bg-azure-lt me-1">{{ control }}</span>{% endfor %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+{% endfor %}

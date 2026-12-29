@@ -447,8 +447,7 @@ class DataSubjectExecution extends CommonGLPI
         ) {
             $document = new Document();
             $hasDocument = (int) $row['documents_id'] > 0
-                && $document->getFromDB((int) $row['documents_id'])
-                && $document->canViewItem();
+                && $document->can((int) $row['documents_id'], READ);
             $rows[] = [
                 'date'          => Html::convDateTime((string) $row['date']),
                 'action'        => ($labels[(string) $row['action']] ?? (string) $row['action'])

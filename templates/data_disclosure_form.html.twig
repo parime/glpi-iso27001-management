@@ -60,9 +60,13 @@
       'add_field_html': hints.hint(__('A short description, without the names of the people concerned. If left empty, the recipient is used.', 'grcmanager')),
    }) }}
    {{ fields.dropdownArrayField('recipient_type', item.fields['recipient_type'] ?: 'other', recipient_types, __('Type of recipient', 'grcmanager')) }}
+   {% if show_supplier %}
    {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Supplier'), {
       'add_field_html': hints.hint(__('Only for the type "Supplier or partner".', 'grcmanager')),
    }) }}
+   {% elseif supplier_name %}
+      {{ fields.htmlField('', supplier_name|e, __('Supplier')) }}
+   {% endif %}
    {{ fields.dropdownArrayField(contact_fk, item.fields[contact_fk], contacts, _n('Official contact', 'Official contacts', 1, 'grcmanager'), {
       'add_field_html': hints.hint(__('Only for the type "Public authority". Taken from the register of official contacts.', 'grcmanager')),
    }) }}

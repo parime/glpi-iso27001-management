@@ -437,7 +437,11 @@ class ServerManagement extends CommonGLPI
         $username = mb_substr(trim((string) ($input['username'] ?? '')), 0, 255);
         $password = (string) ($input['password'] ?? '');
         $computerId = max(0, (int) ($input['computers_id'] ?? 0));
-        if (!self::validComputer($computerId)) {
+        $current = (int) ($existing['computers_id'] ?? 0);
+        if (FormPreset::isHidden(Computer::class, $current)) {
+            // Serveur enregistré que la personne ne peut pas lire : gardé.
+            $computerId = $current;
+        } elseif (!self::validComputer($computerId)) {
             return ['id' => 0, 'error' => 'invalid_computer'];
         }
         $changedTarget = $existing !== null
@@ -1170,6 +1174,7 @@ class ServerManagement extends CommonGLPI
                     'has_password'      => (string) ($row['password'] ?? '') !== '',
                     'allow_self_signed' => (int) $row['allow_self_signed'] === 1,
                     'computers_id'      => (int) $row['computers_id'],
+                    'computer_hidden'   => FormPreset::isHidden(Computer::class, (int) $row['computers_id']),
                 ];
             }
         }

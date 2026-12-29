@@ -1,0 +1,48 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1886 : fiche d'une mesure Swift CSCF. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {{ fields.smallTitle(__('Requirement', 'grcmanager'), 'ti ti-building-bank') }}
+   {% set header_html %}
+      <div><span class="fw-bold">{{ code }}</span> <span class="ms-2">{{ theme }}</span></div>
+      <div class="mt-1">{{ title }}</div>
+      {% if scope_label %}<div class="mt-1">{{ __('%1$s: %2$s')|format(__('Architecture', 'grcmanager'), scope_label) }}</div>{% endif %}
+      <div class="small mt-1">{{ include('@grcmanager/_swift_source.html.twig') }}</div>
+   {% endset %}
+   {{ fields.htmlField('', header_html, __('Requirement', 'grcmanager'), {'full_width': true}) }}
+   {% if not scope_label %}
+      <div class="col-12">
+         <div class="alert alert-warning">
+            {{ __('This entity is no longer followed for Swift. The record is kept in case it is chosen again.', 'grcmanager') }}
+         </div>
+      </div>
+   {% endif %}
+
+   {{ fields.smallTitle(__('Compliance', 'grcmanager'), 'ti ti-list-check') }}
+   <div class="col-12 mb-3">{{ include('@grcmanager/_swift_levels_check.html.twig', {check: levels_check}, with_context: false) }}</div>
+   {{ fields.dropdownArrayField('level', item.fields['level'], levels, __('Mandatory or advisory', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Some requirements change with the architecture type: correct it here if your copy of the CSCF says otherwise. The classification then has to be checked again.', 'grcmanager')),
+   }) }}
+   {{ include('@grcmanager/_themed_requirement_fields.html.twig') }}
+
+   {% set back_html %}<a class="text-decoration-underline" href="{{ register_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the Swift register', 'grcmanager') }}</a>{% endset %}
+   {{ fields.htmlField('', back_html, '', {'full_width': true}) }}
+{% endblock %}

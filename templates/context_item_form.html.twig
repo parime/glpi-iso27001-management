@@ -14,6 +14,7 @@
  #}
 {# Issue #608 : enjeu interne ou externe, ou partie intéressée (ISO 27001, articles 4.1 et 4.2). #}
 {% extends 'generic_show_form.html.twig' %}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
@@ -34,11 +35,15 @@
       {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Supplier in GLPI', 'grcmanager'), {
          'add_field_html': hints.hint(__('Optional: when the party is a supplier already recorded in GLPI.', 'grcmanager')),
       }) }}
+      {% elseif item.fields['suppliers_id'] > 0 %}
+         {{ hidden.field(__('Supplier in GLPI', 'grcmanager')) }}
       {% endif %}
       {% if show_group %}
       {{ fields.dropdownField('Group', 'groups_id', item.fields['groups_id'], __('Group in GLPI', 'grcmanager'), {
          'add_field_html': hints.hint(__('Optional: when the party is a team or a department recorded as a group.', 'grcmanager')),
       }) }}
+      {% elseif item.fields['groups_id'] > 0 %}
+         {{ hidden.field(__('Group in GLPI', 'grcmanager')) }}
       {% endif %}
       {{ fields.textareaField('expectations', item.fields['expectations'], __('Needs and expectations', 'grcmanager'), {
          'full_width': true,
@@ -79,6 +84,8 @@
          {{ fields.dropdownField('Group', 'groups_id_internal', item.fields['groups_id_internal'] ?? 0, __('Authorised internal group', 'grcmanager'), {
             'add_field_html': hints.hint(__('Optional: the team that can replace this person, e.g. the crisis team.', 'grcmanager')),
          }) }}
+         {% elseif item.fields['groups_id_internal']|default(0) > 0 %}
+            {{ hidden.field(__('Authorised internal group', 'grcmanager')) }}
          {% endif %}
          {{ fields.checkboxField('on_security_incident', item.fields['on_security_incident'] ?? 0, __('To contact for a security incident', 'grcmanager'), {
             'add_field_html': hints.hint(__('Shown in the "Official contacts" tab of every security incident.', 'grcmanager')),
