@@ -1,0 +1,839 @@
+{
+    "1-5.2": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.24"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "ID.IM-04"
+        ],
+        "modules": [
+            "incidents",
+            "playbooks"
+        ],
+        "evidence": [
+            "playbooks"
+        ],
+        "fr": "Se préparer avant l'incident : règles, plan, équipes, moyens et contacts déjà en place.",
+        "en": "Get ready before an incident: rules, plan, teams, resources and contacts already in place."
+    },
+    "2-4.2": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.24"
+        ],
+        "nis2": [
+            "20.1"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "GV.RR-02"
+        ],
+        "modules": [
+            "policies"
+        ],
+        "evidence": [],
+        "fr": "Associer à la politique les personnes qui la portent et celles qu'elle engage.",
+        "en": "Involve in the policy the people who back it and those it binds."
+    },
+    "2-4.3": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.1",
+            "A.5.24"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "ID.IM-04"
+        ],
+        "modules": [
+            "policies"
+        ],
+        "evidence": [],
+        "fr": "Écrire la politique de gestion des incidents : but, champ, rôles, règles pour signaler.",
+        "en": "Write the incident management policy: purpose, scope, roles, rules for reporting."
+    },
+    "2-5.1": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.1"
+        ],
+        "nis2": [
+            "21.2.a"
+        ],
+        "dora": [],
+        "nist_csf": [],
+        "modules": [
+            "policies"
+        ],
+        "evidence": [],
+        "fr": "Revoir les autres politiques de sécurité pour qu'elles tiennent compte des incidents.",
+        "en": "Review the other security policies so that they take incidents into account."
+    },
+    "2-5.2": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.1"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [],
+        "modules": [
+            "policies"
+        ],
+        "evidence": [],
+        "fr": "Faire renvoyer les documents les uns aux autres, sans règle contradictoire.",
+        "en": "Make the documents refer to each other, without contradictory rules."
+    },
+    "2-6.2": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.24"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "ID.IM-04"
+        ],
+        "modules": [],
+        "evidence": [],
+        "fr": "Bâtir le plan avec les services concernés et obtenir leur accord.",
+        "en": "Build the plan with the departments concerned and get their agreement."
+    },
+    "2-6.3": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.24"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [
+            "GV.RR-02"
+        ],
+        "modules": [],
+        "evidence": [],
+        "fr": "Savoir qui applique le plan et qui doit en être informé.",
+        "en": "Know who applies the plan and who must be told about it."
+    },
+    "2-6.4": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.24",
+            "A.5.26"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "ID.IM-04"
+        ],
+        "modules": [
+            "incidents",
+            "playbooks"
+        ],
+        "evidence": [],
+        "fr": "Décrire dans le plan le déroulement complet, du signalement à la clôture, et qui décide à chaque étape.",
+        "en": "Describe the whole course of action in the plan, from the report to the closure, and who decides at each step."
+    },
+    "2-6.7": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.26",
+            "A.5.37"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "ID.IM-04"
+        ],
+        "modules": [
+            "playbooks"
+        ],
+        "evidence": [
+            "playbooks"
+        ],
+        "fr": "Tenir des modes opératoires prêts à l'emploi pour les types d'incidents les plus probables.",
+        "en": "Keep ready-to-use operating procedures for the most likely types of incidents."
+    },
+    "2-6.8": {
+        "group": "plan",
+        "annex_a": [
+            "A.6.8"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [],
+        "modules": [],
+        "evidence": [],
+        "fr": "Donner confiance à ceux qui signalent : anonymat possible, pas de reproche pour une alerte de bonne foi.",
+        "en": "Give people who report confidence: anonymity where possible, no blame for an alert in good faith."
+    },
+    "2-6.9": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.12",
+            "A.5.28"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [],
+        "fr": "Protéger les informations sensibles manipulées pendant un incident et limiter qui les voit.",
+        "en": "Protect the sensitive information handled during an incident and limit who sees it."
+    },
+    "2-7.2.1": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.2",
+            "A.5.24"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "GV.RR-02"
+        ],
+        "modules": [],
+        "evidence": [],
+        "fr": "Choisir comment l'équipe qui pilote les incidents est organisée et à qui elle rend compte.",
+        "en": "Choose how the team that steers incidents is organised and who it reports to."
+    },
+    "2-7.2.2": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.2",
+            "A.5.24"
+        ],
+        "nis2": [],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "GV.RR-02"
+        ],
+        "modules": [],
+        "evidence": [],
+        "fr": "Nommer les membres de l'équipe de pilotage et dire ce que chacun peut décider.",
+        "en": "Name the members of the steering team and state what each of them can decide."
+    },
+    "2-7.3.1": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.2",
+            "A.5.24"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "GV.RR-02"
+        ],
+        "modules": [],
+        "evidence": [],
+        "fr": "Organiser l'équipe d'intervention : interne, partagée ou confiée à un prestataire, horaires couverts.",
+        "en": "Organise the response team: internal, shared or entrusted to a provider, hours covered."
+    },
+    "2-7.3.2": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.2",
+            "A.5.24"
+        ],
+        "nis2": [],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "GV.RR-02"
+        ],
+        "modules": [],
+        "evidence": [],
+        "fr": "Répartir les rôles d'intervention : coordination, analyse, remise en service, relations extérieures.",
+        "en": "Share out the response roles: coordination, analysis, restoration, outside relations."
+    },
+    "2-7.3.3": {
+        "group": "plan",
+        "annex_a": [
+            "A.6.3"
+        ],
+        "nis2": [
+            "21.2.g"
+        ],
+        "dora": [],
+        "nist_csf": [
+            "PR.AT-02"
+        ],
+        "modules": [
+            "trainings"
+        ],
+        "evidence": [],
+        "fr": "Vérifier les compétences des intervenants et prévoir ce qui manque.",
+        "en": "Check the skills of the responders and plan for what is missing."
+    },
+    "2-8.2": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.24"
+        ],
+        "nis2": [],
+        "dora": [
+            "14"
+        ],
+        "nist_csf": [
+            "RS.CO-02"
+        ],
+        "modules": [],
+        "evidence": [],
+        "fr": "Fixer qui prévenir en interne et quand : direction, juridique, communication, ressources humaines.",
+        "en": "Set who to warn internally and when: management, legal, communication, human resources."
+    },
+    "2-8.3": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.5",
+            "A.5.6"
+        ],
+        "nis2": [
+            "23.4.a"
+        ],
+        "dora": [
+            "19"
+        ],
+        "nist_csf": [
+            "RS.CO-02",
+            "GV.SC-08"
+        ],
+        "modules": [
+            "contacts"
+        ],
+        "evidence": [
+            "contacts"
+        ],
+        "fr": "Tenir à jour les contacts extérieurs : autorités, police, CERT, assureur, prestataires.",
+        "en": "Keep outside contacts up to date: authorities, police, CERT, insurer, providers."
+    },
+    "2-9.2": {
+        "group": "plan",
+        "annex_a": [
+            "A.8.15",
+            "A.8.16"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "10"
+        ],
+        "nist_csf": [
+            "DE.CM-09"
+        ],
+        "modules": [],
+        "evidence": [],
+        "fr": "Disposer des outils pour détecter, analyser, isoler et conserver les traces.",
+        "en": "Have the tools to detect, analyse, isolate and keep traces."
+    },
+    "2-9.3": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.24"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [],
+        "modules": [],
+        "evidence": [],
+        "fr": "Prévoir l'appui non technique : juridique, communication, logistique, budget d'urgence.",
+        "en": "Plan the non-technical support: legal, communication, logistics, emergency budget."
+    },
+    "2-10": {
+        "group": "plan",
+        "annex_a": [
+            "A.6.3",
+            "A.6.8"
+        ],
+        "nis2": [
+            "21.2.g"
+        ],
+        "dora": [
+            "13"
+        ],
+        "nist_csf": [
+            "PR.AT-01",
+            "PR.AT-02"
+        ],
+        "modules": [
+            "trainings"
+        ],
+        "evidence": [],
+        "fr": "Apprendre à tout le personnel à reconnaître et signaler un incident, et former les intervenants.",
+        "en": "Teach all staff to recognise and report an incident, and train the responders."
+    },
+    "2-11.2": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.24",
+            "A.5.30"
+        ],
+        "nis2": [
+            "21.2.c"
+        ],
+        "dora": [
+            "24"
+        ],
+        "nist_csf": [
+            "ID.IM-02"
+        ],
+        "modules": [
+            "exercises"
+        ],
+        "evidence": [
+            "exercises"
+        ],
+        "fr": "S'exercer : choisir un but et un périmètre, jouer un scénario, noter ce qui a coincé.",
+        "en": "Practise: choose a purpose and a scope, play a scenario, write down what went wrong."
+    },
+    "2-11.3": {
+        "group": "plan",
+        "annex_a": [
+            "A.5.24"
+        ],
+        "nis2": [
+            "21.2.f"
+        ],
+        "dora": [
+            "13"
+        ],
+        "nist_csf": [
+            "ID.IM-01"
+        ],
+        "modules": [
+            "reviews"
+        ],
+        "evidence": [
+            "qualification",
+            "response"
+        ],
+        "fr": "Suivre quelques indicateurs de la capacité de réponse et les présenter à la direction.",
+        "en": "Follow a few indicators of the response capability and present them to management."
+    },
+    "1-5.3": {
+        "group": "detect",
+        "annex_a": [
+            "A.6.8",
+            "A.8.15",
+            "A.8.16"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "10"
+        ],
+        "nist_csf": [
+            "DE.CM-09",
+            "DE.AE-06"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [
+            "reporting"
+        ],
+        "fr": "Repérer les événements anormaux et les signaler vite, quel que soit le canal.",
+        "en": "Spot abnormal events and report them fast, whatever the channel."
+    },
+    "1-4.7.2": {
+        "group": "detect",
+        "annex_a": [
+            "A.6.8"
+        ],
+        "nis2": [],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "RS.MA-02"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [
+            "reporting"
+        ],
+        "fr": "Garder une trace écrite de chaque signalement : qui, quand, quoi, par quel canal.",
+        "en": "Keep a written record of each report: who, when, what, through which channel."
+    },
+    "2-6.6": {
+        "group": "detect",
+        "annex_a": [
+            "A.6.8"
+        ],
+        "nis2": [],
+        "dora": [],
+        "nist_csf": [
+            "RS.MA-02"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [],
+        "fr": "Proposer un formulaire simple pour signaler, le même pour tous.",
+        "en": "Offer a simple form for reporting, the same for everyone."
+    },
+    "1-5.4": {
+        "group": "assess",
+        "annex_a": [
+            "A.5.25"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "18"
+        ],
+        "nist_csf": [
+            "DE.AE-08",
+            "RS.MA-02",
+            "RS.MA-03"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [
+            "qualification"
+        ],
+        "fr": "Décider vite si l'événement est un incident, puis fixer sa gravité et qui le traite.",
+        "en": "Decide fast whether the event is an incident, then set its severity and who handles it."
+    },
+    "2-6.5": {
+        "group": "assess",
+        "annex_a": [
+            "A.5.25"
+        ],
+        "nis2": [],
+        "dora": [
+            "18"
+        ],
+        "nist_csf": [
+            "RS.MA-03"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [],
+        "fr": "Classer les incidents avec la même échelle de types et de gravité pour tous.",
+        "en": "Classify incidents with the same scale of types and severity for everyone."
+    },
+    "1-4.7.5": {
+        "group": "assess",
+        "annex_a": [
+            "A.5.24",
+            "A.5.27"
+        ],
+        "nis2": [],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "RS.MA-02"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [
+            "reporting"
+        ],
+        "fr": "Tenir un registre unique des incidents pour suivre leur état et comparer dans le temps.",
+        "en": "Keep a single register of incidents to follow their status and compare over time."
+    },
+    "1-5.5": {
+        "group": "respond",
+        "annex_a": [
+            "A.5.26",
+            "A.5.28",
+            "A.5.29"
+        ],
+        "nis2": [
+            "21.2.b"
+        ],
+        "dora": [
+            "11",
+            "17"
+        ],
+        "nist_csf": [
+            "RS.MA-01",
+            "RS.MI-01",
+            "RS.MI-02",
+            "RC.RP-01"
+        ],
+        "modules": [
+            "incidents",
+            "playbooks"
+        ],
+        "evidence": [
+            "response"
+        ],
+        "fr": "Contenir, supprimer la cause, remettre en service, en gardant les preuves utiles.",
+        "en": "Contain, remove the cause, restore the service, while keeping useful evidence."
+    },
+    "1-4.6": {
+        "group": "respond",
+        "annex_a": [
+            "A.5.5",
+            "A.5.26"
+        ],
+        "nis2": [
+            "23.4.a",
+            "23.4.b",
+            "23.4.d"
+        ],
+        "dora": [
+            "14",
+            "19"
+        ],
+        "nist_csf": [
+            "RS.CO-02",
+            "RS.CO-03"
+        ],
+        "modules": [
+            "incidents",
+            "contacts"
+        ],
+        "evidence": [
+            "notifications"
+        ],
+        "fr": "Prévenir les bonnes personnes dans les délais : équipes, clients, autorités.",
+        "en": "Warn the right people in time: teams, customers, authorities."
+    },
+    "1-4.7.3": {
+        "group": "respond",
+        "annex_a": [
+            "A.5.26",
+            "A.5.28"
+        ],
+        "nis2": [],
+        "dora": [
+            "17"
+        ],
+        "nist_csf": [
+            "RS.AN-06"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [
+            "action_log"
+        ],
+        "fr": "Noter au fil de l'eau les actions menées, leur heure et leur auteur.",
+        "en": "Write down the actions as they happen, with their time and author."
+    },
+    "1-4.7.4": {
+        "group": "respond",
+        "annex_a": [
+            "A.5.26",
+            "A.5.27"
+        ],
+        "nis2": [
+            "23.4.d"
+        ],
+        "dora": [
+            "19"
+        ],
+        "nist_csf": [
+            "RC.RP-06"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [
+            "lessons"
+        ],
+        "fr": "Rédiger un compte rendu de chaque incident important : faits, effets, cause, suites.",
+        "en": "Write a report for each significant incident: facts, effects, cause, follow-up."
+    },
+    "1-5.6": {
+        "group": "learn",
+        "annex_a": [
+            "A.5.27"
+        ],
+        "nis2": [
+            "21.2.f"
+        ],
+        "dora": [
+            "13"
+        ],
+        "nist_csf": [
+            "ID.IM-03"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [
+            "lessons"
+        ],
+        "fr": "Revenir sur chaque incident clos et en tirer des leçons écrites.",
+        "en": "Look back at each closed incident and draw written lessons from it."
+    },
+    "2-12.2": {
+        "group": "learn",
+        "annex_a": [
+            "A.5.27"
+        ],
+        "nis2": [
+            "21.2.f"
+        ],
+        "dora": [
+            "13"
+        ],
+        "nist_csf": [
+            "ID.IM-03"
+        ],
+        "modules": [
+            "incidents"
+        ],
+        "evidence": [
+            "lessons"
+        ],
+        "fr": "Chercher ce qui revient d'un incident à l'autre pour trouver où progresser.",
+        "en": "Look for what recurs from one incident to the next to find where to improve."
+    },
+    "2-12.3": {
+        "group": "learn",
+        "annex_a": [
+            "A.5.24",
+            "A.5.27"
+        ],
+        "nis2": [],
+        "dora": [
+            "13"
+        ],
+        "nist_csf": [
+            "ID.IM-04"
+        ],
+        "modules": [
+            "playbooks",
+            "nonconformities"
+        ],
+        "evidence": [
+            "improvements"
+        ],
+        "fr": "Corriger le plan et les modes opératoires après un incident ou un exercice.",
+        "en": "Correct the plan and the operating procedures after an incident or an exercise."
+    },
+    "2-12.4": {
+        "group": "learn",
+        "annex_a": [
+            "A.5.27"
+        ],
+        "nis2": [],
+        "dora": [
+            "13"
+        ],
+        "nist_csf": [
+            "ID.IM-01"
+        ],
+        "modules": [
+            "reviews"
+        ],
+        "evidence": [
+            "qualification",
+            "response"
+        ],
+        "fr": "Faire le point sur l'équipe elle-même : charge, délais tenus, moyens manquants.",
+        "en": "Take stock of the team itself: workload, deadlines met, missing resources."
+    },
+    "2-12.5": {
+        "group": "learn",
+        "annex_a": [
+            "A.5.27"
+        ],
+        "nis2": [
+            "21.2.f"
+        ],
+        "dora": [
+            "13"
+        ],
+        "nist_csf": [
+            "ID.IM-03"
+        ],
+        "modules": [
+            "nonconformities"
+        ],
+        "evidence": [
+            "improvements"
+        ],
+        "fr": "Renforcer les mesures de sécurité que l'incident a prises en défaut.",
+        "en": "Strengthen the security controls the incident got past."
+    },
+    "2-12.6": {
+        "group": "learn",
+        "annex_a": [
+            "A.5.27"
+        ],
+        "nis2": [
+            "21.2.a"
+        ],
+        "dora": [
+            "13"
+        ],
+        "nist_csf": [
+            "ID.IM-01"
+        ],
+        "modules": [
+            "risks",
+            "reviews"
+        ],
+        "evidence": [],
+        "fr": "Revoir l'appréciation des risques et informer la revue de direction.",
+        "en": "Review the risk assessment and inform the management review."
+    },
+    "2-12.7": {
+        "group": "learn",
+        "annex_a": [
+            "A.5.6",
+            "A.5.27"
+        ],
+        "nis2": [],
+        "dora": [
+            "45"
+        ],
+        "nist_csf": [
+            "RC.RP-06"
+        ],
+        "modules": [
+            "trainings"
+        ],
+        "evidence": [],
+        "fr": "Partager les autres leçons utiles : sensibilisation, contrats, échanges avec les pairs.",
+        "en": "Share the other useful lessons: awareness, contracts, exchanges with peers."
+    }
+}

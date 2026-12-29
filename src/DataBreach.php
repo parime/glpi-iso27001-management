@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataBreachRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Privacy\ProcessingActivityRules;
 use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
+use GlpiPlugin\Grcmanager\Traits\LinkedProcessingActivitiesTrait;
 use Html;
 use Log;
 use PluginGrcmanagerSecurityIncident;
@@ -47,6 +48,7 @@ class DataBreach extends DataBreachBase
 {
     // Issue #1531 : proposé seulement quand la norme RGPD est active.
     use GdprScopedTrait;
+    use LinkedProcessingActivitiesTrait;
 
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
 
@@ -446,118 +448,6 @@ class DataBreach extends DataBreachBase
     }
 
     /**
-     * @return list<int>
-     */
-    public static function getActivityIds(int $breachId): array
-    {
-        global $DB;
-
-        if ($breachId <= 0) {
-            return [];
-        }
-        $ids = [];
-        foreach (
-            $DB->request([
-                'SELECT' => 'plugin_grcmanager_processingactivities_id',
-                'FROM'   => self::ACTIVITIES_TABLE,
-                'WHERE'  => ['plugin_grcmanager_databreaches_id' => $breachId],
-            ]) as $row
-        ) {
-            $ids[] = (int) $row['plugin_grcmanager_processingactivities_id'];
-        }
-
-        return $ids;
-    }
-
-    /**
-     * Traitements liés que l'utilisateur peut lire (nom et lien), et le nombre des autres.
-     *
-     * @return array{visible: list<array{id: int, name: string, url: string}>, hidden: int}
-     */
-    public static function getVisibleActivities(int $breachId): array
-    {
-        $visible = [];
-        $hidden = 0;
-        foreach (self::getActivityIds($breachId) as $activityId) {
-            $activity = new ProcessingActivity();
-            if (!$activity->getFromDB($activityId)) {
-                continue;
-            }
-            if (!$activity->can($activityId, READ)) {
-                $hidden++;
-                continue;
-            }
-            $visible[] = [
-                'id'   => $activityId,
-                'name' => (string) $activity->fields['name'],
-                'url'  => ProcessingActivity::getFormURLWithID($activityId),
-            ];
-        }
-
-        return ['visible' => $visible, 'hidden' => $hidden];
-    }
-
-    /**
-     * Fiches du registre des traitements que la personne peut lire (hors corbeille).
-     *
-     * @return array<int, string>
-     */
-    private static function activityChoices(): array
-    {
-        global $DB;
-
-        $table = ProcessingActivity::getTable();
-        $choices = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['id', 'name'],
-                'FROM'   => $table,
-                'WHERE'  => ['is_deleted' => 0] + getEntitiesRestrictCriteria($table, '', '', true),
-                'ORDER'  => 'name',
-            ]) as $row
-        ) {
-            $choices[(int) $row['id']] = (string) $row['name'];
-        }
-
-        return $choices;
-    }
-
-    /**
-     * Le formulaire envoie le marqueur des listes : seule cette saisie remplace les traitements liés.
-     * Seules les fiches lisibles sont ajoutées ou retirées ; les liens vers des fiches invisibles pour
-     * la personne restent en place.
-     */
-    private function syncActivitiesFromInput(): void
-    {
-        global $DB;
-
-        if (!isset($this->input[self::LISTS_MARKER]) && !isset($this->input[self::ACTIVITIES_FIELD])) {
-            return;
-        }
-        $breachId = (int) $this->getID();
-        $wanted = array_values(array_unique(array_map('intval', (array) ($this->input[self::ACTIVITIES_FIELD] ?? []))));
-        $existing = self::getActivityIds($breachId);
-        $readable = static fn (int $id): bool => $id > 0 && (new ProcessingActivity())->can($id, READ);
-        foreach (array_diff($existing, $wanted) as $activityId) {
-            if ($readable($activityId)) {
-                $DB->delete(self::ACTIVITIES_TABLE, [
-                    'plugin_grcmanager_databreaches_id'         => $breachId,
-                    'plugin_grcmanager_processingactivities_id' => $activityId,
-                ]);
-            }
-        }
-        foreach (array_diff($wanted, $existing) as $activityId) {
-            if ($readable($activityId)) {
-                $DB->insert(self::ACTIVITIES_TABLE, [
-                    'plugin_grcmanager_databreaches_id'         => $breachId,
-                    'plugin_grcmanager_processingactivities_id' => $activityId,
-                    'date_creation'                             => date('Y-m-d H:i:s'),
-                ]);
-            }
-        }
-    }
-
-    /**
      * Hooks::ITEM_PURGE : un incident supprimé définitivement ne laisse pas de lien mort ; la fiche du
      * registre reste (l'article 33.5 en impose la conservation).
      */
@@ -567,18 +457,6 @@ class DataBreach extends DataBreachBase
 
         if ($item instanceof PluginGrcmanagerSecurityIncident && $DB->tableExists(self::getTable())) {
             $DB->update(self::getTable(), [self::INCIDENT_FK => 0], [self::INCIDENT_FK => (int) $item->getID()]);
-        }
-    }
-
-    /**
-     * Fiche du registre des traitements supprimée définitivement : plus citée par les violations.
-     */
-    public static function forgetActivity(int $activityId): void
-    {
-        global $DB;
-
-        if ($DB->tableExists(self::ACTIVITIES_TABLE)) {
-            $DB->delete(self::ACTIVITIES_TABLE, ['plugin_grcmanager_processingactivities_id' => $activityId]);
         }
     }
 

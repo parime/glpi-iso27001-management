@@ -97,16 +97,20 @@
                'add_field_html': hints.hint(__('Under evaluation while the security team studies it; refused applications are shown to users as not to be used.', 'grcmanager')),
             }) }}
             {{ fields.dropdownArrayField('hosting', sheet.hosting|default(''), {'': __('Not specified', 'grcmanager')}|merge(hostings), __('Hosting', 'grcmanager'), {'rand': 'grcappokhosting'}) }}
+            {% if can_supplier %}
             {{ fields.dropdownField('Supplier', 'suppliers_id', sheet.suppliers_id|default(0), __('Supplier'), {
                'entity': entities_id,
                'rand': 'grcappoksupplier',
                'add_field_html': hints.hint(__('Supplier of GLPI (Management > Suppliers): its overall risk is assessed in the supplier risk register.', 'grcmanager')),
             }) }}
+            {% endif %}
+            {% if can_software %}
             {{ fields.dropdownField('Software', 'softwares_id', sheet.softwares_id|default(0), __('Software', 'grcmanager'), {
                'entity': entities_id,
                'rand': 'grcappoksoftware',
                'add_field_html': hints.hint(__('Software of the GLPI inventory that corresponds to this application: used to find where it is installed.', 'grcmanager')),
             }) }}
+            {% endif %}
             {{ fields.dropdownField('User', 'users_id_owner', sheet.users_id_owner|default(0), __('Application owner', 'grcmanager'), {
                'right': 'all',
                'entity': entities_id,

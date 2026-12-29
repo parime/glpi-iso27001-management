@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use Html;
 use Session;
+use Supplier;
 
 /**
  * Issue #772 : audits de certification. Un audit (Audit) est interne ou mené par l'organisme de
@@ -214,9 +215,7 @@ class CertificationFinding extends CommonGLPI
                 'url'       => Audit::getFormURLWithID((int) $row['id']),
                 'type'      => (string) $row['audit_type'],
                 'type_label' => self::getAuditTypes()[Rules::normalizeAuditType((string) $row['audit_type'])],
-                'body'      => (int) $row['suppliers_id'] > 0
-                    ? (string) Dropdown::getDropdownName('glpi_suppliers', (int) $row['suppliers_id'])
-                    : '',
+                'body'      => FormPreset::linkName(Supplier::class, (int) $row['suppliers_id']),
                 'lead_auditor' => (string) $row['lead_auditor'],
                 'standard'  => (string) $row['certification_standard'],
                 'date'      => (string) Html::convDate($row['actual_date'] ?: $row['planned_date']),

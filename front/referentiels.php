@@ -27,8 +27,11 @@ use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudConfig;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
@@ -226,9 +229,13 @@ $iso20000Period = \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000EvidenceRules::pe
 $moduleClasses = [
     'processing' => ProcessingActivity::class,
     'dpia'       => Dpia::class,
+    // Issue #1889 : évaluations d'impact des systèmes d'IA (AI Act art. 27, ISO/IEC 42001 A.5).
+    'aiimpact'   => \GlpiPlugin\Grcmanager\AiSystemImpact::class,
     'requests'   => DataSubjectRequest::class,
     'incidents'  => PluginGrcmanagerSecurityIncident::class,
     'suppliers'  => SupplierRisk::class,
+    // Issue #1899 : communications de données à des tiers et aux autorités.
+    'disclosures' => \GlpiPlugin\Grcmanager\DataDisclosure::class,
     'risks'      => Risk::class,
     'exercises'  => CrisisExercise::class,
     'audits'     => Audit::class,
@@ -243,6 +250,16 @@ $moduleClasses = [
     'accessreviews'    => AccessReview::class,
     'policies'         => Policy::class,
     'trainings'        => Training::class,
+    // Issue #1825 : usages d'IA repérés sur le parc (AI Act art. 26, ISO/IEC 42001 A.4).
+    'aitools'          => \GlpiPlugin\Grcmanager\AiToolUsage::class,
+    // Issue #1892 : modèles et jeux de données des systèmes d'IA (ISO/IEC 42001 A.4, A.6 et A.7).
+    'aimodels'         => \GlpiPlugin\Grcmanager\AiModel::class,
+    'aidatasets'       => \GlpiPlugin\Grcmanager\AiDataset::class,
+    // Issue #1891 : formation des utilisateurs des systèmes d'IA (AI Act art. 4, ISO/IEC 42001 A.4).
+    'ailiteracy'       => \GlpiPlugin\Grcmanager\AiSystemLiteracy::class,
+    // Issue #1878 : registre des systèmes d'IA et grille de leurs risques (ISO/IEC 23894).
+    'aisystems'        => \GlpiPlugin\Grcmanager\AiSystem::class,
+    'aisystemrisks'    => \GlpiPlugin\Grcmanager\AiSystemRisk::class,
 ];
 /**
  * @param list<string> $keys
@@ -266,7 +283,8 @@ $moduleLinks = static function (array $keys) use ($moduleClasses): array {
  *
  * @param array<int|string, array{fr: string, en: string}> $groups
  * @param array<int|string, array{fr: string, en: string, annex_a: list<string>, modules: list<string>,
- *     points?: array<string, string>}> $items Issue #617 : `points`, point du texte par mesure de l'Annexe A
+ *     points?: array<string, string>, flag?: string}> $items Issue #617 : `points`, point du texte par mesure
+ *     de l'Annexe A ; issue #1813 : `flag`, repère affiché à côté du code
  * @return list<array{code: string, title: string, open: bool, rows: list<array<string, mixed>>}>
  */
 $isoGroups = static function (
@@ -300,6 +318,7 @@ $isoGroups = static function (
                 'text'     => CatalogLanguage::pick($item),
                 'controls' => $controls,
                 'modules'  => $moduleLinks($item['modules']),
+                'flag'     => (string) ($item['flag'] ?? ''),
             ];
         }
         $result[] = [
@@ -333,6 +352,26 @@ foreach (AiActCatalogDefaults::ARTICLES as $number => $article) {
 $hdsItems = [];
 foreach (HdsCatalogDefaults::REQUIREMENTS as $code => $requirement) {
     $hdsItems[HdsCatalogDefaults::label($code)] = $requirement;
+}
+
+// Issue #1813 : SecNumCloud, sections du prestataire ou points de contrôle du client (perspective de la
+// configuration) ; le client voit aussi les lettres du texte qui fondent chaque point, et les exigences
+// de protection vis-à-vis du droit extra-européen sont repérées.
+$secNumCloudPerspective = SecNumCloudConfig::perspective();
+$secNumCloudItems = [];
+foreach (SecNumCloudCatalogDefaults::entries($secNumCloudPerspective) as $code => $entry) {
+    $language = CatalogLanguage::resolve($entry);
+    $text = CatalogLanguage::pick($entry, '', $language);
+    if (($entry['basis'] ?? []) !== []) {
+        $text .= ' ' . sprintf(__('Basis: %s.', 'grcmanager'), implode(', ', $entry['basis']));
+    }
+    $secNumCloudItems[$code] = [
+        'chapter' => $entry['chapter'],
+        $language => $text,
+        'annex_a' => $entry['annex_a'],
+        'modules' => $entry['modules'],
+        'flag'    => !empty($entry['extra_eu']) ? __('Non-European laws', 'grcmanager') : '',
+    ];
 }
 
 // Issue #878 : MonServiceSécurisé, un thème par ligne, objet résumé suivi des identifiants de ses mesures.
@@ -429,6 +468,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     'nis2'         => $isEnabled(FrameworkSelection::NIS2) ? $nis2 : [],
     'nis2_source'  => Nis2CatalogDefaults::SOURCE_URL,
     'dora'         => $isEnabled(FrameworkSelection::DORA) ? $dora : [],
+    // Issue #1893 : preuves calculées des articles 24 à 27, selon les droits de la personne.
+    'dora_testing' => $isEnabled(FrameworkSelection::DORA)
+        ? \GlpiPlugin\Grcmanager\DoraTestingOverview::regulationEvidence() : null,
     'dora_source'  => DoraCatalogDefaults::SOURCE_URL,
     'iso27701'        => $isEnabled(FrameworkSelection::ISO27701) ? $isoGroups(
         Iso27701CatalogDefaults::TABLES,
@@ -468,11 +510,21 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         true,
         '8.6'
     ) : [],
+    // Issue #1877 : ISO/IEC 27035, points par phase et registre de l'entité.
+    'iso27035'          => $isEnabled(FrameworkSelection::ISO27035)
+        ? \GlpiPlugin\Grcmanager\Iso27035Requirement::referentialCard() : null,
     'iso20000_source'   => Iso20000CatalogDefaults::SOURCE_URL,
     'iso20000_evidence' => $isEnabled(FrameworkSelection::ISO20000)
         ? \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000GlpiEvidence::compute($iso20000Period) : [],
     'iso20000_period'   => $iso20000Period,
+    // Issue #1876 : ISO/IEC 27036, points par thème et registre de l'entité.
+    'iso27036'          => $isEnabled(FrameworkSelection::ISO27036)
+        ? \GlpiPlugin\Grcmanager\Iso27036Register::referentialCard() : null,
     'iso20000_periods'  => \GlpiPlugin\Grcmanager\Services\Itsm\Iso20000EvidenceRules::PERIODS,
+    // Issue #1900 : disponibilité et capacité des services ; null sans le droit de lire les applications.
+    'service_assurance' => \GlpiPlugin\Grcmanager\ServiceAssurance::canView()
+        ? \GlpiPlugin\Grcmanager\ServiceAssuranceReport::overview() : null,
+    'appliances_url'    => Appliance::getSearchURL(),
     'iso42001'        => $isEnabled(FrameworkSelection::ISO42001) ? $isoGroups(
         Iso42001CatalogDefaults::THEMES,
         Iso42001CatalogDefaults::OBJECTIVES,
@@ -480,6 +532,15 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         false
     ) : [],
     'iso42001_source' => Iso42001CatalogDefaults::SOURCE_URL,
+    // Issue #1878 : ISO/IEC 23894, démarche de gestion des risques liés à l'IA.
+    'iso23894'        => $isEnabled(FrameworkSelection::ISO23894) ? $isoGroups(
+        Iso23894CatalogDefaults::THEMES,
+        Iso23894CatalogDefaults::OBJECTIVES,
+        'theme',
+        false,
+        'process'
+    ) : [],
+    'iso23894_source' => Iso23894CatalogDefaults::SOURCE_URL,
     'pci_dss'         => $isEnabled(FrameworkSelection::PCI_DSS) ? $isoGroups(
         PciDssCatalogDefaults::GOALS,
         PciDssCatalogDefaults::REQUIREMENTS,
@@ -487,6 +548,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         false
     ) : [],
     'pci_dss_source'  => PciDssCatalogDefaults::SOURCE_URL,
+    // Issue #1903 : couverture des analyses de risque ciblées (exigence 12.3.1).
+    'pci_tra'         => \GlpiPlugin\Grcmanager\PciTra::canView()
+        ? \GlpiPlugin\Grcmanager\PciTra::referentialCard() : null,
     'soc2'            => $isEnabled(FrameworkSelection::SOC2) ? $isoGroups(
         Soc2CatalogDefaults::CATEGORIES,
         Soc2CatalogDefaults::CRITERIA,
@@ -511,6 +575,16 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
         'smsi'
     ) : [],
     'hds_source'      => HdsCatalogDefaults::SOURCE_URL,
+    'secnumcloud'     => $isEnabled(FrameworkSelection::SECNUMCLOUD) ? $isoGroups(
+        SecNumCloudCatalogDefaults::chapters($secNumCloudPerspective),
+        $secNumCloudItems,
+        'chapter',
+        $secNumCloudPerspective === SecNumCloudCatalogDefaults::PERSPECTIVE_PROVIDER,
+        $secNumCloudPerspective === SecNumCloudCatalogDefaults::PERSPECTIVE_PROVIDER ? '19' : 'qualification'
+    ) : [],
+    'secnumcloud_source'   => SecNumCloudCatalogDefaults::SOURCE_URL,
+    'secnumcloud_customer' => $secNumCloudPerspective === SecNumCloudCatalogDefaults::PERSPECTIVE_CUSTOMER,
+    'secnumcloud_config_url' => \GlpiPlugin\Grcmanager\Config\ConfigTabs::anchorUrl('grc-secnumcloud-config'),
     // Issue #878 : catalogues facultatifs MonServiceSécurisé, ETSI EN 319 401 et SCF.
     'mss'             => $isEnabled(FrameworkSelection::MSS) ? $isoGroups(
         MonServiceSecuriseCatalogDefaults::CATEGORIES,
@@ -559,9 +633,33 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1255 : NIS2 Portugal (DL n.º 125/2025), déclinaison Portugal de NIS2, et son registre.
     'dl125'           => $isEnabled(FrameworkSelection::DL125_PT)
         ? \GlpiPlugin\Grcmanager\Dl125Requirement::referentialCard() : null,
+    // Issue #1871 : exigences IEC 62443 et registre par entité.
+    'iec62443'        => $isEnabled(FrameworkSelection::IEC62443)
+        ? \GlpiPlugin\Grcmanager\Iec62443Requirement::referentialCard() : null,
+    // Issue #1872 : critères BSI C5 et registre par entité.
+    'c5'              => $isEnabled(FrameworkSelection::BSI_C5)
+        ? \GlpiPlugin\Grcmanager\C5Requirement::referentialCard() : null,
+    // Issue #1874 : mesures ENS (Espagne) et registre par entité.
+    'ens'             => $isEnabled(FrameworkSelection::ENS_ES)
+        ? \GlpiPlugin\Grcmanager\EnsRequirement::referentialCard() : null,
+    // Issue #1883 : programme CaRE, objectifs par domaine et registre par entité.
+    'care'            => $isEnabled(FrameworkSelection::CARE)
+        ? \GlpiPlugin\Grcmanager\CareObjective::referentialCard() : null,
+    // Issue #1870 : questions du VDA ISA (TISAX) et registre par entité.
+    'tisax'           => $isEnabled(FrameworkSelection::TISAX)
+        ? \GlpiPlugin\Grcmanager\TisaxRequirement::referentialCard() : null,
+    // Issue #1884 : exigences Cyber Essentials et registre par entité.
+    'ce'              => $isEnabled(FrameworkSelection::CYBER_ESSENTIALS)
+        ? \GlpiPlugin\Grcmanager\CeRequirement::referentialCard() : null,
     // Issue #1809 : Cyber Resilience Act, échéances, exigences de l'Annexe I et registre des produits.
     'cra'             => $isEnabled(FrameworkSelection::CRA)
         ? \GlpiPlugin\Grcmanager\CraProduct::referentialCard() : null,
+    // Issue #1882 : règles de l'II 901 et registre par système homologué.
+    'ii901'           => $isEnabled(FrameworkSelection::II901)
+        ? \GlpiPlugin\Grcmanager\Ii901Requirement::referentialCard() : null,
+    // Issue #1879 : équipements radio (RED, EN 18031), évalués sur les produits du registre CRA.
+    'red'             => $isEnabled(FrameworkSelection::EN18031)
+        ? \GlpiPlugin\Grcmanager\RedAssessment::referentialCard() : null,
     'custom_frameworks'    => $customFrameworks,
     'custom_frameworks_url' => \GlpiPlugin\Grcmanager\Config\Block\CustomFrameworkImportBlock::url(),
     'can_import_framework' => Session::haveRight(\GlpiPlugin\Grcmanager\CustomFramework::RIGHTNAME, CREATE),

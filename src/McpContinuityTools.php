@@ -38,7 +38,8 @@ use GlpiPlugin\Grcmanager\Services\Mcp\McpToolResult;
  * (ContinuityPlan::register(), plans hors corbeille des entités de la session) et leurs tests
  * (ContinuityPlanTesting::forPlan()), tests de reprise d'un processus
  * (BusinessProcessRecovery::getForProcess()) ; un exercice de crise n'est nommé que si l'incident
- * qui le porte est lisible. Rien n'est écrit ; les auteurs des tests ne sont pas renvoyés.
+ * qui le porte est lisible ET si le domaine des incidents est exposé. Rien n'est écrit ; les auteurs
+ * des tests ne sont pas renvoyés.
  */
 final class McpContinuityTools extends McpToolkit
 {
@@ -158,7 +159,7 @@ final class McpContinuityTools extends McpToolkit
         return new McpToolResult(['process' => $this->processSummary($process, $tests) + [
             'description' => self::text($process->fields['description'] ?? '', 1500),
             'tests'       => array_map(
-                static fn (array $test): array => self::recoveryTest($test),
+                fn (array $test): array => $this->recoveryTest($test),
                 array_slice($tests, 0, self::MAX_TESTS)
             ),
             'plans'       => $plans,
@@ -209,7 +210,7 @@ final class McpContinuityTools extends McpToolkit
                 array_values(array_unique($issues))
             ),
             'recovery_tests'     => count($tests),
-            'last_recovery_test' => $last === null ? null : self::recoveryTest($last),
+            'last_recovery_test' => $last === null ? null : $this->recoveryTest($last),
             'next_test_due'      => (string) ($programme['due_date'] ?? ''),
             'next_test_status'   => (string) ($programme['due_status'] ?? ''),
             'entity'             => self::entityName((int) ($f['entities_id'] ?? 0)),
@@ -223,7 +224,7 @@ final class McpContinuityTools extends McpToolkit
      * @param array<string, mixed> $test
      * @return array<string, mixed>
      */
-    private static function recoveryTest(array $test): array
+    private function recoveryTest(array $test): array
     {
         $labels = array_map(
             static fn (array $entry): string => (string) $entry[2],
@@ -233,14 +234,38 @@ final class McpContinuityTools extends McpToolkit
         return [
             'date'              => (string) $test['test_date'],
             'type'              => (string) $test['type'],
-            'exercise'          => (string) $test['exercise'],
+            'exercise'          => $this->exercise($test),
             'measured_minutes'  => (int) $test['minutes'],
             'data_loss_minutes' => $test['rpo_minutes'] === null ? null : (int) $test['rpo_minutes'],
             'rto_exceeded'      => (bool) $test['exceeds'],
             'rpo_exceeded'      => (bool) $test['rpo_exceeds'],
             'result'            => self::coded((string) $test['result'], $labels),
-            'comment'           => self::text((string) $test['comment'], 300),
+            // Texte saisi pendant la crise d'un incident issu d'une alerte interne : jamais transmis.
+            'comment'           => in_array((int) $test['id'], $this->fromAlerts()['recovery_tests'], true)
+                ? '' : self::text((string) $test['comment'], 300),
         ];
+    }
+
+    /**
+     * Exercice ou crise à l'origine d'un test. Le libellé d'une crise réelle est le nom de
+     * l'incident : il n'est donné que si les incidents sont exposés, et jamais pour un incident créé
+     * depuis une alerte interne.
+     *
+     * @param array<string, mixed> $test
+     */
+    private function exercise(array $test): string
+    {
+        $exercise = new CrisisExercise();
+        if (
+            (string) $test['exercise'] === ''
+            || !$this->exposed(Rules::SCOPE_INCIDENTS)
+            || !$exercise->getFromDB((int) $test['exercise_id'])
+        ) {
+            return '';
+        }
+        $incidentId = (int) $exercise->fields['plugin_grcmanager_securityincidents_id'];
+
+        return in_array($incidentId, $this->fromAlerts()['incidents'], true) ? '' : (string) $test['exercise'];
     }
 
     /**
@@ -282,19 +307,22 @@ final class McpContinuityTools extends McpToolkit
         foreach (['scope', 'activation_criteria', 'activation_authority', 'objectives', 'fallback'] as $field) {
             $texts[$field] = self::text($f[$field] ?? '', self::MAX_PLAN_TEXT);
         }
+        $texts['activation_authority'] = $this->person($texts['activation_authority']);
         $processes = [];
         foreach ($plan->coveredProcesses() as $process) {
             $processes[] = ['name' => (string) ($process['name'] ?? ''), 'rto' => (string) ($process['rto'] ?? '')];
         }
         $tests = [];
         foreach (array_slice(ContinuityPlanTesting::forPlan($plan), 0, self::MAX_TESTS) as $test) {
+            // Textes saisis pendant la crise d'un incident issu d'une alerte interne : jamais transmis.
+            $hidden = in_array((int) $test['id'], $this->fromAlerts()['plan_tests'], true);
             $tests[] = [
                 'date'     => (string) $test['test_date'],
                 'type'     => (string) $test['type'],
-                'exercise' => (string) $test['exercise'],
+                'exercise' => $this->exercise($test),
                 'result'   => ['code' => (string) $test['result'], 'label' => (string) $test['result_label']],
-                'summary'  => self::text((string) $test['summary'], 1000),
-                'gaps'     => self::text((string) $test['gaps'], 1000),
+                'summary'  => $hidden ? '' : self::text((string) $test['summary'], 1000),
+                'gaps'     => $hidden ? '' : self::text((string) $test['gaps'], 1000),
             ];
         }
 
@@ -329,7 +357,7 @@ final class McpContinuityTools extends McpToolkit
             'plan_type'             => ['code' => (string) $row['type'], 'label' => (string) $row['type_label']],
             'version'               => (string) $row['version'],
             'status'                => ['code' => (string) $row['status'], 'label' => (string) $row['status_label']],
-            'owner'                 => (string) $row['owner'],
+            'owner'                 => $this->person((string) $row['owner']),
             'date_approved'         => (string) $row['date_approved'],
             'next_review_date'      => (string) $row['next_review'],
             'review_status'         => (string) $row['review_status'],

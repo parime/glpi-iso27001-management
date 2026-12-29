@@ -82,20 +82,32 @@ final class RegulationSection extends AbstractSection
         );
     }
 
+    /** Veille réglementaire (issue #1869) et analyses de risque ciblées de PCI DSS (issue #1903). */
+    public static function todoSources(): array
+    {
+        return ['regulatory_qualification', 'regulatory_action', 'pci_tra_review', 'pci_tra_approval'];
+    }
+
     public static function pages(): array
     {
         // Issue #1448 : registres nationaux de NIS2 repliés sous un onglet (barre de 7 onglets au plus,
-        // avec la page des correspondances entre référentiels).
-        $national = __('National implementation', 'grcmanager');
+        // avec la page des correspondances entre référentiels). Issue #1884 : les autres registres d'un pays
+        // sont sous l'onglet « Guides nationaux », nom de leur famille dans la configuration.
+        $nis2 = __('NIS2 by country', 'grcmanager');
 
         return [
-            FrameworkAssessment::class,
+            // Issue #1869 : évaluation, correspondances et homologations sous un même onglet (barre de 7 onglets
+            // au plus, page principale comprise).
+            FrameworkAssessment::class => [
+                'tab_group'      => FrameworkAssessment::tabGroup(),
+                'tab_group_icon' => FrameworkAssessment::getIcon(),
+            ],
             self::RECYF => [
                 'title'          => RecyfRequirement::getTypeName(2),
                 'page'           => '/plugins/grcmanager/front/recyfrequirement.php',
                 'icon'           => 'ti ti-flag',
                 'rights_of'      => RecyfRequirement::class,
-                'tab_group'      => $national,
+                'tab_group'      => $nis2,
                 'tab_group_icon' => 'ti ti-flag',
             ],
             self::ACN => [
@@ -103,7 +115,7 @@ final class RegulationSection extends AbstractSection
                 'page'           => '/plugins/grcmanager/front/acnrequirement.php',
                 'icon'           => 'ti ti-flag',
                 'rights_of'      => AcnRequirement::class,
-                'tab_group'      => $national,
+                'tab_group'      => $nis2,
                 'tab_group_icon' => 'ti ti-flag',
             ],
             self::DL125 => [
@@ -111,7 +123,7 @@ final class RegulationSection extends AbstractSection
                 'page'           => '/plugins/grcmanager/front/dl125requirement.php',
                 'icon'           => 'ti ti-flag',
                 'rights_of'      => Dl125Requirement::class,
-                'tab_group'      => $national,
+                'tab_group'      => $nis2,
                 'tab_group_icon' => 'ti ti-flag',
             ],
         ];

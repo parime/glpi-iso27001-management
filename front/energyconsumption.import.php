@@ -29,17 +29,11 @@ $result = null;
 $simulate = true;
 if (isset($_POST['import'])) {
     $simulate = !empty($_POST['simulate']);
-    $file = $_FILES['csv_file'] ?? null;
-    $uploaded = is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK
-        && is_uploaded_file((string) $file['tmp_name']) && (int) $file['size'] <= 2 * 1024 * 1024;
-    if (!$uploaded) {
+    $content = \GlpiPlugin\Grcmanager\Services\Export\UploadedCsv::read('csv_file');
+    if ($content === null) {
         $message = __('Choose a CSV file of 2 MB at most.', 'grcmanager');
         Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
         Html::redirect(EnergyConsumption::getImportURL());
-    }
-    $content = (string) file_get_contents((string) $file['tmp_name']);
-    if (!mb_check_encoding($content, 'UTF-8')) {
-        $content = mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
     }
     $result = EnergyConsumption::importCsv($content, $simulate);
     unset($content);

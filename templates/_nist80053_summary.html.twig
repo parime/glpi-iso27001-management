@@ -1,0 +1,36 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1885 : ligne de base du SP 800-53 suivie et fichier importé dont viennent les textes. #}
+{% if nist.framework.id == 0 %}
+   <div class="alert alert-info" id="grc-us-nist-empty">
+      <h3 class="h4">{{ __('The controls are not there yet', 'grcmanager') }}</h3>
+      <p class="mb-1">{{ __('GRC reads them in the official file of the NIST, so that you always have its exact text. An administrator does this once:', 'grcmanager') }}</p>
+      <ol class="mb-0">
+         <li>{{ __('download the catalog from the site of the NIST (link in the configuration);', 'grcmanager') }}</li>
+         <li>{{ __('import it in the custom frameworks;', 'grcmanager') }}</li>
+         <li>{{ __('choose it in the settings of the US frameworks, with the baseline.', 'grcmanager') }}</li>
+      </ol>
+   </div>
+{% else %}
+   <p class="mb-2"><span class="badge bg-primary-subtle text-primary-emphasis me-1"><i class="ti ti-stack-2 me-1" aria-hidden="true"></i>{{ nist.baseline }}</span>
+      {{ __('Texts from the imported framework %s.', 'grcmanager')|format((nist.framework.name ~ ' ' ~ nist.framework.version)|trim) }}
+      <a class="text-decoration-underline" href="{{ nist.publication_url }}" target="_blank" rel="noopener noreferrer">{{ __('Official publication', 'grcmanager') }}</a></p>
+   {% if nist.is_profile and nist.framework.profile == '' %}
+      <div class="alert alert-warning">{{ __('No OSCAL profile is applied to the imported framework: apply one, or choose another baseline.', 'grcmanager') }}</div>
+   {% endif %}
+   {% if nist.missing is not empty %}
+      <details class="alert alert-warning"><summary>{{ _n('%d control of the baseline is missing from the imported file.', '%d controls of the baseline are missing from the imported file.', nist.missing|length, 'grcmanager')|format(nist.missing|length) }}</summary>{{ nist.missing|join(', ') }}</details>
+   {% endif %}
+{% endif %}

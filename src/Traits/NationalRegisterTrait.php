@@ -22,9 +22,11 @@ namespace GlpiPlugin\Grcmanager\Traits;
 use Document_Item;
 use Dropdown;
 use Entity;
+use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Services\Acn\NationalRegisterRules;
 use GlpiPlugin\Grcmanager\Services\Perimeter\PerimeterRules;
+use Html;
 use Log;
 use Session;
 
@@ -52,6 +54,16 @@ trait NationalRegisterTrait
      * @return int nombre de fiches créées
      */
     abstract public static function seed(int $entityId): int;
+
+    /**
+     * Synthèse du registre d'une entité ; « entity » est le nom de l'entité.
+     *
+     * @return array<string, mixed>
+     */
+    abstract public static function dashboard(int $entityId): array;
+
+    /** Nom de la colonne du code dans la recherche (« Exigence », « Mesure », « Critère »). */
+    abstract protected static function codeSearchLabel(): string;
 
     // ------------------------------------------------------------------
     // Catégorie par entité
@@ -84,6 +96,12 @@ trait NationalRegisterTrait
     public static function resetCategories(): void
     {
         self::$registerCategories = null;
+    }
+
+    /** Catégorie connue du registre, '' sinon (saisie de la configuration). */
+    public static function normalizeCategory(mixed $value): string
+    {
+        return self::registerRules()::normalizeCategory($value);
     }
 
     public static function categoryOf(int $entityId): string
@@ -246,5 +264,106 @@ trait NationalRegisterTrait
         ]), false);
 
         return self::registerRules()::inCatalog($rows, $category);
+    }
+
+    /**
+     * En-têtes CSV du suivi d'une fiche, dans l'ordre de trackingCells().
+     *
+     * @return list<string>
+     */
+    protected static function trackingHeaders(): array
+    {
+        return [
+            __('Applicability', 'grcmanager'),
+            __('Justification', 'grcmanager'),
+            __('Implementation status', 'grcmanager'),
+            __('Owner', 'grcmanager'),
+            __('Due date', 'grcmanager'),
+        ];
+    }
+
+    /**
+     * Cellules CSV du suivi d'une fiche.
+     *
+     * @param array<string, mixed> $line ligne affichée (lineFor())
+     * @param array<string, mixed> $row fiche en base
+     * @return list<string>
+     */
+    protected static function trackingCells(array $line, array $row): array
+    {
+        return [
+            (string) $line['applicability_label'],
+            (string) ($row['justification'] ?? ''),
+            (string) $line['status_label'],
+            (string) $line['owner'],
+            (string) $line['due_date'],
+        ];
+    }
+
+    /**
+     * Rapport du registre (HTML pour PdfRenderer) : synthèse dashboard(), titre, date et périmètre.
+     *
+     * @param array<string, mixed> $context variables propres au référentiel
+     */
+    protected static function renderReport(string $template, int $entityId, string $title, array $context): string
+    {
+        $dashboard = self::dashboard($entityId);
+
+        return TemplateRenderer::getInstance()->render($template, $dashboard + [
+            'report_title'       => $title,
+            'generated_at_label' => sprintf(
+                __('Generated on %s', 'grcmanager'),
+                Html::convDateTime(date('Y-m-d H:i:s'))
+            ),
+            'perimeter'          => $dashboard['entity'],
+        ] + $context);
+    }
+
+    // ------------------------------------------------------------------
+    // Recherche
+    // ------------------------------------------------------------------
+
+    /**
+     * Options de recherche propres au registre, placées après l'identifiant ; aucune par défaut.
+     *
+     * @return list<array<string, mixed>>
+     */
+    protected static function ownSearchOptions(): array
+    {
+        return [];
+    }
+
+    public function rawSearchOptions()
+    {
+        $table = self::getTable();
+        $tab = [['id' => 'common', 'name' => self::getTypeName(1)]];
+        $tab[] = [
+            'id' => 1, 'table' => $table, 'field' => 'code', 'name' => self::codeSearchLabel(),
+            'datatype' => 'itemlink', 'massiveaction' => false,
+        ];
+        $tab[] = ['id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number'];
+        array_push($tab, ...self::ownSearchOptions());
+        $tab[] = [
+            'id' => 4, 'table' => 'glpi_users', 'field' => 'name', 'linkfield' => 'users_id',
+            'name' => __('Owner', 'grcmanager'), 'datatype' => 'dropdown', 'right' => 'all',
+        ];
+        $tab[] = [
+            'id' => 5, 'table' => $table, 'field' => 'due_date', 'name' => __('Due date', 'grcmanager'),
+            'datatype' => 'date',
+        ];
+        $tab[] = [
+            'id' => 6, 'table' => $table, 'field' => 'comment', 'name' => __('Notes', 'grcmanager'),
+            'datatype' => 'text',
+        ];
+        $tab[] = [
+            'id' => 7, 'table' => $table, 'field' => 'date_mod', 'name' => __('Last update', 'grcmanager'),
+            'datatype' => 'datetime', 'massiveaction' => false,
+        ];
+        $tab[] = [
+            'id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),
+            'datatype' => 'dropdown', 'massiveaction' => false,
+        ];
+
+        return $tab;
     }
 }

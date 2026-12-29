@@ -174,6 +174,20 @@ final class SectionRights
     public const ENERGY = 'plugin_grcmanager_energy';
 
     /**
+     * Issue #1880 : rubrique « Conformité (ISO 37301) » : exigences évaluées par entité. Registre
+     * nouveau : seul le Super-Admin le reçoit à sa création. Un écran de la rubrique exige aussi
+     * l'accès à la norme ISO 37301, active (standard()). Le registre des obligations garde le sien.
+     */
+    public const COMPLIANCE = 'plugin_grcmanager_compliance';
+
+    /**
+     * Issue #1881 : rubrique « Anticorruption » : exigences d'ISO 37001 et mesures de la loi Sapin II.
+     * Registre nouveau : seul le Super-Admin le reçoit à sa création. Chaque page exige aussi l'accès à
+     * sa norme, active (standards()).
+     */
+    public const ANTIBRIBERY = 'plugin_grcmanager_antibribery';
+
+    /**
      * Droits par rubrique, dans l'ordre de la matrice des profils, avec leur libellé.
      *
      * @return array<string, string>
@@ -254,6 +268,8 @@ final class SectionRights
                 'Energy, ISO 50001 (significant energy uses, energy performance indicators, action plans)',
                 'grcmanager'
             ),
+            self::COMPLIANCE => __('Compliance, ISO 37301 (assessment of the requirements)', 'grcmanager'),
+            self::ANTIBRIBERY => __('Anti-corruption, ISO 37001 and Sapin II law (assessments)', 'grcmanager'),
         ];
     }
 
@@ -268,6 +284,7 @@ final class SectionRights
             self::PEOPLE, self::RISK, self::SUPPLIER, self::AUDIT, self::IMPROVEMENT, self::POLICY,
             self::CONTROL, self::REGULATION, self::ACCESS, self::ASSET, self::ORGANISATION,
             self::PILOTAGE, self::CRISIS_TEMPLATE, self::QUALITY, self::HSE, self::ENVIRONMENT, self::ENERGY,
+            self::COMPLIANCE, self::ANTIBRIBERY,
         ];
     }
 
@@ -279,10 +296,11 @@ final class SectionRights
     public static function source(string $right): string
     {
         return match ($right) {
-            self::RISK, self::SUPPLIER                  => Installer::SENSITIVE_RIGHT,
-            // Issues #1506, #1507, #1508 et #1812 : registres nouveaux, rien à reprendre (Super-Admin seulement).
-            self::QUALITY, self::HSE, self::ENVIRONMENT, self::ENERGY => '',
-            default                                                   => Installer::RIGHT_NAME,
+            self::RISK, self::SUPPLIER => Installer::SENSITIVE_RIGHT,
+            // Issues #1506, #1507, #1508, #1812, #1880 et #1881 : registres nouveaux, rien à reprendre
+            // (Super-Admin seulement).
+            self::QUALITY, self::HSE, self::ENVIRONMENT, self::ENERGY, self::COMPLIANCE, self::ANTIBRIBERY => '',
+            default => Installer::RIGHT_NAME,
         };
     }
 
@@ -301,8 +319,28 @@ final class SectionRights
             self::ENVIRONMENT => StandardRules::ISO14001,
             // Issue #1812 : énergie.
             self::ENERGY      => StandardRules::ISO50001,
+            // Issue #1880 : conformité.
+            self::COMPLIANCE  => StandardRules::ISO37301,
+            // Issue #1881 : anticorruption (norme principale, voir standards()).
+            self::ANTIBRIBERY => StandardRules::ISO37001,
             default           => '',
         };
+    }
+
+    /**
+     * Issue #1881 : normes propres à la rubrique ; son droit est proposé si l'une d'elles est active.
+     * Liste vide pour une rubrique commune.
+     *
+     * @return list<string>
+     */
+    public static function standards(string $right): array
+    {
+        if ($right === self::ANTIBRIBERY) {
+            return [StandardRules::ISO37001, StandardRules::SAPIN2];
+        }
+        $standard = self::standard($right);
+
+        return $standard === '' ? [] : [$standard];
     }
 
     /**

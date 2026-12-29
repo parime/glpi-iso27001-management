@@ -1,0 +1,150 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1872 : registre BSI C5 d'une entité. Voir front/c5requirement.php. #}
+<div class="container-fluid">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="mb-0"><i class="ti ti-cloud-check me-2" aria-hidden="true"></i>{{ __('BSI C5:2026 register', 'grcmanager') }}</h2>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-secondary" href="{{ source_url }}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Official catalogue', 'grcmanager') }}</a>
+      <a class="btn btn-outline-secondary" href="{{ assessment_url }}"><i class="ti ti-chart-bar me-1" aria-hidden="true"></i>{{ __('Assessment by framework', 'grcmanager') }}</a>
+      {% if can_configure %}
+        <a class="btn btn-outline-secondary" href="{{ config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Choose the role of the entities', 'grcmanager') }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if dashboard is null %}
+    <div class="alert alert-info">
+      {{ __('No entity has a BSI C5 register yet. In the plugin configuration, say which entities provide or use a cloud service: their register is then created.', 'grcmanager') }}
+      {% if not can_configure %}{{ __('Ask an administrator of the plugin to do it.', 'grcmanager') }}{% endif %}
+    </div>
+  {% else %}
+    <div class="card mb-3">
+      <div class="card-body d-flex flex-wrap align-items-center gap-3">
+        <div>
+          <div class="fw-bold">{{ dashboard.entity }}</div>
+          <div>{{ dashboard.role_label }}</div>
+        </div>
+        {% if registers|length > 1 %}
+          <form method="get" action="{{ register_url }}" class="d-flex align-items-center gap-2">
+            <label class="form-label mb-0" for="grcmanager-c5-entity">{{ __('Register', 'grcmanager') }}</label>
+            <select class="form-select form-select-sm w-auto" id="grcmanager-c5-entity" name="entities_id">
+              {% for id, register in registers %}
+                <option value="{{ id }}" {{ id == entity_id ? 'selected' : '' }}>{{ register.name }} ({{ roles[register.category] }})</option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-secondary">{{ _x('verb', 'Open', 'grcmanager') }}</button>
+          </form>
+        {% endif %}
+        <div class="ms-auto d-flex gap-2">
+          <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=csv&amp;entities_id={{ entity_id }}"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+          <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=pdf&amp;entities_id={{ entity_id }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Statement of applicability (PDF)', 'grcmanager') }}</a>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table" id="grcmanager-c5-parts">
+          <thead>
+            <tr>
+              <th>{{ __('Criteria', 'grcmanager') }}</th>
+              <th>{{ __('Implementation rate', 'grcmanager') }}</th>
+              <th>{{ __('Implemented', 'grcmanager') }}</th>
+              <th>{{ __('Not applicable', 'grcmanager') }}</th>
+              <th>{{ __('Overdue', 'grcmanager') }}</th>
+              <th>{{ __('Without owner', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for part in dashboard.parts %}
+              <tr>
+                <td>{{ include('@grcmanager/_c5_part.html.twig', {part: part.key, label: part.name}, with_context: false) }}</td>
+                <td>{{ part.summary.rate is null ? '-' : part.summary.rate ~ ' %' }}</td>
+                <td>{{ part.summary.done }} / {{ part.summary.applicable }}</td>
+                <td>{{ part.summary.not_applicable }}</td>
+                <td>{{ part.summary.overdue }}</td>
+                <td>{{ part.summary.unassigned }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer text-muted small">
+        {{ __('This follow-up prepares an audit; only an independent auditor can issue a C5 report.', 'grcmanager') }}
+      </div>
+    </div>
+
+    <form method="post" action="{{ form_url }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      {% for domain in dashboard.domains %}
+        <details class="card mb-3" id="grcmanager-c5-{{ domain.key }}"{{ loop.first ? ' open' : '' }}>
+          <summary class="card-header">
+            <span class="fw-bold">{{ domain.key }}. {{ domain.name }}</span>
+            <span class="ms-2">{{ __('%1$d of %2$d implemented', 'grcmanager')|format(domain.summary.done, domain.summary.applicable) }}</span>
+          </summary>
+          <div class="table-responsive">
+            <table class="table table-sm table-vcenter card-table">
+              <thead>
+                <tr>
+                  <th>{{ __('Criterion', 'grcmanager') }}</th>
+                  <th>{{ __('Type', 'grcmanager') }}</th>
+                  <th>{{ __('Title', 'grcmanager') }}</th>
+                  <th>{{ __('Implementation status', 'grcmanager') }}</th>
+                  <th>{{ __('Owner', 'grcmanager') }}</th>
+                  <th>{{ __('Due date', 'grcmanager') }}</th>
+                  <th>{{ __('Evidence', 'grcmanager') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for line in domain.lines %}
+                  <tr>
+                    <td class="text-nowrap"><a class="fw-bold" href="{{ line.url }}">{{ line.number }}</a></td>
+                    <td>{{ include('@grcmanager/_c5_part.html.twig', {part: line.part, label: line.part_label}, with_context: false) }}</td>
+                    <td>
+                      {{ line.title }}
+                      {% if line.applicability != 'yes' %}<div class="small">{{ line.justification }}</div>{% endif %}
+                    </td>
+                    <td>
+                      {{ include('@grcmanager/_c5_status.html.twig', {line: line}, with_context: false) }}
+                      {% if dashboard.can_edit and line.applicable %}
+                        <input type="hidden" name="before[{{ line.id }}]" value="{{ line.status }}">
+                        <select class="form-select form-select-sm mt-1" style="min-width: 11rem" name="statuses[{{ line.id }}]" aria-label="{{ __('Status of criterion %s', 'grcmanager')|format(line.number ~ ' (' ~ line.part_label ~ ')') }}">
+                          {% for value, label in statuses %}
+                            <option value="{{ value }}" {{ value == line.status ? 'selected' : '' }}>{{ label }}</option>
+                          {% endfor %}
+                        </select>
+                      {% endif %}
+                    </td>
+                    <td>{{ line.owner ?: '-' }}</td>
+                    <td class="text-nowrap">
+                      {{ line.due_date ?: '-' }}
+                      {% if line.overdue %}<div class="fw-bold"><i class="ti ti-alarm me-1" aria-hidden="true"></i>{{ __('Overdue', 'grcmanager') }}</div>{% endif %}
+                    </td>
+                    <td>{{ line.documents ?: '-' }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% if dashboard.can_edit %}
+            <div class="card-footer text-end">
+              <button type="submit" name="save_statuses" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save all the statuses', 'grcmanager') }}</button>
+            </div>
+          {% endif %}
+        </details>
+      {% endfor %}
+    </form>
+    <p class="text-muted small">{{ include('@grcmanager/_c5_source.html.twig') }}</p>
+  {% endif %}
+</div>

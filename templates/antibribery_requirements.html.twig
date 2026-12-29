@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1881 : pages de la rubrique « Anticorruption » (AntiBriberyRequirements::data()) : critères de la
+   loi Sapin II (page Sapin II seulement), registres existants où travailler, puis les exigences évaluées
+   (gabarit commun aux normes suivies). #}
+{% if scope_url is defined %}
+   <section class="card mb-3" id="grc-sapin2-scope" aria-labelledby="grc-sapin2-scope-title">
+      <div class="card-header"><h3 class="card-title" id="grc-sapin2-scope-title"><i class="ti ti-scale me-1" aria-hidden="true"></i>{{ __('Does article 17 apply to you?', 'grcmanager') }}</h3></div>
+      <div class="card-body">
+         <p class="mb-1">{{ __('The law targets the managers of companies and of public industrial and commercial bodies which meet all these criteria, alone or through their group:', 'grcmanager') }}</p>
+         <ul>
+            <li>{{ __('the company, or the parent company of its group, has its registered office in France;', 'grcmanager') }}</li>
+            <li>{{ __('at least %d employees;', 'grcmanager')|format(min_employees) }}</li>
+            <li>{{ __('more than %d million euros of turnover (consolidated turnover for a group).', 'grcmanager')|format(turnover) }}</li>
+         </ul>
+         <p>{{ __('Since 15 June 2025, it also targets the managers of operators of certain port facilities (Transport Code, article L. 5332-16, 2°), with no size criterion.', 'grcmanager') }}</p>
+         <p class="mb-2">{{ __('GRC Manager does not conclude for you. The person in charge decides, with legal advice if needed, and writes the conclusion and its reasons in the obligations register.', 'grcmanager') }}</p>
+         {% if obligations_url %}<a class="btn btn-sm btn-outline-secondary me-1" href="{{ obligations_url }}">{{ __('Open the obligations register', 'grcmanager') }}</a>{% endif %}
+         <a class="text-decoration-underline me-2" href="{{ scope_url }}" target="_blank" rel="noopener noreferrer">{{ __('Companies concerned (AFA)', 'grcmanager') }}</a>
+         <a class="text-decoration-underline" href="{{ guidelines_url }}" target="_blank" rel="noopener noreferrer">{{ __('AFA guidelines (not binding)', 'grcmanager') }}</a>
+      </div>
+   </section>
+{% endif %}
+{% if resources is not empty %}
+   <section class="card mb-3" id="grc-antibribery-resources" aria-labelledby="grc-antibribery-resources-title">
+      <div class="card-header"><h3 class="card-title" id="grc-antibribery-resources-title"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Your registers', 'grcmanager') }}</h3></div>
+      <div class="card-body">
+         <p class="text-muted">{{ __('Work in the existing registers. To count a policy, an obligation, an audit, a nonconformity or a management review here, tick this standard in its Standards tab.', 'grcmanager') }}</p>
+         <ul class="list-unstyled mb-0">
+            {% for resource in resources %}
+               <li class="mb-1"><i class="{{ resource.icon }} me-1" aria-hidden="true"></i><a class="text-decoration-underline" href="{{ resource.url }}">{{ resource.label }}</a>{% if resource.count is not null %}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ resource.count }}</span>{% endif %}</li>
+            {% endfor %}
+         </ul>
+         {% if can_create_questionnaire %}
+            <form method="post" action="{{ action }}" class="mt-2">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+               <button type="submit" name="create_questionnaire" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-forms me-1" aria-hidden="true"></i>{{ __('Create the integrity questionnaire for third parties', 'grcmanager') }}</button>
+            </form>
+         {% endif %}
+      </div>
+   </section>
+{% endif %}
+{{ include('@grcmanager/standard_requirements.html.twig') }}

@@ -79,6 +79,8 @@ final class McpRulesTest extends TestCase
         $this->assertSame(McpRules::DEFAULT_SCOPES, McpRules::decodeScopes(null));
         $this->assertNotContains(McpRules::SCOPE_INCIDENTS, McpRules::DEFAULT_SCOPES, 'Incidents : choix explicite.');
         $this->assertSame([], McpRules::decodeScopes('[]'));
+        $this->assertSame([], McpRules::decodeScopes('{abîmé'), 'Réglage illisible : rien n\'est exposé.');
+        $this->assertSame([], McpRules::decodeScopes('"risks"'));
         $this->assertSame(['risks', 'incidents'], McpRules::decodeScopes('["incidents","users","risks"]'));
         $this->assertSame(60, McpRules::bounded('x', 60, 1, 600));
         $this->assertSame(600, McpRules::bounded(10000, 60, 1, 600));
@@ -95,5 +97,35 @@ final class McpRulesTest extends TestCase
         $this->assertFalse($third['allowed']);
         $this->assertSame(40, $third['retry_after']);
         $this->assertTrue(McpRules::throttle($third, '2026-01-10 10:01:00', 2, 60)['allowed'], 'Nouvelle fenêtre.');
+    }
+
+    public function testTheNameOfTheLinkedIncidentLeavesEveryText(): void
+    {
+        $texts = [
+            'title'       => 'Fix CVE-2026-12345 (incident "Panne (site A)")',
+            'description' => "Plan for CVE-2026-12345, incident \"panne (site a)\".\n\nVendor text.",
+            'root_cause'  => 'Panne (site A) : patch missing',
+            'correction'  => 'Nothing to hide',
+        ];
+        $masked = McpRules::maskIncidentName($texts, 'Panne (site A)', 'CVE-2026-12345');
+        $this->assertStringNotContainsStringIgnoringCase('site a', implode(' ', $masked));
+        $this->assertStringContainsString(McpRules::HIDDEN_INCIDENT, $masked['title']);
+        $this->assertStringContainsString('Vendor text.', $masked['description']);
+        $this->assertSame('Nothing to hide', $masked['correction']);
+
+        // Incident renommé ou supprimé : le nom écrit dans la fiche n'est plus connu.
+        foreach (['', 'Another name'] as $name) {
+            $masked = McpRules::maskIncidentName($texts, $name, 'CVE-2026-12345');
+            $this->assertSame('CVE-2026-12345', $masked['title']);
+            $this->assertSame('Vendor text.', $masked['description']);
+        }
+
+        // Sans CVE, le texte n'est pas celui que GRC Manager compose : seul le nom est retiré.
+        $free = ['title' => 'Pannes, a review', 'description' => 'Panne: to review'];
+        $this->assertSame(
+            ['title' => 'Pannes, a review', 'description' => McpRules::HIDDEN_INCIDENT . ': to review'],
+            McpRules::maskIncidentName($free, 'Panne', '')
+        );
+        $this->assertSame($free, McpRules::maskIncidentName($free, '', ''));
     }
 }

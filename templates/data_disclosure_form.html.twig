@@ -1,0 +1,146 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1899 : communication de données personnelles à un tiers ou à une autorité (ISO/IEC 27701). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {# Issue #1072 : repère de la rubrique pour les règles d'accessibilité (public/css/grcmanager-a11y.css). #}
+   <div class="grcmanager-regpriv" hidden></div>
+   <input type="hidden" name="{{ lists_marker }}" value="1">
+   {% if item.isNewItem() %}
+      <input type="hidden" name="tickets_id" value="{{ item.fields['tickets_id']|default(0) }}">
+   {% endif %}
+
+   {% if prefilled %}
+      <div class="col-12">
+         <div class="alert alert-info d-flex align-items-start">
+            <i class="ti ti-info-circle me-2 mt-1" aria-hidden="true"></i>
+            <div>{{ __('Proposal prepared from the ticket: check and complete it, then click Add. Nothing is recorded until you do, and the ticket is not changed.', 'grcmanager') }}</div>
+         </div>
+      </div>
+   {% endif %}
+
+   <div class="col-12 mb-3">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+         <span class="badge {{ state.class }} fs-5"><i class="ti {{ state.icon }} me-1" aria-hidden="true"></i>{{ state.label }}</span>
+         {% if expired %}
+            <span class="badge bg-orange-subtle text-orange-emphasis fs-5"><i class="ti ti-calendar-off me-1" aria-hidden="true"></i>{{ __('Past the retention period', 'grcmanager') }}</span>
+         {% endif %}
+         {% if ticket_url %}
+            <span class="ms-auto"><i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ __('Original ticket', 'grcmanager') }} : <a href="{{ ticket_url }}" class="text-decoration-underline">{{ ticket_name }}</a></span>
+         {% elseif ticket_hidden %}
+            <span class="ms-auto text-muted"><i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ __('Original ticket', 'grcmanager') }} : {{ __('linked, but you cannot open it', 'grcmanager') }}</span>
+         {% endif %}
+      </div>
+      {% if checks is not empty %}
+         <ul class="list-unstyled mt-2 mb-0">
+            {% for check in checks %}
+               <li class="text-warning-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ check }}</li>
+            {% endfor %}
+         </ul>
+      {% endif %}
+   </div>
+
+   {{ fields.smallTitle(__('Recipient and request', 'grcmanager'), 'ti ti-building', '', '', 2) }}
+   {{ fields.textField('name', item.fields['name'], __('Title', 'grcmanager'), {
+      'add_field_html': hints.hint(__('A short description, without the names of the people concerned. If left empty, the recipient is used.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('recipient_type', item.fields['recipient_type'] ?: 'other', recipient_types, __('Type of recipient', 'grcmanager')) }}
+   {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Supplier'), {
+      'add_field_html': hints.hint(__('Only for the type "Supplier or partner".', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField(contact_fk, item.fields[contact_fk], contacts, _n('Official contact', 'Official contacts', 1, 'grcmanager'), {
+      'add_field_html': hints.hint(__('Only for the type "Public authority". Taken from the register of official contacts.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('recipient_name', item.fields['recipient_name'], __('Name of the recipient', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Required if you choose neither a supplier nor an official contact. Otherwise, filled in from your choice.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('request_reference', item.fields['request_reference'], __('Reference of the request', 'grcmanager')) }}
+   {{ fields.dateField('date_requested', item.fields['date_requested'], __('Requested on', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Leave empty if nobody asked for the data.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('legal_ground', item.fields['legal_ground'], grounds, __('Ground of the disclosure', 'grcmanager')) }}
+   {{ fields.textareaField('ground_detail', item.fields['ground_detail'], __('Details of the ground', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('The law, the contract clause or the document that asks for the data, as you read it.', 'grcmanager')),
+   }) }}
+
+   {{ fields.smallTitle(__('People and data concerned', 'grcmanager'), 'ti ti-users', '', '', 2) }}
+   {{ fields.dropdownArrayField(activities_field, '', activity_choices, __('Processing activities concerned', 'grcmanager'), {
+      'multiple': true, 'values': activity_values,
+      'add_field_html': hints.hint(hidden_activities > 0
+         ? __('Taken from the record of processing activities. %d other linked activity is not shown to you.', 'grcmanager')|format(hidden_activities)
+         : __('Taken from the record of processing activities.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('data_subjects', '', data_subjects, __('Categories of people concerned', 'grcmanager'), {
+      'multiple': true, 'values': values.data_subjects,
+   }) }}
+   {{ fields.textField('subjects_count', item.fields['subjects_count'], __('People concerned (approx.)', 'grcmanager'), {
+      'add_field_html': hints.hint(__('An approximate number is enough; leave empty if unknown.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownArrayField('data_categories', '', data_categories, __('Categories of personal data', 'grcmanager'), {
+      'multiple': true, 'values': values.data_categories,
+   }) }}
+   {{ fields.textareaField('data_details', item.fields['data_details'], __('Details of the data', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('The kind of data, never the data themselves (e.g. "name, salary, bank details").', 'grcmanager')),
+   }) }}
+
+   {{ fields.smallTitle(__('Decision and disclosure', 'grcmanager'), 'ti ti-gavel', '', '', 2) }}
+   {{ fields.dropdownArrayField('decision', item.fields['decision'] ?: 'pending', decisions, __('Decision', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Always chosen by a person: the plugin does not say whether the disclosure is lawful.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id_validator', item.fields['users_id_validator'], __('Decided by', 'grcmanager'), {
+      'right': 'all',
+      'add_field_html': hints.hint(__('The DPO or the person authorised to decide. Required once the decision is made.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('decision_date', item.fields['decision_date'], __('Decision date', 'grcmanager')) }}
+   {{ fields.textareaField('decision_reason', item.fields['decision_reason'], __('Reason for the decision', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required for a refusal or a partial acceptance.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('date_disclosed', item.fields['date_disclosed'], __('Disclosed on', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Leave empty as long as no data has been sent.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('means', item.fields['means'], __('Means of transmission', 'grcmanager'), {
+      'add_field_html': hints.hint(__('For example an encrypted file, a secure portal or a registered letter.', 'grcmanager')),
+   }) }}
+
+   {{ fields.smallTitle(__('Information of the people concerned', 'grcmanager'), 'ti ti-mail', '', '', 2) }}
+   {{ fields.dropdownArrayField('subjects_decision', item.fields['subjects_decision'] ?: 'pending', subjects_decisions, __('Are the people concerned informed?', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Some requests forbid informing people: check it before you write to them.', 'grcmanager')),
+   }) }}
+   {{ fields.dateField('date_subjects_informed', item.fields['date_subjects_informed'], __('People informed on', 'grcmanager')) }}
+   {{ fields.textareaField('subjects_reason', item.fields['subjects_reason'], __('Reason for not informing them', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required when the people are not informed.', 'grcmanager')),
+   }) }}
+
+   {{ fields.smallTitle(__('Information of the customer', 'grcmanager'), 'ti ti-briefcase', '', '', 2) }}
+   {{ fields.dropdownArrayField('customer_decision', item.fields['customer_decision'] ?: 'not_applicable', customer_decisions, __('Customer', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Only if you process these data on behalf of a customer (processor).', 'grcmanager')),
+   }) }}
+   {{ fields.textField('customer_name', item.fields['customer_name'], __('Customer concerned', 'grcmanager')) }}
+   {{ fields.dateField('date_customer_informed', item.fields['date_customer_informed'], __('Customer informed on', 'grcmanager')) }}
+   {{ fields.textareaField('customer_reason', item.fields['customer_reason'], __('Reason for not informing the customer', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Required when the customer is not informed.', 'grcmanager')),
+   }) }}
+
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
+   <div class="col-12 text-muted small mt-2"><i class="ti ti-paperclip me-1" aria-hidden="true"></i>{{ __('Attach the evidence (the request, the proof of delivery...) in the Documents tab: only the readers of this register can open it.', 'grcmanager') }}</div>
+{% endblock %}

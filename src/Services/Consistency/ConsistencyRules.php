@@ -86,6 +86,11 @@ final class ConsistencyRules
             'area' => 'risk_assessment', 'clause' => '6.1.2 e)', 'severity' => self::SEVERITY_HIGH,
             'threshold' => ['unit' => self::UNIT_LEVEL, 'default' => 'high'],
         ],
+        // Issue #1903 : exigence PCI DSS sans analyse de risque ciblée à jour (référentiel PCI DSS activé).
+        'pci_tra_not_current'                  => [
+            'area' => 'risk_assessment', 'clause' => 'PCI DSS 12.3.1', 'severity' => self::SEVERITY_MEDIUM,
+            'threshold' => null,
+        ],
         'risk_accepted_without_approval'       => [
             'area' => 'risk_treatment', 'clause' => '6.1.3 f)', 'severity' => self::SEVERITY_HIGH,
             'threshold' => ['unit' => self::UNIT_LEVEL, 'default' => 'high'],
@@ -140,6 +145,20 @@ final class ConsistencyRules
         'processing_dpia_pending'              => [
             'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_HIGH, 'threshold' => null,
         ],
+        // Issue #1898 : intérêt légitime (RGPD, article 6.1.f) sans analyse approuvée, ou analyse à refaire.
+        'processing_lia_missing'               => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_HIGH, 'threshold' => null,
+        ],
+        'processing_lia_outdated'              => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
+        ],
+        // Issue #1889 : système d'IA à haut risque sans évaluation d'impact approuvée, ou évaluation à refaire.
+        'aisystem_impact_missing'              => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_HIGH, 'threshold' => null,
+        ],
+        'aisystem_impact_outdated'             => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
+        ],
         'obligation_review_overdue'            => [
             'area' => 'operations', 'clause' => 'A.5.31', 'severity' => self::SEVERITY_LOW,
             'threshold' => ['unit' => self::UNIT_DAYS, 'default' => 0, 'min' => 0, 'max' => 365],
@@ -147,6 +166,10 @@ final class ConsistencyRules
         'access_review_overdue'                => [
             'area' => 'operations', 'clause' => 'A.5.18', 'severity' => self::SEVERITY_MEDIUM,
             'threshold' => ['unit' => self::UNIT_DAYS, 'default' => 0, 'min' => 0, 'max' => 365],
+        ],
+        // Issue #1890 : système d'IA à haut risque dont des obligations AI Act restent ouvertes.
+        'aisystem_obligations_open'            => [
+            'area' => 'operations', 'clause' => 'A.5.31', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
         ],
         // Issue #704 : élément du parc plus supporté (endoflife.date), non évaluable sans la source.
         'asset_end_of_life'                    => [
@@ -167,6 +190,14 @@ final class ConsistencyRules
         // Issue #775, lot 2 : domaine d'exploitation attendu sans procédure approuvée.
         'operating_procedure_uncovered'        => [
             'area' => 'operations', 'clause' => 'A.5.37', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
+        ],
+        // Issue #1892 : système d'IA approuvé sans version de modèle validée ; jeu de données personnelles
+        // sans traitement lié.
+        'aisystem_model_not_validated'         => [
+            'area' => 'operations', 'clause' => 'A.8.29', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
+        ],
+        'aidataset_without_processing'         => [
+            'area' => 'operations', 'clause' => 'A.5.34', 'severity' => self::SEVERITY_HIGH, 'threshold' => null,
         ],
     ];
 

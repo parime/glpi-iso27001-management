@@ -100,7 +100,7 @@
             {% for step in phase.steps %}
                <div class="list-group-item grc-nis2-criterion {{ step.next ? 'border-start border-primary border-3' }}" id="grc-nis2-{{ step.key }}" data-criterion="{{ step.key }}" data-status="{{ step.status }}">
                   <div class="d-flex flex-wrap align-items-center gap-2">
-                     <span class="avatar avatar-sm rounded-circle {{ step.style.class }} fw-bold">{{ step.number }}</span>
+                     <span class="avatar flex-shrink-0 avatar-sm rounded-circle {{ step.style.class }} fw-bold">{{ step.number }}</span>
                      <i class="ti {{ step.icon }} text-muted"></i>
                      <strong>{{ step.title }}</strong>
                      <span class="badge bg-secondary-subtle text-secondary-emphasis grc-nis2-article" title="{{ __('Directive (EU) 2022/2555', 'grcmanager') }}"><i class="ti ti-scale me-1"></i>{{ __('NIS2, art. %s', 'grcmanager')|format(step.articles) }}</span>

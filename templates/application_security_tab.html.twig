@@ -177,11 +177,13 @@
             </div>
          </div>
          <div class="row">
+            {% if can_supplier %}
             {{ fields.dropdownField('Supplier', 'suppliers_id', profile.suppliers_id|default(0), __('Supplier'), {
                'entity': entities_id,
                'rand': 'grcappsecsupplier',
                'add_field_html': hints.hint(__('Supplier of GLPI (Management > Suppliers). Ignored when the development is not outsourced.', 'grcmanager')),
             }) }}
+            {% endif %}
             {{ fields.textareaField('outsourcing_oversight', profile.outsourcing_oversight|default(''), __('Supervision of the supplier', 'grcmanager'), {
                'rows': 2,
                'add_field_html': hints.hint(__('For example: code review of each delivery, acceptance tests, right to audit, escrow of the source code.', 'grcmanager')),

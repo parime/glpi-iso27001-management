@@ -1,0 +1,105 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #540 : registre d'informations DORA : entité qui le tient, complétude, accords, export. #}
+{# Issue #1893 : programme annuel de tests DORA : année, chiffres clés, couverture des fonctions critiques ou
+   importantes, reprise du programme précédent. Voir DoraTestingOverview::show(). #}
+{% set rate = figures.rate %}
+{% set tiles = [
+   {'value': rate is null ? '-' : rate ~ ' %', 'label': __('Programme performed (%1$d of %2$d tests)', 'grcmanager')|format(figures.done, figures.total), 'icon': 'ti-progress-check', 'color': rate is null ? 'secondary' : (rate == 100 ? 'green' : 'blue'), 'url': figures.total > 0 ? programme_url : ''},
+   {'value': figures.overdue, 'label': __('Tests overdue', 'grcmanager'), 'icon': 'ti-calendar-exclamation', 'color': figures.overdue > 0 ? 'red' : 'green', 'url': figures.overdue > 0 ? overdue_url : ''},
+   {'value': figures.untested ?? '-', 'label': __('Critical or important functions not tested this year', 'grcmanager'), 'icon': 'ti-shield-question', 'color': figures.untested is null ? 'secondary' : (figures.untested > 0 ? 'orange' : 'green'), 'url': figures.untested ? '#grc-dora-functions' : ''},
+   {'value': figures.findings.overdue, 'label': __('Findings with an overdue remediation (%d open)', 'grcmanager')|format(figures.findings.open), 'icon': 'ti-alert-octagon', 'color': figures.findings.overdue > 0 ? 'red' : 'green', 'url': ''},
+] %}
+<section id="grc-dora-programme" class="mb-3" aria-label="{{ __('Testing programme', 'grcmanager') }}">
+   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <form method="get" action="{{ path('/plugins/grcmanager/front/doratest.php') }}" class="d-flex align-items-center gap-2">
+         <label class="form-label mb-0" for="grc-dora-year">{{ __('Programme year', 'grcmanager') }}</label>
+         <select class="form-select w-auto" id="grc-dora-year" name="programme_year">
+            {% for choice in years %}<option value="{{ choice }}"{% if choice == year %} selected{% endif %}>{{ choice }}</option>{% endfor %}
+         </select>
+         <button type="submit" class="btn btn-outline-secondary"><i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('View', 'grcmanager') }}</button>
+      </form>
+      <div class="ms-auto d-flex flex-wrap gap-2">
+         {% if can_copy %}
+            <form method="post" action="{{ path('/plugins/grcmanager/front/doratest.php') }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+               <input type="hidden" name="programme_year" value="{{ year }}">
+               <button type="submit" name="copy_programme" value="1" class="btn btn-outline-primary"><i class="ti ti-copy me-1" aria-hidden="true"></i>{{ __('Copy the programme of %d', 'grcmanager')|format(year - 1) }}</button>
+            </form>
+         {% endif %}
+         {% if add_url %}
+            <a class="btn btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Plan a test', 'grcmanager') }}</a>
+         {% endif %}
+      </div>
+   </div>
+   <div class="row row-cards mb-3">
+      {% for tile in tiles %}
+         <div class="col-sm-6 col-lg-3">
+            {% set body %}
+               <span class="avatar flex-shrink-0 bg-{{ tile.color }}-lt me-3"><i class="ti {{ tile.icon }}" aria-hidden="true"></i></span>
+               <span><span class="d-block fw-bold fs-3">{{ tile.value }}</span><span class="d-block small">{{ tile.label }}</span></span>
+            {% endset %}
+            {% if tile.url %}
+               <a class="card card-sm card-link text-reset h-100" href="{{ tile.url }}"><span class="card-body d-flex align-items-center">{{ body }}</span></a>
+            {% else %}
+               <div class="card card-sm h-100"><div class="card-body d-flex align-items-center">{{ body }}</div></div>
+            {% endif %}
+         </div>
+      {% endfor %}
+   </div>
+   <div class="card" id="grc-dora-functions">
+      <div class="card-header"><h2 class="card-title"><i class="ti ti-star me-1" aria-hidden="true"></i>{{ __('Critical or important functions in %d', 'grcmanager')|format(year) }}</h2></div>
+      {% if figures.critical is null %}
+         <div class="card-body text-muted"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Your profile cannot read the business processes: the functions are not shown.', 'grcmanager') }}</div>
+      {% elseif figures.functions is empty %}
+         <div class="card-body">
+            {{ __('No function is marked critical or important. Mark them in the DORA tab of the business processes to see which ones are not tested.', 'grcmanager') }}
+            {% if register_url %}<a href="{{ register_url }}">{{ __('Open the DORA register', 'grcmanager') }}</a>{% endif %}
+         </div>
+      {% else %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead><tr>
+                  <th>{{ __('Function', 'grcmanager') }}</th>
+                  <th>{{ __('Status', 'grcmanager') }}</th>
+                  <th>{{ __('Last test of the year', 'grcmanager') }}</th>
+                  <th>{{ __('Recovery tests (continuity)', 'grcmanager') }}</th>
+                  {% if add_url %}<th></th>{% endif %}
+               </tr></thead>
+               <tbody>
+                  {% for function in figures.functions %}
+                     <tr>
+                        <td><a href="{{ function.url }}">{{ function.name }}</a></td>
+                        <td>
+                           {% if function.done > 0 %}
+                              <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ _n('%d test performed', '%d tests performed', function.done, 'grcmanager')|format(function.done) }}</span>
+                           {% endif %}
+                           {% if function.pending > 0 %}
+                              <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ _n('%d test to perform', '%d tests to perform', function.pending, 'grcmanager')|format(function.pending) }}</span>
+                           {% elseif function.done == 0 %}
+                              <span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('No test planned', 'grcmanager') }}</span>
+                           {% endif %}
+                        </td>
+                        <td>{% if function.last_url %}<a href="{{ function.last_url }}">{{ function.last_date }}</a>{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                        <td>{{ function.recovery }}</td>
+                        {% if add_url %}<td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ add_url }}?processes_id={{ function.id }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Plan a test', 'grcmanager') }}</a></td>{% endif %}
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</section>

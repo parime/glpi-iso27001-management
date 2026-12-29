@@ -375,6 +375,80 @@ class RiskCatalog extends CommonGLPI
                     __('Is their use logged and reviewed?', 'grcmanager'),
                 ],
             ],
+            // Issue #1881 : corruption et trafic d'influence.
+            'bribery_intermediary' => [
+                __('Corruption through an agent or intermediary', 'grcmanager'),
+                __(
+                    'An agent, consultant or reseller is paid to win a contract or obtain an authorisation, without '
+                        . 'anyone knowing exactly what the money is for.',
+                    'grcmanager'
+                ),
+                __(
+                    'Part of the commission is passed on to a decision-maker, and the organisation answers for it.',
+                    'grcmanager'
+                ),
+                [
+                    __(
+                        'Does every intermediary have a written contract, a real service and a justified price?',
+                        'grcmanager'
+                    ),
+                    __('Is their integrity assessed before signing, then regularly?', 'grcmanager'),
+                ],
+            ],
+            'bribery_purchasing' => [
+                __('Favouritism or kickbacks in purchasing', 'grcmanager'),
+                __('One person alone chooses the supplier, approves the order and accepts the service.', 'grcmanager'),
+                __('Supplier chosen in exchange for a benefit, inflated prices, fictitious services.', 'grcmanager'),
+                [
+                    __('Do at least two people take part in the choice and the approval?', 'grcmanager'),
+                    __('Are purchases without competition listed and justified?', 'grcmanager'),
+                ],
+            ],
+            'bribery_gifts' => [
+                __('Gifts, hospitality or donations that influence a decision', 'grcmanager'),
+                __(
+                    'Gifts, meals, trips, sponsorship or donations are given or received without a rule or a trace.',
+                    'grcmanager'
+                ),
+                __(
+                    'A decision is bought, or seems to be, and the reputation of the organisation suffers.',
+                    'grcmanager'
+                ),
+                [
+                    __('Is there a rule with a threshold and an approval, known to everyone?', 'grcmanager'),
+                    __('Are gifts and invitations given and received recorded?', 'grcmanager'),
+                ],
+            ],
+            'bribery_public_official' => [
+                __('Undue payment asked by a public official', 'grcmanager'),
+                __(
+                    'Permits, customs, inspections or public contracts depend on officials, in France or abroad.',
+                    'grcmanager'
+                ),
+                __('A payment is asked to obtain or speed up a decision that is due.', 'grcmanager'),
+                [
+                    __('Do exposed staff know how to refuse, and whom to tell?', 'grcmanager'),
+                    __('Are the contacts with officials and the related expenses traced?', 'grcmanager'),
+                ],
+            ],
+            'bribery_accounting' => [
+                __('Payments hidden in the accounts', 'grcmanager'),
+                __(
+                    'Unusual entries, cash payments or expenses without supporting documents are not checked.',
+                    'grcmanager'
+                ),
+                __('The books hide the payment of a bribe, and nobody notices.', 'grcmanager'),
+                [
+                    __(
+                        'Are sensitive entries checked by someone other than the person who records them?',
+                        'grcmanager'
+                    ),
+                    __(
+                        'Is every payment backed by a document and made to the account of the real supplier?',
+                        'grcmanager'
+                    ),
+                ],
+            ],
         ];
 
         $result = [];
@@ -389,6 +463,13 @@ class RiskCatalog extends CommonGLPI
         }
 
         return $result;
+    }
+
+    /** Issue #1881 : les risques types de corruption demandent ISO 37001 ou la loi Sapin II, active et accessible. */
+    public static function isOffered(string $key): bool
+    {
+        return InfrastructureRiskCatalog::group($key) !== InfrastructureRiskCatalog::GROUP_BRIBERY
+            || AntiBriberyRequirements::hasStandard();
     }
 
     /**
@@ -439,6 +520,9 @@ class RiskCatalog extends CommonGLPI
         $created = [];
         $imported = self::importedRisks();
         foreach (InfrastructureRiskCatalog::toImport($requested, array_keys($imported)) as $key) {
+            if (!self::isOffered($key)) {
+                continue;
+            }
             $entry = $entries[$key];
             $description = $entry['description'] . "\n\n" . __('Threats:', 'grcmanager') . ' ' . $entry['threats']
                 . "\n\n" . __('Questions to tell whether it applies:', 'grcmanager') . "\n- "

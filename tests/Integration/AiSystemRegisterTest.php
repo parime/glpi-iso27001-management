@@ -64,7 +64,7 @@ final class AiSystemRegisterTest extends GrcmanagerIntegrationTestCase
     {
         $others = array_values(array_diff(
             $this->savedFrameworks,
-            [FrameworkSelection::AI_ACT, FrameworkSelection::ISO42001]
+            [FrameworkSelection::AI_ACT, FrameworkSelection::ISO42001, FrameworkSelection::ISO23894]
         ));
         FrameworkConfig::save($on ? array_merge($others, [FrameworkSelection::AI_ACT]) : $others);
     }

@@ -1,0 +1,35 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1865 : cadre de preuve de l'exigence 7.1 : ressources de l'exercice en cours. Les montants
+   (evidence.amounts) sont nuls sans le droit « Budget du SMSI ». #}
+<div id="grc-isms-resource-evidence" class="d-flex flex-wrap align-items-center gap-2">
+  <span class="fw-bold">{{ __('Budget year: %s', 'grcmanager')|format(evidence.year_label) }}</span>
+  {% if evidence.budget_defined %}
+    <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Budget granted', 'grcmanager') }}{% if evidence.amounts %}: {{ evidence.amounts.budget }}{% endif %}</span>
+  {% else %}
+    <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('No budget entered', 'grcmanager') }}</span>
+  {% endif %}
+  {% if evidence.amounts and evidence.amounts.remaining %}
+    <span class="badge {{ evidence.amounts.overrun ? 'bg-danger-subtle text-danger-emphasis' : 'bg-info-subtle text-info-emphasis' }}"><i class="ti ti-pig-money me-1"></i>{{ __('Available', 'grcmanager') }}: {{ evidence.amounts.remaining }}</span>
+  {% endif %}
+  {% if evidence.staff_defined %}
+    <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-users me-1"></i>{{ __('Internal staff (FTE)', 'grcmanager') }}: {{ evidence.internal ?: '0' }}</span>
+    <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-user-dollar me-1"></i>{{ __('Contractors (FTE)', 'grcmanager') }}: {{ evidence.contractor ?: '0' }}</span>
+  {% endif %}
+  {% if evidence.overload %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-user-exclamation me-1"></i>{{ __('Not enough staff for the planned effort', 'grcmanager') }}</span>{% endif %}
+  {% if evidence.unfunded > 0 %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-cash-off me-1"></i>{{ __('Not funded', 'grcmanager') }}: {{ evidence.unfunded }}</span>{% endif %}
+  {% if evidence.uncosted > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-help-circle me-1"></i>{{ __('Cost missing', 'grcmanager') }}: {{ evidence.uncosted }}</span>{% endif %}
+  <a class="small" href="{{ evidence.url }}">{{ __('View the details', 'grcmanager') }}</a>
+</div>

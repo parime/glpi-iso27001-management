@@ -64,7 +64,12 @@ final class IsmsRequirementTest extends GrcmanagerIntegrationTestCase
         $module = \GlpiPlugin\Grcmanager\IsmsRequirement::getLinkedModule('6.1.3');
         $this->assertNotNull($module);
         $this->assertStringContainsString('control.php', $module['url']);
-        $this->assertNull(\GlpiPlugin\Grcmanager\IsmsRequirement::getLinkedModule('4.3'), 'aucun module ne couvre 4.3');
+        $this->assertNull(\GlpiPlugin\Grcmanager\IsmsRequirement::getLinkedModule('4.4'), 'aucun module ne couvre 4.4');
+        // Issue #1863 : 4.3 renvoie au périmètre du SMSI.
+        $this->assertStringContainsString(
+            'ismsscope.php',
+            (string) \GlpiPlugin\Grcmanager\IsmsRequirement::getLinkedModule('4.3')['url']
+        );
         // Issue #608 : 4.1 et 4.2 renvoient au registre du contexte de l'organisation.
         $this->assertStringContainsString(
             'contextitem.php',

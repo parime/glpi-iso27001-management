@@ -23,7 +23,7 @@ other obligation, including the essential requirements of Annex I, applies from 
    the justification is then required. The requirements of part II show what GRC already knows:
    imported SBOMs, VEX statements still "affected", reporting contact and support period.
 6. The compliance rate of each product appears in the register and the tab; the overall rate appears
-   in **Regulations > Assessment by framework**.
+   in **Regulations > Assessments > Assessment by framework**.
 
 The requirements are summarised by this project; only the text published in the Official Journal of
 the European Union is authentic. The mapping to Annex A is indicative.

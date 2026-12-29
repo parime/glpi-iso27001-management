@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\InstallCycle;
 
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
 use PHPUnit\Framework\TestCase;
 
@@ -50,6 +51,7 @@ final class InstallCycleTest extends TestCase
         Installer::SENSITIVE_RIGHT,
         Installer::CONTINUITY_RIGHT,
         Installer::GDPR_RIGHT,
+        RetentionDisposal::RIGHT,
         Installer::SECURITY_INCIDENT_RIGHT,
         Installer::SECURITY_INCIDENT_RULE_RIGHT,
     ];

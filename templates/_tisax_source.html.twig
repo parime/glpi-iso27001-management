@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1870 : source, droits et liens officiels du questionnaire VDA ISA (version, source_url,
+   handbook_url : TisaxRequirement::sources()). #}
+{{ __('Source: VDA ISA questionnaire %s, © ENX Association, published by the VDA. Only the question numbers are taken from it; the short labels and the mappings are written by this project, which is neither affiliated with nor approved by ENX or the VDA. Only the official questionnaire is authentic. TISAX is a registered trademark of the ENX Association.', 'grcmanager')|format(version) }}
+<a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Official questionnaire', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>,
+<a class="text-decoration-underline" href="{{ handbook_url }}" target="_blank" rel="noopener noreferrer">{{ __('TISAX participant handbook', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>

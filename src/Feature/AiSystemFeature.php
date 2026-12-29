@@ -38,6 +38,9 @@ final class AiSystemFeature implements MenuPagesProvider, PageHelpProvider, Dash
             Referentials::class => [
                 AiSystem::class => [
                     'after'            => FrameworkAssessment::class,
+                    // Issue #1825 : onglet replié « Intelligence artificielle » avec les usages d'IA repérés.
+                    'tab_group'        => self::aiGroup()['label'],
+                    'tab_group_icon'   => self::aiGroup()['icon'],
                     'card_title'       => AiSystem::getTypeName(2),
                     'card_description' => __(
                         'The AI tools your teams use or that you provide: role, risk category, data, approval '
@@ -47,6 +50,17 @@ final class AiSystemFeature implements MenuPagesProvider, PageHelpProvider, Dash
                 ],
             ],
         ];
+    }
+
+    /**
+     * Issue #1825 : onglet replié de la rubrique Réglementations qui regroupe le registre des systèmes
+     * d'IA et les usages d'IA repérés (barre de 7 onglets au plus).
+     *
+     * @return array{label: string, icon: string}
+     */
+    public static function aiGroup(): array
+    {
+        return ['label' => __('Artificial intelligence', 'grcmanager'), 'icon' => 'ti ti-robot'];
     }
 
     public static function pageHelp(): array
@@ -65,7 +79,8 @@ final class AiSystemFeature implements MenuPagesProvider, PageHelpProvider, Dash
                     'Record each AI system, classify it and justify the category, link it to its supplier, '
                         . 'software, processing activity and risk, attach the evidence in the Documents tab, then '
                         . 'review it when due (a review ticket is opened for its owner). Nothing is changed '
-                        . 'automatically.',
+                        . 'automatically. In the User training tab, choose the groups that use the system and the '
+                        . 'trainings they should follow to know who is trained.',
                     'grcmanager'
                 ),
                 'reference' => __(

@@ -96,7 +96,7 @@ class ContinuityPlan extends ContinuityPlanBase
 
     public static function getIcon()
     {
-        return 'ti ti-file-shield';
+        return 'ti ti-file-text-shield';
     }
 
     public function maybeRecursive()
@@ -445,6 +445,7 @@ class ContinuityPlan extends ContinuityPlanBase
         $DB->delete(ContinuityPlanTables::ITEMS, [self::FK => $planId]);
         ContinuityPlanVersion::purgePlan($planId);
         $DB->delete(ContinuityPlanTables::TESTS, [self::FK => $planId]);
+        CrisisAlert::purgeFor($this);
     }
 
     /**
@@ -903,12 +904,20 @@ class ContinuityPlan extends ContinuityPlanBase
         foreach (Rules::TEXT_FIELDS as $field) {
             $snapshot[$field] = (string) ($fields[$field] ?? '');
         }
+        // Issue #1896 : besoins de reprise figés avec le plan (sans les noms des documents).
+        $needsContext = RecoveryNeeds::context();
+        $needs = static function (int $processId) use ($needsContext): ?array {
+            $process = new BusinessProcess();
+
+            return $process->getFromDB($processId) ? RecoveryNeeds::report($process, $needsContext, true) : null;
+        };
         $snapshot['processes'] = array_map(static fn (array $process): array => [
             'name'     => $process['name'],
             'critical' => $process['critical'],
             'mtpd'     => $process['mtpd'],
             'rto'      => $process['rto'],
             'rpo'      => $process['rpo'],
+            'needs'    => $needs($process['id']),
         ], $this->coveredProcesses());
         $others = $this->coveredOthers();
         $snapshot['scenarios'] = array_column($others['scenarios'], 'name');
@@ -1060,7 +1069,7 @@ class ContinuityPlan extends ContinuityPlanBase
     }
 
     /**
-     * Plans lisibles (hors corbeille) qui couvrent le processus.
+     * Plans lisibles (hors corbeille) qui couvrent l'élément : processus, ou fournisseur (issue #1896).
      *
      * @return list<array{name: string, url: string, type: string, version: string,
      *     status_label: string, status_class: string}>
@@ -1076,7 +1085,7 @@ class ContinuityPlan extends ContinuityPlanBase
         foreach (
             $DB->request([
                 'FROM'  => ContinuityPlanTables::ITEMS,
-                'WHERE' => ['itemtype' => BusinessProcess::class, 'items_id' => (int) $process->getID()],
+                'WHERE' => ['itemtype' => $process::class, 'items_id' => (int) $process->getID()],
             ]) as $link
         ) {
             if (

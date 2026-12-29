@@ -16,6 +16,7 @@
    <thead>
       <tr>
          <th scope="col">{{ __('Name') }}</th>
+         <th scope="col">{{ __('Class and procedure', 'grcmanager') }}</th>
          <th scope="col">{{ __('Annex I compliance', 'grcmanager') }}</th>
          <th scope="col">{{ __('Assessed', 'grcmanager') }}</th>
          <th scope="col">{{ __('Support period', 'grcmanager') }}</th>
@@ -25,6 +26,7 @@
       {% for row in rows %}
          <tr>
             <td><a href="{{ row.url }}">{{ row.name }}</a>{% if row.version %} <span class="small text-muted">{{ row.version }}</span>{% endif %}</td>
+            <td>{{ include('@grcmanager/_cra_conformity_badge.html.twig', {conformity: row.conformity}) }}</td>
             <td><a class="badge {{ row.summary.rate_class }} text-decoration-none" href="{{ row.assess_url }}">
                {% if row.summary.assessed > 0 %}{{ row.summary.rate }} %{% else %}{{ __('Not assessed', 'grcmanager') }}{% endif %}</a></td>
             <td>{{ __('%1$d of %2$d', 'grcmanager')|format(row.summary.assessed, row.summary.total) }}</td>

@@ -1,0 +1,132 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1901 : chiffres d'un rapport de service, communs à la fiche et au PDF. Une donnée qui manque
+   s'affiche « inconnue » avec sa raison. Variables : figures, reasons, table_class, pdf (sans liens). #}
+{% macro unknown(part, reasons) %}{{ __('Unknown: %s.', 'grcmanager')|format(reasons[part.reason]|default('-')) }}{% endmacro %}
+{% import _self as parts %}
+{% set f = figures %}
+<p>
+   {{ __('Customer', 'grcmanager') }} : {% if f.customer.name %}<strong>{{ f.customer.name }}</strong>{% else %}{{ __('Customer not visible to you', 'grcmanager') }}{% endif %}.
+   {% if f.entities > 1 %}{{ __('%d entities counted.', 'grcmanager')|format(f.entities) }}{% endif %}
+   {% if f.excluded > 0 %}{{ _n('%d child entity left out: it belongs to another service agreement.', '%d child entities left out: they belong to other service agreements.', f.excluded, 'grcmanager')|format(f.excluded) }}{% endif %}
+</p>
+
+<h2 class="h4">{{ __('Compliance with the agreed service levels', 'grcmanager') }}</h2>
+{% if f.commitments is empty %}
+   <p>{{ __('No SLA in the agreement: compliance is unknown.', 'grcmanager') }}</p>
+{% else %}
+   <table class="{{ table_class }}">
+      <thead><tr>
+         <th>{{ __('SLA') }}</th><th>{{ __('Target', 'grcmanager') }}</th><th>{{ __('Measured', 'grcmanager') }}</th><th>{{ __('In time', 'grcmanager') }}</th><th>{{ __('Late', 'grcmanager') }}</th><th>{{ __('In progress', 'grcmanager') }}</th><th>{{ __('Unknown', 'grcmanager') }}</th><th>{{ __('Result', 'grcmanager') }}</th>
+      </tr></thead>
+      <tbody>
+         {% for row in f.commitments %}
+            <tr>
+               <td>{% if row.url and not pdf %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ row.name ?: __('Item not visible to you', 'grcmanager') }}{% endif %}{% if row.type_label %} ({{ row.type_label }}){% endif %}</td>
+               <td>{{ row.target is null ? '-' : row.target ~ ' %' }}</td>
+               {% if row.known and row.total is defined %}
+                  <td>{{ row.rate is null ? __('Not measured', 'grcmanager') : row.rate ~ ' %' }}</td>
+                  <td>{{ row.met }}</td><td>{{ row.missed }}</td><td>{{ row.running }}</td><td>{{ row.unknown }}</td>
+               {% else %}
+                  <td colspan="5">{{ row.known ? __('Unknown', 'grcmanager') : parts.unknown(row, reasons) }}</td>
+               {% endif %}
+               <td>{% if pdf %}{{ row.result_label }}{% else %}<span class="badge bg-{{ row.result_style.color }}-subtle text-{{ row.result_style.color }}-emphasis"><i class="ti {{ row.result_style.icon }} me-1" aria-hidden="true"></i>{{ row.result_label }}</span>{% endif %}</td>
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+   <p class="text-muted small">{{ __('Tickets opened during the period. Tickets still open within their time limit, or pending, are in progress and are not counted as met. Unknown: the ticket has no deadline or no date to compare. The result is only given when the unknown tickets cannot change it.', 'grcmanager') }}</p>
+{% endif %}
+
+<h2 class="h4">{{ __('Activity', 'grcmanager') }}</h2>
+<table class="{{ table_class }}">
+   <tbody>
+      {% if f.tickets.known %}
+         <tr><td>{{ __('Incidents opened', 'grcmanager') }}</td><td>{{ f.tickets.incidents }}</td></tr>
+         <tr><td>{{ __('Requests opened', 'grcmanager') }}</td><td>{{ f.tickets.requests }}</td></tr>
+         <tr><td>{{ __('Tickets solved', 'grcmanager') }}</td><td>{{ f.tickets.solved }}</td></tr>
+         <tr><td>{{ __('Tickets open at the end of the period', 'grcmanager') }}</td><td>{{ f.tickets.open_at_end }}</td></tr>
+      {% else %}
+         <tr><td>{{ _n('Ticket', 'Tickets', 2) }}</td><td>{{ parts.unknown(f.tickets, reasons) }}</td></tr>
+      {% endif %}
+      {% if f.changes.known %}
+         <tr><td>{{ __('Changes opened', 'grcmanager') }}</td><td>{{ f.changes.opened }}</td></tr>
+         <tr><td>{{ __('Changes completed', 'grcmanager') }}</td><td>{{ f.changes.solved }}</td></tr>
+         <tr><td>{{ __('Changes open at the end of the period', 'grcmanager') }}</td><td>{{ f.changes.open_at_end }}</td></tr>
+      {% else %}
+         <tr><td>{{ _n('Change', 'Changes', 2) }}</td><td>{{ parts.unknown(f.changes, reasons) }}</td></tr>
+      {% endif %}
+   </tbody>
+</table>
+
+<h2 class="h4">{{ __('Services covered', 'grcmanager') }}</h2>
+{% if f.services is empty %}
+   <p>{{ __('No service listed in the agreement.', 'grcmanager') }}</p>
+{% else %}
+   <table class="{{ table_class }}">
+      <thead><tr><th>{{ __('Service', 'grcmanager') }}</th><th>{{ __('Tickets of the period', 'grcmanager') }}</th><th>{{ __('Availability', 'grcmanager') }}</th></tr></thead>
+      <tbody>
+         {% for row in f.services %}
+            <tr>
+               <td>{% if row.url and not pdf %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ row.name ?: __('Item not visible to you', 'grcmanager') }}{% endif %}</td>
+               <td>{{ row.tickets is null ? __('Unknown', 'grcmanager') : row.tickets }}</td>
+               <td>{{ __('Not tracked', 'grcmanager') }}</td>
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+{% endif %}
+
+<h2 class="h4">{{ __('Major incidents', 'grcmanager') }}</h2>
+{% if not f.major.known %}
+   <p>{{ parts.unknown(f.major, reasons) }}</p>
+{% elseif f.major.total == 0 %}
+   <p>{{ __('No incident of major priority opened during the period.', 'grcmanager') }}</p>
+{% else %}
+   <p>{{ __('%d incident(s) of major priority opened during the period.', 'grcmanager')|format(f.major.total) }}</p>
+   <table class="{{ table_class }}">
+      <thead><tr><th>{{ _n('Ticket', 'Tickets', 1) }}</th><th>{{ __('Opened on', 'grcmanager') }}</th><th>{{ __('Solved on', 'grcmanager') }}</th></tr></thead>
+      <tbody>
+         {% for row in f.major.rows %}
+            <tr>
+               <td>{% if row.url and not pdf %}<a href="{{ row.url }}" class="text-decoration-underline">{{ row.name }}</a>{% else %}{{ row.name ?: __('Item not visible to you', 'grcmanager') }}{% endif %} ({{ row.id }})</td>
+               <td>{{ row.opened|formatted_datetime }}</td>
+               <td>{{ row.solved ? row.solved|formatted_datetime : __('Not solved', 'grcmanager') }}</td>
+            </tr>
+         {% endfor %}
+      </tbody>
+   </table>
+   {% if f.major.total > f.major.rows|length %}<p class="text-muted small">{{ __('Only the first %d are listed.', 'grcmanager')|format(f.major.rows|length) }}</p>{% endif %}
+{% endif %}
+
+<h2 class="h4">{{ __('Satisfaction and complaints', 'grcmanager') }}</h2>
+<table class="{{ table_class }}">
+   <tbody>
+      {% if f.satisfaction.known %}
+         <tr><td>{{ __('Satisfaction surveys sent', 'grcmanager') }}</td><td>{{ f.satisfaction.sent }}</td></tr>
+         <tr><td>{{ __('Surveys answered', 'grcmanager') }}</td><td>{{ f.satisfaction.answered }}</td></tr>
+         <tr><td>{{ __('Average satisfaction out of 5', 'grcmanager') }}</td><td>{{ f.satisfaction.average is null ? __('Not measured', 'grcmanager') : f.satisfaction.average }}</td></tr>
+      {% else %}
+         <tr><td>{{ __('Satisfaction surveys', 'grcmanager') }}</td><td>{{ parts.unknown(f.satisfaction, reasons) }}</td></tr>
+      {% endif %}
+      {% if f.feedback.known %}
+         <tr><td>{{ __('Customer feedback received', 'grcmanager') }}</td><td>{{ f.feedback.total }}</td></tr>
+         <tr><td>{{ __('Of which complaints', 'grcmanager') }}</td><td>{{ f.feedback.complaints }}</td></tr>
+         <tr><td>{{ __('Complaints of the period not closed', 'grcmanager') }}</td><td>{{ f.feedback.open_complaints }}</td></tr>
+      {% else %}
+         <tr><td>{{ __('Customer feedback and complaints', 'grcmanager') }}</td><td>{{ parts.unknown(f.feedback, reasons) }}</td></tr>
+      {% endif %}
+   </tbody>
+</table>

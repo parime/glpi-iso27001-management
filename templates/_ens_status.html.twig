@@ -1,0 +1,31 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1874 : applicabilité et état d'une mesure ENS. Variable : line (EnsRequirement). #}
+{% set status_badges = {
+  'not_started': ['bg-secondary-subtle text-secondary-emphasis', 'ti-player-stop'],
+  'in_progress': ['bg-blue-subtle text-blue-emphasis', 'ti-tool'],
+  'implemented': ['bg-green-subtle text-green-emphasis', 'ti-circle-check'],
+  'verified':    ['bg-teal-subtle text-teal-emphasis', 'ti-rosette-discount-check'],
+} %}
+{% if line.applicability != 'yes' %}
+  <span class="badge {{ line.applicability == 'no' ? 'bg-secondary-subtle text-secondary-emphasis' : 'bg-yellow-subtle text-yellow-emphasis' }}"><i class="ti {{ line.applicability == 'no' ? 'ti-circle-minus' : 'ti-circle-half-2' }} me-1" aria-hidden="true"></i>{{ line.applicability_label }}</span>
+{% endif %}
+{% if line.applicable %}
+  <span class="badge {{ status_badges[line.status][0] }}"><i class="ti {{ status_badges[line.status][1] }} me-1" aria-hidden="true"></i>{{ line.status_label }}</span>
+{% endif %}
+{% if line.applicable and line.missing %}
+  <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Missing reinforcements: %s', 'grcmanager')|format(line.missing) }}</span>
+{% endif %}

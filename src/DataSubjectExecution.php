@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataEraser;
 use GlpiPlugin\Grcmanager\Services\Privacy\PersonalDataInventory;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionExceptions;
 use Html;
 use Session;
 use User;
@@ -103,7 +104,8 @@ class DataSubjectExecution extends CommonGLPI
             'subject_hidden' => $subjectId > 0 && $subject === null,
             'groups'         => PersonalDataInventory::grouped($categories),
             'empty_count'    => count(array_filter($categories, static fn(array $c): bool => (int) $c['count'] === 0)),
-            'can_update'     => $canUpdate,
+            'can_update'     => $canUpdate && (bool) User::canView(),
+            'no_user_right'  => !User::canView(),
             'can_export'     => $canUpdate && $subject !== null && (bool) Document::canCreate(),
             'is_erasure'     => (string) ($item->fields['request_type'] ?? '') === 'erasure',
             'erasure_blockers' => $subject !== null ? self::erasureBlockers($item, $subject) : [],
@@ -133,8 +135,9 @@ class DataSubjectExecution extends CommonGLPI
     /** Compte que la personne connectée peut lire, null sinon (absent, autre entité). */
     public static function readableUser(int $usersId): ?User
     {
+        // canViewItem() ne contrôle que l'entité : le droit du profil sur les comptes est exigé aussi.
         $user = new User();
-        if ($usersId <= 0 || !$user->getFromDB($usersId) || !$user->canViewItem()) {
+        if ($usersId <= 0 || !User::canView() || !$user->getFromDB($usersId) || !$user->canViewItem()) {
             return null;
         }
 
@@ -149,7 +152,7 @@ class DataSubjectExecution extends CommonGLPI
     {
         global $DB;
 
-        if ($usersId > 0 && self::readableUser($usersId) === null) {
+        if (!User::canView() || ($usersId > 0 && self::readableUser($usersId) === null)) {
             return false;
         }
         $requestId = (int) $request->getID();
@@ -191,6 +194,13 @@ class DataSubjectExecution extends CommonGLPI
         }
         if ((string) ($request->fields['status'] ?? '') === 'refused') {
             $blockers[] = __('The request was refused.', 'grcmanager');
+        }
+        // Issue #1907 : contentieux, gel légal ou obligation légale en cours sur ce compte.
+        if (RetentionExceptions::isActive('User', (int) $subject->getID())) {
+            $blockers[] = __(
+                'A retention exception is in progress for this account: end it first if it no longer applies.',
+                'grcmanager'
+            );
         }
         if ((int) $subject->getID() === (int) Session::getLoginUserID()) {
             $blockers[] = __('You cannot anonymize your own account.', 'grcmanager');

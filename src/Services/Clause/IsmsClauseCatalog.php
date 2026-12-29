@@ -48,7 +48,8 @@ final class IsmsClauseCatalog
         // Issue #608 : registre du contexte (enjeux pour 4.1, parties intéressées pour 4.2).
         '4.1'   => ['clause' => '4', 'module' => 'GlpiPlugin\\Grcmanager\\ContextItem'],
         '4.2'   => ['clause' => '4', 'module' => 'GlpiPlugin\\Grcmanager\\ContextItem'],
-        '4.3'   => ['clause' => '4', 'module' => null],
+        // Issue #1863 : périmètre du SMSI (déclaration, inclusions, exclusions, interfaces, approbation).
+        '4.3'   => ['clause' => '4', 'module' => 'GlpiPlugin\\Grcmanager\\IsmsScope'],
         '4.4'   => ['clause' => '4', 'module' => null],
         '5.1'   => ['clause' => '5', 'module' => 'GlpiPlugin\\Grcmanager\\ManagementReview'],
         '5.2'   => ['clause' => '5', 'module' => 'GlpiPlugin\\Grcmanager\\Policy'],
@@ -58,11 +59,13 @@ final class IsmsClauseCatalog
         '6.1.2' => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\Risk'],
         '6.1.3' => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\Control'],
         '6.2'   => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\Objective'],
-        '6.3'   => ['clause' => '6', 'module' => null],
-        '7.1'   => ['clause' => '7', 'module' => null],
+        // Issue #1864 : registre des modifications du SMSI (planification, analyse d'impact).
+        '6.3'   => ['clause' => '6', 'module' => 'GlpiPlugin\\Grcmanager\\IsmsChange'],
+        '7.1'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\IsmsResources'],
         '7.2'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Training'],
         '7.3'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Training'],
-        '7.4'   => ['clause' => '7', 'module' => null],
+        // Issue #1866 : plan de communication.
+        '7.4'   => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\IsmsCommunication'],
         '7.5.1' => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Policy'],
         '7.5.2' => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Policy'],
         '7.5.3' => ['clause' => '7', 'module' => 'GlpiPlugin\\Grcmanager\\Policy'],

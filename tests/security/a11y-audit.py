@@ -167,6 +167,8 @@ def audit():
         page.wait_for_load_state('load')
         if 'login_name' in page.content():
             raise SystemExit('::error::connexion impossible')
+        # Le pointeur reste où il a cliqué : hors de la page, sinon un bouton survolé fausse le contraste.
+        page.mouse.move(0, 0)
         for name in pages():
             if RECORDS:
                 if name.endswith('.form.php'):

@@ -20,6 +20,7 @@ namespace GlpiPlugin\Grcmanager;
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use PluginGrcmanagerSecurityIncident;
 use Profile as GlpiProfile;
 use RulePluginGrcmanagerSecurityIncident;
@@ -243,6 +244,17 @@ class Profile extends CommonGLPI
                 'field'    => Installer::GDPR_RIGHT,
             ],
             [
+                // Issue #1907 : effacement des données GLPI à échéance. Accordé à aucun profil par défaut,
+                // Super-Admin compris.
+                'rights'   => [
+                    RetentionDisposal::EXECUTE => [
+                        'short' => __('Purge'), 'long' => _x('button', 'Delete permanently'),
+                    ],
+                ],
+                'label'    => __('Dispose of data past their retention period (GDPR)', 'grcmanager'),
+                'field'    => RetentionDisposal::RIGHT,
+            ],
+            [
                 // Issue #1426 : note et résultat de chaque participant des formations. Sans ce droit,
                 // seuls les taux agrégés (au-dessus du seuil de répondants) sont visibles.
                 'rights'   => [
@@ -251,6 +263,16 @@ class Profile extends CommonGLPI
                 ],
                 'label'    => __('Read the results by person (trainings)', 'grcmanager'),
                 'field'    => TrainingResultsPrivacy::RIGHT,
+            ],
+            [
+                // Issue #1865 : montants du SMSI (budget, coûts des actions et des mesures). Sans ce
+                // droit, la page des ressources ne montre que les effectifs, la charge et les états.
+                'rights'   => [
+                    READ   => __('Read'),
+                    UPDATE => __('Update'),
+                ],
+                'label'    => __('ISMS budget (amounts of the budget, actions and controls)', 'grcmanager'),
+                'field'    => IsmsResources::BUDGET_RIGHT,
             ],
             [
                 // Issue #1441 : registre du canal d'alerte anonyme. Accordé à aucun profil par défaut,
@@ -263,6 +285,18 @@ class Profile extends CommonGLPI
                 'label'    => __('Alert channel reports (anonymous whistleblowing)', 'grcmanager'),
                 'field'    => WhistleblowReport::RIGHTNAME,
             ],
+            // Issue #1893 : TLPT (DORA), à la seule équipe chargée du contrôle. Le droit n'existe qu'une fois
+            // l'établissement déclaré désigné (configuration du plugin, onglet Référentiels).
+            ...(DoraTestingConfig::tlptEnabled() ? [[
+                'rights'   => [
+                    READ   => __('Read'),
+                    UPDATE => __('Update'),
+                    CREATE => __('Create'),
+                    PURGE  => ['short' => __('Purge'), 'long' => _x('button', 'Delete permanently')],
+                ],
+                'label'    => __('Threat-led penetration tests (DORA), confidential', 'grcmanager'),
+                'field'    => DoraTlpt::RIGHTNAME,
+            ]] : []),
             [
                 'itemtype' => PluginGrcmanagerSecurityIncident::class,
                 'label'    => PluginGrcmanagerSecurityIncident::getTypeName(Session::getPluralNumber()),

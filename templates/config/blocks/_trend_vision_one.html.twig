@@ -1,0 +1,115 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1918 : connecteur Trend Vision One en lecture seule (voir TrendVisionOneBlock,
+   TrendVisionOneAlert). La clé n'est jamais renvoyée au navigateur : le champ reste vide, un badge
+   indique si elle est enregistrée. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set tv = trendv1 %}
+{% set readonly = can_edit_config ? '' : 'disabled' %}
+<div class="card mb-3" id="grc-trend-vision-one">
+  <div class="card-body">
+    <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
+      <i class="ti ti-shield-search"></i>{{ __('Trend Vision One connector', 'grcmanager') }}
+      <span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-eye me-1"></i>{{ __('Read only', 'grcmanager') }}</span>
+      {% if tv.enabled %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Disabled', 'grcmanager') }}</span>
+      {% endif %}
+    </h2>
+    <p class="text-muted">
+      {{ __('Every hour, the Workbench alerts of Trend Vision One are fetched and proposed as security incidents on the EDR import screen: nothing is created without your validation. The endpoints are matched with the GLPI computers (serial number, then exact name). Nothing is ever sent to Trend Vision One (no isolation, no alert status changed).', 'grcmanager') }}
+    </p>
+    <p class="small mb-1"><strong>{{ __('Before you start', 'grcmanager') }}</strong></p>
+    <ol class="small text-muted">
+      <li>{{ __('In the Trend Vision One console, create a role for GLPI with only the permissions shown below.', 'grcmanager') }}</li>
+      <li>{{ __('Open Administration > API Keys and add a key with this role. Copy the key: it is shown only once. Note its expiry date (one year by default): the reading stops when the key expires.', 'grcmanager') }}</li>
+      <li>{{ __('Choose your region, paste the key, save, then click "Test the connection".', 'grcmanager') }}</li>
+    </ol>
+    <div class="table-responsive mb-3">
+      {{ include('@grcmanager/config/_edr_prerequisites.html.twig', {
+        checks: tv.checks,
+        check_labels: {
+          'endpoints': __('Match the endpoints with GLPI and measure the coverage of the fleet (optional)', 'grcmanager'),
+          'alerts': __('Propose the alerts as security incidents', 'grcmanager'),
+        },
+        hint_id: 'grc-trendv1-checks-hint',
+        permission_header: __('Permission of the role of the API key', 'grcmanager'),
+        missing_label: __('Permission missing: add it to the role of the API key', 'grcmanager'),
+        unavailable_label: __('Not available for this Trend Vision One account', 'grcmanager'),
+      }, with_context = false) }}
+      <p class="form-hint mb-0">{{ __('A computer counts as covered when its Trend protection has contacted the console in the last %d days.', 'grcmanager')|format(tv.active_days) }}</p>
+    </div>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <div class="form-check form-switch mb-2">
+        <input type="hidden" name="trendv1_enabled" value="0">
+        <input type="checkbox" class="form-check-input" role="switch" id="grc-trendv1-enabled" name="trendv1_enabled" value="1" {{ tv.enabled ? 'checked' }} {{ readonly }}>
+        <label class="form-check-label" for="grc-trendv1-enabled">{{ __('Fetch automatically from Trend Vision One', 'grcmanager') }}</label>
+        <div class="form-hint">{{ __('Turns on the automatic action that reads Trend Vision One every hour. Off by default.', 'grcmanager') }}</div>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-5">
+          <label class="form-label" for="grc-trendv1-region"><i class="ti ti-world me-1"></i>{{ __('Region', 'grcmanager') }}</label>
+          <select class="form-select" id="grc-trendv1-region" name="trendv1_region" {{ readonly }}>
+            {% for code, label in tv.regions %}
+              <option value="{{ code }}" {{ code == tv.region ? 'selected' }}>{{ label }} ({{ tv.hosts[code] }})</option>
+            {% endfor %}
+          </select>
+          <div class="form-hint">{{ __('Region where your Trend Vision One account is hosted. A key of another region is refused.', 'grcmanager') }}</div>
+        </div>
+        <div class="col-md-7">
+          <label class="form-label" for="grc-trendv1-key"><i class="ti ti-key me-1"></i>{{ __('API key', 'grcmanager') }}</label>
+          <input type="password" class="form-control" id="grc-trendv1-key" name="trendv1_api_key" value="" autocomplete="new-password" placeholder="{{ tv.configured ? __('Key saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ readonly }}>
+          <div class="form-hint">
+            {% if tv.configured %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Key saved', 'grcmanager') }}</span>{% endif %}
+            {{ __('Encrypted with the GLPI key, sent only to the Trend server of the chosen region, never displayed again nor logged.', 'grcmanager') }}
+          </div>
+          {% if tv.configured %}
+            <div class="form-check mt-1">
+              <input type="checkbox" class="form-check-input" id="grc-trendv1-clear" name="trendv1_clear_key" value="1" {{ readonly }}>
+              <label class="form-check-label" for="grc-trendv1-clear">{{ __('Delete the saved key', 'grcmanager') }}</label>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="mt-2" style="max-width: 32rem">
+        {{ fields.dropdownField('Entity', 'trendv1_entities_id', tv.entities_id, __('Entity of the alerts whose computer is not found in GLPI', 'grcmanager'), {
+          'field_class': 'col-12',
+          'label_class': 'col-12',
+          'input_class': 'col-12',
+        }) }}
+      </div>
+      <div class="mt-2" style="max-width: 32rem">
+        <label class="form-label" for="grc-trendv1-timeout"><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Request timeout (seconds)', 'grcmanager') }}</label>
+        <input type="number" class="form-control" id="grc-trendv1-timeout" name="trendv1_timeout" value="{{ tv.timeout }}" min="{{ tv.timeout_min }}" max="{{ tv.timeout_max }}" step="1" required {{ readonly }}>
+        <div class="form-hint">{{ __('How long to wait for each answer before giving up (%1$d seconds by default, from %2$d to %3$d).', 'grcmanager')|format(tv.timeout_default, tv.timeout_min, tv.timeout_max) }}</div>
+      </div>
+      {% if can_edit_config %}
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <button type="submit" name="save_trendv1" class="btn btn-primary">{{ __('Save') }}</button>
+          {% if tv.configured %}
+            <button type="submit" name="test_trendv1" class="btn btn-outline-secondary"><i class="ti ti-plug-connected me-1"></i>{{ __('Test the connection', 'grcmanager') }}</button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </form>
+
+    {{ include('@grcmanager/config/_edr_connector_status.html.twig', {connector: tv}, with_context = false) }}
+    <p class="form-hint mt-2 mb-0">
+      <i class="ti ti-info-circle me-1"></i>{{ __('The alerts read from Trend Vision One are reviewed, and a reading can be started at any time, in Assistance > Security incidents > EDR alerts import.', 'grcmanager') }}
+    </p>
+  </div>
+</div>

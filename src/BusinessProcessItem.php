@@ -197,7 +197,7 @@ class BusinessProcessItem extends BusinessProcessItemBase
         // $itemtype est borné par la liste blanche des types liables juste au-dessus.
         // nosemgrep: php.lang.security.injection.tainted-object-instantiation.tainted-object-instantiation
         $item = new $itemtype();
-        if (!$item->getFromDB($itemsId) || !$item->canViewItem()) {
+        if (!$item->can($itemsId, READ)) {
             return false;
         }
         $existing = [
@@ -252,6 +252,12 @@ class BusinessProcessItem extends BusinessProcessItemBase
             [0, sprintf('%s #%d', $this->fields['itemtype'], $this->fields['items_id']), ''],
             self::class,
             \Log::HISTORY_DELETE_SUBITEM
+        );
+        // Issue #1896 : ce n'est plus une ressource nécessaire à la reprise du processus.
+        RecoveryResource::forgetDependency(
+            (int) $this->fields['plugin_grcmanager_businessprocesses_id'],
+            (string) $this->fields['itemtype'],
+            (int) $this->fields['items_id']
         );
     }
 }

@@ -60,6 +60,12 @@ class Nonconformity extends NonconformityBase
     // Issue #1529 : filtré par les normes de la session (ItemStandard).
     use StandardFilteredTrait;
 
+    /** Issue #1906 : rattachée à une norme juste après sa création, donc sans titre dans le canal d'équipe. */
+    public bool $channelRestricted = false;
+
+    /** Issue #1947 : jamais envoyée au canal d'équipe à sa création, son lien d'origine étant écrit après. */
+    public bool $channelExcluded = false;
+
     public const RIGHTNAME = SectionRights::IMPROVEMENT;
 
     /**
@@ -260,6 +266,24 @@ class Nonconformity extends NonconformityBase
         if ($adRuleId > 0) {
             AdSecurityAudit::attachFinding($adRuleId, $this);
         }
+        // Issue #1908 : écart enregistré depuis un contrôle de l'audit de Configuration GLPI Auto.
+        $cgaCheck = (string) ($this->input[CgaAuditEvidence::DRAFT_INPUT] ?? '');
+        if ($cgaCheck !== '') {
+            CgaAuditEvidence::attachFinding($cgaCheck, $this);
+        }
+        ChannelNotification::nonconformitySaved($this, null);
+    }
+
+    /** Issue #1906 : non-conformité rouverte, ou observation requalifiée. */
+    public function post_updateItem($history = true)
+    {
+        parent::post_updateItem($history);
+        if (array_intersect(['finding_type', 'status'], $this->updates) !== []) {
+            ChannelNotification::nonconformitySaved($this, [
+                'finding_type' => (string) ($this->oldvalues['finding_type'] ?? $this->fields['finding_type']),
+                'status'       => (string) ($this->oldvalues['status'] ?? $this->fields['status']),
+            ]);
+        }
     }
 
     /** Issue #606 : constat purgé, les lignes de grille qui le citaient restent sans lien. */
@@ -271,8 +295,11 @@ class Nonconformity extends NonconformityBase
         PhysicalSecurityCheck::unlinkFinding($this->getID());
         MaturityAssessment::unlinkFinding($this->getID());
         AdSecurityAudit::unlinkFinding($this->getID());
+        CgaAuditEvidence::unlinkFinding((int) $this->getID());
         // Issue #1832 : plus suivie par les tableaux QRQC d'équipe.
         QrqcBoard::forgetNonconformity((int) $this->getID());
+        // Issue #1893 : constat d'un test de résilience (DORA).
+        DoraTestLinks::forget($this);
     }
 
     /**
@@ -854,6 +881,21 @@ class Nonconformity extends NonconformityBase
                 }
             }
         }
+        // Issue #1908 : « Proposer un écart » depuis un contrôle de l'audit de configuration de GLPI qui
+        // reste en échec : fiche pré-remplie, relue et enregistrée par l'utilisateur.
+        $cgaDraft = null;
+        if ($this->isNewItem() && (string) ($options[CgaAuditEvidence::DRAFT_PARAM] ?? '') !== '') {
+            $cgaDraft = CgaAuditEvidence::findingDraft((string) $options[CgaAuditEvidence::DRAFT_PARAM]);
+            if ($cgaDraft !== null) {
+                $preset = [
+                    'entities_id', 'is_recursive', 'requirement_reference', 'title', 'description', 'finding_type',
+                    'severity',
+                ];
+                foreach ($preset as $field) {
+                    $this->fields[$field] = $cgaDraft[$field];
+                }
+            }
+        }
 
         $auditTitles = [0 => Dropdown::EMPTY_VALUE];
         // Issue #536 : audits des entités de la session seulement.
@@ -913,6 +955,8 @@ class Nonconformity extends NonconformityBase
             'maturity_lines'  => $this->isNewItem() ? [] : MaturityAssessment::linesForFinding($this->getID()),
             // Issue #835 : action proposée depuis une règle de l'audit de sécurité de l'AD.
             'ad_audit_draft'  => $adAuditDraft,
+            // Issue #1908 : écart proposé depuis l'audit de configuration de GLPI.
+            'cga_audit_draft' => $cgaDraft,
             'physical_lines'  => $this->isNewItem() ? [] : PhysicalSecurityCheck::linesForFinding($this->getID()),
             'corrective_hint' => CapaRequirementService::isCapaMandatory($findingType)
                 ? __('Required to close or verify this non-conformity.', 'grcmanager')

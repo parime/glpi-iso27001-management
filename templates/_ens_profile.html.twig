@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1874 : catégorie du système ENS et niveau de chaque dimension. Variable : profile
+   (EnsRequirement::profile()). #}
+{% set category_badges = {
+  'B': ['bg-blue-subtle text-blue-emphasis', 'ti-shield'],
+  'M': ['bg-orange-subtle text-orange-emphasis', 'ti-shield-half'],
+  'A': ['bg-red-subtle text-red-emphasis', 'ti-shield-star'],
+} %}
+{% if profile.key %}
+  <span class="badge {{ category_badges[profile.key][0] }}"><i class="ti {{ category_badges[profile.key][1] }} me-1" aria-hidden="true"></i>{{ __('Category %s', 'grcmanager')|format(profile.name) }}</span>
+{% endif %}
+{% for dimension in profile.dimensions %}
+  <span class="badge {{ dimension.level ? category_badges[dimension.level][0] : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ dimension.label }} ({{ dimension.key }}): {{ dimension.level_label }}</span>
+{% endfor %}

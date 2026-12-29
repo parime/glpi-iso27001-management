@@ -20,11 +20,13 @@
 {{ fields.dropdownArrayField('audit_type', item.fields['audit_type'] ?: 'internal', audit_types, __('Audit type', 'grcmanager'), {
    'add_field_html': hints.hint(__('Internal audit, or audit carried out by your certification body (initial, surveillance or recertification).', 'grcmanager')),
 }) }}
+{% if show_supplier %}
 {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Certification body', 'grcmanager'), {
    'entity': item.fields['entities_id'],
    'add_field_class': 'grcmanager-certification-audit',
    'add_field_html': hints.hint(__('The certification body is a GLPI supplier (Management > Suppliers).', 'grcmanager')),
 }) }}
+{% endif %}
 {{ fields.textField('lead_auditor', item.fields['lead_auditor'], __('Lead auditor', 'grcmanager'), {
    'add_field_class': 'grcmanager-certification-audit',
    'add_field_html': hints.hint(__('Name of the lead auditor appointed by the certification body.', 'grcmanager')),

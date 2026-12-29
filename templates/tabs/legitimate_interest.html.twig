@@ -1,0 +1,85 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1898 : analyse d'intérêt légitime (RGPD, article 6.1.f) d'une fiche du registre des traitements. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set fk = 'plugin_grcmanager_processingactivities_id' %}
+{% set editable = can_edit and not is_approved and is_concerned %}
+{% set off = editable ? '' : 'disabled' %}
+
+{{ include('@grcmanager/_assessment_status.html.twig') }}
+
+{% if not is_concerned %}
+  <div class="alert alert-info" id="grc-lia-not-concerned">
+    <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ is_processor
+      ? __('Your organisation is only a processor here: this assessment is the task of the controller.', 'grcmanager')
+      : __('This processing activity has ended or relies on another legal basis: the assessment is kept for the record.', 'grcmanager') }}
+  </div>
+{% elseif changed is not empty %}
+  <div class="alert alert-warning" id="grc-lia-outdated">
+    <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('The processing activity has changed since the approval: %s. Check that the assessment is still valid, then approve it again.', 'grcmanager')|format(changed|join(', ')) }}
+  </div>
+{% endif %}
+{% for point in watch_points %}
+  <div class="alert alert-info py-2 mb-2"><i class="ti ti-eye me-1" aria-hidden="true"></i>{{ point }}</div>
+{% endfor %}
+
+<p class="text-muted">
+  <i class="ti ti-book me-1" aria-hidden="true"></i>{{ __('To go further:', 'grcmanager') }}
+  <a class="text-decoration-underline" href="{{ edpb_url }}" target="_blank" rel="noopener noreferrer">{{ __('EDPB guidelines 1/2024', 'grcmanager') }}</a>,
+  <a class="text-decoration-underline" href="{{ cnil_url }}" target="_blank" rel="noopener noreferrer">{{ __('CNIL page on legitimate interest (in French)', 'grcmanager') }}</a>
+</p>
+
+<form method="post" action="{{ form_url }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+  <input type="hidden" name="{{ fk }}" value="{{ activity.getID() }}">
+
+  {{ include('@grcmanager/_assessment_steps.html.twig', {'prefix': 'grc-lia', 'points': {}}) }}
+  <div class="mb-3">
+    <label class="form-label" for="grc-lia-safeguards">{{ __('Safeguards', 'grcmanager') }}</label>
+    <textarea id="grc-lia-safeguards" name="safeguards" class="form-control" rows="2" aria-describedby="grc-lia-safeguards-hint" {{ off }}>{{ assessment.safeguards|default('') }}</textarea>
+    <div class="form-hint" id="grc-lia-safeguards-hint">{{ __('What you do beyond what the GDPR already requires: pseudonymisation, shorter retention, objection without giving a reason...', 'grcmanager') }}</div>
+  </div>
+
+  <h2 class="h3 mt-4"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Opinion and conclusion', 'grcmanager') }}</h2>
+  <div class="row g-2">
+    <div class="col-md-4">
+      {{ fields.dropdownField('User', 'users_id_dpo', assessment.users_id_dpo|default(0), __('DPO', 'grcmanager'), {
+         'right': 'all',
+         'full_width': true,
+         'is_horizontal': false,
+         'disabled': not editable,
+      }) }}
+    </div>
+    <div class="col-md-8">
+      <label class="form-label" for="grc-lia-opinion">{{ __('Opinion of the DPO', 'grcmanager') }}</label>
+      <textarea id="grc-lia-opinion" name="dpo_opinion" class="form-control" rows="3" aria-describedby="grc-lia-opinion-hint" {{ off }}>{{ assessment.dpo_opinion|default('') }}</textarea>
+      <div class="form-hint" id="grc-lia-opinion-hint">{{ opinion_date ?: __('Recommended. Without it, the assessment can still be approved.', 'grcmanager') }}</div>
+    </div>
+    {{ include('@grcmanager/_assessment_conclusion.html.twig', {'prefix': 'grc-lia'}) }}
+  </div>
+
+  {% if editable %}
+    <div class="text-end mt-3">
+      <button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+    </div>
+  {% endif %}
+</form>
+
+{{ include('@grcmanager/_assessment_approval.html.twig', {
+   'can_approve': is_concerned,
+   'approval_title': __('Approval by the data controller', 'grcmanager'),
+   'hidden': {(fk): activity.getID()},
+   'prefix': 'grc-lia',
+}) }}

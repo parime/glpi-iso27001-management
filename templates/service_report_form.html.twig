@@ -1,0 +1,74 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1901 : fiche d'un rapport de service : brouillon modifiable, puis document figé. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if is_new %}
+      {{ fields.dropdownArrayField('plugin_grcmanager_serviceagreements_id', item.fields['plugin_grcmanager_serviceagreements_id'], agreements, _n('Service agreement', 'Service agreements', 1, 'grcmanager'), {
+         'display_emptychoice': true,
+         'required': true,
+         'add_field_html': agreements is empty ? hints.hint(__('Create a service agreement first.', 'grcmanager')) : '',
+      }) }}
+   {% else %}
+      <div class="col-12 mb-3">
+         <i class="ti ti-heart-handshake me-1" aria-hidden="true"></i>{% if agreement_url %}<a href="{{ agreement_url }}" class="text-decoration-underline">{{ agreement_name }}</a>{% endif %}
+         {% if customer %}<span class="text-muted ms-1">{{ __('Customer', 'grcmanager') }} : {{ customer }}</span>{% endif %}
+         <a href="{{ pdf_url }}" class="btn btn-outline-secondary btn-sm ms-2"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Download the PDF', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+
+   {% if frozen %}
+      <div class="alert alert-success col-12" id="grc-service-report-issued">
+         <i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Issued on %1$s by %2$s. This report can no longer change.', 'grcmanager')|format(item.fields['date_issued']|formatted_datetime, issuer ?: '-') }}
+      </div>
+      <div class="col-12 mb-2"><strong>{{ item.fields['name'] }}</strong>, {{ item.fields['period_start']|formatted_date }} - {{ item.fields['period_end']|formatted_date }}</div>
+      <div class="col-12 mb-3">
+         <h2 class="h4">{{ __('Analysis and trends', 'grcmanager') }}</h2>
+         {{ item.fields['comment'] ? item.fields['comment']|nl2br : __('Not filled in', 'grcmanager') }}
+      </div>
+   {% else %}
+      {{ fields.textField('name', item.fields['name'], __('Name'), {
+         'add_field_html': hints.hint(__('Left empty: named after the period.', 'grcmanager')),
+      }) }}
+      {{ fields.dateField('period_start', item.fields['period_start'], __('Start of the period', 'grcmanager'), {'required': true}) }}
+      {{ fields.dateField('period_end', item.fields['period_end'], __('End of the period', 'grcmanager'), {'required': true}) }}
+      {{ fields.textareaField('comment', item.fields['comment'], __('Analysis and trends', 'grcmanager'), {
+         'full_width': true,
+         'add_field_html': hints.hint(__('Explain the results to the customer: what went well, what did not, what you will do about it.', 'grcmanager')),
+      }) }}
+   {% endif %}
+
+   {% if not is_new %}
+      <div class="col-12 mt-3" id="grc-service-report-figures">
+         {% if not frozen %}
+            <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Figures computed now, with your own rights. They are frozen when you issue the report.', 'grcmanager') }}</p>
+         {% endif %}
+         {% if figures is null %}
+            <p>{{ __('The figures of this report are unknown.', 'grcmanager') }}</p>
+         {% else %}
+            {{ include('@grcmanager/_service_report_figures.html.twig', {'figures': figures, 'reasons': reasons, 'table_class': 'table table-sm table-vcenter mb-3', 'pdf': false}, with_context = false) }}
+         {% endif %}
+      </div>
+      {% if can_edit %}
+         <div class="col-12 mb-2">
+            <button type="submit" name="issue" value="1" class="btn btn-success" onclick="return confirm({{ __('Issue this report? It can no longer be changed afterwards.', 'grcmanager')|json_encode }});"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Save and issue the report', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Possible once the period is over. Nothing is sent to the customer.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}

@@ -1,0 +1,1 @@
+crawl axe:color-contrast front/ensrequirement.form.php : sous-titres de section du formulaire du cœur (macro fields.smallTitle, classe card-subtitle) avec la palette par défaut « auror » de GLPI 11, relevés seulement sous GLPI 11 (glpi-plugin-security#50)

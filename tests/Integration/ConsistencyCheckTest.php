@@ -96,7 +96,7 @@ final class ConsistencyCheckTest extends GrcmanagerIntegrationTestCase
         $ids = $this->seedInconsistencies();
         $results = ConsistencyCheck::run();
 
-        $this->assertSame(array_keys(ConsistencyRules::RULES), array_keys($results));
+        $this->assertSame(array_keys(ConsistencyCheck::availableRules()), array_keys($results));
         $this->assertContains($ids['risk'], $this->gapIds($results, 'risk_without_owner'));
         $this->assertNotContains($ids['risk_closed'], $this->gapIds($results, 'risk_without_owner'), 'risque clos');
         $this->assertContains($ids['risk'], $this->gapIds($results, 'risk_review_overdue'));

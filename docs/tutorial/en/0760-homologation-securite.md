@@ -17,6 +17,6 @@ EBIOS RM study, risks, controls and waivers.
 5. The authority opens the dossier with their own account, **Decision** tab, and signs: accredited
    for 36 months, for example, with their reservations. A decision signed on paper can also be
    recorded, once the signed document is attached.
-6. The list GRC > **Regulations** > **Security accreditations** shows the systems accredited,
+6. The list GRC > **Regulations** > **Assessments** > **Security accreditations** shows the systems accredited,
    awaiting a decision, expiring soon and expired; a renewal ticket is opened before the expiry date
    (delay set in Setup > Plugins > GRC Manager, **Controls, audits and evidence** tab).

@@ -26,7 +26,7 @@ s'appliquent à partir du 11 décembre 2027.
    affichent ce que GRC sait déjà : SBOM importés, déclarations VEX encore « affecté », adresse de
    signalement et période de support.
 6. Le taux de conformité de chaque produit apparaît dans le registre et l'onglet ; le taux global
-   apparaît dans **Réglementations > Évaluation par référentiel**.
+   apparaît dans **Réglementations > Évaluations > Évaluation par référentiel**.
 
 Les exigences sont résumées par ce projet ; seul le texte publié au Journal officiel de l'Union
 européenne fait foi. La correspondance avec l'Annexe A est indicative.

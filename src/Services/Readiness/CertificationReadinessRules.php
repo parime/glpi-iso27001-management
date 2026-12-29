@@ -346,13 +346,15 @@ final class CertificationReadinessRules
      */
     public const ISO27001_STEPS = ['soa', 'exercises'];
 
-    /** Issue #1566 : normes qui mènent à une certification (le RGPD n'en a pas). */
+    /** Issue #1566 : normes qui mènent à une certification (ni le RGPD ni la loi Sapin II n'en ont). */
     public const CERTIFIABLE = [
         StandardRules::ISO27001,
         StandardRules::ISO9001,
         StandardRules::ISO14001,
         StandardRules::ISO50001,
         StandardRules::ISO45001,
+        StandardRules::ISO37301,
+        StandardRules::ISO37001,
         StandardRules::TAPA,
     ];
 

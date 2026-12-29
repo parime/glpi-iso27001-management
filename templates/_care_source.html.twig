@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1883 : origine du catalogue CaRE. Variables : programme_url, checked_on (CareObjective::pageContext()). #}
+{{ __('Codes, targets and dates come from the orders published in the French official gazette and from the regional health agency documents, checked on %s. Titles, evidence and mappings are written by this project, which is not endorsed by the agency: only the official texts are authentic.', 'grcmanager')|format(checked_on) }}
+{{ __('This follow-up never says whether a facility can be funded, and nothing is sent to the agency.', 'grcmanager') }}
+<a class="text-decoration-underline" href="{{ programme_url }}" target="_blank" rel="noopener noreferrer">{{ __('CaRE programme (esante.gouv.fr)', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>

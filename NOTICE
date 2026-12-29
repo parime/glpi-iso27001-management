@@ -71,3 +71,24 @@ Copyright (C) 2026 Teguh DHAMAR (NMS Integration), GNU GPL version 3 ou ultérie
 (décembre 2026, issue #1284) : seule lecture de l'API classique (/api/table.json), client et
 analyse réunis en une classe qui implémente MonitoringDriver, appels par Http::send(), clé d'API
 dans l'en-tête Authorization seulement, sans filtre de groupes ni mode identifiant et passhash.
+
+The scores of the CVSS 4.0 MacroVectors (src/Services/Risk/Cvss40Scores.php, issue #1904) come from
+the reference calculator published by FIRST at https://github.com/FIRSTdotorg/cvss-v4-calculator
+(cvss_lookup.js), Copyright (c) 2023 FIRST.ORG, Inc., Red Hat, and contributors, BSD-2-Clause licence
+(full text in resources/cvss-v4-LICENSE.txt). Change (December 2026): same values, grouped by row. The
+calculation itself is written by this project from the specifications. CVSS is owned by FIRST.Org, Inc.
+and used by permission (https://www.first.org/cvss/); this project is not affiliated with FIRST.
+The factors, ratings and levels of the OWASP Risk Rating method (src/Services/Risk/OwaspRiskRating.php)
+come from https://owasp.org/www-community/OWASP_Risk_Rating_Methodology, OWASP Foundation, CC BY-SA 4.0;
+the wording of the factors and answers (src/RiskScoringLabels.php) is written by this project.
+
+Les scores des MacroVectors de CVSS 4.0 (src/Services/Risk/Cvss40Scores.php, issue #1904) viennent du
+calculateur de référence publié par FIRST sur https://github.com/FIRSTdotorg/cvss-v4-calculator
+(cvss_lookup.js), Copyright (c) 2023 FIRST.ORG, Inc., Red Hat, and contributors, licence BSD-2-Clause
+(texte complet dans resources/cvss-v4-LICENSE.txt). Modification (décembre 2026) : mêmes valeurs,
+rangées par ligne. Le calcul lui-même est écrit par ce projet d'après les spécifications. CVSS
+appartient à FIRST.Org, Inc. et est utilisé avec son autorisation (https://www.first.org/cvss/) ; ce projet n'est pas
+affilié à FIRST.
+Les facteurs, notes et niveaux de la méthode OWASP Risk Rating (src/Services/Risk/OwaspRiskRating.php)
+viennent de https://owasp.org/www-community/OWASP_Risk_Rating_Methodology, OWASP Foundation, CC BY-SA 4.0 ;
+les libellés des facteurs et des réponses (src/RiskScoringLabels.php) sont rédigés par ce projet.

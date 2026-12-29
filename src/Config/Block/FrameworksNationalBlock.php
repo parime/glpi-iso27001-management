@@ -22,7 +22,11 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\Config\FrameworkFamilyBlock;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 
-/** Issue #1053 : guides nationaux ; un seul bloc ANSSI (hygiène, MonServiceSécurisé, ReCyF). */
+/**
+ * Issue #1053 : guides nationaux ; un seul bloc ANSSI (hygiène, MonServiceSécurisé, ReCyF et, issue
+ * #1813, SecNumCloud ; issue #1882, II 901).
+ * Issue #1872 : BSI C5 (Allemagne), hors du bloc ANSSI. Issue #1884 : Cyber Essentials (Royaume-Uni).
+ */
 final class FrameworksNationalBlock extends FrameworkFamilyBlock
 {
     public static function order(): int
@@ -50,8 +54,15 @@ final class FrameworksNationalBlock extends FrameworkFamilyBlock
         return [
             [
                 'group'    => 'anssi',
-                'children' => [FrameworkSelection::ANSSI, FrameworkSelection::MSS, FrameworkSelection::RECYF],
+                'children' => [
+                    FrameworkSelection::ANSSI, FrameworkSelection::MSS, FrameworkSelection::RECYF,
+                    FrameworkSelection::SECNUMCLOUD, FrameworkSelection::II901,
+                ],
             ],
+            FrameworkSelection::BSI_C5,
+            // Issue #1874 : Espagne, hors du bloc ANSSI et sans lien d'activation avec NIS2.
+            FrameworkSelection::ENS_ES,
+            FrameworkSelection::CYBER_ESSENTIALS,
         ];
     }
 
@@ -69,6 +80,8 @@ final class FrameworksNationalBlock extends FrameworkFamilyBlock
                 FrameworkSelection::ANSSI => __('IT hygiene guide', 'grcmanager'),
                 FrameworkSelection::MSS   => 'MonServiceSécurisé',
                 FrameworkSelection::RECYF => 'ReCyF',
+                FrameworkSelection::SECNUMCLOUD => 'SecNumCloud',
+                FrameworkSelection::II901 => 'II 901 (Diffusion Restreinte)',
             ],
         ]];
     }

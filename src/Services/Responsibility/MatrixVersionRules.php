@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Responsibility;
 
 use DateTimeImmutable;
+use GlpiPlugin\Grcmanager\Services\Approval\FrozenContentRules;
 
 /**
  * Issue #1415 : règles pures (sans GLPI) des versions approuvées de la matrice des responsabilités.
@@ -33,7 +34,7 @@ use DateTimeImmutable;
  * [['itemtype', 'items_id', 'name', 'role']]]]]. Les noms sont gardés pour que l'historique se lise
  * encore quand une personne ou une activité a disparu.
  */
-final class MatrixVersionRules
+final class MatrixVersionRules implements FrozenContentRules
 {
     /** Revue de la matrice : au moins une fois par an par défaut. */
     public const DEFAULT_REVIEW_MONTHS = 12;
@@ -148,11 +149,14 @@ final class MatrixVersionRules
      * Date de prochaine revue saisie : une date valide postérieure à aujourd'hui, sinon la date par
      * défaut (un an).
      */
-    public static function chosenReviewDate(mixed $input, string $today): string
-    {
+    public static function chosenReviewDate(
+        mixed $input,
+        string $today,
+        int $months = self::DEFAULT_REVIEW_MONTHS
+    ): string {
         $date = is_string($input) ? self::validDate(trim($input)) : null;
 
-        return $date !== null && $date > $today ? $date : self::nextReviewDate($today);
+        return $date !== null && $date > $today ? $date : self::nextReviewDate($today, $months);
     }
 
     /** Échéance de revue : aucune, à jour, proche (30 jours) ou dépassée. */

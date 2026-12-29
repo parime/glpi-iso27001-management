@@ -30,6 +30,8 @@
          <p class="mb-2">
             <i class="ti ti-user me-1"></i><a href="{{ subject_url }}">{{ subject_name }}</a>
          </p>
+      {% elseif no_user_right %}
+         <div class="alert alert-info" role="status">{{ __('Your profile cannot read GLPI user accounts: ask someone who has this right to carry out this request.', 'grcmanager') }}</div>
       {% elseif subject_hidden %}
          <div class="alert alert-warning" role="status">{{ __('The account chosen on this request is no longer visible to you (deleted, or outside your entities).', 'grcmanager') }}</div>
       {% else %}
@@ -103,7 +105,7 @@
                <button type="submit" name="export_pdf" value="1" class="btn btn-outline-primary"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Attach the report (PDF)', 'grcmanager') }}</button>
             </form>
             <a class="btn btn-outline-secondary" href="{{ form_url }}?json={{ item.getID() }}"><i class="ti ti-braces me-1"></i>{{ __('Download the data (JSON)', 'grcmanager') }}</a>
-            <div class="form-hint">{{ __('These files contain personal data: send them only to the person, by a secure channel.', 'grcmanager') }}</div>
+            <div class="form-hint">{{ __('These files contain personal data: send them only to the person, by a secure channel.', 'grcmanager') }} {{ __('Anyone who can read this request can open the attached report.', 'grcmanager') }}</div>
          {% else %}
             <p class="text-muted mb-0">{{ __('Exporting needs the right to update this request and to add documents.', 'grcmanager') }}</p>
          {% endif %}

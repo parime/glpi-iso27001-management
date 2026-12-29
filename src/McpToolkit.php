@@ -48,6 +48,8 @@ abstract class McpToolkit implements McpToolProvider
     public const MAX_SCAN = 500;
     protected const BATCH = 100;
     protected const MAX_TEXT = 4000;
+    /** Personne désignée mais non transmise ; une chaîne vide veut dire « personne ». */
+    public const HIDDEN_NAME = '[name hidden]';
 
     /** Titre et description de chaque outil (en anglais : lus par l'assistant, comme le schéma). */
     protected const TOOLS = [];
@@ -56,11 +58,21 @@ abstract class McpToolkit implements McpToolProvider
     private ?array $definitions = null;
 
     /**
+     * @var array{
+     *     risks: list<int>, incidents: list<int>, nonconformities: list<int>,
+     *     recovery_tests: list<int>, plan_tests: list<int>
+     * }|null
+     */
+    private ?array $fromAlerts = null;
+
+    /**
      * @param list<string> $scopes domaines exposés (McpRules::SCOPES)
+     * @param bool $names noms de personnes transmis (réglage de l'administrateur) ; masqués sinon
      */
     public function __construct(
         protected readonly array $scopes,
         protected readonly string $today,
+        protected readonly bool $names = false,
     ) {
     }
 
@@ -366,9 +378,41 @@ abstract class McpToolkit implements McpToolProvider
         return mb_strlen($text) > $max ? mb_substr($text, 0, $max - 1) . '…' : $text;
     }
 
-    protected static function userName(int $usersId): string
+    protected function userName(int $usersId): string
     {
-        return $usersId > 0 ? (string) getUserName($usersId) : '';
+        return $usersId > 0 ? $this->person((string) getUserName($usersId)) : '';
+    }
+
+    /**
+     * Nom ou fonction d'une personne : donnée personnelle, masquée sauf choix de l'administrateur.
+     */
+    protected function person(string $name): string
+    {
+        return $name === '' || $this->names ? $name : self::HIDDEN_NAME;
+    }
+
+    /**
+     * Fiches dont le texte vient d'une alerte interne : jamais transmises (RestrictedOrigin).
+     *
+     * @return array{
+     *     risks: list<int>, incidents: list<int>, nonconformities: list<int>,
+     *     recovery_tests: list<int>, plan_tests: list<int>
+     * }
+     */
+    protected function fromAlerts(): array
+    {
+        return $this->fromAlerts ??= RestrictedOrigin::ids();
+    }
+
+    /**
+     * Critère qui écarte des identifiants (aucun critère si la liste est vide).
+     *
+     * @param list<int> $ids
+     * @return list<array<string, mixed>>
+     */
+    protected static function without(array $ids): array
+    {
+        return $ids === [] ? [] : [['NOT' => ['id' => $ids]]];
     }
 
     protected static function entityName(int $entityId): string

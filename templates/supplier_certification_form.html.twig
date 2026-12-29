@@ -1,0 +1,53 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1867 : fiche d'une certification ou pièce de sécurité d'un fournisseur. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {# Issue #1069 : repère de la rubrique « Risques » pour les règles d'accessibilité. #}
+   <div class="grcmanager-risks" hidden></div>
+   <input type="hidden" name="suppliers_id" value="{{ item.fields['suppliers_id'] }}">
+   <div class="col-12 mb-3">
+      <i class="ti ti-truck me-1" aria-hidden="true"></i>{{ __('Supplier') }} : <a href="{{ supplier_url }}">{{ supplier_name }}</a>
+      {% if ticket_url %}<a class="ms-3" href="{{ ticket_url }}"><i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ __('Ticket #%d', 'grcmanager')|format(ticket_id) }}</a>{% endif %}
+   </div>
+   {{ fields.dropdownArrayField('type', item.fields['type'], types, __('Type of document', 'grcmanager')) }}
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'add_field_html': hints.hint(__('Required for another certification, optional otherwise.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('issuer', item.fields['issuer'], __('Issuer', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Certification body, auditor or insurer.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('number', item.fields['number'], __('Certificate or report number', 'grcmanager')) }}
+   {{ fields.dateField('issue_date', item.fields['issue_date'], __('Issue date', 'grcmanager')) }}
+   {{ fields.dateField('valid_until', item.fields['valid_until'], __('Valid until', 'grcmanager'), {
+      'add_field_html': hints.hint(__('A ticket is opened %d days before this date. A new date allows a new reminder.', 'grcmanager')|format(warning_days)),
+   }) }}
+   {{ fields.textareaField('scope', item.fields['scope'], __('Scope', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('As written on the document: sites, activities and services covered.', 'grcmanager')),
+   }) }}
+   {{ fields.textField('service', item.fields['service'], __('Purchased service', 'grcmanager')) }}
+   {{ fields.dropdownArrayField('scope_coverage', item.fields['scope_coverage'], coverages, __('Coverage of the service', 'grcmanager'), {
+      'add_field_html': hints.hint(__('Compare the scope with the service you buy: a scope that does not cover it is reported as a gap.', 'grcmanager')),
+   }) }}
+   {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Renewal owner', 'grcmanager'), {'right': 'all'}) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Once saved, attach the file in the Documents tab.', 'grcmanager')),
+   }) }}
+{% endblock %}

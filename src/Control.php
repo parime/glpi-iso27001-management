@@ -38,8 +38,11 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudConfig;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
@@ -1481,6 +1484,13 @@ class Control extends ControlBase
         return array_values(array_intersect($riskIds, $visible));
     }
 
+    public function post_purgeItem()
+    {
+        parent::post_purgeItem();
+        // Issue #1865 : coûts et charges saisis sur la mesure.
+        IsmsResourceTab::forget(self::class, (int) $this->fields['id']);
+    }
+
     public function post_updateItem($history = true)
     {
         parent::post_updateItem($history);
@@ -1561,6 +1571,8 @@ class Control extends ControlBase
         // Issue #1689 : compléments cloud d'ISO 27001.
         $showIso27017 = FrameworkConfig::isEnabled(FrameworkSelection::ISO27017);
         $showIso27018 = FrameworkConfig::isEnabled(FrameworkSelection::ISO27018);
+        // Issue #1813 : SecNumCloud, dans la perspective choisie (prestataire ou client).
+        $showSecNumCloud = FrameworkConfig::isEnabled(FrameworkSelection::SECNUMCLOUD);
         $showIso22301 = FrameworkConfig::isEnabled(FrameworkSelection::ISO22301);
         $showIso42001 = FrameworkConfig::isEnabled(FrameworkSelection::ISO42001);
         $showPciDss = FrameworkConfig::isEnabled(FrameworkSelection::PCI_DSS);
@@ -1691,8 +1703,15 @@ class Control extends ControlBase
             'iso27701'                => $showIso27701 ? Iso27701CatalogDefaults::objectivesForControl($code) : [],
             'iso27017'                => $showIso27017 ? Iso27017CatalogDefaults::objectivesForControl($code) : [],
             'iso27018'                => $showIso27018 ? Iso27018CatalogDefaults::objectivesForControl($code) : [],
+            'secnumcloud'             => $showSecNumCloud ? SecNumCloudCatalogDefaults::requirementsForControl(
+                $code,
+                SecNumCloudConfig::perspective()
+            ) : [],
             'iso22301'                => $showIso22301 ? Iso22301CatalogDefaults::requirementsForControl($code) : [],
             'iso42001'                => $showIso42001 ? Iso42001CatalogDefaults::objectivesForControl($code) : [],
+            // Issue #1878 : articles d'ISO/IEC 23894 (risques liés à l'IA).
+            'iso23894'                => FrameworkConfig::isEnabled(FrameworkSelection::ISO23894)
+                ? Iso23894CatalogDefaults::objectivesForControl($code) : [],
             'pci_dss'                 => $showPciDss ? PciDssCatalogDefaults::requirementsForControl($code) : [],
             'soc2'                    => $showSoc2 ? Soc2CatalogDefaults::criteriaForControl($code) : [],
             'ai_act'                  => $showAiAct ? AiActCatalogDefaults::articlesForControl($code) : [],

@@ -1,0 +1,2 @@
+# Issue #1907 : effacement des données à échéance, droit propre à la norme RGPD.
+profile-right plugin_grcmanager_gdpr_disposal : droit d'effacement des données à échéance (RGPD), masqué tant que la norme n'est pas active (issues #1531 et #1907) et affiché dans l'onglet des profils dès qu'elle l'est ; rien à attribuer tant que ses écrans sont fermés.

@@ -46,6 +46,12 @@ final class ShortTableItemtypes
             => 'PluginGrcmanagerSecurityIncidentTemplatePredefinedField',
         'glpi_plugin_grcmanager_secincidenttemplates_readonlyfields'
             => 'PluginGrcmanagerSecurityIncidentTemplateReadonlyField',
+        'glpi_plugin_grcmanager_serviceagreements'
+            => 'GlpiPlugin\\Grcmanager\\ServiceAgreement',
+        'glpi_plugin_grcmanager_servicereports'
+            => 'GlpiPlugin\\Grcmanager\\ServiceReport',
+        'glpi_plugin_grcmanager_servicereviews'
+            => 'GlpiPlugin\\Grcmanager\\ServiceReview',
         'glpi_plugin_grcmanager_energyuses'
             => 'GlpiPlugin\\Grcmanager\\EnergyUse',
         'glpi_plugin_grcmanager_energyindicators'
@@ -56,6 +62,11 @@ final class ShortTableItemtypes
             => 'GlpiPlugin\\Grcmanager\\EnergyConsumption',
         'glpi_plugin_grcmanager_qrqcboards'
             => 'GlpiPlugin\\Grcmanager\\QrqcBoard',
+        // Issue #1893.
+        'glpi_plugin_grcmanager_doratests'
+            => 'GlpiPlugin\\Grcmanager\\DoraTest',
+        'glpi_plugin_grcmanager_doratlpts'
+            => 'GlpiPlugin\\Grcmanager\\DoraTlpt',
     ];
 
     public static function register(): void

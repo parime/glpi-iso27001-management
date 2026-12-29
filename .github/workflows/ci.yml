@@ -35,7 +35,7 @@ jobs:
   # exigé. Push sur main ou dev, nuit, lancement manuel, tout autre fichier : tout tourne. Même
   # liste que heavy-paths dans security.yml.
   changes:
-    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.15.6
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.18.1
     with:
       heavy-paths: '@documentation docs/INTEGRATION*.md docs/tutorial/'
 
@@ -129,7 +129,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2 (SHA pinned)
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2 (SHA pinned)
         with:
           php-version: "8.2"
           coverage: none
@@ -165,7 +165,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2 (SHA pinned)
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2 (SHA pinned)
         with:
           php-version: "8.2"
           coverage: none
@@ -232,7 +232,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2 (SHA pinned)
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2 (SHA pinned)
         with:
           php-version: "8.2"
           coverage: none
@@ -262,6 +262,10 @@ jobs:
     env:
       GLPI_IMAGE: glpi/glpi:11.0.12
     steps:
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+        with:
+          images: mariadb:11 ${{ env.GLPI_IMAGE }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
 
       - name: Demarre MariaDB
@@ -481,6 +485,10 @@ jobs:
     # chaque propriete redeclaree a sa propre valeur sans toucher au coeur.
     runs-on: ubuntu-latest
     steps:
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+        with:
+          images: glpi/glpi:11.0.0 glpi/glpi:11.0.12 glpi/glpi:12.0.1 php:8.2-cli php:8.3-cli php:8.4-cli php:8.5-cli
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
 
       - name: Extrait le code de GLPI 11 et GLPI 12 des images officielles
@@ -516,6 +524,10 @@ jobs:
     env:
       GLPI12_IMAGE: glpi/glpi:12.0.1
     steps:
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+        with:
+          images: mariadb:11 ${{ env.GLPI12_IMAGE }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
 
       - name: Demarre MariaDB
@@ -630,7 +642,7 @@ jobs:
   sonar:
     needs: real-glpi-install
     if: ${{ !cancelled() }}
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.6 # meme version que security.yml
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.18.1 # meme version que security.yml
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:

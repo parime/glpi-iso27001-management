@@ -90,7 +90,7 @@ final class PersonalDataErasureRulesTest extends TestCase
 
         self::assertSame(
             ['user_name' => 'X (7)', 'new_value' => 'X (7)'],
-            Rules::rewriteLogRow($row, 'Dupont Jean (7)', 'X (7)', 7)
+            Rules::rewriteLogRow($row, ['Dupont Jean'], 'X (7)', 7)
         );
     }
 
@@ -98,7 +98,7 @@ final class PersonalDataErasureRulesTest extends TestCase
     {
         $row = ['user_name' => 'Durand Jeanne (7)', 'old_value' => '', 'new_value' => ''];
 
-        self::assertSame(['user_name' => 'X (7)'], Rules::rewriteLogRow($row, 'Dupont Jean (7)', 'X (7)', 7));
+        self::assertSame(['user_name' => 'X (7)'], Rules::rewriteLogRow($row, ['Dupont Jean'], 'X (7)', 7));
     }
 
     public function testLogRowOfSomeoneElseIsKept(): void
@@ -106,7 +106,7 @@ final class PersonalDataErasureRulesTest extends TestCase
         // Autre personne, autre numéro ; numéro qui commence pareil ; prise d'identité par quelqu'un d'autre.
         $authors = ['Martin Paul (8)', 'Martin Paul (70)', 'Martin Paul (8) impersonated by Durand Jeanne (7)'];
         foreach ($authors as $author) {
-            $changes = Rules::rewriteLogRow(['user_name' => $author], 'Dupont Jean (7)', 'X (7)', 7);
+            $changes = Rules::rewriteLogRow(['user_name' => $author], ['Dupont Jean'], 'X (7)', 7);
             self::assertArrayNotHasKey('user_name', $changes, $author);
         }
     }
@@ -115,7 +115,55 @@ final class PersonalDataErasureRulesTest extends TestCase
     {
         $row = ['user_name' => 'Dupont', 'old_value' => 'Dupont', 'new_value' => ''];
 
-        self::assertSame([], Rules::rewriteLogRow($row, 'Dupont', 'X (7)', 7));
+        self::assertSame([], Rules::rewriteLogRow($row, ['Dupont'], 'X (7)', 7));
+    }
+
+    public function testKnownNamesCoverLoginsAndFormerNames(): void
+    {
+        $names = Rules::knownNames(
+            ['jdurand', 'jdupont'],
+            ['Durand', 'Dupont'],
+            ['Jeanne'],
+            ['Durand J.', '', 'X'],
+            ['X', 'anonymized-7']
+        );
+        self::assertEqualsCanonicalizing([
+            'jdurand', 'jdupont', 'Durand', 'Dupont', 'Durand J.', 'Durand Jeanne', 'Jeanne Durand',
+            'Dupont Jeanne', 'Jeanne Dupont',
+        ], $names);
+        self::assertSame(13, strlen($names[0]), 'Les plus longs d\'abord.');
+        self::assertSame([], Rules::knownNames(['anonymized-7'], ['X'], [''], [], ['X', 'anonymized-7']));
+    }
+
+    public function testLoginAndFormerNamesAreReplacedInTheHistory(): void
+    {
+        $names = ['Durand Jeanne', 'jdurand', 'paul'];
+        $rewrite = static fn (string $value, string $linked = ''): string => Rules::rewriteLogRow(
+            ['new_value' => $value, 'itemtype_link' => $linked],
+            $names,
+            'X (7)',
+            7
+        )['new_value'] ?? $value;
+        self::assertSame('X (7)', $rewrite('jdurand (7)', 'User'));
+        self::assertSame('X (7)', $rewrite('Durand Jeanne (7)'));
+        self::assertSame('Auteur : X (7)', $rewrite('Auteur : paul (7)'));
+
+        // Rien d'autre ne change : autre numéro, autre mot, autre objet, texte libre.
+        foreach (
+            [
+                'jdurand (8)', 'jdurand (77)', 'jdurand', 'Saint paul (7)', 'Jean-paul (7)', 'apaul (7)', 'Paul (7)',
+                'paul est venu (7)',
+            ] as $value
+        ) {
+            self::assertSame($value, $rewrite($value));
+        }
+        self::assertSame('paul (7)', $rewrite('paul (7)', 'Location'));
+
+        // Prise d'identité sous un ancien nom : l'autre personne reste.
+        self::assertSame(
+            ['user_name' => 'Martin Paul (8) impersonated by X (7)'],
+            Rules::rewriteLogRow(['user_name' => 'Martin Paul (8) impersonated by jdurand (7)'], $names, 'X (7)', 7)
+        );
     }
 
     public function testFingerprintIgnoresOrderAndFollowsCounts(): void

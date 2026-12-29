@@ -1,0 +1,161 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-iso27001-management
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1869 : onglet « Actions » d'une évolution réglementaire : actions à cocher (une par obligation
+   liée, puis par domaine), puis suivi de chacune jusqu'à sa clôture ou sa justification. Voir
+   RegulatoryChangeTask::displayTabContentForItem(). #}
+<div id="grc-regulatory-tasks">
+   <div class="alert alert-info d-flex align-items-start">
+      <i class="ti ti-info-circle me-2 mt-1" aria-hidden="true"></i>
+      <div>
+         {% if applicable %}
+            {{ __('Tick what has to be updated: each choice becomes an action with an owner and a due date, shown in their GRC space. Closing an action changes nothing in the other registers: make the update there.', 'grcmanager') }}
+         {% else %}
+            {{ __('Actions and closure are only for a change qualified as applicable.', 'grcmanager') }}
+         {% endif %}
+      </div>
+   </div>
+
+   {% if can_create and choices is not empty %}
+      <div class="card mb-3">
+         <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-checkbox me-2" aria-hidden="true"></i>{{ __('What must be updated', 'grcmanager') }}</h2></div>
+         <div class="card-body">
+            <form method="post" action="{{ action }}" class="mb-0">
+               <input type="hidden" name="{{ fk }}" value="{{ change_id }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+               <div class="row">
+                  {% for key, choice in choices %}
+                     <div class="col-md-6 col-xl-4">
+                        <div class="form-check mb-2">
+                           <input class="form-check-input" type="checkbox" name="choices[]" value="{{ key }}" id="grc-regulatory-choice-{{ loop.index }}">
+                           <label class="form-check-label" for="grc-regulatory-choice-{{ loop.index }}"><i class="ti {{ choice.icon }} me-1" aria-hidden="true"></i>{{ choice.label }}</label>
+                        </div>
+                     </div>
+                  {% endfor %}
+               </div>
+               <button type="submit" name="create_tasks" value="1" class="btn btn-primary mt-2"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Create the actions', 'grcmanager') }}</button>
+            </form>
+         </div>
+      </div>
+   {% endif %}
+
+   <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+         <thead>
+            <tr>
+               <th>{{ __('Area', 'grcmanager') }}</th>
+               <th>{{ __('What must be done', 'grcmanager') }}</th>
+               <th>{{ __('Owner', 'grcmanager') }}</th>
+               <th>{{ __('Due date', 'grcmanager') }}</th>
+               <th>{{ __('Status') }}</th>
+               {% if can_edit or can_purge %}<th><span class="visually-hidden">{{ __('Actions') }}</span></th>{% endif %}
+            </tr>
+         </thead>
+         <tbody>
+            {% for row in rows %}
+               <tr>
+                  <td class="text-nowrap">
+                     <i class="ti {{ row.area_icon }} me-1" aria-hidden="true"></i>{{ row.area_label }}
+                     {% if row.screen %}<div class="small"><a href="{{ row.screen.url }}"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Open: %s', 'grcmanager')|format(row.screen.label) }}</a></div>{% endif %}
+                  </td>
+                  {% if can_edit %}
+                     <td colspan="4">
+                        <form method="post" action="{{ action }}" class="row g-2 align-items-start mb-0" id="grc-regulatory-task-{{ row.id }}">
+                           <input type="hidden" name="id" value="{{ row.id }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                           <div class="col-lg-4">
+                              <input type="text" name="name" value="{{ row.name }}" class="form-control form-control-sm" maxlength="255" required aria-label="{{ __('What must be done', 'grcmanager') }} - {{ row.name }}">
+                              <textarea name="justification" class="form-control form-control-sm mt-1" rows="1" placeholder="{{ __('Justification if not needed', 'grcmanager') }}" aria-label="{{ __('Justification if not needed', 'grcmanager') }} - {{ row.name }}">{{ row.justification }}</textarea>
+                           </div>
+                           {% set row_user_dropdown = row.user_dropdown %}
+                           <div class="col-lg-3">{{ row_user_dropdown|raw }}</div>
+                           <div class="col-lg-2">
+                              <input type="date" name="date_due" value="{{ row.date_due }}" class="form-control form-control-sm" aria-label="{{ __('Due date', 'grcmanager') }} - {{ row.name }}">
+                              {% if row.overdue %}<span class="badge bg-danger-subtle text-danger-emphasis mt-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Overdue', 'grcmanager') }}</span>{% endif %}
+                           </div>
+                           <div class="col-lg-3">
+                              <select name="status" class="form-select form-select-sm" aria-label="{{ __('Status') }} - {{ row.name }}">
+                                 {% for value, label in statuses %}<option value="{{ value }}" {{ value == row.status ? 'selected' }}>{{ label }}</option>{% endfor %}
+                              </select>
+                              <span class="badge bg-{{ row.status_style.color }}-subtle text-{{ row.status_style.color }}-emphasis mt-1"><i class="ti {{ row.status_style.icon }} me-1" aria-hidden="true"></i>{{ row.status_label }}</span>
+                              {% if row.date_done %}<div class="small text-secondary">{{ row.date_done }}</div>{% endif %}
+                           </div>
+                        </form>
+                     </td>
+                  {% else %}
+                     <td>{{ row.name }}{% if row.justification %}<div class="small text-secondary">{{ row.justification }}</div>{% endif %}</td>
+                     <td>{{ row.user ?: '-' }}</td>
+                     <td>
+                        {{ row.due_label ?: '-' }}
+                        {% if row.overdue %}<span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Overdue', 'grcmanager') }}</span>{% endif %}
+                     </td>
+                     <td>
+                        <span class="badge bg-{{ row.status_style.color }}-subtle text-{{ row.status_style.color }}-emphasis"><i class="ti {{ row.status_style.icon }} me-1" aria-hidden="true"></i>{{ row.status_label }}</span>
+                        {% if row.date_done %}<div class="small text-secondary">{{ row.date_done }}</div>{% endif %}
+                     </td>
+                  {% endif %}
+                  {% if can_edit or can_purge %}
+                     <td>
+                        <div class="d-flex gap-1 justify-content-end">
+                           {% if can_edit %}
+                              <button type="submit" form="grc-regulatory-task-{{ row.id }}" name="update" value="1" class="btn btn-sm btn-primary text-nowrap">{{ __('Update', 'grcmanager') }}</button>
+                           {% endif %}
+                           {% if can_purge %}
+                              <form method="post" action="{{ action }}" class="mb-0" data-grc-confirm="{{ __('Confirm deletion?', 'grcmanager') }}">
+                                 <input type="hidden" name="id" value="{{ row.id }}">
+                                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                                 <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger" title="{{ __('Delete') }}" aria-label="{{ __('Delete') }} - {{ row.name }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                              </form>
+                           {% endif %}
+                        </div>
+                     </td>
+                  {% endif %}
+               </tr>
+            {% else %}
+               <tr><td colspan="{{ can_edit or can_purge ? 6 : 5 }}" class="text-secondary">{{ __('No action yet.', 'grcmanager') }}</td></tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   </div>
+
+   {% if can_create %}
+      <div class="card mt-3">
+         <div class="card-header"><h2 class="card-title mb-0"><i class="ti ti-plus me-2" aria-hidden="true"></i>{{ __('Add another action', 'grcmanager') }}</h2></div>
+         <div class="card-body">
+            <form method="post" action="{{ action }}" class="mb-0">
+               <input type="hidden" name="{{ fk }}" value="{{ change_id }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+               <div class="row g-2 align-items-end">
+                  <div class="col-md-5">
+                     <label class="form-label" for="grc-regulatory-task-name">{{ __('What must be done', 'grcmanager') }}</label>
+                     <input type="text" id="grc-regulatory-task-name" name="name" class="form-control" maxlength="255" required>
+                  </div>
+                  <div class="col-md-3">
+                     <div class="form-label">{{ __('Owner', 'grcmanager') }}</div>
+                     {{ user_dropdown|raw }}
+                  </div>
+                  <div class="col-md-2">
+                     <label class="form-label" for="grc-regulatory-task-due">{{ __('Due date', 'grcmanager') }}</label>
+                     <input type="date" id="grc-regulatory-task-due" name="date_due" class="form-control">
+                  </div>
+                  <div class="col-md-2">
+                     <button type="submit" name="add" value="1" class="btn btn-primary w-100"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add') }}</button>
+                  </div>
+               </div>
+            </form>
+         </div>
+      </div>
+   {% endif %}
+</div>
+{% include '@grcmanager/_confirm_forms.html.twig' %}

@@ -309,9 +309,9 @@
                      {% for sub in chain %}
                         <li class="list-group-item d-flex align-items-center gap-2">
                            <span class="badge bg-indigo-lt text-nowrap">{{ __('Rank %d', 'grcmanager')|format(sub.rank) }}</span>
-                           <a href="{{ sub.url }}" class="flex-grow-1">{{ sub.name }}</a>
+                           {% if sub.hidden %}<span class="flex-grow-1 text-muted"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ sub.name }}</span>{% else %}<a href="{{ sub.url }}" class="flex-grow-1">{{ sub.name }}</a>{% endif %}
                            <span class="text-muted small"><i class="ti ti-arrow-right me-1"></i>{{ sub.recipient }}</span>
-                           {% if can_edit %}
+                           {% if can_edit and not sub.hidden %}
                               <form method="post" action="{{ action }}" class="m-0">
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="contracts_id" value="{{ contract_id }}">

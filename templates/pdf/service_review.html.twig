@@ -1,0 +1,42 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1901 : PDF du compte rendu d'une revue de service (ServiceReview::renderPdf()). #}
+{{ include('@grcmanager/pdf/_pdf_style.html.twig') }}
+<p>
+   <strong>{{ frozen ? __('Closed on %1$s by %2$s. These minutes can no longer change.', 'grcmanager')|format(item.fields['date_closed']|formatted_datetime, closer ?: '-') : __('DRAFT: these minutes may still change.', 'grcmanager') }}</strong>
+</p>
+<p>
+   {{ agreement_name }}<br>
+   {{ __('Customer', 'grcmanager') }} : {{ customer ?: __('Customer not visible to you', 'grcmanager') }}<br>
+   {{ __('Date of the review', 'grcmanager') }} : {{ item.fields['review_date'] ? item.fields['review_date']|formatted_date : '-' }}
+   {% if report %}<br>{{ __('Report examined', 'grcmanager') }} : {{ report.name }}{% endif %}
+</p>
+{% for field, label in sections %}
+   <h2>{{ label }}</h2>
+   <p>{{ item.fields[field] ? item.fields[field]|nl2br : __('Not filled in', 'grcmanager') }}</p>
+{% endfor %}
+<h2>{{ __('Actions decided', 'grcmanager') }}</h2>
+{% if actions is empty %}
+   <p>{{ __('No action recorded.', 'grcmanager') }}</p>
+{% else %}
+   <table class="grcmanager-pdf-table">
+      <thead><tr><th>{{ __('Action', 'grcmanager') }}</th><th>{{ __('Status') }}</th></tr></thead>
+      <tbody>
+         {% for row in actions %}
+            <tr><td>{{ row.name ?: __('Item not visible to you', 'grcmanager') }}</td><td>{{ row.status ?: '-' }}</td></tr>
+         {% endfor %}
+      </tbody>
+   </table>
+{% endif %}

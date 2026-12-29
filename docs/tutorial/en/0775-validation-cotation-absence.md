@@ -18,5 +18,5 @@ failure. The history of the request shows "Simon Suppleant on behalf of Vera Val
 
 The person who made the request never validates it, not even as a substitute or on behalf of an
 absent person, and the same person never decides two steps, in his own name or by delegation. Each
-decision of the substitute also appears in the **Delegated decisions** page and in the audit log of
-the plugin.
+decision of the substitute also appears in the **ISMS organisation > Responsibilities > Delegated
+decisions** page and in the audit log of the plugin.

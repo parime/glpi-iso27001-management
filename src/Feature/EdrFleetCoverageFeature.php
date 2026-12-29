@@ -57,9 +57,9 @@ final class EdrFleetCoverageFeature implements
             'edrcoverage' => [
                 'purpose'   => __(
                     'Shows which computers are protected by an active EDR agent, whatever the vendor: SentinelOne, '
-                        . 'Sophos Central, ESET PROTECT, CrowdStrike Falcon and Microsoft Defender for Endpoint, as '
-                        . 'read by their read-only connectors. Lists the computers without an agent and those whose '
-                        . 'agent is no longer active.',
+                        . 'Sophos Central, ESET PROTECT, CrowdStrike Falcon, Trend Vision One and Microsoft Defender '
+                        . 'for Endpoint, as read by their read-only connectors. Lists the computers without an '
+                        . 'agent and those whose agent is no longer active.',
                     'grcmanager'
                 ),
                 'expected'  => __(

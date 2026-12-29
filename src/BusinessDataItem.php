@@ -227,7 +227,7 @@ class BusinessDataItem extends BusinessDataItemBase
         // $itemtype est borné par la liste blanche des types liables juste au-dessus.
         // nosemgrep: php.lang.security.injection.tainted-object-instantiation.tainted-object-instantiation
         $item = new $itemtype();
-        if (!$item->getFromDB($itemsId) || !$item->canViewItem()) {
+        if (!$item->can($itemsId, READ)) {
             return false;
         }
         $existing = [self::DATA_FIELD => $dataId, 'itemtype' => $itemtype, 'items_id' => $itemsId];

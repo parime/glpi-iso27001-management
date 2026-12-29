@@ -14,7 +14,7 @@
  #}
 {# Issue #169 : rapport post-incident (enseignements tirés, A.5.27), archivé comme preuve #}
 {% include '@grcmanager/pdf/_pdf_style.html.twig' %}
-{% set outcomes = {'met': __('Met', 'grcmanager'), 'late': __('Overdue', 'grcmanager'), 'missing': __('Not notified', 'grcmanager'), 'not_required': __('Not notified (decision recorded)', 'grcmanager'), 'waiting': __('Waiting for the corrective measure', 'grcmanager'), 'not_applicable': __('Not applicable', 'grcmanager')} %}
+{% set outcomes = {'met': __('Met', 'grcmanager'), 'late': __('Overdue', 'grcmanager'), 'missing': __('Not notified', 'grcmanager'), 'not_required': __('Not notified (decision recorded)', 'grcmanager'), 'waiting': __('Waiting for the corrective measure', 'grcmanager'), 'not_applicable': __('Not applicable', 'grcmanager'), 'done': __('Done (no fixed deadline)', 'grcmanager'), 'no_fixed_deadline': __('Not done (no fixed deadline)', 'grcmanager')} %}
 
 <h2>{{ __('Summary', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-summary">
@@ -54,6 +54,19 @@
   <tbody>
     {% for d in deadlines %}
       <tr><td>{{ d.label }}</td><td>{{ d.due ?: '-' }}</td><td>{{ d.done_at ?: '-' }}</td><td>{{ outcomes[d.outcome] }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{# Issue #1894 : classement DORA, avec la décision motivée. #}
+{% if dora is not empty %}
+<h2>{{ __('DORA classification', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <thead><tr><th>{{ __('Subject', 'grcmanager') }}</th><th>{{ __('Proposal', 'grcmanager') }}</th><th>{{ __('Decision', 'grcmanager') }}</th><th>{{ __('Reasons for the decision', 'grcmanager') }}</th><th>{{ __('Date', 'grcmanager') }}</th></tr></thead>
+  <tbody>
+    {% for row in dora %}
+      <tr><td>{{ row.label }}</td><td>{{ row.proposal }}</td><td>{{ row.decision ?: __('no decision recorded', 'grcmanager') }}</td><td>{{ row.justification|nl2br }}</td><td>{{ row.date }} - {{ row.user }}</td></tr>
     {% endfor %}
   </tbody>
 </table>

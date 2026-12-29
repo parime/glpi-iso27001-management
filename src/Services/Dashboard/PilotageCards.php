@@ -32,8 +32,10 @@ use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso42001CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
@@ -149,6 +151,15 @@ final class PilotageCards
             // Issue #1810 : services IT, correspondance indicative de ce projet.
             'ISO 20000-1'  => [FrameworkSelection::ISO20000, static fn (string $code): bool
                 => Iso20000CatalogDefaults::requirementsForControl($code) !== []],
+            // Issue #1813 : mesures de l'Annexe A reliées aux exigences du prestataire (toutes les sections).
+            'SecNumCloud'  => [FrameworkSelection::SECNUMCLOUD, static fn (string $code): bool
+                => SecNumCloudCatalogDefaults::requirementsForControl(
+                    $code,
+                    SecNumCloudCatalogDefaults::PERSPECTIVE_PROVIDER
+                ) !== []],
+            // Issue #1878 : gestion des risques liés à l'IA, correspondance indicative de ce projet.
+            'ISO 23894'    => [FrameworkSelection::ISO23894, static fn (string $code): bool
+                => Iso23894CatalogDefaults::objectivesForControl($code) !== []],
         ];
     }
 

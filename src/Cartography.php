@@ -132,7 +132,7 @@ class Cartography extends CommonGLPI
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem().
-        if (!$item instanceof CommonDBTM || !self::canView() || !$item->canViewItem()) {
+        if (!$item instanceof CommonDBTM || !self::canView() || !$item->can((int) $item->getID(), READ)) {
             return false;
         }
         $direction = self::defaultDirection($item::class);

@@ -1,0 +1,74 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1874 : déclaration d'applicabilité ENS (PDF). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Entity', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ entity }}</td></tr>
+  <tr><td>{{ __('Category of the system', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ profile.name }}</td></tr>
+  {% for dimension in profile.dimensions %}
+    <tr><td>{{ dimension.label }} ({{ dimension.key }})</td><td class="grcmanager-pdf-summary-number">{{ dimension.level_label }}</td></tr>
+  {% endfor %}
+  {% for group in groups %}
+    <tr><td>{{ group.key }}. {{ group.name }}</td><td class="grcmanager-pdf-summary-number">{{ group.summary.rate is null ? '-' : group.summary.rate ~ ' %' }} ({{ group.summary.done }} / {{ group.summary.applicable }}, {{ __('%d not applicable', 'grcmanager')|format(group.summary.not_applicable) }})</td></tr>
+  {% endfor %}
+</table>
+
+{% for family in families %}
+  <h2>{{ family.key }}. {{ family.name }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th style="width: 9%;">{{ __('Measure', 'grcmanager') }}</th>
+        <th>{{ __('Title', 'grcmanager') }}</th>
+        <th style="width: 14%;">{{ __('Required reinforcements', 'grcmanager') }}</th>
+        <th style="width: 12%;">{{ __('Reinforcements in place', 'grcmanager') }}</th>
+        <th style="width: 11%;">{{ __('Applicability', 'grcmanager') }}</th>
+        <th style="width: 22%;">{{ __('Justification or compensatory measure', 'grcmanager') }}</th>
+        <th style="width: 11%;">{{ __('Implementation status', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in family.lines %}
+        <tr>
+          <td><strong>{{ line.code }}</strong></td>
+          <td>{{ line.title }}</td>
+          <td>{{ line.required ?: '-' }}</td>
+          <td>{{ line.in_place|join(', ') ?: '-' }}</td>
+          <td>{{ line.applicability_label }}</td>
+          <td>{{ line.justification }}{% if line.justification and line.compensation %}<br>{% endif %}{% if line.compensation %}{{ __('Compensatory measure', 'grcmanager') }}: {{ line.compensation }}{% endif %}</td>
+          <td>{{ line.status_label }}{% if line.missing and line.applicable %} ({{ __('Missing reinforcements: %s', 'grcmanager')|format(line.missing) }}){% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endfor %}
+
+{% if not_required is not empty %}
+  <h2>{{ __('Measures not required at these levels (%d)', 'grcmanager')|format(not_required|length) }}</h2>
+  <p>{% for measure in not_required %}{{ measure.code }} ({{ measure.title }}){{ loop.last ? '.' : ', ' }}{% endfor %}</p>
+{% endif %}
+
+<h2>{{ __('Approval by the security officer (article 28)', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <tr>
+    <td style="width: 40%; height: 45px;">{{ __('Name', 'grcmanager') }}</td>
+    <td style="width: 20%;">{{ __('Date', 'grcmanager') }}</td>
+    <td>{{ __('Signature', 'grcmanager') }}</td>
+  </tr>
+</table>
+
+<p style="font-size: 8px;">{{ include('@grcmanager/_ens_source.html.twig') }}</p>

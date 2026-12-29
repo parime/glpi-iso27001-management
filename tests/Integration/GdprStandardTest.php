@@ -24,13 +24,16 @@ use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\Config\Block\ActiveStandardsBlock;
 use GlpiPlugin\Grcmanager\Config\Block\PrivacyRegisterActorsBlock;
 use GlpiPlugin\Grcmanager\DataBreach;
+use GlpiPlugin\Grcmanager\DataDisclosure;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Dpia;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Navigation\Section\PrivacySection;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
+use GlpiPlugin\Grcmanager\RetentionRule;
 use GlpiPlugin\Grcmanager\Profile;
 use GlpiPlugin\Grcmanager\Risk;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\SubProcessor;
 use GlpiPlugin\Grcmanager\TransferAssessment;
@@ -49,8 +52,10 @@ final class GdprStandardTest extends GrcmanagerIntegrationTestCase
         DataSubjectRequest::class,
         DataBreach::class,
         Dpia::class,
+        RetentionRule::class,
         TransferAssessment::class,
         SubProcessor::class,
+        DataDisclosure::class,
     ];
 
     /** @var array<string, mixed> */
@@ -125,6 +130,7 @@ final class GdprStandardTest extends GrcmanagerIntegrationTestCase
         $this->assertEmpty(ProcessingActivity::getMenuContent());
         $this->assertFalse(PrivacyRegisterActorsBlock::canView());
         $this->assertNotContains(Installer::GDPR_RIGHT, $this->rightFields());
+        $this->assertNotContains(RetentionDisposal::RIGHT, $this->rightFields());
         $this->assertContains(Installer::RIGHT_NAME, $this->rightFields());
         $this->assertSame(ProcessingActivity::class, PrivacySection::parent());
         $this->assertTrue(Risk::canView());

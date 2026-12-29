@@ -43,5 +43,9 @@ final class FeatureRegistryTest extends TestCase
         ]);
         $this->assertSame(['a', 'x', 'w', 'b', 'c', 'y', 'z'], array_keys($result));
         $this->assertSame(['n' => 9], $result['x'], 'la clé « after » est retirée');
+        // Issue #1865 : une entrée déjà présente garde sa place et prend ses nouvelles options.
+        $result = FeatureRegistry::insertAfter($list, ['a' => ['n' => 5], 'x' => ['n' => 9, 'after' => 'a']]);
+        $this->assertSame(['a', 'x', 'b', 'c'], array_keys($result));
+        $this->assertSame(['n' => 5], $result['a']);
     }
 }

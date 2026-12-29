@@ -22,32 +22,49 @@ namespace GlpiPlugin\Grcmanager\Services\Workspace;
 use CommonDBTM;
 use Dropdown;
 use GlpiPlugin\Grcmanager\AccessReview;
+use GlpiPlugin\Grcmanager\AiSystemObligation;
 use GlpiPlugin\Grcmanager\Audit;
+use GlpiPlugin\Grcmanager\AuditChecklist;
 use GlpiPlugin\Grcmanager\AuditEvidenceRequest;
 use GlpiPlugin\Grcmanager\AuditorAccess;
+use GlpiPlugin\Grcmanager\AuditWorksheetReview;
 use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\ControlWording;
+use GlpiPlugin\Grcmanager\CrisisAlert;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Evidence;
+use GlpiPlugin\Grcmanager\IsmsCommunicationOccurrence;
 use GlpiPlugin\Grcmanager\ItemStandard;
+use GlpiPlugin\Grcmanager\LegitimateInterest;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Objective;
+use GlpiPlugin\Grcmanager\PciTra;
 use GlpiPlugin\Grcmanager\PeriodicReview;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
+use GlpiPlugin\Grcmanager\ProcessingActivity;
+use GlpiPlugin\Grcmanager\ProjectSecurityEvidence;
+use GlpiPlugin\Grcmanager\RegulatoryChange;
+use GlpiPlugin\Grcmanager\RegulatoryChangeTask;
 use GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement;
+use GlpiPlugin\Grcmanager\IsmsScopeVersion;
 use GlpiPlugin\Grcmanager\ResponsibilityVersion;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
+use GlpiPlugin\Grcmanager\ServiceAssuranceReport;
+use GlpiPlugin\Grcmanager\ServiceAgreement;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
+use GlpiPlugin\Grcmanager\Services\Itsm\ServiceAgreementRules;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
+use GlpiPlugin\Grcmanager\Services\Pci\PciTraRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
+use GlpiPlugin\Grcmanager\Services\Privacy\LegitimateInterestRules;
 use GlpiPlugin\Grcmanager\Services\Responsibility\AcknowledgementRules;
 use GlpiPlugin\Grcmanager\Services\Review\PeriodicReviewCatalog;
 use GlpiPlugin\Grcmanager\Services\Risk\TreatmentPlanRules;
@@ -84,6 +101,7 @@ final class MySpaceProvider
         }
 
         return MySpaceRules::build(array_merge(
+            self::crisisAlerts($usersId),
             self::risks($usersId),
             self::treatmentActions($usersId),
             self::controlTests($usersId),
@@ -96,20 +114,30 @@ final class MySpaceProvider
             self::trainings($usersId),
             self::supplierRisks($usersId),
             self::obligations($usersId),
+            self::aiActObligations($usersId, $today),
             self::soaApprovals($usersId),
             self::policyApprovals($usersId),
             self::ratingApprovals($usersId),
+            self::projectSignoffs($usersId),
+            self::legitimateInterests($usersId),
+            self::pciAnalyses($usersId),
+            self::regulatoryWatch($usersId),
+            self::capacityReviews($usersId),
+            self::serviceAgreements($usersId),
             self::dataSubjectRequests($usersId),
             self::audits($usersId),
             self::evidenceRequests($usersId),
             self::evidenceReviews($usersId),
+            self::worksheetReviews($usersId),
             self::auditAccesses($usersId),
             self::objectives($usersId),
             self::events($usersId),
             self::regulatoryNotifications($usersId),
             self::responsibilityAcknowledgements($usersId),
             self::responsibilityVersions($usersId, $today),
-            self::delegatedDecisions($usersId)
+            self::ismsScopeVersions($usersId, $today),
+            self::delegatedDecisions($usersId),
+            self::ismsCommunications($usersId)
         ), $today);
     }
 
@@ -223,12 +251,57 @@ final class MySpaceProvider
         ];
     }
 
+    /**
+     * Issue #1901 : rapports de service à produire et revues à tenir, pour le responsable d'un accord
+     * en vigueur qu'il peut lire. Rien n'est envoyé au client.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function serviceAgreements(int $usersId): array
+    {
+        if (!ServiceAgreement::canView()) {
+            return [];
+        }
+        $items = [];
+        $where = ['status' => ServiceAgreementRules::STATUS_ACTIVE, 'users_id_owner' => $usersId];
+        foreach (self::rows(ServiceAgreement::class, $where) as $row) {
+            $url = ServiceAgreement::getFormURLWithID((int) $row['id']);
+            $dates = ['service_report' => 'next_report_date', 'service_review' => 'next_review_date'];
+            foreach ($dates as $key => $date) {
+                if ($row[$date] !== null) {
+                    $items[] = self::candidate($key, (int) $row['id'], (string) $row['name'], $row[$date], $url);
+                }
+            }
+        }
+
+        return $items;
+    }
+
     /** Texte libre ramené à une ligne courte. */
     private static function excerpt(string $text, int $length = 120): string
     {
         $text = trim((string) preg_replace('/\s+/u', ' ', strip_tags(html_entity_decode($text))));
 
         return mb_strlen($text) > $length ? mb_substr($text, 0, $length - 3) . '...' : $text;
+    }
+
+    /**
+     * Issue #1866 : communications du plan à réaliser par la personne (exigence 7.4). Aucun droit sur le
+     * plugin demandé, comme la page qu'elles ouvrent ; créées seulement dans le délai de rappel, donc
+     * toujours montrées.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function ismsCommunications(int $usersId): array
+    {
+        return array_map(static fn (array $row): array => self::candidate(
+            'isms_communication',
+            (int) $row['id'],
+            (string) $row['topic'],
+            $row['date_due'],
+            IsmsCommunicationOccurrence::getFormURLWithID((int) $row['id']),
+            true
+        ), IsmsCommunicationOccurrence::openFor($usersId));
     }
 
     /**
@@ -619,6 +692,25 @@ final class MySpaceProvider
     }
 
     /**
+     * Issue #1890 : obligations AI Act ouvertes dont la personne est responsable, sur les systèmes d'IA à haut
+     * risque qu'elle peut lire (AiSystemObligation::assignedTo()).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function aiActObligations(int $usersId, string $today): array
+    {
+        return array_map(static fn (array $row): array => self::candidate(
+            'ai_act_obligation',
+            $row['id'],
+            $row['name'],
+            $row['due'],
+            $row['url'],
+            true,
+            $row['detail']
+        ), AiSystemObligation::assignedTo($usersId, $today));
+    }
+
+    /**
      * Versions de la SoA que la personne doit approuver : la page d'approbation leur est ouverte
      * sans droit sur la SoA (front/soaapproval.php).
      *
@@ -700,6 +792,111 @@ final class MySpaceProvider
     }
 
     /**
+     * Issue #1869 : évolutions réglementaires à qualifier et actions ouvertes confiées à la personne.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function regulatoryWatch(int $usersId): array
+    {
+        $list = [];
+        foreach (RegulatoryChange::awaiting($usersId) as $row) {
+            // Sans échéance réglée, l'évolution reste à faire.
+            $list[] = self::candidate(
+                'regulatory_qualification',
+                $row['id'],
+                $row['name'],
+                $row['due'],
+                $row['url'],
+                true
+            );
+        }
+        foreach (RegulatoryChangeTask::awaiting($usersId) as $row) {
+            $list[] = self::candidate(
+                'regulatory_action',
+                $row['id'],
+                $row['name'],
+                $row['due'],
+                $row['url'],
+                true,
+                self::excerpt($row['change'])
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1868 : jalons de sécurité des projets prêts à être visés par la personne, RSSI ou suppléant
+     * d'un RSSI absent.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function projectSignoffs(int $usersId): array
+    {
+        $list = [];
+        foreach (ProjectSecurityEvidence::awaiting($usersId) as $row) {
+            $list[] = self::candidate(
+                'project_signoff',
+                $row['id'],
+                $row['name'],
+                null,
+                $row['url'],
+                true,
+                $row['holder'] > 0
+                    ? sprintf(__('%1$s, on behalf of %2$s', 'grcmanager'), $row['gate'], getUserName($row['holder']))
+                    : $row['gate']
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1903 : analyses de risque ciblées de PCI DSS à revoir par leur responsable, ou à approuver
+     * par l'approbateur désigné.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function pciAnalyses(int $usersId): array
+    {
+        if (!PciTra::canView()) {
+            return [];
+        }
+        $list = [];
+        $where = ['OR' => ['users_id_owner' => $usersId, 'users_id_approver' => $usersId]];
+        foreach (self::rows(PciTra::class, $where) as $row) {
+            $id = (int) $row['id'];
+            $name = (string) $row['name'];
+            $url = PciTra::getFormURLWithID($id);
+            if ((int) $row['users_id_owner'] === $usersId) {
+                $list[] = self::candidate('pci_tra_review', $id, $name, $row['next_review_date'], $url);
+            }
+            if ((int) $row['users_id_approver'] === $usersId && PciTraRules::awaitsApproval($row)) {
+                $list[] = self::candidate('pci_tra_approval', $id, $name, null, $url, true);
+            }
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1900 : revues du plan de capacité des services dont la personne est responsable.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function capacityReviews(int $usersId): array
+    {
+        return array_map(static fn (array $row): array => self::candidate(
+            'capacity_review',
+            $row['id'],
+            $row['name'],
+            $row['due'],
+            $row['url'],
+            $row['due'] === null
+        ), ServiceAssuranceReport::reviewsOf($usersId));
+    }
+
+    /**
      * Issue #618 : décisions qui attendent un titulaire absent que la personne remplace (période
      * déclarée dans GLPI, types délégables de la configuration), avec le nom du titulaire.
      *
@@ -773,6 +970,54 @@ final class MySpaceProvider
                 true,
                 $onBehalf($row)
             );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1898 : traitements fondés sur l'intérêt légitime dont la personne est responsable et dont
+     * l'analyse est à faire ou à refaire, et analyses en brouillon où elle est désignée comme DPO sans
+     * avoir encore donné son avis. Il faut le droit du registre des traitements.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function legitimateInterests(int $usersId): array
+    {
+        if (!LegitimateInterest::canView()) {
+            return [];
+        }
+        $activities = [];
+        $where = ['legal_basis' => LegitimateInterestRules::LEGAL_BASIS, 'is_deleted' => 0];
+        foreach (self::rows(ProcessingActivity::class, $where) as $row) {
+            $activities[(int) $row['id']] = $row;
+        }
+        $assessments = LegitimateInterest::rowsFor(array_keys($activities));
+        $labels = LegitimateInterest::getGapLabels();
+        $list = [];
+        foreach ($activities as $id => $row) {
+            $assessment = $assessments[$id] ?? null;
+            $gaps = LegitimateInterestRules::gaps($row, $assessment);
+            if ($gaps === []) {
+                continue;
+            }
+            $detail = null;
+            if ((int) $row['users_id'] === $usersId) {
+                $detail = $labels[$gaps[0]];
+            } elseif (LegitimateInterest::awaitsOpinionOf($assessment, $usersId)) {
+                $detail = __('Opinion of the DPO', 'grcmanager');
+            }
+            if ($detail !== null) {
+                $list[] = self::candidate(
+                    'legitimate_interest',
+                    $id,
+                    (string) $row['name'],
+                    null,
+                    TabLink::forItem(ProcessingActivity::class, $id, LegitimateInterest::class),
+                    true,
+                    $detail
+                );
+            }
         }
 
         return $list;
@@ -863,6 +1108,41 @@ final class MySpaceProvider
                 AuditEvidenceRequest::getAuditTabURL((int) $row['plugin_grcmanager_audits_id']),
                 true,
                 sprintf(__('Audit: %s', 'grcmanager'), (string) $row['audit_title'])
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1905 : audits où des feuilles de travail, préparées par un autre auditeur, attendent la
+     * relecture de la personne (droit de modifier les audits, exigé pour valider).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function worksheetReviews(int $usersId): array
+    {
+        if (!Audit::canUpdate()) {
+            return [];
+        }
+        $counts = AuditWorksheetReview::awaiting($usersId);
+        if ($counts === []) {
+            return [];
+        }
+        $list = [];
+        foreach (self::rows(Audit::class, ['id' => array_keys($counts)]) as $row) {
+            $id = (int) $row['id'];
+            $list[] = self::candidate(
+                'worksheet_review',
+                $id,
+                (string) $row['title'],
+                null,
+                AuditChecklist::getAuditTabURL($id),
+                true,
+                sprintf(
+                    _n('%d worksheet', '%d worksheets', $counts[$id], 'grcmanager'),
+                    $counts[$id]
+                )
             );
         }
 
@@ -1035,6 +1315,27 @@ final class MySpaceProvider
     }
 
     /**
+     * Issue #1897 : alertes de crise en cours où la personne est appelée et n'a pas répondu, sans droit
+     * sur le plugin. L'échéance est l'heure du lancement : l'alerte passe en tête.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function crisisAlerts(int $usersId): array
+    {
+        return array_map(
+            static fn (array $alert): array => self::candidate(
+                'crisis_alert',
+                $alert['id'],
+                $alert['name'],
+                $alert['date'],
+                $alert['url'],
+                true
+            ),
+            CrisisAlert::forUser($usersId, true)
+        );
+    }
+
+    /**
      * Issue #1414 : prise de connaissance de ses responsabilités dans la matrice (affectations
      * directes ou par un groupe), sans droit sur le plugin : le lien ouvre le bloc « Mes
      * responsabilités » de cette page.
@@ -1089,6 +1390,39 @@ final class MySpaceProvider
                 sprintf(__('Responsibility matrix, version %d', 'grcmanager'), $row['version']),
                 $row['date_next_review'],
                 ResponsibilityVersion::getPageURL(),
+                true
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #1863 : versions du périmètre du SMSI que la personne doit approuver (page ouverte sans
+     * droit sur le plugin), et revue du périmètre dont elle a fait approuver la dernière version.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function ismsScopeVersions(int $usersId, string $today): array
+    {
+        $list = [];
+        foreach (IsmsScopeVersion::pendingForUser($usersId) as $row) {
+            $list[] = self::candidate(
+                'isms_scope_approval',
+                (int) $row['id'],
+                sprintf(__('ISMS scope, version %d', 'grcmanager'), (int) $row['version']),
+                null,
+                \GlpiPlugin\Grcmanager\IsmsScope::getPageURL(),
+                true
+            );
+        }
+        foreach (IsmsScopeVersion::reviewsDueFor($usersId, $today) as $row) {
+            $list[] = self::candidate(
+                'isms_scope_review',
+                $row['id'],
+                sprintf(__('ISMS scope, version %d', 'grcmanager'), $row['version']),
+                $row['date_next_review'],
+                \GlpiPlugin\Grcmanager\IsmsScope::getPageURL(),
                 true
             );
         }

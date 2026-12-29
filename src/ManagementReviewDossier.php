@@ -92,11 +92,27 @@ class ManagementReviewDossier extends CommonGLPI
                 'title'   => __('Actions from previous reviews', 'grcmanager'),
                 'summary' => __('Where the actions decided at earlier management reviews stand today.', 'grcmanager'),
             ],
+            'isms_changes'     => [
+                'title'   => __('Changes to the management system', 'grcmanager'),
+                'summary' => __(
+                    'Changes planned, approved or done during the period, their impact analysis and the review '
+                        . 'after implementation.',
+                    'grcmanager'
+                ),
+            ],
             'context'          => [
                 'title'   => __('Context and interested parties', 'grcmanager'),
                 'summary' => __(
                     'Internal and external issues and interested parties: what changed during the period and what '
                         . 'is overdue for review.',
+                    'grcmanager'
+                ),
+            ],
+            'regulatory_watch' => [
+                'title'   => RegulatoryChange::getMenuName(),
+                'summary' => __(
+                    'Changes in the laws, regulations and customer requirements: what applies, what is still to '
+                        . 'qualify and the actions in progress.',
                     'grcmanager'
                 ),
             ],
@@ -141,6 +157,13 @@ class ManagementReviewDossier extends CommonGLPI
                 'summary' => __(
                     'Approved version of the matrix, changes since, review due date, alerts and acknowledgement '
                         . 'by the people assigned.',
+                    'grcmanager'
+                ),
+            ],
+            'resources'        => [
+                'title'   => __('ISMS resources', 'grcmanager'),
+                'summary' => __(
+                    'Budget and staff granted for the year, and what the treatment actions and the controls need.',
                     'grcmanager'
                 ),
             ],
@@ -193,6 +216,9 @@ class ManagementReviewDossier extends CommonGLPI
             'action_url'      => ManagementReviewAction::getFormURL(),
             'period'          => $period,
             'sections'        => $sections,
+            // Issue #1865 : montants du budget du SMSI, sur demande et avec leur droit.
+            'can_amounts'     => isset($keys['resources'])
+                && IsmsResources::canView() && IsmsResources::canSeeAmounts(),
             'standards'       => self::standardLabels($item),
             'dossiers'        => self::history($reviewId),
             'actions'         => $actions,
@@ -252,18 +278,23 @@ class ManagementReviewDossier extends CommonGLPI
 
     /**
      * Données du dossier, section par section, avec les droits et les entités de la session.
+     * $withAmounts (issue #1865) : reprendre les montants du budget du SMSI, si la personne les lit.
      *
      * @return array<string, mixed>
      */
-    public static function collect(ManagementReview $review, string $start, string $end): array
-    {
+    public static function collect(
+        ManagementReview $review,
+        string $start,
+        string $end,
+        bool $withAmounts = false
+    ): array {
         // Issue #1554 : chiffres et listes limités au périmètre de la revue, pas à toute la session.
         // Issue #1505 (lot 3) : et aux normes de la revue.
         return self::withinReviewPerimeter(
             $review,
             static fn (): array => self::withinReviewStandards(
                 $review,
-                static fn (): array => self::collectInScope($review, $start, $end)
+                static fn (): array => self::collectInScope($review, $start, $end, $withAmounts)
             )
         );
     }
@@ -352,12 +383,18 @@ class ManagementReviewDossier extends CommonGLPI
     /**
      * @return array<string, mixed>
      */
-    private static function collectInScope(ManagementReview $review, string $start, string $end): array
-    {
+    private static function collectInScope(
+        ManagementReview $review,
+        string $start,
+        string $end,
+        bool $withAmounts
+    ): array {
         $labels = self::getSectionLabels();
         $builders = [
             'previous_actions' => static fn (): ?array => self::previousActions($review, $start, $end),
+            'isms_changes'     => static fn (): ?array => IsmsChange::managementReviewSummary($start, $end),
             'context'          => static fn (): ?array => self::context($start),
+            'regulatory_watch' => static fn (): ?array => RegulatoryChange::managementReviewSummary($start, $end),
             'nonconformities'  => static fn (): ?array => self::nonconformities($start, $end),
             'measurement'      => static fn (): ?array => self::measurement($start, $end),
             'audits'           => static fn (): ?array => self::audits($start, $end),
@@ -365,6 +402,7 @@ class ManagementReviewDossier extends CommonGLPI
             'risks'            => static fn (): ?array => self::risks($start, $end),
             'soa'              => static fn (): ?array => self::soa(),
             'responsibilities' => static fn (): ?array => ResponsibilityVersion::managementReviewSummary(),
+            'resources'        => static fn (): ?array => IsmsResources::managementReviewSummary($end, $withAmounts),
             'improvement'      => static fn (): ?array => self::improvement($start, $end),
         ];
         $sections = [];
@@ -768,8 +806,12 @@ class ManagementReviewDossier extends CommonGLPI
      * Génère le dossier, l'archive sur la revue et enregistre sa période et son empreinte. Renvoie
      * l'identifiant du dossier, 0 en cas d'échec.
      */
-    public static function generate(ManagementReview $review, string $start, string $end): int
-    {
+    public static function generate(
+        ManagementReview $review,
+        string $start,
+        string $end,
+        bool $withAmounts = false
+    ): int {
         global $DB;
 
         $period = Rules::normalizePeriod($start, $end);
@@ -777,7 +819,7 @@ class ManagementReviewDossier extends CommonGLPI
             return 0;
         }
         $now = date('Y-m-d H:i:s');
-        $data = self::collect($review, $period['start'], $period['end']);
+        $data = self::collect($review, $period['start'], $period['end'], $withAmounts);
         $pdf = PdfRenderer::renderHtmlToPdf(self::renderData($data));
         $fileName = Rules::fileName((int) $review->getID(), $now);
         if (file_put_contents(GLPI_TMP_DIR . '/' . $fileName, $pdf) === false) {
@@ -840,6 +882,8 @@ class ManagementReviewDossier extends CommonGLPI
     {
         return match ($part) {
             'context'                           => (bool) ContextItem::canView(),
+            'regulatory_watch'                  => (bool) RegulatoryChange::canView(),
+            'isms_changes'                      => (bool) IsmsChange::canView(),
             'nonconformities'                   => (bool) Nonconformity::canView(),
             'measurement.kri', 'risks', 'trend' => (bool) Risk::canView(),
             'measurement.incidents'             => (bool) \PluginGrcmanagerSecurityIncident::canView(),
@@ -847,6 +891,8 @@ class ManagementReviewDossier extends CommonGLPI
             'objectives'                        => (bool) Objective::canView(),
             'soa'                               => (bool) Control::canView(),
             'responsibilities'                  => (bool) ResponsibilityActivity::canView(),
+            'resources'                         => IsmsResources::canView(),
+            Rules::PART_RESOURCES_AMOUNTS       => IsmsResources::canSeeAmounts(),
             'improvement'                       => (bool) Maturity::canView(),
             'improvement.consistency'           => (bool) ConsistencyCheck::canView(),
             default                             => false,

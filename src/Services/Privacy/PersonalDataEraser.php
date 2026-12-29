@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Privacy;
 use Auth;
 use Config;
 use User;
+use UserEmail;
 
 /**
  * Issue #1824 : anonymisation d'un compte GLPI (droit à l'effacement, RGPD article 17).
@@ -35,8 +36,9 @@ use User;
  * - adresses de courriel du compte supprimées ;
  * - adresses de courriel saisies pour la personne comme acteur d'un ticket, d'un problème ou d'un
  *   changement vidées ;
- * - historique de GLPI : le nom de la personne remplacé dans l'auteur et les valeurs ; valeurs de
- *   l'historique de sa propre fiche vidées.
+ * - historique de GLPI : l'identifiant et les noms de la personne, actuels et passés, remplacés dans l'auteur
+ *   et les valeurs ; valeurs de l'historique de sa propre fiche vidées ;
+ * - journal des événements : l'identifiant remplacé dans les phrases que GLPI écrit lui-même.
  *
  * Rien d'autre n'est touché : les éléments gardés (tickets et leur texte, documents, matériel,
  * enregistrements du plugin, preuves) sont listés dans l'aperçu avec la raison. plan() est en lecture
@@ -57,6 +59,11 @@ final class PersonalDataEraser
     public const OP_ACCOUNT_HISTORY = 'account_history';
 
     public const OP_HISTORY_NAMES = 'history_names';
+
+    public const OP_EVENTS = 'events';
+
+    /** Options de recherche de GLPI dans l'historique d'un compte : identifiant, nom de famille, prénom. */
+    private const NAME_OPTIONS = ['logins' => 1, 'realnames' => 34, 'firstnames' => 9];
 
     /** Tables des acteurs des tickets, problèmes et changements. */
     private const ACTOR_TABLES = ['glpi_tickets_users', 'glpi_problems_users', 'glpi_changes_users'];
@@ -110,6 +117,7 @@ final class PersonalDataEraser
         $login = PersonalDataErasureRules::login(self::pattern(), $usersId);
         $accountChanges = PersonalDataErasureRules::accountChanges($account, $login, self::anonymizedLabel());
         $oldName = User::getNameForLog($usersId);
+        $identity = self::identity($account, $login);
         $operations = [
             [
                 'key'     => self::OP_ACCOUNT,
@@ -149,8 +157,22 @@ final class PersonalDataEraser
             ],
             [
                 'key'     => self::OP_HISTORY_NAMES,
-                'label'   => __('History of GLPI: name of the person replaced by the neutral label', 'grcmanager'),
-                'count'   => count(self::historyRewrites($usersId, $oldName)),
+                'label'   => __(
+                    'History of GLPI: login, current and former names of the person replaced by the neutral label',
+                    'grcmanager'
+                ),
+                'count'   => count(self::historyRewrites($usersId, $identity)),
+                'details' => [],
+            ],
+            [
+                'key'     => self::OP_EVENTS,
+                'label'   => __(
+                    'Event log of GLPI: login replaced in the sentences written by GLPI, in English or in your '
+                        . 'language. Not changed: sentences in another language or written by a plugin, and the log '
+                        . 'files of the server',
+                    'grcmanager'
+                ),
+                'count'   => count(self::eventRewrites($usersId, $identity, $login)),
                 'details' => [],
             ],
         ];
@@ -186,10 +208,12 @@ final class PersonalDataEraser
         if (!$plan['found'] || !PersonalDataErasureRules::sameFingerprint($fingerprint, $plan['fingerprint'])) {
             return ['done' => false, 'reason' => 'changed', 'counts' => []];
         }
-        $oldName = User::getNameForLog($usersId);
         $account = $DB->request(['FROM' => 'glpi_users', 'WHERE' => ['id' => $usersId]])->current();
         $changes = PersonalDataErasureRules::accountChanges((array) $account, $plan['login'], self::anonymizedLabel());
-        $rewrites = self::historyRewrites($usersId, $oldName);
+        // Lus avant de vider l'historique de la fiche, qui contient les anciens noms.
+        $identity = self::identity((array) $account, $plan['login']);
+        $rewrites = self::historyRewrites($usersId, $identity);
+        $events = self::eventRewrites($usersId, $identity, $plan['login']);
         $counts = [];
         foreach ($plan['operations'] as $operation) {
             $counts[$operation['key']] = $operation['count'];
@@ -201,9 +225,7 @@ final class PersonalDataEraser
                 $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
                 $DB->update('glpi_users', $changes + ['date_mod' => $now], ['id' => $usersId]);
             }
-            if ($counts[self::OP_EMAILS] > 0) {
-                $DB->delete('glpi_useremails', ['users_id' => $usersId]);
-            }
+            self::deleteEmails($usersId);
             foreach (self::ACTOR_TABLES as $table) {
                 if ($DB->tableExists($table)) {
                     $DB->update($table, ['alternative_email' => ''], self::actorEmailCriteria($usersId));
@@ -211,6 +233,9 @@ final class PersonalDataEraser
             }
             foreach ($rewrites as $logId => $fields) {
                 $DB->update('glpi_logs', $fields, ['id' => $logId]);
+            }
+            foreach ($events as $eventId => $message) {
+                $DB->update('glpi_events', ['message' => $message], ['id' => $eventId]);
             }
             if ($counts[self::OP_ACCOUNT_HISTORY] > 0) {
                 $DB->update(
@@ -233,13 +258,133 @@ final class PersonalDataEraser
         return ['done' => true, 'reason' => '', 'counts' => $counts];
     }
 
+    /** Adresses du compte, par l'objet de GLPI ; sans historique, qui recopierait l'adresse effacée. */
+    private static function deleteEmails(int $usersId): void
+    {
+        global $DB;
+
+        $ids = array_column(iterator_to_array($DB->request([
+            'SELECT' => ['id'], 'FROM' => UserEmail::getTable(), 'WHERE' => ['users_id' => $usersId],
+        ]), false), 'id');
+        foreach ($ids as $id) {
+            if (!(new UserEmail())->delete(['id' => (int) $id], true, false)) {
+                throw new \RuntimeException('user email');
+            }
+        }
+    }
+
+    /**
+     * Identifiants et noms de la personne, actuels et passés, lus dans sa fiche, dans l'historique de sa fiche
+     * et parmi les auteurs de l'historique.
+     *
+     * @param array<string, mixed> $account ligne de glpi_users
+     * @return array{logins: list<string>, names: list<string>}
+     */
+    private static function identity(array $account, string $newLogin): array
+    {
+        global $DB;
+
+        $usersId = (int) $account['id'];
+        $values = [
+            'logins'     => [(string) ($account['name'] ?? '')],
+            'realnames'  => [(string) ($account['realname'] ?? '')],
+            'firstnames' => [(string) ($account['firstname'] ?? '')],
+        ];
+        $fields = array_flip(self::NAME_OPTIONS);
+        foreach (
+            $DB->request([
+                'SELECT' => ['id_search_option', 'old_value', 'new_value'],
+                'FROM'   => 'glpi_logs',
+                'WHERE'  => [
+                    'itemtype' => User::class, 'items_id' => $usersId,
+                    'id_search_option' => array_values(self::NAME_OPTIONS),
+                ],
+            ]) as $row
+        ) {
+            $field = $fields[(int) $row['id_search_option']];
+            $values[$field][] = (string) $row['old_value'];
+            $values[$field][] = (string) $row['new_value'];
+        }
+        $authors = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['user_name'], 'DISTINCT' => true, 'FROM' => 'glpi_logs',
+                'WHERE'  => ['user_name' => ['LIKE', '%(' . $usersId . ')']],
+            ]) as $row
+        ) {
+            $authors[] = PersonalDataErasureRules::authorName((string) $row['user_name'], $usersId);
+        }
+        $neutral = [$newLogin, self::anonymizedLabel()];
+        $clean = static fn (array $list): array => array_values(array_diff(
+            array_unique(array_filter(array_map('trim', $list), static fn (string $value): bool => $value !== '')),
+            $neutral
+        ));
+
+        return [
+            'logins' => $clean($values['logins']),
+            'names'  => PersonalDataErasureRules::knownNames(
+                $clean($values['logins']),
+                $clean($values['realnames']),
+                $clean($values['firstnames']),
+                $authors,
+                $neutral
+            ),
+        ];
+    }
+
+    /**
+     * Messages du journal des événements à réécrire : seulement les phrases que GLPI écrit lui-même.
+     *
+     * @param array{logins: list<string>, names: list<string>} $identity
+     * @return array<int, string> id => message
+     */
+    private static function eventRewrites(int $usersId, array $identity, string $newLogin): array
+    {
+        global $DB;
+
+        $criteria = [['message' => ['LIKE', '%(' . $usersId . ')%']]];
+        foreach ($identity['logins'] as $login) {
+            $criteria[] = ['message' => ['LIKE', '%' . addcslashes($login, '%_\\') . '%']];
+        }
+        $newName = sprintf(__('%1$s (%2$s)'), self::anonymizedLabel(), $usersId);
+        $replace = static fn (string $value): string => PersonalDataErasureRules::replaceEventArgument(
+            $value,
+            $identity['logins'],
+            $identity['names'],
+            $newLogin,
+            $newName,
+            $usersId
+        );
+        $translate = static fn (string $sentence): string => (string) __($sentence);
+        $patterns = [
+            0 => GlpiEventSentences::patterns($translate, false),
+            1 => GlpiEventSentences::patterns($translate, true),
+        ];
+        $rewrites = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'type', 'items_id', 'message'], 'FROM' => 'glpi_events',
+                'WHERE'  => ['OR' => $criteria],
+            ]) as $row
+        ) {
+            $own = $row['type'] === 'users' && (int) $row['items_id'] === $usersId ? 1 : 0;
+            $message = GlpiEventSentences::rewrite((string) $row['message'], $patterns[$own], $replace);
+            if ($message !== (string) $row['message']) {
+                $rewrites[(int) $row['id']] = $message;
+            }
+        }
+
+        return $rewrites;
+    }
+
     /**
      * Lignes de l'historique à réécrire (l'historique de la fiche compris : son auteur peut être la
      * personne ; ses valeurs sont ensuite vidées).
      *
+     * @param array{logins: list<string>, names: list<string>} $identity
      * @return array<int, array<string, string>> id => champs modifiés
      */
-    private static function historyRewrites(int $usersId, string $oldName): array
+    private static function historyRewrites(int $usersId, array $identity): array
     {
         global $DB;
 
@@ -248,7 +393,7 @@ final class PersonalDataEraser
         $rewrites = [];
         foreach (
             $DB->request([
-                'SELECT' => ['id', 'user_name', 'old_value', 'new_value'],
+                'SELECT' => ['id', 'user_name', 'old_value', 'new_value', 'itemtype_link'],
                 'FROM'   => 'glpi_logs',
                 'WHERE'  => [
                     'OR' => [
@@ -259,7 +404,7 @@ final class PersonalDataEraser
                 ],
             ]) as $row
         ) {
-            $fields = PersonalDataErasureRules::rewriteLogRow($row, $oldName, $newName, $usersId);
+            $fields = PersonalDataErasureRules::rewriteLogRow($row, $identity['names'], $newName, $usersId);
             if ($fields !== []) {
                 $rewrites[(int) $row['id']] = $fields;
             }

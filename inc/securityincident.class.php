@@ -16,8 +16,11 @@
  */
 
 use Glpi\ContentTemplates\Parameters\CommonITILObjectParameters;
+use GlpiPlugin\Grcmanager\AiActIncident;
 use GlpiPlugin\Grcmanager\Compat\Base\SecurityIncidentBase;
+use GlpiPlugin\Grcmanager\Services\Incident\IncidentCopy;
 use GlpiPlugin\Grcmanager\Services\Incident\IncidentPhases;
+use GlpiPlugin\Grcmanager\Services\Incident\AiActReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
@@ -63,6 +66,15 @@ use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
  */
 class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 {
+    /** Issue #1906 : objet créé depuis un signalement, jamais envoyé au canal d'équipe à sa création. */
+    public bool $channelRestricted = false;
+
+    /** Issue #1947 : incident en cours de copie, posé par clone() et lu par prepareInputForClone(). */
+    private static ?self $copySource = null;
+
+    /** Issue #1947 : numéro de l'original quand cet objet est la copie que GLPI est en train de créer. */
+    private int $copiedFrom = 0;
+
     public const USERLINKCLASS = PluginGrcmanagerSecurityIncident_User::class;
     public const GROUPLINKCLASS = PluginGrcmanagerSecurityIncident_Group::class;
     public const SUPPLIERLINKCLASS = PluginGrcmanagerSecurityIncident_Supplier::class;
@@ -558,17 +570,36 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
         $task = new PluginGrcmanagerSecurityIncidentTask();
         $task->deleteByCriteria(['plugin_grcmanager_securityincidents_id' => $this->fields['id']]);
 
+        // Issue #1894 : classe CommonDBTM, que deleteChildrenAndRelationsFromDb() ne nettoie pas.
+        (new \GlpiPlugin\Grcmanager\DoraClassification())->deleteByCriteria(
+            ['plugin_grcmanager_securityincidents_id' => $this->fields['id']],
+            true
+        );
+
         $this->deleteChildrenAndRelationsFromDb([
             PluginGrcmanagerSecurityIncident_Item::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentCve::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentIoc::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentTechnique::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentAction::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentPlaybookTask::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentEdrImport::class,
-            \GlpiPlugin\Grcmanager\SecurityIncidentTeam::class,
             PluginGrcmanagerSecurityIncidentCost::class,
         ]);
+
+        // Issue #1942 : classes CommonDBTM, que deleteChildrenAndRelationsFromDb() refuse (elle n'accepte
+        // que des CommonDBConnexity). Purge ligne par ligne, pour que le journal d'audit la trace.
+        foreach (
+            [
+                \GlpiPlugin\Grcmanager\SecurityIncidentCve::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentIoc::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentTechnique::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentAction::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentPlaybookTask::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentEdrImport::class,
+                \GlpiPlugin\Grcmanager\SecurityIncidentTeam::class,
+            ] as $childClass
+        ) {
+            (new $childClass())->deleteByCriteria(
+                ['plugin_grcmanager_securityincidents_id' => (int) $this->fields['id']],
+                true,
+                false
+            );
+        }
 
         // Issue #771, lot 2 : prises de contact tracées avec les contacts officiels pour cet incident.
         \GlpiPlugin\Grcmanager\OfficialContactNotification::forgetItem($this);
@@ -579,23 +610,99 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             \GlpiPlugin\Grcmanager\SecurityIncidentEdrImport::getAlertsTable(),
             ['plugin_grcmanager_securityincidents_id' => (int) $this->fields['id']]
         );
+        // Issue #1906 : incident déjà signalé comme qualifié.
+        $DB->delete(
+            \GlpiPlugin\Grcmanager\Install\QualifiedIncidentTables::TABLE,
+            ['plugin_grcmanager_securityincidents_id' => (int) $this->fields['id']]
+        );
 
         parent::cleanDBonPurge();
     }
 
     public function post_addItem()
     {
+        // Issue #876 : l'original est noté au journal d'audit, pour qu'une copie garde sa provenance
+        // (RestrictedOrigin). Issue #1947 : avant toute notification, et avant que GLPI ne copie le
+        // technicien attribué, ce qui passe la copie « En cours » ; post_clone() vient trop tard.
+        if ($this->copiedFrom > 0) {
+            $id = (int) $this->getID();
+            \GlpiPlugin\Grcmanager\AuditLog::record('create', self::class, $id, $id, 'success', [
+                \GlpiPlugin\Grcmanager\RestrictedOrigin::CLONED_FROM => $this->copiedFrom,
+            ]);
+            $this->copiedFrom = 0;
+        }
+
         parent::post_addItem();
 
         // Issue #372 : référence lisible, attribuée une fois pour toutes.
         self::assignReference((int) $this->getID());
 
         $this->handleNewItemNotifications();
+        // Issue #1906 : incident déjà pris en charge à sa création.
+        \GlpiPlugin\Grcmanager\ChannelNotification::incidentSaved($this, self::INCOMING);
+    }
+
+    /**
+     * Issue #1947 : GLPI ne dit pas à la copie de quel incident elle vient avant post_clone(). L'original est
+     * porté par la classe le temps de la copie, jamais lu dans les données reçues, qu'un appel peut forger.
+     *
+     * @param array<string, mixed> $override_input
+     * @param bool $history
+     * @param bool $clone_as_template
+     * @param bool $clean_mapper
+     * @return false|int
+     */
+    public function clone(
+        array $override_input = [],
+        bool $history = true,
+        bool $clone_as_template = false,
+        bool $clean_mapper = true
+    ) {
+        $previous = self::$copySource;
+        self::$copySource = $this;
+        try {
+            return parent::clone($override_input, $history, $clone_as_template, $clean_mapper);
+        } finally {
+            self::$copySource = $previous;
+        }
+    }
+
+    /**
+     * Issue #1947 : une copie est un nouvel incident ouvert, avec sa propre référence (post_addItem()).
+     */
+    public function prepareInputForClone($input)
+    {
+        $this->copiedFrom = self::$copySource !== null ? (int) self::$copySource->getID() : 0;
+
+        return IncidentCopy::prepare(parent::prepareInputForClone($input));
+    }
+
+    /**
+     * Issue #1947 : CommonITILObject::post_clone() réécrit en base le statut et le dernier intervenant de
+     * l'original ; ceux de la copie sont remis (« Nouveau », ou « En cours » si un technicien est attribué).
+     */
+    public function post_clone($source, $history)
+    {
+        global $DB;
+
+        $id = (int) $this->getID();
+        $own = $DB->request([
+            'SELECT' => ['status', 'users_id_lastupdater'],
+            'FROM'   => self::getTable(),
+            'WHERE'  => ['id' => $id],
+        ])->current();
+        parent::post_clone($source, $history);
+        if (is_array($own)) {
+            $DB->update(self::getTable(), $own, ['id' => $id]);
+        }
     }
 
     public function post_updateItem($history = true)
     {
         global $CFG_GLPI;
+
+        // Issue #1906 : lu avant que les notifications ne rechargent l'incident.
+        $previousStatus = in_array('status', $this->updates, true) ? (int) ($this->oldvalues['status'] ?? 0) : 0;
 
         parent::post_updateItem($history);
 
@@ -616,6 +723,9 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 
             $this->getFromDB($this->fields['id']);
             NotificationEvent::raiseEvent($mailType, $this);
+        }
+        if ($previousStatus > 0) {
+            \GlpiPlugin\Grcmanager\ChannelNotification::incidentSaved($this, $previousStatus);
         }
     }
 
@@ -708,6 +818,8 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
         if (array_key_exists('cra_product', $input)) {
             $input['cra_product'] = mb_substr(trim((string) $input['cra_product']), 0, 255);
         }
+        // Issue #1888 : incident grave de l'AI Act (cas, système d'IA, rôle).
+        $input = AiActIncident::normalizeInput($input, $this->fields);
         // Issue #600 : points de départ DORA / CRA, même saisie que les dates « notifié le ».
         $dateFields = array_merge(
             array_column(RegulatoryDeadlines::DEADLINES, 2),
@@ -889,7 +1001,7 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             'datatype' => 'datetime',
         ];
         $id = 265;
-        foreach (array_slice(self::getRegulatoryLabels(), 4, null, true) as $key => $label) {
+        foreach (array_slice(self::getRegulatoryLabels(), 4, 6, true) as $key => $label) {
             $tab[] = [
                 'id'       => $id++,
                 'table'    => $this->getTable(),
@@ -898,6 +1010,8 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
                 'datatype' => 'datetime',
             ];
         }
+        // Issue #1888 : AI Act, numéros 280 et suivants.
+        array_push($tab, ...AiActIncident::searchOptions($this->getTable()));
         // Issue #168 : incident fictif créé par un exercice de crise.
         $tab[] = [
             'id'       => 232,
@@ -971,7 +1085,7 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             'cra_early_warning'  => __('CRA: early warning (24 h)', 'grcmanager'),
             'cra_notification'   => __('CRA: notification (72 h)', 'grcmanager'),
             'cra_final_report'   => __('CRA: final report', 'grcmanager'),
-        ];
+        ] + AiActIncident::deadlineLabels();
     }
 
     /**
@@ -997,7 +1111,10 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     public static function regulatoryFieldsList(array $incidents): array
     {
         return array_map(
-            [CraReportingConfig::class, 'restrict'],
+            // Issue #1888 : AI Act seulement si son référentiel et son option sont activés.
+            static fn (array $fields): array => AiActReportingConfig::restrict(
+                CraReportingConfig::restrict($fields)
+            ),
             array_values(\GlpiPlugin\Grcmanager\DataBreach::withAuthorityDecisions($incidents))
         );
     }
@@ -1019,7 +1136,8 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
     {
         return $name === 'regulatorydeadlines'
             ? ['description' => __(
-                'Reports NIS2 / GDPR / DORA / CRA notification deadlines that are near or past with a follow-up',
+                'Reports NIS2 / GDPR / DORA / CRA / AI Act notification deadlines that are near or past '
+                    . 'with a follow-up',
                 'grcmanager'
             )]
             : [];
@@ -1055,9 +1173,21 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
                 continue;
             }
             foreach ($toAlert as $deadline) {
-                $message = $deadline['status'] === RegulatoryDeadlines::STATUS_OVERDUE
-                    ? __('Deadline passed: “%1$s” was due no later than %2$s.', 'grcmanager')
-                    : __('Deadline approaching: “%1$s” is due no later than %2$s.', 'grcmanager');
+                $message = match ($deadline['status']) {
+                    RegulatoryDeadlines::STATUS_OVERDUE   => __(
+                        'Deadline passed: “%1$s” was due no later than %2$s.',
+                        'grcmanager'
+                    ),
+                    // Issue #1888 : AI Act, déployeur : « immédiatement », sans délai chiffré.
+                    RegulatoryDeadlines::STATUS_IMMEDIATE => __(
+                        'To do immediately: “%1$s” (incident detected on %2$s).',
+                        'grcmanager'
+                    ),
+                    default                               => __(
+                        'Deadline approaching: “%1$s” is due no later than %2$s.',
+                        'grcmanager'
+                    ),
+                };
                 (new ITILFollowup())->add([
                     'itemtype'   => self::class,
                     'items_id'   => (int) $row['id'],
@@ -1099,7 +1229,7 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             $prefix . 'personal_data_breach' => 1,
             $prefix . 'dora_major'           => 1,
             $prefix . 'cra_report_type'      => RegulatoryDeadlines::CRA_TYPES,
-        ];
+        ] + AiActIncident::caseCriteria($table !== '' ? $table : self::getTable(), $prefix);
     }
 
     public static function getSpecificValueToDisplay($field, $values, array $options = [])
@@ -1128,6 +1258,11 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
             case 'cra_report_type':
                 $craType = (string) ($values[$field] ?? '');
                 return $craType === '' ? '' : htmlescape(self::getCraReportTypes()[$craType] ?? $craType);
+
+            case 'ai_act_case':
+            case 'ai_act_role':
+                $aiValue = (string) ($values[$field] ?? '');
+                return $aiValue === '' ? '' : htmlescape(AiActIncident::fieldValues($field)[$aiValue] ?? $aiValue);
         }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
@@ -1158,6 +1293,10 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 
             case 'cra_report_type':
                 return Dropdown::showFromArray($name, self::getCraReportTypes(), $options);
+
+            case 'ai_act_case':
+            case 'ai_act_role':
+                return Dropdown::showFromArray($name, AiActIncident::fieldValues($field) ?? [], $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

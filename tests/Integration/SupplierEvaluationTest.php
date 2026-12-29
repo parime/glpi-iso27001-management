@@ -274,6 +274,14 @@ final class SupplierEvaluationTest extends GrcmanagerIntegrationTestCase
         $this->assertFalse($evaluation->update(['id' => $evaluation->getID(), 'name' => 'Changed']));
         $this->assertSame('yes', SupplierEvaluationAnswer::getAnswers($evaluation->getID())[0]['answer']);
 
+        // Issue #1867 : un formulaire ne peut ni modifier une évaluation terminée ni imposer son score.
+        $score = $evaluation->fields['score'];
+        $this->assertFalse($evaluation->update([
+            'id' => $evaluation->getID(), 'score' => 1, 'status' => 'in_progress', '_grc_internal' => true,
+        ]));
+        $evaluation->getFromDB($evaluation->getID());
+        $this->assertTrue($evaluation->isCompleted());
+        $this->assertSame($score, $evaluation->fields['score']);
         $this->assertTrue($evaluation->reopen());
         $this->assertSame('in_progress', $evaluation->fields['status']);
         $this->assertSame(1, SupplierEvaluationAnswer::saveAnswers($evaluation, [$ids['Q01'] => 'no'], []));

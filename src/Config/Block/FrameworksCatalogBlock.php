@@ -51,6 +51,8 @@ final class FrameworksCatalogBlock extends FrameworkFamilyBlock
             FrameworkSelection::NIST_CSF,
             FrameworkSelection::CIS_CONTROLS,
             FrameworkSelection::SCF,
+            // Issue #1885 : mesures du NIST, catalogue importé par l'administrateur (UsFederalBlock).
+            FrameworkSelection::NIST_80053,
             // Issue #880 : menaces sur l'IA, mesures d'atténuation reliées à l'Annexe A (indicatif).
             FrameworkSelection::MITRE_ATLAS,
         ];

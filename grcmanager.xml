@@ -39,7 +39,7 @@ Compatible GLPI 11 et 12.
 
 - Vulnérabilités des logiciels installés (NVD, CISA KEV, EPSS, CERT-FR), un ticket de mise à jour par logiciel et des délais de correction suivis.
 - Contrôles automatiques sur les données de GLPI (antivirus, chiffrement des disques, inventaire, comptes), avec un ticket de mise en conformité par contrôle et des revues périodiques en tickets récurrents.
-- Couverture des postes et des sauvegardes comme preuves, en lecture seule : SentinelOne, CrowdStrike Falcon, Sophos Central, ESET PROTECT, Microsoft Defender, Wazuh, Veeam.
+- Couverture des postes et des sauvegardes comme preuves, en lecture seule : SentinelOne, CrowdStrike Falcon, Trend Vision One, Sophos Central, ESET PROTECT, Microsoft Defender, Wazuh, Veeam.
 - Incidents de sécurité (objet ITIL complet) avec délais de notification NIS2, RGPD, DORA et CRA, cellule de crise, exercices chronométrés et rapport post-incident.
 - Plan de continuité : analyse d’impact (BIA), RTO et RPO, dépendances, tests de reprise, plan en PDF.
 - Revues des accès par les responsables, hygiène des comptes, matrice des flux (import Stormshield et pfSense).
@@ -83,7 +83,7 @@ Compatible with GLPI 11 and 12.
 
 - Vulnerabilities of installed software (NVD, CISA KEV, EPSS, CERT-FR), one update ticket per software and tracked remediation deadlines.
 - Automated checks on GLPI data (antivirus, disk encryption, inventory, accounts), with one remediation ticket per check and periodic reviews as recurrent tickets.
-- Endpoint and backup coverage as evidence, read only: SentinelOne, CrowdStrike Falcon, Sophos Central, ESET PROTECT, Microsoft Defender, Wazuh, Veeam.
+- Endpoint and backup coverage as evidence, read only: SentinelOne, CrowdStrike Falcon, Trend Vision One, Sophos Central, ESET PROTECT, Microsoft Defender, Wazuh, Veeam.
 - Security incidents (full ITIL object) with NIS2, GDPR, DORA and CRA notification deadlines, crisis team, timed exercises and post-incident report.
 - Business continuity: business impact analysis (BIA), RTO and RPO, dependencies, recovery tests, PDF plan.
 - Access reviews by managers, account hygiene, network flow matrix (Stormshield and pfSense import).

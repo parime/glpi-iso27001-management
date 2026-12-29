@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1878 : résumé de la grille des risques, sous la fiche d'un système d'IA (AiSystemRisk::showForSystem()). #}
+<div class="card mt-3" id="grc-ai-system-risks">
+   <div class="card-header">
+      <h2 class="card-title h3"><i class="ti ti-checklist me-1" aria-hidden="true"></i>{{ __('Risks of this AI system', 'grcmanager') }}</h2>
+      <div class="card-actions">
+         <a class="btn btn-sm btn-outline-primary" href="{{ grid_url }}">{{ __('Open the risk grid', 'grcmanager') }}</a>
+      </div>
+   </div>
+   <div class="card-body">
+      <p class="mb-0">{{ include('@grcmanager/_ai_risk_counts.html.twig', {summary: summary}, with_context = false) }}</p>
+      {% if open is not empty %}
+         <details class="mt-2">
+            <summary>{{ __('Points without an answer', 'grcmanager') }}</summary>
+            <ul class="mb-0">{% for title in open %}<li>{{ title }}</li>{% endfor %}</ul>
+         </details>
+      {% endif %}
+   </div>
+</div>

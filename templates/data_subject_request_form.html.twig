@@ -62,7 +62,7 @@
    }) }}
    {{ fields.textareaField('extension_reason', item.fields['extension_reason'], __('Reason for the extension', 'grcmanager')) }}
 
-   <div class="col-12"><h2 class="h4 border-bottom pb-1 mt-3"><i class="ti ti-mail-check me-1"></i>{{ __('Answer', 'grcmanager') }}</h2></div>
+   <div class="col-12"><h2 class="h4 border-bottom pb-1 mt-3"><i class="ti ti-mail-check me-1"></i>{{ __('Answer given', 'grcmanager') }}</h2></div>
    {{ fields.dateField('date_answered', item.fields['date_answered'], __('Date of the answer', 'grcmanager'), {
       'add_field_html': hints.hint(__('If left empty, today is used when the request is closed. Attach the proof in the Documents tab.', 'grcmanager')),
    }) }}

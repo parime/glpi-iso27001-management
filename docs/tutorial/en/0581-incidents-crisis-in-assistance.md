@@ -17,3 +17,15 @@ problems and changes:
    above the alerts to review.
 
 The menu is kept in the session: the new organization appears at the next login.
+
+**Webhook error message on a followup or a solution.** If a GLPI webhook is active on followups or
+solutions, GLPI shows "An error occurred raising ... webhook..." in red when a followup or a solution is
+added, updated or deleted on a security incident, by hand or by GRC Manager. **The followup or solution is
+saved**: only the webhook is not sent.
+
+- **Why**: for a followup or a solution, GLPI webhooks only know tickets, changes and problems. GRC Manager cannot add its incidents to
+  them, nor remove this message without the risk of hiding another one.
+- **How to avoid it**: a webhook only follows the items of its entity, and of its sub-entities if the option
+  is ticked. Put the security incidents in an entity that the webhook does not cover, or disable the webhooks
+  on followups and solutions if nobody uses them. A filter on the webhook is not enough: GLPI applies it after
+  the error.

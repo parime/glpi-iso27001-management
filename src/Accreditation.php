@@ -393,6 +393,10 @@ class Accreditation extends AccreditationBase
     {
         parent::post_updateItem($history);
         $this->syncLinksFromInput();
+        // Issue #1882 : les fiches II 901 du système gardent l'entité de son dossier.
+        if (array_intersect(['entities_id', 'is_recursive'], (array) $this->updates) !== []) {
+            Ii901Requirement::followDossier($this);
+        }
     }
 
     public function post_purgeItem()
@@ -401,6 +405,7 @@ class Accreditation extends AccreditationBase
 
         parent::post_purgeItem();
         $DB->delete(AccreditationTables::ITEMS, ['plugin_grcmanager_accreditations_id' => (int) $this->fields['id']]);
+        Ii901Requirement::forgetDossier((int) $this->fields['id']);
     }
 
     // ------------------------------------------------------------------ Risques et dérogations retenus.
@@ -683,7 +688,7 @@ class Accreditation extends AccreditationBase
     }
 
     /**
-     * Issue #1552 : un élément d'une autre rubrique (risque, étude EBIOS RM, processus, application)
+     * Issue #1552 : un élément d'une autre rubrique (risque, mesure, dérogation, étude, application...)
      * n'entre dans le dossier qu'avec le droit de lecture de sa rubrique ET son entité : canViewItem()
      * seul ne vérifie que l'entité.
      */
@@ -804,7 +809,11 @@ class Accreditation extends AccreditationBase
         $implementation = Control::getImplementationStatuses();
         foreach ($controls as $controlId => $riskTitles) {
             $control = new Control();
-            if (!$control->getFromDB($controlId) || !$control->canViewItem()) {
+            if (!$control->getFromDB($controlId)) {
+                continue;
+            }
+            if (!self::canRead($control)) {
+                $hidden++;
                 continue;
             }
             $code = (string) $control->fields['code'];
@@ -831,7 +840,7 @@ class Accreditation extends AccreditationBase
             if (!$waiver->getFromDB($waiverId)) {
                 continue;
             }
-            if (!$waiver->canViewItem()) {
+            if (!self::canRead($waiver)) {
                 $hidden++;
                 continue;
             }
@@ -1338,6 +1347,7 @@ class Accreditation extends AccreditationBase
             'dossier'       => $this->dossier(),
             'pdf_url'       => self::getPdfURL((int) $this->getID()),
             'risk_readable' => (bool) Risk::canView(),
+            'ii901'         => Ii901Requirement::linkFor((int) $this->getID()),
         ]);
     }
 

@@ -106,7 +106,7 @@ final class RiskTaxonomyTables implements FeatureTables
         if ($added) {
             $migration->migrationOneTable(self::RISKS);
             // Position des risques existants, calculée une fois avec les réglages d'appétence actuels.
-            \GlpiPlugin\Grcmanager\RiskAppetite::refreshPositions();
+            \GlpiPlugin\Grcmanager\RiskAppetite::refreshPositions(false);
         }
     }
 

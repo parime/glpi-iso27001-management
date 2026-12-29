@@ -1,0 +1,22 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1872 : type d'un critère BSI C5. Variables : part, label. #}
+{% set part_badges = {
+  'basic':      ['bg-blue-subtle text-blue-emphasis', 'ti-shield'],
+  'additional': ['bg-purple-subtle text-purple-emphasis', 'ti-shield-plus'],
+  'customer':   ['bg-teal-subtle text-teal-emphasis', 'ti-user-shield'],
+} %}
+<span class="badge {{ part_badges[part][0] }}"><i class="ti {{ part_badges[part][1] }} me-1" aria-hidden="true"></i>{{ label }}</span>

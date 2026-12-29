@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1891 : badge d'état et nombres de personnes formées (AiSystemLiteracy). #}
+{% macro badge(info) %}<span class="badge {{ info.class }}"><i class="ti {{ info.icon }} me-1" aria-hidden="true"></i>{{ info.label }}</span>{% endmacro %}
+
+{% macro counts(summary) %}
+   {% if summary.masked %}
+      {{ _n('%d person', '%d people', summary.total, 'grcmanager')|format(summary.total) }}
+   {% elseif summary.rate is null %}
+      -
+   {% else %}
+      <strong>{{ summary.rate }} %</strong>
+      <span class="text-muted">{{ __('%1$d of %2$d', 'grcmanager')|format(summary.trained, summary.total - summary.exempted) }}</span>
+   {% endif %}
+   {% if summary.exempted %}<span class="text-muted">({{ __('exempted: %d', 'grcmanager')|format(summary.exempted) }})</span>{% endif %}
+{% endmacro %}

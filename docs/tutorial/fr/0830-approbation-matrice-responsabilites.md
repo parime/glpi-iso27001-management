@@ -3,8 +3,8 @@
 La matrice des responsabilités est un document du SMSI : la direction l'approuve, elle est revue au
 moins une fois par an et à chaque changement d'organisation, et ses révisions sont tracées.
 
-1. Ouvrez **GRC & Conformité > Organisation du SMSI > Approbation de la matrice** (ou le bouton
-   **Approbation et historique des révisions** en haut de la matrice). Le bandeau indique si la
+1. Ouvrez **GRC & Conformité > Organisation du SMSI > Responsabilités > Approbation de la
+   matrice** (ou le bouton **Approbation et historique des révisions** en haut de la matrice). Le bandeau indique si la
    matrice est **approuvée**, **modifiée** depuis la version approuvée ou **jamais approuvée**, et la
    date de la prochaine revue.
 2. Dans **Faire approuver la matrice par la direction**, saisissez le **motif de la révision**

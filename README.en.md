@@ -1,6 +1,6 @@
 # GLPI GRC Manager
 
-[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)](composer.json) [![GLPI 11 | 12](https://img.shields.io/badge/GLPI-11%20%7C%2012-green)](setup.php) [![CI](https://img.shields.io/github/actions/workflow/status/parime/glpi-iso27001-management/ci.yml?branch=dev&label=CI)](https://github.com/parime/glpi-iso27001-management/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/release/parime/glpi-iso27001-management?label=version)](https://github.com/parime/glpi-iso27001-management/releases/latest) [![Downloads](https://img.shields.io/github/downloads/parime/glpi-iso27001-management/total?label=downloads)](https://github.com/parime/glpi-iso27001-management/releases) [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Security](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Reliability](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management)
+[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)](composer.json) [![GLPI 11 | 12](https://img.shields.io/badge/GLPI-11%20%7C%2012-green)](setup.php) [![CI](https://img.shields.io/github/actions/workflow/status/parime/glpi-iso27001-management/ci.yml?branch=dev&label=CI)](https://github.com/parime/glpi-iso27001-management/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/release/parime/glpi-iso27001-management?label=version)](https://github.com/parime/glpi-iso27001-management/releases/latest) [![Downloads](https://img.shields.io/github/downloads/parime/glpi-iso27001-management/total?label=downloads)](https://github.com/parime/glpi-iso27001-management/releases) [![PHPStan level 6](https://img.shields.io/badge/PHPStan-level%206-brightgreen)](phpstan.neon.dist) [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Security](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Reliability](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-iso27001-management&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-iso27001-management) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parime/glpi-iso27001-management/badge)](https://scorecard.dev/viewer/?uri=github.com/parime/glpi-iso27001-management)
 
 <p align="center"><img src="logo.png" alt="GLPI GRC Manager" width="180"></p>
 
@@ -45,7 +45,7 @@ ticket or a notification for the right person.
 | Keep several standards in one place | ISO 9001, ISO 14001, ISO 45001, TAPA and GDPR (processing, DPIA, data subject requests, breaches) next to ISO 27001 |
 | Face the audit calmly | Dated evidence with reminders, evidence requests to the teams, time-limited auditor access, consistency checks, ZIP evidence pack, OSCAL export |
 | Keep management informed | CISO and Management dashboards, maturity score, management review file as PDF and PowerPoint |
-| React fast to an incident | ITIL security incident with NIS2, GDPR, DORA and CRA deadlines, crisis team, exercises, post-incident report |
+| React fast to an incident | ITIL security incident with NIS2, GDPR, DORA, CRA and AI Act deadlines, crisis team, exercises, post-incident report |
 | Reduce the fleet's exposure | CVEs of installed software (NVD, KEV, EPSS, CERT-FR), one ticket per software, remediation deadlines, EDR and backup coverage, access reviews, network flow matrix |
 | Let everyone know what to do | "My GRC space" lists what is waiting for each person, sorted by due date |
 
@@ -62,6 +62,8 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   probability, impact, computed risk level, treatment decision (accept/mitigate/transfer/avoid),
   owner, justification, review date; administrable probability x impact matrix and interactive
   heatmap.
+- **CVSS, OWASP and DREAD rating methods**: levels proposed on your matrix, explained calculation,
+  never applied without your agreement.
 - **Supplier/third-party risk register**, with a **security assessment questionnaire** (score,
   the supplier's GLPI contracts, evidence, reassessment ticket when due).
 
@@ -82,8 +84,10 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
 - **NIS2** (Directive (EU) 2022/2555) and the **ANSSI IT hygiene guide** frameworks, mapped to
   Annex A.
 - **DORA** framework (Regulation (EU) 2022/2554, financial sector), optional and disabled by
-  default: requirements of 19 key articles (5 to 45) summarised, mapped to Annex A, references shown on the
+  default: requirements of 20 key articles (5 to 45) summarised, mapped to Annex A, references shown on the
   controls and DORA compliance rate.
+- **DORA testing programme** (issue #1893, articles 24 to 27): yearly tests by critical or important function,
+  findings followed as nonconformities, and TLPT cycle for the designated entities, under a dedicated right.
 - **ISO/IEC 27701:2025 privacy**, optional and disabled by default: Annex A objectives by role
   (PII controller, PII processor, shared security) summarised, mapped to ISO 27001 Annex A and to the
   GDPR modules of the plugin (record of processing, DPIA, data subject requests, incidents,
@@ -96,6 +100,9 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   Annex A (A.2 to A.10) summarised and gathered by theme, mapped to ISO 27001 Annex A and to the
   plugin modules (typical AI risks, DPIA, record of processing, incidents, suppliers), references on
   the controls and ISO 42001 compliance rate. Complements ISO/IEC 27090 (AI security).
+- **ISO/IEC 23894:2023 AI risks**, optional and disabled by default: a method of 23 clauses summarised and
+  mapped to ISO 27001 Annex A, and a grid per AI system that links the risks of the register to what can cause
+  them and what they can affect, with no second register and no computed rating.
 - **PCI DSS v4.0.1 payment cards**, optional and disabled by default: the twelve principal
   requirements summarised and gathered by objective, mapped to ISO 27001 Annex A and to the plugin
   modules (network flows, account hygiene, vulnerabilities, access reviews, policies, trainings,
@@ -107,7 +114,11 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
 - **AI Act (Regulation (EU) 2024/1689)**, optional and disabled by default: consolidated version of
   27/07/2026 (digital omnibus 2026/1744 included), obligations by role (any organisation, deployers,
   providers of high-risk systems) with their application date, mapped to ISO 27001 Annex A and to the
-  plugin modules, references on the controls and AI Act rate.
+  plugin modules, references on the controls and AI Act rate. Each high-risk AI system has its own
+  follow-up: provider and deployer obligations with a justified status, owner, due date and evidence.
+- **AI system impact assessments (AI Act, article 27; ISO/IEC 42001)**: tabs of the system sheet, guided
+  questions, reference to the DPIA instead of copying it, conclusion chosen by the person, approved versions
+  frozen as PDF with their SHA-256 fingerprint, gaps shown in the consistency checks.
 - **HDS v2.0 (French health data hosting)**, optional and disabled by default: the 31 requirements
   of the certification framework (ISMS, customer contract clauses, data sovereignty), mapped to ISO
   27001 Annex A and to the plugin modules, "HDS EXI n" badges on the controls and HDS rate.
@@ -120,6 +131,9 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   report of the rejected lines. It can be enabled like the others, is measured through the Annex A
   controls it cites, and each requirement can be self-assessed; a new version of the file updates it
   without losing the statuses already entered.
+- **Models and datasets of AI systems (ISO/IEC 42001)**: provenance, licence, versions, verifications and
+  validations kept without any later change, quality and bias checks, link to the record of processing; the
+  same model or dataset serves several systems.
 - **Security of AI systems (ISO/IEC 27090:2026)**: sections of the standard mapped to Annex A, and
   typical AI risks (public AI services, prompt injection, data leaks, supply chain, poisoning,
   model theft, unlisted AI systems) to import into the register from the risk catalog.
@@ -147,6 +161,11 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   vulnerable images (critical or high) also appear on the park vulnerabilities page. You only see
   what you see in the Docker inventory (rights, active entities). Without the plugin, nothing
   changes.
+- With the [Configuration GLPI Auto](https://github.com/parime/Configuration-glpi-auto) plugin 1.30.0
+  or later (optional, read only): latest audit of the GLPI configuration (hardening score, passed
+  and failed checks, drift from the Blueprint) as evidence for controls A.5.17, A.8.2, A.8.5, A.8.9,
+  A.8.15 and A.8.32, among others. The mapping and the validity period can be changed. Without the
+  plugin, nothing changes.
 
 **Security incidents**
 - A full ITIL object in the Assistance menu (actors, workflow, tasks, notifications, CVE
@@ -154,6 +173,10 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   required at closure) merged onto it (Annex A A.5.24-27).
 - Turning a ticket into a security incident, and **NIS2 (24 h, 72 h, 1 month) and GDPR (72 h)
   notification deadlines** tracked by a scheduled task.
+- **Guided DORA classification** (issue #1894), a tab of the incident when the DORA framework is
+  enabled: plain questions, thresholds of Delegated Regulation (EU) 2024/1772, a proposal explained
+  criterion by criterion, the reasoned decision of the person and its history; report contents
+  prefilled as CSV and PDF (Implementing Regulation (EU) 2025/302). Nothing is sent.
 - Each part of the module can be enabled/disabled independently (Configuration > Plugins).
 
 **Vulnerabilities and continuity**
@@ -248,9 +271,19 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   applications, assets and suppliers and to SoA controls, with its gaps, a yearly review and a PDF or CSV
   export for the supervisory authority. Dedicated right "Personal data protection" (plus read on the general
   right to see the menu entry).
+- **Retention periods (GDPR, article 5.1.e)**: adjustable schedule with no upper limit (days, months, years),
+  starter set with its sources, link to the processing activities, read-only list of the closed tickets, disabled
+  accounts and documents past their period, justified exceptions (litigation, legal hold). Optional disposal, disabled by default: preview,
+  confirmation by a person and report (trash for documents, anonymization of disabled accounts).
+- **Legitimate interest assessments (GDPR, article 6.1.f)**: tab of the processing activity in three steps
+  (purpose, necessity, balancing), opinion of the DPO, conclusion chosen by the person, approved versions
+  frozen as PDF with their SHA-256 fingerprint, gaps shown in the register and the consistency checks.
 - **Data protection impact assessments (DPIA, GDPR article 35)**: one per processing, frozen once
   approved, and **data subject requests** (articles 15 to 22) with their response deadline; same right
   as the record of processing.
+- **Register of data disclosures to third parties and authorities (ISO/IEC 27701)**: request, recipient,
+  ground, data, decision and who made it, people and customer informed or the reason why not, tab on the
+  original ticket, PDF and CSV export, adjustable retention period; same right, no legal conclusion.
 - **Register of personal data breaches (GDPR, article 33.5)**: every breach is documented, notified or
   not (facts, nature, people and data concerned, processing activities, consequences, measures), with the
   72 h deadline, the reasoned decision to notify the supervisory authority or not (reasons for any delay
@@ -292,6 +325,9 @@ Besides importing an EDR / XDR CSV file, the plugin can read the SentinelOne con
 **Viewer** role (read only), restricted to the accounts or sites to monitor, and generate its API
 token. No other role is needed. The token is encrypted with the GLPI key, never displayed again nor
 logged; the "Test the connection" button warns about an accepted token that sees nothing.
+
+**Trend Vision One** has its own optional read-only connector (Workbench alerts proposed as security
+incidents, endpoints matched with the computers, coverage as evidence of A.8.7 and A.8.16).
 
 ## Menu layout
 
@@ -459,6 +495,12 @@ and documentation only identifies the framework the plugin helps you track.
   summarised. © European Union, https://eur-lex.europa.eu/ - reuse authorised (Commission
   Decision 2011/833/EU). Only the version published in the Official Journal of the EU is
   authentic. The mapping to ISO 27001 Annex A is indicative and made by this project.
+- **TISAX / VDA ISA** (optional framework): VDA ISA questionnaire version 2027.1 of 30 September 2026,
+  © ENX Association, published by the VDA under the CC BY-ND 4.0 licence
+  ([official page](https://enx.com/en-US/TISAX/ISA/)). Only the question numbers are taken from it;
+  the short labels and the mappings (ISO 27001, ISO 27701, GDPR) are written by this project, which is
+  neither affiliated with nor approved by ENX or the VDA. Only the official questionnaire is
+  authentic. TISAX is a registered trademark of the ENX Association.
 - **NIS2 Portugal** (optional national implementation): Decree-Law 125/2025 of 4 December 2025
   ([Diário da República](https://diariodarepublica.pt/dr/detalhe/decreto-lei/125-2025-962603401),
   1st series, no. 234), which approves the Regime Jurídico da Cibersegurança, and CNCS Regulation
@@ -468,12 +510,17 @@ and documentation only identifies the framework the plugin helps you track.
   references and indicative mapping to ISO 27001 Annex A. English and French translations and the
   mapping to NIS2 are made by this project. Only the text published in the Diário da República is
   authentic.
-- **Regulation (EU) 2022/2554 "DORA"**: titles of 19 key articles (5 to 45) from the official French and
+- **Regulation (EU) 2022/2554 "DORA"**: titles of 20 key articles (5 to 45) from the official French and
   English language versions published on
   [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2022/2554/oj); the requirements are summarised by this
   project, not reproduced. © European Union, https://eur-lex.europa.eu/ - reuse authorised
   (Commission Decision 2011/833/EU). Only the version published in the Official Journal of the EU is
   authentic. The mapping to ISO 27001 Annex A is indicative and made by this project.
+- **DORA incident classification and reports**: Delegated Regulation (EU) 2024/1772 (criteria and
+  thresholds, summarized by this project) and Implementing Regulation (EU) 2025/302 (official field
+  titles of Annexes I and III). © European Union, https://eur-lex.europa.eu/ - reuse authorized
+  (Commission Decision 2011/833/EU). Only the version published in the Official Journal of the EU is
+  authentic.
 - **ISO/IEC 27701:2025**: standard protected by copyright (© ISO/IEC). Only the table and
   objective numbers of Annex A are used; their purpose is summarised by this project and the mapping
   to ISO 27001 Annex A is indicative. This project is not affiliated with ISO or IEC:
@@ -485,6 +532,13 @@ and documentation only identifies the framework the plugin helps you track.
   numbers are used; themes and summaries are written by this project and the mapping to ISO 27001
   Annex A is indicative. This project is not affiliated with ISO or IEC:
   [iso.org](https://www.iso.org/standard/81230.html).
+- **IEC 62443-2-1:2024 and 62443-3-3:2013** (optional framework): paid standard, © IEC and ISA. Only the
+  official numbers are used; the titles and the mapping to ISO 27001 Annex A are written by this project,
+  which is affiliated with neither IEC nor ISA:
+  [webstore.iec.ch](https://webstore.iec.ch/publication/7033), [isa.org](https://www.isa.org/standard/isa-62443-2-1).
+- **ISO/IEC 23894:2023**: standard protected by copyright (© ISO/IEC). Only clause and annex numbers are used;
+  titles, summaries and mappings are written by this project, which is not affiliated with ISO or IEC:
+  [iso.org](https://www.iso.org/standard/77304.html).
 - **PCI DSS v4.0.1**: standard protected by copyright (© PCI Security Standards Council). Only the
   numbers of the twelve requirements are used; summaries and grouping are written by this project
   and the mapping to ISO 27001 Annex A is indicative. This project is not affiliated with the PCI SSC:

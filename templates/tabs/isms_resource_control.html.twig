@@ -1,0 +1,86 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1865 : onglet « Ressources » d'une mesure : une ligne par exercice (et par entité, la SoA
+   pouvant être commune). Sans le droit « Budget du SMSI », les montants ne sont pas rendus. #}
+{% macro line(name, row, years, o) %}
+  {% if o.can_amounts %}
+    <td><input type="number" min="0" step="0.01" class="form-control form-control-sm" name="{{ name }}[planned]" value="{{ row.planned }}" aria-label="{{ __('Planned cost', 'grcmanager') }}" {{ o.can_edit ? '' : 'disabled' }}></td>
+    <td><input type="number" min="0" step="0.01" class="form-control form-control-sm" name="{{ name }}[actual]" value="{{ row.actual }}" aria-label="{{ __('Actual cost', 'grcmanager') }}" {{ o.can_edit ? '' : 'disabled' }}></td>
+  {% endif %}
+  <td><input type="number" min="0" step="0.5" class="form-control form-control-sm" name="{{ name }}[effort]" value="{{ row.effort }}" aria-label="{{ __('Effort (days)', 'grcmanager') }}" {{ o.can_edit ? '' : 'disabled' }}></td>
+  <td><div class="form-check mb-0"><input type="checkbox" class="form-check-input" name="{{ name }}[funded]" value="1" aria-label="{{ __('Funding granted', 'grcmanager') }}" {{ row.funded ? 'checked' }} {{ o.can_edit ? '' : 'disabled' }}></div></td>
+{% endmacro %}
+{% import _self as ui %}
+{% set o = {can_amounts: can_amounts, can_edit: can_edit} %}
+<div class="card mb-3" id="grc-resource-control">
+  <div class="card-body">
+    <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('What this control costs to set up and to run, one line per budget year. Do not enter again the cost of a treatment action: it is already counted with its risk.', 'grcmanager') }}
+      {% if page_url %}<a href="{{ page_url }}">{{ __('ISMS resources', 'grcmanager') }}</a>{% endif %}
+    </p>
+    {% if not can_amounts %}<div class="alert alert-info"><i class="ti ti-lock me-1"></i>{{ __('The amounts are only shown to people with the "ISMS budget" right.', 'grcmanager') }}</div>{% endif %}
+    {% if rows is empty and not can_edit %}
+      <p class="text-muted mb-0">{{ __('No cost or effort entered for this control.', 'grcmanager') }}</p>
+    {% else %}
+      <form method="post" action="{{ form_action }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+        <input type="hidden" name="itemtype" value="control">
+        <input type="hidden" name="items_id" value="{{ items_id }}">
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter">
+            <thead><tr>
+              <th>{{ __('Budget year', 'grcmanager') }}</th>
+              <th>{{ _n('Entity', 'Entities', 1) }}</th>
+              {% if can_amounts %}
+                <th>{{ __('Planned cost', 'grcmanager') }} ({{ currency }})</th>
+                <th>{{ __('Actual cost', 'grcmanager') }} ({{ currency }})</th>
+              {% endif %}
+              <th>{{ __('Effort (days)', 'grcmanager') }}</th>
+              <th>{{ __('Funding granted', 'grcmanager') }}</th>
+              {% if can_edit %}<th><span class="visually-hidden">{{ __('Actions', 'grcmanager') }}</span></th>{% endif %}
+            </tr></thead>
+            <tbody>
+              {% for row in rows %}
+                {% set name = 'resource[' ~ row.id ~ ']' %}
+                <tr>
+                  <td>
+                    <select class="form-select form-select-sm" name="{{ name }}[year]" aria-label="{{ __('Budget year', 'grcmanager') }}" {{ can_edit ? '' : 'disabled' }}>
+                      {% for value, label in years %}<option value="{{ value }}" {{ value == row.year ? 'selected' }}>{{ label }}</option>{% endfor %}
+                    </select>
+                  </td>
+                  <td>{{ row.entity }}</td>
+                  {{ ui.line(name, row, years, o) }}
+                  {% if can_edit %}<td><button type="submit" name="remove" value="{{ row.id }}" class="btn btn-sm btn-outline-danger" title="{{ __('Remove this line', 'grcmanager') }}" aria-label="{{ __('Remove this line', 'grcmanager') }}" formnovalidate><i class="ti ti-trash"></i></button></td>{% endif %}
+                </tr>
+              {% endfor %}
+              {% if can_edit %}
+                <tr class="table-light" id="grc-resource-new">
+                  <td>
+                    <select class="form-select form-select-sm" name="resource[new][year]" aria-label="{{ __('Budget year', 'grcmanager') }} - {{ __('New line', 'grcmanager') }}">
+                      {% for value, label in years %}<option value="{{ value }}" {{ value == current_year ? 'selected' }}>{{ label }}</option>{% endfor %}
+                    </select>
+                  </td>
+                  <td>{{ active_entity }} <span class="badge bg-info-subtle text-info-emphasis">{{ __('New line', 'grcmanager') }}</span></td>
+                  {{ ui.line('resource[new]', {planned: '', actual: '', effort: '', funded: false}, years, o) }}
+                  <td></td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+        {% if can_edit %}<button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>{% endif %}
+      </form>
+    {% endif %}
+  </div>
+</div>

@@ -25,6 +25,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\AuditBase;
 use GlpiPlugin\Grcmanager\Services\Audit\BodyResponseRules;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules;
+use GlpiPlugin\Grcmanager\Services\Audit\DuplicationRules;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use GlpiPlugin\Grcmanager\Traits\StandardFilteredTrait;
@@ -32,6 +33,7 @@ use Html;
 use Log;
 use Notepad;
 use Session;
+use Supplier;
 
 /**
  * Internal audit program (ISO 27001 clause 9.2): one row per planned/performed internal audit.
@@ -158,6 +160,10 @@ class Audit extends AuditBase
         if (!AuditProgramme::allowsUpdate($this, $input)) {
             return false;
         }
+        // Issue #1905 : option, pas de clôture tant que des feuilles de travail ne sont pas validées.
+        if (!AuditWorksheetReview::allowsUpdate($this, $input)) {
+            return false;
+        }
 
         return $this->normalizeInput($input);
     }
@@ -173,7 +179,12 @@ class Audit extends AuditBase
             $input['audit_type'] = CertificationAuditRules::normalizeAuditType((string) $input['audit_type']);
         }
         if (array_key_exists('suppliers_id', $input)) {
-            $input['suppliers_id'] = max(0, (int) $input['suppliers_id']);
+            // Organisme : un fournisseur que la personne peut lire ; celui déjà enregistré est gardé sinon.
+            $input['suppliers_id'] = FormPreset::linkToSave(
+                Supplier::class,
+                (int) $input['suppliers_id'],
+                $this->recordedBody($input)
+            );
         }
         foreach (['lead_auditor', 'certification_standard'] as $field) {
             if (array_key_exists($field, $input)) {
@@ -199,6 +210,22 @@ class Audit extends AuditBase
         }
 
         return $input;
+    }
+
+    /**
+     * Organisme déjà enregistré : celui de l'audit, ou celui de l'audit lisible dont il est la copie.
+     *
+     * @param array<string, mixed> $input
+     */
+    private function recordedBody(array $input): int
+    {
+        if (!$this->isNewItem()) {
+            return (int) ($this->fields['suppliers_id'] ?? 0);
+        }
+        $source = new self();
+        $sourceId = (int) ($input[DuplicationRules::SOURCE_FIELD] ?? 0);
+
+        return $sourceId > 0 && $source->can($sourceId, READ) ? (int) ($source->fields['suppliers_id'] ?? 0) : 0;
     }
 
     public function rawSearchOptions()
@@ -770,6 +797,7 @@ class Audit extends AuditBase
             'linked_controls' => $this->isNewID($ID) ? [] : self::getLinkedControlIds((int) $ID),
             // Issue #772 : type d'audit et organisme de certification.
             'audit_types'     => CertificationFinding::getAuditTypes(),
+            'show_supplier'   => FormPreset::canChoose(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
             'findings_url'    => CertificationFinding::canView() ? CertificationFinding::getSearchURL() : '',
         ]);
 

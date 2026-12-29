@@ -1,0 +1,161 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1889 : évaluation d'impact d'un système d'IA (AI Act, article 27 ; ISO/IEC 42001), un onglet par type. #}
+{% set fk = constant('GlpiPlugin\\Grcmanager\\AiSystemImpact::SYSTEM_FK') %}
+{% set prefix = 'grc-aiimpact-' ~ kind %}
+{% set editable = can_edit and not is_approved %}
+{% set off = editable ? '' : 'disabled' %}
+{% set hidden = {(fk): system.getID(), 'kind': kind} %}
+
+{{ include('@grcmanager/_assessment_status.html.twig') }}
+
+{% if not_concerned %}
+  <div class="alert alert-info"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ grounds[ground] }}</div>
+{% endif %}
+{% if changed is not empty %}
+  <div class="alert alert-warning" id="{{ prefix }}-outdated">
+    <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('The sheet of the system has changed since the approval: %s. Check that the assessment is still right, then approve it again.', 'grcmanager')|format(changed|join(', ')) }}
+  </div>
+{% endif %}
+{% if is_proposed and editable %}
+  <div class="alert alert-info" id="{{ prefix }}-proposed">
+    <i class="ti ti-bulb me-1" aria-hidden="true"></i>{{ __('Some answers are proposed from the sheet of the system or from its other assessment. Check them: nothing is kept until you save.', 'grcmanager') }}
+  </div>
+{% endif %}
+
+{% if dpia %}
+  <div class="card mb-3" id="{{ prefix }}-dpia">
+    <div class="card-body py-2">
+      <i class="ti ti-shield-lock me-1" aria-hidden="true"></i><a class="text-decoration-underline" href="{{ dpia.url }}">{{ dpia.name }}</a>
+      {% if not dpia.exists %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('No DPIA', 'grcmanager') }}</span>
+      {% elseif dpia.is_approved %}
+        <span class="badge bg-green-subtle text-green-emphasis">{{ __('DPIA approved', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-yellow-subtle text-yellow-emphasis">{{ __('DPIA in progress', 'grcmanager') }}</span>
+      {% endif %}
+      {% if dpia.is_newer %}
+        <div class="text-warning-emphasis mt-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('The DPIA has changed since this assessment was approved: check the questions it answers.', 'grcmanager') }}</div>
+      {% endif %}
+      {% if dpia.exists %}
+        <p class="text-muted mb-1 mt-1">{{ __('Do not type the same answers twice: tick "The DPIA answers this question" under the questions it covers. It only deals with personal data: add the other harms. Its content is shown only to the people allowed to read it.', 'grcmanager') }}</p>
+        <details>
+          <summary>{{ __('What the DPIA says', 'grcmanager') }}</summary>
+          <dl class="mt-2 mb-0">
+            {% for label, text in {
+               (__('Description')): dpia.description,
+               (__('Data subjects', 'grcmanager')): dpia.subjects,
+               (__('Planned measures', 'grcmanager')): dpia.measures,
+            } %}
+              {% if text %}<dt>{{ label }}</dt><dd>{{ text|nl2br }}</dd>{% endif %}
+            {% endfor %}
+            <dt>{{ __('Risks after measures', 'grcmanager') }}</dt>
+            <dd>{% for risk in dpia.risks %}<div>{{ risk.label }} : {{ risk.level }}</div>{% endfor %}</dd>
+          </dl>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+<form method="post" action="{{ form_url }}">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+  {% for name, value in hidden %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+
+  {% if is_fria %}
+    <h2 class="h3 mt-4"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ __('Situation under article 27', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ article_hint }}
+      {{ __('For the high-risk systems of Annex III, this article applies from %s. Safety components of critical infrastructure are excluded.', 'grcmanager')|format(applies_on) }}
+      <a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Read article 27 on EUR-Lex', 'grcmanager') }}</a>
+    </p>
+    <div class="row g-2 mb-3">
+      <div class="col-md-4">
+        <label class="form-label" for="{{ prefix }}-ground">{{ __('Your situation', 'grcmanager') }}</label>
+        <select id="{{ prefix }}-ground" name="ground" class="form-select" aria-describedby="{{ prefix }}-ground-hint" {{ off }}>
+          <option value="">{{ constant('Dropdown::EMPTY_VALUE') }}</option>
+          {% for key, label in grounds %}<option value="{{ key }}" {{ key == ground ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+        </select>
+        <div class="form-hint" id="{{ prefix }}-ground-hint">{{ __('If you are not concerned, only the reasons are needed: save, then approve.', 'grcmanager') }}</div>
+      </div>
+      <div class="col-md-8">
+        <label class="form-label" for="{{ prefix }}-ground-detail">{{ __('Reasons for this choice', 'grcmanager') }}</label>
+        <textarea id="{{ prefix }}-ground-detail" name="ground_detail" class="form-control" rows="3" {{ off }}>{{ assessment.ground_detail|default('') }}</textarea>
+      </div>
+    </div>
+  {% endif %}
+
+  {{ include('@grcmanager/_assessment_steps.html.twig', {'dpia_marks': (dpia and dpia.exists) ? dpia_questions : dpia_answers}) }}
+
+  <fieldset class="mb-3">
+    <legend class="form-label">{{ __('Fundamental rights at stake', 'grcmanager') }}</legend>
+    <div class="row g-1">
+      {% for key, label in rights %}
+        <div class="col-md-6">
+          <label class="form-check mb-0">
+            <input type="checkbox" class="form-check-input" name="rights[]" value="{{ key }}" {{ key in selected_rights ? 'checked' : '' }} {{ off }}>
+            <span class="form-check-label">{{ label }} <span class="text-muted">({{ rights_articles[key] }})</span></span>
+          </label>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="form-hint">{{ __('Optional reminder. In brackets: articles of the Charter of Fundamental Rights of the European Union.', 'grcmanager') }}</div>
+  </fieldset>
+  <div class="mb-3">
+    <label class="form-label" for="{{ prefix }}-consulted">{{ __('People consulted', 'grcmanager') }}</label>
+    <textarea id="{{ prefix }}-consulted" name="consulted" class="form-control" rows="2" aria-describedby="{{ prefix }}-consulted-hint" {{ off }}>{{ assessment.consulted|default('') }}</textarea>
+    <div class="form-hint" id="{{ prefix }}-consulted-hint">{{ __('Optional: people affected or their representatives, DPO, experts, and what they said.', 'grcmanager') }}</div>
+  </div>
+
+  <h2 class="h3 mt-4"><i class="ti ti-checklist me-1" aria-hidden="true"></i>{{ __('Conclusion', 'grcmanager') }}</h2>
+  <div class="row g-2">
+    {{ include('@grcmanager/_assessment_conclusion.html.twig') }}
+  </div>
+
+  {% if editable %}
+    <div class="text-end mt-3">
+      <button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+    </div>
+  {% endif %}
+</form>
+
+{{ include('@grcmanager/_assessment_approval.html.twig', {'can_approve': true, 'approval_title': __('Approval', 'grcmanager')}) }}
+
+{% if is_notifiable %}
+  <h2 class="h3 mt-4"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Notification to the authority', 'grcmanager') }}</h2>
+  <p class="text-muted">{{ __('Article 27 asks you to notify the results to the market surveillance authority, with the template of the AI Office. The plugin sends nothing: do it yourself, then write down the date.', 'grcmanager') }}</p>
+  {% if notified_on %}
+    <p id="{{ prefix }}-notified"><span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Notified on %s', 'grcmanager')|format(notified_label) }}</span> {{ notified_note }}</p>
+  {% else %}
+    <p><span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-hourglass me-1" aria-hidden="true"></i>{{ __('No notification recorded for this version', 'grcmanager') }}</span></p>
+  {% endif %}
+  {% if can_edit %}
+    <form method="post" action="{{ form_url }}" class="row g-2 align-items-end">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+      {% for name, value in hidden %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+      <div class="col-md-3">
+        <label class="form-label" for="{{ prefix }}-notified-on">{{ __('Notification date', 'grcmanager') }}</label>
+        <input type="date" id="{{ prefix }}-notified-on" name="date_notification" class="form-control" max="{{ today }}" value="{{ notified_on }}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="{{ prefix }}-notified-note">{{ __('Authority and reference', 'grcmanager') }}</label>
+        <input type="text" id="{{ prefix }}-notified-note" name="notification_note" class="form-control" maxlength="255" value="{{ notified_note }}">
+      </div>
+      <div class="col-md-3">
+        <button type="submit" name="notify" value="1" class="btn btn-outline-primary"><i class="ti ti-calendar-check me-1" aria-hidden="true"></i>{{ __('Record the date', 'grcmanager') }}</button>
+      </div>
+    </form>
+  {% endif %}
+{% endif %}

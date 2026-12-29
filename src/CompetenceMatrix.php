@@ -477,7 +477,7 @@ class CompetenceMatrix extends CommonGLPI
                 'class' => 'bg-warning-subtle text-warning-emphasis', 'icon' => 'ti-arrow-big-up-lines',
             ],
             Rules::STATUS_EXPIRED => [
-                'label' => __('Expired', 'grcmanager'),
+                'label' => _x('feminine', 'Expired', 'grcmanager'),
                 'class' => 'bg-danger-subtle text-danger-emphasis', 'icon' => 'ti-clock-exclamation',
             ],
             Rules::STATUS_MISSING => [

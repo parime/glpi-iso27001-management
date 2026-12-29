@@ -22,17 +22,25 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use GlpiPlugin\Grcmanager\Accreditation;
 use GlpiPlugin\Grcmanager\AcnRequirement;
 use GlpiPlugin\Grcmanager\AiSystem;
+use GlpiPlugin\Grcmanager\C5Requirement;
+use GlpiPlugin\Grcmanager\CareObjective;
+use GlpiPlugin\Grcmanager\CeRequirement;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\CustomRequirement;
 use GlpiPlugin\Grcmanager\Dl125Requirement;
+use GlpiPlugin\Grcmanager\EnsRequirement;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
+use GlpiPlugin\Grcmanager\Iec62443Requirement;
+use GlpiPlugin\Grcmanager\Ii901Requirement;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Iso27035Requirement;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\Navigation\Section\RegulationSection;
 use GlpiPlugin\Grcmanager\RecyfRequirement;
 use GlpiPlugin\Grcmanager\Referentials;
 use GlpiPlugin\Grcmanager\SectionRights;
+use GlpiPlugin\Grcmanager\TisaxRequirement;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 
 /**
@@ -46,7 +54,15 @@ final class SectionRightsRegulationTest extends GrcmanagerIntegrationTestCase
 
     private const REGISTERS = [
         FrameworkAssessment::class, RecyfRequirement::class, AcnRequirement::class, Dl125Requirement::class,
+        EnsRequirement::class,
+        CareObjective::class,
+        Ii901Requirement::class,
         CustomFramework::class, CustomRequirement::class, AiSystem::class, Accreditation::class,
+        Iec62443Requirement::class,
+        C5Requirement::class,
+        CeRequirement::class,
+        TisaxRequirement::class,
+        Iso27035Requirement::class,
     ];
 
     /** @var array<string, mixed>|null */

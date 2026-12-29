@@ -1,0 +1,70 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1901 : fiche d'une revue de service : compte rendu modifiable, puis figé à la clôture. #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% if is_new %}
+      {{ fields.dropdownArrayField('plugin_grcmanager_serviceagreements_id', item.fields['plugin_grcmanager_serviceagreements_id'], agreements, _n('Service agreement', 'Service agreements', 1, 'grcmanager'), {
+         'display_emptychoice': true,
+         'required': true,
+         'add_field_html': agreements is empty ? hints.hint(__('Create a service agreement first.', 'grcmanager')) : '',
+      }) }}
+   {% else %}
+      <div class="col-12 mb-3">
+         <i class="ti ti-heart-handshake me-1" aria-hidden="true"></i>{% if agreement_url %}<a href="{{ agreement_url }}" class="text-decoration-underline">{{ agreement_name }}</a>{% endif %}
+         {% if customer %}<span class="text-muted ms-1">{{ __('Customer', 'grcmanager') }} : {{ customer }}</span>{% endif %}
+         <a href="{{ pdf_url }}" class="btn btn-outline-secondary btn-sm ms-2"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Download the PDF', 'grcmanager') }}</a>
+      </div>
+   {% endif %}
+
+   {% if frozen %}
+      <div class="alert alert-success col-12" id="grc-service-review-closed">
+         <i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Closed on %1$s by %2$s. These minutes can no longer change.', 'grcmanager')|format(item.fields['date_closed']|formatted_datetime, closer ?: '-') }}
+      </div>
+      <div class="col-12 mb-2"><strong>{{ item.fields['name'] }}</strong>, {{ item.fields['review_date']|formatted_date }}</div>
+      {% if report %}<div class="col-12 mb-2">{{ __('Report examined', 'grcmanager') }} : <a href="{{ report.url }}" class="text-decoration-underline">{{ report.name }}</a></div>{% endif %}
+      {% for field, label in sections %}
+         <div class="col-12 mb-3">
+            <h2 class="h4">{{ label }}</h2>
+            {{ item.fields[field] ? item.fields[field]|nl2br : __('Not filled in', 'grcmanager') }}
+         </div>
+      {% endfor %}
+   {% else %}
+      {{ fields.textField('name', item.fields['name'], __('Name'), {
+         'add_field_html': hints.hint(__('Left empty: named after the date.', 'grcmanager')),
+      }) }}
+      {{ fields.dateField('review_date', item.fields['review_date'], __('Date of the review', 'grcmanager'), {
+         'required': true,
+         'add_field_html': hints.hint(__('A future date plans the review.', 'grcmanager')),
+      }) }}
+      {% if not is_new %}
+         {{ fields.dropdownArrayField('plugin_grcmanager_servicereports_id', item.fields['plugin_grcmanager_servicereports_id'], reports, __('Report examined', 'grcmanager'), {
+            'display_emptychoice': true,
+         }) }}
+      {% endif %}
+      {% for field, label in sections %}
+         {{ fields.textareaField(field, item.fields[field], label, {'full_width': true}) }}
+      {% endfor %}
+      {% if can_edit %}
+         <div class="col-12 mb-2">
+            <button type="submit" name="close_review" value="1" class="btn btn-success" onclick="return confirm({{ __('Close this review? Its minutes can no longer be changed afterwards.', 'grcmanager')|json_encode }});"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Save and close the review', 'grcmanager') }}</button>
+            <div class="form-hint">{{ __('Add the actions decided in the next tab first. The signed minutes can still be attached in the Documents tab afterwards.', 'grcmanager') }}</div>
+         </div>
+      {% endif %}
+   {% endif %}
+{% endblock %}

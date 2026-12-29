@@ -1,0 +1,105 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #540 : registre d'informations DORA : entité qui le tient, complétude, accords, export. #}
+{# Issue #1893 : constats d'un test de résilience ou d'un TLPT, suivis par des non-conformités. Voir
+   DoraTestFindings::showForItem(). #}
+{% set severity_styles = {'critical': 'red', 'major': 'orange', 'minor': 'yellow'} %}
+<div class="p-3" id="grc-dora-findings">
+   <p class="text-muted">{{ __('Each weakness is a nonconformity with its severity, person in charge, due date and corrective action. Treat the most serious first, and set it to verified once you have checked that it is fixed.', 'grcmanager') }}</p>
+   {% if not open %}
+      <div class="alert alert-info">{{ key == 'tlpt' ? __('The findings are recorded from the closure phase, so that the test stays secret until then.', 'grcmanager') : __('Record the date and the result of the test first, then its findings.', 'grcmanager') }}</div>
+   {% endif %}
+   {% if rows is not empty %}
+      <form method="post" action="{{ path('/plugins/grcmanager/front/doratestfinding.form.php') }}">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+         <input type="hidden" name="parent" value="{{ key }}">
+         <input type="hidden" name="items_id" value="{{ item_id }}">
+         <div class="table-responsive">
+            <table class="table table-vcenter">
+               <thead><tr>
+                  <th>{{ __('Finding', 'grcmanager') }}</th>
+                  <th>{{ __('Severity', 'grcmanager') }}</th>
+                  <th>{{ __('Status') }}</th>
+                  <th>{{ __('Person in charge', 'grcmanager') }}</th>
+                  <th>{{ __('Due date', 'grcmanager') }}</th>
+                  {% if can_unlink %}<th></th>{% endif %}
+               </tr></thead>
+               <tbody>
+                  {% for row in rows %}
+                     {% set color = severity_styles[row.severity] ?? 'secondary' %}
+                     <tr>
+                        <td><a href="{{ row.url }}">{{ row.title }}</a></td>
+                        <td><span class="badge bg-{{ color }}-subtle text-{{ color }}-emphasis">{{ severities[row.severity] ?? '' }}</span></td>
+                        <td><span class="badge bg-{{ row.open ? 'blue' : 'green' }}-subtle text-{{ row.open ? 'blue' : 'green' }}-emphasis">{{ statuses[row.status] ?? '' }}</span></td>
+                        <td>{{ row.owner ?: '-' }}</td>
+                        <td>{% if row.overdue %}<span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ row.due }}</span>{% else %}{{ row.due ?: '-' }}{% endif %}</td>
+                        {% if can_unlink %}<td class="text-end"><button type="submit" name="unlink_finding" value="{{ row.id }}" class="btn btn-sm btn-outline-secondary" title="{{ __('The nonconformity itself is kept.', 'grcmanager') }}"><i class="ti ti-unlink me-1" aria-hidden="true"></i>{{ __('Unlink', 'grcmanager') }}</button></td>{% endif %}
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      </form>
+   {% elseif hidden == 0 and open %}
+      <p>{{ __('No finding recorded.', 'grcmanager') }}</p>
+   {% endif %}
+   {% if hidden > 0 %}
+      <p class="small text-muted"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ _n('%d finding that you cannot view.', '%d findings that you cannot view.', hidden, 'grcmanager')|format(hidden) }}</p>
+   {% endif %}
+   {% if can_create %}
+      <div class="card mt-3"><div class="card-body">
+         <h3 class="h4"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add a finding', 'grcmanager') }}</h3>
+         <form method="post" action="{{ path('/plugins/grcmanager/front/doratestfinding.form.php') }}" class="row g-3">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="parent" value="{{ key }}">
+            <input type="hidden" name="items_id" value="{{ item_id }}">
+            <div class="col-12 col-md-6">
+               <label class="form-label" for="grc-dora-finding-title">{{ __('Finding', 'grcmanager') }} <span class="required">*</span></label>
+               <input type="text" class="form-control" id="grc-dora-finding-title" name="title" maxlength="255" required>
+            </div>
+            <div class="col-6 col-md-3">
+               <label class="form-label" for="grc-dora-finding-severity">{{ __('Severity', 'grcmanager') }}</label>
+               <select class="form-select" id="grc-dora-finding-severity" name="severity">
+                  {% for value, label in severities %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+               </select>
+            </div>
+            <div class="col-6 col-md-3">
+               <label class="form-label" for="grc-dora-finding-due">{{ __('Due date', 'grcmanager') }}</label>
+               <input type="date" class="form-control" id="grc-dora-finding-due" name="due_date">
+            </div>
+            <div class="col-12">
+               <label class="form-label" for="grc-dora-finding-description">{{ __('Description') }}</label>
+               <textarea class="form-control" id="grc-dora-finding-description" name="description" rows="3"></textarea>
+               <div class="form-hint">{{ __('Choose the person in charge and write the corrective action in the nonconformity.', 'grcmanager') }}</div>
+            </div>
+            <div class="col-12"><button type="submit" name="create_finding" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add the finding', 'grcmanager') }}</button></div>
+         </form>
+      </div></div>
+   {% endif %}
+   {% if can_link %}
+      <form method="post" action="{{ path('/plugins/grcmanager/front/doratestfinding.form.php') }}" class="row g-2 align-items-end mt-2">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+         <input type="hidden" name="parent" value="{{ key }}">
+         <input type="hidden" name="items_id" value="{{ item_id }}">
+         <div class="col-12 col-md-6">
+            <label class="form-label" for="grc-dora-finding-link">{{ __('Or link an existing nonconformity', 'grcmanager') }}</label>
+            <select class="form-select" id="grc-dora-finding-link" name="nonconformities_id">
+               {% for value, label in choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+         </div>
+         <div class="col-auto"><button type="submit" name="link_finding" value="1" class="btn btn-outline-primary"><i class="ti ti-link me-1" aria-hidden="true"></i>{{ __('Link', 'grcmanager') }}</button></div>
+      </form>
+   {% endif %}
+</div>

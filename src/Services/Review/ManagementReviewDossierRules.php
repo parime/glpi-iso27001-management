@@ -34,7 +34,12 @@ final class ManagementReviewDossierRules
      */
     public const SECTIONS = [
         'previous_actions' => ['9.3.2 a', 'ti-list-check'],
+        // Issue #1864 : modifications du système de management planifiées, réalisées et revues (6.3),
+        // communes à toutes les normes de la revue.
+        'isms_changes'     => ['9.3.2 b', 'ti-arrows-exchange'],
         'context'          => ['9.3.2 b, c, e', 'ti-world'],
+        // Issue #1869 : veille réglementaire (évolutions à qualifier, applicables, actions).
+        'regulatory_watch' => ['9.3.2 c', 'ti-news'],
         'nonconformities'  => ['9.3.2 d 1', 'ti-alert-hexagon'],
         'measurement'      => ['9.3.2 d 2', 'ti-activity-heartbeat'],
         'audits'           => ['9.3.2 d 3', 'ti-clipboard-check'],
@@ -43,6 +48,8 @@ final class ManagementReviewDossierRules
         'soa'              => ['9.3.2 f', 'ti-file-certificate'],
         // Issue #1415 : matrice des responsabilités (version approuvée, revue, alertes, prise de connaissance).
         'responsibilities' => ['9.3.2 f', 'ti-users-group'],
+        // Issue #1865 : ressources du SMSI (exigence 7.1), à côté de l'avancement du traitement des risques.
+        'resources'        => ['9.3.2 f, 7.1', 'ti-coins'],
         'improvement'      => ['9.3.2 g', 'ti-trending-up'],
     ];
 
@@ -51,7 +58,7 @@ final class ManagementReviewDossierRules
      * risques, SoA, maturité et cohérence du SMSI), absentes d'une revue dont les normes ne
      * comprennent pas ISO 27001.
      */
-    public const ISMS_SECTIONS = ['measurement', 'risks', 'soa', 'improvement'];
+    public const ISMS_SECTIONS = ['measurement', 'risks', 'soa', 'resources', 'improvement'];
 
     /** Période par défaut sans revue précédente : douze mois avant la fin. */
     public const DEFAULT_MONTHS = 12;
@@ -282,6 +289,18 @@ final class ManagementReviewDossierRules
     public const ARCHIVE_PARTS = [
         'context', 'nonconformities', 'measurement.kri', 'measurement.incidents', 'audits', 'objectives',
         'risks', 'soa', 'responsibilities', 'improvement', 'improvement.consistency', 'trend',
+        'resources', self::PART_RESOURCES_AMOUNTS, 'isms_changes', 'regulatory_watch',
+    ];
+
+    /** Issue #1865 : montants de la section « Ressources », lisibles avec le droit « Budget du SMSI ». */
+    public const PART_RESOURCES_AMOUNTS = 'resources.amounts';
+
+    /**
+     * Issues #1863, #1864 et #1865 : parties ajoutées depuis que chaque dossier enregistre les siennes : un dossier
+     * archivé sans cette information ne peut pas les contenir.
+     */
+    private const RECORDED_PARTS = [
+        'resources', self::PART_RESOURCES_AMOUNTS, 'isms_changes', 'regulatory_watch',
     ];
 
     /**
@@ -309,6 +328,9 @@ final class ManagementReviewDossierRules
                 continue;
             }
             $parts[] = $key;
+            if ($key === 'resources' && ($data['amounts'] ?? null) !== null) {
+                $parts[] = self::PART_RESOURCES_AMOUNTS;
+            }
             if ($key === 'improvement' && ($data['consistency'] ?? null) !== null) {
                 $parts[] = 'improvement.consistency';
             }
@@ -333,7 +355,7 @@ final class ManagementReviewDossierRules
     {
         $parts = $json === null ? null : json_decode($json, true);
         if (!is_array($parts)) {
-            return self::ARCHIVE_PARTS;
+            return array_values(array_diff(self::ARCHIVE_PARTS, self::RECORDED_PARTS));
         }
 
         return array_values(array_intersect(

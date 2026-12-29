@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-iso27001-management
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1869 : onglet « Veille réglementaire » d'une obligation : évolutions qui la citent. Voir
+   RegulatoryChange::displayTabContentForItem(). #}
+<div id="grc-obligation-regulatory-watch">
+   {% if add_url %}
+      <div class="mb-3"><a class="btn btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Record a regulatory change', 'grcmanager') }}</a></div>
+   {% endif %}
+   <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+         <thead>
+            <tr>
+               <th>{{ _n('Regulatory change', 'Regulatory changes', 1, 'grcmanager') }}</th>
+               <th>{{ __('Kind of change', 'grcmanager') }}</th>
+               <th>{{ __('Publication date', 'grcmanager') }}</th>
+               <th>{{ __('Status') }}</th>
+            </tr>
+         </thead>
+         <tbody>
+            {% for row in rows %}
+               <tr>
+                  <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                  <td>{{ row.nature }}</td>
+                  <td>{{ row.published ?: '-' }}</td>
+                  <td><span class="badge bg-{{ row.style.color }}-subtle text-{{ row.style.color }}-emphasis"><i class="ti {{ row.style.icon }} me-1" aria-hidden="true"></i>{{ row.status }}</span></td>
+               </tr>
+            {% else %}
+               <tr><td colspan="4" class="text-secondary">{{ __('No recorded change cites this obligation.', 'grcmanager') }}</td></tr>
+            {% endfor %}
+         </tbody>
+      </table>
+   </div>
+</div>

@@ -106,6 +106,7 @@ class ContinuityPlanTesting extends CommonGLPI
                 'result_label'  => $result[2],
                 'exercise'      => $exercise !== null ? BusinessProcessRecovery::exerciseLabel($exercise) : '',
                 'exercise_url'  => $exercise !== null ? CrisisExercise::getFormURLWithID($exerciseId) : '',
+                'exercise_id'   => $exercise !== null ? $exerciseId : 0,
                 'summary'       => (string) $row['summary'],
                 'gaps'          => (string) $row['gaps'],
                 'has_action'    => (string) $row['itemtype'] !== '',
@@ -236,6 +237,9 @@ class ContinuityPlanTesting extends CommonGLPI
             Html::convDate((string) $row['test_date'])
         ), 0, 255);
         $item = new Nonconformity();
+        $item->channelExcluded = ChannelNotification::isExerciseExcluded(
+            (int) ($row[BusinessProcessRecovery::EXERCISE_FIELD] ?? 0)
+        );
         $itemId = (int) $item->add([
             'title'                 => $title,
             'description'           => trim((string) $row['gaps'] . "\n\n" . (string) $row['summary']),

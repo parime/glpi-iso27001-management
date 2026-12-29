@@ -17,7 +17,7 @@ déjà saisi : étude EBIOS RM, risques, mesures et dérogations.
 5. L'autorité ouvre le dossier avec son propre compte, onglet **Décision**, et signe : homologation
    pour 36 mois, par exemple, avec ses réserves. Une décision signée sur papier s'enregistre aussi,
    une fois le document signé joint.
-6. La liste GRC > **Réglementations** > **Homologations de sécurité** montre les systèmes
+6. La liste GRC > **Réglementations** > **Évaluations** > **Homologations de sécurité** montre les systèmes
    homologués, en attente, bientôt échus et expirés ; un ticket de renouvellement est ouvert avant
    l'échéance (délai réglable dans Configuration > Plugins > GRC Manager, onglet **Mesures, audits
    et preuves**).

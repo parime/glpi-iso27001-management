@@ -130,7 +130,7 @@ class DiskEncryption extends CommonGLPI
             Rules::STATUS_PARTIAL   => [
                 'label' => __('Partially encrypted', 'grcmanager'),
                 'color' => 'warning',
-                'icon'  => 'ti ti-lock-half',
+                'icon'  => 'ti ti-lock-exclamation',
                 'help'  => __('At least one volume is encrypted, but not all of them.', 'grcmanager'),
             ],
             Rules::STATUS_CLEAR     => [

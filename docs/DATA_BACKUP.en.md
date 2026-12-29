@@ -37,6 +37,25 @@ php bin/console plugins:grcmanager:backup:export
 php bin/console plugins:grcmanager:backup:export --dir=/path/to/a/folder
 ```
 
+The file header carries the **version of the exported data** (`data_version`) and the version of
+the plugin that wrote it (`plugin_version`). They differ when the plugin files were replaced without
+running the update; the data version is empty when the last migration failed (half-migrated
+schema). The file name carries the plugin version.
+
+### List the backups
+
+```bash
+php bin/console plugins:grcmanager:backup:list
+```
+
+The command writes nothing. It shows the version of the installed data, then the export files of the
+backup folder and the copy of the tables made before the last migration, with two columns: **Data
+version** (version of the backed-up data) and **Before the update to** (target version of the
+migration, for the copy). GLPI records the new plugin version as soon as its files change, before
+the migration: the plugin therefore keeps the version of its data itself (`data_version` setting of
+the reserved `plugin:grcmanager:backup` context, recorded at the end of every install, after a
+restore and after a rollback, removed on uninstall).
+
 ### Restore after reinstalling
 
 1. Reinstall **the same version** of the plugin, then enable it.
@@ -58,7 +77,9 @@ the missing rows. In GLPI tables, the plugin settings, rights and rules are repl
 followups and history are added when missing. A row whose id is already used by other data is
 skipped and counted in the "Already there or id taken" column.
 
-A file from another version is refused: install the version of the file, restore, then update the
+A file whose data version differs from the installed version (or is unknown) is refused; for a
+file written before version 2.121.0, without a data version, the version of the plugin that wrote
+it counts. In that case: install the version of the file, restore, then update the
 plugin (the migrations then transform the data). The `--allow-version-mismatch` option forces the
 restore; columns unknown to the installed version are then ignored and reported.
 
@@ -76,6 +97,7 @@ At the start of each install or update, if the plugin tables already exist:
 |---|---|---|
 | `running` | migration in progress, or **failed** | the copy is **kept unchanged**: only it predates the failure |
 | `done` | migration succeeded | the copy is replaced by a new one |
+| `rolledback` | tables put back as in the copy (rollback) | the copy is replaced by a new one (the data is identical) |
 
 So there is only one copy at a time. It is removed on uninstall, except after a failed migration
 (`running` state), where it remains the only sound image of the data.
@@ -93,7 +115,8 @@ php bin/console plugins:grcmanager:backup:rollback --apply
 ```
 
 After the rollback, GLPI shows the plugin as "to update": run the update again, or put back the
-files of the original version. Only the plugin tables are rolled back; the plugin rows in GLPI
+files of the original version. The data version goes back to the one before the migration: the
+next update starts from that version. Only the plugin tables are rolled back; the plugin rows in GLPI
 tables (settings, notifications) are not.
 
 ### Rollback in SQL, when the plugin no longer enables

@@ -100,11 +100,12 @@ class AiSystem extends AiSystemBase
         return 'ti ti-robot';
     }
 
-    /** Le registre suit l'activation du référentiel AI Act ou ISO/IEC 42001. */
+    /** Le registre suit l'activation du référentiel AI Act, ISO/IEC 42001 ou ISO/IEC 23894 (issue #1878). */
     public static function isModuleEnabled(): bool
     {
         return FrameworkConfig::isEnabled(FrameworkSelection::AI_ACT)
-            || FrameworkConfig::isEnabled(FrameworkSelection::ISO42001);
+            || FrameworkConfig::isEnabled(FrameworkSelection::ISO42001)
+            || FrameworkConfig::isEnabled(FrameworkSelection::ISO23894);
     }
 
     /** Obligations AI Act affichées sur la fiche seulement si ce référentiel est activé. */
@@ -117,10 +118,23 @@ class AiSystem extends AiSystemBase
     {
         $tabs = [];
         $this->addDefaultFormTab($tabs)
+            // Issue #1891 : formation des personnes qui utilisent le système (AI Act, article 4).
+            ->addStandardTab(AiSystemLiteracy::class, $tabs, $options)
             ->addStandardTab(Document_Item::class, $tabs, $options)
+            // Issue #1889 : évaluations d'impact (AI Act, article 27 ; ISO/IEC 42001).
+            ->addStandardTab(AiSystemImpact::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
+        // Issue #1890 : obligations du fournisseur et du déployeur (AI Act, système à haut risque).
+        $this->addStandardTab(AiSystemObligation::class, $tabs, $options);
 
         return $tabs;
+    }
+
+    /** Liens vers les incidents de sécurité (issue #1888), les modèles et les jeux de données (issue #1892). */
+    public function cleanDBonPurge()
+    {
+        AiActIncident::forgetSystem((int) $this->getID());
+        AiSystemResource::forgetSystem((int) $this->getID());
     }
 
     // ------------------------------------------------------------------ Libellés.
@@ -240,6 +254,13 @@ class AiSystem extends AiSystemBase
         return $this->checkInput($input, false);
     }
 
+    /** Issue #1891 : groupes et formations attendues du système supprimé. */
+    public function post_purgeItem()
+    {
+        parent::post_purgeItem();
+        AiSystemLiteracy::forgetSystem((int) $this->getID());
+    }
+
     /**
      * Contrôle des champs envoyés : nom obligatoire, listes fermées, objets liés visibles par la
      * personne, pratique interdite jamais approuvée. Refus avec un message, sans rien enregistrer.
@@ -297,34 +318,6 @@ class AiSystem extends AiSystemBase
         return $input;
     }
 
-    /**
-     * Choix d'une liste d'éléments du plugin dans les entités de la session ; la valeur actuelle
-     * reste choisie même hors de la liste (affichée par son numéro).
-     *
-     * @return array<int, string>
-     */
-    private static function choices(string $table, string $field, int $current): array
-    {
-        global $DB;
-
-        $choices = [0 => Dropdown::EMPTY_VALUE];
-        foreach (
-            $DB->request([
-                'SELECT' => ['id', $field],
-                'FROM'   => $table,
-                'WHERE'  => EntityPerimeter::criteria($table),
-                'ORDER'  => $field,
-            ]) as $row
-        ) {
-            $choices[(int) $row['id']] = (string) $row[$field];
-        }
-        if ($current > 0 && !isset($choices[$current])) {
-            $choices[$current] = '#' . $current;
-        }
-
-        return $choices;
-    }
-
     // ------------------------------------------------------------------ Fiche.
 
     public function showForm($ID, array $options = [])
@@ -341,6 +334,12 @@ class AiSystem extends AiSystemBase
                 if ($preset > 0) {
                     $this->fields[$field] = $preset;
                 }
+            }
+            // Issue #1825 : nom proposé par la liste des usages d'IA repérés (texte libre, échappé à
+            // l'affichage), seulement s'il n'est pas déjà saisi.
+            $presetName = mb_substr(trim((string) ($options['name'] ?? '')), 0, 255);
+            if ($presetName !== '' && trim((string) ($this->fields['name'] ?? '')) === '') {
+                $this->fields['name'] = $presetName;
             }
         }
         $showProcessing = (bool) ProcessingActivity::canView();
@@ -375,7 +374,14 @@ class AiSystem extends AiSystemBase
                 (string) $this->fields['org_role'],
                 (string) ($this->fields['risk_category'] ?? '')
             ) : null,
+            // Issue #1890 : lien vers le suivi, seulement pour un système à haut risque enregistré.
+            'follow_up_url'   => AiSystemObligation::isConcerned($this)
+                ? AiSystemObligation::tabURL((int) $this->getID()) : '',
         ]);
+        // Issue #1892 : modèles et jeux de données du système, sous la fiche (sans onglet de plus).
+        AiSystemResource::showForSystem($this);
+        // Issue #1878 : résumé de la grille des risques, sous la fiche (sans onglet de plus).
+        AiSystemRisk::showForSystem($this);
 
         return true;
     }
@@ -409,7 +415,7 @@ class AiSystem extends AiSystemBase
             'status'      => self::statusBadge((string) $this->fields['status']),
             'review'      => self::reviewBadge(Rules::reviewState($next, $today)),
             'next_review' => $next !== null ? (string) Html::convDate($next) : '',
-            'gaps'        => self::gapTexts($this->fields),
+            'gaps'        => array_merge(self::gapTexts($this->fields), AiSystemImpact::gapTexts($this->fields)),
             'dpia'        => $dpia,
             'risk_url'    => $riskId > 0 && Risk::canView() ? Risk::getFormURLWithID($riskId) : '',
             'ticket_url'  => $ticketId > 0 && Ticket::canView() ? Ticket::getFormURLWithID($ticketId) : '',
@@ -473,6 +479,13 @@ class AiSystem extends AiSystemBase
         }
 
         return str_replace('/FR/', '/' . strtoupper($language) . '/', AiActCatalogDefaults::SOURCE_URL);
+    }
+
+    /** Issue #1890 : le suivi des obligations AI Act suit la suppression définitive de la fiche. */
+    public function post_deleteFromDB()
+    {
+        parent::post_deleteFromDB();
+        AiSystemObligation::forgetSystem((int) $this->getID());
     }
 
     // ------------------------------------------------------------------ Recherche.
@@ -647,6 +660,10 @@ class AiSystem extends AiSystemBase
                 + self::categoryBadge((string) $category);
         }
         TemplateRenderer::getInstance()->display('@grcmanager/ai_system_overview.html.twig', [
+            // Issue #1825 : outils d'IA repérés sur le parc hors registre.
+            'detected'    => AiToolUsage::overview(),
+            // Issue #1891 : formation des utilisateurs de chaque système (nombres seulement).
+            'literacy'    => AiSystemLiteracy::evidence(AiSystemLiteracy::CONTROL),
             'indicators'  => $indicators,
             'by_category' => $byCategory,
             'attention'   => $attention,
@@ -846,6 +863,7 @@ class AiSystem extends AiSystemBase
                                 . 'still right, then record the date of the review on the sheet of the system.',
                             'grcmanager'
                         ),
+                        ...AiSystemImpact::reviewReminder((int) $row['id']),
                     ],
                     self::getFormURLWithID((int) $row['id']),
                     __('Open the AI system', 'grcmanager')

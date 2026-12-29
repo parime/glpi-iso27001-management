@@ -1,0 +1,146 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1897 : page d'une alerte de crise : réponse de la personne appelée, puis suivi pour qui en a le
+   droit. Voir GlpiPlugin\Grcmanager\CrisisAlert::pageData(). #}
+<div class="container-fluid" id="grc-crisis-alert-page">
+   {% if alert.exercise %}
+      <div class="alert alert-warning"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i><strong>{{ __('EXERCISE', 'grcmanager') }}</strong> - {{ __('No real crisis is in progress; answer as you would in a real one.', 'grcmanager') }}</div>
+   {% else %}
+      <div class="alert alert-danger"><i class="ti ti-alarm me-1" aria-hidden="true"></i><strong>{{ __('REAL ALERT', 'grcmanager') }}</strong></div>
+   {% endif %}
+   <div class="card mb-3">
+      <div class="card-body">
+         <h2>{{ alert.subject }}</h2>
+         <p class="text-secondary">{{ __('Launched on %1$s by %2$s.', 'grcmanager')|format(alert.started|formatted_datetime, alert.author) }}
+            {% if not alert.open %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Ended', 'grcmanager') }}</span>{% endif %}</p>
+         <p>{{ alert.message|nl2br }}</p>
+      </div>
+   </div>
+
+   {% if mine is not null %}
+      <div class="card mb-3" id="grc-crisis-alert-answer">
+         <div class="card-body">
+            <h2 class="h3">{{ __('Your answer', 'grcmanager') }}</h2>
+            <p><span class="badge {{ states[mine.state].class }}" data-state="{{ mine.state }}"><i class="ti {{ states[mine.state].icon }} me-1" aria-hidden="true"></i>{{ states[mine.state].label }}</span>{% if mine.answered %} {{ mine.answered|formatted_datetime }}{% endif %}</p>
+            {% if not alert.open %}
+               <p class="mb-0">{{ __('This alert is over: no answer is expected any more.', 'grcmanager') }}</p>
+            {% elseif impersonated %}
+               <p class="mb-0">{{ __('Only the person called can answer, from their own session.', 'grcmanager') }}</p>
+            {% else %}
+               <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                  <input type="hidden" name="id" value="{{ alert.id }}">
+                  <button type="submit" name="answer" value="available" class="btn btn-success"><i class="ti ti-user-check me-1" aria-hidden="true"></i>{{ __('I am available', 'grcmanager') }}</button>
+                  <button type="submit" name="answer" value="received" class="btn btn-outline-primary"><i class="ti ti-checks me-1" aria-hidden="true"></i>{{ __('I have received the alert', 'grcmanager') }}</button>
+                  <button type="submit" name="answer" value="unavailable" class="btn btn-outline-danger"><i class="ti ti-user-x me-1" aria-hidden="true"></i>{{ __('I am unavailable', 'grcmanager') }}</button>
+               </form>
+               <div class="form-hint">{{ __('If you are unavailable, your deputy can be called. You can change your answer while the alert is in progress.', 'grcmanager') }}</div>
+            {% endif %}
+         </div>
+      </div>
+   {% endif %}
+
+   {% if tracking is not null %}
+      {% set t = tracking %}
+      {% set chain_states = {
+         'covered': ['bg-success-subtle text-success-emphasis', 'ti-circle-check', __('Confirmed', 'grcmanager')],
+         'waiting': ['bg-warning-subtle text-warning-emphasis', 'ti-hourglass', __('Waiting for an answer', 'grcmanager')],
+         'due': ['bg-danger-subtle text-danger-emphasis', 'ti-phone-outgoing', __('Deputy to call', 'grcmanager')],
+         'exhausted': ['bg-danger-subtle text-danger-emphasis', 'ti-alert-octagon', __('Nobody left to call', 'grcmanager')]
+      } %}
+      {% set reasons = {
+         'manual': __('Ended by a person.', 'grcmanager'),
+         'closed': __('Ended with the crisis room.', 'grcmanager'),
+         'expired': __('Closed automatically after 24 hours.', 'grcmanager')
+      } %}
+      <div class="card" id="grc-crisis-alert-tracking">
+         <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+               <h2 class="h3 mb-0">{{ __('Follow-up', 'grcmanager') }}</h2>
+               <a href="{{ t.source.url }}" class="text-decoration-underline">{{ t.source.name }}</a>
+               {% if t.can_manage %}
+                  <form method="post" action="{{ action }}" class="ms-auto" data-grc-confirm="{{ __('End the alert? Nobody else will be called and no more answers will be accepted.', 'grcmanager') }}">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                     <input type="hidden" name="id" value="{{ alert.id }}">
+                     <button type="submit" name="stop" value="1" class="btn btn-danger"><i class="ti ti-player-stop me-1" aria-hidden="true"></i>{{ __('End the alert', 'grcmanager') }}</button>
+                  </form>
+               {% endif %}
+            </div>
+            <ul class="list-inline">
+               <li class="list-inline-item">{{ __('Confirmed', 'grcmanager') }}: <strong>{{ t.summary.confirmed }} / {{ t.summary.people }}</strong></li>
+               <li class="list-inline-item">{{ __('No answer yet', 'grcmanager') }}: <strong>{{ t.summary.waiting }}</strong></li>
+               <li class="list-inline-item">{{ __('Unavailable', 'grcmanager') }}: <strong>{{ t.summary.unavailable }}</strong></li>
+               <li class="list-inline-item">{{ __('Average time to confirm', 'grcmanager') }}: <strong>{{ t.summary.average is null ? '-' : __('%d min', 'grcmanager')|format(t.summary.average) }}</strong></li>
+               <li class="list-inline-item">{{ __('Mobilisation time', 'grcmanager') }}: <strong>{{ t.summary.mobilisation is null ? '-' : __('%d min', 'grcmanager')|format(t.summary.mobilisation) }}</strong></li>
+            </ul>
+            <p class="small text-secondary">
+               {{ __('Mobilisation time: when every line below has at least one confirmation.', 'grcmanager') }}
+               {{ __('Time before the deputy: %d min.', 'grcmanager')|format(t.delay) }}
+               {{ t.auto ? __('The deputies are called automatically by the GLPI scheduled task.', 'grcmanager') : __('The deputies are called when you click.', 'grcmanager') }}
+               {% if t.ended %}{{ reasons[t.end_reason]|default('') }} {{ t.ended|formatted_datetime }}{% endif %}
+            </p>
+            {% if t.can_manage and not t.with_phones %}
+               <p class="small text-secondary">{{ __('The phone numbers are hidden: your profile cannot read the GLPI users.', 'grcmanager') }}</p>
+            {% endif %}
+            {% for c in t.chains %}
+               <div class="border-top pt-3 mt-3">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                     <h3 class="h4 mb-0">{{ c.label }}</h3>
+                     <span class="badge {{ chain_states[c.status][0] }}"><i class="ti {{ chain_states[c.status][1] }} me-1" aria-hidden="true"></i>{{ chain_states[c.status][2] }}</span>
+                     {% if alert.open and c.status == 'waiting' and c.due_at %}<span class="small text-secondary">{{ __('until %s', 'grcmanager')|format(c.due_at|formatted_datetime) }}</span>{% endif %}
+                     {% if t.can_manage and c.next_level is not null and c.status != 'covered' %}
+                        <form method="post" action="{{ action }}">
+                           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                           <input type="hidden" name="id" value="{{ alert.id }}">
+                           <button type="submit" name="call_next" value="{{ c.key }}" class="btn btn-sm {{ c.status == 'due' ? 'btn-danger' : 'btn-outline-secondary' }}"><i class="ti ti-user-share me-1" aria-hidden="true"></i>{{ __('Call the deputy now', 'grcmanager') }}</button>
+                        </form>
+                     {% endif %}
+                  </div>
+                  <div class="table-responsive">
+                     <table class="table table-sm table-vcenter mb-0">
+                        <thead><tr><th>{{ __('Person', 'grcmanager') }}</th><th>{{ __('Answer given', 'grcmanager') }}</th><th>{{ __('Called on', 'grcmanager') }}</th><th>{{ __('Time to answer', 'grcmanager') }}</th>{% if t.with_phones %}<th>{{ __('Phone', 'grcmanager') }}</th>{% endif %}</tr></thead>
+                        <tbody>
+                           {% for p in c.people %}
+                              <tr>
+                                 <td>{{ p.name }}{% if p.level > 0 %} <span class="small text-secondary">{{ __('Deputy %d', 'grcmanager')|format(p.level) }}</span>{% endif %}</td>
+                                 <td><span class="badge {{ states[p.state].class }}"><i class="ti {{ states[p.state].icon }} me-1" aria-hidden="true"></i>{{ states[p.state].label }}</span></td>
+                                 <td class="text-nowrap">{{ p.called ? p.called|formatted_datetime : '-' }}{% if p.called and not p.email %}<div class="small text-warning-emphasis">{{ __('No e-mail: call by phone', 'grcmanager') }}</div>{% endif %}</td>
+                                 <td class="text-nowrap">{{ p.minutes is null ? '-' : __('%d min', 'grcmanager')|format(p.minutes) }}</td>
+                                 {% if t.with_phones %}<td>{{ p.phones is empty ? '-' : p.phones|join(' / ') }}</td>{% endif %}
+                              </tr>
+                           {% endfor %}
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+            {% endfor %}
+            {% if alert.open %}
+               <p class="form-hint mt-3 mb-0">{{ __('This page refreshes every 30 seconds.', 'grcmanager') }}</p>
+            {% endif %}
+         </div>
+      </div>
+      {% include '@grcmanager/_confirm_forms.html.twig' %}
+      {% if alert.open %}
+         {# Rechargement en lecture seule, suspendu quand un bouton ou un lien a le focus (clavier). #}
+         <script>
+            window.setInterval(function () {
+               if (!document.hidden && (!document.activeElement || document.activeElement === document.body)) {
+                  window.location.reload();
+               }
+            }, 30000);
+         </script>
+      {% endif %}
+   {% endif %}
+</div>

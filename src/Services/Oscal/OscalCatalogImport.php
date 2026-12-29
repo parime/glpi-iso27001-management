@@ -35,6 +35,9 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 " *   (OscalBuilder::controlId, issue #884). Un export du plugin se réimporte donc à l'identique.
  * - issue #1382 : identifiant OSCAL de la mesure, de sa mesure parente et de ses paramètres (« params »,
  *   identifiant et libellé), gardés pour appliquer ensuite un profil OSCAL (OscalProfileImport).
+ * - issue #1873 : les paramètres cités dans les textes y sont remplacés par leur valeur ou leur
+ *   libellé (OscalParameterText). Les propriétés d'un éditeur (niveau, catégorie d'objets...) ne sont
+ *   pas reprises : OSCAL ne leur donne pas de nom commun, chacun a son espace de noms.
  * Les mesures imbriquées (améliorations) deviennent des exigences à part entière, avec le thème de
  * leur groupe. Le contenu n'est jamais interprété : du texte, échappé à l'affichage.
  */
@@ -125,7 +128,7 @@ final class OscalCatalogImport
             $annexA[OscalBuilder::controlId(OscalBuilder::ANNEX_A, $annexCode)] = $annexCode;
         }
         $state = ['rows' => [], 'errors' => [], 'seen' => [], 'position' => 0, 'stop' => false];
-        self::walk($catalog, '', '', 0, $annexA, $state);
+        self::walk($catalog, '', '', 0, $annexA, new OscalParameterText($catalog), $state);
         $result['rows'] = $state['rows'];
         $result['errors'] = $state['errors'];
 
@@ -145,6 +148,7 @@ final class OscalCatalogImport
         string $parent,
         int $depth,
         array $annexA,
+        OscalParameterText $texts,
         array &$state
     ): void {
         if ($state['stop']) {
@@ -160,13 +164,13 @@ final class OscalCatalogImport
             if (!$control instanceof \stdClass || $state['stop']) {
                 continue;
             }
-            self::control($control, $theme, $parent, $annexA, $state);
-            self::walk($control, $theme, (string) ($control->id ?? ''), $depth + 1, $annexA, $state);
+            self::control($control, $theme, $parent, $annexA, $texts, $state);
+            self::walk($control, $theme, (string) ($control->id ?? ''), $depth + 1, $annexA, $texts, $state);
         }
         foreach ((array) ($node->groups ?? []) as $group) {
             if ($group instanceof \stdClass) {
-                $title = mb_substr(OscalBuilder::line((string) ($group->title ?? ''), ''), 0, 255);
-                self::walk($group, $title, '', $depth + 1, $annexA, $state);
+                $title = $texts->renderLimited(OscalBuilder::line((string) ($group->title ?? ''), ''), 255);
+                self::walk($group, $title, '', $depth + 1, $annexA, $texts, $state);
             }
         }
     }
@@ -183,6 +187,7 @@ final class OscalCatalogImport
         string $theme,
         string $parent,
         array $annexA,
+        OscalParameterText $texts,
         array &$state
     ): void {
         $position = ++$state['position'];
@@ -230,30 +235,32 @@ final class OscalCatalogImport
             'line'        => $position,
             'code'        => $code,
             'theme'       => $theme,
-            'title'       => mb_substr(OscalBuilder::line((string) ($control->title ?? ''), $code), 0, 255),
-            'description' => mb_substr(
+            'title'       => $texts->renderLimited(OscalBuilder::line((string) ($control->title ?? ''), $code), 255),
+            'description' => $texts->renderLimited(
                 trim(implode("\n\n", self::statements((array) ($control->parts ?? []), 0))),
-                0,
                 self::MAX_DESCRIPTION_LENGTH
             ),
             'annex_a'     => array_keys($mapped),
             'oscal_id'     => mb_substr((string) ($control->id ?? ''), 0, 255),
             'oscal_parent' => mb_substr($parent, 0, 255),
-            'oscal_params' => self::params($control),
+            'oscal_params' => self::params($control, $texts),
         ];
     }
 
     /**
      * Paramètres de la mesure (identifiant => libellé), en JSON ; vide sans paramètre.
      */
-    private static function params(\stdClass $control): string
+    private static function params(\stdClass $control, OscalParameterText $texts): string
     {
         $params = [];
         foreach ((array) ($control->params ?? []) as $param) {
             if (!$param instanceof \stdClass || trim((string) ($param->id ?? '')) === '') {
                 continue;
             }
-            $params[(string) $param->id] = mb_substr(OscalBuilder::line((string) ($param->label ?? ''), ''), 0, 255);
+            $params[(string) $param->id] = $texts->renderLimited(
+                OscalBuilder::line((string) ($param->label ?? ''), ''),
+                255
+            );
         }
 
         return $params === [] ? '' : (string) json_encode($params, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

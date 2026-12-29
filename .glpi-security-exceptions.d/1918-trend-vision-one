@@ -1,0 +1,5 @@
+# Issue #1918 : faux positifs, aucune clé réelle.
+gitleaks src/Services/Incident/TrendVisionOneConfig.php:generic-api-key:38 : nom du réglage GLPI où la clé est rangée chiffrée, pas une clé
+gitleaks tests/Integration/SecurityConnectorSettingsTest.php:generic-api-key:166 : valeur inventée pour le test, vérifie que la clé est chiffrée en base
+gitleaks ad5b254d136715e87bb268f2cd8bee0fbe842a6c:src/Services/Incident/TrendVisionOneConfig.php:generic-api-key:38 : même nom de réglage, dans l'historique
+gitleaks ad5b254d136715e87bb268f2cd8bee0fbe842a6c:tests/Integration/SecurityConnectorSettingsTest.php:generic-api-key:166 : même valeur de test, dans l'historique

@@ -31,7 +31,7 @@ final class MaturityScaleBlock extends ConfigBlock
 
     public static function order(): int
     {
-        return 40;
+        return 45;
     }
 
     public static function template(): string

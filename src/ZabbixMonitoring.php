@@ -1259,15 +1259,19 @@ class ZabbixMonitoring extends CommonGLPI
         if (!self::canManage()) {
             return false;
         }
-        $visible = in_array($serviceRowId, array_column(self::data()['services'], 'id'), true);
-        if (!$visible) {
+        $services = array_column(self::data()['services'], 'process_id', 'id');
+        if (!array_key_exists($serviceRowId, $services)) {
             return false;
         }
         if ($processId > 0) {
             $process = new BusinessProcess();
-            if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (!$process->can($processId, READ)) {
                 return false;
             }
+        }
+        // Un processus déjà rattaché que la personne ne peut pas lire n'est ni remplacé ni retiré.
+        if (FormPreset::isHidden(BusinessProcess::class, (int) $services[$serviceRowId])) {
+            return false;
         }
         $ok = $DB->update(
             ZabbixTables::SERVICES,
@@ -1461,6 +1465,7 @@ class ZabbixMonitoring extends CommonGLPI
             $services[] = $service + [
                 'downtime_label' => self::durationLabel($service['downtime']),
                 'process'     => $processes[$service['process_id']] ?? '',
+                'process_hidden' => FormPreset::isHidden(BusinessProcess::class, (int) $service['process_id']),
                 'process_url' => $service['process_id'] > 0 && isset($processes[$service['process_id']])
                     ? BusinessProcess::getFormURLWithID($service['process_id']) : '',
             ];

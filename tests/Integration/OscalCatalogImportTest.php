@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\CustomFramework;
+use GlpiPlugin\Grcmanager\CustomRequirement;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
@@ -98,5 +99,91 @@ final class OscalCatalogImportTest extends GrcmanagerIntegrationTestCase
         $requirements = array_column(CustomFramework::getRequirements($id), null, 'code');
         $this->assertCount(2, $requirements);
         $this->assertSame('Security policy, version 2', $requirements['phpu-1']['title']);
+    }
+
+    /** Issue #1873 : paramètres remplacés dans les textes, reprise d'un référentiel déjà importé. */
+    public function testInsertedParametersAreStoredAsReadableText(): void
+    {
+        $insert = '{{ insert: param, phpu-9_prm }}';
+        $json = OscalBuilder::encode(['catalog' => [
+            'uuid'     => OscalBuilder::uuid(),
+            'metadata' => OscalBuilder::metadata('PHPUnit OSCAL parameters', '1', '2026-12-08T09:30:00Z'),
+            'controls' => [[
+                'id'     => 'phpu-9',
+                'title'  => 'Review',
+                'params' => [['id' => 'phpu-9_prm', 'label' => 'period']],
+                'parts'  => [['name' => 'statement', 'prose' => 'Review it ' . $insert . '.']],
+            ]],
+        ]]);
+        $id = (int) (new CustomFramework())->add(['name' => 'PHPUnit OSCAL parameters', 'version' => '1']);
+        $this->assertSame(1, self::import($id, $json)[CustomFrameworkSync::CREATE]);
+        $stored = CustomFramework::getRequirements($id);
+        $row = reset($stored);
+        $this->assertSame('Review it [period].', $row['description']);
+
+        // Importé avant l'issue #1873 (marqueur brut), avec un statut saisi : seul le texte change.
+        $requirement = new CustomRequirement();
+        $status = CustomRequirement::STATUS_COMPLIANT;
+        $requirement->update(['id' => $row['id'], 'description' => 'Review it ' . $insert . '.', 'status' => $status]);
+        $this->assertSame(1, self::import($id, $json)[CustomFrameworkSync::UPDATE]);
+        $this->assertTrue($requirement->getFromDB((int) $row['id']));
+        $this->assertSame('Review it [period].', $requirement->fields['description']);
+        $this->assertSame($status, $requirement->fields['status']);
+        $this->assertSame(1, self::import($id, $json)[CustomFrameworkSync::UNCHANGED]);
+    }
+
+    /** Issue #1873 : une erreur au milieu de l'import n'enregistre rien, et c'est elle qui remonte. */
+    public function testAFailedImportSavesNothing(): void
+    {
+        global $PLUGIN_HOOKS;
+
+        $rows = OscalCatalogImport::parse(self::catalog('Security policy'), CustomFramework::annexACodes())['rows'];
+        $created = CustomFramework::import(0, ['name' => 'PHPUnit OSCAL kept', 'version' => '1'], $rows);
+        $this->assertGreaterThan(0, $created['id']);
+        $this->assertSame(2, $created['summary'][CustomFrameworkSync::CREATE]);
+        $counts = static fn (): array => [
+            countElementsInTable(CustomFramework::getTable()),
+            countElementsInTable(CustomRequirement::getTable()),
+        ];
+        $before = $counts();
+
+        // La première exigence est écrite, la seconde échoue.
+        $changed = OscalCatalogImport::parse(
+            str_replace(['phpu-1', 'phpu-2'], ['phpu-3', 'phpu-4'], self::catalog('Another policy')),
+            CustomFramework::annexACodes()
+        )['rows'];
+        $saved = $PLUGIN_HOOKS['item_add']['grcmanager'][CustomRequirement::class] ?? null;
+        $written = 0;
+        $PLUGIN_HOOKS['item_add']['grcmanager'][CustomRequirement::class] = static function () use (&$written): void {
+            if (++$written === 2) {
+                throw new \LogicException('PHPUnit second requirement');
+            }
+        };
+        try {
+            foreach ([0, $created['id']] as $target) {
+                $written = 0;
+                try {
+                    CustomFramework::import($target, ['name' => 'PHPUnit OSCAL failed', 'version' => '2'], $changed);
+                    $this->fail('import réussi malgré l\'erreur');
+                } catch (\LogicException $exception) {
+                    $this->assertSame('PHPUnit second requirement', $exception->getMessage());
+                }
+                $this->assertSame(2, $written);
+                $this->assertSame($before, $counts());
+            }
+        } finally {
+            if ($saved === null) {
+                unset($PLUGIN_HOOKS['item_add']['grcmanager'][CustomRequirement::class]);
+            } else {
+                $PLUGIN_HOOKS['item_add']['grcmanager'][CustomRequirement::class] = $saved;
+            }
+        }
+        $framework = new CustomFramework();
+        $this->assertTrue($framework->getFromDB($created['id']));
+        $this->assertSame('PHPUnit OSCAL kept', $framework->fields['name']);
+        $this->assertSame('1', $framework->fields['version']);
+        foreach (CustomFramework::getRequirements($created['id']) as $row) {
+            $this->assertSame(0, (int) $row['is_removed']);
+        }
     }
 }

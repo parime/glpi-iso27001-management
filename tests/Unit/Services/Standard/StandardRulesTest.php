@@ -30,7 +30,10 @@ final class StandardRulesTest extends TestCase
     public function testKnownStandards(): void
     {
         self::assertSame(
-            ['iso27001', 'iso9001', 'iso14001', 'iso50001', 'iso45001', 'tapa', 'gdpr'],
+            [
+                'iso27001', 'iso9001', 'iso14001', 'iso50001', 'iso45001', 'iso37301', 'iso37001', 'tapa', 'gdpr',
+                'sapin2',
+            ],
             StandardRules::KNOWN
         );
         self::assertTrue(StandardRules::isKnown('iso9001'));

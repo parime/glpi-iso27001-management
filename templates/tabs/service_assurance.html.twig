@@ -1,0 +1,81 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1900 : disponibilité et capacité d'un service (application GLPI). Reçoit ServiceAssurance::viewData(). #}
+{% set csrf = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<div class="container-fluid" id="grc-service-assurance-tab">
+   {% if not followed and not can_edit %}
+      <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('No availability target is defined for this service yet.', 'grcmanager') }}</p>
+   {% else %}
+      <div class="card mb-3" id="grc-service-target">
+         <div class="card-header"><h2 class="card-title h3 mb-0"><i class="ti ti-target me-1" aria-hidden="true"></i>{{ __('1. Target and service hours', 'grcmanager') }}</h2></div>
+         <div class="card-body">
+            {% if can_edit %}
+               <form method="post" action="{{ action }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
+                  <div class="row g-3">
+                     <div class="col-md-3">
+                        <label class="form-label" for="grc-sa-target">{{ __('Availability target (%)', 'grcmanager') }}</label>
+                        <input type="text" inputmode="decimal" class="form-control" id="grc-sa-target" name="target" value="{{ target }}" maxlength="12" placeholder="99.5">
+                        <span class="form-hint">{{ __('Leave empty to measure without a target.', 'grcmanager') }}</span>
+                     </div>
+                     <div class="col-md-5">
+                        <label class="form-label" for="grc-sa-calendar">{{ __('Service hours', 'grcmanager') }}</label>
+                        <select class="form-select" id="grc-sa-calendar" name="calendars_id">
+                           <option value="0">{{ __('All day, every day (24/7)', 'grcmanager') }}</option>
+                           {% if calendar_hidden %}<option value="{{ calendars_id }}" selected>{{ __('Current calendar, not visible to you', 'grcmanager') }}</option>{% endif %}
+                           {% for id, name in calendars %}<option value="{{ id }}" {{ id == calendars_id ? 'selected' : '' }}>{{ name }}</option>{% endfor %}
+                        </select>
+                        <span class="form-hint">{{ __('GLPI calendar: its time ranges are the service hours and its close times are excluded.', 'grcmanager') }}</span>
+                     </div>
+                     <div class="col-md-4">
+                        {{ fields.dropdownField('User', 'users_id', service.users_id|default(0), __('Person in charge of the service', 'grcmanager'), {'right': 'all', 'is_horizontal': false, 'full_width': true, 'rand': 'grcsaowner'}) }}
+                     </div>
+                     <div class="col-md-6">
+                        <label class="form-label" for="grc-sa-comment">{{ __('How availability is measured', 'grcmanager') }}</label>
+                        <textarea class="form-control" id="grc-sa-comment" name="comment" rows="2">{{ service.comment|default('') }}</textarea>
+                     </div>
+                     <div class="col-md-6">
+                        <label class="form-label" for="grc-sa-demand">{{ __('Expected demand', 'grcmanager') }}</label>
+                        <textarea class="form-control" id="grc-sa-demand" name="demand" rows="2" placeholder="{{ __('Growth, seasonal peaks, projects to come', 'grcmanager') }}">{{ service.demand|default('') }}</textarea>
+                     </div>
+                     <div class="col-md-4">
+                        <label class="form-label" for="grc-sa-review">{{ __('Review the capacity plan every (months)', 'grcmanager') }}</label>
+                        <input type="number" class="form-control" id="grc-sa-review" name="review_months" min="1" max="36" value="{{ review_months }}">
+                     </div>
+                  </div>
+                  <button type="submit" name="save_service" value="1" class="btn btn-primary mt-3"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+               </form>
+            {% else %}
+               <dl class="row mb-0">
+                  <dt class="col-sm-3">{{ __('Availability target (%)', 'grcmanager') }}</dt><dd class="col-sm-9">{{ target_label ?: '-' }}</dd>
+                  <dt class="col-sm-3">{{ __('Service hours', 'grcmanager') }}</dt>
+                  <dd class="col-sm-9">{% if calendars_id == 0 %}{{ __('All day, every day (24/7)', 'grcmanager') }}{% elseif calendar_hidden %}{{ __('Current calendar, not visible to you', 'grcmanager') }}{% else %}{{ calendars[calendars_id] }}{% endif %}</dd>
+                  <dt class="col-sm-3">{{ __('Person in charge of the service', 'grcmanager') }}</dt><dd class="col-sm-9">{{ owner ?: '-' }}</dd>
+                  <dt class="col-sm-3">{{ __('How availability is measured', 'grcmanager') }}</dt><dd class="col-sm-9">{{ service.comment|default('-')|nl2br }}</dd>
+                  <dt class="col-sm-3">{{ __('Expected demand', 'grcmanager') }}</dt><dd class="col-sm-9">{{ service.demand|default('-')|nl2br }}</dd>
+               </dl>
+            {% endif %}
+         </div>
+      </div>
+      {% if followed %}
+         {{ include('@grcmanager/tabs/_service_months.html.twig') }}
+         {{ include('@grcmanager/tabs/_service_outages.html.twig') }}
+         {{ include('@grcmanager/tabs/_service_capacity.html.twig') }}
+      {% else %}
+         <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Save this first part: the outages, the monthly availability and the capacity plan then appear here.', 'grcmanager') }}</p>
+      {% endif %}
+   {% endif %}
+</div>

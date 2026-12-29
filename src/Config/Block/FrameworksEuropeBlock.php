@@ -58,13 +58,22 @@ final class FrameworksEuropeBlock extends FrameworkFamilyBlock
             FrameworkSelection::DORA,
             FrameworkSelection::AI_ACT,
             // Issue #1809 : Cyber Resilience Act, évalué par produit.
-            FrameworkSelection::CRA,
+            // Issue #1879 : la RED (EN 18031) évalue les produits du registre du CRA, d'où ce lien.
+            ['group' => 'cra', 'parent' => FrameworkSelection::CRA, 'children' => [FrameworkSelection::EN18031]],
         ];
     }
 
     public static function groupTexts(): array
     {
-        return ['nis2' => [
+        return ['cra' => [
+            'title'          => __('Cyber Resilience Act', 'grcmanager'),
+            'hint'           => __(
+                'Rules for makers of digital products. Radio equipment is assessed on the same register of products.',
+                'grcmanager'
+            ),
+            'children_label' => __('Radio equipment', 'grcmanager'),
+            'labels'         => [FrameworkSelection::EN18031 => __('RED directive (EN 18031)', 'grcmanager')],
+        ], 'nis2' => [
             'title'          => 'NIS2',
             'hint'           => __(
                 'European directive (EU) 2022/2555: the common obligations. A national implementation adds its own '

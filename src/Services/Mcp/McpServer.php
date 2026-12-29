@@ -340,6 +340,12 @@ final class McpServer
             return McpResponse::error(200, $code, 'Resource not found', $id, ['uri' => self::clean($uri)], [], $method)
                 ->withCall(self::clean($uri), 0, true);
         }
+        if (array_sum(array_map('strlen', array_column($read['contents'], 'text'))) > McpRules::MAX_RESULT_BYTES) {
+            $reason = 'Resource too large: use the matching tool with a lower limit';
+
+            return McpResponse::error(200, McpProtocol::INTERNAL_ERROR, $reason, $id, null, [], $method)
+                ->withCall($uri, 0, true);
+        }
         $result = ['contents' => $read['contents']];
         if ($modern) {
             // Contenu propre à l'utilisateur et vivant : aussitôt périmé, jamais partagé.
@@ -412,6 +418,12 @@ final class McpServer
             ], $modern)->withCall($name, 0, true);
         }
         $text = (string) json_encode($output->data, McpProtocol::JSON_FLAGS);
+        if (strlen($text) > McpRules::MAX_RESULT_BYTES) {
+            return $this->result($id, $method, [
+                'content' => [['type' => 'text', 'text' => 'Result too large: use a lower limit or more filters.']],
+                'isError' => true,
+            ], $modern)->withCall($name, 0, true);
+        }
 
         return $this->result($id, $method, [
             // « a tool that returns structured content SHOULD also return the serialized JSON in a

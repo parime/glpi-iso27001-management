@@ -23,7 +23,9 @@ use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Delegation;
+use GlpiPlugin\Grcmanager\IsmsCommunication;
 use GlpiPlugin\Grcmanager\IsmsRequirement;
+use GlpiPlugin\Grcmanager\IsmsScope;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\OfficialContact;
 use GlpiPlugin\Grcmanager\PersonnelCompliance;
@@ -71,13 +73,18 @@ final class IsmsOrganisationSection extends AbstractSection
 
     public static function todoSources(): array
     {
-        return ['obligation_review'];
+        return ['obligation_review', 'isms_communication'];
     }
 
     public static function pages(): array
     {
         return [
-            IsmsRequirement::class,
+            // Issue #1863 : repliées avec le périmètre du SMSI sous un onglet « Exigences et périmètre »
+            // (barre de 7 onglets au plus).
+            IsmsRequirement::class => [
+                'tab_group'      => IsmsScope::tabGroup(),
+                'tab_group_icon' => 'ti ti-list-check',
+            ],
             // Issue #612 : matrice des responsabilités du SMSI (article 5.3, mesure A.5.3).
             // Issue #1415 : repliée avec son approbation sous un onglet « Responsabilités » (barre de 7
             // onglets au plus).
@@ -85,11 +92,25 @@ final class IsmsOrganisationSection extends AbstractSection
                 'tab_group'      => ResponsibilityVersion::tabGroup(),
                 'tab_group_icon' => 'ti ti-users-group',
             ],
-            // Issue #618 : décisions prises par un suppléant pendant l'absence du titulaire.
-            Delegation::class,
+            // Issue #618 : décisions prises par un suppléant pendant l'absence du titulaire. Repliées avec
+            // les responsabilités : la barre garde 7 onglets, page principale comprise, même avec le
+            // centre de confiance et les alertes internes.
+            Delegation::class => [
+                'tab_group'      => ResponsibilityVersion::tabGroup(),
+                'tab_group_icon' => 'ti ti-users-group',
+            ],
             // Issue #771 : registre des contacts officiels (A.5.5, A.5.6).
-            OfficialContact::class,
-            ComplianceObligation::class,
+            // Issue #1866 : repliés avec le plan de communication (IsmsCommunicationFeature).
+            OfficialContact::class => [
+                'tab_group'      => IsmsCommunication::tabGroup(),
+                'tab_group_icon' => IsmsCommunication::getIcon(),
+            ],
+            // Exigences à respecter, elles aussi : dans l'onglet « Exigences et périmètre », à leur place dans la
+            // liste (la page de confiance se place après elles).
+            ComplianceObligation::class => [
+                'tab_group'      => IsmsScope::tabGroup(),
+                'tab_group_icon' => 'ti ti-list-check',
+            ],
         ];
     }
 }

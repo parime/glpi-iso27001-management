@@ -267,6 +267,8 @@ final class SecuredDashboardCards
             FrameworkSelection::MSS, FrameworkSelection::ETSI_319401, FrameworkSelection::SCF,
             FrameworkSelection::NIS2_2690, FrameworkSelection::ISO27017, FrameworkSelection::ISO27018,
             FrameworkSelection::ISO20000,
+            FrameworkSelection::SECNUMCLOUD,
+            FrameworkSelection::ISO23894,
         ],
     ];
 

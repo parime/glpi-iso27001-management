@@ -20,6 +20,8 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Mapping;
 
 use GlpiPlugin\Grcmanager\CustomFramework;
+use GlpiPlugin\Grcmanager\Services\C5\C5CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Care\CareCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\AiActCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\AnssiHygieneCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
@@ -30,10 +32,12 @@ use GlpiPlugin\Grcmanager\Services\Control\DoraCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Etsi319401CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Services\Cra\CraCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Red\RedCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\HdsCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso20000CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso22301CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27090CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\Iso23894CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27017CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27018CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Iso27701CatalogDefaults;
@@ -44,7 +48,16 @@ use GlpiPlugin\Grcmanager\Services\Control\Nis2ImplementingCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\NistCsfCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\PciDssCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\ScfCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Control\Soc2CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443CatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Ens\EnsCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Catalog;
+use GlpiPlugin\Grcmanager\Services\Tisax\TisaxCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\Risk\Iso27036Catalog;
+use GlpiPlugin\Grcmanager\Services\Incident\Iso27035Catalog;
+use GlpiPlugin\Grcmanager\Services\CyberEssentials\CeCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\UsFederal\CmmcCatalog;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -77,15 +90,39 @@ final class FrameworkCodes
         FrameworkSelection::SOC2         => [Soc2CatalogDefaults::class, 'CRITERIA'],
         FrameworkSelection::AI_ACT       => [AiActCatalogDefaults::class, 'ARTICLES'],
         FrameworkSelection::HDS          => [HdsCatalogDefaults::class, 'REQUIREMENTS'],
+        // Issue #1883 : prérequis et objectifs du programme CaRE.
+        FrameworkSelection::CARE         => [CareCatalogDefaults::class, 'OBJECTIVES'],
         FrameworkSelection::ETSI_319401  => [Etsi319401CatalogDefaults::class, 'REQUIREMENTS'],
         FrameworkSelection::SCF          => [ScfCatalogDefaults::class, 'DOMAINS'],
         FrameworkSelection::NIS2_2690    => [Nis2ImplementingCatalogDefaults::class, 'REQUIREMENTS'],
         FrameworkSelection::ISO27017     => [Iso27017CatalogDefaults::class, 'OBJECTIVES'],
         FrameworkSelection::ISO27018     => [Iso27018CatalogDefaults::class, 'OBJECTIVES'],
+        // Issue #1870 : questions du VDA ISA (données dans resources/tisax-isa.json).
+        FrameworkSelection::TISAX        => [TisaxCatalogDefaults::class, 'questions'],
+        // Issue #1877 : points ISO/IEC 27035 (données dans resources/iso27035.json).
+        FrameworkSelection::ISO27035     => [Iso27035Catalog::class, 'requirements'],
         // Issue #1809 : exigences de l'Annexe I du Cyber Resilience Act.
         FrameworkSelection::CRA          => [CraCatalogDefaults::class, 'REQUIREMENTS'],
+        // Issue #1879 : exigences des normes EN 18031 (resources/en18031.json).
+        FrameworkSelection::EN18031      => [RedCatalog::class, 'requirements'],
         // Issue #1810 : catalogue lu par une méthode (données dans resources/iso20000-1.json).
         FrameworkSelection::ISO20000     => [Iso20000CatalogDefaults::class, 'requirements'],
+        // Issue #1871 : deux volets de l'IEC 62443 (données dans resources/iec-62443.json).
+        FrameworkSelection::IEC62443     => [Iec62443CatalogDefaults::class, 'requirements'],
+        // Issue #1872 : critères BSI C5 (données dans resources/bsi-c5-2026.json).
+        FrameworkSelection::BSI_C5       => [C5CatalogDefaults::class, 'criteria'],
+        // Issue #1874 : mesures de l'Annexe II de l'ENS (données dans resources/ens-rd311-2022.json).
+        FrameworkSelection::ENS_ES       => [EnsCatalogDefaults::class, 'measures'],
+        // Issue #1882 : articles et règles de l'II 901 (données dans resources/ii901.json).
+        FrameworkSelection::II901        => [Ii901Catalog::class, 'rules'],
+        // Issue #1876 : points ISO/IEC 27036-2 (données dans resources/iso27036.json).
+        FrameworkSelection::ISO27036     => [Iso27036Catalog::class, 'requirements'],
+        // Issue #1878 : articles d'ISO/IEC 23894.
+        FrameworkSelection::ISO23894     => [Iso23894CatalogDefaults::class, 'OBJECTIVES'],
+        // Issue #1884 : repères de ce plugin, le texte du NCSC ne numérote pas ses exigences.
+        FrameworkSelection::CYBER_ESSENTIALS => [CeCatalogDefaults::class, 'REQUIREMENTS'],
+        // Issue #1885 : exigences du niveau 2 du CMMC (numéros seulement).
+        FrameworkSelection::CMMC         => [CmmcCatalog::class, 'REQUIREMENTS'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */
@@ -153,6 +190,13 @@ final class FrameworkCodes
         }
         if ($key === FrameworkSelection::MSS) {
             return self::mssMeasures();
+        }
+        if ($key === FrameworkSelection::SECNUMCLOUD) {
+            // Issue #1813 : codes des deux perspectives (prestataire et client).
+            return array_map(
+                static fn (array $entry): string => self::title($entry),
+                SecNumCloudCatalogDefaults::allEntries()
+            );
         }
         if (!isset(self::CATALOGS[$key])) {
             return null;
