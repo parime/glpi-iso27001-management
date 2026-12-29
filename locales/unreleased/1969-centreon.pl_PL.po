@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Reads your network monitoring system (NMS: Zabbix, ManageEngine OpManager, LibreNMS, Paessler PRTG or Centreon), in read only: hosts, problems and, with Zabbix, availability of the services. Hosts are matched with the computers and network devices of GLPI to show the assets that nobody monitors, the measured availability compared with the recovery time objectives of the business processes, and the saturations of disk, memory or processor."
+msgstr "Odczytuje system monitorowania sieci (NMS: Zabbix, ManageEngine OpManager, LibreNMS, Paessler PRTG lub Centreon) w trybie tylko do odczytu: hosty, problemy oraz, w przypadku Zabbix, dostępność usług. Hosty są dopasowywane do komputerów i urządzeń sieciowych GLPI, aby pokazać zasoby, których nikt nie monitoruje, zmierzoną dostępność w porównaniu z docelowym czasem odtworzenia (RTO) procesów biznesowych oraz nasycenie dysku, pamięci lub procesora."
+
+msgid "How to prepare Centreon:"
+msgstr "Jak przygotować Centreon:"
+
+msgid "Address of the Centreon server"
+msgstr "Adres serwera Centreon"
+
+msgid "Enter the address of the Centreon server and an API token first."
+msgstr "Najpierw wprowadź adres serwera Centreon i token API."
+
+msgid "The Centreon server has an internal address, refused by default: allow internal addresses in the plugin configuration page (Outgoing connections)."
+msgstr "Serwer Centreon ma adres wewnętrzny, domyślnie odrzucany: zezwól na adresy wewnętrzne na stronie konfiguracji wtyczki (Połączenia wychodzące)."
+
+msgid "The Centreon server could not be reached: check the address, the network access or the GLPI proxy."
+msgstr "Nie udało się połączyć z serwerem Centreon: sprawdź adres, dostęp do sieci lub proxy GLPI."
+
+msgid "Refused: the connector only reads from Centreon."
+msgstr "Odrzucono: łącznik tylko odczytuje dane z Centreon."
+
+msgid "Centreon returned an unexpected answer."
+msgstr "Centreon zwrócił nieoczekiwaną odpowiedź."
+
+msgid "Configuration > Users > Contacts/Users: create a dedicated user, not an administrator, and allow it to call the Realtime API only."
+msgstr "Configuration > Users > Contacts/Users: utwórz osobnego użytkownika, który nie jest administratorem, i zezwól mu tylko na wywoływanie Realtime API."
+
+msgid "Administration > ACL: put this user in an access group limited to the hosts and services to monitor, with no action allowed; without an access group, nothing is read."
+msgstr "Administration > ACL: dodaj tego użytkownika do grupy dostępu ograniczonej do monitorowanych hostów i usług, bez żadnej dozwolonej akcji; bez grupy dostępu nic nie zostanie odczytane."
+
+msgid "Administration > Authentication Tokens: create a token of type API for this user, note its expiry date, then copy it here with the address of the Centreon server."
+msgstr "Administration > Authentication Tokens: utwórz token typu API dla tego użytkownika, zanotuj datę jego wygaśnięcia, a następnie skopiuj go tutaj razem z adresem serwera Centreon."
+
+msgid "Only the version, the hosts, the confirmed problems and the host downtimes are read; Centreon provides no service level (SLA) through these calls."
+msgstr "Odczytywane są tylko wersja, hosty, potwierdzone problemy i okresy konserwacji hostów; Centreon nie udostępnia przez te wywołania poziomów usług (SLA)."
+
+msgid "Centreon refused the API token: check that it is valid, enabled, not expired, and that its user is active."
+msgstr "Centreon odrzucił token API: sprawdź, czy jest ważny, włączony i nie wygasł oraz czy jego użytkownik jest aktywny."
+
+msgid "Centreon refused access: allow the user of the token to call the Realtime API (user form)."
+msgstr "Centreon odmówił dostępu: zezwól użytkownikowi tokenu na wywoływanie Realtime API (formularz użytkownika)."
+
+msgid "Centreon refused the request: check the address and its path (/centreon by default)."
+msgstr "Centreon odrzucił żądanie: sprawdź adres i jego ścieżkę (domyślnie /centreon)."
+
+msgid "In maintenance"
+msgstr "W trakcie konserwacji"
+
+#, php-format
+msgid "In maintenance until %s"
+msgstr "W trakcie konserwacji do %s"
+
+#, php-format
+msgid "Maintenance planned from %1$s to %2$s"
+msgstr "Konserwacja zaplanowana od %1$s do %2$s"

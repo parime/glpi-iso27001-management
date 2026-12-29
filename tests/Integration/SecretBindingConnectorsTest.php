@@ -114,6 +114,7 @@ final class SecretBindingConnectorsTest extends GrcmanagerIntegrationTestCase
             'opmanager'  => ['opmanager_api_key', 'opmanager_url', $nms('opmanager'), self::A, self::B],
             'librenms'   => ['librenms_api_token', 'librenms_url', $nms('librenms'), self::A, self::B],
             'prtg'       => ['prtg_api_key', 'prtg_url', $nms('prtg'), self::A, self::B],
+            'centreon'   => ['centreon_api_token', 'centreon_url', $nms('centreon'), self::A, self::B],
             'veeam'      => ['veeam_password', 'veeam_url', static fn (string $url, string $secret): array
                 => VeeamConfig::save($url, 'lecteur', $secret, '', false), self::A . ':9419', self::B . ':9419'],
             'kuma'       => ['uptimekuma_api_key', 'uptimekuma_url', static fn (string $url, string $secret): array

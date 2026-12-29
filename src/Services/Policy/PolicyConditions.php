@@ -80,7 +80,7 @@ final class PolicyConditions
             'code_hosting'     => 'GitHub / GitLab / Forgejo',
             'sentinelone'      => 'SentinelOne',
             'log_platform'     => 'Graylog / Elastic / Splunk',
-            'monitoring'       => 'Zabbix / LibreNMS / PRTG / OpManager',
+            'monitoring'       => 'Zabbix / LibreNMS / PRTG / OpManager / Centreon',
             'uptime_kuma'      => 'Uptime Kuma',
             'mantra'           => 'Mantra',
             'virtualization'   => 'VMware vCenter / Proxmox VE',

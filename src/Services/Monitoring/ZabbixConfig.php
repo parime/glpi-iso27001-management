@@ -38,6 +38,7 @@ use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
  * clé d'API d'OpManager suit la même règle que le jeton de Zabbix.
  *
  * Issue #1284 : LibreNMS et PRTG ; leur jeton ou clé d'API suit la même règle.
+ * Issue #1969 : Centreon, même règle pour son jeton.
  */
 final class ZabbixConfig implements HasSecretDestinations
 {
@@ -64,6 +65,9 @@ final class ZabbixConfig implements HasSecretDestinations
     /** Issue #1284 : adresse du serveur PRTG et clé d'API (chiffrée, jamais réaffichée). */
     public const PRTG_URL_KEY = 'prtg_url';
     public const PRTG_KEY_KEY = 'prtg_api_key';
+    /** Issue #1969 : adresse du serveur Centreon et jeton d'API (chiffré, jamais réaffiché). */
+    public const CENTREON_URL_KEY = 'centreon_url';
+    public const CENTREON_TOKEN_KEY = 'centreon_api_token';
 
     /** Outils pris en charge : clé => nom de produit (non traduit). */
     public const TYPES = [
@@ -71,10 +75,14 @@ final class ZabbixConfig implements HasSecretDestinations
         OpManagerDriver::SOURCE => 'ManageEngine OpManager',
         LibreNmsDriver::SOURCE  => 'LibreNMS',
         PrtgDriver::SOURCE      => 'Paessler PRTG',
+        CentreonDriver::SOURCE  => 'Centreon',
     ];
 
     /** Clés à déclarer en configuration sécurisée. */
-    public const SECURED = [self::TOKEN_KEY, self::OPMANAGER_KEY_KEY, self::LIBRENMS_TOKEN_KEY, self::PRTG_KEY_KEY];
+    public const SECURED = [
+        self::TOKEN_KEY, self::OPMANAGER_KEY_KEY, self::LIBRENMS_TOKEN_KEY, self::PRTG_KEY_KEY,
+        self::CENTREON_TOKEN_KEY,
+    ];
 
     public static function secretDestinations(): array
     {
@@ -85,6 +93,7 @@ final class ZabbixConfig implements HasSecretDestinations
             self::OPMANAGER_KEY_KEY  => SecretBinding::setting(self::OPMANAGER_URL_KEY, $base),
             self::LIBRENMS_TOKEN_KEY => SecretBinding::setting(self::LIBRENMS_URL_KEY, $base),
             self::PRTG_KEY_KEY       => SecretBinding::setting(self::PRTG_URL_KEY, $base),
+            self::CENTREON_TOKEN_KEY => SecretBinding::setting(self::CENTREON_URL_KEY, $base),
         ];
     }
 
@@ -125,6 +134,9 @@ final class ZabbixConfig implements HasSecretDestinations
         }
         if (self::type() === PrtgDriver::SOURCE) {
             return self::prtgUrl() !== '' && self::hasPrtgKey();
+        }
+        if (self::type() === CentreonDriver::SOURCE) {
+            return self::centreonUrl() !== '' && self::hasCentreonToken();
         }
 
         return self::apiUrl() !== '' && self::hasToken();
@@ -192,6 +204,22 @@ final class ZabbixConfig implements HasSecretDestinations
         return (string) (self::values()[self::PRTG_KEY_KEY] ?? '') !== '';
     }
 
+    public static function centreonRawUrl(): string
+    {
+        return (string) (self::values()[self::CENTREON_URL_KEY] ?? '');
+    }
+
+    /** Issue #1969 : adresse du serveur Centreon, normalisée (vide si absente ou refusée). */
+    public static function centreonUrl(): string
+    {
+        return CentreonDriver::normalizeBaseUrl(self::centreonRawUrl(), Http::allowsPrivateNetworks()) ?? '';
+    }
+
+    public static function hasCentreonToken(): bool
+    {
+        return (string) (self::values()[self::CENTREON_TOKEN_KEY] ?? '') !== '';
+    }
+
     /**
      * @return array{scope: string, period_days: int}
      */
@@ -244,6 +272,14 @@ final class ZabbixConfig implements HasSecretDestinations
                 $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored)
             );
         }
+        if (self::type() === CentreonDriver::SOURCE) {
+            $stored = (string) (self::values()[self::CENTREON_TOKEN_KEY] ?? '');
+
+            return new CentreonDriver(
+                self::centreonUrl(),
+                $stored === '' ? '' : (string) (new GLPIKey())->decrypt($stored)
+            );
+        }
 
         return new ZabbixDriver(self::client());
     }
@@ -291,11 +327,12 @@ final class ZabbixConfig implements HasSecretDestinations
             OpManagerDriver::SOURCE => [self::OPMANAGER_URL_KEY, self::OPMANAGER_KEY_KEY],
             LibreNmsDriver::SOURCE  => [self::LIBRENMS_URL_KEY, self::LIBRENMS_TOKEN_KEY],
             PrtgDriver::SOURCE      => [self::PRTG_URL_KEY, self::PRTG_KEY_KEY],
+            CentreonDriver::SOURCE  => [self::CENTREON_URL_KEY, self::CENTREON_TOKEN_KEY],
             default                 => [self::URL_KEY, self::TOKEN_KEY],
         };
         $url = trim($url);
         $allowHttp = Http::allowsPrivateNetworks();
-        $valid = in_array($type, [OpManagerDriver::SOURCE, LibreNmsDriver::SOURCE, PrtgDriver::SOURCE], true)
+        $valid = $type !== null && $type !== ZabbixDriver::SOURCE
             ? OpManagerDriver::normalizeBaseUrl($url, $allowHttp) !== null
             : ZabbixRules::normalizeApiUrl($url, $allowHttp) !== null;
         if ($url !== '' && !$valid) {
@@ -387,6 +424,7 @@ final class ZabbixConfig implements HasSecretDestinations
             self::URL_KEY, self::TOKEN_KEY, self::ENTITY_KEY, self::ENABLED_KEY, self::SETTINGS_KEY,
             self::LAST_READ_KEY, self::TYPE_KEY, self::OPMANAGER_URL_KEY, self::OPMANAGER_KEY_KEY,
             self::LIBRENMS_URL_KEY, self::LIBRENMS_TOKEN_KEY, self::PRTG_URL_KEY, self::PRTG_KEY_KEY,
+            self::CENTREON_URL_KEY, self::CENTREON_TOKEN_KEY,
         ]);
     }
 }
