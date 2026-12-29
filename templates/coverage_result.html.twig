@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #164 : taux de couverture d'une règle, et actifs sans le document requis #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 {% set colors = {'full': 'bg-green', 'partial': 'bg-orange', 'low': 'bg-red', 'none': 'bg-secondary'} %}
 <div class="container-fluid">
    {% if coverage.total == 0 %}

@@ -1,0 +1,283 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "tab"
+msgid "Access reviews"
+msgstr "Riesami accessi"
+
+msgctxt "tab"
+msgid "Privileged accounts"
+msgstr "Account privilegiati"
+
+msgctxt "tab"
+msgid "Periodic reviews"
+msgstr "Riesami periodici"
+
+msgctxt "tab"
+msgid "File shares"
+msgstr "Condivisioni file"
+
+msgctxt "tab"
+msgid "End of life"
+msgstr "Fine vita"
+
+msgctxt "tab"
+msgid "Backups and network"
+msgstr "Backup e rete"
+
+msgctxt "tab"
+msgid "Sites and code"
+msgstr "Sedi e codice"
+
+msgctxt "tab"
+msgid "Automated checks"
+msgstr "Verifiche automatiche"
+
+msgctxt "tab"
+msgid "Public cloud"
+msgstr "Cloud pubblico"
+
+msgctxt "tab"
+msgid "Workstations"
+msgstr "Postazioni"
+
+msgctxt "tab"
+msgid "Logging"
+msgstr "Log"
+
+msgctxt "tab"
+msgid "Exposed services"
+msgstr "Servizi esposti"
+
+msgctxt "tab"
+msgid "Server management"
+msgstr "Gestione dei server"
+
+msgctxt "tab"
+msgid "Mail and domains"
+msgstr "Posta e domini"
+
+msgctxt "tab"
+msgid "Programme"
+msgstr "Programma"
+
+msgctxt "tab"
+msgid "Past findings"
+msgstr "Rilievi precedenti"
+
+msgctxt "tab"
+msgid "Certification plan"
+msgstr "Piano di certificazione"
+
+msgctxt "tab"
+msgid "Evidence pack"
+msgstr "Fascicolo"
+
+msgctxt "tab"
+msgid "Coverage"
+msgstr "Copertura"
+
+msgctxt "tab"
+msgid "Business impact"
+msgstr "Impatto (BIA)"
+
+msgctxt "tab"
+msgid "Scenarios"
+msgstr "Scenari"
+
+msgctxt "tab"
+msgid "Continuity plans"
+msgstr "Piani di continuità"
+
+msgctxt "tab"
+msgid "Exercises"
+msgstr "Esercitazioni"
+
+msgctxt "tab"
+msgid "Recovery tests"
+msgstr "Test di ripristino"
+
+msgctxt "tab"
+msgid "Communication"
+msgstr "Comunicazione"
+
+msgctxt "tab"
+msgid "Maturity score"
+msgstr "Punteggio di maturità"
+
+msgctxt "tab"
+msgid "Maturity by control"
+msgstr "Maturità per misura"
+
+msgctxt "tab"
+msgid "Calendar"
+msgstr "Calendario"
+
+msgctxt "tab"
+msgid "Consistency"
+msgstr "Coerenza"
+
+msgctxt "tab"
+msgid "Certification"
+msgstr "Certificazione"
+
+msgctxt "tab"
+msgid "NIS2 path"
+msgstr "Percorso NIS2"
+
+msgctxt "tab"
+msgid "Energy uses"
+msgstr "Usi dell'energia"
+
+msgctxt "tab"
+msgid "Performance indicators"
+msgstr "Indicatori di prestazione"
+
+msgctxt "tab"
+msgid "Consumption readings"
+msgstr "Letture dei consumi"
+
+msgctxt "tab"
+msgid "Action plans"
+msgstr "Piani d'azione"
+
+msgctxt "tab"
+msgid "Emergency preparedness"
+msgstr "Preparazione alle emergenze"
+
+msgctxt "tab"
+msgid "Context"
+msgstr "Contesto"
+
+msgctxt "tab"
+msgid "Staff compliance"
+msgstr "Conformità del personale"
+
+msgctxt "tab"
+msgid "Phishing tests"
+msgstr "Test di phishing"
+
+msgctxt "tab"
+msgid "Data leaks"
+msgstr "Fughe di dati"
+
+msgctxt "tab"
+msgid "Policies"
+msgstr "Politiche"
+
+msgctxt "tab"
+msgid "Templates"
+msgstr "Modelli"
+
+msgctxt "tab"
+msgid "Control coverage"
+msgstr "Copertura dei controlli"
+
+msgctxt "tab"
+msgid "Questionnaires"
+msgstr "Questionari"
+
+msgctxt "tab"
+msgid "Processing"
+msgstr "Trattamenti"
+
+msgctxt "tab"
+msgid "Rights requests"
+msgstr "Richieste di diritti"
+
+msgctxt "tab"
+msgid "Retention"
+msgstr "Conservazione"
+
+msgctxt "tab"
+msgid "Breaches"
+msgstr "Violazioni"
+
+msgctxt "tab"
+msgid "Transfers"
+msgstr "Trasferimenti"
+
+msgctxt "tab"
+msgid "Sub-processors"
+msgstr "Sub-responsabili"
+
+msgctxt "tab"
+msgid "Data disclosures"
+msgstr "Dati comunicati"
+
+msgctxt "tab"
+msgid "Measuring equipment"
+msgstr "Strumenti di misura"
+
+msgctxt "tab"
+msgid "Customer satisfaction"
+msgstr "Soddisfazione cliente"
+
+msgctxt "tab"
+msgid "Design"
+msgstr "Progettazione"
+
+msgctxt "tab"
+msgid "Entrusted property"
+msgstr "Beni affidati"
+
+msgctxt "tab"
+msgid "Nonconforming outputs"
+msgstr "Output non conformi"
+
+msgctxt "tab"
+msgid "Supplier quality"
+msgstr "Qualità dei fornitori"
+
+msgctxt "tab"
+msgid "Frameworks"
+msgstr "Framework"
+
+msgctxt "tab"
+msgid "Industries"
+msgstr "Settori"
+
+msgctxt "tab"
+msgid "Artificial intelligence"
+msgstr "Intelligenza artificiale"
+
+msgctxt "tab"
+msgid "PCI DSS analyses"
+msgstr "Analisi PCI DSS"
+
+msgctxt "tab"
+msgid "IT map"
+msgstr "Mappa del SI"
+
+msgctxt "tab"
+msgid "Indicators"
+msgstr "Indicatori"
+
+msgctxt "tab"
+msgid "Committee report"
+msgstr "Rapporto al comitato"
+
+msgctxt "tab"
+msgid "Risk heatmap"
+msgstr "Mappa di calore"
+
+msgctxt "tab"
+msgid "Risk catalog"
+msgstr "Rischi tipici"
+
+msgctxt "tab"
+msgid "Risk appetite"
+msgstr "Propensione al rischio"
+
+msgctxt "tab"
+msgid "Audit log"
+msgstr "Registro di audit"
+
+msgctxt "tab"
+msgid "Questionnaire templates"
+msgstr "Modelli di questionario"
+
+msgctxt "tab"
+msgid "Reports"
+msgstr "Segnalazioni"

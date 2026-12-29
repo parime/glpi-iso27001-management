@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Attestation follow-up saved."
+msgstr "Suivi de l'attestation enregistré."
+
+msgid "Nothing was saved: enter valid dates that are not in the future."
+msgstr "Rien n'a été enregistré : saisissez des dates valides, qui ne sont pas dans le futur."
+
+msgid "Nothing was saved: the campaign must open before it closes, on days that exist every year."
+msgstr "Rien n'a été enregistré : la campagne doit s'ouvrir avant de se terminer, à des jours qui existent chaque année."
+
+#, php-format
+msgid "Architecture types saved; %d requirement record(s) created."
+msgstr "Types d'architecture enregistrés ; %d fiche(s) d'exigence créée(s)."
+
+msgid "What Swift expects from the banks and companies connected to its network, and the yearly attestation to send."
+msgstr "Ce que Swift attend des banques et des entreprises reliées à son réseau, et l'attestation à envoyer chaque année."
+
+msgid "Follows the security requirements that Swift sets for its users (CSCF) and reminds you of the attestation to send every year."
+msgstr "Suit les exigences de sécurité que Swift fixe à ses utilisateurs (CSCF) et vous rappelle l'attestation à envoyer chaque année."
+
+msgid "Open your copy of the CSCF from the Swift website: this page only shows its identifiers. Check which requirements are mandatory or advisory, then confirm it. Mark the requirements that your architecture type leaves out as not applicable and say why, then choose a status for the others. Once the attestation is sent on the Swift portal, note its date here."
+msgstr "Ouvrez votre exemplaire du CSCF, depuis le site de Swift : cette page n'en montre que les identifiants. Vérifiez quelles exigences sont obligatoires ou recommandées, puis confirmez-le. Marquez comme non applicables les exigences que votre type d'architecture écarte, en disant pourquoi, puis choisissez l'état des autres. Une fois l'attestation envoyée sur le portail de Swift, notez sa date ici."
+
+msgid "Swift CSCF: implementation rate (%)"
+msgstr "Swift CSCF : taux de mise en œuvre (%)"
+
+msgid "Swift attestation to send"
+msgstr "Attestation Swift à envoyer"
+
+msgid "Banks and companies connected to Swift: a register with one record per requirement for the GLPI entities chosen below, and the reminder of the yearly attestation. Disabled by default."
+msgstr "Banques et entreprises reliées à Swift : un registre avec une fiche par exigence pour les entités GLPI choisies plus bas, et le rappel de l'attestation annuelle. Désactivé par défaut."
+
+msgid "Swift CSCF requirement"
+msgid_plural "Swift CSCF requirements"
+msgstr[0] "Exigence Swift CSCF"
+msgstr[1] "Exigences Swift CSCF"
+
+msgid "A1: communication interface on your side"
+msgstr "A1 : interface de communication chez vous"
+
+msgid "A2: messaging interface only"
+msgstr "A2 : interface de messagerie seulement"
+
+msgid "A3: Swift connector"
+msgstr "A3 : connecteur Swift"
+
+msgid "A4: customer connector"
+msgstr "A4 : connecteur client"
+
+msgid "B: no Swift component on your side"
+msgstr "B : aucun composant Swift chez vous"
+
+msgid "Advisory"
+msgstr "Recommandée"
+
+msgid "Mandatory or advisory"
+msgstr "Obligatoire ou recommandée"
+
+msgid "Swift CSCF: status of the requirements"
+msgstr "Swift CSCF : état des exigences"
+
+#, php-format
+msgid "General case (%s)"
+msgstr "Cas général (%s)"
+
+msgid "Attestation sent"
+msgstr "Attestation envoyée"
+
+msgid "Attestation to send"
+msgstr "Attestation à envoyer"
+
+msgid "No attestation recorded"
+msgstr "Aucune attestation enregistrée"
+
+#, php-format
+msgid "Yearly attestation: %d campaign"
+msgstr "Attestation annuelle : campagne %d"
+
+#, php-format
+msgid "Campaign from %1$s to %2$s."
+msgstr "Campagne du %1$s au %2$s."
+
+#, php-format
+msgid "The next one opens on %s."
+msgstr "La prochaine s'ouvre le %s."
+
+#, php-format
+msgid "Days left: %d."
+msgstr "Jours restants : %d."
+
+msgid "If it was sent, note its date below; otherwise contact Swift."
+msgstr "Si elle a été envoyée, notez sa date ci-dessous ; sinon, contactez Swift."
+
+msgid "Swift asks for an independent assessment to support the attestation: plan it early."
+msgstr "Swift demande une évaluation indépendante à l'appui de l'attestation : prévoyez-la tôt."
+
+msgid "Reminded in My GRC space as soon as the campaign opens."
+msgstr "Prévenu dans Mon espace GRC dès l'ouverture de la campagne."
+
+msgid "Last independent assessment"
+msgstr "Dernière évaluation indépendante"
+
+msgid "Last attestation sent"
+msgstr "Dernière attestation envoyée"
+
+msgid "Sent by you on the Swift portal (KYC-SA): the plugin sends nothing."
+msgstr "Envoyée par vous sur le portail de Swift (KYC-SA) : le plugin n'envoie rien."
+
+msgid "Save the follow-up"
+msgstr "Enregistrer le suivi"
+
+msgid "Open the Swift register"
+msgstr "Ouvrir le registre Swift"
+
+#, php-format
+msgid "Swift reserves the full text of its Customer Security Controls Framework (CSCF) for its users. This page only repeats the identifiers of version %s, taken from public sources; check them against your copy. The wording and the mappings are made by this project, which is not affiliated with Swift."
+msgstr "Swift réserve à ses utilisateurs le texte complet de son Customer Security Controls Framework (CSCF). Cette page n'en reprend que les identifiants de la version %s, relevés dans des sources publiques ; vérifiez-les sur votre exemplaire. Les libellés et les correspondances sont écrits par ce projet, qui n'est pas affilié à Swift."
+
+msgid "Swift website"
+msgstr "Site de Swift"
+
+msgid "Import your own detailed list"
+msgstr "Importer votre propre liste détaillée"
+
+msgid "Swift CSCF: entities to follow"
+msgstr "Swift CSCF : entités à suivre"
+
+msgid "Choose the architecture type of each entity to follow. Its register is created right away; sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered."
+msgstr "Choisissez le type d'architecture de chaque entité à suivre. Son registre est créé aussitôt ; une sous-entité sans choix suit sa parente. Changer ou retirer un choix n'efface jamais ce qui a été saisi."
+
+msgid "If several types match, keep the most complete one: A1 is the most complete, B the simplest."
+msgstr "Si plusieurs types conviennent, gardez le plus complet : A1 est le plus complet, B le plus simple."
+
+msgid "Only the Swift document says which requirements apply to each architecture type, and this plugin could not read it. It therefore keeps them all: open the ones your type leaves out, choose Not applicable and say why."
+msgstr "Seul le document de Swift dit quelles exigences s'appliquent à chaque type d'architecture, et ce plugin n'a pas pu le lire. Il les garde donc toutes : ouvrez celles que votre type écarte, choisissez Non applicable et dites pourquoi."
+
+msgid "Yearly attestation campaign"
+msgstr "Campagne d'attestation annuelle"
+
+msgid "From 1 July to 31 December by default. Change the dates if Swift announces others."
+msgstr "Du 1er juillet au 31 décembre par défaut. Changez ces dates si Swift en annonce d'autres."
+
+msgid "Opening day"
+msgstr "Jour d'ouverture"
+
+msgid "Closing day"
+msgstr "Jour de clôture"
+
+msgid "Swift CSCF: security of the users of the Swift network"
+msgstr "Swift CSCF : sécurité des utilisateurs du réseau Swift"
+
+msgid "Swift CSCF register"
+msgstr "Registre Swift CSCF"
+
+msgid "No entity has a Swift register yet. In the plugin configuration, choose the architecture type of the entities to follow: their register is then created."
+msgstr "Aucune entité n'a encore de registre Swift. Dans la configuration du plugin, choisissez le type d'architecture des entités à suivre : leur registre est alors créé."
+
+msgid "This entity is no longer followed for Swift. The record is kept in case it is chosen again."
+msgstr "Cette entité n'est plus suivie pour Swift. La fiche est gardée au cas où elle serait de nouveau choisie."
+
+msgid "Some requirements change with the architecture type: correct it here if your copy of the CSCF says otherwise. The classification then has to be checked again."
+msgstr "Certaines exigences changent selon le type d'architecture : corrigez ici si votre exemplaire du CSCF dit autre chose. Le classement est alors à vérifier de nouveau."
+
+msgid "Back to the Swift register"
+msgstr "Retour au registre Swift"
+
+msgid "Classification noted as checked against the Swift document."
+msgstr "Classement noté comme vérifié sur le document Swift."
+
+msgid "The classification has changed since this page was opened: read it again, then confirm."
+msgstr "Le classement a changé depuis l'ouverture de cette page : relisez-le, puis confirmez."
+
+#, php-format
+msgid "Mandatory or advisory: checked against the Swift document by %1$s on %2$s."
+msgstr "Classement obligatoire ou recommandé vérifié sur le document Swift par %1$s le %2$s."
+
+msgid "Mandatory or advisory: pieced together by this project from public sources, not checked against the Swift document. Check it in your Swift account before your attestation."
+msgstr "Classement obligatoire ou recommandé reconstitué par ce projet à partir de sources publiques, non contrôlé sur le document de Swift. Vérifiez-le dans votre espace Swift avant votre attestation."
+
+msgid "Origin of the classification"
+msgstr "Origine du classement"
+
+msgid "Classification checked against the Swift document"
+msgstr "Classement vérifié sur le document Swift"

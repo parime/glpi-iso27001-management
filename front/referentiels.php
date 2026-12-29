@@ -651,6 +651,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1884 : exigences Cyber Essentials et registre par entité.
     'ce'              => $isEnabled(FrameworkSelection::CYBER_ESSENTIALS)
         ? \GlpiPlugin\Grcmanager\CeRequirement::referentialCard() : null,
+    // Issue #1886 : mesures Swift CSCF et registre par entité.
+    'swift'           => $isEnabled(FrameworkSelection::SWIFT_CSCF)
+        ? \GlpiPlugin\Grcmanager\SwiftRequirement::referentialCard() : null,
     // Issue #1809 : Cyber Resilience Act, échéances, exigences de l'Annexe I et registre des produits.
     'cra'             => $isEnabled(FrameworkSelection::CRA)
         ? \GlpiPlugin\Grcmanager\CraProduct::referentialCard() : null,

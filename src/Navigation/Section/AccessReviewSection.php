@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\AssetSecurity;
 use GlpiPlugin\Grcmanager\MfaCoverage;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\PeriodicReview;
+use GlpiPlugin\Grcmanager\PrivilegedVault;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\ShareAccess;
 
@@ -97,6 +98,19 @@ final class AccessReviewSection extends AbstractSection
             // Issue #835, rangé ici par #1047 : audit de sécurité de l'Active Directory et d'Entra ID
             // (rapports PingCastle, chemins d'attaque), qui porte sur les comptes et leurs droits.
             AdSecurityAudit::class => ['from' => AssetSecurity::class],
+        ];
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            AccessReview::class    => _x('tab', 'Access reviews', 'grcmanager'),
+            MfaCoverage::class     => 'MFA',
+            PrivilegedVault::class => _x('tab', 'Privileged accounts', 'grcmanager'),
+            PeriodicReview::class  => _x('tab', 'Periodic reviews', 'grcmanager'),
+            ShareAccess::class     => _x('tab', 'File shares', 'grcmanager'),
+            AdSecurityAudit::class => 'Active Directory',
         ];
     }
 }

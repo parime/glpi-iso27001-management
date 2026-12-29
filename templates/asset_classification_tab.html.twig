@@ -54,7 +54,7 @@
          <span class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-shield-check me-1"></i>{{ __('Not reachable from the Internet', 'grcmanager') }}</span>
       {% endif %}
       {% if context.exposure == '' and context.flows > 0 %}
-         <span class="small text-muted ms-1">{{ _n('(%d Internet publication flow in the network flow matrix)', '(%d Internet publication flows in the network flow matrix)', context.flows, 'grcmanager')|format(context.flows) }}{% if flows_url %} <a href="{{ flows_url }}"><i class="ti ti-external-link"></i></a>{% endif %}</span>
+         <span class="small text-muted ms-1">{{ _n('(%d Internet publication flow in the network flow matrix)', '(%d Internet publication flows in the network flow matrix)', context.flows, 'grcmanager')|format(context.flows) }}{% if flows_url %} <a href="{{ flows_url }}" aria-label="{{ __('Network flow matrix', 'grcmanager') }}"><i class="ti ti-external-link" aria-hidden="true"></i></a>{% endif %}</span>
       {% endif %}
    </p>
 

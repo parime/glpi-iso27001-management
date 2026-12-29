@@ -221,7 +221,7 @@ class SupplierReport extends CommonGLPI
     private static function visibleSupplier(int $suppliersId): ?Supplier
     {
         $supplier = new Supplier();
-        if ($suppliersId <= 0 || !$supplier->getFromDB($suppliersId) || !$supplier->canViewItem()) {
+        if ($suppliersId <= 0 || !$supplier->can($suppliersId, READ)) {
             return null;
         }
         if (!empty($supplier->fields['is_deleted'])) {
@@ -738,8 +738,9 @@ class SupplierReport extends CommonGLPI
                 'name'           => (string) $row['name'],
                 'description'    => (string) $row['description'],
                 'contact'        => (string) $row['contact'],
-                'supplier'       => (string) \Dropdown::getDropdownName('glpi_suppliers', $suppliersId),
-                'supplier_url'   => Supplier::getFormURLWithID($suppliersId),
+                'supplier'       => FormPreset::linkName(Supplier::class, $suppliersId),
+                'supplier_url'   => FormPreset::readableId(Supplier::class, $suppliersId) > 0
+                    ? Supplier::getFormURLWithID($suppliersId) : '',
                 'entity'         => (string) \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
                 'date_text'      => (string) Html::convDateTime((string) $row['date_creation']),
                 'is_new'         => $isNew,
@@ -795,8 +796,7 @@ class SupplierReport extends CommonGLPI
             'total'               => count($all),
             'action'              => self::getSearchURL(),
             'suppliers_id'        => $suppliersId,
-            'supplier_name'       => $suppliersId > 0
-                ? (string) \Dropdown::getDropdownName('glpi_suppliers', $suppliersId) : '',
+            'supplier_name'       => FormPreset::linkName(Supplier::class, $suppliersId),
             'can_triage'          => $canTriage,
             'can_create_incident' => PluginGrcmanagerSecurityIncident::canCreate(),
             'suppliers_url'       => Supplier::getSearchURL(),

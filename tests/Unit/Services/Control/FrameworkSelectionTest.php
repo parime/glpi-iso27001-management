@@ -56,7 +56,8 @@ final class FrameworkSelectionTest extends TestCase
                 FrameworkSelection::ISO20000, FrameworkSelection::BSI_C5, FrameworkSelection::IEC62443,
                 FrameworkSelection::SECNUMCLOUD, FrameworkSelection::II901, FrameworkSelection::ISO27036,
                 FrameworkSelection::EN18031, FrameworkSelection::ISO23894, FrameworkSelection::CYBER_ESSENTIALS,
-                FrameworkSelection::NIST_80053, FrameworkSelection::CMMC],
+                FrameworkSelection::NIST_80053, FrameworkSelection::CMMC,
+                FrameworkSelection::SWIFT_CSCF],
             FrameworkSelection::decode($stored)
         );
         $this->assertSame(

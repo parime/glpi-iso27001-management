@@ -310,7 +310,10 @@ class AiSystem extends AiSystemBase
                 continue;
             }
             $input[$field] = max(0, (int) $input[$field]);
-            if ($input[$field] > 0 && !self::canSeeLinkedItem($itemtype, $input[$field])) {
+            $current = $isAdd ? 0 : (int) ($this->fields[$field] ?? 0);
+            if (self::keepsLink($itemtype, $input[$field], $current)) {
+                $input[$field] = $current;
+            } elseif ($input[$field] > 0 && !self::canSeeLinkedItem($itemtype, $input[$field])) {
                 return self::refuse(__('A linked item cannot be found.', 'grcmanager'));
             }
         }
@@ -365,9 +368,9 @@ class AiSystem extends AiSystemBase
                 'title',
                 (int) ($this->fields['plugin_grcmanager_risks_id'] ?? 0)
             ) : [],
-            'show_suppliers'  => (bool) Supplier::canView(),
-            'show_software'   => (bool) Software::canView(),
-            'show_appliances' => (bool) Appliance::canView(),
+            'show_suppliers'  => FormPreset::canChoose(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
+            'show_software'   => FormPreset::canChoose(Software::class, (int) ($this->fields['softwares_id'] ?? 0)),
+            'show_appliances' => FormPreset::canChoose(Appliance::class, (int) ($this->fields['appliances_id'] ?? 0)),
             'max_months'      => ApprovedApplicationRules::MAX_REVIEW_MONTHS,
             'summary'         => $this->isNewItem() ? null : $this->summary($today),
             'obligations'     => self::isAiActEnabled() ? self::obligations(

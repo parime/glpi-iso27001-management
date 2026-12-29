@@ -27,7 +27,7 @@ if (isset($_POST['create_risk'])) {
     // $itemtype est borne par la liste blanche des actifs liables juste avant l'instanciation.
     // nosemgrep: php.lang.security.injection.tainted-object-instantiation.tainted-object-instantiation
     $item = in_array($itemtype, \GlpiPlugin\Grcmanager\Risk::getLinkableItemtypes(), true) ? new $itemtype() : null;
-    if ($item === null || !$item->getFromDB((int) ($_POST['items_id'] ?? 0)) || !$item->canViewItem()) {
+    if ($item === null || !$item->can((int) ($_POST['items_id'] ?? 0), READ)) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
     $analysis = \GlpiPlugin\Grcmanager\ImpactAnalysis::analyze($item);

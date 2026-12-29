@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Your profile cannot read GLPI suppliers: ask someone who has this right to add this sub-processor."
+msgstr "Seu perfil não pode ler os fornecedores do GLPI: peça a alguém que tenha esse direito para adicionar este suboperador."
+
+msgid "A linked item that you cannot see is kept."
+msgstr "Um item vinculado que você não pode ver é mantido."
+
+msgid "Some linked items are not visible to you: this list may be incomplete."
+msgstr "Alguns itens vinculados não são visíveis para você: esta lista pode estar incompleta."
+
+msgid "Your profile cannot read GLPI suppliers: ask someone who has this right to add this risk."
+msgstr "Seu perfil não pode ler os fornecedores do GLPI: peça a alguém que tenha esse direito para adicionar este risco."

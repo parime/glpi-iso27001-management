@@ -329,6 +329,8 @@ class SubProcessor extends SubProcessorBase
                 'processing' => TransferAssessment::countryView((string) ($this->fields['processing_country'] ?? '')),
                 'storage'    => TransferAssessment::countryView((string) ($this->fields['storage_country'] ?? '')),
             ],
+            'show_supplier'  => FormPreset::canChoose(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
+            'supplier_name'  => FormPreset::linkName(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
             'adequacy_as_of' => Rules::ADEQUACY_AS_OF,
             'adequacy_url'   => Rules::ADEQUACY_SOURCE,
         ]);

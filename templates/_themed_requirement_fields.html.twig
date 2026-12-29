@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Suivi d'une exigence et références reliées, communs aux fiches Cyber Essentials (#1884) et Swift (#1886).
+   Variables : item, applicabilities, statuses, annex_a, related. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{{ fields.dropdownArrayField('applicability', item.fields['applicability'] ?: 'yes', applicabilities, __('Applicability', 'grcmanager')) }}
+{{ fields.dropdownArrayField('implementation_status', item.fields['implementation_status'] ?: 'not_started', statuses, __('Implementation status', 'grcmanager')) }}
+{{ fields.textareaField('justification', item.fields['justification'], __('Justification', 'grcmanager'), {
+   'full_width': true,
+   'add_field_html': hints.hint(__('Required when the requirement is not fully applicable. It appears in the exports.', 'grcmanager')),
+}) }}
+{{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {'right': 'all'}) }}
+{{ fields.dateField('due_date', item.fields['due_date'], __('Due date', 'grcmanager')) }}
+{{ fields.textareaField('comment', item.fields['comment'], __('Notes', 'grcmanager'), {
+   'full_width': true,
+   'add_field_html': hints.hint(__('Procedures, plans and evidence go in the Documents tab: they are counted as evidence in the assessment by framework.', 'grcmanager')),
+}) }}
+{% if annex_a is not empty or related is not empty %}
+   {{ fields.smallTitle(__('Related references', 'grcmanager'), 'ti ti-arrows-exchange') }}
+   {% set related_html %}
+      {% for control in annex_a %}
+         <div>{% if control.url %}<a class="text-decoration-underline" href="{{ control.url }}">{{ control.code }}</a>{% else %}{{ control.code }}{% endif %} {{ control.title }}</div>
+      {% endfor %}
+      {% for name, references in related %}<div>{{ name }}: {{ references }}</div>{% endfor %}
+   {% endset %}
+   {{ fields.htmlField('', related_html, __('Related controls', 'grcmanager'), {
+      'full_width': true,
+      'add_field_html': hints.hint(__('Indicative mapping made by this project.', 'grcmanager')),
+   }) }}
+{% endif %}

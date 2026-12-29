@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1901 : revues d'un accord de service (ServiceAgreementRecordTrait::showAgreementTab()). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('A review is the meeting held with the customer. Plan it, write the minutes, then close it; closed minutes can no longer change.', 'grcmanager') }}</p>
 {% if add_url %}
    <a href="{{ add_url }}" class="btn btn-primary mb-3"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Plan a review', 'grcmanager') }}</a>

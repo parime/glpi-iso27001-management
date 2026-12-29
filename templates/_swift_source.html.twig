@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1886 : ce qui vient de Swift et ce qui vient du projet. Variables : version, source_url, import_url. #}
+{{ __('Swift reserves the full text of its Customer Security Controls Framework (CSCF) for its users. This page only repeats the identifiers of version %s, taken from public sources; check them against your copy. The wording and the mappings are made by this project, which is not affiliated with Swift.', 'grcmanager')|format(version) }}
+<a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Swift website', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
+{% if import_url %}<a class="text-decoration-underline ms-2" href="{{ import_url }}">{{ __('Import your own detailed list', 'grcmanager') }}</a>{% endif %}

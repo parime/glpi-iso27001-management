@@ -1,0 +1,283 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "tab"
+msgid "Access reviews"
+msgstr "Przeglądy dostępów"
+
+msgctxt "tab"
+msgid "Privileged accounts"
+msgstr "Uprzywilejowane"
+
+msgctxt "tab"
+msgid "Periodic reviews"
+msgstr "Przeglądy okresowe"
+
+msgctxt "tab"
+msgid "File shares"
+msgstr "Udziały plików"
+
+msgctxt "tab"
+msgid "End of life"
+msgstr "Koniec życia"
+
+msgctxt "tab"
+msgid "Backups and network"
+msgstr "Kopie i sieć"
+
+msgctxt "tab"
+msgid "Sites and code"
+msgstr "Lokalizacje i kod"
+
+msgctxt "tab"
+msgid "Automated checks"
+msgstr "Kontrole automatyczne"
+
+msgctxt "tab"
+msgid "Public cloud"
+msgstr "Chmura publiczna"
+
+msgctxt "tab"
+msgid "Workstations"
+msgstr "Stanowiska"
+
+msgctxt "tab"
+msgid "Logging"
+msgstr "Rejestrowanie"
+
+msgctxt "tab"
+msgid "Exposed services"
+msgstr "Usługi wystawione"
+
+msgctxt "tab"
+msgid "Server management"
+msgstr "Zarządzanie serwerami"
+
+msgctxt "tab"
+msgid "Mail and domains"
+msgstr "Poczta i domeny"
+
+msgctxt "tab"
+msgid "Programme"
+msgstr "Program"
+
+msgctxt "tab"
+msgid "Past findings"
+msgstr "Dawne ustalenia"
+
+msgctxt "tab"
+msgid "Certification plan"
+msgstr "Plan certyfikacji"
+
+msgctxt "tab"
+msgid "Evidence pack"
+msgstr "Pakiet dowodów"
+
+msgctxt "tab"
+msgid "Coverage"
+msgstr "Pokrycie"
+
+msgctxt "tab"
+msgid "Business impact"
+msgstr "Wpływ na działalność"
+
+msgctxt "tab"
+msgid "Scenarios"
+msgstr "Scenariusze"
+
+msgctxt "tab"
+msgid "Continuity plans"
+msgstr "Plany ciągłości"
+
+msgctxt "tab"
+msgid "Exercises"
+msgstr "Ćwiczenia"
+
+msgctxt "tab"
+msgid "Recovery tests"
+msgstr "Testy odtwarzania"
+
+msgctxt "tab"
+msgid "Communication"
+msgstr "Komunikacja"
+
+msgctxt "tab"
+msgid "Maturity score"
+msgstr "Wynik dojrzałości"
+
+msgctxt "tab"
+msgid "Maturity by control"
+msgstr "Dojrzałość zabezpieczeń"
+
+msgctxt "tab"
+msgid "Calendar"
+msgstr "Kalendarz"
+
+msgctxt "tab"
+msgid "Consistency"
+msgstr "Spójność"
+
+msgctxt "tab"
+msgid "Certification"
+msgstr "Certyfikacja"
+
+msgctxt "tab"
+msgid "NIS2 path"
+msgstr "Ścieżka NIS2"
+
+msgctxt "tab"
+msgid "Energy uses"
+msgstr "Zastosowania energii"
+
+msgctxt "tab"
+msgid "Performance indicators"
+msgstr "Wskaźniki wydajności"
+
+msgctxt "tab"
+msgid "Consumption readings"
+msgstr "Odczyty zużycia"
+
+msgctxt "tab"
+msgid "Action plans"
+msgstr "Plany działań"
+
+msgctxt "tab"
+msgid "Emergency preparedness"
+msgstr "Gotowość na sytuacje awaryjne"
+
+msgctxt "tab"
+msgid "Context"
+msgstr "Kontekst"
+
+msgctxt "tab"
+msgid "Staff compliance"
+msgstr "Zgodność personelu"
+
+msgctxt "tab"
+msgid "Phishing tests"
+msgstr "Phishing"
+
+msgctxt "tab"
+msgid "Data leaks"
+msgstr "Wycieki danych"
+
+msgctxt "tab"
+msgid "Policies"
+msgstr "Polityki"
+
+msgctxt "tab"
+msgid "Templates"
+msgstr "Szablony"
+
+msgctxt "tab"
+msgid "Control coverage"
+msgstr "Pokrycie zabezpieczeń"
+
+msgctxt "tab"
+msgid "Questionnaires"
+msgstr "Kwestionariusze"
+
+msgctxt "tab"
+msgid "Processing"
+msgstr "Przetwarzanie"
+
+msgctxt "tab"
+msgid "Rights requests"
+msgstr "Wnioski osób"
+
+msgctxt "tab"
+msgid "Retention"
+msgstr "Przechowywanie"
+
+msgctxt "tab"
+msgid "Breaches"
+msgstr "Naruszenia"
+
+msgctxt "tab"
+msgid "Transfers"
+msgstr "Przekazania"
+
+msgctxt "tab"
+msgid "Sub-processors"
+msgstr "Podprocesorzy"
+
+msgctxt "tab"
+msgid "Data disclosures"
+msgstr "Udostępnienia"
+
+msgctxt "tab"
+msgid "Measuring equipment"
+msgstr "Sprzęt pomiarowy"
+
+msgctxt "tab"
+msgid "Customer satisfaction"
+msgstr "Zadowolenie klientów"
+
+msgctxt "tab"
+msgid "Design"
+msgstr "Projektowanie"
+
+msgctxt "tab"
+msgid "Entrusted property"
+msgstr "Powierzone mienie"
+
+msgctxt "tab"
+msgid "Nonconforming outputs"
+msgstr "Niezgodne wyniki"
+
+msgctxt "tab"
+msgid "Supplier quality"
+msgstr "Jakość dostawców"
+
+msgctxt "tab"
+msgid "Frameworks"
+msgstr "Ramy referencyjne"
+
+msgctxt "tab"
+msgid "Industries"
+msgstr "Branże"
+
+msgctxt "tab"
+msgid "Artificial intelligence"
+msgstr "AI"
+
+msgctxt "tab"
+msgid "PCI DSS analyses"
+msgstr "Analizy PCI DSS"
+
+msgctxt "tab"
+msgid "IT map"
+msgstr "Mapa IT"
+
+msgctxt "tab"
+msgid "Indicators"
+msgstr "Wskaźniki"
+
+msgctxt "tab"
+msgid "Committee report"
+msgstr "Raport dla komitetu"
+
+msgctxt "tab"
+msgid "Risk heatmap"
+msgstr "Mapa cieplna"
+
+msgctxt "tab"
+msgid "Risk catalog"
+msgstr "Typowe ryzyka"
+
+msgctxt "tab"
+msgid "Risk appetite"
+msgstr "Apetyt na ryzyko"
+
+msgctxt "tab"
+msgid "Audit log"
+msgstr "Dziennik audytu"
+
+msgctxt "tab"
+msgid "Questionnaire templates"
+msgstr "Szablony kwestionariuszy"
+
+msgctxt "tab"
+msgid "Reports"
+msgstr "Zgłoszenia"

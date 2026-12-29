@@ -270,7 +270,7 @@ class SupplierPosture extends CommonGLPI
     private static function supplier(int $suppliersId): ?Supplier
     {
         $supplier = new Supplier();
-        if ($suppliersId <= 0 || !$supplier->getFromDB($suppliersId) || !$supplier->canViewItem()) {
+        if ($suppliersId <= 0 || !$supplier->can($suppliersId, READ)) {
             return null;
         }
 

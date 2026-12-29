@@ -88,6 +88,20 @@ abstract class AbstractSection implements MenuSection
         return [];
     }
 
+    /**
+     * Issue #1949 : libellés courts des onglets de la rubrique, quand le titre d'une page est trop long
+     * pour que la barre tienne sur une ligne à 1280 px de large. Clé : la page parente ou une sous-page
+     * (clé de pages()), ou le libellé d'un onglet replié (option « tab_group »). Le titre complet reste
+     * sur la page, dans le menu et en infobulle de l'onglet. Chaînes avec le contexte « tab », pour ne
+     * pas raccourcir le même texte ailleurs. SectionTabsWidthTest vérifie la largeur dans les 7 langues.
+     *
+     * @return array<string, string>
+     */
+    public static function tabLabels(): array
+    {
+        return [];
+    }
+
     public static function todoSources(): array
     {
         return [];

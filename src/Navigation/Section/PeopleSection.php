@@ -80,4 +80,14 @@ final class PeopleSection extends AbstractSection
             BreachExposure::class => ['from' => AssetSecurity::class],
         ];
     }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            PersonnelCompliance::class => _x('tab', 'Staff compliance', 'grcmanager'),
+            PhishingCampaign::class    => _x('tab', 'Phishing tests', 'grcmanager'),
+            BreachExposure::class      => _x('tab', 'Data leaks', 'grcmanager'),
+        ];
+    }
 }

@@ -16,6 +16,7 @@
 {% extends 'generic_show_form.html.twig' %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 
 {% block form_fields %}
    {% if summary %}
@@ -41,11 +42,15 @@
          'entity': item.fields['entities_id'],
          'add_field_html': hints.hint(__('Its "SBOM and VEX" tab holds the software bill of materials and the VEX statements used as evidence.', 'grcmanager')),
       }) }}
+   {% elseif item.fields['appliances_id'] %}
+      {{ hidden.field(_n('Appliance', 'Appliances', 1)) }}
    {% endif %}
    {% if show_software %}
       {{ fields.dropdownField('Software', 'softwares_id', item.fields['softwares_id'], _n('Software', 'Software', 1), {
          'entity': item.fields['entities_id'],
       }) }}
+   {% elseif item.fields['softwares_id'] %}
+      {{ hidden.field(_n('Software', 'Software', 1)) }}
    {% endif %}
    {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Owner', 'grcmanager'), {
       'right': 'all',

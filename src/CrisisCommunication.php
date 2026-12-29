@@ -157,7 +157,7 @@ class CrisisCommunication extends CrisisCommunicationBase
             ) as $row
         ) {
             $linked = getItemForItemtype((string) $row['itemtype']);
-            if ($linked === false || !$linked->getFromDB((int) $row['items_id']) || !$linked->canViewItem()) {
+            if ($linked === false || !$linked->can((int) $row['items_id'], READ)) {
                 continue;
             }
             $names[] = (string) $linked->getName();

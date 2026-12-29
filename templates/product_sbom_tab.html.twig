@@ -172,6 +172,7 @@
                      <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Version %s not in the inventory', 'grcmanager')|format(sbom.product_version) }}</span>
                   {% endif %}
                {% endif %}
+               {% if sbom.software_hidden %}<span class="small text-muted"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Item not visible', 'grcmanager') }}</span>{% endif %}
                {% if sbom.product_purl or sbom.product_cpe %}<span class="small text-muted text-break">{{ sbom.product_purl ?: sbom.product_cpe }}</span>{% endif %}
                {% if can_link and match != 'matched' %}
                   <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-1 ms-auto">
@@ -182,7 +183,7 @@
                            {% for id, label in sbom.candidates %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
                         </select>
                      {% else %}
-                        {{ fields.dropdownField('Software', 'softwares_id', sbom.softwares_id, '', {'no_label': true, 'rand': sbom.id, 'aria_label': __('Software of the inventory', 'grcmanager')}) }}
+                        {{ fields.dropdownField('Software', 'softwares_id', sbom.software_hidden ? 0 : sbom.softwares_id, '', {'no_label': true, 'rand': sbom.id, 'aria_label': __('Software of the inventory', 'grcmanager')}) }}
                      {% endif %}
                      <button type="submit" name="link_software" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-link me-1"></i>{{ __('Link to this software', 'grcmanager') }}</button>
                   </form>

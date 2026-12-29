@@ -15,6 +15,7 @@
 {% extends 'generic_show_form.html.twig' %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 
 {% block form_fields %}
    {{ fields.textField('name', item.fields['name'], __('What happened', 'grcmanager'), {
@@ -42,15 +43,23 @@
    </div>
    {% if show_incidents %}
       {{ fields.dropdownField(incident_class, 'plugin_grcmanager_securityincidents_id', item.fields['plugin_grcmanager_securityincidents_id'], __('Security incident', 'grcmanager')) }}
+   {% elseif item.fields['plugin_grcmanager_securityincidents_id'] %}
+      {{ hidden.field(__('Security incident', 'grcmanager')) }}
    {% endif %}
    {% if show_tickets %}
       {{ fields.dropdownField('Ticket', 'tickets_id', item.fields['tickets_id'], _n('Ticket', 'Tickets', 1)) }}
+   {% elseif item.fields['tickets_id'] %}
+      {{ hidden.field(_n('Ticket', 'Tickets', 1)) }}
    {% endif %}
    {% if show_problems %}
       {{ fields.dropdownField('Problem', 'problems_id', item.fields['problems_id'], _n('Problem', 'Problems', 1)) }}
+   {% elseif item.fields['problems_id'] %}
+      {{ hidden.field(_n('Problem', 'Problems', 1)) }}
    {% endif %}
    {% if show_changes %}
       {{ fields.dropdownField('Change', 'changes_id', item.fields['changes_id'], _n('Change', 'Changes', 1)) }}
+   {% elseif item.fields['changes_id'] %}
+      {{ hidden.field(_n('Change', 'Changes', 1)) }}
    {% endif %}
 
    {{ fields.textareaField('description', item.fields['description'], __('Description'), {

@@ -8,10 +8,10 @@ l'issue [#663](https://github.com/parime/glpi-iso27001-management/issues/663).
 
 ## État de conformité
 
-GRC Manager est **partiellement conforme** au niveau **AA** du RGAA 4.1 et des WCAG 2.2.
+Le niveau **visé** est le niveau **AA** du RGAA 4.1 et des WCAG 2.2. La conformité **n'est pas
+établie** : aucun audit des 106 critères du RGAA n'a été mené, et aucun taux n'est donc annoncé.
 
-Ce classement s'appuie sur des **tests automatisés seulement**. Aucun audit manuel des
-106 critères du RGAA n'a été mené : aucun taux de conformité RGAA n'est donc annoncé. Les tests
+Ce qui suit s'appuie sur des **tests automatisés seulement**. Les tests
 automatisés ne détectent qu'une partie des défauts possibles. Une page sans violation détectée
 n'est pas forcément conforme.
 
@@ -56,6 +56,19 @@ Corrections : nom de la fiche dans l'en-tête, titres des onglets (h2 sous le ti
 frise des phases d'un incident, lien du bandeau d'échéance, dépliants « Comment est-ce calculé ? »,
 onglet « Normes ». Les défauts restants viennent du cœur de GLPI (voir plus bas).
 
+### Corrections suivantes
+
+Ces corrections datent d'après les mesures ci-dessus, qui n'ont pas été refaites sur toutes les pages :
+
+- titres de section, pastille d'entité et champs en lecture seule des fiches, sous GLPI 11 et 12 ;
+- boutons survolés, enfoncés ou atteints au clavier : au moins 4,5:1 avec les 18 palettes de GLPI
+  pour les boutons « contour » et « fantôme » employés par le plugin. Mesure faite avec les feuilles
+  de style de GLPI 11.0.13 et 12.0.2, hors d'une instance ;
+- textes de couleur (rouge, vert, orange, bleu, violet) : au moins 4,5:1, mesuré de la même façon, y
+  compris dans les onglets posés sur une fiche de GLPI ;
+- courbes de la trajectoire et des revues d'un risque décrites en texte ; en-têtes de tableau,
+  icônes et libellés complétés par un script commun (`public/js/grcmanager-a11y.js`).
+
 ### Parcours au clavier
 
 `tests/security/a11y-keyboard.py` parcourt au clavier seul (touche Tab) les écrans des cinq
@@ -67,8 +80,13 @@ l'essai avec un lecteur d'écran.
 
 ### Dans le plugin
 
-Ce sont les couples (page, règle) qui restent dans `tests/security/a11y-baseline.json` :
+Les deux derniers points sont les couples (page, règle) qui restent dans
+`tests/security/a11y-baseline.json` :
 
+- **Informations données par une infobulle** : certains badges portent leur explication dans une
+  infobulle, qu'on n'atteint qu'à la souris. Le badge lui-même a toujours un texte.
+- **Compléments posés par script** : sans JavaScript, la portée des en-têtes de tableau et le nom de
+  quelques icônes manquent.
 - **Ordre des titres sous GLPI 11** : l'en-tête des formulaires génériques (h3) et les titres de
   leurs sections viennent du cœur de GLPI 11. Sont concernés les formulaires des registres RGPD,
   des modèles de messages de crise, des scénarios, des procédures de remédiation, des campagnes de
@@ -98,6 +116,8 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
 - cases à cocher des actions de masse de 20 px, sans espace suffisant autour (WCAG 2.5.8) ;
 - nom de l'objet dans l'en-tête des fiches (pastille `status`) sous le seuil de contraste, en clair
   et en sombre : corrigé par le plugin sur ses propres fiches seulement ;
+- bouton principal plein (`btn-primary`) sous 4,5:1 avec les palettes automn, classic,
+  clockworkorange, hipster, icecream, premiumred et vintage, et au survol avec auror_dark ;
 - initiales des avatars de la chronologie des tickets sous le seuil de contraste ;
 - page « Élément introuvable » : lien « Revenir à la page précédente » bleu sur fond rouge
   (1,5:1).
@@ -108,7 +128,10 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
   clés de l'issue #663 : déclarer un incident, coter un risque, valider une mesure de la SoA,
   répondre à une demande de preuve, approuver une politique. Le parcours à la touche Tab est
   contrôlé automatiquement (voir plus haut) ; l'essai avec un lecteur d'écran réel demande une
-  personne. Il reste à faire et sera consigné dans l'issue.
+  personne. Il reste à faire, avec la [fiche des cinq parcours](ACCESSIBILITY_NVDA.md), et sera
+  consigné dans l'issue.
+- **États des boutons** (survol, appui, focus) : les scripts ci-dessous mesurent les pages au repos,
+  pointeur hors de la page. Un test unitaire contrôle les couleurs choisies par le plugin.
 - **Fiches sans exemple dans le jeu de test** : la passe des fiches existantes n'a couvert que les
   formulaires dont la liste contenait au moins une fiche.
 - **Compte limité** : la passe complète de décembre 2026 a utilisé le compte super-administrateur.

@@ -17,6 +17,7 @@
 {% extends 'generic_show_form.html.twig' %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 
 {% block form_fields %}
    {% if summary %}
@@ -89,16 +90,22 @@
       {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], _n('Supplier', 'Suppliers', 1), {
          'entity': item.fields['entities_id'],
       }) }}
+   {% elseif item.fields['suppliers_id'] %}
+      {{ hidden.field(_n('Supplier', 'Suppliers', 1)) }}
    {% endif %}
    {% if show_software %}
       {{ fields.dropdownField('Software', 'softwares_id', item.fields['softwares_id'], _n('Software', 'Software', 1), {
          'entity': item.fields['entities_id'],
       }) }}
+   {% elseif item.fields['softwares_id'] %}
+      {{ hidden.field(_n('Software', 'Software', 1)) }}
    {% endif %}
    {% if show_appliances %}
       {{ fields.dropdownField('Appliance', 'appliances_id', item.fields['appliances_id'], _n('Appliance', 'Appliances', 1), {
          'entity': item.fields['entities_id'],
       }) }}
+   {% elseif item.fields['appliances_id'] %}
+      {{ hidden.field(_n('Appliance', 'Appliances', 1)) }}
    {% endif %}
 
    <div class="col-12 mt-3 mb-2">

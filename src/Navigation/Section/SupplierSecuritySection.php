@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\DoraRegister;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\SupplierQuestionnaireTemplate;
+use GlpiPlugin\Grcmanager\SupplierReport;
 use GlpiPlugin\Grcmanager\SupplierRisk;
 
 /**
@@ -85,6 +86,15 @@ final class SupplierSecuritySection extends AbstractSection
             SupplierQuestionnaireTemplate::class,
             // Issue #540 : registre d'informations DORA (référentiel DORA activé).
             DoraRegister::class => ['from' => Control::class],
+        ];
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            SupplierQuestionnaireTemplate::class => _x('tab', 'Questionnaire templates', 'grcmanager'),
+            SupplierReport::class                => _x('tab', 'Reports', 'grcmanager'),
         ];
     }
 }

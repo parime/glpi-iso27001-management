@@ -1245,6 +1245,7 @@ final class ProductSbom extends CommonGLPI
             $sbom['date'] = Html::convDateTime((string) $sbom['date_creation']);
             $sbom['user_name'] = (int) $sbom['users_id'] > 0 ? getUserName((int) $sbom['users_id']) : '';
             $sbom['software'] = null;
+            $sbom['software_hidden'] = FormPreset::isHidden(Software::class, (int) $sbom['softwares_id']);
             $softwaresId = (int) $sbom['softwares_id'];
             $software = new Software();
             if ($softwaresId > 0 && $canSeeSoftware && $software->can($softwaresId, READ)) {

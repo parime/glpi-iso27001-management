@@ -14,6 +14,7 @@
  #}
 {# Issue #1885 : registre du NIST SP 800-53 ou du CMMC (UsFederalRegister::data()), une famille à la fois :
    synthèse, évaluation d'une mesure (?code=), puis les familles et les statuts de la famille ouverte. #}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% set token = call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') %}
 {% set nist = nist|default(null) %}
@@ -80,7 +81,11 @@
                <label class="form-label" for="grc-us-comment">{{ __('Justification or notes', 'grcmanager') }}</label>
                <textarea class="form-control" id="grc-us-comment" name="comment" rows="4" maxlength="5000" aria-describedby="grc-us-cui">{{ selected.comment }}</textarea>
             </div>
+            {% if selected.can_document %}
             {{ fields.dropdownField('Document', 'documents_id', selected.documents_id, __('Evidence', 'grcmanager'), {'is_horizontal': false, 'full_width': true, 'rand': 'grcusfederal', 'aria_label': __('Evidence', 'grcmanager')}) }}
+            {% elseif selected.has_document %}
+            {{ hidden.field(__('Evidence', 'grcmanager'), {'is_horizontal': false, 'full_width': true}) }}
+            {% endif %}
          </div>
          <div class="card-footer">
             <button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save the assessment', 'grcmanager') }}</button>

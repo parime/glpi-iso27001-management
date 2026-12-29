@@ -78,8 +78,7 @@ final class Iso27036Relationship extends CommonGLPI
     {
         $supplier = new Supplier();
 
-        return $suppliersId > 0 && $supplier->getFromDB($suppliersId) && (bool) $supplier->canViewItem()
-            ? $supplier : null;
+        return $suppliersId > 0 && $supplier->can($suppliersId, READ) ? $supplier : null;
     }
 
     private static function canManage(Supplier $supplier): bool

@@ -104,6 +104,10 @@ final class StandardAssessment
         $previous = $DB->request(['FROM' => StandardAssessmentTables::TABLE, 'WHERE' => $key])->current();
         $before = (int) ($previous['documents_id'] ?? 0);
         $documentId = max(0, (int) ($input['documents_id'] ?? $before));
+        if (FormPreset::isHidden(Document::class, $before)) {
+            // Preuve enregistrée que la personne ne peut pas lire : gardée.
+            $documentId = $before;
+        }
         if ($documentId > 0 && $documentId !== $before && !(new Document())->can($documentId, READ)) {
             return self::ERROR_DOCUMENT;
         }
