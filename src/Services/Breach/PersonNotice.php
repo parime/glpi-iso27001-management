@@ -133,9 +133,13 @@ final class PersonNotice
      */
     public static function canReach(int $usersId): bool
     {
-        return $usersId <= 0
-            || (bool) Session::canViewAllEntities()
-            || (bool) Session::haveAccessToOneOfEntities(Profile_User::getUserEntities($usersId, true));
+        if ($usersId <= 0) {
+            return true;
+        }
+        $entities = Profile_User::getUserEntities($usersId, true);
+
+        // Sans aucun profil, la personne n'est dans aucune entité et ne reçoit rien (obstacle()).
+        return $entities === [] || (bool) Session::haveAccessToOneOfEntities($entities);
     }
 
     /**
