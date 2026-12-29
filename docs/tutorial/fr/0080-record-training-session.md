@@ -22,6 +22,15 @@ est une donnée personnelle : seuls le participant, le formateur de la session e
 lisent, et chaque téléchargement est historisé. Le participant retrouve ses formations, ses notes et
 ses copies dans l'onglet **Mes formations** de ses préférences, sans droit sur le plugin.
 
+Dès l'enregistrement, chaque personne **nouvellement inscrite** reçoit un courriel : description,
+format, date, lieu ou lien, quiz et « Mes formations ». Mettez l'adresse complète du module en ligne
+(`https://…`), seule, dans **Lieu ou lien** : elle devient un bouton **Ouvrir la formation**, placé avant
+le quiz dans « Mes formations ». Réenregistrer la fiche ne renvoie rien, et une formation dont la date
+est passée ne prévient personne. L'envoi demande que les notifications par courriel de GLPI soient
+activées ; le message se modifie ou se désactive dans **Configuration > Notifications**, « Inscription à
+une formation ». Tant que la formation est en attente, un encart la rappelle aussi sur la page d'accueil
+de la personne, y compris en interface simplifiée.
+
 Une fois enregistrée, un tableau de suivi individuel apparaît sous le formulaire : un statut de
 réalisation (en attente/terminée/dispensé) et une date par participant.
 

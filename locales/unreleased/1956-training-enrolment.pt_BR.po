@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Enrolment in a training"
+msgstr "Inscrição em um treinamento"
+
+msgid "Newly enrolled participants"
+msgstr "Participantes recém-inscritos"
+
+msgid "Open the training"
+msgstr "Abrir o treinamento"
+
+msgid "Training date"
+msgstr "Data do treinamento"
+
+msgid "Open the training first, then take its quiz."
+msgstr "Abra primeiro o treinamento e depois responda ao questionário."
+
+#, php-format
+msgid "You have %d training to attend"
+msgid_plural "You have %d trainings to attend"
+msgstr[0] "Você tem %d treinamento a fazer"
+msgstr[1] "Você tem %d treinamentos a fazer"

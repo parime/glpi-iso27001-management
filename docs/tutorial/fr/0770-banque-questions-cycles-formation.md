@@ -16,7 +16,9 @@ gardant la trace des années précédentes.
    vides pour reprendre les valeurs par défaut, réglées par un administrateur dans
    **Configuration > Plugins > GRC Manager**, onglet **Personnes et politiques**.
 5. Cliquez sur **Ouvrir le premier cycle** : une session « … - cycle 1 » est créée avec les
-   participants, en attente, et une échéance.
+   participants, en attente, et une échéance. Chacun reçoit alors le courriel d'inscription, avec
+   l'échéance. Réglez la répétition (étape 4) avant d'ajouter les participants : sinon ils reçoivent
+   aussi un message pour la formation principale.
 6. Chaque participant ouvre **Préférences > Mes formations**, clique sur **Commencer le quiz**,
    répond et envoie ses réponses. Deux personnes ont rarement les mêmes questions ; recharger la page
    garde les siennes. Sa note et son résultat apparaissent aussitôt sur la session.

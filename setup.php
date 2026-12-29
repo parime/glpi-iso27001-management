@@ -833,10 +833,10 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Dashboard\StandardDashboardFilter::class,
     ];
 
-    // Issue #862 : bandeau d'état des services sur l'accueil de l'interface simplifiée (seulement
-    // quand la fonction est activée et qu'un service de l'entité n'est pas opérationnel).
+    // Encarts de l'accueil : état des services en interface simplifiée (issue #862), formations en
+    // attente de la personne connectée dans les deux interfaces (issue #1956).
     $PLUGIN_HOOKS[Hooks::DISPLAY_CENTRAL]['grcmanager'] = [
-        \GlpiPlugin\Grcmanager\ServiceStatus::class, 'displayHelpdeskBanner',
+        \GlpiPlugin\Grcmanager\HomeBanners::class, 'display',
     ];
 
     // Strips \GlpiPlugin\Grcmanager\Menu's own row from the "GRC & Conformité" submenu (v1.1.4): it must

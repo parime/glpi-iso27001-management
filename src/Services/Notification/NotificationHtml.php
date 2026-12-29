@@ -123,6 +123,17 @@ final class NotificationHtml
     }
 
     /**
+     * Issue #1956 : bloc retiré du message quand la balise $tag est vide (##IF…## de GLPI).
+     *
+     * @param array<string, mixed> $block
+     * @return array<string, mixed>
+     */
+    public static function when(string $tag, array $block): array
+    {
+        return ['if_tag' => $tag] + $block;
+    }
+
+    /**
      * Environnement Twig de GLPI avec l'espace de noms @grcmanager : ces modèles sont créés à
      * l'installation, avant l'activation du plugin, quand GLPI n'a pas encore enregistré ses gabarits.
      */
