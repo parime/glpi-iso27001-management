@@ -87484,3 +87484,849 @@ msgstr "Périmètre du SMSI"
 
 msgid "Data exposed"
 msgstr "Données divulguées"
+
+msgid ""
+"Your profile cannot read GLPI suppliers: ask someone who has this right to "
+"add this sub-processor."
+msgstr ""
+"Votre profil ne peut pas lire les fournisseurs de GLPI : demandez à une "
+"personne qui a ce droit d'ajouter ce sous-traitant ultérieur."
+
+msgid "A linked item that you cannot see is kept."
+msgstr "Lien vers un élément que vous ne pouvez pas voir : il est gardé."
+
+msgid "Some linked items are not visible to you: this list may be incomplete."
+msgstr ""
+"Certains éléments liés ne vous sont pas visibles : cette liste peut être "
+"incomplète."
+
+msgid ""
+"Your profile cannot read GLPI suppliers: ask someone who has this right to "
+"add this risk."
+msgstr ""
+"Votre profil ne peut pas lire les fournisseurs de GLPI : demandez à une "
+"personne qui a ce droit d'ajouter ce risque."
+
+msgid "IEC 62443 zone or conduit"
+msgid_plural "IEC 62443 zones and conduits"
+msgstr[0] "Zone ou conduit IEC 62443"
+msgstr[1] "Zones et conduits IEC 62443"
+
+msgid "%d zone or conduit does not reach the level aimed for."
+msgid_plural "%d zones or conduits do not reach the level aimed for."
+msgstr[0] "%d zone ou conduit n'atteint pas le niveau visé."
+msgstr[1] "%d zones ou conduits n'atteignent pas le niveau visé."
+
+msgid "Conduit"
+msgstr "Conduit"
+
+msgid "SL 0: nothing required"
+msgstr "SL 0 : rien de demandé"
+
+msgid "Give a name to the zone or conduit."
+msgstr "Donnez un nom à la zone ou au conduit."
+
+msgid "A conduit links two different zones: choose both."
+msgstr "Un conduit relie deux zones différentes : choisissez les deux."
+
+msgid ""
+"This zone is linked by a conduit: delete the conduit or change its zones "
+"first."
+msgstr ""
+"Cette zone est reliée par un conduit : supprimez d'abord le conduit ou "
+"changez ses zones."
+
+msgid "Security level not reached: %s (IEC 62443)"
+msgstr "Niveau de sécurité non atteint : %s (IEC 62443)"
+
+msgid "%1$s %2$s: level reached %3$d, level aimed for %4$d"
+msgstr "%1$s %2$s : niveau atteint %3$d, niveau visé %4$d"
+
+msgid "Devices"
+msgstr "Équipements"
+
+msgid ""
+"Divides an industrial site into zones (devices with the same security needs) "
+"and conduits (the links between two zones), and shows where the security "
+"level aimed for is not reached yet."
+msgstr ""
+"Découpe un site industriel en zones (équipements qui ont les mêmes besoins "
+"de sécurité) et en conduits (liaisons entre deux zones), et montre où le "
+"niveau de sécurité visé n'est pas encore atteint."
+
+msgid ""
+"Create your zones first, then the conduits between them. For each one, give "
+"the level aimed for and the level reached on the seven themes, and attach "
+"its devices. The Gaps tab then lists what to look at and lets you create the "
+"risk. No level changes by itself."
+msgstr ""
+"Créez d'abord vos zones, puis les conduits qui les relient. Pour chacun, "
+"indiquez le niveau visé et le niveau atteint sur les sept thèmes, et "
+"rattachez ses équipements. L'onglet Écarts liste alors ce qu'il faut "
+"regarder et permet de créer le risque. Aucun niveau ne change tout seul."
+
+msgid "Choose a device that is not in this zone yet."
+msgstr "Choisissez un équipement qui n'est pas encore dans cette zone."
+
+msgid "Linked industrial zones"
+msgstr "Zones industrielles liées"
+
+msgid "The risk also appears in the Risks tab of each linked zone or conduit."
+msgstr ""
+"Le risque apparaît aussi dans l'onglet Risques de chaque zone ou conduit lié."
+
+msgid "Zones and conduits"
+msgstr "Zones et conduits"
+
+msgid ""
+"Each column FR 1 to FR 7 shows the level reached / the level aimed for, from "
+"0 to 4. A dash means that no level is aimed for."
+msgstr ""
+"Chaque colonne FR 1 à FR 7 montre le niveau atteint / le niveau visé, de 0 à "
+"4. Un tiret signifie qu'aucun niveau n'est visé."
+
+msgid "Protections in place"
+msgstr "Protections en place"
+
+msgid "Only the first %d records are shown."
+msgstr "Seules les %d premières fiches sont affichées."
+
+msgid "IEC 62443 views"
+msgstr "Vues IEC 62443"
+
+msgid "Level aimed for not reached"
+msgstr "Niveau visé non atteint"
+
+msgid "Level aimed for reached"
+msgstr "Niveau visé atteint"
+
+msgid "No level aimed for"
+msgstr "Aucun niveau visé"
+
+msgid "Add a conduit"
+msgstr "Ajouter un conduit"
+
+msgid ""
+"No zone yet. Start with a simple division, for example: office network, "
+"workshop supervision, production line controllers."
+msgstr ""
+"Aucune zone pour l'instant. Commencez par un découpage simple, par exemple : "
+"réseau bureautique, supervision de l'atelier, automates de la ligne de "
+"production."
+
+msgid "Zones"
+msgstr "Zones"
+
+msgid "Conduits"
+msgstr "Conduits"
+
+msgid "No zone."
+msgstr "Aucune zone."
+
+msgid "No conduit. Add one for each link between two zones."
+msgstr "Aucun conduit. Ajoutez-en un pour chaque liaison entre deux zones."
+
+msgid "Linked zones"
+msgstr "Zones reliées"
+
+msgid "Protections"
+msgstr "Protections"
+
+msgid "Attached"
+msgstr "Rattachés"
+
+msgid "No device"
+msgstr "Aucun équipement"
+
+msgid "Back to zones and conduits"
+msgstr "Retour aux zones et conduits"
+
+msgid ""
+"Devices with the same security needs, e.g. \"Bottling line controllers\"."
+msgstr ""
+"Équipements qui ont les mêmes besoins de sécurité, par exemple « Automates "
+"de la ligne d'embouteillage »."
+
+msgid "The link between two zones, e.g. \"Supervision to controllers\"."
+msgstr ""
+"La liaison entre deux zones, par exemple « Supervision vers automates »."
+
+msgid "First zone"
+msgstr "Première zone"
+
+msgid "Second zone"
+msgstr "Seconde zone"
+
+msgid ""
+"What protects the zone: locked cabinet, named accounts, controlled USB "
+"sticks..."
+msgstr ""
+"Ce qui protège la zone : armoire fermée à clé, comptes nominatifs, clés USB "
+"contrôlées..."
+
+msgid ""
+"What filters the link: firewall, allowed protocols, one-way gateway, "
+"supervised remote maintenance..."
+msgstr ""
+"Ce qui filtre la liaison : pare-feu, protocoles autorisés, passerelle à sens "
+"unique, télémaintenance surveillée..."
+
+msgid "Security levels"
+msgstr "Niveaux de sécurité"
+
+msgid ""
+"For each theme, choose the level aimed for from your risk assessment, then "
+"the level reached today. SL 1 covers mistakes, SL 4 the strongest attackers."
+msgstr ""
+"Pour chaque thème, choisissez le niveau visé d'après votre analyse de "
+"risque, puis le niveau atteint aujourd'hui. SL 1 couvre les erreurs, SL 4 "
+"les attaquants les plus forts."
+
+msgid "Level aimed for"
+msgstr "Niveau visé"
+
+msgid "Level reached"
+msgstr "Niveau atteint"
+
+msgid "Conduits of this zone"
+msgstr "Conduits de cette zone"
+
+msgid "Every level aimed for is reached."
+msgstr "Tous les niveaux visés sont atteints."
+
+msgid "Choose the levels aimed for in the main tab: the gaps then appear here."
+msgstr ""
+"Choisissez les niveaux visés dans l'onglet principal : les écarts "
+"apparaissent alors ici."
+
+msgid ""
+"The entity of this zone does not follow IEC 62443: the requirements to look "
+"at cannot be listed."
+msgstr ""
+"L'entité de cette zone ne suit pas l'IEC 62443 : les exigences à regarder ne "
+"peuvent pas être listées."
+
+msgid ""
+"The register has no requirement left to implement between these two levels. "
+"Check the level reached, or what is specific to this zone."
+msgstr ""
+"Le registre n'a plus d'exigence à mettre en œuvre entre ces deux niveaux. "
+"Vérifiez le niveau atteint, ou ce qui est propre à cette zone."
+
+msgid "Requirements of the register to look at"
+msgstr "Exigences du registre à regarder"
+
+msgid "No risk is linked yet: the gap is not explained by the risk register."
+msgstr ""
+"Aucun risque n'est encore lié : l'écart n'est pas expliqué par le registre "
+"des risques."
+
+msgid "Create the risk of this gap"
+msgstr "Créer le risque de cet écart"
+
+msgid ""
+"To link a risk that already exists, open it and choose this zone or conduit "
+"in its form."
+msgstr ""
+"Pour lier un risque qui existe déjà, ouvrez-le et choisissez cette zone ou "
+"ce conduit dans sa fiche."
+
+msgid ""
+"Devices of this zone or conduit: controllers, workstations, network devices. "
+"A controller is usually recorded in GLPI as a device (peripheral) or as an "
+"asset type of your own."
+msgstr ""
+"Équipements de cette zone ou de ce conduit : automates, postes, matériels "
+"réseau. Un automate est en général saisi dans GLPI comme un périphérique ou "
+"comme un type d'actif que vous avez créé."
+
+msgid "No device to show."
+msgstr "Aucun équipement à afficher."
+
+msgid "Also in"
+msgstr "Aussi dans"
+
+msgid "Some devices are not shown: you do not have the right to see them."
+msgstr ""
+"Certains équipements ne sont pas affichés : vous n'avez pas le droit de les "
+"voir."
+
+msgid "Attestation follow-up saved."
+msgstr "Suivi de l'attestation enregistré."
+
+msgid "Nothing was saved: enter valid dates that are not in the future."
+msgstr ""
+"Rien n'a été enregistré : saisissez des dates valides, qui ne sont pas dans "
+"le futur."
+
+msgid ""
+"Nothing was saved: the campaign must open before it closes, on days that "
+"exist every year."
+msgstr ""
+"Rien n'a été enregistré : la campagne doit s'ouvrir avant de se terminer, à "
+"des jours qui existent chaque année."
+
+#, php-format
+msgid "Architecture types saved; %d requirement record(s) created."
+msgstr "Types d'architecture enregistrés ; %d fiche(s) d'exigence créée(s)."
+
+msgid ""
+"What Swift expects from the banks and companies connected to its network, "
+"and the yearly attestation to send."
+msgstr ""
+"Ce que Swift attend des banques et des entreprises reliées à son réseau, et "
+"l'attestation à envoyer chaque année."
+
+msgid ""
+"Follows the security requirements that Swift sets for its users (CSCF) and "
+"reminds you of the attestation to send every year."
+msgstr ""
+"Suit les exigences de sécurité que Swift fixe à ses utilisateurs (CSCF) et "
+"vous rappelle l'attestation à envoyer chaque année."
+
+msgid ""
+"Open your copy of the CSCF from the Swift website: this page only shows its "
+"identifiers. Check which requirements are mandatory or advisory, then "
+"confirm it. Mark the requirements that your architecture type leaves out as "
+"not applicable and say why, then choose a status for the others. Once the "
+"attestation is sent on the Swift portal, note its date here."
+msgstr ""
+"Ouvrez votre exemplaire du CSCF, depuis le site de Swift : cette page n'en "
+"montre que les identifiants. Vérifiez quelles exigences sont obligatoires ou "
+"recommandées, puis confirmez-le. Marquez comme non applicables les exigences "
+"que votre type d'architecture écarte, en disant pourquoi, puis choisissez "
+"l'état des autres. Une fois l'attestation envoyée sur le portail de Swift, "
+"notez sa date ici."
+
+msgid "Swift CSCF: implementation rate (%)"
+msgstr "Swift CSCF : taux de mise en œuvre (%)"
+
+msgid "Swift attestation to send"
+msgstr "Attestation Swift à envoyer"
+
+msgid ""
+"Banks and companies connected to Swift: a register with one record per "
+"requirement for the GLPI entities chosen below, and the reminder of the "
+"yearly attestation. Disabled by default."
+msgstr ""
+"Banques et entreprises reliées à Swift : un registre avec une fiche par "
+"exigence pour les entités GLPI choisies plus bas, et le rappel de "
+"l'attestation annuelle. Désactivé par défaut."
+
+msgid "Swift CSCF requirement"
+msgid_plural "Swift CSCF requirements"
+msgstr[0] "Exigence Swift CSCF"
+msgstr[1] "Exigences Swift CSCF"
+
+msgid "A1: communication interface on your side"
+msgstr "A1 : interface de communication chez vous"
+
+msgid "A2: messaging interface only"
+msgstr "A2 : interface de messagerie seulement"
+
+msgid "A3: Swift connector"
+msgstr "A3 : connecteur Swift"
+
+msgid "A4: customer connector"
+msgstr "A4 : connecteur client"
+
+msgid "B: no Swift component on your side"
+msgstr "B : aucun composant Swift chez vous"
+
+msgid "Advisory"
+msgstr "Recommandée"
+
+msgid "Mandatory or advisory"
+msgstr "Obligatoire ou recommandée"
+
+msgid "Swift CSCF: status of the requirements"
+msgstr "Swift CSCF : état des exigences"
+
+#, php-format
+msgid "General case (%s)"
+msgstr "Cas général (%s)"
+
+msgid "Attestation sent"
+msgstr "Attestation envoyée"
+
+msgid "Attestation to send"
+msgstr "Attestation à envoyer"
+
+msgid "No attestation recorded"
+msgstr "Aucune attestation enregistrée"
+
+#, php-format
+msgid "Yearly attestation: %d campaign"
+msgstr "Attestation annuelle : campagne %d"
+
+#, php-format
+msgid "Campaign from %1$s to %2$s."
+msgstr "Campagne du %1$s au %2$s."
+
+#, php-format
+msgid "The next one opens on %s."
+msgstr "La prochaine s'ouvre le %s."
+
+#, php-format
+msgid "Days left: %d."
+msgstr "Jours restants : %d."
+
+msgid "If it was sent, note its date below; otherwise contact Swift."
+msgstr ""
+"Si elle a été envoyée, notez sa date ci-dessous ; sinon, contactez Swift."
+
+msgid ""
+"Swift asks for an independent assessment to support the attestation: plan it "
+"early."
+msgstr ""
+"Swift demande une évaluation indépendante à l'appui de l'attestation : "
+"prévoyez-la tôt."
+
+msgid "Reminded in My GRC space as soon as the campaign opens."
+msgstr "Prévenu dans Mon espace GRC dès l'ouverture de la campagne."
+
+msgid "Last independent assessment"
+msgstr "Dernière évaluation indépendante"
+
+msgid "Last attestation sent"
+msgstr "Dernière attestation envoyée"
+
+msgid "Sent by you on the Swift portal (KYC-SA): the plugin sends nothing."
+msgstr ""
+"Envoyée par vous sur le portail de Swift (KYC-SA) : le plugin n'envoie rien."
+
+msgid "Save the follow-up"
+msgstr "Enregistrer le suivi"
+
+msgid "Open the Swift register"
+msgstr "Ouvrir le registre Swift"
+
+#, php-format
+msgid ""
+"Swift reserves the full text of its Customer Security Controls Framework "
+"(CSCF) for its users. This page only repeats the identifiers of version %s, "
+"taken from public sources; check them against your copy. The wording and the "
+"mappings are made by this project, which is not affiliated with Swift."
+msgstr ""
+"Swift réserve à ses utilisateurs le texte complet de son Customer Security "
+"Controls Framework (CSCF). Cette page n'en reprend que les identifiants de "
+"la version %s, relevés dans des sources publiques ; vérifiez-les sur votre "
+"exemplaire. Les libellés et les correspondances sont écrits par ce projet, "
+"qui n'est pas affilié à Swift."
+
+msgid "Swift website"
+msgstr "Site de Swift"
+
+msgid "Import your own detailed list"
+msgstr "Importer votre propre liste détaillée"
+
+msgid "Swift CSCF: entities to follow"
+msgstr "Swift CSCF : entités à suivre"
+
+msgid ""
+"Choose the architecture type of each entity to follow. Its register is "
+"created right away; sub-entities without a choice follow their parent. "
+"Changing or removing a choice never deletes what was entered."
+msgstr ""
+"Choisissez le type d'architecture de chaque entité à suivre. Son registre "
+"est créé aussitôt ; une sous-entité sans choix suit sa parente. Changer ou "
+"retirer un choix n'efface jamais ce qui a été saisi."
+
+msgid ""
+"If several types match, keep the most complete one: A1 is the most complete, "
+"B the simplest."
+msgstr ""
+"Si plusieurs types conviennent, gardez le plus complet : A1 est le plus "
+"complet, B le plus simple."
+
+msgid ""
+"Only the Swift document says which requirements apply to each architecture "
+"type, and this plugin could not read it. It therefore keeps them all: open "
+"the ones your type leaves out, choose Not applicable and say why."
+msgstr ""
+"Seul le document de Swift dit quelles exigences s'appliquent à chaque type "
+"d'architecture, et ce plugin n'a pas pu le lire. Il les garde donc toutes : "
+"ouvrez celles que votre type écarte, choisissez Non applicable et dites "
+"pourquoi."
+
+msgid "Yearly attestation campaign"
+msgstr "Campagne d'attestation annuelle"
+
+msgid ""
+"From 1 July to 31 December by default. Change the dates if Swift announces "
+"others."
+msgstr ""
+"Du 1er juillet au 31 décembre par défaut. Changez ces dates si Swift en "
+"annonce d'autres."
+
+msgid "Opening day"
+msgstr "Jour d'ouverture"
+
+msgid "Closing day"
+msgstr "Jour de clôture"
+
+msgid "Swift CSCF: security of the users of the Swift network"
+msgstr "Swift CSCF : sécurité des utilisateurs du réseau Swift"
+
+msgid "Swift CSCF register"
+msgstr "Registre Swift CSCF"
+
+msgid ""
+"No entity has a Swift register yet. In the plugin configuration, choose the "
+"architecture type of the entities to follow: their register is then created."
+msgstr ""
+"Aucune entité n'a encore de registre Swift. Dans la configuration du plugin, "
+"choisissez le type d'architecture des entités à suivre : leur registre est "
+"alors créé."
+
+msgid ""
+"This entity is no longer followed for Swift. The record is kept in case it "
+"is chosen again."
+msgstr ""
+"Cette entité n'est plus suivie pour Swift. La fiche est gardée au cas où "
+"elle serait de nouveau choisie."
+
+msgid ""
+"Some requirements change with the architecture type: correct it here if your "
+"copy of the CSCF says otherwise. The classification then has to be checked "
+"again."
+msgstr ""
+"Certaines exigences changent selon le type d'architecture : corrigez ici si "
+"votre exemplaire du CSCF dit autre chose. Le classement est alors à vérifier "
+"de nouveau."
+
+msgid "Back to the Swift register"
+msgstr "Retour au registre Swift"
+
+msgid "Classification noted as checked against the Swift document."
+msgstr "Classement noté comme vérifié sur le document Swift."
+
+msgid ""
+"The classification has changed since this page was opened: read it again, "
+"then confirm."
+msgstr ""
+"Le classement a changé depuis l'ouverture de cette page : relisez-le, puis "
+"confirmez."
+
+#, php-format
+msgid ""
+"Mandatory or advisory: checked against the Swift document by %1$s on %2$s."
+msgstr ""
+"Classement obligatoire ou recommandé vérifié sur le document Swift par %1$s "
+"le %2$s."
+
+msgid ""
+"Mandatory or advisory: pieced together by this project from public sources, "
+"not checked against the Swift document. Check it in your Swift account "
+"before your attestation."
+msgstr ""
+"Classement obligatoire ou recommandé reconstitué par ce projet à partir de "
+"sources publiques, non contrôlé sur le document de Swift. Vérifiez-le dans "
+"votre espace Swift avant votre attestation."
+
+msgid "Origin of the classification"
+msgstr "Origine du classement"
+
+msgid "Classification checked against the Swift document"
+msgstr "Classement vérifié sur le document Swift"
+
+msgctxt "tab"
+msgid "Access reviews"
+msgstr "Revues d'accès"
+
+msgctxt "tab"
+msgid "Privileged accounts"
+msgstr "Comptes à privilèges"
+
+msgctxt "tab"
+msgid "Periodic reviews"
+msgstr "Revues périodiques"
+
+msgctxt "tab"
+msgid "File shares"
+msgstr "Partages de fichiers"
+
+msgctxt "tab"
+msgid "End of life"
+msgstr "Fin de vie"
+
+msgctxt "tab"
+msgid "Backups and network"
+msgstr "Sauvegarde et réseau"
+
+msgctxt "tab"
+msgid "Sites and code"
+msgstr "Sites et code"
+
+msgctxt "tab"
+msgid "Automated checks"
+msgstr "Contrôles automatiques"
+
+msgctxt "tab"
+msgid "Public cloud"
+msgstr "Cloud public"
+
+msgctxt "tab"
+msgid "Workstations"
+msgstr "Postes de travail"
+
+msgctxt "tab"
+msgid "Logging"
+msgstr "Journalisation"
+
+msgctxt "tab"
+msgid "Exposed services"
+msgstr "Services exposés"
+
+msgctxt "tab"
+msgid "Server management"
+msgstr "Gestion des serveurs"
+
+msgctxt "tab"
+msgid "Mail and domains"
+msgstr "Messagerie et domaines"
+
+msgctxt "tab"
+msgid "Programme"
+msgstr "Programme"
+
+msgctxt "tab"
+msgid "Past findings"
+msgstr "Constats passés"
+
+msgctxt "tab"
+msgid "Certification plan"
+msgstr "Plan de certification"
+
+msgctxt "tab"
+msgid "Evidence pack"
+msgstr "Dossier de preuves"
+
+msgctxt "tab"
+msgid "Coverage"
+msgstr "Couverture"
+
+msgctxt "tab"
+msgid "Business impact"
+msgstr "Impact métier"
+
+msgctxt "tab"
+msgid "Scenarios"
+msgstr "Scénarios"
+
+msgctxt "tab"
+msgid "Continuity plans"
+msgstr "Plans de continuité"
+
+msgctxt "tab"
+msgid "Exercises"
+msgstr "Exercices"
+
+msgctxt "tab"
+msgid "Recovery tests"
+msgstr "Tests de reprise"
+
+msgctxt "tab"
+msgid "Communication"
+msgstr "Communication"
+
+msgctxt "tab"
+msgid "Maturity score"
+msgstr "Score de maturité"
+
+msgctxt "tab"
+msgid "Maturity by control"
+msgstr "Maturité par mesure"
+
+msgctxt "tab"
+msgid "Calendar"
+msgstr "Calendrier"
+
+msgctxt "tab"
+msgid "Consistency"
+msgstr "Cohérence"
+
+msgctxt "tab"
+msgid "Certification"
+msgstr "Certification"
+
+msgctxt "tab"
+msgid "NIS2 path"
+msgstr "Parcours NIS2"
+
+msgctxt "tab"
+msgid "Energy uses"
+msgstr "Usages énergétiques"
+
+msgctxt "tab"
+msgid "Performance indicators"
+msgstr "Indicateurs de performance"
+
+msgctxt "tab"
+msgid "Consumption readings"
+msgstr "Relevés de consommation"
+
+msgctxt "tab"
+msgid "Action plans"
+msgstr "Plans d'action"
+
+msgctxt "tab"
+msgid "Emergency preparedness"
+msgstr "Préparation aux urgences"
+
+msgctxt "tab"
+msgid "Context"
+msgstr "Contexte"
+
+msgctxt "tab"
+msgid "Staff compliance"
+msgstr "Conformité du personnel"
+
+msgctxt "tab"
+msgid "Phishing tests"
+msgstr "Tests de phishing"
+
+msgctxt "tab"
+msgid "Data leaks"
+msgstr "Fuites de données"
+
+msgctxt "tab"
+msgid "Policies"
+msgstr "Politiques"
+
+msgctxt "tab"
+msgid "Templates"
+msgstr "Modèles"
+
+msgctxt "tab"
+msgid "Control coverage"
+msgstr "Couverture des mesures"
+
+msgctxt "tab"
+msgid "Questionnaires"
+msgstr "Questionnaires"
+
+msgctxt "tab"
+msgid "Processing"
+msgstr "Traitements"
+
+msgctxt "tab"
+msgid "Rights requests"
+msgstr "Demandes de droits"
+
+msgctxt "tab"
+msgid "Retention"
+msgstr "Conservation"
+
+msgctxt "tab"
+msgid "Breaches"
+msgstr "Violations"
+
+msgctxt "tab"
+msgid "Transfers"
+msgstr "Transferts"
+
+msgctxt "tab"
+msgid "Sub-processors"
+msgstr "Sous-traitants"
+
+msgctxt "tab"
+msgid "Data disclosures"
+msgstr "Données communiquées"
+
+msgctxt "tab"
+msgid "Measuring equipment"
+msgstr "Équipements de mesure"
+
+msgctxt "tab"
+msgid "Customer satisfaction"
+msgstr "Satisfaction client"
+
+msgctxt "tab"
+msgid "Design"
+msgstr "Conception"
+
+msgctxt "tab"
+msgid "Entrusted property"
+msgstr "Biens confiés"
+
+msgctxt "tab"
+msgid "Nonconforming outputs"
+msgstr "Sorties non conformes"
+
+msgctxt "tab"
+msgid "Supplier quality"
+msgstr "Qualité fournisseurs"
+
+msgctxt "tab"
+msgid "Frameworks"
+msgstr "Référentiels"
+
+msgctxt "tab"
+msgid "Industries"
+msgstr "Filières"
+
+msgctxt "tab"
+msgid "Artificial intelligence"
+msgstr "Intelligence artificielle"
+
+msgctxt "tab"
+msgid "PCI DSS analyses"
+msgstr "Analyses PCI DSS"
+
+msgctxt "tab"
+msgid "IT map"
+msgstr "Carte du SI"
+
+msgctxt "tab"
+msgid "Indicators"
+msgstr "Indicateurs"
+
+msgctxt "tab"
+msgid "Committee report"
+msgstr "Rapport au comité"
+
+msgctxt "tab"
+msgid "Risk heatmap"
+msgstr "Carte des risques"
+
+msgctxt "tab"
+msgid "Risk catalog"
+msgstr "Risques types"
+
+msgctxt "tab"
+msgid "Risk appetite"
+msgstr "Appétence au risque"
+
+msgctxt "tab"
+msgid "Audit log"
+msgstr "Journal d'audit"
+
+msgctxt "tab"
+msgid "Questionnaire templates"
+msgstr "Questionnaires types"
+
+msgctxt "tab"
+msgid "Reports"
+msgstr "Signalements"
+
+msgid "Enrolment in a training"
+msgstr "Inscription à une formation"
+
+msgid "Newly enrolled participants"
+msgstr "Participants nouvellement inscrits"
+
+msgid "Open the training"
+msgstr "Ouvrir la formation"
+
+msgid "Training date"
+msgstr "Date de la formation"
+
+msgid "Open the training first, then take its quiz."
+msgstr "Ouvrez d'abord la formation, puis répondez à son quiz."
+
+#, php-format
+msgid "You have %d training to attend"
+msgid_plural "You have %d trainings to attend"
+msgstr[0] "Vous avez %d formation à suivre"
+msgstr[1] "Vous avez %d formations à suivre"
