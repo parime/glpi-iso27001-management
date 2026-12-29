@@ -283,6 +283,22 @@ class Iec62443Requirement extends Iec62443RequirementBase
     }
 
     /**
+     * Toutes les fiches du registre d'une entité, dans l'ordre du catalogue, même au-dessus du niveau visé
+     * par l'entité : une zone peut viser plus haut.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function catalogRows(int $entityId): array
+    {
+        global $DB;
+
+        return Rules::inCatalog(iterator_to_array($DB->request([
+            'FROM'  => self::getTable(),
+            'WHERE' => ['entities_id' => $entityId],
+        ]), false), Rules::scope(true, Catalog::MAX_LEVEL));
+    }
+
+    /**
      * Nombre de documents joints à chaque fiche.
      *
      * @return array<int, int>
@@ -307,7 +323,7 @@ class Iec62443Requirement extends Iec62443RequirementBase
      * @param array<int, int> $documents voir documentCounts()
      * @return list<array<string, mixed>>
      */
-    private static function lines(array $rows, array $documents = []): array
+    public static function lines(array $rows, array $documents = []): array
     {
         $today = date('Y-m-d');
         $applicabilities = Control::getApplicabilities();
@@ -489,14 +505,14 @@ class Iec62443Requirement extends Iec62443RequirementBase
         return $lines;
     }
 
-    /** Déclaration d'applicabilité en PDF (HTML pour PdfRenderer). */
+    /** Déclaration d'applicabilité en PDF (HTML pour PdfRenderer), avec les zones et conduits. */
     public static function reportHtml(int $entityId): string
     {
         return self::renderReport(
             '@grcmanager/pdf/iec62443_report.html.twig',
             $entityId,
             __('IEC 62443 statement of applicability', 'grcmanager'),
-            self::context()
+            self::context() + ['zoning' => Iec62443Zone::overview($entityId)]
         );
     }
 
@@ -509,7 +525,7 @@ class Iec62443Requirement extends Iec62443RequirementBase
      *
      * @return list<array{code: string, title: string, url: string}>
      */
-    private static function relatedControls(string $code, int $entityId): array
+    public static function relatedControls(string $code, int $entityId): array
     {
         if (!FrameworkConfig::isEnabled(FrameworkSelection::ISO27001) || !Control::canView()) {
             return [];
