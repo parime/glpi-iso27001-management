@@ -61,7 +61,7 @@
                   {% if question.guidance %}<div class="text-muted small mb-2">{{ question.guidance|nl2br }}</div>{% endif %}
                   <div class="row g-2">
                      <div class="col-md-4">
-                        <label class="form-label" for="grc-answer-{{ question.id }}">{{ __('Answer', 'grcmanager') }}</label>
+                        <label class="form-label" for="grc-answer-{{ question.id }}">{{ __('Answer given', 'grcmanager') }}</label>
                         <select class="form-select" id="grc-answer-{{ question.id }}" name="answer[{{ question.id }}]">
                            <option value="">-</option>
                            {% for value, label in question.labels %}

@@ -104,7 +104,8 @@ class DataSubjectExecution extends CommonGLPI
             'subject_hidden' => $subjectId > 0 && $subject === null,
             'groups'         => PersonalDataInventory::grouped($categories),
             'empty_count'    => count(array_filter($categories, static fn(array $c): bool => (int) $c['count'] === 0)),
-            'can_update'     => $canUpdate,
+            'can_update'     => $canUpdate && (bool) User::canView(),
+            'no_user_right'  => !User::canView(),
             'can_export'     => $canUpdate && $subject !== null && (bool) Document::canCreate(),
             'is_erasure'     => (string) ($item->fields['request_type'] ?? '') === 'erasure',
             'erasure_blockers' => $subject !== null ? self::erasureBlockers($item, $subject) : [],
@@ -134,8 +135,9 @@ class DataSubjectExecution extends CommonGLPI
     /** Compte que la personne connectée peut lire, null sinon (absent, autre entité). */
     public static function readableUser(int $usersId): ?User
     {
+        // canViewItem() ne contrôle que l'entité : le droit du profil sur les comptes est exigé aussi.
         $user = new User();
-        if ($usersId <= 0 || !$user->getFromDB($usersId) || !$user->canViewItem()) {
+        if ($usersId <= 0 || !User::canView() || !$user->getFromDB($usersId) || !$user->canViewItem()) {
             return null;
         }
 
@@ -150,7 +152,7 @@ class DataSubjectExecution extends CommonGLPI
     {
         global $DB;
 
-        if ($usersId > 0 && self::readableUser($usersId) === null) {
+        if (!User::canView() || ($usersId > 0 && self::readableUser($usersId) === null)) {
             return false;
         }
         $requestId = (int) $request->getID();

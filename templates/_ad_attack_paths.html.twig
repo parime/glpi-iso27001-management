@@ -83,6 +83,8 @@
             <div class="mb-3" id="grc-ad-path-risk">
                {% if d.risk_url %}
                   <a class="badge bg-orange-subtle text-orange-emphasis" href="{{ d.risk_url }}"><i class="ti ti-alert-triangle me-1"></i>{{ __('Risk in the register:', 'grcmanager') }} {{ d.risk_name }}</a>
+               {% elseif d.risk_hidden %}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Risk in the register:', 'grcmanager') }} {{ __('Item not visible', 'grcmanager') }}</span>
                {% elseif can_risk and d.paths > 0 %}
                   <form method="post" action="{{ action }}" class="d-inline">
                      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

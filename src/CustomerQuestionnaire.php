@@ -305,6 +305,11 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
         if (array_key_exists('comment', $input)) {
             $input['comment'] = AnswerLibraryRules::cleanText($input['comment']);
         }
+        $currentSupplier = $isAdd ? 0 : (int) ($this->fields['suppliers_id'] ?? 0);
+        if (FormPreset::isHidden(Supplier::class, $currentSupplier)) {
+            // Client enregistré que la personne ne peut pas lire : gardé, avec son type.
+            unset($input['customer_type'], $input['suppliers_id'], $input['customer_entities_id']);
+        }
         if ($isAdd || array_key_exists('customer_type', $input)) {
             $input['customer_type'] = self::sanitizeCustomerType($input['customer_type'] ?? '');
         }
@@ -320,8 +325,8 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
             $input['suppliers_id'] = max(0, (int) $input['suppliers_id']);
             $supplier = new Supplier();
             if (
-                $input['suppliers_id'] > 0
-                && (!$supplier->getFromDB($input['suppliers_id']) || !$supplier->canViewItem())
+                $input['suppliers_id'] > 0 && $input['suppliers_id'] !== $currentSupplier
+                && !$supplier->can($input['suppliers_id'], READ)
             ) {
                 return self::refuse(__('A linked item cannot be found.', 'grcmanager'));
             }

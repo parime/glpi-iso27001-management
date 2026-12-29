@@ -259,29 +259,32 @@ class ApprovedApplication extends ApprovedApplicationBase
 
     /**
      * Valeurs reçues du formulaire, toutes filtrées : listes fermées, dates valides, responsable,
-     * fournisseur, logiciel et dérogations existants. L'application elle-même n'est jamais prise ici.
+     * fournisseur, logiciel et dérogations lisibles. L'application elle-même n'est jamais prise ici.
+     * Un lien enregistré que la personne ne peut pas lire est gardé.
      *
      * @param array<string, mixed> $input
+     * @param array<string, mixed> $existing fiche déjà enregistrée
      * @return array<string, mixed>
      */
-    public static function sanitize(array $input): array
+    public static function sanitize(array $input, array $existing = []): array
     {
         $owner = (int) ($input['users_id_owner'] ?? 0);
         if ($owner > 0 && !(new User())->getFromDB($owner)) {
             $owner = 0;
         }
-        $supplier = (int) ($input['suppliers_id'] ?? 0);
-        if ($supplier > 0 && !(new Supplier())->getFromDB($supplier)) {
-            $supplier = 0;
-        }
-        $software = (int) ($input['softwares_id'] ?? 0);
-        if ($software > 0 && !(new Software())->getFromDB($software)) {
-            $software = 0;
-        }
-        $waivers = array_values(array_filter(
+        $current = (int) ($existing['suppliers_id'] ?? 0);
+        $supplier = FormPreset::linkToSave(Supplier::class, (int) ($input['suppliers_id'] ?? $current), $current);
+        $current = (int) ($existing['softwares_id'] ?? 0);
+        $software = FormPreset::linkToSave(Software::class, (int) ($input['softwares_id'] ?? $current), $current);
+        $kept = array_filter(
+            Rules::decodeIds(isset($existing['waivers']) ? (string) $existing['waivers'] : null),
+            static fn (int $id): bool => FormPreset::isHidden(Waiver::class, $id)
+        );
+        $waivers = array_filter(
             Rules::sanitizeIds($input['waivers'] ?? []),
-            static fn (int $id): bool => (new Waiver())->getFromDB($id)
-        ));
+            static fn (int $id): bool => FormPreset::linkToSave(Waiver::class, $id, 0) > 0
+        );
+        $waivers = array_values(array_unique([...$kept, ...$waivers]));
         $start = Rules::sanitizeDate($input['date_start'] ?? null);
         $end = Rules::sanitizeDate($input['date_end'] ?? null);
         if ($start !== null && $end !== null && $end < $start) {
@@ -292,8 +295,8 @@ class ApprovedApplication extends ApprovedApplicationBase
         return [
             'status'           => $status,
             'hosting'          => Rules::sanitizeHosting($input['hosting'] ?? ''),
-            'suppliers_id'     => max(0, $supplier),
-            'softwares_id'     => max(0, $software),
+            'suppliers_id'     => $supplier,
+            'softwares_id'     => $software,
             'users_id_owner'   => max(0, $owner),
             'user_services'    => trim((string) ($input['user_services'] ?? '')),
             'date_start'       => $start,
@@ -319,11 +322,11 @@ class ApprovedApplication extends ApprovedApplicationBase
      */
     public static function saveFor(int $appliancesId, array $input): ?string
     {
-        $values = self::sanitize($input);
+        $existing = self::getForAppliance($appliancesId);
+        $values = self::sanitize($input, $existing ?? []);
         if (!empty($input['reviewed_today'])) {
             $values['last_review_date'] = date('Y-m-d');
         }
-        $existing = self::getForAppliance($appliancesId);
         $sheet = new self();
         $saved = $existing !== null
             ? $sheet->update(['id' => (int) $existing['id']] + $values)
@@ -419,8 +422,10 @@ class ApprovedApplication extends ApprovedApplicationBase
             'waivers'         => self::waiverRows($waiverIds),
             'owner_name'      => (int) ($sheet['users_id_owner'] ?? 0) > 0
                 ? getUserName((int) $sheet['users_id_owner']) : '',
-            'supplier_name'   => self::dropdownName(Supplier::getTable(), (int) ($sheet['suppliers_id'] ?? 0)),
-            'software_name'   => self::dropdownName(Software::getTable(), (int) ($sheet['softwares_id'] ?? 0)),
+            'supplier_name'   => FormPreset::linkName(Supplier::class, (int) ($sheet['suppliers_id'] ?? 0)),
+            'can_supplier'    => FormPreset::canChoose(Supplier::class, (int) ($sheet['suppliers_id'] ?? 0)),
+            'software_name'   => FormPreset::linkName(Software::class, (int) ($sheet['softwares_id'] ?? 0)),
+            'can_software'    => FormPreset::canChoose(Software::class, (int) ($sheet['softwares_id'] ?? 0)),
             'ticket_url'      => $ticketId > 0 ? Ticket::getFormURLWithID($ticketId) : '',
             'ticket_id'       => $ticketId,
             'default_months'  => Rules::DEFAULT_REVIEW_MONTHS,
@@ -556,8 +561,8 @@ class ApprovedApplication extends ApprovedApplicationBase
                 'entity'         => self::dropdownName('glpi_entities', (int) $sheet['entities_id']),
                 'status'         => Rules::sanitizeStatus($sheet['status']),
                 'hosting'        => (string) $sheet['hosting'],
-                'supplier'       => self::dropdownName(Supplier::getTable(), (int) $sheet['suppliers_id']),
-                'software'       => self::dropdownName(Software::getTable(), (int) $sheet['softwares_id']),
+                'supplier'       => FormPreset::linkName(Supplier::class, (int) $sheet['suppliers_id']),
+                'software'       => FormPreset::linkName(Software::class, (int) $sheet['softwares_id']),
                 'owner'          => $owner > 0 ? getUserName($owner) : '',
                 'allowed_uses'   => (string) ($sheet['allowed_uses'] ?? ''),
                 'restrictions'   => (string) ($sheet['restrictions'] ?? ''),

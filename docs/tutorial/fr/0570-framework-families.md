@@ -19,3 +19,7 @@ catalogues de mesures et personnalisés. Chaque famille affiche le nombre de ré
 Chaque référentiel garde ses propres données et son propre score. L'évaluation par référentiel et
 la fiche d'une mesure de l'Annexe A reprennent les mêmes familles, la déclinaison Italie étant
 présentée sous NIS2.
+
+Dans le menu **Réglementations**, les registres de ces pays sont dans l'onglet **NIS2 par pays**. Les autres
+registres d'un pays (Allemagne, Espagne, France, Royaume-Uni) sont dans l'onglet **Guides nationaux**. Un
+onglet n'apparaît que si l'un de ses référentiels est activé.

@@ -11,8 +11,8 @@ référence du document gardé sur le système homologué.
    cochez **II 901 (Diffusion Restreinte)** et cliquez sur **Enregistrer**.
 2. Un système suivi est un dossier d'homologation. S'il n'existe pas encore, créez-le :
    {{step:0760-homologation-securite}}.
-3. Ouvrez **Réglementations > Règles II 901**. Choisissez le dossier, puis le profil du système : il dit
-   quelles parties du texte s'appliquent. Cliquez sur **Suivre ce système**.
+3. Ouvrez **Réglementations > Guides nationaux > Règles II 901**. Choisissez le dossier, puis le profil du
+   système : il dit quelles parties du texte s'appliquent. Cliquez sur **Suivre ce système**.
 4. Dépliez un thème, choisissez l'état de chaque règle, puis cliquez sur **Enregistrer toutes les règles**.
 5. Cliquez sur le code d'une règle pour nommer un responsable, fixer une échéance, justifier une exclusion
    ou joindre une preuve qui n'est pas Diffusion Restreinte.

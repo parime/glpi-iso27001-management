@@ -545,8 +545,8 @@ msgstr "Imię i nazwisko głównej osoby wyznaczonej do kontaktów"
 msgid "Primary contact person telephone"
 msgstr "Numer telefonu głównej osoby wyznaczonej do kontaktów"
 
-msgid "Reasons"
-msgstr "Uzasadnienie"
+msgid "Reasons for the decision"
+msgstr "Uzasadnienie decyzji"
 
 msgid "Recurring incidents"
 msgstr "Incydenty powtarzające się"

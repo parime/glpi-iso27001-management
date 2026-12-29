@@ -545,8 +545,8 @@ msgstr "Nome del referente principale"
 msgid "Primary contact person telephone"
 msgstr "Telefono del referente principale"
 
-msgid "Reasons"
-msgstr "Motivazioni"
+msgid "Reasons for the decision"
+msgstr "Motivazioni della decisione"
 
 msgid "Recurring incidents"
 msgstr "Incidenti ricorrenti"

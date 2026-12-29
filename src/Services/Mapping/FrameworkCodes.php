@@ -56,6 +56,8 @@ use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Catalog;
 use GlpiPlugin\Grcmanager\Services\Tisax\TisaxCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Risk\Iso27036Catalog;
 use GlpiPlugin\Grcmanager\Services\Incident\Iso27035Catalog;
+use GlpiPlugin\Grcmanager\Services\CyberEssentials\CeCatalogDefaults;
+use GlpiPlugin\Grcmanager\Services\UsFederal\CmmcCatalog;
 
 /**
  * Issue #1448 : exigences connues d'un référentiel, pour vérifier les codes d'une table de
@@ -117,6 +119,10 @@ final class FrameworkCodes
         FrameworkSelection::ISO27036     => [Iso27036Catalog::class, 'requirements'],
         // Issue #1878 : articles d'ISO/IEC 23894.
         FrameworkSelection::ISO23894     => [Iso23894CatalogDefaults::class, 'OBJECTIVES'],
+        // Issue #1884 : repères de ce plugin, le texte du NCSC ne numérote pas ses exigences.
+        FrameworkSelection::CYBER_ESSENTIALS => [CeCatalogDefaults::class, 'REQUIREMENTS'],
+        // Issue #1885 : exigences du niveau 2 du CMMC (numéros seulement).
+        FrameworkSelection::CMMC         => [CmmcCatalog::class, 'REQUIREMENTS'],
     ];
 
     /** Clé d'une norme de système de management parmi les référentiels. */

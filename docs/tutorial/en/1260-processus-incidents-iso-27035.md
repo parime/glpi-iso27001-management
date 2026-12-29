@@ -17,7 +17,7 @@ standard (2023 editions), worded by this project.
 4. A point does not apply to you? Choose the applicability and write why: the justification is
    mandatory and appears in the statement of applicability (**Export CSV** and **Export PDF**
    buttons).
-5. Follow the rate in **Regulations > Assessment by framework** or with the dashboard card. The record
+5. Follow the rate in **Regulations > Assessments > Assessment by framework** or with the dashboard card. The record
    of an Annex A control (A.5.24 to A.5.28, A.6.8...) shows the related points.
 
 Without the right to read all incidents, the figures are hidden. The mapping to the other frameworks is

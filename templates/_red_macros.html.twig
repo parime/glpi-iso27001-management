@@ -60,7 +60,7 @@
             <tr>
                <th scope="col">{{ __('Code', 'grcmanager') }}</th>
                <th scope="col">{{ __('Question', 'grcmanager') }}</th>
-               <th scope="col" style="min-width: 12rem">{{ __('Answer', 'grcmanager') }}</th>
+               <th scope="col" style="min-width: 12rem">{{ __('Answer given', 'grcmanager') }}</th>
                <th scope="col" style="min-width: 16rem">{{ __('Justification or notes', 'grcmanager') }}</th>
                <th scope="col" style="min-width: 12rem">{{ __('Evidence', 'grcmanager') }}</th>
             </tr>
@@ -79,7 +79,7 @@
                   </td>
                   {% if page.can_edit %}
                      <td>
-                        <select class="form-select form-select-sm" name="{{ field }}[status]" aria-label="{{ __('Answer', 'grcmanager') }} {{ row.code }}">
+                        <select class="form-select form-select-sm" name="{{ field }}[status]" aria-label="{{ __('Answer given', 'grcmanager') }} {{ row.code }}">
                            {% for value in row.statuses %}<option value="{{ value }}"{{ value == row.status ? ' selected' : '' }}>{{ page.labels[value] }}</option>{% endfor %}
                         </select>
                      </td>

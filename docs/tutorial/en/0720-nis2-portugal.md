@@ -11,8 +11,8 @@ catalogue was proposed by the contributor spyki77.
    entity concerned (essential or important entity, or relevant public entity of group A or B), then
    **Save**. The register of the entity is created; a sub-entity without a category follows its
    parent.
-3. Open **Regulations > NIS2 Portugal requirements**: the summary by theme gives the implementation
-   rate, the overdue items and the requirements without an owner.
+3. Open **Regulations > NIS2 by country > NIS2 Portugal requirements**: the summary by theme gives the
+   implementation rate, the overdue items and the requirements without an owner.
 4. Open a requirement: set its applicability (a justification is required when it is not fully
    applicable), its status, its owner and its due date, and attach the evidence in the
    **Documents** tab. The linked Annex A controls open from the form.

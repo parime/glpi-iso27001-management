@@ -19,6 +19,9 @@ sets the criteria; GRC helps you compare them with your incident, and you decide
 
 New facts? Assess again, then decide again: the history keeps everything. If the incident turns out not to
 be major although the authority was already notified, GRC reminds you to report the reclassification.
+The **Major incident reclassified as non-major** report then appears under **Report contents**: it needs a
+"non-major" decision taken after a "major" one, or while a notification (initial, intermediate or final)
+already has a date.
 
 An attack is looming but has not happened? The **Significant cyber threat** part helps you prepare a
 voluntary notification, without any deadline.

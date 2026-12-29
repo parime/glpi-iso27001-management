@@ -41,8 +41,8 @@ final class EnsFeature implements
                 EnsRequirement::class => [
                     'after'            => RegulationSection::DL125,
                     // Registres des agences nationales, repliés sous un onglet (7 onglets au plus).
-                    'tab_group'        => __('National implementation', 'grcmanager'),
-                    'tab_group_icon'   => 'ti ti-flag',
+                    'tab_group'        => __('National guides', 'grcmanager'),
+                    'tab_group_icon'   => 'ti ti-map-pin',
                     'card_title'       => EnsRequirement::getTypeName(2),
                     'card_description' => __(
                         'The security framework of the Spanish public sector and its suppliers: the measures your '

@@ -176,8 +176,8 @@ msgstr "Decisions pending: %d"
 msgid "Information to be decided: %d"
 msgstr "Information to be decided: %d"
 
-msgid "Data disclosures: retention period"
-msgstr "Data disclosures: retention period"
+msgid "How long to keep the register of data disclosures"
+msgstr "How long to keep the register of data disclosures"
 
 msgid "After this number of years from the disclosure, or from the refusal, the register shows the entry as past its retention period. Nothing is deleted automatically: a person decides, because an entry can still be needed as evidence."
 msgstr "After this number of years from the disclosure, or from the refusal, the register shows the entry as past its retention period. Nothing is deleted automatically: a person decides, because an entry can still be needed as evidence."
@@ -239,8 +239,8 @@ msgstr "Leave empty as long as no data has been sent."
 msgid "For example an encrypted file, a secure portal or a registered letter."
 msgstr "For example an encrypted file, a secure portal or a registered letter."
 
-msgid "People concerned"
-msgstr "People concerned"
+msgid "Are the people concerned informed?"
+msgstr "Are the people concerned informed?"
 
 msgid "Some requests forbid informing people: check it before you write to them."
 msgstr "Some requests forbid informing people: check it before you write to them."

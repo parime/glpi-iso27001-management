@@ -13,6 +13,6 @@ framework, a customer security assurance plan) is defined in the configuration: 
 5. For a new version of the same framework, click **New version** in the list: requirements
    missing from the new file are marked as removed, nothing is deleted.
 
-The assessment is then done in **GRC & Compliance > Regulations > Assessment by framework**, once
+The assessment is then done in **GRC & Compliance > Regulations > Assessments > Assessment by framework**, once
 the framework is enabled in its family. The former "Custom frameworks" page of the menu now leads
 to this frame of the configuration.

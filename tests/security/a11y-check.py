@@ -316,6 +316,8 @@ def main():
         if 'login_name' in page.content():
             print('::error::connexion impossible')
             return 1
+        # Le pointeur reste où il a cliqué : hors de la page, sinon un bouton survolé fausse le contraste.
+        page.mouse.move(0, 0)
         for name in PAGES:
             resp = page.goto(BASE + '/plugins/grcmanager/front/' + name, wait_until='load')
             try:

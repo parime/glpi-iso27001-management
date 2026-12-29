@@ -545,8 +545,8 @@ msgstr "Name des Hauptansprechpartners"
 msgid "Primary contact person telephone"
 msgstr "Telefonnummer des Hauptansprechpartners"
 
-msgid "Reasons"
-msgstr "Begründung"
+msgid "Reasons for the decision"
+msgstr "Begründung der Entscheidung"
 
 msgid "Recurring incidents"
 msgstr "Wiederholte Vorfälle"

@@ -19,20 +19,18 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
-use Document_Item;
 use Dropdown;
 use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\C5RequirementBase;
 use GlpiPlugin\Grcmanager\Install\C5Tables;
-use GlpiPlugin\Grcmanager\Services\Acn\AcnRules;
 use GlpiPlugin\Grcmanager\Services\C5\C5CatalogDefaults as Catalog;
 use GlpiPlugin\Grcmanager\Services\C5\C5Rules as Rules;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 use GlpiPlugin\Grcmanager\Traits\NationalCodeRegisterTrait;
 use GlpiPlugin\Grcmanager\Traits\NationalRegisterTrait;
-use Session;
+use GlpiPlugin\Grcmanager\Traits\NationalStatusRegisterTrait;
 
 /**
  * Issue #1872 : registre BSI C5:2026, une fiche par critère pour chaque entité GLPI réglée comme
@@ -48,6 +46,7 @@ class C5Requirement extends C5RequirementBase
 {
     use NationalRegisterTrait;
     use NationalCodeRegisterTrait;
+    use NationalStatusRegisterTrait;
 
     public const RIGHTNAME = SectionRights::REGULATION;
 
@@ -102,31 +101,6 @@ class C5Requirement extends C5RequirementBase
         return FrameworkConfig::isEnabled(FrameworkSelection::BSI_C5);
     }
 
-    public static function canView(): bool
-    {
-        return self::isFrameworkEnabled() && (bool) parent::canView();
-    }
-
-    public static function canUpdate(): bool
-    {
-        return self::isFrameworkEnabled() && (bool) parent::canUpdate();
-    }
-
-    public static function canCreate(): bool
-    {
-        return false;
-    }
-
-    public static function canDelete(): bool
-    {
-        return false;
-    }
-
-    public static function canPurge(): bool
-    {
-        return false;
-    }
-
     // ------------------------------------------------------------------
     // Libellés
     // ------------------------------------------------------------------
@@ -165,37 +139,14 @@ class C5Requirement extends C5RequirementBase
         return Rules::missingCodes($existing);
     }
 
+    protected static function annexACodesOf(string $code): array
+    {
+        return Catalog::annexAFor($code);
+    }
+
     protected static function justificationRequiredMessage(): string
     {
         return __('A justification is required whenever a criterion is not fully applicable.', 'grcmanager');
-    }
-
-    /**
-     * États choisis dans le tableau du registre. Chaque fiche est contrôlée (droit de modifier et
-     * entité) ; les états inconnus ou inchangés sont ignorés.
-     *
-     * @param array<mixed> $statuses id de la fiche => état
-     * @param array<mixed> $before id de la fiche => état affiché : une ligne non touchée n'écrase pas la
-     *                             saisie faite entre-temps par une autre personne
-     * @return int nombre de fiches modifiées
-     */
-    public static function saveStatuses(array $statuses, array $before = []): int
-    {
-        $updated = 0;
-        foreach ($statuses as $id => $status) {
-            $item = new self();
-            if (
-                !in_array($status, AcnRules::STATUSES, true)
-                || ($before[$id] ?? null) === $status
-                || !$item->can((int) $id, UPDATE)
-                || $item->fields['implementation_status'] === $status
-            ) {
-                continue;
-            }
-            $updated += $item->update(['id' => (int) $id, 'implementation_status' => $status]) ? 1 : 0;
-        }
-
-        return $updated;
     }
 
     // ------------------------------------------------------------------
@@ -248,141 +199,22 @@ class C5Requirement extends C5RequirementBase
     }
 
     /**
-     * Nombre de documents joints à chaque fiche.
-     *
-     * @return array<int, int>
-     */
-    private static function documentCounts(): array
-    {
-        global $DB;
-
-        $counts = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['items_id'],
-                'FROM'   => Document_Item::getTable(),
-                'WHERE'  => ['itemtype' => self::class],
-            ]) as $row
-        ) {
-            $counts[(int) $row['items_id']] = ($counts[(int) $row['items_id']] ?? 0) + 1;
-        }
-
-        return $counts;
-    }
-
-    /**
      * @param array<string, mixed> $row
      * @param array<int, int> $documents voir documentCounts()
      * @return array<string, mixed>
      */
-    private static function lineFor(array $row, string $today, array $documents = []): array
+    protected static function lineFor(array $row, string $today, array $documents = []): array
     {
         $code = (string) $row['code'];
         $part = Catalog::partOf($code);
-        $usersId = (int) $row['users_id'];
-        $applicability = AcnRules::normalizeApplicability($row['applicability']);
-        $status = AcnRules::normalizeStatus($row['implementation_status']);
 
         return [
-            'id'                  => (int) $row['id'],
-            'url'                 => self::getFormURLWithID((int) $row['id']),
-            'code'                => $code,
-            'number'              => Catalog::numberOf($code),
-            'part'                => $part,
-            'part_label'          => self::partLabels()[$part],
-            'title'               => Catalog::title($code),
-            'applicability'       => $applicability,
-            'applicability_label' => Control::getApplicabilities()[$applicability],
-            'applicable'          => AcnRules::isApplicable($row),
-            'justification'       => (string) ($row['justification'] ?? ''),
-            'status'              => $status,
-            'status_label'        => Control::getImplementationStatuses()[$status],
-            'owner'               => $usersId > 0 ? getUserName($usersId) : '',
-            'due_date'            => (string) ($row['due_date'] ?? ''),
-            'overdue'             => AcnRules::isOverdue($row, $today),
-            'documents'           => $documents[(int) $row['id']] ?? 0,
-        ];
-    }
-
-    /** Registre de l'entité active (ou premier accessible) ; null sans droit ni registre. */
-    private static function currentRegister(): ?int
-    {
-        return self::canView() ? self::selectedRegister(self::availableRegisters(), null) : null;
-    }
-
-    /**
-     * Carte du tableau de bord : taux de mise en œuvre du registre de l'entité active. Refuse
-     * d'elle-même toute donnée sans droit ou référentiel désactivé.
-     *
-     * @param array<string, mixed> $params
-     * @return array<string, mixed>
-     */
-    public static function dashboardCard(array $params = []): array
-    {
-        $card = ['number' => 0, 'label' => $params['label'] ?? '', 'icon' => self::getIcon()];
-        $entityId = self::currentRegister();
-        if ($entityId === null) {
-            return $card;
-        }
-
-        return [
-            'number' => (int) round(Rules::summary(self::registerRows($entityId), date('Y-m-d'))['rate'] ?? 0),
-            'url'    => self::getSearchURL(),
-        ] + $card;
-    }
-
-    /**
-     * Cadre de la fiche d'une mesure de l'Annexe A : critères reliés et leur état. Null sans droit,
-     * sans registre ou sans critère relié.
-     *
-     * @return array<string, mixed>|null
-     */
-    public static function evidence(string $annexACode): ?array
-    {
-        $entityId = self::currentRegister();
-        $numbers = $entityId === null ? [] : Catalog::criteriaForControl($annexACode);
-        if ($entityId === null || $numbers === []) {
-            return null;
-        }
-        $lines = [];
-        foreach (self::registerRows($entityId) as $row) {
-            if (in_array(Catalog::numberOf((string) $row['code']), $numbers, true)) {
-                $lines[] = self::lineFor($row, date('Y-m-d'));
-            }
-        }
-
-        return $lines === [] ? null : ['lines' => $lines, 'url' => self::getSearchURL()];
-    }
-
-    /**
-     * Mesures de l'évaluation par référentiel : les critères du registre accessible, avec leur état de
-     * preuve. Null sans droit, sans registre ou référentiel désactivé.
-     *
-     * @param callable(int): string $evidenceOf état de preuve d'une fiche
-     * @return list<array<string, mixed>>|null
-     */
-    public static function assessmentMeasures(callable $evidenceOf): ?array
-    {
-        $entityId = self::currentRegister();
-        if ($entityId === null) {
-            return null;
-        }
-        $measures = [];
-        foreach (self::registerRows($entityId) as $row) {
-            $line = self::lineFor($row, date('Y-m-d'));
-            $measures[] = [
-                'code'                  => $line['code'],
-                'id'                    => $line['id'],
-                'title'                 => $line['title'],
-                'url'                   => $line['url'],
-                'status_label'          => $line['status_label'],
-                'applicable'            => $line['applicable'],
-                'implementation_status' => $line['status'],
-                'evidence'              => $evidenceOf($line['id']),
-            ];
-        }
-
-        return $measures;
+            'code'       => $code,
+            'number'     => Catalog::numberOf($code),
+            'part'       => $part,
+            'part_label' => self::partLabels()[$part],
+            'title'      => Catalog::title($code),
+        ] + self::trackingLine($row, $today, $documents);
     }
 
     /**
@@ -410,13 +242,9 @@ class C5Requirement extends C5RequirementBase
         }
 
         return [
-            'domains'       => array_values($domains),
-            'counts'        => $counts,
-            'register_url'  => self::getSearchURL(),
-            'has_register'  => self::availableRegisters() !== [],
-            'config_url'    => self::configUrl(),
-            'can_configure' => (bool) Session::haveRight(Install\Installer::RIGHT_NAME, UPDATE),
-        ] + self::sources();
+            'domains' => array_values($domains),
+            'counts'  => $counts,
+        ] + self::cardAccess() + self::sources();
     }
 
     public static function configUrl(): string
@@ -509,19 +337,6 @@ class C5Requirement extends C5RequirementBase
         $domain = Catalog::domainOf($code);
         $part = Catalog::partOf($code);
 
-        // Mesures de l'Annexe A liées (indicatif), dans la SoA suivie par l'entité.
-        $annexA = [];
-        if (FrameworkConfig::isEnabled(FrameworkSelection::ISO27001) && Control::canView()) {
-            $controlIds = EntityPerimeter::controlIdsByCode($entityId);
-            foreach (Catalog::annexAFor($code) as $annexCode) {
-                $annexA[] = [
-                    'code'  => $annexCode,
-                    'title' => Control::getControlTitle($annexCode),
-                    'url'   => isset($controlIds[$annexCode])
-                        ? Control::getFormURLWithID($controlIds[$annexCode]) : '',
-                ];
-            }
-        }
         // ISO 27017 et 27018, seulement si le référentiel est actif.
         $cloud = [];
         $names = [FrameworkSelection::ISO27017 => 'ISO 27017', FrameworkSelection::ISO27018 => 'ISO 27018'];
@@ -544,7 +359,7 @@ class C5Requirement extends C5RequirementBase
             'role_label'      => self::roleLabels()[$role] ?? '',
             'applicabilities' => Control::getApplicabilities(),
             'statuses'        => Control::getImplementationStatuses(),
-            'annex_a'         => $annexA,
+            'annex_a'         => self::annexAReferences($entityId, Catalog::annexAFor($code)),
             'cloud'           => $cloud,
             'register_url'    => self::getSearchURL() . '?entities_id=' . $entityId,
         ] + self::sources());

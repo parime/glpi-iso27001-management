@@ -50,6 +50,8 @@ parameters:
         - src/Services/Ii901
         # Issue #1870 : catalogue et règles TISAX / VDA ISA, PHP pur.
         - src/Services/Tisax
+        # Issue #1884 : catalogue et règles Cyber Essentials, PHP pur.
+        - src/Services/CyberEssentials
         - src/Services/Lifecycle
         # Issue #1046 : avancement de la liste de démarrage de la configuration, PHP pur.
         - src/Services/Setup
@@ -78,6 +80,8 @@ parameters:
         - src/Services/Energy
         # Issue #1880 : exigences d'une norme suivie (catalogue ISO 37301, règles d'évaluation), PHP pur.
         - src/Services/Standard
+        # Issue #1885 : catalogues et règles des référentiels américains, PHP pur.
+        - src/Services/UsFederal
         # Issue #1509 : règles de la certification TAPA FSR d'un site, PHP pur.
         - src/Services/Physical/TapaRules.php
         # Issue #1800 : format du fichier d'export des données et règle de la copie avant migration, PHP pur.

@@ -247,7 +247,7 @@
                      <td class="small">{{ service.downtime_label ?: '-' }}</td>
                      <td>
                         {% if service.process_url %}<a href="{{ service.process_url }}">{{ service.process }}</a>{% endif %}
-                        {% if can_manage and process_choices is not empty %}
+                        {% if service.process_hidden|default(false) %}<span class="small text-muted"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ __('Item not visible', 'grcmanager') }}</span>{% elseif can_manage and process_choices is not empty %}
                            <form method="post" action="{{ action }}" class="d-flex gap-1 mt-1">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="zabbix_service" value="{{ service.id }}">

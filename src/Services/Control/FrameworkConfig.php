@@ -371,6 +371,13 @@ final class FrameworkConfig
                     . 'Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1884 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::CYBER_ESSENTIALS => __(
+                'Basic technical protections asked for by some public contracts in the United Kingdom (NCSC): a '
+                    . 'register with one record per requirement, for the GLPI entities chosen below. Disabled by '
+                    . 'default.',
+                'grcmanager'
+            ),
             // Issue #1882 : registre propre, par dossier d'homologation, sans passer par l'Annexe A.
             FrameworkSelection::II901        => __(
                 'French instruction no. 901 on sensitive and Restricted (Diffusion Restreinte) systems: a register '
@@ -382,6 +389,17 @@ final class FrameworkConfig
             FrameworkSelection::ISO27036     => __(
                 'Security of supplier relationships: one register per GLPI entity chosen below, and the steps of the '
                     . 'relationship followed on each supplier, next to what GRC already records. Disabled by default.',
+                'grcmanager'
+            ),
+            // Issue #1885 : référentiels américains, évalués par entité sans passer par l'Annexe A.
+            FrameworkSelection::NIST_80053   => __(
+                'US federal agencies and their suppliers: the controls of the LOW, MODERATE or HIGH baseline, assessed '
+                    . 'entity by entity. You import the official catalog file of the NIST below. Disabled by default.',
+                'grcmanager'
+            ),
+            FrameworkSelection::CMMC         => __(
+                'Contractors and subcontractors of the US Department of Defense: the CMMC level 1 or 2 requirements, '
+                    . 'assessed entity by entity, with the level 2 score. GRC certifies nothing. Disabled by default.',
                 'grcmanager'
             ),
             FrameworkSelection::SCF          => __(

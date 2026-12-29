@@ -17,10 +17,9 @@
 
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\C5Requirement;
-use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
-use GlpiPlugin\Grcmanager\Services\Export\Csv;
+use GlpiPlugin\Grcmanager\Services\Export\RegisterDownload;
 
-// Issue #1872 : déclaration d'applicabilité BSI C5 (CSV ou PDF), à la demande, jamais enregistrée. Même
+// Issue #1872 : déclaration d'applicabilité BSI C5 (CSV ou PDF), à la demande, jamais enregistré. Même
 // entité que l'écran du registre (registres de la session seulement).
 Session::checkRight(C5Requirement::$rightname, READ);
 if (!C5Requirement::isFrameworkEnabled()) {
@@ -30,23 +29,10 @@ $entityId = C5Requirement::selectedRegister(C5Requirement::availableRegisters(),
 if ($entityId === null) {
     throw new AccessDeniedHttpException();
 }
-$filename = 'bsi-c5-' . $entityId . '-' . date('Y-m-d');
 
-if (($_GET['format'] ?? '') === 'pdf') {
-    $pdf = PdfRenderer::renderHtmlToPdf(C5Requirement::reportHtml($entityId));
-    header('Content-Type: application/pdf');
-    header('Content-Disposition: attachment; filename="' . $filename . '.pdf"');
-    header('Content-Length: ' . strlen($pdf));
-    echo $pdf;
-    exit;
-}
-
-header('Content-Type: text/csv; charset=UTF-8');
-header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
-$out = fopen('php://output', 'w');
-fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
-foreach (C5Requirement::csvRows($entityId) as $line) {
-    fputcsv($out, Csv::neutralizeRow($line), ';');
-}
-fclose($out);
-exit;
+RegisterDownload::send(
+    C5Requirement::class,
+    $entityId,
+    'bsi-c5-' . $entityId . '-' . date('Y-m-d'),
+    ($_GET['format'] ?? '') === 'pdf'
+);

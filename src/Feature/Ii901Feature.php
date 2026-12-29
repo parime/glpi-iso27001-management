@@ -41,8 +41,8 @@ final class Ii901Feature implements
                 Ii901Requirement::class => [
                     'after'            => RegulationSection::DL125,
                     // Registres nationaux, repliés sous un onglet (7 onglets au plus).
-                    'tab_group'        => __('National implementation', 'grcmanager'),
-                    'tab_group_icon'   => 'ti ti-flag',
+                    'tab_group'        => __('National guides', 'grcmanager'),
+                    'tab_group_icon'   => 'ti ti-map-pin',
                     'card_title'       => Ii901Requirement::getTypeName(2),
                     'card_description' => __(
                         'The French rules for systems that handle sensitive or Restricted information, followed '

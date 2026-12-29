@@ -63,7 +63,7 @@
 {% if dora is not empty %}
 <h2>{{ __('DORA classification', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-table">
-  <thead><tr><th>{{ __('Subject', 'grcmanager') }}</th><th>{{ __('Proposal', 'grcmanager') }}</th><th>{{ __('Decision', 'grcmanager') }}</th><th>{{ __('Reasons', 'grcmanager') }}</th><th>{{ __('Date', 'grcmanager') }}</th></tr></thead>
+  <thead><tr><th>{{ __('Subject', 'grcmanager') }}</th><th>{{ __('Proposal', 'grcmanager') }}</th><th>{{ __('Decision', 'grcmanager') }}</th><th>{{ __('Reasons for the decision', 'grcmanager') }}</th><th>{{ __('Date', 'grcmanager') }}</th></tr></thead>
   <tbody>
     {% for row in dora %}
       <tr><td>{{ row.label }}</td><td>{{ row.proposal }}</td><td>{{ row.decision ?: __('no decision recorded', 'grcmanager') }}</td><td>{{ row.justification|nl2br }}</td><td>{{ row.date }} - {{ row.user }}</td></tr>

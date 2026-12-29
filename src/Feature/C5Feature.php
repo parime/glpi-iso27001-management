@@ -41,8 +41,8 @@ final class C5Feature implements
                 C5Requirement::class => [
                     'after'            => RegulationSection::DL125,
                     // Registres des agences nationales, repliés sous un onglet (7 onglets au plus).
-                    'tab_group'        => __('National implementation', 'grcmanager'),
-                    'tab_group_icon'   => 'ti ti-flag',
+                    'tab_group'        => __('National guides', 'grcmanager'),
+                    'tab_group_icon'   => 'ti ti-map-pin',
                     'card_title'       => C5Requirement::getTypeName(2),
                     'card_description' => __(
                         'The German reference for secure cloud services: follow each criterion as a provider, or '

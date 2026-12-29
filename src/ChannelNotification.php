@@ -367,39 +367,91 @@ final class ChannelNotification
 
     /**
      * Objet lié à un registre sensible (violation de données personnelles, signalement d'une alerte
-     * interne), exercice, preuve dont l'objet a disparu, ou indicateur tiré d'une recherche enregistrée
-     * (données quelconques).
+     * interne), exercice, preuve dont l'objet a disparu ou est exclu, ou indicateur tiré d'une recherche
+     * enregistrée (données quelconques).
+     *
+     * Issue #1947 : la provenance (RestrictedOrigin) compte aussi, même quand le registre ne porte plus le
+     * lien, et une copie suit les exclusions de son original. Dans le doute, rien n'est envoyé.
      */
     public static function isExcluded(CommonDBTM $item): bool
     {
         if ($item instanceof PluginGrcmanagerSecurityIncident) {
-            $where = [DataBreach::INCIDENT_FK => (int) $item->getID()];
-
-            return !empty($item->fields['personal_data_breach'])
-                || ($item->fields['category'] ?? '') === 'data_breach'
-                || !empty($item->fields['is_exercise'])
-                || countElementsInTable(DataBreach::getTable(), $where) > 0
-                || countElementsInTable(WhistleblowReport::getTable(), $where) > 0;
+            return self::isSensitiveIncident($item->fields) || self::isIncidentExcluded((int) $item->getID());
         }
         if ($item instanceof Nonconformity) {
-            $incidentId = (int) ($item->fields['plugin_grcmanager_securityincidents_id'] ?? 0);
-            $incident = new PluginGrcmanagerSecurityIncident();
+            $incidentId = (int) ($item->fields[DataBreach::INCIDENT_FK] ?? 0);
+            if ($incidentId > 0 && self::isIncidentExcluded($incidentId)) {
+                return true;
+            }
+            foreach (RestrictedOrigin::exercisesOfNonconformity((int) $item->getID()) as $exerciseId) {
+                if (self::isExerciseExcluded($exerciseId)) {
+                    return true;
+                }
+            }
 
-            return $incidentId > 0 && $incident->getFromDB($incidentId) && self::isExcluded($incident);
+            return false;
         }
         if ($item instanceof Risk) {
-            return countElementsInTable(
-                WhistleblowReport::getTable(),
-                ['plugin_grcmanager_risks_id' => (int) $item->getID()]
-            ) > 0;
+            return RestrictedOrigin::isRiskFromAlert((int) $item->getID());
         }
 
         if ($item instanceof Evidence) {
-            return $item->getParent() === null;
+            $parent = $item->getParent();
+
+            return $parent === null || self::isExcluded($parent);
         }
 
         return $item instanceof RiskIndicator
             && ($item->fields['source'] ?? '') === RiskIndicatorSavedSearch::SOURCE;
+    }
+
+    /**
+     * Exercice, ou cellule de crise d'un incident exclu ; exclu aussi si l'exercice ou son incident n'existe
+     * plus. 0 (aucun exercice) : non exclu.
+     */
+    public static function isExerciseExcluded(int $exerciseId): bool
+    {
+        if ($exerciseId <= 0) {
+            return false;
+        }
+        $exercise = new CrisisExercise();
+
+        return !$exercise->getFromDB($exerciseId)
+            || self::isIncidentExcluded((int) ($exercise->fields[DataBreach::INCIDENT_FK] ?? 0));
+    }
+
+    /** Incident exclu par lui-même ou par un original dont il est la copie ; exclu s'il n'existe plus. */
+    private static function isIncidentExcluded(int $incidentId): bool
+    {
+        global $DB;
+
+        $lineage = RestrictedOrigin::lineage($incidentId);
+        if ($lineage === []) {
+            return true;
+        }
+        $found = false;
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'personal_data_breach', 'category', 'is_exercise'],
+                'FROM'   => PluginGrcmanagerSecurityIncident::getTable(),
+                'WHERE'  => ['id' => $lineage],
+            ]) as $row
+        ) {
+            if (self::isSensitiveIncident($row)) {
+                return true;
+            }
+            $found = $found || (int) $row['id'] === $incidentId;
+        }
+
+        return !$found || RestrictedOrigin::hasSensitiveIncident($lineage);
+    }
+
+    /** @param array<string, mixed> $fields */
+    private static function isSensitiveIncident(array $fields): bool
+    {
+        return !empty($fields['personal_data_breach'])
+            || ($fields['category'] ?? '') === 'data_breach'
+            || !empty($fields['is_exercise']);
     }
 
     /**
@@ -527,7 +579,8 @@ final class ChannelNotification
     {
         $fresh = new Nonconformity();
         if (
-            !$fresh->getFromDB((int) $item->getID())
+            $item->channelExcluded
+            || !$fresh->getFromDB((int) $item->getID())
             || !ChannelRules::isOpenNonconformity(
                 (string) $fresh->fields['finding_type'],
                 (string) $fresh->fields['status']

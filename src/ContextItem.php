@@ -342,7 +342,8 @@ class ContextItem extends ContextItemBase
         if (array_key_exists('users_id_internal', $input)) {
             $input['users_id_internal'] = max(0, (int) $input['users_id_internal']);
         }
-        // Fournisseur et groupe du cœur : seulement ceux que la personne peut lire.
+        // Fournisseur et groupe du cœur : seulement ceux que la personne peut lire ; un lien enregistré
+        // qu'elle ne peut pas lire est gardé.
         $coreLinks = [
             'suppliers_id' => Supplier::class, 'groups_id' => Group::class, 'groups_id_internal' => Group::class,
         ];
@@ -350,8 +351,7 @@ class ContextItem extends ContextItemBase
             if (!array_key_exists($field, $input)) {
                 continue;
             }
-            $id = (int) $input[$field];
-            $input[$field] = $id > 0 && (new $class())->can($id, READ) ? $id : 0;
+            $input[$field] = FormPreset::linkToSave($class, (int) $input[$field], (int) ($current[$field] ?? 0));
         }
         if (array_key_exists('review_date', $input) && in_array($input['review_date'], ['', null], true)) {
             $input['review_date'] = 'NULL';
@@ -360,9 +360,10 @@ class ContextItem extends ContextItemBase
         // Partie intéressée choisie parmi les fournisseurs ou les groupes : son nom par défaut.
         $merged = array_merge($current, $input);
         if (trim((string) ($merged['name'] ?? '')) === '' && ($merged['kind'] ?? '') === Rules::KIND_PARTY) {
-            foreach (['suppliers_id' => Supplier::getTable(), 'groups_id' => Group::getTable()] as $field => $table) {
-                if ((int) ($merged[$field] ?? 0) > 0) {
-                    $input['name'] = $merged['name'] = Dropdown::getDropdownName($table, (int) $merged[$field]);
+            foreach (['suppliers_id' => Supplier::class, 'groups_id' => Group::class] as $field => $class) {
+                $id = (int) ($merged[$field] ?? 0);
+                if ($id > 0 && !FormPreset::isHidden($class, $id)) {
+                    $input['name'] = $merged['name'] = Dropdown::getDropdownName($class::getTable(), $id);
                     break;
                 }
             }
@@ -1133,6 +1134,12 @@ class ContextItem extends ContextItemBase
         }
 
         TemplateRenderer::getInstance()->display('@grcmanager/context_item_form.html.twig', [
+            'show_supplier' => FormPreset::canChoose(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
+            'show_group'   => FormPreset::canChoose(Group::class, (int) ($this->fields['groups_id'] ?? 0)),
+            'show_internal_group' => FormPreset::canChoose(
+                Group::class,
+                (int) ($this->fields['groups_id_internal'] ?? 0)
+            ),
             'item'         => $this,
             'params'       => $options,
             'is_party'     => ($this->fields['kind'] ?? '') === Rules::KIND_PARTY,

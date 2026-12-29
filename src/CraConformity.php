@@ -490,14 +490,16 @@ final class CraConformity extends CommonGLPI
         // Absent de la page quand la personne ne peut pas lire les fournisseurs : valeur gardée.
         if (isset($post['suppliers_id'])) {
             $supplierId = max(0, (int) $post['suppliers_id']);
+            $current = (int) ($before['suppliers_id'] ?? 0);
+            $keepHidden = FormPreset::isHidden(Supplier::class, $current);
             $supplier = new Supplier();
             if (
-                $supplierId > 0 && $supplierId !== (int) ($before['suppliers_id'] ?? 0)
-                && (!$supplier->getFromDB($supplierId) || !$supplier->canViewItem())
+                !$keepHidden && $supplierId > 0 && $supplierId !== $current
+                && !$supplier->can($supplierId, READ)
             ) {
                 return self::refuse(__('A linked item cannot be found.', 'grcmanager'));
             }
-            $fields['suppliers_id'] = $supplierId;
+            $fields['suppliers_id'] = $keepHidden ? $current : $supplierId;
         }
         self::store($productId, $fields);
         self::keepDecision($productId, 'class', $before, $fields, [

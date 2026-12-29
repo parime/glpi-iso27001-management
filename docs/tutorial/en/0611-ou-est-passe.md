@@ -12,7 +12,7 @@ work, and the breadcrumb at the top of each page shows the new location.
 
 | Screen | Former location | New location |
 |---|---|---|
-| Assessment by framework | GRC > Dashboard | GRC > Regulations |
+| Assessment by framework | GRC > Dashboard | GRC > Regulations, **Assessments** tab |
 | Maturity score, maturity by control, compliance calendar, consistency checks, certification readiness | GRC > Dashboard | GRC > Dashboard (unchanged) |
 | Single points of failure (impact analyses), domino effect, EBIOS RM studies, risk indicators (KRI) | GRC > Risks | GRC > Risk analyses |
 | Supplier risks | GRC > Risks | Management > Supplier security (and the **Security** tab of the supplier form) |
@@ -25,7 +25,7 @@ work, and the breadcrumb at the top of each page shows the new location.
 | Frameworks | GRC > Compliance | GRC > Regulations (enabling them: Setup, Frameworks tab) |
 | ReCyF measures, NIS2 Italy (ACN) and NIS2 Portugal requirements | outside the menu (link of the configuration) | GRC > Regulations, when the framework is enabled |
 | ISMS requirements, issues and interested parties, responsibility matrix, official contacts, obligations | GRC > Compliance | GRC > ISMS organisation |
-| Delegated decisions | Tools | GRC > ISMS organisation |
+| Delegated decisions | Tools | GRC > ISMS organisation, **Responsibilities** tab |
 | Record of processing activities, data subject requests, breach register | GRC > Compliance | GRC > Privacy (GDPR) |
 | Policies, policy templates, operating procedures, control coverage by policies | GRC > Compliance | GRC > Policies and procedures |
 | Evidence, evidence pack, evidence coverage | GRC > Compliance | GRC > Audits and evidence |

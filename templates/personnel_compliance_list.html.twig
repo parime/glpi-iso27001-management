@@ -21,20 +21,20 @@
    <div class="row g-3 mb-3">
       <div class="col-sm-6 col-lg-3">
          <div class="card card-sm"><div class="card-body d-flex align-items-center">
-            <span class="avatar bg-blue-lt me-3"><i class="ti ti-users"></i></span>
+            <span class="avatar flex-shrink-0 bg-blue-lt me-3"><i class="ti ti-users"></i></span>
             <div><div class="h2 mb-0">{{ summary.people }}</div><div class="text-muted small">{{ __('People tracked', 'grcmanager') }}</div></div>
          </div></div>
       </div>
       <div class="col-sm-6 col-lg-3">
          <div class="card card-sm"><div class="card-body d-flex align-items-center">
-            <span class="avatar bg-green-lt me-3"><i class="ti ti-shield-check"></i></span>
+            <span class="avatar flex-shrink-0 bg-green-lt me-3"><i class="ti ti-shield-check"></i></span>
             <div><div class="h2 mb-0">{{ summary.rate is null ? '-' : summary.rate ~ ' %' }}</div><div class="text-muted small">{{ __('Personnel compliance rate (no gap)', 'grcmanager') }}</div></div>
          </div></div>
       </div>
       <div class="col-sm-6 col-lg-3">
          <a class="card card-sm card-link text-decoration-none" href="{{ action }}?status=late">
             <div class="card-body d-flex align-items-center">
-               <span class="avatar bg-red-lt me-3"><i class="ti ti-alert-triangle"></i></span>
+               <span class="avatar flex-shrink-0 bg-red-lt me-3"><i class="ti ti-alert-triangle"></i></span>
                <div><div class="h2 mb-0">{{ summary.late }}</div><div class="text-muted small">{{ __('People with a gap', 'grcmanager') }}</div></div>
             </div>
          </a>
@@ -42,7 +42,7 @@
       <div class="col-sm-6 col-lg-3">
          <a class="card card-sm card-link text-decoration-none" href="{{ action }}?status=pending">
             <div class="card-body d-flex align-items-center">
-               <span class="avatar bg-yellow-lt me-3"><i class="ti ti-clock"></i></span>
+               <span class="avatar flex-shrink-0 bg-yellow-lt me-3"><i class="ti ti-clock"></i></span>
                <div><div class="h2 mb-0">{{ summary.pending }}</div><div class="text-muted small">{{ __('People with points to do within the deadline', 'grcmanager') }}</div></div>
             </div>
          </a>

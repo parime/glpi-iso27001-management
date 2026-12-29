@@ -24,6 +24,7 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\Config\Block\ActiveStandardsBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Retention\RetentionDisposal;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Session;
 
@@ -229,10 +230,14 @@ final class ActiveStandards
                 $hidden[] = StandardRights::rightOf($standard);
             }
         }
+        // Issue #1907 : effacement des données à échéance, sans objet quand le RGPD est inactif.
+        if (!self::isActive(StandardRules::GDPR)) {
+            $hidden[] = RetentionDisposal::RIGHT;
+        }
         // Issue #1507 : le droit d'une rubrique propre à une norme inactive (Qualité, ISO 9001).
         foreach (SectionRights::names() as $right) {
-            $standard = SectionRights::standard($right);
-            if ($standard !== '' && !self::isActive($standard)) {
+            $standards = SectionRights::standards($right);
+            if ($standards !== [] && array_intersect($standards, self::all()) === []) {
                 $hidden[] = $right;
             }
         }
@@ -353,6 +358,16 @@ final class ActiveStandards
                 ),
                 'ti-checklist',
             ],
+            // Issue #1881 : exigences évaluées par entité, risques types et questionnaire d'intégrité.
+            StandardRules::ISO37001 => [
+                __('ISO 37001: anti-corruption', 'grcmanager'),
+                __(
+                    'Anti-bribery management system: requirements assessed with their evidence, typical '
+                        . 'corruption risks, integrity questionnaire for third parties.',
+                    'grcmanager'
+                ),
+                'ti-cash-off',
+            ],
             StandardRules::TAPA => [
                 __('TAPA: supply chain security', 'grcmanager'),
                 __(
@@ -368,6 +383,15 @@ final class ActiveStandards
                     'grcmanager'
                 ),
                 'ti-lock-square',
+            ],
+            StandardRules::SAPIN2 => [
+                __('Sapin II law: anti-corruption measures (France)', 'grcmanager'),
+                __(
+                    'The eight measures of article 17 of the French law of 9 December 2016, with their '
+                        . 'evidence. It is up to you to decide whether the law applies.',
+                    'grcmanager'
+                ),
+                'ti-gavel',
             ],
         ];
     }

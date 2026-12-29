@@ -49,7 +49,7 @@
                         {% if dismissed %}
                            <button type="submit" name="restore" value="{{ row.id }}" class="btn btn-sm btn-outline-secondary" aria-label="{{ __('Put back', 'grcmanager') }} - {{ row.name }}">{{ __('Put back', 'grcmanager') }}</button>
                         {% else %}
-                           <button type="submit" name="dismiss" value="{{ row.id }}" class="btn btn-sm btn-outline-secondary" aria-label="{{ __('Set aside', 'grcmanager') }} - {{ row.name }}">{{ __('Set aside', 'grcmanager') }}</button>
+                           <button type="submit" name="dismiss" value="{{ row.id }}" class="btn btn-sm btn-outline-secondary" aria-label="{{ _x('verb', 'Set aside', 'grcmanager') }} - {{ row.name }}">{{ _x('verb', 'Set aside', 'grcmanager') }}</button>
                         {% endif %}
                      {% endif %}
                   </div>

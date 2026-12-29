@@ -489,6 +489,7 @@ class LogCoverage extends CommonGLPI
             $obligationId = (int) $row['plugin_grcmanager_complianceobligations_id'];
             $obligationDays = $obligationId > 0 ? (int) $row['obligation_days'] : 0;
             $required = Rules::requiredDays($settings['policy_days'], $obligationDays);
+            $obligation = self::obligationName($obligationId);
             $rows[] = [
                 'platform'        => $platform,
                 'label'           => $labels[$platform],
@@ -498,8 +499,9 @@ class LogCoverage extends CommonGLPI
                 'required_days'   => $required,
                 'retention'       => Rules::retentionStatus((int) $row['retention_days'], $required),
                 'obligation_id'   => $obligationId,
-                'obligation'      => self::obligationName($obligationId),
-                'obligation_url'  => $obligationId > 0 ? ComplianceObligation::getFormURLWithID($obligationId) : '',
+                'obligation'      => $obligation,
+                'obligation_url'  => $obligation !== '' ? ComplianceObligation::getFormURLWithID($obligationId) : '',
+                'obligation_hidden' => FormPreset::isHidden(ComplianceObligation::class, $obligationId),
                 'obligation_days' => $obligationDays,
                 'ntp'             => (bool) $row['is_ntp_declared'],
                 'ntp_server'      => (string) $row['ntp_server'],
@@ -522,6 +524,7 @@ class LogCoverage extends CommonGLPI
                 'obligation_id'   => 0,
                 'obligation'      => '',
                 'obligation_url'  => '',
+                'obligation_hidden' => false,
                 'obligation_days' => 0,
                 'ntp'             => false,
                 'ntp_server'      => '',
@@ -542,6 +545,9 @@ class LogCoverage extends CommonGLPI
     {
         global $DB;
 
+        if (!ComplianceObligation::canView()) {
+            return [];
+        }
         $choices = [];
         foreach (
             $DB->request([
@@ -563,13 +569,13 @@ class LogCoverage extends CommonGLPI
     }
 
     /**
-     * Titre d'une obligation du registre, vide si elle n'existe plus.
+     * Titre d'une obligation du registre, vide si elle n'existe plus ou n'est pas lisible.
      */
     private static function obligationName(int $id): string
     {
         $obligation = new ComplianceObligation();
-        // Issue #1505 : une obligation d'une autre norme que celles de la session n'est pas nommée.
-        if ($id <= 0 || !$obligation->getFromDB($id) || !ItemStandard::allows(ComplianceObligation::class, $id)) {
+        // can() : droit de la rubrique, entité et (issue #1505) norme de la session.
+        if ($id <= 0 || !$obligation->can($id, READ)) {
             return '';
         }
 
@@ -917,7 +923,8 @@ class LogCoverage extends CommonGLPI
 
     /**
      * Déclare, pour une plateforme et l'entité active, la conservation, l'obligation qui l'impose et
-     * la synchronisation des horloges. Une obligation non visible est ignorée.
+     * la synchronisation des horloges. Une obligation non visible est ignorée ; celle déjà enregistrée
+     * est gardée quand la personne ne peut pas la lire.
      *
      * @param array<mixed> $input
      */
@@ -931,14 +938,21 @@ class LogCoverage extends CommonGLPI
         $platform = Rules::normalizePlatform($input['platform'] ?? '');
         $obligationId = (int) ($input['plugin_grcmanager_complianceobligations_id'] ?? 0);
         $obligation = new ComplianceObligation();
-        if ($obligationId > 0 && (!$obligation->getFromDB($obligationId) || !$obligation->canViewItem())) {
+        if ($obligationId > 0 && !$obligation->can($obligationId, READ)) {
             $obligationId = 0;
+        }
+        $entity = (int) Session::getActiveEntity();
+        $where = ['entities_id' => $entity, 'platform' => $platform];
+        foreach ($DB->request(['FROM' => LogCoverageTables::PLATFORMS, 'WHERE' => $where, 'LIMIT' => 1]) as $row) {
+            $recorded = (int) $row['plugin_grcmanager_complianceobligations_id'];
+            if (FormPreset::isHidden(ComplianceObligation::class, $recorded)) {
+                $obligationId = $recorded;
+            }
         }
         $days = static fn (mixed $value): int => is_numeric($value)
             ? max(0, min(Rules::MAX_DAYS, (int) $value))
             : 0;
         $text = static fn (mixed $value): string => is_scalar($value) ? trim((string) $value) : '';
-        $entity = (int) Session::getActiveEntity();
         $fields = [
             'retention_days'                             => $days($input['retention_days'] ?? 0),
             'plugin_grcmanager_complianceobligations_id' => $obligationId,
@@ -951,7 +965,6 @@ class LogCoverage extends CommonGLPI
             'users_id'                                   => (int) Session::getLoginUserID(),
             'date_mod'                                   => Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
         ];
-        $where = ['entities_id' => $entity, 'platform' => $platform];
         $ok = countElementsInTable(LogCoverageTables::PLATFORMS, $where) > 0
             ? $DB->update(LogCoverageTables::PLATFORMS, $fields, $where)
             : $DB->insert(LogCoverageTables::PLATFORMS, $fields + $where);

@@ -125,7 +125,7 @@
                {% if a.engine %}<span class="text-muted">{{ a.tool_label }} {{ a.engine }}</span>{% endif %}
                {% if a.secrets %}<span class="badge bg-danger-subtle text-danger-emphasis" id="grc-ad-secrets"><i class="ti ti-key-off me-1"></i>{{ __('Passwords found in the report: not kept', 'grcmanager') }}</span>{% endif %}
                {% if detail.document is not null %}
-                  <a href="{{ detail.document.url }}" class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-file-lock me-1"></i>{{ __('Archived report (restricted)', 'grcmanager') }}</a>
+                  <a href="{{ detail.document.url }}" class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-lock me-1"></i>{{ __('Archived report (restricted)', 'grcmanager') }}</a>
                {% endif %}
             </div>
          </div>
@@ -251,7 +251,7 @@
                      <td class="small">{{ h.entity }}</td>
                      <td>{{ helpers.score_badge(h.score, h.level, levels, '') }} {{ helpers.trend_badge(h.trend) }}</td>
                      <td class="text-end">{{ h.rule_count }}</td>
-                     <td class="small">{{ h.imported }}{% if h.has_report %} <i class="ti ti-file-lock text-azure" title="{{ __('Archived report (restricted)', 'grcmanager') }}"></i>{% endif %}</td>
+                     <td class="small">{{ h.imported }}{% if h.has_report %} <i class="ti ti-lock text-azure" title="{{ __('Archived report (restricted)', 'grcmanager') }}"></i>{% endif %}</td>
                      <td class="text-end">
                         {% if can_manage %}
                            <form method="post" action="{{ action }}" class="d-inline grc-ad-clear">

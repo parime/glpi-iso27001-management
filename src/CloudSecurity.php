@@ -802,6 +802,9 @@ class CloudSecurity extends CommonGLPI
     {
         global $DB;
 
+        if (!Supplier::canView()) {
+            return 0;
+        }
         foreach (self::SUPPLIER_NAMES[$provider] ?? [] as $name) {
             $ids = [];
             foreach (
@@ -841,9 +844,13 @@ class CloudSecurity extends CommonGLPI
         }
         if ($suppliersId > 0) {
             $supplier = new Supplier();
-            if (!$supplier->getFromDB($suppliersId) || !$supplier->canViewItem()) {
+            if (!$supplier->can($suppliersId, READ)) {
                 return false;
             }
+        }
+        // Un fournisseur déjà lié que la personne ne peut pas lire n'est ni remplacé ni retiré.
+        if (FormPreset::isHidden(Supplier::class, (int) $account['suppliers_id'])) {
+            return false;
         }
         $DB->update(Tables::ACCOUNTS, [
             'suppliers_id' => $suppliersId,
@@ -1049,9 +1056,11 @@ class CloudSecurity extends CommonGLPI
         $account['provider_icon'] = $provider['icon'];
         $account['supplier_name'] = '';
         $account['supplier_url'] = '';
+        $account['supplier_hidden'] = false;
         if ((int) $account['suppliers_id'] > 0) {
             $supplier = new Supplier();
-            if ($supplier->getFromDB((int) $account['suppliers_id']) && $supplier->canViewItem()) {
+            $account['supplier_hidden'] = FormPreset::isHidden(Supplier::class, (int) $account['suppliers_id']);
+            if ($supplier->can((int) $account['suppliers_id'], READ)) {
                 $account['supplier_name'] = (string) $supplier->fields['name'];
                 $account['supplier_url'] = Supplier::getFormURLWithID((int) $account['suppliers_id']);
             }
@@ -1173,6 +1182,7 @@ class CloudSecurity extends CommonGLPI
             ],
             'account'     => $accountId > 0 ? $accounts[$accountId] : null,
             'can_manage'  => self::canManage(),
+            'can_link'    => self::canManage() && (bool) Supplier::canView(),
             'action'      => self::getSearchURL(),
             'example_prowler'    => self::getSearchURL() . '?example=prowler',
             'example_scoutsuite' => self::getSearchURL() . '?example=scoutsuite',

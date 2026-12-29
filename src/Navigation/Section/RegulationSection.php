@@ -91,13 +91,15 @@ final class RegulationSection extends AbstractSection
     public static function pages(): array
     {
         // Issue #1448 : registres nationaux de NIS2 repliés sous un onglet (barre de 7 onglets au plus,
-        // avec la page des correspondances entre référentiels).
-        $national = __('National implementation', 'grcmanager');
+        // avec la page des correspondances entre référentiels). Issue #1884 : les autres registres d'un pays
+        // sont sous l'onglet « Guides nationaux », nom de leur famille dans la configuration.
+        $nis2 = __('NIS2 by country', 'grcmanager');
 
         return [
-            // Issue #1869 : évaluation et correspondances sous un même onglet (barre de 7 onglets au plus).
+            // Issue #1869 : évaluation, correspondances et homologations sous un même onglet (barre de 7 onglets
+            // au plus, page principale comprise).
             FrameworkAssessment::class => [
-                'tab_group'      => FrameworkAssessment::getTypeName(),
+                'tab_group'      => FrameworkAssessment::tabGroup(),
                 'tab_group_icon' => FrameworkAssessment::getIcon(),
             ],
             self::RECYF => [
@@ -105,7 +107,7 @@ final class RegulationSection extends AbstractSection
                 'page'           => '/plugins/grcmanager/front/recyfrequirement.php',
                 'icon'           => 'ti ti-flag',
                 'rights_of'      => RecyfRequirement::class,
-                'tab_group'      => $national,
+                'tab_group'      => $nis2,
                 'tab_group_icon' => 'ti ti-flag',
             ],
             self::ACN => [
@@ -113,7 +115,7 @@ final class RegulationSection extends AbstractSection
                 'page'           => '/plugins/grcmanager/front/acnrequirement.php',
                 'icon'           => 'ti ti-flag',
                 'rights_of'      => AcnRequirement::class,
-                'tab_group'      => $national,
+                'tab_group'      => $nis2,
                 'tab_group_icon' => 'ti ti-flag',
             ],
             self::DL125 => [
@@ -121,7 +123,7 @@ final class RegulationSection extends AbstractSection
                 'page'           => '/plugins/grcmanager/front/dl125requirement.php',
                 'icon'           => 'ti ti-flag',
                 'rights_of'      => Dl125Requirement::class,
-                'tab_group'      => $national,
+                'tab_group'      => $nis2,
                 'tab_group_icon' => 'ti ti-flag',
             ],
         ];

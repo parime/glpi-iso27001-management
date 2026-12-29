@@ -257,11 +257,8 @@ msgid "People in charge of human oversight"
 msgstr "Personas encargadas de la supervisión humana"
 
 #, php-format
-msgid "The logs are kept for less than %d months: note the law that allows it in the reasons of the obligation."
+msgid "The logs are kept for less than %d months: note the law that allows it in the justification of the obligation."
 msgstr "Los registros se conservan menos de %d meses: indique en la justificación de la obligación la norma que lo permite."
-
-msgid "Reasons"
-msgstr "Justificación"
 
 msgid "Expected for \"Done\" and \"Not applicable\": what was done or checked, by whom, or why the article does not concern you."
 msgstr "Necesaria para «Realizada» y «No aplicable»: qué se hizo o comprobó, quién lo hizo, o por qué el artículo no le concierne."
