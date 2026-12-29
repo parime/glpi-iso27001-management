@@ -183,7 +183,7 @@ final class Iec62443ZoneItem extends CommonGLPI
         }
     }
 
-    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
+    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0): string
     {
         if (!$item instanceof Iec62443Zone || $item->isNewItem() || !Iec62443Zone::canView()) {
             return '';
