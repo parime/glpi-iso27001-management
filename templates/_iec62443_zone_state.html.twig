@@ -1,0 +1,22 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1871 : état d'une zone ou d'un conduit. Variable : state (Iec62443ZoneRules). #}
+{% if state == 'gap' %}
+  {{ include('@grcmanager/_badge.html.twig', {class: 'bg-orange-subtle text-orange-emphasis', icon: 'ti-target-arrow', label: __('Level aimed for not reached', 'grcmanager')}, with_context: false) }}
+{% elseif state == 'ok' %}
+  {{ include('@grcmanager/_badge.html.twig', {class: 'bg-green-subtle text-green-emphasis', icon: 'ti-circle-check', label: __('Level aimed for reached', 'grcmanager')}, with_context: false) }}
+{% else %}
+  {{ include('@grcmanager/_badge.html.twig', {class: 'bg-secondary-subtle text-secondary-emphasis', icon: 'ti-help', label: __('No level aimed for', 'grcmanager')}, with_context: false) }}
+{% endif %}

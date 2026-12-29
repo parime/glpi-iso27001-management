@@ -255,10 +255,11 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($dl125);
         }
 
-        // Registres nationaux évalués sur leurs propres fiches : BSI C5 (#1872), Cyber Essentials (#1884).
+        // Registres évalués sur leurs propres fiches : BSI C5 (#1872), Cyber Essentials (#1884), Swift (#1886).
         $registers = [
             FrameworkSelection::BSI_C5           => C5Requirement::class,
             FrameworkSelection::CYBER_ESSENTIALS => CeRequirement::class,
+            FrameworkSelection::SWIFT_CSCF       => SwiftRequirement::class,
         ];
         foreach ($registers as $registerKey => $register) {
             $validities = self::documentValidities($register);
@@ -716,6 +717,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::CYBER_ESSENTIALS) {
             return CeRequirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::SWIFT_CSCF) {
+            return SwiftRequirement::getSearchURL();
         }
         if ($key === FrameworkSelection::CRA) {
             return CraProduct::getSearchURL();

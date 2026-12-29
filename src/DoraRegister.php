@@ -1043,6 +1043,7 @@ class DoraRegister extends CommonGLPI
         if (!isset($suppliers[$provider])) {
             $provider = count($supplierIds) === 1 ? $supplierIds[0] : 0;
         }
+        $hiddenProvider = FormPreset::isHidden(Supplier::class, (int) $dora['suppliers_id'] ?: $provider);
         $today = date('Y-m-d');
 
         $functions = [];
@@ -1100,7 +1101,8 @@ class DoraRegister extends CommonGLPI
             ];
         }
         usort($chain, static fn (array $a, array $b): int => [$a['rank'], $a['name']] <=> [$b['rank'], $b['name']]);
-        $recipients = [0 => sprintf(__('%s (direct provider)', 'grcmanager'), $suppliers[$provider] ?? '-')];
+        $recipients = [0 => sprintf(__('%s (direct provider)', 'grcmanager'), $suppliers[$provider]
+            ?? ($hiddenProvider ? __('Supplier not visible', 'grcmanager') : '-'))];
         foreach ($subcontractors as $sub) {
             $recipients[$sub['suppliers_id']] = $names[$sub['suppliers_id']] ?? ('#' . $sub['suppliers_id']);
         }
@@ -1119,6 +1121,7 @@ class DoraRegister extends CommonGLPI
             'dora'             => $dora,
             'suppliers'        => $suppliers,
             'provider'         => $provider,
+            'provider_hidden'  => $hiddenProvider,
             'contract_num'     => trim((string) ($contract->fields['num'] ?? '')),
             'begin_date'       => $begin,
             'end_date'         => $end,
@@ -1154,7 +1157,8 @@ class DoraRegister extends CommonGLPI
             ]) : '',
             'chain'            => $chain,
             'recipients'       => $recipients,
-            'supplier_dropdown' => Supplier::dropdown([
+            'can_link_suppliers' => (bool) Supplier::canView(),
+            'supplier_dropdown' => !Supplier::canView() ? '' : Supplier::dropdown([
                 'name'    => 'suppliers_id',
                 'display' => false,
                 'used'    => array_merge($subIds, $provider > 0 ? [$provider] : []),
@@ -1162,9 +1166,14 @@ class DoraRegister extends CommonGLPI
                 'rand'    => random_int(1, mt_getrandmax()),
             ]),
             'is_critical'      => $critical,
-            'issues'           => self::issuesFor('arrangement', $id),
-            'provider_issues'  => $provider > 0 ? self::issuesFor('provider', $provider) : [],
-            'provider_url'     => $provider > 0
+            // Un élément enregistré que la personne ne peut pas lire n'est pas « manquant ».
+            'issues'           => array_values(array_filter(
+                self::issuesFor('arrangement', $id),
+                static fn (array $issue): bool => !($hiddenProvider && $issue['column'] === 'B_02.02.0030')
+                    && !($hiddenFunctions > 0 && $issue['column'] === 'B_02.02.0050')
+            )),
+            'provider_issues'  => $provider > 0 && !$hiddenProvider ? self::issuesFor('provider', $provider) : [],
+            'provider_url'     => $provider > 0 && !$hiddenProvider
                 ? self::tabURL(Supplier::getFormURLWithID($provider), self::TAB_PROVIDER) : '',
         ]);
     }

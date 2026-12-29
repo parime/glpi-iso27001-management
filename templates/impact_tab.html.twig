@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #177 : impact d'une panne de cet actif #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 {% set badges = {'high': 'bg-red-lt', 'medium': 'bg-orange-lt', 'low': 'bg-green-lt'} %}
 <div class="container-fluid">
    {% if not analysis.has_relations %}

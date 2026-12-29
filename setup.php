@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.121.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.122.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -212,6 +212,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Iso27035Requirement::class;
     // Issue #1884 : preuves d'une exigence Cyber Essentials.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\CeRequirement::class;
+    // Issue #1886 : preuves d'une mesure Swift CSCF.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\SwiftRequirement::class;
     // Issue #621 : preuves d'un système d'IA (classification, notice d'utilisation, analyse d'impact).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\AiSystem::class;
     // Issue #1892 : preuves d'un modèle (rapport de validation, licence) et d'un jeu de données d'IA.
@@ -295,7 +297,8 @@ function plugin_init_grcmanager(): void
     ];
     // Issue #1076 : messages annoncés aux lecteurs d'écran (zones role=status et role=alert, filtres
     // des listes), sur toutes les pages pour les onglets GRC des fiches du cœur.
-    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js'];
+    // Issue #1949 : onglet courant visible dans une barre d'onglets qui défile.
+    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js', 'js/grcmanager-tabs.js'];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture
     // seule sur la fiche de chaque actif potentiellement lié (voir
@@ -830,10 +833,10 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Dashboard\StandardDashboardFilter::class,
     ];
 
-    // Issue #862 : bandeau d'état des services sur l'accueil de l'interface simplifiée (seulement
-    // quand la fonction est activée et qu'un service de l'entité n'est pas opérationnel).
+    // Encarts de l'accueil : état des services en interface simplifiée (issue #862), formations en
+    // attente de la personne connectée dans les deux interfaces (issue #1956).
     $PLUGIN_HOOKS[Hooks::DISPLAY_CENTRAL]['grcmanager'] = [
-        \GlpiPlugin\Grcmanager\ServiceStatus::class, 'displayHelpdeskBanner',
+        \GlpiPlugin\Grcmanager\HomeBanners::class, 'display',
     ];
 
     // Strips \GlpiPlugin\Grcmanager\Menu's own row from the "GRC & Conformité" submenu (v1.1.4): it must

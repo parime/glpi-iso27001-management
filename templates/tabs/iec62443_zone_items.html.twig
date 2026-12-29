@@ -1,0 +1,81 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1871 : équipements d'une zone ou d'un conduit, voir Iec62443ZoneItem::displayTabContentForItem(). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+{% if can_edit and itemtypes is not empty %}
+<form method="post" action="{{ form_url }}" class="card card-body mb-3">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+  <input type="hidden" name="id" value="{{ zone_id }}">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-10">
+      {{ fields.dropdownItemsFromItemtypes('items_id', __('Devices', 'grcmanager'), {
+         'itemtypes': itemtypes,
+         'itemtype_name': 'itemtype',
+         'items_id_name': 'items_id',
+         'entity_restrict': -1,
+         'checkright': true,
+         'is_horizontal': false,
+         'full_width': true,
+      }) }}
+    </div>
+    <div class="col-md-2">
+      <button type="submit" name="link_item" value="1" class="btn btn-primary w-100"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add', 'grcmanager') }}</button>
+    </div>
+  </div>
+</form>
+{% endif %}
+
+<p class="text-muted">{{ __('Devices of this zone or conduit: controllers, workstations, network devices. A controller is usually recorded in GLPI as a device (peripheral) or as an asset type of your own.', 'grcmanager') }}</p>
+{% if items is empty %}
+  <p class="text-muted">{{ __('No device to show.', 'grcmanager') }}</p>
+{% else %}
+  <div class="table-responsive">
+    <table class="table table-sm table-hover table-vcenter">
+      <thead>
+        <tr>
+          <th>{{ __('Name') }}</th>
+          <th>{{ __('Type') }}</th>
+          <th>{{ __('Also in', 'grcmanager') }}</th>
+          {% if can_edit %}<th><span class="visually-hidden">{{ __('Actions', 'grcmanager') }}</span></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td><a class="text-decoration-underline" href="{{ item.url }}">{{ item.name }}</a></td>
+            <td>{{ item.type }}</td>
+            <td>{% for other in item.others %}<a class="text-decoration-underline" href="{{ other.url }}">{{ other.name }}</a>{% if not loop.last %}, {% endif %}{% else %}-{% endfor %}</td>
+            {% if can_edit %}
+              <td class="text-end">
+                <form method="post" action="{{ form_url }}">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                  <input type="hidden" name="id" value="{{ zone_id }}">
+                  <input type="hidden" name="link_id" value="{{ item.link_id }}">
+                  <button type="submit" name="unlink_item" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }} {{ item.name }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                </form>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% if has_hidden %}
+  <p class="text-muted small">{{ __('Some devices are not shown: you do not have the right to see them.', 'grcmanager') }}</p>
+{% endif %}

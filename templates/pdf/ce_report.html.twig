@@ -25,32 +25,6 @@
 </table>
 <p>{{ __('This follow-up helps you prepare; it does not certify anything. Only a certification body can issue a Cyber Essentials certificate.', 'grcmanager') }}</p>
 
-{% for theme in themes %}
-  <h2>{{ theme.name }}</h2>
-  <table class="grcmanager-pdf-table">
-    <thead>
-      <tr>
-        <th style="width: 9%;">{{ __('Requirement', 'grcmanager') }}</th>
-        <th>{{ __('Title', 'grcmanager') }}</th>
-        <th style="width: 12%;">{{ __('Applicability', 'grcmanager') }}</th>
-        <th style="width: 24%;">{{ __('Justification', 'grcmanager') }}</th>
-        <th style="width: 14%;">{{ __('Implementation status', 'grcmanager') }}</th>
-        <th style="width: 10%;">{{ __('Documents', 'grcmanager') }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for line in theme.lines %}
-        <tr>
-          <td><strong>{{ line.code }}</strong></td>
-          <td>{{ line.title }}</td>
-          <td>{{ line.applicability_label }}</td>
-          <td>{{ line.justification }}</td>
-          <td>{{ line.status_label }}</td>
-          <td>{{ line.documents }}</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-{% endfor %}
+{{ include('@grcmanager/pdf/_themed_report_lines.html.twig', {themes: themes}, with_context: false) }}
 
 <p style="font-size: 8px;">{{ include('@grcmanager/_ce_source.html.twig') }}</p>

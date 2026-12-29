@@ -61,7 +61,7 @@
                <tr id="grc-arbmc-{{ line.id }}">
                   <td>
                      <span class="fw-bold">{{ line.controller }}</span>
-                     {% if line.server %}<div class="small"><a href="{{ line.server.url }}">{{ line.server.name }}</a></div>{% endif %}
+                     {% if line.server %}<div class="small">{% if line.server.url %}<a href="{{ line.server.url }}">{{ line.server.name }}</a>{% else %}{{ line.server.name }}{% endif %}</div>{% endif %}
                   </td>
                   <td>
                      {{ line.username }}

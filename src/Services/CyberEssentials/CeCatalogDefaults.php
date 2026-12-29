@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\CyberEssentials;
 
+use GlpiPlugin\Grcmanager\Services\Acn\ThemedCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
 
 /**
@@ -36,7 +37,7 @@ use GlpiPlugin\Grcmanager\Services\Control\CatalogLanguage;
  * par ce projet. `evidence` : données déjà connues du plugin à proposer comme preuves (CeEvidence).
  * Logique pure, sans GLPI.
  */
-final class CeCatalogDefaults
+final class CeCatalogDefaults implements ThemedCatalog
 {
     public const VERSION = '3.3';
     public const SOURCE_URL = 'https://www.ncsc.gov.uk/cyberessentials/resources';
@@ -352,6 +353,12 @@ final class CeCatalogDefaults
     public static function codes(): array
     {
         return array_keys(self::REQUIREMENTS);
+    }
+
+    /** @return list<string> */
+    public static function themes(): array
+    {
+        return array_keys(self::THEMES);
     }
 
     /** Repère du thème (« FW » pour « FW-01 »). */

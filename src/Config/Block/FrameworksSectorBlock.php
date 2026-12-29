@@ -49,6 +49,8 @@ final class FrameworksSectorBlock extends FrameworkFamilyBlock
     {
         return [
             FrameworkSelection::PCI_DSS,
+            // Issue #1886 : établissements reliés à Swift.
+            FrameworkSelection::SWIFT_CSCF,
             FrameworkSelection::HDS,
             FrameworkSelection::CARE,
             FrameworkSelection::TISAX,

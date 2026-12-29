@@ -294,6 +294,13 @@ final class TrainingAttempt
         };
     }
 
+    /** Issue #1956 : un quiz en ligne se passe-t-il sur cette formation ? */
+    public static function hasQuiz(int $trainingId): bool
+    {
+        return TrainingQuestion::countActive(TrainingQuestion::bankTrainingId($trainingId)) > 0
+            && !TrainingCycle::hasCycles($trainingId);
+    }
+
     /**
      * Colonne « Quiz en ligne » et questions de la tentative en cours, pour « Mes formations ».
      *
@@ -307,8 +314,7 @@ final class TrainingAttempt
             'state' => 'none', 'participation_id' => $participationId, 'attempt_id' => 0, 'label' => '',
             'questions' => [],
         ];
-        $bankId = TrainingQuestion::bankTrainingId($trainingId);
-        if (TrainingQuestion::countActive($bankId) === 0 || TrainingCycle::hasCycles($trainingId)) {
+        if (!self::hasQuiz($trainingId)) {
             return $state;
         }
         $latest = self::latest($participationId);

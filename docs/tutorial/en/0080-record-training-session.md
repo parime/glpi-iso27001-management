@@ -22,6 +22,14 @@ data: only the participant, the session's trainer and the CISO group can read it
 is logged. Participants find their trainings, scores and copies in the **Mes formations** tab of
 their preferences, without any right on the plugin.
 
+On saving, each **newly enrolled** person receives an email: description, format, date, location or
+link, quiz and "My trainings". Put the full address of the online module (`https://…`), alone, in
+**Location or link**: it becomes an **Open the training** button, placed before the quiz in "My
+trainings". Saving the form again sends nothing, and a training whose date has passed notifies nobody.
+Sending requires GLPI email notifications to be enabled; the message can be edited or turned off in
+**Setup > Notifications**, "Enrolment in a training". While the training is pending, a notice also
+reminds the person on their home page, including in the simplified interface.
+
 Once saved, a per-participant tracking table appears below the form: a completion status
 (pending/completed/exempted) and a date for each participant.
 

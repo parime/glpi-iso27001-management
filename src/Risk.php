@@ -134,6 +134,12 @@ class Risk extends RiskBase
      */
     public const BUSINESS_DATA_ITEMTYPES = [BusinessData::class];
 
+    /**
+     * Issue #1871 : zones et conduits IEC 62443, par la même table de liaison et pour la même raison ;
+     * proposés seulement quand le référentiel est activé (Iec62443Zone::canView()).
+     */
+    public const INDUSTRIAL_ITEMTYPES = [Iec62443Zone::class];
+
     public static function getTable($classname = null)
     {
         return 'glpi_plugin_grcmanager_risks';
@@ -1008,6 +1014,8 @@ class Risk extends RiskBase
             'asset_groups'        => $assetGroups,
             'supplier_groups'     => $supplierGroups,
             'data_groups'         => $dataGroups,
+            // Issue #1871 : zones et conduits IEC 62443 concernés, quand le référentiel est activé.
+            'industrial_groups'   => self::linkGroups(self::INDUSTRIAL_ITEMTYPES, $linkedIdsByType),
             // Issue #378 : position par rapport à l'appétence, acceptation formelle, KRI liés.
             'appetite_position'   => $isNew
                 ? RiskAppetiteRules::UNDEFINED
@@ -1319,7 +1327,12 @@ class Risk extends RiskBase
      */
     public static function getRiskLinkItemtypes(): array
     {
-        return array_merge(self::getLinkableItemtypes(), self::SUPPLIER_ITEMTYPES, self::BUSINESS_DATA_ITEMTYPES);
+        return array_merge(
+            self::getLinkableItemtypes(),
+            self::SUPPLIER_ITEMTYPES,
+            self::BUSINESS_DATA_ITEMTYPES,
+            self::INDUSTRIAL_ITEMTYPES
+        );
     }
 
     /**
@@ -1689,7 +1702,12 @@ class Risk extends RiskBase
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         // Issue #1329 : onglet « Risques » aussi sur les données métier (actifs supports).
-        $itemtypes = array_merge(self::getLinkableItemtypes(), self::BUSINESS_DATA_ITEMTYPES);
+        // Issue #1871 : et sur les zones et conduits IEC 62443.
+        $itemtypes = array_merge(
+            self::getLinkableItemtypes(),
+            self::BUSINESS_DATA_ITEMTYPES,
+            self::INDUSTRIAL_ITEMTYPES
+        );
         if (!$item instanceof CommonDBTM || !in_array($item->getType(), $itemtypes, true)) {
             return '';
         }

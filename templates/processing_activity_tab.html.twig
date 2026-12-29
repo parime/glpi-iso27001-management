@@ -15,6 +15,8 @@
 {# Issue #375 : traitements de données personnelles qui citent cet élément (registre RGPD) ; sur un
    incident de sécurité, traitements concernés par la violation, reliés depuis cet onglet ; issue
    #1372 : de même sur une donnée métier, avec l'indicateur « données personnelles » à cocher. #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 <div class="container-fluid">
    {% if is_incident %}
       <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Processing activities whose personal data are affected by this incident: they help assess the GDPR notification.', 'grcmanager') }}</p>

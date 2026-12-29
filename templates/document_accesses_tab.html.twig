@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #140 : historique des téléchargements des documents de l'audit et de ses constats. #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 <p class="text-muted">{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::documentAccessesHelp') }}</p>
 {% if accesses is empty %}
   <div class="alert alert-info">{{ __('No document of this audit has been downloaded yet.', 'grcmanager') }}</div>

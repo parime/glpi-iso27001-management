@@ -1320,3 +1320,244 @@ html:not([data-glpi-theme-dark="1"]) main#page:has([class*="grcmanager-"], [id^=
     color: inherit;
     text-decoration: underline;
 }
+
+/*
+ * 15. Issue #663, états des boutons et finitions.
+ *
+ *     Boutons « contour » et « fantôme » survolés, enfoncés, choisis ou atteints au clavier : GLPI les
+ *     remplit de leur couleur vive et change celle du texte. Les sections précédentes fixent la
+ *     couleur du texte au repos ; elle restait donc celle du repos sur le fond plein (1,4:1 pour un
+ *     bouton « danger » en clair, 2,4:1 pour un bouton « secondaire » avec darker), et la couleur de
+ *     GLPI n'aurait donné que 1,1:1 à 4,2:1. Dans ces états, fond et texte sont échangés : le fond
+ *     prend la couleur lisible du texte au repos (--grcmanager-btn-ink), le texte devient blanc en
+ *     clair et presque noir en sombre. Le contraste est ainsi au moins celui du repos.
+ *
+ *     Ces états ne sont pas vus par a11y-check.py ni a11y-audit.py, qui sortent le pointeur de la
+ *     page : voir tests/Unit/ButtonStateContrastTest.php.
+ */
+:root {
+    --grcmanager-btn-primary-ink: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    --grcmanager-btn-secondary-ink: #4a5468;
+    --grcmanager-btn-success-ink: #1a6225;
+    --grcmanager-btn-warning-ink: #7a5000;
+    --grcmanager-btn-danger-ink: #a52a2a;
+    --grcmanager-btn-info-ink: #2f5686;
+    --grcmanager-btn-on-ink: #fff;
+}
+
+[data-glpi-theme-dark="1"] {
+    --grcmanager-btn-primary-ink: color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #fff);
+    --grcmanager-btn-secondary-ink: #c3c8ce;
+    --grcmanager-btn-success-ink: #97d9a1;
+    --grcmanager-btn-warning-ink: #ffc870;
+    --grcmanager-btn-danger-ink: #f0a8a8;
+    --grcmanager-btn-info-ink: #a9c8ec;
+    --grcmanager-btn-on-ink: #151515;
+}
+
+.btn-outline-primary,
+.btn-ghost-primary {
+    --grcmanager-btn-ink: var(--grcmanager-btn-primary-ink);
+}
+
+.btn-outline-secondary,
+.btn-ghost-secondary {
+    --grcmanager-btn-ink: var(--grcmanager-btn-secondary-ink);
+}
+
+.btn-outline-success,
+.btn-ghost-success {
+    --grcmanager-btn-ink: var(--grcmanager-btn-success-ink);
+}
+
+.btn-outline-warning,
+.btn-ghost-warning {
+    --grcmanager-btn-ink: var(--grcmanager-btn-warning-ink);
+}
+
+.btn-outline-danger,
+.btn-ghost-danger {
+    --grcmanager-btn-ink: var(--grcmanager-btn-danger-ink);
+}
+
+.btn-outline-info,
+.btn-ghost-info {
+    --grcmanager-btn-ink: var(--grcmanager-btn-info-ink);
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is([class*="btn-outline-"], [class*="btn-ghost-"]):not([class*="-light"], [class*="-dark"], :disabled, .disabled):is(:hover, :active, :focus-visible, .active, .show),
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    .btn-check:is(:checked, :focus-visible) + :is([class*="btn-outline-"], [class*="btn-ghost-"]):not([class*="-light"], [class*="-dark"], :disabled, .disabled) {
+    color: var(--grcmanager-btn-on-ink);
+    background-color: var(--grcmanager-btn-ink);
+    border-color: var(--grcmanager-btn-ink);
+}
+
+/* Variantes « contour » et « fantôme » que GLPI laisse sous 4,5:1 au repos : info ; secondaire avec les
+   palettes claires aerialgreen, classic et hipster (3,6:1 à 4,0:1) ; avertissement en sombre. */
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) :is(.btn-outline-info, .btn-ghost-info, .btn-outline-secondary, .btn-ghost-secondary):not(:hover, :active, :focus-visible, .active, .show),
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) :is(.btn-outline-warning, .btn-ghost-warning):not(:hover, :active, :focus-visible, .active, .show) {
+    color: var(--grcmanager-btn-ink);
+}
+
+/* Boutons pleins « secondaire » (4,2:1 en sombre, 3,2:1 survolé en clair) et « avertissement » (blanc
+   sur orange, 2,1:1 ; gris sur orange en sombre, 1,1:1). */
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .btn-secondary {
+    --tblr-btn-bg: #5a6478;
+    --tblr-btn-border-color: #5a6478;
+    color: #fff;
+    background-color: #5a6478;
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .btn-secondary:is(:hover, :active, :focus-visible, .active, .show) {
+    color: #fff;
+    background-color: #454d5d;
+    border-color: #454d5d;
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .btn-warning,
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .btn-warning:is(:hover, :active, :focus-visible, .active, .show) {
+    color: #1d1d1d;
+}
+
+/* Titres de section des formulaires génériques (fields.smallTitle) sous GLPI 11 : gris pâle, sous
+   4,5:1, sur toutes les pages du plugin (la section « Assistance » ne couvrait que les siennes). */
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .card-subtitle {
+    color: var(--tblr-body-color);
+}
+
+/* Champs en lecture seule (numéro de version d'un plan approuvé) : ils se lisent, donc même contraste
+   que les autres champs (seuls les champs désactivés sont exemptés par WCAG 1.4.3). */
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .form-control[readonly]:not(:disabled) {
+    color: var(--tblr-body-color);
+    opacity: 1;
+}
+
+/* Pastille d'entité de l'en-tête des fiches : noms des entités parentes en gris sur fond gris. */
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .glpi-badge .text-muted {
+    color: inherit !important;
+}
+
+/*
+ * 16. Issue #663, textes de couleur hors badges, sur toutes les pages et tous les onglets du plugin, y
+ *     compris ceux posés sur une fiche de GLPI (onglet DORA d'un contrat), que les sections par
+ *     rubrique ne couvraient pas : rouge #d63939 à 3,4:1 et textes « emphasis » à moins de 2:1 avec
+ *     darker, vert et orange de 2,1:1 à 3,0:1 en clair. Une teinte foncée et une teinte pâle par
+ *     famille ; la foncée revient sur les fonds restés clairs en thème sombre.
+ */
+:root,
+[data-glpi-theme-dark="1"] [class*="bg-"][class*="-subtle"] {
+    --grcmanager-text-red: #9c2424;
+    --grcmanager-text-green: #1a6225;
+    --grcmanager-text-orange: #7a4600;
+    --grcmanager-text-blue: #1c4f82;
+    --grcmanager-text-purple: #7a2a8c;
+}
+
+[data-glpi-theme-dark="1"] {
+    --grcmanager-text-red: #ffb3b3;
+    --grcmanager-text-green: #a3e4b0;
+    --grcmanager-text-orange: #ffd08a;
+    --grcmanager-text-blue: #b3d4f5;
+    --grcmanager-text-purple: #e6b8f0;
+}
+
+/* bg-light devient un gris moyen (#aaa) avec darker : teintes encore plus foncées. */
+[data-glpi-theme-dark="1"] .bg-light {
+    --grcmanager-text-red: #5c1414;
+    --grcmanager-text-green: #0e3a16;
+    --grcmanager-text-orange: #4a2a00;
+    --grcmanager-text-blue: #0b2f52;
+    --grcmanager-text-purple: #4b1b56;
+}
+
+html[data-glpi-theme-dark] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-danger, .text-red):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-red) !important;
+}
+
+html[data-glpi-theme-dark] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-success, .text-green, .text-teal, .text-lime):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-green) !important;
+}
+
+html[data-glpi-theme-dark] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-warning, .text-orange, .text-yellow):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-orange) !important;
+}
+
+html[data-glpi-theme-dark] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-info, .text-azure, .text-blue, .text-cyan, .text-indigo):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-blue) !important;
+}
+
+html[data-glpi-theme-dark] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-purple, .text-pink):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-purple) !important;
+}
+
+/* Textes « emphasis » : déjà foncés en clair, à éclaircir en sombre seulement. */
+html[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-danger-emphasis, .text-red-emphasis):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-red) !important;
+}
+
+html[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-success-emphasis, .text-green-emphasis, .text-teal-emphasis, .text-lime-emphasis):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-green) !important;
+}
+
+html[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-warning-emphasis, .text-orange-emphasis, .text-yellow-emphasis):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-orange) !important;
+}
+
+html[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-info-emphasis, .text-azure-emphasis, .text-blue-emphasis, .text-cyan-emphasis, .text-indigo-emphasis, .text-primary-emphasis):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-blue) !important;
+}
+
+html[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.text-purple-emphasis, .text-pink-emphasis):not(.badge, .badge *, .btn, .btn *, [class*="bg-"]) {
+    color: var(--grcmanager-text-purple) !important;
+}
+
+html[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    .text-secondary-emphasis:not(.badge, .badge *, .btn, .btn *, [class*="bg-"], .bg-light *, [class*="bg-"][class*="-subtle"] *) {
+    color: #d3d9e0 !important;
+}
+
+/* Badges pleins en couleur vive, texte blanc (vert 2,7:1, orange 2,1:1, rouge 4,4:1) : fond plus foncé. */
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .badge:is(.bg-green, .bg-success) {
+    background-color: #1f7a2e !important;
+    color: #fff !important;
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .badge:is(.bg-red, .bg-danger) {
+    background-color: #b02a2a !important;
+    color: #fff !important;
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) .badge.bg-orange {
+    background-color: #a84300 !important;
+    color: #fff !important;
+}
+
+/*
+ * Contour du focus clavier (WCAG 2.4.7, RGAA 10.7) sur les boutons du plugin que les sections par
+ * rubrique ne couvraient pas (onglets de la fiche d'un risque, onglets posés sur une fiche de GLPI).
+ * Les boutons de GLPI, dont ceux du formulaire générique (asset_form), gardent leur style.
+ */
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(form[action*="/plugins/grcmanager/"]:not([name="asset_form"]) .btn, a.btn[href*="/plugins/grcmanager/"],
+    :is([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"]) .btn, .btn[id^="grc-"]):focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--tblr-primary, #206bc4) 45%, #000);
+    outline-offset: 2px;
+}
+
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(form[action*="/plugins/grcmanager/"]:not([name="asset_form"]) .btn, a.btn[href*="/plugins/grcmanager/"],
+    :is([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"]) .btn, .btn[id^="grc-"]):focus-visible {
+    outline-color: #fff;
+}

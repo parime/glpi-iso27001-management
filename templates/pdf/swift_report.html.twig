@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1886 : état des mesures Swift CSCF et de l'attestation (PDF). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Entity', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ entity }}</td></tr>
+  <tr><td>{{ __('Architecture', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ scope_label }}</td></tr>
+  {% for level, summary in levels %}
+    <tr><td>{{ level_labels[level] }}</td><td class="grcmanager-pdf-summary-number">{{ __('%1$d of %2$d implemented', 'grcmanager')|format(summary.done, summary.applicable) }}</td></tr>
+  {% endfor %}
+</table>
+<p>{{ levels_check.notice }}</p>
+<h2>{{ __('Yearly attestation: %d campaign', 'grcmanager')|format(attestation.campaign.year) }}</h2>
+{{ include('@grcmanager/_swift_attestation_facts.html.twig', {attestation: attestation}, with_context: false) }}
+
+{{ include('@grcmanager/pdf/_themed_report_lines.html.twig', {themes: themes}, with_context: false) }}
+
+<p style="font-size: 8px;">{{ include('@grcmanager/_swift_source.html.twig', {version: version, source_url: source_url, import_url: ''}, with_context: false) }}</p>

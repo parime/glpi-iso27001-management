@@ -119,6 +119,17 @@ final class EnergySection extends AbstractSection
         ];
     }
 
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            EnergyUse::class         => _x('tab', 'Energy uses', 'grcmanager'),
+            EnergyIndicator::class   => _x('tab', 'Performance indicators', 'grcmanager'),
+            EnergyConsumption::class => _x('tab', 'Consumption readings', 'grcmanager'),
+            EnergyAction::class      => _x('tab', 'Action plans', 'grcmanager'),
+        ];
+    }
+
     /** Norme inactive : la rubrique sort du menu, au lieu d'une entrée qui mènerait à un refus. */
     public static function enabled(): bool
     {

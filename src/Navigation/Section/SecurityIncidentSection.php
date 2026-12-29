@@ -70,6 +70,14 @@ final class SecurityIncidentSection extends AbstractSection
         ];
     }
 
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            AuditLog::class => _x('tab', 'Audit log', 'grcmanager'),
+        ];
+    }
+
     public static function enabled(): bool
     {
         return (bool) SecurityIncidentModuleConfig::load()['securityincident_enabled'];

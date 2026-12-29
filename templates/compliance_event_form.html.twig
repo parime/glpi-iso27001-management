@@ -34,7 +34,11 @@
       'add_field_html': hints.hint(__('The event appears in their GLPI planning.', 'grcmanager')),
    }) }}
    {{ fields.dropdownArrayField('status', item.fields['status'] ?: default_status, statuses, __('Status', 'grcmanager')) }}
+   {% if show_supplier %}
    {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Provider', 'grcmanager')) }}
+   {% elseif supplier_name %}
+      {{ fields.htmlField('', supplier_name|e, __('Provider', 'grcmanager')) }}
+   {% endif %}
    {{ fields.textareaField('scope', item.fields['scope'], __('Scope', 'grcmanager')) }}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments', 'grcmanager'), {'full_width': true}) }}
 {% endblock %}

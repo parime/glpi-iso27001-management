@@ -21,6 +21,7 @@ use CommonGLPI;
 use Document;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Services\Training\EnrolmentRules;
 use GlpiPlugin\Grcmanager\Services\Training\TrainingScore;
 use Html;
 use Preference;
@@ -250,13 +251,14 @@ class TrainingQuiz extends CommonGLPI
 
         $results = Training::getAssessmentResults();
         $statuses = Training::getCompletionStatuses();
+        $formats = Training::getFormats();
         $rows = [];
         foreach (
             $DB->request([
                 'SELECT'     => [
                     'links.id', 'links.completion_status', 'links.completion_date', 'links.assessment_result',
                     'links.score', 'links.documents_id', 't.id AS trainings_id', 't.title', 't.date_delivered',
-                    't.max_score',
+                    't.max_score', 't.description', 't.format', 't.location', 't.users_id_trainer',
                 ],
                 'FROM'       => self::TABLE . ' AS links',
                 'INNER JOIN' => [
@@ -269,8 +271,18 @@ class TrainingQuiz extends CommonGLPI
             ]) as $row
         ) {
             $maxScore = (int) $row['max_score'];
+            // Issue #1956 : informations de la formation et accès au contenu, avant le quiz.
+            $location = trim((string) $row['location']);
+            $accessUrl = EnrolmentRules::accessUrl($location);
             $rows[] = [
                 'title'  => (string) $row['title'],
+                'description' => trim((string) $row['description']),
+                'format'      => $formats[$row['format']] ?? '',
+                'trainer'     => (int) $row['users_id_trainer'] > 0
+                    ? (string) getUserName((int) $row['users_id_trainer']) : '',
+                'location'    => $accessUrl === '' ? $location : '',
+                'access_url'  => $accessUrl,
+                'is_pending'  => $row['completion_status'] === 'pending',
                 'date'   => $row['date_delivered'] ? Html::convDate($row['date_delivered']) : '',
                 'status' => $statuses[$row['completion_status']] ?? (string) $row['completion_status'],
                 'result' => $row['assessment_result'] !== 'not_applicable'
@@ -289,6 +301,7 @@ class TrainingQuiz extends CommonGLPI
 
         TemplateRenderer::getInstance()->display('@grcmanager/my_trainings_tab.html.twig', [
             'rows'        => $rows,
+            'has_access'  => array_filter(array_column($rows, 'access_url')) !== [],
             'has_quiz'    => array_filter($rows, static fn (array $r): bool => $r['quiz']['state'] !== 'none') !== [],
             'quiz_action' => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/trainingattempt.form.php',
         ]);

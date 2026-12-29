@@ -16,6 +16,7 @@
    analyse de risque, risques et dérogations retenus, personnes. Le contenu assemblé et la décision
    sont dans les onglets « Contenu du dossier » et « Décision ». #}
 {% extends 'generic_show_form.html.twig' %}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
@@ -53,6 +54,8 @@
          'entity': item.fields['entities_id'],
          'add_field_html': hints.hint(__('The appliance of GLPI (Management > Appliances) that the accreditation covers.', 'grcmanager')),
       }) }}
+   {% elseif item.fields['appliances_id'] > 0 %}
+      {{ hidden.field(_n('Appliance', 'Appliances', 1)) }}
    {% endif %}
    {{ fields.dropdownArrayField('plugin_grcmanager_businessprocesses_id', item.fields['plugin_grcmanager_businessprocesses_id'], processes, __('Business process', 'grcmanager'), {
       'add_field_html': hints.hint(__('Optional: the risks linked to this process are added to the dossier.', 'grcmanager')),
@@ -73,6 +76,8 @@
             ? hints.hint(_n('%d other linked item is not shown to you.', '%d other linked items are not shown to you.', risk_hidden, 'grcmanager')|format(risk_hidden))
             : hints.hint(__('Risks of the system that are neither in the study nor linked to the process. Their measures and their residual risk are shown in the dossier.', 'grcmanager')),
       }) }}
+   {% elseif risk_hidden > 0 %}
+      {{ hidden.field(__('Other risks of the register', 'grcmanager'), {'full_width': true}) }}
    {% endif %}
    {% if show_waivers %}
       {{ fields.dropdownArrayField('_waivers', '', waivers, __('Waivers', 'grcmanager'), {
@@ -81,6 +86,8 @@
             ? hints.hint(_n('%d other linked item is not shown to you.', '%d other linked items are not shown to you.', waiver_hidden, 'grcmanager')|format(waiver_hidden))
             : hints.hint(__('Accepted exceptions to a policy or a measure that concern this system.', 'grcmanager')),
       }) }}
+   {% elseif waiver_hidden > 0 %}
+      {{ hidden.field(__('Waivers', 'grcmanager'), {'full_width': true}) }}
    {% endif %}
 
    {{ fields.smallTitle(__('People', 'grcmanager'), 'ti ti-users') }}

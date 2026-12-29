@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Services\Audit\DuplicationRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Audit\EvidenceRequestRules;
 use Html;
 use Session;
+use Supplier;
 use User;
 
 /**
@@ -384,6 +385,8 @@ class AuditDuplication extends CommonGLPI
             'external_types' => array_intersect_key($auditTypes, array_flip(CertificationAuditRules::externalTypes())),
             'type_label'    => $auditTypes[$type] ?? $type,
             'suppliers_id'  => (int) ($audit->fields['suppliers_id'] ?? 0),
+            'show_supplier' => FormPreset::canChoose(Supplier::class, (int) ($audit->fields['suppliers_id'] ?? 0)),
+            'supplier_name' => FormPreset::linkName(Supplier::class, (int) ($audit->fields['suppliers_id'] ?? 0)),
             'lead_auditor'  => (string) ($audit->fields['lead_auditor'] ?? ''),
         ]);
     }

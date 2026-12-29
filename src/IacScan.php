@@ -71,7 +71,7 @@ final class IacScan
         }
         $appliance = new Appliance();
 
-        return $appliance->getFromDB($appliancesId) && !$appliance->isDeleted() && $appliance->canViewItem();
+        return $appliance->can($appliancesId, READ) && !$appliance->isDeleted();
     }
 
     /** Taille maximale d'un envoi : celle du lecteur, bornée par la configuration de PHP. */
@@ -517,6 +517,9 @@ final class IacScan
         global $DB;
 
         $out = [];
+        if (!Appliance::canView()) {
+            return $out;
+        }
         foreach (
             $DB->request([
                 'SELECT' => ['id', 'name'],

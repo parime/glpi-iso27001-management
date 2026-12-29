@@ -14,6 +14,8 @@
  #}
 {# Issue #1329 : données métier stockées ou traitées par cet élément, voir
    GlpiPlugin\\Grcmanager\\BusinessDataItem::displayTabContentForItem(). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 <p class="text-muted">{{ __('The business data this item stores or processes. Links are managed from each business data.', 'grcmanager') }}</p>
 {% if data is empty %}
   <p class="text-muted">{{ __('This item stores or processes no business data you can see.', 'grcmanager') }}</p>

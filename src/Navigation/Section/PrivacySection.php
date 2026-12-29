@@ -20,10 +20,14 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
 use GlpiPlugin\Grcmanager\DataBreach;
+use GlpiPlugin\Grcmanager\DataDisclosure;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Referentials;
+use GlpiPlugin\Grcmanager\RetentionRule;
+use GlpiPlugin\Grcmanager\SubProcessor;
+use GlpiPlugin\Grcmanager\TransferAssessment;
 
 /**
  * Issue #1038 : la vie privée (RGPD), rubrique du DPO : registre des traitements, demandes
@@ -71,6 +75,20 @@ final class PrivacySection extends AbstractSection
             DataSubjectRequest::class,
             // Issue #620 : registre des violations de données personnelles.
             DataBreach::class,
+        ];
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            ProcessingActivity::class => _x('tab', 'Processing', 'grcmanager'),
+            DataSubjectRequest::class => _x('tab', 'Rights requests', 'grcmanager'),
+            RetentionRule::class      => _x('tab', 'Retention', 'grcmanager'),
+            DataBreach::class         => _x('tab', 'Breaches', 'grcmanager'),
+            TransferAssessment::class => _x('tab', 'Transfers', 'grcmanager'),
+            SubProcessor::class       => _x('tab', 'Sub-processors', 'grcmanager'),
+            DataDisclosure::class     => _x('tab', 'Data disclosures', 'grcmanager'),
         ];
     }
 }

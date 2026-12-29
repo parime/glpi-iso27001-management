@@ -120,6 +120,24 @@ final class IsmsRolesByStandardTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('qm@example.org', IsmsRoles::email(IsmsRoles::ROLE_MANAGER));
     }
 
+    public function testARoleWhoseGroupWasDeletedIsNotSetAnymore(): void
+    {
+        global $DB;
+
+        $this->activate([StandardRules::ISO27001]);
+        $name = 'PHPUnit 663 ' . bin2hex(random_bytes(3));
+        $group = (int) (new Group())->add(['name' => $name, 'entities_id' => 0]);
+        IsmsRoles::save(['ciso_groups_id' => $group, 'ciso_email' => '']);
+        $ciso = static fn (): array => array_column(IsmsRoles::summary(), null, 'key')[IsmsRoles::ROLE_CISO];
+        $this->assertSame($group, $ciso()['group_id']);
+        $this->assertStringContainsString($name, $ciso()['group_name']);
+
+        $DB->delete(Group::getTable(), ['id' => $group]);
+        $this->assertSame(0, $ciso()['group_id']);
+        $this->assertSame('', $ciso()['group_name']);
+        $this->assertSame('', $ciso()['group_url']);
+    }
+
     public function testRulesOfferCommonFunctionsWhateverTheStandards(): void
     {
         $this->assertTrue(DefaultCompetences::offered('developer', []));

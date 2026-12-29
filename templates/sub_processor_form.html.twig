@@ -25,10 +25,16 @@
       'required': true,
       'add_field_html': hints.hint(__('The company the supplier relies on, e.g. a hosting provider or a support centre.', 'grcmanager')),
    }) }}
+   {% if show_supplier %}
    {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Processor (supplier)', 'grcmanager'), {
       'required': true,
       'add_field_html': hints.hint(__('Your supplier that processes the data on your behalf and uses this sub-processor.', 'grcmanager')),
    }) }}
+   {% elseif supplier_name %}
+      {{ fields.htmlField('', supplier_name|e, __('Processor (supplier)', 'grcmanager')) }}
+   {% else %}
+      <div class="alert alert-info" role="status">{{ __('Your profile cannot read GLPI suppliers: ask someone who has this right to add this sub-processor.', 'grcmanager') }}</div>
+   {% endif %}
    {{ fields.dropdownArrayField('plugin_grcmanager_subprocessors_id', item.fields['plugin_grcmanager_subprocessors_id'], parents, __('Engaged by', 'grcmanager'), {
       'add_field_html': hints.hint(__('For a chain: the sub-processor that itself uses this one. Save the supplier first to see its other sub-processors.', 'grcmanager')),
    }) }}

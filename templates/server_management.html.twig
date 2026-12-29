@@ -17,6 +17,7 @@
 <div class="grcmanager-parc" hidden></div>
 {# Issue #843 : contrôleurs de gestion des serveurs (iLO, iDRAC, XClarity, IPMI), entités de la personne.
    Redfish en lecture seule ; le mot de passe n'est jamais réaffiché. #}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% macro stat_card(id, icon, color, value, title, help) %}
    <div class="col-sm-6 col-lg"><div class="card card-sm h-100"><div class="card-body">
@@ -303,8 +304,12 @@
                   </div>
                   <div class="col-md-6">
                      <label class="form-label">{{ __('Server in GLPI (optional)', 'grcmanager') }}</label>
+                     {% if edit and edit.computer_hidden %}
+                     <div>{{ hidden.text() }}</div>
+                     {% else %}
                      {{ fields.dropdownField('Computer', 'computers_id', edit ? edit.computers_id : 0, '', {'no_label': true, 'aria_label': __('Server in GLPI (optional)', 'grcmanager'), 'display_emptychoice': true}) }}
                      <div class="form-hint">{{ __('Leave empty to match the server by its serial number.', 'grcmanager') }}</div>
+                     {% endif %}
                   </div>
                   <div class="col-md-6">
                      <div class="form-check mt-4">

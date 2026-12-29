@@ -14,6 +14,8 @@
  #}
 {# Issue #1083 : onglet « Plans de continuité et de reprise » d'un processus métier. Voir
    GlpiPlugin\Grcmanager\ContinuityPlan::displayTabContentForItem(). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 {% if plans is empty %}
    <div class="alert {{ critical ? 'alert-warning' : 'alert-info' }}">
       <i class="ti {{ critical ? 'ti-alert-triangle' : 'ti-info-circle' }} me-1" aria-hidden="true"></i>{{ critical ? __('This critical process is not covered by any continuity or recovery plan.', 'grcmanager') : __('No continuity or recovery plan covers this process yet.', 'grcmanager') }}

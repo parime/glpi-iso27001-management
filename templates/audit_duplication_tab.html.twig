@@ -73,7 +73,11 @@
                   {{ fields.dropdownArrayField('audit_type', next_type, external_types, __('Audit type', 'grcmanager'), {
                      'helper': __('Proposed: the next step of the certification cycle (%s now).', 'grcmanager')|format(type_label)
                   }) }}
+                  {% if show_supplier %}
                   {{ fields.dropdownField('Supplier', 'suppliers_id', suppliers_id, __('Certification body', 'grcmanager')) }}
+                  {% elseif supplier_name %}
+                     {{ fields.htmlField('', supplier_name|e, __('Certification body', 'grcmanager')) }}
+                  {% endif %}
                   {{ fields.textField('lead_auditor', lead_auditor, __('Lead auditor', 'grcmanager')) }}
                {% endif %}
             </div>

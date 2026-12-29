@@ -402,6 +402,12 @@ final class FrameworkConfig
                     . 'assessed entity by entity, with the level 2 score. GRC certifies nothing. Disabled by default.',
                 'grcmanager'
             ),
+            // Issue #1886 : registre propre, par entité GLPI, sans passer par l'Annexe A.
+            FrameworkSelection::SWIFT_CSCF   => __(
+                'Banks and companies connected to Swift: a register with one record per requirement for the GLPI '
+                    . 'entities chosen below, and the reminder of the yearly attestation. Disabled by default.',
+                'grcmanager'
+            ),
             FrameworkSelection::SCF          => __(
                 'Secure Controls Framework: the 34 SCF domains, their references on the controls and SCF score. '
                     . 'Disabled by default.',

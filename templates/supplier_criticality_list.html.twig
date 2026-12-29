@@ -68,7 +68,7 @@
                <tbody>
                   {% for row in rows %}
                      <tr data-supplier="{{ row.suppliers_id }}">
-                        <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                        <td>{% if row.url %}<a href="{{ row.url }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}</td>
                         <td>{{ row.entity }}</td>
                         <td>
                            {% if row.tier %}

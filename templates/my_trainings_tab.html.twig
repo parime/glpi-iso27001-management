@@ -23,15 +23,21 @@
   {% if has_quiz %}
     <p class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Some trainings have an online quiz: start it here, answer every question, then send your answers. Your questions are drawn for you; reloading the page keeps them.', 'grcmanager') }}</p>
   {% endif %}
+  {% if has_access and has_quiz %}
+    <p class="text-muted"><i class="ti ti-list-numbers me-1" aria-hidden="true"></i>{{ __('Open the training first, then take its quiz.', 'grcmanager') }}</p>
+  {% endif %}
+  <div class="table-responsive">
   <table class="table table-hover card-table">
     <thead>
       <tr>
         <th>{{ __('Training', 'grcmanager') }}</th>
-        <th>{{ __('Completion date', 'grcmanager') }}</th>
+        <th>{{ __('Training date', 'grcmanager') }}</th>
+        {# Issue #1956 : accès au contenu de la formation, avant le quiz. #}
+        {% if has_access %}<th>{{ __('Access', 'grcmanager') }}</th>{% endif %}
+        {% if has_quiz %}<th>{{ __('Online quiz', 'grcmanager') }}</th>{% endif %}
         <th>{{ __('Completion status', 'grcmanager') }}</th>
         <th>{{ __('Score', 'grcmanager') }}</th>
         <th>{{ __('Assessment', 'grcmanager') }}</th>
-        {% if has_quiz %}<th>{{ __('Online quiz', 'grcmanager') }}</th>{% endif %}
         <th>{{ __('Quiz copy', 'grcmanager') }}</th>
       </tr>
     </thead>
@@ -39,13 +45,26 @@
       {% for row in rows %}
         <tr>
           <td>
-            {{ row.title }}
+            <strong>{{ row.title }}</strong>
+            <div class="small text-muted">
+              {% if row.format %}<span class="me-2"><i class="ti ti-school me-1" aria-hidden="true"></i>{{ row.format }}</span>{% endif %}
+              {% if row.trainer %}<span class="me-2"><i class="ti ti-user me-1" aria-hidden="true"></i>{{ __('%1$s: %2$s')|format(__('Trainer', 'grcmanager'), row.trainer) }}</span>{% endif %}
+              {% if row.location %}<span><i class="ti ti-map-pin me-1" aria-hidden="true"></i>{{ row.location }}</span>{% endif %}
+            </div>
+            {% if row.description %}<div class="small mt-1">{{ row.description|nl2br }}</div>{% endif %}
             {% if row.due %}<div class="small text-muted"><i class="ti ti-calendar-due me-1"></i>{{ __('To do before %s', 'grcmanager')|format(row.due) }}</div>{% endif %}
           </td>
           <td>{{ row.date }}</td>
-          <td>{{ row.status }}</td>
-          <td>{{ row.score }}</td>
-          <td>{{ row.result }}</td>
+          {% if has_access %}
+            <td>
+              {# Lien http(s) seulement (EnrolmentRules::accessUrl()) ; tout autre texte est affiché comme lieu. #}
+              {% if row.access_url %}
+                <a href="{{ row.access_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm {{ row.is_pending ? 'btn-primary' : 'btn-outline-secondary' }}">
+                  <i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Open the training', 'grcmanager') }}
+                </a>
+              {% endif %}
+            </td>
+          {% endif %}
           {% if has_quiz %}
             <td>
               {% set quiz = row.quiz %}
@@ -67,11 +86,15 @@
               {% endif %}
             </td>
           {% endif %}
+          <td>{{ row.status }}</td>
+          <td>{{ row.score }}</td>
+          <td>{{ row.result }}</td>
           <td>{% if row.url %}<a href="{{ row.url }}"><i class="ti ti-download me-1"></i>{{ __('Download', 'grcmanager') }}</a>{% endif %}</td>
         </tr>
       {% endfor %}
     </tbody>
   </table>
+  </div>
 
   {% for row in rows|filter(r => r.quiz.state == 'in_progress') %}
     {% set quiz = row.quiz %}

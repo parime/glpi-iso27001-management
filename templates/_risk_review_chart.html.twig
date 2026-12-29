@@ -16,6 +16,7 @@
    cible en ligne horizontale), avec echarts fourni par GLPI, comme la trajectoire projetée (#871).
    Variables : chart_id, chart (voir RiskReview::displayTabContentForItem()), height. #}
 <div id="{{ chart_id }}" class="grc-risk-review-chart" style="height: {{ height|default(260) }}px;"
+     role="img" aria-label="{{ chart.initial_label }} : {{ chart.initial|map(p => p[0]|formatted_datetime ~ ' ' ~ (p[1] ?? '-'))|join(', ') }}. {{ chart.residual_label }} : {{ chart.residual|map(p => p[0]|formatted_datetime ~ ' ' ~ (p[1] ?? '-'))|join(', ')|default('-') }}{% if chart.target is not null %}. {{ chart.target_label }} : {{ chart.target }}{% endif %}"
      data-chart="{{ chart|json_encode }}"></div>
 <script>
    (function () {

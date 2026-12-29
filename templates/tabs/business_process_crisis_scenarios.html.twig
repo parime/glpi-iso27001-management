@@ -14,6 +14,8 @@
  #}
 {# Issue #776 : scénarios de crise sécurité de l'information qui touchent ce processus métier, voir
    GlpiPlugin\\Grcmanager\\CrisisScenario::displayTabContentForItem(). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 <p class="text-muted">{{ __('Information security crisis scenarios of the continuity plan that would stop or degrade this process. The processes are chosen on the scenario.', 'grcmanager') }}</p>
 {% if scenarios is empty %}
    <div class="alert {{ critical ? 'alert-warning' : 'alert-info' }}">

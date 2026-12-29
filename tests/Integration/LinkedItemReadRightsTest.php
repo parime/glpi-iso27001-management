@@ -20,9 +20,13 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Appliance;
+use Change;
+use Change_Item;
 use Computer;
+use Document;
 use GlpiPlugin\Grcmanager\Accreditation;
 use GlpiPlugin\Grcmanager\AdAttackPath;
+use GlpiPlugin\Grcmanager\AiSystem;
 use GlpiPlugin\Grcmanager\ApplicationSecurity;
 use GlpiPlugin\Grcmanager\ApprovedApplication;
 use GlpiPlugin\Grcmanager\Audit;
@@ -32,34 +36,61 @@ use GlpiPlugin\Grcmanager\BusinessProcessRecovery;
 use GlpiPlugin\Grcmanager\Cartography;
 use GlpiPlugin\Grcmanager\CausalLink;
 use GlpiPlugin\Grcmanager\CloudSecurity;
+use GlpiPlugin\Grcmanager\Competence;
+use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\ContextItem;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\CraConformity;
 use GlpiPlugin\Grcmanager\CraProduct;
+use GlpiPlugin\Grcmanager\CrisisCommunication;
 use GlpiPlugin\Grcmanager\CustomerQuestionnaire;
+use GlpiPlugin\Grcmanager\DataSubjectExecution;
 use GlpiPlugin\Grcmanager\EbiosStudy;
 use GlpiPlugin\Grcmanager\EbiosValue;
 use GlpiPlugin\Grcmanager\FormPreset;
+use GlpiPlugin\Grcmanager\IacScan;
 use GlpiPlugin\Grcmanager\Install\AdAttackPathTables;
 use GlpiPlugin\Grcmanager\Install\CloudSecurityTables;
+use GlpiPlugin\Grcmanager\Install\DataSubjectExecutionTables;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Install\StandardAssessmentTables;
 use GlpiPlugin\Grcmanager\Install\ZabbixTables;
 use GlpiPlugin\Grcmanager\IsmsScope;
 use GlpiPlugin\Grcmanager\IsmsScopeVersion;
+use GlpiPlugin\Grcmanager\Iso27036Relationship;
 use GlpiPlugin\Grcmanager\LogCoverage;
+use GlpiPlugin\Grcmanager\LossEvent;
+use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
+use GlpiPlugin\Grcmanager\ReleaseValidation;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\SectionRights;
+use GlpiPlugin\Grcmanager\SecureDevelopment;
+use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
+use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
+use GlpiPlugin\Grcmanager\SophosCentralAlert;
+use GlpiPlugin\Grcmanager\StandardAssessment;
 use GlpiPlugin\Grcmanager\SubProcessor;
+use GlpiPlugin\Grcmanager\SupplierCertification;
+use GlpiPlugin\Grcmanager\SupplierCriticality;
+use GlpiPlugin\Grcmanager\SupplierPosture;
+use GlpiPlugin\Grcmanager\SupplierReport;
+use GlpiPlugin\Grcmanager\SupplierRisk;
+use GlpiPlugin\Grcmanager\SupplierSecNumCloud;
+use GlpiPlugin\Grcmanager\ThreatModel;
+use GlpiPlugin\Grcmanager\Training;
 use GlpiPlugin\Grcmanager\TransferAssessment;
 use GlpiPlugin\Grcmanager\Waiver;
 use GlpiPlugin\Grcmanager\ZabbixMonitoring;
 use Group;
 use Location;
+use PluginGrcmanagerSecurityIncident;
+use PluginGrcmanagerSecurityIncident_Item;
 use Profile_User;
 use Software;
 use Supplier;
+use Ticket;
 
 /**
  * Droit de lecture des éléments liés d'une autre rubrique : un élément non lisible n'est pas nommé, et
@@ -435,6 +466,117 @@ final class LinkedItemReadRightsTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveentities'] = $entities;
     }
 
+    public function testEventsAndFindingsKeepUnreadableLinks(): void
+    {
+        $supplierId = $this->create(Supplier::class, ['name' => 'PHPU-LIRE-PRESTATAIRE']);
+        $event = ['name' => 'PHPU-LIRE-EVENEMENT', 'date_begin' => date('Y-m-d'), 'suppliers_id' => $supplierId];
+        $eventId = $this->create(ComplianceEvent::class, $event);
+        $auditId = $this->create(Audit::class, ['title' => 'PHPU-LIRE-AUDIT-LIE']);
+        $findingId = $this->create(Nonconformity::class, [
+            'title' => 'PHPU-LIRE-CONSTAT', 'plugin_grcmanager_audits_id' => $auditId,
+        ]);
+        $form = static function (string $class, int $id, array $options = []): string {
+            ob_start();
+            (new $class())->showForm($id, $options);
+
+            return (string) ob_get_clean();
+        };
+        $this->assertStringContainsString('PHPU-LIRE-AUDIT-LIE', $form(Nonconformity::class, $findingId));
+
+        $this->revoke(Supplier::$rightname, Audit::$rightname);
+        $this->assertStringNotContainsString('PHPU-LIRE-PRESTATAIRE', $form(ComplianceEvent::class, $eventId));
+        $page = $form(Nonconformity::class, $findingId);
+        $this->assertStringNotContainsString('PHPU-LIRE-AUDIT-LIE', $page);
+        // Le lien reste dans la liste, sans le nom : enregistrer la fiche ne le perd pas.
+        $this->assertMatchesRegularExpression('/<option[^>]*value=.' . $auditId . '\\D/', $page);
+        $this->assertTrue((new Nonconformity())->update(['id' => $findingId, 'plugin_grcmanager_audits_id' => 0]));
+        $this->assertSame($auditId, (int) Nonconformity::getById($findingId)->fields['plugin_grcmanager_audits_id']);
+        $this->assertStringNotContainsString(
+            'PHPU-LIRE-AUDIT-LIE',
+            $form(Nonconformity::class, 0, ['audit' => $auditId])
+        );
+        $this->assertTrue((new ComplianceEvent())->update(['id' => $eventId, 'suppliers_id' => 0]));
+        $this->assertSame($supplierId, (int) ComplianceEvent::getById($eventId)->fields['suppliers_id']);
+        $newEvent = $this->create(ComplianceEvent::class, $event);
+        $this->assertSame(0, (int) ComplianceEvent::getById($newEvent)->fields['suppliers_id']);
+    }
+
+    public function testSubProcessorChoicesDoNotNameAnUnreadableSupplier(): void
+    {
+        $supplierId = $this->create(Supplier::class, ['name' => 'PHPU-LIRE-FOURNISSEUR-ST']);
+        $subId = $this->create(SubProcessor::class, ['name' => 'PHPU-LIRE-ST', 'suppliers_id' => $supplierId]);
+        $this->assertStringContainsString(
+            'PHPU-LIRE-FOURNISSEUR-ST',
+            TransferAssessment::subProcessorChoices()[$subId]
+        );
+
+        $this->revoke(Supplier::$rightname);
+        $choice = TransferAssessment::subProcessorChoices()[$subId];
+        $this->assertStringContainsString('PHPU-LIRE-ST', $choice);
+        $this->assertStringNotContainsString('PHPU-LIRE-FOURNISSEUR-ST', $choice);
+        ob_start();
+        (new TransferAssessment())->showForm(0);
+        $this->assertStringNotContainsString('PHPU-LIRE-FOURNISSEUR-ST', (string) ob_get_clean());
+    }
+
+    public function testSupplierRiskKeepsItsSupplierAndRefusesAnUnreadableOne(): void
+    {
+        $supplierId = $this->create(Supplier::class, ['name' => 'PHPU-LIRE-RISQUE-FOURNISSEUR']);
+        $risk = ['title' => 'PHPU-LIRE-RISQUE', 'suppliers_id' => $supplierId, 'entities_id' => 0];
+        $riskId = $this->create(SupplierRisk::class, $risk);
+
+        $this->revoke(Supplier::$rightname);
+        ob_start();
+        (new SupplierRisk())->showForm($riskId);
+        $page = (string) ob_get_clean();
+        $this->assertStringContainsString('grc-hidden-link', $page);
+        $this->assertStringNotContainsString('PHPU-LIRE-RISQUE-FOURNISSEUR', $page);
+        $this->assertTrue((new SupplierRisk())->update(['id' => $riskId, 'suppliers_id' => 0]));
+        $this->assertTrue((new SupplierRisk())->update(['id' => $riskId, 'title' => 'PHPU-LIRE-RISQUE-2']));
+        $this->assertSame($supplierId, (int) SupplierRisk::getById($riskId)->fields['suppliers_id']);
+        $this->assertFalse((new SupplierRisk())->add($risk));
+    }
+
+    public function testRequirementEvidenceIsKeptWithoutTheRightOnDocuments(): void
+    {
+        global $DB;
+
+        $documentId = $this->create(Document::class, ['name' => 'PHPU-LIRE-PREUVE']);
+        $save = static fn (array $input): ?string => StandardAssessment::save(
+            'phpu-lire',
+            0,
+            ['X.1', 'X.2'],
+            $input + ['code' => 'X.1', 'status' => 'compliant', 'comment' => 'PHPU']
+        );
+        $stored = static fn (string $code): int => (int) ($DB->request([
+            'FROM'  => StandardAssessmentTables::TABLE,
+            'WHERE' => ['standard' => 'phpu-lire', 'code' => $code],
+        ])->current()['documents_id'] ?? 0);
+        $this->assertNull($save(['documents_id' => $documentId]));
+
+        $this->revoke(Document::$rightname);
+        $this->assertNull($save(['documents_id' => 0]));
+        $this->assertSame($documentId, $stored('X.1'));
+        $this->assertNotNull($save(['code' => 'X.2', 'documents_id' => $documentId]));
+        $this->assertSame(0, $stored('X.2'));
+    }
+
+    public function testNamesOfApplicationsDocumentsAndTrainingsNeedTheRight(): void
+    {
+        $applianceId = $this->create(Appliance::class, ['name' => 'PHPU-LIRE-APPLICATION-IAC']);
+        $documentId = $this->create(Document::class, ['name' => 'PHPU-LIRE-DOCUMENT']);
+        $trainingId = $this->create(Training::class, ['title' => 'PHPU-LIRE-FORMATION']);
+        $this->assertTrue(IacScan::canUseApplication($applianceId));
+        $this->assertSame('PHPU-LIRE-DOCUMENT', FormPreset::linkName(Document::class, $documentId));
+        $this->assertSame([$trainingId => 'PHPU-LIRE-FORMATION'], Competence::trainingTitles([$trainingId]));
+
+        $this->revoke(Appliance::$rightname, Document::$rightname, Training::$rightname);
+        $this->assertFalse(IacScan::canUseApplication($applianceId));
+        $this->assertSame([], IacScan::selectableApplications());
+        $this->assertNotSame('PHPU-LIRE-DOCUMENT', FormPreset::linkName(Document::class, $documentId));
+        $this->assertNotContains('PHPU-LIRE-FORMATION', Competence::trainingTitles([$trainingId]));
+    }
+
     public function testMonitoredServiceKeepsAProcessThePersonCannotRead(): void
     {
         global $DB;
@@ -488,5 +630,160 @@ final class LinkedItemReadRightsTest extends GrcmanagerIntegrationTestCase
         $this->assertNotNamed('PHPU-LIRE-SITE-BROUILLON', $items);
         $this->assertArrayNotHasKey($refused, $items);
         $this->assertSame(1, IsmsScopeVersion::status()['change_count']);
+    }
+
+    public function testRegistersKeepUnreadableLinksAndRefuseNewOnes(): void
+    {
+        $supplier = $this->create(Supplier::class, ['name' => 'PHPU-LIRE-FOURNISSEUR']);
+        $otherSupplier = $this->create(Supplier::class, ['name' => 'PHPU-LIRE-AUTRE']);
+        $appliance = $this->create(Appliance::class, ['name' => 'PHPU-LIRE-APPLICATION']);
+        $otherAppliance = $this->create(Appliance::class, ['name' => 'PHPU-LIRE-AUTRE']);
+        $ticket = $this->create(Ticket::class, ['name' => 'PHPU-LIRE-TICKET', 'content' => 'PHPU']);
+        $otherTicket = $this->create(Ticket::class, ['name' => 'PHPU-LIRE-AUTRE', 'content' => 'PHPU']);
+        $loss = [
+            'event_date' => date('Y-m-d'),
+            'plugin_grcmanager_risks_id' => $this->create(Risk::class, ['title' => 'PHPU-LIRE-RISQUE']),
+        ];
+        $cases = [
+            [AiSystem::class, 'suppliers_id', $supplier, $otherSupplier, []],
+            [CraProduct::class, 'appliances_id', $appliance, $otherAppliance, []],
+            [LossEvent::class, 'tickets_id', $ticket, $otherTicket, $loss],
+        ];
+        $ids = [];
+        foreach ($cases as [$class, $field, $linked, $other, $extra]) {
+            $ids[$class] = $this->create($class, ['name' => 'PHPU-LIRE-FICHE', $field => $linked] + $extra);
+        }
+
+        $this->revoke(Supplier::$rightname, Appliance::$rightname, Ticket::$rightname);
+        foreach ($cases as [$class, $field, $linked, $other, $extra]) {
+            foreach ([0, $other, $linked] as $sent) {
+                $item = new $class();
+                $name = 'PHPU-LIRE-FICHE-' . $sent;
+                $this->assertTrue($item->update(['id' => $ids[$class], 'name' => $name, $field => $sent]), $class);
+                $this->assertTrue($item->getFromDB($ids[$class]));
+                $this->assertSame($name, $item->fields['name']);
+                $this->assertSame($linked, (int) $item->fields[$field], $class);
+            }
+            $this->assertFalse((new $class())->add(
+                ['name' => 'PHPU-LIRE-REFUS', 'entities_id' => 0, $field => $other] + $extra
+            ), $class);
+        }
+    }
+
+    public function testSupplierSecurityNeedsTheRightOnSuppliers(): void
+    {
+        FrameworkConfig::setEnabled(FrameworkSelection::ISO27036, true);
+        FrameworkConfig::setEnabled(FrameworkSelection::SECNUMCLOUD, true);
+        SupplierReport::setEnabled(true);
+        $id = $this->create(Supplier::class, ['name' => 'PHPU-LIRE-FOURNISSEUR']);
+        $this->create(SupplierRisk::class, ['title' => 'PHPU-LIRE-RISQUE', 'suppliers_id' => $id]);
+        $certification = new SupplierCertification();
+        $certificationId = (int) $certification->add([
+            'suppliers_id' => $id, 'type' => 'iso27001', 'name' => 'PHPU-LIRE-CERTIFICAT',
+        ]);
+        $this->assertGreaterThan(0, $certificationId);
+        $today = date('Y-m-d');
+        $row = static fn (): array => array_column(
+            SupplierCriticality::overview($today),
+            null,
+            'suppliers_id'
+        )[$id];
+        $this->assertSame('PHPU-LIRE-FOURNISSEUR', $row()['name']);
+        $this->assertNotSame('', $row()['url']);
+        $this->assertNotNull(SupplierCriticality::view($id, $today));
+        $this->assertNotNull(SupplierCertification::view($id, $today));
+        $this->assertNotNull(Iso27036Relationship::view($id, $today));
+        $this->assertNotNull(SupplierSecNumCloud::view($id));
+        $this->assertNotNull(SupplierReport::createLink($id, 7, 1));
+        $this->assertTrue((new SupplierCertification())->can($certificationId, READ));
+
+        $this->revoke(Supplier::$rightname);
+        $this->assertNotNamed('PHPU-LIRE-FOURNISSEUR', $row());
+        $this->assertSame('', $row()['url']);
+        $this->assertNull(SupplierCriticality::view($id, $today));
+        $this->assertNull(SupplierCertification::view($id, $today));
+        $this->assertNull(Iso27036Relationship::view($id, $today));
+        $this->assertNull(SupplierSecNumCloud::view($id));
+        $this->assertNull(SupplierPosture::view($id));
+        $this->assertNull(SupplierReport::createLink($id, 7, 1));
+        $this->assertSame('rights', SupplierCriticality::save($id, []));
+        $this->assertSame('rights', Iso27036Relationship::save($id, []));
+        $this->assertSame('not_found', SupplierPosture::saveDomain($id, 'lire.exemple.test'));
+        $this->assertSame('not_found', SupplierSecNumCloud::save($id, true, '', ''));
+        foreach ([READ, UPDATE, PURGE] as $right) {
+            $this->assertFalse((new SupplierCertification())->can($certificationId, $right));
+        }
+    }
+
+    public function testApplicationsOfAChangeAndOfAThreatModelNeedTheRight(): void
+    {
+        global $DB;
+
+        $id = $this->create(Appliance::class, ['name' => 'PHPU-LIRE-APPLICATION']);
+        $this->assertNull(ApplicationSecurity::saveFor($id, ['outsourced' => 0]));
+        $changeId = $this->create(Change::class, ['name' => 'PHPU-LIRE-CHANGEMENT', 'content' => 'PHPU']);
+        $this->assertGreaterThan(0, (int) (new Change_Item())->add([
+            'changes_id' => $changeId, 'itemtype' => Appliance::class, 'items_id' => $id,
+        ]));
+        $now = date('Y-m-d H:i:s');
+        $DB->update(Change::getTable(), ['status' => Change::SOLVED, 'solvedate' => $now], ['id' => $changeId]);
+        $change = new Change();
+        $this->assertTrue($change->getFromDB($changeId));
+        $tab = static function () use ($change): string {
+            ob_start();
+            ReleaseValidation::displayTabContentForItem($change);
+
+            return (string) ob_get_clean();
+        };
+        $release = static fn (): array => array_column(SecureDevelopment::releases($now), null, 'id')[$changeId];
+        $this->assertStringContainsString('PHPU-LIRE-APPLICATION', $tab());
+        $this->assertSame(['PHPU-LIRE-APPLICATION'], $release()['applications']);
+        $this->assertTrue(ThreatModel::canUseApplication($id));
+
+        $this->revoke(Appliance::$rightname);
+        $page = $tab();
+        $this->assertNotSame('', $page);
+        $this->assertStringNotContainsString('PHPU-LIRE-APPLICATION', $page);
+        $this->assertCount(1, $release()['applications']);
+        $this->assertNotNamed('PHPU-LIRE-APPLICATION', $release());
+        $this->assertFalse(ThreatModel::canUseApplication($id));
+    }
+
+    public function testIncidentMessagesAlertsAndReportsNeedTheRightOnTheItem(): void
+    {
+        global $DB;
+
+        $computerId = $this->create(Computer::class, ['name' => 'PHPU-LIRE-SERVEUR']);
+        $incident = new PluginGrcmanagerSecurityIncident();
+        $incidentId = $this->create(PluginGrcmanagerSecurityIncident::class, [
+            'name' => 'PHPU-LIRE-INCIDENT', 'content' => 'PHPU',
+        ]);
+        $this->assertGreaterThan(0, (int) (new PluginGrcmanagerSecurityIncident_Item())->add([
+            'plugin_grcmanager_securityincidents_id' => $incidentId,
+            'itemtype' => Computer::class, 'items_id' => $computerId,
+        ]));
+        $this->assertTrue($incident->getFromDB($incidentId));
+        $rows = new \ReflectionMethod(SophosCentralAlert::class, 'reviewRows');
+        $review = static fn (): array => $rows->invoke(null, [[
+            'id' => 1, 'kind' => 'alert', 'name' => 'PHPU', 'detected_at' => '', 'severity' => 'high',
+            'hostname' => 'phpu', 'username' => '', 'computers_id' => $computerId, 'entities_id' => 0, 'data' => '{}',
+        ]])[0];
+        $documentId = $this->create(Document::class, ['name' => 'PHPU-LIRE-DOCUMENT']);
+        $requestId = 987654321;
+        $DB->insert(DataSubjectExecutionTables::EXECUTIONS, [
+            'plugin_grcmanager_datasubjectrequests_id' => $requestId, 'action' => 'access_export',
+            'documents_id' => $documentId, 'date' => date('Y-m-d H:i:s'),
+        ]);
+        $this->assertSame('PHPU-LIRE-SERVEUR', CrisisCommunication::valuesFor($incident)['affected_systems']);
+        $this->assertSame('PHPU-LIRE-SERVEUR', $review()['computer']);
+        $this->assertSame('PHPU-LIRE-DOCUMENT', DataSubjectExecution::executions($requestId)[0]['document_name']);
+
+        $this->revoke(Computer::$rightname, Document::$rightname);
+        $this->assertSame('', CrisisCommunication::valuesFor($incident)['affected_systems']);
+        $this->assertNotNamed('PHPU-LIRE-SERVEUR', $review());
+        $this->assertSame('', $review()['computer_url']);
+        $execution = DataSubjectExecution::executions($requestId)[0];
+        $this->assertSame('', $execution['document_name']);
+        $this->assertSame('', $execution['document_url']);
     }
 }

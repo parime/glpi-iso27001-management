@@ -28,8 +28,8 @@
 {% macro label(for, text, column, issues, required) %}
    {% set missing = issues|filter(i => i.column == column)|length > 0 %}
    <label class="form-label {{ missing ? 'text-danger' : '' }}" for="{{ for }}">
-      {% if missing %}<i class="ti ti-alert-circle me-1"></i>{% endif %}{{ text }}
-      {% if required %}<span class="text-danger" title="{{ __('Required in the register', 'grcmanager') }}">*</span>{% endif %}
+      {% if missing %}<i class="ti ti-alert-circle me-1" aria-hidden="true"></i><span class="visually-hidden">{{ __('Missing field', 'grcmanager') }} : </span>{% endif %}{{ text }}
+      {% if required %}<span class="text-danger" title="{{ __('Required in the register', 'grcmanager') }}"><span aria-hidden="true">*</span><span class="visually-hidden">{{ __('Required in the register', 'grcmanager') }}</span></span>{% endif %}
       <span class="badge bg-secondary-lt ms-1 fw-normal" title="{{ __('Column of the official template', 'grcmanager') }}">{{ column }}</span>
    </label>
 {% endmacro %}

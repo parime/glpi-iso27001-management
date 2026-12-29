@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1901 : rapports d'un accord de service (ServiceAgreementRecordTrait::showAgreementTab()). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 <p class="text-muted"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('A report covers a period. It stays a draft until you issue it; an issued report can no longer change.', 'grcmanager') }}</p>
 {% if add_url %}
    <a href="{{ add_url }}" class="btn btn-primary mb-3"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Prepare a report', 'grcmanager') }}</a>

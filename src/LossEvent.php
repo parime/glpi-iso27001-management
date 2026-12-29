@@ -298,12 +298,10 @@ class LossEvent extends LossEventBase
         }
         if ($isAdd || array_key_exists('plugin_grcmanager_risks_id', $input)) {
             $input['plugin_grcmanager_risks_id'] = (int) ($input['plugin_grcmanager_risks_id'] ?? 0);
-            $risk = new Risk();
-            if (
-                $input['plugin_grcmanager_risks_id'] <= 0
-                || !$risk->getFromDB($input['plugin_grcmanager_risks_id'])
-                || !$risk->canViewItem()
-            ) {
+            $current = $isAdd ? 0 : (int) ($this->fields['plugin_grcmanager_risks_id'] ?? 0);
+            if ($current > 0 && FormPreset::keepsLink(Risk::class, $input['plugin_grcmanager_risks_id'], $current)) {
+                $input['plugin_grcmanager_risks_id'] = $current;
+            } elseif (FormPreset::readableId(Risk::class, $input['plugin_grcmanager_risks_id']) === 0) {
                 return self::refuse(__('Choose the risk of the register concerned by the event.', 'grcmanager'));
             }
         }
@@ -312,7 +310,10 @@ class LossEvent extends LossEventBase
                 continue;
             }
             $input[$field] = max(0, (int) $input[$field]);
-            if ($input[$field] > 0 && !self::canSeeLinkedItem($itemtype, $input[$field])) {
+            $current = $isAdd ? 0 : (int) ($this->fields[$field] ?? 0);
+            if (FormPreset::keepsLink($itemtype, $input[$field], $current)) {
+                $input[$field] = $current;
+            } elseif ($input[$field] > 0 && !self::canSeeLinkedItem($itemtype, $input[$field])) {
                 return self::refuse(__('A linked ticket, problem, change or incident cannot be found.', 'grcmanager'));
             }
         }
@@ -337,9 +338,8 @@ class LossEvent extends LossEventBase
         if ($itemtype === PluginGrcmanagerSecurityIncident::class && !self::canViewIncidents()) {
             return false;
         }
-        $item = getItemForItemtype($itemtype);
 
-        return $item instanceof CommonDBTM && $item->getFromDB($id) && $item->canViewItem();
+        return FormPreset::readableId($itemtype, $id) > 0;
     }
 
     /**
@@ -431,11 +431,14 @@ class LossEvent extends LossEventBase
             'params'         => $options,
             'types'          => self::getTypes(),
             'risks'          => $risks,
-            'show_incidents' => self::canViewIncidents(),
+            'show_incidents' => self::canViewIncidents() && FormPreset::canChoose(
+                PluginGrcmanagerSecurityIncident::class,
+                (int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0)
+            ),
             'incident_class' => PluginGrcmanagerSecurityIncident::class,
-            'show_tickets'   => Ticket::canView(),
-            'show_problems'  => Problem::canView(),
-            'show_changes'   => Change::canView(),
+            'show_tickets'   => FormPreset::canChoose(Ticket::class, (int) ($this->fields['tickets_id'] ?? 0)),
+            'show_problems'  => FormPreset::canChoose(Problem::class, (int) ($this->fields['problems_id'] ?? 0)),
+            'show_changes'   => FormPreset::canChoose(Change::class, (int) ($this->fields['changes_id'] ?? 0)),
         ]);
 
         return true;

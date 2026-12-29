@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1886 : suivi de l'attestation en lecture (registre et PDF). Variable : attestation. #}
+<div>{{ __('%1$s: %2$s')|format(__('Owner', 'grcmanager'), attestation.owner ?: '-') }}</div>
+<div>{{ __('%1$s: %2$s')|format(__('Last independent assessment', 'grcmanager'), attestation.assessed_on ? attestation.assessed_on|formatted_date : '-') }}</div>
+<div>{{ __('%1$s: %2$s')|format(__('Last attestation sent', 'grcmanager'), attestation.attested_on ? attestation.attested_on|formatted_date : '-') }}</div>

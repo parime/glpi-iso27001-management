@@ -16,6 +16,8 @@
 {% extends 'pages/admin/profile/base_tab.html.twig' %}
 
 {% block content %}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
     {# Issue #1478 : ce que chaque ligne ouvre, pour régler un profil sans connaître le plugin. #}
     <div class="alert alert-info d-flex align-items-start mx-3 mt-3" role="note">
         <i class="ti ti-info-circle me-2 mt-1" aria-hidden="true"></i>

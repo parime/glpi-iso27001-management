@@ -20,8 +20,8 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use CommonGLPI;
 use Config;
+use Document;
 use Document_Item;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\AiSystem\AiImpactRules;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
@@ -1274,7 +1274,7 @@ class ConsistencyCheck extends CommonGLPI
                 sprintf(
                     '%1$s: %2$s',
                     $parent instanceof Control ? self::controlName($parent->fields) : $parent->getName(),
-                    Dropdown::getDropdownName('glpi_documents', (int) $row['documents_id'])
+                    FormPreset::linkName(Document::class, (int) $row['documents_id'])
                 ),
                 sprintf(__('Valid until %s', 'grcmanager'), Html::convDate((string) $row['valid_until']))
             );
@@ -1293,7 +1293,7 @@ class ConsistencyCheck extends CommonGLPI
                 sprintf(
                     '%1$s: %2$s',
                     $parent instanceof Control ? self::controlName($parent->fields) : $parent->getName(),
-                    Dropdown::getDropdownName('glpi_documents', $stale['documents_id'])
+                    FormPreset::linkName(Document::class, (int) $stale['documents_id'])
                 ),
                 sprintf(__('Recurring renewal due on %s', 'grcmanager'), Html::convDate($stale['next_due']))
             );

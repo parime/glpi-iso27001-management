@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
 use GlpiPlugin\Grcmanager\AccessReview;
 use GlpiPlugin\Grcmanager\BusinessProcess;
+use GlpiPlugin\Grcmanager\ContinuityPlan;
 use GlpiPlugin\Grcmanager\CrisisContinuity;
 use GlpiPlugin\Grcmanager\CrisisExercise;
 use GlpiPlugin\Grcmanager\CrisisMessageTemplate;
@@ -94,6 +95,19 @@ final class CrisisContinuitySection extends AbstractSection
                 'tab_group'      => __('Crisis communication', 'grcmanager'),
                 'tab_group_icon' => 'ti ti-speakerphone',
             ],
+        ];
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            __('Business impact analysis', 'grcmanager') => _x('tab', 'Business impact', 'grcmanager'),
+            CrisisScenario::class                        => _x('tab', 'Scenarios', 'grcmanager'),
+            ContinuityPlan::class                        => _x('tab', 'Continuity plans', 'grcmanager'),
+            CrisisExercise::class                        => _x('tab', 'Exercises', 'grcmanager'),
+            CrisisContinuity::RECOVERY_PROGRAMME         => _x('tab', 'Recovery tests', 'grcmanager'),
+            __('Crisis communication', 'grcmanager')     => _x('tab', 'Communication', 'grcmanager'),
         ];
     }
 }

@@ -7,6 +7,86 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.122.0] - 2026-12-29
+
+### Added
+
+- **IEC 62443 : zones et conduits** (issue #1871). Depuis **Réglementations > IEC 62443**, le bouton
+  **Zones et conduits** ouvre le découpage du site industriel : les zones (équipements qui ont les mêmes
+  besoins de sécurité) et les conduits (liaisons entre deux zones). Chaque fiche porte un responsable, les
+  protections en place, les équipements de GLPI rattachés et, pour chacune des sept exigences
+  fondamentales, le niveau de sécurité visé et le niveau atteint (0 à 4). L'onglet **Écarts** montre, pour
+  chaque niveau non atteint, les exigences du registre qui restent à mettre en œuvre, les mesures de
+  l'Annexe A reliées et les risques liés ; il permet de créer le risque de cet écart dans le registre des
+  risques. Les zones et conduits figurent dans la déclaration d'applicabilité en PDF. Rien ne s'affiche
+  tant que le référentiel est désactivé.
+
+- **Référentiel Swift CSCF v2026 et attestation annuelle** (issue #1886). Référentiel facultatif, désactivé
+  par défaut, rangé dans les référentiels sectoriels de la configuration et dans Réglementations > Filières
+  et produits. Chaque entité GLPI suivie a son type d'architecture (A1 à A4, B) et son registre : 32
+  exigences, classées obligatoires ou recommandées, avec applicabilité justifiée, état, responsable, échéance et
+  preuves. Un cadre suit l'attestation annuelle : état de la campagne (du 1er juillet au 31 décembre, dates
+  réglables), dernière évaluation indépendante, dernière attestation envoyée, rappel au responsable dans
+  Mon espace GRC. Exports CSV et PDF, évaluation par référentiel, carte du tableau de bord, correspondances
+  indicatives avec l'Annexe A d'ISO 27001, NIST CSF 2.0, DORA et PCI DSS. Swift réserve son document à ses
+  utilisateurs : seuls les identifiants sont repris, depuis des sources publiques. Le classement obligatoire
+  ou recommandé est reconstitué à partir de ces sources et n'a pas été contrôlé sur le document de Swift :
+  l'écran, le PDF et le CSV le disent, jusqu'à ce que l'entité note « Classement vérifié sur le document
+  Swift » (date et personne) ; l'avertissement revient si le classement change ensuite. Les libellés sont ceux
+  du projet, qui n'est pas affilié à Swift. Les exigences applicables à chaque type d'architecture n'ont pas
+  pu être vérifiées : le plugin les garde toutes et l'organisation écarte celles qui ne la concernent pas.
+
+- **Courriel à l'inscription à une formation** (issue #1956, clauses 7.2 et 7.3). Chaque personne
+  ajoutée aux participants reçoit un message avec la description, le format, la date ou l'échéance, le
+  lieu ou le lien de la formation, le quiz s'il existe et « Mes formations ». Seules les personnes
+  nouvellement inscrites le reçoivent : rien pour les inscriptions déjà enregistrées à la mise à jour,
+  ni en réenregistrant la fiche, ni pour une formation passée. Pour un programme par cycles, le message
+  part à l'ouverture de chaque cycle. La notification « Inscription à une formation » est active et se
+  modifie ou se désactive dans Configuration > Notifications.
+- **Formations à suivre sur la page d'accueil** (issue #1956), en interface standard et en interface
+  simplifiée : un encart liste les formations en attente de la personne connectée et mène à « Mes
+  formations ». Rien ne s'affiche quand il n'y en a pas.
+
+### Changed
+
+- **Encart d'état des services** de l'accueil simplifié (issue #1956) : lisible avec les thèmes sombres.
+- **« Mes formations »** (préférences, issue #1956) donne le format, le formateur, le lieu et la
+  description de chaque formation, et un bouton « Ouvrir la formation » placé avant le quiz quand le
+  champ « Lieu ou lien » contient une adresse http ou https.
+
+### Fixed
+
+- **Barres d'onglets** : à 1280 px de large, chaque barre des rubriques tient sur une ligne et montre tous
+  ses onglets, dans les 7 langues. Les noms trop longs sont raccourcis dans la barre ; le nom complet reste
+  sur la page, dans le menu et en infobulle. Un trait sépare les groupes d'onglets (#1949).
+- **Écran étroit** : quand une barre défile, l'onglet de la page ouverte est toujours visible, et un onglet
+  atteint au clavier est montré en entier (#1949).
+
+- **Boutons survolés ou atteints au clavier** (issue #663) : le texte reste lisible dans tous les thèmes
+  de GLPI. Un bouton rouge « contour » tombait à 1,4:1 en thème clair, un bouton gris à 2,4:1 avec
+  le thème « darker » ; ils ont maintenant au moins 4,5:1.
+- **Textes de couleur** (issue #663) : les libellés rouges, verts ou orange restent lisibles en thème
+  clair et sombre sur tous les écrans du plugin, y compris les onglets posés sur une fiche de GLPI (champs
+  manquants de l'onglet DORA d'un contrat). Le focus clavier des boutons du plugin a un contour visible.
+- **Contrastes des fiches** (issue #663) : titres de section sous GLPI 11, pastille d'entité et champs en
+  lecture seule.
+- **Lecteurs d'écran** (issue #663) : les courbes de la trajectoire et des revues d'un risque ont une
+  description en texte ; les en-têtes de tableau, les icônes et les libellés de champs sont reliés à
+  leur contenu sur tous les écrans du plugin ; des boutons et des champs sans nom en ont un.
+- **Rôles du SMSI** (issue #663) : un rôle dont le groupe a été supprimé de GLPI est affiché « Sans groupe »,
+  sans lien vide.
+- **Contrôles de cohérence** (issue #1903) : plus d'avertissement PHP quand PCI DSS n'est pas activé.
+
+### Security
+
+- **Éléments liés** : suite de l'harmonisation des contrôles de droits commencée dans la version
+  précédente. Un lien existant est gardé quand la fiche est modifiée.
+
+### Documentation
+
+- **Accessibilité** (issue #663) : la déclaration précise que la conformité n'est pas établie et ce qui
+  n'est pas vérifié. Une fiche décrit les cinq parcours à essayer avec le lecteur d'écran NVDA.
+
 ## [2.121.0] - 2026-12-29
 
 ### Added

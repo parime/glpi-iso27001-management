@@ -8,10 +8,10 @@ plugin's menus), the plugin's configuration page and its forms. It follows issue
 
 ## Compliance status
 
-GRC Manager is **partially compliant** with level **AA** of RGAA 4.1 and WCAG 2.2.
+The **target** is level **AA** of RGAA 4.1 and WCAG 2.2. Compliance is **not established**: no
+audit of the 106 RGAA criteria has been carried out, so no rate is claimed.
 
-This rating relies on **automated tests only**. No manual audit of the 106 RGAA criteria has been
-carried out, so no RGAA compliance rate is claimed. Automated tests detect only part of the
+What follows relies on **automated tests only**. Automated tests detect only part of the
 possible defects. A page with no detected violation is not necessarily compliant.
 
 ## Test results
@@ -53,6 +53,19 @@ Fixes: record name in the header, tab headings (h2 under the page title), respon
 incident, link of the deadline banner, "How is it calculated?" disclosures, "Standards" tab. The
 remaining defects come from the GLPI core (see below).
 
+### Later fixes
+
+These fixes came after the measurements above, which have not been repeated on every page:
+
+- section titles, entity badge and read-only fields of the records, under GLPI 11 and 12;
+- buttons that are hovered, pressed or reached with the keyboard: at least 4.5:1 with the 18 GLPI
+  palettes for the outline and ghost buttons used by the plugin. Measured with the style sheets of
+  GLPI 11.0.13 and 12.0.2, outside a running instance;
+- coloured texts (red, green, orange, blue, purple): at least 4.5:1, measured in the same way,
+  including the tabs added to a GLPI record;
+- risk trajectory and risk review curves described in text; table headers, icons and labels
+  completed by a common script (`public/js/grcmanager-a11y.js`).
+
 ### Keyboard journey
 
 `tests/security/a11y-keyboard.py` goes through the screens of the five key journeys with the
@@ -64,8 +77,13 @@ screen reader.
 
 ### In the plugin
 
-These are the (page, rule) pairs still listed in `tests/security/a11y-baseline.json`:
+The last two points are the (page, rule) pairs still listed in
+`tests/security/a11y-baseline.json`:
 
+- **Information given by a tooltip**: some badges carry their explanation in a tooltip that can only
+  be reached with a mouse. The badge itself always has a text.
+- **Additions made by a script**: without JavaScript, the scope of table headers and the name of a
+  few icons are missing.
 - **Heading order under GLPI 11**: the header of generic forms (h3) and the titles of their
   sections come from the GLPI 11 core. This affects the forms of the GDPR registers, crisis
   message templates, scenarios, remediation playbooks and maturity campaigns, as well as the
@@ -95,6 +113,8 @@ The continuous integration check excludes these core elements (the `CORE` list i
 - 20 px mass action check boxes without enough space around them (WCAG 2.5.8);
 - name of the item in the record header (`status` pill) below the contrast threshold, in the light
   and dark themes: fixed by the plugin on its own records only;
+- solid main button (`btn-primary`) below 4.5:1 with the automn, classic, clockworkorange, hipster,
+  icecream, premiumred and vintage palettes, and when hovered with auror_dark;
 - initials of the avatars in the ticket timeline below the contrast threshold;
 - "Item not found" page: "Return to previous page" link in blue on a red background (1.5:1).
 
@@ -103,7 +123,10 @@ The continuous integration check excludes these core elements (the `CORE` list i
 - **Manual check with the keyboard only and with a screen reader (NVDA)** on the five key journeys
   of issue #663: report an incident, rate a risk, approve a SoA control, answer an evidence request,
   approve a policy. The Tab key journey is checked automatically (see above); the test with a real
-  screen reader needs a person. It is still to be done and will be recorded in the issue.
+  screen reader needs a person. It is still to be done, with the
+  [sheet of the five journeys](ACCESSIBILITY_NVDA.en.md), and will be recorded in the issue.
+- **Button states** (hover, press, focus): the scripts below measure pages at rest, with the pointer
+  outside the page. A unit test checks the colours chosen by the plugin.
 - **Records missing from the test data set**: the pass on existing records only covered the forms
   whose list held at least one record.
 - **Limited account**: the full December 2026 pass used the super-administrator account. The

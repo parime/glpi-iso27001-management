@@ -413,6 +413,13 @@ final class NotificationTemplateDefaults
                 [NotificationTargetTraining::TARGET_PENDING_PARTICIPANTS],
                 'Formation à faire (relance du cycle)', '',
             ],
+            // Issue #1956 : inscription à une formation, adressée aux seules personnes nouvellement inscrites.
+            'training_enrolment' => [
+                // Nom repris du code (événement de NotificationTargetTraining).
+                Training::class, Training::ENROLMENT_EVENT, 'Enrolment in a training', '',
+                [NotificationTargetTraining::TARGET_NEW_PARTICIPANTS],
+                'Inscription à une formation', '',
+            ],
             'accesswatch_changed' => [
                 IncidentAccessWatch::class, IncidentAccessWatch::ACCESS_CHANGED_EVENT,
                 'Security incident access changed',
@@ -998,6 +1005,9 @@ final class NotificationTemplateDefaults
                     $line('Due date', '##training.duedate##'),
                 ], [], '##training.mytrainingsurl##', $t('My trainings'), $head);
 
+            case 'training_enrolment':
+                return self::trainingEnrolment($t, $line, $head);
+
             case 'accesswatch_changed':
             case 'accesswatch_disabled':
                 return [
@@ -1454,6 +1464,47 @@ final class NotificationTemplateDefaults
         return [
             'subject'      => $subject,
             'content_text' => $text . $head($linkText, $url),
+            'content_html' => NotificationHtml::render($blocks),
+        ];
+    }
+
+    /**
+     * Issue #1956 : une ligne sans valeur (date, lieu, lien, quiz) n'apparaît pas dans le message.
+     *
+     * @param callable(string): string $t
+     * @return array{subject: string, content_text: string, content_html: string}
+     */
+    private static function trainingEnrolment(callable $t, \Closure $line, \Closure $head): array
+    {
+        $title = $head('##training.action##', '##training.title##');
+        $details = [
+            'training.description' => '##training.description##',
+            'training.format'      => $line('Format', '##training.format##'),
+            'training.date'        => $line('Training date', '##training.date##'),
+            'training.duedate'     => $line('Due date', '##training.duedate##'),
+            'training.location'    => $line('Location or link', '##training.location##'),
+        ];
+        $links = [
+            'training.accessurl' => $t('Open the training'),
+            'training.quizurl'   => $t('Online quiz'),
+        ];
+
+        $text = $title . "\n\n";
+        $blocks = [NotificationHtml::strong($title)];
+        foreach ($details as $tag => $detail) {
+            $text .= "##IF{$tag}##{$detail}\n##ENDIF{$tag}##";
+            $blocks[] = NotificationHtml::when($tag, NotificationHtml::lines([$detail]));
+        }
+        $text .= "\n";
+        foreach ($links as $tag => $label) {
+            $text .= "##IF{$tag}##" . $head($label, "##{$tag}##") . "\n##ENDIF{$tag}##";
+            $blocks[] = NotificationHtml::when($tag, NotificationHtml::link("##{$tag}##", $label));
+        }
+        $blocks[] = NotificationHtml::link('##training.mytrainingsurl##', $t('My trainings'));
+
+        return [
+            'subject'      => $title,
+            'content_text' => $text . $line('My trainings', '##training.mytrainingsurl##'),
             'content_html' => NotificationHtml::render($blocks),
         ];
     }
