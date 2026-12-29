@@ -15,7 +15,7 @@
 {# Issue #1956 : formations en attente de la personne connectée, sur l'accueil des deux interfaces. GLPI
    l'insère dans un tableau (hook display_central), d'où la ligne et la cellule. #}
 <tr><td>
-   <section class="alert alert-info bg-white d-block mb-3 grc-training-reminder" aria-label="{{ __('My trainings', 'grcmanager') }}">
+   <section class="alert alert-info d-block mb-3 grc-training-reminder" aria-label="{{ __('My trainings', 'grcmanager') }}">
       <div class="d-flex flex-wrap align-items-center gap-2">
          <strong><i class="ti ti-school me-1" aria-hidden="true"></i>{{ _n('You have %d training to attend', 'You have %d trainings to attend', count, 'grcmanager')|format(count) }}</strong>
          <a href="{{ url }}" class="btn btn-sm btn-primary ms-auto">{{ __('My trainings', 'grcmanager') }}</a>

@@ -13,6 +13,7 @@
 
 ### Changed
 
+- **Encart d'état des services** de l'accueil simplifié (issue #1956) : lisible avec les thèmes sombres.
 - **« Mes formations »** (préférences, issue #1956) donne le format, le formateur, le lieu et la
   description de chaque formation, et un bouton « Ouvrir la formation » placé avant le quiz quand le
   champ « Lieu ou lien » contient une adresse http ou https.
