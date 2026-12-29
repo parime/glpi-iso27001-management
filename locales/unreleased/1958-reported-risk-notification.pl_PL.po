@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Reported risk to triage"
+msgstr "Zgłoszone ryzyko do rozpatrzenia"
+
+msgid "People who can triage the reported risks of the entity"
+msgstr "Osoby, które mogą rozpatrywać zgłoszone ryzyka jednostki"
+
+msgid "Add it to the risk register, link it to an existing risk or reject it with a reason. The person who reported it is informed of the decision."
+msgstr "Dodaj je do rejestru ryzyk, dołącz do istniejącego ryzyka lub odrzuć z podaniem powodu. Osoba, która je zgłosiła, zostaje poinformowana o decyzji."
+
+#, php-format
+msgid "Reported risk no. %d"
+msgstr "Zgłoszone ryzyko nr %d"

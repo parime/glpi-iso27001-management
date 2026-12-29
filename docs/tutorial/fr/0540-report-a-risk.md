@@ -12,6 +12,12 @@ permet de les signaler sans leur ouvrir le registre des risques (article 6.1.2, 
 3. Il retrouve sous le formulaire ses seuls signalements, avec leur état : « Reçu, en attente
    d'examen », « Pris en compte » ou « Non retenu », et la réponse du responsable des risques.
 
+Dès l'envoi, un courriel « Risque signalé à trier » prévient les personnes qui peuvent trier dans
+l'entité du signalement, c'est-à-dire celles dont le profil permet de lire, créer et modifier les
+risques. Le signalement attend aussi dans leur **Mon espace GRC** et sous **Ce qui vous attend**, sur
+l'accueil de la rubrique Risques, jusqu'à ce que l'une d'elles décide. Par défaut, le message ne donne que le numéro,
+la date, l'entité et le lien, comme les autres messages des registres sensibles.
+
 Le responsable des risques ouvre **Risques > Risques signalés**. Les signalements à trier viennent
 en premier, les plus graves d'abord. Pour chacun :
 
@@ -21,7 +27,14 @@ en premier, les plus graves d'abord. Pour chacun :
 - **Rattacher** relie le signalement à un risque déjà connu, sans modifier ce risque ;
 - **Rejeter** exige un motif, que l'auteur lira.
 
-La décision est définitive. L'auteur reçoit une notification, et l'onglet **Risques signalés** de
+La décision est définitive. L'auteur reçoit un courriel avec la décision et la réponse, et l'onglet **Risques signalés** de
 chaque risque montre à l'auditeur les signalements qui l'ont fait naître ou qui lui ont été
 rattachés. La file ne demande que la lecture du registre des risques ; trier demande le droit de
 créer et de modifier les risques.
+
+Pour l'administrateur : ces courriels demandent que les notifications par courriel de GLPI soient
+activées. Les notifications **GRC Manager - Risque signalé à trier** et **GRC Manager - Votre
+signalement de risque a été examiné** sont actives dès l'installation ou la mise à jour ; leur texte,
+leurs destinataires et leur activation se règlent dans **Configuration > Notifications**. Un
+destinataire ajouté à la première ne la reçoit que s'il peut lire le registre des risques dans l'entité
+du signalement.
