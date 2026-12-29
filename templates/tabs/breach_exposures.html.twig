@@ -43,7 +43,7 @@
                      <td><a href="{{ row.url }}">{{ row.breach_title }}</a></td>
                      <td>{{ row.breach_date|formatted_date }}</td>
                      <td>{{ row.data_classes|join(', ') }}</td>
-                     <td>{{ row.date_user_notified ? row.date_user_notified|formatted_datetime : __('Not notified', 'grcmanager') }}</td>
+                     <td>{{ row.date_user_notified ? row.date_user_notified|formatted_datetime : __('User not notified', 'grcmanager') }}</td>
                      <td>{{ row.status_label }}</td>
                   </tr>
                {% endfor %}

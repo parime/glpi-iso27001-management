@@ -1,0 +1,321 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Account balances"
+msgstr "Soldes de comptes"
+
+msgid "Address book contacts"
+msgstr "Contacts du carnet d'adresses"
+
+msgid "Ages"
+msgstr "Âges"
+
+msgid "Audio recordings"
+msgstr "Enregistrements audio"
+
+msgid "Auth tokens"
+msgstr "Jetons d'authentification"
+
+msgid "Avatars"
+msgstr "Avatars"
+
+msgid "Bank account numbers"
+msgstr "Numéros de compte bancaire"
+
+msgid "Biometric data"
+msgstr "Données biométriques"
+
+msgid "Browser user agent details"
+msgstr "Informations sur le navigateur"
+
+msgid "Browsing histories"
+msgstr "Historiques de navigation"
+
+msgid "Chat logs"
+msgstr "Historiques de discussion"
+
+msgid "Citizenship statuses"
+msgstr "Citoyenneté"
+
+msgid "Credit cards"
+msgstr "Cartes bancaires"
+
+msgid "Credit card CVV"
+msgstr "Cryptogrammes de carte bancaire"
+
+msgid "Partial credit card data"
+msgstr "Données partielles de carte bancaire"
+
+msgid "Dates of birth"
+msgstr "Dates de naissance"
+
+msgid "Partial dates of birth"
+msgstr "Dates de naissance partielles"
+
+msgid "Years of birth"
+msgstr "Années de naissance"
+
+msgid "Places of birth"
+msgstr "Lieux de naissance"
+
+msgid "Device information"
+msgstr "Informations sur les appareils"
+
+msgid "Driver's licenses"
+msgstr "Permis de conduire"
+
+msgid "Education levels"
+msgstr "Niveaux d'études"
+
+msgid "Email addresses"
+msgstr "Adresses e-mail"
+
+msgid "Recovery email addresses"
+msgstr "Adresses e-mail de récupération"
+
+msgid "Email messages"
+msgstr "Messages électroniques"
+
+msgid "Employers"
+msgstr "Employeurs"
+
+msgid "Encrypted keys"
+msgstr "Clés chiffrées"
+
+msgid "Ethnicities"
+msgstr "Origines ethniques"
+
+msgid "Family members' names"
+msgstr "Noms des membres de la famille"
+
+msgid "Financial transactions"
+msgstr "Transactions financières"
+
+msgid "Genders"
+msgstr "Genres"
+
+msgid "Geographic locations"
+msgstr "Localisations géographiques"
+
+msgid "Government issued IDs"
+msgstr "Pièces d'identité officielles"
+
+msgid "Health insurance information"
+msgstr "Informations d'assurance maladie"
+
+msgid "Historical passwords"
+msgstr "Anciens mots de passe"
+
+msgid "Income levels"
+msgstr "Niveaux de revenus"
+
+msgid "Job applications"
+msgstr "Candidatures"
+
+msgid "Job titles"
+msgstr "Fonctions professionnelles"
+
+msgid "Login histories"
+msgstr "Historiques de connexion"
+
+msgid "MAC addresses"
+msgstr "Adresses MAC"
+
+msgid "Marital statuses"
+msgstr "Situations familiales"
+
+msgctxt "exposed data"
+msgid "Names"
+msgstr "Noms et prénoms"
+
+msgid "Nationalities"
+msgstr "Nationalités"
+
+msgid "Nicknames"
+msgstr "Pseudonymes"
+
+msgid "Occupations"
+msgstr "Professions"
+
+msgid "Passport numbers"
+msgstr "Numéros de passeport"
+
+msgid "Password hints"
+msgstr "Indices de mot de passe"
+
+msgid "Password strengths"
+msgstr "Robustesse des mots de passe"
+
+msgid "Passwords"
+msgstr "Mots de passe"
+
+msgid "Payment histories"
+msgstr "Historiques de paiement"
+
+msgid "Payment methods"
+msgstr "Moyens de paiement"
+
+msgid "Personal health data"
+msgstr "Données de santé"
+
+msgid "Personal interests"
+msgstr "Centres d'intérêt"
+
+msgid "Phone numbers"
+msgstr "Numéros de téléphone"
+
+msgid "Physical addresses"
+msgstr "Adresses postales"
+
+msgid "Political views"
+msgstr "Opinions politiques"
+
+msgid "Private messages"
+msgstr "Messages privés"
+
+msgid "Profile photos"
+msgstr "Photos de profil"
+
+msgid "Purchases"
+msgstr "Achats"
+
+msgid "Religions"
+msgstr "Religions"
+
+msgid "Salutations"
+msgstr "Civilités"
+
+msgid "Security questions and answers"
+msgstr "Questions et réponses de sécurité"
+
+msgid "Sexual orientations"
+msgstr "Orientations sexuelles"
+
+msgid "SMS messages"
+msgstr "SMS"
+
+msgid "Social media profiles"
+msgstr "Profils de réseaux sociaux"
+
+msgid "Social security numbers"
+msgstr "Numéros de sécurité sociale"
+
+msgid "Spoken languages"
+msgstr "Langues parlées"
+
+msgid "Taxation records"
+msgstr "Données fiscales"
+
+msgid "Time zones"
+msgstr "Fuseaux horaires"
+
+msgid "Travel plans"
+msgstr "Projets de voyage"
+
+msgid "Usernames"
+msgstr "Identifiants"
+
+msgid "User website URLs"
+msgstr "Adresses de sites web personnels"
+
+msgid "Vehicle details"
+msgstr "Informations sur les véhicules"
+
+msgid "Website activity"
+msgstr "Activité sur le site"
+
+msgid "Data breach: message to the person concerned"
+msgstr "Fuite de données : message à la personne concernée"
+
+msgid "Person concerned by the exposure"
+msgstr "Personne concernée par l'exposition"
+
+msgid "Notify the user"
+msgstr "Prévenir l'utilisateur"
+
+msgid "User notified on"
+msgstr "Utilisateur prévenu le"
+
+msgid "User not notified"
+msgstr "Utilisateur non prévenu"
+
+msgid "Message to the person concerned:"
+msgstr "Message à la personne concernée :"
+
+msgid "Open the GLPI notifications"
+msgstr "Ouvrir les notifications de GLPI"
+
+msgid "Disabled by default. Once enabled, each person receives one message for the new exposures found by the \"breachmonitor\" automatic task. Exposures already in the register are sent only with the \"Notify the user\" action."
+msgstr "Désactivé par défaut. Une fois activé, chaque personne reçoit un seul message pour les nouvelles expositions trouvées par l'action automatique « breachmonitor ». Les expositions déjà au registre ne sont envoyées qu'avec l'action « Prévenir l'utilisateur »."
+
+msgid "Each person receives a single message with their selected exposures. An exposure already sent, or without an active user or email address, is left out."
+msgstr "Chaque personne reçoit un seul message avec ses expositions sélectionnées. Une exposition déjà envoyée, ou sans utilisateur actif ni adresse e-mail, est laissée de côté."
+
+msgid "Exposures whose user could not be notified (empty if this message is not enabled)"
+msgstr "Expositions dont l'utilisateur n'a pas pu être prévenu (vide si ce message n'est pas activé)"
+
+#, php-format
+msgid "Exposures whose user could not be notified: %d"
+msgstr "Expositions dont l'utilisateur n'a pas pu être prévenu : %d"
+
+msgid "Passwords exposed (Yes or No)"
+msgstr "Mots de passe exposés (Oui ou Non)"
+
+msgid "Introduction of the message"
+msgstr "Introduction du message"
+
+msgid "What the person should do (depends on whether passwords are exposed)"
+msgstr "Ce que la personne doit faire (selon que des mots de passe sont exposés ou non)"
+
+#, php-format
+msgid "Hello %s,"
+msgstr "Bonjour %s,"
+
+msgid "Your work email address appears in data stolen from one or more external services. This does not mean that you made a mistake."
+msgstr "Votre adresse e-mail professionnelle figure dans des données volées à un ou plusieurs services externes. Cela ne veut pas dire que vous avez commis une erreur."
+
+msgid "Passwords to change: your work address appears in a data breach"
+msgstr "Mots de passe à changer : votre adresse professionnelle figure dans une fuite de données"
+
+msgid "Stay alert: your work address appears in a data breach"
+msgstr "Restez vigilant : votre adresse professionnelle figure dans une fuite de données"
+
+msgid "Passwords are part of the exposed data. What to do now:"
+msgstr "Des mots de passe font partie des données exposées. Ce que vous devez faire maintenant :"
+
+msgid "Change your password on each service listed above, typing the address of the site yourself."
+msgstr "Changez votre mot de passe sur chaque service cité ci-dessus, en tapant vous-même l'adresse du site."
+
+msgid "Change it wherever you used the same password or a similar one, starting with your work account."
+msgstr "Changez-le partout où vous utilisiez le même mot de passe ou un mot de passe proche, en commençant par votre compte professionnel."
+
+msgid "Choose a different password for each account, and turn on multi-factor authentication wherever it is offered."
+msgstr "Choisissez un mot de passe différent pour chaque compte et activez l'authentification multifacteur partout où elle est proposée."
+
+msgid "No password is reported in the exposed data. The other information can still be used to make fraudulent messages and calls look genuine."
+msgstr "Aucun mot de passe n'est signalé dans les données exposées. Les autres informations peuvent tout de même servir à rendre crédibles des messages et des appels frauduleux."
+
+msgid "Be wary of unexpected messages and calls, even from someone who knows accurate details about you."
+msgstr "Méfiez-vous des messages et des appels inattendus, même si votre interlocuteur connaît des informations exactes sur vous."
+
+msgid "Never give a password or a validation code to anyone, including in reply to this message."
+msgstr "Ne donnez jamais un mot de passe ou un code de validation à qui que ce soit, y compris en réponse à ce message."
+
+msgid "Report anything suspicious to your IT department, without opening links or attachments."
+msgstr "Signalez tout élément suspect à votre service informatique, sans ouvrir les liens ni les pièces jointes."
+
+msgid "The person was already notified of this exposure: no second message is sent."
+msgstr "La personne a déjà été prévenue de cette exposition : aucun second message n'est envoyé."
+
+msgid "No active GLPI user with a profile is linked to this exposure: contact the person yourself."
+msgstr "Aucun utilisateur GLPI actif et doté d'un profil n'est lié à cette exposition : contactez vous-même la personne."
+
+msgid "The user has no valid email address in GLPI: contact the person yourself."
+msgstr "L'utilisateur n'a pas d'adresse e-mail valide dans GLPI : contactez vous-même la personne."
+
+msgid "The message to the person concerned is not enabled (Setup > Notifications)."
+msgstr "Le message à la personne concernée n'est pas activé (Configuration > Notifications)."
+
+msgid "No message was created: check the recipients and template of the notification, and the preferences of the user."
+msgstr "Aucun message n'a été créé : vérifiez les destinataires et le modèle de la notification, ainsi que les préférences de l'utilisateur."

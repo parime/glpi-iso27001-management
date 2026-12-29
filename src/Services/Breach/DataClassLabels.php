@@ -86,7 +86,7 @@ final class DataClassLabels
             'Login histories'                => __('Login histories', 'grcmanager'),
             'MAC addresses'                  => __('MAC addresses', 'grcmanager'),
             'Marital statuses'               => __('Marital statuses', 'grcmanager'),
-            'Names'                          => __('Names', 'grcmanager'),
+            'Names'                          => _x('exposed data', 'Names', 'grcmanager'),
             'Nationalities'                  => __('Nationalities', 'grcmanager'),
             'Nicknames'                      => __('Nicknames', 'grcmanager'),
             'Occupations'                    => __('Occupations', 'grcmanager'),

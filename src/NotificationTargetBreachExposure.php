@@ -193,6 +193,62 @@ class NotificationTargetBreachExposure extends NotificationTarget
             ? (string) $user->getFriendlyName() : '';
         $this->data['##breachexposure.count##'] = (string) count($this->data['exposures']);
         $this->data['##breachexposure.passwords##'] = (string) Dropdown::getYesNo($passwords ? 1 : 0);
+        $this->data['##breachexposure.subject##'] = $passwords
+            ? __('Passwords to change: your work address appears in a data breach', 'grcmanager')
+            : __('Stay alert: your work address appears in a data breach', 'grcmanager');
+        $this->data['##breachexposure.intro##'] = sprintf(
+            __('Hello %s,', 'grcmanager'),
+            $this->data['##breachexposure.user##']
+        ) . "\n\n" . __(
+            'Your work email address appears in data stolen from one or more external services. This does not '
+                . 'mean that you made a mistake.',
+            'grcmanager'
+        );
+        $this->data['##breachexposure.advice##'] = self::advice($passwords);
+    }
+
+    /** Consignes à la personne : changer ses mots de passe s'ils sont exposés, rester vigilante sinon. */
+    private static function advice(bool $passwords): string
+    {
+        $specific = $passwords ? [
+            __('Passwords are part of the exposed data. What to do now:', 'grcmanager'),
+            '1. ' . __(
+                'Change your password on each service listed above, typing the address of the site yourself.',
+                'grcmanager'
+            ),
+            '2. ' . __(
+                'Change it wherever you used the same password or a similar one, starting with your work account.',
+                'grcmanager'
+            ),
+            '3. ' . __(
+                'Choose a different password for each account, and turn on multi-factor authentication wherever it '
+                    . 'is offered.',
+                'grcmanager'
+            ),
+        ] : [
+            __(
+                'No password is reported in the exposed data. The other information can still be used to make '
+                    . 'fraudulent messages and calls look genuine.',
+                'grcmanager'
+            ),
+        ];
+
+        return implode("\n", [
+            ...$specific,
+            '',
+            __(
+                'Be wary of unexpected messages and calls, even from someone who knows accurate details about you.',
+                'grcmanager'
+            ),
+            __(
+                'Never give a password or a validation code to anyone, including in reply to this message.',
+                'grcmanager'
+            ),
+            __(
+                'Report anything suspicious to your IT department, without opening links or attachments.',
+                'grcmanager'
+            ),
+        ]);
     }
 
     #[Override]
@@ -210,6 +266,12 @@ class NotificationTargetBreachExposure extends NotificationTarget
             ],
             'breachexposure.user'      => [User::getTypeName(1), $person],
             'breachexposure.passwords' => [__('Passwords exposed (Yes or No)', 'grcmanager'), $person],
+            'breachexposure.subject'   => [__('Subject', 'grcmanager'), $person],
+            'breachexposure.intro'     => [__('Introduction of the message', 'grcmanager'), $person],
+            'breachexposure.advice'    => [
+                __('What the person should do (depends on whether passwords are exposed)', 'grcmanager'),
+                $person,
+            ],
             'exposure.breach'          => [__('Breach', 'grcmanager'), $person],
             'exposure.site'            => [__('Breached site', 'grcmanager'), $person],
             'exposure.date'            => [__('Breach date', 'grcmanager'), $person],

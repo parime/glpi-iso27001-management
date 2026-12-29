@@ -47,7 +47,7 @@
    {% if item.fields['date_user_notified'] %}
       {{ fields.readOnlyField('', item.fields['date_user_notified']|formatted_datetime, __('User notified on', 'grcmanager')) }}
    {% else %}
-      {{ fields.readOnlyField('', __('Not notified', 'grcmanager'), __('User notified on', 'grcmanager'), {
+      {{ fields.readOnlyField('', __('User not notified', 'grcmanager'), __('User notified on', 'grcmanager'), {
          'add_field_html': notice_obstacle ? hints.hint(notice_obstacle) : '',
       }) }}
    {% endif %}

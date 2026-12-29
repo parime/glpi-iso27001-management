@@ -134,7 +134,7 @@ final class NotificationHtml
     }
 
     /**
-     * Issue #1960 : blocs placés entre deux balises de GLPI (##FOREACH…##, ##IF…=Yes##, ##ELSE…##).
+     * Issue #1960 : blocs placés entre deux balises de GLPI (##FOREACH…##, ##IF…##).
      *
      * @param non-empty-list<array<string, mixed>> $blocks
      * @return non-empty-list<array<string, mixed>>
