@@ -40,7 +40,8 @@ $insertOnce('glpi_plugin_grcmanager_policycampaigns_users', [
 ]);
 // L'accès suit le public du moment : un groupe dont le lecteur est le seul membre.
 $draftGroup = $insertOnce('glpi_groups', [
-    'name' => 'Lecteurs politique brouillon 1555', 'entities_id' => 0, 'is_recursive' => 1,
+    'name' => 'Lecteurs politique brouillon 1555', 'completename' => 'Lecteurs politique brouillon 1555',
+    'level' => 1, 'entities_id' => 0, 'is_recursive' => 1,
 ]);
 $insertOnce('glpi_groups_users', ['groups_id' => $draftGroup, 'users_id' => (int) $draftReader->getID()]);
 $insertOnce('glpi_plugin_grcmanager_policyaudiences', [
