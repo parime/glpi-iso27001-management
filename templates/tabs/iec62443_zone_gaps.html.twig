@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1871 : écarts d'une zone ou d'un conduit, voir Iec62443Zone::displayTabContentForItem(). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 <div class="mb-3">{{ include('@grcmanager/_iec62443_zone_state.html.twig', {state: state}, with_context: false) }}</div>
 
 {% if lines is empty %}

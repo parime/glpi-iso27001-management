@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #1871 : équipements d'une zone ou d'un conduit, voir Iec62443ZoneItem::displayTabContentForItem(). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 {% import 'components/form/fields_macros.html.twig' as fields %}
 
 {% if can_edit and itemtypes is not empty %}
