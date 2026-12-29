@@ -19,7 +19,7 @@
    <section class="alert alert-info bg-white d-block mb-3 grc-training-reminder" aria-label="{{ __('My trainings', 'grcmanager') }}">
       <div class="d-flex flex-wrap align-items-center gap-2">
          <strong><i class="ti ti-school me-1" aria-hidden="true"></i>{{ _n('You have %d training to attend', 'You have %d trainings to attend', count, 'grcmanager')|format(count) }}</strong>
-         <a href="{{ url }}" class="btn btn-sm btn-outline-primary ms-auto">{{ __('My trainings', 'grcmanager') }}</a>
+         <a href="{{ url }}" class="btn btn-sm btn-primary ms-auto">{{ __('My trainings', 'grcmanager') }}</a>
       </div>
       <ul class="list-unstyled mb-0 mt-1">
          {% for row in rows %}
