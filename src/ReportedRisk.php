@@ -24,6 +24,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\ReportedRiskBase;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\ReportedRiskTables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Risk\ReportedRiskRules as Rules;
 use Html;
 use NotificationEvent;
@@ -447,7 +448,7 @@ class ReportedRisk extends ReportedRiskBase
      * Décision du tri sur le signalement $id. Accepter crée un risque « identifié » dans l'entité du
      * signalement (à compléter ensuite : propriétaire, probabilité, impact) ; rattacher relie le
      * signalement à un risque existant, sans le modifier ; rejeter exige un motif. L'auteur est
-     * prévenu par notification.
+     * prévenu par notification. Une décision ne se prend qu'une fois.
      *
      * @return array{error: ?string, risks_id: int}
      */
@@ -458,14 +459,40 @@ class ReportedRisk extends ReportedRiskBase
         int $riskId = 0,
         string $category = ''
     ): array {
-        $denied = ['error' => 'denied', 'risks_id' => 0];
+        $result = SourceLock::run(
+            self::getTable(),
+            $id,
+            static fn (): ?array => self::decideLocked($id, $decision, $reason, $riskId, $category)
+        ) ?? ['error' => 'denied', 'risks_id' => 0];
+        if ($result['error'] === null) {
+            // Fiche relue : la notification cite la décision enregistrée.
+            $report = new self();
+            $report->getFromDB($id);
+            NotificationEvent::raiseEvent(self::DECIDED_EVENT, $report);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Corps de decide(), sous le verrou du signalement ; null annule tout.
+     *
+     * @return array{error: ?string, risks_id: int}|null
+     */
+    private static function decideLocked(
+        int $id,
+        string $decision,
+        string $reason,
+        int $riskId,
+        string $category
+    ): ?array {
         $report = new self();
         if (!self::canTriage() || !$report->getFromDB($id)) {
-            return $denied;
+            return null;
         }
         $entityId = (int) $report->fields['entities_id'];
         if (!Session::haveAccessToEntity($entityId)) {
-            return $denied;
+            return null;
         }
         $error = Rules::decisionError((string) $report->fields['status'], $decision, $reason, $riskId);
         if ($error !== null) {
@@ -475,7 +502,7 @@ class ReportedRisk extends ReportedRiskBase
         $risk = new Risk();
         if ($decision === Rules::STATUS_MERGED) {
             if (!$risk->can($riskId, READ) || !array_key_exists($riskId, self::mergeTargets($entityId))) {
-                return $denied;
+                return null;
             }
         } elseif ($decision === Rules::STATUS_ACCEPTED) {
             $input = [
@@ -492,17 +519,17 @@ class ReportedRisk extends ReportedRiskBase
                 'status'       => 'identified',
             ];
             if (!$risk->can(-1, CREATE, $input)) {
-                return $denied;
+                return null;
             }
             $riskId = (int) $risk->add($input);
             if ($riskId <= 0) {
-                return $denied;
+                return null;
             }
         } else {
             $riskId = 0;
         }
 
-        $report->update([
+        $saved = $report->update([
             'id'                         => $id,
             'status'                     => $decision,
             'plugin_grcmanager_risks_id' => $riskId,
@@ -510,11 +537,8 @@ class ReportedRisk extends ReportedRiskBase
             'users_id_decision'          => (int) Session::getLoginUserID(),
             'date_decision'              => date('Y-m-d H:i:s'),
         ]);
-        // Fiche relue : la notification cite la décision enregistrée.
-        $report->getFromDB($id);
-        NotificationEvent::raiseEvent(self::DECIDED_EVENT, $report);
 
-        return ['error' => null, 'risks_id' => $riskId];
+        return $saved ? ['error' => null, 'risks_id' => $riskId] : null;
     }
 
     /** @param array<string, mixed> $row */

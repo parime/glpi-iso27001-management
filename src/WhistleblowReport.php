@@ -19,11 +19,14 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use CronTask;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\WhistleblowReportBase;
 use GlpiPlugin\Grcmanager\Install\WhistleblowingTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
+use GlpiPlugin\Grcmanager\Services\Whistleblowing\WhistleblowDigest;
 use GlpiPlugin\Grcmanager\Services\Whistleblowing\WhistleblowRules as Rules;
 use Html;
 use PluginGrcmanagerSecurityIncident;
@@ -193,7 +196,7 @@ class WhistleblowReport extends WhistleblowReportBase
     }
 
     /**
-     * Données de la liste : synthèse et une ligne par signalement ($filter : open, closed, all).
+     * Données de la liste : synthèse et une ligne par signalement ($filter : open, closed, all, moderate).
      *
      * @return array<string, mixed>
      */
@@ -201,7 +204,7 @@ class WhistleblowReport extends WhistleblowReportBase
     {
         $now = date('Y-m-d H:i:s');
         $all = self::rows();
-        $summary = ['open' => 0, 'closed' => 0, 'overdue' => 0];
+        $summary = ['open' => 0, 'closed' => 0, 'overdue' => 0, 'moderate' => 0];
         $lines = [];
         foreach ($all as $row) {
             $closed = $row['status'] === Rules::STATUS_CLOSED;
@@ -210,7 +213,12 @@ class WhistleblowReport extends WhistleblowReportBase
             if (!$closed && $line['overdue']) {
                 $summary['overdue']++;
             }
-            if ($filter === 'all' || ($filter === 'closed') === $closed) {
+            $summary['moderate'] += $line['to_moderate'] ? 1 : 0;
+            if (
+                $filter === 'moderate'
+                    ? $line['to_moderate']
+                    : ($filter === 'all' || ($filter === 'closed') === $closed)
+            ) {
                 $lines[] = $line;
             }
         }
@@ -260,6 +268,7 @@ class WhistleblowReport extends WhistleblowReportBase
                 true
             ),
             'closed'         => $closed,
+            'to_moderate'    => !$closed && (int) $row['is_to_moderate'] === 1,
         ];
     }
 
@@ -344,10 +353,44 @@ class WhistleblowReport extends WhistleblowReportBase
         return $report;
     }
 
+    /**
+     * @param string $name
+     * @return array{description?: string}
+     */
+    public static function cronInfo($name)
+    {
+        return $name === WhistleblowDigest::CRON_NAME
+            ? ['description' => __(
+                'Tells the people in charge of the alert channel, once a day, about the new reports and messages',
+                'grcmanager'
+            )]
+            : [];
+    }
+
+    public static function cronWhistleblowdigest(CronTask $task): int
+    {
+        $count = WhistleblowDigest::run();
+        $task->addVolume($count);
+
+        return $count > 0 ? 1 : 0;
+    }
+
     /** Consultation tracée au nom du gestionnaire (obligation de confidentialité). */
     public function recordView(): void
     {
         AuditLog::record('view', self::class, $this->getID());
+    }
+
+    /** Signalement reçu au-dessus de la limite commune, vérifié : il se traite comme les autres. */
+    public function markModerated(): ?string
+    {
+        if ((int) $this->fields['is_to_moderate'] !== 1 || $this->fields['status'] === Rules::STATUS_CLOSED) {
+            return 'denied';
+        }
+        $this->update(['id' => $this->getID(), 'is_to_moderate' => 0]);
+        AuditLog::record('update', self::class, $this->getID(), 0, 'success', ['action' => 'moderated']);
+
+        return null;
     }
 
     /** Accusé de réception, avec un message facultatif à l'auteur. */
@@ -365,6 +408,7 @@ class WhistleblowReport extends WhistleblowReportBase
             'id'                => $this->getID(),
             'status'            => Rules::STATUS_ACKNOWLEDGED,
             'date_acknowledged' => $now,
+            'is_to_moderate'    => 0,
             'users_id_handler'  => (int) Session::getLoginUserID(),
         ]);
         if ($text !== '') {
@@ -430,6 +474,16 @@ class WhistleblowReport extends WhistleblowReportBase
      */
     public function createIncident(mixed $name, mixed $content): int
     {
+        return SourceLock::run(Tables::REPORTS, $this->getID(), function () use ($name, $content): int {
+            $this->getFromDB((int) $this->getID());
+
+            return $this->createIncidentLocked($name, $content);
+        }) ?? 0;
+    }
+
+    /** Corps de createIncident(), exécuté sous le verrou de l'élément source. */
+    private function createIncidentLocked(mixed $name, mixed $content): int
+    {
         if ((int) $this->fields['plugin_grcmanager_securityincidents_id'] > 0 || !self::incidentAvailable()) {
             return 0;
         }
@@ -468,6 +522,16 @@ class WhistleblowReport extends WhistleblowReportBase
 
     /** Risque « identifié » créé sur clic, à compléter ensuite. Identifiant du risque, 0 en cas d'échec. */
     public function createRisk(mixed $name, mixed $content, mixed $category): int
+    {
+        return SourceLock::run(Tables::REPORTS, $this->getID(), function () use ($name, $content, $category): int {
+            $this->getFromDB((int) $this->getID());
+
+            return $this->createRiskLocked($name, $content, $category);
+        }) ?? 0;
+    }
+
+    /** Corps de createRisk(), exécuté sous le verrou de l'élément source. */
+    private function createRiskLocked(mixed $name, mixed $content, mixed $category): int
     {
         if ((int) $this->fields['plugin_grcmanager_risks_id'] > 0) {
             return 0;
@@ -516,7 +580,7 @@ class WhistleblowReport extends WhistleblowReportBase
         $id = $this->getID();
         $DB->delete(Tables::MESSAGES, [Tables::REPORT_FK => $id]);
         $deleted = (bool) $this->delete(['id' => $id], true);
-        AuditLog::record('purge', self::class, $id);
+        AuditLog::record('purge', self::class, $id, entitiesId: (int) $this->fields['entities_id']);
 
         return $deleted;
     }

@@ -26,6 +26,7 @@ use CronTask;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ZabbixTables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Monitoring\AvailabilityRules;
 use GlpiPlugin\Grcmanager\Services\Monitoring\MonitoringDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\LibreNmsDriver;
@@ -1156,6 +1157,16 @@ class ZabbixMonitoring extends CommonGLPI
      */
     public static function proposeIncident(int $problemId): int
     {
+        return SourceLock::run(ZabbixTables::PROBLEMS, $problemId, static function () use ($problemId): int {
+            self::reset();
+
+            return self::proposeIncidentLocked($problemId);
+        }) ?? 0;
+    }
+
+    /** Corps de proposeIncident(), exécuté sous le verrou de l'élément source. */
+    private static function proposeIncidentLocked(int $problemId): int
+    {
         global $DB;
 
         if (!self::canView() || !PluginGrcmanagerSecurityIncident::canCreate()) {
@@ -1210,6 +1221,16 @@ class ZabbixMonitoring extends CommonGLPI
      * par problème), avec l'actif en élément associé. Renvoie l'identifiant du ticket, 0 sinon.
      */
     public static function createTicket(int $problemId): int
+    {
+        return SourceLock::run(ZabbixTables::PROBLEMS, $problemId, static function () use ($problemId): int {
+            self::reset();
+
+            return self::createTicketLocked($problemId);
+        }) ?? 0;
+    }
+
+    /** Corps de createTicket(), exécuté sous le verrou de l'élément source. */
+    private static function createTicketLocked(int $problemId): int
     {
         global $DB;
 

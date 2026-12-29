@@ -14,11 +14,12 @@ ordinateurs ; le droit de modifier le plugin pour déclarer, lire et importer.
 3. Ouvrez Sécurité technique > **Contrôleurs de gestion des serveurs**. Dans **Déclarer un
    contrôleur lu par Redfish**, saisissez son nom, son adresse `https://`, le compte et son mot de
    passe. Le mot de passe est chiffré par GLPI et n'est jamais réaffiché ; il faut le ressaisir si
-   l'adresse ou le compte changent. Laissez **Serveur dans GLPI** vide pour rapprocher le serveur
+   l'adresse, le protocole, le port ou le compte changent. Laissez **Serveur dans GLPI** vide pour rapprocher le serveur
    par son numéro de série.
 4. Un contrôleur au certificat auto-signé est refusé tant que vous ne cochez pas **Accepter un
    certificat auto-signé pour ce contrôleur** : l'option est désactivée par défaut, vaut pour ce
-   seul contrôleur, et l'écart « Certificat non vérifié » reste signalé.
+   seul contrôleur, demande de ressaisir le mot de passe quand vous la cochez,
+   et l'écart « Certificat non vérifié » reste signalé.
 5. Cliquez sur **Lire maintenant**. Le plugin lit le modèle, le firmware du contrôleur, le BIOS, le
    numéro de série et la santé du serveur, les protocoles ouverts, le certificat HTTPS, le démarrage
    sécurisé et les comptes locaux. Une lecture en échec ne remplace pas la précédente : la cause est

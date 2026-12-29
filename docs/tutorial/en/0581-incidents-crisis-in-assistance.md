@@ -7,6 +7,10 @@ problems and changes:
    open the incident tools: **Remediation playbooks**, **EDR alerts import** (CSV file from an EDR
    or XDR console, and review of the SentinelOne alerts) and **Security audit log**. Notifications
    to the authorities are made from the incident form.
+   The audit log shows the entries of the entities selected in the session. Entries without a known
+   entity (general settings, entries written before the version that records the entity) require a
+   profile on the root entity with its sub-entities. **Check integrity** always covers the whole log;
+   without access to the whole log, only the result is shown and the CSV export has no fingerprints.
 2. **Assistance > Crisis and continuity** opens on an overview page with grouped cards:
    **Prepare** (business processes and BIA, crisis scenarios), **Train** (crisis exercises, recovery
    test programme, with the tests overdue or failed) and **Communicate** (crisis message

@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\MantraAwareness;
 use GlpiPlugin\Grcmanager\Menu;
@@ -80,7 +81,7 @@ final class MantraConnectorBlock extends ConfigBlock
         ];
 
         return [
-            'mantra' => [
+            'mantra' => ConnectorDraft::apply(self::ANCHOR, [
                 // Le secret n'est jamais renvoyé, seulement sa présence.
                 'enabled'         => MantraConfig::isEnabled(),
                 'url'             => MantraConfig::rawUrl(),
@@ -109,7 +110,7 @@ final class MantraConnectorBlock extends ConfigBlock
                     PeopleSection::title(),
                     MantraAwareness::getTypeName()
                 ),
-            ],
+            ]),
         ];
     }
 
@@ -145,6 +146,19 @@ final class MantraConnectorBlock extends ConfigBlock
             $entity,
             (string) ($_POST['mantra_timeout'] ?? '')
         );
+        $frequency = MantraRules::normalizeFrequency($_POST['mantra_frequency'] ?? MantraRules::DEFAULT_FREQUENCY);
+        $typed = [
+            'enabled'     => !empty($_POST['mantra_enabled']),
+            'url_parts'   => ConnectorAddress::partsFromPost($_POST, 'mantra_url'),
+            'client_id'   => (string) ($_POST['mantra_client_id'] ?? ''),
+            'company_id'  => (string) ($_POST['mantra_company_id'] ?? ''),
+            'entities_id' => $entity,
+            'timeout'     => (string) ($_POST['mantra_timeout'] ?? ''),
+            'frequency'   => $frequency,
+        ];
+        if (ConnectorDraft::refused($saved['error'] ?? '', self::ANCHOR, $typed)) {
+            return;
+        }
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'Not saved: the address of the API must start with https:// (or http:// when internal addresses '
@@ -154,7 +168,6 @@ final class MantraConnectorBlock extends ConfigBlock
 
             return;
         }
-        $frequency = MantraRules::normalizeFrequency($_POST['mantra_frequency'] ?? MantraRules::DEFAULT_FREQUENCY);
         MantraAwareness::syncCron(MantraConfig::isEnabled(), $frequency);
         if ($saved['changes'] !== []) {
             AuditLog::record('config_change', 'Config', 0, 0, 'success', ['changes' => $saved['changes']]);

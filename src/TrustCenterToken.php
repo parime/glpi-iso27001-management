@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use DBmysql;
+use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Compat\Base\TrustCenterTokenBase;
 use GlpiPlugin\Grcmanager\Install\TrustCenterTables as Tables;
 use GlpiPlugin\Grcmanager\Services\TrustCenter\TrustCenterRules as Rules;
@@ -184,7 +186,7 @@ class TrustCenterToken extends TrustCenterTokenBase
             'date_creation'  => $now,
         ]);
         $DB->update(self::getTable(), [
-            'access_count'     => (int) $token['access_count'] + 1,
+            'access_count'     => new QueryExpression(DBmysql::quoteName('access_count') . ' + 1'),
             'date_last_access' => $now,
         ], ['id' => (int) $token['id']]);
         AuditLog::record('view', self::class, (int) $token['id'], 0, 'success', [

@@ -20,6 +20,8 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #850 : réglages du connecteur Sophos Central (contexte plugin:grcmanager).
@@ -30,7 +32,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
  * journalisé. Pas d'adresse à saisir : Sophos ID, « Who am I? » et l'hôte régional donné par
  * « Who am I? » sont fixés par la documentation (voir SophosCentralClient).
  */
-final class SophosCentralConfig
+final class SophosCentralConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'sophos_enabled';
@@ -48,6 +50,11 @@ final class SophosCentralConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::SECRET_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [self::SECRET_KEY => SecretBinding::fixed(SophosCentralClient::TOKEN_URL)];
+    }
 
     /** Profondeur de la première lecture des alertes, en jours. */
     public const FIRST_RUN_DAYS = 30;

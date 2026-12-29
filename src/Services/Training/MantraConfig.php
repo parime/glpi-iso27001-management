@@ -23,6 +23,8 @@ use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Services\Settings\ConnectorSettings;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #1225 : réglages du connecteur Mantra (contexte plugin:grcmanager, supprimés à la
@@ -32,7 +34,7 @@ use GlpiPlugin\Grcmanager\Services\Settings\ConnectorSettings;
  * GLPI le chiffre avec sa clé à l'enregistrement et le masque dans l'historique ; il n'est déchiffré
  * qu'au moment de l'appel et n'est jamais renvoyé au navigateur ni journalisé.
  */
-final class MantraConfig
+final class MantraConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'mantra_enabled';
@@ -48,6 +50,15 @@ final class MantraConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::SECRET_KEY];
+
+    public static function secretDestinations(): array
+    {
+        // Adresse vide : adresse officielle de Mantra.
+        return [self::SECRET_KEY => SecretBinding::setting(
+            self::URL_KEY,
+            static fn (string $url): ?string => MantraRules::normalizeBaseUrl($url, true)
+        )];
+    }
 
     public static function isEnabled(): bool
     {
@@ -129,7 +140,10 @@ final class MantraConfig
      * Enregistre la connexion. Un secret vide garde celui déjà enregistré (jamais réaffiché) ;
      * $clearSecret l'efface. Adresse refusée : saved = false, rien n'est enregistré.
      *
-     * @return array{saved: bool, changes: array<string, string>}
+     * Changer de serveur sans saisir de nouveau le secret : refusé, error = « secret_required »
+     * (SecretBinding). Une adresse vidée efface aussi le secret.
+     *
+     * @return array{saved: bool, changes: array<string, string>, error?: string}
      */
     public static function save(
         bool $enabled,
@@ -173,6 +187,11 @@ final class MantraConfig
             $values[self::ENABLED_KEY] = $enabledValue;
             $changes[self::ENABLED_KEY] = $enabledValue;
         }
+        $erased = SecretBinding::guard($current, $values);
+        if ($erased === null) {
+            return ['saved' => false, 'changes' => [], 'error' => SecretBinding::ERROR_SECRET_REQUIRED];
+        }
+        $changes += array_fill_keys($erased, 'changed');
         if ($values !== []) {
             Config::setConfigurationValues(self::CONTEXT, $values);
         }

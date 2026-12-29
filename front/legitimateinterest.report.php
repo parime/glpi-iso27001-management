@@ -47,7 +47,9 @@ if ($pdf === null) {
 
 // Donnée sensible : chaque export est tracé (Administration > Journaux, et journal d'audit).
 SensitiveNotification::logExport(LegitimateInterest::class, LegitimateInterest::getTypeName(1) . ' (PDF)');
-AuditLog::record('export', LegitimateInterest::class, $activityId, 0, 'success', ['version' => $version]);
+AuditLog::record('export', LegitimateInterest::class, $activityId, 0, 'success', [
+    'version' => $version,
+], (int) $activity->fields['entities_id']);
 
 header('Content-Type: application/pdf');
 header('Content-Disposition: attachment; filename="interet-legitime-' . $activityId

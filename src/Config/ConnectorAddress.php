@@ -117,6 +117,17 @@ final class ConnectorAddress
     }
 
     /**
+     * Champs du formulaire tels que saisis, pour les remettre dans un formulaire refusé.
+     *
+     * @param array<string, mixed> $post
+     * @return array{host: string, port: string, http: bool}
+     */
+    public static function partsFromPost(array $post, string $field): array
+    {
+        return self::parts(self::fromPost($post, $field));
+    }
+
+    /**
      * Champs du formulaire pour une adresse enregistrée : hôte et chemin, port, HTTP. Aucune
      * adresse complète n'est renvoyée au navigateur, donc aucune ne revient dans la requête.
      *

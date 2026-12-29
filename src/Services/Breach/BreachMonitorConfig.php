@@ -21,6 +21,8 @@ namespace GlpiPlugin\Grcmanager\Services\Breach;
 
 use Config;
 use GLPIKey;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #183 : réglages de la surveillance des fuites (contexte plugin:grcmanager).
@@ -29,7 +31,7 @@ use GLPIKey;
  * chiffre avec sa clé à l'enregistrement et la masque dans l'historique ; elle est déchiffrée ici,
  * seulement pour l'appel à l'API, et n'est jamais renvoyée vers le navigateur.
  */
-final class BreachMonitorConfig
+final class BreachMonitorConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'hibp_enabled';
@@ -47,6 +49,14 @@ final class BreachMonitorConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::API_KEY, self::XON_API_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [
+            self::API_KEY     => SecretBinding::fixed(HibpClient::BASE_URL),
+            self::XON_API_KEY => SecretBinding::fixed(XposedOrNotClient::BASE_URL),
+        ];
+    }
 
     public static function isEnabled(): bool
     {

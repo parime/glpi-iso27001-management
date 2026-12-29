@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use GlpiPlugin\Grcmanager\Install\McpTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\ThrottleCounter;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpProtocol;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpResponse;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpRules as Rules;
@@ -93,19 +94,15 @@ final class McpEndpoint
         }
         $ipBucket = 'ip|' . $ip;
         if (!self::underLimit($ipBucket, Rules::AUTH_FAILURES_LIMIT, Rules::AUTH_FAILURES_WINDOW)) {
-            self::log(3, sprintf(
-                __('AI assistant (MCP): too many failed attempts from %s, access refused', 'grcmanager'),
-                $ip
-            ));
-
-            return McpResponse::error(429, McpProtocol::APP_RATE_LIMITED, 'Too many failed attempts', null, null, [
-                'Retry-After' => (string) Rules::AUTH_FAILURES_WINDOW,
-            ]);
+            return self::tooManyFailures($ip);
         }
         $presented = Rules::bearer($headers['authorization'] ?? null);
         $token = $presented === null ? null : McpToken::find($presented);
         if ($token === null) {
-            self::hit($ipBucket, Rules::AUTH_FAILURES_LIMIT, Rules::AUTH_FAILURES_WINDOW);
+            // Requêtes simultanées : la limite est revérifiée avec le rang de celle-ci.
+            if (!self::hit($ipBucket, Rules::AUTH_FAILURES_LIMIT, Rules::AUTH_FAILURES_WINDOW)['allowed']) {
+                return self::tooManyFailures($ip);
+            }
             self::log(3, sprintf(
                 __('AI assistant (MCP): missing, invalid, expired or revoked token from %s', 'grcmanager'),
                 $ip
@@ -239,45 +236,47 @@ final class McpEndpoint
         ];
     }
 
+    private static function tooManyFailures(string $ip): McpResponse
+    {
+        self::log(3, sprintf(
+            __('AI assistant (MCP): too many failed attempts from %s, access refused', 'grcmanager'),
+            $ip
+        ));
+
+        return McpResponse::error(429, McpProtocol::APP_RATE_LIMITED, 'Too many failed attempts', null, null, [
+            'Retry-After' => (string) Rules::AUTH_FAILURES_WINDOW,
+        ]);
+    }
+
     /**
      * Le compartiment est-il sous sa limite (sans compter cette requête) ?
      */
     private static function underLimit(string $key, int $limit, int $window): bool
     {
-        global $DB;
-
-        $row = $DB->request([
-            'FROM' => Tables::THROTTLES, 'WHERE' => ['bucket' => hash('sha256', $key)], 'LIMIT' => 1,
-        ])->current();
-        if (!is_array($row) || (int) strtotime((string) $row['window_start']) + $window <= time()) {
-            return true;
-        }
-
-        return (int) $row['hits'] < $limit;
+        return ThrottleCounter::count(
+            Tables::THROTTLES,
+            hash('sha256', $key),
+            date('Y-m-d H:i:s'),
+            $window
+        ) < $limit;
     }
 
     /**
      * Compte une requête dans le compartiment (empreinte d'une adresse IP ou d'un jeton).
      *
-     * @return array{hits: int, window_start: string, allowed: bool, retry_after: int}
+     * @return array{allowed: bool, retry_after: int} retry_after : 0 tant que la limite n'est pas atteinte
      */
     private static function hit(string $key, int $limit, int $window): array
     {
-        global $DB;
-
         $bucket = hash('sha256', $key);
         $now = date('Y-m-d H:i:s');
-        $DB->delete(Tables::THROTTLES, ['window_start' => ['<', date('Y-m-d H:i:s', strtotime('-1 day'))]]);
-        $row = $DB->request(['FROM' => Tables::THROTTLES, 'WHERE' => ['bucket' => $bucket], 'LIMIT' => 1])->current();
-        $next = Rules::throttle(is_array($row) ? $row : null, $now, $limit, $window);
-        $fields = ['hits' => $next['hits'], 'window_start' => $next['window_start']];
-        if (is_array($row)) {
-            $DB->update(Tables::THROTTLES, $fields, ['id' => (int) $row['id']]);
-        } else {
-            $DB->insert(Tables::THROTTLES, $fields + ['bucket' => $bucket]);
-        }
+        ThrottleCounter::purge(Tables::THROTTLES, date('Y-m-d H:i:s', strtotime('-1 day')));
+        $allowed = ThrottleCounter::hit(Tables::THROTTLES, $bucket, $now, $limit, $window)['allowed'];
 
-        return $next;
+        return [
+            'allowed'     => $allowed,
+            'retry_after' => $allowed ? 0 : ThrottleCounter::retryAfter(Tables::THROTTLES, $bucket, $now, $window),
+        ];
     }
 
     /**

@@ -234,7 +234,7 @@ final class TrendVisionOneConnectorTest extends GrcmanagerIntegrationTestCase
         self::assertSame('jp', TrendVisionOneConfig::region());
         self::assertSame('2026-01-01 10:00:00', TrendVisionOneConfig::checks()['date']);
         // Autre région : vérification et date de reprise oubliées.
-        TrendVisionOneConfig::save(true, 'eu', '', false, 0, '45');
+        TrendVisionOneConfig::save(true, 'eu', self::KEY, false, 0, '45');
         self::assertSame('', TrendVisionOneConfig::checks()['date']);
         self::assertNotSame('2025-12-31T23:50:00Z', TrendVisionOneConfig::alertsFrom());
         // Clé effacée : connecteur désactivé.

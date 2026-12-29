@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\CodeSecurity;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Config\Tab\ConnectorsTab;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig;
@@ -72,7 +73,7 @@ final class CodeHostingConnectorBlock extends ConfigBlock
         $lastRead = CodeSecurityConfig::lastRead();
 
         return [
-            'code_hosting' => [
+            'code_hosting' => ConnectorDraft::apply(self::ANCHOR, [
                 // Les jetons ne sont jamais renvoyés, seulement leur présence.
                 'github_url'    => CodeSecurityConfig::rawGithubUrl(),
                 'gitlab_url'    => CodeSecurityConfig::rawGitlabUrl(),
@@ -88,7 +89,7 @@ final class CodeHostingConnectorBlock extends ConfigBlock
                 'enabled'       => CodeSecurityConfig::isEnabled(),
                 'allow_private' => Http::allowsPrivateNetworks(),
                 'last_read'     => $lastRead['date'] !== '' ? (string) Html::convDateTime($lastRead['date']) : '',
-            ],
+            ]),
         ];
     }
 
@@ -134,6 +135,16 @@ final class CodeHostingConnectorBlock extends ConfigBlock
             !empty($_POST['codesecurity_forgejo_clear']),
             (string) ($_POST['codesecurity_forgejo_labels'] ?? '')
         );
+        $typed = [
+            'github_url_parts'  => ConnectorAddress::partsFromPost($_POST, 'codesecurity_github_url'),
+            'gitlab_url_parts'  => ConnectorAddress::partsFromPost($_POST, 'codesecurity_gitlab_url'),
+            'forgejo_url_parts' => ConnectorAddress::partsFromPost($_POST, 'codesecurity_forgejo_url'),
+            'forgejo_labels'    => (string) ($_POST['codesecurity_forgejo_labels'] ?? ''),
+            'enabled'           => !empty($_POST['codesecurity_enabled']),
+        ];
+        if (ConnectorDraft::refused($saved['error'] ?? '', self::ANCHOR, $typed)) {
+            return;
+        }
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'Not saved: the address must start with https:// (or http:// when internal addresses are allowed), '

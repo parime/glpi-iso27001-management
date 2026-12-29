@@ -23,6 +23,7 @@ use CommonGLPI;
 use Document;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Grcmanager\Services\Policy\AcknowledgementRules;
 use GlpiPlugin\Grcmanager\Services\Policy\OperatingProcedureRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyCatalogRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLibraryRules;
@@ -35,11 +36,10 @@ use Session;
  * Issue #1783 (lot 1) : « Mes politiques », bibliothèque en lecture des politiques qui s'adressent à
  * la personne connectée, sans aucun droit sur le plugin.
  *
- * Public : une politique y figure seulement si la personne fait partie de la campagne de prise de
- * connaissance EN VIGUEUR de cette politique (la plus récente, comme pour les documents, issue
- * #1584). Une politique retirée (archivée) n'y figure plus ; ses accusés restent en base pour
- * l'audit. Le texte montré est celui de la version approuvée en vigueur (texte figé à
- * l'approbation, jamais un brouillon en préparation).
+ * Public : une politique déjà diffusée y figure seulement si la personne fait partie, en ce moment,
+ * de son public (PolicyAcknowledgement::policiesOfMember(), comme pour les documents). Une politique
+ * retirée (archivée) n'y figure plus ; ses accusés restent en base pour l'audit. Le texte montré est
+ * celui de la version approuvée en vigueur (texte figé à l'approbation, jamais un brouillon).
  *
  * Recherche par code et par nom : elle porte sur cette liste déjà réduite au public, de même que
  * les compteurs et les suggestions (PolicyLibraryRules). Aucune écriture : la confirmation de
@@ -80,8 +80,8 @@ class PolicyLibrary extends CommonGLPI
      * Politiques de la personne : une ligne par politique, hors politiques retirées et premiers
      * brouillons.
      *
-     * - Destinataire de la campagne en vigueur : la politique figure, quelle que soit sa
-     *   classification (lot 1).
+     * - Destinataire (public du moment d'une politique déjà diffusée) : la politique figure, quelle
+     *   que soit sa classification (lot 1).
      * - Sinon (lot 3) : une politique publique figure pour toute personne connectée de l'entité, une
      *   politique restreinte pour ses gestionnaires (responsable, droit de modifier les politiques) ;
      *   une politique interne jamais.
@@ -96,62 +96,56 @@ class PolicyLibrary extends CommonGLPI
             return [];
         }
         $readerEntity = isset($_SESSION['glpiactive_entity']) ? (int) Session::getActiveEntity() : null;
+        // Destinataires : le public du moment des politiques déjà diffusées.
+        $memberOf = array_keys(PolicyAcknowledgement::policiesOfMember($usersId));
+        $currents = PolicyAcknowledgement::getCurrentCampaigns($memberOf);
+        $lines = $currents === [] ? [] : self::linesOf($usersId, array_keys($currents));
         $byPolicy = [];
-        $history = [];
-        $currentIds = [];
-        foreach (
-            $DB->request([
-                'SELECT'     => array_merge([
-                    'l.date_acknowledged', 'c.id AS campaign_id', 'c.version AS campaign_version',
-                    'c.status AS campaign_status', 'c.due_date', 'c.plugin_grcmanager_policies_id',
-                ], self::POLICY_COLUMNS),
-                'FROM'       => PolicyAcknowledgement::LINES_TABLE . ' AS l',
-                'INNER JOIN' => [
-                    PolicyAcknowledgement::CAMPAIGNS_TABLE . ' AS c' => [
-                        'FKEY' => ['l' => 'plugin_grcmanager_policycampaigns_id', 'c' => 'id'],
+        if ($currents !== []) {
+            foreach (
+                $DB->request([
+                    'SELECT' => array_merge(['p.id'], self::POLICY_COLUMNS),
+                    'FROM'   => Policy::getTable() . ' AS p',
+                    'WHERE'  => [
+                        'p.id' => array_keys($currents),
+                        // Politique retirée : hors de la bibliothèque (ses accusés restent en base).
+                        ['NOT' => ['p.status' => PolicyLifecycle::STATUS_ARCHIVED]],
                     ],
-                    Policy::getTable() . ' AS p' => [
-                        'FKEY' => ['c' => 'plugin_grcmanager_policies_id', 'p' => 'id'],
-                    ],
-                ],
-                'WHERE'      => [
-                    'l.users_id' => $usersId,
-                    // Politique retirée : hors de la bibliothèque (ses accusés restent en base).
-                    ['NOT' => ['p.status' => PolicyLifecycle::STATUS_ARCHIVED]],
-                ],
-                'ORDER'      => ['c.id DESC'],
-            ]) as $row
-        ) {
-            $policyId = (int) $row['plugin_grcmanager_policies_id'];
-            $acknowledged = (string) ($row['date_acknowledged'] ?? '');
-            $currentIds[$policyId] ??= (int) (PolicyAcknowledgement::getCurrentCampaign($policyId)['id'] ?? 0);
-            if ($currentIds[$policyId] !== (int) $row['campaign_id']) {
-                // Campagne remplacée : seule une confirmation passée reste, en historique.
-                if ($acknowledged !== '') {
-                    $history[$policyId][] = [
-                        'version'      => (string) $row['campaign_version'],
-                        'acknowledged' => $acknowledged,
-                    ];
+                ]) as $row
+            ) {
+                $policyId = (int) $row['id'];
+                $entry = self::entryOf($policyId, $row, $readerEntity);
+                if ($entry === null) {
+                    continue;
                 }
-                continue;
+                $campaign = $currents[$policyId];
+                $line = $lines[$policyId][(int) $campaign['id']] ?? null;
+                $acknowledged = (string) ($line['date_acknowledged'] ?? '');
+                $state = PolicyLibraryRules::ackState($acknowledged, (string) $campaign['status']);
+                $dueDate = AcknowledgementRules::lineDueDate(
+                    $campaign['date_launch'],
+                    (string) $campaign['due_date'],
+                    $line === null ? date('Y-m-d') : $line['date_creation']
+                );
+                // Campagnes remplacées : seule une confirmation passée reste, en historique.
+                $history = [];
+                foreach ($lines[$policyId] ?? [] as $campaignId => $past) {
+                    if ($campaignId !== (int) $campaign['id'] && !empty($past['date_acknowledged'])) {
+                        $history[] = [
+                            'version'      => (string) $past['version'],
+                            'acknowledged' => (string) $past['date_acknowledged'],
+                        ];
+                    }
+                }
+                $byPolicy[$policyId] = [
+                    'version'      => (string) $campaign['version'],
+                    'ack_state'    => $state,
+                    'acknowledged' => $acknowledged,
+                    'due_date'     => $dueDate,
+                    'late'         => $state === PolicyLibraryRules::ACK_TO_CONFIRM && date('Y-m-d') > $dueDate,
+                    'history'      => $history,
+                ] + $entry;
             }
-            $entry = self::entryOf($policyId, $row, $readerEntity);
-            if ($entry === null) {
-                continue;
-            }
-            $state = PolicyLibraryRules::ackState($acknowledged, (string) $row['campaign_status']);
-            $byPolicy[$policyId] = [
-                'version'      => (string) $row['campaign_version'],
-                'ack_state'    => $state,
-                'acknowledged' => $acknowledged,
-                'due_date'     => (string) $row['due_date'],
-                'late'         => $state === PolicyLibraryRules::ACK_TO_CONFIRM
-                    && date('Y-m-d') > (string) $row['due_date'],
-            ] + $entry;
-        }
-        // L'historique n'est montré que pour une politique de la bibliothèque (public en vigueur).
-        foreach ($byPolicy as $policyId => $entry) {
-            $byPolicy[$policyId]['history'] = $history[$policyId] ?? [];
         }
 
         foreach (self::visibleWithoutDistribution($usersId, array_keys($byPolicy)) as $row) {
@@ -173,6 +167,66 @@ class PolicyLibrary extends CommonGLPI
         }
 
         return PolicyLibraryRules::sort(array_values($byPolicy));
+    }
+
+    /**
+     * Lignes de campagne de la personne, par politique puis par campagne, la plus récente d'abord.
+     *
+     * @param list<int> $policyIds
+     * @return array<int, array<int, array<string, mixed>>>
+     */
+    private static function linesOf(int $usersId, array $policyIds): array
+    {
+        global $DB;
+
+        $lines = [];
+        foreach (
+            $DB->request([
+                'SELECT'     => [
+                    'l.date_acknowledged', 'l.date_creation', 'c.id AS campaign_id', 'c.version',
+                    'c.plugin_grcmanager_policies_id',
+                ],
+                'FROM'       => PolicyAcknowledgement::LINES_TABLE . ' AS l',
+                'INNER JOIN' => [
+                    PolicyAcknowledgement::CAMPAIGNS_TABLE . ' AS c' => [
+                        'FKEY' => ['l' => 'plugin_grcmanager_policycampaigns_id', 'c' => 'id'],
+                    ],
+                ],
+                'WHERE'      => [
+                    'l.users_id'                      => $usersId,
+                    'c.plugin_grcmanager_policies_id' => $policyIds,
+                ],
+                'ORDER'      => ['c.id DESC'],
+            ]) as $row
+        ) {
+            $lines[(int) $row['plugin_grcmanager_policies_id']][(int) $row['campaign_id']] = $row;
+        }
+
+        return $lines;
+    }
+
+    /**
+     * Le titre d'une politique peut-il être montré à cette personne hors de la fiche (élément lié à un
+     * article de la base de connaissances) ? Même règle que la bibliothèque, sans charger la liste.
+     */
+    public static function canSeeTitle(Policy $policy, int $usersId): bool
+    {
+        $status = (string) ($policy->fields['status'] ?? '');
+        $approvedText = $policy->fields['approved_text'] ?? null;
+        if (
+            $usersId <= 0
+            || PolicyLifecycle::isWithdrawn($status)
+            || !PolicyLifecycle::hasApprovedVersion($status, $approvedText === null ? null : (string) $approvedText)
+        ) {
+            return false;
+        }
+
+        return PolicyLibraryRules::isVisible(
+            (string) ($policy->fields['confidentiality'] ?? ''),
+            PolicyAcknowledgement::isInAudience($policy->getID(), $usersId),
+            isset($_SESSION['glpiactiveentities']),
+            (int) ($policy->fields['users_id'] ?? 0) === $usersId
+        );
     }
 
     /**

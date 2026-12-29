@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
 use GLPIKey;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #1797 : connexions SentinelOne, une par site (ou par console). Chacune a son nom, l'adresse
@@ -157,7 +158,10 @@ final class SentinelOneConnections
      * $clearToken l'efface. Une adresse refusée (pas HTTPS, identifiants dans l'adresse) n'est pas
      * enregistrée. Un nom vide prend le nom de l'hôte de la console.
      *
-     * @return array{id: int, url_ok: bool, changes: array<string, int|string>}
+     * Autre console sans saisir de nouveau la clé : refusé, rien n'est enregistré (SecretBinding). Une
+     * adresse vidée efface aussi la clé.
+     *
+     * @return array{id: int, url_ok: bool, changes: array<string, int|string>, error?: string}
      *     changes : champs modifiés, la clé seulement notée « changed », jamais sa valeur
      */
     public static function save(
@@ -188,8 +192,20 @@ final class SentinelOneConnections
                 $values['checks'] = '';
             }
         }
-        $token = trim($token);
-        if ($clearToken) {
+        // Adresse refusée : la précédente reste ; la clé saisie allait avec l'adresse refusée.
+        $token = $normalized === null ? '' : trim($token);
+        $decision = $normalized === null ? SecretBinding::KEPT : SecretBinding::decide(
+            $previousUrl,
+            $normalized,
+            ($previous['api_token'] ?? '') !== '',
+            $clearToken || $token !== ''
+        );
+        if ($decision === SecretBinding::REFUSED) {
+            return [
+                'id' => $id, 'url_ok' => true, 'changes' => [], 'error' => SecretBinding::ERROR_SECRET_REQUIRED,
+            ];
+        }
+        if ($clearToken || $decision === SecretBinding::ERASED) {
             $values['api_token'] = '';
         } elseif ($token !== '') {
             $values['api_token'] = (string) (new GLPIKey())->encrypt($token);

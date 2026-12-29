@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Services\People;
 
 use GlpiPlugin\Grcmanager\AccessReview;
 use GlpiPlugin\Grcmanager\AccountHygiene;
+use GlpiPlugin\Grcmanager\Install\PolicyAudienceTables;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
 use GlpiPlugin\Grcmanager\Services\Access\AccountHygieneRules;
@@ -221,7 +222,9 @@ final class PersonnelComplianceProvider
     }
 
     /**
-     * Campagne en vigueur (la plus récente) de chaque politique dont la personne fait partie.
+     * Campagne en vigueur (la plus récente) de chaque politique dont la personne fait partie. Une
+     * personne sortie du public sans avoir confirmé n'est plus attendue (`date_left`, tenue à jour
+     * chaque jour par la tâche des relances).
      *
      * @param list<int> $ids
      * @return array<int, list<array<string, mixed>>>
@@ -255,7 +258,14 @@ final class PersonnelComplianceProvider
                     ],
                     Policy::getTable() . ' AS p' => ['FKEY' => ['c' => 'plugin_grcmanager_policies_id', 'p' => 'id']],
                 ],
-                'WHERE'      => ['l.users_id' => $ids, 'c.id' => $current],
+                'WHERE'      => [
+                    'l.users_id' => $ids,
+                    'c.id'       => $current,
+                    'OR'         => [
+                        'l.' . PolicyAudienceTables::DATE_LEFT => null,
+                        'NOT'                             => ['l.date_acknowledged' => null],
+                    ],
+                ],
                 'ORDER'      => ['p.title'],
             ]) as $row
         ) {

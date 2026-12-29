@@ -25,10 +25,12 @@ use CronTask;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings;
 use GlpiPlugin\Grcmanager\Install\ConfigScanTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanParser;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Compliance\XccdfParser;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Control\DockerHardeningEvidence;
 use GlpiPlugin\Grcmanager\Services\Control\DockerInventoryEvidenceProvider;
 use Html;
@@ -628,9 +630,10 @@ class ConfigurationCompliance extends CommonGLPI
         if (!self::canManage() || self::getReport($reportId) === null) {
             return false;
         }
+        $entityId = AuditEntity::of(self::class, $reportId);
         $DB->delete(Tables::FAILURES, [Tables::FK => $reportId]);
         $DB->delete(Tables::REPORTS, ['id' => $reportId]);
-        AuditLog::record('purge', self::class, $reportId);
+        AuditLog::record('purge', self::class, $reportId, entitiesId: $entityId);
 
         return true;
     }
@@ -640,6 +643,16 @@ class ConfigurationCompliance extends CommonGLPI
      * Renvoie l'identifiant du ticket, 0 sans écart ou sans droits.
      */
     public static function createTicket(int $reportId): int
+    {
+        return SourceLock::run(
+            Tables::REPORTS,
+            $reportId,
+            static fn (): int => self::createTicketLocked($reportId)
+        ) ?? 0;
+    }
+
+    /** Corps de createTicket(), exécuté sous le verrou de l'élément source. */
+    private static function createTicketLocked(int $reportId): int
     {
         global $DB;
 

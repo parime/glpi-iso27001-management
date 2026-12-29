@@ -315,9 +315,10 @@ final class SecurityConnectorSettingsTest extends GrcmanagerIntegrationTestCase
         $this->assertStringNotContainsString('PHPU1513-DTRACK-KEY', $html);
 
         // Serveur interne : essai refusé par Http, sans appel.
-        $this->submit(DependencyTrackBlock::class, [
-            'dtrack_url' => 'https://192.0.2.20', 'dtrack_api_key' => '', 'dtrack_allow_http' => '',
-        ] + $post);
+        $moved = ['dtrack_url' => 'https://192.0.2.20', 'dtrack_allow_http' => ''];
+        $this->submit(DependencyTrackBlock::class, ['dtrack_api_key' => ''] + $moved + $post);
+        $this->assertSame('http://dtrack.example.test', DependencyTrackConfig::url(), 'clé requise');
+        $this->submit(DependencyTrackBlock::class, $moved + $post);
         $this->assertSame('https://192.0.2.20', DependencyTrackConfig::url());
         $this->assertSame(1, $this->submit(DependencyTrackBlock::class, ['test_dtrack' => '1'])['errors']);
 

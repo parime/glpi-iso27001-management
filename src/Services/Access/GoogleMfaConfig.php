@@ -21,6 +21,8 @@ namespace GlpiPlugin\Grcmanager\Services\Access;
 
 use Config;
 use GLPIKey;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #917 : réglages de la lecture de Google Workspace (contexte plugin:grcmanager, supprimé à la
@@ -32,7 +34,7 @@ use GLPIKey;
  * setup.php), chiffrées par GLPI, jamais renvoyées au navigateur ni journalisées. L'adresse du compte
  * de service est aussi gardée en clair pour l'afficher : ce n'est pas un secret.
  */
-final class GoogleMfaConfig
+final class GoogleMfaConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const KEY_KEY = 'mfa_google_key';
@@ -43,6 +45,11 @@ final class GoogleMfaConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::KEY_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [self::KEY_KEY => SecretBinding::fixed(GoogleWorkspaceMfaClient::TOKEN_URL)];
+    }
 
     public static function serviceAccount(): string
     {

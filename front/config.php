@@ -18,6 +18,8 @@
 use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
+use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Breach\BreachMonitorConfig;
 use GlpiPlugin\Grcmanager\Services\Breach\HibpClient;
@@ -227,12 +229,18 @@ if (
             $connectionId,
             (string) ($_POST['sentinelone_name'] ?? ''),
             // Issue #1288 : adresse reçue en champs séparés (pare-feu applicatif), ou complète.
-            \GlpiPlugin\Grcmanager\Config\ConnectorAddress::fromPost($_POST, 'sentinelone_url'),
+            ConnectorAddress::fromPost($_POST, 'sentinelone_url'),
             (string) ($_POST['sentinelone_api_token'] ?? ''),
             !empty($_POST['sentinelone_clear_token']),
             (int) ($_POST['sentinelone_entities_id'] ?? 0),
             !empty($_POST['sentinelone_enabled'])
         );
+        ConnectorDraft::refused($saved['error'] ?? '', 'grc-s1-connection-' . $connectionId, [
+            'name'        => (string) ($_POST['sentinelone_name'] ?? ''),
+            'url_parts'   => ConnectorAddress::partsFromPost($_POST, 'sentinelone_url'),
+            'entities_id' => (int) ($_POST['sentinelone_entities_id'] ?? 0),
+            'is_active'   => !empty($_POST['sentinelone_enabled']),
+        ]);
         if ($saved['id'] === 0) {
             Session::addMessageAfterRedirect(
                 htmlescape(__('This connection no longer exists.', 'grcmanager')),

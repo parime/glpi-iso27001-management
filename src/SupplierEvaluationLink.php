@@ -21,12 +21,16 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Config;
+use DBmysql;
 use Document;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Config\Block\SupplierPortalBlock;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\SupplierPortalTables as Portal;
 use GlpiPlugin\Grcmanager\Install\SupplierQuestionnaireTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
+use GlpiPlugin\Grcmanager\Services\Concurrency\ThrottleCounter;
 use GlpiPlugin\Grcmanager\Services\Control\EvidenceUploadRules;
 use GlpiPlugin\Grcmanager\Services\Risk\SupplierPortalRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Risk\WeightedQuestionnaire;
@@ -293,7 +297,7 @@ class SupplierEvaluationLink extends CommonGLPI
         global $DB;
 
         $DB->update(Portal::LINKS, [
-            'access_count'     => (int) $link['access_count'] + 1,
+            'access_count'     => new QueryExpression(DBmysql::quoteName('access_count') . ' + 1'),
             'date_last_access' => date('Y-m-d H:i:s'),
         ], ['id' => (int) $link['id']]);
         AuditLog::record('view', self::class, (int) $link['id'], 0, 'success', [
@@ -307,21 +311,11 @@ class SupplierEvaluationLink extends CommonGLPI
      */
     public static function hit(string $key, int $limit): bool
     {
-        global $DB;
-
         $bucket = hash('sha256', 'grcmanager-portal|' . $key);
         $now = date('Y-m-d H:i:s');
-        $DB->delete(Portal::THROTTLES, ['window_start' => ['<', date('Y-m-d H:i:s', strtotime('-1 day'))]]);
-        $row = $DB->request(['FROM' => Portal::THROTTLES, 'WHERE' => ['bucket' => $bucket], 'LIMIT' => 1])->current();
-        $next = Rules::throttle(is_array($row) ? $row : null, $now, $limit, self::WINDOW_SECONDS);
-        $fields = ['hits' => $next['hits'], 'window_start' => $next['window_start']];
-        if (is_array($row)) {
-            $DB->update(Portal::THROTTLES, $fields, ['id' => (int) $row['id']]);
-        } else {
-            $DB->insert(Portal::THROTTLES, $fields + ['bucket' => $bucket]);
-        }
+        ThrottleCounter::purge(Portal::THROTTLES, date('Y-m-d H:i:s', strtotime('-1 day')));
 
-        return $next['allowed'];
+        return ThrottleCounter::hit(Portal::THROTTLES, $bucket, $now, $limit, self::WINDOW_SECONDS)['allowed'];
     }
 
     /**
@@ -520,7 +514,8 @@ class SupplierEvaluationLink extends CommonGLPI
     }
 
     /**
-     * Enregistre un brouillon relu dans l'évaluation (mêmes contrôles que l'import du fichier).
+     * Enregistre un brouillon relu dans l'évaluation (mêmes contrôles que l'import du fichier), une
+     * seule fois : null s'il a déjà été traité.
      *
      * @param array<string, mixed> $draft
      * @return array{answers: int, documents: int, unmatched: list<string>}|null
@@ -538,8 +533,19 @@ class SupplierEvaluationLink extends CommonGLPI
                 $files[] = ['path' => $path, 'name' => (string) $file['name']];
             }
         }
-        $result = SupplierEvaluationFile::apply($evaluation, $parsed, '', '', $files, Rules::SOURCE_LINK);
-        self::close($evaluation, $draft, self::DRAFT_APPLIED);
+        $result = SourceLock::run(
+            Portal::DRAFTS,
+            (int) $draft['id'],
+            static function () use ($evaluation, $draft, $parsed, $files): ?array {
+                return self::markReviewed($evaluation, $draft, self::DRAFT_APPLIED)
+                    ? SupplierEvaluationFile::apply($evaluation, $parsed, '', '', $files, Rules::SOURCE_LINK)
+                    : null;
+            }
+        );
+        if ($result === null) {
+            return null;
+        }
+        self::removeFiles($draft);
         self::history($evaluation, sprintf(
             __(
                 'Supplier answers received by secure link reviewed and saved: %1$d answer(s), %2$d document(s)',
@@ -553,12 +559,30 @@ class SupplierEvaluationLink extends CommonGLPI
     }
 
     /**
+     * Écarte (ou clôt) un brouillon encore en attente et supprime ses pièces ; sans effet s'il a déjà
+     * été traité.
+     *
      * @param array<string, mixed> $draft
      */
     public static function close(SupplierEvaluation $evaluation, array $draft, string $status): void
     {
-        global $DB;
+        if (!self::markReviewed($evaluation, $draft, $status)) {
+            return;
+        }
+        self::removeFiles($draft);
+        if ($status === self::DRAFT_DISCARDED) {
+            self::history($evaluation, sprintf(
+                __('Supplier answers received by secure link discarded (draft %d)', 'grcmanager'),
+                (int) $draft['id']
+            ));
+        }
+    }
 
+    /**
+     * @param array<string, mixed> $draft
+     */
+    private static function removeFiles(array $draft): void
+    {
         foreach (self::decode($draft['files']) as $file) {
             $path = is_array($file) ? self::storedPath($file['stored'] ?? '') : '';
             if ($path !== '') {
@@ -567,21 +591,35 @@ class SupplierEvaluationLink extends CommonGLPI
                 @unlink($path);
             }
         }
+    }
+
+    /**
+     * Passe un brouillon en attente à l'état $status ; faux s'il ne l'est plus.
+     *
+     * @param array<string, mixed> $draft
+     */
+    private static function markReviewed(SupplierEvaluation $evaluation, array $draft, string $status): bool
+    {
+        global $DB;
+
         $DB->update(Portal::DRAFTS, [
             'status'          => $status,
             'users_id_review' => (int) Session::getLoginUserID(),
             'date_review'     => date('Y-m-d H:i:s'),
             'files'           => '[]',
-        ], ['id' => (int) $draft['id'], Tables::EVALUATION_FK => $evaluation->getID()]);
+        ], [
+            'id'                  => (int) $draft['id'],
+            Tables::EVALUATION_FK => $evaluation->getID(),
+            'status'              => self::DRAFT_PENDING,
+        ]);
+        if ($DB->affectedRows() !== 1) {
+            return false;
+        }
         AuditLog::record('import', self::class, (int) $draft[Portal::LINK_FK], 0, 'success', [
             'event' => 'review_' . $status, 'evaluation' => $evaluation->getID(), 'draft' => (int) $draft['id'],
         ]);
-        if ($status === self::DRAFT_DISCARDED) {
-            self::history($evaluation, sprintf(
-                __('Supplier answers received by secure link discarded (draft %d)', 'grcmanager'),
-                (int) $draft['id']
-            ));
-        }
+
+        return true;
     }
 
     /**

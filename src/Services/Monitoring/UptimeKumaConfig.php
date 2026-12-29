@@ -23,6 +23,8 @@ use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #842 : réglages du connecteur Uptime Kuma (contexte plugin:grcmanager, supprimés à la
@@ -32,7 +34,7 @@ use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaRules as Rules;
  * la chiffre avec sa clé à l'enregistrement et la masque dans l'historique ; elle n'est déchiffrée
  * qu'au moment de l'appel et n'est jamais renvoyée au navigateur ni journalisée.
  */
-final class UptimeKumaConfig
+final class UptimeKumaConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const URL_KEY = 'uptimekuma_url';
@@ -50,6 +52,14 @@ final class UptimeKumaConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::API_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [self::API_KEY => SecretBinding::setting(
+            self::URL_KEY,
+            static fn (string $url): ?string => Rules::normalizeBaseUrl($url, true)
+        )];
+    }
 
     public static function rawUrl(): string
     {
@@ -125,7 +135,10 @@ final class UptimeKumaConfig
      * Enregistre la connexion. Une clé vide garde celle déjà enregistrée (elle n'est jamais
      * réaffichée) ; $clearKey l'efface. Une adresse refusée n'est pas enregistrée : saved = false.
      *
-     * @return array{saved: bool, changes: array<string, string>}
+     * Changer de serveur sans saisir de nouveau le secret : refusé, error = « secret_required »
+     * (SecretBinding). Une adresse vidée efface aussi le secret.
+     *
+     * @return array{saved: bool, changes: array<string, string>, error?: string}
      */
     public static function save(
         string $url,
@@ -168,6 +181,11 @@ final class UptimeKumaConfig
             $values[self::ENABLED_KEY] = $enabled ? '1' : '0';
             $changes[self::ENABLED_KEY] = $enabled ? '1' : '0';
         }
+        $erased = SecretBinding::guard(self::values(), $values);
+        if ($erased === null) {
+            return ['saved' => false, 'changes' => [], 'error' => SecretBinding::ERROR_SECRET_REQUIRED];
+        }
+        $changes += array_fill_keys($erased, 'changed');
         if ($values !== []) {
             Config::setConfigurationValues(self::CONTEXT, $values);
         }

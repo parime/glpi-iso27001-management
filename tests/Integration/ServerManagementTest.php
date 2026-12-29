@@ -164,11 +164,18 @@ final class ServerManagementTest extends GrcmanagerIntegrationTestCase
         // Même adresse, mot de passe vide : celui enregistré est gardé.
         $kept = ServerManagement::saveController([
             'name' => 'iLO srv-db renommé', 'url' => 'https://10.0.99.12', 'username' => 'audit-grc',
-            'password' => '', 'allow_self_signed' => true,
+            'password' => '',
         ], $id);
         $this->assertSame('', $kept['error']);
         $row = $DB->request(['FROM' => Tables::CONTROLLERS, 'WHERE' => ['id' => $id]])->current();
         $this->assertSame(self::PASSWORD, (new GLPIKey())->decrypt((string) $row['password']));
+        // Certificat auto-signé accepté : le mot de passe est saisi de nouveau.
+        $selfSigned = ServerManagement::saveController([
+            'name' => 'iLO srv-db renommé', 'url' => 'https://10.0.99.12', 'username' => 'audit-grc',
+            'password' => self::PASSWORD, 'allow_self_signed' => true,
+        ], $id);
+        $this->assertSame('', $selfSigned['error']);
+        $row = $DB->request(['FROM' => Tables::CONTROLLERS, 'WHERE' => ['id' => $id]])->current();
         $this->assertSame(1, (int) $row['allow_self_signed']);
 
         $this->assertSame('invalid_url', ServerManagement::saveController([

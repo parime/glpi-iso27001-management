@@ -35,7 +35,7 @@ jobs:
   # exigé. Push sur main ou dev, nuit, lancement manuel, tout autre fichier : tout tourne. Même
   # liste que heavy-paths dans security.yml.
   changes:
-    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.18.1
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.19.0
     with:
       heavy-paths: '@documentation docs/INTEGRATION*.md docs/tutorial/'
 
@@ -262,8 +262,8 @@ jobs:
     env:
       GLPI_IMAGE: glpi/glpi:11.0.12
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.19.0).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@04824344f1f02ea3a7b3dad25d94a617818acad6 # v1.19.0
         with:
           images: mariadb:11 ${{ env.GLPI_IMAGE }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
@@ -389,6 +389,9 @@ jobs:
               --coverage-clover /tmp/grcmanager-clover.xml
           '
 
+      - name: Suspend les taches planifiees de GLPI pendant le cycle
+        run: bash .github/scripts/glpi-cron.sh pause
+
       # Issue #1501 : desinstallation puis installation completes par les fonctions de hook.php
       # (suite install-cycle, apres la suite d'integration puisqu'elle vide les tables du plugin),
       # avec couverture : l'installeur ne tourne sinon que dans bin/console, que pcov ne mesure pas.
@@ -402,6 +405,10 @@ jobs:
               vendor/bin/phpunit -c phpunit-integration.xml.dist --testsuite install-cycle -d memory_limit=3G \
               --coverage-clover /tmp/grcmanager-install-clover.xml
           '
+
+      - name: Reprend les taches planifiees de GLPI
+        if: ${{ !cancelled() }}
+        run: bash .github/scripts/glpi-cron.sh resume
 
       - name: Recupere le rapport de couverture (clover)
         if: ${{ !cancelled() }}
@@ -485,8 +492,8 @@ jobs:
     # chaque propriete redeclaree a sa propre valeur sans toucher au coeur.
     runs-on: ubuntu-latest
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.19.0).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@04824344f1f02ea3a7b3dad25d94a617818acad6 # v1.19.0
         with:
           images: glpi/glpi:11.0.0 glpi/glpi:11.0.12 glpi/glpi:12.0.1 php:8.2-cli php:8.3-cli php:8.4-cli php:8.5-cli
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
@@ -524,8 +531,8 @@ jobs:
     env:
       GLPI12_IMAGE: glpi/glpi:12.0.1
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.19.0).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@04824344f1f02ea3a7b3dad25d94a617818acad6 # v1.19.0
         with:
           images: mariadb:11 ${{ env.GLPI12_IMAGE }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
@@ -598,9 +605,16 @@ jobs:
             php vendor/bin/phpunit -c phpunit-integration.xml.dist
           '
 
+      - name: Suspend les taches planifiees de GLPI pendant le cycle
+        run: bash .github/scripts/glpi-cron.sh pause
+
       # Issue #1501 : meme cycle que sur GLPI 11, apres la suite d'integration (il vide les tables).
       - name: Cycle desinstallation et installation sur GLPI 12
         run: docker exec glpi sh -c 'cd /var/www/glpi/plugins/grcmanager && php vendor/bin/phpunit -c phpunit-integration.xml.dist --testsuite install-cycle'
+
+      - name: Reprend les taches planifiees de GLPI
+        if: ${{ !cancelled() }}
+        run: bash .github/scripts/glpi-cron.sh resume
 
       - name: PHPStan contre les sources de GLPI 12 (méthodes du cœur supprimées)
         run: docker exec glpi sh -c 'cd /var/www/glpi/plugins/grcmanager && php vendor/bin/phpstan analyse -c phpstan.glpi12.neon --no-progress --memory-limit=2G'
@@ -642,7 +656,7 @@ jobs:
   sonar:
     needs: real-glpi-install
     if: ${{ !cancelled() }}
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.18.1 # meme version que security.yml
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.19.0 # meme version que security.yml
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:

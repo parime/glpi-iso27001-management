@@ -15,6 +15,8 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\ServerManagement;
 use GlpiPlugin\Grcmanager\Services\Control\EvidenceUploadRules;
@@ -46,12 +48,21 @@ if (isset($_POST['save_bmc'])) {
     $saved = ServerManagement::saveController([
         'name'              => $_POST['bmc_name'] ?? '',
         // Issue #1288 : adresse reçue en champs séparés (pare-feu applicatif), ou complète.
-        'url'               => \GlpiPlugin\Grcmanager\Config\ConnectorAddress::fromPost($_POST, 'bmc_url'),
+        'url'               => ConnectorAddress::fromPost($_POST, 'bmc_url'),
         'username'          => $_POST['bmc_username'] ?? '',
         'password'          => $_POST['bmc_password'] ?? '',
         'allow_self_signed' => !empty($_POST['bmc_allow_self_signed']),
         'computers_id'      => $_POST['computers_id'] ?? 0,
     ], $id);
+    if ($saved['error'] === 'password_required') {
+        ConnectorDraft::keep('grc-bmc-form-' . $id, [
+            'name'              => (string) ($_POST['bmc_name'] ?? ''),
+            'url_parts'         => ConnectorAddress::partsFromPost($_POST, 'bmc_url'),
+            'username'          => (string) ($_POST['bmc_username'] ?? ''),
+            'allow_self_signed' => !empty($_POST['bmc_allow_self_signed']),
+            'computers_id'      => (int) ($_POST['computers_id'] ?? 0),
+        ]);
+    }
     if ($saved['error'] !== '') {
         Session::addMessageAfterRedirect(htmlescape(ServerManagement::errorMessage($saved['error'])), false, ERROR);
         $back('grc-bmc-form', $id > 0 ? '?edit=' . $id : '');

@@ -72,6 +72,74 @@ final class WhistleblowHandlingTest extends GrcmanagerIntegrationTestCase
         return ['id' => (int) WhistleblowChannel::findByCode($result['code'])['id'], 'code' => $result['code']];
     }
 
+    public function testReportsAboveTheCommonLimitAreKeptAndMarkedToModerate(): void
+    {
+        global $DB;
+
+        $input = ['category' => Rules::CATEGORY_FRAUD, 'name' => 'PHPUnit flood', 'content' => 'PHPUnit'];
+        $DB->delete(Tables::THROTTLES, ['id' => ['>', 0]]);
+        // Chaque envoi vient d'une autre adresse.
+        $send = static function (int $n) use ($input): array {
+            $_SERVER['REMOTE_ADDR'] = '198.18.7.' . $n;
+
+            return WhistleblowChannel::receive($input);
+        };
+        $first = $send(1);
+        $this->assertSame(200, $first['status']);
+        $below = WhistleblowChannel::findByCode($first['code']);
+        $this->assertSame(0, (int) $below['is_to_moderate']);
+
+        $DB->update(Tables::THROTTLES, ['hits' => Rules::LIMIT_GLOBAL_SUBMIT], [
+            'bucket' => Rules::bucketHash('global-submit'),
+        ]);
+        $above = $send(2);
+        $this->assertSame(200, $above['status'], 'Le canal reste ouvert.');
+        $row = WhistleblowChannel::findByCode($above['code']);
+        $this->assertSame(1, (int) $row['is_to_moderate']);
+
+        $_SESSION['glpiactiveentities'] = [0];
+        $data = WhistleblowReport::listData('moderate');
+        $ids = array_column($data['rows'], 'id');
+        $this->assertContains((int) $row['id'], $ids);
+        $this->assertNotContains((int) $below['id'], $ids);
+        $this->assertSame(count($ids), $data['summary']['moderate']);
+        ob_start();
+        WhistleblowReport::showList('moderate');
+        WhistleblowReport::loadFor((int) $row['id'], READ)->showDetail();
+        $html = (string) ob_get_clean();
+        $this->assertStringContainsString('grc-wb-moderate-count', $html);
+        $this->assertStringContainsString('name="moderated"', $html);
+
+        $report = WhistleblowReport::loadFor((int) $row['id'], UPDATE);
+        $this->assertNull($report->markModerated());
+        $this->assertSame('denied', $report->markModerated(), 'Une seule fois.');
+        $this->assertNotContains((int) $row['id'], array_column(
+            WhistleblowReport::listData('moderate')['rows'],
+            'id'
+        ));
+
+        // Plafond de protection du disque : refus, sans écriture.
+        $count = countElementsInTable(Tables::REPORTS);
+        $DB->update(Tables::THROTTLES, ['hits' => Rules::LIMIT_GLOBAL_CEILING], [
+            'bucket' => Rules::bucketHash('global-ceiling'),
+        ]);
+        $this->assertSame(429, $send(3)['status']);
+        $this->assertSame($count, countElementsInTable(Tables::REPORTS));
+    }
+
+    public function testOneAddressIsStillLimited(): void
+    {
+        $input = ['category' => Rules::CATEGORY_FRAUD, 'name' => 'PHPUnit address', 'content' => 'PHPUnit'];
+        $_SERVER['REMOTE_ADDR'] = '198.18.8.1';
+        for ($i = 0; $i < Rules::LIMIT_IP_SUBMIT; $i++) {
+            $this->assertSame(200, WhistleblowChannel::receive($input)['status']);
+        }
+        // Un en-tête envoyé par le visiteur ne change pas son adresse.
+        $_SERVER['HTTP_X_FORWARDED_FOR'] = '198.18.8.2';
+        $this->assertSame(429, WhistleblowChannel::receive($input)['status']);
+        $this->assertSame(422, WhistleblowChannel::receive(['name' => ''] + $input)['status']);
+    }
+
     public function testInvalidReportsAreRefusedWithoutWriting(): void
     {
         $before = countElementsInTable(Tables::REPORTS);

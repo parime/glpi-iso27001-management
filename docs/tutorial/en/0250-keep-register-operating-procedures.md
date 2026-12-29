@@ -24,7 +24,10 @@
 7. The text of the procedure can be a GLPI **knowledge base article**: on the procedure, "Knowledge
    base" tab, link the article (for instance "Server backup: step by step (fictitious)"). The
    register shows the article and the attached documents under the title; a procedure with neither
-   shows the "No content" badge.
+   shows the "No content" badge. The article follows its own visibility rules, not those of the
+   procedure: check its targets before writing a restricted text in it. In GLPI 11, a reader of the
+   article who has no access to the linked policy or procedure sees that a document is linked, with
+   its dates, but not its title.
 8. Every year, read the procedure again with its owner. If it is still right, click **Record the
    review** on its record: today's date and your name are kept, without a new version, and the next
    review moves one year later (or to the date you set). The register shows "Reviewed on ... by ..."

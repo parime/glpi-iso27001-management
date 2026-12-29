@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 
 /** Issue #707 : connecteur SentinelOne (le jeton ne quitte jamais le serveur). */
 final class SentinelOneBlock extends ConfigBlock
@@ -46,8 +47,15 @@ final class SentinelOneBlock extends ConfigBlock
 
     public static function data(): array
     {
-        return [
-            'sentinelone' => \GlpiPlugin\Grcmanager\SentinelOneAlert::configData(),
-        ];
+        $data = \GlpiPlugin\Grcmanager\SentinelOneAlert::configData();
+        $data['connections'] = array_map(
+            static fn (array $connection): array => ConnectorDraft::apply(
+                'grc-s1-connection-' . $connection['id'],
+                $connection
+            ),
+            $data['connections']
+        );
+
+        return ['sentinelone' => $data];
     }
 }

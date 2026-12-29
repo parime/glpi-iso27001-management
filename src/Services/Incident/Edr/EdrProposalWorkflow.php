@@ -23,6 +23,7 @@ use Computer;
 use CronTask;
 use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
 use PluginGrcmanagerSecurityIncident_Item;
 use Session;
@@ -135,7 +136,8 @@ trait EdrProposalWorkflow
     /**
      * Crée un incident par proposition choisie (une alerte = une ligne de l'import EDR), dans
      * l'entité de la proposition, et y rattache l'ordinateur reconnu. Une proposition hors des
-     * entités de l'utilisateur, déjà traitée ou déjà importée est ignorée.
+     * entités de l'utilisateur, déjà traitée ou déjà importée est ignorée. Chaque proposition est
+     * traitée sous son verrou : deux imports simultanés ne créent qu'un incident.
      *
      * @param list<int> $ids
      * @return array{created: list<int>, updated: list<int>, skipped: int}
@@ -147,38 +149,49 @@ trait EdrProposalWorkflow
             return $result;
         }
         foreach (array_unique($ids) as $id) {
-            $proposal = new static();
-            if (!self::canDecide($proposal, (int) $id)) {
-                $result['skipped']++;
-                continue;
-            }
-            $data = json_decode((string) $proposal->fields['data'], true);
-            $data = is_array($data) ? array_map('strval', array_filter($data, 'is_scalar')) : [];
-            $import = EdrCsvImport::toImportRow($data);
-            $outcome = SecurityIncidentEdrImport::import(
-                ['headers' => $import['headers'], 'rows' => [$import['row']]],
-                $import['mapping'],
-                'detection',
-                'UTC',
-                0,
-                static::importSource(),
-                hash('sha256', (string) $proposal->fields['data']),
-                (int) $proposal->fields['entities_id']
-            );
-            $incidentId = (int) ($outcome['created'][0] ?? 0);
+            $incidentId = SourceLock::run(
+                static::getTable(),
+                (int) $id,
+                static fn (): int => self::importProposal((int) $id)
+            ) ?? 0;
             if ($incidentId > 0) {
                 $result['created'][] = $incidentId;
-                $computerId = (int) $proposal->fields['computers_id'];
-                if ($computerId > 0) {
-                    self::linkComputer($incidentId, $computerId);
-                }
             } else {
                 $result['skipped']++;
             }
-            self::decide((int) $id, static::STATUS_IMPORTED, $incidentId);
         }
 
         return $result;
+    }
+
+    /** Une proposition, sous son verrou : identifiant de l'incident créé, 0 si elle est ignorée. */
+    private static function importProposal(int $id): int
+    {
+        $proposal = new static();
+        if (!self::canDecide($proposal, $id)) {
+            return 0;
+        }
+        $data = json_decode((string) $proposal->fields['data'], true);
+        $data = is_array($data) ? array_map('strval', array_filter($data, 'is_scalar')) : [];
+        $import = EdrCsvImport::toImportRow($data);
+        $outcome = SecurityIncidentEdrImport::import(
+            ['headers' => $import['headers'], 'rows' => [$import['row']]],
+            $import['mapping'],
+            'detection',
+            'UTC',
+            0,
+            static::importSource(),
+            hash('sha256', (string) $proposal->fields['data']),
+            (int) $proposal->fields['entities_id']
+        );
+        $incidentId = (int) ($outcome['created'][0] ?? 0);
+        $computerId = (int) $proposal->fields['computers_id'];
+        if ($incidentId > 0 && $computerId > 0) {
+            self::linkComputer($incidentId, $computerId);
+        }
+        self::decide($id, static::STATUS_IMPORTED, $incidentId);
+
+        return $incidentId;
     }
 
     /**

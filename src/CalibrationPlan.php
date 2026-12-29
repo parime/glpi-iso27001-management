@@ -29,6 +29,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\CalibrationPlanBase;
 use GlpiPlugin\Grcmanager\Install\CalibrationTables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Quality\CalibrationRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\Traits\Iso9001ScopedTrait;
@@ -561,6 +562,20 @@ class CalibrationPlan extends CalibrationPlanBase
      * @return int identifiant de la non-conformité, 0 si refusé
      */
     public static function createNonconformity(self $plan, int $recordId): int
+    {
+        return SourceLock::run(
+            CalibrationTables::RECORDS,
+            $recordId,
+            static fn (): int => self::createNonconformityLocked($plan, $recordId)
+        ) ?? 0;
+    }
+
+    /**
+     * Corps de createNonconformity(), exécuté sous le verrou de l'élément source.
+     *
+     * @return int identifiant de la non-conformité, 0 si refusé
+     */
+    private static function createNonconformityLocked(self $plan, int $recordId): int
     {
         global $DB;
 

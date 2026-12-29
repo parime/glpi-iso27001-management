@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Compat\Base\AccessReviewBase;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Access\AccessReviewLogic;
 use GlpiPlugin\Grcmanager\Services\Access\AccessReviewSuggestionRules;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Delegation\DelegationRules;
 use Group;
 use Group_User;
@@ -706,6 +707,20 @@ class AccessReview extends AccessReviewBase
      * @return string message d'erreur, chaîne vide si la décision est enregistrée
      */
     public static function decide(int $lineId, string $decision, string $comment, int $actorId): string
+    {
+        return SourceLock::run(
+            self::LINES_TABLE,
+            $lineId,
+            static fn (): string => self::decideLocked($lineId, $decision, $comment, $actorId)
+        ) ?? __('This line does not belong to an ongoing campaign.', 'grcmanager');
+    }
+
+    /**
+     * Corps de decide(), exécuté sous le verrou de l'élément source.
+     *
+     * @return string message d'erreur, chaîne vide si la décision est enregistrée
+     */
+    private static function decideLocked(int $lineId, string $decision, string $comment, int $actorId): string
     {
         global $DB;
 

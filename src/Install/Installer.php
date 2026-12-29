@@ -2648,12 +2648,15 @@ final class Installer
                 `details` text,
                 `prev_hash` char(64) NOT NULL DEFAULT '',
                 `hash` char(64) NOT NULL DEFAULT '',
+                `entities_id` int {$keySign} NULL DEFAULT NULL COMMENT 'Null : entite inconnue',
+                `chain_version` tinyint NOT NULL DEFAULT 1,
                 PRIMARY KEY (`id`),
                 KEY `date` (`date`),
                 KEY `users_id` (`users_id`),
                 KEY `action` (`action`),
                 KEY `itemtype_action` (`itemtype`, `action`),
-                KEY `plugin_grcmanager_securityincidents_id` (`plugin_grcmanager_securityincidents_id`)
+                KEY `plugin_grcmanager_securityincidents_id` (`plugin_grcmanager_securityincidents_id`),
+                KEY `entities_id` (`entities_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}";
 
             $DB->doQuery($query);

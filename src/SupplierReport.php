@@ -21,11 +21,14 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Config;
+use DBmysql;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Config\Block\SupplierReportBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Install\SupplierReportTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Risk\ReportedRiskRules;
 use GlpiPlugin\Grcmanager\Services\Risk\SupplierPortalRules as Portal;
 use GlpiPlugin\Grcmanager\Services\Risk\SupplierReportRules as Rules;
@@ -433,7 +436,7 @@ class SupplierReport extends CommonGLPI
         global $DB;
 
         $DB->update(Tables::LINKS, [
-            'access_count'     => (int) $link['access_count'] + 1,
+            'access_count'     => new QueryExpression(DBmysql::quoteName('access_count') . ' + 1'),
             'date_last_access' => date('Y-m-d H:i:s'),
         ], ['id' => (int) $link['id']]);
         AuditLog::record('view', self::class, (int) $link['id'], 0, 'success', ['public' => 1]);
@@ -610,22 +613,46 @@ class SupplierReport extends CommonGLPI
      * Décision du RSSI sur la déclaration $id, seule façon d'en tirer un objet. Créer un risque
      * fournisseur ou un incident de sécurité reprend le titre et la description, rattachés au
      * fournisseur du lien ; rattacher ne modifie pas le risque choisi ; rejeter exige un motif. Une
-     * décision est définitive.
+     * décision est définitive et ne se prend qu'une fois : la déclaration est réservée avant toute
+     * création, et redevient « nouvelle » si la création échoue.
      *
      * @return array{error: ?string, items_id: int}
      */
     public static function decide(int $id, string $decision, string $reason, int $riskId = 0): array
     {
+        return SourceLock::run(
+            Tables::REPORTS,
+            $id,
+            static fn (array $report): ?array => self::decideLocked($report, $decision, $reason, $riskId)
+        ) ?? ['error' => 'denied', 'items_id' => 0];
+    }
+
+    /**
+     * Corps de decide(), sous le verrou de la déclaration ; null annule tout (réservation comprise).
+     *
+     * @param array<string, mixed> $report
+     * @return array{error: ?string, items_id: int}|null
+     */
+    private static function decideLocked(array $report, string $decision, string $reason, int $riskId): ?array
+    {
         global $DB;
 
-        $denied = ['error' => 'denied', 'items_id' => 0];
-        $report = $DB->request(['FROM' => Tables::REPORTS, 'WHERE' => ['id' => $id], 'LIMIT' => 1])->current();
-        if (!self::canTriage() || !is_array($report) || !Session::haveAccessToEntity((int) $report['entities_id'])) {
-            return $denied;
+        $id = (int) $report['id'];
+        if (!self::canTriage() || !Session::haveAccessToEntity((int) $report['entities_id'])) {
+            return null;
         }
         $error = Rules::decisionError((string) $report['status'], $decision, $reason, $riskId);
         if ($error !== null) {
             return ['error' => $error, 'items_id' => 0];
+        }
+        $DB->update(Tables::REPORTS, [
+            'status'            => $decision,
+            'decision_comment'  => trim($reason),
+            'users_id_decision' => (int) Session::getLoginUserID(),
+            'date_decision'     => date('Y-m-d H:i:s'),
+        ], ['id' => $id, 'status' => Rules::STATUS_NEW]);
+        if ($DB->affectedRows() !== 1) {
+            return null;
         }
         $entityId = (int) $report['entities_id'];
         $suppliersId = (int) $report['suppliers_id'];
@@ -642,7 +669,7 @@ class SupplierReport extends CommonGLPI
                 'status'       => 'identified',
             ];
             if (!$risk->can(-1, CREATE, $input)) {
-                return $denied;
+                return null;
             }
             $itemsId = (int) $risk->add($input);
             $fields['plugin_grcmanager_supplierrisks_id'] = $itemsId;
@@ -657,7 +684,7 @@ class SupplierReport extends CommonGLPI
                 'entities_id' => $entityId,
             ];
             if (!PluginGrcmanagerSecurityIncident::canCreate() || !$incident->can(-1, CREATE, $input)) {
-                return $denied;
+                return null;
             }
             $itemsId = (int) $incident->add($input);
             if ($itemsId > 0) {
@@ -674,23 +701,18 @@ class SupplierReport extends CommonGLPI
                 !$risk->can($riskId, READ) || (int) $risk->fields['suppliers_id'] !== $suppliersId
                 || !array_key_exists($riskId, self::mergeTargets($suppliersId, $entityId))
             ) {
-                return $denied;
+                return null;
             }
             $itemsId = $riskId;
             $fields['plugin_grcmanager_supplierrisks_id'] = $riskId;
         }
         if ($decision !== Rules::STATUS_REJECTED && $itemsId <= 0) {
-            return $denied;
+            return null;
         }
-        $DB->update(Tables::REPORTS, $fields + [
-            'status'            => $decision,
-            'decision_comment'  => trim($reason),
-            'users_id_decision' => (int) Session::getLoginUserID(),
-            'date_decision'     => date('Y-m-d H:i:s'),
-        ], ['id' => $id, 'status' => Rules::STATUS_NEW]);
+        $DB->update(Tables::REPORTS, $fields, ['id' => $id]);
         AuditLog::record('update', self::class, $id, $fields['plugin_grcmanager_securityincidents_id'], 'success', [
             'event' => 'decision', 'decision' => $decision, 'supplier' => $suppliersId, 'items_id' => $itemsId,
-        ]);
+        ], $entityId);
 
         return ['error' => null, 'items_id' => $itemsId];
     }

@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Compat\Csrf;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\RiskRatingRequestBase;
 use GlpiPlugin\Grcmanager\Install\RiskRatingApprovalTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Delegation\DelegationRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RatingApprovalRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Risk\RatingApprovalSettings;
@@ -267,6 +268,21 @@ class RiskRatingRequest extends RiskRatingRequestBase
         string $comment,
         int $substituteId = 0
     ): bool {
+        return SourceLock::run(
+            Tables::REQUESTS,
+            $requestId,
+            static fn (): bool => self::decideLocked($requestId, $usersId, $approve, $comment, $substituteId)
+        ) ?? false;
+    }
+
+    /** Corps de decide(), exécuté sous le verrou de l'élément source. */
+    private static function decideLocked(
+        int $requestId,
+        int $usersId,
+        bool $approve,
+        string $comment,
+        int $substituteId = 0
+    ): bool {
         global $DB;
 
         $request = new self();
@@ -368,6 +384,16 @@ class RiskRatingRequest extends RiskRatingRequestBase
 
     /** Retrait par son auteur ou par une personne qui peut modifier le risque. */
     public static function withdraw(int $requestId, int $usersId): bool
+    {
+        return SourceLock::run(
+            Tables::REQUESTS,
+            $requestId,
+            static fn (): bool => self::withdrawLocked($requestId, $usersId)
+        ) ?? false;
+    }
+
+    /** Corps de withdraw(), exécuté sous le verrou de l'élément source. */
+    private static function withdrawLocked(int $requestId, int $usersId): bool
     {
         $request = new self();
         if (!$request->getFromDB($requestId) || !Rules::isOpen((string) $request->fields['status'])) {

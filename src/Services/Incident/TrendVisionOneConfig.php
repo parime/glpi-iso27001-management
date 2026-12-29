@@ -20,6 +20,8 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #1918 : réglages du connecteur Trend Vision One (contexte plugin:grcmanager).
@@ -30,7 +32,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
  * Pas d'adresse à saisir : seule la région se choisit, son hôte est fixé par la documentation (voir
  * TrendVisionOneClient).
  */
-final class TrendVisionOneConfig
+final class TrendVisionOneConfig implements HasSecretDestinations
 {
     public const CONTEXT = EdrConfigStore::CONTEXT;
     public const ENABLED_KEY = 'trendv1_enabled';
@@ -48,6 +50,16 @@ final class TrendVisionOneConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::API_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [self::API_KEY => SecretBinding::setting(
+            self::REGION_KEY,
+            static fn (string $region): string => 'https://' . TrendVisionOneClient::REGIONS[
+                TrendVisionOneClient::normalizeRegion($region) ?? TrendVisionOneClient::DEFAULT_REGION
+            ]
+        )];
+    }
 
     /** Profondeur de la première lecture des alertes, en jours. */
     public const FIRST_RUN_DAYS = 30;
@@ -157,7 +169,10 @@ final class TrendVisionOneConfig
      * jamais réaffichée) ; $clearKey l'efface. Renvoie les changements, sans la valeur de la clé,
      * pour le journal d'audit.
      *
-     * @return array<string, int|string>
+     * null : autre région (donc autre serveur) sans saisir de nouveau le secret, rien n'est enregistré
+     * (SecretBinding).
+     *
+     * @return array<string, int|string>|null
      */
     public static function save(
         bool $enabled,
@@ -166,7 +181,7 @@ final class TrendVisionOneConfig
         bool $clearKey,
         int $entityId,
         mixed $timeout
-    ): array {
+    ): ?array {
         $before = self::snapshot();
         // Une clé collée peut contenir des retours à la ligne : jamais d'espace dans un jeton.
         $apiKey = $clearKey ? '' : (string) preg_replace('/\s+/', '', $apiKey);
@@ -187,7 +202,9 @@ final class TrendVisionOneConfig
             $values[self::CHECKS_KEY] = '';
             $values[self::ALERTS_SINCE_KEY] = '';
         }
-        self::store()->write($values);
+        if (!self::store()->writeSettings($values)) {
+            return null;
+        }
 
         return array_diff_assoc(self::snapshot(), $before)
             + ($keyChanged ? [self::API_KEY => 'changed'] : []);

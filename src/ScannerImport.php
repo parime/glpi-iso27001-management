@@ -25,6 +25,8 @@ use Computer;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\ScannerImportTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 use GlpiPlugin\Grcmanager\Services\Cve\RemediationRules;
 use GlpiPlugin\Grcmanager\Services\Scanner\ScannerReports as Reports;
@@ -864,9 +866,10 @@ class ScannerImport extends CommonGLPI
         if (!self::canManage() || $importId <= 0 || self::imports(['id' => $importId]) === []) {
             return false;
         }
+        $entityId = AuditEntity::of(self::class, $importId);
         $DB->delete(Tables::FINDINGS, [Tables::FK => $importId]);
         $DB->delete(Tables::IMPORTS, ['id' => $importId]);
-        AuditLog::record('purge', self::class, $importId);
+        AuditLog::record('purge', self::class, $importId, entitiesId: $entityId);
 
         return true;
     }
@@ -876,6 +879,16 @@ class ScannerImport extends CommonGLPI
      * constat. Renvoie l'identifiant du ticket, 0 sans droits ou sans ordinateur.
      */
     public static function createTicket(int $findingId): int
+    {
+        return SourceLock::run(
+            Tables::FINDINGS,
+            $findingId,
+            static fn (): int => self::createTicketLocked($findingId)
+        ) ?? 0;
+    }
+
+    /** Corps de createTicket(), exécuté sous le verrou de l'élément source. */
+    private static function createTicketLocked(int $findingId): int
     {
         global $DB;
 

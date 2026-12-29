@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Services\Incident\Edr;
 
 use Config;
 use GLPIKey;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #850 : lecture et écriture communes des réglages d'un connecteur EDR (contexte
@@ -69,6 +70,22 @@ final class EdrConfigStore
     public function write(array $values): void
     {
         Config::setConfigurationValues(self::CONTEXT, $values);
+    }
+
+    /**
+     * Enregistre les réglages d'un formulaire. Autre destination sans secret saisi de nouveau
+     * (SecretBinding) : rien n'est écrit et false est renvoyé.
+     *
+     * @param array<string, string> $values
+     */
+    public function writeSettings(#[\SensitiveParameter] array $values): bool
+    {
+        if (SecretBinding::guard(Config::getConfigurationValues(self::CONTEXT, $this->keys), $values) === null) {
+            return false;
+        }
+        Config::setConfigurationValues(self::CONTEXT, $values);
+
+        return true;
     }
 
     /**

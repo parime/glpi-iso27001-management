@@ -20,6 +20,9 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Install;
 
 use Config;
+use CronTask;
+use GlpiPlugin\Grcmanager\Services\Whistleblowing\WhistleblowDigest;
+use GlpiPlugin\Grcmanager\WhistleblowReport;
 use Migration;
 use ProfileRight;
 
@@ -103,6 +106,10 @@ final class WhistleblowingTables implements FeatureTables
                 KEY `window_start` (`window_start`)
             ) {$suffix}");
         }
+        CronTask::Register(WhistleblowReport::class, WhistleblowDigest::CRON_NAME, HOUR_TIMESTAMP, [
+            'comment' => 'Avis groupe quotidien aux gestionnaires du canal d alerte',
+            'mode'    => CronTask::MODE_EXTERNAL,
+        ]);
         if (!$DB->tableExists(self::SALTS)) {
             $DB->doQuery("CREATE TABLE `" . self::SALTS . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,
@@ -131,10 +138,46 @@ final class WhistleblowingTables implements FeatureTables
                 $migration->changeField($table, 'date_creation', 'date_creation', 'date', ['null' => true]);
                 $migration->migrationOneTable($table);
             }
+            if (!$DB->fieldExists($table, 'notify_pending', false)) {
+                $migration->addField($table, 'notify_pending', 'bool', [
+                    'value' => 0, 'comment' => 'A annoncer dans le prochain avis groupe',
+                ]);
+                $migration->migrationOneTable($table);
+            }
         }
+        if (!$DB->fieldExists(self::REPORTS, 'is_to_moderate', false)) {
+            $migration->addField(self::REPORTS, 'is_to_moderate', 'bool', [
+                'value' => 0, 'comment' => 'Recu au-dessus de la limite commune, a verifier',
+            ]);
+            $migration->migrationOneTable(self::REPORTS);
+        }
+        self::forgetQueuedNotifications();
 
         if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => self::RIGHT]])->count() === 0) {
             ProfileRight::addProfileRights([self::RIGHT]);
+        }
+    }
+
+    /**
+     * Les notifications des versions précédentes, une par signalement, gardent son numéro et l'heure exacte
+     * dans la file d'envoi de GLPI : elles en sont retirées. Celles qui n'étaient pas parties sont remplacées
+     * par l'avis groupé. L'avis lui-même n'a pas de numéro (0) et n'est pas touché.
+     */
+    private static function forgetQueuedNotifications(): void
+    {
+        global $DB;
+
+        $where = ['itemtype' => WhistleblowReport::class, 'items_id' => ['>', 0]];
+        $waiting = array_column(iterator_to_array($DB->request([
+            'SELECT' => 'items_id',
+            'FROM'   => 'glpi_queuednotifications',
+            'WHERE'  => $where + ['is_deleted' => 0, 'sent_time' => null],
+        ]), false), 'items_id');
+        if ($waiting !== []) {
+            $DB->update(self::REPORTS, ['notify_pending' => 1], ['id' => $waiting]);
+        }
+        if (countElementsInTable('glpi_queuednotifications', $where) > 0) {
+            $DB->delete('glpi_queuednotifications', $where);
         }
     }
 
@@ -147,7 +190,7 @@ final class WhistleblowingTables implements FeatureTables
         }
         ProfileRight::deleteProfileRights([self::RIGHT]);
         Config::deleteConfigurationValues('plugin:grcmanager', self::CONFIG_KEYS);
-        $itemtype = \GlpiPlugin\Grcmanager\WhistleblowReport::class;
+        $itemtype = WhistleblowReport::class;
         $notification = new \Notification();
         foreach ($DB->request(['FROM' => 'glpi_notifications', 'WHERE' => ['itemtype' => $itemtype]]) as $row) {
             $notification->delete(['id' => $row['id']], true);
@@ -161,7 +204,7 @@ final class WhistleblowingTables implements FeatureTables
     public static function pluginClasses(): array
     {
         return [
-            \GlpiPlugin\Grcmanager\WhistleblowReport::class,
+            WhistleblowReport::class,
             \GlpiPlugin\Grcmanager\NotificationTargetWhistleblowReport::class,
         ];
     }

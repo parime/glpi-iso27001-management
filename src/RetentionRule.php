@@ -264,7 +264,7 @@ class RetentionRule extends RetentionRuleBase
 
         parent::post_purgeItem();
         $DB->delete(RetentionTables::ACTIVITIES, [self::RULE_FK => (int) $this->getID()]);
-        AuditLog::record('purge', self::class, (int) $this->getID());
+        AuditLog::record('purge', self::class, (int) $this->getID(), entitiesId: (int) $this->fields['entities_id']);
     }
 
     /**

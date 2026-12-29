@@ -864,7 +864,9 @@ function plugin_grcmanager_audit_event(CommonDBTM $item, string $action): void
         (int) $item->getID(),
         $incidentId,
         'success',
-        $details
+        $details,
+        // Incident supprimé : sa ligne n'est plus en base.
+        $isIncident ? (int) ($item->fields['entities_id'] ?? 0) : null
     );
 }
 

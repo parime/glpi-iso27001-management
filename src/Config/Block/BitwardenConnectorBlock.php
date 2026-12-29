@@ -23,6 +23,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Navigation\Section\AccessReviewSection;
@@ -70,7 +71,7 @@ final class BitwardenConnectorBlock extends ConfigBlock
     public static function data(): array
     {
         return [
-            'bitwarden' => [
+            'bitwarden' => ConnectorDraft::apply(self::ANCHOR, [
                 // Le secret n'est jamais renvoyé, seulement sa présence.
                 'server'        => PrivilegedVaultConfig::server(),
                 'servers'       => self::servers(),
@@ -88,7 +89,7 @@ final class BitwardenConnectorBlock extends ConfigBlock
                     AccessReviewSection::title(),
                     PrivilegedVault::getTypeName(2)
                 ),
-            ],
+            ]),
         ];
     }
 
@@ -118,6 +119,14 @@ final class BitwardenConnectorBlock extends ConfigBlock
             (string) ($_POST['bitwarden_secret'] ?? ''),
             !empty($_POST['bitwarden_clear_secret'])
         );
+        $typed = [
+            'server'    => (string) ($_POST['bitwarden_server'] ?? ''),
+            'url_parts' => ConnectorAddress::partsFromPost($_POST, 'bitwarden_url'),
+            'client_id' => (string) ($_POST['bitwarden_client_id'] ?? ''),
+        ];
+        if (ConnectorDraft::refused($saved['error'] ?? '', self::ANCHOR, $typed)) {
+            return;
+        }
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'Not saved: the client ID must start with organization. followed by an identifier, and the '

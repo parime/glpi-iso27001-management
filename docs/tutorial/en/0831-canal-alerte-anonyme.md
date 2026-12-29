@@ -18,14 +18,28 @@ neither IP address, nor browser, nor name. It stays closed until an administrato
 4. Publish the **address to share** on your intranet, with the rules of the channel.
 5. A person opens this address, chooses the subject, writes what happened and sends. They receive a
    **follow-up code** to write down: it is shown only once and nobody can give it to them again.
-6. The handlers receive an internal email that contains only a number and a link. In **GRC > ISMS
-   organisation > Alert reports**, they see the deadline badges: **acknowledgement of receipt within
+6. The handlers receive every morning, from 8 am, an internal email that gives only the number of new
+   reports and new messages of the previous day and a link to the list. An immediate email would leave
+   the exact time of each report in the mail queue of GLPI. The automatic action **whistleblowdigest**
+   must be enabled (**Setup > Automatic actions**). In **GRC > ISMS organisation > Alert reports**, they see the deadline badges: **acknowledgement of receipt within
    7 days**, **feedback within 3 months**.
 7. On the report, **Acknowledge receipt**, then **Answer the author** (tick the box when the message
    informs them of the action taken) and **Close the report** with its outcome. The author reads
    everything with their code, without seeing your name.
 8. If the report concerns security, **Create a security incident** or **Create a risk**: check the
    text and remove any detail that could identify the author before creating.
+
+**When many reports arrive.** The channel stays open: above 60 reports in an hour, the next ones are
+accepted and carry the **To moderate** badge (filter at the top of the list, **Mark as checked** button
+on the report); the email of the next day says so once. A report is refused only above 10 reports per
+hour from the same address, or 1,000 per hour in total.
+
+**Server behind a reverse proxy.** The limit per address counts the address that the web server gives to
+PHP. If it is the address of the proxy, all visitors share the same limit. Set the real address in the
+web server, trusting only your own proxy: `mod_remoteip` for Apache (`RemoteIPHeader X-Forwarded-For`
+and `RemoteIPInternalProxy <address of the proxy>`), `ngx_http_realip_module` for nginx
+(`set_real_ip_from <address of the proxy>` and `real_ip_header X-Forwarded-For`). GRC Manager never
+reads this header itself: any visitor can write it.
 
 Each consultation and each action is written in the audit log, in the name of the handler. Delete a
 closed report as soon as it no longer needs to be kept.

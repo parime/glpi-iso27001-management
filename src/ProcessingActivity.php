@@ -392,7 +392,7 @@ class ProcessingActivity extends ProcessingActivityBase
         DataBreach::forgetActivity((int) $this->getID());
         // Issue #1899 : ni par celui des communications à des tiers.
         DataDisclosure::forgetActivity((int) $this->getID());
-        AuditLog::record('purge', self::class, (int) $this->getID());
+        AuditLog::record('purge', self::class, (int) $this->getID(), entitiesId: (int) $this->fields['entities_id']);
     }
 
     /** Issue #1907 : durées de conservation choisies ; une liste vide n'envoie rien, d'où le marqueur. */

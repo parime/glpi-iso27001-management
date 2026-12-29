@@ -23,6 +23,7 @@ use CommonGLPI;
 use Computer;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\CloudSecurityTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
 use GlpiPlugin\Grcmanager\Services\Cloud\CloudReports as Reports;
 use GlpiPlugin\Grcmanager\Services\Security360\Security360Rules;
 use Html;
@@ -859,7 +860,7 @@ class CloudSecurity extends CommonGLPI
         AuditLog::record('update', self::class, $accountId, 0, 'success', [
             'cloud_account' => (string) $account['account_uid'],
             'suppliers_id'  => $suppliersId,
-        ]);
+        ], (int) $account['entities_id']);
 
         return true;
     }
@@ -905,9 +906,10 @@ class CloudSecurity extends CommonGLPI
         if (!self::canManage() || $importId <= 0 || self::imports(['id' => $importId]) === []) {
             return false;
         }
+        $entityId = AuditEntity::of(self::class, $importId);
         $DB->delete(Tables::FINDINGS, [Tables::IMPORT_FK => $importId]);
         $DB->delete(Tables::IMPORTS, ['id' => $importId]);
-        AuditLog::record('purge', self::class, $importId);
+        AuditLog::record('purge', self::class, $importId, entitiesId: $entityId);
 
         return true;
     }
@@ -988,7 +990,7 @@ class CloudSecurity extends CommonGLPI
         AuditLog::record('update', self::class, $findingId, 0, 'success', [
             'proposal' => $item::class,
             'items_id' => $itemId,
-        ]);
+        ], (int) $finding['entities_id']);
 
         return $itemId;
     }

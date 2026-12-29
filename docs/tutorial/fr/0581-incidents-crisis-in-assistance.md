@@ -7,6 +7,11 @@ des tickets, des problèmes et des changements :
    liste ouvrent les outils de l'incident : **Playbooks de remédiation**, **Import des alertes EDR**
    (fichier CSV d'une console EDR ou XDR, et revue des alertes SentinelOne) et **Journal d'audit de
    sécurité**. Les notifications aux autorités se font depuis la fiche de l'incident.
+   Le journal d'audit montre les entrées des entités sélectionnées dans la session. Les entrées sans
+   entité connue (réglages généraux, entrées écrites avant la version qui enregistre l'entité)
+   demandent un profil donné sur l'entité racine avec ses sous-entités. **Vérifier l'intégrité** porte
+   toujours sur tout le journal ; sans accès à tout le journal, seul le résultat est affiché et
+   l'export CSV ne contient pas les empreintes.
 2. **Assistance > Crise et continuité** s'ouvre sur une page d'accueil à cartes groupées :
    **Se préparer** (processus métier et BIA, scénarios de crise), **S'entraîner** (exercices de
    crise, programme des tests de reprise, avec les tests en retard ou en échec) et **Communiquer**
