@@ -332,6 +332,15 @@ est une donnée personnelle : seuls le participant, le formateur de la session e
 lisent, et chaque téléchargement est historisé. Le participant retrouve ses formations, ses notes et
 ses copies dans l'onglet **Mes formations** de ses préférences, sans droit sur le plugin.
 
+Dès l'enregistrement, chaque personne **nouvellement inscrite** reçoit un courriel : description,
+format, date, lieu ou lien, quiz et « Mes formations ». Mettez l'adresse complète du module en ligne
+(`https://…`), seule, dans **Lieu ou lien** : elle devient un bouton **Ouvrir la formation**, placé avant
+le quiz dans « Mes formations ». Réenregistrer la fiche ne renvoie rien, et une formation dont la date
+est passée ne prévient personne. L'envoi demande que les notifications par courriel de GLPI soient
+activées ; le message se modifie ou se désactive dans **Configuration > Notifications**, « Inscription à
+une formation ». Tant que la formation est en attente, un encart la rappelle aussi sur la page d'accueil
+de la personne, y compris en interface simplifiée.
+
 Une fois enregistrée, un tableau de suivi individuel apparaît sous le formulaire : un statut de
 réalisation (en attente/terminée/dispensé) et une date par participant.
 
@@ -4078,7 +4087,9 @@ gardant la trace des années précédentes.
    vides pour reprendre les valeurs par défaut, réglées par un administrateur dans
    **Configuration > Plugins > GRC Manager**, onglet **Personnes et politiques**.
 5. Cliquez sur **Ouvrir le premier cycle** : une session « … - cycle 1 » est créée avec les
-   participants, en attente, et une échéance.
+   participants, en attente, et une échéance. Chacun reçoit alors le courriel d'inscription, avec
+   l'échéance. Réglez la répétition (étape 4) avant d'ajouter les participants : sinon ils reçoivent
+   aussi un message pour la formation principale.
 6. Chaque participant ouvre **Préférences > Mes formations**, clique sur **Commencer le quiz**,
    répond et envoie ses réponses. Deux personnes ont rarement les mêmes questions ; recharger la page
    garde les siennes. Sa note et son résultat apparaissent aussitôt sur la session.
@@ -6854,6 +6865,20 @@ projet. Gardez votre exemplaire de la norme à portée de main.
 6. Le bouton **Déclaration d'applicabilité (PDF)** produit la liste des exigences avec leur justification et
    leur état. L'export CSV ajoute les notes et la correspondance avec l'Annexe A.
 
+**Découper le site en zones et conduits**
+
+7. Sur la même page, cliquez sur **Zones et conduits**, puis sur **Ajouter une zone**. Une zone regroupe
+   des équipements qui ont les mêmes besoins de sécurité, par exemple « Supervision de l'atelier » et
+   « Automates de la ligne A ». Deux ou trois zones suffisent pour commencer.
+8. Pour chaque thème, choisissez le **niveau visé** d'après votre analyse de risque, puis le **niveau
+   atteint** aujourd'hui. Décrivez les protections en place et rattachez les machines dans l'onglet
+   **Équipements**.
+9. Avec **Ajouter un conduit**, décrivez chaque liaison entre deux zones et ce qui la filtre : pare-feu,
+   protocoles autorisés, télémaintenance surveillée.
+10. Ouvrez l'onglet **Écarts** : il liste, pour chaque niveau non atteint, les exigences du registre et les
+    mesures de l'Annexe A à regarder. **Créer le risque de cet écart** ajoute un risque au registre des
+    risques, à apprécier vous-même. Pour lier un risque existant, choisissez la zone dans sa fiche.
+
 Le badge **À confirmer** signale une exigence dont le niveau diffère selon les sources publiques :
 vérifiez-le dans votre exemplaire. La correspondance avec l'Annexe A d'ISO 27001 est indicative, et le
 niveau atteint est une aide au suivi, pas une certification.
@@ -7514,7 +7539,37 @@ Le score et les taux sont des aides : ils ne valent ni conformité, ni certifica
 l'administration américaine. Une personne vérifie les preuves et conclut. Les intitulés du CMMC sont résumés
 par GRC Manager, les textes du SP 800-53 sont ceux du NIST, en anglais. Le niveau 3 du CMMC n'est pas couvert.
 
-### Étape 243 : Préparer une évaluation TISAX (VDA ISA)
+### Étape 243 : Suivre les exigences Swift (CSCF) et l'attestation annuelle
+
+Swift demande aux banques et aux entreprises reliées à son réseau de respecter ses exigences de sécurité
+(CSCF) et d'envoyer une attestation chaque année. Swift réserve le texte complet à ses utilisateurs : gardez
+votre exemplaire à portée de main, le plugin n'en reprend que les identifiants.
+
+1. Dans la configuration du plugin, onglet **Référentiels**, famille **Référentiels sectoriels** : cochez
+   **Swift CSCF v2026** et cliquez sur **Enregistrer**.
+2. Dans le même onglet, cadre **Swift CSCF : entités à suivre** : choisissez le type d'architecture de
+   chaque entité, puis enregistrez. Si plusieurs types conviennent, gardez le plus complet (A1 est le plus
+   complet, B le plus simple). Une sous-entité sans choix suit sa parente.
+3. Ouvrez **Réglementations > Filières et produits > Swift CSCF**. Le cadre **Attestation annuelle** montre
+   si la campagne est ouverte et combien de jours il reste. Nommez un responsable : il est prévenu dans
+   **Mon espace GRC** dès l'ouverture.
+4. Le classement **Obligatoire** ou **Recommandée** est reconstitué à partir de sources publiques, sans
+   contrôle sur le document de Swift. Comparez-le à votre exemplaire avant votre attestation, corrigez les
+   fiches qui diffèrent, puis cliquez sur **Classement vérifié sur le document Swift**. La date et votre nom
+   remplacent l'avertissement ; il revient si le classement ou le type d'architecture change.
+5. Le plugin garde toutes les exigences, car il n'a pas pu vérifier lesquelles s'appliquent à chaque type
+   d'architecture. Cliquez sur l'identifiant de celles que votre type écarte, choisissez **Non applicable**
+   et justifiez-le.
+6. Choisissez l'état des autres exigences dans le tableau, puis cliquez sur **Enregistrer tous les états**.
+   Joignez les preuves dans l'onglet **Documents** de chaque fiche.
+7. Une fois l'évaluation indépendante faite et l'attestation envoyée sur le portail de Swift, notez leurs
+   dates et cliquez sur **Enregistrer le suivi**. Le plugin n'envoie rien à Swift.
+8. Exportez l'état du registre en PDF ou en CSV ; le CSV ajoute les notes et les correspondances.
+
+La campagne va du 1er juillet au 31 décembre par défaut ; changez ces dates dans la configuration si Swift en
+annonce d'autres. Les libellés et les correspondances sont ceux du projet, qui n'est pas affilié à Swift.
+
+### Étape 244 : Préparer une évaluation TISAX (VDA ISA)
 
 Les constructeurs automobiles demandent souvent à leurs sous-traitants une évaluation TISAX, fondée
 sur le questionnaire VDA ISA. Le plugin suit vos réponses ; les exigences complètes restent dans le
@@ -7832,6 +7887,14 @@ A session's **Copies de quiz** tab receives each participant's marked quiz copy.
 data: only the participant, the session's trainer and the CISO group can read it, and every download
 is logged. Participants find their trainings, scores and copies in the **Mes formations** tab of
 their preferences, without any right on the plugin.
+
+On saving, each **newly enrolled** person receives an email: description, format, date, location or
+link, quiz and "My trainings". Put the full address of the online module (`https://…`), alone, in
+**Location or link**: it becomes an **Open the training** button, placed before the quiz in "My
+trainings". Saving the form again sends nothing, and a training whose date has passed notifies nobody.
+Sending requires GLPI email notifications to be enabled; the message can be edited or turned off in
+**Setup > Notifications**, "Enrolment in a training". While the training is pending, a notice also
+reminds the person on their home page, including in the simplified interface.
 
 Once saved, a per-participant tracking table appears below the form: a completion status
 (pending/completed/exempted) and a date for each participant.
@@ -11410,7 +11473,9 @@ the previous years.
    default values, set by an administrator in **Setup > Plugins > GRC Manager**, **People and
    policies** tab.
 5. Click **Open the first cycle**: a session "… - cycle 1" is created with the participants, pending,
-   and a due date.
+   and a due date. Each of them then receives the enrolment email, with the due date. Set the
+   repetition (step 4) before adding the participants: otherwise they also receive a message for the
+   main training.
 6. Each participant opens **Preferences > My trainings**, clicks **Start the quiz**, answers and
    sends the answers. Two people rarely get the same questions; reloading the page keeps theirs.
    Their score and result appear at once on the session.
@@ -14069,6 +14134,19 @@ copy of the standard at hand.
 6. The **Statement of applicability (PDF)** button produces the list of requirements with their justification
    and status. The CSV export adds the notes and the mapping to Annex A.
 
+**Dividing the site into zones and conduits**
+
+7. On the same page, click **Zones and conduits**, then **Add a zone**. A zone groups devices with the same
+   security needs, for example "Workshop supervision" and "Line A controllers". Two or three zones are
+   enough to start.
+8. For each theme, choose the **level aimed for** from your risk assessment, then the **level reached**
+   today. Describe the protections in place and attach the machines in the **Devices** tab.
+9. With **Add a conduit**, describe each link between two zones and what filters it: firewall, allowed
+   protocols, supervised remote maintenance.
+10. Open the **Gaps** tab: for each level not reached, it lists the requirements of the register and the
+    Annex A controls to look at. **Create the risk of this gap** adds a risk to the risk register, for you
+    to assess. To link an existing risk, choose the zone in its form.
+
 The **To be confirmed** badge marks a requirement whose level differs between public sources: check it in
 your copy. The mapping to ISO 27001 Annex A is indicative, and the level reached is an aid, not a
 certification.
@@ -14700,7 +14778,36 @@ The score and the rates are a help: they are neither compliance nor certificatio
 administration. A person checks the evidence and concludes. The CMMC titles are summarised by GRC Manager; the
 texts of SP 800-53 are those of the NIST, in English. CMMC level 3 is not covered.
 
-### Step 243: Prepare a TISAX assessment (VDA ISA)
+### Step 243: Following the Swift requirements (CSCF) and the yearly attestation
+
+Swift asks the banks and companies connected to its network to meet its security requirements (CSCF) and to
+send an attestation every year. Swift reserves the full text for its users: keep your copy at hand, the
+plugin only repeats the identifiers.
+
+1. In the plugin configuration, **Frameworks** tab, **Sector frameworks** family: tick **Swift CSCF v2026**
+   and click **Save**.
+2. In the same tab, **Swift CSCF: entities to follow** box: choose the architecture type of each entity,
+   then save. If several types match, keep the most complete one (A1 is the most complete, B the simplest).
+   A sub-entity without a choice follows its parent.
+3. Open **Regulations > Industries and products > Swift CSCF**. The **Yearly attestation** box shows whether
+   the campaign is open and how many days are left. Name an owner: that person is reminded in **My GRC
+   space** as soon as it opens.
+4. The **Mandatory** or **Advisory** classification is pieced together from public sources, without a check
+   against the Swift document. Compare it with your copy before your attestation, correct the records that
+   differ, then click **Classification checked against the Swift document**. The date and your name replace
+   the warning; it comes back if the classification or the architecture type changes.
+5. The plugin keeps every requirement, because it could not check which ones apply to each architecture
+   type. Click the identifier of those your type leaves out, choose **Not applicable** and justify it.
+6. Choose the status of the other requirements in the table, then click **Save all the statuses**. Attach
+   the evidence in the **Documents** tab of each record.
+7. Once the independent assessment is done and the attestation is sent on the Swift portal, note their dates
+   and click **Save the follow-up**. The plugin sends nothing to Swift.
+8. Export the status of the register as PDF or CSV; the CSV adds the notes and the mappings.
+
+The campaign runs from 1 July to 31 December by default; change these dates in the configuration if Swift
+announces others. The wording and the mappings are made by the project, which is not affiliated with Swift.
+
+### Step 244: Prepare a TISAX assessment (VDA ISA)
 
 Car manufacturers often ask their suppliers for a TISAX assessment, based on the VDA ISA
 questionnaire. The plugin follows your answers; the full requirements stay in the official
