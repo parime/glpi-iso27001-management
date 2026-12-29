@@ -367,11 +367,11 @@ final class RiskScaleTest extends TestCase
         $defaults = ['very_rare' => 'Very rare', 'rare' => 'Rare', 'possible' => 'Possible'];
         $labels = RiskScale::labelsFor(
             $defaults,
-            ['rare' => 'Peu probable', 'possible' => ''],
+            ['rare' => 'PHPU rare', 'possible' => ''],
             ['rare', 'possible', 'probable']
         );
 
-        self::assertSame(['rare' => 'Peu probable', 'possible' => 'Possible', 'probable' => 'probable'], $labels);
+        self::assertSame(['rare' => 'PHPU rare', 'possible' => 'Possible', 'probable' => 'probable'], $labels);
     }
 
     public function testFourLevelValuesAreUnchangedInFourByFour(): void

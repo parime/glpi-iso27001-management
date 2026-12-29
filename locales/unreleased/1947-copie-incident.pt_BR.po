@@ -1,7 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-#, php-format
-msgid "Security incidents sharing their reference with another one: %1$d (%2$s). Nothing was changed."
-msgstr "Incidentes de segurança cuja referência também é a de outro: %1$d (%2$s). Nada foi alterado."

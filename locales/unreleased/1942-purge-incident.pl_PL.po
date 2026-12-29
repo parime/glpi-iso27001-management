@@ -1,7 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-#, php-format
-msgid "Rows left behind by permanently deleted security incidents: %d removed."
-msgstr "Wiersze pozostałe po trwale usuniętych incydentach bezpieczeństwa, usunięto: %d."

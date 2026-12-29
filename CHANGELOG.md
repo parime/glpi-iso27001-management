@@ -7,6 +7,793 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.121.0] - 2026-12-29
+
+### Added
+
+- **Qualification SecNumCloud des fournisseurs, avec alerte avant échéance** (issue #1813). Quand le
+  référentiel SecNumCloud est activé, l'onglet Sécurité d'un fournisseur gagne un cadre
+  **Qualification SecNumCloud** : case « Prestataire qualifié SecNumCloud », date de fin de la
+  qualification et service qualifié. Un badge donne l'état (non qualifié, date de fin manquante,
+  valide, bientôt échue, échue). Une tâche automatique quotidienne ouvre un ticket dans l'entité du
+  fournisseur 90 jours avant la date de fin, ou dès qu'elle est passée, une seule fois par échéance
+  tant que le ticket reste ouvert ; changer la date de fin réarme l'alerte. Le cadre renvoie aux
+  points à vérifier chez un prestataire qualifié. Écriture réservée au droit de modification des
+  risques fournisseurs, dans les entités visibles, avec jeton CSRF et journal d'audit.
+
+- **Référentiel SecNumCloud v3.2 (ANSSI), vu du prestataire ou du client** (issue #1813). Nouveau
+  référentiel facultatif, désactivé par défaut, rangé dans le bloc ANSSI de l'onglet Référentiels
+  et lié à la norme ISO 27001. Un réglage choisit la perspective : **prestataire cloud** (les 95
+  sections d'exigences 5.1 à 19.6, résumées avec les lettres du texte) ou **client d'un prestataire**
+  (18 points à vérifier chez un prestataire qualifié : qualification et attestation dans la
+  convention, clauses de la convention de service, localisation des données dans l'Union,
+  immunité au droit extra-européen, réversibilité, fin de contrat, information sur les incidents
+  et les sous-traitants), chacun justifié par les lettres du référentiel ou de son annexe 2. Les
+  exigences de protection vis-à-vis du droit extra-européen sont repérées par un badge. Carte sur
+  la page Référentiels, repères « SecNumCloud 19.6 » sur les mesures de l'Annexe A, état déduit des
+  mesures reliées dans l'évaluation par référentiel et le tableau de bord. Correspondance indicative
+  avec l'Annexe A d'ISO 27001:2022, établie par le projet à partir de la structure de l'Annexe A de
+  2013 que suit le référentiel ; aucun texte du référentiel n'est recopié.
+
+- **Usages d'IA repérés sur le parc** (issue #1825). Nouvelle page Réglementations > Usages d'IA
+  repérés, après le registre des systèmes d'IA : les logiciels inventoriés par GLPI sont comparés à
+  un catalogue d'outils d'IA connus (assistants, agents, serveurs MCP, modèles locaux), puis au
+  registre des systèmes d'IA et aux applications approuvées. Pour chaque outil trouvé : statut
+  (déclaré, refusé mais installé, non déclaré), postes et utilisateurs concernés, plus ancienne
+  installation connue et dernier inventaire. Actions proposées, jamais automatiques : inscrire
+  l'outil au registre des systèmes d'IA (fiche pré-remplie), l'approuver ou le refuser comme
+  application, ouvrir un ticket (un par outil et par entité tant qu'il reste ouvert, attribué au
+  responsable de la fiche du registre s'il y en a un). Le catalogue livré (une vingtaine d'outils)
+  se modifie dans la configuration du plugin, onglet Parc, cadre « Outils d'IA connus » ; « Rétablir
+  le catalogue livré » rajoute les outils manquants sans toucher aux autres. Carte « Usages d'IA non
+  déclarés » du tableau de bord, encadré d'alerte sur le registre des systèmes d'IA, et lien depuis
+  l'article 26 de l'AI Act et le groupe A.4 d'ISO/IEC 42001 dans l'évaluation des référentiels. Rien
+  n'est envoyé hors de GLPI ; droits du registre des systèmes d'IA et lecture des logiciels, postes et
+  utilisateurs avec la lecture des ordinateurs, entités de la session et parc actif.
+
+- **Liste des sauvegardes avec la version de leurs données** (issue #1860, report du modèle de plugin). Nouvelle commande `php bin/console plugins:grcmanager:backup:list`, en lecture seule : version des données installées, fichiers d'export et copie des tables d'avant la dernière migration, avec les colonnes « Version des données » et « Avant la mise à jour vers ». L'en-tête des nouveaux fichiers d'export porte la version des données (`data_version`) à côté de celle du plugin qui l'a écrit.
+
+- **Périmètre du SMSI** (issue #1863, exigence 4.3). Nouvelle page Organisation du SMSI > Exigences
+  et périmètre > Périmètre du SMSI, une par entité : déclaration de périmètre et limites
+  organisationnelles, physiques et techniques ; éléments inclus choisis parmi les objets GLPI
+  (entités, lieux, processus métier, applicatifs, groupes, fournisseurs) ou en texte libre ;
+  exclusions, chacune avec sa justification ; interfaces et dépendances avec la nature de l'échange.
+  Version figée (copie, empreinte SHA-256, PDF) soumise aux approbateurs choisis, sur le modèle de
+  l'approbation de la matrice des responsabilités : l'auteur ne s'approuve pas, un refus suffit,
+  changements depuis la version approuvée, historique des révisions, brouillon en PDF, prochaine
+  revue avec rappel dans « Mon espace GRC » (versions à approuver, revue à mener). Contrôles de
+  cohérence : fournisseurs au risque élevé ou critique absents des interfaces, processus métier
+  exclus qui portent des risques du registre. L'exigence 4.3 renvoie désormais vers cette page et
+  affiche l'état du périmètre. Réglages (fréquence de revue, approbateurs proposés) dans la
+  configuration du plugin, onglet Personnes et politiques. Droits de la rubrique Organisation du
+  SMSI et accès au SMSI, entité active seulement, aucune entrée publique.
+
+- **Planification des modifications du SMSI** (issue #1864, exigence 6.3). Nouvelle page
+  Non-conformités et amélioration > Modifications du SMSI, après les objectifs : chaque modification
+  du système de management lui-même (nouveau site, rachat, changement d'hébergeur, réorganisation,
+  nouveau référentiel, départ du RSSI...) a son objet, son motif, ses conséquences possibles, le
+  maintien du SMSI pendant la modification, ses ressources, son demandeur, son responsable, sa date
+  prévue et un lien facultatif vers le changement ou le projet GLPI qui porte le travail technique
+  (les changements GLPI, contrôlés pour A.8.32, ne sont pas dupliqués) et vers la revue de
+  direction. Une modification commence proposée ; elle est approuvée ou refusée (motif obligatoire)
+  par une autre personne que le demandeur, ou seulement par les approbateurs réglés dans la
+  configuration (onglet Général, cadre « Approbation des modifications du SMSI »), prévenus par la
+  notification « Modification du SMSI à approuver ». Onglet « Analyse d'impact » : chaque domaine
+  coché (périmètre, contexte, risques, déclaration d'applicabilité, politiques, responsabilités,
+  formation, communication) devient une tâche de mise à jour avec un responsable, une échéance et
+  un lien vers l'écran à mettre à jour ; la modification ne passe à « Réalisée » que lorsque ses
+  tâches sont faites ou justifiées, puis la revue après mise en œuvre se note sur la fiche. Preuve
+  automatique sur l'exigence 6.3 (qui pointe désormais vers ce registre), section « Modifications
+  du système de management » du dossier préparatoire de la revue de direction, carte « Modifications
+  du SMSI en cours » du tableau de bord, documents et historique (tâches comprises) sur la fiche.
+  Droit de la rubrique « Non-conformités et amélioration », entités de la session.
+
+- **Ressources du SMSI** (issue #1865, ISO 27001, exigence 7.1). Nouvelle page dans **Organisation du
+  SMSI** : budget accordé, effectifs internes et prestataires de l'entité pour chaque exercice ;
+  consommé, engagé, disponible et en attente de financement ; charge prévue comparée aux jours
+  disponibles ; actions de traitement à chiffrer ou à financer ; ventilation par risque, par domaine de
+  l'Annexe A et par mesure ; coût du point de score de risque gagné (résiduel saisi, sinon proposé).
+- Onglet **Ressources** sur les risques (coût prévu, coût réel, charge, exercice et financement de chaque
+  action) et sur les mesures (une ligne par exercice). Les coûts d'un projet GLPI lié sont lus dans le
+  projet, jamais recopiés, et comptés une seule fois.
+- Droit **Budget du SMSI** (lecture, modification) : sans lui, aucun montant n'est affiché. À la mise à
+  jour, il est donné au Super-Admin et à la personne qui met à jour ; à attribuer aux autres profils.
+- Preuve automatique sur l'exigence 7.1 et section **Ressources** dans le dossier de revue de direction.
+  Les montants n'y sont repris que sur demande ; le PDF ne s'ouvre alors qu'avec le droit du budget.
+- Réglages dans la configuration du plugin : devise, premier mois de l'exercice, jours travaillés par an.
+
+- **Plan de communication** (issue #1866, exigence 7.4). Nouvelle page Organisation du SMSI >
+  Communication et contacts > Plan de communication : chaque communication a son sujet, ce qui est
+  communiqué, son public (texte libre, groupes, parties intéressées, contacts officiels,
+  fournisseurs), son sens (interne, externe), son canal, la personne qui communique, sa première
+  échéance et son rythme (celui des preuves récurrentes). Le plan est prérempli une seule fois
+  (comité sécurité, revue de direction, sensibilisation, publication des politiques, information
+  des parties intéressées), inactif tant qu'il n'est pas complété : une ligne supprimée ne revient
+  pas. Chaque échéance d'une communication active devient une communication à réaliser, rappelée
+  dans « Mon espace GRC » de l'émetteur et dans son récapitulatif personnel ; il la clôt avec la
+  date réelle, un compte rendu et une pièce jointe, sans avoir besoin d'un autre droit sur le
+  plugin, ou indique pourquoi elle n'aura pas lieu. Tâche automatique quotidienne
+  « ismscommunications » (aucun doublon si elle est relancée, aucun courriel). Preuve automatique
+  sur l'exigence 7.4 (part réalisée à temps, retards, réalisations sans pièce jointe) et carte
+  « Communications prévues en retard » du tableau de bord. Réglages dans la configuration du
+  plugin, onglet « Personnes et politiques » : délai de rappel, pièce jointe obligatoire. Le plugin
+  n'envoie rien au public. Droit de la rubrique « Organisation du SMSI », entités de la session.
+
+- **Criticité inhérente des fournisseurs et registre de leurs certifications** (issue #1867, mesures
+  A.5.19 à A.5.22).
+  - L'onglet Sécurité de la fiche Fournisseur classe le fournisseur (critique, élevé, moyen, faible)
+    avant toute évaluation : données confiées, accès au système d'information, criticité des processus
+    soutenus (reprise de la BIA), facilité de remplacement, localisation et sous-traitance ultérieure
+    (reprises du registre des sous-traitants ultérieurs). Un niveau imposé à la main exige un motif ;
+    son auteur et sa date sont affichés, et le journal d'audit garde chaque changement.
+  - Le niveau propose le modèle de questionnaire, les pièces à demander et la fréquence de
+    réévaluation. **Aucune échéance existante ne change toute seule** : les nouvelles dates sont
+    proposées, et appliquées aux seuls risques fournisseurs que vous cochez.
+  - Registre des certifications et pièces de sécurité (ISO 27001, HDS, rapport SOC 2, plan d'assurance
+    sécurité, assurance...) : périmètre, organisme, numéro, dates, fichier joint. Un périmètre qui ne
+    couvre pas le service acheté est signalé, et un ticket est ouvert 30 jours avant l'échéance.
+  - Nouvelle page Gestion > Sécurité des fournisseurs > Fournisseurs par niveau : réévaluations en
+    retard et pièces à demander ; preuve automatique sur les mesures A.5.19 et A.5.22.
+  - La grille (poids, seuils, exigences de chaque niveau) se règle dans la configuration du plugin,
+    onglet Risques et incidents.
+
+- **Sécurité dans les projets GLPI** (issue #1868, mesure A.5.8). Nouvel onglet « Sécurité » sur la
+  fiche Projet, sans entrée de menu. Sept questions courtes (classification des informations, données
+  personnelles, nouveau fournisseur, nouveau service en ligne, exposition à Internet, continuité,
+  locaux) donnent le niveau de sécurité du projet : aucun, léger ou complet. Sur demande, les exigences
+  de ce niveau deviennent des tâches du projet, sans doublon si l'action est relancée. Les jalons
+  (cadrage, conception, avant mise en service) sont visés dans l'ordre par un membre du groupe RSSI, ou
+  par le suppléant d'un membre absent (nouveau type de décision délégable « Visa de sécurité des
+  projets ») : auteur, date et motif sont gardés, un visa rouvert reste dans la liste des décisions.
+  Un jalon dont une exigence n'est pas terminée ne peut être visé qu'avec des réserves motivées.
+  Depuis l'onglet : créer un risque du registre relié au projet (plan de traitement), ouvrir l'AIPD,
+  relier l'application approuvée et le fournisseur et voir leur état. Les types de projet soumis, les
+  questions et les exigences se règlent dans Configuration > Plugins > GRC Manager, onglet Mesures, audits et preuves.
+  Preuve automatique sur la mesure A.5.8 (part des projets ouverts depuis douze mois qualifiés, projets
+  terminés sans visa), deux cartes de tableau de bord, une source d'indicateur de risque et les jalons
+  à viser dans Mon espace GRC. La purge d'un projet efface sa qualification et ses visas.
+
+- **Veille réglementaire** (issue #1869, mesure A.5.31 et exigence 4.2). Nouvelle page Réglementations >
+  Veille réglementaire : chaque évolution d'un texte (nouveau texte, modification, acte d'exécution,
+  transposition, recommandation d'une autorité, exigence d'un client) a son émetteur, son lien officiel, ses
+  dates, un résumé rédigé par la personne et un responsable. Celui-ci la déclare **applicable** (analyse
+  d'impact obligatoire) ou **non applicable** (motif obligatoire) dans le délai réglé, avec les obligations du
+  registre et les référentiels concernés. Une évolution applicable donne des actions (mettre à jour une
+  obligation, une politique, une mesure, la déclaration d'applicabilité...) avec un responsable et une
+  échéance, visibles dans « Mon espace » ; elle se clôt une fois les actions faites ou justifiées. Aucun statut
+  de conformité ni aucune évaluation ne change tout seul. Onglet « Veille réglementaire » sur la fiche d'une
+  obligation, lien facultatif vers une modification du SMSI (exigence 6.3) quand ce registre est installé.
+- **Sources publiques de la veille**, désactivées par défaut (Configuration > Plugins > GRC Manager, onglet
+  Référentiels) : EUR-Lex, CNIL, Comité européen de la protection des données et Commission européenne
+  (stratégie numérique), lues une fois par jour par la tâche automatique « Regulatoryfeed », avec le proxy de
+  GLPI. Les publications attendent d'être suivies ou écartées par une personne ; rien n'entre seul dans le
+  registre.
+- Preuve automatique sur la mesure A.5.31 et l'exigence 4.2, section « Veille réglementaire » du dossier de la
+  revue de direction, carte « Évolutions réglementaires à qualifier » du tableau de bord.
+
+- **Référentiel TISAX / VDA ISA (automobile)** (issue #1870). Nouveau référentiel sectoriel,
+  facultatif et désactivé par défaut, pour préparer l'auto-évaluation demandée par les constructeurs
+  et leurs sous-traitants. La configuration choisit, pour chaque entité GLPI, le niveau d'évaluation
+  (AL 1 à AL 3) et les modules : sécurité de l'information, protection des prototypes, protection des
+  données personnelles. Le registre **Réglementations > TISAX** suit les 77 questions de la version
+  2027.1 : niveau de maturité de 0 à 5 saisi dans le tableau (niveau visé : 3), conforme ou non pour
+  les données personnelles, non applicable avec justification obligatoire, responsable, échéance et
+  preuves. Résultat par module calculé comme dans le questionnaire, exports CSV et PDF, carte du
+  tableau de bord, score dans l'évaluation par référentiel, questions reliées affichées sur les
+  mesures de l'Annexe A. Les correspondances avec ISO 27001, ISO 27701 et le RGPD sont indicatives ;
+  seuls les numéros officiels sont repris, les libellés courts sont écrits par le projet.
+
+- **Référentiel IEC 62443, sécurité des systèmes industriels** (issue #1871). Référentiel sectoriel,
+  facultatif et désactivé par défaut, en deux volets : le programme de sécurité de l'exploitant
+  (62443-2-1:2024, 87 exigences) et les exigences sur les systèmes (62443-3-3, 51 exigences et 49
+  renforcements). La configuration choisit, pour chaque entité GLPI, les volets suivis et le niveau de
+  sécurité visé (SL 1 à SL 4), qui fixe les exigences demandées. Le registre **Réglementations > IEC
+  62443** suit l'applicabilité et sa justification, l'état, le responsable, l'échéance et les preuves, et
+  indique le niveau atteint pour chacune des sept exigences fondamentales. Déclaration d'applicabilité en
+  PDF, export CSV, évaluation par référentiel, carte du tableau de bord et exigences reliées affichées sur
+  les mesures de l'Annexe A. Seuls les numéros officiels sont repris ; les libellés et les correspondances
+  indicatives sont écrits par le projet. Le niveau de SR 3.4, qui diffère selon les sources publiques, est
+  signalé « À confirmer ». Les zones et conduits feront l'objet d'un prochain lot.
+
+- **Référentiel BSI C5:2026, critères de sécurité des services cloud attendus en Allemagne** (issue
+  #1872). Référentiel facultatif, désactivé par défaut, rangé dans les guides nationaux de l'onglet
+  Référentiels. Chaque entité GLPI est réglée comme **prestataire cloud** (168 critères de base, avec ou
+  sans les parts complémentaires de 79 d'entre eux) ou comme **client** (60 points qui restent à sa
+  charge). Son registre, dans Réglementations, suit pour chaque critère l'applicabilité et sa
+  justification, l'état, le responsable, l'échéance et les preuves ; les états se saisissent aussi
+  directement dans le tableau. Taux séparés pour les critères de base et complémentaires, déclaration
+  d'applicabilité en PDF, export CSV, évaluation par référentiel, carte du tableau de bord et critères
+  reliés affichés sur les mesures de l'Annexe A. Correspondances indicatives avec l'Annexe A
+  d'ISO 27001, ISO 27017 et ISO 27018. Seuls les numéros officiels sont repris : les libellés sont ceux
+  du projet, qui n'est pas affilié au BSI.
+
+- **Référentiel ENS, Esquema Nacional de Seguridad (Espagne, Real Decreto 311/2022)** (issue #1874).
+  Référentiel facultatif, désactivé par défaut, rangé dans les guides nationaux de l'onglet Référentiels ;
+  il ne dépend pas de NIS2. Pour chaque entité GLPI, le niveau des cinq dimensions de sécurité
+  (confidentialité, intégrité, traçabilité, authenticité, disponibilité) donne la catégorie du système
+  (BÁSICA, MEDIA ou ALTA) et choisit, parmi les 73 mesures de l'Annexe II, celles qui sont exigées et
+  leurs renforts. Le registre, dans Réglementations, suit l'état, les renforts en place, l'applicabilité
+  et sa justification, les mesures compensatoires, le responsable, l'échéance et les preuves. Une mesure
+  à laquelle il manque un renfort exigé n'est pas comptée comme mise en œuvre, y compris après un passage
+  à une catégorie supérieure. Déclaration d'applicabilité en PDF, export CSV, évaluation par référentiel,
+  carte du tableau de bord et mesures reliées affichées sur celles de l'Annexe A. Correspondances
+  indicatives avec l'Annexe A d'ISO 27001, NIS2 et ses déclinaisons ACN, DL 125/2025 et ReCyF. Seuls les
+  numéros officiels sont repris : les libellés sont ceux du projet, le texte publié au BOE fait foi.
+
+- **ISO/IEC 27036-2, sécurité des relations avec les fournisseurs** (issue #1876). Référentiel facultatif,
+  désactivé par défaut (Configuration > Référentiels) : 23 points de la partie 2 (édition 2022), de la
+  façon d'acheter à la fin d'une relation.
+  - Chaque entité GLPI choisie tient son registre (Gestion > Sécurité des fournisseurs > ISO/IEC 27036) :
+    applicabilité justifiée, état, responsable, échéance, notes et documents, export CSV et PDF.
+  - L'onglet Sécurité de la fiche Fournisseur suit les cinq étapes de la relation : préparer, choisir,
+    s'engager, suivre, terminer. À côté de chacune, ce que GRC sait déjà : risques fournisseurs, dernière
+    évaluation, contrats en cours, réévaluation en retard, plan de sortie du registre DORA. L'état reste
+    choisi par une personne, et aucun fournisseur n'est recopié dans un second registre.
+  - Tableau et export de la situation de chaque fournisseur suivi.
+  - Points reliés affichés sur les mesures de l'Annexe A (A.5.19 à A.5.23 et voisines), correspondances
+    indicatives avec NIS2, DORA et NIST CSF 2.0, évaluation par référentiel et carte du tableau de bord.
+  - Numéros d'articles seulement, libellés rédigés par le projet ; parties 1, 3 et 4 non couvertes.
+
+- **ISO/IEC 27035, processus de gestion des incidents** (issue #1877). Référentiel facultatif,
+  désactivé par défaut (Configuration > Référentiels) : 40 points des parties 1 et 2 (éditions 2023),
+  rangés en cinq phases, de la préparation aux enseignements. Chaque entité GLPI choisie tient son
+  registre (Assistance > Incidents de sécurité > ISO/IEC 27035) : applicabilité justifiée, état,
+  responsable, échéance, notes et documents, export CSV et PDF. Les incidents restent dans leur
+  registre : dix indicateurs y sont lus (origine du signalement, délai moyen de prise en compte et de
+  confinement, notifications dans les délais, actions journalisées, incidents clos avec retour
+  d'expérience et cause racine, suites en non-conformité, exercices, procédures, contacts officiels),
+  sans jamais changer un état. Points reliés affichés sur les mesures de l'Annexe A (A.5.24 à A.5.28,
+  A.6.8 et voisines), correspondances indicatives avec NIS2, DORA et NIST CSF 2.0, évaluation par
+  référentiel et carte du tableau de bord. Numéros d'articles seulement, libellés rédigés par le
+  projet.
+
+- **Gestion des risques liés à l'IA, ISO/IEC 23894:2023** (issue #1878). Référentiel optionnel, désactivé par
+  défaut : 23 articles résumés avec nos mots, reliés à l'Annexe A ISO 27001 et aux écrans de GRC, avec taux de
+  conformité et références sur les mesures. Pour chaque système d'IA, une **grille de 18 points** aide à ne
+  rien oublier : d'où le problème peut venir (apprentissage, autonomie, matériel...) et ce qu'il peut toucher
+  (équité, vie privée, sécurité des personnes...). On relie à chaque point des risques du registre, ou on écrit
+  pourquoi il ne concerne pas le système. Le niveau, le traitement et la date de revue sont lus dans le registre
+  des risques ; rien n'est coté dans la grille. Les points sans réponse sont signalés, avec les risques types du
+  catalogue. Un risque que la personne ne peut pas lire n'est ni nommé ni compté. Résumé sous la fiche du
+  système, page **Grilles de risques d'IA**, carte « Grilles de risques d'IA à compléter ». Activer ce
+  référentiel ouvre aussi le registre des systèmes d'IA.
+
+- **Équipements radio : directive RED et normes EN 18031** (issue #1879). Nouveau référentiel facultatif,
+  désactivé par défaut, à cocher sous le Cyber Resilience Act : il évalue les produits du même registre. Un
+  cadre sous la fiche du produit ouvre son évaluation en cinq étapes : exigences essentielles applicables
+  (réseau, données personnelles, fraude), restrictions officielles de la décision (UE) 2025/138, exigences
+  des trois parties de la norme (44 codes), conclusion, approbation. L'approbation garde une copie figée avec
+  son empreinte ; un changement du produit ou d'une preuve est ensuite signalé. Le plugin montre les règles et
+  leur source : il ne déduit ni présomption de conformité ni besoin d'un organisme notifié. Chaque exigence
+  rappelle l'état des points proches du CRA, pour préparer la bascule du 11 décembre 2027 (règlement (UE)
+  2026/339). Seuls les codes et numéros d'articles de la norme, protégée, sont repris. Liste des produits,
+  carte sur la page Référentiels, évaluation par référentiel et carte du tableau de bord.
+
+- **Norme ISO 37301, management de la conformité** (issue #1880). Une nouvelle norme peut être activée dans
+  la configuration du plugin (désactivée par défaut). Elle ouvre la rubrique **Conformité (ISO 37301)** :
+  les 42 exigences des articles 4 à 10, résumées avec nos mots, à évaluer entité par entité avec un
+  statut, une justification et une preuve, et l'écran du plugin qui aide à répondre à chacune. Le taux de
+  conformité et les obligations à compléter sont proposés en cartes du tableau de bord. L'accès dépend
+  d'un droit propre à la rubrique et d'un droit d'accès à la norme.
+- **Obligations de conformité : contrôle associé** (issue #1880). La fiche d'une obligation indique
+  désormais le contrôle en place et, si besoin, la mesure de la déclaration d'applicabilité qui y répond,
+  en plus de sa source, de son propriétaire et de son risque.
+
+- **Anticorruption : ISO 37001 et loi Sapin II** (issue #1881). Deux référentiels s'activent séparément dans
+  la configuration du plugin (désactivés par défaut) et ouvrent la rubrique **Anticorruption** : les 47
+  exigences d'ISO 37001:2025, résumées avec nos mots, et les huit mesures de l'article 17 de la loi Sapin
+  II. Chacune s'évalue entité par entité, avec un statut, une justification et une preuve. Les critères de
+  la loi sont rappelés, mais c'est à une personne de conclure si elle s'applique.
+- **Risques types de corruption** (issue #1881) : cinq risques à ajouter au registre depuis le catalogue des
+  risques types, si l'un des deux référentiels est actif.
+- **Questionnaire d'intégrité des tiers** (issue #1881) : un modèle de questionnaire fournisseur à créer
+  depuis la rubrique, puis à adapter.
+
+- **Référentiel II 901, systèmes sensibles et Diffusion Restreinte** (issue #1882). Instruction
+  interministérielle n° 901/SGDSN/ANSSI du 28 janvier 2015, référentiel facultatif, désactivé par défaut,
+  rangé avec les publications de l'ANSSI. Un registre par système, rattaché à son dossier d'homologation :
+  le profil du système (sensible ou Diffusion Restreinte, hors État ou administration de l'État) choisit
+  les règles applicables parmi les articles 5 à 18 et les 182 règles de l'annexe 1. État, applicabilité
+  justifiée, responsable, échéance, notes et preuves pour chaque règle ; export CSV et PDF, évaluation par
+  référentiel, carte du tableau de bord et règles reliées affichées sur les mesures de l'Annexe A.
+  Correspondances indicatives avec l'Annexe A, le guide d'hygiène ANSSI, MonServiceSécurisé, NIS2 et
+  SecNumCloud. Aucune conformité ni homologation n'est déduite. Un avertissement rappelle partout de ne
+  saisir aucune information Diffusion Restreinte dans une instance GLPI qui n'est pas homologuée pour cela.
+  Seuls les numéros et codes officiels sont repris : les libellés sont ceux du projet.
+
+- **Programme CaRE, cybersécurité des établissements de santé** (issue #1883). Référentiel facultatif,
+  désactivé par défaut, rangé avec les référentiels sectoriels. Pour chaque entité GLPI, la forme de
+  l'établissement (GHT, public, privé) et ses domaines créent un registre des prérequis et objectifs :
+  domaine 1 (annuaires et exposition sur internet), domaine 1 bis (périmètre complémentaire) et domaine 2
+  (continuité et reprise d'activité). Chaque fiche donne la preuve à réunir, la valeur demandée, la valeur
+  atteinte, le responsable, l'échéance et les documents, et renvoie aux écrans du plugin où la preuve
+  existe déjà (audits de l'annuaire, surface d'attaque, exercices de crise, plans de continuité,
+  sauvegardes). Un objectif sous sa cible n'est pas compté comme mis en œuvre. Dates officielles de chaque
+  domaine, rapport PDF, export CSV, évaluation par référentiel, carte du tableau de bord et
+  correspondances indicatives avec l'Annexe A d'ISO 27001, NIS2, ReCyF et HDS. Aucune conclusion sur un
+  financement et aucun échange avec l'Agence du numérique en santé.
+
+- **Référentiel Cyber Essentials (NCSC, Royaume-Uni), exigences v3.3 d'avril 2026** (issue #1884).
+  Référentiel facultatif, désactivé par défaut, rangé dans les guides nationaux de l'onglet
+  Référentiels. Chaque entité GLPI suivie a son registre, dans Réglementations : 32 exigences en cinq
+  thèmes (pare-feu, configuration sécurisée, mises à jour, comptes et accès, logiciels malveillants),
+  avec applicabilité justifiée, état, responsable, échéance et preuves. La fiche propose les chiffres
+  que GLPI et le plugin connaissent déjà (fin de support, correctifs, EDR et antivirus, MFA, comptes
+  inactifs, revues des accès, applications approuvées, surface exposée), selon les droits de la
+  personne, avec un lien vers la page d'origine. Ces chiffres ne changent aucun état et ne concluent à
+  aucune conformité. Exports CSV et PDF, évaluation par référentiel, carte du tableau de bord,
+  correspondances indicatives avec l'Annexe A d'ISO 27001, CIS Controls v8 et le guide d'hygiène de
+  l'ANSSI. Le document du NCSC ne numérote que ses thèmes : les repères (FW-01...) et les libellés sont
+  ceux du projet, qui n'est affilié ni au NCSC ni à IASME.
+
+- **Référentiels américains NIST SP 800-53 et CMMC** (issue #1885). Deux référentiels peuvent être activés
+  dans la configuration du plugin (désactivés par défaut) ; chacun ouvre son registre dans la rubrique
+  **Réglementations**, sous **Filières et produits**. Les mesures ou exigences s'évaluent entité par entité,
+  une famille à la fois : statut, justification, preuve, export CSV et carte du tableau de bord.
+  - **NIST SP 800-53 rév. 5** : l'administrateur importe une fois le catalogue officiel du NIST (OSCAL), puis
+    choisit la ligne de base LOW, MODERATE ou HIGH, ou le profil OSCAL appliqué à l'import.
+  - **CMMC** : les 15 exigences du niveau 1 ou les 110 du niveau 2 (NIST SP 800-171 rév. 2), le score du
+    niveau 2 selon le 32 CFR 170.24 et les exigences qu'un plan d'action ne peut pas couvrir.
+  - Les correspondances avec l'Annexe A et le NIST CSF 2.0 sont indicatives. Aucune conformité ni
+    certification n'est déduite, et l'écran rappelle de ne jamais saisir d'information classifiée ou CUI.
+
+- **Incidents graves de l'AI Act dans les notifications réglementaires** (issue #1888). Quand le
+  référentiel AI Act est activé, l'incident de sécurité propose « Incident grave (AI Act) » : l'équipe
+  choisit le cas, le système d'IA du registre et le rôle de l'organisation, repris de la fiche du
+  système. Fournisseur : signalement à l'autorité au plus tard 15 jours après la détection, 10 jours en
+  cas de décès, 2 jours pour une infrastructure critique ou une infraction de grande ampleur, puis
+  signalement complet, sans délai chiffré dans le règlement (article 73). Déployeur : informer
+  immédiatement le fournisseur, puis l'importateur ou le distributeur et l'autorité, avec le rappel de
+  suspendre l'usage si nécessaire ; si le fournisseur est injoignable, les délais de l'article 73
+  s'appliquent à lui (article 26). Mêmes bandeaux, alertes, date « notifié le », cartes du tableau de
+  bord, « Mon espace » et rapport post-incident que NIS2, RGPD, DORA et CRA, dont les délais ne changent
+  pas. Dates d'application du règlement modifié par le règlement (UE) 2026/1744 : 2 décembre 2027
+  (annexe III) et 2 août 2028 (annexe I) ; un incident détecté avant est affiché « non applicable ».
+  Réglage dans la page du plugin, onglet des risques et incidents, cadre « Incidents graves des systèmes
+  d'IA (AI Act) » (activé par défaut). Rien n'est envoyé à une autorité.
+
+- **Évaluation d'impact des systèmes d'IA** (issue #1889 ; AI Act, article 27 ; ISO/IEC 42001, 6.1.4, 8.4 et
+  A.5). Deux onglets sur la fiche du système d'IA, un par référentiel activé : analyse d'impact sur les droits
+  fondamentaux (article 27) et évaluation d'impact ISO 42001. Questions guidées rédigées par nous (usage,
+  personnes touchées, société, mesures, plaintes), droits de la Charte concernés, conclusion toujours choisie par
+  la personne. « Pas concerné par l'article 27 » se note avec ses motifs. L'AIPD du traitement lié peut répondre
+  à une question : son contenu ne se lit qu'avec le droit « Protection des données personnelles » et n'est jamais
+  recopié. L'approbation fige un PDF avec son empreinte SHA-256 ; les versions restent consultables. Date de
+  notification à l'autorité notée à la main, rien n'est envoyé. Écarts sur la fiche et deux contrôles de
+  cohérence (système à haut risque sans évaluation approuvée et favorable, fiche modifiée depuis l'approbation),
+  preuve automatique sur la mesure A.5.34, rappel dans le ticket de revue périodique. Droits et entité du
+  registre des systèmes d'IA, aucun réglage. Source : règlement (UE) 2024/1689, version consolidée du 27/07/2026
+  modifiée par le règlement (UE) 2026/1744 ; article 27 applicable au 02/12/2027.
+
+- **Obligations AI Act suivies sur chaque système d'IA à haut risque** (issue #1890). Nouvel onglet
+  « Obligations AI Act » sur la fiche d'un système classé à haut risque, sans entrée de menu : obligations
+  du fournisseur et du déployeur selon le rôle (ou les deux), reliées au référentiel AI Act du plugin,
+  chacune avec un état, un responsable, une échéance, une preuve prise parmi les documents du système et
+  une justification, obligatoire pour « Réalisée » et « Non applicable ». Champs dédiés : annexe III ou I et
+  date d'application, numéro dans la base de données de l'UE, date de la déclaration UE de conformité,
+  conservation et lieu des journaux, personnes chargées du contrôle humain. La formation, les incidents
+  graves, l'évaluation d'impact, l'AIPD et les fournisseurs renvoient vers leur écran. L'avancement est repris
+  dans l'évaluation du référentiel AI Act et comme preuve de la mesure A.5.31 ; les obligations ouvertes
+  apparaissent dans Mon espace GRC et dans une nouvelle règle des contrôles de cohérence. GRC ne conclut pas
+  sur la conformité. Source : règlement (UE) 2024/1689, version consolidée du 27/07/2026.
+
+- **Formation des utilisateurs de chaque système d'IA** (issue #1891, AI Act, article 4). Nouvel onglet
+  « Formation des utilisateurs » sur la fiche d'un système d'IA, sans entrée de menu : groupes GLPI des
+  utilisateurs et des exploitants, formations attendues choisies dans le registre des formations. GRC
+  calcule le taux de personnes formées (sessions, cycles, dispenses et renouvellements compris), liste les
+  personnes à former avec un export CSV, et inscrit d'un clic les manquantes à la formation : elles la
+  voient dans Mon espace GRC et reçoivent les relances du programme existant. Preuve automatique sur la
+  mesure A.6.3, à laquelle sont reliés l'article 4 et le groupe A.4 d'ISO/IEC 42001, cadre dans le registre
+  des systèmes d'IA et carte de tableau de bord. Les noms demandent la lecture des formations et le droit
+  « Lire les résultats nominatifs », dans les entités de la personne ; sinon des nombres seulement, masqués
+  sous le seuil minimal de répondants. L'écran donne des faits, sans conclure sur la conformité : depuis le
+  règlement (UE) 2026/1744, l'article 4 demande des mesures et n'impose aucun niveau.
+
+- **Modèles et jeux de données des systèmes d'IA** (issue #1892). Deux nouvelles vues, à côté du registre des
+  systèmes d'IA. Un **modèle** a une origine, une licence, un fournisseur et un logiciel de GLPI, et ses
+  versions avec leurs dates de production et de fin d'utilisation. Chaque version reçoit ses vérifications et
+  ses validations : critères, résultat, document justificatif, personne qui se prononce. Un résultat enregistré
+  ne se modifie et ne se supprime plus ; on le corrige en en ajoutant un autre. Un **jeu de données** décrit sa
+  provenance, sa version, les contrôles de qualité et de biais réalisés, et renvoie au traitement du registre
+  RGPD pour la base légale. Un même modèle ou jeu de données sert à plusieurs systèmes : on les relie sous la
+  fiche du système d'IA, sans nouvel onglet. Un élément que la personne ne peut pas lire n'y est pas nommé.
+  Deux nouvelles règles dans les contrôles de cohérence : système d'IA approuvé sans version de modèle
+  validée, jeu de données personnelles sans traitement lié. Preuve en nombres sur les mesures A.5.9, A.5.34 et
+  A.8.29, liens depuis les groupes A.4, A.6 et A.7 de l'ISO/IEC 42001. Origines et usages des jeux de données
+  à compléter dans la configuration du plugin, onglet du parc.
+
+- **Programme de tests DORA et cycle des TLPT** (issue #1893, articles 24 à 27 du règlement (UE) 2022/2554).
+  Nouvelle rubrique « Tests de résilience (DORA) » du menu GRC, présente seulement si le référentiel DORA
+  est activé. **Programme de tests** : un test par ligne (type de l'article 25, systèmes, fonctions couvertes
+  reprises des processus métier et du registre DORA, testeurs internes ou fournisseur externe et leur
+  indépendance, dates prévue et réalisée, résultat), rapport de test d'intrusion importé ou exercice de crise
+  à lier ; pour l'année choisie, taux de réalisation, tests en retard, fonctions critiques ou importantes non
+  testées, constats dont la correction est en retard, et reprise du programme de l'année précédente. Les
+  constats sont des non-conformités (gravité, responsable, échéance, action corrective). **TLPT**, facultatif,
+  pour les seules entités désignées par leur autorité (Configuration > Référentiels) : phases, jalons et délais
+  du règlement délégué (UE) 2025/1190, attestation, échéance du suivant (36 mois, réglable) et rappel par
+  courriel. L'accès aux TLPT demande un droit dédié qu'aucun profil ne reçoit par défaut, Super-Admin compris.
+  Deux cartes de tableau de bord, preuves calculées sous le référentiel DORA et sur les mesures A.5.7, A.5.35,
+  A.8.8 et A.8.29 ; l'article 27 rejoint le catalogue DORA. Les documents joints ne se lisent qu'avec le droit
+  d'ouvrir la fiche.
+
+- **Classification guidée des incidents TIC majeurs DORA** (issue #1894). Quand le référentiel DORA est
+  activé, l'incident de sécurité a un onglet « Classification DORA ». L'équipe répond à des questions
+  simples ; GRC compare les réponses aux critères et aux seuils du règlement délégué (UE) 2024/1772
+  (services critiques, clients et transactions, réputation, durée, étendue géographique, données, coûts,
+  incidents récurrents) et propose « majeur », « non majeur » ou « impossible de conclure », avec
+  l'article et l'état de chaque condition. Une réponse manquante reste « inconnue », jamais « non ».
+  La personne décide et motive ; sa décision coche ou décoche la case « Incident TIC majeur (DORA) » et
+  en fixe la date, dont partent les délais existants. Chaque évaluation et chaque décision restent dans
+  l'historique et la dernière figure au rapport post-incident.
+- **Contenu des notifications DORA** (issue #1894) : notification initiale, rapports intermédiaire et
+  final, reclassement en non majeur et notification volontaire d'une cybermenace importante, préremplis
+  depuis l'incident selon les modèles du règlement d'exécution (UE) 2025/302, en CSV et en PDF, avec les
+  champs restant à compléter. Rien n'est envoyé à une autorité.
+- Seuils internes plus stricts que le règlement, en option, dans la page du plugin, onglet des risques et
+  incidents, cadre « Classification des incidents TIC (DORA) » : ils ajoutent une alerte, sans changer la
+  proposition tirée du texte.
+
+- **Classe, procédure, documentation technique et déclaration UE de conformité des produits CRA** (issue
+  #1895, règlement (UE) 2024/2847). La fiche d'un produit du registre a trois nouveaux onglets, sans entrée
+  de menu. « Classe et procédure » : fonctionnalité essentielle, 26 catégories des annexes III et IV avec leur
+  description officielle (règlement d'exécution (UE) 2025/2392), puis avis du plugin sur chaque procédure de
+  l'article 32, avec l'article qui le fonde ; la personne décide, un choix contraire est signalé, et chaque
+  décision motivée est gardée avec son auteur et sa date. « Documentation technique » : les points de
+  l'annexe VII, un document par point, taux de complétude et durée de conservation. « Déclaration UE de
+  conformité » : PDF dans l'ordre de l'annexe V, approbation qui fige la version avec son empreinte SHA-256,
+  dates de mise sur le marché et de marquage CE. Le registre affiche la classe et le nombre de points à
+  vérifier : procédure impossible pour la classe, déclaration absente à l'approche du 11 décembre 2027 ou
+  périmée par une nouvelle version, certificat expiré. Droits de la rubrique existants, option « Cyber
+  Resilience Act » existante, rien n'est envoyé à une autorité.
+
+- **Niveau minimal d'activité et ressources de reprise des processus métier** (issue #1896,
+  ISO 22301 8.2.2 et 8.3, mesure A.5.30). Nouvel onglet « Ressources de reprise » sur la fiche du
+  processus, sans entrée de menu : à chaque palier de temps, part d'activité à rétablir (MBCO),
+  effectif et postes minimaux ; puis personnes et équipes clés, sites de repli et leur capacité,
+  documents vitaux, et les éléments ou fournisseurs indispensables, choisis parmi les dépendances
+  déjà liées. Le mode dégradé et les données métier déjà saisis sont rappelés, pas redemandés. Les
+  incohérences sont signalées sans rien corriger : niveau attendu après la durée maximale
+  d'interruption ou qui baisse, ressource qui reprend trop tard, personne clé unique de plusieurs
+  processus critiques, site de repli trop petit, fournisseur sans évaluation ni plan. Ces besoins
+  figurent dans le plan de continuité en PDF, la cellule de crise et la preuve de la mesure A.5.30.
+  Les paliers se règlent dans Configuration > Plugins > GRC Manager, onglet Risques et incidents.
+  Droits : ceux de la continuité, dans l'entité du processus. Les BIA existantes ne changent pas.
+
+- **Alerte de crise avec accusé de réception et appel en cascade des suppléants** (issue #1897,
+  ISO 22301 8.4.3, mesure A.5.29). Depuis la cellule de crise, un exercice ou un plan de continuité,
+  bouton « Préparer une alerte » : modèle de message, personnes et groupes de sa liste de diffusion
+  avec leurs suppléants (et responsable, cellule de crise et astreinte du plan), vérification puis
+  confirmation. Chaque personne reçoit un courriel de GLPI, se connecte et répond « reçu »,
+  « disponible » ou « indisponible », depuis le lien ou Mon espace GRC. Si personne ne confirme dans le
+  délai réglé, le suppléant est appelé, d'un clic ou par la tâche automatique si la suite automatique a
+  été demandée au lancement ; chaque personne n'est appelée qu'une fois et l'alerte s'arrête à tout
+  moment, au plus tard après 24 heures. Le suivi montre les réponses, les délais et, pour qui gère la
+  crise, les numéros des fiches GLPI. Le délai de mobilisation figure dans le rapport d'exercice et le
+  journal de crise. Un exercice est annoncé dans l'objet et en tête de chaque message. Le courriel ne
+  contient aucun jeton de réponse ni numéro ; chaque étape est au journal d'audit. GLPI n'envoie ni SMS
+  ni appel téléphonique. Désactivé par défaut : Configuration > Plugins > GRC Manager, onglet Risques et
+  incidents.
+
+- **Analyse d'intérêt légitime** (issue #1898, RGPD article 6.1.f, ISO/IEC 27701). Un traitement fondé sur
+  les intérêts légitimes a un nouvel onglet « Analyse d'intérêt légitime », sans entrée de menu : neuf
+  questions guidées en trois étapes (finalité, nécessité, mise en balance), garanties, avis du DPO et
+  conclusion, toujours choisie par la personne. L'approbation fige l'analyse et garde un PDF avec son
+  empreinte SHA-256 ; la rouvrir retire l'approbation, les versions approuvées restent consultables. Le
+  registre et les contrôles de cohérence signalent un intérêt légitime sans analyse approuvée, une analyse
+  qui conclut contre lui, et un traitement modifié depuis l'approbation (l'onglet dit quels champs). La
+  conclusion approuvée figure dans l'export PDF et CSV du registre. Preuve automatique sur la mesure A.5.34
+  et analyses à faire, ou avis de DPO attendu, dans Mon espace GRC. Droit « Protection des données
+  personnelles » existant, aucun réglage. Sources : lignes directrices 1/2024 de l'EDPB et page de la CNIL.
+
+- **Registre des communications de données à des tiers et aux autorités** (issue #1899, ISO/IEC 27701,
+  objectifs A.1.5 et A.2.5). Nouvelle page de la rubrique « Vie privée (RGPD) » pour chaque communication
+  ponctuelle réellement faite, ou refusée : destinataire (fournisseur, contact officiel ou nom saisi),
+  référence et date de la demande, fondement, traitements et données concernés, décision, son auteur et son
+  motif, personnes et client informés ou raison de ne pas le faire. La fiche se crée aussi depuis un nouvel
+  onglet du ticket, qui n'est jamais modifié. Points manquants signalés, sans aucune conclusion juridique.
+  Export PDF et CSV tracé, preuve automatique sur la mesure A.5.34 et liens depuis le référentiel
+  ISO/IEC 27701. Droit « Protection des données personnelles » existant : sans lui, rien n'apparaît, pas même
+  un nombre, y compris dans le journal d'audit. Nouveau réglage : durée de conservation, en années (onglet des
+  personnes de la configuration) ; les fiches qui l'ont dépassée sont signalées, jamais supprimées
+  automatiquement.
+- **Journal d'audit** (issue #1899) : la page et son aide précisent que l'export CSV suit les filtres et les
+  droits de la personne ; la chaîne se vérifie avec le bouton de vérification, pas dans ce fichier.
+
+- **Disponibilité et capacité par service** (issue #1900, ISO/IEC 20000-1, articles 8.4.3 et 8.7.1 ;
+  mesures A.8.6 et A.8.14). Un service est une application de GLPI : nouvel onglet « Disponibilité et
+  capacité » sur sa fiche, sans second registre ni entrée de menu, quand le référentiel ISO/IEC 20000-1
+  est activé. **Disponibilité** : objectif, heures de service reprises d'un calendrier de GLPI (plages et
+  fermetures), journal des arrêts, planifiés ou non, reliés à un ticket ou à un changement de
+  l'application. La formule est écrite à l'écran : les arrêts planifiés sortent du temps convenu, ceux
+  hors des heures de service ne comptent pas, ceux qui se chevauchent comptent une fois. Un mois reste
+  « inconnu » tant que personne ne l'a confirmé, jamais 100 % ; une fois confirmé, ses chiffres et son
+  objectif sont figés, et un arrêt modifié ensuite demande de le confirmer de nouveau. Le taux lu dans un
+  outil de supervision peut aussi être saisi, avec sa source. **Capacité** : ressources (personnes,
+  stockage, réseau, licences lues dans GLPI...), mesures datées, seuil d'alerte, date de saturation
+  estimée par la tendance, action prévue et changement lié, revue périodique rappelée dans Mon espace GRC.
+  Tableau des services et deux indicateurs dans la page des référentiels, preuves automatiques sur A.8.6
+  et A.8.14, deux cartes de tableau de bord (« Services sous leur objectif de disponibilité »,
+  « Ressources de service proches de la saturation »). Période affichée, seuils et délais se règlent dans
+  Configuration > Plugins > GRC Manager, onglet Référentiels. Aucune connexion à un outil externe.
+
+- **Accords, rapports et revues de service par client** (issue #1901, ISO/IEC 20000-1). Une nouvelle
+  entrée **Assistance > Accords de service**, visible quand le référentiel ISO/IEC 20000-1 est activé,
+  décrit ce qui est convenu avec chaque client : services couverts (applications de GLPI), SLA promis et
+  part de tickets à traiter dans les délais, interlocuteurs, contrat, fréquence des rapports et des revues.
+- Le **rapport de service** d'une période reprend les tickets, le respect des SLA, les incidents majeurs,
+  les changements, la satisfaction et les réclamations du client. Une fois émis, il ne change plus et se
+  télécharge en PDF. Un chiffre qui ne peut pas être mesuré s'affiche « inconnu » avec sa raison, jamais
+  « respecté ». Rien n'est envoyé au client.
+- La **revue de service** garde les participants, les constats et les décisions ; chaque action devient une
+  non-conformité suivie. Close, elle ne change plus.
+- Les rapports à produire et les revues à tenir apparaissent dans **Mon espace GRC** du responsable, et
+  les accords, revues et rapports comptent dans les preuves ISO/IEC 20000-1. Les fréquences et l'objectif
+  proposés se règlent dans la configuration du plugin, onglet **Référentiels**.
+
+- **Référence énergétique normalisée** (issue #1902, ISO 50001, exigences 6.4, 6.5 et 9.1.1). Nouvel
+  onglet « Référence normalisée » sur la fiche d'un indicateur de performance énergétique : une à trois
+  variables pertinentes (degrés-jours, production, occupation), leurs valeurs mensuelles saisies ou
+  importées d'un fichier CSV (simulation d'abord), et le calcul, dans le plugin, de la consommation
+  attendue par régression linéaire sur la période de référence de l'indicateur. L'équation, le R², le
+  nombre de mois et une phrase simple sont affichés pour chaque combinaison de variables. Trop peu de
+  mois, variable constante, variables liées entre elles, relevé manquant ou mois hors de la plage
+  observée : le plugin dit pourquoi le calcul n'est pas possible ou est fragile, au lieu d'un chiffre
+  trompeur. Une personne valide la référence, qui est alors figée et versionnée (motif obligatoire si
+  elle est fragile). Les mois suivants sont comparés à la consommation attendue : courbe, amélioration en
+  kWh et en pourcentage par année. Une alerte demande la revue de la référence quand les données, la
+  période, l'usage ou les compteurs ont changé, quand trop de mois sortent de la plage ou après un
+  changement majeur signalé. La page « Exigences d'ISO 50001 » compte les indicateurs qui ont une
+  référence validée. Seuil de R² réglable dans Configuration > Plugins > GRC Manager, onglet Mesures,
+  audits et preuves. La référence simple reste possible et aucune valeur enregistrée ne change.
+
+- **Analyses de risque ciblées de PCI DSS** (issue #1903, exigences 12.3.1 et 12.3.2 de PCI DSS v4.0.1).
+  Quand le référentiel PCI DSS est activé, la rubrique « Réglementations » gagne une page (onglet replié
+  « Filières et produits », avec les produits CRA) : les neuf exigences qui laissent choisir une fréquence
+  ou un délai, l'état de l'analyse de chacune et le taux de couverture, puis les exigences satisfaites par
+  l'approche personnalisée. Chaque fiche garde les actifs protégés, les menaces, les facteurs de
+  probabilité et d'impact, la fréquence ou la méthode retenue et sa justification, le risque du registre
+  concerné (titre visible seulement avec le droit sur les risques) et les documents joints ; une exigence
+  sans objet se note avec sa justification. La revue a lieu dans les douze mois au plus tard : le
+  responsable est prévenu dans « Mon espace », et une revue périodique facultative crée le ticket annuel.
+  L'approbateur désigné approuve le contenu qu'il a lu ; une modification ultérieure est signalée et
+  l'approbation redemandée. Nouvelle règle dans les contrôles de cohérence, couverture sur la page des
+  référentiels et export PDF pour l'évaluateur, tracé. Seuls les numéros d'exigence viennent du PCI SSC.
+
+- **Méthodes de cotation CVSS, OWASP et DREAD, projetées sur la matrice de l'organisation** (issue
+  #1904). Trois méthodes facultatives, à activer dans la configuration du plugin (onglet Risques,
+  cadre « Méthodes de cotation ») : CVSS 3.1 et 4.0 (vecteur collé, ou repris d'une CVE déjà connue
+  de la veille), OWASP Risk Rating et DREAD (grille de réponses, menaces STRIDE liées au risque
+  affichées). Depuis la fiche du risque, une page calcule le résultat, explique le calcul et propose
+  une probabilité et un impact pour toutes les tailles de matrice permises. La personne applique la
+  proposition, ou la modifie avec un motif ; la validation des modifications de cotation, l'appétence
+  et l'historique s'appliquent comme pour toute autre modification. Un score CVSS mesure une gravité,
+  pas un risque : il ne sert qu'à l'impact, et la vraisemblance n'est proposée que si le vecteur
+  donne la maturité de l'exploitation. Correspondance avec les niveaux réglable. Rien ne change pour
+  les risques déjà cotés, et aucune méthode n'est active par défaut.
+
+- **Audits internes : feuilles de travail validées par un relecteur distinct du préparateur** (issue
+  #1905, ISO 19011 et ISO 27001, 9.2). Chaque ligne renseignée de la grille d'audit garde son
+  préparateur et les personnes qui l'ont complétée. Un autre auditeur de l'équipe, ou le responsable de
+  l'audit, la valide ; aucune personne qui a renseigné la feuille ne le peut, ni un audité, ni une session
+  ouverte sous l'identité d'un autre. Le contrôle est fait par le serveur, et ces informations ne se
+  prennent jamais dans un formulaire. Une feuille validée est figée : la rouvrir demande un motif,
+  inscrit au journal d'audit de sécurité et dans l'historique de l'audit. L'onglet **Grille d'audit** et le
+  rapport PDF montrent l'avancement, le préparateur et le relecteur ; les feuilles à relire apparaissent
+  dans **Mon espace GRC**. En option (Configuration > Plugins > GRC Manager, onglet Mesures, audits et
+  preuves), un audit interne ne se termine que si toutes ses lignes sont validées. À la mise à jour, la
+  dernière personne à avoir enregistré une ligne déjà auditée en devient le préparateur.
+
+- **Événements de GRC dans un canal d'équipe** (issue #1906). Dans la configuration du plugin, onglet
+  Général, saisissez l'adresse e-mail d'un canal (Microsoft Teams, par exemple) et cochez les événements
+  à y envoyer : incident de sécurité qualifié, risque au-dessus de l'appétence, indicateur de risque en
+  alerte, preuve à renouveler, non-conformité ouverte, approbation de la déclaration d'applicabilité ou
+  d'une politique demandée. Le message donne seulement l'événement, le type, l'identifiant, le niveau ou
+  l'état et le lien ; le titre est une option. Rien n'est envoyé par défaut, y compris après une mise à
+  jour. Les incidents avec violation de données personnelles ou liés à un signalement, les exercices et
+  les registres sensibles sont exclus. L'envoi passe par les notifications de GLPI, car GLPI ne laisse
+  pas un plugin ajouter ses types d'objets aux webhooks.
+
+- **Durées de conservation des données personnelles** (RGPD, article 5.1.e, issue #1907). Nouvelle page de
+  la rubrique « Vie privée (RGPD) » : pour chaque catégorie de données, la durée en jours, mois ou années,
+  sans plafond, le point de départ, le sort prévu à l'échéance et le texte qui la justifie. Les lignes se
+  règlent dans la configuration du plugin, onglet Personnes ; un jeu de départ cite ses sources officielles
+  (CNIL, règlement (UE) 2021/1060). C'est une base à valider et à adapter, pas un avis juridique : une
+  donnée sans durée officielle vérifiée (tickets, comptes, dossiers de formation) reste « à fixer ».
+- Chaque traitement du registre peut être relié à une ou plusieurs lignes ; le texte libre « Durée de
+  conservation » reste inchangé, et les exports du registre ajoutent les durées reliées.
+- **Données GLPI à échéance**, en lecture seule : tickets clos, comptes désactivés et documents d'une rubrique
+  qui ont dépassé leur durée, limités à ce que la personne peut lire dans ses entités. Une exception
+  justifiée (contentieux, gel légal, obligation plus longue) garde un élément au-delà de sa durée ; en
+  cours sur un compte, elle bloque aussi son anonymisation demandée par la personne concernée.
+- La mesure A.5.34 montre les durées fixées, leur validation depuis moins d'un an et la part des traitements
+  reliés.
+
+- **Effacement des données GLPI à échéance** (RGPD, issue #1907), désactivé par défaut et jamais automatique :
+  documents d'une rubrique mis à la corbeille de GLPI, comptes désactivés anonymisés avec le moteur des
+  demandes d'effacement. Un droit dédié est nécessaire, accordé à aucun profil à l'installation, en plus des
+  droits de GLPI sur chaque élément et chaque entité. L'aperçu montre la liste exacte, l'échéance de chaque
+  élément et ce qui est gardé avec la raison ; après confirmation, seule cette liste est traitée, 25
+  documents ou 10 comptes à la fois. Un élément modifié depuis, protégé par une exception, ou cité par un
+  registre, une approbation, un incident ou une violation est écarté. Un document utilisé par un autre plugin, ou
+  joint à un ticket, un problème ou un changement non clos, est gardé aussi ; l'aperçu montre à quoi chaque
+  document est encore joint, quels autres plugins mentionnent un compte et dans combien de prises de connaissance
+  ou de formations il figure. Si ces vérifications échouent, rien
+  n'est effacé.
+- **Procès-verbal** de chaque effacement : auteur, date, ligne appliquée, résultat de chaque élément,
+  identifiants techniques sans aucun nom. Une opération interrompue est signalée avec les éléments non traités et
+  ne peut pas être relancée ; l'opération figure aussi au journal d'audit. La mesure A.5.34
+  montre la part des échéances traitées dans les 90 jours.
+- Les tickets restent en lecture seule : GLPI ne sait pas les anonymiser sans perdre leurs statistiques.
+
+- **L'audit de configuration de GLPI comme preuve** (issue #1908). Quand le plugin Configuration GLPI
+  Auto (1.30.0 ou plus récent) est actif, son dernier audit s'affiche sur les fiches des mesures de
+  l'Annexe A qui portent sur GLPI lui-même : date de l'audit, note de durcissement, contrôles réussis,
+  à surveiller ou en échec avec la date du début de l'échec, dérive par rapport au Blueprint sur A.8.9
+  et A.8.32, lien vers la page d'audit. Par défaut : A.5.9, A.5.17, A.5.18, A.8.2, A.8.5, A.8.7, A.8.8,
+  A.8.9, A.8.15, A.8.31 et A.8.32. Un audit de plus de 30 jours (réglable) est affiché comme expiré et
+  ne compte plus comme preuve. Un contrôle critique en échec à deux audits de suite propose un écart :
+  une non-conformité pré-remplie, à relire puis à enregistrer, jamais créée automatiquement ; l'écart
+  ouvert est ensuite cité à la place de la proposition. Réglages dans la configuration du plugin, onglet
+  Connecteurs : activation, durée de validité, mesures couvertes par chaque contrôle. Lecture seule :
+  rien n'est modifié dans Configuration GLPI Auto. La preuve révèle les faiblesses de GLPI, elle n'est
+  donc montrée qu'aux profils qui peuvent ouvrir cette page d'audit. Sans le plugin, rien ne change.
+
+- **Connecteur Trend Vision One, en lecture seule** (issue #1918). Les alertes Workbench sont proposées
+  comme incidents de sécurité dans Assistance > Incidents de sécurité > Import des alertes EDR, sans
+  création automatique ; les postes sont rapprochés des ordinateurs de GLPI et leur couverture sert de
+  preuve des mesures A.8.7 et A.8.16, de la page Couverture EDR et de l'onglet Sécurité 360°. Réglage
+  dans la configuration du plugin, onglet Connecteurs : région, clé d'API (chiffrée, jamais réaffichée)
+  et test de la connexion. Désactivé par défaut ; rien n'est envoyé à Trend Vision One. Construit sur la
+  documentation publique de Trend et testé avec des données simulées, pas sur une vraie console.
+
+- **Assistant IA (MCP) : noms de personnes masqués par défaut** (issue #876). L'assistant sait
+  qu'un propriétaire, un auditeur ou un responsable est désigné, sans recevoir son nom. Une case
+  « Donner les noms des personnes » du bloc Configuration > Connecteurs > Assistant IA (MCP) permet
+  à un administrateur de les transmettre. **À savoir en mettant à jour** : un serveur déjà activé
+  cesse d'envoyer ces noms tant que la case n'est pas cochée.
+- **Assistant IA (MCP) : avertissement clair avant l'activation** : ce que lit un assistant en ligne
+  part chez son fournisseur, un texte saisi dans une fiche peut cacher une instruction destinée à
+  l'assistant, et la liste de ce qui n'est jamais transmis. Le tutoriel l'explique aussi.
+
+### Changed
+
+- Les exigences des clauses 4 à 10 et le périmètre du SMSI sont regroupés sous l'onglet
+  « Exigences et périmètre » de la rubrique Organisation du SMSI (barre de 7 onglets au plus).
+
+- **Estimation financière des risques** : le coût des actions et leur retour sur investissement
+  demandent maintenant le droit **Budget du SMSI**. Les coûts déjà saisis sont conservés.
+
+- Rubrique Réglementations : l'évaluation par référentiel et les correspondances entre référentiels partagent
+  un même onglet, pour garder une barre de sept onglets au plus. Le menu est gardé en session : la nouvelle
+  page y apparaît à la connexion suivante.
+
+- **Import OSCAL des grands catalogues** (issue #1873). Un catalogue OSCAL peut maintenant peser
+  jusqu'à 16 Mo (8 Mo en YAML) au lieu de 2 Mo : le catalogue SP 800-53 du NIST (10 Mo en JSON)
+  passe en entier. Taille réelle, profondeur et nombre d'éléments sont contrôlés avant la lecture ;
+  2 000 exigences au plus, comme avant. La limite d'un CSV reste de 2 Mo. Si le serveur accepte
+  moins que cela, l'écran l'indique et nomme les réglages PHP à relever.
+- **Import d'un référentiel en une fois** (issue #1873), quel que soit son format : plus rapide pour
+  un grand catalogue, et une erreur en cours de route ne laisse plus un référentiel à moitié importé.
+- **Paramètres des catalogues OSCAL lisibles** (issue #1873). Un paramètre cité dans un thème, un
+  intitulé ou un texte est remplacé par sa valeur, sinon par son libellé ou ses choix entre
+  crochets, au lieu du marqueur `{{ insert: param, … }}`. Pour un catalogue déjà importé,
+  « Nouvelle version » avec le même fichier corrige les textes, sans toucher aux statuts.
+
+- **Réglementations : registres d'un pays en deux onglets** (issue #1884). « NIS2 par pays » (France, Italie,
+  Portugal) et « Guides nationaux » (BSI C5, CaRE, Cyber Essentials, ENS, II 901), comme dans la
+  configuration, au lieu d'un seul onglet qui dépassait 7 pages.
+
+- L'approbation figée de l'analyse d'intérêt légitime et celle des évaluations d'impact partagent le même code
+  (`FrozenApprovalTrait`), sans changement pour l'utilisateur.
+
+- L'anonymisation d'un compte supprime ses adresses de courriel par l'objet de GLPI, et non plus directement
+  dans la table.
+
+- **Organisation du SMSI : 7 onglets au plus** : les décisions déléguées rejoignent la matrice des
+  responsabilités et son approbation sous l'onglet « Responsabilités », et les obligations de conformité
+  passent sous l'onglet « Exigences et périmètre ». La barre comptait 8 onglets avec le centre de
+  confiance et les alertes internes activés (issue #618).
+
+### Fixed
+
+- **Libellés** : le bouton du profil II 901 affiche « Modifier », celui de la veille réglementaire
+  « Écarter », et les colonnes de réponse « Réponse ».
+- **Icônes** : celles qui n'existent pas dans toutes les versions de GLPI 11 et 12 sont remplacées ; un
+  test le vérifie sur la version installée.
+- **Affichage** : pastille « Active » des normes actives, listes d'état des registres (CaRE, C5, ENS, IEC
+  62443, II 901, Cyber Essentials) et icônes des cartes ne sont plus coupées ni écrasées.
+
+- **Version des données après un retour arrière ou une mise à jour non lancée** (issue #1860). GLPI inscrit la nouvelle version du plugin avant la migration : le plugin garde désormais lui-même la version de ses données (réglage réservé `plugin:grcmanager:backup`, noté à chaque installation, restauration et retour arrière, retiré à la désinstallation). Après `backup:rollback --apply`, la mise à jour suivante part de la version d'avant la migration annulée, et non plus de sa version cible. La restauration compare la version des données du fichier : un export fait alors que la mise à jour n'avait pas été lancée n'est plus restauré sans avertissement sur un schéma plus récent.
+
+- Évaluation d'un fournisseur : une évaluation terminée et son score ne changent plus que par les actions prévues (terminer, rouvrir, répondre), quelles que soient les valeurs envoyées (#1867).
+
+- **DORA, reclassement** : le rapport « Incident majeur reclassé comme non majeur » n'est proposé, et ne
+  s'exporte, que si une décision « majeur » a précédé ou si une notification DORA porte déjà une date
+  (issue #1894).
+- **Registres** : le bouton à côté du choix du registre affiche « Ouvrir » au lieu de « Ouverte ».
+- **Réglementations** : la barre tient en 7 onglets, page principale comprise. L'évaluation par
+  référentiel, les correspondances et les homologations de sécurité sont sous l'onglet « Évaluations ».
+
+- **Anonymisation d'un compte** (RGPD, demandes d'effacement comprises) : l'identifiant de connexion et les anciens
+  noms de la personne restaient dans l'historique d'autres objets, et l'identifiant dans le journal des
+  événements de GLPI. Ils sont maintenant remplacés, seulement là où GLPI les écrit lui-même.
+- **Demandes d'exercice des droits** : sous GLPI 12, le mot de passe est redemandé avant d'exporter les données d'une
+  personne ou d'anonymiser son compte, comme pour ouvrir sa fiche. Le droit de lire les comptes de GLPI est demandé
+  en plus de celui sur les demandes ; sans lui, l'onglet « Exécution dans GLPI » l'indique.
+
+- **Purge d'un incident de sécurité : plus de lignes liées oubliées** (issue #1942). Supprimer
+  définitivement un incident laissait en base ses CVE, indicateurs de compromission, techniques,
+  actions, tâches de playbook, imports EDR et membres d'équipe, avec un avertissement par type dans
+  le journal de GLPI. Ces lignes partent maintenant avec l'incident, et chaque suppression est tracée
+  dans le journal d'audit des incidents (sauf les imports EDR, qu'il ne suit pas). La mise à jour
+  retire aussi celles qui restaient d'incidents déjà supprimés et indique leur nombre ; les
+  incidents à la corbeille ne sont pas touchés.
+
+- **Dupliquer un incident de sécurité donne un nouvel incident, avec sa propre référence** (issue #1947).
+  La copie gardait la référence de l'original (par exemple `SEC-2026-0014` deux fois), son statut, ses
+  dates et ses notifications aux autorités. Elle reçoit maintenant la prochaine référence de l'année et
+  s'ouvre au statut « Nouveau », ou « En cours » si un technicien y est attribué. La détection prend la
+  date et l'heure de la copie : à corriger si besoin, car les délais réglementaires en partent. Ne sont
+  plus repris : phases de réponse, clôture, durées, cause et enseignements, dates de notification (NIS2,
+  RGPD, DORA, CRA, AI Act), alertes déjà envoyées, classement DORA « majeur », fournisseur d'IA
+  injoignable et identifiant externe. La description, la gravité, le risque lié, les autres régimes
+  auxquels l'incident est soumis et la marque « exercice » sont gardés. Un incident clos peut toujours
+  être dupliqué. Les références déjà en double ne sont pas modifiées : le journal de mise à jour de GLPI
+  (`files/_log/migration_to_<version>.log`) les signale, avec le numéro des incidents.
+- **Canal d'équipe** (issue #1947) : règles d'exclusion renforcées. La copie d'un incident suit celles de
+  son original.
+
+- **« Expiré » accordé en français, espagnol, italien, polonais et portugais** : l'état d'un jeton, d'un lien
+  ou d'un certificat ne s'affiche plus « Expirées », et celui d'une compétence s'affiche « Expirée »
+  (issue #876).
+
+### Security
+
+- **Droits de lecture vérifiés sur les éléments liés**. Un élément d'une autre rubrique n'est nommé
+  qu'avec le droit de le lire ; sinon il est absent ou affiché « Élément non visible ». Un
+  enregistrement garde les liens existants que la personne ne peut pas lire.
+
+- **Contrôles de sécurité communs v1.17.0** (depuis v1.15.6, parime/glpi-plugin-security#62) :
+  cliquet de couverture des tests (la couverture globale, tests unitaires et d'intégration, ne peut
+  plus passer de plus de 0,5 point sous le seuil `.github/coverage-baseline.txt`, qui ne fait que
+  monter), OpenSSF Scorecard (`.github/workflows/scorecard.yml`), rapport qualité joint à chaque
+  version publiée (couverture, notes SonarQube Cloud, PHPStan, tests, Scorecard, contrôles du
+  commit), badges OpenSSF Scorecard et niveau PHPStan dans les README ; et ce qu'apportait v1.16 :
+  règle Semgrep bloquante contre un secret déchiffré par `GLPIKey::decrypt()` écrit dans un fichier
+  ou un journal, essai CSRF de la matrice d'accès valable sous GLPI 12, téléchargement fiable
+  d'axe-core pour le parcours des pages.
+
+- **Contrôles de sécurité communs v1.18.1** (parime/glpi-plugin-security#62) : images Docker de la
+  CI tirées avec miroir et relances (action `docker-pull`), et seuil du cliquet de couverture
+  (`.github/coverage-baseline.txt`, 91,9 %).
+
+- **Assistant IA (MCP) : les fiches issues d'une alerte interne ne sont plus transmises** (issue
+  #876) : risques, incidents et leurs copies, non-conformités et documents de ces fiches, notes des
+  tests de continuité liés, même après la suppression du signalement. L'écran et le tutoriel disent sur
+  quoi repose ce tri et ses limites.
+- **Assistant IA (MCP) : une famille de données décochée n'est plus citée par une autre** : nom d'un
+  incident dans un test de continuité ou une non-conformité, fournisseur ou audit porteur d'une
+  preuve, risques liés dans la fiche d'un fournisseur. Un réglage illisible n'expose plus aucune donnée.
+- **Assistant IA (MCP) : chaque accès est tracé** dans Administration > Journaux, quel que soit le
+  niveau de journalisation choisi dans GLPI, et la taille d'une réponse est plafonnée.
+
+### Documentation
+
+- **Surface d'intégration : applicabilité et mise en œuvre des mesures** (issue #1848). La page
+  `docs/INTEGRATION.md` (et sa version anglaise) documente pour `Control` les champs stables
+  `applicability` (`yes`, `no`, `partial`) et `implementation_status` (`not_started`,
+  `in_progress`, `implemented`, `verified`), la signification de chaque valeur et la règle de
+  lecture par la classe et ses droits. Un plugin tiers peut ainsi distinguer une mesure non
+  applicable d'une mesure applicable mais non couverte, en lecture seule. Le test de contrat de la
+  page vérifie ces champs et ces valeurs.
+
+- **Message d'erreur du webhook sur les suivis d'incident** (issue #1939). Avec un webhook de GLPI actif sur
+  les suivis ou les solutions, GLPI affiche une erreur quand on en ajoute, modifie ou supprime un sur un
+  incident de sécurité : l'élément est enregistré, seul le webhook ne part pas. Le défaut est dans GLPI et
+  GRC Manager ne peut pas l'éviter proprement. L'aide de la page Incidents de sécurité et le tutoriel
+  l'expliquent et disent comment l'éviter.
+
 ## [2.120.0] - 2026-12-27
 
 ### Fixed
