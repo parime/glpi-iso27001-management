@@ -38,7 +38,7 @@ if (isset($_POST['save_statuses'])) {
 } elseif (isset($_POST['save_attestation'])) {
     Session::checkRight(SwiftRequirement::$rightname, UPDATE);
     $entityId = (int) ($_POST['entities_id'] ?? -1);
-    if (!SwiftRequirement::canEditRegister($entityId)) {
+    if (!Session::haveAccessToEntity($entityId) || !SwiftRequirement::canEditRegister($entityId)) {
         throw new AccessDeniedHttpException();
     }
     $saved = SwiftAttestation::save($entityId, $_POST, date('Y-m-d'));
@@ -53,7 +53,7 @@ if (isset($_POST['save_statuses'])) {
 } elseif (isset($_POST['confirm_levels'])) {
     Session::checkRight(SwiftRequirement::$rightname, UPDATE);
     $entityId = (int) ($_POST['entities_id'] ?? -1);
-    if (!SwiftRequirement::canEditRegister($entityId)) {
+    if (!Session::haveAccessToEntity($entityId) || !SwiftRequirement::canEditRegister($entityId)) {
         throw new AccessDeniedHttpException();
     }
     $hash = $_POST['levels_hash'] ?? '';
