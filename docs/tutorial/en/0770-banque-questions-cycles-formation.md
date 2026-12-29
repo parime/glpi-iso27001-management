@@ -16,7 +16,9 @@ the previous years.
    default values, set by an administrator in **Setup > Plugins > GRC Manager**, **People and
    policies** tab.
 5. Click **Open the first cycle**: a session "… - cycle 1" is created with the participants, pending,
-   and a due date.
+   and a due date. Each of them then receives the enrolment email, with the due date. Set the
+   repetition (step 4) before adding the participants: otherwise they also receive a message for the
+   main training.
 6. Each participant opens **Preferences > My trainings**, clicks **Start the quiz**, answers and
    sends the answers. Two people rarely get the same questions; reloading the page keeps theirs.
    Their score and result appear at once on the session.

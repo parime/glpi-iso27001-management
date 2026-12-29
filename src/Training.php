@@ -23,11 +23,13 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Compat\Base\TrainingBase;
+use GlpiPlugin\Grcmanager\Services\Training\EnrolmentRules;
 use GlpiPlugin\Grcmanager\Services\Training\TrainingRenewalService;
 use GlpiPlugin\Grcmanager\Services\Training\TrainingScore;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use Html;
 use Log;
+use NotificationEvent;
 use User;
 
 /**
@@ -58,6 +60,14 @@ class Training extends TrainingBase
      * Risk::REVIEW_DUE_EVENT.
      */
     public const RENEWAL_DUE_EVENT = 'training_renewal_due';
+
+    /** Issue #1956 : message envoyé à chaque personne au moment où elle est inscrite. */
+    public const ENROLMENT_EVENT = 'training_enrolment';
+
+    /** @var list<int> personnes inscrites par cet enregistrement, pas encore prévenues */
+    private array $newParticipantIds = [];
+
+    private bool $enrolmentNoticeHeld = false;
 
     public static function getTable($classname = null)
     {
@@ -334,6 +344,42 @@ class Training extends TrainingBase
         return $tabs;
     }
 
+    /**
+     * Issue #1956 : retient le message d'inscription jusqu'à l'appel de notifyNewParticipants(), quand
+     * une donnée du message (l'échéance d'un cycle) n'est enregistrée qu'après la session.
+     */
+    public function holdEnrolmentNotice(): void
+    {
+        $this->enrolmentNoticeHeld = true;
+    }
+
+    /**
+     * Issue #1956 : prévient les personnes que cet enregistrement vient d'inscrire, et elles seules.
+     * Rien pour une formation passée, ni pour un programme par cycles : la personne est alors
+     * prévenue à l'ouverture de chaque cycle, sur sa session.
+     */
+    public function notifyNewParticipants(): void
+    {
+        $userIds = $this->newParticipantIds;
+        $this->newParticipantIds = [];
+        $this->enrolmentNoticeHeld = false;
+
+        $training = new self();
+        if ($userIds === [] || !$training->getFromDB((int) $this->fields['id'])) {
+            return;
+        }
+        $id = (int) $training->getID();
+        $isOpen = EnrolmentRules::isOpen(
+            (string) ($training->fields['date_delivered'] ?? ''),
+            (string) (TrainingCycle::forSession($id)['date_due'] ?? ''),
+            date('Y-m-d')
+        );
+        if (!$isOpen || TrainingCycle::runsByCycle($id)) {
+            return;
+        }
+        NotificationEvent::raiseEvent(self::ENROLMENT_EVENT, $training, ['enrolled_users' => $userIds]);
+    }
+
     public function post_addItem()
     {
         parent::post_addItem();
@@ -380,6 +426,7 @@ class Training extends TrainingBase
             ]);
         }
 
+        $this->newParticipantIds = [];
         foreach (array_diff($selectedIds, $existingIds) as $addedId) {
             $DB->insert(self::PARTICIPANTS_TABLE, [
                 'plugin_grcmanager_trainings_id' => $trainingId,
@@ -388,6 +435,7 @@ class Training extends TrainingBase
                 'assessment_result'              => 'not_applicable',
                 'date_creation'                  => date('Y-m-d H:i:s'),
             ]);
+            $this->newParticipantIds[] = $addedId;
         }
 
         $statuses = (array) ($this->input['participant_status'] ?? []);
@@ -445,6 +493,10 @@ class Training extends TrainingBase
                 'plugin_grcmanager_trainings_id' => $trainingId,
                 'users_id'                       => $userId,
             ]);
+        }
+
+        if (!$this->enrolmentNoticeHeld) {
+            $this->notifyNewParticipants();
         }
     }
 

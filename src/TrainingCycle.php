@@ -199,6 +199,15 @@ class TrainingCycle extends CommonGLPI
             && countElementsInTable(self::TABLE, ['plugin_grcmanager_trainings_id' => $programmeId]) > 0;
     }
 
+    /**
+     * Issue #1956 : programme répété, ou qui a déjà des cycles. Ce qui est à faire est alors la
+     * session de chaque cycle, pas la fiche du programme.
+     */
+    public static function runsByCycle(int $programmeId): bool
+    {
+        return self::hasCycles($programmeId) || self::settings($programmeId)['cycle_months'] > 0;
+    }
+
     /** @return array<string, mixed>|null */
     public static function forSession(int $sessionId): ?array
     {
@@ -257,6 +266,8 @@ class TrainingCycle extends CommonGLPI
                 $copied[$field] = $programme->fields[$field];
             }
         }
+        // Issue #1956 : le message d'inscription donne l'échéance, enregistrée plus bas.
+        $session->holdEnrolmentNotice();
         $sessionId = (int) $session->add($copied + [
             'title'                          => sprintf(
                 __('%1$s - cycle %2$d', 'grcmanager'),
@@ -280,6 +291,7 @@ class TrainingCycle extends CommonGLPI
             'users_id'                       => $usersId,
             'date_creation'                  => date('Y-m-d H:i:s'),
         ]);
+        $session->notifyNewParticipants();
 
         return $sessionId;
     }

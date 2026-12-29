@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Grcmanager;
 
+use GlpiPlugin\Grcmanager\Services\Training\EnrolmentRules;
 use NotificationTarget;
 use Override;
 use User;
@@ -48,6 +49,8 @@ class NotificationTargetTraining extends NotificationTarget
     public const TARGET_OVERDUE_PARTICIPANTS = 1170;
     /** Issue #883 : participants d'un cycle qui n'ont pas encore fait leur formation. */
     public const TARGET_PENDING_PARTICIPANTS = 1171;
+    /** Issue #1956 : personnes que l'enregistrement en cours vient d'inscrire. */
+    public const TARGET_NEW_PARTICIPANTS = 1172;
 
     #[Override]
     public function getEvents()
@@ -55,6 +58,7 @@ class NotificationTargetTraining extends NotificationTarget
         return [
             Training::RENEWAL_DUE_EVENT => __('Training renewal overdue', 'grcmanager'),
             TrainingCycle::REMINDER_EVENT => __('Training to do (cycle reminder)', 'grcmanager'),
+            Training::ENROLMENT_EVENT => __('Enrolment in a training', 'grcmanager'),
         ];
     }
 
@@ -68,6 +72,10 @@ class NotificationTargetTraining extends NotificationTarget
         $this->addTarget(
             self::TARGET_PENDING_PARTICIPANTS,
             __('Participants who have not done the training yet', 'grcmanager')
+        );
+        $this->addTarget(
+            self::TARGET_NEW_PARTICIPANTS,
+            __('Newly enrolled participants', 'grcmanager')
         );
     }
 
@@ -83,6 +91,12 @@ class NotificationTargetTraining extends NotificationTarget
             $userIds = array_keys(Training::getOverdueParticipants($trainingId));
         } elseif ($target === self::TARGET_PENDING_PARTICIPANTS) {
             $userIds = TrainingCycle::pendingUserIds($trainingId);
+        } elseif ($target === self::TARGET_NEW_PARTICIPANTS) {
+            // Seulement parmi les participants en attente : jamais une personne citée à tort.
+            $userIds = array_intersect(
+                TrainingCycle::pendingUserIds($trainingId),
+                array_map('intval', (array) ($options['enrolled_users'] ?? []))
+            );
         } else {
             return;
         }
@@ -130,6 +144,17 @@ class NotificationTargetTraining extends NotificationTarget
         $cycle = TrainingCycle::forSession((int) $training->getID());
         $this->data['##training.duedate##'] = $cycle !== null ? \Html::convDate($cycle['date_due']) : '';
         $this->data['##training.mytrainingsurl##'] = TrainingQuiz::getMyTrainingsURL();
+        // Issue #1956 : ce qu'il faut pour suivre la formation. Le champ « lieu ou lien » est un texte
+        // libre : adresse seulement pour un lien http(s), texte sinon.
+        $location = trim((string) ($training->fields['location'] ?? ''));
+        $accessUrl = EnrolmentRules::accessUrl($location);
+        $this->data['##training.description##'] = (string) ($training->fields['description'] ?? '');
+        $this->data['##training.date##'] = empty($training->fields['date_delivered'])
+            ? '' : \Html::convDate($training->fields['date_delivered']);
+        $this->data['##training.accessurl##'] = $accessUrl;
+        $this->data['##training.location##'] = $accessUrl === '' ? $location : '';
+        $this->data['##training.quizurl##'] = TrainingAttempt::hasQuiz((int) $training->getID())
+            ? TrainingQuiz::getMyTrainingsURL() : '';
 
         $this->getTags();
         foreach ($this->tag_descriptions[NotificationTarget::TAG_LANGUAGE] as $tag => $values) {
@@ -150,6 +175,11 @@ class NotificationTargetTraining extends NotificationTarget
             'training.url'           => __('URL'),
             'training.duedate'       => __('Due date', 'grcmanager'),
             'training.mytrainingsurl' => __('My trainings', 'grcmanager'),
+            'training.description'   => __('Description'),
+            'training.date'          => _n('Date', 'Dates', 1),
+            'training.location'      => _n('Location', 'Locations', 1),
+            'training.accessurl'     => __('Open the training', 'grcmanager'),
+            'training.quizurl'       => __('Online quiz', 'grcmanager'),
         ];
 
         foreach ($tags as $tag => $label) {
