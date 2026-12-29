@@ -113,4 +113,13 @@ final class IsmsOrganisationSection extends AbstractSection
             ],
         ];
     }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            ContextItem::class            => _x('tab', 'Context', 'grcmanager'),
+            IsmsCommunication::tabGroup() => _x('tab', 'Communication', 'grcmanager'),
+        ];
+    }
 }

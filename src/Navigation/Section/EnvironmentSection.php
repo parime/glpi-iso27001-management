@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Navigation\Section;
 
 use GlpiPlugin\Grcmanager\ActiveStandards;
 use GlpiPlugin\Grcmanager\EnvironmentalAspect;
+use GlpiPlugin\Grcmanager\EnvironmentalEmergency;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\OccupationalRisk;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
@@ -75,5 +76,13 @@ final class EnvironmentSection extends AbstractSection
     public static function enabled(): bool
     {
         return ActiveStandards::isActive(StandardRules::ISO14001);
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            EnvironmentalEmergency::class => _x('tab', 'Emergency preparedness', 'grcmanager'),
+        ];
     }
 }

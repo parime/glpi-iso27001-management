@@ -1,0 +1,36 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Entité suivie, choix du registre et exports (Cyber Essentials #1884, Swift #1886). Variables : prefix,
+   category_label, dashboard, registers, entity_id, scopes, register_url, export_url. #}
+<div>
+  <div class="fw-bold">{{ dashboard.entity }}</div>
+  <div>{{ __('%1$s: %2$s')|format(category_label, dashboard.scope_label) }}</div>
+</div>
+{% if registers|length > 1 %}
+  <form method="get" action="{{ register_url }}" class="d-flex align-items-center gap-2">
+    <label class="form-label mb-0" for="grcmanager-{{ prefix }}-entity">{{ __('Register', 'grcmanager') }}</label>
+    <select class="form-select form-select-sm w-auto" id="grcmanager-{{ prefix }}-entity" name="entities_id">
+      {% for id, register in registers %}
+        <option value="{{ id }}" {{ id == entity_id ? 'selected' : '' }}>{{ register.name }} ({{ scopes[register.category] }})</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-sm btn-outline-secondary">{{ _x('verb', 'Open', 'grcmanager') }}</button>
+  </form>
+{% endif %}
+<div class="ms-auto d-flex gap-2">
+  <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=csv&amp;entities_id={{ entity_id }}"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+  <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}?format=pdf&amp;entities_id={{ entity_id }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Export PDF', 'grcmanager') }}</a>
+</div>

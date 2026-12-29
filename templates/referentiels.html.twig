@@ -458,6 +458,10 @@
 {% if ce is not null %}
   {{ include('@grcmanager/referentiels_ce_card.html.twig', {ce: ce}) }}
 {% endif %}
+{# Issue #1886 : Swift CSCF. #}
+{% if swift is not null %}
+  {{ include('@grcmanager/referentiels_swift_card.html.twig', {swift: swift}) }}
+{% endif %}
 {% if hds is not empty %}
   {{ include('@grcmanager/referentiels_iso_card.html.twig', {
     card_id: 'hds', groups: hds, source: hds_source, source_label: 'esante.gouv.fr',

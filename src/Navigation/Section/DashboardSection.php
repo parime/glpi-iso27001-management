@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Maturity;
 use GlpiPlugin\Grcmanager\MaturityCampaign;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
+use GlpiPlugin\Grcmanager\Nis2Readiness;
 
 /**
  * Pilotage : tableau de bord du SMSI, en tête du menu GRC (issue #247), et les écrans de suivi global.
@@ -54,6 +55,19 @@ final class DashboardSection extends AbstractSection
             ConsistencyCheck::class,
             // Issue #619 : préparation à la certification ISO 27001.
             CertificationReadiness::class,
+        ];
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            Maturity::class               => _x('tab', 'Maturity score', 'grcmanager'),
+            MaturityCampaign::class       => _x('tab', 'Maturity by control', 'grcmanager'),
+            ComplianceEvent::class        => _x('tab', 'Calendar', 'grcmanager'),
+            ConsistencyCheck::class       => _x('tab', 'Consistency', 'grcmanager'),
+            CertificationReadiness::class => _x('tab', 'Certification', 'grcmanager'),
+            Nis2Readiness::class          => _x('tab', 'NIS2 path', 'grcmanager'),
         ];
     }
 }

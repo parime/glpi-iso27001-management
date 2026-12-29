@@ -14,6 +14,7 @@
  #}
 {# Issue #772 : type d'audit (interne, ou mené par l'organisme de certification) et organisme.
    Les champs de l'organisme ne s'affichent que pour un audit de certification. #}
+{% import '@grcmanager/_hidden_link.html.twig' as hidden %}
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% import '@grcmanager/_hint.html.twig' as hints %}
 
@@ -26,6 +27,8 @@
    'add_field_class': 'grcmanager-certification-audit',
    'add_field_html': hints.hint(__('The certification body is a GLPI supplier (Management > Suppliers).', 'grcmanager')),
 }) }}
+{% elseif item.fields['suppliers_id'] > 0 %}
+   {{ hidden.field(__('Certification body', 'grcmanager'), {'add_field_class': 'grcmanager-certification-audit'}) }}
 {% endif %}
 {{ fields.textField('lead_auditor', item.fields['lead_auditor'], __('Lead auditor', 'grcmanager'), {
    'add_field_class': 'grcmanager-certification-audit',

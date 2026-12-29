@@ -24,11 +24,13 @@ use GlpiPlugin\Grcmanager\AdSecurityAudit;
 use GlpiPlugin\Grcmanager\AssetSecurity;
 use GlpiPlugin\Grcmanager\BackupCoverage;
 use GlpiPlugin\Grcmanager\CanonicalProduct;
+use GlpiPlugin\Grcmanager\CloudSecurity;
 use GlpiPlugin\Grcmanager\CodeSecurity;
 use GlpiPlugin\Grcmanager\ComplianceAudit;
 use GlpiPlugin\Grcmanager\ConfigurationCompliance;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\DiskEncryption;
+use GlpiPlugin\Grcmanager\EndpointCompliance;
 use GlpiPlugin\Grcmanager\HardwareModelEol;
 use GlpiPlugin\Grcmanager\LogCoverage;
 use GlpiPlugin\Grcmanager\MailDomainSecurity;
@@ -197,6 +199,23 @@ final class AssetSecuritySection extends AbstractSection
             SecureDevelopment::class => $in('sites', ['from' => Control::class]),
             // Issue #858 : sécurité du code lue dans GitHub et GitLab (A.8.28, A.8.29).
             CodeSecurity::class => $in('sites', ['from' => Control::class]),
+        ];
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            self::groups()['lifecycle']['label'] => _x('tab', 'End of life', 'grcmanager'),
+            self::groups()['network']['label']   => _x('tab', 'Backups and network', 'grcmanager'),
+            self::groups()['sites']['label']     => _x('tab', 'Sites and code', 'grcmanager'),
+            ComplianceAudit::class               => _x('tab', 'Automated checks', 'grcmanager'),
+            CloudSecurity::class                 => _x('tab', 'Public cloud', 'grcmanager'),
+            EndpointCompliance::class            => _x('tab', 'Workstations', 'grcmanager'),
+            LogCoverage::class                   => _x('tab', 'Logging', 'grcmanager'),
+            UptimeKumaMonitoring::class          => _x('tab', 'Exposed services', 'grcmanager'),
+            ServerManagement::class              => _x('tab', 'Server management', 'grcmanager'),
+            MailDomainSecurity::class            => _x('tab', 'Mail and domains', 'grcmanager'),
         ];
     }
 }

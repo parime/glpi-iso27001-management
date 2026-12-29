@@ -1,0 +1,40 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Avancement de chaque thème d'un registre. Variables : prefix, themes. #}
+<div class="table-responsive">
+  <table class="table table-vcenter card-table" id="grcmanager-{{ prefix }}-themes">
+    <thead>
+      <tr>
+        <th>{{ __('Theme', 'grcmanager') }}</th>
+        <th>{{ __('Implemented', 'grcmanager') }}</th>
+        <th>{{ __('Not applicable', 'grcmanager') }}</th>
+        <th>{{ __('Overdue', 'grcmanager') }}</th>
+        <th>{{ __('Without owner', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for theme in themes %}
+        <tr>
+          <td><a class="text-decoration-underline" href="#grcmanager-{{ prefix }}-{{ theme.key }}">{{ theme.name }}</a></td>
+          <td>{{ theme.summary.done }} / {{ theme.summary.applicable }}</td>
+          <td>{{ theme.summary.not_applicable }}</td>
+          <td>{{ theme.summary.overdue }}</td>
+          <td>{{ theme.summary.unassigned }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

@@ -163,7 +163,7 @@ class SecureDevelopment extends CommonGLPI
         $rows = $DB->request([
             'SELECT'     => [
                 'glpi_changes.id', 'glpi_changes.name', 'glpi_changes.status', 'glpi_changes.solvedate',
-                'glpi_changes.closedate', 'glpi_appliances.name AS appliance_name',
+                'glpi_changes.closedate', 'glpi_appliances.id AS appliances_id',
             ],
             'FROM'       => 'glpi_changes',
             'INNER JOIN' => [
@@ -187,17 +187,20 @@ class SecureDevelopment extends CommonGLPI
             'ORDER'      => ['glpi_changes.solvedate DESC', 'glpi_changes.id DESC'],
         ]);
         $releases = [];
+        $names = [];
         foreach ($rows as $row) {
             $id = (int) $row['id'];
+            $applianceId = (int) $row['appliances_id'];
+            $names[$applianceId] ??= FormPreset::linkName(Appliance::class, $applianceId);
             if (isset($releases[$id])) {
-                $releases[$id]['applications'][] = (string) $row['appliance_name'];
+                $releases[$id]['applications'][] = $names[$applianceId];
                 continue;
             }
             $releases[$id] = [
                 'id'           => $id,
                 'name'         => (string) $row['name'],
                 'released_at'  => ReleaseValidation::releaseDate($row),
-                'applications' => [(string) $row['appliance_name']],
+                'applications' => [$names[$applianceId]],
             ];
         }
         $validations = [];

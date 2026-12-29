@@ -218,6 +218,10 @@ final class IsmsRoles
         $rows = [];
         foreach (self::getRoles() as $role => $label) {
             $groupsId = self::groupId($role);
+            // Groupe supprimé de GLPI : le rôle est à redéfinir, pas de lien vide.
+            if ($groupsId > 0 && !(new Group())->getFromDB($groupsId)) {
+                $groupsId = 0;
+            }
             $groupName = $groupsId > 0 ? (string) Dropdown::getDropdownName(Group::getTable(), $groupsId) : '';
             $rows[] = [
                 'key'        => $role,

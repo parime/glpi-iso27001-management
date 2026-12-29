@@ -22,9 +22,9 @@
   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
   <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ item.getID() }}">
   <div class="flex-fill">
-    <label class="form-label">{{ __('CVE identifier(s)', 'grcmanager') }}</label>
-    <textarea name="cve_ids" class="form-control" rows="2" placeholder="CVE-2026-12345&#10;CVE-2026-67890" required></textarea>
-    <div class="form-hint">{{ __('One per line, or comma-separated: several at once are supported.', 'grcmanager') }}</div>
+    <label class="form-label" for="grc-cve-ids">{{ __('CVE identifier(s)', 'grcmanager') }}</label>
+    <textarea name="cve_ids" id="grc-cve-ids" class="form-control" aria-describedby="grc-cve-ids-hint" rows="2" placeholder="CVE-2026-12345&#10;CVE-2026-67890" required></textarea>
+    <div class="form-hint" id="grc-cve-ids-hint">{{ __('One per line, or comma-separated: several at once are supported.', 'grcmanager') }}</div>
   </div>
   <button type="submit" name="add" class="btn btn-primary">
     <i class="ti ti-plus"></i> {{ __('Add') }}
@@ -98,8 +98,8 @@
               <form method="post" action="{{ path('/plugins/grcmanager/front/securityincidentcve.form.php') }}">
                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="id" value="{{ cve.id }}">
-                <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" onclick="return confirm('{{ __('Are you sure?')|e('js') }}');">
-                  <i class="ti ti-trash"></i>
+                <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" aria-label="{{ __('Delete') }} : {{ cve.cve_id }}" onclick="return confirm('{{ __('Are you sure?')|e('js') }}');">
+                  <i class="ti ti-trash" aria-hidden="true"></i>
                 </button>
               </form>
             </div>

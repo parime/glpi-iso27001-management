@@ -13,6 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #25 : risques liés à un actif (onglet « Risques ») ; issue #199 : passé de PHP à Twig. #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
 {% if risks is empty %}
    <p class="p-2 text-muted">{{ __('No risk linked to this asset.', 'grcmanager') }}</p>
 {% else %}

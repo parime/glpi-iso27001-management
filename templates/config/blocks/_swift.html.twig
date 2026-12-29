@@ -1,0 +1,95 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1886 : type d'architecture des entités suivies pour Swift, qui crée leur registre, et dates de la
+   campagne d'attestation. Affiché quand le référentiel est coché. #}
+{% if swift_enabled %}
+<div class="card mb-3" id="grcmanager-swift">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-building-bank me-1" aria-hidden="true"></i>{{ __('Swift CSCF: entities to follow', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('Choose the architecture type of each entity to follow. Its register is created right away; sub-entities without a choice follow their parent. Changing or removing a choice never deletes what was entered.', 'grcmanager') }}
+    </p>
+    <p class="text-muted">
+      {{ __('If several types match, keep the most complete one: A1 is the most complete, B the simplest.', 'grcmanager') }}
+      {{ __('Only the Swift document says which requirements apply to each architecture type, and this plugin could not read it. It therefore keeps them all: open the ones your type leaves out, choose Not applicable and say why.', 'grcmanager') }}
+    </p>
+    {% if can_edit_config %}
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+    {% endif %}
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter">
+          <thead>
+            <tr>
+              <th>{{ __('Entity', 'grcmanager') }}</th>
+              <th>{{ __('Architecture', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in swift_entities %}
+              <tr>
+                <td><label for="grc-swift-{{ row.id }}">{{ row.name }}</label></td>
+                <td>
+                  <select class="form-select form-select-sm" id="grc-swift-{{ row.id }}" name="swift_architecture[{{ row.id }}]" {{ can_edit_config ? '' : 'disabled' }}>
+                    <option value="">{{ __('Not followed (or follows its parent)', 'grcmanager') }}</option>
+                    {% for value, label in swift_architectures %}
+                      <option value="{{ value }}" {{ row.category == value ? 'selected' : '' }}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_swift_entities" class="btn btn-primary mt-2">{{ __('Save') }}</button>
+      {% endif %}
+    {% if can_edit_config %}</form>{% endif %}
+
+    <h3 class="h5 mt-4">{{ __('Yearly attestation campaign', 'grcmanager') }}</h3>
+    <p class="text-muted">{{ __('From 1 July to 31 December by default. Change the dates if Swift announces others.', 'grcmanager') }}</p>
+    {% if can_edit_config %}
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+    {% endif %}
+      <div class="row g-3">
+        <div class="col-auto">
+          <label class="form-label" for="grc-swift-opening-day">{{ __('Opening day', 'grcmanager') }}</label>
+          <div class="d-flex gap-2">
+            <input type="number" class="form-control w-auto" id="grc-swift-opening-day" name="swift_opening_day" min="1" max="31" required value="{{ swift_campaign.opening.day }}" {{ can_edit_config ? '' : 'disabled' }}>
+            <select class="form-select w-auto" name="swift_opening_month" aria-label="{{ __('Month', 'grcmanager') }}" {{ can_edit_config ? '' : 'disabled' }}>
+              {% for value, label in swift_months %}<option value="{{ value }}" {{ value == swift_campaign.opening.month ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="col-auto">
+          <label class="form-label" for="grc-swift-closing-day">{{ __('Closing day', 'grcmanager') }}</label>
+          <div class="d-flex gap-2">
+            <input type="number" class="form-control w-auto" id="grc-swift-closing-day" name="swift_closing_day" min="1" max="31" required value="{{ swift_campaign.closing.day }}" {{ can_edit_config ? '' : 'disabled' }}>
+            <select class="form-select w-auto" name="swift_closing_month" aria-label="{{ __('Month', 'grcmanager') }}" {{ can_edit_config ? '' : 'disabled' }}>
+              {% for value, label in swift_months %}<option value="{{ value }}" {{ value == swift_campaign.closing.month ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+      </div>
+      {% if can_edit_config %}
+        <button type="submit" name="update_swift_campaign" value="1" class="btn btn-primary mt-2">{{ __('Save') }}</button>
+      {% endif %}
+    {% if can_edit_config %}</form>{% endif %}
+  </div>
+</div>
+{% endif %}

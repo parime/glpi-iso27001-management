@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1886 : Swift CSCF sur la page Référentiels. Variable : swift (SwiftRequirement::referentialCard()). #}
+<div class="card mb-3 grcmanager-controls" id="grcmanager-swift-body">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="card-title mb-0"><i class="ti ti-building-bank me-1" aria-hidden="true"></i>{{ __('Swift CSCF: security of the users of the Swift network', 'grcmanager') }}</h2>
+    {% if swift.has_register %}
+      <a class="btn btn-primary btn-sm" href="{{ swift.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the Swift register', 'grcmanager') }}</a>
+    {% elseif swift.can_configure %}
+      <a class="btn btn-primary btn-sm" href="{{ swift.config_url }}"><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Choose the entities to follow', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <p class="text-muted mb-2">
+      {{ __('Each requirement has its own record in the register of the entity. The controls on the right are an indicative mapping to ISO 27001 Annex A.', 'grcmanager') }}
+    </p>
+    {{ include('@grcmanager/_themed_catalog.html.twig', {themes: swift.themes}, with_context: false) }}
+  </div>
+  <div class="card-footer text-muted small">{{ include('@grcmanager/_swift_source.html.twig', swift, with_context: false) }}</div>
+</div>

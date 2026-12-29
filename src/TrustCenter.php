@@ -269,6 +269,7 @@ class TrustCenter extends CommonGLPI
         return [
             'enabled'      => $settings['enabled'],
             'can_manage'   => self::canManage(),
+            'can_document' => (bool) Document::canView(),
             'action'       => self::getSearchURL(),
             'public_url'   => self::publicURL(),
             'config_url'   => Session::haveRight('config', UPDATE) && Session::haveRight(self::RIGHTNAME, UPDATE)

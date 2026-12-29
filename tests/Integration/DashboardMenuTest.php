@@ -67,6 +67,8 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         $frameworks = [
             'nis2', 'recyf', 'acn_it', 'dl125_pt', 'ai_act', 'cra', 'bsi_c5', 'ens_es', 'pci_dss', 'care', 'ii901',
             'tisax', 'iec62443', 'iso20000', 'en18031', 'cyber_essentials', 'nist_80053', 'cmmc',
+            // Issue #1886 : registre Swift CSCF, même place.
+            'swift_cscf',
         ];
         foreach ($frameworks as $framework) {
             \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled($framework, true);

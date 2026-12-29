@@ -39,7 +39,11 @@
       'add_field_html': hints.hint(__('E.g. Email hosting: support sub-processor outside the EEA.', 'grcmanager')),
    }) }}
    {{ fields.dropdownArrayField('plugin_grcmanager_processingactivities_id', item.fields['plugin_grcmanager_processingactivities_id'], activities, __('Processing activity', 'grcmanager')) }}
+   {% if show_supplier %}
    {{ fields.dropdownField('Supplier', 'suppliers_id', item.fields['suppliers_id'], __('Recipient (supplier)', 'grcmanager')) }}
+   {% elseif supplier_name %}
+      {{ fields.htmlField('', supplier_name|e, __('Recipient (supplier)', 'grcmanager')) }}
+   {% endif %}
    {{ fields.dropdownArrayField('plugin_grcmanager_subprocessors_id', item.fields['plugin_grcmanager_subprocessors_id'], subprocessors, __('Or sub-processor', 'grcmanager'), {
       'add_field_html': hints.hint(__('When the data leave the EEA through a sub-processor; its supplier is then filled in automatically.', 'grcmanager')),
    }) }}

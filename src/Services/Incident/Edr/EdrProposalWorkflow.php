@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Services\Incident\Edr;
 
 use Computer;
 use CronTask;
+use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;
 use GlpiPlugin\Grcmanager\Services\Incident\EdrCsvImport;
 use PluginGrcmanagerSecurityIncident_Item;
@@ -119,8 +120,9 @@ trait EdrProposalWorkflow
                 'severity'     => (string) $row['severity'],
                 'hostname'     => (string) $row['hostname'],
                 'username'     => (string) $row['username'],
-                'computer'     => $computerId > 0 ? \Dropdown::getDropdownName(Computer::getTable(), $computerId) : '',
-                'computer_url' => $computerId > 0 ? Computer::getFormURLWithID($computerId) : '',
+                'computer'     => FormPreset::linkName(Computer::class, $computerId),
+                'computer_url' => FormPreset::readableId(Computer::class, $computerId) > 0
+                    ? Computer::getFormURLWithID($computerId) : '',
                 'entity'       => \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
                 // Lien vers la console seulement s'il est bien en HTTP(S).
                 'console_url'  => preg_match('#^https?://#i', $consoleUrl) === 1 ? $consoleUrl : '',

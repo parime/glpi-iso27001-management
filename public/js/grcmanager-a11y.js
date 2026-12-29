@@ -29,6 +29,14 @@
  * Menu::header() s'efface quand l'en-tête de fiche de GLPI, chargé en AJAX, apporte le sien ; une
  * page du plugin restée sans h1 (fiche d'un nouvel élément sans en-tête GLPI) en reçoit un, masqué,
  * au nom de la page (titre de l'onglet du navigateur).
+ *
+ * Issue #663 : compléments communs à tous les gabarits, posés sur le contenu du plugin au chargement
+ * et à l'arrivée de chaque onglet, sans jamais remplacer un attribut déjà écrit par un gabarit :
+ * - en-têtes de tableau : scope="col" ou scope="row" (WCAG 1.3.1, RGAA 5.7) ;
+ * - icônes : aria-hidden quand elles décorent un texte, role="img" et nom accessible quand elles
+ *   portent seules une information donnée par leur infobulle (WCAG 1.1.1, RGAA 1.1) ;
+ * - libellé sans attribut for : relié au seul champ qui le suit dans le même bloc (WCAG 1.3.1,
+ *   RGAA 11.1). Rien n'est deviné s'il y a plusieurs champs.
  */
 (function () {
     'use strict';
@@ -189,12 +197,84 @@
         }).observe(document.body, {subtree: true, childList: true});
     };
 
+    // Conteneurs du plugin ailleurs que sur ses pages (onglets GRC des fiches de GLPI).
+    const pluginScope = '[class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]';
+    const isOurs = function (node) {
+        if (pluginPage) {
+            return node.closest('main#page, .modal') !== null;
+        }
+        const pane = node.closest('.tab-pane');
+        return node.closest(pluginScope) !== null || (pane !== null && pane.querySelector(pluginScope) !== null);
+    };
+    const setScope = function (cell) {
+        const group = cell.parentElement === null ? null : cell.parentElement.parentElement;
+        if (group !== null && group.tagName === 'THEAD') {
+            cell.setAttribute('scope', cell.colSpan > 1 ? 'colgroup' : 'col');
+        } else if (cell.cellIndex === 0 && cell.parentElement.querySelector('td') !== null) {
+            cell.setAttribute('scope', 'row');
+        }
+    };
+    const setIcon = function (icon) {
+        const name = icon.getAttribute('title') || icon.getAttribute('data-bs-original-title') || '';
+        if (name === '') {
+            icon.setAttribute('aria-hidden', 'true');
+        } else {
+            icon.setAttribute('role', 'img');
+            icon.setAttribute('aria-label', name);
+        }
+    };
+    const linkLabel = function (label) {
+        if (label.querySelector('input, select, textarea') !== null || label.parentElement === null) {
+            return;
+        }
+        const fields = label.parentElement.querySelectorAll(
+            'select, textarea, input:not([type="hidden"]):not(.select2-search__field)'
+        );
+        if (fields.length === 1 && fields[0].id !== '' && fields[0].labels.length === 0
+            && (label.compareDocumentPosition(fields[0]) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0) {
+            label.htmlFor = fields[0].id;
+        }
+    };
+    // GLPI 11 : l'infobulle du filtre de la chronologie (incidents) nomme un bloc sans rôle, que les lecteurs
+    // d'écran ignorent, et laisse sans nom le bouton qu'il contient.
+    const nameWrapper = function (wrapper) {
+        const button = wrapper.querySelector('button:not([aria-label]):not([title])');
+        const name = wrapper.getAttribute('aria-label') || wrapper.getAttribute('title')
+            || wrapper.getAttribute('data-bs-original-title') || '';
+        wrapper.setAttribute('role', 'group');
+        if (button !== null && name !== '' && button.textContent.trim() === '') {
+            button.setAttribute('aria-label', name);
+        }
+    };
+    const complete = function () {
+        const each = function (selector, action) {
+            document.querySelectorAll(selector).forEach(function (node) {
+                if (isOurs(node)) {
+                    action(node);
+                }
+            });
+        };
+        each('th:not([scope]):not([role])', setScope);
+        each('i.ti:not([aria-hidden]):not([aria-label]):not([role])', setIcon);
+        each('label:not([for])', linkLabel);
+        each('.filter-timeline > div[data-bs-toggle="tooltip"]:not([role])', nameWrapper);
+    };
+    const watchContent = function () {
+        let timer = null;
+        complete();
+        new MutationObserver(function () {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(complete, 200);
+        }).observe(document.body, {subtree: true, childList: true});
+    };
+
     const start = function () {
         polite = region('status');
         assertive = region('alert');
         watchMessages();
         watchFilters();
         watchHeading();
+        watchContent();
     };
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', start);

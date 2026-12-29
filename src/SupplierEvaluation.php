@@ -24,6 +24,7 @@ use GlpiPlugin\Grcmanager\Install\SupplierQuestionnaireTables as Tables;
 use GlpiPlugin\Grcmanager\Services\Risk\WeightedQuestionnaire as Rules;
 use Log;
 use Session;
+use Supplier;
 
 /**
  * Issue #864 : évaluation d'un fournisseur avec un modèle de questionnaire (sécurité, données
@@ -445,7 +446,7 @@ class SupplierEvaluation extends SupplierEvaluationBase
             'badges'        => SupplierQuestionnaireTemplate::getDomainBadges(),
             'risk_name'     => $risk !== null ? (string) $risk->fields['title'] : '',
             'risk_url'      => $risk !== null ? SupplierRisk::getFormURLWithID($risk->getID()) : '',
-            'supplier_name' => \Dropdown::getDropdownName('glpi_suppliers', (int) $this->fields['suppliers_id']),
+            'supplier_name' => FormPreset::linkName(Supplier::class, (int) $this->fields['suppliers_id']),
             'template_url'  => (int) $this->fields[Tables::TEMPLATE_FK] > 0 && SupplierQuestionnaireTemplate::canView()
                 ? SupplierQuestionnaireTemplate::getFormURLWithID((int) $this->fields[Tables::TEMPLATE_FK])
                 : '',

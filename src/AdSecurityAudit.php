@@ -830,7 +830,7 @@ class AdSecurityAudit extends CommonGLPI
         $document = null;
         $documentsId = (int) $audit['documents_id'];
         $doc = new Document();
-        if ($documentsId > 0 && $doc->getFromDB($documentsId)) {
+        if ($documentsId > 0 && $doc->can($documentsId, READ)) {
             $document = ['name' => (string) $doc->fields['name'], 'url' => Document::getFormURLWithID($documentsId)];
         }
 

@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\OperatingProcedure;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyCoverage;
 use GlpiPlugin\Grcmanager\PolicyTemplate;
+use GlpiPlugin\Grcmanager\QuestionnaireAnswer;
 
 /**
  * Issue #1038 : les règles écrites de l'organisation (politiques, modèles, procédures) et les
@@ -78,6 +79,17 @@ final class PolicySection extends AbstractSection
             PolicyCoverage::class,
             // Issue #622 : applications et services en ligne approuvés (A.5.23).
             ApprovedApplication::class,
+        ];
+    }
+
+    /** Issue #1949 : la barre d'onglets tient sur une ligne à 1280 px de large. */
+    public static function tabLabels(): array
+    {
+        return [
+            Policy::class              => _x('tab', 'Policies', 'grcmanager'),
+            PolicyTemplate::class      => _x('tab', 'Templates', 'grcmanager'),
+            PolicyCoverage::class      => _x('tab', 'Control coverage', 'grcmanager'),
+            QuestionnaireAnswer::class => _x('tab', 'Questionnaires', 'grcmanager'),
         ];
     }
 }

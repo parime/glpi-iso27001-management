@@ -252,7 +252,7 @@ class Competence extends CompetenceBase
     }
 
     /**
-     * Intitulés des formations citées.
+     * Intitulés des formations citées ; une formation que la session ne peut pas lire n'est pas nommée.
      *
      * @param list<int> $ids
      * @return array<int, string>
@@ -267,7 +267,8 @@ class Competence extends CompetenceBase
         }
         $criteria = ['SELECT' => ['id', 'title'], 'FROM' => Training::getTable(), 'WHERE' => ['id' => $ids]];
         foreach ($DB->request($criteria) as $row) {
-            $titles[(int) $row['id']] = (string) $row['title'];
+            $titles[(int) $row['id']] = FormPreset::isHidden(Training::class, (int) $row['id'])
+                ? __('Item not visible', 'grcmanager') : (string) $row['title'];
         }
 
         return $titles;

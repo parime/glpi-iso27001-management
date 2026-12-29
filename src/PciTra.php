@@ -278,10 +278,10 @@ class PciTra extends PciTraBase
                 continue;
             }
             $input[$field] = max(0, (int) $input[$field]);
-            if (
-                $input[$field] > 0 && $input[$field] !== (int) ($this->fields[$field] ?? 0)
-                && !self::canSeeLinkedItem($itemtype, $input[$field])
-            ) {
+            $current = $this->isNewItem() ? 0 : (int) ($this->fields[$field] ?? 0);
+            if (self::keepsLink($itemtype, $input[$field], $current)) {
+                $input[$field] = $current;
+            } elseif ($input[$field] > 0 && !self::canSeeLinkedItem($itemtype, $input[$field])) {
                 return self::refuse(__('A linked item cannot be found.', 'grcmanager'));
             }
         }
@@ -701,7 +701,7 @@ class PciTra extends PciTraBase
         $names = [];
         foreach ((new Document_Item())->find(['itemtype' => self::class, 'items_id' => $id]) as $link) {
             $document = new Document();
-            if ($document->getFromDB((int) $link['documents_id']) && $document->canViewItem()) {
+            if ($document->can((int) $link['documents_id'], READ)) {
                 $names[] = (string) $document->fields['name'];
             }
         }

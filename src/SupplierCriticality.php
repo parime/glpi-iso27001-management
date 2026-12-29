@@ -80,6 +80,7 @@ class SupplierCriticality extends CommonGLPI
     public static function canWriteIn(Supplier $supplier): bool
     {
         return self::canView()
+            && (bool) Supplier::canView()
             && (bool) $supplier->canViewItem()
             && (bool) Session::haveAccessToEntity((int) ($supplier->fields['entities_id'] ?? -1));
     }
@@ -122,7 +123,7 @@ class SupplierCriticality extends CommonGLPI
     {
         $supplier = new Supplier();
 
-        return $suppliersId > 0 && $supplier->getFromDB($suppliersId) && $supplier->canViewItem() ? $supplier : null;
+        return $suppliersId > 0 && $supplier->can($suppliersId, READ) ? $supplier : null;
     }
 
     public static function today(): string
@@ -465,6 +466,8 @@ class SupplierCriticality extends CommonGLPI
         $sources = self::sources($ids);
         $last = self::lastEvaluations($ids);
         $certifications = SupplierCertification::rowsFor($ids);
+        // Sans le droit de lire les fournisseurs, le classement reste montré, sans leur nom.
+        $named = (bool) Supplier::canView();
         $out = [];
         foreach ($suppliers as $id => $supplier) {
             $row = $rows[$id] ?? null;
@@ -477,11 +480,11 @@ class SupplierCriticality extends CommonGLPI
                 $rubric['thresholds']
             );
             $pieces = CertificationRules::pieces($requirements['documents'] ?? [], $certifications[$id], $today);
-            $name = trim((string) $supplier['name']);
+            $name = $named ? trim((string) $supplier['name']) : __('Supplier not visible', 'grcmanager');
             $out[] = [
                 'suppliers_id' => $id,
                 'name'         => $name !== '' ? $name : '#' . $id,
-                'url'          => SupplierCertification::supplierTabUrl($id),
+                'url'          => $named ? SupplierCertification::supplierTabUrl($id) : '',
                 'entity'       => (string) Dropdown::getDropdownName('glpi_entities', (int) $supplier['entities_id']),
                 'tier'         => $tier,
                 'overridden'   => $override !== '',

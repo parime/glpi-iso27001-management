@@ -408,7 +408,7 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
             'statuses'       => self::statusLabels(),
             'customer_types' => self::customerTypeLabels(),
             'summary'        => $summary,
-            'show_suppliers' => (bool) Supplier::canView(),
+            'show_suppliers' => FormPreset::canChoose(Supplier::class, (int) ($this->fields['suppliers_id'] ?? 0)),
         ]);
 
         return true;

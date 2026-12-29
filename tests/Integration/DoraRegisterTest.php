@@ -323,6 +323,29 @@ final class DoraRegisterTest extends GrcmanagerIntegrationTestCase
         $this->assertSame([], DoraRegister::collect()['register']['arrangements']);
     }
 
+    public function testAHiddenProviderOrFunctionIsNotShownAsMissing(): void
+    {
+        $this->enableDora();
+        $s = $this->scenario();
+        DoraArrangement::include($s['saas']);
+        DoraArrangement::addFunction((int) $s['saas']->getID(), (int) $s['payments']->getID());
+        $_SESSION['glpiactiveprofile'][Supplier::$rightname] = 0;
+        $_SESSION['glpiactiveprofile'][BusinessProcess::$rightname] = 0;
+        DoraRegister::resetCache();
+
+        ob_start();
+        DoraRegister::displayTabContentForItem($s['saas'], DoraRegister::TAB_ARRANGEMENT);
+        $html = (string) ob_get_clean();
+        $this->assertStringContainsString('grc-hidden-link', $html);
+        $absent = [
+            'grc-dora-no-supplier', 'grc-dora-no-function', 'grc-dora-add-subcontractor',
+            'data-column="B_02.02.0030"', 'data-column="B_02.02.0050"', (string) $s['cloud']->fields['name'],
+        ];
+        foreach ($absent as $marker) {
+            $this->assertStringNotContainsString($marker, $html);
+        }
+    }
+
     public function testTabsRender(): void
     {
         $this->enableDora();
