@@ -389,6 +389,9 @@ jobs:
               --coverage-clover /tmp/grcmanager-clover.xml
           '
 
+      - name: Suspend les taches planifiees de GLPI pendant le cycle
+        run: bash .github/scripts/glpi-cron.sh pause
+
       # Issue #1501 : desinstallation puis installation completes par les fonctions de hook.php
       # (suite install-cycle, apres la suite d'integration puisqu'elle vide les tables du plugin),
       # avec couverture : l'installeur ne tourne sinon que dans bin/console, que pcov ne mesure pas.
@@ -402,6 +405,10 @@ jobs:
               vendor/bin/phpunit -c phpunit-integration.xml.dist --testsuite install-cycle -d memory_limit=3G \
               --coverage-clover /tmp/grcmanager-install-clover.xml
           '
+
+      - name: Reprend les taches planifiees de GLPI
+        if: ${{ !cancelled() }}
+        run: bash .github/scripts/glpi-cron.sh resume
 
       - name: Recupere le rapport de couverture (clover)
         if: ${{ !cancelled() }}
@@ -598,9 +605,16 @@ jobs:
             php vendor/bin/phpunit -c phpunit-integration.xml.dist
           '
 
+      - name: Suspend les taches planifiees de GLPI pendant le cycle
+        run: bash .github/scripts/glpi-cron.sh pause
+
       # Issue #1501 : meme cycle que sur GLPI 11, apres la suite d'integration (il vide les tables).
       - name: Cycle desinstallation et installation sur GLPI 12
         run: docker exec glpi sh -c 'cd /var/www/glpi/plugins/grcmanager && php vendor/bin/phpunit -c phpunit-integration.xml.dist --testsuite install-cycle'
+
+      - name: Reprend les taches planifiees de GLPI
+        if: ${{ !cancelled() }}
+        run: bash .github/scripts/glpi-cron.sh resume
 
       - name: PHPStan contre les sources de GLPI 12 (méthodes du cœur supprimées)
         run: docker exec glpi sh -c 'cd /var/www/glpi/plugins/grcmanager && php vendor/bin/phpstan analyse -c phpstan.glpi12.neon --no-progress --memory-limit=2G'
