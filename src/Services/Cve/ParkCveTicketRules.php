@@ -31,6 +31,9 @@ final class ParkCveTicketRules
     /** Un ticket par CVE et par produit du catalogue. */
     public const GROUPING_CVE = 'cve';
 
+    /** Issue #1963 : un ticket par CVE et par entité, tous logiciels confondus (ParkCveEntityTicket). */
+    public const GROUPING_CVE_ENTITY = 'cve_entity';
+
     /** Étape 3 : identifiants vérifiés au plus par demande (« Vérifier une CVE »). */
     public const MAX_CHECK = 5;
 
@@ -54,7 +57,9 @@ final class ParkCveTicketRules
     /** Regroupement enregistré, ramené au défaut s'il est inconnu. */
     public static function grouping(mixed $value): string
     {
-        return $value === self::GROUPING_CVE ? self::GROUPING_CVE : self::GROUPING_SOFTWARE;
+        return $value === self::GROUPING_CVE || $value === self::GROUPING_CVE_ENTITY
+            ? $value
+            : self::GROUPING_SOFTWARE;
     }
 
     /** Origine enregistrée, ramenée à « auto » si elle est inconnue (lignes d'avant la colonne). */
