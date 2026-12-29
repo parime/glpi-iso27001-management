@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Nonconformity;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\StandardRights;
 use Html;
 use Location;
@@ -146,6 +147,20 @@ trait QualityRegisterTrait
      * @return int identifiant de la non-conformité, 0 si refusé
      */
     private function addLinkedNonconformity(string $title, array $lines, int $owner): int
+    {
+        return SourceLock::run(static::getTable(), (int) $this->getID(), function () use ($title, $lines, $owner): int {
+            $this->getFromDB((int) $this->getID());
+
+            return $this->addLinkedNonconformityLocked($title, $lines, $owner);
+        }) ?? 0;
+    }
+
+    /**
+     * Corps de addLinkedNonconformity(), exécuté sous le verrou de l'élément : une seule non-conformité.
+     *
+     * @param list<string> $lines
+     */
+    private function addLinkedNonconformityLocked(string $title, array $lines, int $owner): int
     {
         if (!$this->canCreateNonconformity()) {
             return 0;

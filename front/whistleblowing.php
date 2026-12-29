@@ -26,9 +26,10 @@ use GlpiPlugin\Grcmanager\WhistleblowChannel;
 // Anonymat : aucune écriture ne garde l'adresse IP, le navigateur, un cookie ou la session ; pas
 // d'entrée dans le journal d'audit du plugin (qui garde l'adresse IP) ni dans l'historique de GLPI.
 // Le code de suivi ne circule que dans le corps des formulaires POST, jamais dans une adresse.
-// Abus : débit limité par heure (compteur global des envois et HMAC salé de l'adresse IP, sel
-// effacé chaque heure), tailles maximales, aucune pièce jointe ; jeton CSRF contrôlé par GLPI
-// (session anonyme, comme le lien fournisseur).
+// Abus : débit limité par heure et par adresse (HMAC salé de l'adresse IP, sel effacé chaque heure),
+// signalements « à modérer » au-dessus d'une limite commune, tailles maximales, aucune pièce jointe ;
+// jeton CSRF contrôlé par GLPI (session anonyme, comme le lien fournisseur). Derrière un mandataire,
+// l'adresse du visiteur se règle dans le serveur web (voir le tutoriel) : le code ne lit que REMOTE_ADDR.
 
 header('Content-Security-Policy: default-src \'none\'; style-src \'self\'; img-src \'self\' data:; font-src \'self\'; '
     . 'form-action \'self\'; frame-ancestors \'none\'; base-uri \'none\'');
@@ -87,21 +88,12 @@ if ($action === 'report') {
         'name'     => Rules::cleanText($_POST['name'] ?? ''),
         'content'  => Rules::cleanText($_POST['content'] ?? ''),
     ];
-    $error = Rules::reportError($values['category'], $values['name'], $values['content']);
-    if ($error !== null) {
-        $render(422, ['values' => $values, 'errors' => [WhistleblowChannel::errorMessage($error)]]);
-
-        return;
-    }
-    if (
-        !WhistleblowChannel::hitIp('submit', Rules::LIMIT_IP_SUBMIT)
-        || !WhistleblowChannel::hit('global-submit', Rules::LIMIT_GLOBAL_SUBMIT)
-    ) {
+    $result = WhistleblowChannel::receive($values);
+    if ($result['status'] === 429) {
         $render(429, ['state' => 'limit']);
 
         return;
     }
-    $result = WhistleblowChannel::submit($values);
     if ($result['error'] !== null) {
         $render(422, ['values' => $values, 'errors' => [WhistleblowChannel::errorMessage($result['error'])]]);
 
@@ -121,7 +113,11 @@ if ($action === 'follow' || $action === 'message') {
     }
     $report = WhistleblowChannel::findByCode($_POST['code'] ?? null);
     if ($report === null) {
-        WhistleblowChannel::hitIp('bad-code', Rules::LIMIT_IP_BAD_CODE);
+        if (!WhistleblowChannel::hitIp('bad-code', Rules::LIMIT_IP_BAD_CODE)) {
+            $render(429, ['state' => 'limit']);
+
+            return;
+        }
         $render(422, ['state' => 'form', 'follow_error' => true]);
 
         return;

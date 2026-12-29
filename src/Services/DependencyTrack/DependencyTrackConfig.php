@@ -24,6 +24,8 @@ use GLPIKey;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityRules;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
 use GlpiPlugin\Grcmanager\Services\Settings\ConnectorSettings;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #1442 : réglages du connecteur Dependency-Track (contexte plugin:grcmanager).
@@ -35,7 +37,7 @@ use GlpiPlugin\Grcmanager\Services\Settings\ConnectorSettings;
  * Adresse : HTTPS. HTTP n'est accepté que si l'administrateur coche « laboratoire » : la clé
  * circulerait en clair, ce réglage n'a de sens que pour un serveur de test sur un réseau isolé.
  */
-final class DependencyTrackConfig
+final class DependencyTrackConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'dtrack_enabled';
@@ -52,6 +54,14 @@ final class DependencyTrackConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::API_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [self::API_KEY => SecretBinding::setting(
+            self::URL_KEY,
+            static fn (string $url): ?string => self::normalizeUrl($url, true)
+        )];
+    }
 
     public static function isEnabled(): bool
     {
@@ -185,7 +195,9 @@ final class DependencyTrackConfig
     /**
      * Enregistre les réglages du formulaire. Une clé vide garde celle enregistrée (jamais
      * réaffichée) ; $clearKey l'efface. Adresse refusée : la précédente est gardée et 'url' est
-     * renvoyé dans « invalid ». Renvoie les changements (sans valeur secrète) pour le journal.
+     * renvoyé dans « invalid ». Autre serveur sans clé saisie de nouveau : rien n'est enregistré et
+     * « invalid » vaut ['secret_required'] (SecretBinding) ; une adresse vidée efface aussi la clé.
+     * Renvoie les changements (sans valeur secrète) pour le journal.
      *
      * @return array{changes: array<string, int|string>, invalid: list<string>}
      */
@@ -207,8 +219,10 @@ final class DependencyTrackConfig
         $url = trim($url);
         $normalized = $url === '' ? '' : self::normalizeUrl($url, $allowHttp);
         if ($normalized === null) {
+            // La clé saisie allait avec l'adresse refusée : elle n'est pas liée à la précédente.
             $invalid[] = 'url';
             $normalized = $before['url'];
+            $apiKey = '';
         }
         $values = [
             self::URL_KEY        => $normalized,
@@ -222,6 +236,11 @@ final class DependencyTrackConfig
             $clearKey,
             self::hasApiKey()
         );
+        $erased = SecretBinding::guard(self::values(), $values);
+        if ($erased === null) {
+            return ['changes' => [], 'invalid' => [SecretBinding::ERROR_SECRET_REQUIRED]];
+        }
+        $keyChanged = $keyChanged || $erased !== [];
         if ($keyChanged || $normalized !== $before['url']) {
             $values[self::CHECKS_KEY] = '';
             $values[self::SERVER_KEY] = '';

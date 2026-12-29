@@ -21,9 +21,9 @@ namespace GlpiPlugin\Grcmanager;
 
 use Config;
 use GlpiPlugin\Grcmanager\Install\WhistleblowingTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\ThrottleCounter;
 use GlpiPlugin\Grcmanager\Services\Whistleblowing\WhistleblowRules as Rules;
 use Html;
-use NotificationEvent;
 
 /**
  * Issue #1441 : canal de signalement anonyme, côté public (front/whistleblowing.php, sans session
@@ -43,7 +43,7 @@ final class WhistleblowChannel
     public const INTRO_KEY = 'whistleblowing_intro';
     public const MAX_INTRO = 2000;
 
-    /** Événements de notification adressés aux gestionnaires du canal (lien seul, sans contenu). */
+    /** Événements des avis groupés adressés aux gestionnaires du canal (nombre et lien, sans contenu). */
     public const RECEIVED_EVENT = 'whistleblow_received';
     public const MESSAGE_EVENT = 'whistleblow_message';
 
@@ -168,24 +168,14 @@ final class WhistleblowChannel
      */
     public static function hit(string $key, int $limit, bool $increment = true): bool
     {
-        global $DB;
-
         // Fenêtres calées sur l'heure ronde : un compteur ne garde jamais la minute d'une visite.
         $now = date('Y-m-d H:00:00');
         $bucket = Rules::bucketHash($key);
-        $row = $DB->request(['FROM' => Tables::THROTTLES, 'WHERE' => ['bucket' => $bucket], 'LIMIT' => 1])->current();
-        $next = Rules::throttle(is_array($row) ? $row : null, $now, $limit);
         if (!$increment) {
-            return $next['hits'] - 1 < $limit;
-        }
-        $fields = ['hits' => $next['hits'], 'window_start' => $next['window_start']];
-        if (is_array($row)) {
-            $DB->update(Tables::THROTTLES, $fields, ['id' => (int) $row['id']]);
-        } else {
-            $DB->insert(Tables::THROTTLES, $fields + ['bucket' => $bucket]);
+            return ThrottleCounter::count(Tables::THROTTLES, $bucket, $now, Rules::WINDOW_SECONDS) < $limit;
         }
 
-        return $next['allowed'];
+        return ThrottleCounter::hit(Tables::THROTTLES, $bucket, $now, $limit, Rules::WINDOW_SECONDS)['allowed'];
     }
 
     /**
@@ -205,19 +195,78 @@ final class WhistleblowChannel
         global $DB;
 
         $now = date('Y-m-d H:00:00');
-        $row = $DB->request(['FROM' => Tables::SALTS, 'ORDER' => 'id DESC', 'LIMIT' => 1])->current();
-        if (
-            is_array($row) && strlen((string) $row['salt']) === 64
-            && !Rules::saltExpired((string) $row['window_start'], $now)
-        ) {
-            return (string) $row['salt'];
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $row = $DB->request(['FROM' => Tables::SALTS, 'ORDER' => 'id DESC', 'LIMIT' => 1])->current();
+            if (
+                is_array($row) && strlen((string) $row['salt']) === 64
+                && !Rules::saltExpired((string) $row['window_start'], $now)
+            ) {
+                return (string) $row['salt'];
+            }
+            self::renewSalt(is_array($row) ? $row : null, $now);
         }
-        $salt = bin2hex(random_bytes(32));
-        $DB->delete(Tables::SALTS, ['id' => ['>', 0]]);
-        $DB->delete(Tables::THROTTLES, ['id' => ['>', 0]]);
-        $DB->insert(Tables::SALTS, ['salt' => $salt, 'window_start' => $now]);
 
-        return $salt;
+        throw new \RuntimeException('Whistleblowing salt could not be renewed.');
+    }
+
+    /**
+     * Remplace le sel périmé et efface les compteurs, ensemble et une seule fois : si plusieurs requêtes
+     * arrivent au changement d'heure, une seule modifie la ligne, les autres attendent puis relisent le
+     * nouveau sel. Aucun compteur de la nouvelle fenêtre n'est donc effacé.
+     *
+     * @param array<string, mixed>|null $row
+     */
+    private static function renewSalt(?array $row, string $now): void
+    {
+        global $DB;
+
+        $fields = ['salt' => bin2hex(random_bytes(32)), 'window_start' => $now];
+        $DB->beginTransaction();
+        try {
+            if ($row === null) {
+                // Identifiant fixe : la clé primaire refuse une seconde création simultanée.
+                $DB->insert(Tables::SALTS, ['id' => 1] + $fields);
+            } else {
+                $DB->update(Tables::SALTS, $fields, ['id' => (int) $row['id'], 'salt' => (string) $row['salt']]);
+            }
+            if ($DB->affectedRows() === 1) {
+                $DB->delete(Tables::SALTS, ['id' => ['<>', $row === null ? 1 : (int) $row['id']]]);
+                $DB->delete(Tables::THROTTLES, ['id' => ['>', 0]]);
+            }
+            $DB->commit();
+        } catch (\Throwable) {
+            $DB->rollBack();
+            usleep(random_int(1000, 15000));
+        }
+    }
+
+    /**
+     * Envoi reçu par la page publique, avec ses limites. Une affluence générale ne ferme jamais le canal :
+     * au-dessus de la limite commune, le signalement est gardé et marqué « à modérer ». Seuls la limite par
+     * adresse et un plafond bien plus haut refusent un envoi.
+     *
+     * @param array<string, mixed> $input
+     * @return array{status: int, code: string, error: string|null}
+     */
+    public static function receive(array $input): array
+    {
+        $error = Rules::reportError(
+            $input['category'] ?? '',
+            Rules::cleanText($input['name'] ?? ''),
+            Rules::cleanText($input['content'] ?? '')
+        );
+        if ($error !== null) {
+            return ['status' => 422, 'code' => '', 'error' => $error];
+        }
+        if (
+            !self::hitIp('submit', Rules::LIMIT_IP_SUBMIT)
+            || !self::hit('global-ceiling', Rules::LIMIT_GLOBAL_CEILING)
+        ) {
+            return ['status' => 429, 'code' => '', 'error' => 'limit'];
+        }
+        $result = self::submit($input, !self::hit('global-submit', Rules::LIMIT_GLOBAL_SUBMIT));
+
+        return ['status' => $result['error'] === null ? 200 : 422] + $result;
     }
 
     /**
@@ -227,7 +276,7 @@ final class WhistleblowChannel
      * @param array<string, mixed> $input
      * @return array{code: string, error: ?string}
      */
-    public static function submit(array $input): array
+    public static function submit(array $input, bool $toModerate = false): array
     {
         global $DB;
 
@@ -255,11 +304,11 @@ final class WhistleblowChannel
                 'code_hash'     => $hash,
                 'status'        => Rules::STATUS_RECEIVED,
                 'date_creation' => $today,
+                // Annoncé aux gestionnaires par l'avis groupé du lendemain (WhistleblowDigest).
+                'notify_pending' => 1,
+                'is_to_moderate' => $toModerate ? 1 : 0,
             ]);
-            $id = (int) $DB->insertId();
-            if ($id > 0) {
-                self::notify($id, self::RECEIVED_EVENT);
-
+            if ((int) $DB->insertId() > 0) {
                 return ['code' => $code, 'error' => null];
             }
         }
@@ -314,8 +363,8 @@ final class WhistleblowChannel
             'is_feedback'     => 0,
             'users_id'        => 0,
             'date_creation'   => Rules::publicDate(),
+            'notify_pending'  => 1,
         ]);
-        self::notify($reportId, self::MESSAGE_EVENT);
 
         return null;
     }
@@ -383,20 +432,6 @@ final class WhistleblowChannel
             'messages'     => $messages,
             'max_text'     => Rules::MAX_TEXT,
         ];
-    }
-
-    /** Notification interne aux gestionnaires : numéro, échéance et lien, jamais le contenu. */
-    private static function notify(int $reportId, string $event): void
-    {
-        $report = new WhistleblowReport();
-        if (!$report->getFromDB($reportId)) {
-            return;
-        }
-        try {
-            NotificationEvent::raiseEvent($event, $report);
-        } catch (\Throwable) {
-            // L'envoi d'une notification ne doit jamais faire échouer ni dévoiler un signalement.
-        }
     }
 
     /** Le canal a-t-il déjà reçu des signalements (le registre reste alors joignable, même fermé) ? */

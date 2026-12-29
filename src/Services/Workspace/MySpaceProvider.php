@@ -569,7 +569,8 @@ final class MySpaceProvider
             }
             $list[] = self::candidate(
                 'policy_acknowledgement',
-                $row['line_id'],
+                // Un seul élément par politique ; une personne arrivée depuis n'a pas encore de ligne.
+                $row['policies_id'],
                 $row['title'],
                 $row['due_date'],
                 PolicyAcknowledgement::getMineURL(),

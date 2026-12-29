@@ -227,8 +227,9 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
         $result = DependencyTrackConfig::save(false, 'http://dtrack.example.test', $key, false, false, '20');
         self::assertSame(['url'], $result['invalid']);
         self::assertFalse(DependencyTrackConfig::isConfigured());
+        self::assertFalse(DependencyTrackConfig::hasApiKey(), 'clé d\'une adresse refusée : pas gardée');
 
-        $result = DependencyTrackConfig::save(true, 'https://dtrack.example.test/api/', '', false, false, '20');
+        $result = DependencyTrackConfig::save(true, 'https://dtrack.example.test/api/', $key, false, false, '20');
         self::assertSame([], $result['invalid']);
         self::assertSame('https://dtrack.example.test', DependencyTrackConfig::url());
         self::assertTrue(DependencyTrackConfig::isEnabled());
@@ -242,7 +243,7 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
         self::assertNotSame(MockDependencyTrack::KEY, (string) ($stored['value'] ?? ''));
         self::assertNotContains(MockDependencyTrack::KEY, $result['changes']);
 
-        DependencyTrackConfig::save(true, 'http://10.0.0.5:8080', '', false, true, '20');
+        DependencyTrackConfig::save(true, 'http://10.0.0.5:8080', $key, false, true, '20');
         self::assertSame('http://10.0.0.5:8080', DependencyTrackConfig::url());
         self::assertTrue(DependencyTrackConfig::isConfigured());
     }

@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use DBmysql;
+use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Install\McpTables as Tables;
 use GlpiPlugin\Grcmanager\Services\Mcp\McpRules as Rules;
 
@@ -126,7 +128,7 @@ final class McpToken
 
         $DB->update(Tables::TOKENS, [
             'date_last_use' => date('Y-m-d H:i:s'),
-            'call_count'    => $token['call_count'] + 1,
+            'call_count'    => new QueryExpression(DBmysql::quoteName('call_count') . ' + 1'),
         ], ['id' => $token['id']]);
     }
 

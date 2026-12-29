@@ -21,6 +21,8 @@ namespace GlpiPlugin\Grcmanager\Services\Incident;
 
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #707 : réglages du connecteur SentinelOne (contexte plugin:grcmanager).
@@ -32,7 +34,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
  * connexion (SentinelOneConnections::migrateLegacy()), et le jeton reste déclaré « configuration
  * sécurisée » (setup.php) pour qu'un ancien jeton ne soit jamais affiché dans l'historique.
  */
-final class SentinelOneConfig
+final class SentinelOneConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     /** Clés de la configuration unique d'avant #1797, reprises par la mise à jour. */
@@ -65,6 +67,15 @@ final class SentinelOneConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::TOKEN_KEY];
+
+    public static function secretDestinations(): array
+    {
+        // Ancien réglage unique, repris par la mise à jour (SentinelOneConnections::migrateLegacy()).
+        return [self::TOKEN_KEY => SecretBinding::setting(
+            self::URL_KEY,
+            static fn (string $url): ?string => SentinelOneParser::normalizeConsoleUrl($url, true)
+        )];
+    }
 
     /** Profondeur de la première lecture des menaces et alertes, en jours. */
     public const FIRST_RUN_DAYS = 30;

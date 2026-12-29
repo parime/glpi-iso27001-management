@@ -24,6 +24,7 @@ use CommonGLPI;
 use CronTask;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\DependencyTrackTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackClient as Client;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig as Config;
@@ -680,6 +681,16 @@ class DependencyTrack extends CommonGLPI
      * L'application rattachée doit être visible ; 0 sinon.
      */
     public static function createTicket(int $findingId): int
+    {
+        return SourceLock::run(
+            Tables::FINDINGS,
+            $findingId,
+            static fn (): int => self::createTicketLocked($findingId)
+        ) ?? 0;
+    }
+
+    /** Corps de createTicket(), exécuté sous le verrou de l'élément source. */
+    private static function createTicketLocked(int $findingId): int
     {
         global $DB;
 

@@ -30,6 +30,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Install\ServerManagementTables as Tables;
 use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules;
 use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
@@ -41,6 +42,7 @@ use GlpiPlugin\Grcmanager\Services\ServerManagement\BmcFirmwareRules;
 use GlpiPlugin\Grcmanager\Services\ServerManagement\BmcRules as Rules;
 use GlpiPlugin\Grcmanager\Services\ServerManagement\RedfishClient;
 use GlpiPlugin\Grcmanager\Services\ServerManagement\RedfishHealthReader;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 use Html;
 use Manufacturer;
 use Session;
@@ -336,7 +338,10 @@ class ServerManagement extends CommonGLPI
                 'grcmanager'
             ),
             'missing_name'      => __('Enter a name.', 'grcmanager'),
-            'password_required' => __('Enter the password again: the address or the account changed.', 'grcmanager'),
+            'password_required' => __(
+                'Enter the password again: the address, the account or the check of the certificate changed.',
+                'grcmanager'
+            ),
             'invalid_computer'  => __('The server chosen cannot be used.', 'grcmanager'),
             'csv_source'        => __(
                 'This controller comes from the CSV import: import the file again to update it.',
@@ -406,8 +411,8 @@ class ServerManagement extends CommonGLPI
 
     /**
      * Déclare ou modifie un contrôleur lu par Redfish. Mot de passe vide : celui enregistré est
-     * gardé, sauf si l'adresse ou le compte changent (il faut alors le saisir de nouveau, pour
-     * qu'un mot de passe enregistré ne puisse pas être envoyé à une autre adresse).
+     * gardé, sauf si l'adresse ou le compte changent, ou si un certificat auto-signé devient accepté
+     * (il faut alors le saisir de nouveau : SecretBinding).
      *
      * @param array<string, mixed> $input
      * @return array{id: int, error: string}
@@ -444,10 +449,16 @@ class ServerManagement extends CommonGLPI
         } elseif (!self::validComputer($computerId)) {
             return ['id' => 0, 'error' => 'invalid_computer'];
         }
-        $changedTarget = $existing !== null
-            && ((string) $existing['url'] !== $url || (string) $existing['username'] !== $username);
-        $hasStored = $existing !== null && (string) ($existing['password'] ?? '') !== '';
-        if ($password === '' && $changedTarget && $hasStored) {
+        $selfSigned = !empty($input['allow_self_signed']);
+        $decision = SecretBinding::decide(
+            (string) ($existing['url'] ?? ''),
+            $url,
+            (string) ($existing['password'] ?? '') !== '',
+            $password !== '',
+            (string) ($existing['username'] ?? '') !== $username
+                || ($selfSigned && (int) ($existing['allow_self_signed'] ?? 0) !== 1)
+        );
+        if ($decision !== SecretBinding::KEPT) {
             return ['id' => 0, 'error' => 'password_required'];
         }
         $now = $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s');
@@ -455,7 +466,7 @@ class ServerManagement extends CommonGLPI
             'name'              => $name,
             'url'               => $url,
             'username'          => $username,
-            'allow_self_signed' => empty($input['allow_self_signed']) ? 0 : 1,
+            'allow_self_signed' => $selfSigned ? 1 : 0,
             'computers_id'      => $computerId,
             'date_mod'          => $now,
         ];
@@ -489,13 +500,14 @@ class ServerManagement extends CommonGLPI
     {
         global $DB;
 
-        if (!self::canManage() || self::controller($id) === null) {
+        $controller = self::canManage() ? self::controller($id) : null;
+        if ($controller === null) {
             return false;
         }
         $DB->delete(Tables::ACCOUNTS, ['plugin_grcmanager_bmccontrollers_id' => $id]);
         ServerHealth::purge($id);
         $DB->delete(Tables::CONTROLLERS, ['id' => $id]);
-        AuditLog::record('purge', self::class, $id, 0, 'success');
+        AuditLog::record('purge', self::class, $id, 0, 'success', [], (int) $controller['entities_id']);
         self::reset();
 
         return true;
@@ -1164,7 +1176,7 @@ class ServerManagement extends CommonGLPI
         if ($editId > 0 && self::canManage()) {
             $row = self::controller($editId);
             if ($row !== null && (string) $row['source'] === Rules::SOURCE_REDFISH) {
-                $edit = [
+                $edit = ConnectorDraft::apply('grc-bmc-form-' . $editId, [
                     'id'                => (int) $row['id'],
                     'name'              => (string) $row['name'],
                     'url'               => (string) $row['url'],
@@ -1175,7 +1187,7 @@ class ServerManagement extends CommonGLPI
                     'allow_self_signed' => (int) $row['allow_self_signed'] === 1,
                     'computers_id'      => (int) $row['computers_id'],
                     'computer_hidden'   => FormPreset::isHidden(Computer::class, (int) $row['computers_id']),
-                ];
+                ]);
             }
         }
         $without = $data['servers_without'];

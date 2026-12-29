@@ -20,6 +20,8 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Incident;
 
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #850 : réglages du connecteur CrowdStrike Falcon (contexte plugin:grcmanager).
@@ -30,7 +32,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrConfigStore;
  * journalisé. Pas d'adresse à saisir : seul le cloud se choisit, l'hôte de chaque cloud est fixé
  * par la documentation (voir CrowdStrikeFalconClient).
  */
-final class CrowdStrikeFalconConfig
+final class CrowdStrikeFalconConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'falcon_enabled';
@@ -49,6 +51,16 @@ final class CrowdStrikeFalconConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::SECRET_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [self::SECRET_KEY => SecretBinding::setting(
+            self::CLOUD_KEY,
+            static fn (string $cloud): string => CrowdStrikeFalconClient::baseUrl(
+                CrowdStrikeFalconClient::normalizeCloud($cloud) ?? CrowdStrikeFalconClient::DEFAULT_CLOUD
+            )
+        )];
+    }
 
     /** Profondeur de la première lecture des alertes, en jours. */
     public const FIRST_RUN_DAYS = 30;
@@ -162,7 +174,10 @@ final class CrowdStrikeFalconConfig
      * réaffiché) ; $clearSecret l'efface. Renvoie les changements (sans valeur secrète) pour le
      * journal d'audit.
      *
-     * @return array<string, int|string>
+     * null : autre cloud (donc autre serveur) sans saisir de nouveau le secret, rien n'est enregistré
+     * (SecretBinding).
+     *
+     * @return array<string, int|string>|null
      */
     public static function save(
         bool $enabled,
@@ -172,7 +187,7 @@ final class CrowdStrikeFalconConfig
         bool $clearSecret,
         int $entityId,
         mixed $timeout
-    ): array {
+    ): ?array {
         $before = [
             'enabled'   => self::isEnabled(),
             'cloud'     => self::cloud(),
@@ -203,7 +218,9 @@ final class CrowdStrikeFalconConfig
         }
         $configured = $clientId !== '' && (trim($secret) !== '' || (!$clearSecret && self::hasSecret()));
         $values[self::ENABLED_KEY] = $enabled && $configured ? '1' : '0';
-        self::store()->write($values);
+        if (!self::store()->writeSettings($values)) {
+            return null;
+        }
 
         return array_filter([
             'falcon_enabled'     => $before['enabled'] !== self::isEnabled() ? (int) self::isEnabled() : null,

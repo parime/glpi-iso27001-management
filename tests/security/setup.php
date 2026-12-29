@@ -161,6 +161,10 @@ if ($mode === 'xss') {
     $insert('policyaudiences', [
         'plugin_grcmanager_policies_id' => $out['policy'], 'itemtype' => 'Group', 'items_id' => $xssGroup,
     ]);
+    // L'accès suit le public du moment : glpi en fait partie par son habilitation sur la racine.
+    $insert('policyaudiences', [
+        'plugin_grcmanager_policies_id' => $out['policy'], 'itemtype' => 'Entity', 'items_id' => 0,
+    ]);
     $out['ack_campaign'] = $insert('policycampaigns', [
         'plugin_grcmanager_policies_id' => $out['policy'], 'version' => '1.0', 'status' => 'open',
         'users_id' => 2, 'date_launch' => date('Y-m-d H:i:s'), 'due_date' => date('Y-m-d', strtotime('-1 day')),

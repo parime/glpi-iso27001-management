@@ -35,8 +35,9 @@ if (isset($_GET['csv'])) {
     if ($out !== false) {
         fwrite($out, "\xEF\xBB\xBF");
         fputcsv($out, Csv::neutralizeRow(AuditLog::csvHeaders()), ';', '"', '');
+        $wholeLog = AuditLog::isWholeLogVisible();
         foreach ($DB->request(['FROM' => AuditLog::getTable(), 'WHERE' => $where, 'ORDER' => 'id ASC']) as $row) {
-            fputcsv($out, Csv::neutralizeRow(AuditLog::csvRow($row)), ';', '"', '');
+            fputcsv($out, Csv::neutralizeRow(AuditLog::csvRow($row, $wholeLog)), ';', '"', '');
         }
         fclose($out);
     }
@@ -59,6 +60,8 @@ TemplateRenderer::getInstance()->display('@grcmanager/audit_log.html.twig', [
     'verify_url'   => $action . (array_filter($filters) === [] ? '' : '?' . http_build_query(array_filter($filters))),
     'actions'      => AuditLog::getActions(),
     'verification' => $verification,
+    'whole_log'    => AuditLog::isWholeLogVisible(),
+    'scope_notice' => AuditLog::scopeNotice(),
     'export_notice' => AuditLog::exportNotice(),
     'total'        => countElementsInTable(AuditLog::getTable(), $where),
     'entries'      => AuditLog::present(iterator_to_array($DB->request([

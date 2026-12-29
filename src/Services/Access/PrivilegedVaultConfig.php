@@ -24,6 +24,8 @@ use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Services\Access\BitwardenPublicClient as BitwardenClient;
 use GlpiPlugin\Grcmanager\Services\Access\PrivilegedVaultRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #859 : réglages du coffre-fort de mots de passe (contexte plugin:grcmanager, supprimés à la
@@ -35,7 +37,7 @@ use GlpiPlugin\Grcmanager\Services\Access\PrivilegedVaultRules as Rules;
  * GLPI le chiffre avec sa clé à l'enregistrement et le masque dans l'historique ; il n'est déchiffré
  * qu'au moment de l'appel et n'est jamais renvoyé au navigateur ni journalisé.
  */
-final class PrivilegedVaultConfig
+final class PrivilegedVaultConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const SERVER_KEY = 'vault_bitwarden_server';
@@ -46,6 +48,20 @@ final class PrivilegedVaultConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::SECRET_KEY];
+
+    public static function secretDestinations(): array
+    {
+        // Le secret est échangé contre un jeton sur le serveur d'identité.
+        return [self::SECRET_KEY => [
+            'keys'    => [self::SERVER_KEY, self::URL_KEY],
+            'address' => static fn (array $values): string => BitwardenClient::endpoints(
+                in_array($values[self::SERVER_KEY], self::SERVERS, true)
+                    ? $values[self::SERVER_KEY] : BitwardenClient::SERVER_US,
+                $values[self::URL_KEY],
+                true
+            )['identity'],
+        ]];
+    }
 
     /** Serveurs Bitwarden acceptés. */
     private const SERVERS = [BitwardenClient::SERVER_US, BitwardenClient::SERVER_EU, BitwardenClient::SERVER_SELF];
@@ -106,7 +122,10 @@ final class PrivilegedVaultConfig
      * réaffiché) ; $clearSecret l'efface. Adresse ou identifiant refusés : saved = false, rien
      * n'est enregistré.
      *
-     * @return array{saved: bool, changes: array<string, string>}
+     * Changer de serveur sans saisir de nouveau le secret : refusé, error = « secret_required »
+     * (SecretBinding). Une adresse vidée efface aussi le secret.
+     *
+     * @return array{saved: bool, changes: array<string, string>, error?: string}
      */
     public static function save(
         string $server,
@@ -150,6 +169,11 @@ final class PrivilegedVaultConfig
             // Seulement le fait qu'il ait changé, jamais sa valeur.
             $changes[self::SECRET_KEY] = 'changed';
         }
+        $erased = SecretBinding::guard(self::values(), $values);
+        if ($erased === null) {
+            return ['saved' => false, 'changes' => [], 'error' => SecretBinding::ERROR_SECRET_REQUIRED];
+        }
+        $changes += array_fill_keys($erased, 'changed');
         if ($values !== []) {
             Config::setConfigurationValues(self::CONTEXT, $values);
         }

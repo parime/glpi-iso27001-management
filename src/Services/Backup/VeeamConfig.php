@@ -25,6 +25,8 @@ use Entity;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\BackupCoverage;
 use GlpiPlugin\Grcmanager\Compat\Http;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #838 : réglages du connecteur Veeam Backup & Replication (contexte plugin:grcmanager,
@@ -35,7 +37,7 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  * masque dans l'historique ; il n'est déchiffré qu'au moment de l'appel et n'est jamais renvoyé au
  * navigateur ni journalisé.
  */
-final class VeeamConfig
+final class VeeamConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const URL_KEY = 'veeam_url';
@@ -53,6 +55,14 @@ final class VeeamConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::PASSWORD_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [self::PASSWORD_KEY => SecretBinding::setting(
+            self::URL_KEY,
+            static fn (string $url): ?string => $url === '' ? '' : VeeamClient::normalizeUrl($url, true)
+        )];
+    }
 
     /** Adresse enregistrée, normalisée (vide si absente ou refusée). */
     public static function url(): string
@@ -194,7 +204,10 @@ final class VeeamConfig
      * réaffiché) ; $clearPassword l'efface. Une adresse refusée (pas HTTPS, identifiants dans
      * l'adresse) n'est pas enregistrée : saved = false.
      *
-     * @return array{saved: bool, changes: array<string, string>}
+     * Changer de serveur sans saisir de nouveau le secret : refusé, error = « secret_required »
+     * (SecretBinding). Une adresse vidée efface aussi le secret.
+     *
+     * @return array{saved: bool, changes: array<string, string>, error?: string}
      */
     public static function save(
         string $url,
@@ -235,6 +248,11 @@ final class VeeamConfig
             // Seulement le fait qu'il ait changé, jamais sa valeur.
             $changes[self::PASSWORD_KEY] = 'changed';
         }
+        $erased = SecretBinding::guard($stored, $values);
+        if ($erased === null) {
+            return ['saved' => false, 'changes' => [], 'error' => SecretBinding::ERROR_SECRET_REQUIRED];
+        }
+        $changes += array_fill_keys($erased, 'changed');
         if ($values !== []) {
             Config::setConfigurationValues(self::CONTEXT, $values);
         }

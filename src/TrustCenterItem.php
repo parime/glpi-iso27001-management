@@ -207,7 +207,9 @@ class TrustCenterItem extends TrustCenterItemBase
 
     public function post_purgeItem()
     {
-        AuditLog::record('purge', self::class, $this->getID(), 0, 'success', ['kind' => $this->fields['kind']]);
+        AuditLog::record('purge', self::class, $this->getID(), 0, 'success', [
+            'kind' => $this->fields['kind'],
+        ], (int) $this->fields['entities_id']);
     }
 
     /**

@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\MfaCoverage;
 use GlpiPlugin\Grcmanager\Services\Access\MfaScheduleConfig;
@@ -66,14 +67,14 @@ final class OktaMfaConnectorBlock extends ConfigBlock
     public static function data(): array
     {
         return [
-            'okta_mfa' => [
+            'okta_mfa' => ConnectorDraft::apply(self::ANCHOR, [
                 // Le jeton n'est jamais renvoyé, seulement sa présence.
                 'domain'     => OktaMfaConfig::domain(),
                 'has_token'  => OktaMfaConfig::hasToken(),
                 'configured' => OktaMfaConfig::isConfigured(),
                 'last_read'  => MfaCoverage::lastRead('okta'),
                 'schedule'   => MfaScheduleConfig::blockData('okta'),
-            ],
+            ]),
         ];
     }
 
@@ -101,6 +102,16 @@ final class OktaMfaConnectorBlock extends ConfigBlock
             (string) ($_POST['mfa_okta_token'] ?? ''),
             !empty($_POST['mfa_okta_clear_token'])
         );
+        $typed = [
+            'domain'   => (string) ($_POST['mfa_okta_domain'] ?? ''),
+            'schedule' => [
+                'enabled'     => !empty($_POST['mfa_auto_okta']),
+                'entities_id' => (int) ($_POST['mfa_auto_entities_id_okta'] ?? MfaScheduleConfig::entity('okta')),
+            ] + MfaScheduleConfig::blockData('okta'),
+        ];
+        if (ConnectorDraft::refused($saved['error'] ?? '', self::ANCHOR, $typed)) {
+            return;
+        }
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'Not saved: the Okta domain must be a domain name such as example.okta.com.',

@@ -30,6 +30,29 @@ use GlpiPlugin\Grcmanager\Services\Incident\AuditChain;
  */
 final class AuditLogFiltersTest extends GrcmanagerIntegrationTestCase
 {
+    /** @var array<string, mixed> */
+    private array $savedSession = [];
+
+    /** Session qui voit tout le journal, même sur une instance de test à plusieurs entités. */
+    protected function setUp(): void
+    {
+        global $DB;
+
+        parent::setUp();
+        $this->savedSession = $_SESSION;
+        $_SESSION['glpiactiveprofile']['entities'] = [['id' => 0, 'name' => '', 'is_recursive' => 1]];
+        $_SESSION['glpiactiveentities'] = array_column(
+            iterator_to_array($DB->request(['SELECT' => 'id', 'FROM' => 'glpi_entities']), false),
+            'id'
+        );
+    }
+
+    protected function tearDown(): void
+    {
+        $_SESSION = $this->savedSession;
+        parent::tearDown();
+    }
+
     public function testEveryActionHasALabel(): void
     {
         $actions = AuditLog::getActions();

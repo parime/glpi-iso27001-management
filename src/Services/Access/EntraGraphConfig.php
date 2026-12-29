@@ -21,6 +21,8 @@ namespace GlpiPlugin\Grcmanager\Services\Access;
 
 use Config;
 use GLPIKey;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #852 : réglages de la lecture de Microsoft Entra ID par Microsoft Graph (contexte
@@ -30,7 +32,7 @@ use GLPIKey;
  * setup.php) : GLPI le chiffre avec sa clé à l'enregistrement et le masque dans l'historique ; il
  * n'est déchiffré qu'au moment de l'appel et n'est jamais renvoyé au navigateur ni journalisé.
  */
-final class EntraGraphConfig
+final class EntraGraphConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const TENANT_KEY = 'mfa_graph_tenant';
@@ -50,6 +52,12 @@ final class EntraGraphConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::SECRET_KEY];
+
+    public static function secretDestinations(): array
+    {
+        // Le locataire ne change que le chemin, toujours chez Microsoft.
+        return [self::SECRET_KEY => SecretBinding::fixed(EntraGraphClient::LOGIN_BASE)];
+    }
 
     public static function tenant(): string
     {

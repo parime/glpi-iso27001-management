@@ -22,13 +22,25 @@
     <div>
       {% if verification.valid %}
         <div class="fw-bold">{{ __('Integrity verified', 'grcmanager') }}</div>
-        <div>{{ __('%d entries checked: the chain is intact, no entry was modified, deleted or inserted.', 'grcmanager')|format(verification.checked) }}</div>
+        {% if whole_log %}
+          <div>{{ __('%d entries checked: the chain is intact, no entry was modified, deleted or inserted.', 'grcmanager')|format(verification.checked) }}</div>
+        {% else %}
+          <div>{{ __('The whole log was checked: the chain is intact, no entry was modified, deleted or inserted.', 'grcmanager') }}</div>
+        {% endif %}
       {% else %}
         <div class="fw-bold">{{ __('Integrity broken', 'grcmanager') }}</div>
-        <div>{{ __('The chain breaks at entry #%d: it, or the one before it, was modified, deleted or inserted outside GLPI.', 'grcmanager')|format(verification.broken_id) }}</div>
+        {% if whole_log %}
+          <div>{{ __('The chain breaks at entry #%d: it, or the one before it, was modified, deleted or inserted outside GLPI.', 'grcmanager')|format(verification.broken_id) }}</div>
+        {% else %}
+          <div>{{ __('The whole log was checked: an entry was modified, deleted or inserted outside GLPI. A person with recursive access to the root entity can see which one.', 'grcmanager') }}</div>
+        {% endif %}
       {% endif %}
     </div>
   </div>
+{% endif %}
+
+{% if scope_notice %}
+  <p class="text-muted small mb-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ scope_notice }}</p>
 {% endif %}
 
 <form method="get" action="{{ action }}" class="card card-body mb-3">

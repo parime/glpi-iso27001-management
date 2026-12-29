@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Services\Monitoring\LibreNmsDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
@@ -77,7 +78,7 @@ final class ZabbixConnectorBlock extends ConfigBlock
         $lastRead = ZabbixConfig::lastRead();
 
         return [
-            'zabbix' => [
+            'zabbix' => ConnectorDraft::apply(self::ANCHOR, [
                 // Le jeton n'est jamais renvoyé, seulement sa présence.
                 'url'           => ZabbixConfig::rawUrl(),
                 // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
@@ -105,7 +106,7 @@ final class ZabbixConnectorBlock extends ConfigBlock
                 'last_error'    => $lastRead['error'] !== ''
                     ? ZabbixMonitoring::errorMessage($lastRead['error'], ZabbixConfig::type()) : '',
                 'page_path'     => AssetSecurity::menuPath(ZabbixMonitoring::getTypeName(2)),
-            ],
+            ]),
         ];
     }
 
@@ -150,12 +151,12 @@ final class ZabbixConnectorBlock extends ConfigBlock
             $entity = (int) Session::getActiveEntity();
         }
         $type = (string) ($_POST['zabbix_nms_type'] ?? ZabbixConfig::type());
-        // Champs du formulaire propres à chaque outil : adresse, jeton ou clé, case d'effacement.
-        [$urlField, $tokenField, $clearField] = match ($type) {
-            OpManagerDriver::SOURCE => ['opmanager_url', 'opmanager_api_key', 'opmanager_clear_key'],
-            LibreNmsDriver::SOURCE  => ['librenms_url', 'librenms_api_token', 'librenms_clear_token'],
-            PrtgDriver::SOURCE      => ['prtg_url', 'prtg_api_key', 'prtg_clear_key'],
-            default                 => ['zabbix_url', 'zabbix_api_token', 'zabbix_clear_token'],
+        // Champs propres à chaque outil : adresse, jeton ou clé, case d'effacement, adresse du gabarit.
+        [$urlField, $tokenField, $clearField, $partsKey] = match ($type) {
+            OpManagerDriver::SOURCE => ['opmanager_url', 'opmanager_api_key', 'opmanager_clear_key', 'opm_url_parts'],
+            LibreNmsDriver::SOURCE  => ['librenms_url', 'librenms_api_token', 'librenms_clear_token', 'lnms_parts'],
+            PrtgDriver::SOURCE      => ['prtg_url', 'prtg_api_key', 'prtg_clear_key', 'prtg_parts'],
+            default                 => ['zabbix_url', 'zabbix_api_token', 'zabbix_clear_token', 'url_parts'],
         };
         $saved = ZabbixConfig::save(
             ConnectorAddress::fromPost($_POST, $urlField),
@@ -165,6 +166,15 @@ final class ZabbixConnectorBlock extends ConfigBlock
             !empty($_POST['zabbix_enabled']),
             $type
         );
+        $typed = [
+            'type'    => $type,
+            $partsKey => ConnectorAddress::partsFromPost($_POST, $urlField),
+            'entity'  => $entity,
+            'enabled' => !empty($_POST['zabbix_enabled']),
+        ];
+        if (ConnectorDraft::refused($saved['error'] ?? '', self::ANCHOR, $typed)) {
+            return;
+        }
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'Not saved: the address must start with https:// (or http:// when internal addresses are allowed), '

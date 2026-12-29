@@ -21,10 +21,12 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Incident\CrowdStrikeFalconConfig;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 use Session;
 
 /**
@@ -66,7 +68,7 @@ final class CrowdStrikeFalconBlock extends ConfigBlock
 
     public static function data(): array
     {
-        return ['falcon' => CrowdStrikeFalconAlert::configData()];
+        return ['falcon' => ConnectorDraft::apply(self::ANCHOR, CrowdStrikeFalconAlert::configData())];
     }
 
     public static function handle(): bool
@@ -100,6 +102,17 @@ final class CrowdStrikeFalconBlock extends ConfigBlock
             $entity,
             (string) ($_POST['falcon_timeout'] ?? '')
         );
+        if ($changes === null) {
+            ConnectorDraft::refused(SecretBinding::ERROR_SECRET_REQUIRED, self::ANCHOR, [
+                'enabled'     => !empty($_POST['falcon_enabled']),
+                'cloud'       => (string) ($_POST['falcon_cloud'] ?? ''),
+                'client_id'   => (string) ($_POST['falcon_client_id'] ?? ''),
+                'entities_id' => $entity,
+                'timeout'     => (string) ($_POST['falcon_timeout'] ?? ''),
+            ]);
+
+            return;
+        }
         // La tâche automatique suit l'interrupteur : désactivée tant que le connecteur l'est.
         CrowdStrikeFalconAlert::syncCronState(CrowdStrikeFalconConfig::isEnabled());
         if ($changes !== []) {

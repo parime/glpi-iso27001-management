@@ -301,7 +301,9 @@ final class AdAttackPath
         }
         $DB->delete(Tables::ACCOUNTS, [self::FK => $id]);
         $DB->delete(Tables::IMPORTS, ['id' => $id]);
-        AuditLog::record('purge', self::class, $id, 0, 'success', ['domain' => (string) $import['domain']]);
+        AuditLog::record('purge', self::class, $id, 0, 'success', [
+            'domain' => (string) $import['domain'],
+        ], (int) $import['entities_id']);
 
         return true;
     }

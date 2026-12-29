@@ -59,6 +59,30 @@ final class AuditChainTest extends TestCase
         self::assertSame(3, AuditChain::verify($entries)['broken_id']);
     }
 
+    public function testTheEntityIsSealedInNewEntriesOnly(): void
+    {
+        // Ancienne entrée : même empreinte avec ou sans les nouvelles colonnes lues en base.
+        $legacy = self::chain()[0];
+        $read = $legacy + ['entities_id' => null, 'chain_version' => 1];
+        self::assertSame($legacy['hash'], AuditChain::hash(AuditChain::GENESIS, $read));
+        self::assertTrue(AuditChain::verify([$read])['valid']);
+
+        $entry = ['id' => 2, 'entities_id' => 7, 'chain_version' => AuditChain::VERSION] + $legacy;
+        $entry['prev_hash'] = $legacy['hash'];
+        $entry['hash'] = AuditChain::hash($entry['prev_hash'], $entry);
+        self::assertTrue(AuditChain::verify([$read, $entry])['valid'], 'Anciennes et nouvelles entrées ensemble.');
+        self::assertSame(2, AuditChain::verify([$read, ['entities_id' => 8] + $entry])['broken_id']);
+        self::assertSame(2, AuditChain::verify([$read, ['entities_id' => null] + $entry])['broken_id']);
+        self::assertSame(2, AuditChain::verify([$read, ['chain_version' => 1] + $entry])['broken_id']);
+        // Une entité ajoutée après coup à une ancienne entrée n'est pas scellée.
+        self::assertSame(1, AuditChain::verify([['entities_id' => 7] + $read])['broken_id']);
+        self::assertNotSame(
+            AuditChain::hash(AuditChain::GENESIS, ['entities_id' => 0] + $entry),
+            AuditChain::hash(AuditChain::GENESIS, ['entities_id' => null] + $entry),
+            'Entité racine et entité inconnue ne se confondent pas.'
+        );
+    }
+
     public function testDeletedEntryIsDetected(): void
     {
         $entries = self::chain();

@@ -18,6 +18,10 @@
 namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
+use DBmysql;
+use Entity;
+use Glpi\DBAL\QueryExpression;
+use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
 use GlpiPlugin\Grcmanager\Services\Incident\AuditChain;
 use Session;
 
@@ -26,13 +30,21 @@ use Session;
  * entrée n'est modifiée ni supprimée par le plugin (pas même à la désinstallation), chaque entrée
  * est chaînée à la précédente par SHA-256 (voir AuditChain).
  *
- * Lecture réservée au droit des registres sensibles.
+ * Lecture réservée au droit des registres sensibles, et aux entités de la session : une entrée sans
+ * entité (réglage global, entrée antérieure à cette information) demande l'accès récursif à l'entité
+ * racine. La vérification de la chaîne porte toujours sur tout le journal.
  */
 class AuditLog extends CommonGLPI
 {
     public const RIGHTNAME = 'plugin_grcmanager_sensitive';
 
     private const LOCK = 'grcmanager_auditlog';
+
+    /** Attente maximale du verrou du journal, en secondes. */
+    private const LOCK_WAIT = 30;
+
+    /** @var list<list<array<string, mixed>>> entrées en attente, une liste par transaction en cours */
+    private static array $held = [];
 
     public static function getTable(): string
     {
@@ -108,6 +120,8 @@ class AuditLog extends CommonGLPI
      * travail sur l'incident.
      *
      * @param array<string, mixed> $details
+     * @param int|null $entitiesId entité concernée ; null : celle de l'élément ou de l'incident
+     *     (AuditEntity), à préciser quand l'élément est déjà supprimé
      */
     public static function record(
         string $action,
@@ -115,10 +129,9 @@ class AuditLog extends CommonGLPI
         int $itemsId = 0,
         int $incidentId = 0,
         string $result = 'success',
-        array $details = []
+        array $details = [],
+        ?int $entitiesId = null
     ): bool {
-        global $DB;
-
         try {
             $entry = [
                 'date'          => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
@@ -133,8 +146,81 @@ class AuditLog extends CommonGLPI
                 'ip'            => mb_substr((string) ($_SERVER['REMOTE_ADDR'] ?? 'cli'), 0, 45),
                 'result'        => $result === 'denied' ? 'denied' : 'success',
                 'details'       => $details === [] ? '' : (string) json_encode($details, JSON_UNESCAPED_UNICODE),
+                'entities_id'   => $entitiesId ?? self::entityOf($action, $itemtype, $itemsId, $incidentId),
+                'chain_version' => AuditChain::VERSION,
             ];
-            $locked = $DB->getLock(self::LOCK);
+            $depth = count(self::$held);
+            if ($depth > 0) {
+                self::$held[$depth - 1][] = $entry;
+
+                return true;
+            }
+
+            return self::append($entry);
+        } catch (\Throwable) {
+            return false;
+        }
+    }
+
+    private static function entityOf(string $action, string $itemtype, int $itemsId, int $incidentId): ?int
+    {
+        // Export d'une liste : rattaché à l'entité où la personne travaille.
+        if ($action === 'export' && $itemsId === 0 && $incidentId === 0 && $itemtype !== 'Config') {
+            return isset($_SESSION['glpiactive_entity']) ? (int) $_SESSION['glpiactive_entity'] : null;
+        }
+
+        return AuditEntity::of($itemtype, $itemsId, $incidentId);
+    }
+
+    /**
+     * Début d'une transaction (SourceLock) : les entrées suivantes attendent sa fin. Écrites pendant la
+     * transaction, elles suivraient une entrée que les autres requêtes ne voient pas encore.
+     */
+    public static function hold(): void
+    {
+        self::$held[] = [];
+    }
+
+    /**
+     * Fin de la transaction : validée, ses entrées sont enregistrées (ou rejoignent la transaction qui la
+     * contient) ; annulée, seuls les refus restent tracés, le reste n'a pas eu lieu.
+     */
+    public static function release(bool $committed): void
+    {
+        $entries = array_pop(self::$held) ?? [];
+        if (!$committed) {
+            $entries = array_values(array_filter(
+                $entries,
+                static fn (array $entry): bool => $entry['result'] === 'denied'
+            ));
+        }
+        $depth = count(self::$held);
+        if ($depth > 0) {
+            array_push(self::$held[$depth - 1], ...$entries);
+
+            return;
+        }
+        foreach ($entries as $entry) {
+            try {
+                self::append($entry);
+            } catch (\Throwable) {
+                // Comme record() : un échec du journal ne bloque jamais le travail.
+            }
+        }
+    }
+
+    /**
+     * Chaîne l'entrée à la dernière et l'enregistre, un processus à la fois : deux entrées qui suivraient
+     * la même empreinte feraient échouer la vérification.
+     *
+     * @param array<string, mixed> $entry
+     */
+    private static function append(array $entry): bool
+    {
+        global $DB;
+
+        $locked = self::waitForLock();
+        try {
             $last = $DB->request([
                 'SELECT' => ['hash'],
                 'FROM'   => self::getTable(),
@@ -143,15 +229,31 @@ class AuditLog extends CommonGLPI
             ])->current();
             $entry['prev_hash'] = (string) ($last['hash'] ?? AuditChain::GENESIS);
             $entry['hash'] = AuditChain::hash($entry['prev_hash'], $entry);
-            $inserted = (bool) $DB->insert(self::getTable(), $entry);
+
+            return (bool) $DB->insert(self::getTable(), $entry);
+        } finally {
             if ($locked) {
                 $DB->releaseLock(self::LOCK);
             }
-
-            return $inserted;
-        } catch (\Throwable) {
-            return false;
         }
+    }
+
+    /**
+     * DBmysql::getLock() n'attend pas ; ici la base fait attendre chaque connexion, dans l'ordre d'arrivée.
+     * Au bout de LOCK_WAIT secondes, l'entrée est écrite malgré tout plutôt que perdue.
+     */
+    private static function waitForLock(): bool
+    {
+        global $DB;
+
+        $name = DBmysql::quoteValue($DB->dbdefault . '.' . self::LOCK);
+        $lock = "GET_LOCK($name, " . self::LOCK_WAIT . ') AS ' . DBmysql::quoteName('ok');
+        $row = $DB->request([
+            'SELECT' => [new QueryExpression($lock)],
+            'FROM'   => new QueryExpression('DUAL'),
+        ])->current();
+
+        return (int) ($row['ok'] ?? 0) === 1;
     }
 
     /**
@@ -177,12 +279,54 @@ class AuditLog extends CommonGLPI
     }
 
     /**
+     * Vrai si la session peut lire tout le journal : une seule entité dans GLPI, ou accès récursif à
+     * l'entité racine avec toutes les entités sélectionnées.
+     */
+    public static function isWholeLogVisible(): bool
+    {
+        return self::entityCriteria() === [];
+    }
+
+    /**
+     * Entrées des entités de la session ; celles sans entité, avec l'accès récursif à l'entité racine.
+     *
+     * @return array<int|string, mixed>
+     */
+    private static function entityCriteria(): array
+    {
+        $count = countElementsInTable(Entity::getTable());
+        if ($count <= 1) {
+            return [];
+        }
+        $active = array_values(array_map('intval', $_SESSION['glpiactiveentities'] ?? []));
+        // Liste vide : aucune entrée (-1 n'existe pas), jamais toutes.
+        $where = ['entities_id' => $active === [] ? [-1] : $active];
+        if (!self::hasRecursiveRootAccess()) {
+            return [$where];
+        }
+
+        return count(array_unique($active)) >= $count ? [] : [['OR' => [$where, ['entities_id' => null]]]];
+    }
+
+    /** Profil actif donné sur l'entité racine avec ses sous-entités, quelle que soit la sélection en cours. */
+    private static function hasRecursiveRootAccess(): bool
+    {
+        foreach ($_SESSION['glpiactiveprofile']['entities'] ?? [] as $entity) {
+            if ((int) ($entity['id'] ?? -1) === 0 && !empty($entity['is_recursive'])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * @param array{from: string, to: string, action: string, result: string, incident: int, ip: string} $filters
      * @return array<int|string, mixed>
      */
     public static function criteria(array $filters): array
     {
-        $where = [];
+        $where = self::entityCriteria();
         // Issue #1899 : l'existence et le nombre des demandes d'autorités restent réservés au droit du registre.
         // Ces lignes restent dans la chaîne et dans sa vérification.
         if (!Session::haveRight(DataDisclosure::RIGHTNAME, READ)) {
@@ -270,30 +414,49 @@ class AuditLog extends CommonGLPI
     }
 
     /**
+     * Portée de la liste, quand la session ne peut pas lire tout le journal ; vide sinon.
+     */
+    public static function scopeNotice(): string
+    {
+        return self::isWholeLogVisible() ? '' : __(
+            'This page lists the entries of the entities selected in your session. Entries without a known entity '
+                . '(general settings, entries written before the entity was recorded) require recursive access to '
+                . 'the root entity.',
+            'grcmanager'
+        );
+    }
+
+    /**
+     * Les empreintes ne sortent qu'avec tout le journal : ailleurs, elles ne servent à aucune vérification
+     * et dépendent des entrées des autres entités.
+     *
      * @return list<string>
      */
     public static function csvHeaders(): array
     {
-        return [
+        $headers = [
             'id', __('Date', 'grcmanager'), __('User', 'grcmanager'), __('Real user (impersonation)', 'grcmanager'),
             __('Profile', 'grcmanager'), __('Action', 'grcmanager'), 'itemtype', 'items_id',
             __('Incident', 'grcmanager'), 'IP', __('Result', 'grcmanager'), __('Details', 'grcmanager'),
-            'prev_hash', 'hash',
         ];
+
+        return self::isWholeLogVisible() ? [...$headers, 'prev_hash', 'hash'] : $headers;
     }
 
     /**
      * @param array<string, mixed> $row
+     * @param bool|null $wholeLog isWholeLogVisible(), calculé une fois par l'appelant pour toutes les lignes
      * @return list<string>
      */
-    public static function csvRow(array $row): array
+    public static function csvRow(array $row, ?bool $wholeLog = null): array
     {
         $presented = self::present([$row])[0];
+        $hashes = $wholeLog ?? self::isWholeLogVisible() ? [$row['prev_hash'], $row['hash']] : [];
 
         return array_map('strval', [
             $row['id'], $row['date'], $presented['user'], $presented['real_user'], $presented['profile'],
             $row['action'], $row['itemtype'], $row['items_id'], $row['plugin_grcmanager_securityincidents_id'],
-            $row['ip'], $row['result'], $row['details'], $row['prev_hash'], $row['hash'],
+            $row['ip'], $row['result'], $row['details'], ...$hashes,
         ]);
     }
 

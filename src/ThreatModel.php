@@ -25,6 +25,7 @@ use CommonGLPI;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ThreatModelTables;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\SecureDevelopment\ThreatModelRules as Rules;
 use Html;
 use Session;
@@ -328,6 +329,20 @@ class ThreatModel extends CommonGLPI
      * @return int|string identifiant du risque créé, ou message d'erreur
      */
     public static function createRisk(int $appliancesId, int $threatId): int|string
+    {
+        return SourceLock::run(
+            ThreatModelTables::THREATS,
+            $threatId,
+            static fn (): int|string => self::createRiskLocked($appliancesId, $threatId)
+        ) ?? __('This threat does not belong to the application.', 'grcmanager');
+    }
+
+    /**
+     * Corps de createRisk(), exécuté sous le verrou de l'élément source.
+     *
+     * @return int|string identifiant du risque créé, ou message d'erreur
+     */
+    private static function createRiskLocked(int $appliancesId, int $threatId): int|string
     {
         global $DB;
 

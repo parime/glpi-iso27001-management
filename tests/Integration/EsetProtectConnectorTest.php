@@ -239,7 +239,7 @@ final class EsetProtectConnectorTest extends GrcmanagerIntegrationTestCase
         self::assertSame('de', EsetProtectConfig::region());
         self::assertSame('2026-01-01 10:00:00', EsetProtectConfig::checks()['date']);
         // Autre région : la vérification ne vaut plus.
-        EsetProtectConfig::save(true, 'us', 'api@example.test', '', false, 0, '45');
+        EsetProtectConfig::save(true, 'us', 'api@example.test', 'mot-de-passe-fictif-850', false, 0, '45');
         self::assertSame('', EsetProtectConfig::checks()['date']);
         // Mot de passe effacé : connecteur désactivé.
         EsetProtectConfig::save(true, 'us', 'api@example.test', '', true, 0, '45');

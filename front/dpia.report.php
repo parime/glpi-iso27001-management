@@ -32,7 +32,12 @@ $activity->check((int) ($_GET['id'] ?? 0), READ);
 
 // Donnée sensible : chaque export est tracé (Administration > Journaux, et journal d'audit).
 SensitiveNotification::logExport(Dpia::class, Dpia::getTypeName(1) . ' (PDF)');
-AuditLog::record('export', Dpia::class, (int) $activity->getID());
+AuditLog::record(
+    'export',
+    Dpia::class,
+    (int) $activity->getID(),
+    entitiesId: (int) $activity->fields['entities_id']
+);
 
 $pdf = PdfRenderer::renderHtmlToPdf(Dpia::renderReport($activity));
 

@@ -55,7 +55,7 @@ if ($format === 'csv') {
             $line['user_name'],
             $line['entity'],
             $campaign['version'],
-            Html::convDate($campaign['due_date']),
+            Html::convDate($line['due_date']),
             $line['date_reminder'] !== null ? Html::convDateTime($line['date_reminder']) : '',
         ]), ';', '"', '');
     }

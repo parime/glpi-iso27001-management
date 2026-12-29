@@ -21,6 +21,8 @@ namespace GlpiPlugin\Grcmanager\Services\Access;
 
 use Config;
 use GLPIKey;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #917 : réglages de la lecture d'Okta (contexte plugin:grcmanager, supprimé à la désinstallation).
@@ -29,7 +31,7 @@ use GLPIKey;
  * chiffre avec sa clé à l'enregistrement et le masque dans l'historique ; il n'est déchiffré qu'au
  * moment de l'appel et n'est jamais renvoyé au navigateur ni journalisé.
  */
-final class OktaMfaConfig
+final class OktaMfaConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const DOMAIN_KEY = 'mfa_okta_domain';
@@ -37,6 +39,14 @@ final class OktaMfaConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::TOKEN_KEY];
+
+    public static function secretDestinations(): array
+    {
+        return [self::TOKEN_KEY => SecretBinding::setting(
+            self::DOMAIN_KEY,
+            static fn (string $domain): string => $domain === '' ? '' : 'https://' . $domain
+        )];
+    }
 
     public static function domain(): string
     {
@@ -75,7 +85,10 @@ final class OktaMfaConfig
      * Enregistre les réglages. Un jeton vide garde celui déjà enregistré (il n'est jamais réaffiché) ;
      * $clearToken l'efface. Un domaine invalide n'est pas enregistré : saved = false.
      *
-     * @return array{saved: bool, changes: array<string, string>}
+     * Changer de serveur sans saisir de nouveau le secret : refusé, error = « secret_required »
+     * (SecretBinding). Une adresse vidée efface aussi le secret.
+     *
+     * @return array{saved: bool, changes: array<string, string>, error?: string}
      */
     public static function save(string $domain, #[\SensitiveParameter] string $token, bool $clearToken): array
     {
@@ -98,6 +111,11 @@ final class OktaMfaConfig
             // Seulement le fait qu'il ait changé, jamais sa valeur.
             $changes[self::TOKEN_KEY] = 'changed';
         }
+        $erased = SecretBinding::guard(self::values(), $values);
+        if ($erased === null) {
+            return ['saved' => false, 'changes' => [], 'error' => SecretBinding::ERROR_SECRET_REQUIRED];
+        }
+        $changes += array_fill_keys($erased, 'changed');
         if ($values !== []) {
             Config::setConfigurationValues(self::CONTEXT, $values);
         }

@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\TenableSc\TenableScConfig;
@@ -66,7 +67,7 @@ final class TenableScBlock extends ConfigBlock
 
     public static function data(): array
     {
-        return ['tenablesc' => TenableSc::configData()];
+        return ['tenablesc' => ConnectorDraft::apply(self::ANCHOR, TenableSc::configData())];
     }
 
     public static function handle(): bool
@@ -99,6 +100,17 @@ final class TenableScBlock extends ConfigBlock
             (int) ($_POST['tenablesc_entities_id'] ?? 0),
             is_array($repositories) ? array_values($repositories) : []
         );
+        $typed = [
+            'enabled'      => !empty($_POST['tenablesc_enabled']),
+            'url'          => (string) ($_POST['tenablesc_url'] ?? ''),
+            'verify_tls'   => !empty($_POST['tenablesc_verify_tls']),
+            'timeout'      => (string) ($_POST['tenablesc_timeout'] ?? ''),
+            'entity'       => (int) ($_POST['tenablesc_entities_id'] ?? 0),
+            'repositories' => is_array($repositories) ? array_map('intval', array_values($repositories)) : [],
+        ];
+        if (ConnectorDraft::refused($result['invalid'][0] ?? '', self::ANCHOR, $typed)) {
+            return;
+        }
         // La tâche automatique suit l'interrupteur : désactivée tant que le connecteur l'est.
         TenableSc::syncCronState(TenableScConfig::isEnabled());
         if ($result['changes'] !== []) {

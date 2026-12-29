@@ -23,6 +23,7 @@ use Config;
 use GLPIKey;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Install\VirtualizationTables;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationRules as Rules;
 
 /**
@@ -50,8 +51,8 @@ final class VirtualizationConnections
     public const ERROR_SOURCE = 'source';
     public const ERROR_LIMIT = 'limit';
     public const ERROR_NOT_FOUND = 'not_found';
-    /** Issue #1635 : adresse changée sans nouveau secret (il ne part pas vers un autre serveur). */
-    public const ERROR_SECRET_REQUIRED = 'secret_required';
+    /** Issue #1635 : adresse changée ou certificat plus vérifié, sans nouveau secret. */
+    public const ERROR_SECRET_REQUIRED = SecretBinding::ERROR_SECRET_REQUIRED;
 
     /** Colonne chiffrée par GLPIKey (Hooks::SECURED_FIELDS : reprise par le changement de clé de GLPI). */
     public const SECURED_FIELDS = [VirtualizationTables::CONNECTIONS . '.secret'];
@@ -280,13 +281,24 @@ final class VirtualizationConnections
         $secret = trim((string) ($input['secret'] ?? ''));
         // Le secret enregistré ne part jamais vers une autre adresse que celle pour laquelle il a été saisi :
         // une adresse changée (même serveur écrit autrement accepté) exige de le saisir à nouveau.
-        if (
-            $current !== null && $current['has_secret'] && $secret === '' && empty($input['clear_secret'])
-            && Rules::normalizeBaseUrl($url, true) !== Rules::normalizeBaseUrl($current['url'], true)
-        ) {
+        // Le chemin de l'adresse et la vérification du certificat comptent aussi. Adresse vidée : secret effacé.
+        $from = Rules::normalizeBaseUrl($current['url'] ?? '', true) ?? '';
+        $to = Rules::normalizeBaseUrl($url, true) ?? '';
+        $decision = SecretBinding::decide(
+            $from,
+            $to,
+            $current['has_secret'] ?? false,
+            $secret !== '' || !empty($input['clear_secret']),
+            parse_url($from, PHP_URL_PATH) !== parse_url($to, PHP_URL_PATH)
+                || (($current['verify_tls'] ?? false) && $values['verify_tls'] === 0)
+        );
+        if ($decision === SecretBinding::REFUSED) {
             return $refused(self::ERROR_SECRET_REQUIRED);
         }
-        if (!empty($input['clear_secret']) && ($current['has_secret'] ?? false)) {
+        if (
+            $decision === SecretBinding::ERASED
+            || (!empty($input['clear_secret']) && ($current['has_secret'] ?? false))
+        ) {
             $values['secret'] = '';
             $changes['secret'] = 'changed';
         } elseif (empty($input['clear_secret']) && $secret !== '') {

@@ -24,6 +24,8 @@ use GLPIKey;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityRules;
 use GlpiPlugin\Grcmanager\Services\Incident\Edr\EdrPrerequisites;
 use GlpiPlugin\Grcmanager\Services\Settings\ConnectorSettings;
+use GlpiPlugin\Grcmanager\Services\Settings\HasSecretDestinations;
+use GlpiPlugin\Grcmanager\Services\Settings\SecretBinding;
 
 /**
  * Issue #1480 : réglages du connecteur Tenable Security Center (contexte plugin:grcmanager).
@@ -36,7 +38,7 @@ use GlpiPlugin\Grcmanager\Services\Settings\ConnectorSettings;
  * Adresse : HTTPS seulement. Certificat vérifié par défaut ; la vérification ne se coupe que sur
  * choix explicite (certificat auto-signé d'une installation interne).
  */
-final class TenableScConfig
+final class TenableScConfig implements HasSecretDestinations
 {
     public const CONTEXT = 'plugin:grcmanager';
     public const ENABLED_KEY = 'tenablesc_enabled';
@@ -58,6 +60,15 @@ final class TenableScConfig
 
     /** Clés à déclarer en configuration sécurisée. */
     public const SECURED = [self::ACCESS_KEY, self::SECRET_KEY];
+
+    public static function secretDestinations(): array
+    {
+        $destination = [
+            'tls' => self::VERIFY_TLS_KEY,
+        ] + SecretBinding::setting(self::URL_KEY, static fn (string $url): ?string => self::normalizeUrl($url));
+
+        return [self::ACCESS_KEY => $destination, self::SECRET_KEY => $destination];
+    }
 
     /** Dépôts gardés au plus dans la liste proposée. */
     public const MAX_REPOSITORIES = 200;
@@ -245,8 +256,10 @@ final class TenableScConfig
     /**
      * Enregistre les réglages du formulaire. Une clé vide garde celle enregistrée (jamais
      * réaffichée) ; $clearKeys efface les deux. Adresse ou clé refusée : la précédente est gardée
-     * et « url » ou « keys » est renvoyé dans « invalid ». Renvoie les changements (sans valeur
-     * secrète) pour le journal.
+     * et « url » ou « keys » est renvoyé dans « invalid ». Autre serveur ou vérification du
+     * certificat coupée sans clés saisies de nouveau : rien n'est enregistré et « invalid » vaut
+     * ['secret_required'] (SecretBinding) ; une adresse vidée efface aussi les clés. Renvoie les
+     * changements (sans valeur secrète) pour le journal.
      *
      * @param list<mixed> $repositories
      * @return array{changes: array<string, int|string>, invalid: list<string>}
@@ -298,17 +311,23 @@ final class TenableScConfig
                 || !TenableScClient::isValidKey($accessKey) || !TenableScClient::isValidKey($secretKey)
             ) {
                 $invalid[] = 'keys';
-            } else {
+            } elseif ($invalid === []) {
+                // Adresse refusée : les clés saisies allaient avec elle, pas avec la précédente.
                 $values[self::ACCESS_KEY] = $accessKey;
                 $values[self::SECRET_KEY] = $secretKey;
                 $keysChanged = true;
             }
         }
+        $erased = SecretBinding::guard(self::values(), $values);
+        if ($erased === null) {
+            return ['changes' => [], 'invalid' => [SecretBinding::ERROR_SECRET_REQUIRED]];
+        }
+        $keysChanged = $keysChanged || $erased !== [];
         if ($keysChanged || $normalized !== $before['url']) {
             $values[self::CHECKS_KEY] = '';
             $values[self::SERVER_KEY] = '';
         }
-        $hasKeys = !$clearKeys && ($keysChanged || self::hasKeys());
+        $hasKeys = !$clearKeys && $erased === [] && ($keysChanged || self::hasKeys());
         $configured = self::normalizeUrl($normalized) !== null && $hasKeys;
         $values[self::ENABLED_KEY] = $enabled && $configured ? '1' : '0';
         Config::setConfigurationValues(self::CONTEXT, $values);

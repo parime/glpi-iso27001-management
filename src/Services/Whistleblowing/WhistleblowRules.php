@@ -90,7 +90,10 @@ final class WhistleblowRules
     /** Limites par fenêtre d'une heure. */
     public const LIMIT_IP_REQUESTS = 120;
     public const LIMIT_IP_SUBMIT = 10;
+    /** Tous auteurs confondus : au-delà, un signalement est accepté mais marqué « à modérer ». */
     public const LIMIT_GLOBAL_SUBMIT = 60;
+    /** Refus au-delà, pour protéger l'espace disque (textes de 10 000 caractères au plus). */
+    public const LIMIT_GLOBAL_CEILING = 1000;
     public const LIMIT_IP_BAD_CODE = 10;
     public const LIMIT_GLOBAL_BAD_CODE = 200;
     public const LIMIT_CODE_MESSAGES = 20;

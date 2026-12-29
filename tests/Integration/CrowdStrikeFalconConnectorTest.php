@@ -258,7 +258,7 @@ final class CrowdStrikeFalconConnectorTest extends GrcmanagerIntegrationTestCase
         self::assertSame('us-2', CrowdStrikeFalconConfig::cloud());
         self::assertSame('2026-01-01 10:00:00', CrowdStrikeFalconConfig::checks()['date']);
         // Autre cloud : la vérification ne vaut plus.
-        CrowdStrikeFalconConfig::save(true, 'eu-1', 'client-850', '', false, 0, '45');
+        CrowdStrikeFalconConfig::save(true, 'eu-1', 'client-850', 'secret-fictif-850', false, 0, '45');
         self::assertSame('', CrowdStrikeFalconConfig::checks()['date']);
         // Secret effacé : connecteur désactivé.
         CrowdStrikeFalconConfig::save(true, 'eu-1', 'client-850', '', true, 0, '45');

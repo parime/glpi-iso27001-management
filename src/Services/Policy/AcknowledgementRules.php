@@ -26,7 +26,9 @@ use GlpiPlugin\Grcmanager\Services\Access\AccessReviewLogic;
  * leur public (ISO 27001 A.5.1, A.6.3).
  *
  * - Public cible : groupes, profils et entités, réunis (une personne en fait partie dès qu'elle
- *   correspond à l'un d'eux). Seuls les comptes actifs sont retenus, au lancement de la campagne.
+ *   correspond à l'un d'eux). Seuls les comptes actifs sont retenus. Le public est suivi pendant la
+ *   campagne : une personne arrivée depuis est attendue, avec le même délai à partir de son arrivée ;
+ *   une personne sortie sans avoir confirmé ne l'est plus. Une confirmation donnée compte toujours.
  * - Une campagne porte sur une version approuvée de la politique ; chaque personne confirme avoir
  *   pris connaissance de cette version. Une nouvelle version relance une campagne, la précédente
  *   reste en historique (« remplacée »), sans changement automatique de statut.
@@ -169,6 +171,38 @@ final class AcknowledgementRules
         return max(0, (int) $defaultEntity);
     }
 
+    /**
+     * Échéance d'une personne : celle de la campagne, décalée du nombre de jours écoulés entre le
+     * lancement et son arrivée dans le public.
+     */
+    public static function lineDueDate(?string $launchDate, string $dueDate, ?string $joinedAt): string
+    {
+        $due = substr($dueDate, 0, 10);
+        $launch = substr((string) $launchDate, 0, 10);
+        $joined = substr((string) $joinedAt, 0, 10);
+        if ($due === '' || $launch === '' || $joined <= $launch) {
+            return $due;
+        }
+        $days = (int) (new \DateTimeImmutable($launch))->diff(new \DateTimeImmutable($joined))->days;
+
+        return (new \DateTimeImmutable($due))->modify('+' . $days . ' days')->format('Y-m-d');
+    }
+
+    /**
+     * Lignes attendues : sans les personnes sorties du public avant d'avoir confirmé.
+     *
+     * @template T of array{date_acknowledged?: ?string, left?: bool}
+     * @param list<T> $lines
+     * @return list<T>
+     */
+    public static function expected(array $lines): array
+    {
+        return array_values(array_filter(
+            $lines,
+            static fn (array $line): bool => empty($line['left']) || !empty($line['date_acknowledged'])
+        ));
+    }
+
     public static function rate(int $done, int $total): int
     {
         return $total > 0 ? (int) floor($done * 100 / $total) : 0;
@@ -191,11 +225,14 @@ final class AcknowledgementRules
     }
 
     /**
-     * @param list<array{date_acknowledged?: ?string}> $lines
+     * L'échéance d'une ligne (`due_date`) l'emporte sur celle de la campagne.
+     *
+     * @param list<array{date_acknowledged?: ?string, due_date?: string, left?: bool}> $lines
      * @return array{total: int, done: int, pending: int, late: int, rate: int, color: string}
      */
     public static function progress(array $lines, string $dueDate, string $today): array
     {
+        $lines = self::expected($lines);
         $total = count($lines);
         $done = 0;
         $late = 0;
@@ -203,7 +240,7 @@ final class AcknowledgementRules
             $acknowledged = $line['date_acknowledged'] ?? null;
             if ($acknowledged !== null && $acknowledged !== '') {
                 $done++;
-            } elseif (self::isLate(null, $dueDate, $today)) {
+            } elseif (self::isLate(null, $line['due_date'] ?? $dueDate, $today)) {
                 $late++;
             }
         }
@@ -222,13 +259,13 @@ final class AcknowledgementRules
     /**
      * Avancement par entité, dans l'ordre des entités rencontrées.
      *
-     * @param list<array{entities_id: int, date_acknowledged?: ?string}> $lines
+     * @param list<array{entities_id: int, date_acknowledged?: ?string, due_date?: string, left?: bool}> $lines
      * @return array<int, array{total: int, done: int, pending: int, late: int, rate: int, color: string}>
      */
     public static function progressByEntity(array $lines, string $dueDate, string $today): array
     {
         $byEntity = [];
-        foreach ($lines as $line) {
+        foreach (self::expected($lines) as $line) {
             $byEntity[(int) $line['entities_id']][] = $line;
         }
         $result = [];
@@ -242,15 +279,19 @@ final class AcknowledgementRules
     /**
      * Retardataires : pas de confirmation, échéance passée.
      *
-     * @template T of array{date_acknowledged?: ?string}
+     * @template T of array{date_acknowledged?: ?string, due_date?: string, left?: bool}
      * @param list<T> $lines
      * @return list<T>
      */
     public static function latecomers(array $lines, string $dueDate, string $today): array
     {
         return array_values(array_filter(
-            $lines,
-            static fn (array $line): bool => self::isLate($line['date_acknowledged'] ?? null, $dueDate, $today)
+            self::expected($lines),
+            static fn (array $line): bool => self::isLate(
+                $line['date_acknowledged'] ?? null,
+                $line['due_date'] ?? $dueDate,
+                $today
+            )
         ));
     }
 

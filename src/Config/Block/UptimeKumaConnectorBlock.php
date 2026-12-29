@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Compat\Http;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConnectorAddress;
+use GlpiPlugin\Grcmanager\Config\ConnectorDraft;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Services\Monitoring\UptimeKumaConfig;
 use GlpiPlugin\Grcmanager\UptimeKumaMonitoring;
@@ -71,7 +72,7 @@ final class UptimeKumaConnectorBlock extends ConfigBlock
         $lastRead = UptimeKumaConfig::lastRead();
 
         return [
-            'kuma' => [
+            'kuma' => ConnectorDraft::apply(self::ANCHOR, [
                 // La clé n'est jamais renvoyée, seulement sa présence.
                 'url'           => UptimeKumaConfig::rawUrl(),
                 // Issue #1288 : adresse découpée pour le formulaire, jamais une adresse complète.
@@ -87,7 +88,7 @@ final class UptimeKumaConnectorBlock extends ConfigBlock
                 'last_error'    => $lastRead['error'] !== ''
                     ? UptimeKumaMonitoring::errorMessage($lastRead['error'], $lastRead['page']) : '',
                 'page_path'     => AssetSecurity::menuPath(UptimeKumaMonitoring::getTypeName(2)),
-            ],
+            ]),
         ];
     }
 
@@ -141,6 +142,15 @@ final class UptimeKumaConnectorBlock extends ConfigBlock
             $entity,
             !empty($_POST['uptimekuma_enabled'])
         );
+        $typed = [
+            'url_parts' => ConnectorAddress::partsFromPost($_POST, 'uptimekuma_url'),
+            'pages'     => (string) ($_POST['uptimekuma_status_pages'] ?? ''),
+            'entity'    => $entity,
+            'enabled'   => !empty($_POST['uptimekuma_enabled']),
+        ];
+        if (ConnectorDraft::refused($saved['error'] ?? '', self::ANCHOR, $typed)) {
+            return;
+        }
         if (!$saved['saved']) {
             Session::addMessageAfterRedirect(htmlescape(__(
                 'Not saved: the address must start with https:// (or http:// when internal addresses are allowed), '

@@ -11,8 +11,9 @@ their version in force, without any right on the plugin.
 3. Choose its **Confidentiality**:
    - **Public**: every person logged in to the entity sees it, even without a distribution (IT
      charter, general security policy, health and safety);
-   - **Internal** (default): only the people who received its distribution see it;
-   - **Restricted**: its recipients, its owner and the people who can edit policies.
+   - **Internal** (default): only the people in its audience see it, once the policy has been
+     distributed;
+   - **Restricted**: the people in its audience, its owner and the people who can edit policies.
 4. For a sensitive policy, tick **Log consultations**: each opening is then recorded (who, when,
    which version) in the **Consultation log** tab of the policy. These are personal data: tell the
    readers; the reading page reminds them.
@@ -28,3 +29,13 @@ In "My policies", readers search by code, by name or by a word of the text (case
 ignored) and filter by type. An excerpt shows the passage found. Only the policies meant for them
 are searched: a policy reserved for top management never appears, neither in the results nor in
 the counts.
+
+The audience (groups, profiles and entities of the **Reading acknowledgement** tab) is the current
+one:
+
+- a person who joins the group after the campaign was launched reads the policy and confirms it;
+  they receive the request the next day at the latest, with the same period counted from their
+  arrival;
+- a person who leaves it can no longer open the text or the documents. Their confirmations remain
+  recorded; if they had not confirmed, they are no longer counted in the rate nor reminded;
+- to withdraw access to a policy, simply change its audience.

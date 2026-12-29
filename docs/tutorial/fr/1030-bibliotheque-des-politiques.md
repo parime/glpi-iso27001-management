@@ -11,8 +11,9 @@ qui lui sont destinées, dans leur version en vigueur, sans aucun droit sur le p
 3. Choisissez sa **Confidentialité** :
    - **Publique** : toute personne connectée de l'entité la voit, même sans diffusion (charte,
      politique de sécurité générale, santé et sécurité au travail) ;
-   - **Interne** (par défaut) : seules les personnes qui ont reçu sa diffusion la voient ;
-   - **Restreinte** : ses destinataires, son responsable et les personnes qui peuvent modifier les
+   - **Interne** (par défaut) : seules les personnes de son public la voient, une fois la politique
+     diffusée ;
+   - **Restreinte** : les personnes de son public, son responsable et les personnes qui peuvent modifier les
      politiques.
 4. Pour une politique sensible, cochez **Journaliser les consultations** : chaque ouverture est
    alors notée (qui, quand, quelle version) dans l'onglet **Journal de consultation** de la
@@ -30,3 +31,13 @@ Dans « Mes politiques », les lecteurs cherchent par code, par nom ou par un mo
 tenir compte des majuscules ni des accents) et filtrent par type. Un extrait montre le passage
 trouvé. Seules les politiques qui leur sont destinées sont cherchées : une politique réservée à la
 direction n'apparaît jamais, ni en résultat ni dans les compteurs.
+
+Le public (groupes, profils et entités de l'onglet **Prise de connaissance**) est celui du moment :
+
+- une personne qui entre dans le groupe après le lancement de la campagne lit la politique et la
+  confirme ; elle reçoit la demande le lendemain au plus tard, avec le même délai compté depuis son
+  arrivée ;
+- une personne qui en sort ne peut plus ouvrir ni le texte ni les documents. Ses confirmations
+  restent enregistrées ; si elle n'avait pas confirmé, elle n'est plus comptée dans le taux ni
+  relancée ;
+- pour retirer l'accès à une politique, il suffit donc de modifier son public.

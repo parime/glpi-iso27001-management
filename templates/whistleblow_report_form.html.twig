@@ -29,10 +29,23 @@
          </div>
          <div class="card-actions d-flex flex-wrap gap-1">
             <span class="badge {{ r.status_class }}" id="grc-wb-status"><i class="ti {{ r.status_icon }} me-1"></i>{{ r.status_label }}</span>
+            {% if r.to_moderate %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-filter-exclamation me-1"></i>{{ __('To moderate', 'grcmanager') }}</span>{% endif %}
             {% if r.outcome %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-flag me-1"></i>{{ r.outcome }}</span>{% endif %}
          </div>
       </div>
       <div class="card-body">
+         {% if r.to_moderate %}
+            <div class="alert alert-warning" id="grc-wb-moderate">
+               <i class="ti ti-filter-exclamation me-1"></i>{{ __('This report arrived while the channel was above its hourly limit. Check that it is a genuine report, then handle it like the others.', 'grcmanager') }}
+               {% if can_handle %}
+                  <form method="post" action="{{ action }}" class="mt-2">
+                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+                     <input type="hidden" name="id" value="{{ r.id }}">
+                     <button type="submit" name="moderated" value="1" class="btn btn-outline-primary btn-sm"><i class="ti ti-check me-1"></i>{{ __('Mark as checked', 'grcmanager') }}</button>
+                  </form>
+               {% endif %}
+            </div>
+         {% endif %}
          <div class="row g-3 mb-3">
             <div class="col-md-6">
                <div class="border rounded p-2 h-100">

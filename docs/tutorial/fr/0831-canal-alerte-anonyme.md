@@ -20,7 +20,10 @@ pas ouvert.
 5. Une personne ouvre cette adresse, choisit le sujet, écrit ce qui s'est passé et envoie. Elle
    reçoit un **code de suivi** à noter : il n'est montré qu'une fois et personne ne peut le lui
    redonner.
-6. Les gestionnaires reçoivent un courriel interne qui ne contient qu'un numéro et un lien. Dans
+6. Les gestionnaires reçoivent chaque matin, à partir de 8 h, un courriel interne qui donne seulement le
+   nombre de nouveaux signalements et de nouveaux messages de la veille et un lien vers la liste. Un envoi
+   immédiat laisserait l'heure exacte de chaque signalement dans la file d'envoi de GLPI. La tâche
+   automatique **whistleblowdigest** doit être active (**Configuration > Actions automatiques**). Dans
    **GRC > Organisation du SMSI > Signalements d'alerte**, ils voient les badges des délais :
    **accusé de réception sous 7 jours**, **retour d'information sous 3 mois**.
 7. Sur la fiche, **Accuser réception**, puis **Répondre à l'auteur** (cochez la case quand le
@@ -28,6 +31,19 @@ pas ouvert.
    tout avec son code, sans voir votre nom.
 8. Si le signalement relève de la sécurité, **Créer un incident de sécurité** ou **Créer un risque** :
    relisez le texte et retirez tout détail qui pourrait identifier l'auteur avant de créer.
+
+**En cas d'affluence.** Le canal reste ouvert : au-delà de 60 signalements en une heure, les suivants
+sont acceptés et portent le badge **À modérer** (filtre en tête de la liste, bouton **Marquer comme
+vérifié** sur la fiche) ; le courriel du lendemain le dit une fois. Un envoi n'est refusé qu'au-delà de
+10 signalements par heure depuis la même adresse, ou de 1 000 par heure au total.
+
+**Serveur derrière un mandataire (proxy inverse).** La limite par adresse compte l'adresse que le serveur
+web donne à PHP. Si c'est celle du mandataire, tous les visiteurs partagent la même limite. Réglez la
+vraie adresse dans le serveur web, en ne faisant confiance qu'à votre mandataire : `mod_remoteip` pour
+Apache (`RemoteIPHeader X-Forwarded-For` et `RemoteIPInternalProxy <adresse du mandataire>`),
+`ngx_http_realip_module` pour nginx (`set_real_ip_from <adresse du mandataire>` et
+`real_ip_header X-Forwarded-For`). GRC Manager ne lit jamais cet en-tête lui-même : n'importe quel
+visiteur peut l'écrire.
 
 Chaque consultation et chaque action est inscrite au journal d'audit, au nom du gestionnaire.
 Supprimez un signalement clos dès qu'il n'est plus utile de le garder.
