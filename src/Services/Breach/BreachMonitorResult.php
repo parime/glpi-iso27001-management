@@ -27,6 +27,9 @@ final class BreachMonitorResult
     /** Nouvelles expositions enregistrées. */
     public int $created = 0;
 
+    /** @var array<int, list<int>> Issue #1960 : nouvelles expositions par utilisateur (0 : aucun compte GLPI). */
+    public array $createdByUser = [];
+
     /** Adresses vérifiées (adresse par adresse) ou touchées (recherche par domaine). */
     public int $checked = 0;
 

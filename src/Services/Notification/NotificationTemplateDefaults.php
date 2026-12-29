@@ -452,6 +452,16 @@ final class NotificationTemplateDefaults
                 'Nouvelles expositions à des fuites de données',
                 'Envoyée par la tâche automatique « breachmonitor » (Have I Been Pwned).',
             ],
+            // Issue #1960 : message à la personne concernée, créé désactivé (dernier champ).
+            'breach_person' => [
+                BreachExposure::class, BreachExposure::PERSON_EVENT, 'Data breach: message to the person concerned',
+                '', [NotificationTargetBreachExposure::TARGET_PERSON],
+                'Fuite de données : message à la personne concernée', '',
+                'Disabled by default. Once enabled, each person receives one message for the new exposures found '
+                    . 'by the "breachmonitor" automatic task. Exposures already in the register are sent only with '
+                    . 'the "Notify the user" action.',
+                '', false,
+            ],
             'vulnerability_digest' => [
                 VulnerabilityDigest::class, VulnerabilityDigest::EVENT, 'Asset vulnerability report',
                 'Sent by the "vulnerabilitydigest" automatic task at the frequency chosen in the GRC Manager '
@@ -665,6 +675,7 @@ final class NotificationTemplateDefaults
                 'legacy_comment'              => $row[6],
                 'notification_comment'        => $row[7] ?? '',
                 'legacy_notification_comment' => $row[8] ?? '',
+                'active'                      => $row[9] ?? true,
             ];
         }
 
@@ -1037,6 +1048,9 @@ final class NotificationTemplateDefaults
                         NotificationHtml::link('##breachexposure.url##', $t('Open the register')),
                     ]),
                 ];
+
+            case 'breach_person':
+                return self::breachPerson($t, $line);
 
             case 'vulnerability_digest':
                 $colors = ['#d63939', '#f76707', '#f59f00', '#1a1a2e', '#1a1a2e', '#1a1a2e'];
@@ -1506,6 +1520,65 @@ final class NotificationTemplateDefaults
             'subject'      => $title,
             'content_text' => $text . $line('My trainings', '##training.mytrainingsurl##'),
             'content_html' => NotificationHtml::render($blocks),
+        ];
+    }
+
+    /**
+     * Issue #1960 : message à la personne concernée. Les consignes changent si l'une de ses expositions
+     * contient des mots de passe (##IFbreachexposure.passwords=Yes##, valeur traduite par GLPI).
+     *
+     * @param callable(string): string $t
+     * @return array{subject: string, content_text: string, content_html: string}
+     */
+    private static function breachPerson(callable $t, \Closure $line): array
+    {
+        $tag = 'breachexposure.passwords';
+        $if = ["##IF{$tag}=Yes##", "##ENDIF{$tag}##"];
+        $else = ["##ELSE{$tag}##", "##ENDELSE{$tag}##"];
+        $hello = sprintf($t('Hello %s,'), '##breachexposure.user##');
+        $intro = $t('Your work email address appears in data stolen from one or more external services. This does '
+            . 'not mean that you made a mistake.');
+        // Le fournisseur ne donne pas toujours le site, la date ou les données : ligne retirée si vide.
+        $exposureText = "##exposure.breach##\n";
+        $exposureBlocks = [NotificationHtml::strong('##exposure.breach##')];
+        foreach (['site' => 'Breached site', 'date' => 'Breach date', 'data' => 'Exposed data'] as $key => $label) {
+            $detail = $line($label, "##exposure.{$key}##");
+            $exposureText .= "##IFexposure.{$key}##{$detail}\n##ENDIFexposure.{$key}##";
+            $exposureBlocks[] = NotificationHtml::when("exposure.{$key}", NotificationHtml::lines([$detail]));
+        }
+        $actions = [
+            $t('Passwords are part of the exposed data. What to do now:'),
+            '1. ' . $t('Change your password on each service listed above, typing the address of the site yourself.'),
+            '2. ' . $t('Change it wherever you used the same password or a similar one, starting with your work '
+                . 'account.'),
+            '3. ' . $t('Choose a different password for each account, and turn on multi-factor authentication '
+                . 'wherever it is offered.'),
+        ];
+        $vigilance = [
+            $t('No password is reported in the exposed data. The other information can still be used to make '
+                . 'fraudulent messages and calls look genuine.'),
+        ];
+        $advice = [
+            $t('Be wary of unexpected messages and calls, even from someone who knows accurate details about you.'),
+            $t('Never give a password or a validation code to anyone, including in reply to this message.'),
+            $t('Report anything suspicious to your IT department, without opening links or attachments.'),
+        ];
+
+        return [
+            'subject'      => $if[0] . $t('Passwords to change: your work address appears in a data breach') . $if[1]
+                . $else[0] . $t('Stay alert: your work address appears in a data breach') . $else[1],
+            'content_text' => $hello . "\n\n" . $intro . "\n\n"
+                . "##FOREACHexposures##{$exposureText}\n##ENDFOREACHexposures##"
+                . $if[0] . implode("\n", $actions) . $if[1] . $else[0] . implode("\n", $vigilance) . $else[1]
+                . "\n\n" . implode("\n", $advice),
+            'content_html' => NotificationHtml::render([
+                NotificationHtml::lines([$hello]),
+                NotificationHtml::lines([$intro]),
+                ...NotificationHtml::between('##FOREACHexposures##', '##ENDFOREACHexposures##', $exposureBlocks),
+                ...NotificationHtml::between($if[0], $if[1], [NotificationHtml::lines($actions)]),
+                ...NotificationHtml::between($else[0], $else[1], [NotificationHtml::lines($vigilance)]),
+                NotificationHtml::lines($advice),
+            ]),
         ];
     }
 

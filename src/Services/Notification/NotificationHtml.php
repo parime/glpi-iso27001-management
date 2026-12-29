@@ -134,6 +134,20 @@ final class NotificationHtml
     }
 
     /**
+     * Issue #1960 : blocs placés entre deux balises de GLPI (##FOREACH…##, ##IF…=Yes##, ##ELSE…##).
+     *
+     * @param non-empty-list<array<string, mixed>> $blocks
+     * @return non-empty-list<array<string, mixed>>
+     */
+    public static function between(string $open, string $close, array $blocks): array
+    {
+        $blocks[0]['before'] = $open;
+        $blocks[count($blocks) - 1]['after'] = $close;
+
+        return $blocks;
+    }
+
+    /**
      * Environnement Twig de GLPI avec l'espace de noms @grcmanager : ces modèles sont créés à
      * l'installation, avant l'activation du plugin, quand GLPI n'a pas encore enregistré ses gabarits.
      */
