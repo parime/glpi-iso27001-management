@@ -54,7 +54,7 @@ final class OscalParameterTextTest extends TestCase
             ['id' => 'bare'],
         ]);
 
-        self::assertSame('Every 30 days.', $texts->render('Every ' . self::insert('one') . '.'));
+        self::assertSame('Keep 30 days.', $texts->render('Keep ' . self::insert('one') . '.'));
         self::assertSame('alpha, beta', $texts->render(self::insert('several')));
         self::assertSame('[zeta period]', $texts->render(self::insert('label')));
         self::assertSame('[x | y]', $texts->render(self::insert('single')));
