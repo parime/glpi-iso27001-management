@@ -7,6 +7,33 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.124.0] - 2026-12-30
+
+### Added
+
+- **Référentiel RGS 2.0, téléservices des administrations** (issue #1882). Référentiel général de sécurité du
+  13 juin 2014, facultatif et désactivé par défaut, rangé avec les autres guides de l'ANSSI.
+  - Un registre par système, rattaché à un dossier d'homologation : 35 lignes pour les chapitres 1 à 7, avec état,
+    exclusion justifiée, responsable, échéance, notes et preuves.
+  - Export CSV et PDF, évaluation par référentiel, carte du tableau de bord, lien depuis le dossier
+    d'homologation et exigences reliées affichées sur les mesures de l'Annexe A.
+  - Chaque écran rappelle que la base légale du RGS a été abrogée par la loi n° 2026-1234 du 23 décembre 2026.
+  - Numéros du texte officiel, libellés et correspondances rédigés par ce projet. Le contenu des annexes du RGS
+    n'est pas repris.
+
+### Changed
+
+- **Registre II 901** (issue #1882) : même code que le registre RGS, sans changement à l'écran.
+
+- **Contrôle des droits harmonisé, suite** : onglets, boutons et listes suivent le même contrôle de GLPI.
+
+- **Contrôle des droits harmonisé** : la lecture et la modification des éléments passent partout par le
+  même contrôle de GLPI.
+
+### Fixed
+
+- Les vulnérabilités du parc et la date d’activation des revues périodiques suivent l’horloge de session de GLPI, comme les dates écrites par les connecteurs ; les tests ne dépendent plus de l’heure d’exécution (#1978).
+
 ## [2.123.0] - 2026-12-30
 
 ### Added
