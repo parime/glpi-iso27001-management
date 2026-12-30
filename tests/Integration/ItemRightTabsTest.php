@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 use Appliance;
 use CommonDBTM;
 use Computer;
+use ComputerModel;
 use GlpiPlugin\Grcmanager\AccessReview;
 use GlpiPlugin\Grcmanager\ApplicationSecurity;
 use GlpiPlugin\Grcmanager\ApprovedApplication;
@@ -150,12 +151,12 @@ final class ItemRightTabsTest extends GrcmanagerIntegrationTestCase
 
         [$shown, $html] = self::show($tab, $item);
         $this->assertTrue($shown);
-        $this->assertStringContainsString('<form method="post"', $html);
+        $this->assertStringContainsString('type="submit"', $html);
 
         $_SESSION['glpiactiveprofile'][$itemtype::$rightname] = READ;
         [$shown, $html] = self::show($tab, $item);
         $this->assertTrue($shown);
-        $this->assertStringNotContainsString('<form method="post"', $html);
+        $this->assertStringNotContainsString('type="submit"', $html);
 
         $this->moveToAnotherEntity();
         $this->assertSame([false, ''], self::show($tab, $item));
@@ -168,7 +169,6 @@ final class ItemRightTabsTest extends GrcmanagerIntegrationTestCase
         return [
             'classification'  => [AssetClassification::class, Computer::class],
             'sécurité 360'    => [AssetSecurity360::class, Computer::class],
-            'fin de vie'      => [HardwareModelEol::class, Computer::class],
             'supervision'     => [ZabbixMonitoring::class, Computer::class],
             'application'     => [ApplicationSecurity::class, Appliance::class],
             'approbation'     => [ApprovedApplication::class, Appliance::class],
@@ -200,6 +200,15 @@ final class ItemRightTabsTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'][$itemtype::$rightname] = $rights;
         $this->moveToAnotherEntity();
         $this->assertSame([false, ''], self::show($tab, $item));
+    }
+
+    public function testHardwareModelTabFollowsTheModel(): void
+    {
+        $model = $this->create(ComputerModel::class);
+        $this->assertTrue(self::show(HardwareModelEol::class, $model)[0]);
+
+        $_SESSION['glpiactiveprofile'][ComputerModel::$rightname] = 0;
+        $this->assertSame([false, ''], self::show(HardwareModelEol::class, $model));
     }
 
     public function testSupplierReportsTabFollowsTheSupplier(): void
@@ -236,19 +245,13 @@ final class ItemRightTabsTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(ThreatModel::riskAllowed($riskId));
         $this->assertContains(
             CausalLink::key(Risk::class, $riskId),
-            array_merge(...array_map('array_keys', array_values(self::causalChoices())))
+            array_merge(...array_map('array_keys', array_values(CausalLink::getChoices())))
         );
 
         $_SESSION['glpiactiveprofile'][BusinessProcess::RIGHTNAME] = READ;
         $this->assertFalse($link->prepareInputForAdd($input($processId, $riskId)));
         $_SESSION['glpiactiveprofile'][Risk::RIGHTNAME] = 0;
         $this->assertFalse(ThreatModel::riskAllowed($riskId));
-    }
-
-    /** @return array<string, array<string, string>> */
-    private static function causalChoices(): array
-    {
-        return (new \ReflectionMethod(CausalLink::class, 'choices'))->invoke(null);
     }
 
     public function testRecoveryResourceFollowsItsProcess(): void
@@ -286,7 +289,7 @@ final class ItemRightTabsTest extends GrcmanagerIntegrationTestCase
     {
         $campaign = $this->create(AccessReview::class, ['due_date' => '2030-01-31']);
         [, $html] = self::show(AccessReview::class, $campaign);
-        $this->assertStringContainsString('<form method="post"', $html);
+        $this->assertStringContainsString('type="submit"', $html);
 
         $_SESSION['glpiactiveprofile'][AccessReview::RIGHTNAME] = READ;
         [, $html] = self::show(AccessReview::class, $campaign);
@@ -299,12 +302,12 @@ final class ItemRightTabsTest extends GrcmanagerIntegrationTestCase
         $request = $this->create(DataSubjectRequest::class, ['request_type' => 'access']);
         [$shown, $html] = self::show(DataSubjectExecution::class, $request);
         $this->assertTrue($shown);
-        $this->assertStringContainsString('<form method="post"', $html);
+        $this->assertStringContainsString('type="submit"', $html);
 
         $_SESSION['glpiactiveprofile'][DataSubjectRequest::RIGHTNAME] = READ;
         [$shown, $html] = self::show(DataSubjectExecution::class, $request);
         $this->assertTrue($shown);
-        $this->assertStringNotContainsString('<form method="post"', $html);
+        $this->assertStringNotContainsString('type="submit"', $html);
     }
 
     public function testIndicatorChoicesFollowTheRiskRight(): void
