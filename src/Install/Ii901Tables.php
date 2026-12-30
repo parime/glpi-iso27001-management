@@ -23,7 +23,7 @@ use GlpiPlugin\Grcmanager\Ii901Requirement;
 use Migration;
 
 /**
- * Issue #1882 : registre II 901 (AccreditedRegisterTables), supprimé à la désinstallation.
+ * Issue #1882 : registre II 901 (AccreditedRegisterSchema), supprimé à la désinstallation.
  */
 final class Ii901Tables implements FeatureTables
 {
@@ -32,7 +32,7 @@ final class Ii901Tables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        AccreditedRegisterTables::create(self::SYSTEMS, self::REQUIREMENTS, $keySign, $charset, $collation);
+        AccreditedRegisterSchema::create(self::SYSTEMS, self::REQUIREMENTS, $keySign, $charset, $collation);
     }
 
     public static function migrate(Migration $migration): void

@@ -28,7 +28,7 @@ use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
-use GlpiPlugin\Grcmanager\Install\AccreditedRegisterTables;
+use GlpiPlugin\Grcmanager\Install\AccreditedRegisterSchema;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Accreditation\SystemCatalog;
 use GlpiPlugin\Grcmanager\Services\Accreditation\SystemRules;
@@ -61,7 +61,7 @@ trait AccreditedSystemRegisterTrait
     }
 
     /** Dossier d'homologation du système. */
-    public const SYSTEM_FIELD = AccreditedRegisterTables::SYSTEM_FIELD;
+    public const SYSTEM_FIELD = AccreditedRegisterSchema::SYSTEM_FIELD;
 
     /** Clé du référentiel (FrameworkSelection), qui sert aussi au nom des gabarits et des pages. */
     abstract public static function framework(): string;

@@ -24,7 +24,7 @@ namespace GlpiPlugin\Grcmanager\Install;
  * profil de chaque système suivi (un dossier d'homologation), et une fiche par règle du texte pour
  * chacun. La fiche porte l'entité de son dossier (droits du cœur). Créées si absentes (rejouable).
  */
-final class AccreditedRegisterTables
+final class AccreditedRegisterSchema
 {
     public const SYSTEM_FIELD = 'plugin_grcmanager_accreditations_id';
 

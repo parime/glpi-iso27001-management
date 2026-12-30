@@ -23,7 +23,7 @@ use GlpiPlugin\Grcmanager\RgsRequirement;
 use Migration;
 
 /**
- * Issue #1882 : registre RGS (AccreditedRegisterTables), supprimé à la désinstallation.
+ * Issue #1882 : registre RGS (AccreditedRegisterSchema), supprimé à la désinstallation.
  */
 final class RgsTables implements FeatureTables
 {
@@ -32,7 +32,7 @@ final class RgsTables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        AccreditedRegisterTables::create(self::SYSTEMS, self::REQUIREMENTS, $keySign, $charset, $collation);
+        AccreditedRegisterSchema::create(self::SYSTEMS, self::REQUIREMENTS, $keySign, $charset, $collation);
     }
 
     public static function migrate(Migration $migration): void
