@@ -205,13 +205,13 @@ final class ParkCveExclusionTest extends GrcmanagerIntegrationTestCase
             'cve_id'       => $this->excluded,
             'reason'       => Rules::REASON_BACKPORT,
             'comment'      => 'Fixed by the vendor build installed on every machine.',
-            'review_date'  => date('Y-m-d', strtotime('+30 days')),
+            'review_date'  => $this->today('+30 days'),
         ]);
         $this->assertGreaterThan(0, $created['id']);
         $this->assertSame([$this->kept], $this->listed(ParkVulnerability::getVulnerabilityRows(false, [])));
 
         // Date de réexamen atteinte : l'exclusion n'agit plus, la CVE revient.
-        $DB->update(ParkCveExclusion::TABLE, ['review_date' => date('Y-m-d')], ['id' => $created['id']]);
+        $DB->update(ParkCveExclusion::TABLE, ['review_date' => $this->today()], ['id' => $created['id']]);
         $both = [$this->kept, $this->excluded];
         sort($both);
         $this->assertSame($both, $this->listed(ParkVulnerability::getVulnerabilityRows(false, [])));

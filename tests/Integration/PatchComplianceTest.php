@@ -68,15 +68,15 @@ final class PatchComplianceTest extends GrcmanagerIntegrationTestCase
             'no_agent'     => $computer('no agent'),
             'hidden'       => $computer('hidden', 0, $hidden),
         ];
-        $today = date('Y-m-d');
+        $today = $this->today();
         $this->os('server_late', 'Microsoft Windows Server 2022 Standard');
         $this->os('desktop_ok', 'Microsoft Windows 11 Pro');
         $this->os('linux_ok', 'Debian GNU/Linux 12 (bookworm)');
-        $this->install('server_late', 'KB5031356', date('Y-m-d', strtotime('-40 days')));
-        $this->install('desktop_ok', 'Security Update for Windows (KB5034441)', date('Y-m-d', strtotime('-5 days')));
+        $this->install('server_late', 'KB5031356', $this->today('-40 days'));
+        $this->install('desktop_ok', 'Security Update for Windows (KB5034441)', $this->today('-5 days'));
         $this->install('desktop_ok', 'PhpUnitDemo Editor ' . $suffix, $today);
-        $this->install('linux_ok', 'PhpUnitDemo openssl ' . $suffix, date('Y-m-d', strtotime('-3 days')));
-        $this->install('hidden', 'KB5031357', date('Y-m-d', strtotime('-90 days')));
+        $this->install('linux_ok', 'PhpUnitDemo openssl ' . $suffix, $this->today('-3 days'));
+        $this->install('hidden', 'KB5031357', $this->today('-90 days'));
         global $DB;
         $DB->insert('glpi_plugin_grcmanager_assetclassifications', [
             'itemtype' => \Computer::class, 'items_id' => $this->pc['server_late'], 'availability' => 'high',
