@@ -249,7 +249,7 @@ final class NotificationTemplateDefaults
      *
      * @return array<string, array{itemtype: class-string, event: string, name: string, comment: string,
      *     notification_comment: string, targets: list<int>, legacy_name: string, legacy_comment: string,
-     *     legacy_notification_comment: string}>
+     *     legacy_notification_comment: string, active: bool}>
      */
     public static function definitions(): array
     {

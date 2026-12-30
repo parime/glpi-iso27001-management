@@ -170,7 +170,7 @@ class NotificationTargetBreachExposure extends NotificationTarget
     private function addPersonData(array $exposures): void
     {
         $passwords = false;
-        $this->data['exposures'] = [];
+        $lines = [];
         foreach ($exposures as $row) {
             if ($this->personId() <= 0 || (int) $row['users_id'] !== $this->personId()) {
                 continue;
@@ -178,7 +178,7 @@ class NotificationTargetBreachExposure extends NotificationTarget
             $classes = BreachExposure::dataClasses((string) $row['data_classes']);
             $exposed = BreachRules::exposesPasswords($classes);
             $passwords = $passwords || $exposed;
-            $this->data['exposures'][] = [
+            $lines[] = [
                 '##exposure.breach##'    => (string) ($row['breach_title'] ?: $row['breach_name']),
                 '##exposure.site##'      => (string) $row['breach_domain'],
                 '##exposure.date##'      => empty($row['breach_date']) ? '' : (string) Html::convDate(
@@ -188,10 +188,14 @@ class NotificationTargetBreachExposure extends NotificationTarget
                 '##exposure.passwords##' => (string) Dropdown::getYesNo($exposed ? 1 : 0),
             ];
         }
+        // Une ligne par exposition pour la boucle ##FOREACHexposures## de GLPI, qui accepte une liste de
+        // tableaux ici, contrairement au type déclaré de la propriété.
+        // @phpstan-ignore assign.propertyType
+        $this->data['exposures'] = $lines;
         $user = new User();
         $this->data['##breachexposure.user##'] = $user->getFromDB($this->personId())
             ? (string) $user->getFriendlyName() : '';
-        $this->data['##breachexposure.count##'] = (string) count($this->data['exposures']);
+        $this->data['##breachexposure.count##'] = (string) count($lines);
         $this->data['##breachexposure.passwords##'] = (string) Dropdown::getYesNo($passwords ? 1 : 0);
         $this->data['##breachexposure.subject##'] = $passwords
             ? __('Passwords to change: your work address appears in a data breach', 'grcmanager')
