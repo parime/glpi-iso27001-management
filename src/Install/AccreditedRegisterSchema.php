@@ -39,11 +39,11 @@ final class AccreditedRegisterSchema
 
         $columns = [
             $systems      => "`profile` varchar(16) NOT NULL DEFAULT ''
-                    COMMENT 'Profil du systeme ; vide : suivi arrete',
+                    COMMENT 'restricted, sensitive, state_dr ; vide : suivi arrete',
                 UNIQUE KEY `accreditation` (`plugin_grcmanager_accreditations_id`)",
             $requirements => "`entities_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Celle du dossier',
                 `is_recursive` tinyint NOT NULL DEFAULT 0,
-                `code` varchar(32) NOT NULL DEFAULT '' COMMENT 'Article ou regle, ex. EXP-CONFIG, 2.4',
+                `code` varchar(32) NOT NULL DEFAULT '' COMMENT 'Article ou regle, ex. EXP-CONFIG',
                 `applicability` varchar(16) NOT NULL DEFAULT 'yes' COMMENT 'yes, partial, no',
                 `justification` text,
                 `implementation_status` varchar(16) NOT NULL DEFAULT 'not_started'
