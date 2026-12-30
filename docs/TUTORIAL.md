@@ -7745,6 +7745,34 @@ Les chapitres 1 à 6 posent des règles, le chapitre 7 des recommandations. Les 
 cryptographie, audit) sont citées, mais leur contenu n'est pas repris. Le taux affiché ne vaut ni conformité ni
 homologation : la décision revient à l'autorité d'homologation, dans son dossier.
 
+### Étape 247 : Voir le coût cloud d'un fournisseur et d'un processus métier
+
+Avec le plugin **FinOps** actif sur le même GLPI, GRC Manager montre ce que coûtent vos hébergeurs. Cela aide à
+évaluer la dépendance à un fournisseur (mesures A.5.19, A.5.22 et A.5.23) et à classer les priorités de
+continuité. Il faut une version de FinOps qui fournit son API de lecture des coûts, et le droit de lecture de
+FinOps dans votre profil.
+
+1. Dans **Gestion > FinOps > Coûts > Dépendance aux fournisseurs**, reliez chaque fournisseur cloud à son
+   fournisseur GLPI, par exemple « cloud-demo » à « Hébergeur Exemple (fictif) ».
+2. Dans FinOps, page **Ressources**, rattachez les ressources facturées à vos ordinateurs, applications ou
+   matériels réseau.
+3. Ouvrez la fiche du fournisseur, onglet **Sécurité** : le cadre **Coûts cloud (FinOps)** donne le coût des
+   12 derniers mois terminés et sa part dans la dépense importée.
+4. Ouvrez un processus métier, onglet **Dépendances** : le même cadre, sous le tableau, donne le coût des éléments
+   liés par fournisseur cloud, puis avec les dépendances indirectes.
+5. **Ouvrir dans FinOps** mène au détail.
+
+Exemple fictif : le processus « Facturation » dépend de deux serveurs, qui coûtent 1 200 EUR et 300 EUR. Le cadre
+affiche 1 500 EUR.
+
+À savoir :
+
+- chaque monnaie a son montant : rien n'est converti ni additionné ;
+- un élément partagé compte en entier dans chaque processus : n'additionnez pas les processus ;
+- si des mois n'ont aucun coût importé, le cadre dit combien de mois en ont un ;
+- le cadre n'apparaît pas sans coût, sans FinOps ou sans le droit de le lire. Les montants ne sont pas copiés dans
+  GRC Manager, et la criticité n'est jamais modifiée.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -15125,3 +15153,29 @@ justification "No electronic time-stamping in this online service".
 Chapters 1 to 6 set rules, chapter 7 gives recommendations. The annexes of the RGS (certificates, cryptography,
 audit) are quoted, but their content is not included. The rate shown is neither proof of compliance nor
 accreditation: the decision belongs to the accreditation authority, in its dossier.
+
+### Step 247: See the cloud cost of a supplier and of a business process
+
+With the **FinOps** plugin active on the same GLPI, GRC Manager shows what your hosting providers cost. This helps to
+assess the dependency on a supplier (controls A.5.19, A.5.22 and A.5.23) and to rank continuity priorities. You need a
+version of FinOps that provides its cost reading API, and the FinOps read right in your profile.
+
+1. In **Management > FinOps > Costs > Provider dependency**, link each cloud provider to its GLPI supplier, for
+   example "cloud-demo" to "Example Hosting (fictitious)".
+2. In FinOps, **Resources** page, attach the billed resources to your computers, appliances or network equipment.
+3. Open the supplier, **Security** tab: the **Cloud costs (FinOps)** box gives the cost of the last 12 complete months
+   and its share of the imported spending.
+4. Open a business process, **Dependencies** tab: the same box, below the table, gives the cost of the linked items per
+   cloud provider, then with the indirect dependencies.
+5. **Open in FinOps** leads to the details.
+
+Fictitious example: the "Invoicing" process depends on two servers, which cost 1,200 EUR and 300 EUR. The box shows
+1,500 EUR.
+
+Good to know:
+
+- each currency has its own amount: nothing is converted nor added together;
+- a shared item counts in full in each process: do not add the processes together;
+- if some months have no imported cost, the box says how many months have one;
+- the box does not appear without any cost, without FinOps or without the right to read it. The amounts are not copied
+  into GRC Manager, and the criticality is never changed.
