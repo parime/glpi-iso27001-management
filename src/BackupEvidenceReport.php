@@ -107,7 +107,7 @@ final class BackupEvidenceReport
         $criteria = getEntitiesRestrictCriteria(BusinessProcess::getTable(), '', '', true);
         foreach ((new BusinessProcess())->find($criteria, ['name ASC', 'id ASC']) as $row) {
             $process = new BusinessProcess();
-            if ($process->getFromDB((int) $row['id']) && $process->canViewItem()) {
+            if ($process->getFromDB((int) $row['id']) && $process->can($process->getID(), READ)) {
                 $processes[] = $process;
             }
         }

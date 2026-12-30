@@ -343,7 +343,7 @@ class OperatingProcedure extends CommonGLPI
             if (!$article->getFromDB((int) $link['knowbaseitems_id'])) {
                 continue;
             }
-            if (!$article->canViewItem()) {
+            if (!$article->can($article->getID(), READ)) {
                 $hidden++;
                 continue;
             }

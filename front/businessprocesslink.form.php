@@ -33,7 +33,7 @@ if (isset($_POST['add'])) {
     $upstreamId = (int) ($_POST[\GlpiPlugin\Grcmanager\BusinessProcessLink::UPSTREAM_FIELD] ?? 0);
     // Processus amont illisible (autre entité) : introuvable pour la personne.
     $upstream = new \GlpiPlugin\Grcmanager\BusinessProcess();
-    if ($upstreamId > 0 && (!$upstream->getFromDB($upstreamId) || !$upstream->canViewItem())) {
+    if ($upstreamId > 0 && (!$upstream->getFromDB($upstreamId) || !$upstream->can($upstream->getID(), READ))) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
     $link->add([

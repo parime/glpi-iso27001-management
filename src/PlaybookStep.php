@@ -83,7 +83,7 @@ class PlaybookStep extends PlaybookStepBase
             'groups'    => PlaybookRules::byPhase($steps),
             'phases'    => Playbook::getPhaseLabels(),
             'next_rank' => $steps === [] ? 10 : ((int) max(array_column($steps, 'rank')) + 10),
-            'can_edit'  => $item->canUpdateItem(),
+            'can_edit'  => $item->can($item->getID(), UPDATE),
             'form_url'  => self::getFormURL(),
         ]);
 

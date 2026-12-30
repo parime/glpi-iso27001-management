@@ -116,7 +116,7 @@ final class ServiceCustomerScope
     {
         $item = $id > 0 && $itemtype::canView() ? getItemForItemtype($itemtype) : false;
 
-        return $item instanceof CommonDBTM && $item->getFromDB($id) && $item->canViewItem() ? $item : null;
+        return $item instanceof CommonDBTM && $item->getFromDB($id) && $item->can($item->getID(), READ) ? $item : null;
     }
 
     /**

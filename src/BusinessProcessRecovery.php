@@ -536,7 +536,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         $process = new BusinessProcess();
         $criteria = getEntitiesRestrictCriteria(BusinessProcess::getTable(), '', '', true);
         foreach ((new BusinessProcess())->find($criteria, ['name ASC'], 1000) as $row) {
-            if (!$process->getFromDB((int) $row['id']) || !$process->canViewItem()) {
+            if (!$process->getFromDB((int) $row['id']) || !$process->can($process->getID(), READ)) {
                 continue;
             }
             $tests = self::getForProcess($process);
@@ -580,7 +580,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         foreach ((new self())->find([self::EXERCISE_FIELD => (int) $exercise->getID()], ['id ASC']) as $row) {
             if (
                 !$process->getFromDB((int) $row['plugin_grcmanager_businessprocesses_id'])
-                || !$process->canViewItem()
+                || !$process->can($process->getID(), READ)
             ) {
                 $hidden++;
                 continue;
@@ -639,7 +639,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         ) {
             if (
                 !$process->getFromDB((int) $row['plugin_grcmanager_businessprocesses_id'])
-                || !$process->canViewItem()
+                || !$process->can($process->getID(), READ)
             ) {
                 continue;
             }
@@ -760,7 +760,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         $process = new BusinessProcess();
         if (
             !$process->getFromDB((int) ($input['plugin_grcmanager_businessprocesses_id'] ?? 0))
-            || !$process->canUpdateItem()
+            || !$process->can($process->getID(), UPDATE)
         ) {
             return false;
         }
@@ -843,7 +843,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
     {
         $process = $this->getProcess();
 
-        return $process !== null && (bool) BusinessProcess::canUpdate() && $process->canUpdateItem();
+        return $process !== null && (bool) BusinessProcess::canUpdate() && $process->can($process->getID(), UPDATE);
     }
 
     public function post_addItem()

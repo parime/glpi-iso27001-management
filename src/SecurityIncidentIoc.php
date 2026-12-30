@@ -157,7 +157,7 @@ class SecurityIncidentIoc extends SecurityIncidentIocBase
             $id = (int) $row['id'];
             if (!isset($visible[$id])) {
                 $incident = new PluginGrcmanagerSecurityIncident();
-                $visible[$id] = $incident->getFromDB($id) && $incident->canViewItem();
+                $visible[$id] = $incident->getFromDB($id) && $incident->can($incident->getID(), READ);
             }
             if ($visible[$id]) {
                 $found[(string) $row['ioc_hash']][] = [
@@ -207,7 +207,7 @@ class SecurityIncidentIoc extends SecurityIncidentIocBase
             'counts'   => $counts,
             'links'    => $links,
             'seen'     => self::findInOtherIncidents((int) $item->getID(), array_column($iocs, 'ioc_hash')),
-            'can_edit' => $item->canUpdateItem(),
+            'can_edit' => $item->can($item->getID(), UPDATE),
             'form_url' => self::getFormURL(),
         ]);
 
@@ -250,7 +250,7 @@ class SecurityIncidentIoc extends SecurityIncidentIocBase
         $incident = new PluginGrcmanagerSecurityIncident();
 
         return $incident->getFromDB((int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0))
-            && $incident->canViewItem();
+            && $incident->can($incident->getID(), READ);
     }
 
     public function canCreateItem(): bool

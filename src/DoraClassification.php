@@ -459,7 +459,7 @@ class DoraClassification extends DoraClassificationBase
     {
         if (
             !$item instanceof PluginGrcmanagerSecurityIncident || $item->isNewItem()
-            || !DoraClassificationConfig::isEnabled() || !$item->canViewItem()
+            || !DoraClassificationConfig::isEnabled() || !$item->can($item->getID(), READ)
         ) {
             return '';
         }
@@ -499,7 +499,7 @@ class DoraClassification extends DoraClassificationBase
             'reasons'      => DoraClassificationForm::reasonLabels(),
             'criteria'     => DoraClassificationForm::criteriaLabels(),
             'conditions'   => DoraClassificationForm::conditionLabels(),
-            'can_edit'     => $item->canUpdateItem(),
+            'can_edit'     => $item->can($item->getID(), UPDATE),
             'form_url'     => self::getFormURL(),
             'source'       => DoraClassificationForm::SOURCE_URL,
             'now'          => date('Y-m-d\TH:i'),

@@ -130,7 +130,7 @@ class ContinuityPlanTesting extends CommonGLPI
             return null;
         }
         $item = new Nonconformity();
-        if (!$item->getFromDB($itemsId) || !$item->canViewItem()) {
+        if (!$item->getFromDB($itemsId) || !$item->can($item->getID(), READ)) {
             return null;
         }
 
@@ -295,7 +295,7 @@ class ContinuityPlanTesting extends CommonGLPI
 
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!$item instanceof ContinuityPlan || $item->isNewItem() || !$item->canViewItem()) {
+        if (!$item instanceof ContinuityPlan || $item->isNewItem() || !$item->can($item->getID(), READ)) {
             return false;
         }
         $planId = (int) $item->getID();

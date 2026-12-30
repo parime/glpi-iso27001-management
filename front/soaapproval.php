@@ -51,7 +51,7 @@ if (isset($_GET['pdf'])) {
         !$allowed
         || !$version->getFromDB($versionId)
         // Issue #536 : un lecteur ne lit que les versions des SoA de ses entités.
-        || ($canRead && !$version->canViewItem() && !in_array(
+        || ($canRead && !$version->can($version->getID(), READ) && !in_array(
             $versionId,
             array_map('intval', array_column($myPending, 'id')),
             true

@@ -604,7 +604,7 @@ class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
                 $rows
             ),
             'active'           => (bool) $item->fields['is_active'],
-            'can_add'          => $item->canUpdateItem() && IsmsCommunication::canUpdate(),
+            'can_add'          => $item->can($item->getID(), UPDATE) && IsmsCommunication::canUpdate(),
             'action'           => self::getFormURL(),
             'today'            => $today,
         ]);

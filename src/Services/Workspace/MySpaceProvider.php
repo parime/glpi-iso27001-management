@@ -425,7 +425,7 @@ final class MySpaceProvider
         $list = [];
         foreach (self::rows(Evidence::class, ['users_id' => $usersId, ['NOT' => ['valid_until' => null]]]) as $row) {
             $evidence = new Evidence();
-            if (!$evidence->getFromDB((int) $row['id']) || !$evidence->canViewItem()) {
+            if (!$evidence->getFromDB((int) $row['id']) || !$evidence->can($evidence->getID(), READ)) {
                 continue;
             }
             $parent = $evidence->getParent();
@@ -1343,7 +1343,7 @@ final class MySpaceProvider
         foreach (\PluginGrcmanagerSecurityIncident::regulatoryFieldsList($rows) as $row) {
             $id = (int) $row['id'];
             // Issue #371 : groupe sécurité et observateurs, comme à l'ouverture de l'incident.
-            if (!$incident->getFromDB($id) || !$incident->canViewItem()) {
+            if (!$incident->getFromDB($id) || !$incident->can($incident->getID(), READ)) {
                 continue;
             }
             foreach (RegulatoryDeadlines::banners($row) as $deadline) {

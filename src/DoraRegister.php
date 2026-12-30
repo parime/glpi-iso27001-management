@@ -899,7 +899,8 @@ class DoraRegister extends CommonGLPI
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
-            !$item instanceof CommonDBTM || $item->isNewItem() || !self::isAvailable() || !$item->canViewItem()
+            !$item instanceof CommonDBTM || $item->isNewItem() || !self::isAvailable()
+            || !$item->can($item->getID(), READ)
             || self::tabFor($item) !== (int) $tabnum
         ) {
             return false;

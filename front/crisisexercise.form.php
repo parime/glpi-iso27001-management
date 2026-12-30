@@ -26,7 +26,7 @@ Session::checkRightsOr(
 
 if (isset($_POST['activate'])) {
     $incident = new PluginGrcmanagerSecurityIncident();
-    if (!$incident->getFromDB((int) ($_POST['incident'] ?? 0)) || !$incident->canViewItem()) {
+    if (!$incident->getFromDB((int) ($_POST['incident'] ?? 0)) || !$incident->can($incident->getID(), READ)) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
     if (!$incident->canUpdateItem()) {

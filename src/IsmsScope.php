@@ -295,6 +295,7 @@ class IsmsScope extends CommonDBTM
         // reste, droit de lecture du type puis entité, sans can() : sous GLPI 12 il refuse les groupes
         // tant que le mot de passe n'a pas été ressaisi.
         $readable = $object instanceof Entity
+            // nosemgrep: glpi-item-right-without-can
             ? $object->canViewItem()
             : FormPreset::readableId($itemtype, $itemsId) > 0;
         if (!$readable) {

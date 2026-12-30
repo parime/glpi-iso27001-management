@@ -64,7 +64,7 @@ if (isset($_POST['add'])) {
     // $itemtype est borné par la liste blanche des actifs liables juste avant l'instanciation.
     // nosemgrep: php.lang.security.injection.tainted-object-instantiation.tainted-object-instantiation
     $item = new $itemtype();
-    if (!$item->getFromDB((int) ($_POST['items_id'] ?? 0)) || !$item->canViewItem()) {
+    if (!$item->getFromDB((int) ($_POST['items_id'] ?? 0)) || !$item->can($item->getID(), READ)) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
     $riskId = \GlpiPlugin\Grcmanager\BusinessProcessRisk::createRecoveryRisk($process, $item, $issues);

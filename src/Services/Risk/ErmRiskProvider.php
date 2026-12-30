@@ -87,7 +87,7 @@ final class ErmRiskProvider
             $rows = [];
             foreach ($item->find(['entities_id' => $perimeter, 'is_deleted' => 0]) as $row) {
                 $item->fields = $row;
-                if ($item->canViewItem()) {
+                if ($item->can($item->getID(), READ)) {
                     $rows[] = array_intersect_key($row, $keep);
                 }
             }

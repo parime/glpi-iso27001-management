@@ -105,7 +105,7 @@ final class EnergyNormalisation extends CommonGLPI
         return $item instanceof EnergyIndicator
             && !$item->isNewItem()
             && EnergyIndicator::canView()
-            && (bool) $item->canViewItem();
+            && (bool) $item->can($item->getID(), READ);
     }
 
     /** @return string */

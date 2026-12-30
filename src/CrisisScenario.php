@@ -298,7 +298,7 @@ class CrisisScenario extends CrisisScenarioBase
         }
         $process = new BusinessProcess();
         foreach ($current as $processId => $linkId) {
-            if (!in_array($processId, $wanted, true) && $process->getFromDB($processId) && $process->canViewItem()) {
+            if (!in_array($processId, $wanted, true) && $processId > 0 && $process->can($processId, READ)) {
                 $DB->delete(CrisisScenarioTables::PROCESSES, ['id' => $linkId]);
             }
         }
@@ -330,7 +330,7 @@ class CrisisScenario extends CrisisScenarioBase
     public function processAllowed(int $processId): bool
     {
         $process = new BusinessProcess();
-        if ($processId <= 0 || !$process->getFromDB($processId) || !$process->canViewItem()) {
+        if ($processId <= 0 || !$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
             return false;
         }
         $scenarioEntity = (int) ($this->fields['entities_id'] ?? 0);
@@ -381,7 +381,7 @@ class CrisisScenario extends CrisisScenarioBase
         ));
         foreach ($links as $link) {
             $processId = (int) $link['plugin_grcmanager_businessprocesses_id'];
-            if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (!$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
                 continue;
             }
             $rto = (int) $process->fields['rto_hours'];
@@ -871,7 +871,7 @@ class CrisisScenario extends CrisisScenarioBase
                 'WHERE' => ['plugin_grcmanager_businessprocesses_id' => (int) $process->getID()],
             ]) as $link
         ) {
-            if (!$scenario->getFromDB((int) $link[self::FK]) || !$scenario->canViewItem()) {
+            if (!$scenario->getFromDB((int) $link[self::FK]) || !$scenario->can($scenario->getID(), READ)) {
                 continue;
             }
             $scenarios[] = [

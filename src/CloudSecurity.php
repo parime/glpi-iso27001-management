@@ -973,7 +973,7 @@ class CloudSecurity extends CommonGLPI
             ]);
         } else {
             $risk = new Risk();
-            if ($riskId <= 0 || !$risk->getFromDB($riskId) || !$risk->canUpdateItem()) {
+            if ($riskId <= 0 || !$risk->getFromDB($riskId) || !$risk->can($risk->getID(), UPDATE)) {
                 return 0;
             }
             $item = new RiskTreatmentAction();

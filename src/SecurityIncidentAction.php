@@ -152,7 +152,7 @@ class SecurityIncidentAction extends SecurityIncidentActionBase
 
         $template = '@grcmanager/tabs/action_log.html.twig';
         TemplateRenderer::getInstance()->display($template, self::viewData($item) + [
-            'can_edit' => $item->canUpdateItem(),
+            'can_edit' => $item->can($item->getID(), UPDATE),
             'form_url' => self::getFormURL(),
             'pdf_url'  => self::getFormURL() . '?pdf=' . (int) $item->getID(),
             'now'      => date('Y-m-d\TH:i', strtotime($_SESSION['glpi_currenttime'] ?? 'now') ?: time()),
@@ -264,7 +264,7 @@ class SecurityIncidentAction extends SecurityIncidentActionBase
         $incident = new PluginGrcmanagerSecurityIncident();
 
         return $incident->getFromDB((int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0))
-            && $incident->canViewItem();
+            && $incident->can($incident->getID(), READ);
     }
 
     public function canCreateItem(): bool

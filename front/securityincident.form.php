@@ -94,7 +94,10 @@ if (isset($_POST['add'])) {
 } else {
     // Issue #371 : tentative d'ouvrir un incident non visible, tracée dans le journal d'audit.
     $requestedId = (int) ($_REQUEST['id'] ?? 0);
-    if ($requestedId > 0 && $securityIncident->getFromDB($requestedId) && !$securityIncident->canViewItem()) {
+    if (
+        $requestedId > 0 && $securityIncident->getFromDB($requestedId)
+        && !$securityIncident->can($requestedId, READ)
+    ) {
         \GlpiPlugin\Grcmanager\AuditLog::record(
             'access_denied',
             PluginGrcmanagerSecurityIncident::class,

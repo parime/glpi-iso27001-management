@@ -216,7 +216,7 @@ class ControlTest extends ControlTestBase
         $control = new Control();
 
         return $control->getFromDB((int) ($this->fields['plugin_grcmanager_controls_id'] ?? 0))
-            && $control->canViewItem();
+            && $control->can($control->getID(), READ);
     }
 
     public function canCreateItem(): bool

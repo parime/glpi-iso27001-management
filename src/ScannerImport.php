@@ -499,7 +499,7 @@ class ScannerImport extends CommonGLPI
             }
             $computer = new Computer();
             $visible = $computer->getFromDB($id) && ($scope === null
-                ? $computer->canViewItem()
+                ? $computer->can($computer->getID(), READ)
                 : (int) $computer->fields['is_deleted'] === 0
                     && in_array((int) $computer->fields['entities_id'], $scope, true));
             if ($visible) {
@@ -840,7 +840,10 @@ class ScannerImport extends CommonGLPI
         global $DB;
 
         $computer = new Computer();
-        if (!self::canManage() || $host === '' || !$computer->getFromDB($computerId) || !$computer->canViewItem()) {
+        if (
+            !self::canManage() || $host === '' || !$computer->getFromDB($computerId)
+            || !$computer->can($computerId, READ)
+        ) {
             return false;
         }
         $ids = array_column(self::findings(['host' => $host, 'computers_id' => 0], null, Reports::MAX_FINDINGS), 'id');
@@ -908,7 +911,7 @@ class ScannerImport extends CommonGLPI
         $computer = new Computer();
         if (
             $finding['computers_id'] > 0
-            && (!$computer->getFromDB($finding['computers_id']) || !$computer->canViewItem())
+            && (!$computer->getFromDB($finding['computers_id']) || !$computer->can($computer->getID(), READ))
         ) {
             return 0;
         }
@@ -978,7 +981,7 @@ class ScannerImport extends CommonGLPI
         $computerName = '';
         if ($computerId > 0) {
             $computer = new Computer();
-            if ($computer->getFromDB($computerId) && $computer->canViewItem()) {
+            if ($computer->getFromDB($computerId) && $computer->can($computer->getID(), READ)) {
                 $where['computers_id'] = $computerId;
                 $computerName = (string) $computer->fields['name'];
             } else {
