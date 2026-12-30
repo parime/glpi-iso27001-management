@@ -81,7 +81,7 @@ class SupplierCriticality extends CommonGLPI
     {
         return self::canView()
             && (bool) Supplier::canView()
-            && (bool) $supplier->canViewItem()
+            && (bool) $supplier->can($supplier->getID(), READ)
             && (bool) Session::haveAccessToEntity((int) ($supplier->fields['entities_id'] ?? -1));
     }
 

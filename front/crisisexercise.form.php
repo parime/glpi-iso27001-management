@@ -29,7 +29,7 @@ if (isset($_POST['activate'])) {
     if (!$incident->getFromDB((int) ($_POST['incident'] ?? 0)) || !$incident->can($incident->getID(), READ)) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
-    if (!$incident->canUpdateItem()) {
+    if (!$incident->can($incident->getID(), UPDATE)) {
         throw new \Glpi\Exception\Http\AccessDeniedHttpException();
     }
     $cellId = \GlpiPlugin\Grcmanager\CrisisExercise::activate($incident, (string) ($_POST['scenario'] ?? ''));
@@ -47,12 +47,12 @@ if (isset($_POST['activate'])) {
 $exercise = new \GlpiPlugin\Grcmanager\CrisisExercise();
 $id = (int) ($_POST['id'] ?? $_GET['id'] ?? 0);
 $incident = $exercise->getFromDB($id) ? $exercise->getIncident() : null;
-if ($incident === null || !$incident->canViewItem()) {
+if ($incident === null || !$incident->can($incident->getID(), READ)) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
 
 if (isset($_POST['step_done']) || isset($_POST['finish']) || isset($_POST['restored'])) {
-    if (!$incident->canUpdateItem()) {
+    if (!$incident->can($incident->getID(), UPDATE)) {
         throw new \Glpi\Exception\Http\AccessDeniedHttpException();
     }
     if (isset($_POST['finish']) && \GlpiPlugin\Grcmanager\CrisisExerciseReview::isValidated($exercise)) {
@@ -82,7 +82,7 @@ $review = \GlpiPlugin\Grcmanager\CrisisExerciseReview::class;
 $reviewActions = ['add_objective', 'evaluate_objective', 'delete_objective', 'add_finding', 'delete_finding',
     'create_action'];
 if (array_intersect($reviewActions, array_keys($_POST)) !== []) {
-    if (!$incident->canUpdateItem()) {
+    if (!$incident->can($incident->getID(), UPDATE)) {
         throw new \Glpi\Exception\Http\AccessDeniedHttpException();
     }
     $anchor = '#grc-crisis-findings';
@@ -160,7 +160,7 @@ if (isset($_POST['validate_review']) || isset($_POST['reopen_review'])) {
 }
 // Issue #733 : type d'exercice, modifiable tant que le bilan n'est pas validé.
 if (isset($_POST['set_exercise_type'])) {
-    if (!$incident->canUpdateItem()) {
+    if (!$incident->can($incident->getID(), UPDATE)) {
         throw new \Glpi\Exception\Http\AccessDeniedHttpException();
     }
     if (!$exercise->setExerciseType($_POST['exercise_type'] ?? '')) {
@@ -206,13 +206,13 @@ TemplateRenderer::getInstance()->display('@grcmanager/crisis_room.html.twig', $d
     // Issue #732 : bilan après exercice.
     'outcomes'            => $review::getOutcomes(),
     'severities'          => \GlpiPlugin\Grcmanager\Nonconformity::getSeverities(),
-    'action_types'        => $incident->canUpdateItem() ? $review::getActionTypes() : [],
-    'risk_choices'        => $incident->canUpdateItem() ? $review::riskChoices() : [],
+    'action_types'        => $incident->can($incident->getID(), UPDATE) ? $review::getActionTypes() : [],
+    'risk_choices'        => $incident->can($incident->getID(), UPDATE) ? $review::riskChoices() : [],
     'can_validate'        => $review::canValidate(),
     // Issue #1897 : alertes de crise lancées depuis cette salle.
     'crisis_alerts'       => \GlpiPlugin\Grcmanager\CrisisAlert::panel($exercise),
     'user_entity'         => (int) $exercise->fields['entities_id'],
-    'can_act'     => $incident->canUpdateItem(),
+    'can_act'     => $incident->can($incident->getID(), UPDATE),
     'can_journal' => $incident->canAddFollowups(),
     'action'      => \GlpiPlugin\Grcmanager\CrisisExercise::getFormURL(),
     'list_url'    => \GlpiPlugin\Grcmanager\CrisisExercise::getSearchURL(),

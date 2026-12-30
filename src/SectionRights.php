@@ -353,7 +353,7 @@ final class SectionRights
             return false;
         }
 
-        return $item === null || $item->canViewItem();
+        return $item === null || (!$item->isNewItem() && $item->can($item->getID(), READ));
     }
 
     /**

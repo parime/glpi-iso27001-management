@@ -67,7 +67,7 @@ class CrisisScenarioReadiness extends CommonGLPI
             !$item instanceof CrisisScenario
             || $item->isNewItem()
             || !CrisisScenario::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }

@@ -902,7 +902,10 @@ class CodeSecurity extends CommonGLPI
      */
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!$item instanceof Appliance || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof Appliance || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         $id = (int) $item->getID();

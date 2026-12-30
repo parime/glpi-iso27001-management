@@ -692,12 +692,11 @@ class Accreditation extends AccreditationBase
 
     /**
      * Issue #1552 : un élément d'une autre rubrique (risque, mesure, dérogation, étude, application...)
-     * n'entre dans le dossier qu'avec le droit de lecture de sa rubrique ET son entité : canViewItem()
-     * seul ne vérifie que l'entité.
+     * n'entre dans le dossier qu'avec le droit de lecture de sa rubrique ET son entité : can().
      */
     private static function canRead(CommonDBTM $item): bool
     {
-        return (bool) $item::canView() && $item->canViewItem();
+        return (bool) $item::canView() && $item->can($item->getID(), READ);
     }
 
     /**
@@ -1326,7 +1325,7 @@ class Accreditation extends AccreditationBase
     {
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !self::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }

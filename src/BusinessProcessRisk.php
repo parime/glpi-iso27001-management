@@ -217,11 +217,11 @@ class BusinessProcessRisk extends BusinessProcessRiskBase
         $processId = (int) ($input['plugin_grcmanager_businessprocesses_id'] ?? 0);
         $riskId = (int) ($input['plugin_grcmanager_risks_id'] ?? 0);
         $process = new BusinessProcess();
-        if (!$process->getFromDB($processId) || !$process->canUpdateItem() || !Risk::canView()) {
+        if (!$process->getFromDB($processId) || !$process->can($process->getID(), UPDATE) || !Risk::canView()) {
             return false;
         }
         $risk = new Risk();
-        if ($riskId <= 0 || !$risk->getFromDB($riskId) || !$risk->canViewItem()) {
+        if ($riskId <= 0 || !$risk->getFromDB($riskId) || !$risk->can($risk->getID(), READ)) {
             Session::addMessageAfterRedirect(htmlescape(__('Choose a risk to link.', 'grcmanager')), false, ERROR);
 
             return false;

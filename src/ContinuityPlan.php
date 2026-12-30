@@ -643,7 +643,10 @@ class ContinuityPlan extends ContinuityPlanBase
         $processes = [];
         $process = new BusinessProcess();
         foreach ($this->linkedIds()[BusinessProcess::class] ?? [] as $processId) {
-            if (!BusinessProcess::canView() || !$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (
+                !BusinessProcess::canView() || !$process->getFromDB($processId)
+                || !$process->can($process->getID(), READ)
+            ) {
                 continue;
             }
             $rto = (int) $process->fields['rto_hours'];
@@ -1056,7 +1059,10 @@ class ContinuityPlan extends ContinuityPlanBase
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
-        if (!$item instanceof BusinessProcess || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof BusinessProcess || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_process_continuity_plans.html.twig', [

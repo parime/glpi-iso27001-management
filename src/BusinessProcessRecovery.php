@@ -311,7 +311,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         }
         $incident = $exercise->getIncident();
 
-        return $incident !== null && $incident->canViewItem() ? $exercise : null;
+        return $incident !== null && $incident->can($incident->getID(), READ) ? $exercise : null;
     }
 
     /**
@@ -373,7 +373,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         $process = new BusinessProcess();
         $criteria = getEntitiesRestrictCriteria(BusinessProcess::getTable(), '', '', true);
         foreach ($process->find($criteria, ['name ASC'], 500) as $row) {
-            if ($process->getFromDB((int) $row['id']) && $process->canUpdateItem()) {
+            if ($process->getFromDB((int) $row['id']) && $process->can($process->getID(), UPDATE)) {
                 $choices[(int) $row['id']] = (string) $row['name'];
             }
         }
@@ -682,12 +682,12 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof BusinessProcess || $item->isNewItem() || !BusinessProcess::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
-        // Droit de modifier de la rubrique en plus de l'entité : canUpdateItem() ne vérifie que l'entité.
-        $canEdit = (bool) BusinessProcess::canUpdate() && $item->canUpdateItem();
+        // Droit de modifier de la rubrique et l'élément lui-même : can().
+        $canEdit = (bool) BusinessProcess::canUpdate() && $item->can($item->getID(), UPDATE);
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_process_recovery.html.twig', [
             'item'      => $item,
             'strategy'  => self::strategy($item),
@@ -836,7 +836,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
     {
         $process = $this->getProcess();
 
-        return $process !== null && (bool) BusinessProcess::canView() && $process->canViewItem();
+        return $process !== null && (bool) BusinessProcess::canView() && $process->can($process->getID(), READ);
     }
 
     public function canPurgeItem(): bool

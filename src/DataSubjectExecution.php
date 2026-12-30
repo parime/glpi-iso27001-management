@@ -85,14 +85,14 @@ class DataSubjectExecution extends CommonGLPI
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof DataSubjectRequest || $item->isNewItem() || !DataSubjectRequest::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
         $requestId = (int) $item->getID();
         $subjectId = self::subjectOf($requestId);
         $subject = self::readableUser($subjectId);
-        $canUpdate = (bool) $item->canUpdateItem();
+        $canUpdate = (bool) $item->can($item->getID(), UPDATE);
         $categories = $subject !== null ? PersonalDataInventory::collect($subjectId) : [];
 
         TemplateRenderer::getInstance()->display('@grcmanager/privacy/data_subject_execution_tab.html.twig', [
@@ -135,8 +135,10 @@ class DataSubjectExecution extends CommonGLPI
     /** Compte que la personne connectée peut lire, null sinon (absent, autre entité). */
     public static function readableUser(int $usersId): ?User
     {
-        // canViewItem() ne contrôle que l'entité : le droit du profil sur les comptes est exigé aussi.
+        // Droit du profil sur les comptes, puis entité. Pas de can() : sous GLPI 12 il refuse les comptes tant
+        // que le mot de passe n'a pas été ressaisi ; la page le demande elle-même (ReAuthentication).
         $user = new User();
+        // nosemgrep: glpi-item-method-without-can
         if ($usersId <= 0 || !User::canView() || !$user->getFromDB($usersId) || !$user->canViewItem()) {
             return null;
         }
@@ -205,9 +207,14 @@ class DataSubjectExecution extends CommonGLPI
         if ((int) $subject->getID() === (int) Session::getLoginUserID()) {
             $blockers[] = __('You cannot anonymize your own account.', 'grcmanager');
         }
-        if (!$request->canUpdateItem() || !(bool) Session::haveRight(DataSubjectRequest::$rightname, PURGE)) {
+        if (
+            !$request->can($request->getID(), UPDATE)
+            || !(bool) Session::haveRight(DataSubjectRequest::$rightname, PURGE)
+        ) {
             $blockers[] = __('Your profile cannot permanently delete in the GDPR registers.', 'grcmanager');
         }
+        // Compte : même raison que readableUser().
+        // nosemgrep: glpi-item-method-without-can
         if (!(bool) User::canUpdate() || !$subject->canUpdateItem()) {
             $blockers[] = __('Your profile cannot update this user account.', 'grcmanager');
         }

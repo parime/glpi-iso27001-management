@@ -253,7 +253,7 @@ class SecurityIncidentTeam extends SecurityIncidentTeamBase
         $incident = new PluginGrcmanagerSecurityIncident();
 
         return $incident->getFromDB((int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0))
-            && $incident->canUpdateItem()
+            && $incident->can($incident->getID(), UPDATE)
             && self::isPilot($incident);
     }
 

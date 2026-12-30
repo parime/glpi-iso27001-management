@@ -150,7 +150,10 @@ final class ProductSbom extends CommonGLPI
 
             return true;
         }
-        if (!$item instanceof Appliance || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof Appliance || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         PageHelp::show('productsbom');

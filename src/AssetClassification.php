@@ -391,7 +391,7 @@ class AssetClassification extends AssetClassificationBase
         if (
             !$item instanceof CommonDBTM || !Session::haveRight(self::$rightname, READ)
             || !in_array($item->getType(), self::getItemtypes(), true)
-            || $item->isNewItem() || !$item->canViewItem()
+            || $item->isNewItem() || !$item->can($item->getID(), READ)
         ) {
             return false;
         }

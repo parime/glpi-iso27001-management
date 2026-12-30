@@ -143,7 +143,7 @@ class BusinessImpact extends BusinessImpactBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof BusinessProcess || $item->isNewItem() || !BusinessProcess::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -156,7 +156,7 @@ class BusinessImpact extends BusinessImpactBase
             'level_classes' => self::getLevelClasses(),
             'durations'     => BusinessProcess::getDurationOptions(),
             'issues'        => BusinessProcess::getIssueLabels(),
-            'can_edit'      => $item->canUpdateItem(),
+            'can_edit'      => $item->can($item->getID(), UPDATE),
             'form_url'      => self::getFormURL(),
             'report_url'    => BusinessProcess::getContinuityReportURL((int) $item->getID()),
         ]);

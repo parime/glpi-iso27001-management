@@ -1392,7 +1392,7 @@ class Risk extends RiskBase
             // Le risque est global à l'instance, ses actifs liés non : un actif d'une entité hors
             // du périmètre de l'utilisateur n'est pas affiché (ni son nom, ni son lien). Issue #1095 :
             // ni un élément dont il n'a pas le droit de lecture (ex. fournisseurs sans contact_enterprise).
-            if (!$itemtype::canView() || ($exists && !$item->canViewItem())) {
+            if (!$itemtype::canView() || ($exists && !$item->can($item->getID(), READ))) {
                 continue;
             }
             $name = $exists
@@ -1536,7 +1536,7 @@ class Risk extends RiskBase
             // Issue #1095 : ni ceux d'un type qu'il ne peut pas lire (sa sélection n'est pas affichée).
             if (
                 $item !== null && (!$itemtype::canView()
-                || ($item->getFromDB((int) $row['items_id']) && !$item->canViewItem()))
+                || ($item->getFromDB((int) $row['items_id']) && !$item->can($item->getID(), READ)))
             ) {
                 $kept[$itemtype . ':' . (int) $row['items_id']] = true;
                 continue;

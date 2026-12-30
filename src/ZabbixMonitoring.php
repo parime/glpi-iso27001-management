@@ -1692,7 +1692,10 @@ class ZabbixMonitoring extends CommonGLPI
      */
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!$item instanceof CommonDBTM || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof CommonDBTM || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         if (!in_array($item::class, [Computer::class, NetworkEquipment::class, BusinessProcess::class], true)) {

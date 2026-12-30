@@ -119,6 +119,9 @@ jobs:
       # dans la requete, |raw Twig. Bloquant (--error), local : sans token ni registre en ligne.
       - name: Semgrep - regles securite GLPI du projet
         run: semgrep scan --config .semgrep/ --error --metrics=off
+      # Exemples signalés et permis (.semgrep/item-rights.php) : la règle garde le comportement attendu.
+      - name: Semgrep - test des regles du projet
+        run: semgrep scan --test --metrics=off --config .semgrep/item-rights.yml .semgrep/item-rights.php
 
   php-quality:
     name: PHP quality (syntax, PHPStan, PHPCS)

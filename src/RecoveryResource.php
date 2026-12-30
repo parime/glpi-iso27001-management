@@ -93,11 +93,11 @@ class RecoveryResource extends RecoveryResourceBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof BusinessProcess || $item->isNewItem() || !BusinessProcess::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
-        $canEdit = BusinessProcess::canUpdate() && $item->canUpdateItem();
+        $canEdit = BusinessProcess::canUpdate() && $item->can($item->getID(), UPDATE);
         PageHelp::show('recoveryneeds');
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/recovery_needs.html.twig', [
             'item'         => $item,
@@ -184,7 +184,7 @@ class RecoveryResource extends RecoveryResourceBase
         $itemsId = (int) ($input['items_id'] ?? 0);
         if (
             !$process->getFromDB((int) ($input[self::PROCESS_FIELD] ?? 0))
-            || !BusinessProcess::canUpdate() || !$process->canUpdateItem()
+            || !BusinessProcess::canUpdate() || !$process->can($process->getID(), UPDATE)
         ) {
             return false;
         }
@@ -246,8 +246,8 @@ class RecoveryResource extends RecoveryResourceBase
         }
 
         return $write
-            ? BusinessProcess::canUpdate() && $process->canUpdateItem()
-            : BusinessProcess::canView() && $process->canViewItem();
+            ? BusinessProcess::canUpdate() && $process->can($process->getID(), UPDATE)
+            : BusinessProcess::canView() && $process->can($process->getID(), READ);
     }
 
     public function canViewItem(): bool

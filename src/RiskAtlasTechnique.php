@@ -362,7 +362,7 @@ class RiskAtlasTechnique extends RiskAtlasTechniqueBase
 
         return self::isEnabled()
             && $risk->getFromDB((int) ($this->fields['plugin_grcmanager_risks_id'] ?? 0))
-            && $risk->canViewItem();
+            && $risk->can($risk->getID(), READ);
     }
 
     public function canCreateItem(): bool

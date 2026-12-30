@@ -190,7 +190,7 @@ class SecurityIncidentTicket extends CommonGLPI
                 'rows'         => $rows,
                 // Issue #372 : bouton « Créer un ticket lié », pour qui peut créer un ticket et
                 // modifier l'incident (le lien s'ajoute à l'incident).
-                'can_create'   => Ticket::canCreate() && $item->canUpdateItem(),
+                'can_create'   => Ticket::canCreate() && $item->can($item->getID(), UPDATE),
                 'action'       => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/securityincidentticket.form.php',
                 'incidents_id' => (int) $item->getID(),
             ]);

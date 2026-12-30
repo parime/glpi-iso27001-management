@@ -960,6 +960,7 @@ class AccessReview extends AccessReviewBase
 
         $lines = self::getLines($this->getID());
         $status = (string) $this->fields['status'];
+        $canManage = (bool) $this->can($this->getID(), UPDATE);
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/access_review_lines.html.twig', [
             'item'        => $this->fields,
             'status'      => $status,
@@ -967,7 +968,8 @@ class AccessReview extends AccessReviewBase
             'progress'    => AccessReviewLogic::progress(array_column($lines, 'decision')),
             'decisions'   => self::getDecisionLabels(),
             'sources'     => self::getSourceLabels(),
-            'can_manage'  => $this->canUpdateItem(),
+            'can_manage'  => $canManage,
+            // Un responsable de lignes enregistre ses décisions sans gérer la campagne : decide() contrôle chacune.
             'can_decide'  => $status === AccessReviewLogic::STATUS_OPEN && $this->canUpdateItem(),
             'form_action' => self::getFormURL(),
             'decide_url'  => self::getMineURL(),
@@ -980,7 +982,7 @@ class AccessReview extends AccessReviewBase
             // Issue #866 : répartition des suggestions et recalcul des lignes encore à revoir.
             'suggestions' => AccessReviewSuggestionRules::counts(array_column($lines, 'suggestion')),
             'suggestion_infos' => AccessReviewSuggestion::suggestionInfos(),
-            'can_refresh' => $status === AccessReviewLogic::STATUS_OPEN && $this->canUpdateItem(),
+            'can_refresh' => $status === AccessReviewLogic::STATUS_OPEN && $canManage,
         ]);
     }
 

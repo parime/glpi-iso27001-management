@@ -18,11 +18,14 @@
 // Issue #169 : génère et archive le rapport post-incident (PDF) de l'incident.
 Session::checkRight('document', CREATE);
 $incident = new PluginGrcmanagerSecurityIncident();
-if (!isset($_POST['generate']) || !$incident->getFromDB((int) ($_POST['id'] ?? 0)) || !$incident->canViewItem()) {
+if (
+    !isset($_POST['generate']) || !$incident->getFromDB((int) ($_POST['id'] ?? 0))
+    || !$incident->can($incident->getID(), READ)
+) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
 // Archiver le rapport ajoute un document à l'incident : droit de modification sur l'incident.
-if (!$incident->canUpdateItem()) {
+if (!$incident->can($incident->getID(), UPDATE)) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 

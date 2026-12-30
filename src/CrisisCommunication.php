@@ -107,7 +107,7 @@ class CrisisCommunication extends CrisisCommunicationBase
     {
         $item = self::parentOf((string) ($this->fields['itemtype'] ?? ''), (int) ($this->fields['items_id'] ?? 0));
 
-        return $item !== null && $item->canViewItem();
+        return $item !== null && $item->can($item->getID(), READ);
     }
 
     /**
