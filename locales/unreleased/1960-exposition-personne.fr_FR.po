@@ -178,7 +178,7 @@ msgid "Profile photos"
 msgstr "Photos de profil"
 
 msgid "Purchases"
-msgstr "Achats"
+msgstr "Achats effectués"
 
 msgid "Religions"
 msgstr "Religions"
