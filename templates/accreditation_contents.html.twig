@@ -30,6 +30,10 @@
       {% if ii901|default(null) %}
          <p><a class="text-decoration-underline" href="{{ ii901.url }}"><i class="ti ti-lock-access me-1" aria-hidden="true"></i>{{ ii901.followed ? __('Open the II 901 rules of this system', 'grcmanager') : __('Follow the II 901 rules for this system', 'grcmanager') }}</a></p>
       {% endif %}
+      {# Issue #1882 : exigences du RGS, si le référentiel est activé. #}
+      {% if rgs|default(null) %}
+         <p><a class="text-decoration-underline" href="{{ rgs.url }}"><i class="ti ti-building-bank me-1" aria-hidden="true"></i>{{ rgs.followed ? __('Open the RGS requirements of this system', 'grcmanager') : __('Follow the RGS requirements for this system', 'grcmanager') }}</a></p>
+      {% endif %}
       {% if d.hidden > 0 %}
          <div class="alert alert-warning" role="status"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ _n('%d item of the dossier is not shown to you (rights or entity).', '%d items of the dossier are not shown to you (rights or entity).', d.hidden, 'grcmanager')|format(d.hidden) }}</div>
       {% endif %}

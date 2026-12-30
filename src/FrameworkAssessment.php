@@ -346,16 +346,17 @@ class FrameworkAssessment extends CommonGLPI
             ] + FrameworkAssessmentRules::assessMeasures($care);
         }
 
-        // Issue #1882 : II 901, une mesure par règle et par système suivi.
-        $documents = self::documentValidities(Ii901Requirement::class);
-        $ii901 = Ii901Requirement::assessmentMeasures(
-            static fn (int $id): string => FrameworkAssessmentRules::evidenceStatus($documents[$id] ?? [], $today)
-        );
-        if ($ii901 !== null) {
-            $builtin[FrameworkSelection::FRAMEWORKS[FrameworkSelection::II901]] = [
-                'key'   => FrameworkSelection::II901,
-                'basis' => self::BASIS_OWN,
-            ] + FrameworkAssessmentRules::assessMeasures($ii901);
+        // Issue #1882 : II 901 et RGS, une mesure par règle et par système suivi.
+        foreach ([Ii901Requirement::class, RgsRequirement::class] as $register) {
+            $documents = self::documentValidities($register);
+            $measures = $register::assessmentMeasures(static fn (int $id): string
+                => FrameworkAssessmentRules::evidenceStatus($documents[$id] ?? [], $today));
+            if ($measures !== null) {
+                $builtin[FrameworkSelection::FRAMEWORKS[$register::framework()]] = [
+                    'key'   => $register::framework(),
+                    'basis' => self::BASIS_OWN,
+                ] + FrameworkAssessmentRules::assessMeasures($measures);
+            }
         }
 
         // Issue #1876 : registre ISO/IEC 27036, évalué sur ses propres points.
@@ -729,6 +730,9 @@ class FrameworkAssessment extends CommonGLPI
         }
         if ($key === FrameworkSelection::II901) {
             return Ii901Requirement::getSearchURL();
+        }
+        if ($key === FrameworkSelection::RGS) {
+            return RgsRequirement::getSearchURL();
         }
         if ($key === FrameworkSelection::ISO27036) {
             return Iso27036Requirement::getSearchURL();

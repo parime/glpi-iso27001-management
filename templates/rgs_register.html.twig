@@ -1,0 +1,21 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1882 : registre RGS d'un système. Voir front/rgsrequirement.php. #}
+{% extends '@grcmanager/accredited_register.html.twig' %}
+
+{% block register_title %}{{ __('RGS 2.0 register: online services of public authorities', 'grcmanager') }}{% endblock %}
+{% block no_system %}{{ __('No system is followed yet. A system is an accreditation dossier: choose one below. If the list is empty, first create the dossier in Security accreditations.', 'grcmanager') }}{% endblock %}
+{% block follow_help %}{{ __('All the chapters are listed. If a requirement has no purpose for the system, for example without time-stamping, open it to exclude it and say why.', 'grcmanager') }}{% endblock %}

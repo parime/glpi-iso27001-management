@@ -128,6 +128,9 @@ final class FrameworkSelection
      */
     public const II901 = 'ii901';
 
+    /** Issue #1882 : référentiel général de sécurité (RGS 2.0), registre propre par système homologué. */
+    public const RGS = 'rgs';
+
     /**
      * Issue #1877 : ISO/IEC 27035 (gestion des incidents de sécurité), registre par entité et indicateurs
      * lus dans le module des incidents.
@@ -162,7 +165,8 @@ final class FrameworkSelection
         self::HDS, self::TISAX, self::ACN_IT, self::MSS, self::ETSI_319401, self::SCF, self::RECYF, self::DL125_PT,
         self::ISO27035,
         self::NIS2_2690, self::MITRE_ATLAS, self::ISO27017, self::ISO27018, self::CRA, self::ISO20000,
-        self::BSI_C5, self::IEC62443, self::SECNUMCLOUD, self::ENS_ES, self::CARE, self::II901, self::ISO27036,
+        self::BSI_C5, self::IEC62443, self::SECNUMCLOUD, self::ENS_ES, self::CARE, self::II901, self::RGS,
+        self::ISO27036,
         self::EN18031, self::ISO23894, self::CYBER_ESSENTIALS, self::NIST_80053, self::CMMC,
         self::SWIFT_CSCF,
     ];
@@ -207,6 +211,7 @@ final class FrameworkSelection
         self::IEC62443     => 'IEC 62443 (2-1:2024, 3-3:2013)',
         self::SECNUMCLOUD  => 'SecNumCloud v3.2 (ANSSI)',
         self::II901        => 'II 901 (Diffusion Restreinte)',
+        self::RGS          => 'RGS 2.0 (ANSSI)',
         self::ISO27036     => 'ISO/IEC 27036-2:2022',
         self::EN18031      => 'EN 18031:2024 (RED)',
         self::ISO23894     => 'ISO/IEC 23894:2023',

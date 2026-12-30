@@ -1,0 +1,34 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1882 : RGS sur la page Référentiels. Variable : rgs (RgsRequirement::referentialCard()). #}
+<div class="card mb-3 grcmanager-controls" id="grcmanager-rgs-body">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="card-title mb-0"><i class="ti ti-building-bank me-1" aria-hidden="true"></i>{{ __('RGS 2.0: online services of public authorities (France)', 'grcmanager') }}</h2>
+    <a class="btn btn-primary btn-sm" href="{{ rgs.register_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ __('Open the RGS register', 'grcmanager') }}</a>
+  </div>
+  <div class="card-body">
+    {{ include('@grcmanager/_rgs_warning.html.twig', rgs, with_context: false) }}
+    {% for theme in rgs.themes %}
+      <details class="mb-2">
+        <summary class="fw-bold">{{ theme.name }} ({{ theme.rules|length }})</summary>
+        <ul class="list-unstyled mb-0">
+          {% for rule in theme.rules %}<li><code>{{ rule.code }}</code> {{ rule.title }} (ISO 27001 {{ rule.annex_a|join(', ') }})</li>{% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
+  </div>
+  <div class="card-footer text-muted small">{{ include('@grcmanager/_rgs_source.html.twig', rgs, with_context: false) }}</div>
+</div>

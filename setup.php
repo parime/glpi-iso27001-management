@@ -198,6 +198,8 @@ function plugin_init_grcmanager(): void
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\EnsRequirement::class;
     // Issue #1882 : preuves (non Diffusion Restreinte) d'une règle II 901.
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Ii901Requirement::class;
+    // Issue #1882 : preuves d'une exigence du RGS.
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\RgsRequirement::class;
     // Issue #1255 : documents et preuves d'une exigence NIS2 Portugal (DL n.º 125/2025).
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Grcmanager\Dl125Requirement::class;
     // Issue #1871 : preuves d'une exigence IEC 62443.

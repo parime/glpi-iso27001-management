@@ -1,0 +1,316 @@
+{
+  "Chap. 1": {
+    "part": "chap1",
+    "fr": "Mise en conformité menée en cinq étapes, ou par la voie simplifiée si le système est déjà en service",
+    "en": "Compliance reached in five steps, or by the simplified route for a system already in use",
+    "annex_a": [
+      "A.5.31",
+      "A.5.36"
+    ]
+  },
+  "2.1": {
+    "part": "chap2",
+    "fr": "Risques du système identifiés et évalués, usages et niveaux des certificats décidés",
+    "en": "System risks identified and assessed, with certificate uses and levels decided",
+    "annex_a": [
+      "A.5.7",
+      "A.5.8"
+    ]
+  },
+  "2.2": {
+    "part": "chap2",
+    "fr": "Objectifs de sécurité fixés à partir des risques, authentification et traçabilité comprises",
+    "en": "Security objectives set from the risks, including authentication and traceability",
+    "annex_a": [
+      "A.5.8",
+      "A.8.26"
+    ]
+  },
+  "2.3": {
+    "part": "chap2",
+    "fr": "Mesures techniques et organisationnelles choisies pour atteindre ces objectifs",
+    "en": "Technical and organisational measures chosen to meet these objectives",
+    "annex_a": [
+      "A.5.8",
+      "A.8.27"
+    ]
+  },
+  "2.4": {
+    "part": "chap2",
+    "fr": "Homologation prononcée avant la mise en service, et visible des usagers pour un téléservice",
+    "en": "Accreditation decided before going live, and visible to users of an online service",
+    "annex_a": [
+      "A.5.8",
+      "A.8.29"
+    ]
+  },
+  "2.5": {
+    "part": "chap2",
+    "fr": "Suivi quotidien : journaux, alertes, correctifs, droits d'accès et gestion des incidents",
+    "en": "Daily follow-up: logs, alerts, fixes, access rights and incident handling",
+    "annex_a": [
+      "A.8.15",
+      "A.8.16",
+      "A.5.24",
+      "A.5.18"
+    ]
+  },
+  "3.1": {
+    "part": "chap3",
+    "fr": "Mécanismes cryptographiques conformes aux annexes B1, B2 et B3",
+    "en": "Cryptographic mechanisms that follow annexes B1, B2 and B3",
+    "annex_a": [
+      "A.8.24"
+    ]
+  },
+  "3.2 a": {
+    "part": "chap3",
+    "fr": "Certificats électroniques conformes aux annexes A2 et A3, au niveau choisi (une à trois étoiles)",
+    "en": "Electronic certificates that follow annexes A2 and A3, at the chosen level (one to three stars)",
+    "annex_a": [
+      "A.8.24",
+      "A.5.17"
+    ]
+  },
+  "3.2 a.1": {
+    "part": "chap3",
+    "fr": "Authentification des personnes et des serveurs par certificat, selon l'annexe A1",
+    "en": "People and servers authenticated by certificate, following annex A1",
+    "annex_a": [
+      "A.8.5",
+      "A.5.17"
+    ]
+  },
+  "3.2 a.2": {
+    "part": "chap3",
+    "fr": "Signature et cachet électroniques, y compris pour les actes administratifs, selon l'annexe A1",
+    "en": "Electronic signatures and seals, including for administrative acts, following annex A1",
+    "annex_a": [
+      "A.8.24",
+      "A.5.14"
+    ]
+  },
+  "3.2 a.3": {
+    "part": "chap3",
+    "fr": "Chiffrement des informations confidentielles selon l'annexe A1, et accès limité au besoin",
+    "en": "Confidential information encrypted following annex A1, with access limited to what is needed",
+    "annex_a": [
+      "A.8.24",
+      "A.8.3"
+    ]
+  },
+  "3.2 b": {
+    "part": "chap3",
+    "fr": "Horodatage électronique conforme à l'annexe A5",
+    "en": "Electronic time-stamping that follows annex A5",
+    "annex_a": [
+      "A.8.24",
+      "A.8.17"
+    ]
+  },
+  "3.2 c": {
+    "part": "chap3",
+    "fr": "Rattachement à l'autorité racine de l'État (IGC/A), si l'administration y recourt",
+    "en": "Link to the State root authority (IGC/A), if the administration uses it",
+    "annex_a": [
+      "A.8.24"
+    ]
+  },
+  "Chap. 4": {
+    "part": "chap4",
+    "fr": "Accusés d'enregistrement et de réception protégés, et gardés tant qu'une réclamation est possible",
+    "en": "Acknowledgements of filing and receipt protected, and kept while a complaint is possible",
+    "annex_a": [
+      "A.5.33",
+      "A.5.14"
+    ]
+  },
+  "5.1": {
+    "part": "chap5",
+    "fr": "Produits de sécurité qualifiés ou, à défaut, conformité vérifiée et attestée auprès de l'ANSSI",
+    "en": "Qualified security products or, failing that, conformity checked and attested to ANSSI",
+    "annex_a": [
+      "A.5.20",
+      "A.5.21"
+    ]
+  },
+  "5.2": {
+    "part": "chap5",
+    "fr": "Prestataires de confiance qualifiés ou, à défaut, conformité vérifiée et attestée auprès de l'ANSSI",
+    "en": "Qualified trust service providers or, failing that, conformity checked and attested to ANSSI",
+    "annex_a": [
+      "A.5.19",
+      "A.5.22"
+    ]
+  },
+  "6.1": {
+    "part": "chap6",
+    "fr": "Certificats de l'administration et de ses agents soumis à la validation de l'État",
+    "en": "Certificates of the administration and its staff submitted to the State for validation",
+    "annex_a": [
+      "A.5.16",
+      "A.5.31"
+    ]
+  },
+  "6.2": {
+    "part": "chap6",
+    "fr": "Politique de certification approuvée et clés réservées aux administrations, prestataires compris",
+    "en": "Certification policy approved and keys reserved for administrations, providers included",
+    "annex_a": [
+      "A.8.24",
+      "A.5.20"
+    ]
+  },
+  "6.3": {
+    "part": "chap6",
+    "fr": "Dossier de validation transmis à l'ANSSI, et renouvelé après un changement important",
+    "en": "Validation file sent to ANSSI, and renewed after a major change",
+    "annex_a": [
+      "A.5.5",
+      "A.5.36"
+    ]
+  },
+  "6.4": {
+    "part": "chap6",
+    "fr": "Politique, certificat de l'autorité et mention de la validation mis à disposition des usagers",
+    "en": "Policy, authority certificate and proof of validation made available to users",
+    "annex_a": [
+      "A.5.31",
+      "A.5.14"
+    ]
+  },
+  "7.1 a": {
+    "part": "chap7",
+    "fr": "Responsabilités de la sécurité attribuées, avec des moyens",
+    "en": "Security responsibilities assigned, with resources",
+    "annex_a": [
+      "A.5.2",
+      "A.5.4"
+    ]
+  },
+  "7.1 b": {
+    "part": "chap7",
+    "fr": "Démarche d'amélioration continue de la sécurité, par exemple un SMSI",
+    "en": "Continual improvement of security, for example through an ISMS",
+    "annex_a": [
+      "A.5.1",
+      "A.5.35"
+    ]
+  },
+  "7.1 c": {
+    "part": "chap7",
+    "fr": "Politique de sécurité écrite et déclinée selon les besoins",
+    "en": "Security policy written down and adapted to each need",
+    "annex_a": [
+      "A.5.1"
+    ]
+  },
+  "7.2": {
+    "part": "chap7",
+    "fr": "Direction impliquée dans les orientations, les moyens et les objectifs",
+    "en": "Management involved in direction, resources and objectives",
+    "annex_a": [
+      "A.5.4"
+    ]
+  },
+  "7.3": {
+    "part": "chap7",
+    "fr": "Effort de protection proportionné aux enjeux, dès le lancement des projets",
+    "en": "Protection effort in proportion to the stakes, from the start of projects",
+    "annex_a": [
+      "A.5.8"
+    ]
+  },
+  "7.4": {
+    "part": "chap7",
+    "fr": "Démarche d'ensemble : technique, organisation, personnes, sur toute la vie du système",
+    "en": "Overall approach: technology, organisation and people, over the whole life of the system",
+    "annex_a": [
+      "A.5.8",
+      "A.8.25"
+    ]
+  },
+  "7.5": {
+    "part": "chap7",
+    "fr": "Agents, prestataires et tiers formés et sensibilisés régulièrement",
+    "en": "Staff, contractors and third parties trained and made aware regularly",
+    "annex_a": [
+      "A.6.3"
+    ]
+  },
+  "7.6": {
+    "part": "chap7",
+    "fr": "Exigences de sécurité inscrites dans les achats et les contrats, puis vérifiées à la livraison",
+    "en": "Security requirements written into purchases and contracts, then checked on delivery",
+    "annex_a": [
+      "A.5.20",
+      "A.5.19",
+      "A.8.29"
+    ]
+  },
+  "7.7": {
+    "part": "chap7",
+    "fr": "Risques de l'externalisation et du nuage étudiés avant de s'engager",
+    "en": "Outsourcing and cloud risks studied before committing",
+    "annex_a": [
+      "A.5.23",
+      "A.5.19"
+    ]
+  },
+  "7.8": {
+    "part": "chap7",
+    "fr": "Défense du système : cartographie, détection, traces, compétences et conservation des preuves",
+    "en": "System defence: mapping, detection, logs, skills and preservation of evidence",
+    "annex_a": [
+      "A.5.9",
+      "A.8.15",
+      "A.8.16",
+      "A.5.28"
+    ]
+  },
+  "7.9": {
+    "part": "chap7",
+    "fr": "Produits et prestataires labellisés préférés chaque fois que possible",
+    "en": "Products and providers with a security label preferred whenever possible",
+    "annex_a": [
+      "A.5.19",
+      "A.5.21"
+    ]
+  },
+  "7.10": {
+    "part": "chap7",
+    "fr": "Plans d'incident, de continuité et de reprise tenus à jour et testés",
+    "en": "Incident, continuity and recovery plans kept up to date and tested",
+    "annex_a": [
+      "A.5.24",
+      "A.5.29",
+      "A.5.30"
+    ]
+  },
+  "7.11": {
+    "part": "chap7",
+    "fr": "Audits de sécurité réguliers, si possible par un prestataire qualifié",
+    "en": "Regular security audits, by a qualified provider if possible",
+    "annex_a": [
+      "A.5.35",
+      "A.8.34"
+    ]
+  },
+  "7.12": {
+    "part": "chap7",
+    "fr": "Veille sur les menaces et les failles, avis et correctifs suivis",
+    "en": "Watch on threats and vulnerabilities, with advisories and fixes followed",
+    "annex_a": [
+      "A.5.7",
+      "A.8.8"
+    ]
+  },
+  "7.13": {
+    "part": "chap7",
+    "fr": "Échanges compatibles entre administrations, selon le référentiel d'interopérabilité",
+    "en": "Compatible exchanges between administrations, following the interoperability framework",
+    "annex_a": [
+      "A.5.14"
+    ]
+  }
+}

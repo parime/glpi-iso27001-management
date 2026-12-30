@@ -679,6 +679,12 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   Seuls les numéros d'article et les codes des règles sont repris ; les libellés et les
   correspondances, indicatives, sont rédigés par ce projet, qui n'est ni affilié à l'ANSSI ni
   approuvé par elle. Seul le texte officiel fait foi.
+- **RGS 2.0 (référentiel général de sécurité)** : corps du texte, version 2.0 du 13 juin 2014, publié par l'
+  [ANSSI](https://cyber.gouv.fr/reglementation/reglementation-identite-confiance-numerique/securite-echanges-voie-electronique/referentiel-general-de-securite/documents-referentiel-general-de-securite/).
+  Seuls les numéros de chapitre et de section sont repris ; les libellés et les correspondances,
+  indicatives, sont rédigés par ce projet, qui n'est ni affilié à l'ANSSI ni approuvé par elle.
+  Seul le texte officiel fait foi. Sa base légale a été abrogée par la loi n° 2026-1234 du
+  23 décembre 2026 ([dossier législatif](https://www.senat.fr/dossier-legislatif/pjl24-033.html)).
 - **ISO/IEC 27090:2026** (sécurité des systèmes d'IA) : document protégé par le droit d'auteur
   (© ISO/IEC 2026). Seuls ses numéros de section sont repris ; l'objet de chaque section, les
   risques types d'IA et la correspondance avec l'Annexe A ISO 27001 sont rédigés par ce projet,
