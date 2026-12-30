@@ -33,7 +33,7 @@
           {% if total.share|default(null) is not null %}
             <span class="text-muted ms-1">{{ __('%s of the spending imported into FinOps in this currency', 'grcmanager')|format(total.share|formatted_number ~ ' %') }}</span>
           {% endif %}
-          {% if is_process and costs.has_indirect %}
+          {% if is_process and total.all != total.cost %}
             <span class="text-muted ms-1">{{ __('%s with the indirect dependencies', 'grcmanager')|format(total.all|formatted_number ~ ' ' ~ total.currency) }}</span>
           {% endif %}
         </li>
