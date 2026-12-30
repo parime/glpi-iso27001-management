@@ -7718,6 +7718,33 @@ questionnaire officiel, à télécharger sur le site de l'ENX.
 Les liens avec ISO 27001, ISO 27701 et le RGPD sont indicatifs. Seul un prestataire d'audit approuvé
 par l'ENX peut délivrer un résultat TISAX.
 
+### Étape 246 : Suivre le référentiel général de sécurité (RGS 2.0)
+
+Le RGS décrit comment les administrations protègent leurs téléservices et leurs échanges électroniques :
+étudier les risques, choisir les mesures, homologuer le système, puis le suivre. Le plugin suit vos réponses,
+système par système.
+
+**Attention : la base légale du RGS a été abrogée** par la loi n° 2026-1234 du 23 décembre 2026, qui prévoit de
+nouvelles exigences. Le registre reste utile pour les homologations en cours ou comme guide de bonnes pratiques.
+Vérifiez les règles qui s'appliquent à vous.
+
+1. Dans la configuration du plugin, onglet **Référentiels**, famille **Guides nationaux**, bloc **ANSSI** :
+   cochez **RGS 2.0** et cliquez sur **Enregistrer**.
+2. Un système suivi est un dossier d'homologation. S'il n'existe pas encore, créez-le :
+   134.
+3. Ouvrez **Réglementations > Guides nationaux > Exigences du RGS**, choisissez le dossier et cliquez sur
+   **Suivre ce système**. 35 lignes apparaissent, rangées par chapitre du texte.
+4. Dépliez un chapitre, choisissez l'état de chaque ligne, puis cliquez sur **Enregistrer toutes les règles**.
+5. Cliquez sur le numéro d'une ligne pour nommer un responsable, fixer une échéance ou joindre une preuve. Si
+   elle est sans objet pour votre système, choisissez **Non applicable** et expliquez pourquoi.
+
+Exemple fictif : le portail d'inscription à la cantine n'utilise pas d'horodatage. La ligne 3.2 b est exclue avec
+la justification « Aucun horodatage électronique dans ce téléservice ».
+
+Les chapitres 1 à 6 posent des règles, le chapitre 7 des recommandations. Les annexes du RGS (certificats,
+cryptographie, audit) sont citées, mais leur contenu n'est pas repris. Le taux affiché ne vaut ni conformité ni
+homologation : la décision revient à l'autorité d'homologation, dans son dossier.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -15071,3 +15098,30 @@ questionnaire, to be downloaded from the ENX website.
 
 The links with ISO 27001, ISO 27701 and the GDPR are indicative. Only an audit provider approved by
 ENX can deliver a TISAX result.
+
+### Step 246: Follow the French general security framework (RGS 2.0)
+
+The RGS describes how French administrations protect their online services and electronic exchanges: study the
+risks, choose the measures, accredit the system, then keep watching it. The plugin tracks your answers, system by
+system.
+
+**Warning: the legal basis of the RGS has been repealed** by French law no. 2026-1234 of 23 December 2026, which
+provides for new requirements. The register is still useful for existing accreditations or as a guide to good
+practice. Check which rules apply to you.
+
+1. In the plugin configuration, **Frameworks** tab, **National guides** family, **ANSSI** block: tick **RGS 2.0**
+   and click **Save**.
+2. A followed system is an accreditation dossier. If it does not exist yet, create it:
+   134.
+3. Open **Regulations > National guides > RGS requirements**, choose the dossier and click **Follow this system**.
+   35 lines appear, sorted by chapter of the text.
+4. Unfold a chapter, choose the status of each line, then click **Save all the rules**.
+5. Click the number of a line to name an owner, set a due date or attach evidence. If it has no purpose for your
+   system, choose **Not applicable** and explain why.
+
+Fictitious example: the school canteen registration portal uses no time-stamping. Line 3.2 b is excluded with the
+justification "No electronic time-stamping in this online service".
+
+Chapters 1 to 6 set rules, chapter 7 gives recommendations. The annexes of the RGS (certificates, cryptography,
+audit) are quoted, but their content is not included. The rate shown is neither proof of compliance nor
+accreditation: the decision belongs to the accreditation authority, in its dossier.
