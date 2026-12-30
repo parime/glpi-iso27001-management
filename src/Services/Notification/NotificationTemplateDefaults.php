@@ -249,7 +249,7 @@ final class NotificationTemplateDefaults
      *
      * @return array<string, array{itemtype: class-string, event: string, name: string, comment: string,
      *     notification_comment: string, targets: list<int>, legacy_name: string, legacy_comment: string,
-     *     legacy_notification_comment: string}>
+     *     legacy_notification_comment: string, active: bool}>
      */
     public static function definitions(): array
     {
@@ -452,6 +452,17 @@ final class NotificationTemplateDefaults
                 'Nouvelles expositions à des fuites de données',
                 'Envoyée par la tâche automatique « breachmonitor » (Have I Been Pwned).',
             ],
+            // Issue #1960 : message à la personne concernée, créé désactivé (dernier champ). Textes repris du
+            // code (événement de NotificationTargetBreachExposure, réglages de la surveillance).
+            'breach_person' => [
+                BreachExposure::class, BreachExposure::PERSON_EVENT, 'Data breach: message to the person concerned',
+                '', [NotificationTargetBreachExposure::TARGET_PERSON],
+                'Fuite de données : message à la personne concernée', '',
+                'Disabled by default. Once enabled, each person receives one message for the new exposures found '
+                    . 'by the "breachmonitor" automatic task. Exposures already in the register are sent only with '
+                    . 'the "Notify the user" action.',
+                '', false,
+            ],
             'vulnerability_digest' => [
                 VulnerabilityDigest::class, VulnerabilityDigest::EVENT, 'Asset vulnerability report',
                 'Sent by the "vulnerabilitydigest" automatic task at the frequency chosen in the GRC Manager '
@@ -594,6 +605,13 @@ final class NotificationTemplateDefaults
                 [NotificationTargetReportedRisk::TARGET_AUTHOR],
                 'Votre signalement de risque a été examiné', '',
             ],
+            // Issue #1958 : nouveau signalement, adressé aux personnes qui peuvent le trier dans son entité.
+            'reported_risk_new' => [
+                // Nom repris du code (événement de NotificationTargetReportedRisk).
+                ReportedRisk::class, ReportedRisk::REPORTED_EVENT, 'Reported risk to triage', '',
+                [NotificationTargetReportedRisk::TARGET_TRIAGERS],
+                'Risque signalé à trier', '',
+            ],
             // Issue #1441 : canal d'alerte anonyme. Courriel interne aux gestionnaires (droit dédié) : numéro,
             // échéance et lien seulement, jamais le contenu du signalement.
             'whistleblow_received' => [
@@ -665,6 +683,7 @@ final class NotificationTemplateDefaults
                 'legacy_comment'              => $row[6],
                 'notification_comment'        => $row[7] ?? '',
                 'legacy_notification_comment' => $row[8] ?? '',
+                'active'                      => $row[9] ?? true,
             ];
         }
 
@@ -1038,6 +1057,9 @@ final class NotificationTemplateDefaults
                     ]),
                 ];
 
+            case 'breach_person':
+                return self::breachPerson($line);
+
             case 'vulnerability_digest':
                 $colors = ['#d63939', '#f76707', '#f59f00', '#1a1a2e', '#1a1a2e', '#1a1a2e'];
                 $rows = [];
@@ -1279,6 +1301,9 @@ final class NotificationTemplateDefaults
                     . $t('Thank you for your report: every report helps protect the organisation.') . "\n\n"
                     . $line('My risk reports', '##reportedrisk.mineurl##'));
 
+            case 'reported_risk_new':
+                return self::reportedRiskNew($line, $head, $t);
+
             case 'whistleblow_received':
             case 'whistleblow_message':
                 $title = $head('##whistleblow.action##', '##whistleblow.id##');
@@ -1505,6 +1530,70 @@ final class NotificationTemplateDefaults
         return [
             'subject'      => $title,
             'content_text' => $text . $line('My trainings', '##training.mytrainingsurl##'),
+            'content_html' => NotificationHtml::render($blocks),
+        ];
+    }
+
+    /**
+     * Issue #1960 : message à la personne concernée. Objet, introduction et consignes sont des balises,
+     * remplies à l'envoi dans la langue du destinataire et selon que des mots de passe sont exposés ou non
+     * (NotificationTargetBreachExposure) ; l'administrateur peut les remplacer par ses propres textes.
+     *
+     * @return array{subject: string, content_text: string, content_html: string}
+     */
+    private static function breachPerson(\Closure $line): array
+    {
+        // Le fournisseur ne donne pas toujours le site, la date ou les données : ligne retirée si vide.
+        $text = "##exposure.breach##\n";
+        $blocks = [NotificationHtml::strong('##exposure.breach##')];
+        foreach (['site' => 'Breached site', 'date' => 'Breach date', 'data' => 'Exposed data'] as $key => $label) {
+            $detail = $line($label, "##exposure.{$key}##");
+            $text .= "##IFexposure.{$key}##{$detail}\n##ENDIFexposure.{$key}##";
+            $blocks[] = NotificationHtml::when("exposure.{$key}", NotificationHtml::lines([$detail]));
+        }
+
+        return [
+            'subject'      => '##breachexposure.subject##',
+            'content_text' => "##breachexposure.intro##\n\n##FOREACHexposures##{$text}\n##ENDFOREACHexposures##"
+                . '##breachexposure.advice##',
+            'content_html' => NotificationHtml::render([
+                NotificationHtml::lines(['##breachexposure.intro##']),
+                ...NotificationHtml::between('##FOREACHexposures##', '##ENDFOREACHexposures##', $blocks),
+                NotificationHtml::lines(['##breachexposure.advice##']),
+            ]),
+        ];
+    }
+
+    /**
+     * Issue #1958 : les lignes vides (détails retirés des registres sensibles, voir
+     * SensitiveNotification) n'apparaissent pas dans le message.
+     *
+     * @param callable(string): string $t
+     * @return array{subject: string, content_text: string, content_html: string}
+     */
+    private static function reportedRiskNew(\Closure $line, \Closure $head, callable $t): array
+    {
+        $title = $head('##reportedrisk.action##', '##reportedrisk.name##');
+        $details = [
+            'reportedrisk.date'        => $line('Date', '##reportedrisk.date##'),
+            'reportedrisk.entity'      => $line('Entity', '##reportedrisk.entity##'),
+            'reportedrisk.author'      => $line('Reported by', '##reportedrisk.author##'),
+            'reportedrisk.severity'    => $line('Seriousness as felt by the author', '##reportedrisk.severity##'),
+            'reportedrisk.description' => $line('Description', '##reportedrisk.description##'),
+        ];
+        $text = $title . "\n\n";
+        $blocks = [NotificationHtml::strong($title)];
+        foreach ($details as $tag => $detail) {
+            $text .= "##IF{$tag}##{$detail}\n##ENDIF{$tag}##";
+            $blocks[] = NotificationHtml::when($tag, NotificationHtml::lines([$detail]));
+        }
+        $blocks[] = NotificationHtml::lines(['##reportedrisk.help##']);
+        $blocks[] = NotificationHtml::link('##reportedrisk.queueurl##', $t('Reports to sort'));
+
+        return [
+            'subject'      => $title,
+            'content_text' => $text . "\n##reportedrisk.help##\n\n"
+                . $line('Reports to sort', '##reportedrisk.queueurl##'),
             'content_html' => NotificationHtml::render($blocks),
         ];
     }

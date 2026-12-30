@@ -17,7 +17,7 @@ avec un pourcentage d'avancement :
 4. **Donner les droits à un profil** : seul Super-Admin utilise le plugin après l'installation ;
    ouvrez un profil, puis son onglet GRC Manager.
 5. **Choisir le groupe RSSI** : ses membres voient tous les audits et leurs documents.
-6. **Tester au moins un connecteur** (SentinelOne, un NMS comme Zabbix, OpManager, LibreNMS ou PRTG, Uptime Kuma, GitHub ou GitLab,
+6. **Tester au moins un connecteur** (SentinelOne, un NMS comme Zabbix, OpManager, LibreNMS, PRTG ou Centreon, Uptime Kuma, GitHub ou GitLab,
    endoflife.date) : l'étape est faite après une première lecture réussie.
 7. **Cadrer la SoA** : répondez à toutes les questions de l'écran **Cadrage de la SoA**, dans le
    menu GRC.

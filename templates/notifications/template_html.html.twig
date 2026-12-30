@@ -14,8 +14,10 @@
  #}
 {# Corps HTML d'un modèle de notification créé à l'installation (NotificationHtml::render()) :
    ligne de titre, lignes de détail, lien, dans l'ordre donné ; un bloc avec if_tag disparaît quand
-   cette balise est vide. Texte figé et balises ##…## de GLPI. #}
+   cette balise est vide ; before et after encadrent un bloc d'une balise de GLPI (boucle, condition).
+   Texte figé et balises ##…## de GLPI. #}
 {%- for block in blocks -%}
+  {{- block.before ?? '' -}}
   {%- if block.if_tag is defined -%}##IF{{ block.if_tag }}##{%- endif -%}
   {%- if block.type == 'strong' -%}
     <p><strong>{{ block.text }}</strong></p>
@@ -25,4 +27,5 @@
     <p><a href="{{ block.url }}">{{ block.text }}</a></p>
   {%- endif -%}
   {%- if block.if_tag is defined -%}##ENDIF{{ block.if_tag }}##{%- endif -%}
+  {{- block.after ?? '' -}}
 {%- endfor -%}

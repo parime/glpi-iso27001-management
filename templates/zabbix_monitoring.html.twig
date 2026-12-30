@@ -99,6 +99,7 @@
                      </td>
                      <td>
                         <span class="badge bg-{{ st.color }}-subtle text-{{ st.color }}-emphasis"><i class="{{ st.icon }} me-1"></i>{{ st.label }}</span>
+                        {{ include('@grcmanager/_nms_host_state.html.twig', {pending: row.pending, maintenances: row.maintenances}, with_context = false) }}
                         {% if row.hosts is not empty %}<div class="small text-muted mt-1">{{ __('%1$s host: %2$s', 'grcmanager')|format(nms, row.hosts|join(', ')) }}</div>{% endif %}
                      </td>
                      <td>
@@ -176,6 +177,7 @@
                               <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Resolved', 'grcmanager') }}</span>
                            {% endif %}
                            {% if problem.acknowledged %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-eye-check me-1"></i>{{ __('Acknowledged in %s', 'grcmanager')|format(nms) }}</span>{% endif %}
+                           {% if problem.maintenance %}<span class="badge bg-azure-subtle text-azure-emphasis"><i class="ti ti-tool me-1"></i>{{ __('In maintenance', 'grcmanager') }}</span>{% endif %}
                            {% if problem.capacity %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="{{ capacities[problem.capacity].icon }} me-1"></i>{{ capacities[problem.capacity].label }}</span>{% endif %}
                            {% if problem.recurrences > 1 %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-repeat me-1"></i>{{ __('Recurring alarm (occurrences over the period: %d)', 'grcmanager')|format(problem.recurrences) }}</span>{% endif %}
                         </div>
@@ -295,6 +297,7 @@
                         {% else %}
                            <span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Monitoring disabled in %s', 'grcmanager')|format(nms) }}</span>
                         {% endif %}
+                        {{ include('@grcmanager/_nms_host_state.html.twig', {pending: host.pending, maintenances: [host.maintenance]}, with_context = false) }}
                      </td>
                      {% if availability_capable %}
                         <td>{{ include('@grcmanager/_zabbix_availability.html.twig', {rate: host.measured, source: host.measured is null ? '' : 'measured', method: host.method, methods: methods}, with_context = false) }}</td>

@@ -1,0 +1,31 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1960 : action massive « Prévenir l'utilisateur » de la liste des expositions. #}
+<div class="d-flex flex-column gap-2 text-start mx-auto" style="max-width: 32rem;">
+  {% if enabled %}
+    <p class="text-muted mb-1">
+      <i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Each person receives a single message with their selected exposures. An exposure already sent, or without an active user or email address, is left out.', 'grcmanager') }}
+    </p>
+    <div>
+      <button type="submit" name="massiveaction" value="1" class="btn btn-primary">
+        <i class="ti ti-mail-forward me-1" aria-hidden="true"></i>{{ __('Notify the user', 'grcmanager') }}
+      </button>
+    </div>
+  {% else %}
+    <p class="mb-0">
+      <i class="ti ti-mail-off me-1" aria-hidden="true"></i>{{ disabled }}
+    </p>
+  {% endif %}
+</div>

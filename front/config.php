@@ -690,7 +690,7 @@ if (isset($_POST['update_nvd_config'])) {
     ]);
     // Issue #160, phase 2 : seuils des tickets automatiques des vulnérabilités du parc.
     \GlpiPlugin\Grcmanager\ParkVulnerability::saveTicketThresholds($_POST);
-    // Issue #1266, étape 2 : regroupement des tickets, par logiciel ou par CVE.
+    // Issue #1266, étape 2 : regroupement des tickets, par logiciel, par CVE, ou par CVE et par entité (#1963).
     \GlpiPlugin\Grcmanager\ParkCveTicket::saveGrouping($_POST);
     // Issue #601 : délais de correction des vulnérabilités du parc.
     \GlpiPlugin\Grcmanager\ParkRemediation::saveSettings($_POST);

@@ -63,8 +63,12 @@
         <select class="form-select" id="park_ticket_grouping" name="park_ticket_grouping">
           <option value="software" {{ park_grouping == 'software' ? 'selected' : '' }}>{{ __('Per software', 'grcmanager') }}</option>
           <option value="cve" {{ park_grouping == 'cve' ? 'selected' : '' }}>{{ __('Per vulnerability (CVE)', 'grcmanager') }}</option>
+          <option value="cve_entity" {{ park_grouping == 'cve_entity' ? 'selected' : '' }}>{{ __('Per vulnerability (CVE) and per entity', 'grcmanager') }}</option>
         </select>
         <div class="form-hint">{{ __('Per vulnerability: one ticket per CVE and per software, with the machines affected by that CVE only. A vulnerability already in an open ticket of its software gets no second ticket; open tickets keep their followups when the grouping changes.', 'grcmanager') }}</div>
+        {# Issue #1963 : un ticket par CVE et par entité. #}
+        <div class="form-hint">{{ __('Per vulnerability and per entity: a single ticket per CVE in each entity, for all its affected software, created in the entity of the machines. New vulnerable machines join the open ticket. After a ticket is solved or closed, a new one is created only if machines are still vulnerable %d days later. A vulnerability covered by an approved waiver gets no automatic ticket.', 'grcmanager')|format(constant('GlpiPlugin\\Grcmanager\\Services\\Cve\\ParkCveEntityTicketRules::REOPEN_DELAY_DAYS')) }}</div>
+        {% if park_pending > 0 %}<div class="alert alert-info py-2 mt-2 mb-0" id="grc-park-tickets-pending"><i class="ti ti-clock-pause me-1" aria-hidden="true"></i>{{ call('GlpiPlugin\\Grcmanager\\ParkCveEntityTicket::pendingMessage', [park_pending]) }}</div>{% endif %}
       </div>
       {# Issue #1794 : nombre maximal d'éléments (machines) liés à un ticket. #}
       <div class="mb-2" style="max-width: 320px;">

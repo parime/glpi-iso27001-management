@@ -54,17 +54,21 @@ final class ParkCveCheck
         if ($parsed['ids'] !== []) {
             $signals = self::signals($parsed['ids']);
             $fleet = [];
-            foreach (ParkVulnerability::getVulnerabilityRows() as $row) {
-                if (in_array($row['cve_id'], $parsed['ids'], true)) {
-                    $fleet[$row['cve_id']][] = [
-                        'canonical_id' => $row['canonical_id'],
-                        'product'      => $row['product'],
-                        'versions'     => $row['versions'],
-                        'machines'     => $row['machines'],
-                        'priority'     => $row['priority'],
-                        'tickets_id'   => $row['tickets_id'],
-                    ];
-                }
+            $rows = array_values(array_filter(
+                ParkVulnerability::getVulnerabilityRows(),
+                static fn (array $row): bool => in_array($row['cve_id'], $parsed['ids'], true)
+            ));
+            foreach (ParkCveEntityTicket::withTickets($rows) as $row) {
+                $fleet[$row['cve_id']][] = [
+                    'canonical_id' => $row['canonical_id'],
+                    'product'      => $row['product'],
+                    'versions'     => $row['versions'],
+                    'machines'     => $row['machines'],
+                    'priority'     => $row['priority'],
+                    'tickets_id'   => $row['tickets_id'],
+                    // Issue #1963 : tickets de la CVE par entité.
+                    'entity_tickets' => $row['entity_tickets'],
+                ];
             }
             foreach ($parsed['ids'] as $cveId) {
                 $results[] = self::result(

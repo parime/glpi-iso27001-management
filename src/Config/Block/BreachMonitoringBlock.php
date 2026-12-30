@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Services\Breach\BreachMonitorConfig;
+use GlpiPlugin\Grcmanager\Services\Breach\PersonNotice;
 use GlpiPlugin\Grcmanager\Services\Breach\XposedOrNotClient;
 
 /** Issue #183 : surveillance des fuites de données ; #1055 : fournisseur XposedOrNot ou Have I Been Pwned. */
@@ -55,6 +56,8 @@ final class BreachMonitoringBlock extends ConfigBlock
             'breach_provider'    => BreachMonitorConfig::provider(),
             'breach_domains'     => implode(', ', BreachMonitorConfig::domains()),
             'breach_xon_limit'   => XposedOrNotClient::MAX_ACCOUNTS_PER_RUN,
+            // Issue #1960 : notification à la personne concernée, réglée dans les notifications de GLPI.
+            'breach_person_notice' => PersonNotice::isEnabled(),
         ];
     }
 }

@@ -197,6 +197,7 @@ final class BreachMonitor
             'date_mod'      => date('Y-m-d H:i:s'),
         ] + array_diff_key($summary, ['data_classes' => true]));
         $result->created++;
+        $result->createdByUser[$usersId][] = (int) $DB->insertId();
     }
 
     /**

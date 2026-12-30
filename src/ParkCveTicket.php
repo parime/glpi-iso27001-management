@@ -256,6 +256,11 @@ final class ParkCveTicket
         if ($open > 0) {
             return (new Ticket())->can($open, READ) ? $open : 0;
         }
+        // Issue #1963 : un ticket par entité encore ouvert suit déjà la CVE.
+        $byEntity = ParkCveEntityTicket::openTicketFor($cveId);
+        if ($byEntity !== null) {
+            return $byEntity;
+        }
         $software = ParkVulnerability::openSoftwareTickets();
         $coverage = array_map(static fn (array $ticket): ?array => $ticket['reported'], $software);
         if (ParkCveTicketRules::coveredBySoftwareTicket($coverage, $canonicalId, $cveId)) {
@@ -355,9 +360,11 @@ final class ParkCveTicket
         if (self::getGrouping() !== ParkCveTicketRules::GROUPING_CVE || $limit <= 0) {
             return $result;
         }
+        // Issue #1963 : une CVE encore suivie par un ticket par entité n'en reçoit pas un second.
+        $byEntity = ParkCveEntityTicket::openCves();
         $due = array_values(array_filter(
             $rows,
-            static fn (array $r): bool => ParkVulnerabilityRules::ticketDue(
+            static fn (array $r): bool => !isset($byEntity[$r['cve_id']]) && ParkVulnerabilityRules::ticketDue(
                 $r['cvss'] !== null ? (float) $r['cvss'] : null,
                 (bool) $r['is_kev'],
                 $r['epss'] !== null ? (float) $r['epss'] : null,

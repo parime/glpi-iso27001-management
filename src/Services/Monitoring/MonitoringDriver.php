@@ -47,10 +47,17 @@ namespace GlpiPlugin\Grcmanager\Services\Monitoring;
  * qui n'empêche pas la lecture du reste. Sans mesure, la disponibilité d'un actif est déduite des
  * problèmes de gravité haute, et l'interface le dit.
  *
+ * Issue #1969 : pending (facultatif) = hôte connu de l'outil mais pas encore contrôlé ; maintenance
+ * (facultatif, hôte et problème) = maintenance en cours dans l'outil ; maintenance_from et
+ * maintenance_until (facultatifs) = période de la maintenance en cours, ou de la prochaine. Rien de
+ * tout cela n'est fourni par les autres pilotes : absent = non.
+ *
  * @phpstan-type HostRow array{hostid: string, host: string, name: string, monitored: bool,
- *     ips: list<string>, dns: list<string>, availability: list<int>, serial: string}
+ *     ips: list<string>, dns: list<string>, availability: list<int>, serial: string,
+ *     pending?: bool, maintenance?: bool, maintenance_from?: ?int, maintenance_until?: ?int}
  * @phpstan-type ProblemRow array{eventid: string, hostid: string, name: string, severity: int, clock: int,
- *     r_clock: ?int, is_open: bool, acknowledged: bool, capacity: string, code?: string}
+ *     r_clock: ?int, is_open: bool, acknowledged: bool, capacity: string, code?: string,
+ *     maintenance?: bool}
  * @phpstan-type ServiceRow array{slaid: string, sla_name: string, slo: ?float, serviceid: string,
  *     service_name: string, sli: ?float, sli_previous: ?float, downtime: int, period_from: ?int,
  *     period_to: ?int}
@@ -77,7 +84,7 @@ interface MonitoringDriver
      */
     public const CAPABILITY_HOST_AVAILABILITY = 'host_availability';
 
-    /** Clé de l'outil (colonne « source » des lignes stockées) : zabbix, opmanager. */
+    /** Clé de l'outil (colonne « source » des lignes stockées) : zabbix, opmanager, librenms, prtg, centreon. */
     public function source(): string;
 
     /**

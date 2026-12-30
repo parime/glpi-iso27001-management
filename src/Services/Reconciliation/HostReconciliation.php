@@ -149,6 +149,19 @@ final class HostReconciliation
      */
     public static function lookup(array $assets): array
     {
+        $first = static fn (array $owners): string => (string) reset($owners);
+
+        return HostMatchRules::index($assets, array_map($first, self::addressOwners($assets)));
+    }
+
+    /**
+     * Actifs qui portent chaque adresse IP inventoriée, dans l'ordre de lecture.
+     *
+     * @param array<string, array<string, mixed>> $assets
+     * @return array<string, list<string>> adresse en minuscules => clés « type:id »
+     */
+    public static function addressOwners(array $assets): array
+    {
         global $DB;
 
         $addresses = [];
@@ -162,12 +175,12 @@ final class HostReconciliation
             ) {
                 $address = mb_strtolower(trim((string) $row['name']));
                 if ($address !== '') {
-                    $addresses[$address] ??= $itemtype . ':' . (int) $row['mainitems_id'];
+                    $addresses[$address][] = $itemtype . ':' . (int) $row['mainitems_id'];
                 }
             }
         }
 
-        return HostMatchRules::index($assets, $addresses);
+        return $addresses;
     }
 
     /**

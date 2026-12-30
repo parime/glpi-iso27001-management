@@ -32,6 +32,7 @@ final class ParkCveTicketRulesTest extends TestCase
     public static function groupingProvider(): iterable
     {
         yield 'par CVE' => ['cve', ParkCveTicketRules::GROUPING_CVE];
+        yield 'par CVE et par entité' => ['cve_entity', ParkCveTicketRules::GROUPING_CVE_ENTITY];
         yield 'par logiciel' => ['software', ParkCveTicketRules::GROUPING_SOFTWARE];
         yield 'jamais enregistré' => [null, ParkCveTicketRules::GROUPING_SOFTWARE];
         yield 'valeur inconnue' => ['product', ParkCveTicketRules::GROUPING_SOFTWARE];
