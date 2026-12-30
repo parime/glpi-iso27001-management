@@ -15,7 +15,7 @@
 {# Issue #1963 : tickets ouverts d'une CVE, un par entité, et bouton de création ou de complément.
    Variables : tickets (ParkCveEntityTicket::withTickets()), cve_id, can_create, action. #}
 {% for ticket in tickets %}
-   <div><a href="{{ config('root_doc') }}/front/ticket.form.php?id={{ ticket.id }}" title="{{ ticket.entity }}">#{{ ticket.id }}</a></div>
+   <div class="mb-1"><a class="d-inline-block px-2 py-1" href="{{ config('root_doc') }}/front/ticket.form.php?id={{ ticket.id }}" title="{{ ticket.entity }}">#{{ ticket.id }}</a></div>
 {% endfor %}
 {% if can_create %}
    {% set label = tickets is empty ? __('Create the tickets for this CVE, one per entity', 'grcmanager') : __('Add the missing machines and entities to the tickets of this CVE', 'grcmanager') %}
