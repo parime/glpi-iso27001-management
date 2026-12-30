@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Install\ZabbixTables;
 use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Monitoring\AvailabilityRules;
 use GlpiPlugin\Grcmanager\Services\Monitoring\MonitoringDriver;
+use GlpiPlugin\Grcmanager\Services\Monitoring\CentreonDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\LibreNmsDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerAlarmMemory;
 use GlpiPlugin\Grcmanager\Services\Monitoring\OpManagerDriver;
@@ -37,6 +38,7 @@ use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixClient;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixConfig;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixDriver;
 use GlpiPlugin\Grcmanager\Services\Monitoring\ZabbixRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Reconciliation\HostMatchRules;
 use GlpiPlugin\Grcmanager\Services\Reconciliation\HostReconciliation;
 use Html;
 use NetworkEquipment;
@@ -225,6 +227,9 @@ class ZabbixMonitoring extends CommonGLPI
         if (($source ?? ZabbixConfig::type()) === PrtgDriver::SOURCE) {
             return self::prtgErrorMessage($code);
         }
+        if (($source ?? ZabbixConfig::type()) === CentreonDriver::SOURCE) {
+            return self::centreonErrorMessage($code);
+        }
 
         return match ($code) {
             ZabbixClient::ERROR_CONFIG       => __(
@@ -362,6 +367,45 @@ class ZabbixMonitoring extends CommonGLPI
             ZabbixClient::ERROR_METHOD       => __('Refused: the connector only reads from PRTG.', 'grcmanager'),
             'rights'                         => __('You are not allowed to do this.', 'grcmanager'),
             default                          => __('PRTG returned an unexpected answer.', 'grcmanager'),
+        };
+    }
+
+    /**
+     * Issue #1969 : messages propres à Centreon (jeton d'API, droits de son utilisateur).
+     */
+    private static function centreonErrorMessage(string $code): string
+    {
+        return match ($code) {
+            ZabbixClient::ERROR_CONFIG       => __(
+                'Enter the address of the Centreon server and an API token first.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNAUTHORIZED => __(
+                'Centreon refused the API token: check that it is valid, enabled, not expired, and that its user '
+                    . 'is active.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_FORBIDDEN    => __(
+                'Centreon refused access: allow the user of the token to call the Realtime API (user form).',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_INTERNAL     => __(
+                'The Centreon server has an internal address, refused by default: allow internal addresses in '
+                    . 'the plugin configuration page (Outgoing connections).',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_UNREACHABLE  => __(
+                'The Centreon server could not be reached: check the address, the network access or the GLPI '
+                    . 'proxy.',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_STATUS       => __(
+                'Centreon refused the request: check the address and its path (/centreon by default).',
+                'grcmanager'
+            ),
+            ZabbixClient::ERROR_METHOD       => __('Refused: the connector only reads from Centreon.', 'grcmanager'),
+            'rights'                         => __('You are not allowed to do this.', 'grcmanager'),
+            default                          => __('Centreon returned an unexpected answer.', 'grcmanager'),
         };
     }
 
@@ -511,6 +555,13 @@ class ZabbixMonitoring extends CommonGLPI
                 'measured_availability' => $availability[$host['hostid']]['rate'] ?? null,
                 'availability_method'   => $availability[$host['hostid']]['method'] ?? '',
                 'availability_seconds'  => $availability[$host['hostid']]['seconds'] ?? 0,
+                // Issue #1969 : absents des autres pilotes.
+                'is_pending'        => !empty($host['pending']) ? 1 : 0,
+                'is_in_maintenance' => !empty($host['maintenance']) ? 1 : 0,
+                'maintenance_from'  => isset($host['maintenance_from'])
+                    ? date('Y-m-d H:i:s', $host['maintenance_from']) : null,
+                'maintenance_until' => isset($host['maintenance_until'])
+                    ? date('Y-m-d H:i:s', $host['maintenance_until']) : null,
                 'date_import'  => $now,
             ]);
         }
@@ -530,6 +581,7 @@ class ZabbixMonitoring extends CommonGLPI
                 'is_acknowledged' => $problem['acknowledged'] ? 1 : 0,
                 'capacity'        => $problem['capacity'],
                 'problem_code'    => mb_substr((string) ($problem['code'] ?? ''), 0, 255),
+                'is_in_maintenance' => !empty($problem['maintenance']) ? 1 : 0,
                 'plugin_grcmanager_securityincidents_id'
                     => (int) ($link['plugin_grcmanager_securityincidents_id'] ?? 0),
                 'tickets_id'      => (int) ($link['tickets_id'] ?? 0),
@@ -663,6 +715,7 @@ class ZabbixMonitoring extends CommonGLPI
 
         // Hôtes lus, rapprochés.
         $hosts = [];
+        $owners = null;
         foreach (
             $DB->request([
                 'FROM'  => ZabbixTables::HOSTS,
@@ -671,15 +724,22 @@ class ZabbixMonitoring extends CommonGLPI
         ) {
             $ips = array_values(array_filter(explode(',', (string) $row['ips'])));
             $dns = array_values(array_filter(explode(',', (string) $row['dns'])));
-            $key = Rules::match(
-                (string) $row['serial'],
-                [(string) $row['host'], (string) $row['name']],
-                $ips,
-                $dns,
-                $inventory['serials'],
-                $inventory['names'],
-                $inventory['ips']
-            );
+            $names = [(string) $row['host'], (string) $row['name']];
+            if ((string) $row['source'] === CentreonDriver::SOURCE) {
+                // Issue #1969 : un hôte Centreon n'est rattaché que si un seul actif correspond.
+                $owners ??= [HostMatchRules::nameOwners($assets), HostReconciliation::addressOwners($assets)];
+                $key = HostMatchRules::uniqueMatch(array_merge($names, $dns), $ips, $owners[0], $owners[1]);
+            } else {
+                $key = Rules::match(
+                    (string) $row['serial'],
+                    $names,
+                    $ips,
+                    $dns,
+                    $inventory['serials'],
+                    $inventory['names'],
+                    $inventory['ips']
+                );
+            }
             $hosts[(string) $row['hostid']] = [
                 'hostid'       => (string) $row['hostid'],
                 'host'         => (string) $row['host'],
@@ -697,6 +757,13 @@ class ZabbixMonitoring extends CommonGLPI
                     ? round((float) $row['measured_availability'], 2) : null,
                 'method'       => (string) $row['availability_method'],
                 'measured_seconds' => (int) $row['availability_seconds'],
+                // Issue #1969 : pas encore contrôlé, maintenance en cours ou prochaine.
+                'pending'      => (bool) $row['is_pending'],
+                'maintenance'  => [
+                    'active' => (bool) $row['is_in_maintenance'],
+                    'from'   => (string) ($row['maintenance_from'] ?? ''),
+                    'until'  => (string) ($row['maintenance_until'] ?? ''),
+                ],
             ];
         }
         $readings = $hosts !== [];
@@ -753,6 +820,7 @@ class ZabbixMonitoring extends CommonGLPI
                     'acknowledged' => (bool) $row['is_acknowledged'],
                     'capacity'    => (string) $row['capacity'],
                     'code'        => (string) ($row['problem_code'] ?? ''),
+                    'maintenance' => (bool) $row['is_in_maintenance'],
                     'recurrences' => 1,
                     'duration'    => $open || $recovered !== null ? Rules::duration($clock, $recovered, $now) : null,
                     'clock'       => $clock,
@@ -797,6 +865,8 @@ class ZabbixMonitoring extends CommonGLPI
             $monitored = false;
             $states = [];
             $hostNames = [];
+            $maintenances = [];
+            $pending = $assetHosts !== [];
             $measured = [];
             $intervals = [];
             $open = ['high' => 0, 'other' => 0];
@@ -808,6 +878,10 @@ class ZabbixMonitoring extends CommonGLPI
                 $monitored = $monitored || $host['monitored'];
                 $states = array_merge($states, $host['availability']);
                 $hostNames[] = $host['name'];
+                $pending = $pending && $host['pending'];
+                if ($host['maintenance']['active'] || $host['maintenance']['until'] !== '') {
+                    $maintenances[] = $host['maintenance'];
+                }
                 if ($host['measured'] !== null) {
                     $measured[] = ['host' => $host['name'], 'rate' => $host['measured'], 'method' => $host['method']];
                 }
@@ -842,7 +916,8 @@ class ZabbixMonitoring extends CommonGLPI
             }
             $availability = AvailabilityRules::assetAvailability(
                 $measured,
-                Rules::isCovered($status) ? Rules::availability($intervals, $from, $now) : null
+                // Issue #1969 : un hôte jamais contrôlé n'a pas de problème connu, donc rien à estimer.
+                Rules::isCovered($status) && !$pending ? Rules::availability($intervals, $from, $now) : null
             );
             $rows[] = [
                 'key'          => $key,
@@ -858,6 +933,8 @@ class ZabbixMonitoring extends CommonGLPI
                 'critical'     => $asset['critical'],
                 'status'       => $status,
                 'hosts'        => $hostNames,
+                'pending'      => $pending,
+                'maintenances' => $maintenances,
                 'availability' => $availability['rate'],
                 // Issue #945 : « measured » (mesurée par l'outil), « problems » (déduite des problèmes).
                 'availability_source' => $availability['source'],
@@ -1396,8 +1473,26 @@ class ZabbixMonitoring extends CommonGLPI
             $process['rto'] = $durations[$process['rto_hours']] ?? '';
         }
         unset($process);
+        $asset['maintenances'] = array_map(self::decorateMaintenance(...), $asset['maintenances']);
 
         return $asset;
+    }
+
+    /**
+     * Issue #1969 : dates affichables d'une maintenance (vides si l'outil ne les donne pas).
+     *
+     * @param array{active: bool, from: string, until: string} $maintenance
+     * @return array{active: bool, from: string, until: string}
+     */
+    private static function decorateMaintenance(array $maintenance): array
+    {
+        foreach (['from', 'until'] as $bound) {
+            if ($maintenance[$bound] !== '') {
+                $maintenance[$bound] = (string) Html::convDateTime($maintenance[$bound]);
+            }
+        }
+
+        return $maintenance;
     }
 
     /**
@@ -1503,7 +1598,11 @@ class ZabbixMonitoring extends CommonGLPI
             'total_rows'      => count($assets),
             'problems'        => array_slice(array_values($problems), 0, self::MAX_ROWS),
             'total_problems'  => count($problems),
-            'unmatched'       => array_slice($data['unmatched'], 0, self::MAX_ROWS),
+            'unmatched'       => array_map(
+                static fn (array $host): array
+                    => ['maintenance' => self::decorateMaintenance($host['maintenance'])] + $host,
+                array_slice($data['unmatched'], 0, self::MAX_ROWS)
+            ),
             'total_unmatched' => count($data['unmatched']),
             'services'        => $services,
             'process_choices' => $processes,

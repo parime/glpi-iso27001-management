@@ -51,6 +51,7 @@ use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\ProjectSecurityEvidence;
 use GlpiPlugin\Grcmanager\RegulatoryChange;
 use GlpiPlugin\Grcmanager\RegulatoryChangeTask;
+use GlpiPlugin\Grcmanager\ReportedRisk;
 use GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement;
 use GlpiPlugin\Grcmanager\IsmsScopeVersion;
 use GlpiPlugin\Grcmanager\ResponsibilityVersion;
@@ -120,6 +121,7 @@ final class MySpaceProvider
             self::soaApprovals($usersId),
             self::policyApprovals($usersId),
             self::ratingApprovals($usersId),
+            self::reportedRisks(),
             self::projectSignoffs($usersId),
             self::legitimateInterests($usersId),
             self::pciAnalyses($usersId),
@@ -793,6 +795,31 @@ final class MySpaceProvider
         }
 
         return $list;
+    }
+
+    /**
+     * Issue #1958 : risques signalés par les collaborateurs, à trier. Ils ne sont confiés à personne en
+     * particulier : ils attendent toute personne qui peut les trier dans leur entité, jusqu'à la décision.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function reportedRisks(): array
+    {
+        $severities = ReportedRisk::severityStyles();
+
+        return array_map(static fn (array $row): array => self::candidate(
+            'reported_risk',
+            (int) $row['id'],
+            (string) $row['name'],
+            null,
+            ReportedRisk::getReportURL((int) $row['id']),
+            true,
+            sprintf(
+                __('%1$s - %2$s'),
+                sprintf(__('Sent on %s', 'grcmanager'), Html::convDate($row['date_creation'])),
+                $severities[$row['severity']]['label'] ?? ''
+            )
+        ), ReportedRisk::waitingForTriage());
     }
 
     /**

@@ -159,4 +159,57 @@ final class HostMatchRules
 
         return null;
     }
+
+    /**
+     * Issue #1969 : tous les actifs qui portent chaque nom, complet puis court, pour uniqueMatch().
+     *
+     * @param array<string, array<string, mixed>> $assets par clé « type:id »
+     * @return array{full: array<string, list<string>>, short: array<string, list<string>>}
+     */
+    public static function nameOwners(array $assets): array
+    {
+        $owners = ['full' => [], 'short' => []];
+        foreach ($assets as $key => $asset) {
+            $name = mb_strtolower(trim((string) $asset['name']));
+            if ($name !== '') {
+                $owners['full'][$name][] = $key;
+                $owners['short'][self::normalizeHost($name)][] = $key;
+            }
+        }
+
+        return $owners;
+    }
+
+    /**
+     * Issue #1969 : rapprochement seulement si un seul actif correspond. Même ordre que match() (noms
+     * complets, noms courts, adresses), mais plusieurs actifs au même rang donnent null : l'hôte est
+     * alors listé, sans rattachement automatique.
+     *
+     * @param list<string> $names     noms de l'hôte (nom technique, nom visible, nom DNS)
+     * @param list<string> $addresses adresses IP de l'hôte
+     * @param array{full: array<string, list<string>>, short: array<string, list<string>>} $byName
+     * @param array<string, list<string>> $byIp adresse en minuscules => actifs
+     */
+    public static function uniqueMatch(array $names, array $addresses, array $byName, array $byIp): ?string
+    {
+        $lower = static fn (string $value): string => mb_strtolower(trim($value));
+        $ranks = [
+            [array_map($lower, $names), $byName['full']],
+            [array_map(self::normalizeHost(...), $names), $byName['short']],
+            [array_map($lower, $addresses), $byIp],
+        ];
+        foreach ($ranks as [$values, $owners]) {
+            $found = [];
+            foreach ($values as $value) {
+                foreach ($owners[$value] ?? [] as $key) {
+                    $found[$key] = $key;
+                }
+            }
+            if ($found !== []) {
+                return count($found) === 1 ? reset($found) : null;
+            }
+        }
+
+        return null;
+    }
 }

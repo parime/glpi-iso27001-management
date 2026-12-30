@@ -56,6 +56,10 @@ final class ZabbixTables implements FeatureTables
                 `measured_availability` decimal(8,4) DEFAULT NULL COMMENT 'Disponibilite mesuree par l outil, %',
                 `availability_method` varchar(16) NOT NULL DEFAULT '' COMMENT 'Mesure : icmp, agent, tool',
                 `availability_seconds` int NOT NULL DEFAULT 0 COMMENT 'Duree mesuree, secondes',
+                `is_pending` tinyint NOT NULL DEFAULT 0 COMMENT 'Pas encore controle par l outil',
+                `is_in_maintenance` tinyint NOT NULL DEFAULT 0 COMMENT 'Maintenance en cours dans l outil',
+                `maintenance_from` timestamp NULL DEFAULT NULL COMMENT 'Maintenance en cours ou prochaine',
+                `maintenance_until` timestamp NULL DEFAULT NULL COMMENT 'Fin de cette maintenance',
                 `date_import` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 KEY `entities_id` (`entities_id`),
@@ -80,6 +84,7 @@ final class ZabbixTables implements FeatureTables
                 `is_acknowledged` tinyint NOT NULL DEFAULT 0,
                 `capacity` varchar(16) NOT NULL DEFAULT '' COMMENT 'storage, memory, cpu ou vide',
                 `problem_code` varchar(255) NOT NULL DEFAULT '' COMMENT 'Code du probleme (recurrence)',
+                `is_in_maintenance` tinyint NOT NULL DEFAULT 0 COMMENT 'Maintenance en cours dans l outil',
                 `plugin_grcmanager_securityincidents_id` int {$keySign} NOT NULL DEFAULT 0
                     COMMENT 'Incident cree sur clic',
                 `tickets_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ticket cree sur clic',
@@ -185,7 +190,36 @@ final class ZabbixTables implements FeatureTables
             }
             $migration->migrationOneTable(self::HOSTS);
         }
+
+        // Issue #1969 : hôte pas encore contrôlé et maintenances (Centreon). Mêmes définitions qu'une
+        // installation neuve ; les lignes existantes gardent « non ». Rejouable.
+        foreach (self::MAINTENANCE_FIELDS as $table => $fields) {
+            if (!$DB->tableExists($table) || $DB->fieldExists($table, 'is_in_maintenance')) {
+                continue;
+            }
+            foreach ($fields as $field => [$type, $comment, $after]) {
+                $migration->addField($table, $field, $type, ['comment' => $comment, 'after' => $after]);
+            }
+            $migration->migrationOneTable($table);
+        }
     }
+
+    /** Issue #1969 : colonnes de l'attente et des maintenances (type, commentaire, colonne précédente). */
+    private const MAINTENANCE_FIELDS = [
+        self::HOSTS    => [
+            'is_pending'        => [
+                'tinyint NOT NULL DEFAULT 0', 'Pas encore controle par l outil', 'availability_seconds',
+            ],
+            'is_in_maintenance' => ['tinyint NOT NULL DEFAULT 0', 'Maintenance en cours dans l outil', 'is_pending'],
+            'maintenance_from'  => [
+                'timestamp NULL DEFAULT NULL', 'Maintenance en cours ou prochaine', 'is_in_maintenance',
+            ],
+            'maintenance_until' => ['timestamp NULL DEFAULT NULL', 'Fin de cette maintenance', 'maintenance_from'],
+        ],
+        self::PROBLEMS => [
+            'is_in_maintenance' => ['tinyint NOT NULL DEFAULT 0', 'Maintenance en cours dans l outil', 'problem_code'],
+        ],
+    ];
 
     /** Issue #945 : colonnes de la disponibilité mesurée (type, commentaire, colonne précédente). */
     private const AVAILABILITY_FIELDS = [

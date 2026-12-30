@@ -52,6 +52,7 @@ final class SecretBindingTest extends TestCase
             $url('opmanager_api_key', 'opmanager_url'),
             $url('librenms_api_token', 'librenms_url'),
             $url('prtg_api_key', 'prtg_url'),
+            $url('centreon_api_token', 'centreon_url'),
             $url('veeam_password', 'veeam_url'),
             $url('uptimekuma_api_key', 'uptimekuma_url'),
             $url('logapi_graylog_secret', 'logapi_graylog_url'),

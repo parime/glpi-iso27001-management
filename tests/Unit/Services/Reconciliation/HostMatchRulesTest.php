@@ -81,6 +81,34 @@ final class HostMatchRulesTest extends TestCase
         $this->assertFalse(HostMatchRules::isCritical('medium', 'low', '', false));
     }
 
+    /**
+     * Issue #1969 : un hôte qui correspond à plusieurs actifs n'est rattaché à aucun.
+     */
+    public function testUniqueMatchRefusesAmbiguity(): void
+    {
+        $names = HostMatchRules::nameOwners([
+            'Computer:1' => ['name' => 'SRV-WEB01.a.example.test'],
+            'Computer:2' => ['name' => 'srv-web01.b.example.test'],
+            'Computer:3' => ['name' => 'pc-01'],
+            'Computer:4' => ['name' => 'PC-01'],
+            'Computer:5' => ['name' => 'srv-db01'],
+            'Computer:6' => ['name' => ''],
+        ]);
+        $addresses = ['192.0.2.1' => ['Computer:5'], '192.0.2.2' => ['Computer:1', 'Computer:5']];
+        $match = static fn (array $hostNames, array $ips = []): ?string
+            => HostMatchRules::uniqueMatch($hostNames, $ips, $names, $addresses);
+
+        $this->assertSame('Computer:1', $match(['srv-web01.a.example.test']), 'Nom complet unique.');
+        $this->assertNull($match(['srv-web01']), 'Nom court porté par deux actifs.');
+        $this->assertNull($match(['pc-01']), 'Nom complet porté par deux actifs.');
+        $this->assertNull($match(['pc-01'], ['192.0.2.1']), "L'adresse ne tranche pas entre deux noms.");
+        $this->assertNull($match(['pc-01', 'srv-db01']), 'Deux noms, deux actifs.');
+        $this->assertSame('Computer:5', $match(['srv-db01.example.test', 'SRV-DB01']), 'Même actif deux fois.');
+        $this->assertSame('Computer:5', $match(['unknown'], ['192.0.2.1']));
+        $this->assertNull($match(['unknown'], ['192.0.2.2']), 'Adresse portée par deux actifs.');
+        $this->assertNull($match(['unknown', '']));
+    }
+
     public function testModuleEntryPointsUseTheCommonRule(): void
     {
         $index = self::index();
