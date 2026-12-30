@@ -7,6 +7,59 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.123.0] - 2026-12-30
+
+### Added
+
+- **Courriel à l'arrivée d'un risque signalé** (issue #1958, clause 6.1.2 et mesure A.6.8). Quand un
+  collaborateur signale un risque, les personnes qui peuvent le trier dans son entité (lire, créer et
+  modifier les risques) reçoivent un message avec le lien vers le signalement. Par défaut, il ne donne ni
+  le titre, ni l'auteur, ni la description, comme les autres messages des registres sensibles. La
+  notification « Risque signalé à trier » est créée active à l'installation et à la mise à jour ; elle se
+  modifie ou se désactive dans Configuration > Notifications. Rien n'est envoyé pour les signalements déjà
+  enregistrés.
+- **Risques signalés dans « Mon espace GRC »** (issue #1958) : un signalement à trier y attend les mêmes
+  personnes, ainsi que dans « Ce qui vous attend » sur l'accueil de la rubrique Risques et dans le récapitulatif
+  personnel par courriel, jusqu'à la décision. Les signalements déjà en attente y apparaissent aussi.
+
+- **Prévenir la personne concernée par une fuite de données** (issue #1960, mesures A.5.7 et A.5.17). Un
+  nouvel événement « Fuite de données : message à la personne concernée », **désactivé par défaut**, écrit à
+  l'utilisateur GLPI lié aux expositions que la surveillance vient de trouver : un seul message par personne,
+  dans sa langue, avec la fuite, le site, la date et les types de données. Les consignes changent si des mots
+  de passe sont exposés. Une exposition n'est jamais envoyée deux fois, et celles déjà au registre ne partent
+  pas à l'activation. Le modèle se modifie dans Configuration > Notifications.
+- **Action « Prévenir l'utilisateur »** (issue #1960) dans la liste des expositions, pour envoyer le message à
+  la demande, y compris pour les expositions existantes. La date d'envoi est visible dans la liste, sur la
+  fiche et dans son historique ; la fiche dit aussi pourquoi une personne ne peut pas être prévenue (aucun
+  utilisateur, aucune adresse).
+
+- **Tickets de remédiation par CVE et par entité** (issue #1963, mesure A.8.8). Un troisième choix, « Par
+  vulnérabilité (CVE) et par entité », s'ajoute à **Regrouper les tickets** (Configuration > Plugins > GRC
+  Manager, onglet Parc) ; « Par logiciel » reste le choix par défaut. Chaque CVE donne un seul ticket par
+  entité, tous logiciels confondus, créé dans l'entité des machines et lié à elles seules. Les nouvelles
+  machines vulnérables rejoignent le ticket ouvert, avec un suivi. Un ticket résolu ou clos n'est jamais
+  rouvert : s'il reste des machines vulnérables 7 jours après sa résolution, un nouveau ticket le cite.
+  Quand plus aucune machine n'est vulnérable, un suivi invite à vérifier puis à clore ; le plugin ne ferme
+  rien. Les exclusions de CVE sont respectées, et une dérogation validée empêche la création automatique
+  dans son entité. Au plus 10 tickets sont créés par passage : ceux qui attendent sont annoncés dans le
+  journal de la tâche et dans les réglages. Un bouton de **Vulnérabilités du parc** et de « Vérifier une
+  CVE » crée ou complète ces tickets à la demande. Une même CVE signalée aussi par SentinelOne ou Defender
+  partage le même ticket.
+
+- **Supervision (NMS) : Centreon** (issue #1969, mesures A.8.16, A.8.6 et A.5.30). Nouveau type de NMS,
+  lu **en lecture seule** par l'API REST v2 : hôtes, problèmes confirmés et maintenances des hôtes
+  servent à la couverture, aux preuves et aux indicateurs, comme avec les autres outils. Un hôte
+  UNREACHABLE n'est pas compté comme DOWN, un hôte PENDING est signalé « Pas encore vérifié », et une
+  maintenance en cours ou prévue s'affiche avec ses dates. Un hôte qui correspond à plusieurs actifs est
+  listé, sans rattachement automatique. La disponibilité reste estimée d'après les problèmes. Seuls
+  quatre chemins de lecture peuvent être appelés ; le jeton est chiffré, lié à son serveur et jamais
+  réaffiché.
+
+### Changed
+
+- Les **types de données exposées** (issue #1960) sont traduits dans la liste, la fiche et l'onglet des
+  utilisateurs.
+
 ## [2.122.1] - 2026-12-29
 
 ### Changed

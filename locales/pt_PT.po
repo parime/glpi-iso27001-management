@@ -87606,3 +87606,603 @@ msgstr ""
 
 msgid "No longer in the audience"
 msgstr "Não faz mais parte do público"
+
+msgid "Reported risk to triage"
+msgstr "Risco relatado a triar"
+
+msgid "People who can triage the reported risks of the entity"
+msgstr "Pessoas que podem triar os riscos relatados da entidade"
+
+msgid ""
+"Add it to the risk register, link it to an existing risk or reject it with a "
+"reason. The person who reported it is informed of the decision."
+msgstr ""
+"Adicione-o ao registro de riscos, vincule-o a um risco existente ou rejeite-"
+"o com um motivo. A pessoa que o relatou é informada da decisão."
+
+#, php-format
+msgid "Reported risk no. %d"
+msgstr "Risco relatado nº %d"
+
+msgid "Account balances"
+msgstr "Saldos de contas"
+
+msgid "Address book contacts"
+msgstr "Contatos da agenda"
+
+msgid "Ages"
+msgstr "Idades"
+
+msgid "Audio recordings"
+msgstr "Gravações de áudio"
+
+msgid "Auth tokens"
+msgstr "Tokens de autenticação"
+
+msgid "Avatars"
+msgstr "Avatares"
+
+msgid "Bank account numbers"
+msgstr "Números de contas bancárias"
+
+msgid "Biometric data"
+msgstr "Dados biométricos"
+
+msgid "Browser user agent details"
+msgstr "Informações do navegador"
+
+msgid "Browsing histories"
+msgstr "Históricos de navegação"
+
+msgid "Chat logs"
+msgstr "Registros de bate-papo"
+
+msgid "Citizenship statuses"
+msgstr "Situação de cidadania"
+
+msgid "Credit cards"
+msgstr "Cartões de crédito"
+
+msgid "Credit card CVV"
+msgstr "Códigos CVV de cartões"
+
+msgid "Partial credit card data"
+msgstr "Dados parciais de cartões de crédito"
+
+msgid "Dates of birth"
+msgstr "Datas de nascimento"
+
+msgid "Partial dates of birth"
+msgstr "Datas de nascimento parciais"
+
+msgid "Years of birth"
+msgstr "Anos de nascimento"
+
+msgid "Places of birth"
+msgstr "Locais de nascimento"
+
+msgid "Device information"
+msgstr "Informações dos dispositivos"
+
+msgid "Driver's licenses"
+msgstr "Carteiras de motorista"
+
+msgid "Education levels"
+msgstr "Níveis de escolaridade"
+
+msgid "Email addresses"
+msgstr "Endereços de e-mail"
+
+msgid "Recovery email addresses"
+msgstr "E-mails de recuperação"
+
+msgid "Email messages"
+msgstr "Mensagens de e-mail"
+
+msgid "Employers"
+msgstr "Empregadores"
+
+msgid "Encrypted keys"
+msgstr "Chaves criptografadas"
+
+msgid "Ethnicities"
+msgstr "Origens étnicas"
+
+msgid "Family members' names"
+msgstr "Nomes de familiares"
+
+msgid "Financial transactions"
+msgstr "Transações financeiras"
+
+msgid "Genders"
+msgstr "Gêneros"
+
+msgid "Geographic locations"
+msgstr "Localizações geográficas"
+
+msgid "Government issued IDs"
+msgstr "Documentos oficiais de identidade"
+
+msgid "Health insurance information"
+msgstr "Informações de seguro de saúde"
+
+msgid "Historical passwords"
+msgstr "Senhas antigas"
+
+msgid "Income levels"
+msgstr "Níveis de renda"
+
+msgid "Job applications"
+msgstr "Candidaturas a emprego"
+
+msgid "Job titles"
+msgstr "Cargos"
+
+msgid "Login histories"
+msgstr "Históricos de login"
+
+msgid "MAC addresses"
+msgstr "Endereços MAC"
+
+msgid "Marital statuses"
+msgstr "Estados civis"
+
+msgctxt "exposed data"
+msgid "Names"
+msgstr "Nomes e sobrenomes"
+
+msgid "Nationalities"
+msgstr "Nacionalidades"
+
+msgid "Nicknames"
+msgstr "Apelidos"
+
+msgid "Occupations"
+msgstr "Profissões"
+
+msgid "Passport numbers"
+msgstr "Números de passaporte"
+
+msgid "Password hints"
+msgstr "Dicas de senha"
+
+msgid "Password strengths"
+msgstr "Força das senhas"
+
+msgid "Passwords"
+msgstr "Senhas"
+
+msgid "Payment histories"
+msgstr "Históricos de pagamento"
+
+msgid "Payment methods"
+msgstr "Meios de pagamento"
+
+msgid "Personal health data"
+msgstr "Dados pessoais de saúde"
+
+msgid "Personal interests"
+msgstr "Interesses pessoais"
+
+msgid "Phone numbers"
+msgstr "Números de telefone"
+
+msgid "Physical addresses"
+msgstr "Endereços físicos"
+
+msgid "Political views"
+msgstr "Opiniões políticas"
+
+msgid "Private messages"
+msgstr "Mensagens privadas"
+
+msgid "Profile photos"
+msgstr "Fotos de perfil"
+
+msgid "Purchases"
+msgstr "Compras"
+
+msgid "Religions"
+msgstr "Religiões"
+
+msgid "Salutations"
+msgstr "Formas de tratamento"
+
+msgid "Security questions and answers"
+msgstr "Perguntas e respostas de segurança"
+
+msgid "Sexual orientations"
+msgstr "Orientações sexuais"
+
+msgid "SMS messages"
+msgstr "Mensagens SMS"
+
+msgid "Social media profiles"
+msgstr "Perfis em redes sociais"
+
+msgid "Social security numbers"
+msgstr "Números de previdência social"
+
+msgid "Spoken languages"
+msgstr "Idiomas falados"
+
+msgid "Taxation records"
+msgstr "Registros fiscais"
+
+msgid "Time zones"
+msgstr "Fusos horários"
+
+msgid "Travel plans"
+msgstr "Planos de viagem"
+
+msgid "Usernames"
+msgstr "Nomes de usuário"
+
+msgid "User website URLs"
+msgstr "Endereços de sites pessoais"
+
+msgid "Vehicle details"
+msgstr "Dados de veículos"
+
+msgid "Website activity"
+msgstr "Atividade no site"
+
+msgid "Data breach: message to the person concerned"
+msgstr "Vazamento de dados: mensagem à pessoa afetada"
+
+msgid "Person concerned by the exposure"
+msgstr "Pessoa afetada pela exposição"
+
+msgid "Notify the user"
+msgstr "Avisar o usuário"
+
+msgid "User notified on"
+msgstr "Usuário avisado em"
+
+msgid "User not notified"
+msgstr "Usuário não avisado"
+
+msgid "Message to the person concerned:"
+msgstr "Mensagem à pessoa afetada:"
+
+msgid "Open the GLPI notifications"
+msgstr "Abrir as notificações do GLPI"
+
+msgid ""
+"Disabled by default. Once enabled, each person receives one message for the "
+"new exposures found by the \"breachmonitor\" automatic task. Exposures "
+"already in the register are sent only with the \"Notify the user\" action."
+msgstr ""
+"Desativado por padrão. Depois de ativado, cada pessoa recebe uma única "
+"mensagem sobre as novas exposições encontradas pela ação automática "
+"\"breachmonitor\". As exposições já registradas só são enviadas com a ação "
+"\"Avisar o usuário\"."
+
+msgid ""
+"Each person receives a single message with their selected exposures. An "
+"exposure already sent, or without an active user or email address, is left "
+"out."
+msgstr ""
+"Cada pessoa recebe uma única mensagem com suas exposições selecionadas. "
+"Exposições já enviadas, ou sem usuário ativo ou endereço de e-mail, são "
+"ignoradas."
+
+msgid ""
+"Exposures whose user could not be notified (empty if this message is not "
+"enabled)"
+msgstr ""
+"Exposições cujo usuário não pôde ser avisado (vazio se esta mensagem não "
+"estiver ativada)"
+
+#, php-format
+msgid "Exposures whose user could not be notified: %d"
+msgstr "Exposições cujo usuário não pôde ser avisado: %d"
+
+msgid "Passwords exposed (Yes or No)"
+msgstr "Senhas expostas (Sim ou Não)"
+
+msgid "Introduction of the message"
+msgstr "Introdução da mensagem"
+
+msgid "What the person should do (depends on whether passwords are exposed)"
+msgstr "O que a pessoa deve fazer (conforme haja ou não senhas expostas)"
+
+#, php-format
+msgid "Hello %s,"
+msgstr "Olá, %s,"
+
+msgid ""
+"Your work email address appears in data stolen from one or more external "
+"services. This does not mean that you made a mistake."
+msgstr ""
+"Seu e-mail profissional aparece em dados roubados de um ou mais serviços "
+"externos. Isso não significa que você tenha cometido um erro."
+
+msgid "Passwords to change: your work address appears in a data breach"
+msgstr ""
+"Senhas a trocar: seu endereço profissional aparece em um vazamento de dados"
+
+msgid "Stay alert: your work address appears in a data breach"
+msgstr ""
+"Fique atento: seu endereço profissional aparece em um vazamento de dados"
+
+msgid "Passwords are part of the exposed data. What to do now:"
+msgstr "Há senhas entre os dados expostos. O que fazer agora:"
+
+msgid ""
+"Change your password on each service listed above, typing the address of the "
+"site yourself."
+msgstr ""
+"Troque sua senha em cada serviço listado acima, digitando você mesmo o "
+"endereço do site."
+
+msgid ""
+"Change it wherever you used the same password or a similar one, starting "
+"with your work account."
+msgstr ""
+"Troque-a em todos os lugares onde usava a mesma senha ou uma parecida, "
+"começando pela sua conta profissional."
+
+msgid ""
+"Choose a different password for each account, and turn on multi-factor "
+"authentication wherever it is offered."
+msgstr ""
+"Escolha uma senha diferente para cada conta e ative a autenticação "
+"multifator sempre que for oferecida."
+
+msgid ""
+"No password is reported in the exposed data. The other information can still "
+"be used to make fraudulent messages and calls look genuine."
+msgstr ""
+"Nenhuma senha foi relatada nos dados expostos. As outras informações ainda "
+"podem ser usadas para dar credibilidade a mensagens e ligações fraudulentas."
+
+msgid ""
+"Be wary of unexpected messages and calls, even from someone who knows "
+"accurate details about you."
+msgstr ""
+"Desconfie de mensagens e ligações inesperadas, mesmo de alguém que conheça "
+"informações corretas sobre você."
+
+msgid ""
+"Never give a password or a validation code to anyone, including in reply to "
+"this message."
+msgstr ""
+"Nunca informe uma senha ou um código de validação a ninguém, nem mesmo em "
+"resposta a esta mensagem."
+
+msgid ""
+"Report anything suspicious to your IT department, without opening links or "
+"attachments."
+msgstr ""
+"Comunique qualquer coisa suspeita ao departamento de TI, sem abrir links ou "
+"anexos."
+
+msgid ""
+"The person was already notified of this exposure: no second message is sent."
+msgstr ""
+"A pessoa já foi avisada desta exposição: nenhuma segunda mensagem é enviada."
+
+msgid ""
+"No active GLPI user with a profile is linked to this exposure: contact the "
+"person yourself."
+msgstr ""
+"Nenhum usuário ativo do GLPI com perfil está vinculado a esta exposição: "
+"entre em contato com a pessoa diretamente."
+
+msgid ""
+"The user has no valid email address in GLPI: contact the person yourself."
+msgstr ""
+"O usuário não tem um endereço de e-mail válido no GLPI: entre em contato com "
+"a pessoa diretamente."
+
+msgid ""
+"The message to the person concerned is not enabled (Setup > Notifications)."
+msgstr ""
+"A mensagem à pessoa afetada não está ativada (Configurar > Notificações)."
+
+msgid ""
+"No message was created: check the recipients and template of the "
+"notification, and the preferences of the user."
+msgstr ""
+"Nenhuma mensagem foi criada: verifique os destinatários e o modelo da "
+"notificação, e as preferências do usuário."
+
+#, php-format
+msgid ""
+"%1$d ticket per CVE and entity is waiting: at most %2$d tickets are created "
+"per run, most severe first."
+msgid_plural ""
+"%1$d tickets per CVE and entity are waiting: at most %2$d tickets are "
+"created per run, most severe first."
+msgstr[0] ""
+"%1$d chamado por CVE e entidade está em espera: no máximo %2$d chamados são "
+"criados por execução, os mais graves primeiro."
+msgstr[1] ""
+"%1$d chamados por CVE e entidade estão em espera: no máximo %2$d chamados "
+"são criados por execução, os mais graves primeiro."
+
+#, php-format
+msgid "%1$d ticket created: %2$s."
+msgid_plural "%1$d tickets created: %2$s."
+msgstr[0] "%1$d chamado criado: %2$s."
+msgstr[1] "%1$d chamados criados: %2$s."
+
+#, php-format
+msgid "%1$d ticket already open, no duplicate created: %2$s."
+msgid_plural "%1$d tickets already open, no duplicate created: %2$s."
+msgstr[0] "%1$d chamado já aberto, nenhuma duplicata criada: %2$s."
+msgstr[1] "%1$d chamados já abertos, nenhuma duplicata criada: %2$s."
+
+msgid ""
+"A ticket is already open for this vulnerability, but you are not allowed to "
+"read it."
+msgstr ""
+"Já existe um chamado aberto para esta vulnerabilidade, mas você não tem "
+"permissão para lê-lo."
+
+#, php-format
+msgid ""
+"At most %1$d tickets are created at a time: %2$d entity is still waiting, "
+"start again to continue."
+msgid_plural ""
+"At most %1$d tickets are created at a time: %2$d entities are still waiting, "
+"start again to continue."
+msgstr[0] ""
+"No máximo %1$d chamados são criados por vez: %2$d entidade ainda está em "
+"espera, recomece para continuar."
+msgstr[1] ""
+"No máximo %1$d chamados são criados por vez: %2$d entidades ainda estão em "
+"espera, recomece para continuar."
+
+msgid ""
+"This vulnerability is now excluded for this entity, with a justification: no "
+"machine counts anymore. Check, then close the ticket."
+msgstr ""
+"Esta vulnerabilidade agora está excluída para esta entidade, com uma "
+"justificativa: nenhuma máquina conta mais. Verifique e depois feche o "
+"chamado."
+
+msgid "Per vulnerability (CVE) and per entity"
+msgstr "Por vulnerabilidade (CVE) e por entidade"
+
+#, php-format
+msgid ""
+"Per vulnerability and per entity: a single ticket per CVE in each entity, "
+"for all its affected software, created in the entity of the machines. New "
+"vulnerable machines join the open ticket. After a ticket is solved or "
+"closed, a new one is created only if machines are still vulnerable %d days "
+"later. A vulnerability covered by an approved waiver gets no automatic "
+"ticket."
+msgstr ""
+"Por vulnerabilidade e por entidade: um único chamado por CVE em cada "
+"entidade, para todos os softwares afetados, criado na entidade das máquinas. "
+"As novas máquinas vulneráveis entram no chamado aberto. Depois que um "
+"chamado é solucionado ou fechado, um novo só é criado se ainda houver "
+"máquinas vulneráveis %d dias depois. Uma vulnerabilidade coberta por uma "
+"exceção aprovada não recebe chamado automático."
+
+msgid "Create the tickets for this CVE, one per entity"
+msgstr "Criar os chamados desta CVE, um por entidade"
+
+msgid "Add the missing machines and entities to the tickets of this CVE"
+msgstr "Adicionar as máquinas e as entidades que faltam aos chamados desta CVE"
+
+#, php-format
+msgid ""
+"Previous ticket for this vulnerability in this entity, solved or closed "
+"while machines are still vulnerable: #%d"
+msgstr ""
+"Chamado anterior desta vulnerabilidade nesta entidade, solucionado ou "
+"fechado enquanto ainda há máquinas vulneráveis: #%d"
+
+msgid ""
+"Reads your network monitoring system (NMS: Zabbix, ManageEngine OpManager, "
+"LibreNMS, Paessler PRTG or Centreon), in read only: hosts, problems and, "
+"with Zabbix, availability of the services. Hosts are matched with the "
+"computers and network devices of GLPI to show the assets that nobody "
+"monitors, the measured availability compared with the recovery time "
+"objectives of the business processes, and the saturations of disk, memory or "
+"processor."
+msgstr ""
+"Lê o seu sistema de monitoramento de rede (NMS: Zabbix, ManageEngine "
+"OpManager, LibreNMS, Paessler PRTG ou Centreon), somente leitura: hosts, "
+"problemas e, com o Zabbix, disponibilidade dos serviços. Os hosts são "
+"associados aos computadores e equipamentos de rede do GLPI para mostrar os "
+"ativos que ninguém monitora, a disponibilidade medida comparada aos "
+"objetivos de tempo de recuperação (RTO) dos processos de negócio e as "
+"saturações de disco, memória ou processador."
+
+msgid "How to prepare Centreon:"
+msgstr "Como preparar o Centreon:"
+
+msgid "Address of the Centreon server"
+msgstr "Endereço do servidor Centreon"
+
+msgid "Enter the address of the Centreon server and an API token first."
+msgstr "Informe primeiro o endereço do servidor Centreon e um token de API."
+
+msgid ""
+"The Centreon server has an internal address, refused by default: allow "
+"internal addresses in the plugin configuration page (Outgoing connections)."
+msgstr ""
+"O servidor Centreon tem um endereço interno, recusado por padrão: permita os "
+"endereços internos na página de configuração do plugin (Conexões de saída)."
+
+msgid ""
+"The Centreon server could not be reached: check the address, the network "
+"access or the GLPI proxy."
+msgstr ""
+"Não foi possível acessar o servidor Centreon: verifique o endereço, o acesso "
+"à rede ou o proxy do GLPI."
+
+msgid "Refused: the connector only reads from Centreon."
+msgstr "Recusado: o conector apenas lê do Centreon."
+
+msgid "Centreon returned an unexpected answer."
+msgstr "O Centreon retornou uma resposta inesperada."
+
+msgid ""
+"Configuration > Users > Contacts/Users: create a dedicated user, not an "
+"administrator, and allow it to call the Realtime API only."
+msgstr ""
+"Configuration > Users > Contacts/Users: crie um usuário dedicado, que não "
+"seja administrador, e permita que ele chame somente a Realtime API."
+
+msgid ""
+"Administration > ACL: put this user in an access group limited to the hosts "
+"and services to monitor, with no action allowed; without an access group, "
+"nothing is read."
+msgstr ""
+"Administration > ACL: coloque este usuário em um grupo de acesso limitado "
+"aos hosts e serviços a monitorar, sem nenhuma ação permitida; sem grupo de "
+"acesso, nada é lido."
+
+msgid ""
+"Administration > Authentication Tokens: create a token of type API for this "
+"user, note its expiry date, then copy it here with the address of the "
+"Centreon server."
+msgstr ""
+"Administration > Authentication Tokens: crie um token do tipo API para este "
+"usuário, anote a data de expiração e copie-o aqui com o endereço do servidor "
+"Centreon."
+
+msgid ""
+"Only the version, the hosts, the confirmed problems and the host downtimes "
+"are read; Centreon provides no service level (SLA) through these calls."
+msgstr ""
+"Somente a versão, os hosts, os problemas confirmados e as manutenções dos "
+"hosts são lidos; o Centreon não fornece nenhum nível de serviço (SLA) por "
+"essas chamadas."
+
+msgid ""
+"Centreon refused the API token: check that it is valid, enabled, not "
+"expired, and that its user is active."
+msgstr ""
+"O Centreon recusou o token de API: verifique se é válido, está habilitado e "
+"não expirou, e se o usuário dele está ativo."
+
+msgid ""
+"Centreon refused access: allow the user of the token to call the Realtime "
+"API (user form)."
+msgstr ""
+"O Centreon negou o acesso: permita que o usuário do token chame a Realtime "
+"API (formulário do usuário)."
+
+msgid ""
+"Centreon refused the request: check the address and its path (/centreon by "
+"default)."
+msgstr ""
+"O Centreon recusou a requisição: verifique o endereço e o caminho (/centreon "
+"por padrão)."
+
+msgid "In maintenance"
+msgstr "Em manutenção"
+
+#, php-format
+msgid "In maintenance until %s"
+msgstr "Em manutenção até %s"
+
+#, php-format
+msgid "Maintenance planned from %1$s to %2$s"
+msgstr "Manutenção prevista de %1$s a %2$s"
