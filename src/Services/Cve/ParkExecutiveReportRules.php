@@ -166,7 +166,9 @@ final class ParkExecutiveReportRules
                 $item['priority'] = true;
             }
             if ($item['tickets_id'] === 0) {
-                $item['tickets_id'] = (int) ($row['tickets_id'] ?? 0);
+                // Issue #1963 : à défaut, le premier ticket de la CVE par entité.
+                $item['tickets_id'] = (int) ($row['tickets_id'] ?? 0)
+                    ?: (int) ($row['entity_tickets'][0]['id'] ?? 0);
             }
             unset($item);
         }

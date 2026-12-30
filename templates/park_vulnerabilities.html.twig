@@ -313,7 +313,10 @@
                      <td class="text-nowrap">
                         {% if row.tickets_id %}
                            <a href="{{ config('root_doc') }}/front/ticket.form.php?id={{ row.tickets_id }}">#{{ row.tickets_id }}</a>
-                        {% elseif can_ticket %}
+                        {% endif %}
+                        {# Issue #1963 : tickets de la CVE par entité, et leur création. #}
+                        {{ include('@grcmanager/_park_cve_entity_tickets.html.twig', {tickets: row.entity_tickets, cve_id: row.cve_id, can_create: can_ticket and ticket_per_entity}) }}
+                        {% if can_ticket and not ticket_per_entity and not row.tickets_id and row.entity_tickets is empty %}
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="canonical_id" value="{{ row.canonical_id }}">

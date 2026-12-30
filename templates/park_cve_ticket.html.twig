@@ -13,11 +13,16 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #160, phase 2 : contenu du ticket de mise à jour d'un logiciel vulnérable du parc #}
-<p><strong>{{ product }}</strong> - {{ __('versions', 'grcmanager') }} {{ versions|join(', ') }}</p>
+{# Issue #1963 : ticket par CVE et par entité, une ligne par logiciel touché dans l'entité. #}
+{% for p in products ?? [{name: product, versions: versions}] %}
+<p><strong>{{ p.name }}</strong> - {{ __('versions', 'grcmanager') }} {{ p.versions|join(', ') }}</p>
+{% endfor %}
 {# Issue #1266, étape 2 : description NVD de la CVE, pour un ticket par CVE. #}
 {% if description is defined and description %}<p>{{ description }}</p>{% endif %}
 <ul>
+   {% if entity is defined and entity %}<li>{{ __('Entity', 'grcmanager') }} : {{ entity }}</li>{% endif %}
    <li>{{ __('Affected machines', 'grcmanager') }} : {{ machines }}</li>
+   {% if previous_ticket is defined and previous_ticket %}<li>{{ __('Previous ticket for this vulnerability in this entity, solved or closed while machines are still vulnerable: #%d', 'grcmanager')|format(previous_ticket) }}</li>{% endif %}
    {% if kev %}<li><strong>{{ __('Actively exploited vulnerabilities (CISA KEV catalog)', 'grcmanager') }} : {{ kev }}</strong></li>{% endif %}
    {# Issue #601 : échéance de la politique de délais de correction, pour information. #}
    {% if due %}<li><strong>{{ __('Remediation deadline', 'grcmanager') }} : {{ due.due|formatted_date }}</strong>{% if due.overdue %} ({{ __('overdue', 'grcmanager') }}){% endif %}</li>{% endif %}
