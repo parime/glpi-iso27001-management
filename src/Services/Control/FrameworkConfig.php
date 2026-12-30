@@ -385,6 +385,12 @@ final class FrameworkConfig
                     . 'instance that is not itself accredited for it. Disabled by default.',
                 'grcmanager'
             ),
+            FrameworkSelection::RGS          => __(
+                'French general security framework for the online services of public authorities: a register of its '
+                    . 'requirements for each accredited system. Its legal basis was repealed at the end of 2026: '
+                    . 'check which rules apply to you. Disabled by default.',
+                'grcmanager'
+            ),
             // Issue #1876 : registre propre, par entité, et étapes suivies sur la fiche des fournisseurs.
             FrameworkSelection::ISO27036     => __(
                 'Security of supplier relationships: one register per GLPI entity chosen below, and the steps of the '

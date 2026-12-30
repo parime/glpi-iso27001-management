@@ -39,10 +39,11 @@ use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\Navigation\Section\RegulationSection;
 use GlpiPlugin\Grcmanager\RecyfRequirement;
 use GlpiPlugin\Grcmanager\Referentials;
+use GlpiPlugin\Grcmanager\RgsRequirement;
 use GlpiPlugin\Grcmanager\SectionRights;
+use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\SwiftRequirement;
 use GlpiPlugin\Grcmanager\TisaxRequirement;
-use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 
 /**
  * Issue #1481 : droit de la rubrique « Réglementations » (référentiels, évaluation des autres
@@ -58,6 +59,7 @@ final class SectionRightsRegulationTest extends GrcmanagerIntegrationTestCase
         EnsRequirement::class,
         CareObjective::class,
         Ii901Requirement::class,
+        RgsRequirement::class,
         CustomFramework::class, CustomRequirement::class, AiSystem::class, Accreditation::class,
         Iec62443Requirement::class,
         C5Requirement::class,

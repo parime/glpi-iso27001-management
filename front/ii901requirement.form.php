@@ -16,10 +16,7 @@
  */
 
 use Glpi\Exception\Http\AccessDeniedHttpException;
-use GlpiPlugin\Grcmanager\Accreditation;
-use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Ii901Requirement;
-use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Rules;
 
 // Issue #1882 : profil d'un système, états choisis dans le tableau et fiche d'une règle II 901. Droit de
 // la rubrique et entité contrôlés à chaque écriture ; le jeton CSRF est contrôlé par GLPI sur tout POST.
@@ -30,19 +27,8 @@ if (isset($_POST['set_profile']) || isset($_POST['save_statuses'])) {
         throw new AccessDeniedHttpException();
     }
     if (isset($_POST['set_profile'])) {
-        // Un système est un dossier d'homologation que la personne peut modifier.
-        $dossier = new Accreditation();
-        $dossier->check((int) ($_POST['system'] ?? 0), UPDATE);
-        $profile = Ii901Rules::normalizeProfile($_POST['profile'] ?? '');
-        $created = Ii901Requirement::setProfile($dossier, $profile);
-        AuditLog::record('config_change', Accreditation::class, (int) $dossier->getID(), 0, 'success', [
-            'changes' => ['ii901_profile' => $profile],
-        ]);
-        Session::addMessageAfterRedirect(htmlescape(sprintf(
-            __('Profile saved; %d rule record(s) created.', 'grcmanager'),
-            $created
-        )));
-        Html::redirect(Ii901Requirement::getSearchURL() . '?system=' . (int) $dossier->getID());
+        $system = Ii901Requirement::chooseProfile($_POST);
+        Html::redirect(Ii901Requirement::getSearchURL() . '?system=' . $system);
     }
     $updated = Ii901Requirement::saveStatuses(
         (array) ($_POST['statuses'] ?? []),

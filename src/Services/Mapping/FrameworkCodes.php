@@ -55,6 +55,7 @@ use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Catalog;
 use GlpiPlugin\Grcmanager\Services\Incident\Iso27035Catalog;
 use GlpiPlugin\Grcmanager\Services\Red\RedCatalog;
+use GlpiPlugin\Grcmanager\Services\Rgs\RgsCatalog;
 use GlpiPlugin\Grcmanager\Services\Risk\Iso27036Catalog;
 use GlpiPlugin\Grcmanager\Services\Swift\SwiftCatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Tisax\TisaxCatalogDefaults;
@@ -116,6 +117,8 @@ final class FrameworkCodes
         FrameworkSelection::ENS_ES       => [EnsCatalogDefaults::class, 'measures'],
         // Issue #1882 : articles et règles de l'II 901 (données dans resources/ii901.json).
         FrameworkSelection::II901        => [Ii901Catalog::class, 'rules'],
+        // Issue #1882 : sections du RGS 2.0 (données dans resources/rgs.json).
+        FrameworkSelection::RGS          => [RgsCatalog::class, 'rules'],
         // Issue #1876 : points ISO/IEC 27036-2 (données dans resources/iso27036.json).
         FrameworkSelection::ISO27036     => [Iso27036Catalog::class, 'requirements'],
         // Issue #1878 : articles d'ISO/IEC 23894.

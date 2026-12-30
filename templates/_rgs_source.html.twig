@@ -13,11 +13,6 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Issue #1882 : applicabilité et état d'une règle II 901. Variable : line (Ii901Requirement). #}
-{% set colour = {'in_progress': 'blue', 'implemented': 'green', 'verified': 'teal'}[line.status]|default('secondary') %}
-{% if line.applicability != 'yes' %}
-  <span class="badge bg-yellow-subtle text-yellow-emphasis"><i class="ti ti-circle-half-2 me-1" aria-hidden="true"></i>{{ line.applicability_label }}</span>
-{% endif %}
-{% if line.applicable %}
-  <span class="badge bg-{{ colour }}-subtle text-{{ colour }}-emphasis"><i class="ti ti-point me-1" aria-hidden="true"></i>{{ line.status_label }}</span>
-{% endif %}
+{# Issue #1882 : origine du catalogue RGS. Variables : law, version_date, source_url. #}
+{{ __('Only the chapter and section numbers come from the %1$s of %2$s. Titles and mappings are written by this project, which is neither affiliated with ANSSI nor endorsed by it: the official text prevails.', 'grcmanager')|format(law, version_date) }}
+<a class="text-decoration-underline" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ __('Official documents on the ANSSI website (in French)', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>

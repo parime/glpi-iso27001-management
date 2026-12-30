@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Navigation\MenuSection;
 use GlpiPlugin\Grcmanager\Navigation\Section\RegulationSection;
 use GlpiPlugin\Grcmanager\Navigation\Sections;
+use GlpiPlugin\Grcmanager\RgsRequirement;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkSelection;
 
@@ -198,7 +199,7 @@ final class MenuSectionsTest extends GrcmanagerIntegrationTestCase
         $this->assertEqualsCanonicalizing(
             [
                 C5Requirement::class, CareObjective::class, CeRequirement::class, EnsRequirement::class,
-                Ii901Requirement::class,
+                Ii901Requirement::class, RgsRequirement::class,
             ],
             $groups[1]
         );

@@ -23,7 +23,6 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Accreditation;
 use GlpiPlugin\Grcmanager\Config\Block\FrameworksNationalBlock;
 use GlpiPlugin\Grcmanager\Control;
-use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Feature\Ii901Feature;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\Ii901Requirement;
@@ -36,67 +35,16 @@ use GlpiPlugin\Grcmanager\Services\Ii901\Ii901Rules;
  * Issue #1882 : registre II 901 par système homologué. Données fictives ; assertions sur les codes et les
  * compteurs, jamais sur des libellés traduits.
  */
-final class Ii901RequirementTest extends GrcmanagerIntegrationTestCase
+final class Ii901RequirementTest extends AccreditedRegisterTestCase
 {
-    /** @var array<string, mixed> */
-    private array $savedSession = [];
-
-    /** @var list<string> */
-    private array $savedFrameworks = [];
-
-    private int $entity = 0;
-
-    private int $other = 0;
-
-    private Accreditation $dossier;
-
-    protected function setUp(): void
+    protected function framework(): string
     {
-        parent::setUp();
-
-        foreach (
-            ['glpiactiveentities', 'glpiactiveentities_string', 'glpiactive_entity', 'glpiparententities'] as $key
-        ) {
-            $this->savedSession[$key] = $_SESSION[$key] ?? null;
-        }
-        $this->savedFrameworks = FrameworkConfig::storedEnabled();
-        FrameworkConfig::save(array_merge($this->savedFrameworks, [FrameworkSelection::II901]));
-
-        // Systèmes de l'instance écartés (annulé avec la transaction) : ceux de ce test seulement.
-        global $DB;
-        $DB->delete(Ii901Tables::SYSTEMS, ['id' => ['>', 0]]);
-
-        $this->entity = $this->createTestEntity(0, 'PHPUnit II901 A');
-        $this->other = $this->createTestEntity(0, 'PHPUnit II901 B');
-        $this->limitTo($this->entity);
-        $id = (int) (new Accreditation())->add(['name' => 'PHPUNIT-II901', 'entities_id' => $this->entity]);
-        $this->dossier = new Accreditation();
-        $this->assertTrue($this->dossier->getFromDB($id));
+        return FrameworkSelection::II901;
     }
 
-    protected function tearDown(): void
+    protected function systemsTable(): string
     {
-        foreach ($this->savedSession as $key => $value) {
-            if ($value === null) {
-                unset($_SESSION[$key]);
-            } else {
-                $_SESSION[$key] = $value;
-            }
-        }
-        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
-        FrameworkConfig::save($this->savedFrameworks);
-        EntityPerimeter::reset();
-
-        parent::tearDown();
-    }
-
-    private function limitTo(int $entityId): void
-    {
-        $_SESSION['glpiactive_entity'] = $entityId;
-        $_SESSION['glpiactiveentities'] = [$entityId];
-        $_SESSION['glpiactiveentities_string'] = (string) $entityId;
-        $_SESSION['glpiparententities'] = [0];
-        EntityPerimeter::reset();
+        return Ii901Tables::SYSTEMS;
     }
 
     private function follow(string $profile = Ii901Rules::PROFILE_RESTRICTED): int
@@ -252,9 +200,8 @@ final class Ii901RequirementTest extends GrcmanagerIntegrationTestCase
             'systems' => $systems, 'candidates' => [7 => $canary], 'chosen' => 0,
             'system_id' => $this->dossier->getID(), 'dashboard' => $dashboard,
             'profiles' => Ii901Requirement::profileLabels(), 'statuses' => Control::getImplementationStatuses(),
-            'can_update' => true, 'register_url' => '/r', 'form_url' => '/f', 'export_url' => '/e',
-            'accreditation_url' => '/h', 'assessment_url' => '/a', 'csrf_token' => 'x',
-        ] + Ii901Requirement::sources();
+            'can_update' => true,
+        ] + Ii901Requirement::pageVariables($this->dossier->getID());
         $html = $twig->render('@grcmanager/ii901_register.html.twig', $page);
         $this->assertSame(196, substr_count($html, 'name="statuses['));
         $this->assertSame(2, substr_count($html, 'name="set_profile"'));

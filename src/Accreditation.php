@@ -393,9 +393,10 @@ class Accreditation extends AccreditationBase
     {
         parent::post_updateItem($history);
         $this->syncLinksFromInput();
-        // Issue #1882 : les fiches II 901 du système gardent l'entité de son dossier.
+        // Issue #1882 : les fiches II 901 et RGS du système gardent l'entité de son dossier.
         if (array_intersect(['entities_id', 'is_recursive'], (array) $this->updates) !== []) {
             Ii901Requirement::followDossier($this);
+            RgsRequirement::followDossier($this);
         }
     }
 
@@ -406,6 +407,7 @@ class Accreditation extends AccreditationBase
         parent::post_purgeItem();
         $DB->delete(AccreditationTables::ITEMS, ['plugin_grcmanager_accreditations_id' => (int) $this->fields['id']]);
         Ii901Requirement::forgetDossier((int) $this->fields['id']);
+        RgsRequirement::forgetDossier((int) $this->fields['id']);
     }
 
     // ------------------------------------------------------------------ Risques et dérogations retenus.
@@ -1360,6 +1362,7 @@ class Accreditation extends AccreditationBase
             'pdf_url'       => self::getPdfURL((int) $this->getID()),
             'risk_readable' => (bool) Risk::canView(),
             'ii901'         => Ii901Requirement::linkFor((int) $this->getID()),
+            'rgs'           => RgsRequirement::linkFor((int) $this->getID()),
         ]);
     }
 
