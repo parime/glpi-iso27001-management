@@ -43,6 +43,9 @@ use Session;
  *   la session ; trier exige en plus la création et la modification des risques
  *   (front/reportedrisk.php, sous-page de la rubrique des risques).
  * Une décision est prise par une personne, une seule fois, et prévient l'auteur (notification).
+ *
+ * Issue #1958 : un nouveau signalement prévient les personnes qui peuvent le trier dans son entité
+ * (notification), et attend dans leur « Mon espace GRC » jusqu'à la décision.
  */
 class ReportedRisk extends ReportedRiskBase
 {
@@ -50,6 +53,12 @@ class ReportedRisk extends ReportedRiskBase
 
     /** Événement de notification : décision du tri, adressée à l'auteur du signalement. */
     public const DECIDED_EVENT = 'reported_risk_decided';
+
+    /** Issue #1958 : nouveau signalement, adressé aux personnes qui peuvent le trier. */
+    public const REPORTED_EVENT = 'reported_risk_new';
+
+    /** Droits sur le registre des risques qui permettent de trier : tous exigés, sur un même profil. */
+    private const TRIAGE_RIGHTS = READ | CREATE | UPDATE;
 
     public static function getTable($classname = null)
     {
@@ -88,6 +97,20 @@ class ReportedRisk extends ReportedRiskBase
         return rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/') . self::getMineURL(false);
     }
 
+    /** Adresse de la file de tri, ouverte sur le signalement $id. */
+    public static function getReportURL(int $id, bool $full = true): string
+    {
+        return self::getSearchURL($full) . '?status=' . Rules::STATUS_NEW . '#grc-reportedrisk-' . $id;
+    }
+
+    /** La même, absolue, pour les notifications. */
+    public static function getReportAbsoluteURL(int $id): string
+    {
+        global $CFG_GLPI;
+
+        return rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/') . self::getReportURL($id, false);
+    }
+
     /** File de tri : lecture du registre des risques (droit sensible). */
     public static function canViewQueue(): bool
     {
@@ -116,6 +139,42 @@ class ReportedRisk extends ReportedRiskBase
         return self::canViewQueue()
             && (bool) Session::haveRight(self::RIGHTNAME, CREATE)
             && (bool) Session::haveRight(self::RIGHTNAME, UPDATE);
+    }
+
+    /**
+     * Issue #1958 : profils dont les droits permettent de trier (même règle que canTriage()).
+     *
+     * @return list<int>
+     */
+    public static function triageProfiles(): array
+    {
+        global $DB;
+
+        $profiles = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['profiles_id', 'rights'],
+                'FROM'   => 'glpi_profilerights',
+                'WHERE'  => ['name' => self::RIGHTNAME],
+            ]) as $row
+        ) {
+            if (((int) $row['rights'] & self::TRIAGE_RIGHTS) === self::TRIAGE_RIGHTS) {
+                $profiles[] = (int) $row['profiles_id'];
+            }
+        }
+
+        return $profiles;
+    }
+
+    /**
+     * Issue #1958 : signalements qui attendent la personne connectée, dans les entités de la session ;
+     * aucun si elle ne peut pas trier.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function waitingForTriage(): array
+    {
+        return self::canTriage() ? self::queue(Rules::STATUS_NEW) : [];
     }
 
     public static function getMenuContent()
@@ -213,7 +272,7 @@ class ReportedRisk extends ReportedRiskBase
     /**
      * Enregistre un signalement de $usersId dans son entité active. Issue #1511 : seulement pour la
      * personne connectée elle-même, avec la création du droit de signalement (donné à tous les profils
-     * existants à la création du droit).
+     * existants à la création du droit). Issue #1958 : prévient les personnes qui peuvent le trier.
      *
      * @param array<string, mixed> $input
      * @return array{id: int, error: ?string}
@@ -237,8 +296,14 @@ class ReportedRisk extends ReportedRiskBase
             'users_id'    => $usersId,
             'status'      => Rules::STATUS_NEW,
         ]);
+        $report = new self();
+        if ($id <= 0 || !$report->getFromDB($id)) {
+            return ['id' => 0, 'error' => 'denied'];
+        }
+        NotificationEvent::raiseEvent(self::REPORTED_EVENT, $report);
+        MySpace::forgetCount();
 
-        return ['id' => $id, 'error' => $id > 0 ? null : 'denied'];
+        return ['id' => $id, 'error' => null];
     }
 
     /**
@@ -469,6 +534,7 @@ class ReportedRisk extends ReportedRiskBase
             $report = new self();
             $report->getFromDB($id);
             NotificationEvent::raiseEvent(self::DECIDED_EVENT, $report);
+            MySpace::forgetCount();
         }
 
         return $result;

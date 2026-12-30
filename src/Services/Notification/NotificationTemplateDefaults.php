@@ -594,6 +594,13 @@ final class NotificationTemplateDefaults
                 [NotificationTargetReportedRisk::TARGET_AUTHOR],
                 'Votre signalement de risque a été examiné', '',
             ],
+            // Issue #1958 : nouveau signalement, adressé aux personnes qui peuvent le trier dans son entité.
+            'reported_risk_new' => [
+                // Nom repris du code (événement de NotificationTargetReportedRisk).
+                ReportedRisk::class, ReportedRisk::REPORTED_EVENT, 'Reported risk to triage', '',
+                [NotificationTargetReportedRisk::TARGET_TRIAGERS],
+                'Risque signalé à trier', '',
+            ],
             // Issue #1441 : canal d'alerte anonyme. Courriel interne aux gestionnaires (droit dédié) : numéro,
             // échéance et lien seulement, jamais le contenu du signalement.
             'whistleblow_received' => [
@@ -1279,6 +1286,9 @@ final class NotificationTemplateDefaults
                     . $t('Thank you for your report: every report helps protect the organisation.') . "\n\n"
                     . $line('My risk reports', '##reportedrisk.mineurl##'));
 
+            case 'reported_risk_new':
+                return self::reportedRiskNew($line, $head, $t);
+
             case 'whistleblow_received':
             case 'whistleblow_message':
                 $title = $head('##whistleblow.action##', '##whistleblow.id##');
@@ -1505,6 +1515,40 @@ final class NotificationTemplateDefaults
         return [
             'subject'      => $title,
             'content_text' => $text . $line('My trainings', '##training.mytrainingsurl##'),
+            'content_html' => NotificationHtml::render($blocks),
+        ];
+    }
+
+    /**
+     * Issue #1958 : les lignes vides (détails retirés des registres sensibles, voir
+     * SensitiveNotification) n'apparaissent pas dans le message.
+     *
+     * @param callable(string): string $t
+     * @return array{subject: string, content_text: string, content_html: string}
+     */
+    private static function reportedRiskNew(\Closure $line, \Closure $head, callable $t): array
+    {
+        $title = $head('##reportedrisk.action##', '##reportedrisk.name##');
+        $details = [
+            'reportedrisk.date'        => $line('Date', '##reportedrisk.date##'),
+            'reportedrisk.entity'      => $line('Entity', '##reportedrisk.entity##'),
+            'reportedrisk.author'      => $line('Reported by', '##reportedrisk.author##'),
+            'reportedrisk.severity'    => $line('Seriousness as felt by the author', '##reportedrisk.severity##'),
+            'reportedrisk.description' => $line('Description', '##reportedrisk.description##'),
+        ];
+        $text = $title . "\n\n";
+        $blocks = [NotificationHtml::strong($title)];
+        foreach ($details as $tag => $detail) {
+            $text .= "##IF{$tag}##{$detail}\n##ENDIF{$tag}##";
+            $blocks[] = NotificationHtml::when($tag, NotificationHtml::lines([$detail]));
+        }
+        $blocks[] = NotificationHtml::lines(['##reportedrisk.help##']);
+        $blocks[] = NotificationHtml::link('##reportedrisk.queueurl##', $t('Reports to sort'));
+
+        return [
+            'subject'      => $title,
+            'content_text' => $text . "\n##reportedrisk.help##\n\n"
+                . $line('Reports to sort', '##reportedrisk.queueurl##'),
             'content_html' => NotificationHtml::render($blocks),
         ];
     }
