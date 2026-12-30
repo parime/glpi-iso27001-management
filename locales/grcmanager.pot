@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 19:27+0000\n"
+"POT-Creation-Date: 2026-12-30 03:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -251,7 +251,7 @@ msgstr ""
 #: src/LegitimateInterest.php:645 src/ManagementReviewDossier.php:799
 #: src/MaturityCampaign.php:583 src/OfficialContact.php:357
 #: src/OperatingProcedure.php:450 src/ParkSoftwareMachines.php:287
-#: src/PciTra.php:667 src/Pdf/ParkVulnerabilityReport.php:134
+#: src/PciTra.php:667 src/Pdf/ParkVulnerabilityReport.php:137
 #: src/PersonnelCompliance.php:736 src/PhysicalSecurityAssessment.php:666
 #: src/PolicyAcknowledgement.php:1052 src/PolicyCoverage.php:664
 #: src/PolicyVersion.php:922 src/Pptx/ManagementReviewDeck.php:79
@@ -755,7 +755,7 @@ msgstr ""
 #: front/consistencycheck.export.php:51 front/controlblocker.php:60
 #: inc/securityincident.class.php:902 src/CrisisMessageTemplate.php:103
 #: src/GapStockReport.php:509 src/Nonconformity.php:445
-#: src/NotificationTargetNonconformity.php:131 src/ParkVulnerability.php:1562
+#: src/NotificationTargetNonconformity.php:131 src/ParkVulnerability.php:1585
 #: src/SecurityIncidentEdrImport.php:75
 #: templates/_code_security_macros.html.twig
 #: templates/_control_blocker_list.html.twig templates/_crisis_review.html.twig
@@ -1210,7 +1210,8 @@ msgid "Dependency-Track project unlinked."
 msgstr ""
 
 #: front/dependencytrack.form.php:86 front/parkvulnerability.php:40
-#: front/parkvulnerability.php:56 front/parkvulnerability.php:124
+#: front/parkvulnerability.php:56 front/parkvulnerability.php:136
+#: src/ParkCveEntityTicket.php:364
 msgid "Vulnerability not found."
 msgstr ""
 
@@ -1691,17 +1692,17 @@ msgstr ""
 msgid "Most exposed machines"
 msgstr ""
 
-#: front/parkvulnerability.php:77
+#: front/parkvulnerability.php:89
 #, php-format
 msgid ""
 "%s is excluded: it no longer counts in the indicators and automatic tickets."
 msgstr ""
 
-#: front/parkvulnerability.php:95
+#: front/parkvulnerability.php:107
 msgid "The exclusion is cancelled: the CVE counts again."
 msgstr ""
 
-#: front/parkvulnerability.php:140
+#: front/parkvulnerability.php:152
 #, php-format
 msgid "%d version(s) checked against NVD."
 msgstr ""
@@ -1837,8 +1838,8 @@ msgid "Person"
 msgstr ""
 
 #: front/policyacknowledgement.export.php:48 src/HardwareWarranty.php:438
-#: src/ParkSoftwareMachines.php:244 src/PolicyAcknowledgement.php:134
-#: src/SoftwareLicenseCompliance.php:425
+#: src/NotificationTargetReportedRisk.php:197 src/ParkSoftwareMachines.php:244
+#: src/PolicyAcknowledgement.php:134 src/SoftwareLicenseCompliance.php:425
 #: templates/_policy_conditions_preview.html.twig
 #: templates/acn_register.html.twig templates/config/blocks/_acn.html.twig
 #: templates/config/blocks/_c5.html.twig
@@ -1851,7 +1852,7 @@ msgstr ""
 #: templates/config/blocks/_swift.html.twig
 #: templates/config/blocks/_tisax.html.twig templates/dl125_register.html.twig
 #: templates/edr_coverage.html.twig templates/iec62443_zones.html.twig
-#: templates/iso27035_register.html.twig
+#: templates/iso27035_register.html.twig templates/park_cve_ticket.html.twig
 #: templates/park_hardware_warranty.html.twig
 #: templates/park_software_machines.html.twig
 #: templates/pdf/access_review_report.html.twig
@@ -3212,12 +3213,12 @@ msgstr ""
 msgid "Risks pending review"
 msgstr ""
 
-#: hook.php:77 src/Services/Workspace/MySpaceProvider.php:160
+#: hook.php:77 src/Services/Workspace/MySpaceProvider.php:162
 msgid "My GRC to-dos"
 msgstr ""
 
 #: hook.php:83 src/MySpace.php:43
-#: src/Services/Workspace/MySpaceProvider.php:193
+#: src/Services/Workspace/MySpaceProvider.php:195
 #: templates/isms_communication_occurrence.html.twig
 #: templates/my_space.html.twig
 msgid "My GRC space"
@@ -3663,7 +3664,7 @@ msgstr ""
 msgid "User report"
 msgstr ""
 
-#: inc/securityincident.class.php:164 src/ParkVulnerability.php:1576
+#: inc/securityincident.class.php:164 src/ParkVulnerability.php:1599
 #: templates/_endpoint_vulnerabilities.html.twig
 #: templates/_park_cve_check.html.twig
 #: templates/configuration_compliance.html.twig
@@ -4120,7 +4121,7 @@ msgstr ""
 msgid "The campaign name is required."
 msgstr ""
 
-#: src/AccessReview.php:314 src/Audit.php:253 src/BreachExposure.php:131
+#: src/AccessReview.php:314 src/Audit.php:253 src/BreachExposure.php:144
 #: src/ComplianceEvent.php:239 src/DoraIncidentReport.php:110
 #: src/EndOfLife.php:644 src/HardwareWarranty.php:435
 #: src/Iso27036Relationship.php:398 src/ManagementReview.php:384
@@ -4237,7 +4238,7 @@ msgstr ""
 #: src/NotificationTargetPersonalDigest.php:201
 #: src/NotificationTargetRiskTreatmentAction.php:102
 #: src/NotificationTargetTraining.php:176 src/Objective.php:207
-#: src/ParkVulnerability.php:1573 src/PersonnelCompliance.php:759
+#: src/ParkVulnerability.php:1596 src/PersonnelCompliance.php:759
 #: src/Pptx/ManagementReviewDeck.php:319 src/Pptx/RiskCommitteeDeck.php:262
 #: src/RiskTreatmentAction.php:177 src/TisaxRequirement.php:515
 #: src/TisaxRequirement.php:590 src/Traits/NationalRegisterTrait.php:281
@@ -4348,7 +4349,7 @@ msgstr ""
 
 #: src/AccessReview.php:753 src/AccessReviewBmcAccount.php:211
 #: src/AccessReviewContainerAccount.php:186 src/ProjectSecurity.php:804
-#: src/ReleaseValidation.php:353 src/ReportedRisk.php:201
+#: src/ReleaseValidation.php:353 src/ReportedRisk.php:260
 #: src/ShareAccess.php:1268 src/SupplierReport.php:205
 msgid "Unknown decision."
 msgstr ""
@@ -4408,9 +4409,9 @@ msgstr ""
 #: src/CodeSecurity.php:240
 #: src/Config/Block/VirtualizationConnectorBlock.php:205 src/IacScan.php:134
 #: src/ServerManagement.php:351 src/UptimeKumaMonitoring.php:213
-#: src/Virtualization.php:206 src/ZabbixMonitoring.php:256
-#: src/ZabbixMonitoring.php:296 src/ZabbixMonitoring.php:330
-#: src/ZabbixMonitoring.php:363
+#: src/Virtualization.php:206 src/ZabbixMonitoring.php:261
+#: src/ZabbixMonitoring.php:301 src/ZabbixMonitoring.php:335
+#: src/ZabbixMonitoring.php:368 src/ZabbixMonitoring.php:407
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -4475,7 +4476,7 @@ msgstr ""
 #: src/ShareAccess.php:268 src/SupplierCriticality.php:725
 #: src/SupplierSecurityTab.php:214 src/Traits/RiskAssessmentTrait.php:122
 #: src/Traits/RiskAssessmentTrait.php:138
-#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:142
+#: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:144
 #: templates/park_vulnerabilities.html.twig templates/risk_heatmap.html.twig
 msgid "High"
 msgstr ""
@@ -4709,9 +4710,11 @@ msgid "#%d (deleted)"
 msgstr ""
 
 #: src/AccountActivity.php:634 src/AuditLog.php:438
-#: src/Console/BackupListCommand.php:64 templates/account_activity.html.twig
-#: templates/audit_log.html.twig templates/audit_programme.html.twig
-#: templates/backup_history.html.twig templates/cra_conformity_tab.html.twig
+#: src/Console/BackupListCommand.php:64
+#: src/NotificationTargetReportedRisk.php:196
+#: templates/account_activity.html.twig templates/audit_log.html.twig
+#: templates/audit_programme.html.twig templates/backup_history.html.twig
+#: templates/cra_conformity_tab.html.twig
 #: templates/document_accesses_tab.html.twig
 #: templates/dora/classification_tab.html.twig
 #: templates/pdf/account_activity.html.twig templates/pdf/action_log.html.twig
@@ -5040,7 +5043,7 @@ msgstr ""
 #: src/DataDisclosure.php:692 src/DataDisclosure.php:887
 #: src/NonconformingOutput.php:678 src/NotificationTargetContextItem.php:148
 #: src/NotificationTargetPolicyVersion.php:155
-#: src/NotificationTargetReportedRisk.php:114
+#: src/NotificationTargetReportedRisk.php:192
 #: src/NotificationTargetRisk.php:230 src/SoaScoping.php:474
 #: src/SubProcessor.php:368 templates/_reported_risk_risk_tab.html.twig
 #: templates/accreditation_decision.html.twig
@@ -5510,7 +5513,7 @@ msgstr ""
 #: src/AdSecurityAudit.php:225 src/AssetSecurity360.php:189
 #: src/CloudSecurity.php:210 src/ConfigurationCompliance.php:174
 #: src/DependencyTrack.php:932 src/DependencyTrack.php:940
-#: src/ZabbixMonitoring.php:139
+#: src/ZabbixMonitoring.php:141
 msgid "Information"
 msgstr ""
 
@@ -5779,8 +5782,8 @@ msgid "Licence or terms of use"
 msgstr ""
 
 #: src/AiModel.php:175 src/AiSystemResource.php:204 src/PolicyVersion.php:774
-#: src/PolicyVersion.php:953 src/Services/Workspace/MySpaceProvider.php:760
-#: src/Services/Workspace/MySpaceProvider.php:976
+#: src/PolicyVersion.php:953 src/Services/Workspace/MySpaceProvider.php:762
+#: src/Services/Workspace/MySpaceProvider.php:1003
 #, php-format
 msgid "%1$s, version %2$s"
 msgstr ""
@@ -7399,7 +7402,7 @@ msgstr ""
 
 #: src/AssetClassification.php:218 src/BusinessData.php:116
 #: src/BusinessDataEbiosValue.php:162 src/Risk.php:1458
-#: src/SupplierCriticality.php:759 src/ZabbixMonitoring.php:138
+#: src/SupplierCriticality.php:759 src/ZabbixMonitoring.php:140
 #: templates/asset_classification_tab.html.twig
 #: templates/share_access_detail.html.twig
 #: templates/share_access_macros.html.twig
@@ -7528,7 +7531,7 @@ msgstr ""
 #: src/NotificationTargetPersonalDigest.php:190
 #: src/NotificationTargetPolicy.php:150
 #: src/NotificationTargetPolicyVersion.php:150
-#: src/NotificationTargetReportedRisk.php:113
+#: src/NotificationTargetReportedRisk.php:191
 #: src/NotificationTargetRisk.php:216
 #: src/NotificationTargetSupplierRisk.php:117
 #: src/NotificationTargetTraining.php:172 src/Objective.php:190
@@ -8459,7 +8462,7 @@ msgid "Success"
 msgstr ""
 
 #: src/BackupCoverage.php:207 src/DependencyTrack.php:939
-#: src/ServerHealth.php:106 src/ZabbixMonitoring.php:140
+#: src/ServerHealth.php:106 src/ZabbixMonitoring.php:142
 #: templates/server_management.html.twig
 msgid "Warning"
 msgstr ""
@@ -8520,13 +8523,13 @@ msgid "Critical assets and servers"
 msgstr ""
 
 #: src/BackupCoverage.php:278 src/LogCoverage.php:178
-#: src/ZabbixMonitoring.php:183
+#: src/ZabbixMonitoring.php:185
 #: templates/config/blocks/_backup_profiles.html.twig
 msgid "Critical assets only"
 msgstr ""
 
 #: src/BackupCoverage.php:279 src/LogCoverage.php:179
-#: src/ZabbixMonitoring.php:184
+#: src/ZabbixMonitoring.php:186
 msgid "All computers and network devices"
 msgstr ""
 
@@ -8891,67 +8894,71 @@ msgstr ""
 msgid "Encrypted backups"
 msgstr ""
 
-#: src/BreachExposure.php:63 src/Services/Policy/PolicyConditions.php:104
+#: src/BreachExposure.php:76 src/Services/Policy/PolicyConditions.php:104
 msgid "Data breach exposure"
 msgid_plural "Data breach exposures"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/BreachExposure.php:83
+#: src/BreachExposure.php:96
 msgctxt "breach"
 msgid "New"
 msgstr ""
 
-#: src/BreachExposure.php:84
+#: src/BreachExposure.php:97
 msgctxt "breach"
 msgid "Handled (password changed…)"
 msgstr ""
 
-#: src/BreachExposure.php:85
+#: src/BreachExposure.php:98
 msgctxt "breach"
 msgid "Not applicable"
 msgstr ""
 
-#: src/BreachExposure.php:118 templates/breach_exposure_form.html.twig
+#: src/BreachExposure.php:131 src/NotificationTargetBreachExposure.php:279
+#: templates/breach_exposure_form.html.twig
 #: templates/tabs/breach_exposures.html.twig
 msgid "Breach"
 msgstr ""
 
-#: src/BreachExposure.php:122 templates/breach_exposure_form.html.twig
+#: src/BreachExposure.php:135 templates/breach_exposure_form.html.twig
 msgid "Email (no GLPI user)"
 msgstr ""
 
-#: src/BreachExposure.php:124 templates/breach_exposure_form.html.twig
+#: src/BreachExposure.php:137 src/NotificationTargetBreachExposure.php:281
+#: templates/breach_exposure_form.html.twig
 #: templates/tabs/breach_exposures.html.twig
 msgid "Breach date"
 msgstr ""
 
-#: src/BreachExposure.php:127 templates/breach_exposure_form.html.twig
+#: src/BreachExposure.php:140 templates/breach_exposure_form.html.twig
 msgid "Published by the breach database"
 msgstr ""
 
-#: src/BreachExposure.php:129 templates/breach_exposure_form.html.twig
+#: src/BreachExposure.php:142 src/NotificationTargetBreachExposure.php:282
+#: templates/breach_exposure_form.html.twig
 #: templates/tabs/breach_exposures.html.twig
 msgid "Exposed data"
 msgstr ""
 
-#: src/BreachExposure.php:133
+#: src/BreachExposure.php:146
 msgid "Detected on"
 msgstr ""
 
-#: src/BreachExposure.php:135 templates/breach_exposure_form.html.twig
+#: src/BreachExposure.php:148 src/NotificationTargetBreachExposure.php:280
+#: templates/breach_exposure_form.html.twig
 msgid "Breached site"
 msgstr ""
 
-#: src/BreachExposure.php:138 templates/breach_exposure_form.html.twig
+#: src/BreachExposure.php:151 templates/breach_exposure_form.html.twig
 msgid "Verified breach"
 msgstr ""
 
-#: src/BreachExposure.php:140
+#: src/BreachExposure.php:153
 msgid "Spam list"
 msgstr ""
 
-#: src/BreachExposure.php:142 src/NetworkFlow.php:334
+#: src/BreachExposure.php:155 src/NetworkFlow.php:334
 #: templates/breach_exposure_form.html.twig
 #: templates/compliance_event_form.html.twig
 #: templates/config/blocks/_retention_schedule.html.twig
@@ -8960,20 +8967,34 @@ msgstr ""
 msgid "Comments"
 msgstr ""
 
-#: src/BreachExposure.php:244
+#: src/BreachExposure.php:160 templates/breach_exposure_form.html.twig
+#: templates/tabs/breach_exposures.html.twig
+msgid "User notified on"
+msgstr ""
+
+#: src/BreachExposure.php:263 templates/massive_breach_notice.html.twig
+msgid "Notify the user"
+msgstr ""
+
+#: src/BreachExposure.php:381
 msgid ""
 "Data breach monitoring: checks work email addresses with the chosen provider "
 "(XposedOrNot or Have I Been Pwned)"
 msgstr ""
 
-#: src/BreachExposure.php:261
+#: src/BreachExposure.php:398
 #, php-format
 msgid "%1$s: error %2$s"
 msgstr ""
 
-#: src/BreachExposure.php:265
+#: src/BreachExposure.php:402
 #, php-format
 msgid "%s: rate limit reached, the next run resumes where this one stopped"
+msgstr ""
+
+#: src/BreachExposure.php:409
+#, php-format
+msgid "Exposures whose user could not be notified: %d"
 msgstr ""
 
 #: src/BusinessData.php:61 src/Services/Cartography/Layers.php:103
@@ -9616,7 +9637,7 @@ msgid "Up to date"
 msgstr ""
 
 #: src/CalibrationPlan.php:799 src/NotificationTargetPersonalDigest.php:165
-#: src/Services/Workspace/MySpaceProvider.php:178
+#: src/Services/Workspace/MySpaceProvider.php:180
 #: templates/_crisis_review.html.twig
 #: templates/audit_evidence_requests_tab.html.twig
 #: templates/gap_stock.html.twig templates/my_space.html.twig
@@ -11061,7 +11082,7 @@ msgstr ""
 msgid "Cloud account: %s"
 msgstr ""
 
-#: src/CloudSecurity.php:1022 src/ZabbixMonitoring.php:1148
+#: src/CloudSecurity.php:1022 src/ZabbixMonitoring.php:1225
 #, php-format
 msgid "Severity: %s"
 msgstr ""
@@ -12083,7 +12104,7 @@ msgstr ""
 msgid "Compliance remediation: %1$s (%2$d)"
 msgstr ""
 
-#: src/ComplianceEvent.php:63 src/MySpace.php:196
+#: src/ComplianceEvent.php:63 src/MySpace.php:198
 msgid "Compliance event"
 msgid_plural "Compliance events"
 msgstr[0] ""
@@ -12429,7 +12450,7 @@ msgstr ""
 #: src/Config/Block/VirtualizationConnectorBlock.php:256
 #: src/Config/Block/VirtualizationSnapshotBlock.php:94
 #: src/Config/Block/WhistleblowingBlock.php:82
-#: src/Config/Block/ZabbixConnectorBlock.php:205
+#: src/Config/Block/ZabbixConnectorBlock.php:212
 msgid "Settings saved."
 msgstr ""
 
@@ -12615,7 +12636,7 @@ msgstr ""
 #: src/Config/Block/CodeHostingConnectorBlock.php:150
 #: src/Config/Block/UptimeKumaConnectorBlock.php:156
 #: src/Config/Block/VirtualizationConnectorBlock.php:201
-#: src/Config/Block/ZabbixConnectorBlock.php:180
+#: src/Config/Block/ZabbixConnectorBlock.php:187
 msgid ""
 "Not saved: the address must start with https:// (or http:// when internal "
 "addresses are allowed), without user name, password or parameters."
@@ -12627,7 +12648,7 @@ msgstr ""
 
 #: src/Config/Block/CodeHostingConnectorBlock.php:185
 #: src/Config/Block/VirtualizationConnectorBlock.php:277
-#: src/Config/Block/ZabbixConnectorBlock.php:223
+#: src/Config/Block/ZabbixConnectorBlock.php:230
 #, php-format
 msgid "Connection to %s succeeded."
 msgstr ""
@@ -13644,11 +13665,11 @@ msgstr ""
 msgid "Connection %1$s deleted, with its readings (%2$d host(s), %3$d VM(s))."
 msgstr ""
 
-#: src/Config/Block/ZabbixConnectorBlock.php:191
+#: src/Config/Block/ZabbixConnectorBlock.php:198
 msgid "Monitoring (NMS) settings saved."
 msgstr ""
 
-#: src/Config/Block/ZabbixConnectorBlock.php:224
+#: src/Config/Block/ZabbixConnectorBlock.php:231
 #, php-format
 msgid "Connection to Zabbix %s succeeded."
 msgstr ""
@@ -17705,7 +17726,7 @@ msgstr ""
 
 #: src/CrisisMessageTemplate.php:64
 #: src/NotificationTargetVulnerabilityDigest.php:242
-#: src/ParkVulnerability.php:1566 templates/_park_cve_check.html.twig
+#: src/ParkVulnerability.php:1589 templates/_park_cve_check.html.twig
 #: templates/park_vulnerabilities.html.twig
 #: templates/pdf/park_vulnerability_report.html.twig
 msgid "Ransomware"
@@ -17777,7 +17798,9 @@ msgstr ""
 msgid "Audience"
 msgstr ""
 
-#: src/CrisisMessageTemplate.php:292 src/NotificationTargetCrisisAlert.php:143
+#: src/CrisisMessageTemplate.php:292
+#: src/NotificationTargetBreachExposure.php:273
+#: src/NotificationTargetCrisisAlert.php:143
 #: src/NotificationTargetPersonalDigest.php:189
 #: src/NotificationTargetResponsibilityAcknowledgement.php:113
 #: src/NotificationTargetVulnerabilityDigest.php:232
@@ -18789,7 +18812,7 @@ msgid "Reason for not informing them"
 msgstr ""
 
 #: src/DataBreach.php:945 src/Dpia.php:127
-#: src/Services/Workspace/MySpaceProvider.php:1029
+#: src/Services/Workspace/MySpaceProvider.php:1056
 #: templates/data_breach_form.html.twig templates/pdf/dpia_report.html.twig
 #: templates/pdf/legitimate_interest_report.html.twig
 #: templates/tabs/dpia.html.twig templates/tabs/legitimate_interest.html.twig
@@ -19130,7 +19153,7 @@ msgstr ""
 msgid "New value"
 msgstr ""
 
-#: src/DataSubjectRequest.php:54 src/MySpace.php:188
+#: src/DataSubjectRequest.php:54 src/MySpace.php:190
 msgid "Data subject request"
 msgid_plural "Data subject requests"
 msgstr[0] ""
@@ -22034,7 +22057,7 @@ msgid "Not queried (earlier error or limit reached)"
 msgstr ""
 
 #: src/EndOfLife.php:328 src/NotificationTargetVulnerabilityDigest.php:258
-#: src/ParkVulnerability.php:1558 src/SoftwareLicenseCompliance.php:427
+#: src/ParkVulnerability.php:1581 src/SoftwareLicenseCompliance.php:427
 #: templates/_park_cve_check.html.twig
 #: templates/_park_cve_exclusion_form.html.twig
 #: templates/_park_cve_exclusions.html.twig
@@ -22282,17 +22305,19 @@ msgstr ""
 msgid "Vulnerability %1$s on %2$s"
 msgstr ""
 
-#: src/EndpointVulnerability.php:478 src/ParkCveTicket.php:197
+#: src/EndpointVulnerability.php:480 src/ParkCveEntityTicket.php:809
+#: src/ParkCveTicket.php:197
 #, php-format
 msgid "%1$s (%2$s): %3$s, %4$d machine(s)"
 msgstr ""
 
-#: src/EndpointVulnerability.php:485 src/ParkCveTicket.php:203
+#: src/EndpointVulnerability.php:487 src/ParkCveEntityTicket.php:816
+#: src/ParkCveTicket.php:203
 #, php-format
 msgid "%1$s: %2$s, %3$d machine(s)"
 msgstr ""
 
-#: src/EndpointVulnerability.php:575
+#: src/EndpointVulnerability.php:623
 msgid "Software watch"
 msgstr ""
 
@@ -27216,7 +27241,7 @@ msgid "Endpoint protection (EDR)"
 msgstr ""
 
 #: src/Feature/Security360MoreSourcesFeature.php:106
-#: src/Feature/ZabbixMonitoringFeature.php:114 src/ZabbixMonitoring.php:82
+#: src/Feature/ZabbixMonitoringFeature.php:114 src/ZabbixMonitoring.php:84
 #: templates/zabbix_item_tab.html.twig
 msgid "Monitoring (NMS)"
 msgstr ""
@@ -28051,11 +28076,12 @@ msgstr ""
 #: src/Feature/ZabbixMonitoringFeature.php:42
 msgid ""
 "Reads your network monitoring system (NMS: Zabbix, ManageEngine OpManager, "
-"LibreNMS or Paessler PRTG), in read only: hosts, problems and, with Zabbix, "
-"availability of the services. Hosts are matched with the computers and "
-"network devices of GLPI to show the assets that nobody monitors, the "
-"measured availability compared with the recovery time objectives of the "
-"business processes, and the saturations of disk, memory or processor."
+"LibreNMS, Paessler PRTG or Centreon), in read only: hosts, problems and, "
+"with Zabbix, availability of the services. Hosts are matched with the "
+"computers and network devices of GLPI to show the assets that nobody "
+"monitors, the measured availability compared with the recovery time "
+"objectives of the business processes, and the saturations of disk, memory or "
+"processor."
 msgstr ""
 
 #: src/Feature/ZabbixMonitoringFeature.php:51
@@ -28073,7 +28099,7 @@ msgid "ISO/IEC 27001, controls A.8.16, A.8.6 and A.5.30"
 msgstr ""
 
 #: src/Feature/ZabbixMonitoringFeature.php:69
-#: src/Feature/ZabbixMonitoringFeature.php:101 src/ZabbixMonitoring.php:1060
+#: src/Feature/ZabbixMonitoringFeature.php:101 src/ZabbixMonitoring.php:1137
 msgid "Critical assets not monitored (NMS)"
 msgstr ""
 
@@ -28666,7 +28692,7 @@ msgstr ""
 msgid "No copy of the plugin tables is available."
 msgstr ""
 
-#: src/Install/ResponsibilityAcknowledgementTables.php:77 src/MySpace.php:203
+#: src/Install/ResponsibilityAcknowledgementTables.php:77 src/MySpace.php:205
 #: src/NotificationTargetResponsibilityAcknowledgement.php:44
 msgid "Responsibilities to acknowledge"
 msgstr ""
@@ -29073,7 +29099,7 @@ msgstr ""
 msgid "Made on time over 12 months: %d%%"
 msgstr ""
 
-#: src/IsmsCommunicationOccurrence.php:63 src/MySpace.php:209
+#: src/IsmsCommunicationOccurrence.php:63 src/MySpace.php:211
 msgid "Communication to make"
 msgid_plural "Communications to make"
 msgstr[0] ""
@@ -29483,8 +29509,8 @@ msgid ""
 "asking for approval."
 msgstr ""
 
-#: src/IsmsScopeVersion.php:178 src/Services/Workspace/MySpaceProvider.php:1434
-#: src/Services/Workspace/MySpaceProvider.php:1444
+#: src/IsmsScopeVersion.php:178 src/Services/Workspace/MySpaceProvider.php:1461
+#: src/Services/Workspace/MySpaceProvider.php:1471
 #, php-format
 msgid "ISMS scope, version %d"
 msgstr ""
@@ -31084,7 +31110,7 @@ msgstr ""
 msgid "A log platform received an event from this asset recently."
 msgstr ""
 
-#: src/LogCoverage.php:177 src/ZabbixMonitoring.php:182
+#: src/LogCoverage.php:177 src/ZabbixMonitoring.php:184
 msgid "Critical assets, servers and network devices"
 msgstr ""
 
@@ -31507,6 +31533,7 @@ msgstr ""
 
 #: src/MailDomainSecurity.php:276 src/MailDomainSecurity.php:605
 #: src/SupplierPosture.php:588 templates/_evidence_sources.html.twig
+#: templates/_nms_host_state.html.twig
 #: templates/config/_edr_prerequisites.html.twig
 #: templates/control_auto_test_tab.html.twig
 #: templates/tabs/supplier_posture.html.twig
@@ -31584,7 +31611,7 @@ msgstr ""
 msgid "%1$d of %2$d keys found"
 msgstr ""
 
-#: src/MailDomainSecurity.php:657 src/ParkVulnerability.php:1569
+#: src/MailDomainSecurity.php:657 src/ParkVulnerability.php:1592
 #: src/RiskScoringLabels.php:247 src/SupplierPosture.php:673
 #: templates/_park_cve_check.html.twig templates/park_vulnerabilities.html.twig
 #: templates/trust_center.html.twig
@@ -32242,89 +32269,93 @@ msgstr ""
 msgid "Policy to approve"
 msgstr ""
 
-#: src/MySpace.php:171
-msgid "Risk rating change to validate"
+#: src/MySpace.php:171 src/NotificationTargetReportedRisk.php:51
+msgid "Reported risk to triage"
 msgstr ""
 
 #: src/MySpace.php:173
+msgid "Risk rating change to validate"
+msgstr ""
+
+#: src/MySpace.php:175
 msgid "Security gate of a project to sign off"
 msgstr ""
 
-#: src/MySpace.php:176
+#: src/MySpace.php:178
 msgid "Legitimate interest assessment to complete"
 msgstr ""
 
-#: src/MySpace.php:179
+#: src/MySpace.php:181
 msgid "Targeted risk analysis to review"
 msgstr ""
 
-#: src/MySpace.php:180
+#: src/MySpace.php:182
 msgid "Targeted risk analysis to approve"
 msgstr ""
 
-#: src/MySpace.php:182
+#: src/MySpace.php:184
 msgid "Swift attestation to send"
 msgstr ""
 
-#: src/MySpace.php:184
+#: src/MySpace.php:186
 msgid "Capacity plan of a service to review"
 msgstr ""
 
-#: src/MySpace.php:186
+#: src/MySpace.php:188
 msgid "Service report to produce"
 msgstr ""
 
-#: src/MySpace.php:187
+#: src/MySpace.php:189
 msgid "Service review to hold"
 msgstr ""
 
-#: src/MySpace.php:189 src/NotificationTargetAuditEvidenceRequest.php:183
+#: src/MySpace.php:191 src/NotificationTargetAuditEvidenceRequest.php:183
 #: templates/audit_programme.html.twig templates/my_evidence_requests.html.twig
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Audit"
 msgstr ""
 
-#: src/MySpace.php:190 src/NotificationTargetAuditEvidenceRequest.php:43
+#: src/MySpace.php:192 src/NotificationTargetAuditEvidenceRequest.php:43
 msgid "Audit evidence to provide"
 msgstr ""
 
-#: src/MySpace.php:191
+#: src/MySpace.php:193
 msgid "Audit evidence to review"
 msgstr ""
 
-#: src/MySpace.php:193
+#: src/MySpace.php:195
 msgid "Audit worksheets to review"
 msgstr ""
 
-#: src/MySpace.php:194
+#: src/MySpace.php:196
 msgid "Audit to consult as auditor"
 msgstr ""
 
-#: src/MySpace.php:195
+#: src/MySpace.php:197
 msgid "Security objective"
 msgstr ""
 
-#: src/MySpace.php:198
+#: src/MySpace.php:200
 msgid "Regulatory notification to make"
 msgstr ""
 
-#: src/MySpace.php:200
+#: src/MySpace.php:202
 msgid "Crisis alert to answer"
 msgstr ""
 
-#: src/MySpace.php:206
+#: src/MySpace.php:208
 msgid "Responsibility matrix to approve"
 msgstr ""
 
-#: src/MySpace.php:207
+#: src/MySpace.php:209
 msgid "Responsibility matrix to review"
 msgstr ""
 
-#: src/MySpace.php:211
+#: src/MySpace.php:213
 msgid "ISMS scope to approve"
 msgstr ""
 
-#: src/MySpace.php:212
+#: src/MySpace.php:214
 msgid "ISMS scope to review"
 msgstr ""
 
@@ -32369,7 +32400,7 @@ msgstr ""
 
 #: src/Navigation/Section/AssetSecuritySection.php:85
 #: src/NotificationTargetVulnerabilityDigest.php:253
-#: src/ParkVulnerability.php:1356 templates/endpoint_compliance.html.twig
+#: src/ParkVulnerability.php:1379 templates/endpoint_compliance.html.twig
 #: templates/park_machines.html.twig
 msgid "Vulnerabilities"
 msgstr ""
@@ -32921,6 +32952,7 @@ msgid "Decisions"
 msgstr ""
 
 #: src/Navigation/Section/RiskSection.php:106
+#: src/NotificationTargetReportedRisk.php:202
 msgid "Reports to sort"
 msgstr ""
 
@@ -33787,7 +33819,8 @@ msgid "Closure verification date"
 msgstr ""
 
 #: src/Nonconformity.php:494 src/NotificationTargetAuditEvidenceRequest.php:181
-#: src/Objective.php:240 src/ParkVulnerability.php:1577 src/Policy.php:255
+#: src/NotificationTargetReportedRisk.php:200 src/Objective.php:240
+#: src/ParkVulnerability.php:1600 src/Policy.php:255
 #: src/RiskRegisterImport.php:603
 #: src/Services/PrivacyRegister/CnilRegisterExport.php:83 src/Training.php:670
 #: templates/_crisis_review.html.twig
@@ -34030,12 +34063,104 @@ msgstr ""
 msgid "View the backup coverage"
 msgstr ""
 
-#: src/NotificationTargetBreachExposure.php:51
+#: src/NotificationTargetBreachExposure.php:64
 msgid "New data breach exposures"
 msgstr ""
 
-#: src/NotificationTargetBreachExposure.php:96
+#: src/NotificationTargetBreachExposure.php:65
+msgid "Data breach: message to the person concerned"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:100
+msgid "Person concerned by the exposure"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:201
+msgid "Passwords to change: your work address appears in a data breach"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:202
+msgid "Stay alert: your work address appears in a data breach"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:204
+#, php-format
+msgid "Hello %s,"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:207
+msgid ""
+"Your work email address appears in data stolen from one or more external "
+"services. This does not mean that you made a mistake."
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:218
+msgid "Passwords are part of the exposed data. What to do now:"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:220
+msgid ""
+"Change your password on each service listed above, typing the address of the "
+"site yourself."
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:224
+msgid ""
+"Change it wherever you used the same password or a similar one, starting "
+"with your work account."
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:228
+msgid ""
+"Choose a different password for each account, and turn on multi-factor "
+"authentication wherever it is offered."
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:234
+msgid ""
+"No password is reported in the exposed data. The other information can still "
+"be used to make fraudulent messages and calls look genuine."
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:244
+msgid ""
+"Be wary of unexpected messages and calls, even from someone who knows "
+"accurate details about you."
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:248
+msgid ""
+"Never give a password or a validation code to anyone, including in reply to "
+"this message."
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:252
+msgid ""
+"Report anything suspicious to your IT department, without opening links or "
+"attachments."
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:265
 msgid "New exposures"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:268
+msgid ""
+"Exposures whose user could not be notified (empty if this message is not "
+"enabled)"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:272
+#: src/NotificationTargetBreachExposure.php:283
+msgid "Passwords exposed (Yes or No)"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:274
+msgid "Introduction of the message"
+msgstr ""
+
+#: src/NotificationTargetBreachExposure.php:276
+msgid "What the person should do (depends on whether passwords are exposed)"
 msgstr ""
 
 #: src/NotificationTargetBusinessProcess.php:50
@@ -34288,6 +34413,7 @@ msgid "Last TLPT"
 msgstr ""
 
 #: src/NotificationTargetDoraTlpt.php:124
+#: src/NotificationTargetReportedRisk.php:201
 #: templates/mail_domain_security.html.twig
 #: templates/massive_item_standard.html.twig
 msgid "What to do"
@@ -34378,7 +34504,7 @@ msgstr[1] ""
 
 #: src/NotificationTargetPersonalDigest.php:128
 #: src/Pptx/ManagementReviewDeck.php:146
-#: src/Services/Workspace/MySpaceProvider.php:163
+#: src/Services/Workspace/MySpaceProvider.php:165
 #: templates/iec62443_register.html.twig
 #: templates/management_review_dossier_tab.html.twig
 #: templates/my_space.html.twig templates/qrqc_board.html.twig
@@ -34419,7 +34545,7 @@ msgid "(%s)"
 msgstr ""
 
 #: src/NotificationTargetPersonalDigest.php:167
-#: src/Services/Workspace/MySpaceProvider.php:180
+#: src/Services/Workspace/MySpaceProvider.php:182
 #: templates/audit_evidence_requests_tab.html.twig templates/my_space.html.twig
 #: templates/section_home.html.twig
 #, php-format
@@ -34571,20 +34697,45 @@ msgstr ""
 msgid "Number of steps"
 msgstr ""
 
-#: src/NotificationTargetReportedRisk.php:43
+#: src/NotificationTargetReportedRisk.php:52
 msgid "Your risk report has been examined"
 msgstr ""
 
-#: src/NotificationTargetReportedRisk.php:50
+#: src/NotificationTargetReportedRisk.php:60
 msgid "Person who reported the risk"
 msgstr ""
 
-#: src/NotificationTargetReportedRisk.php:115
+#: src/NotificationTargetReportedRisk.php:65
+msgid "People who can triage the reported risks of the entity"
+msgstr ""
+
+#: src/NotificationTargetReportedRisk.php:170
+msgid ""
+"Add it to the risk register, link it to an existing risk or reject it with a "
+"reason. The person who reported it is informed of the decision."
+msgstr ""
+
+#: src/NotificationTargetReportedRisk.php:181
+#, php-format
+msgid "Reported risk no. %d"
+msgstr ""
+
+#: src/NotificationTargetReportedRisk.php:193
 msgid "Answer from the person in charge of risks"
 msgstr ""
 
-#: src/NotificationTargetReportedRisk.php:116
+#: src/NotificationTargetReportedRisk.php:194
 msgid "My risk reports page URL"
+msgstr ""
+
+#: src/NotificationTargetReportedRisk.php:198
+#: templates/_reported_risk_risk_tab.html.twig
+msgid "Reported by"
+msgstr ""
+
+#: src/NotificationTargetReportedRisk.php:199
+#: templates/reported_risk_queue.html.twig
+msgid "Seriousness as felt by the author"
 msgstr ""
 
 #: src/NotificationTargetResponsibilityAcknowledgement.php:53
@@ -34745,7 +34896,7 @@ msgid "%1$s by %2$s on %3$s"
 msgstr ""
 
 #: src/NotificationTargetRisk.php:298 src/RiskRatingRequest.php:367
-#: src/Services/Workspace/MySpaceProvider.php:788
+#: src/Services/Workspace/MySpaceProvider.php:790
 #: templates/_risk_rating_approval_fields.html.twig
 #: templates/_risk_rating_approval_tab.html.twig
 #, php-format
@@ -35067,7 +35218,7 @@ msgid "Vulnerabilities not listed"
 msgstr ""
 
 #: src/NotificationTargetVulnerabilityDigest.php:257
-#: src/ParkVulnerability.php:1557 src/SecurityIncidentCve.php:124
+#: src/ParkVulnerability.php:1580 src/SecurityIncidentCve.php:124
 #: templates/_endpoint_vulnerabilities.html.twig
 #: templates/_park_cve_exclusion_form.html.twig
 #: templates/_park_cve_exclusions.html.twig
@@ -35088,7 +35239,7 @@ msgid "Score and exploitation"
 msgstr ""
 
 #: src/NotificationTargetVulnerabilityDigest.php:262
-#: src/ParkVulnerability.php:1560 templates/_park_cve_check.html.twig
+#: src/ParkVulnerability.php:1583 templates/_park_cve_check.html.twig
 #: templates/backup_coverage.html.twig
 #: templates/configuration_compliance.html.twig
 #: templates/park_vulnerabilities.html.twig
@@ -37151,6 +37302,48 @@ msgstr ""
 msgid "Check the mappings before an audit against another framework."
 msgstr ""
 
+#: src/ParkCveEntityTicket.php:83
+#, php-format
+msgid ""
+"%1$d ticket per CVE and entity is waiting: at most %2$d tickets are created "
+"per run, most severe first."
+msgid_plural ""
+"%1$d tickets per CVE and entity are waiting: at most %2$d tickets are "
+"created per run, most severe first."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ParkCveEntityTicket.php:325
+#, php-format
+msgid "%1$d ticket created: %2$s."
+msgid_plural "%1$d tickets created: %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ParkCveEntityTicket.php:334
+#, php-format
+msgid "%1$d ticket already open, no duplicate created: %2$s."
+msgid_plural "%1$d tickets already open, no duplicate created: %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ParkCveEntityTicket.php:345
+msgid ""
+"A ticket is already open for this vulnerability, but you are not allowed to "
+"read it."
+msgstr ""
+
+#: src/ParkCveEntityTicket.php:352
+#, php-format
+msgid ""
+"At most %1$d tickets are created at a time: %2$d entity is still waiting, "
+"start again to continue."
+msgid_plural ""
+"At most %1$d tickets are created at a time: %2$d entities are still waiting, "
+"start again to continue."
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/ParkCveExclusion.php:53
 msgid "CVE exclusion"
 msgstr ""
@@ -37372,17 +37565,17 @@ msgstr ""
 msgid "Versions checked per run"
 msgstr ""
 
-#: src/ParkVulnerability.php:774
+#: src/ParkVulnerability.php:779
 #, php-format
 msgid "Update %1$s: %2$d vulnerability(ies), %3$d machine(s)"
 msgstr ""
 
-#: src/ParkVulnerability.php:1066
+#: src/ParkVulnerability.php:1083
 #, php-format
 msgid "More machines affected: %d now."
 msgstr ""
 
-#: src/ParkVulnerability.php:1069
+#: src/ParkVulnerability.php:1086
 #, php-format
 msgid ""
 "%d new machine linked to the ticket. Machines that are no longer vulnerable "
@@ -37393,96 +37586,102 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ParkVulnerability.php:1078
+#: src/ParkVulnerability.php:1095
 #, php-format
 msgid ""
 "The ticket has reached the limit of %d linked items: the other machines are "
 "not linked, see the Fleet vulnerabilities page."
 msgstr ""
 
-#: src/ParkVulnerability.php:1085
+#: src/ParkVulnerability.php:1102
 msgid ""
 "A vulnerability of this software is now in the CISA KEV catalog: it is "
 "actively exploited."
 msgstr ""
 
-#: src/ParkVulnerability.php:1089
+#: src/ParkVulnerability.php:1106
 msgid ""
 "No vulnerable machine is inventoried anymore: check, then close the ticket."
 msgstr ""
 
-#: src/ParkVulnerability.php:1115
+#: src/ParkVulnerability.php:1111
+msgid ""
+"This vulnerability is now excluded for this entity, with a justification: no "
+"machine counts anymore. Check, then close the ticket."
+msgstr ""
+
+#: src/ParkVulnerability.php:1138
 #, php-format
 msgid "%d new vulnerability above the ticket thresholds:"
 msgid_plural "%d new vulnerabilities above the ticket thresholds:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ParkVulnerability.php:1128 templates/park_machines.html.twig
+#: src/ParkVulnerability.php:1151 templates/park_machines.html.twig
 msgid "Exploited (KEV)"
 msgstr ""
 
-#: src/ParkVulnerability.php:1134 templates/park_cve_ticket.html.twig
+#: src/ParkVulnerability.php:1157 templates/park_cve_ticket.html.twig
 #, php-format
 msgid "And %d other vulnerabilities."
 msgstr ""
 
-#: src/ParkVulnerability.php:1559 templates/_park_cve_check.html.twig
+#: src/ParkVulnerability.php:1582 templates/_park_cve_check.html.twig
 #: templates/park_vulnerabilities.html.twig
 msgid "Affected versions"
 msgstr ""
 
-#: src/ParkVulnerability.php:1561 templates/_endpoint_vulnerabilities.html.twig
+#: src/ParkVulnerability.php:1584 templates/_endpoint_vulnerabilities.html.twig
 #: templates/_park_cve_check.html.twig templates/park_vulnerabilities.html.twig
 #: templates/pdf/park_vulnerability_report.html.twig
 msgid "CVSS"
 msgstr ""
 
-#: src/ParkVulnerability.php:1563 templates/_endpoint_vulnerabilities.html.twig
+#: src/ParkVulnerability.php:1586 templates/_endpoint_vulnerabilities.html.twig
 #: templates/_park_cve_check.html.twig templates/park_vulnerabilities.html.twig
 #: templates/pdf/park_vulnerability_report.html.twig
 msgid "EPSS"
 msgstr ""
 
-#: src/ParkVulnerability.php:1564
+#: src/ParkVulnerability.php:1587
 msgid "EPSS percentile"
 msgstr ""
 
-#: src/ParkVulnerability.php:1565
+#: src/ParkVulnerability.php:1588
 #: templates/pdf/park_vulnerability_report.html.twig
 msgid "Exploited (CISA KEV)"
 msgstr ""
 
-#: src/ParkVulnerability.php:1567
+#: src/ParkVulnerability.php:1590
 msgid "CISA KEV due date"
 msgstr ""
 
-#: src/ParkVulnerability.php:1568 templates/park_machines.html.twig
+#: src/ParkVulnerability.php:1591 templates/park_machines.html.twig
 #: templates/park_vulnerabilities.html.twig
 #: templates/pdf/park_vulnerability_report.html.twig
 #: templates/supplier_security_watch.html.twig
 msgid "Priority"
 msgstr ""
 
-#: src/ParkVulnerability.php:1570 templates/_endpoint_vulnerabilities.html.twig
+#: src/ParkVulnerability.php:1593 templates/_endpoint_vulnerabilities.html.twig
 #: templates/endpoint_vulnerability_cve_ticket.html.twig
 #: templates/endpoint_vulnerability_ticket.html.twig
 msgid "Sources"
 msgstr ""
 
-#: src/ParkVulnerability.php:1571
+#: src/ParkVulnerability.php:1594
 msgid "Remediation level"
 msgstr ""
 
-#: src/ParkVulnerability.php:1572
+#: src/ParkVulnerability.php:1595
 msgid "Remediation status"
 msgstr ""
 
-#: src/ParkVulnerability.php:1574
+#: src/ParkVulnerability.php:1597
 msgid "First detected"
 msgstr ""
 
-#: src/ParkVulnerability.php:1575
+#: src/ParkVulnerability.php:1598
 msgid "Regression"
 msgstr ""
 
@@ -37654,26 +37853,26 @@ msgstr ""
 msgid "What makes the impact higher or lower"
 msgstr ""
 
-#: src/Pdf/ParkVulnerabilityReport.php:93
+#: src/Pdf/ParkVulnerabilityReport.php:96
 #, php-format
 msgid "%d %% of the installations are up to date: the fleet is in good shape."
 msgstr ""
 
-#: src/Pdf/ParkVulnerabilityReport.php:95
+#: src/Pdf/ParkVulnerabilityReport.php:98
 #, php-format
 msgid ""
 "%d %% of the installations are up to date: updates are late on part of the "
 "fleet."
 msgstr ""
 
-#: src/Pdf/ParkVulnerabilityReport.php:98
+#: src/Pdf/ParkVulnerabilityReport.php:101
 #, php-format
 msgid ""
 "Only %d %% of the installations are up to date: the fleet needs a catch-up "
 "plan."
 msgstr ""
 
-#: src/Pdf/ParkVulnerabilityReport.php:103
+#: src/Pdf/ParkVulnerabilityReport.php:106
 #, php-format
 msgid ""
 "%d vulnerability exploited in the wild (CISA KEV) affects the fleet: fix it "
@@ -37684,11 +37883,11 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Pdf/ParkVulnerabilityReport.php:114
+#: src/Pdf/ParkVulnerabilityReport.php:117
 msgid "No installed version could be compared with a reference version yet."
 msgstr ""
 
-#: src/Pdf/ParkVulnerabilityReport.php:132
+#: src/Pdf/ParkVulnerabilityReport.php:135
 msgid "Fleet vulnerabilities: report for management"
 msgstr ""
 
@@ -40903,103 +41102,103 @@ msgstr ""
 msgid "Application not visible to you"
 msgstr ""
 
-#: src/ReportedRisk.php:61 templates/_reported_risk_risk_tab.html.twig
+#: src/ReportedRisk.php:70 templates/_reported_risk_risk_tab.html.twig
 #: templates/reported_risk_queue.html.twig
 msgid "Reported risk"
 msgid_plural "Reported risks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ReportedRisk.php:143 src/SupplierReport.php:147
+#: src/ReportedRisk.php:202 src/SupplierReport.php:147
 msgid "To triage"
 msgstr ""
 
-#: src/ReportedRisk.php:146
+#: src/ReportedRisk.php:205
 msgid "Received, waiting to be examined"
 msgstr ""
 
-#: src/ReportedRisk.php:149
+#: src/ReportedRisk.php:208
 msgid "Added to the risk register"
 msgstr ""
 
-#: src/ReportedRisk.php:152
+#: src/ReportedRisk.php:211
 msgid "Taken into account: added to the risk register"
 msgstr ""
 
-#: src/ReportedRisk.php:155
+#: src/ReportedRisk.php:214
 msgid "Linked to an existing risk"
 msgstr ""
 
-#: src/ReportedRisk.php:158
+#: src/ReportedRisk.php:217
 msgid "Taken into account: this risk was already known and is being followed"
 msgstr ""
 
-#: src/ReportedRisk.php:161 src/SupplierReport.php:167
+#: src/ReportedRisk.php:220 src/SupplierReport.php:167
 msgid "Rejected with a reason"
 msgstr ""
 
-#: src/ReportedRisk.php:164
+#: src/ReportedRisk.php:223
 msgid "Not kept"
 msgstr ""
 
-#: src/ReportedRisk.php:176
+#: src/ReportedRisk.php:235
 msgid "I don't know"
 msgstr ""
 
-#: src/ReportedRisk.php:180
+#: src/ReportedRisk.php:239
 msgid "Minor: an annoyance"
 msgstr ""
 
-#: src/ReportedRisk.php:184
+#: src/ReportedRisk.php:243
 msgid "Significant: could disrupt work or expose information"
 msgstr ""
 
-#: src/ReportedRisk.php:188
+#: src/ReportedRisk.php:247
 msgid "Serious: could cause major damage"
 msgstr ""
 
-#: src/ReportedRisk.php:197 src/SupplierReport.php:197
+#: src/ReportedRisk.php:256 src/SupplierReport.php:197
 msgid "Give your report a short title."
 msgstr ""
 
-#: src/ReportedRisk.php:198 src/SupplierReport.php:198
+#: src/ReportedRisk.php:257 src/SupplierReport.php:198
 msgid "The title is too long (255 characters at most)."
 msgstr ""
 
-#: src/ReportedRisk.php:199 src/SupplierReport.php:199
+#: src/ReportedRisk.php:258 src/SupplierReport.php:199
 msgid "Describe what you noticed."
 msgstr ""
 
-#: src/ReportedRisk.php:200
+#: src/ReportedRisk.php:259
 msgid "The description is too long."
 msgstr ""
 
-#: src/ReportedRisk.php:202 src/SupplierReport.php:206
+#: src/ReportedRisk.php:261 src/SupplierReport.php:206
 msgid "This report has already been triaged."
 msgstr ""
 
-#: src/ReportedRisk.php:204
+#: src/ReportedRisk.php:263
 msgid "Give the reason for the rejection: the author will read it."
 msgstr ""
 
-#: src/ReportedRisk.php:207 src/SupplierReport.php:208
+#: src/ReportedRisk.php:266 src/SupplierReport.php:208
 msgid "The message is too long."
 msgstr ""
 
-#: src/ReportedRisk.php:208
+#: src/ReportedRisk.php:267
 msgid "Choose the existing risk to link this report to."
 msgstr ""
 
-#: src/ReportedRisk.php:209 src/SupplierReport.php:213
+#: src/ReportedRisk.php:268 src/SupplierReport.php:213
 msgid "You cannot do this on this report."
 msgstr ""
 
-#: src/ReportedRisk.php:511
+#: src/ReportedRisk.php:577
 #, php-format
 msgid "Reported by %1$s on %2$s (staff report #%3$d)."
 msgstr ""
 
-#: src/ReportedRisk.php:589 templates/reported_risk_mine.html.twig
+#: src/ReportedRisk.php:655 templates/reported_risk_mine.html.twig
 msgid "My risk reports"
 msgstr ""
 
@@ -45190,6 +45389,340 @@ msgstr ""
 msgid "Operation (data given to the system in use)"
 msgstr ""
 
+#: src/Services/Breach/DataClassLabels.php:47
+msgid "Account balances"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:48
+msgid "Address book contacts"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:49
+msgid "Ages"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:50
+msgid "Audio recordings"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:51
+msgid "Auth tokens"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:52
+msgid "Avatars"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:53
+msgid "Bank account numbers"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:54
+msgid "Biometric data"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:55
+msgid "Browser user agent details"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:56
+msgid "Browsing histories"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:57
+msgid "Chat logs"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:58
+msgid "Citizenship statuses"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:59
+msgid "Credit cards"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:60
+msgid "Credit card CVV"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:61
+msgid "Partial credit card data"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:62
+msgid "Dates of birth"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:63
+msgid "Partial dates of birth"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:64
+msgid "Years of birth"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:65
+msgid "Places of birth"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:66
+msgid "Device information"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:67
+msgid "Driver's licenses"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:68
+msgid "Education levels"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:69
+msgid "Email addresses"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:70
+msgid "Recovery email addresses"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:71
+msgid "Email messages"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:72
+msgid "Employers"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:73
+msgid "Encrypted keys"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:74
+msgid "Ethnicities"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:75
+msgid "Family members' names"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:76
+msgid "Financial transactions"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:77
+msgid "Genders"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:78
+msgid "Geographic locations"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:79
+msgid "Government issued IDs"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:80
+msgid "Health insurance information"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:81
+msgid "Historical passwords"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:82
+msgid "Income levels"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:83
+#: templates/zabbix_monitoring.html.twig
+msgid "IP addresses"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:84
+msgid "Job applications"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:85
+msgid "Job titles"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:86
+msgid "Login histories"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:87
+msgid "MAC addresses"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:88
+msgid "Marital statuses"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:89
+msgctxt "exposed data"
+msgid "Names"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:90
+msgid "Nationalities"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:91
+msgid "Nicknames"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:92
+msgid "Occupations"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:93
+msgid "Passport numbers"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:94
+msgid "Password hints"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:95
+msgid "Password strengths"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:96
+msgid "Passwords"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:97
+msgid "Payment histories"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:98
+msgid "Payment methods"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:99
+msgid "Personal health data"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:100
+msgid "Personal interests"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:101
+msgid "Phone numbers"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:102
+msgid "Physical addresses"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:103
+msgid "Political views"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:104
+msgid "Private messages"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:105
+msgid "Profile photos"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:106
+msgid "Purchases"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:107
+msgid "Religions"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:108
+msgid "Salutations"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:109
+msgid "Security questions and answers"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:110
+msgid "Sexual orientations"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:111
+msgid "SMS messages"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:112
+msgid "Social media profiles"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:113
+msgid "Social security numbers"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:114
+msgid "Spoken languages"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:115
+#: src/Services/Retention/RetentionStarterSet.php:65
+msgid "Support tickets"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:116
+msgid "Taxation records"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:117
+msgid "Time zones"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:118
+msgid "Travel plans"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:119
+msgid "Usernames"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:120
+msgid "User website URLs"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:121
+msgid "Vehicle details"
+msgstr ""
+
+#: src/Services/Breach/DataClassLabels.php:122
+msgid "Website activity"
+msgstr ""
+
+#: src/Services/Breach/PersonNotice.php:106
+msgid ""
+"The person was already notified of this exposure: no second message is sent."
+msgstr ""
+
+#: src/Services/Breach/PersonNotice.php:110
+msgid ""
+"No active GLPI user with a profile is linked to this exposure: contact the "
+"person yourself."
+msgstr ""
+
+#: src/Services/Breach/PersonNotice.php:114
+msgid ""
+"The user has no valid email address in GLPI: contact the person yourself."
+msgstr ""
+
+#: src/Services/Breach/PersonNotice.php:118
+msgid ""
+"The message to the person concerned is not enabled (Setup > Notifications)."
+msgstr ""
+
+#: src/Services/Breach/PersonNotice.php:122
+msgid ""
+"No message was created: check the recipients and template of the "
+"notification, and the preferences of the user."
+msgstr ""
+
 #: src/Services/Cartography/Layers.php:99
 msgid "Physical network"
 msgstr ""
@@ -46993,10 +47526,6 @@ msgid ""
 "organisation sets it and justifies it."
 msgstr ""
 
-#: src/Services/Retention/RetentionStarterSet.php:65
-msgid "Support tickets"
-msgstr ""
-
 #: src/Services/Retention/RetentionStarterSet.php:68
 msgid "Closing of the ticket"
 msgstr ""
@@ -47197,12 +47726,12 @@ msgstr ""
 msgid "Choose a settings file (.yaml) exported by GRC Manager."
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:519
+#: src/Services/Workspace/MySpaceProvider.php:521
 #, php-format
 msgid "%1$d of %2$d account(s) still to decide"
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:578
+#: src/Services/Workspace/MySpaceProvider.php:580
 #: templates/config/blocks/_dependency_track.html.twig
 #: templates/config/blocks/_tenable_sc.html.twig
 #: templates/my_policies_tab.html.twig
@@ -47216,52 +47745,60 @@ msgstr ""
 msgid "Version %s"
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:737
-#: src/Services/Workspace/MySpaceProvider.php:965 src/SoaVersion.php:449
+#: src/Services/Workspace/MySpaceProvider.php:739
+#: src/Services/Workspace/MySpaceProvider.php:992 src/SoaVersion.php:449
 #, php-format
 msgid "Statement of Applicability, version %d"
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:850
+#: src/Services/Workspace/MySpaceProvider.php:819
+#: templates/certification_response_tab.html.twig
+#: templates/pdf/certification_response_report.html.twig
+#: templates/reported_risk_mine.html.twig
+#, php-format
+msgid "Sent on %s"
+msgstr ""
+
+#: src/Services/Workspace/MySpaceProvider.php:877
 #, php-format
 msgid "%1$s, on behalf of %2$s"
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:932
+#: src/Services/Workspace/MySpaceProvider.php:959
 #: templates/_delegation_on_behalf.html.twig
 #: templates/_risk_rating_approval_tab.html.twig
 #, php-format
 msgid "On behalf of %1$s, absent until %2$s"
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:1100
-#: src/Services/Workspace/MySpaceProvider.php:1131
+#: src/Services/Workspace/MySpaceProvider.php:1127
+#: src/Services/Workspace/MySpaceProvider.php:1158
 #: templates/my_evidence_requests.html.twig
 #, php-format
 msgid "Audit: %s"
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:1164
+#: src/Services/Workspace/MySpaceProvider.php:1191
 #, php-format
 msgid "%d worksheet"
 msgid_plural "%d worksheets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Services/Workspace/MySpaceProvider.php:1190
+#: src/Services/Workspace/MySpaceProvider.php:1217
 #, php-format
 msgid "Read only access until %s"
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:1377
+#: src/Services/Workspace/MySpaceProvider.php:1404
 msgid "Acknowledge my responsibilities"
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:1382
+#: src/Services/Workspace/MySpaceProvider.php:1409
 msgid "Your assignments have changed since your last confirmation."
 msgstr ""
 
-#: src/Services/Workspace/MySpaceProvider.php:1383
+#: src/Services/Workspace/MySpaceProvider.php:1410
 #: templates/_responsibility_summary.html.twig
 #: templates/responsibility_matrix.html.twig
 #, php-format
@@ -47270,8 +47807,8 @@ msgid_plural "%d activities"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Services/Workspace/MySpaceProvider.php:1401
-#: src/Services/Workspace/MySpaceProvider.php:1411
+#: src/Services/Workspace/MySpaceProvider.php:1428
+#: src/Services/Workspace/MySpaceProvider.php:1438
 #, php-format
 msgid "Responsibility matrix, version %d"
 msgstr ""
@@ -50588,235 +51125,277 @@ msgstr ""
 msgid "Analysis of the causes"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:141
+#: src/ZabbixMonitoring.php:143
 msgid "Average"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:143
+#: src/ZabbixMonitoring.php:145
 msgid "Disaster"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:154 templates/zabbix_monitoring.html.twig
+#: src/ZabbixMonitoring.php:156 templates/zabbix_monitoring.html.twig
 msgid "Monitored"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:159
+#: src/ZabbixMonitoring.php:161
 msgid "Monitored, unreachable"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:164 templates/zabbix_monitoring.html.twig
+#: src/ZabbixMonitoring.php:166 templates/zabbix_monitoring.html.twig
 #, php-format
 msgid "Monitoring disabled in %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:169 templates/uptime_kuma.html.twig
+#: src/ZabbixMonitoring.php:171 templates/uptime_kuma.html.twig
 msgid "Not monitored"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:194
+#: src/ZabbixMonitoring.php:196
 msgid "Disk space"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:195
+#: src/ZabbixMonitoring.php:197
 msgid "Memory"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:196
+#: src/ZabbixMonitoring.php:198
 msgid "Processor"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:208
+#: src/ZabbixMonitoring.php:210
 msgid "ICMP ping"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:209
+#: src/ZabbixMonitoring.php:211
 msgid "Agent ping"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:210
+#: src/ZabbixMonitoring.php:212
 #, php-format
 msgid "Measured by %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:231
+#: src/ZabbixMonitoring.php:236
 msgid "Enter the address of the Zabbix server and an API token first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:235
+#: src/ZabbixMonitoring.php:240
 msgid ""
 "Zabbix refused the API token: check that it is valid, not expired, and that "
 "its user is enabled."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:239
+#: src/ZabbixMonitoring.php:244
 msgid ""
 "Zabbix refused access: give the user of the token read access to the host "
 "groups and services."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:243
+#: src/ZabbixMonitoring.php:248
 msgid ""
 "The Zabbix server has an internal address, refused by default: allow "
 "internal addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:248
+#: src/ZabbixMonitoring.php:253
 msgid ""
 "The Zabbix server could not be reached: check the address, the network "
 "access or the GLPI proxy."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:252
+#: src/ZabbixMonitoring.php:257
 msgid "This version of Zabbix is too old: version 5.4 or later is required."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:255
+#: src/ZabbixMonitoring.php:260
 msgid "Refused: the connector only reads from Zabbix."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:257
+#: src/ZabbixMonitoring.php:262
 msgid "Zabbix returned an unexpected answer."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:268
+#: src/ZabbixMonitoring.php:273
 msgid "Enter the address of the OpManager server and an API key first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:272
+#: src/ZabbixMonitoring.php:277
 msgid ""
 "OpManager refused the API key: check that it is valid and that REST API "
 "access is enabled for its user (Settings > User Management)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:277
+#: src/ZabbixMonitoring.php:282
 msgid ""
 "OpManager refused access: the user of the API key may not read the devices "
 "and alarms, or this edition of OpManager does not offer the REST API."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:282
+#: src/ZabbixMonitoring.php:287
 msgid ""
 "The OpManager server has an internal address, refused by default: allow "
 "internal addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:287
+#: src/ZabbixMonitoring.php:292
 msgid ""
 "The OpManager server could not be reached: check the address, the network "
 "access or the GLPI proxy."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:292
+#: src/ZabbixMonitoring.php:297
 msgid ""
 "OpManager refused the request (for example more than 500 requests per "
 "minute): try again later."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:295
+#: src/ZabbixMonitoring.php:300
 msgid "Refused: the connector only reads from OpManager."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:297
+#: src/ZabbixMonitoring.php:302
 msgid "OpManager returned an unexpected answer."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:308
+#: src/ZabbixMonitoring.php:313
 msgid "Enter the address of the LibreNMS server and an API token first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:312
+#: src/ZabbixMonitoring.php:317
 msgid ""
 "LibreNMS refused the API token: check that it is valid and that its user "
 "still exists."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:316
+#: src/ZabbixMonitoring.php:321
 msgid ""
 "LibreNMS refused access: give the user of the token the Global Read level."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:320
+#: src/ZabbixMonitoring.php:325
 msgid ""
 "The LibreNMS server has an internal address, refused by default: allow "
 "internal addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:325
+#: src/ZabbixMonitoring.php:330
 msgid ""
 "The LibreNMS server could not be reached: check the address, the network "
 "access or the GLPI proxy."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:329
+#: src/ZabbixMonitoring.php:334
 msgid "Refused: the connector only reads from LibreNMS."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:331
+#: src/ZabbixMonitoring.php:336
 msgid "LibreNMS returned an unexpected answer."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:342
+#: src/ZabbixMonitoring.php:347
 msgid "Enter the address of the PRTG server and an API key first."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:346
+#: src/ZabbixMonitoring.php:351
 msgid ""
 "PRTG refused the API key: check that it is valid, not expired, and that its "
 "user is active."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:350
+#: src/ZabbixMonitoring.php:355
 msgid ""
 "PRTG refused access: give the user of the API key read access to the groups "
 "to monitor."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:354
+#: src/ZabbixMonitoring.php:359
 msgid ""
 "The PRTG server has an internal address, refused by default: allow internal "
 "addresses in the plugin configuration page (Outgoing connections)."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:359
+#: src/ZabbixMonitoring.php:364
 msgid ""
 "The PRTG server could not be reached: check the address, the network access "
 "or the GLPI proxy."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:362
+#: src/ZabbixMonitoring.php:367
 msgid "Refused: the connector only reads from PRTG."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:364
+#: src/ZabbixMonitoring.php:369
 msgid "PRTG returned an unexpected answer."
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1084
+#: src/ZabbixMonitoring.php:380
+msgid "Enter the address of the Centreon server and an API token first."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:384
+msgid ""
+"Centreon refused the API token: check that it is valid, enabled, not "
+"expired, and that its user is active."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:389
+msgid ""
+"Centreon refused access: allow the user of the token to call the Realtime "
+"API (user form)."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:393
+msgid ""
+"The Centreon server has an internal address, refused by default: allow "
+"internal addresses in the plugin configuration page (Outgoing connections)."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:398
+msgid ""
+"The Centreon server could not be reached: check the address, the network "
+"access or the GLPI proxy."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:403
+msgid ""
+"Centreon refused the request: check the address and its path (/centreon by "
+"default)."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:406
+msgid "Refused: the connector only reads from Centreon."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:408
+msgid "Centreon returned an unexpected answer."
+msgstr ""
+
+#: src/ZabbixMonitoring.php:1161
 #, php-format
 msgid "Monitoring (NMS): %1$d of %2$d critical asset(s) not monitored"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1146
+#: src/ZabbixMonitoring.php:1223
 #, php-format
 msgid "Problem reported by %1$s: %2$s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1147
+#: src/ZabbixMonitoring.php:1224
 #, php-format
 msgid "Host: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1149
+#: src/ZabbixMonitoring.php:1226
 #, php-format
 msgid "Started on: %s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1150
+#: src/ZabbixMonitoring.php:1227
 #, php-format
 msgid "%1$s event: %2$s"
 msgstr ""
 
-#: src/ZabbixMonitoring.php:1339
+#: src/ZabbixMonitoring.php:1416
 msgid ""
 "Monitoring (NMS): reads hosts, problems and service availability (read only)"
 msgstr ""
@@ -54722,6 +55301,21 @@ msgstr ""
 msgid "import it in the custom frameworks;"
 msgstr ""
 
+#: templates/_nms_host_state.html.twig templates/zabbix_item_tab.html.twig
+#: templates/zabbix_monitoring.html.twig
+msgid "In maintenance"
+msgstr ""
+
+#: templates/_nms_host_state.html.twig
+#, php-format
+msgid "In maintenance until %s"
+msgstr ""
+
+#: templates/_nms_host_state.html.twig
+#, php-format
+msgid "Maintenance planned from %1$s to %2$s"
+msgstr ""
+
 #: templates/_official_contact_rows.html.twig
 #: templates/context_item_form.html.twig
 #: templates/pdf/_official_contacts_table.html.twig
@@ -54879,6 +55473,14 @@ msgstr ""
 
 #: templates/_park_cve_check.html.twig templates/tabs/cve.html.twig
 msgid "version not verifiable"
+msgstr ""
+
+#: templates/_park_cve_entity_tickets.html.twig
+msgid "Add the missing machines and entities to the tickets of this CVE"
+msgstr ""
+
+#: templates/_park_cve_entity_tickets.html.twig
+msgid "Create the tickets for this CVE, one per entity"
 msgstr ""
 
 #: templates/_park_cve_exclusion_form.html.twig
@@ -55642,10 +56244,6 @@ msgstr ""
 
 #: templates/_reported_risk_risk_tab.html.twig
 msgid "Open the reported risks"
-msgstr ""
-
-#: templates/_reported_risk_risk_tab.html.twig
-msgid "Reported by"
 msgstr ""
 
 #: templates/_reported_risk_risk_tab.html.twig
@@ -61641,6 +62239,11 @@ msgstr ""
 msgid "Unverified breach"
 msgstr ""
 
+#: templates/breach_exposure_form.html.twig
+#: templates/tabs/breach_exposures.html.twig
+msgid "User not notified"
+msgstr ""
+
 #: templates/business_data_form.html.twig
 #, php-format
 msgid ""
@@ -62431,13 +63034,6 @@ msgstr ""
 msgid ""
 "Enter the deadlines in the audit form, and the sending dates and the "
 "decision of the body in each finding. Nothing is changed automatically."
-msgstr ""
-
-#: templates/certification_response_tab.html.twig
-#: templates/pdf/certification_response_report.html.twig
-#: templates/reported_risk_mine.html.twig
-#, php-format
-msgid "Sent on %s"
 msgstr ""
 
 #: templates/certification_response_tab.html.twig
@@ -64567,6 +65163,13 @@ msgid "Delete the saved key"
 msgstr ""
 
 #: templates/config/blocks/_breach_monitoring.html.twig
+msgid ""
+"Disabled by default. Once enabled, each person receives one message for the "
+"new exposures found by the \"breachmonitor\" automatic task. Exposures "
+"already in the register are sent only with the \"Notify the user\" action."
+msgstr ""
+
+#: templates/config/blocks/_breach_monitoring.html.twig
 msgid "Enable data breach monitoring"
 msgstr ""
 
@@ -64608,7 +65211,15 @@ msgid "Key saved (leave empty to keep it)"
 msgstr ""
 
 #: templates/config/blocks/_breach_monitoring.html.twig
+msgid "Message to the person concerned:"
+msgstr ""
+
+#: templates/config/blocks/_breach_monitoring.html.twig
 msgid "Only addresses on these domains are checked."
+msgstr ""
+
+#: templates/config/blocks/_breach_monitoring.html.twig
+msgid "Open the GLPI notifications"
 msgstr ""
 
 #: templates/config/blocks/_breach_monitoring.html.twig
@@ -66753,6 +67364,21 @@ msgstr ""
 
 #: templates/config/blocks/_fleet_vulnerabilities.html.twig
 msgid "Per vulnerability (CVE)"
+msgstr ""
+
+#: templates/config/blocks/_fleet_vulnerabilities.html.twig
+msgid "Per vulnerability (CVE) and per entity"
+msgstr ""
+
+#: templates/config/blocks/_fleet_vulnerabilities.html.twig
+#, php-format
+msgid ""
+"Per vulnerability and per entity: a single ticket per CVE in each entity, "
+"for all its affected software, created in the entity of the machines. New "
+"vulnerable machines join the open ticket. After a ticket is solved or "
+"closed, a new one is created only if machines are still vulnerable %d days "
+"later. A vulnerability covered by an approved waiver gets no automatic "
+"ticket."
 msgstr ""
 
 #: templates/config/blocks/_fleet_vulnerabilities.html.twig
@@ -70719,6 +71345,10 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
+msgid "Address of the Centreon server"
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
 msgid "Address of the LibreNMS server"
 msgstr ""
 
@@ -70732,6 +71362,26 @@ msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
 msgid "Address of the Zabbix interface"
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Administration > ACL: put this user in an access group limited to the hosts "
+"and services to monitor, with no action allowed; without an access group, "
+"nothing is read."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Administration > Authentication Tokens: create a token of type API for this "
+"user, note its expiry date, then copy it here with the address of the "
+"Centreon server."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Configuration > Users > Contacts/Users: create a dedicated user, not an "
+"administrator, and allow it to call the Realtime API only."
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -70757,6 +71407,10 @@ msgstr ""
 msgid ""
 "Gear menu > Manage Users: create a user with the Global Read level, which "
 "can read everything and change nothing."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid "How to prepare Centreon:"
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -70807,6 +71461,12 @@ msgstr ""
 msgid ""
 "Only the version, the devices, the alert rules and the open alerts are read; "
 "LibreNMS provides no service level (SLA)."
+msgstr ""
+
+#: templates/config/blocks/_zabbix_connector.html.twig
+msgid ""
+"Only the version, the hosts, the confirmed problems and the host downtimes "
+"are read; Centreon provides no service level (SLA) through these calls."
 msgstr ""
 
 #: templates/config/blocks/_zabbix_connector.html.twig
@@ -80954,6 +81614,13 @@ msgstr ""
 msgid "Score (%)"
 msgstr ""
 
+#: templates/massive_breach_notice.html.twig
+msgid ""
+"Each person receives a single message with their selected exposures. An "
+"exposure already sent, or without an active user or email address, is left "
+"out."
+msgstr ""
+
 #: templates/massive_item_standard.html.twig
 msgid ""
 "Only the standards your profile can access are listed. An item that would "
@@ -82528,6 +83195,13 @@ msgstr ""
 
 #: templates/park_cve_ticket.html.twig
 msgid "Affected machines"
+msgstr ""
+
+#: templates/park_cve_ticket.html.twig
+#, php-format
+msgid ""
+"Previous ticket for this vulnerability in this entity, solved or closed "
+"while machines are still vulnerable: #%d"
 msgstr ""
 
 #: templates/park_cve_ticket.html.twig
@@ -89636,10 +90310,6 @@ msgstr ""
 #: templates/reported_risk_queue.html.twig
 #: templates/supplier_report_queue.html.twig
 msgid "Reason for the rejection"
-msgstr ""
-
-#: templates/reported_risk_queue.html.twig
-msgid "Seriousness as felt by the author"
 msgstr ""
 
 #: templates/reported_risk_queue.html.twig
@@ -99850,10 +100520,6 @@ msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
 msgid "Downtime"
-msgstr ""
-
-#: templates/zabbix_monitoring.html.twig
-msgid "IP addresses"
 msgstr ""
 
 #: templates/zabbix_monitoring.html.twig
