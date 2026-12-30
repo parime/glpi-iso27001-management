@@ -39,6 +39,7 @@ use GlpiPlugin\Grcmanager\Services\Control\SecNumCloudConfig;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use Html;
 use Session;
+use Throwable;
 
 /**
  * Issue #1882 : registre d'un texte suivi système par système (II 901, RGS), une fiche par règle du
@@ -253,17 +254,17 @@ trait AccreditedSystemRegisterTrait
             $existing[] = (string) $row['code'];
         }
         // Une seule écriture sur le disque pour tout le registre : jusqu'à 196 fiches d'un coup.
-        $transaction = !$DB->inTransaction();
-        if ($transaction) {
-            $DB->beginTransaction();
-        }
         $created = 0;
-        foreach (self::missingRegisterCodes($existing) as $code) {
-            $input = [self::SYSTEM_FIELD => $accreditationId, 'code' => $code, '_no_history' => true];
-            $created += (new self())->add($input) ? 1 : 0;
-        }
-        if ($transaction) {
+        $DB->beginTransaction();
+        try {
+            foreach (self::missingRegisterCodes($existing) as $code) {
+                $input = [self::SYSTEM_FIELD => $accreditationId, 'code' => $code, '_no_history' => true];
+                $created += (new self())->add($input) ? 1 : 0;
+            }
             $DB->commit();
+        } catch (Throwable $error) {
+            $DB->rollBack();
+            throw $error;
         }
 
         return $created;
