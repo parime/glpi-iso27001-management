@@ -88994,3 +88994,54 @@ msgstr ""
 
 msgid "Legislative file on the Senate website (in French)"
 msgstr "Expediente legislativo en el sitio del Senado (en francés)"
+
+msgid "Cloud costs (FinOps)"
+msgstr "Costes de la nube (FinOps)"
+
+#, php-format
+msgid "Last %1$d complete months: %2$s to %3$s"
+msgstr "Últimos %1$d meses completos: de %2$s a %3$s"
+
+#, php-format
+msgid "Months with a cost: %1$d of %2$d"
+msgstr "Meses con coste: %1$d de %2$d"
+
+msgid "Open in FinOps"
+msgstr "Abrir en FinOps"
+
+#, php-format
+msgid "%s of the spending imported into FinOps in this currency"
+msgstr "%s del gasto importado en FinOps en esta moneda"
+
+#, php-format
+msgid "%s with the indirect dependencies"
+msgstr "%s con las dependencias indirectas"
+
+msgid "Cost of the linked items"
+msgstr "Coste de los elementos vinculados"
+
+msgid "With the indirect dependencies"
+msgstr "Con las dependencias indirectas"
+
+msgid ""
+"Imported cost of the cloud resources attached to these items, to help "
+"prioritise continuity. An item shared by several processes counts in full in "
+"each of them: do not add the processes together. The business criticality is "
+"not changed."
+msgstr ""
+"Coste importado de los recursos de nube asociados a estos elementos, para "
+"ayudar a priorizar la continuidad. Un elemento compartido por varios "
+"procesos cuenta por completo en cada uno: no sume los procesos. La "
+"criticidad de negocio no se modifica."
+
+msgid ""
+"Imported costs of your entities, to assess your dependency on this supplier "
+"(A.5.19, A.5.22, A.5.23). GLPI contracts and licenses are not included. The "
+"criticality of the supplier is not changed."
+msgstr ""
+"Costes importados de sus entidades, para evaluar su dependencia de este "
+"proveedor (A.5.19, A.5.22, A.5.23). Los contratos y licencias de GLPI no "
+"están incluidos. La criticidad del proveedor no se modifica."
+
+msgid "One amount per currency: they are never converted nor added together."
+msgstr "Un importe por moneda: nunca se convierten ni se suman."

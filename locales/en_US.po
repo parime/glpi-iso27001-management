@@ -91256,6 +91256,57 @@ msgstr ""
 msgid "Legislative file on the Senate website (in French)"
 msgstr "Legislative file on the Senate website (in French)"
 
+msgid "Cloud costs (FinOps)"
+msgstr "Cloud costs (FinOps)"
+
+#, php-format
+msgid "Last %1$d complete months: %2$s to %3$s"
+msgstr "Last %1$d complete months: %2$s to %3$s"
+
+#, php-format
+msgid "Months with a cost: %1$d of %2$d"
+msgstr "Months with a cost: %1$d of %2$d"
+
+msgid "Open in FinOps"
+msgstr "Open in FinOps"
+
+#, php-format
+msgid "%s of the spending imported into FinOps in this currency"
+msgstr "%s of the spending imported into FinOps in this currency"
+
+#, php-format
+msgid "%s with the indirect dependencies"
+msgstr "%s with the indirect dependencies"
+
+msgid "Cost of the linked items"
+msgstr "Cost of the linked items"
+
+msgid "With the indirect dependencies"
+msgstr "With the indirect dependencies"
+
+msgid ""
+"Imported cost of the cloud resources attached to these items, to help "
+"prioritise continuity. An item shared by several processes counts in full in "
+"each of them: do not add the processes together. The business criticality is "
+"not changed."
+msgstr ""
+"Imported cost of the cloud resources attached to these items, to help "
+"prioritise continuity. An item shared by several processes counts in full in "
+"each of them: do not add the processes together. The business criticality is "
+"not changed."
+
+msgid ""
+"Imported costs of your entities, to assess your dependency on this supplier "
+"(A.5.19, A.5.22, A.5.23). GLPI contracts and licenses are not included. The "
+"criticality of the supplier is not changed."
+msgstr ""
+"Imported costs of your entities, to assess your dependency on this supplier "
+"(A.5.19, A.5.22, A.5.23). GLPI contracts and licenses are not included. The "
+"criticality of the supplier is not changed."
+
+msgid "One amount per currency: they are never converted nor added together."
+msgstr "One amount per currency: they are never converted nor added together."
+
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
 

@@ -7,6 +7,21 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.125.0] - 2026-12-30
+
+### Added
+
+- **Coûts cloud de FinOps** (issue #1992, mesures A.5.19, A.5.22 et A.5.23). Quand le plugin FinOps est
+  actif et que son API de lecture des coûts est disponible, l'onglet **Sécurité** d'un fournisseur montre
+  le coût des 12 derniers mois terminés et sa part dans la dépense importée ; l'onglet **Dépendances**
+  d'un processus métier montre le coût des éléments liés, par fournisseur cloud, avec et sans les
+  dépendances indirectes. Un montant par monnaie, jamais additionnés. Rien n'est copié dans GRC Manager,
+  la criticité n'est pas modifiée, et rien ne change sans FinOps ou sans le droit de le lire.
+
+### Fixed
+
+- **Liens vers les listes filtrées** : les critères des liens « à échéance » et « risques ouverts » sont réunis dans un seul groupe, comme dans les autres listes.
+
 ## [2.124.0] - 2026-12-30
 
 ### Added
