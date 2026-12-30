@@ -807,7 +807,7 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
     public static function review(int $requestId, int $reviewerId, string $decision, string $reason): string
     {
         $request = new self();
-        if (!$request->getFromDB($requestId) || !$request->canUpdateItem()) {
+        if (!$request->getFromDB($requestId) || !$request->can($request->getID(), UPDATE)) {
             return __('You are not allowed to review this request.', 'grcmanager');
         }
         $status = Rules::statusAfterReview((string) $request->fields['status'], $decision, $reason);

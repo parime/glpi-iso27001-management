@@ -662,7 +662,7 @@ class ComplianceEvent extends ComplianceEventBase
             // Issue #1149 : ligne déjà lue en entier, sans relire la preuve en base.
             $evidence = new Evidence();
             $evidence->fields = $row;
-            if (!$evidence->canViewItem()) {
+            if (!$evidence->can($evidence->getID(), READ)) {
                 continue;
             }
             $list[] = self::deadline(

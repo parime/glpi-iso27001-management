@@ -207,11 +207,11 @@ class CrisisAlert extends CommonDBTM
             return false;
         }
         if ($source instanceof ContinuityPlan) {
-            return (bool) $source->canViewItem();
+            return (bool) $source->can($source->getID(), READ);
         }
         $incident = $source->getIncident();
 
-        return $incident !== null && (bool) $incident->canViewItem()
+        return $incident !== null && (bool) $incident->can($incident->getID(), READ)
             && (bool) Session::haveAccessToEntity((int) $incident->fields['entities_id']);
     }
 
@@ -222,9 +222,9 @@ class CrisisAlert extends CommonDBTM
             return false;
         }
 
-        return $source instanceof ContinuityPlan
-            ? (bool) $source->canUpdateItem()
-            : (bool) $source->getIncident()?->canUpdateItem();
+        $item = $source instanceof ContinuityPlan ? $source : $source->getIncident();
+
+        return $item !== null && (bool) $item->can($item->getID(), UPDATE);
     }
 
     public function isReadable(): bool

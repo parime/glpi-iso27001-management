@@ -401,7 +401,7 @@ class AiSystem extends AiSystemBase
         $activityId = (int) ($this->fields['plugin_grcmanager_processingactivities_id'] ?? 0);
         if ($activityId > 0 && ProcessingActivity::canView()) {
             $activity = new ProcessingActivity();
-            if ($activity->getFromDB($activityId) && $activity->canViewItem()) {
+            if ($activity->getFromDB($activityId) && $activity->can($activity->getID(), READ)) {
                 $record = Dpia::forActivity($activityId);
                 $dpia = [
                     'url'   => ProcessingActivity::getFormURLWithID($activityId),

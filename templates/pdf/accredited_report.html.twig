@@ -13,10 +13,10 @@
  # -------------------------------------------------------------------------
  #}
 
-{# Issue #1882 : état des règles II 901 d'un système (PDF). #}
+{# Issue #1882 : état des règles d'un système homologué, II 901 ou RGS (PDF). #}
 {% include '@grcmanager/pdf/_pdf_style.html.twig' %}
 
-{{ include('@grcmanager/_ii901_warning.html.twig', with_context: false) }}
+{{ include('@grcmanager/_' ~ register_key ~ '_warning.html.twig') }}
 <table class="grcmanager-pdf-summary">
   <tr><td>{{ __('System', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ system.name }}</td></tr>
   <tr><td>{{ __('Profile', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ system.profile_label }}</td></tr>
@@ -45,4 +45,4 @@
   </table>
 {% endfor %}
 
-<p style="font-size: 8px;">{{ include('@grcmanager/_ii901_source.html.twig') }}</p>
+<p style="font-size: 8px;">{{ include('@grcmanager/_' ~ register_key ~ '_source.html.twig') }}</p>

@@ -364,7 +364,7 @@ class RegulatoryChangeTask extends RegulatoryChangeTaskBase
         $changeId = (int) $item->getID();
         $entity = (int) $item->fields['entities_id'];
         $applicable = Rules::status($item->fields['status']) === Rules::STATUS_APPLICABLE;
-        $canEdit = $applicable && $item->canUpdateItem() && self::canUpdate();
+        $canEdit = $applicable && $item->can($item->getID(), UPDATE) && self::canUpdate();
         $areas = RegulatoryChange::areas();
         $today = date('Y-m-d');
         $rows = [];

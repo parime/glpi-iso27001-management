@@ -393,9 +393,10 @@ class Accreditation extends AccreditationBase
     {
         parent::post_updateItem($history);
         $this->syncLinksFromInput();
-        // Issue #1882 : les fiches II 901 du système gardent l'entité de son dossier.
+        // Issue #1882 : les fiches II 901 et RGS du système gardent l'entité de son dossier.
         if (array_intersect(['entities_id', 'is_recursive'], (array) $this->updates) !== []) {
             Ii901Requirement::followDossier($this);
+            RgsRequirement::followDossier($this);
         }
     }
 
@@ -406,6 +407,7 @@ class Accreditation extends AccreditationBase
         parent::post_purgeItem();
         $DB->delete(AccreditationTables::ITEMS, ['plugin_grcmanager_accreditations_id' => (int) $this->fields['id']]);
         Ii901Requirement::forgetDossier((int) $this->fields['id']);
+        RgsRequirement::forgetDossier((int) $this->fields['id']);
     }
 
     // ------------------------------------------------------------------ Risques et dérogations retenus.
@@ -692,12 +694,11 @@ class Accreditation extends AccreditationBase
 
     /**
      * Issue #1552 : un élément d'une autre rubrique (risque, mesure, dérogation, étude, application...)
-     * n'entre dans le dossier qu'avec le droit de lecture de sa rubrique ET son entité : canViewItem()
-     * seul ne vérifie que l'entité.
+     * n'entre dans le dossier qu'avec le droit de lecture de sa rubrique ET son entité : can().
      */
     private static function canRead(CommonDBTM $item): bool
     {
-        return (bool) $item::canView() && $item->canViewItem();
+        return (bool) $item::canView() && $item->can($item->getID(), READ);
     }
 
     /**
@@ -1326,7 +1327,7 @@ class Accreditation extends AccreditationBase
     {
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !self::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -1360,6 +1361,7 @@ class Accreditation extends AccreditationBase
             'pdf_url'       => self::getPdfURL((int) $this->getID()),
             'risk_readable' => (bool) Risk::canView(),
             'ii901'         => Ii901Requirement::linkFor((int) $this->getID()),
+            'rgs'           => RgsRequirement::linkFor((int) $this->getID()),
         ]);
     }
 

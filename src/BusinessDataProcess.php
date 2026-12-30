@@ -104,7 +104,7 @@ class BusinessDataProcess extends BusinessDataProcessBase
         $rows = [];
         $hidden = 0;
         foreach ((new self())->find([self::DATA_FIELD => (int) $data->getID()]) as $link) {
-            if (!$process->getFromDB((int) $link[self::PROCESS_FIELD]) || !$process->canViewItem()) {
+            if (!$process->getFromDB((int) $link[self::PROCESS_FIELD]) || !$process->can($process->getID(), READ)) {
                 $hidden++;
                 continue;
             }
@@ -163,7 +163,7 @@ class BusinessDataProcess extends BusinessDataProcessBase
         $rows = [];
         $hidden = 0;
         foreach ((new self())->find([self::PROCESS_FIELD => (int) $process->getID()]) as $link) {
-            if (!$data->getFromDB((int) $link[self::DATA_FIELD]) || !$data->canViewItem()) {
+            if (!$data->getFromDB((int) $link[self::DATA_FIELD]) || !$data->can($data->getID(), READ)) {
                 $hidden++;
                 continue;
             }
@@ -221,7 +221,7 @@ class BusinessDataProcess extends BusinessDataProcessBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !BusinessData::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -235,7 +235,7 @@ class BusinessDataProcess extends BusinessDataProcessBase
                 'usages'    => self::getUsages(),
                 'durations' => BusinessProcess::getDurationOptions(),
                 'too_loose' => Rules::dataRpoTooLoose($rpo, $analysis['required']['rpo']),
-                'can_edit'  => $item->canUpdateItem(),
+                'can_edit'  => $item->can($item->getID(), UPDATE),
                 'form_url'  => self::getFormURL(),
                 'used'      => array_map(
                     'intval',
@@ -251,7 +251,7 @@ class BusinessDataProcess extends BusinessDataProcessBase
                 'analysis' => self::dataForProcess($item),
                 'usages'   => self::getUsages(),
                 'levels'   => AssetClassification::getLevels(),
-                'can_edit' => $item->canUpdateItem(),
+                'can_edit' => $item->can($item->getID(), UPDATE),
                 'form_url' => self::getFormURL(),
                 'new_url'  => BusinessData::canCreate() ? BusinessData::getFormURL() : '',
                 'used'     => array_map(
@@ -274,13 +274,13 @@ class BusinessDataProcess extends BusinessDataProcessBase
         $data = new BusinessData();
         $process = new BusinessProcess();
         if (
-            !$data->getFromDB($dataId) || !$data->canViewItem()
-            || !$process->getFromDB($processId) || !$process->canViewItem()
+            !$data->getFromDB($dataId) || !$data->can($data->getID(), READ)
+            || !$process->getFromDB($processId) || !$process->can($process->getID(), READ)
         ) {
             return false;
         }
 
-        return (bool) $data->canUpdateItem() || (bool) $process->canUpdateItem();
+        return (bool) $data->can($data->getID(), UPDATE) || (bool) $process->can($process->getID(), UPDATE);
     }
 
     public function prepareInputForAdd($input)

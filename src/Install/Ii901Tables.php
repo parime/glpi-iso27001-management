@@ -23,9 +23,7 @@ use GlpiPlugin\Grcmanager\Ii901Requirement;
 use Migration;
 
 /**
- * Issue #1882 : registre II 901. Profil de chaque système suivi (un dossier d'homologation), et une
- * fiche par règle du texte pour chacun. La fiche porte l'entité de son dossier (droits du cœur).
- * Tables créées si absentes (rejouable), supprimées à la désinstallation.
+ * Issue #1882 : registre II 901 (AccreditedRegisterSchema), supprimé à la désinstallation.
  */
 final class Ii901Tables implements FeatureTables
 {
@@ -34,42 +32,7 @@ final class Ii901Tables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        global $DB;
-
-        $columns = [
-            self::SYSTEMS      => "`profile` varchar(16) NOT NULL DEFAULT ''
-                    COMMENT 'restricted, sensitive, state_dr ; vide : suivi arrete',
-                UNIQUE KEY `accreditation` (`plugin_grcmanager_accreditations_id`)",
-            self::REQUIREMENTS => "`entities_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Celle du dossier',
-                `is_recursive` tinyint NOT NULL DEFAULT 0,
-                `code` varchar(32) NOT NULL DEFAULT '' COMMENT 'Article ou regle, ex. EXP-CONFIG',
-                `applicability` varchar(16) NOT NULL DEFAULT 'yes' COMMENT 'yes, partial, no',
-                `justification` text,
-                `implementation_status` varchar(16) NOT NULL DEFAULT 'not_started'
-                    COMMENT 'not_started, in_progress, implemented, verified',
-                `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Responsable',
-                `due_date` date DEFAULT NULL,
-                `comment` text,
-                UNIQUE KEY `unicity` (`plugin_grcmanager_accreditations_id`, `code`),
-                KEY `entities_id` (`entities_id`),
-                KEY `is_recursive` (`is_recursive`),
-                KEY `users_id` (`users_id`),
-                KEY `due_date` (`due_date`),
-                KEY `date_mod` (`date_mod`)",
-        ];
-        foreach ($columns as $table => $definition) {
-            if (!$DB->tableExists($table)) {
-                $DB->doQuery("CREATE TABLE `{$table}` (
-                    `id` int {$keySign} NOT NULL AUTO_INCREMENT,
-                    `plugin_grcmanager_accreditations_id` int {$keySign} NOT NULL DEFAULT 0
-                        COMMENT 'Dossier d homologation du systeme',
-                    `date_creation` timestamp NULL DEFAULT NULL,
-                    `date_mod` timestamp NULL DEFAULT NULL,
-                    {$definition},
-                    PRIMARY KEY (`id`)
-                ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
-            }
-        }
+        AccreditedRegisterSchema::install(self::SYSTEMS, self::REQUIREMENTS, $keySign, $charset, $collation);
     }
 
     public static function migrate(Migration $migration): void

@@ -133,7 +133,7 @@ class HardwareModelEol extends CommonGLPI
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         if (
-            !$item instanceof CommonDBTM || $item->isNewItem() || !self::canView() || !$item->canViewItem()
+            !$item instanceof CommonDBTM || $item->isNewItem() || !self::canView() || !$item->can($item->getID(), READ)
             || !isset(self::modelItemtypes()[$item::class])
         ) {
             return false;

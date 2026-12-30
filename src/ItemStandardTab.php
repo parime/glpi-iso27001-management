@@ -70,7 +70,7 @@ class ItemStandardTab extends CommonGLPI
      */
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!$item instanceof CommonDBTM || !self::concerns($item) || !$item->canViewItem()) {
+        if (!$item instanceof CommonDBTM || !self::concerns($item) || !$item->can($item->getID(), READ)) {
             return false;
         }
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/item_standards.html.twig', self::tabData($item));
@@ -110,7 +110,7 @@ class ItemStandardTab extends CommonGLPI
             'editable' => array_map($row, $choices['editable']),
             'readonly' => array_map($row, $choices['readonly']),
             'linked'   => $existing !== [],
-            'can_edit' => $item->canUpdateItem(),
+            'can_edit' => $item->can($item->getID(), UPDATE),
             'action'   => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/itemstandard.form.php',
         ];
     }
@@ -231,7 +231,7 @@ class ItemStandardTab extends CommonGLPI
     public static function applyTo(string $itemtype, int $id, string $standard, string $operation): ?bool
     {
         $object = getItemForItemtype($itemtype);
-        if (!$object instanceof CommonDBTM || !$object->getFromDB($id) || !$object->canUpdateItem()) {
+        if (!$object instanceof CommonDBTM || !$object->getFromDB($id) || !$object->can($object->getID(), UPDATE)) {
             return null;
         }
         $existing = ItemStandard::of($itemtype, $id);

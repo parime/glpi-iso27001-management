@@ -285,7 +285,7 @@ class SecurityIncidentEdrImport extends SecurityIncidentEdrImportBase
         $incident = new PluginGrcmanagerSecurityIncident();
 
         return $incident->getFromDB((int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0))
-            && $incident->canViewItem();
+            && $incident->can($incident->getID(), READ);
     }
 
     /**

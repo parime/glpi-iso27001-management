@@ -77,7 +77,7 @@ class BusinessProcessRisk extends BusinessProcessRiskBase
         $risk = new Risk();
         $risks = [];
         foreach ((new self())->find(['plugin_grcmanager_businessprocesses_id' => $processId]) as $link) {
-            if (!$risk->getFromDB((int) $link['plugin_grcmanager_risks_id']) || !$risk->canViewItem()) {
+            if (!$risk->getFromDB((int) $link['plugin_grcmanager_risks_id']) || !$risk->can($risk->getID(), READ)) {
                 continue;
             }
             $risks[] = [
@@ -109,7 +109,7 @@ class BusinessProcessRisk extends BusinessProcessRiskBase
         foreach ((new self())->find(['plugin_grcmanager_risks_id' => $riskId]) as $link) {
             if (
                 !$process->getFromDB((int) $link['plugin_grcmanager_businessprocesses_id'])
-                || !$process->canViewItem()
+                || !$process->can($process->getID(), READ)
             ) {
                 continue;
             }
@@ -154,12 +154,15 @@ class BusinessProcessRisk extends BusinessProcessRiskBase
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
-        if (!$item instanceof CommonDBTM || $item->isNewItem() || !self::canSeeLinks() || !$item->canViewItem()) {
+        if (
+            !$item instanceof CommonDBTM || $item->isNewItem() || !self::canSeeLinks()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         if ($item instanceof BusinessProcess) {
             $linked = self::getRisksForProcess((int) $item->getID());
-            $canEdit = $item->canUpdateItem();
+            $canEdit = $item->can($item->getID(), UPDATE);
             TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_process_risks.html.twig', [
                 'item'     => $item,
                 'risks'    => $linked,
@@ -214,11 +217,11 @@ class BusinessProcessRisk extends BusinessProcessRiskBase
         $processId = (int) ($input['plugin_grcmanager_businessprocesses_id'] ?? 0);
         $riskId = (int) ($input['plugin_grcmanager_risks_id'] ?? 0);
         $process = new BusinessProcess();
-        if (!$process->getFromDB($processId) || !$process->canUpdateItem() || !Risk::canView()) {
+        if (!$process->getFromDB($processId) || !$process->can($process->getID(), UPDATE) || !Risk::canView()) {
             return false;
         }
         $risk = new Risk();
-        if ($riskId <= 0 || !$risk->getFromDB($riskId) || !$risk->canViewItem()) {
+        if ($riskId <= 0 || !$risk->getFromDB($riskId) || !$risk->can($risk->getID(), READ)) {
             Session::addMessageAfterRedirect(htmlescape(__('Choose a risk to link.', 'grcmanager')), false, ERROR);
 
             return false;

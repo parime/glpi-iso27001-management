@@ -373,7 +373,10 @@ class ApprovedApplication extends ApprovedApplicationBase
 
             return true;
         }
-        if (!$item instanceof Appliance || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof Appliance || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         self::showForAppliance($item);

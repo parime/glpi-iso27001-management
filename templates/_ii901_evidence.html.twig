@@ -21,7 +21,7 @@
       {% for line in system.lines %}
         <div>
           <a class="text-decoration-underline" href="{{ line.url }}">{{ line.code }}</a> {{ line.title }}
-          {{ include('@grcmanager/_ii901_status.html.twig', {line: line}, with_context: false) }}
+          {{ include('@grcmanager/_accredited_status.html.twig', {line: line}, with_context: false) }}
         </div>
       {% endfor %}
     </details>

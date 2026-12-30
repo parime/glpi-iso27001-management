@@ -345,7 +345,7 @@ class DataSubjectRequest extends DataSubjectRequestBase
         }
         $ticket = new Ticket();
         $ticketId = (int) ($this->fields['tickets_id'] ?? 0);
-        $hasTicket = $ticketId > 0 && $ticket->getFromDB($ticketId) && $ticket->canViewItem();
+        $hasTicket = $ticketId > 0 && $ticket->getFromDB($ticketId) && $ticket->can($ticket->getID(), READ);
 
         TemplateRenderer::getInstance()->display('@grcmanager/data_subject_request_form.html.twig', [
             'item'            => $this,
@@ -357,7 +357,7 @@ class DataSubjectRequest extends DataSubjectRequestBase
             'due_label'       => $this->isNewItem() ? '' : Html::convDate((string) $this->fields['date_due']),
             'ticket_url'      => $hasTicket ? Ticket::getFormURLWithID($ticketId) : '',
             'ticket_name'     => $hasTicket ? (string) $ticket->fields['name'] : '',
-            'can_ticket'      => !$this->isNewItem() && !$hasTicket && $this->canUpdateItem()
+            'can_ticket'      => !$this->isNewItem() && !$hasTicket && $this->can($this->getID(), UPDATE)
                 && Session::haveRight(Ticket::$rightname, CREATE),
         ]);
 

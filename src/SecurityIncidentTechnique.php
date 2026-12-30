@@ -112,7 +112,7 @@ class SecurityIncidentTechnique extends SecurityIncidentTechniqueBase
             'options'  => MitreAttack::dropdownOptions(),
             'source'   => MitreAttack::source(),
             'notice'   => MitreAttack::notice(),
-            'can_edit' => $item->canUpdateItem(),
+            'can_edit' => $item->can($item->getID(), UPDATE),
             'form_url' => self::getFormURL(),
         ]);
 
@@ -233,7 +233,7 @@ class SecurityIncidentTechnique extends SecurityIncidentTechniqueBase
         $incident = new PluginGrcmanagerSecurityIncident();
 
         return $incident->getFromDB((int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0))
-            && $incident->canViewItem();
+            && $incident->can($incident->getID(), READ);
     }
 
     public function canCreateItem(): bool

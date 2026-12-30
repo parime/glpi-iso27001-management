@@ -450,7 +450,7 @@ class BusinessProcess extends BusinessProcessBase
             $criteria = getEntitiesRestrictCriteria(self::getTable(), '', '', true);
             foreach ((new self())->find($criteria, ['name ASC']) as $row) {
                 $process = new self();
-                if ($process->getFromDB((int) $row['id']) && $process->canViewItem()) {
+                if ($process->getFromDB((int) $row['id']) && $process->can($process->getID(), READ)) {
                     $processes[] = $process;
                 }
             }
@@ -624,7 +624,7 @@ class BusinessProcess extends BusinessProcessBase
         $process = new self();
         $criteria = getEntitiesRestrictCriteria(self::getTable(), '', '', true);
         foreach ($process->find($criteria, ['name ASC']) as $row) {
-            if (!$process->getFromDB((int) $row['id']) || !$process->canViewItem()) {
+            if (!$process->getFromDB((int) $row['id']) || !$process->can($process->getID(), READ)) {
                 continue;
             }
             $analysis = self::analyze($process);

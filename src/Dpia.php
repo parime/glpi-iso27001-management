@@ -315,7 +315,7 @@ class Dpia extends DpiaBase
             ];
         }
         $recordStatus = (string) ($activity->fields['dpia_status'] ?? 'not_assessed');
-        $canEdit = ProcessingActivity::canUpdate() && $activity->canUpdateItem();
+        $canEdit = ProcessingActivity::canUpdate() && $activity->can($activity->getID(), UPDATE);
         $worst = DpiaRules::worstResidualRisk($risks);
 
         return [
@@ -372,7 +372,7 @@ class Dpia extends DpiaBase
     {
         $riskId = (int) ($fields[Risk::getForeignKeyField()] ?? 0);
         $risk = new Risk();
-        if ($riskId <= 0 || !Risk::canView() || !$risk->getFromDB($riskId) || !$risk->canViewItem()) {
+        if ($riskId <= 0 || !Risk::canView() || !$risk->getFromDB($riskId) || !$risk->can($risk->getID(), READ)) {
             return null;
         }
         return [

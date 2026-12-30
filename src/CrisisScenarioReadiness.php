@@ -67,7 +67,7 @@ class CrisisScenarioReadiness extends CommonGLPI
             !$item instanceof CrisisScenario
             || $item->isNewItem()
             || !CrisisScenario::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -155,7 +155,10 @@ class CrisisScenarioReadiness extends CommonGLPI
             $exercise = new CrisisExercise();
             $exercise->getFromResultSet($row);
             $incident = $exercise->getIncident();
-            if ($incident === null || empty($incident->fields['is_exercise']) || !$incident->canViewItem()) {
+            if (
+                $incident === null || empty($incident->fields['is_exercise'])
+                || !$incident->can($incident->getID(), READ)
+            ) {
                 continue;
             }
             $drills[] = [

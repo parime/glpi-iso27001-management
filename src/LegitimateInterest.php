@@ -590,7 +590,7 @@ class LegitimateInterest extends LegitimateInterestBase
             'assessment'        => $fields,
             'is_concerned'      => Rules::isConcerned($activity->fields),
             'is_processor'      => ($activity->fields['role'] ?? '') === 'processor',
-            'can_edit'          => ProcessingActivity::canUpdate() && $activity->canUpdateItem(),
+            'can_edit'          => ProcessingActivity::canUpdate() && $activity->can($activity->getID(), UPDATE),
             'steps'             => self::getSteps(),
             'answers'           => Rules::normalizeAnswers($fields['answers'] ?? ''),
             'conclusions'       => self::getConclusions(),

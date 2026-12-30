@@ -224,7 +224,7 @@ class SecurityIncidentEvidence extends CommonGLPI
             'item'     => $item,
             'rows'     => $rows,
             'users'    => $users,
-            'can_edit' => $item->canUpdateItem(),
+            'can_edit' => $item->can($item->getID(), UPDATE),
             'form_url' => self::getFormURL(),
         ]);
 

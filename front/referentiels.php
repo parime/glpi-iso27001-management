@@ -660,6 +660,9 @@ foreach (Iso27090CatalogDefaults::CHAPTERS as $chapter => $chapterTitle) {
     // Issue #1882 : règles de l'II 901 et registre par système homologué.
     'ii901'           => $isEnabled(FrameworkSelection::II901)
         ? \GlpiPlugin\Grcmanager\Ii901Requirement::referentialCard() : null,
+    // Issue #1882 : corps du RGS 2.0 et registre par système homologué.
+    'rgs'             => $isEnabled(FrameworkSelection::RGS)
+        ? \GlpiPlugin\Grcmanager\RgsRequirement::referentialCard() : null,
     // Issue #1879 : équipements radio (RED, EN 18031), évalués sur les produits du registre CRA.
     'red'             => $isEnabled(FrameworkSelection::EN18031)
         ? \GlpiPlugin\Grcmanager\RedAssessment::referentialCard() : null,

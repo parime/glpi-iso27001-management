@@ -607,7 +607,7 @@ class RiskCommitteeReport extends CommonGLPI
                 continue;
             }
             $kri = new RiskIndicator();
-            if (!$kri->getFromDB((int) $row['id']) || !$kri->canViewItem()) {
+            if (!$kri->getFromDB((int) $row['id']) || !$kri->can($kri->getID(), READ)) {
                 continue;
             }
             $value = isset($row['value']) && is_numeric($row['value']) ? (float) $row['value'] : null;

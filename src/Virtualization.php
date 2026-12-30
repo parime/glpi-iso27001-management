@@ -998,7 +998,7 @@ class Virtualization extends CommonGLPI
     {
         if (
             !self::isEnabled() || !$item instanceof Computer || $item->isNewItem()
-            || !self::canView() || !$item->canViewItem()
+            || !self::canView() || !$item->can($item->getID(), READ)
         ) {
             return false;
         }

@@ -48,6 +48,10 @@ parameters:
         - src/Services/Care
         # Issue #1882 : catalogue et règles II 901, PHP pur.
         - src/Services/Ii901
+        # Issue #1882 : catalogue et règles du RGS, et leur tronc commun, PHP pur.
+        - src/Services/Rgs
+        - src/Services/Accreditation/SystemCatalog.php
+        - src/Services/Accreditation/SystemRules.php
         # Issue #1870 : catalogue et règles TISAX / VDA ISA, PHP pur.
         - src/Services/Tisax
         # Issue #1884 : catalogue et règles Cyber Essentials, PHP pur.

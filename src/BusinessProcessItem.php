@@ -98,7 +98,7 @@ class BusinessProcessItem extends BusinessProcessItemBase
         $processes = [];
         foreach ((new self())->find(['itemtype' => $itemtype, 'items_id' => $itemsId]) as $link) {
             $processId = (int) $link['plugin_grcmanager_businessprocesses_id'];
-            if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (!$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
                 continue;
             }
             $processes[] = [
@@ -144,7 +144,7 @@ class BusinessProcessItem extends BusinessProcessItemBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !BusinessProcess::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -156,10 +156,10 @@ class BusinessProcessItem extends BusinessProcessItemBase
                 'levels'     => AssetClassification::getLevels(),
                 'durations'  => BusinessProcess::getDurationOptions(),
                 'itemtypes'  => self::getItemtypes(),
-                'can_edit'   => $item->canUpdateItem(),
+                'can_edit'   => $item->can($item->getID(), UPDATE),
                 'form_url'   => self::getFormURL(),
                 // Issue #377 : risque proposé pour un actif qui ne tient pas les objectifs.
-                'can_propose_risk' => $item->canUpdateItem() && Risk::canView() && Risk::canCreate(),
+                'can_propose_risk' => $item->can($item->getID(), UPDATE) && Risk::canView() && Risk::canCreate(),
                 'risk_url'         => BusinessProcessRisk::getFormURL(),
                 'risk_itemtypes'   => Risk::getLinkableItemtypes(),
             ]);
@@ -186,7 +186,7 @@ class BusinessProcessItem extends BusinessProcessItemBase
         $itemtype = (string) ($input['itemtype'] ?? '');
         $itemsId = (int) ($input['items_id'] ?? 0);
         $process = new BusinessProcess();
-        if (!$process->getFromDB($processId) || !$process->canUpdateItem()) {
+        if (!$process->getFromDB($processId) || !$process->can($process->getID(), UPDATE)) {
             return false;
         }
         if (!in_array($itemtype, self::getItemtypes(), true) || $itemsId <= 0) {

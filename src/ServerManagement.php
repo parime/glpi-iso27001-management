@@ -1244,7 +1244,7 @@ class ServerManagement extends CommonGLPI
      */
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!$item instanceof Computer || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (!$item instanceof Computer || $item->isNewItem() || !self::canView() || !$item->can($item->getID(), READ)) {
             return false;
         }
         TemplateRenderer::getInstance()->display(

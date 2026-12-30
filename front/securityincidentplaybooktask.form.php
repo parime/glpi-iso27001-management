@@ -29,7 +29,7 @@ $item = new SecurityIncidentPlaybookTask();
 
 if (isset($_GET['pdf'])) {
     $incident = new PluginGrcmanagerSecurityIncident();
-    if (!$incident->getFromDB((int) $_GET['pdf']) || !$incident->canViewItem()) {
+    if (!$incident->getFromDB((int) $_GET['pdf']) || !$incident->can($incident->getID(), READ)) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
     $pdf = SecurityIncidentPlaybookTask::renderPdf($incident);

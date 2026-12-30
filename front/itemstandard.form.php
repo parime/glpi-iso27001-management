@@ -31,7 +31,10 @@ if (!isset($_POST['update_standards']) || !in_array($itemtype, ItemStandard::ITE
 // Type limité aux classes communes ci-dessus ; objet construit par GLPI.
 $item = getItemForItemtype($itemtype);
 $id = (int) ($_POST['items_id'] ?? 0);
-if (!$item instanceof CommonDBTM || !$item->getFromDB($id) || !$item->canUpdateItem() || !$item::canUpdate()) {
+if (
+    !$item instanceof CommonDBTM || !$item->getFromDB($id) || !$item->can($item->getID(), UPDATE)
+    || !$item::canUpdate()
+) {
     throw new AccessDeniedHttpException();
 }
 if (ItemStandardTab::save($item, array_map('strval', (array) ($_POST['standards'] ?? [])))) {

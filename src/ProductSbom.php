@@ -139,7 +139,7 @@ final class ProductSbom extends CommonGLPI
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         if ($item instanceof Supplier) {
-            if ($item->isNewItem() || !self::canViewSupplier() || !$item->canViewItem()) {
+            if ($item->isNewItem() || !self::canViewSupplier() || !$item->can($item->getID(), READ)) {
                 return false;
             }
             PageHelp::show('suppliersbom');
@@ -150,7 +150,10 @@ final class ProductSbom extends CommonGLPI
 
             return true;
         }
-        if (!$item instanceof Appliance || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof Appliance || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         PageHelp::show('productsbom');

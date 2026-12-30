@@ -448,7 +448,7 @@ class ComplianceObligation extends ComplianceObligationBase
         }
 
         $risk = new Risk();
-        if (!$risk->getFromDB($riskId) || !$risk->canViewItem()) {
+        if (!$risk->getFromDB($riskId) || !$risk->can($risk->getID(), READ)) {
             return '';
         }
 
@@ -490,7 +490,10 @@ class ComplianceObligation extends ComplianceObligationBase
     private static function controlLink(int $controlId): string
     {
         $control = new Control();
-        if ($controlId <= 0 || !Control::canView() || !$control->getFromDB($controlId) || !$control->canViewItem()) {
+        if (
+            $controlId <= 0 || !Control::canView() || !$control->getFromDB($controlId)
+            || !$control->can($control->getID(), READ)
+        ) {
             return '';
         }
 

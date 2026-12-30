@@ -714,7 +714,7 @@ class LossEvent extends LossEventBase
             ]) as $row
         ) {
             $id = (int) $row['id'];
-            if (isset($recorded[$id]) || !$incident->getFromDB($id) || !$incident->canViewItem()) {
+            if (isset($recorded[$id]) || !$incident->getFromDB($id) || !$incident->can($incident->getID(), READ)) {
                 continue;
             }
             $list[] = [

@@ -161,7 +161,7 @@ class BusinessProcessLink extends BusinessProcessLinkBase
     private static function describe(int $id): ?array
     {
         $process = new BusinessProcess();
-        if (!$process->getFromDB($id) || !$process->canViewItem()) {
+        if (!$process->getFromDB($id) || !$process->can($process->getID(), READ)) {
             return null;
         }
 
@@ -267,7 +267,7 @@ class BusinessProcessLink extends BusinessProcessLinkBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof BusinessProcess || $item->isNewItem() || !BusinessProcess::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -300,7 +300,7 @@ class BusinessProcessLink extends BusinessProcessLinkBase
             'analysis'  => $analysis,
             'issues'    => BusinessProcess::getIssueLabels(),
             'durations' => BusinessProcess::getDurationOptions(),
-            'can_edit'  => $item->canUpdateItem(),
+            'can_edit'  => $item->can($item->getID(), UPDATE),
             'form_url'  => self::getFormURL(),
             'used'      => $used,
         ]);
@@ -313,11 +313,11 @@ class BusinessProcessLink extends BusinessProcessLinkBase
         $processId = (int) ($input['plugin_grcmanager_businessprocesses_id'] ?? 0);
         $upstreamId = (int) ($input[self::UPSTREAM_FIELD] ?? 0);
         $process = new BusinessProcess();
-        if (!$process->getFromDB($processId) || !$process->canUpdateItem()) {
+        if (!$process->getFromDB($processId) || !$process->can($process->getID(), UPDATE)) {
             return false;
         }
         $upstream = new BusinessProcess();
-        if ($upstreamId <= 0 || !$upstream->getFromDB($upstreamId) || !$upstream->canViewItem()) {
+        if ($upstreamId <= 0 || !$upstream->getFromDB($upstreamId) || !$upstream->can($upstream->getID(), READ)) {
             Session::addMessageAfterRedirect(htmlescape(__('Choose a process to link.', 'grcmanager')), false, ERROR);
 
             return false;

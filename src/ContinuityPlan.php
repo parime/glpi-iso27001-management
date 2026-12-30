@@ -573,7 +573,7 @@ class ContinuityPlan extends ContinuityPlanBase
             return false;
         }
         $item = new $itemtype();
-        if (!$item->getFromDB($itemsId) || !$item->canViewItem()) {
+        if (!$item->getFromDB($itemsId) || !$item->can($item->getID(), READ)) {
             return false;
         }
         if (!empty($item->fields['is_deleted'])) {
@@ -643,7 +643,10 @@ class ContinuityPlan extends ContinuityPlanBase
         $processes = [];
         $process = new BusinessProcess();
         foreach ($this->linkedIds()[BusinessProcess::class] ?? [] as $processId) {
-            if (!BusinessProcess::canView() || !$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (
+                !BusinessProcess::canView() || !$process->getFromDB($processId)
+                || !$process->can($process->getID(), READ)
+            ) {
                 continue;
             }
             $rto = (int) $process->fields['rto_hours'];
@@ -683,7 +686,7 @@ class ContinuityPlan extends ContinuityPlanBase
             }
             $item = new $itemtype();
             foreach ($linked[$itemtype] ?? [] as $itemsId) {
-                if ($item->getFromDB($itemsId) && $item->canViewItem()) {
+                if ($item->getFromDB($itemsId) && $item->can($item->getID(), READ)) {
                     $result[$key][] = [
                         'name' => (string) $item->fields['name'],
                         'url'  => $itemtype::getFormURLWithID($itemsId),
@@ -1056,7 +1059,10 @@ class ContinuityPlan extends ContinuityPlanBase
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
-        if (!$item instanceof BusinessProcess || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof BusinessProcess || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_process_continuity_plans.html.twig', [
@@ -1089,7 +1095,7 @@ class ContinuityPlan extends ContinuityPlanBase
             ]) as $link
         ) {
             if (
-                !$plan->getFromDB((int) $link[self::FK]) || !$plan->canViewItem()
+                !$plan->getFromDB((int) $link[self::FK]) || !$plan->can($plan->getID(), READ)
                 || !empty($plan->fields['is_deleted'])
             ) {
                 continue;

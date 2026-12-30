@@ -76,6 +76,7 @@ final class FormPreset
         // can() applique aussi les restrictions des plugins (documents restreints), sauf pour les types que
         // GLPI 12 protège par la ressaisie du mot de passe : voir isHidden().
         $readable = $item instanceof User || $item instanceof Group
+            // nosemgrep: glpi-item-method-without-can, glpi-visibility-from-canviewitem-only
             ? $item->getFromDB($id) && $item->canViewItem()
             : $item->can($id, READ);
 

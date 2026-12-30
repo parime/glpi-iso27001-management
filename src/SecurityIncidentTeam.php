@@ -198,7 +198,7 @@ class SecurityIncidentTeam extends SecurityIncidentTeamBase
             'item'       => $item,
             'members'    => $members,
             'roles'      => self::getRoles(),
-            'can_manage' => $item->canUpdateItem() && self::isPilot($item),
+            'can_manage' => $item->can($item->getID(), UPDATE) && self::isPilot($item),
             'form_url'   => self::getFormURL(),
             'entity'     => (int) $item->fields['entities_id'],
         ]);
@@ -210,7 +210,10 @@ class SecurityIncidentTeam extends SecurityIncidentTeamBase
     {
         $incident = new PluginGrcmanagerSecurityIncident();
         $incidentId = (int) ($input['plugin_grcmanager_securityincidents_id'] ?? 0);
-        if (!$incident->getFromDB($incidentId) || !$incident->canUpdateItem() || !self::isPilot($incident)) {
+        if (
+            !$incident->getFromDB($incidentId) || !$incident->can($incidentId, UPDATE)
+            || !self::isPilot($incident)
+        ) {
             Session::addMessageAfterRedirect(
                 __('Only the incident pilots can compose the response team.', 'grcmanager'),
                 false,
@@ -250,7 +253,7 @@ class SecurityIncidentTeam extends SecurityIncidentTeamBase
         $incident = new PluginGrcmanagerSecurityIncident();
 
         return $incident->getFromDB((int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0))
-            && $incident->canUpdateItem()
+            && $incident->can($incident->getID(), UPDATE)
             && self::isPilot($incident);
     }
 
@@ -264,6 +267,6 @@ class SecurityIncidentTeam extends SecurityIncidentTeamBase
         $incident = new PluginGrcmanagerSecurityIncident();
 
         return $incident->getFromDB((int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0))
-            && $incident->canViewItem();
+            && $incident->can($incident->getID(), READ);
     }
 }

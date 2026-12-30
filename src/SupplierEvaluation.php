@@ -150,7 +150,7 @@ class SupplierEvaluation extends SupplierEvaluationBase
     {
         $risk = $this->getRisk();
 
-        return $risk !== null && $risk->canViewItem() && parent::canViewItem();
+        return $risk !== null && $risk->can($risk->getID(), READ) && parent::canViewItem();
     }
 
     public function canCreateItem(): bool

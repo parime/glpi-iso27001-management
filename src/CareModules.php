@@ -103,7 +103,8 @@ final class CareModules
         foreach ($exercises as $row) {
             $exercise = new CrisisExercise();
             $exercise->getFromResultSet($row);
-            if ($exercise->isDrill() && $exercise->getIncident()?->canViewItem()) {
+            $incident = $exercise->getIncident();
+            if ($incident !== null && $exercise->isDrill() && $incident->can($incident->getID(), READ)) {
                 return self::lastDate((string) $row['ended_at']);
             }
         }

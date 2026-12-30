@@ -743,7 +743,10 @@ class SupplierPosture extends CommonGLPI
 
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!$item instanceof SupplierEvaluation || $item->isNewItem() || !$item->canViewItem() || !self::isEnabled()) {
+        if (
+            !$item instanceof SupplierEvaluation || $item->isNewItem() || !self::isEnabled()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         $risk = $item->getRisk();

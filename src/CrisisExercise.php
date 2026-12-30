@@ -631,10 +631,10 @@ class CrisisExercise extends CrisisExerciseBase
             'official_contacts' => self::officialContacts($incident),
             'journal'      => $this->journal(Session::haveRight('followup', ITILFollowup::SEEPRIVATE)),
             // Issue #616, lot 2 : communications de crise tracées sur l'incident (droits de l'incident).
-            'communications' => $incident !== null && $incident->canViewItem()
+            'communications' => $incident !== null && $incident->can($incident->getID(), READ)
                 ? CrisisCommunication::historyFor($incident)
                 : [],
-            'communications_url' => $incident !== null && $incident->canUpdateItem()
+            'communications_url' => $incident !== null && $incident->can($incident->getID(), UPDATE)
                 ? TabLink::url($incident->getLinkURL(), CrisisCommunication::class)
                 : '',
             'incident'     => [
@@ -762,7 +762,10 @@ class CrisisExercise extends CrisisExerciseBase
             $exercise = new self();
             $exercise->getFromResultSet($row);
             $incident = $exercise->getIncident();
-            if ($incident === null || empty($incident->fields['is_exercise']) || !$incident->canViewItem()) {
+            if (
+                $incident === null || empty($incident->fields['is_exercise'])
+                || !$incident->can($incident->getID(), READ)
+            ) {
                 continue;
             }
             $data = $exercise->collect();
@@ -801,7 +804,10 @@ class CrisisExercise extends CrisisExerciseBase
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof PluginGrcmanagerSecurityIncident || $item->isNewItem() || !$item->canViewItem()) {
+        if (
+            !$item instanceof PluginGrcmanagerSecurityIncident || $item->isNewItem()
+            || !$item->can($item->getID(), READ)
+        ) {
             return '';
         }
 
@@ -825,7 +831,7 @@ class CrisisExercise extends CrisisExerciseBase
             'cell'         => $data,
             'room_url'     => $cell === null ? '' : self::getFormURLWithID($cell->getID()),
             'scenarios'    => $scenarios,
-            'can_activate' => $item->canUpdateItem(),
+            'can_activate' => $item->can($item->getID(), UPDATE),
             'action'       => self::getFormURL(),
         ]);
 

@@ -23,7 +23,7 @@ use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 Session::checkRight(EbiosStudy::RIGHTNAME, READ);
 
 $study = new EbiosStudy();
-if (!$study->getFromDB((int) ($_GET['id'] ?? 0)) || !$study->canViewItem()) {
+if (!$study->getFromDB((int) ($_GET['id'] ?? 0)) || !$study->can($study->getID(), READ)) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
 // Atelier inconnu ou absent : le rapport complet.

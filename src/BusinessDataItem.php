@@ -127,7 +127,7 @@ class BusinessDataItem extends BusinessDataItemBase
         $data = new BusinessData();
         $rows = [];
         foreach ((new self())->find(['itemtype' => $itemtype, 'items_id' => $itemsId]) as $link) {
-            if (!$data->getFromDB((int) $link[self::DATA_FIELD]) || !$data->canViewItem()) {
+            if (!$data->getFromDB((int) $link[self::DATA_FIELD]) || !$data->can($data->getID(), READ)) {
                 continue;
             }
             $rows[] = [
@@ -180,7 +180,7 @@ class BusinessDataItem extends BusinessDataItemBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !BusinessData::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -192,7 +192,7 @@ class BusinessDataItem extends BusinessDataItemBase
                 'roles'     => self::getRoles(),
                 'durations' => BusinessProcess::getDurationOptions(),
                 'itemtypes' => self::getItemtypes(),
-                'can_edit'  => $item->canUpdateItem(),
+                'can_edit'  => $item->can($item->getID(), UPDATE),
                 'form_url'  => self::getFormURL(),
             ]);
 
@@ -216,7 +216,7 @@ class BusinessDataItem extends BusinessDataItemBase
         $itemtype = (string) ($input['itemtype'] ?? '');
         $itemsId = (int) ($input['items_id'] ?? 0);
         $data = new BusinessData();
-        if (!$data->getFromDB($dataId) || !$data->canUpdateItem()) {
+        if (!$data->getFromDB($dataId) || !$data->can($data->getID(), UPDATE)) {
             return false;
         }
         if (!in_array($itemtype, self::getItemtypes(), true) || $itemsId <= 0) {

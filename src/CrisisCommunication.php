@@ -107,7 +107,7 @@ class CrisisCommunication extends CrisisCommunicationBase
     {
         $item = self::parentOf((string) ($this->fields['itemtype'] ?? ''), (int) ($this->fields['items_id'] ?? 0));
 
-        return $item !== null && $item->canViewItem();
+        return $item !== null && $item->can($item->getID(), READ);
     }
 
     /**
@@ -141,7 +141,7 @@ class CrisisCommunication extends CrisisCommunicationBase
         $incidentId = (int) ($item->fields[DataBreach::INCIDENT_FK] ?? 0);
         $incident = new PluginGrcmanagerSecurityIncident();
 
-        return $incidentId > 0 && $incident->getFromDB($incidentId) && $incident->canViewItem() ? $incident : null;
+        return $incidentId > 0 && $incident->can($incidentId, READ) ? $incident : null;
     }
 
     /**
@@ -399,7 +399,7 @@ class CrisisCommunication extends CrisisCommunicationBase
             !in_array($item::class, self::ITEM_TYPES, true)
             || !$item instanceof CommonDBTM
             || $item->isNewItem()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return '';
         }
@@ -428,7 +428,7 @@ class CrisisCommunication extends CrisisCommunicationBase
             'items_id'      => $item->getID(),
             'messages'      => self::prepared($item),
             'history'       => self::historyFor($item),
-            'can_record'    => $item->canUpdateItem(),
+            'can_record'    => $item->can($item->getID(), UPDATE),
             'form_url'      => self::getFormURL(),
             'library_url'   => CrisisMessageTemplate::canView() ? CrisisMessageTemplate::getSearchURL() : '',
             'now'           => date('Y-m-d\TH:i'),

@@ -1,0 +1,33 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #1882 : exigences du RGS reliées à une mesure de l'Annexe A, par système. Variable : evidence. #}
+<div id="grc-rgs-evidence">
+  {% for system in evidence.systems %}
+    <details class="mb-1">
+      <summary class="fw-bold">{{ system.name }} ({{ system.lines|length }})</summary>
+      {% for line in system.lines %}
+        <div>
+          <a class="text-decoration-underline" href="{{ line.url }}">{{ line.code }}</a> {{ line.title }}
+          {{ include('@grcmanager/_accredited_status.html.twig', {line: line}, with_context: false) }}
+        </div>
+      {% endfor %}
+    </details>
+  {% endfor %}
+  <div class="form-hint">
+    {{ __('Indicative mapping made by this project: these statuses do not change the one of this control.', 'grcmanager') }}
+    <a class="text-decoration-underline" href="{{ evidence.url }}">{{ __('Open the RGS register', 'grcmanager') }}</a>
+  </div>
+</div>

@@ -92,7 +92,7 @@ class SupplierQualityEvaluation extends SupplierQualityEvaluationBase
             && !$item->isNewItem()
             && self::canView()
             && (bool) Session::haveRight(Supplier::$rightname, READ)
-            && $item->canViewItem();
+            && $item->can($item->getID(), READ);
     }
 
     /** Ajouter une évaluation au fournisseur : création dans la rubrique, dans l'entité du fournisseur. */

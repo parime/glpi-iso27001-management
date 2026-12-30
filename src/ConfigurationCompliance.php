@@ -364,7 +364,7 @@ class ConfigurationCompliance extends CommonGLPI
                 continue;
             }
             $computer = new Computer();
-            if ($computer->getFromDB($id) && $computer->canViewItem()) {
+            if ($computer->getFromDB($id) && $computer->can($computer->getID(), READ)) {
                 return $computer;
             }
 
@@ -606,7 +606,7 @@ class ConfigurationCompliance extends CommonGLPI
         $computer = new Computer();
         if (
             !self::canManage() || $report === null || $report['computers_id'] !== 0
-            || !$computer->getFromDB($computerId) || !$computer->canViewItem()
+            || !$computer->getFromDB($computerId) || !$computer->can($computer->getID(), READ)
         ) {
             return false;
         }
@@ -672,7 +672,7 @@ class ConfigurationCompliance extends CommonGLPI
             return 0;
         }
         $computer = new Computer();
-        if (!$computer->getFromDB($report['computers_id']) || !$computer->canViewItem()) {
+        if (!$computer->getFromDB($report['computers_id']) || !$computer->can($computer->getID(), READ)) {
             return 0;
         }
         $shown = array_slice($failures, 0, self::TICKET_RULES_MAX);

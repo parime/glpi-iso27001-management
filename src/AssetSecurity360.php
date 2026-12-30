@@ -87,7 +87,10 @@ class AssetSecurity360 extends CommonGLPI
      */
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!$item instanceof CommonDBTM || !self::isTarget($item) || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof CommonDBTM || !self::isTarget($item) || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         TemplateRenderer::getInstance()->display(

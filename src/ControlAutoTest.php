@@ -233,7 +233,7 @@ class ControlAutoTest extends CommonDBTM
     {
         $kri = new RiskIndicator();
 
-        return $kriId > 0 && RiskIndicator::canView() && $kri->getFromDB($kriId) && $kri->canViewItem();
+        return $kriId > 0 && RiskIndicator::canView() && $kri->getFromDB($kriId) && $kri->can($kri->getID(), READ);
     }
 
     /**
@@ -243,7 +243,7 @@ class ControlAutoTest extends CommonDBTM
     public static function canUseKri(int $kriId, Control $control): bool
     {
         $kri = new RiskIndicator();
-        if ($kriId <= 0 || !RiskIndicator::canView() || !$kri->getFromDB($kriId) || !$kri->canViewItem()) {
+        if ($kriId <= 0 || !RiskIndicator::canView() || !$kri->getFromDB($kriId) || !$kri->can($kri->getID(), READ)) {
             return false;
         }
 
@@ -281,7 +281,7 @@ class ControlAutoTest extends CommonDBTM
         ) {
             $kri = new RiskIndicator();
             $kri->getFromResultSet($row);
-            if ($kri->canViewItem()) {
+            if ($kri->can($kri->getID(), READ)) {
                 $choices[(int) $row['id']] = (string) $row['name'];
             }
         }

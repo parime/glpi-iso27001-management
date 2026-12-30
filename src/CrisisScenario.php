@@ -298,7 +298,7 @@ class CrisisScenario extends CrisisScenarioBase
         }
         $process = new BusinessProcess();
         foreach ($current as $processId => $linkId) {
-            if (!in_array($processId, $wanted, true) && $process->getFromDB($processId) && $process->canViewItem()) {
+            if (!in_array($processId, $wanted, true) && $processId > 0 && $process->can($processId, READ)) {
                 $DB->delete(CrisisScenarioTables::PROCESSES, ['id' => $linkId]);
             }
         }
@@ -330,7 +330,7 @@ class CrisisScenario extends CrisisScenarioBase
     public function processAllowed(int $processId): bool
     {
         $process = new BusinessProcess();
-        if ($processId <= 0 || !$process->getFromDB($processId) || !$process->canViewItem()) {
+        if ($processId <= 0 || !$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
             return false;
         }
         $scenarioEntity = (int) ($this->fields['entities_id'] ?? 0);
@@ -381,7 +381,7 @@ class CrisisScenario extends CrisisScenarioBase
         ));
         foreach ($links as $link) {
             $processId = (int) $link['plugin_grcmanager_businessprocesses_id'];
-            if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (!$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
                 continue;
             }
             $rto = (int) $process->fields['rto_hours'];
@@ -842,7 +842,10 @@ class CrisisScenario extends CrisisScenarioBase
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
-        if (!$item instanceof BusinessProcess || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof BusinessProcess || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_process_crisis_scenarios.html.twig', [
@@ -871,7 +874,7 @@ class CrisisScenario extends CrisisScenarioBase
                 'WHERE' => ['plugin_grcmanager_businessprocesses_id' => (int) $process->getID()],
             ]) as $link
         ) {
-            if (!$scenario->getFromDB((int) $link[self::FK]) || !$scenario->canViewItem()) {
+            if (!$scenario->getFromDB((int) $link[self::FK]) || !$scenario->can($scenario->getID(), READ)) {
                 continue;
             }
             $scenarios[] = [

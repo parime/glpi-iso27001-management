@@ -566,6 +566,8 @@ class AccountActivity extends CommonGLPI
         }
         $allowed = self::rightAfterPlugins($item, READ) === READ;
 
+        // Droit du type vérifié sur la même ligne, sans réauthentification (voir ci-dessus).
+        // nosemgrep: glpi-item-method-without-can, glpi-item-right-without-can, glpi-visibility-from-canviewitem-only
         return $allowed && (bool) $item::canView() && (bool) $item->canViewItem();
     }
 

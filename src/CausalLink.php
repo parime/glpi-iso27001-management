@@ -193,7 +193,7 @@ class CausalLink extends CausalLinkBase
             $group = [];
             foreach ($item->find([], [$field . ' ASC'], self::MAX_CHOICES) as $row) {
                 $key = self::key($itemtype, (int) $row['id']);
-                if ($key !== $exclude && $item->getFromDB((int) $row['id']) && $item->canViewItem()) {
+                if ($key !== $exclude && $item->getFromDB((int) $row['id']) && $item->can($item->getID(), READ)) {
                     // Le numéro distingue deux éléments de même titre.
                     $group[$key] = sprintf('%s (#%d)', $row[$field], $row['id']);
                 }

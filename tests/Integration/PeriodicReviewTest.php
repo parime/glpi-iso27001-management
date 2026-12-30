@@ -50,7 +50,7 @@ final class PeriodicReviewTest extends GrcmanagerIntegrationTestCase
 
         $this->assertTrue($review->isActive());
         $this->assertSame(3, (int) $review->fields['frequency_months']);
-        $this->assertSame(date('Y-m-d'), $review->fields['date_activation']);
+        $this->assertSame($this->today(), $review->fields['date_activation']);
 
         $recurrent = new \TicketRecurrent();
         $this->assertTrue($recurrent->getFromDB((int) $review->fields['ticketrecurrents_id']));
@@ -123,8 +123,8 @@ final class PeriodicReviewTest extends GrcmanagerIntegrationTestCase
 
         $ticket->update(['id' => $ticket->getID(), 'status' => \CommonITILObject::SOLVED]);
         $review->getFromDB($review->getID());
-        $this->assertSame(date('Y-m-d'), $review->fields['last_review_date']);
-        $this->assertFalse($review->isOverdue(date('Y-m-d')));
+        $this->assertSame($this->today(), $review->fields['last_review_date']);
+        $this->assertFalse($review->isOverdue($this->today()));
     }
 
     public function testAnUnrelatedTicketChangesNothing(): void

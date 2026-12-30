@@ -277,7 +277,7 @@ class DiskEncryption extends CommonGLPI
         global $DB;
 
         $computer = new Computer();
-        if (!self::canManage() || !$computer->getFromDB($computerId) || !$computer->canViewItem()) {
+        if (!self::canManage() || !$computer->getFromDB($computerId) || !$computer->can($computer->getID(), READ)) {
             return false;
         }
         $today = date('Y-m-d', strtotime((string) (Session::getCurrentTime() ?? 'now')));
