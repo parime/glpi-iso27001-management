@@ -140,8 +140,10 @@ final class DashboardCardService
             'number' => $count,
             // Issue #1184 : le chiffre ouvre la liste des risques correspondants (droits de la liste).
             'url' => self::searchUrl(\GlpiPlugin\Grcmanager\Risk::class, [
-                ['field' => 8, 'searchtype' => 'equals', 'value' => 'identified'],
-                ['link' => 'OR', 'field' => 8, 'searchtype' => 'equals', 'value' => 'in_treatment'],
+                ['link' => 'AND', 'criteria' => [
+                    ['field' => 8, 'searchtype' => 'equals', 'value' => 'identified'],
+                    ['link' => 'OR', 'field' => 8, 'searchtype' => 'equals', 'value' => 'in_treatment'],
+                ]],
             ]),
             'label' => $params['label'] ?? __('Open risks', 'grcmanager'),
             'icon' => 'ti ti-shield-exclamation',
