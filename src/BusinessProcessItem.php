@@ -144,7 +144,7 @@ class BusinessProcessItem extends BusinessProcessItemBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !BusinessProcess::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -156,10 +156,10 @@ class BusinessProcessItem extends BusinessProcessItemBase
                 'levels'     => AssetClassification::getLevels(),
                 'durations'  => BusinessProcess::getDurationOptions(),
                 'itemtypes'  => self::getItemtypes(),
-                'can_edit'   => $item->canUpdateItem(),
+                'can_edit'   => $item->can($item->getID(), UPDATE),
                 'form_url'   => self::getFormURL(),
                 // Issue #377 : risque proposé pour un actif qui ne tient pas les objectifs.
-                'can_propose_risk' => $item->canUpdateItem() && Risk::canView() && Risk::canCreate(),
+                'can_propose_risk' => $item->can($item->getID(), UPDATE) && Risk::canView() && Risk::canCreate(),
                 'risk_url'         => BusinessProcessRisk::getFormURL(),
                 'risk_itemtypes'   => Risk::getLinkableItemtypes(),
             ]);

@@ -180,7 +180,7 @@ class BusinessDataItem extends BusinessDataItemBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !BusinessData::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -192,7 +192,7 @@ class BusinessDataItem extends BusinessDataItemBase
                 'roles'     => self::getRoles(),
                 'durations' => BusinessProcess::getDurationOptions(),
                 'itemtypes' => self::getItemtypes(),
-                'can_edit'  => $item->canUpdateItem(),
+                'can_edit'  => $item->can($item->getID(), UPDATE),
                 'form_url'  => self::getFormURL(),
             ]);
 

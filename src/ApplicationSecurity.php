@@ -248,7 +248,7 @@ class ApplicationSecurity extends ApplicationSecurityBase
     {
         if (
             !$item instanceof Appliance || $item->isNewItem() || !Session::haveRight(self::$rightname, READ)
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }

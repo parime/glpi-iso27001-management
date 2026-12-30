@@ -846,7 +846,7 @@ class SupplierReport extends CommonGLPI
     {
         if (
             !$item instanceof Supplier || $item->isNewItem() || !self::isEnabled() || !self::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }

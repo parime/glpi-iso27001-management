@@ -219,7 +219,7 @@ class ThreatModel extends CommonGLPI
         }
         $risk = new Risk();
 
-        return Risk::canView() && $risk->getFromDB($riskId) && $risk->canViewItem();
+        return Risk::canView() && $risk->getFromDB($riskId) && $risk->can($risk->getID(), READ);
     }
 
     /**
@@ -474,7 +474,10 @@ class ThreatModel extends CommonGLPI
      */
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        if (!$item instanceof Appliance || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof Appliance || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         TemplateRenderer::getInstance()->display(

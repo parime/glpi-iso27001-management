@@ -38,7 +38,7 @@ if ($requested <= 0) {
 }
 $bankId = TrainingQuestion::bankTrainingId($requested);
 $bank = new Training();
-if ($bankId <= 0 || !$bank->getFromDB($bankId) || !$bank->canViewItem()) {
+if ($bankId <= 0 || !$bank->getFromDB($bankId) || !$bank->can($bank->getID(), READ)) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 

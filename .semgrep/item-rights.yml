@@ -1,0 +1,23 @@
+rules:
+  # Complète la règle commune glpi-item-right-without-can (parime/glpi-plugin-security) : ici, tout appel
+  # sur un autre objet passe par can(), même à côté d'un droit de rubrique. Restent permis : l'objet
+  # courant ($this, parent::) et les gabarits. Test : .semgrep/item-rights.php.
+  - id: glpi-item-method-without-can
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Droit d'un élément : utiliser $item->can($item->getID(), READ|UPDATE|DELETE|PURGE), qui applique
+      le droit du profil et l'élément. L'identifiant 0 désigne un nouvel objet pour GLPI : le refuser
+      quand une fiche existante est attendue.
+    paths:
+      include: ["/src/**/*.php", "/front/*.php", "/ajax/*.php", "/inc/*.php", "/hook.php"]
+    patterns:
+      - pattern-either:
+          - pattern: $I->$M()
+          - pattern: $I?->$M()
+      - metavariable-regex:
+          metavariable: $M
+          regex: ^can(View|Update|Delete|Purge)Item$
+      - metavariable-regex:
+          metavariable: $I
+          regex: ^(?!(parent|self|static|\$this)$)

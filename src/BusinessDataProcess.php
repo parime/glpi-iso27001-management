@@ -221,7 +221,7 @@ class BusinessDataProcess extends BusinessDataProcessBase
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
         if (
             !$item instanceof CommonDBTM || $item->isNewItem() || !BusinessData::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }
@@ -235,7 +235,7 @@ class BusinessDataProcess extends BusinessDataProcessBase
                 'usages'    => self::getUsages(),
                 'durations' => BusinessProcess::getDurationOptions(),
                 'too_loose' => Rules::dataRpoTooLoose($rpo, $analysis['required']['rpo']),
-                'can_edit'  => $item->canUpdateItem(),
+                'can_edit'  => $item->can($item->getID(), UPDATE),
                 'form_url'  => self::getFormURL(),
                 'used'      => array_map(
                     'intval',
@@ -251,7 +251,7 @@ class BusinessDataProcess extends BusinessDataProcessBase
                 'analysis' => self::dataForProcess($item),
                 'usages'   => self::getUsages(),
                 'levels'   => AssetClassification::getLevels(),
-                'can_edit' => $item->canUpdateItem(),
+                'can_edit' => $item->can($item->getID(), UPDATE),
                 'form_url' => self::getFormURL(),
                 'new_url'  => BusinessData::canCreate() ? BusinessData::getFormURL() : '',
                 'used'     => array_map(

@@ -399,7 +399,7 @@ class IsmsChange extends IsmsChangeBase
     /** Code d'erreur de l'approbation par la session, '' si elle peut approuver ou refuser. */
     public function approvalErrorForSession(): string
     {
-        if ($this->isNewItem() || !$this->canUpdateItem()) {
+        if ($this->isNewItem() || !$this->can($this->getID(), UPDATE)) {
             return Rules::ERROR_NOT_APPROVER;
         }
 

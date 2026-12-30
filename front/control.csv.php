@@ -96,7 +96,7 @@ if (isset($_POST['import'])) {
                 !$control->getFromDBByCrit(
                     ['code' => $validRow['code']] + \GlpiPlugin\Grcmanager\EntityPerimeter::controlCriteria()
                 )
-                || !$control->canUpdateItem()
+                || !$control->can($control->getID(), UPDATE)
             ) {
                 continue;
             }

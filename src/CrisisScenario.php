@@ -842,7 +842,10 @@ class CrisisScenario extends CrisisScenarioBase
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
-        if (!$item instanceof BusinessProcess || $item->isNewItem() || !self::canView() || !$item->canViewItem()) {
+        if (
+            !$item instanceof BusinessProcess || $item->isNewItem() || !self::canView()
+            || !$item->can($item->getID(), READ)
+        ) {
             return false;
         }
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_process_crisis_scenarios.html.twig', [

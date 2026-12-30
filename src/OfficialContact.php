@@ -441,7 +441,7 @@ class OfficialContact extends CommonGLPI
             || !$item instanceof CommonDBTM
             || $item->isNewItem()
             || !self::canView()
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return '';
         }
@@ -493,7 +493,7 @@ class OfficialContact extends CommonGLPI
             'traces'       => OfficialContactNotification::tracesFor($item),
             'choices'      => $choices,
             'decisions'    => OfficialContactNotification::decisionLabels(),
-            'can_record'   => $item->canUpdateItem() && $choices !== [],
+            'can_record'   => $item->can($item->getID(), UPDATE) && $choices !== [],
             'form_url'     => OfficialContactNotification::getFormURL(),
             'itemtype'     => $item::class,
             'items_id'     => (int) $item->getID(),

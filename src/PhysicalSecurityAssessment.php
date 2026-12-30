@@ -344,7 +344,7 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
                 3 => self::createTabEntry(__('TAPA FSR', 'grcmanager'), 0, null, 'ti ti-truck-delivery'),
             ] : []);
         }
-        if ($item instanceof Location && !$item->isNewItem() && $item->canViewItem()) {
+        if ($item instanceof Location && !$item->isNewItem() && $item->can($item->getID(), READ)) {
             return self::createTabEntry(
                 __('Physical security', 'grcmanager'),
                 count(self::forSite($item->getID())),

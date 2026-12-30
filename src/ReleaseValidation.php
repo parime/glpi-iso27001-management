@@ -386,7 +386,7 @@ class ReleaseValidation extends ReleaseValidationBase
     {
         if (
             !$item instanceof Change || $item->isNewItem() || !Session::haveRight(self::$rightname, READ)
-            || !$item->canViewItem()
+            || !$item->can($item->getID(), READ)
         ) {
             return false;
         }

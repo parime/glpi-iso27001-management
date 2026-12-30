@@ -815,7 +815,7 @@ class BackupCoverage extends CommonGLPI
      */
     public static function assetBackupStatus(CommonDBTM $item): ?array
     {
-        if ($item->isNewItem() || !$item::canView() || !$item->canViewItem()) {
+        if ($item->isNewItem() || !$item::canView() || !$item->can($item->getID(), READ)) {
             return null;
         }
         $row = self::assetRow($item);
@@ -857,7 +857,7 @@ class BackupCoverage extends CommonGLPI
     public static function assetBackupRuns(CommonDBTM $item, int $limit = BackupRunRules::MAX_SHOWN): ?array
     {
         if (
-            !self::canView() || $item->isNewItem() || !$item::canView() || !$item->canViewItem()
+            !self::canView() || $item->isNewItem() || !$item::canView() || !$item->can($item->getID(), READ)
             || !in_array($item::class, self::HISTORY_ITEMTYPES, true)
         ) {
             return null;

@@ -799,7 +799,7 @@ class TransferAssessment extends TransferAssessmentBase
             foreach (self::suppliersOfActivity($id) as $suppliersId) {
                 $supplier = new Supplier();
                 // Droit de lire le fournisseur vérifié plus bas, avant de le nommer.
-                // nosemgrep: glpi-visibility-from-canviewitem-only
+                // nosemgrep: glpi-item-method-without-can, glpi-visibility-from-canviewitem-only
                 if (!$supplier->getFromDB($suppliersId) || !$supplier->canViewItem()) {
                     continue;
                 }
