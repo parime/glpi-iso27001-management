@@ -28,7 +28,7 @@ final class AccreditedRegisterSchema
 {
     public const SYSTEM_FIELD = 'plugin_grcmanager_accreditations_id';
 
-    public static function create(
+    public static function install(
         string $systems,
         string $requirements,
         string $keySign,

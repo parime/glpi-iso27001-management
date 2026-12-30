@@ -60,7 +60,7 @@ final class RgsRequirementTest extends AccreditedRegisterTestCase
         return $requirement;
     }
 
-    private function count(): int
+    private function countRecords(): int
     {
         return countElementsInTable(
             RgsTables::REQUIREMENTS,
@@ -93,7 +93,7 @@ final class RgsRequirementTest extends AccreditedRegisterTestCase
     public function testFollowingASystemCreatesItsRecordsOnceAndKeepsEntries(): void
     {
         $this->follow();
-        $this->assertSame(35, $this->count());
+        $this->assertSame(35, $this->countRecords());
         $id = (int) $this->requirement('2.4')->getID();
         $this->assertSame(1, RgsRequirement::saveStatuses([$id => 'implemented'], [$id => 'not_started']));
 
@@ -101,7 +101,7 @@ final class RgsRequirementTest extends AccreditedRegisterTestCase
         $this->assertSame([], RgsRequirement::systems());
         $this->assertArrayHasKey((int) $this->dossier->getID(), RgsRequirement::candidates());
         $this->follow();
-        $this->assertSame(35, $this->count());
+        $this->assertSame(35, $this->countRecords());
         $this->assertSame('implemented', $this->requirement('2.4')->fields['implementation_status']);
         $this->assertTrue($this->dossier->getFromDB($this->dossier->getID()));
         $this->assertSame('draft', $this->dossier->fields['status'], 'Aucune homologation déduite.');
@@ -139,7 +139,7 @@ final class RgsRequirementTest extends AccreditedRegisterTestCase
         $this->assertTrue($this->dossier->update(['id' => $id, 'is_recursive' => 1]));
         $this->assertSame(1, (int) $this->requirement('2.1')->fields['is_recursive']);
         $this->assertTrue((new Accreditation())->delete(['id' => $id], true));
-        $this->assertSame(0, $this->count());
+        $this->assertSame(0, $this->countRecords());
         $this->assertSame(0, countElementsInTable(RgsTables::SYSTEMS, [RgsRequirement::SYSTEM_FIELD => $id]));
     }
 

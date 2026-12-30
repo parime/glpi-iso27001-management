@@ -32,7 +32,7 @@ final class RgsTables implements FeatureTables
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
-        AccreditedRegisterSchema::create(self::SYSTEMS, self::REQUIREMENTS, $keySign, $charset, $collation);
+        AccreditedRegisterSchema::install(self::SYSTEMS, self::REQUIREMENTS, $keySign, $charset, $collation);
     }
 
     public static function migrate(Migration $migration): void
