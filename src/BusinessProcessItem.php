@@ -149,9 +149,12 @@ class BusinessProcessItem extends BusinessProcessItemBase
             return false;
         }
         if ($item instanceof BusinessProcess) {
+            $analysis = BusinessProcess::analyze($item);
             TemplateRenderer::getInstance()->display('@grcmanager/tabs/business_process_items.html.twig', [
                 'item'       => $item,
-                'analysis'   => BusinessProcess::analyze($item),
+                'analysis'   => $analysis,
+                // Issue #1992 : coûts cloud du plugin FinOps, s'il est actif et lisible.
+                'finops'     => (new FinopsCosts())->forDependencies($analysis['dependencies'], date('Y-m-d')),
                 'issues'     => BusinessProcess::getIssueLabels(),
                 'levels'     => AssetClassification::getLevels(),
                 'durations'  => BusinessProcess::getDurationOptions(),

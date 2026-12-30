@@ -166,6 +166,10 @@ default. Free software (GPL), self-hosted, with no per-user subscription.
   and failed checks, drift from the Blueprint) as evidence for controls A.5.17, A.8.2, A.8.5, A.8.9,
   A.8.15 and A.8.32, among others. The mapping and the validity period can be changed. Without the
   plugin, nothing changes.
+- With the [FinOps](https://github.com/parime/glpi-finops) plugin (optional, read only, a version that
+  provides the cost reading API): cloud cost of the last 12 complete months, per currency, on a
+  supplier (with its share of the spending) and on the dependencies of a business process. You only
+  see what you see in FinOps. Without the plugin, nothing changes.
 
 **Security incidents**
 - A full ITIL object in the Assistance menu (actors, workflow, tasks, notifications, CVE

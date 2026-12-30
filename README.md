@@ -186,6 +186,10 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   durcissement, contrôles réussis ou en échec, dérive par rapport au Blueprint) comme preuve, entre
   autres, des mesures A.5.17, A.8.2, A.8.5, A.8.9, A.8.15 et A.8.32. Correspondance et durée de
   validité réglables. Sans le plugin, rien ne change.
+- Avec le plugin [FinOps](https://github.com/parime/glpi-finops) (optionnel, lecture seule, version
+  qui fournit l'API de lecture des coûts) : coût cloud des 12 derniers mois terminés, par monnaie, sur
+  la fiche d'un fournisseur (avec sa part dans la dépense) et sur les dépendances d'un processus
+  métier. On ne voit que ce que l'on voit dans FinOps. Sans le plugin, rien ne change.
 
 **Incidents de sécurité**
 - Objet ITIL complet dans le menu Assistance (acteurs, workflow, tâches, notifications, suivi
