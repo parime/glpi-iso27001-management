@@ -1782,8 +1782,8 @@ ni le score de maturité.
 
 L'auditeur demande comment les serveurs et services sont surveillés, s'ils sont disponibles comme
 prévu et si leur capacité est suivie. Le module **Supervision (NMS)** lit votre outil de supervision
-réseau **en lecture seule** (Zabbix, ManageEngine OpManager, LibreNMS ou Paessler PRTG) et
-rapproche ses hôtes des ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans
+réseau **en lecture seule** (Zabbix, ManageEngine OpManager, LibreNMS, Paessler PRTG ou Centreon)
+et rapproche ses hôtes des ordinateurs et matériels réseau de GLPI ; il ne modifie jamais rien dans
 l'outil. Il faut le droit du plugin et la lecture native des ordinateurs.
 
 1. Préparez un compte de lecture dans votre outil :
@@ -1800,6 +1800,13 @@ l'outil. Il faut le droit du plugin et la lecture native des ordinateurs.
    - **PRTG** : Setup > System Administration > User Accounts, un utilisateur en lecture seule,
      dans un groupe d'utilisateurs qui a l'accès en lecture aux groupes à superviser ; connecté
      avec lui, Setup > Account Settings > API Keys, une clé avec l'accès en lecture.
+   - **Centreon** (documentation contrôlée à partir de la version 24.10) : Configuration > Users >
+     Contacts/Users, un utilisateur dédié, non administrateur, dont seul le champ **Realtime API**
+     est coché ; Administration > ACL, un groupe d'accès limité aux hôtes et services à superviser,
+     sans aucune action permise (un utilisateur sans groupe d'accès ne lit rien) ; Administration >
+     Authentication Tokens, un jeton de type **API** pour lui. Ce jeton a une durée de validité :
+     notez sa date d'expiration pour le remplacer à temps. Si vous n'indiquez pas de chemin après le
+     nom du serveur, `/centreon` est ajouté.
 2. Ouvrez Configuration > Plugins > GRC Manager, onglet **Connecteurs** (ou le bouton **Régler la
    connexion** de Sécurité technique > **Supervision (NMS)**). Choisissez le **Type de NMS**
    (Zabbix par défaut) : seuls les champs de ce type s'affichent, ceux des autres types sont
@@ -1824,8 +1831,8 @@ l'outil. Il faut le droit du plugin et la lecture native des ordinateurs.
    incident de sécurité** ou devenir un **ticket** : il n'est créé que sur votre clic. Un problème
    acquitté dans l'outil porte le badge « Acquitté dans » suivi du nom de l'outil.
 7. Avec Zabbix, dans **Disponibilité des services (SLA Zabbix)**, rattachez chaque service au
-   processus métier qu'il porte. OpManager, LibreNMS et PRTG ne fournissent pas de SLA par les
-   appels lus : ce cadre est alors masqué. Les hôtes non rapprochés d'un actif sont listés à part.
+   processus métier qu'il porte. OpManager, LibreNMS, PRTG et Centreon ne fournissent pas de SLA par
+   les appels lus : ce cadre est alors masqué. Les hôtes non rapprochés d'un actif sont listés à part.
 8. Ce que chaque autre outil fournit :
    - **OpManager** : un équipement est rapproché par son nom ou son adresse IP (pas de numéro de
      série dans la liste des équipements) ; une alarme revenue à « Clear » apparaît comme résolue,
@@ -1840,6 +1847,16 @@ l'outil. Il faut le droit du plugin et la lecture native des ordinateurs.
      (acquitté) » apparaît comme acquitté. L'état d'un équipement résume ses capteurs : un capteur
      de disque en alarme ne rend pas l'équipement indisponible. L'heure affichée est celle du
      dernier contrôle du capteur, pas forcément le début du problème.
+   - **Centreon** : les hôtes, les problèmes confirmés (états HARD) et les maintenances d'hôtes sont
+     lus. Un hôte est rapproché par son nom ou son adresse IP, et seulement si **un seul** actif
+     correspond : sinon il reste dans la liste des hôtes non rapprochés. Hôte DOWN et service
+     CRITICAL : gravité la plus haute ; hôte UNREACHABLE et service WARNING : moyenne ; service
+     UNKNOWN (sonde en échec) : avertissement. Un hôte UNREACHABLE dépend souvent d'un équipement
+     parent en panne : il n'est pas compté comme injoignable. Un hôte PENDING porte le badge « Pas
+     encore vérifié » et aucune disponibilité n'est affichée pour lui. Une maintenance en cours ou
+     prévue est affichée avec ses dates ; un problème pendant une maintenance porte un badge, mais il
+     reste compté, y compris dans la disponibilité estimée. Un service CRITICAL compte aussi dans
+     cette estimation, même si l'hôte répond.
 9. Sur la fiche des mesures A.8.16, A.8.6 et A.5.30, le cadre « Supervision (NMS) » montre la
    couverture, les saturations ou la disponibilité, avec la date de la lecture et l'outil lu. Les
    ordinateurs, matériels réseau et processus métier ont un onglet « Supervision (NMS) », et les
@@ -2220,7 +2237,7 @@ sont utilisés : chaque source n'apparaît qu'une fois ses données importées.
    de fin de support déjà rempli ; une fin de vie constructeur atteinte est critique.
 3. **EDR** : avec le connecteur SentinelOne, l'onglet montre si un agent actif protège l'ordinateur
    et si des alertes attendent une vérification.
-4. **Supervision**, **sauvegardes** et **journaux** : après une lecture du NMS (Zabbix, OpManager, LibreNMS ou PRTG) ou un import des
+4. **Supervision**, **sauvegardes** et **journaux** : après une lecture du NMS (Zabbix, OpManager, LibreNMS, PRTG ou Centreon) ou un import des
    outils de sauvegarde et de collecte, l'actif affiche son état et le lien vers la page du module.
 
 Le score global tient compte de toutes les sources évaluées ; aucune n'est modifiée depuis l'onglet.
@@ -2548,6 +2565,12 @@ permet de les signaler sans leur ouvrir le registre des risques (article 6.1.2, 
 3. Il retrouve sous le formulaire ses seuls signalements, avec leur état : « Reçu, en attente
    d'examen », « Pris en compte » ou « Non retenu », et la réponse du responsable des risques.
 
+Dès l'envoi, un courriel « Risque signalé à trier » prévient les personnes qui peuvent trier dans
+l'entité du signalement, c'est-à-dire celles dont le profil permet de lire, créer et modifier les
+risques. Le signalement attend aussi dans leur **Mon espace GRC** et sous **Ce qui vous attend**, sur
+l'accueil de la rubrique Risques, jusqu'à ce que l'une d'elles décide. Par défaut, le message ne donne que le numéro,
+la date, l'entité et le lien, comme les autres messages des registres sensibles.
+
 Le responsable des risques ouvre **Risques > Risques signalés**. Les signalements à trier viennent
 en premier, les plus graves d'abord. Pour chacun :
 
@@ -2557,10 +2580,17 @@ en premier, les plus graves d'abord. Pour chacun :
 - **Rattacher** relie le signalement à un risque déjà connu, sans modifier ce risque ;
 - **Rejeter** exige un motif, que l'auteur lira.
 
-La décision est définitive. L'auteur reçoit une notification, et l'onglet **Risques signalés** de
+La décision est définitive. L'auteur reçoit un courriel avec la décision et la réponse, et l'onglet **Risques signalés** de
 chaque risque montre à l'auditeur les signalements qui l'ont fait naître ou qui lui ont été
 rattachés. La file ne demande que la lecture du registre des risques ; trier demande le droit de
 créer et de modifier les risques.
+
+Pour l'administrateur : ces courriels demandent que les notifications par courriel de GLPI soient
+activées. Les notifications **GRC Manager - Risque signalé à trier** et **GRC Manager - Votre
+signalement de risque a été examiné** sont actives dès l'installation ou la mise à jour ; leur texte,
+leurs destinataires et leur activation se règlent dans **Configuration > Notifications**. Un
+destinataire ajouté à la première ne la reçoit que s'il peut lire le registre des risques dans l'entité
+du signalement.
 
 ### Étape 85 : Recevoir un récapitulatif de ce qui vous attend
 
@@ -2707,7 +2737,7 @@ avec un pourcentage d'avancement :
 4. **Donner les droits à un profil** : seul Super-Admin utilise le plugin après l'installation ;
    ouvrez un profil, puis son onglet GRC Manager.
 5. **Choisir le groupe RSSI** : ses membres voient tous les audits et leurs documents.
-6. **Tester au moins un connecteur** (SentinelOne, un NMS comme Zabbix, OpManager, LibreNMS ou PRTG, Uptime Kuma, GitHub ou GitLab,
+6. **Tester au moins un connecteur** (SentinelOne, un NMS comme Zabbix, OpManager, LibreNMS, PRTG ou Centreon, Uptime Kuma, GitHub ou GitLab,
    endoflife.date) : l'étape est faite après une première lecture réussie.
 7. **Cadrer la SoA** : répondez à toutes les questions de l'écran **Cadrage de la SoA**, dans le
    menu GRC.
@@ -2845,7 +2875,7 @@ ordinateurs et des matériels réseau.
      fin de vie des matériels, retard des correctifs, licences ;
    - **Durcissement** : contrôles techniques automatiques, conformité de configuration, chiffrement
      des disques (l'audit de l'Active Directory est dans **GRC & Conformité > Accès et comptes**) ;
-   - **Supervision** : journalisation, supervision NMS (Zabbix, OpManager, LibreNMS, PRTG), Uptime Kuma, contrôleurs de serveurs ;
+   - **Supervision** : journalisation, supervision NMS (Zabbix, OpManager, LibreNMS, PRTG, Centreon), Uptime Kuma, contrôleurs de serveurs ;
    - **Sauvegardes et réseau** : sauvegardes, messagerie et domaines, matrice des flux ;
    - **Sites et développement** : sécurité physique, développement sécurisé, sécurité du code.
 2. La barre d'onglets en haut de chaque page montre un onglet par thème ; la seconde barre montre les
@@ -3638,6 +3668,23 @@ vérifier à la demande si une CVE annoncée touche le parc.
    touchées pour la CVE, dans NVD ou dans l'enregistrement de l'éditeur. Sinon, un message orange
    indique « CVE connue, sans versions touchées pour l'instant » ou « CVE absente des données » :
    revérifiez plus tard ou consultez l'avis de l'éditeur. « 0 CVE » ne veut pas dire « sûr ».
+8. Plusieurs entités à traiter séparément (issue #1963) ? Dans **Regrouper les tickets**, choisissez
+   **Par vulnérabilité (CVE) et par entité**. Chaque CVE donne alors un seul ticket par entité, tous
+   logiciels confondus, créé dans l'entité des machines et lié à elles seules : une règle de GLPI sur
+   l'entité peut l'affecter à la bonne équipe.
+9. Aux passages suivants, les nouvelles machines vulnérables rejoignent le ticket ouvert, avec un
+   suivi. Une machine corrigée reste liée, sans suivi. Quand il n'en reste aucune, un seul suivi vous
+   invite à vérifier puis à clore : le plugin ne ferme jamais le ticket.
+10. Un ticket résolu ou clos n'est jamais rouvert ni complété. S'il reste des machines vulnérables
+    7 jours après sa résolution (le temps que l'inventaire constate la correction), un nouveau ticket
+    est créé et cite le précédent. Un ticket supprimé est remplacé dès le passage suivant : pour ne
+    plus être alerté, excluez la CVE dans l'entité ou faites valider une dérogation.
+11. Dans **Vulnérabilités du parc**, la colonne Ticket montre le ticket de chaque entité que vous
+    pouvez lire. Le bouton à côté crée les tickets de la CVE dans vos entités, même sous les seuils et
+    sans attendre les 7 jours, ou complète ceux qui sont ouverts, sans doublon.
+12. Au plus 10 tickets sont créés par passage, les plus graves d'abord. Les réglages et le journal de
+    la tâche planifiée indiquent combien attendent le passage suivant. Le nombre de machines liées à un
+    ticket suit le réglage **Machines liées à un ticket, au plus**.
 
 ### Étape 123 : Importer les résultats de Lynis et les déposer dans un dossier surveillé (mesure A.8.9)
 
@@ -3685,7 +3732,7 @@ votre outil de supervision au lieu de la déduire des seuls problèmes graves.
    d'après les problèmes** (part du temps sans problème de gravité haute) pour un hôte sans ces
    éléments. Un actif suivi par plusieurs hôtes prend la plus basse. Les hôtes non rapprochés
    d'un actif affichent aussi leur disponibilité mesurée.
-4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager, LibreNMS ou Paessler PRTG aujourd'hui), la page
+4. Avec un outil qui ne fournit pas cette mesure (ManageEngine OpManager, LibreNMS, Paessler PRTG ou Centreon aujourd'hui), la page
    l'indique et garde la disponibilité estimée d'après les problèmes.
 5. Ajoutez la carte **Actifs critiques non supervisés (NMS)** au tableau de bord : elle mène à la page
    de la supervision. Dans GRC > Tableau de bord > **Préparation à la certification**, l'étape de la
@@ -7607,7 +7654,47 @@ votre exemplaire à portée de main, le plugin n'en reprend que les identifiants
 La campagne va du 1er juillet au 31 décembre par défaut ; changez ces dates dans la configuration si Swift en
 annonce d'autres. Les libellés et les correspondances sont ceux du projet, qui n'est pas affilié à Swift.
 
-### Étape 244 : Préparer une évaluation TISAX (VDA ISA)
+### Étape 244 : Prévenir la personne concernée par une fuite de données
+
+Quand une adresse professionnelle apparaît dans une fuite, le RSSI et le DPO sont prévenus (étape
+104). GRC Manager peut aussi écrire à la personne elle-même
+(mesures A.5.7 et A.5.17). Ce message est **désactivé par défaut**.
+
+1. Si la surveillance vient d'être mise en place, laissez-la d'abord parcourir tous vos utilisateurs :
+   sinon chacun recevra un message pour ses fuites anciennes, qui sont nouvelles pour le registre.
+2. Ouvrez **Configuration > Notifications > Notifications**, puis « GRC Manager - Fuite de données :
+   message à la personne concernée », et passez **Actif** à Oui. Les expositions déjà au registre ne
+   sont pas envoyées.
+3. À chaque passage, une personne reçoit **un seul message**, dans sa langue, pour toutes ses nouvelles
+   expositions : la fuite, le site, la date, les types de données et ce qu'elle doit faire. Une
+   exposition n'est jamais envoyée deux fois.
+4. Pour prévenir quelqu'un d'une exposition existante, ouvrez **GRC > Personnel et sensibilisation >
+   Expositions à des fuites de données**, cochez les lignes, puis **Actions > Prévenir l'utilisateur**.
+5. La colonne et le champ **Utilisateur prévenu le** gardent la date d'envoi, comme preuve de
+   traitement. Sans date, la fiche indique pourquoi : aucun utilisateur GLPI, aucune adresse, message
+   non activé. À vous de joindre ces personnes autrement. La date est celle de la mise en file
+   d'attente de GLPI ; un échec de votre serveur de messagerie se voit dans **Administration > File
+   d'attente des notifications**.
+
+Pour adapter le texte, modifiez le modèle du même nom. Les balises `##breachexposure.subject##`,
+`##breachexposure.intro##` et `##breachexposure.advice##` donnent un texte prêt à l'emploi et traduit ;
+remplacez-les par les vôtres si besoin (numéro interne, adresse de signalement). Pour distinguer les
+deux cas :
+
+```
+##IFbreachexposure.passwords=Yes## Changez vos mots de passe. ##ENDIFbreachexposure.passwords##
+##ELSEbreachexposure.passwords## Restez vigilant. ##ENDELSEbreachexposure.passwords##
+```
+
+La liste des expositions se place entre `##FOREACHexposures##` et `##ENDFOREACHexposures##`, avec
+`##exposure.breach##`, `##exposure.site##`, `##exposure.date##`, `##exposure.data##` et
+`##exposure.passwords##`. Seule la personne concernée reçoit ce message, même si d'autres destinataires
+sont ajoutés à la notification.
+
+Dans la notification du RSSI, la balise `##breachexposure.unreached##` donne le nombre de nouvelles
+expositions dont l'utilisateur n'a pas pu être prévenu.
+
+### Étape 245 : Préparer une évaluation TISAX (VDA ISA)
 
 Les constructeurs automobiles demandent souvent à leurs sous-traitants une évaluation TISAX, fondée
 sur le questionnaire VDA ISA. Le plugin suit vos réponses ; les exigences complètes restent dans le
@@ -9299,8 +9386,8 @@ optional: they change neither the implementation status of the controls nor the 
 
 The auditor asks how servers and services are monitored, whether they are as available as planned
 and whether their capacity is followed up. The **Monitoring (NMS)** module reads your network
-monitoring system **in read only** (Zabbix, ManageEngine OpManager, LibreNMS or Paessler PRTG) and
-matches its hosts with the computers and network devices of GLPI; it never changes anything in the
+monitoring system **in read only** (Zabbix, ManageEngine OpManager, LibreNMS, Paessler PRTG or
+Centreon) and matches its hosts with the computers and network devices of GLPI; it never changes anything in the
 tool. It needs the plugin right and the native read right on computers.
 
 1. Prepare a read account in your tool:
@@ -9316,6 +9403,13 @@ tool. It needs the plugin right and the native read right on computers.
    - **PRTG**: Setup > System Administration > User Accounts, a read-only user, in a user group
      with read access to the groups to monitor; logged in as this user, Setup > Account Settings >
      API Keys, a key with read access.
+   - **Centreon** (documentation checked from version 24.10): Configuration > Users > Contacts/Users,
+     a dedicated user, not an administrator, with only the **Realtime API** field checked;
+     Administration > ACL, an access group limited to the hosts and services to monitor, with no
+     action allowed (a user without an access group reads nothing); Administration > Authentication
+     Tokens, a token of type **API** for this user. This token is valid for a limited time: note its
+     expiry date to replace it in time. If you give no path after the server name, `/centreon` is
+     added.
 2. Open Setup > Plugins > GRC Manager, **Connectors** tab (or the **Set up the connection** button
    of Technical security > **Monitoring (NMS)**). Choose the **NMS type** (Zabbix by default): only
    the fields of this type are shown, those of the other types are kept. Enter the name or IP
@@ -9339,8 +9433,8 @@ tool. It needs the plugin right and the native read right on computers.
    incident** or turned into a **ticket**: it is only created on your click. A problem acknowledged
    in the tool has the badge "Acknowledged in" followed by the name of the tool.
 7. With Zabbix, in **Availability of the services (Zabbix SLA)**, link each service to the business
-   process it supports. OpManager, LibreNMS and PRTG provide no SLA through the calls read: this
-   frame is then hidden. Hosts not matched with an asset are listed apart.
+   process it supports. OpManager, LibreNMS, PRTG and Centreon provide no SLA through the calls read:
+   this frame is then hidden. Hosts not matched with an asset are listed apart.
 8. What each other tool provides:
    - **OpManager**: a device is matched by its name or its IP address (no serial number in the
      device list); an alarm back to "Clear" shows as resolved, with no known duration, because
@@ -9355,6 +9449,15 @@ tool. It needs the plugin right and the native read right on computers.
      as acknowledged. A device's status sums up its sensors: a disk sensor in alarm does not make
      the device unavailable. The time shown is the sensor's last check, not necessarily the start
      of the problem.
+   - **Centreon**: the hosts, the confirmed problems (HARD states) and the host downtimes are read. A
+     host is matched by its name or its IP address, and only if a **single** asset matches: otherwise
+     it stays in the list of hosts not matched. DOWN host and CRITICAL service: highest severity;
+     UNREACHABLE host and WARNING service: average; UNKNOWN service (failed probe): warning. An
+     UNREACHABLE host often depends on a parent device that is down: it is not counted as
+     unreachable by the plugin. A PENDING host has the badge "Not checked yet" and no availability is
+     shown for it. A current or planned maintenance is shown with its dates; a problem during a
+     maintenance has a badge, but is still counted, including in the estimated availability. A
+     CRITICAL service also counts in this estimate, even when the host answers.
 9. On the record of controls A.8.16, A.8.6 and A.5.30, the "Monitoring (NMS)" frame shows the
    coverage, the saturations or the availability, with the date of the reading and the tool read.
    Computers, network devices and business processes have a "Monitoring (NMS)" tab, and risk
@@ -9717,7 +9820,7 @@ source only appears once its data has been imported.
    support cache already filled; a manufacturer end of life reached is critical.
 3. **EDR**: with the SentinelOne connector, the tab shows whether an active agent protects the
    computer and whether alerts are waiting to be reviewed.
-4. **Monitoring**, **backups** and **logs**: after an NMS reading (Zabbix, OpManager, LibreNMS or PRTG) or an import from the backup and
+4. **Monitoring**, **backups** and **logs**: after an NMS reading (Zabbix, OpManager, LibreNMS, PRTG or Centreon) or an import from the backup and
    log collection tools, the asset shows its status and the link to the module page.
 
 The overall score takes every evaluated source into account; nothing is changed from the tab.
@@ -10036,6 +10139,12 @@ register to them (clause 6.1.2, control A.6.8):
 3. Below the form they only find their own reports, with their state: "Received, waiting to be
    examined", "Taken into account" or "Not kept", and the answer of the person in charge of risks.
 
+As soon as the report is sent, a "Reported risk to triage" email informs the people who can triage in
+the entity of the report, that is, those whose profile allows them to read, create and update risks.
+The report also waits in their **My GRC space** and under **What is waiting for you** on the
+home page of the Risks section, until one of them decides. By default the message only gives the number, the date, the entity
+and the link, like the other messages of the sensitive registers.
+
 The person in charge of risks opens **Risks > Reported risks**. Reports to triage come first, the
 most serious ones on top. For each one:
 
@@ -10044,9 +10153,15 @@ most serious ones on top. For each one:
 - **Link** attaches the report to a risk that is already known, without changing that risk;
 - **Reject** requires a reason, which the author will read.
 
-The decision is final. The author receives a notification, and the **Reported risks** tab of each
+The decision is final. The author receives an email with the decision and the answer, and the **Reported risks** tab of each
 risk shows the auditor the reports that created it or were linked to it. The queue only requires
 reading the risk register; triaging requires the right to create and update risks.
+
+For the administrator: these emails require GLPI email notifications to be enabled. The notifications
+**GRC Manager - Reported risk to triage** and **GRC Manager - Your risk report has been examined** are
+active as soon as the plugin is installed or updated; their text, recipients and activation are set in
+**Setup > Notifications**. A recipient added to the first one only receives it if they can read the
+risk register in the entity of the report.
 
 ### Step 85: Receive a summary of what is waiting for you
 
@@ -10188,7 +10303,7 @@ completion percentage:
 4. **Give the rights to a profile**: after installation, only Super-Admin can use the plugin;
    open a profile, then its GRC Manager tab.
 5. **Choose the CISO group**: its members can see every audit and its documents.
-6. **Test at least one connector** (SentinelOne, an NMS such as Zabbix, OpManager, LibreNMS or PRTG, Uptime Kuma, GitHub or GitLab,
+6. **Test at least one connector** (SentinelOne, an NMS such as Zabbix, OpManager, LibreNMS, PRTG or Centreon, Uptime Kuma, GitHub or GitLab,
    endoflife.date): the step is done after a first successful read.
 7. **Scope the Statement of Applicability**: answer every question of the **SoA scoping** screen,
    in the GRC menu.
@@ -10320,7 +10435,7 @@ devices.
      end of life, late patches, licences;
    - **Hardening**: automated technical checks, configuration compliance, disk encryption (the Active
      Directory audit is in **GRC & Compliance > Access and accounts**);
-   - **Monitoring**: logging, NMS monitoring (Zabbix, OpManager, LibreNMS, PRTG), Uptime Kuma, server management controllers;
+   - **Monitoring**: logging, NMS monitoring (Zabbix, OpManager, LibreNMS, PRTG, Centreon), Uptime Kuma, server management controllers;
    - **Backups and network**: backups, mail and domains, network flow matrix;
    - **Sites and development**: physical security, secure development, code security.
 2. The tab bar at the top of each page shows one tab per theme; the second bar shows the pages of the
@@ -11083,6 +11198,23 @@ an announced CVE affects the fleet.
    the CVE, in NVD or in the vendor record. Otherwise an orange message says "Known CVE, with no
    affected versions yet" or "CVE missing from the data": check again later or look at the vendor
    advisory. "0 CVE" does not mean "safe".
+8. Several entities to handle separately (issue #1963)? In **Group tickets**, choose **Per
+   vulnerability (CVE) and per entity**. Each CVE then gets a single ticket per entity, for all its
+   software, created in the entity of the machines and linked to them only: a GLPI rule on the entity
+   can assign it to the right team.
+9. On the next runs, new vulnerable machines join the open ticket, with a followup. A fixed machine
+   stays linked, without a followup. When none is left, a single followup invites you to check and
+   then close: the plugin never closes the ticket.
+10. A solved or closed ticket is never reopened or completed. If machines are still vulnerable 7 days
+    after it was solved (time for the inventory to see the fix), a new ticket is created and mentions
+    the previous one. A deleted ticket is replaced on the next run: to stop being alerted, exclude the
+    CVE in the entity or have a waiver approved.
+11. In **Fleet vulnerabilities**, the Ticket column shows the ticket of each entity that you can read.
+    The button next to it creates the tickets of the CVE in your entities, even below the thresholds
+    and without waiting for the 7 days, or completes the open ones, with no duplicate.
+12. At most 10 tickets are created per run, most severe first. The settings and the log of the
+    automatic action show how many are waiting for the next run. The number of machines linked to a
+    ticket follows the **Machines linked to a ticket, at most** setting.
 
 ### Step 123: Import Lynis results and drop them in a watched folder (control A.8.9)
 
@@ -11128,7 +11260,7 @@ monitoring tool instead of deducing it from serious problems only.
    **Estimated from problems** (share of time without a high-severity problem) for a host without
    these items. An asset followed by several hosts takes the lowest one. The hosts not matched with
    an asset also show their measured availability.
-4. With a tool that does not provide this measure (ManageEngine OpManager, LibreNMS or Paessler PRTG today), the page says so
+4. With a tool that does not provide this measure (ManageEngine OpManager, LibreNMS, Paessler PRTG or Centreon today), the page says so
    and keeps the availability estimated from the problems.
 5. Add the **Critical assets not monitored (NMS)** card to the dashboard: it leads to the
    monitoring page. In GRC > Dashboard > **Certification readiness**, the step of the statement of
@@ -14879,7 +15011,44 @@ plugin only repeats the identifiers.
 The campaign runs from 1 July to 31 December by default; change these dates in the configuration if Swift
 announces others. The wording and the mappings are made by the project, which is not affiliated with Swift.
 
-### Step 244: Prepare a TISAX assessment (VDA ISA)
+### Step 244: Notify the person concerned by a data breach
+
+When a work address appears in a breach, the CISO and the DPO are notified (step
+104). GRC Manager can also write to the person (controls A.5.7
+and A.5.17). This message is **disabled by default**.
+
+1. If monitoring has just been set up, let it go through all your users first: otherwise everyone gets
+   a message about old breaches that are new to the register.
+2. Open **Setup > Notifications > Notifications**, then "GRC Manager - Data breach: message to the
+   person concerned", and set **Active** to Yes. Exposures already in the register are not sent.
+3. On each run, a person receives **a single message**, in their language, for all their new
+   exposures: the breach, the site, the date, the types of data and what to do. An exposure is never
+   sent twice.
+4. To notify someone of an existing exposure, open **GRC > People and awareness > Data breach
+   exposures**, tick the rows, then **Actions > Notify the user**.
+5. The **User notified on** column and field keep the sending date, as evidence of treatment. Without
+   a date, the record says why: no GLPI user, no address, message not enabled. Contact these people
+   another way. The date is when the message entered the GLPI queue; a failure of your mail server
+   shows in **Administration > Notification queue**.
+
+To adapt the text, edit the template of the same name. The tags `##breachexposure.subject##`,
+`##breachexposure.intro##` and `##breachexposure.advice##` give a ready-made, translated text; replace
+them with your own if needed (internal phone number, reporting address). To tell the two cases apart:
+
+```
+##IFbreachexposure.passwords=Yes## Change your passwords. ##ENDIFbreachexposure.passwords##
+##ELSEbreachexposure.passwords## Stay alert. ##ENDELSEbreachexposure.passwords##
+```
+
+The list of exposures goes between `##FOREACHexposures##` and `##ENDFOREACHexposures##`, with
+`##exposure.breach##`, `##exposure.site##`, `##exposure.date##`, `##exposure.data##` and
+`##exposure.passwords##`. Only the person concerned receives this message, even if other recipients are
+added to the notification.
+
+In the CISO notification, the `##breachexposure.unreached##` tag gives the number of new exposures
+whose user could not be notified.
+
+### Step 245: Prepare a TISAX assessment (VDA ISA)
 
 Car manufacturers often ask their suppliers for a TISAX assessment, based on the VDA ISA
 questionnaire. The plugin follows your answers; the full requirements stay in the official
