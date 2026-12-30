@@ -43,6 +43,14 @@
    {% if not item.fields['is_verified'] %}
       {{ fields.htmlField('', '<span class="badge bg-yellow-lt">' ~ __('Unverified breach', 'grcmanager')|e ~ '</span>', __('Verified breach', 'grcmanager')) }}
    {% endif %}
+   {# Issue #1960 : message adressé à la personne concernée, preuve de traitement. #}
+   {% if item.fields['date_user_notified'] %}
+      {{ fields.readOnlyField('', item.fields['date_user_notified']|formatted_datetime, __('User notified on', 'grcmanager')) }}
+   {% else %}
+      {{ fields.readOnlyField('', __('User not notified', 'grcmanager'), __('User notified on', 'grcmanager'), {
+         'add_field_html': notice_obstacle ? hints.hint(notice_obstacle) : '',
+      }) }}
+   {% endif %}
    {{ fields.dropdownArrayField('status', item.fields['status'], statuses, __('Status', 'grcmanager')) }}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments', 'grcmanager'), {
       'full_width': true,

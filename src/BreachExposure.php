@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use CommonDBTM;
 use CommonGLPI;
 use CronTask;
 use Dropdown;
@@ -26,10 +27,16 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\BreachExposureBase;
 use GlpiPlugin\Grcmanager\Services\Breach\BreachMonitor;
 use GlpiPlugin\Grcmanager\Services\Breach\BreachMonitorConfig;
+use GlpiPlugin\Grcmanager\Services\Breach\BreachMonitorResult;
 use GlpiPlugin\Grcmanager\Services\Breach\BreachRules;
+use GlpiPlugin\Grcmanager\Services\Breach\DataClassLabels;
+use GlpiPlugin\Grcmanager\Services\Breach\PersonNotice;
+use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
 use Log;
+use MassiveAction;
 use NotificationEvent;
 use Session;
+use Throwable;
 use User;
 
 /**
@@ -52,6 +59,12 @@ class BreachExposure extends BreachExposureBase
     public const STATUS_NOT_APPLICABLE = 'not_applicable';
 
     public const NEW_EXPOSURES_EVENT = 'new_exposures';
+
+    /** Issue #1960 : message à la personne concernée (Services\Breach\PersonNotice). */
+    public const PERSON_EVENT = 'person_exposed';
+    public const MASSIVE_ACTION = 'notify_person';
+    /** Option de recherche de la date d'envoi, reprise dans l'historique. */
+    public const OPTION_NOTIFIED = 14;
 
     public static function getTable($classname = null)
     {
@@ -143,6 +156,8 @@ class BreachExposure extends BreachExposureBase
             'datatype' => 'text'];
         $tab[] = ['id' => 13, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'itemlink',
             'itemtype' => self::class, 'massiveaction' => false];
+        $tab[] = ['id' => self::OPTION_NOTIFIED, 'table' => $table, 'field' => 'date_user_notified',
+            'name' => __('User notified on', 'grcmanager'), 'datatype' => 'datetime', 'massiveaction' => false];
 
         return $tab;
     }
@@ -155,7 +170,9 @@ class BreachExposure extends BreachExposureBase
 
         return match ($field) {
             'status'       => htmlescape(self::getStatuses()[(string) ($values[$field] ?? '')] ?? ''),
-            'data_classes' => htmlescape(implode(', ', self::dataClasses((string) ($values[$field] ?? '')))),
+            'data_classes' => htmlescape(implode(', ', DataClassLabels::translate(
+                self::dataClasses((string) ($values[$field] ?? ''))
+            ))),
             default        => parent::getSpecificValueToDisplay($field, $values, $options),
         };
     }
@@ -192,10 +209,12 @@ class BreachExposure extends BreachExposureBase
             'item'              => $this,
             'params'            => $options + ['candel' => false],
             'statuses'          => self::getStatuses(),
-            'data_classes'      => $classes,
+            'data_classes'      => DataClassLabels::translate($classes),
             'exposes_passwords' => BreachRules::exposesPasswords($classes),
             'user_link'         => (int) $this->fields['users_id'] > 0
                 ? getUserLink((int) $this->fields['users_id']) : '',
+            'notice_obstacle'   => empty($this->fields['date_user_notified'])
+                ? PersonNotice::explain(PersonNotice::obstacle((int) $this->fields['users_id'])) : '',
         ]);
 
         return true;
@@ -220,7 +239,7 @@ class BreachExposure extends BreachExposureBase
         }
         $rows = [];
         foreach ((new self())->find(['users_id' => $item->getID()], ['added_date DESC']) as $row) {
-            $row['data_classes'] = self::dataClasses((string) $row['data_classes']);
+            $row['data_classes'] = DataClassLabels::translate(self::dataClasses((string) $row['data_classes']));
             $row['status_label'] = self::getStatuses()[(string) $row['status']] ?? '';
             $row['url'] = self::getFormURLWithID((int) $row['id']);
             $rows[] = $row;
@@ -231,6 +250,124 @@ class BreachExposure extends BreachExposureBase
         ]);
 
         return true;
+    }
+
+    /**
+     * Issue #1960 : « Prévenir l'utilisateur », y compris pour les expositions déjà enregistrées.
+     */
+    public function getSpecificMassiveActions($checkitem = null)
+    {
+        $actions = parent::getSpecificMassiveActions($checkitem);
+        if ((bool) self::canUpdate()) {
+            $actions[self::class . MassiveAction::CLASS_ACTION_SEPARATOR . self::MASSIVE_ACTION]
+                = Fragment::text(__('Notify the user', 'grcmanager'), 'ti-mail-forward');
+        }
+
+        return $actions;
+    }
+
+    public static function showMassiveActionsSubForm(MassiveAction $ma)
+    {
+        if ($ma->getAction() !== self::MASSIVE_ACTION) {
+            return parent::showMassiveActionsSubForm($ma);
+        }
+        TemplateRenderer::getInstance()->display('@grcmanager/massive_breach_notice.html.twig', [
+            'enabled'  => PersonNotice::isEnabled(),
+            'disabled' => PersonNotice::explain(PersonNotice::DISABLED),
+        ]);
+
+        return true;
+    }
+
+    public static function processMassiveActionsForOneItemtype(MassiveAction $ma, CommonDBTM $item, array $ids)
+    {
+        if ($ma->getAction() !== self::MASSIVE_ACTION || !$item instanceof self) {
+            parent::processMassiveActionsForOneItemtype($ma, $item, $ids);
+
+            return;
+        }
+        [$byUser, $denied] = self::groupByPerson(array_values(array_map('intval', $ids)));
+        if ($denied !== []) {
+            $ma->itemDone(self::class, $denied, MassiveAction::ACTION_NORIGHT);
+            $ma->addMessage($item->getErrorMessage(ERROR_RIGHT));
+        }
+        $messages = [];
+        foreach ($byUser as $usersId => $exposureIds) {
+            $results = PersonNotice::send($usersId, $exposureIds);
+            // Envois réussis déclarés en premier : GLPI peut recharger la page après chaque appel et
+            // reprendre avec les lignes restantes, qui donneront alors le même résultat.
+            $sent = array_keys($results, PersonNotice::SENT, true);
+            if ($sent !== []) {
+                $ma->itemDone(self::class, $sent, MassiveAction::ACTION_OK);
+            }
+            $refused = array_values(array_diff($exposureIds, $sent));
+            if ($refused === []) {
+                continue;
+            }
+            foreach ($refused as $id) {
+                $message = PersonNotice::explain($results[$id]);
+                if (!isset($messages[$message])) {
+                    $messages[$message] = true;
+                    $ma->addMessage($message);
+                }
+            }
+            $ma->itemDone(self::class, $refused, MassiveAction::ACTION_KO);
+        }
+    }
+
+    /**
+     * Expositions que la session peut traiter, par personne : un message par personne. Il faut le droit de
+     * modifier chaque exposition et l'accès à une entité de la personne.
+     *
+     * @param list<int> $ids
+     * @return array{0: array<int, list<int>>, 1: list<int>} par utilisateur (0 : aucun), puis refusées
+     */
+    public static function groupByPerson(array $ids): array
+    {
+        $byUser = [];
+        $denied = [];
+        foreach ($ids as $id) {
+            $exposure = new self();
+            if ($exposure->can($id, UPDATE) && PersonNotice::canReach((int) $exposure->fields['users_id'])) {
+                $byUser[(int) $exposure->fields['users_id']][] = $id;
+            } else {
+                $denied[] = $id;
+            }
+        }
+
+        return [$byUser, $denied];
+    }
+
+    /**
+     * Notifications d'un passage de la surveillance. Issue #1960 : la personne d'abord, si l'événement
+     * qui lui est destiné est actif, pour les seules expositions que ce passage vient de créer ; puis,
+     * comme avant, le RSSI et le DPO.
+     *
+     * @return int expositions dont la personne n'a pas pu être prévenue (0 si l'événement est inactif)
+     */
+    public static function announce(BreachMonitorResult $result): int
+    {
+        if ($result->created <= 0) {
+            return 0;
+        }
+        $unreached = 0;
+        $enabled = PersonNotice::isEnabled();
+        foreach ($enabled ? $result->createdByUser : [] as $usersId => $ids) {
+            try {
+                $sent = array_keys(PersonNotice::send($usersId, $ids), PersonNotice::SENT, true);
+            } catch (Throwable $e) {
+                // L'échec pour une personne n'empêche ni les autres messages, ni celui du RSSI.
+                trigger_error($e->getMessage(), E_USER_WARNING);
+                $sent = [];
+            }
+            $unreached += count($ids) - count($sent);
+        }
+        NotificationEvent::raiseEvent(self::NEW_EXPOSURES_EVENT, new self(), [
+            'new_count'       => $result->created,
+            'unreached_count' => $enabled ? $unreached : null,
+        ]);
+
+        return $unreached;
     }
 
     /**
@@ -266,8 +403,12 @@ class BreachExposure extends BreachExposureBase
                 'grcmanager'
             ), $client->name()));
         }
-        if ($result->created > 0) {
-            NotificationEvent::raiseEvent(self::NEW_EXPOSURES_EVENT, new self(), ['new_count' => $result->created]);
+        $unreached = self::announce($result);
+        if ($unreached > 0) {
+            $task->log(sprintf(
+                __('Exposures whose user could not be notified: %d', 'grcmanager'),
+                $unreached
+            ));
         }
         $task->addVolume($result->checked);
 

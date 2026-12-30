@@ -249,7 +249,7 @@ final class NotificationTemplateDefaults
      *
      * @return array<string, array{itemtype: class-string, event: string, name: string, comment: string,
      *     notification_comment: string, targets: list<int>, legacy_name: string, legacy_comment: string,
-     *     legacy_notification_comment: string}>
+     *     legacy_notification_comment: string, active: bool}>
      */
     public static function definitions(): array
     {
@@ -451,6 +451,17 @@ final class NotificationTemplateDefaults
                 ],
                 'Nouvelles expositions à des fuites de données',
                 'Envoyée par la tâche automatique « breachmonitor » (Have I Been Pwned).',
+            ],
+            // Issue #1960 : message à la personne concernée, créé désactivé (dernier champ). Textes repris du
+            // code (événement de NotificationTargetBreachExposure, réglages de la surveillance).
+            'breach_person' => [
+                BreachExposure::class, BreachExposure::PERSON_EVENT, 'Data breach: message to the person concerned',
+                '', [NotificationTargetBreachExposure::TARGET_PERSON],
+                'Fuite de données : message à la personne concernée', '',
+                'Disabled by default. Once enabled, each person receives one message for the new exposures found '
+                    . 'by the "breachmonitor" automatic task. Exposures already in the register are sent only with '
+                    . 'the "Notify the user" action.',
+                '', false,
             ],
             'vulnerability_digest' => [
                 VulnerabilityDigest::class, VulnerabilityDigest::EVENT, 'Asset vulnerability report',
@@ -672,6 +683,7 @@ final class NotificationTemplateDefaults
                 'legacy_comment'              => $row[6],
                 'notification_comment'        => $row[7] ?? '',
                 'legacy_notification_comment' => $row[8] ?? '',
+                'active'                      => $row[9] ?? true,
             ];
         }
 
@@ -1044,6 +1056,9 @@ final class NotificationTemplateDefaults
                         NotificationHtml::link('##breachexposure.url##', $t('Open the register')),
                     ]),
                 ];
+
+            case 'breach_person':
+                return self::breachPerson($line);
 
             case 'vulnerability_digest':
                 $colors = ['#d63939', '#f76707', '#f59f00', '#1a1a2e', '#1a1a2e', '#1a1a2e'];
@@ -1516,6 +1531,36 @@ final class NotificationTemplateDefaults
             'subject'      => $title,
             'content_text' => $text . $line('My trainings', '##training.mytrainingsurl##'),
             'content_html' => NotificationHtml::render($blocks),
+        ];
+    }
+
+    /**
+     * Issue #1960 : message à la personne concernée. Objet, introduction et consignes sont des balises,
+     * remplies à l'envoi dans la langue du destinataire et selon que des mots de passe sont exposés ou non
+     * (NotificationTargetBreachExposure) ; l'administrateur peut les remplacer par ses propres textes.
+     *
+     * @return array{subject: string, content_text: string, content_html: string}
+     */
+    private static function breachPerson(\Closure $line): array
+    {
+        // Le fournisseur ne donne pas toujours le site, la date ou les données : ligne retirée si vide.
+        $text = "##exposure.breach##\n";
+        $blocks = [NotificationHtml::strong('##exposure.breach##')];
+        foreach (['site' => 'Breached site', 'date' => 'Breach date', 'data' => 'Exposed data'] as $key => $label) {
+            $detail = $line($label, "##exposure.{$key}##");
+            $text .= "##IFexposure.{$key}##{$detail}\n##ENDIFexposure.{$key}##";
+            $blocks[] = NotificationHtml::when("exposure.{$key}", NotificationHtml::lines([$detail]));
+        }
+
+        return [
+            'subject'      => '##breachexposure.subject##',
+            'content_text' => "##breachexposure.intro##\n\n##FOREACHexposures##{$text}\n##ENDFOREACHexposures##"
+                . '##breachexposure.advice##',
+            'content_html' => NotificationHtml::render([
+                NotificationHtml::lines(['##breachexposure.intro##']),
+                ...NotificationHtml::between('##FOREACHexposures##', '##ENDFOREACHexposures##', $blocks),
+                NotificationHtml::lines(['##breachexposure.advice##']),
+            ]),
         ];
     }
 

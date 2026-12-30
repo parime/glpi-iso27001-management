@@ -1853,6 +1853,7 @@ final class Installer
                 `is_spam_list` tinyint NOT NULL DEFAULT 0,
                 `status` varchar(32) NOT NULL DEFAULT 'new',
                 `comment` text,
+                `date_user_notified` timestamp NULL DEFAULT NULL COMMENT 'Message a la personne concernee',
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -4016,6 +4017,8 @@ final class Installer
         $this->upgradeDisplayPreferences('GlpiPlugin\\Grcmanager\\Audit', [9, 1, 2, 3, 4, 5, 6]);
         // Issue #1644 : colonne « Catégorie de processus » dans la liste des processus métier.
         $this->upgradeDisplayPreferences('GlpiPlugin\\Grcmanager\\BusinessProcess', [1, 80, 3, 5, 6, 7, 8, 9]);
+        // Issue #1960 : colonne « Utilisateur prévenu le » dans la liste des expositions.
+        $this->upgradeDisplayPreferences('GlpiPlugin\\Grcmanager\\BreachExposure', [1, 2, 4, 6, 7, 8]);
 
         // Sprint 7 (tableaux de bord, consolidation) : tableau de bord natif GLPI prêt à l'emploi,
         // voir DefaultDashboardService pour le détail (idempotent comme le reste de cette
@@ -4065,7 +4068,7 @@ final class Installer
                 'is_recursive' => 1,
                 'itemtype'     => $definition['itemtype'],
                 'event'        => $definition['event'],
-                'is_active'    => 1,
+                'is_active'    => $definition['active'] ? 1 : 0,
             ];
             if ($definition['notification_comment'] !== '') {
                 $notification['comment'] = $names($definition['notification_comment']);

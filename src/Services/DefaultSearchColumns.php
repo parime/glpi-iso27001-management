@@ -66,7 +66,7 @@ final class DefaultSearchColumns
         // Issue #144 : nom, type, source, destination, protocole, ports, propriétaire, fin, contrôles.
         'GlpiPlugin\\Grcmanager\\NetworkFlow'      => [1, 2, 3, 4, 5, 6, 8, 9, 11],
         // Issue #183 : fuite, utilisateur, date de la fuite, données exposées, statut, détection.
-        'GlpiPlugin\\Grcmanager\\BreachExposure'   => [1, 2, 4, 6, 7, 8],
+        'GlpiPlugin\\Grcmanager\\BreachExposure'   => [1, 2, 4, 6, 7, 8, 14],
         // Issue #375 : référence, nom, statut, base légale, personnes, AIPD, responsable, écarts, entité.
         'GlpiPlugin\\Grcmanager\\ProcessingActivity' => [2, 1, 3, 6, 7, 12, 13, 15, 80],
         'GlpiPlugin\\Grcmanager\\DataSubjectRequest' => [1, 3, 4, 5, 6, 8, 80],

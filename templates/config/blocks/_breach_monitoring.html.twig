@@ -27,6 +27,16 @@
     <p class="text-muted">
       {{ call('GlpiPlugin\\Grcmanager\\CisoGroupWording::breachHelp') }}
     </p>
+    <p class="text-muted">
+      <i class="ti ti-mail-forward me-1" aria-hidden="true"></i>{{ __('Message to the person concerned:', 'grcmanager') }}
+      {% if breach_person_notice %}
+        <span class="badge bg-success-subtle text-success-emphasis">{{ __('Enabled', 'grcmanager') }}</span>
+      {% else %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Disabled', 'grcmanager') }}</span>
+      {% endif %}
+      <a class="text-decoration-underline ms-1" href="{{ config('root_doc') }}/front/notification.php">{{ __('Open the GLPI notifications', 'grcmanager') }}</a>
+      <br>{{ __('Disabled by default. Once enabled, each person receives one message for the new exposures found by the "breachmonitor" automatic task. Exposures already in the register are sent only with the "Notify the user" action.', 'grcmanager') }}
+    </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="form-check form-switch mb-2">
