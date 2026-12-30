@@ -177,7 +177,8 @@ final class RgsRequirementTest extends AccreditedRegisterTestCase
         RgsRequirement::showRegister($id);
         $register = (string) ob_get_clean();
         $this->assertSame(35, substr_count($register, 'name="statuses['));
-        $this->assertStringNotContainsString('id="grcmanager-rgs-profile"', $register, 'Un seul profil : pas de choix.');
+        // Un seul profil : aucun choix proposé.
+        $this->assertStringNotContainsString('id="grcmanager-rgs-profile"', $register);
 
         ob_start();
         $requirement->showForm($requirement->getID());
