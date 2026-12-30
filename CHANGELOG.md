@@ -7,6 +7,12 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+### Fixed
+
+- **Charte signée dans AssetSign : personnes ignorées** (issue assetsign #587, mesures A.5.10 et A.6.3). Une
+  personne ignorée avec justificatif dans une campagne AssetSign n'entre plus dans le taux de signature de la
+  charte, et la conformité du personnel ne l'affiche plus « en attente » pour cette campagne.
+
 ## [2.123.0] - 2026-12-30
 
 ### Added

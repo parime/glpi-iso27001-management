@@ -90,7 +90,11 @@ final class AssetsignEvidenceProvider
                 "$campaigns.entities_id",
                 "$campaigns.name",
                 "$campaigns.date_creation",
-                new QueryExpression('COUNT(' . $DB->quoteName("$attestations.id") . ') AS total'),
+                // Hors personnes ignorées, comme dans assetsign ; 0 pour une campagne sans personne.
+                new QueryExpression(
+                    'SUM(CASE WHEN ' . $DB->quoteName("$attestations.status") . ' <> '
+                    . AssetsignEvidence::ATTESTATION_IGNORED . ' THEN 1 ELSE 0 END) AS total'
+                ),
                 new QueryExpression(
                     'SUM(CASE WHEN ' . $DB->quoteName("$attestations.status") . ' = '
                     . AssetsignEvidence::ATTESTATION_SIGNED . ' THEN 1 ELSE 0 END) AS signed'
