@@ -207,7 +207,7 @@ class SecurityIncidentLinkedItem extends CommonGLPI
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if ($item instanceof PluginGrcmanagerSecurityIncident) {
-            if ($withtemplate || $item->isNewItem() || !$item->canViewItem()) {
+            if ($withtemplate || $item->isNewItem() || !$item->can($item->getID(), READ)) {
                 return '';
             }
             $others = self::getVisibleOtherItems($item);
@@ -247,7 +247,7 @@ class SecurityIncidentLinkedItem extends CommonGLPI
         global $CFG_GLPI;
 
         if ($item instanceof PluginGrcmanagerSecurityIncident) {
-            if ($item->isNewItem() || !$item->canViewItem()) {
+            if ($item->isNewItem() || !$item->can($item->getID(), READ)) {
                 return false;
             }
             TemplateRenderer::getInstance()->display('@grcmanager/tabs/security_incident_other_items.html.twig', [

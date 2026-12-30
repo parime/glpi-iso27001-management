@@ -489,7 +489,7 @@ class EbiosStudy extends EbiosStudyBase
             $scenario['risk'] = null;
             $risk = new Risk();
             $riskId = (int) $scenario[Risk::getForeignKeyField()];
-            if ($riskId > 0 && $risk->getFromDB($riskId) && $risk->canViewItem()) {
+            if ($riskId > 0 && $risk->getFromDB($riskId) && $risk->can($risk->getID(), READ)) {
                 $registered++;
                 $probability = EbiosRules::likelihoodToProbability(
                     (int) $scenario['likelihood'],
@@ -563,7 +563,7 @@ class EbiosStudy extends EbiosStudyBase
         $rows = BusinessProcess::canView() ? (new BusinessProcess())->find([], ['name ASC']) : [];
         foreach ($rows as $row) {
             $process = new BusinessProcess();
-            if ($process->getFromDB((int) $row['id']) && $process->canViewItem()) {
+            if ($process->getFromDB((int) $row['id']) && $process->can($process->getID(), READ)) {
                 $processes[(int) $row['id']] = (string) $row['name'];
             }
         }

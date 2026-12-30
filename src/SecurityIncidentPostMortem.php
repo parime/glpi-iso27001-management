@@ -297,7 +297,10 @@ class SecurityIncidentPostMortem extends CommonGLPI
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof PluginGrcmanagerSecurityIncident || $item->isNewItem() || !$item->canViewItem()) {
+        if (
+            !$item instanceof PluginGrcmanagerSecurityIncident || $item->isNewItem()
+            || !$item->can($item->getID(), READ)
+        ) {
             return '';
         }
 
@@ -311,7 +314,7 @@ class SecurityIncidentPostMortem extends CommonGLPI
         }
         TemplateRenderer::getInstance()->display('@grcmanager/postmortem_tab.html.twig', self::collect($item) + [
             'action'   => self::getFormURL(),
-            'can_make' => $item->canUpdateItem() && Session::haveRight('document', CREATE),
+            'can_make' => $item->can($item->getID(), UPDATE) && Session::haveRight('document', CREATE),
         ]);
 
         return true;

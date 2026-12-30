@@ -260,7 +260,7 @@ final class AccessReviewContainerAccount extends CommonGLPI
         global $DB;
 
         $status = (string) $campaign->fields['status'];
-        $canUpdate = (bool) $campaign->canUpdateItem();
+        $canUpdate = (bool) $campaign->can($campaign->getID(), UPDATE);
         $decisions = AccessReview::getDecisionLabels();
         $infos = AccessReviewSuggestion::suggestionInfos();
         $platforms = self::platformInfos();

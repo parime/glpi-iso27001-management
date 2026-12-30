@@ -316,7 +316,7 @@ final class RiskRegisterImport
                 }
                 $result['create']++;
             } else {
-                if (!$risk->getFromDB($riskId) || !$risk->canUpdateItem()) {
+                if (!$risk->getFromDB($riskId) || !$risk->can($risk->getID(), UPDATE)) {
                     $result['failed'][] = $step['reference'];
                     continue;
                 }

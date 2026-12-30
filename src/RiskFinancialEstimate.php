@@ -223,7 +223,7 @@ class RiskFinancialEstimate extends CommonGLPI
         $rows = [];
         foreach ((new BusinessProcessRisk())->find(['plugin_grcmanager_risks_id' => $riskId]) as $link) {
             $processId = (int) $link['plugin_grcmanager_businessprocesses_id'];
-            if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (!$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
                 continue;
             }
             $level = 0;

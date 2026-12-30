@@ -140,7 +140,7 @@ class EvidenceSource extends CommonDBTM
      */
     public static function saveFor(Evidence $evidence, array $input): string
     {
-        if (!$evidence->canUpdateItem()) {
+        if (!$evidence->can($evidence->getID(), UPDATE)) {
             return 'rights';
         }
         $evidencesId = $evidence->getID();
@@ -325,7 +325,7 @@ class EvidenceSource extends CommonDBTM
     {
         $source = new self();
         if (
-            !$evidence->canUpdateItem()
+            !$evidence->can($evidence->getID(), UPDATE)
             || !$source->getFromDBByCrit(['plugin_grcmanager_evidences_id' => $evidence->getID()])
         ) {
             return null;
@@ -360,7 +360,7 @@ class EvidenceSource extends CommonDBTM
     {
         $source = new self();
         if (
-            !$evidence->canUpdateItem()
+            !$evidence->can($evidence->getID(), UPDATE)
             || !$source->getFromDBByCrit(['plugin_grcmanager_evidences_id' => $evidence->getID()])
             || empty($source->fields['proposed_date'])
         ) {

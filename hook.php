@@ -644,7 +644,7 @@ function plugin_grcmanager_ticket_security_section(Ticket $ticket): void
     $incidents = [];
     foreach (\GlpiPlugin\Grcmanager\SecurityIncidentTicket::getIncidentIdsForTicket((int) $ticket->getID()) as $id) {
         $incident = new PluginGrcmanagerSecurityIncident();
-        if ($incident->getFromDB($id) && $incident->canViewItem()) {
+        if ($incident->getFromDB($id) && $incident->can($incident->getID(), READ)) {
             $incidents[] = [
                 'id'     => $id,
                 'name'   => (string) $incident->fields['name'],

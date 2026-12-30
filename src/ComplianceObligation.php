@@ -448,7 +448,7 @@ class ComplianceObligation extends ComplianceObligationBase
         }
 
         $risk = new Risk();
-        if (!$risk->getFromDB($riskId) || !$risk->canViewItem()) {
+        if (!$risk->getFromDB($riskId) || !$risk->can($risk->getID(), READ)) {
             return '';
         }
 

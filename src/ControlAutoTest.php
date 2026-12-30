@@ -233,7 +233,7 @@ class ControlAutoTest extends CommonDBTM
     {
         $kri = new RiskIndicator();
 
-        return $kriId > 0 && RiskIndicator::canView() && $kri->getFromDB($kriId) && $kri->canViewItem();
+        return $kriId > 0 && RiskIndicator::canView() && $kri->getFromDB($kriId) && $kri->can($kri->getID(), READ);
     }
 
     /**

@@ -83,7 +83,8 @@ class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
         foreach ((new self())->find([self::DATA_FIELD => (int) $data->getID()]) as $link) {
             if (
                 !$value->getFromDB((int) $link[self::VALUE_FIELD])
-                || !$study->getFromDB((int) $value->fields[EbiosElement::STUDY_FK]) || !$study->canViewItem()
+                || !$study->getFromDB((int) $value->fields[EbiosElement::STUDY_FK])
+                || !$study->can($study->getID(), READ)
             ) {
                 $hidden++;
                 continue;
@@ -122,7 +123,7 @@ class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
         foreach ((new self())->find([self::VALUE_FIELD => $valueIds]) as $link) {
             $valueId = (int) $link[self::VALUE_FIELD];
             $result[$valueId]['used'][] = (int) $link[self::DATA_FIELD];
-            if (!$data->getFromDB((int) $link[self::DATA_FIELD]) || !$data->canViewItem()) {
+            if (!$data->getFromDB((int) $link[self::DATA_FIELD]) || !$data->can($data->getID(), READ)) {
                 $result[$valueId]['hidden']++;
                 continue;
             }
@@ -163,7 +164,7 @@ class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
         $data = new BusinessData();
         foreach ((new self())->find([self::VALUE_FIELD => $valueIds]) as $link) {
             $valueId = (int) $link[self::VALUE_FIELD];
-            if (!$canView || !$data->getFromDB((int) $link[self::DATA_FIELD]) || !$data->canViewItem()) {
+            if (!$canView || !$data->getFromDB((int) $link[self::DATA_FIELD]) || !$data->can($data->getID(), READ)) {
                 $result[$valueId]['hidden']++;
                 continue;
             }
@@ -196,7 +197,7 @@ class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
         $data = new BusinessData();
         $choices = [];
         foreach ($data->find([], ['name ASC']) as $row) {
-            if ($data->getFromDB((int) $row['id']) && $data->canViewItem()) {
+            if ($data->getFromDB((int) $row['id']) && $data->can($data->getID(), READ)) {
                 $choices[(int) $row['id']] = (string) $row['name'];
             }
         }
@@ -243,7 +244,7 @@ class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
-        if (!$item instanceof BusinessData || $item->isNewItem() || !$item->canViewItem()) {
+        if (!$item instanceof BusinessData || $item->isNewItem() || !$item->can($item->getID(), READ)) {
             return false;
         }
         $ebios = self::canSeeEbiosSection();
@@ -269,11 +270,11 @@ class BusinessDataEbiosValue extends BusinessDataEbiosValueBase
     {
         $data = new BusinessData();
         $value = new EbiosValue();
-        if (!$data->getFromDB($dataId) || !$data->canViewItem() || !$value->getFromDB($valueId)) {
+        if (!$data->getFromDB($dataId) || !$data->can($data->getID(), READ) || !$value->getFromDB($valueId)) {
             return false;
         }
 
-        return $value->canUpdateItem();
+        return $value->can($value->getID(), UPDATE);
     }
 
     public function prepareInputForAdd($input)

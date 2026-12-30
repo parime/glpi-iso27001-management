@@ -421,7 +421,7 @@ class ServiceStatus extends ServiceStatusBase
             return null;
         }
         $problem = new Problem();
-        if (!$problem->getFromDB($id) || !$problem->canViewItem()) {
+        if (!$problem->getFromDB($id) || !$problem->can($problem->getID(), READ)) {
             return null;
         }
         $status = (int) $problem->fields['status'];
@@ -445,7 +445,7 @@ class ServiceStatus extends ServiceStatusBase
             return null;
         }
         $incident = new PluginGrcmanagerSecurityIncident();
-        if (!$incident->getFromDB($id) || !$incident->canViewItem()) {
+        if (!$incident->getFromDB($id) || !$incident->can($incident->getID(), READ)) {
             return null;
         }
 
@@ -643,7 +643,7 @@ class ServiceStatus extends ServiceStatusBase
             return false;
         }
         $process = new BusinessProcess();
-        if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+        if (!$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
             return false;
         }
 
@@ -669,7 +669,7 @@ class ServiceStatus extends ServiceStatusBase
         $item = new self();
         $before = '';
         if ($item->getFromDBByCrit([Tables::PROCESS_FK => $processId])) {
-            if (!$item->canUpdateItem()) {
+            if (!$item->can($item->getID(), UPDATE)) {
                 return false;
             }
             $before = (string) $item->fields['status'];

@@ -345,7 +345,7 @@ class DataSubjectRequest extends DataSubjectRequestBase
         }
         $ticket = new Ticket();
         $ticketId = (int) ($this->fields['tickets_id'] ?? 0);
-        $hasTicket = $ticketId > 0 && $ticket->getFromDB($ticketId) && $ticket->canViewItem();
+        $hasTicket = $ticketId > 0 && $ticket->getFromDB($ticketId) && $ticket->can($ticket->getID(), READ);
 
         TemplateRenderer::getInstance()->display('@grcmanager/data_subject_request_form.html.twig', [
             'item'            => $this,

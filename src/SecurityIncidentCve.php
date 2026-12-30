@@ -252,7 +252,7 @@ class SecurityIncidentCve extends SecurityIncidentCveBase
            'epss_priority'     => ParkVulnerabilityRules::PRIORITY_EPSS,
            'item' => $item,
            'cves' => $cves,
-           'can_edit' => $item->canUpdateItem(),
+           'can_edit' => $item->can($item->getID(), UPDATE),
            'nvd_enrichment_enabled' => $nvdConfig['enable_nvd_enrichment'],
            'cvss_alert_threshold'   => $nvdConfig['cvss_alert_threshold'],
            'enrichment_by_cve_id'   => $enrichmentByCveId,

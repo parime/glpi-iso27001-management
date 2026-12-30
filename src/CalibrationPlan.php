@@ -121,7 +121,7 @@ class CalibrationPlan extends CalibrationPlanBase
         return $item instanceof CommonDBTM
             && !$item->isNewItem()
             && self::canViewType($item::class)
-            && $item->canViewItem();
+            && $item->can($item->getID(), READ);
     }
 
     /** Modifier le plan et ses étalonnages : droit de modifier la rubrique (ou de créer le plan). */
@@ -334,7 +334,7 @@ class CalibrationPlan extends CalibrationPlanBase
             return null;
         }
         $document = new Document();
-        if (!$document->getFromDB($id) || !$document->canViewItem()) {
+        if (!$document->getFromDB($id) || !$document->can($document->getID(), READ)) {
             return null;
         }
 
@@ -348,7 +348,7 @@ class CalibrationPlan extends CalibrationPlanBase
             return null;
         }
         $item = new Nonconformity();
-        if (!$item->getFromDB($id) || !$item->canViewItem()) {
+        if (!$item->getFromDB($id) || !$item->can($item->getID(), READ)) {
             return null;
         }
 

@@ -314,7 +314,7 @@ class IsmsChangeTask extends IsmsChangeTaskBase
         foreach (Rules::areasWithoutTask($existing) as $area) {
             $choices[$area] = $areas[$area] + ['screen' => IsmsChange::areaScreen($area)];
         }
-        $canEdit = $item->canUpdateItem() && self::canUpdate();
+        $canEdit = $item->can($item->getID(), UPDATE) && self::canUpdate();
 
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/isms_change_tasks.html.twig', [
             'change_id'    => $changeId,
@@ -324,7 +324,7 @@ class IsmsChangeTask extends IsmsChangeTaskBase
             'statuses'     => self::statusLabels(),
             'can_create'   => $canEdit && self::canCreate(),
             'can_edit'     => $canEdit,
-            'can_purge'    => $item->canUpdateItem() && self::canPurge(),
+            'can_purge'    => $item->can($item->getID(), UPDATE) && self::canPurge(),
             'action'       => self::getFormURL(),
             'closed'       => Rules::tasksClosed($tasks),
             'user_dropdown' => self::userDropdown(0, (int) $item->fields['entities_id']),

@@ -573,7 +573,7 @@ class ContinuityPlan extends ContinuityPlanBase
             return false;
         }
         $item = new $itemtype();
-        if (!$item->getFromDB($itemsId) || !$item->canViewItem()) {
+        if (!$item->getFromDB($itemsId) || !$item->can($item->getID(), READ)) {
             return false;
         }
         if (!empty($item->fields['is_deleted'])) {
@@ -683,7 +683,7 @@ class ContinuityPlan extends ContinuityPlanBase
             }
             $item = new $itemtype();
             foreach ($linked[$itemtype] ?? [] as $itemsId) {
-                if ($item->getFromDB($itemsId) && $item->canViewItem()) {
+                if ($item->getFromDB($itemsId) && $item->can($item->getID(), READ)) {
                     $result[$key][] = [
                         'name' => (string) $item->fields['name'],
                         'url'  => $itemtype::getFormURLWithID($itemsId),
@@ -1089,7 +1089,7 @@ class ContinuityPlan extends ContinuityPlanBase
             ]) as $link
         ) {
             if (
-                !$plan->getFromDB((int) $link[self::FK]) || !$plan->canViewItem()
+                !$plan->getFromDB((int) $link[self::FK]) || !$plan->can($plan->getID(), READ)
                 || !empty($plan->fields['is_deleted'])
             ) {
                 continue;

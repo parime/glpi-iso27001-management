@@ -98,7 +98,7 @@ class BusinessProcessItem extends BusinessProcessItemBase
         $processes = [];
         foreach ((new self())->find(['itemtype' => $itemtype, 'items_id' => $itemsId]) as $link) {
             $processId = (int) $link['plugin_grcmanager_businessprocesses_id'];
-            if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (!$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
                 continue;
             }
             $processes[] = [
@@ -186,7 +186,7 @@ class BusinessProcessItem extends BusinessProcessItemBase
         $itemtype = (string) ($input['itemtype'] ?? '');
         $itemsId = (int) ($input['items_id'] ?? 0);
         $process = new BusinessProcess();
-        if (!$process->getFromDB($processId) || !$process->canUpdateItem()) {
+        if (!$process->getFromDB($processId) || !$process->can($process->getID(), UPDATE)) {
             return false;
         }
         if (!in_array($itemtype, self::getItemtypes(), true) || $itemsId <= 0) {

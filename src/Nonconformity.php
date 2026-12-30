@@ -930,7 +930,7 @@ class Nonconformity extends NonconformityBase
         $incident = null;
         $incidentId = (int) ($this->fields['plugin_grcmanager_securityincidents_id'] ?? 0);
         $source = new PluginGrcmanagerSecurityIncident();
-        if ($incidentId > 0 && $source->getFromDB($incidentId) && $source->canViewItem()) {
+        if ($incidentId > 0 && $source->getFromDB($incidentId) && $source->can($source->getID(), READ)) {
             $incident = [
                 'id'   => $incidentId,
                 'name' => (string) $source->fields['name'],
@@ -1009,7 +1009,7 @@ class Nonconformity extends NonconformityBase
     {
         $incident = new PluginGrcmanagerSecurityIncident();
         if (
-            !$incident->getFromDB($incidentId) || !$incident->canViewItem()
+            !$incident->getFromDB($incidentId) || !$incident->can($incident->getID(), READ)
             || countElementsInTable(SecurityIncidentCve::getTable(), [
                 'plugin_grcmanager_securityincidents_id' => $incidentId,
                 'cve_id'                                 => $cveId,

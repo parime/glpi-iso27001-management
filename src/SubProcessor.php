@@ -179,7 +179,7 @@ class SubProcessor extends SubProcessorBase
         }
         $parent = new self();
         if (
-            !$parent->getFromDB($parentId) || !$parent->canViewItem()
+            !$parent->getFromDB($parentId) || !$parent->can($parent->getID(), READ)
             || (int) $parent->fields['suppliers_id'] !== $suppliersId
         ) {
             return 0;

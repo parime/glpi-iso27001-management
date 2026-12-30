@@ -798,6 +798,8 @@ class TransferAssessment extends TransferAssessmentBase
             // Sous-traitants ultérieurs des fournisseurs cités par le traitement.
             foreach (self::suppliersOfActivity($id) as $suppliersId) {
                 $supplier = new Supplier();
+                // Droit de lire le fournisseur vérifié plus bas, avant de le nommer.
+                // nosemgrep: glpi-visibility-from-canviewitem-only
                 if (!$supplier->getFromDB($suppliersId) || !$supplier->canViewItem()) {
                     continue;
                 }
@@ -961,13 +963,13 @@ class TransferAssessment extends TransferAssessmentBase
             'access_risk'        => self::getAccessRisks()[(string) $fields['access_risk']] ?? '',
             'conclusion'         => self::getConclusions()[Rules::normalizeConclusion($fields['conclusion'])][0],
             'activity'           => (int) $fields[self::ACTIVITY_FK] > 0
-                && $activity->getFromDB((int) $fields[self::ACTIVITY_FK]) && $activity->canViewItem()
+                && $activity->getFromDB((int) $fields[self::ACTIVITY_FK]) && $activity->can($activity->getID(), READ)
                 ? (string) $activity->fields['name'] : '',
             'supplier'           => (int) $fields['suppliers_id'] > 0
                 && $supplier->can((int) $fields['suppliers_id'], READ)
                 ? (string) $supplier->fields['name'] : '',
             'subprocessor'       => (int) $fields[self::SUBPROCESSOR_FK] > 0
-                && $sub->getFromDB((int) $fields[self::SUBPROCESSOR_FK]) && $sub->canViewItem()
+                && $sub->getFromDB((int) $fields[self::SUBPROCESSOR_FK]) && $sub->can($sub->getID(), READ)
                 ? (string) $sub->fields['name'] : '',
             'assessor'           => (int) $fields['users_id'] > 0 ? getUserName((int) $fields['users_id']) : '',
             'alerts'             => self::alertViews(Rules::assessmentAlerts($fields, date('Y-m-d'))),

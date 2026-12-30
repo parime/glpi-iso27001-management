@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     Session::checkRight(ServiceStatus::RIGHTNAME, UPDATE);
     $processId = (int) ($_POST['processes_id'] ?? 0);
     $process = new BusinessProcess();
-    if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+    if (!$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
         throw new AccessDeniedHttpException();
     }
     if (isset($_POST['update_status'])) {

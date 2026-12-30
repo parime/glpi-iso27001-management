@@ -24,7 +24,7 @@ use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 Session::checkRight(Accreditation::RIGHTNAME, READ);
 
 $item = new Accreditation();
-if (!$item->getFromDB((int) ($_GET['id'] ?? 0)) || !$item->canViewItem()) {
+if (!$item->getFromDB((int) ($_GET['id'] ?? 0)) || !$item->can($item->getID(), READ)) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
 

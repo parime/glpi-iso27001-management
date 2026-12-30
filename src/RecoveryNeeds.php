@@ -626,7 +626,7 @@ final class RecoveryNeeds
         $rows = [];
         // Ordre du contexte : par nom.
         foreach (array_keys(array_intersect_key($context['processes'], $processIds)) as $processId) {
-            if (!$process->getFromDB($processId) || !$process->canViewItem()) {
+            if (!$process->getFromDB($processId) || !$process->can($process->getID(), READ)) {
                 continue;
             }
             $rows[] = [
