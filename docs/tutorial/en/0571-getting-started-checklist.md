@@ -17,7 +17,7 @@ completion percentage:
 4. **Give the rights to a profile**: after installation, only Super-Admin can use the plugin;
    open a profile, then its GRC Manager tab.
 5. **Choose the CISO group**: its members can see every audit and its documents.
-6. **Test at least one connector** (SentinelOne, an NMS such as Zabbix, OpManager, LibreNMS or PRTG, Uptime Kuma, GitHub or GitLab,
+6. **Test at least one connector** (SentinelOne, an NMS such as Zabbix, OpManager, LibreNMS, PRTG or Centreon, Uptime Kuma, GitHub or GitLab,
    endoflife.date): the step is done after a first successful read.
 7. **Scope the Statement of Applicability**: answer every question of the **SoA scoping** screen,
    in the GRC menu.
