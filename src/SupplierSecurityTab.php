@@ -92,6 +92,8 @@ class SupplierSecurityTab extends CommonGLPI
                     'sbom'          => self::sbomSummary($item),
                     // Issue #1813 : qualification SecNumCloud (référentiel SecNumCloud actif).
                     'secnumcloud'   => SupplierSecNumCloud::view($item->getID()),
+                    // Issue #1992 : coûts cloud du plugin FinOps, s'il est actif et lisible.
+                    'finops'        => (new FinopsCosts())->forSupplier($item->getID(), date('Y-m-d')),
                 ]
         );
 

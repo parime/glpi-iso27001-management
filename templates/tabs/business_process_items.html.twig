@@ -120,3 +120,5 @@
 {% if analysis.hidden > 0 %}
   <p class="text-muted small">{{ _n('%d other item you cannot see is not listed.', '%d other items you cannot see are not listed.', analysis.hidden, 'grcmanager')|format(analysis.hidden) }}</p>
 {% endif %}
+{# Issue #1992 : coûts cloud du plugin FinOps. #}
+{% include '@grcmanager/tabs/_finops_costs.html.twig' with {'costs': finops ?? null} only %}
