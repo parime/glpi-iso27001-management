@@ -27,6 +27,11 @@ abstract class GrcmanagerIntegrationTestCase extends TestCase
         global $DB;
         $DB->beginTransaction();
 
+        // Issue #1978 : GLPI pose l'heure de session une fois, au démarrage du processus. Passé minuit,
+        // le code lisait encore la veille alors que les tests dataient leurs données du jour. Chaque
+        // test repart de l'heure courante, comme chaque requête web.
+        $_SESSION['glpi_currenttime'] = date('Y-m-d H:i:s');
+
         // tests/integration-bootstrap.php simulates no real session - $_SESSION stays empty.
         // Without native GLPI rights, CommonDBTM::can() always fails, even for a legitimate test.
         // Reproduces the Super-Admin profile's own rights (profiles_id = 4 on a fresh install)
@@ -63,6 +68,15 @@ abstract class GrcmanagerIntegrationTestCase extends TestCase
         $DB->rollBack();
 
         parent::tearDown();
+    }
+
+    /**
+     * Jour de l'horloge de session (celle que lit le code), décalé au besoin (« +30 days »). Les dates
+     * d'un test en dérivent : elles restent justes même si minuit passe pendant le test.
+     */
+    protected function today(string $shift = 'now'): string
+    {
+        return date('Y-m-d', (int) strtotime($shift, (int) strtotime((string) $_SESSION['glpi_currenttime'])));
     }
 
     /**

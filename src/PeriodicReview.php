@@ -326,7 +326,7 @@ class PeriodicReview extends PeriodicReviewBase
             'ticketrecurrents_id' => $recurrentsId,
             'date_activation'     => $wasActive && !empty($this->fields['date_activation'])
                 ? $this->fields['date_activation']
-                : date('Y-m-d'),
+                : substr($now, 0, 10),
         ]);
     }
 

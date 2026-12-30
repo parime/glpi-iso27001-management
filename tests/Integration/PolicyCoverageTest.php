@@ -35,13 +35,13 @@ final class PolicyCoverageTest extends GrcmanagerIntegrationTestCase
         ]);
         $DB->insert(Policy::getTable(), [
             'title' => 'Politique fictive approuvée 879', 'status' => 'approved', 'users_id' => 2,
-            'approval_date' => date('Y-m-d'), 'next_review_date' => date('Y-m-d', strtotime('+1 year')),
+            'approval_date' => $this->today(), 'next_review_date' => $this->today('+1 year'),
         ]);
         $approved = (int) $DB->insertId();
         $DB->insert(Policy::getTable(), [
             'title' => 'Politique fictive à réviser 879', 'status' => 'approved', 'users_id' => 2,
-            'approval_date' => date('Y-m-d', strtotime('-2 years')),
-            'next_review_date' => date('Y-m-d', strtotime('-1 day')),
+            'approval_date' => $this->today('-2 years'),
+            'next_review_date' => $this->today('-1 day'),
         ]);
         $overdue = (int) $DB->insertId();
         $DB->insert(Policy::getTable(), [
