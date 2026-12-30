@@ -15,7 +15,9 @@
 
 {# Issue #1882 : statut légal du RGS, affiché sur chaque écran et document du registre. Variable : legal_url. #}
 <div class="alert alert-warning" role="note" data-rgs-warning>
-  <strong>{{ __('The legal basis of the RGS has been repealed.', 'grcmanager') }}</strong>
-  {{ __('French law no. 2026-1234 of 23 December 2026 repeals article 9 of the ordinance of 8 December 2005, on which the RGS was based, and provides for new requirements. Use this register for your existing accreditations or as good practice, and check which rules apply to you.', 'grcmanager') }}
-  <a class="text-decoration-underline" href="{{ legal_url }}" target="_blank" rel="noopener noreferrer">{{ __('Legislative file on the Senate website (in French)', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
+  <div>
+    <strong>{{ __('The legal basis of the RGS has been repealed.', 'grcmanager') }}</strong>
+    {{ __('French law no. 2026-1234 of 23 December 2026 repeals article 9 of the ordinance of 8 December 2005, on which the RGS was based, and provides for new requirements. Use this register for your existing accreditations or as good practice, and check which rules apply to you.', 'grcmanager') }}
+    <a class="text-decoration-underline" href="{{ legal_url }}" target="_blank" rel="noopener noreferrer">{{ __('Legislative file on the Senate website (in French)', 'grcmanager') }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
+  </div>
 </div>

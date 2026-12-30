@@ -252,10 +252,18 @@ trait AccreditedSystemRegisterTrait
         foreach ($DB->request($criteria) as $row) {
             $existing[] = (string) $row['code'];
         }
+        // Une seule écriture sur le disque pour tout le registre : jusqu'à 196 fiches d'un coup.
+        $transaction = !$DB->inTransaction();
+        if ($transaction) {
+            $DB->beginTransaction();
+        }
         $created = 0;
         foreach (self::missingRegisterCodes($existing) as $code) {
             $input = [self::SYSTEM_FIELD => $accreditationId, 'code' => $code, '_no_history' => true];
             $created += (new self())->add($input) ? 1 : 0;
+        }
+        if ($transaction) {
+            $DB->commit();
         }
 
         return $created;
