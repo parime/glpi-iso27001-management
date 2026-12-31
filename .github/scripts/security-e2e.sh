@@ -26,7 +26,22 @@ STEP=$1 BASE=${2:-http://localhost:8080} C=${GLPI_CONTAINER:-glpi}
 # Image officielle Playwright Python, epinglee par digest : Chromium et ses bibliotheques ; le paquet
 # Python playwright (meme version) s'installe au lancement, l'image ne l'inclut pas.
 PLAYWRIGHT_IMAGE=mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
-setup() { docker exec -u www-data "$C" php /var/www/glpi/plugins/grcmanager/tests/security/setup.php "$@" | tail -1; }
+# Script PHP des donnees de test (setup.php, purge.php) : rend sa derniere ligne (JSON). S'il echoue, le
+# journal donne le script, son mode, sa sortie et l'erreur que GLPI ecrit dans le journal du conteneur.
+data_script() { # script, arguments...
+  local out rc=0
+  out=$(docker exec -u www-data "$C" php "/var/www/glpi/plugins/grcmanager/tests/security/$1" "${@:2}") || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    {
+      echo "::error::$1 ${2:-} a echoue (code $rc), voir l'erreur ci-dessous"
+      tail -n 20 <<< "$out" | cut -c1-1000
+      docker logs "$C" --tail 400 2>&1 | grep -A 8 -E 'CRITICAL|Uncaught|Fatal error' | tail -n 30 | cut -c1-1000 || true
+    } >&2
+    return "$rc"
+  fi
+  tail -1 <<< "$out"
+}
+setup() { data_script setup.php "$@"; }
 # Lance un script Python dans l'image Playwright : browser <script> <arguments...>
 # Le navigateur partage le reseau du conteneur GLPI et l'ouvre a l'adresse http://localhost, celle que
 # GLPI connait (url_base) : avec le port publie 8080, les redirections de GLPI vers http://localhost
@@ -162,7 +177,7 @@ case $STEP in
   # Issue #1050 : anciennes adresses et anciennes ancres de la configuration, en super-admin puis
   # en lecteur de l'entite A (jeu de donnees de setup.php).
   old-urls)
-    ids=$(setup) || { echo "::error::setup.php echoue : $ids"; exit 1; }
+    setup > /dev/null
     sharded tests/security/old-urls.py "$BROWSER_BASE" glpi:glpi 'iso-lecteur:Secrev#2026'
     ;;
   a11y)
@@ -179,7 +194,7 @@ case $STEP in
   purge)
     # Issue #1002 : la purge retire le jeu de donnees (entites, comptes, profils), puis setup.php le
     # recree sans erreur.
-    purge() { docker exec -u www-data "$C" php /var/www/glpi/plugins/grcmanager/tests/security/purge.php "$@" | tail -1; }
+    purge() { data_script purge.php "$@"; }
     purge
     left=$(purge --dry-run)
     jq -e '(.glpi_entities // 0) == 0 and (.glpi_users // 0) == 0 and (.glpi_profiles // 0) == 0' <<< "$left" > /dev/null       || { echo "::error::la purge laisse des donnees de test : $left"; exit 1; }

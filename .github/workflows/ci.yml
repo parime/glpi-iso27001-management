@@ -371,8 +371,8 @@ jobs:
           # un incident, enregistrer un risque ne doit pas effacer ses liens vers des actifs que
           # l'utilisateur ne voit pas, et un demandeur ne peut pas approuver sa propre SoA.
           # old-urls (issue #1050) : anciennes adresses (tests/security/old-urls.txt) et anciennes ancres de
-          # la configuration redirigees, avec un fil d'Ariane, en super-admin et en lecteur ; en premier
-          # parce que setup.php ne se relance pas juste apres les ecritures du gestionnaire. Le parcours
+          # la configuration redirigees, avec un fil d'Ariane, en super-admin et en lecteur ; en premier,
+          # sur une base neuve, elles ne dependent de rien. Le parcours
           # de toutes les pages est celui de la securite commune (security.yml).
           - nom: anciennes adresses, profils limites
             etapes: old-urls matrix-limited
