@@ -1561,3 +1561,20 @@ main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[ac
     :is([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"]) .btn, .btn[id^="grc-"]):focus-visible {
     outline-color: #fff;
 }
+
+/*
+ * Palettes sombres de GLPI (« midnight » comprise) : les fonds clairs (blocs d'exemple, lignes et cartes
+ * grisées) et l'onglet courant d'une rubrique gardaient la couleur du thème clair sous un texte clair,
+ * jusqu'à 1:1. Ils prennent les couleurs de la palette. Vérifié par tests/Unit/DarkSurfaceContrastTest.php.
+ */
+[data-glpi-theme-dark="1"] main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    :is(.bg-light, .bg-body-tertiary, .table-light) {
+    --tblr-table-bg: var(--tblr-bg-surface);
+    --tblr-table-color: var(--tblr-body-color);
+    color: var(--tblr-body-color);
+    background-color: var(--tblr-bg-surface) !important;
+}
+
+[data-glpi-theme-dark="1"] .grcmanager-section-subnav .nav-link.active {
+    background-color: color-mix(in srgb, var(--tblr-body-color) 12%, transparent);
+}
