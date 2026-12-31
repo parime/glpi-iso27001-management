@@ -64,10 +64,17 @@
 {% if findings is empty %}
    <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('No finding for this audit.', 'grcmanager') }}</div>
 {% else %}
+   {# Issue #2005 : envoi du plan d'actions noté aujourd'hui pour les constats cochés. #}
+   {% if can_mark %}
+   <form method="post" action="{{ form_url }}" id="grc-response-mark">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+      <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit_id }}">
+   {% endif %}
    <div class="table-responsive">
    <table class="table table-hover card-table">
       <thead>
          <tr>
+            {% if can_mark %}<th>{{ __('Sent', 'grcmanager') }}</th>{% endif %}
             <th>{{ __('Certification body reference', 'grcmanager') }}</th>
             <th>{{ __('Finding', 'grcmanager') }}</th>
             <th>{{ __('Owner', 'grcmanager') }}</th>
@@ -80,6 +87,7 @@
       <tbody>
          {% for f in findings %}
             <tr class="grc-response-row" data-response="{{ f.response_state }}" data-evidence="{{ f.evidence_state }}">
+               {% if can_mark %}<td>{% if f.can_mark %}<input type="checkbox" class="form-check-input" name="findings[]" value="{{ f.id }}" {{ f.missing is empty ? 'checked' }} aria-label="{{ __('Action plan sent for %s', 'grcmanager')|format(f.reference ?: f.title) }}">{% endif %}</td>{% endif %}
                <td>{{ f.reference }}</td>
                <td>
                   {% if f.category_label %}<span class="badge {{ f.category_style.class }}"><i class="ti {{ f.category_style.icon }} me-1"></i>{{ f.category_label }}</span><br>{% endif %}
@@ -109,6 +117,13 @@
       </tbody>
    </table>
    </div>
+   {% if can_mark %}
+      <div class="d-flex flex-wrap gap-2 align-items-center mt-2 mb-3">
+         <button type="submit" name="mark_sent" value="1" class="btn btn-primary btn-sm"><i class="ti ti-mail-forward me-1"></i>{{ __('Mark the action plan as sent today', 'grcmanager') }}</button>
+         <span class="text-muted small">{{ __('For the ticked findings only. Complete findings are ticked in advance. Findings already sent, or to be completed at the request of the body, are updated in their own form.', 'grcmanager') }}</span>
+      </div>
+   </form>
+   {% endif %}
    <p class="text-muted small"><i class="ti ti-info-circle me-1"></i>{{ __('A response is expected for each nonconformity. It is optional for an area of concern or an opportunity for improvement. A deadline is shown as close %d days before it.', 'grcmanager')|format(soon_days) }}</p>
 {% endif %}
 </div>

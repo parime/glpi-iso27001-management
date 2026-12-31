@@ -64,7 +64,7 @@
     <p>{{ __('No independence conflict between the auditors and the audited processes.', 'grcmanager') }}</p>
   {% else %}
     <table class="grcmanager-pdf-table">
-      <thead><tr><th>{{ __('Auditor', 'grcmanager') }}</th><th>{{ __('Process', 'grcmanager') }}</th><th>{{ __('Role in the matrix', 'grcmanager') }}</th><th>{{ __('Justification', 'grcmanager') }}</th></tr></thead>
+      <thead><tr><th>{{ __('Auditor', 'grcmanager') }}</th><th>{{ __('Process', 'grcmanager') }}</th><th>{{ __('Role in the process', 'grcmanager') }}</th><th>{{ __('Justification', 'grcmanager') }}</th></tr></thead>
       <tbody>
         {% for c in programme.conflicts %}
           <tr>
@@ -76,6 +76,10 @@
         {% endfor %}
       </tbody>
     </table>
+  {% endif %}
+  {% if programme.self_interviews is not empty %}
+    <p><strong>{{ __('Auditor also interviewed on their own checklist', 'grcmanager') }}</strong></p>
+    <ul>{% for s in programme.self_interviews %}<li>{{ s.user }} - {{ s.title }}</li>{% endfor %}</ul>
   {% endif %}
   <h2>{{ __('Report delivered to management', 'grcmanager') }}</h2>
   <p>{{ programme.delivery ?: __('Not yet delivered to management', 'grcmanager') }}</p>

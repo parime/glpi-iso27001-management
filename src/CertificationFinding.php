@@ -228,6 +228,7 @@ class CertificationFinding extends CommonGLPI
                 'response_due' => BodyResponseRules::normalizeDate($row['body_response_due_date'] ?? null),
                 'evidence_due' => BodyResponseRules::normalizeDate($row['body_evidence_due_date'] ?? null),
                 'entities_id'  => (int) $row['entities_id'],
+                'responsible'  => (int) ($row['users_id_responsible'] ?? 0),
             ];
         }
 

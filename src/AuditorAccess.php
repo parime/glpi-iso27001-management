@@ -329,6 +329,8 @@ class AuditorAccess extends CommonGLPI
             'requests'     => $requests,
             'progress'     => AuditEvidenceRequest::progressForAudit($auditId),
             'findings'     => Audit::getFindings($auditId),
+            // Issue #2005 : dossier de preuves, pour qui a déjà le droit de le consulter.
+            'pack'         => EvidencePack::auditorLinks((int) $audit->fields['entities_id']),
             'access_end'   => $access !== null ? (string) Html::convDate($access['date_end']) : '',
         ];
     }

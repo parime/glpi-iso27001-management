@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceRecurrenceRules as Recurrenc
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceValidity;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
+use PluginGrcmanagerSecurityIncident;
 use Session;
 
 /**
@@ -46,7 +47,10 @@ use Session;
  *   le disque à la fermeture), dans une limite de taille réglable : les pièces qui la feraient
  *   dépasser sont signalées dans l'index.
  * - L'archive est archivée comme document restreint (RestrictedDocument) : lisible par son auteur,
- *   et par qui peut lire chacune des pièces qu'elle contient, dans l'entité du périmètre.
+ *   et par qui peut lire chacune des pièces qu'elle cite, dans l'entité du périmètre.
+ *
+ * Issue #2005 : s'y ajoutent les documents joints directement aux politiques et aux risques
+ * fournisseurs, et les rapports post-incident archivés (A.5.27).
  */
 class EvidencePack extends CommonGLPI
 {
@@ -120,6 +124,16 @@ class EvidencePack extends CommonGLPI
             'icon'  => self::getIcon(),
         ];
     }
+
+    /**
+     * Issue #2005 : fiches dont les documents joints entrent dans le dossier : classe => mesure.
+     */
+    private const ATTACHED_ITEMS = [
+        Policy::class       => 'A.5.1',
+        SupplierRisk::class => 'A.5.19',
+    ];
+
+    private const POST_INCIDENT_CODE = 'A.5.27';
 
     // ------------------------------------------------------------------ Réglages.
 
@@ -195,6 +209,11 @@ class EvidencePack extends CommonGLPI
         }
         if (IsmsRequirement::canView()) {
             $groups[] = self::requirementGroup($entities, $today, $documents);
+        }
+        foreach (array_keys(self::ATTACHED_ITEMS) as $itemtype) {
+            if ($itemtype::canView()) {
+                $groups[] = self::itemGroup($itemtype, $entities, $today, $documents);
+            }
         }
         $groups[] = self::reportGroup($entities, $documents);
 
@@ -304,6 +323,83 @@ class EvidencePack extends CommonGLPI
     }
 
     /**
+     * Issue #2005 : documents joints directement aux politiques ou aux risques fournisseurs. Seules
+     * les fiches lisibles qui ont au moins un document lisible y figurent.
+     *
+     * @param class-string<Policy|SupplierRisk> $itemtype
+     * @param list<int> $entities
+     * @param array<int, array<string, mixed>> $documents
+     * @return array<string, mixed>
+     */
+    private static function itemGroup(string $itemtype, array $entities, string $today, array &$documents): array
+    {
+        global $DB;
+
+        $table = $itemtype::getTable();
+        // Une politique est commune à toutes les entités ; un risque fournisseur a la sienne.
+        $where = $itemtype === Policy::class ? [] : getEntitiesRestrictCriteria($table, '', $entities, true);
+        $items = [];
+        foreach (
+            $DB->request([
+                'SELECT'     => ["$table.id", "$table.title"],
+                'DISTINCT'   => true,
+                'FROM'       => $table,
+                'INNER JOIN' => [
+                    Document_Item::getTable() => [
+                        'FKEY' => [$table => 'id', Document_Item::getTable() => 'items_id'],
+                    ],
+                ],
+                'WHERE'      => [Document_Item::getTable() . '.itemtype' => $itemtype] + $where,
+                'ORDER'      => ["$table.title", "$table.id"],
+            ]) as $row
+        ) {
+            if ((new $itemtype())->can((int) $row['id'], READ)) {
+                $items[(int) $row['id']] = (string) $row['title'];
+            }
+        }
+        $links = self::linksFor($itemtype, array_keys($items), $entities, $today, $documents);
+        $rows = [];
+        foreach (array_intersect_key($items, $links) as $id => $title) {
+            $rows[] = [
+                'code'       => self::ATTACHED_ITEMS[$itemtype],
+                'title'      => $title,
+                'applicable' => true,
+                'status'     => '',
+                'links'      => $links[$id],
+                'itemtype'   => $itemtype,
+                'items_id'   => $id,
+            ];
+        }
+
+        return [
+            'key'      => $itemtype === Policy::class ? 'policies' : 'supplier_risks',
+            'title'    => $itemtype === Policy::class
+                ? __('Documents attached to the policies', 'grcmanager')
+                : __('Documents attached to the supplier risks', 'grcmanager'),
+            'rows'     => $rows,
+            'attached' => true,
+        ];
+    }
+
+    /**
+     * Issue #2005 : rapport post-incident archivé (et non une autre pièce de l'incident), d'un incident
+     * lisible, hors corbeille. Un incident lié à une alerte interne ou à une violation de données n'est
+     * jamais repris : le dossier est destiné à une personne extérieure.
+     *
+     * @param array<string, mixed> $row
+     */
+    private static function isPostIncidentReport(array $row): bool
+    {
+        $id = (int) $row['source_id'];
+        $incident = new PluginGrcmanagerSecurityIncident();
+
+        return SecurityIncidentPostMortem::isReportFile((string) ($row['filename'] ?? ''))
+            && $incident->can($id, READ)
+            && !$incident->isDeleted()
+            && !RestrictedOrigin::hasSensitiveIncident(RestrictedOrigin::lineage($id));
+    }
+
+    /**
      * Rapports PDF déjà archivés par le plugin (SoA approuvées, revues de direction, audits...),
      * regroupés par sous-article.
      *
@@ -329,21 +425,30 @@ class EvidencePack extends CommonGLPI
             $rows[$itemtype] = ['code' => $code, 'title' => $labels[$itemtype], 'applicable' => true,
                 'status' => '', 'links' => []];
         }
+        if (PluginGrcmanagerSecurityIncident::canView()) {
+            $rows[PluginGrcmanagerSecurityIncident::class] = [
+                'code' => self::POST_INCIDENT_CODE, 'title' => __('Post-incident reports', 'grcmanager'),
+                'applicable' => true, 'status' => '', 'links' => [],
+            ];
+        }
         $table = RestrictedDocument::TABLE;
         foreach (
             $DB->request([
-                'SELECT'     => array_merge(self::documentColumns(), ["$table.itemtype"]),
+                'SELECT'     => array_merge(self::documentColumns(), ["$table.itemtype", "$table.items_id AS source_id"]),
                 'FROM'       => $table,
                 'INNER JOIN' => [
                     'glpi_documents' => ['FKEY' => [$table => 'documents_id', 'glpi_documents' => 'id']],
                 ],
                 'WHERE'      => [
-                    "$table.itemtype"           => array_keys(self::ARCHIVED_REPORTS),
+                    "$table.itemtype"           => array_keys($rows),
                     'glpi_documents.is_deleted' => 0,
                 ] + getEntitiesRestrictCriteria('glpi_documents', '', $entities, true),
                 'ORDER'      => 'glpi_documents.date_creation DESC',
             ]) as $row
         ) {
+            if ($row['itemtype'] === PluginGrcmanagerSecurityIncident::class && !self::isPostIncidentReport($row)) {
+                continue;
+            }
             if (!self::registerDocument($row, false, $documents)) {
                 continue;
             }
@@ -607,7 +712,10 @@ class EvidencePack extends CommonGLPI
             'files_count'    => count($included),
             'expired_count'  => (int) $data['summary'][Rules::STATE_EXPIRED],
             'skipped_count'  => (int) $data['summary'][Rules::STATE_TOO_LARGE],
-            'documents'      => (string) json_encode($included),
+            // Issue #2005 : l'index nomme aussi les pièces non incluses et des fiches ; le dossier ne
+            // se lit que par qui peut lire tout ce qu'il cite.
+            'documents'      => (string) json_encode(array_keys($data['documents'])),
+            'items'          => (string) json_encode(self::citedItems($data['groups'])),
             'users_id'       => (int) Session::getLoginUserID(),
             'date_creation'  => $now,
         ]);
@@ -644,6 +752,26 @@ class EvidencePack extends CommonGLPI
         ]);
 
         return ['id' => $packId, 'error' => ''];
+    }
+
+    /**
+     * Fiches nommées dans l'index : [classe, identifiant].
+     *
+     * @param list<array<string, mixed>> $groups
+     * @return list<array{0: string, 1: int}>
+     */
+    private static function citedItems(array $groups): array
+    {
+        $items = [];
+        foreach ($groups as $group) {
+            foreach ($group['rows'] as $row) {
+                if (isset($row['itemtype'], $row['items_id'])) {
+                    $items[] = [(string) $row['itemtype'], (int) $row['items_id']];
+                }
+            }
+        }
+
+        return $items;
     }
 
     /**
@@ -690,7 +818,7 @@ class EvidencePack extends CommonGLPI
     // ------------------------------------------------------------------ Lecture des dossiers.
 
     /**
-     * Le dossier se lit par son auteur, ou par qui peut lire chacune des pièces qu'il contient,
+     * Le dossier se lit par son auteur, ou par qui peut lire chacune des pièces et des fiches qu'il cite,
      * avec le droit du plugin dans l'entité du périmètre (RestrictedDocument::canReadSource()).
      */
     public static function canRead(int $packId): bool
@@ -713,24 +841,62 @@ class EvidencePack extends CommonGLPI
                 return false;
             }
         }
+        $items = json_decode((string) ($row['items'] ?? '[]'), true);
+        foreach (is_array($items) ? $items : [] as $item) {
+            $readable = match ($item[0] ?? '') {
+                Policy::class       => (new Policy())->can((int) ($item[1] ?? 0), READ),
+                SupplierRisk::class => (new SupplierRisk())->can((int) ($item[1] ?? 0), READ),
+                default             => false,
+            };
+            if (!$readable) {
+                return false;
+            }
+        }
 
         return true;
     }
 
     /**
-     * Dossiers des entités de la session, le plus récent d'abord.
+     * Issue #2005 : liens de l'espace auditeur vers le dossier de preuves de l'entité de l'audit : la page,
+     * et le dernier dossier que la personne peut télécharger. Vide sans le droit de consulter les
+     * dossiers : l'accès à l'espace auditeur n'en donne aucun.
+     *
+     * @return array{page: string, download: string, date: string}|array{}
+     */
+    public static function auditorLinks(int $entityId): array
+    {
+        if (!self::canView() || !self::isPerimeterAllowed($entityId)) {
+            return [];
+        }
+        $links = ['page' => self::getSearchURL() . '?entities_id=' . $entityId, 'download' => '', 'date' => ''];
+        foreach (self::history(50, $entityId) as $pack) {
+            if ($pack['url'] !== '') {
+                $links['download'] = $pack['url'];
+                $links['date'] = (string) Html::convDateTime($pack['date']);
+                break;
+            }
+        }
+
+        return $links;
+    }
+
+    /**
+     * Dossiers des entités de la session (ou d'une seule), le plus récent d'abord.
      *
      * @return list<array<string, mixed>>
      */
-    public static function history(int $limit = 50): array
+    public static function history(int $limit = 50, ?int $entityId = null): array
     {
         global $DB, $CFG_GLPI;
 
+        $entities = $entityId !== null
+            ? [$entityId]
+            : array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? []));
         $rows = [];
         foreach (
             $DB->request([
                 'FROM'  => self::TABLE,
-                'WHERE' => ['entities_id' => array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? []))],
+                'WHERE' => ['entities_id' => $entities],
                 'ORDER' => 'id DESC',
                 'LIMIT' => $limit,
             ]) as $row
@@ -798,6 +964,7 @@ class EvidencePack extends CommonGLPI
             'groups'       => array_map(static fn (array $g): array => [
                 'title' => $g['title'],
                 'rows'  => count($g['rows']),
+                'attached' => $g['attached'] ?? false,
                 'with'  => count(array_filter($g['rows'], static fn (array $r): bool => $r['links'] !== [])),
             ], $data['groups']),
             'missing'      => $missing,

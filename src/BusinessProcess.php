@@ -202,6 +202,8 @@ class BusinessProcess extends BusinessProcessBase
         BusinessDataProcess::forgetProcess((int) $this->getID());
         // Issue #1896 : paliers et ressources de reprise.
         RecoveryResource::forgetProcess((int) $this->getID());
+        // Issue #2005 : il n'est plus visé par aucun audit.
+        AuditBusinessProcess::purgeProcess((int) $this->getID());
     }
 
     /**

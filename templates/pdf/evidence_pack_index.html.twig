@@ -68,6 +68,8 @@
             </td>
           {% endif %}
         </tr>
+      {% else %}
+        <tr><td colspan="3" class="muted">{{ __('No document attached', 'grcmanager') }}</td></tr>
       {% endfor %}
     </tbody>
   </table>

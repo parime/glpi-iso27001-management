@@ -50,11 +50,12 @@
                   {% for group in groups %}
                      <tr>
                         <td>{{ group.title }}</td>
-                        <td class="text-end"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('%1$d of %2$d with evidence', 'grcmanager')|format(group.with, group.rows) }}</span></td>
+                        <td class="text-end"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ group.attached ? _n('%d item with a document', '%d items with a document', group.rows, 'grcmanager')|format(group.rows) : __('%1$d of %2$d with evidence', 'grcmanager')|format(group.with, group.rows) }}</span></td>
                      </tr>
                   {% endfor %}
                </tbody>
             </table>
+            <p class="text-secondary small"><i class="ti ti-info-circle me-1"></i>{{ __('Also included: the documents attached directly to the policies and to the supplier risks, and the archived post-incident reports (A.5.27). The report of an incident linked to an internal alert or to a personal data breach is never added: give it to the auditor yourself if needed.', 'grcmanager') }}</p>
             {% if missing > 0 %}
                <div class="alert alert-warning py-2"><i class="ti ti-alert-triangle me-1"></i>{{ __('%d applicable control(s) have no evidence you can read: the index shows them without evidence.', 'grcmanager')|format(missing) }}</div>
             {% endif %}

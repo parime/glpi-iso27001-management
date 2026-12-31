@@ -92,7 +92,7 @@ class AuditDuplication extends CommonGLPI
 
         return [
             'controls'  => count(Audit::getLinkedControlIds($id)),
-            'processes' => count(AuditProgramme::processIds($id)),
+            'processes' => count(AuditProgramme::processIds($id)) + count(AuditBusinessProcess::ids($id)),
             'people'    => count(self::people($source)),
             'evidence'  => count(AuditEvidenceRequest::getForAudit($id)),
             'checklist' => AuditChecklist::canViewFor($source) ? count(AuditChecklist::getLines($id)) : 0,
@@ -229,6 +229,7 @@ class AuditDuplication extends CommonGLPI
         }
         if ($withScope) {
             AuditProgramme::setProcesses($audit, AuditProgramme::processIds($source->getID()));
+            AuditBusinessProcess::set($audit, AuditBusinessProcess::ids($source->getID()));
         }
         if ($withPeople) {
             foreach (AuditTeam::getMembers($source->getID()) as $member) {

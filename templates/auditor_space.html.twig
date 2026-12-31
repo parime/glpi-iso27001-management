@@ -69,7 +69,15 @@
    </div>
 
    <div class="card mb-3">
-      <div class="card-header"><h3 class="card-title"><i class="ti ti-file-search me-2"></i>{{ __('Submitted evidence', 'grcmanager') }}</h3></div>
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-file-search me-2"></i>{{ __('Submitted evidence', 'grcmanager') }}</h3>
+         {# Issue #2005 : accès direct au dossier de preuves, avec les droits que la personne a déjà. #}
+         {% if pack %}
+         <div class="card-actions d-flex flex-wrap gap-1" id="grc-auditor-pack">
+            {% if pack.download %}<a class="btn btn-sm btn-primary" href="{{ pack.download }}" id="grc-auditor-pack-download"><i class="ti ti-download me-1"></i>{{ __('Download the evidence pack of %s', 'grcmanager')|format(pack.date) }}</a>{% endif %}
+            <a class="btn btn-sm btn-outline-secondary" href="{{ pack.page }}"><i class="ti ti-file-zip me-1"></i>{{ __('Open the evidence packs', 'grcmanager') }}</a>
+         </div>
+         {% endif %}
+      </div>
       {% if requests is empty %}
          <div class="card-body"><div class="alert alert-info mb-0" id="grc-auditor-no-evidence"><i class="ti ti-hourglass me-1"></i>{{ __('No evidence has been submitted yet.', 'grcmanager') }}</div></div>
       {% else %}
