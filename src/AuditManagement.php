@@ -45,7 +45,11 @@ final class AuditManagement
         $ids = [];
         if ($DB->tableExists(Tables::RECIPIENTS)) {
             foreach (
-                $DB->request(['FROM' => Tables::RECIPIENTS, 'WHERE' => ['itemtype' => $itemtype], 'ORDER' => 'id']) as $row
+                $DB->request([
+                    'FROM'  => Tables::RECIPIENTS,
+                    'WHERE' => ['itemtype' => $itemtype],
+                    'ORDER' => 'id',
+                ]) as $row
             ) {
                 $ids[] = (int) $row['items_id'];
             }

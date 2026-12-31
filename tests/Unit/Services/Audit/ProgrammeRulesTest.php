@@ -260,4 +260,18 @@ final class ProgrammeRulesTest extends TestCase
         self::assertFalse(Rules::canPlanCell(Rules::STATE_DONE, 2026, '2026-11-20'));
         self::assertFalse(Rules::canPlanCell(Rules::STATE_NONE, 2025, '2026-11-20'));
     }
+
+    /** Issue #2013 : date choisie au moment de planifier. */
+    public function testChosenDate(): void
+    {
+        $today = '2026-11-20';
+        $proposed = Rules::plannedDate(2027, $today);
+        self::assertSame($proposed, Rules::chosenDate(null, 2027, $today));
+        self::assertSame($proposed, Rules::chosenDate(' ', 2027, $today));
+        self::assertSame('2027-04-02', Rules::chosenDate('2027-04-02', 2027, $today));
+        self::assertNull(Rules::chosenDate('2028-04-02', 2027, $today), 'autre année');
+        self::assertNull(Rules::chosenDate('2026-11-19', 2026, $today), 'passée');
+        self::assertNull(Rules::chosenDate('2027-02-30', 2027, $today), 'date impossible');
+        self::assertNull(Rules::chosenDate(null, 2025, $today), 'année passée');
+    }
 }
