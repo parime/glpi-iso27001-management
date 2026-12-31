@@ -292,7 +292,7 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
 
     public function testTheOwnerIsNotifiedOncePerProposalWhenEnabled(): void
     {
-        global $CFG_GLPI, $DB;
+        global $CFG_GLPI, $DB, $GLPI_CACHE;
 
         $where = ['itemtype' => Evidence::class, 'event' => Evidence::RENEWAL_EVENT];
         $this->assertSame(
@@ -301,6 +301,8 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
             'désactivée au départ'
         );
         $evidence = $this->evidence('2026-01-31');
+        // Sous-entité insérée directement : cache des fils de getSonsOf() réinitialisé.
+        $GLPI_CACHE->delete('sons_cache_glpi_entities_0');
         $owner = $this->createTestUser('Resp2021', 'Exemple');
         (new \Profile_User())->deleteByCriteria(['users_id' => $owner], true);
         (new \Profile_User())->add([
@@ -339,6 +341,7 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
             $this->assertSame(1, $queued());
         } finally {
             [$CFG_GLPI['use_notifications'], $CFG_GLPI['notifications_mailing']] = $config;
+            $GLPI_CACHE->delete('sons_cache_glpi_entities_0');
         }
     }
 

@@ -91,7 +91,7 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
     }
 
     /** @return array<string, mixed>|null */
-    private function status(?string $now = null): ?array
+    private function firstStatus(?string $now = null): ?array
     {
         return EvidencePackRun::statuses($now)[0] ?? null;
     }
@@ -151,7 +151,7 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(EvidencePackRun::NOTHING_TO_DO, $this->runDue());
         $this->assertNotSame([], EvidencePackRun::cronInfo(EvidencePackRun::CRON_NAME));
         $this->assertSame([], EvidencePackRun::cronInfo('other'));
-        $this->assertNull($this->status());
+        $this->assertNull($this->firstStatus());
     }
 
     public function testPackIsTheOneTheResponsiblePersonWouldGenerate(): void
@@ -210,7 +210,7 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
         // Relancée dans la période : pas de second dossier ; période suivante : un nouveau.
         $this->assertSame(EvidencePackRun::NOTHING_TO_DO, $this->runDue('2026-12-31 03:00:00'));
         $this->assertSame(EvidencePackRun::GENERATED, $this->runDue('2027-01-01 03:00:00'));
-        $status = $this->status('2027-01-02 00:00:00');
+        $status = $this->firstStatus('2027-01-02 00:00:00');
         $this->assertSame(Rules::STATUS_DONE, $status['last_status']);
         $this->assertNotSame('', $status['next']);
     }
@@ -233,7 +233,7 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('', $this->schedule($this->person('Resp2013c', 4, $entity), ['entities_id' => $entity]));
         $_SESSION['glpiactiveentities'] = [0];
         $_SESSION['glpiactiveentities_string'] = "'0'";
-        $this->assertNull($this->status());
+        $this->assertNull($this->firstStatus());
         $this->assertNull($this->only());
         $hidden = (int) (EvidencePackRun::scheduleOf($entity)['id'] ?? 0);
         $this->assertGreaterThan(0, $hidden);
@@ -308,9 +308,6 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(1, countElementsInTable('glpi_notifications', [
             'itemtype' => EvidencePackRun::class, 'event' => EvidencePackRun::EVENT_READY, 'is_active' => 0,
         ]), 'désactivée au départ');
-        // Pièce de l'entité fille : la personne limitée à la racine ne peut pas lire tout le dossier.
-        $entity = $this->createTestEntity(0, 'Filiale Exemple 2021');
-        $this->evidence('Preuve de la filiale Exemple', $entity);
         $person = $this->person('Pret2021', 4);
         $limited = $this->person('Racine2021', 4, 0, 0);
         $noRight = $this->person('SansDroit2021', 1);
@@ -318,6 +315,14 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(EvidencePackRun::GENERATED, $this->runDue('2026-12-15 03:00:00'));
         $run = new EvidencePackRun();
         $this->assertTrue($run->getFromDB((int) EvidencePackRun::last(0)['id']));
+
+        // Dossier citant une pièce d'une autre entité : la personne limitée à la racine ne peut pas tout lire.
+        $entity = $this->createTestEntity(0, 'Filiale Exemple 2021');
+        $DB->update(
+            EvidencePack::TABLE,
+            ['documents' => json_encode([$this->evidence('Preuve de la filiale Exemple', $entity)])],
+            ['id' => (int) $run->fields['plugin_grcmanager_evidencepacks_id']]
+        );
 
         $target = new NotificationTargetEvidencePackRun(0, EvidencePackRun::EVENT_READY, $run);
         $accepts = static fn (int $usersId): bool => $target->validateSendTo(
@@ -352,7 +357,7 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
         $run = EvidencePackRun::last(0);
         $this->assertSame(Rules::ERROR_ACCOUNT, $run['error']);
         $this->assertSame(2, (int) $run['attempts']);
-        $status = $this->status('2026-12-16 04:00:00');
+        $status = $this->firstStatus('2026-12-16 04:00:00');
         $this->assertSame(EvidencePackRun::errorMessage(Rules::ERROR_ACCOUNT), $status['last_error']);
 
         $DB->update('glpi_users', ['is_active' => 1], ['id' => $person]);
@@ -382,7 +387,7 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(EvidencePackRun::NOTHING_TO_DO, $this->runDue('2026-12-15 04:00:00'), 'en cours');
         $this->assertSame(
             EvidencePackRun::errorMessage(Rules::ERROR_INTERRUPTED),
-            $this->status('2026-12-16 02:00:00')['last_error']
+            $this->firstStatus('2026-12-16 02:00:00')['last_error']
         );
         $this->assertSame(EvidencePackRun::GENERATED, $this->runDue('2026-12-16 03:00:00'));
         $this->assertSame($packs, countElementsInTable(EvidencePack::TABLE));
@@ -439,7 +444,7 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
         $task = EvidencePackRun::cronTask();
         $this->assertNotNull($task);
         $task->update(['id' => $task->getID(), 'mode' => CronTask::MODE_INTERNAL]);
-        $this->assertTrue($this->status()['not_cli']);
+        $this->assertTrue($this->firstStatus()['not_cli']);
     }
 
     public function testNotificationReachesTheResponsibleAndTheAuthor(): void

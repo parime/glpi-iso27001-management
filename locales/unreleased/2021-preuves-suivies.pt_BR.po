@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%d scheduled perimeter"
+msgid_plural "%d scheduled perimeters"
+msgstr[0] "%d perímetro agendado"
+msgstr[1] "%d perímetros agendados"
+
+msgid "An evidence can follow a folder of the server or a SharePoint library. When a newer file is dropped there, GRC proposes to renew its validity date in the \"Evidence validities\" tab of the item; the date only changes when someone accepts it, and the decision is kept in the audit log. Nothing is written in the folder or in SharePoint. Checking only reads the name, size and date of the files; a file is copied into GLPI only when someone clicks \"Import the file and renew\"."
+msgstr "Uma evidência pode seguir uma pasta do servidor ou uma biblioteca do SharePoint. Quando um arquivo mais recente é colocado lá, o GRC propõe renovar a data de validade na aba \"Validades de evidências\" do item; a data só muda quando alguém a aceita, e a decisão fica no registro de auditoria. Nada é gravado na pasta nem no SharePoint. A verificação lê apenas o nome, o tamanho e a data dos arquivos; um arquivo só é copiado para o GLPI quando alguém clica em \"Importar o arquivo e renovar\"."
+
+msgid "Copies the new file into the GLPI documents, attaches it to this item, then renews the validity."
+msgstr "Copia o novo arquivo para os documentos do GLPI, anexa-o a este item e renova a validade."
+
+msgid "Date of the file"
+msgstr "Data do arquivo"
+
+msgid "Each perimeter has its own frequency and responsible person."
+msgstr "Cada perímetro tem sua própria frequência e pessoa responsável."
+
+msgid "Evidence renewal proposed"
+msgstr "Renovação de evidência proposta"
+
+msgid "File imported and attached to the item. Validity renewed until %s."
+msgstr "Arquivo importado e anexado ao item. Validade renovada até %s."
+
+msgid "Import the file and renew"
+msgstr "Importar o arquivo e renovar"
+
+msgid "Last generation failed"
+msgstr "A última geração falhou"
+
+msgid "Last imported file:"
+msgstr "Último arquivo importado:"
+
+msgid "Microsoft reports that this file contains malware: it was not imported."
+msgstr "A Microsoft informa que este arquivo contém malware: ele não foi importado."
+
+msgid "New file"
+msgstr "Novo arquivo"
+
+msgid "Open the item, then the \"Evidence validities\" tab: import the file, renew the validity or ignore the file. Nothing changes until you choose."
+msgstr "Abra o item e depois a aba \"Validades de evidências\": importe o arquivo, renove a validade ou ignore o arquivo. Nada muda até você escolher."
+
+msgid "Perimeter removed from the scheduled generation. Its packs are kept."
+msgstr "Perímetro removido da geração agendada. Seus dossiês são mantidos."
+
+msgid "Proposed validity date"
+msgstr "Data de validade proposta"
+
+msgid "Remove this perimeter"
+msgstr "Remover este perímetro"
+
+msgid "Schedule a perimeter"
+msgstr "Agendar um perímetro"
+
+msgid "Schedule another perimeter"
+msgstr "Agendar outro perímetro"
+
+msgid "Scheduled evidence pack ready"
+msgstr "Dossiê de evidências agendado pronto"
+
+msgid "Stop the scheduled generation for this perimeter? The packs already generated are kept."
+msgstr "Interromper a geração agendada para este perímetro? Os dossiês já gerados são mantidos."
+
+msgid "The evidence pack is ready. It is not attached to this message: download it from GLPI, with your own rights."
+msgstr "O dossiê de evidências está pronto. Ele não está anexado a esta mensagem: baixe-o no GLPI, com seus próprios direitos."
+
+msgid "The file exceeds the maximum size of the watched sources or of the GLPI documents: it was not imported."
+msgstr "O arquivo excede o tamanho máximo das fontes monitoradas ou dos documentos do GLPI: ele não foi importado."
+
+msgid "The pack stays in GLPI and is never attached to a message. If it cannot be generated, the responsible person and the person who set up the schedule are notified. To be notified when it is ready too, enable the \"Scheduled evidence pack ready\" notification in Setup > Notifications."
+msgstr "O dossiê fica no GLPI e nunca é anexado a uma mensagem. Se não puder ser gerado, a pessoa responsável e quem configurou o agendamento são avisadas. Para ser avisado também quando estiver pronto, ative a notificação \"Dossiê de evidências agendado pronto\" em Configurar > Notificações."
+
+msgid "The proposed file has changed or is no longer in the watched source. Click \"Check now\", then try again."
+msgstr "O arquivo proposto mudou ou não está mais na fonte monitorada. Clique em \"Verificar agora\" e tente de novo."
+
+msgid "This folder has too many files to be read to the end, the newest one could be missed. Choose a sub-folder with fewer files."
+msgstr "Esta pasta tem arquivos demais para ser lida até o fim, e o mais recente poderia passar despercebido. Escolha uma subpasta com menos arquivos."
+
+msgid "This perimeter already has a scheduled generation: change the existing one."
+msgstr "Este perímetro já tem uma geração agendada: altere a existente."
+
+msgid "To warn the renewal owner by email, enable the \"Evidence renewal proposed\" notification in Setup > Notifications. It is disabled at first."
+msgstr "Para avisar por e-mail a pessoa responsável pela renovação, ative a notificação \"Renovação de evidência proposta\" em Configurar > Notificações. Ela vem desativada."

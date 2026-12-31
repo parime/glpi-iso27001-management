@@ -8,9 +8,6 @@ msgid_plural "%d packs kept"
 msgstr[0] "%d Paket aufbewahrt"
 msgstr[1] "%d Pakete aufbewahrt"
 
-msgid "A generation is already scheduled for an entity you do not have access to. Only a person with access to it can change this setting."
-msgstr "Für eine Einheit, auf die Sie keinen Zugriff haben, ist bereits eine Erstellung geplant. Nur eine Person mit Zugriff darauf kann diese Einstellung ändern."
-
 msgid "Audit report delivered to management"
 msgstr "Auditbericht an die Leitung übergeben"
 
@@ -153,9 +150,6 @@ msgstr "Die Erstellung wird täglich erneut versucht, bis sie gelingt. Bereits a
 
 msgid "The last scheduled generation failed (%s)"
 msgstr "Die letzte geplante Erstellung ist fehlgeschlagen (%s)"
-
-msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
-msgstr "Das Paket bleibt in GLPI und wird an niemanden gesendet. Kann es nicht erstellt werden, werden die verantwortliche Person und die Person, die die Planung eingerichtet hat, benachrichtigt."
 
 msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
 msgstr "Die Pakete werden unter GRC & Compliance > Audits und Nachweise > Nachweispaket heruntergeladen."

@@ -10,9 +10,6 @@ msgstr[0] "%d pakiet przechowywany"
 msgstr[1] "%d pakiety przechowywane"
 msgstr[2] "%d pakietów przechowywanych"
 
-msgid "A generation is already scheduled for an entity you do not have access to. Only a person with access to it can change this setting."
-msgstr "Generowanie jest już zaplanowane dla jednostki, do której nie masz dostępu. Tylko osoba mająca do niej dostęp może zmienić to ustawienie."
-
 msgid "Audit report delivered to management"
 msgstr "Raport z audytu przekazany kierownictwu"
 
@@ -156,9 +153,6 @@ msgstr "Generowanie jest ponawiane codziennie, aż się powiedzie. Pakiety już 
 
 msgid "The last scheduled generation failed (%s)"
 msgstr "Ostatnie zaplanowane generowanie nie powiodło się (%s)"
-
-msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
-msgstr "Pakiet pozostaje w GLPI i nie jest do nikogo wysyłany. Jeśli nie można go wygenerować, powiadamiane są osoba odpowiedzialna i osoba, która ustawiła harmonogram."
 
 msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
 msgstr "Pakiety pobiera się w GRC i zgodność > Audyty i dowody > Pakiet dowodów."

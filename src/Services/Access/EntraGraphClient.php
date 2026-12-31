@@ -363,6 +363,8 @@ final class EntraGraphClient implements MfaDirectoryReader
             }
         }, $maxPages, $headers);
 
+        unset($read['refused_link']);
+
         return ['items' => $items] + $read;
     }
 
@@ -371,11 +373,12 @@ final class EntraGraphClient implements MfaDirectoryReader
      * de plusieurs milliers de fichiers). Les pages se suivent jusqu'à l'absence de @odata.nextLink (« To read
      * all results, you must continue to call Microsoft Graph with the @odata.nextLink property […] until the
      * @odata.nextLink property is no longer returned », https://learn.microsoft.com/en-us/graph/paging) ;
-     * complete = false si la limite de pages est atteinte avant.
+     * complete = false si la limite de pages est atteinte avant ; refused_link = true si la page suivante,
+     * annoncée hors de la ressource interrogée, n'a pas été lue.
      *
      * @param Closure(list<array<string, mixed>>): void $onPage
      * @param array<string, string> $headers
-     * @return array{pages: int, complete: bool, error: string}
+     * @return array{pages: int, complete: bool, error: string, refused_link: bool}
      */
     public function eachPage(
         string $url,
@@ -383,7 +386,7 @@ final class EntraGraphClient implements MfaDirectoryReader
         int $maxPages = self::MAX_PAGES,
         array $headers = []
     ): array {
-        $out = ['pages' => 0, 'complete' => false, 'error' => ''];
+        $out = ['pages' => 0, 'complete' => false, 'error' => '', 'refused_link' => false];
         $ready = $this->ready($url);
         if ($ready !== '') {
             return ['error' => $ready] + $out;
@@ -406,9 +409,7 @@ final class EntraGraphClient implements MfaDirectoryReader
             $link = $page['@odata.nextLink'] ?? null;
             // Page suivante : seulement sur la ressource interrogée, jamais vers un autre hôte.
             $next = is_string($link) && str_starts_with($link, $this->base) ? $link : null;
-            if ($next === null && is_string($link) && $link !== '') {
-                return $out;
-            }
+            $out['refused_link'] = $next === null && is_string($link) && $link !== '';
         }
         $out['complete'] = true;
 

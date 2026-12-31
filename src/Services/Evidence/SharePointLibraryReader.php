@@ -111,7 +111,7 @@ final class SharePointLibraryReader
             },
             $maxPages
         );
-        if ($children['error'] !== '' || !$children['complete']) {
+        if ($children['error'] !== '' || !$children['complete'] || $children['refused_link']) {
             return ['error' => $children['error'] ?: EntraGraphClient::ERROR_TOO_LARGE] + $out;
         }
 

@@ -388,7 +388,7 @@ class EvidenceSource extends CommonDBTM
     {
         $failed = static fn (string $error): array => ['valid_until' => null, 'documents_id' => 0, 'error' => $error];
         $source = new self();
-        if (!$evidence->can($evidence->getID(), UPDATE) || !Document::canCreate()) {
+        if (!$evidence->can($evidence->getID(), UPDATE) || !self::canImport()) {
             return $failed('rights');
         }
         if (
@@ -419,6 +419,12 @@ class EvidenceSource extends CommonDBTM
         $source->update(['id' => $source->getID(), 'documents_id_imported' => $documentsId]);
 
         return ['valid_until' => self::accept($evidence, $documentsId), 'documents_id' => $documentsId, 'error' => ''];
+    }
+
+    /** Document::canCreate() accepte aussi qui peut seulement suivre ses tickets : trop large ici. */
+    private static function canImport(): bool
+    {
+        return Session::haveRight(Document::$rightname, CREATE);
     }
 
     /**
@@ -584,7 +590,7 @@ class EvidenceSource extends CommonDBTM
             )),
             'max_validity'     => Rules::MAX_VALIDITY_DAYS,
             'auto_enabled'     => Settings::isEnabled(),
-            'can_import'       => Document::canCreate(),
+            'can_import'       => self::canImport(),
             'config_url'       => Settings::canEdit()
                 ? ConfigTabs::anchorUrl(EvidenceSourceBlock::ANCHOR) : '',
             'action'           => self::formUrl(),

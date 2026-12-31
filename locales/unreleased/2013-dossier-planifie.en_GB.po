@@ -8,9 +8,6 @@ msgid_plural "%d packs kept"
 msgstr[0] "%d pack kept"
 msgstr[1] "%d packs kept"
 
-msgid "A generation is already scheduled for an entity you do not have access to. Only a person with access to it can change this setting."
-msgstr "A generation is already scheduled for an entity you do not have access to. Only a person with access to it can change this setting."
-
 msgid "Audit report delivered to management"
 msgstr "Audit report delivered to management"
 
@@ -153,9 +150,6 @@ msgstr "The generation is tried again every day until it succeeds. The packs alr
 
 msgid "The last scheduled generation failed (%s)"
 msgstr "The last scheduled generation failed (%s)"
-
-msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
-msgstr "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
 
 msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
 msgstr "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."

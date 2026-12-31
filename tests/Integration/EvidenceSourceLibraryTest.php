@@ -245,7 +245,7 @@ final class EvidenceSourceLibraryTest extends GrcmanagerIntegrationTestCase
         ];
         $download = 'https://phpu1513.sharepoint.com/_layouts/15/download.aspx?tempauth=x';
         $calls = [];
-        $client = static fn (): EntraGraphClient => new EntraGraphClient(
+        $graph = new EntraGraphClient(
             '11111111-2222-3333-4444-555555555555',
             'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
             'fictitious-secret',
@@ -266,7 +266,9 @@ final class EvidenceSourceLibraryTest extends GrcmanagerIntegrationTestCase
                 ];
             }
         );
+        $client = static fn (): EntraGraphClient => $graph;
         $this->assertTrue(EvidenceSource::checkSource($sourceId, $client));
+        $this->assertNotSame([], $calls);
         $this->assertNotContains($download, array_column($calls, 1), 'rien n\'est téléchargé sans clic');
 
         $import = EvidenceSource::import($evidence, $client);
