@@ -6,7 +6,7 @@
 2. Dans la liste des catégories, choisissez par exemple **Politique**, puis **Filtrer** : la page ne montre et ne
    compte plus que les blocages de cette catégorie. **Retirer le filtre** revient à toutes les
    catégories.
-3. Cliquez sur **Exporter (CSV)** : le fichier contient les blocages affichés, avec le même filtre
+3. Cliquez sur **Export CSV** : le fichier contient les blocages affichés, avec le même filtre
    et le même tri. Il s'ouvre dans un tableur.
 
 La page signale aussi :

@@ -5,7 +5,7 @@
 1. Open **Blocked controls** in the tab bar of the Compliance section.
 2. In the list of categories, choose for example **Policy**, then **Filter**: the page shows and counts only the
    blockers of this category. **Remove the filter** goes back to all categories.
-3. Click **Export (CSV)**: the file contains the blockers shown, with the same filter and the same
+3. Click **Export CSV**: the file contains the blockers shown, with the same filter and the same
    sort order. It opens in a spreadsheet.
 
 The page also reports:
