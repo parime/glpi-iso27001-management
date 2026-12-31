@@ -3,11 +3,13 @@
 # matrice d'acces et le test XSS ne tournaient que sur GLPI 11.
 #
 # Usage : security-e2e.sh matrix|matrix-limited|matrix-admin|xss|xss-data|js|edit|old-urls|a11y|purge [url GLPI]
-#   matrix : matrice de controle d'acces (profils limites a une entite, puis super-admin), soit les deux
-#            moities suivantes a la suite ; la CI les lance dans deux jobs, chacun sur sa propre instance
+#   matrix : matrice de controle d'acces (profils limites a une entite, puis super-admin). La CI la lance
+#            en deux moities, dans deux jobs, chacun sur sa propre instance :
 #   matrix-limited : gestionnaire de l'entite A, puis profils sans droit, lecteur et general, en
 #            parallele (sessions separees), entre deux comptages des lignes de chaque table
-#   matrix-admin   : super-admin
+#   matrix-admin   : gestionnaire de l'entite A, puis super-admin. Le gestionnaire passe dans les deux
+#            moities : des controles des autres profils portent sur ce qu'il a ecrit (reponse du canal
+#            d'alerte, lue sans jamais son nom), et seraient sans objet sans lui.
 #   xss    : charge piegee dans chaque champ texte libre, aucune page ne la restitue sans echappement
 #   xss-data : donnees piegees seulement (avant js, a11y et old-urls, sur l'instance du navigateur)
 #   js     : erreurs JavaScript et boites de dialogue dans Chromium (tests/security/js-errors.py), dans
@@ -93,7 +95,8 @@ matrix_data() {
   # La deuxieme execution recree les liens du portail fournisseur : ce sont eux qui sont valides.
   ids=$ids_again
 }
-matrix_limited() {
+# Gestionnaire de l'entite A, seul profil limite qui ecrit, et effets de ses enregistrements en base.
+matrix_manager() {
   matrix limited iso-gestionnaire 'Secrev#2026' "$ids"
   links=$(setup risk-links "$(jq -r .risk <<< "$ids")")
   jq -e --arg b "Computer:$(jq -r .computer_B <<< "$ids")" 'index($b) != null' <<< "$links" > /dev/null \
@@ -108,6 +111,8 @@ matrix_limited() {
     'index($b) != null and index($a) != null' <<< "$plinks" > /dev/null \
     || { echo "::error::enregistrer le traitement a modifie un lien vers un actif invisible pour l'utilisateur : $plinks"; exit 1; }
   echo "OK  liens du traitement conserves ($plinks)"
+}
+matrix_read_only() {
   # Issue #1472 : aucune tache planifiee ne tourne pendant le passage des profils sans droit ou en
   # lecture. Le conteneur GLPI les lance de lui-meme : l'alerte « competencegaps » ou la photo
   # mensuelle de maturite, ecrites par une tache, etaient imputees au profil en cours. Les taches
@@ -145,9 +150,9 @@ matrix_limited() {
 matrix_admin() { matrix admin glpi glpi "$ids"; }
 
 case $STEP in
-  matrix) matrix_data; matrix_limited; matrix_admin ;;
-  matrix-limited) matrix_data; matrix_limited ;;
-  matrix-admin) matrix_data; matrix_admin ;;
+  matrix) matrix_data; matrix_manager; matrix_read_only; matrix_admin ;;
+  matrix-limited) matrix_data; matrix_manager; matrix_read_only ;;
+  matrix-admin) matrix_data; matrix_manager; matrix_admin ;;
   xss)
     ids=$(slim "$(setup)")
     xss=$(setup xss "$ids")

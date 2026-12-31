@@ -6,11 +6,12 @@ instances GLPI jetables :
 | Job (GLPI 11 et 12) | Étapes de `security-e2e.sh`, dans l'ordre |
 |---|---|
 | matrice d'accès, profils limités | `matrix-limited` : gestionnaire, puis sans droit, lecteur et général en parallèle, entre deux comptages |
-| matrice d'accès du super-admin, édition, XSS, purge | `matrix-admin edit xss purge` |
+| matrice d'accès du super-admin, édition, XSS, purge | `matrix-admin edit xss purge` ; `matrix-admin` : gestionnaire, puis super-admin |
 | navigateur | `xss-data js a11y old-urls` ; trois navigateurs en parallèle, chacun sur sa tranche de pages (`BROWSER_SHARDS`) |
 
-Chaque job crée son propre jeu de données : une étape ne doit compter que sur celles de son job. En particulier,
-le passage du super-admin (`admin`) ne voit rien de ce que les autres profils ont écrit. Les jobs
+Chaque job crée son propre jeu de données : une étape ne doit compter que sur celles de son job. Le
+gestionnaire (`limited`) passe donc avant les autres profils dans les deux moitiés de la matrice : ils contrôlent
+aussi ce qu'il a écrit. Les jobs
 « Installation reelle sur GLPI (Docker) » et « Installation reelle sur GLPI 12 (Docker) », exigés par la protection
 des branches, font le bilan : ils échouent si un job de leur version échoue, est annulé ou ne tourne pas.
 
