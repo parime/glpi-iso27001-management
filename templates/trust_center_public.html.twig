@@ -44,7 +44,7 @@
                <div class="card mb-2">
                   <div class="card-body">
                      <h3 class="h4 mb-1">{{ entry.name }}
-                        {% if entry.restricted %}<span class="badge bg-orange-subtle text-orange-emphasis ms-1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Under NDA', 'grcmanager') }}</span>{% endif %}
+                        {% if entry.restricted %}<span class="badge text-wrap text-start bg-orange-subtle text-orange-emphasis ms-1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Under NDA', 'grcmanager') }}</span>{% endif %}
                      </h3>
                      {% if kind == 'certificate' %}
                         <div class="small text-secondary">
@@ -85,7 +85,7 @@
             <p class="text-secondary">{{ __('These elements are reserved. Ask your contact in the organisation for a personal access link.', 'grcmanager') }}</p>
             <ul class="list-unstyled">
                {% for entry in reserved %}
-                  <li class="mb-1"><span class="badge bg-orange-subtle text-orange-emphasis me-2"><i class="ti {{ kind_icons[entry.kind] }} me-1" aria-hidden="true"></i>{{ kinds[entry.kind] }}</span>{{ entry.name }}</li>
+                  <li class="mb-1"><span class="badge text-wrap text-start bg-orange-subtle text-orange-emphasis me-2"><i class="ti {{ kind_icons[entry.kind] }} me-1" aria-hidden="true"></i>{{ kinds[entry.kind] }}</span>{{ entry.name }}</li>
                {% endfor %}
             </ul>
          </section>

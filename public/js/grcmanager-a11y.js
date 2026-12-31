@@ -403,7 +403,7 @@
     };
 
     // Infobulles : l'attribut title reste (lu par les lecteurs d'écran) ; le texte s'affiche au focus.
-    const tipSelector = 'span[title], small[title], code[title], div.badge[title], [data-bs-original-title]:is(span, small, code)';
+    const tipSelector = 'span[title], small[title], code[title], th[title], td[title], div.badge[title], [data-bs-original-title]:is(span, small, code, th, td)';
     const tipText = function (node) {
         return (node.getAttribute('title') || node.getAttribute('data-bs-original-title') || '').replace(/\s+/g, ' ').trim();
     };

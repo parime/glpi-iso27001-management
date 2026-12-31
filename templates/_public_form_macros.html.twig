@@ -33,7 +33,7 @@
 {# Résumé des erreurs ; anchors : champ => identifiant dans la page. #}
 {% macro error_summary(id, errors, field_errors, anchors, note) %}
    {% if errors is not empty %}
-      <div class="alert alert-danger" id="{{ id }}" role="alert">
+      <div class="alert alert-danger d-block" id="{{ id }}" role="alert">
          <h2 class="h4 alert-title"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Nothing was sent yet', 'grcmanager') }}</h2>
          <ul class="mb-0">
             {% for error in errors %}
@@ -41,7 +41,7 @@
                {% for key, message in field_errors %}
                   {% if message == error or error ends with message %}{% set anchor = anchors[key] ?? anchor %}{% endif %}
                {% endfor %}
-               <li>{% if anchor %}<a class="alert-link text-decoration-underline" href="#{{ anchor }}">{{ error }}</a>{% else %}{{ error }}{% endif %}</li>
+               <li>{% if anchor %}<a class="text-danger-emphasis fw-bold text-decoration-underline d-inline-block py-1" href="#{{ anchor }}">{{ error }}</a>{% else %}{{ error }}{% endif %}</li>
             {% endfor %}
          </ul>
          {% if note %}<div class="small mt-1">{{ note }}</div>{% endif %}

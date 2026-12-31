@@ -31,7 +31,7 @@
 <main class="container py-4" style="max-width: 960px;" id="grc-whistleblowing">
    <h1 class="h2 mb-3"><i class="ti ti-speakerphone me-2" aria-hidden="true"></i>{{ __('Anonymous alert channel', 'grcmanager') }}</h1>
    {% if state == 'form' %}
-      <div class="alert alert-info" id="grc-wb-help">
+      <div class="alert alert-info d-block" id="grc-wb-help">
          <h2 class="h4 alert-title"><i class="ti ti-help-circle me-1" aria-hidden="true"></i>{{ __('What is this page for?', 'grcmanager') }}</h2>
          <div>{{ __('You can report here, without an account and without giving your name, a breach you witnessed: information security, fraud, corruption, harassment, personal data, safety... Your report is read only by the people in charge of handling them.', 'grcmanager') }}</div>
          {% if intro %}<div class="mt-2">{{ intro|nl2br }}</div>{% endif %}
@@ -103,7 +103,7 @@
          </div>
       </div>
    {% elseif state == 'sent' %}
-      <div class="alert alert-success" id="grc-wb-sent" role="status">
+      <div class="alert alert-success d-block" id="grc-wb-sent" role="status">
          <h2 class="h4 alert-title"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Thank you: your report was sent.', 'grcmanager') }}</h2>
          <div>{{ __('An acknowledgement of receipt is due within 7 days, and feedback on the follow-up within 3 months. Come back to this page with your code to read them.', 'grcmanager') }}</div>
       </div>
@@ -139,7 +139,7 @@
             <div class="card-body py-2">
                <div class="small text-muted mb-1">
                   <i class="ti {{ message.from_reporter ? 'ti-user-question' : 'ti-users' }} me-1" aria-hidden="true"></i>{{ message.author }} - {{ message.date }}
-                  {% if message.is_feedback %}<span class="badge bg-success-subtle text-success-emphasis ms-1"><i class="ti ti-flag-check me-1" aria-hidden="true"></i>{{ __('Feedback on the follow-up', 'grcmanager') }}</span>{% endif %}
+                  {% if message.is_feedback %}<span class="badge text-wrap text-start bg-success-subtle text-success-emphasis ms-1"><i class="ti ti-flag-check me-1" aria-hidden="true"></i>{{ __('Feedback on the follow-up', 'grcmanager') }}</span>{% endif %}
                </div>
                <div>{{ message.content|nl2br }}</div>
             </div>

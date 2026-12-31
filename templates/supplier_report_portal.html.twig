@@ -31,12 +31,12 @@
 <main class="container py-4" style="max-width: 860px;" id="grc-supplier-report-portal">
    <h1 class="h2 mb-3"><i class="ti ti-speakerphone me-2" aria-hidden="true"></i>{{ __('Report a risk or an incident', 'grcmanager') }}</h1>
    {% if state == 'form' %}
-      <div class="alert alert-info">
+      <div class="alert alert-info d-block">
          <h2 class="h4 alert-title"><i class="ti ti-help-circle me-1" aria-hidden="true"></i>{{ __('What is this page for?', 'grcmanager') }}</h2>
          <div>{{ __('Your customer gave you this personal link so that you can tell them about a security risk or incident that could affect them: a vulnerability in your product, an outage, a data leak, a compromised account... Describe what you know; the security officer of your customer reads each report and gets back to you if needed.', 'grcmanager') }}</div>
          <div class="mt-2 small">
-            <span class="badge bg-blue-subtle text-blue-emphasis me-1"><i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('Link valid until %s', 'grcmanager')|format(date_expiration) }}</span>
-            <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Sendings left: %d', 'grcmanager')|format(remaining) }}</span>
+            <span class="badge text-wrap text-start bg-blue-subtle text-blue-emphasis me-1"><i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('Link valid until %s', 'grcmanager')|format(date_expiration) }}</span>
+            <span class="badge text-wrap text-start bg-blue-subtle text-blue-emphasis"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Sendings left: %d', 'grcmanager')|format(remaining) }}</span>
          </div>
       </div>
       {{ form.error_summary('grc-report-errors', errors, field_errors, {kind: 'grc-report-kind-risk', name: 'grc-report-name', description: 'grc-report-description', contact: 'grc-report-contact'}) }}
