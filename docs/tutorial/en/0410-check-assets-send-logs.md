@@ -27,3 +27,7 @@ need the plugin right and the native right to read computers.
 6. On controls A.8.15, A.8.16 and A.8.17, the "Logging coverage" box shows the rate, the critical
    assets without logging, the platforms whose retention is not enough and the date of the
    computation. Risk indicators offer the source "Critical assets without logging (%)".
+7. With the Docker Inventory plugin (0.34.0 or later) and a Falco connection, the form of control
+   A.8.16 also shows, in **Docker inventory evidence**, the recent runtime alerts of your containers,
+   by priority, and the last reading of each connection. Look at that date first: without a recent and
+   successful reading, the absence of alerts proves nothing.
