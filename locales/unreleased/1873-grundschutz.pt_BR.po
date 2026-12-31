@@ -263,3 +263,9 @@ msgid "And %d other gap."
 msgid_plural "And %d other gaps."
 msgstr[0] "E mais %d lacuna."
 msgstr[1] "E mais %d lacunas."
+
+#, php-format
+msgid "%d requirement updated."
+msgid_plural "%d requirements updated."
+msgstr[0] "%d requisito atualizado."
+msgstr[1] "%d requisitos atualizados."

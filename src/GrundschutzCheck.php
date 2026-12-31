@@ -244,7 +244,7 @@ final class GrundschutzCheck extends CommonGLPI
             $filters += $isBulk ? [] : ['gs_requirement' => (int) $ids[0]];
         } else {
             Session::addMessageAfterRedirect(htmlescape(sprintf(
-                __('%d requirements updated.', 'grcmanager'),
+                _n('%d requirement updated.', '%d requirements updated.', $result['saved'], 'grcmanager'),
                 $result['saved']
             )));
         }
@@ -356,7 +356,10 @@ final class GrundschutzCheck extends CommonGLPI
             'modules'       => array_values(array_unique(array_filter(array_column($applicable, 'module')))),
             'obligations'   => array_map(
                 static fn (array $info): string => $info['label'],
-                GrundschutzObject::obligations()
+                array_intersect_key(
+                    GrundschutzObject::obligations(),
+                    array_flip(array_column($applicable, 'obligation'))
+                )
             ),
             'states'        => self::stateLabels(),
             'statuses'      => array_map(

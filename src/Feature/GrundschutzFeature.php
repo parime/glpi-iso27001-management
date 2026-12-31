@@ -53,8 +53,8 @@ final class GrundschutzFeature implements MenuPagesProvider, PageHelpProvider, D
             ),
             'expected'  => __(
                 'Create one object for the whole organisation (requirements without category), then one for each '
-                    . 'group of similar items. On its Verification tab, give each requirement a status, an owner, a due '
-                    . 'date and the evidence. The Risk analysis tab links the gaps to the risk register.',
+                    . 'group of similar items. On its Verification tab, give each requirement a status, an owner, a '
+                    . 'due date and the evidence. The Risk analysis tab links the gaps to the risk register.',
                 'grcmanager'
             ),
             'reference' => 'BSI IT-Grundschutz (Grundschutz++), BSI-Standard 200-2, BSI-Standard 200-3',

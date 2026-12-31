@@ -33,6 +33,9 @@
       'required': true,
       'add_field_html': hints.hint(__('One item, or a group of similar items, e.g. "Payroll application" or "Office workstations".', 'grcmanager')),
    }) }}
+   {{ fields.dropdownArrayField('security_level', item.fields['security_level'], levels, __('Security level', 'grcmanager'), {
+      'add_field_html': hints.hint(__('High: the requirements of the high level are added, and the risks of the object must be looked at.', 'grcmanager')),
+   }) }}
    {% if owner_hidden %}
       {{ fields.htmlField('', __('Item not visible', 'grcmanager')|e, __('Owner', 'grcmanager')) }}
    {% else %}
@@ -41,9 +44,6 @@
          'entity': item.fields['entities_id'],
       }) }}
    {% endif %}
-   {{ fields.dropdownArrayField('security_level', item.fields['security_level'], levels, __('Security level', 'grcmanager'), {
-      'add_field_html': hints.hint(__('High: the requirements of the high level are added, and the risks of the object must be looked at.', 'grcmanager')),
-   }) }}
    {{ fields.textareaField('comment', item.fields['comment'], __('Description', 'grcmanager'), {'full_width': true}) }}
 
    {{ fields.smallTitle(__('Requirements to apply', 'grcmanager'), 'ti ti-list-check') }}

@@ -82,10 +82,11 @@ final class GrundschutzRules
      * @param array<int, array<string, mixed>> $requirements exigences applicables
      * @param array<int, array<string, mixed>> $checks vérifications, par exigence
      * @return array{counts: array<string, int>, total: int, applicable: int, assessed: int, proven: int,
-     *     rate: int|null, must_gaps: int, late: int}
+     *     rate: int|null, gaps: int, must_gaps: int, late: int}
      */
     public static function summary(array $requirements, array $checks, string $today): array
     {
+        $gaps = 0;
         $mustGaps = 0;
         $late = 0;
         $counted = [];
@@ -93,8 +94,10 @@ final class GrundschutzRules
             $check = $checks[$id] ?? [];
             $state = self::states($check, $today);
             $late += (int) in_array(self::STATE_LATE, $state, true);
-            $mustGaps += (int) (($requirement['obligation'] ?? '') === Properties::MUST
-                && in_array(self::STATE_GAP, $state, true));
+            if (in_array(self::STATE_GAP, $state, true)) {
+                $gaps++;
+                $mustGaps += (int) (($requirement['obligation'] ?? '') === Properties::MUST);
+            }
             if (($requirement['obligation'] ?? '') !== Properties::MAY || !in_array(self::STATE_TO_DO, $state, true)) {
                 $counted[] = 'r' . $id;
             }
@@ -104,7 +107,7 @@ final class GrundschutzRules
             $rows['r' . $id] = $check;
         }
 
-        return Assessment::summary($counted, $rows) + ['must_gaps' => $mustGaps, 'late' => $late];
+        return Assessment::summary($counted, $rows) + ['gaps' => $gaps, 'must_gaps' => $mustGaps, 'late' => $late];
     }
 
     /**

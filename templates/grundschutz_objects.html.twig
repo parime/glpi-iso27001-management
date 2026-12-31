@@ -85,10 +85,11 @@
                   <a class="small text-decoration-underline" href="{{ row.check_url }}" aria-label="{{ __('Open the check of %s', 'grcmanager')|format(row.name) }}">{{ __('Open the check', 'grcmanager') }}</a></td>
                 <td>
                   {% if row.summary.must_gaps > 0 %}<span class="badge bg-red-subtle text-red-emphasis me-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Mandatory not met: %d', 'grcmanager')|format(row.summary.must_gaps) }}</span>{% endif %}
+                  {% if row.summary.gaps > row.summary.must_gaps %}<span class="badge bg-yellow-subtle text-yellow-emphasis me-1">{{ __('Gaps: %d', 'grcmanager')|format(row.summary.gaps) }}</span>{% endif %}
                   {% if row.summary.late > 0 %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-clock-exclamation me-1" aria-hidden="true"></i>{{ __('Overdue: %d', 'grcmanager')|format(row.summary.late) }}</span>{% endif %}
-                  {% if row.summary.must_gaps == 0 and row.summary.late == 0 %}-{% endif %}
+                  {% if row.summary.gaps == 0 %}-{% endif %}
                 </td>
-                <td>{% if row.has_items %}<i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Attached', 'grcmanager') }}{% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}</td>
+                <td>{% if row.has_items %}<i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Attached', 'grcmanager') }}{% else %}-{% endif %}</td>
                 <td>{{ row.owner ?: '-' }}</td>
               </tr>
             {% endfor %}

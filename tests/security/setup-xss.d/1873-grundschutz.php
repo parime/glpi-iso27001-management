@@ -13,6 +13,8 @@ $grundschutzRequirement = $insert('customrequirements', [
     'title' => $canary, 'description' => $canary, 'module' => $canary, 'obligation' => 'must',
     'security_level' => 'high', 'target_categories' => json_encode([$canary]),
 ]);
+// Catalogue inséré directement en base : relu avant d'être activé.
+\GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog::reset();
 \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled('custom_' . $grundschutzXss, true);
 $out['grundschutz_xss'] = $insert('grundschutzobjects', [
     'entities_id' => (int) $ids['a'], 'plugin_grcmanager_customframeworks_id' => $grundschutzXss,

@@ -14,5 +14,5 @@
  #}
 {# Issue #1873 : catalogue du BSI importé, sa source et sa licence. Variables : framework, licence_url, library. #}
 <div class="small text-muted"><i class="ti ti-license me-1" aria-hidden="true"></i>{{ framework.name }}{% if framework.version %}, {{ __('version %s', 'grcmanager')|format(framework.version) }}{% endif %}.
-  {{ __('Source and licence:', 'grcmanager') }} {{ framework.copyright ?: library }}
-  (<a class="text-decoration-underline" href="{{ licence_url }}" target="_blank" rel="noopener noreferrer">{{ __('licence text', 'grcmanager') }}</a>)</div>
+  {% if framework.copyright %}{{ __('Source and licence:', 'grcmanager') }} {{ framework.copyright }}{% if framework.copyright == library %}
+  (<a class="text-decoration-underline" href="{{ licence_url }}" target="_blank" rel="noopener noreferrer">{{ __('licence text', 'grcmanager') }}</a>){% endif %}{% elseif framework.source %}{{ __('%1$s: %2$s', 'grcmanager')|format(__('Source', 'grcmanager'), framework.source) }}{% endif %}</div>
