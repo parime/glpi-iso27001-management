@@ -57,7 +57,7 @@
       </div>
       <div class="col-12">
         <label class="form-label" for="grc-mfa-google-key">{{ __('JSON key of the service account', 'grcmanager') }}</label>
-        <textarea class="form-control font-monospace" id="grc-mfa-google-key" name="mfa_google_key" rows="3" autocomplete="off" spellcheck="false" placeholder="{{ gw.has_key ? __('Key saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}></textarea>
+        <textarea class="form-control font-monospace" id="grc-mfa-google-key" name="mfa_google_key" data-grcmanager-no-draft rows="3" autocomplete="off" spellcheck="false" placeholder="{{ gw.has_key ? __('Key saved (leave empty to keep it)', 'grcmanager') : '' }}" {{ disabled }}></textarea>
       </div>
       <div class="col-12 form-hint">
         {% if gw.has_key %}<span class="badge bg-success-subtle text-success-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Key saved', 'grcmanager') }}</span> {{ __('Service account: %s', 'grcmanager')|format(gw.service_account) }}{% endif %}
