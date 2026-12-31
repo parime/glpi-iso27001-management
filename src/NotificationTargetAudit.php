@@ -102,7 +102,8 @@ class NotificationTargetAudit extends NotificationTarget
         $this->data['##auditdeadline.daysleft##'] = (string) (int) ($options['days'] ?? 0);
         $this->data['##auditdeadline.count##'] = (string) (int) ($options['count'] ?? 0);
         $this->data['##auditdeadline.advice##'] = __(
-            'Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically.',
+            'Complete the findings, send the document to the certification body, then record the sending date. '
+                . 'Nothing is changed automatically.',
             'grcmanager'
         );
         $this->data['##auditdeadline.url##'] = $base

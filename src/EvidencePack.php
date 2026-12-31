@@ -434,7 +434,10 @@ class EvidencePack extends CommonGLPI
         $table = RestrictedDocument::TABLE;
         foreach (
             $DB->request([
-                'SELECT'     => array_merge(self::documentColumns(), ["$table.itemtype", "$table.items_id AS source_id"]),
+                'SELECT'     => array_merge(
+                    self::documentColumns(),
+                    ["$table.itemtype", "$table.items_id AS source_id"]
+                ),
                 'FROM'       => $table,
                 'INNER JOIN' => [
                     'glpi_documents' => ['FKEY' => [$table => 'documents_id', 'glpi_documents' => 'id']],
