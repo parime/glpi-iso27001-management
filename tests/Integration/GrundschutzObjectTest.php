@@ -60,6 +60,11 @@ final class GrundschutzObjectTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactive_entity'] = 0;
         $this->site = $this->createTestEntity(0, 'PHPUnit GS site');
         $this->other = $this->createTestEntity(0, 'PHPUnit GS other');
+        // Un catalogue déjà activé dans la base d'essai fausserait les comptes.
+        FrameworkConfig::save(array_values(array_filter(
+            $this->frameworks,
+            static fn (string $key): bool => !CustomFrameworkCatalog::isCustomKey($key)
+        )));
         $this->framework = $this->import(0, self::rows());
         FrameworkConfig::setEnabled(CustomFrameworkCatalog::key($this->framework), true);
         $this->limitTo([$this->site]);
