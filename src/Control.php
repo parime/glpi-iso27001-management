@@ -1650,8 +1650,8 @@ class Control extends ControlBase
             ? \GlpiPlugin\Grcmanager\Services\Control\SentinelOneEvidenceProvider::fetchCoverage()
             : null;
 
-        // Docker Inventory #10 : preuves du plugin Inventaire Docker (A.5.9, A.8.8, A.8.9, A.8.32), lues
-        // par son API ; ligne absente si le plugin n'est pas exploitable.
+        // Docker Inventory #10 : preuves du plugin Inventaire Docker (A.5.9, A.5.32, A.8.8, A.8.9,
+        // A.8.16, A.8.32), lues par son API ; ligne absente si le plugin n'est pas exploitable.
         $docker = DockerInventoryEvidence::isRelevantControl($code)
             ? DockerInventoryEvidenceProvider::fetchForControl($code)
             : null;

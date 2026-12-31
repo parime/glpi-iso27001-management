@@ -35,6 +35,9 @@ final class DockerInventoryEvidenceProvider
         DockerInventoryEvidence::SECTION_VULNERABILITIES => 'vulnerabilities',
         DockerInventoryEvidence::SECTION_CONFIGURATION   => 'configuration',
         DockerInventoryEvidence::SECTION_CHANGES         => 'versionChanges',
+        // Issue #2000 : Evidence::imageLicenses() et runtimeAlerts(), absentes des versions anciennes.
+        DockerInventoryEvidence::SECTION_LICENSES        => 'imageLicenses',
+        DockerInventoryEvidence::SECTION_RUNTIME         => 'runtimeAlerts',
     ];
 
     /** Lignes demandées à l'API : de la marge pour celles écartées par la revérification des entités. */

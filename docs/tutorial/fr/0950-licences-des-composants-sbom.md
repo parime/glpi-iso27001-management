@@ -32,3 +32,9 @@ droit de modifier la rubrique Sécurité du parc pour rattacher une dérogation.
 Règles de lecture : avec `A AND B`, les deux licences s'appliquent et la règle la plus stricte
 l'emporte ; avec `A OR B`, vous pouvez choisir, la règle la plus favorable l'emporte. Tout est
 calculé dans GLPI, rien n'est envoyé à l'extérieur.
+
+Avec le plugin Inventaire Docker (0.34.0 ou plus récent), le champ **Preuves de l'inventaire Docker** de
+la même mesure ajoute les licences des images déployées : part des services dont le SBOM est connu,
+services avec une licence surveillée ou inconnue, et leur liste. Un service sans SBOM n'est pas compté
+comme conforme. La liste des licences à surveiller se règle dans Inventaire Docker ; elle est distincte
+des règles de licence de GRC.
