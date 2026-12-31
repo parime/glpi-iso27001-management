@@ -418,8 +418,11 @@ class SupplierReport extends CommonGLPI
         $collected = Rules::collect($post);
         if ($collected['errors'] !== []) {
             $errors = array_map([self::class, 'errorMessage'], $collected['errors']);
+            // Issue #663 : chaque message relié à son champ (champ => message).
+            $fields = array_combine(array_map([Rules::class, 'errorField'], $collected['errors']), $errors);
 
-            return ['status' => 422, 'data' => self::portalData($link, $token, $collected['values'], $errors)];
+            return ['status' => 422, 'data' => self::portalData($link, $token, $collected['values'], $errors)
+                + ['field_errors' => $fields]];
         }
         if (self::submit($link, $collected['values']) <= 0) {
             return ['status' => 410, 'data' => ['state' => 'closed']];

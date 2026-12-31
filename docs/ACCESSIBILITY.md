@@ -56,6 +56,14 @@ Corrections : nom de la fiche dans l'en-tête, titres des onglets (h2 sous le ti
 frise des phases d'un incident, lien du bandeau d'échéance, dépliants « Comment est-ce calculé ? »,
 onglet « Normes ». Les défauts restants viennent du cœur de GLPI (voir plus bas).
 
+Nouvelle passe avec le jeu de données des tests de sécurité, plus complet, en thème clair : 221 couples
+(fiche, onglet), dont 184 sans violation détectée. Les défauts relevés étaient surtout des titres qui sautent un
+niveau et des cibles de moins de 24 px : ils sont corrigés par le script et la feuille de style communs.
+Remesurés sur un échantillon de fiches et de pages, ils ne se produisent plus.
+
+**Compte limité** (gestionnaire d'une seule entité, thème clair) : 242 pages, dont 213 sans violation détectée. Il
+restait des titres qui sautent un niveau, corrigés de la même façon, et les défauts du cœur de GLPI listés plus bas.
+
 ### Corrections suivantes
 
 Ces corrections datent d'après les mesures ci-dessus, qui n'ont pas été refaites sur toutes les pages :
@@ -76,21 +84,45 @@ parcours clés et vérifie, dans le contenu du plugin : focus visible, nom acces
 piège au clavier, bouton d'action principal atteint. Ce contrôle automatique ne remplace pas
 l'essai avec un lecteur d'écran.
 
+### Écrans étroits, erreurs de saisie et infobulles
+
+`tests/security/a11y-reflow.py` mesure ce que les deux autres contrôles ne voient pas. Sur les
+268 pages qui s'ouvrent sans paramètre (GLPI 12.0.2, super-administrateur, jeu de données des tests
+de sécurité, décembre 2026), le premier passage relevait 147 défauts. Après corrections, il en
+restait 11 ; les dix pages concernées ou proches ont été corrigées puis mesurées à nouveau, sans défaut :
+
+- **largeur de 320 px** : 53 pages défilaient dans les deux sens. Les lignes de boutons et de filtres passent
+  maintenant à la ligne et les tableaux défilent dans leur cadre. À 720 px (zoom de 200 % sur un écran de
+  1440 px), aucune page ne débordait ;
+- **cadres qui défilent** : ils s'atteignent au clavier et portent un nom ;
+- **erreurs de saisie** : un champ refusé par le navigateur porte `aria-invalid` et un message écrit dessous,
+  relié par `aria-describedby`, retiré dès que la valeur convient ;
+- **textes d'aide** : 448 des 521 aides relevées sont reliées à leur champ, contre 7 avant. Les autres concernent
+  plusieurs champs ou une liste : rien n'est deviné ;
+- **infobulles** : l'explication d'un badge ou d'un en-tête s'affiche aussi au clavier et se ferme avec Échap.
+  Une même explication répétée dans la page n'ajoute qu'un seul arrêt à la touche Tab ;
+- **graphiques** : textes et axes suivent la palette de GLPI, le dessin suit la largeur de l'écran, et la courbe
+  de la simulation des pertes a un tableau de ses valeurs.
+
+### Pages publiques
+
+Le canal de signalement anonyme, le questionnaire fournisseur, le signalement par un fournisseur et la page de
+confiance s'ouvrent sans compte et sans script. Mesurés avec axe-core (toutes les règles ci-dessous), y
+compris après un envoi refusé : aucun défaut, et aucun défilement horizontal à 320 px. Après un refus, le titre de la page commence par
+« Erreur », le premier champ en cause reçoit le focus, son message lui est relié et le résumé renvoie à
+chaque champ. Dans le questionnaire, chaque groupe de champs porte le texte de sa question.
+
 ## Défauts connus
 
 ### Dans le plugin
 
-Les deux derniers points sont les couples (page, règle) qui restent dans
+Le dernier point correspond aux couples (page, règle) qui restent dans
 `tests/security/a11y-baseline.json` :
 
-- **Informations données par une infobulle** : certains badges portent leur explication dans une
-  infobulle, qu'on n'atteint qu'à la souris. Le badge lui-même a toujours un texte.
-- **Compléments posés par script** : sans JavaScript, la portée des en-têtes de tableau et le nom de
-  quelques icônes manquent.
-- **Ordre des titres sous GLPI 11** : l'en-tête des formulaires génériques (h3) et les titres de
-  leurs sections viennent du cœur de GLPI 11. Sont concernés les formulaires des registres RGPD,
-  des modèles de messages de crise, des scénarios, des procédures de remédiation, des campagnes de
-  maturité, ainsi que les listes des événements de conformité et des règles de couverture.
+- **Erreurs signalées par le serveur** dans les écrans de GLPI (pas les pages publiques) : elles s'affichent dans
+  une notification de GLPI, sans lien avec le champ en cause.
+- **Compléments posés par script** : sans JavaScript, la portée des en-têtes de tableau, le nom de
+  quelques icônes, le lien des aides, le niveau annoncé des titres et l'affichage des infobulles au clavier manquent.
 - **Taille des cibles** (WCAG 2.5.8) : cases à cocher des actions de masse (20 px) dans les
   listes des exigences du SMSI, des mesures, des actions de traitement et de l'exposition aux
   fuites. Ces cases sont dessinées par le cœur de GLPI.
@@ -102,8 +134,9 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
 `tests/security/a11y-check.py`) ou les admet dans la référence :
 
 - champ de date créé par `fields.dateField` (champ visible `*_input` de flatpickr) sans libellé
-  associé, sur les fiches de politique et d'audit ;
-- titres de section des formulaires génériques (`card-subtitle fs-4`) qui sautent un niveau ;
+  associé : nommé par le plugin sur ses propres pages ;
+- titres de section des formulaires génériques (`card-subtitle fs-4`) qui sautent un niveau : corrigé par
+  le plugin (`aria-level`) sur ses propres pages ;
 - formulaire de ticket utilisé par les incidents de sécurité : éditeur TinyMCE dans une iframe
   sans titre, champ d'ajout de fichier sans libellé, attribut `aria-controls` invalide sur
   l'accordéon, deux régions portant le même nom ;
@@ -132,10 +165,8 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
   consigné dans l'issue.
 - **États des boutons** (survol, appui, focus) : les scripts ci-dessous mesurent les pages au repos,
   pointeur hors de la page. Un test unitaire contrôle les couleurs choisies par le plugin.
-- **Fiches sans exemple dans le jeu de test** : la passe des fiches existantes n'a couvert que les
-  formulaires dont la liste contenait au moins une fiche.
-- **Compte limité** : la passe complète de décembre 2026 a utilisé le compte super-administrateur.
-  Le compte limité a été audité en novembre 2026.
+- **Fiches sans exemple dans le jeu de test** : 125 formulaires n'avaient aucune fiche à ouvrir depuis leur liste. Une
+  partie ne s'ouvre que depuis l'onglet d'une autre fiche.
 - **Documents produits par le plugin** (rapports PDF, présentations, exports CSV) : non évalués.
 
 ## Méthode
@@ -153,6 +184,8 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
     par page et par règle ;
   - `tests/security/a11y-check.py` : contrôle et cliquet en intégration continue, avec
     `tests/security/a11y-palette.php` pour le thème sombre.
+  - `tests/security/a11y-reflow.py` : largeur de 320 px, zoom de 200 %, cadres défilants, erreurs et aides
+    reliées aux champs, à la demande.
 - **Environnements** : GLPI 12.0 pour l'audit complet ; GLPI 11.0 et 12.0 en intégration continue,
   avec le jeu de données des tests de sécurité.
 

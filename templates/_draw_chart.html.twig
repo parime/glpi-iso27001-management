@@ -1,0 +1,21 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #663 : à inclure dans le script d'un graphique, après sa fonction « draw ». GrcManagerA11y charge
+   echarts puis dessine ; ce script commun arrive après le contenu de la page, d'où l'attente. #}
+if (window.GrcManagerA11y) {
+   window.GrcManagerA11y.drawChart(draw);
+} else {
+   document.addEventListener('DOMContentLoaded', function () { window.GrcManagerA11y.drawChart(draw); });
+}

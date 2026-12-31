@@ -32,7 +32,7 @@
          const expected = line(data.expected_label, data.expected, '#206bc4', 'dashed');
          expected.markArea = {silent: true, itemStyle: {color: 'rgba(102, 115, 130, 0.12)'},
             data: [[{name: data.baseline_label, xAxis: 0}, {xAxis: data.baseline_months - 1}]]};
-         window.echarts.init(node).setOption({
+         window.GrcManagerA11y.chart(node).setOption({
             grid: {left: 80, right: 30, top: 30, bottom: 60},
             legend: {bottom: 0},
             tooltip: {trigger: 'axis'},
@@ -41,13 +41,6 @@
             series: [line(data.measured_label, data.measured, '#d9480f', 'solid'), expected]
          });
       };
-      if (typeof window.echarts === 'undefined') {
-         const script = document.createElement('script');
-         script.src = '{{ config('root_doc') }}/lib/echarts.min.js';
-         script.onload = draw;
-         document.head.appendChild(script);
-      } else {
-         draw();
-      }
+      {{ include('@grcmanager/_draw_chart.html.twig', {}, with_context = false) }}
    })();
 </script>
