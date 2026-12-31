@@ -1,6 +1,18 @@
 # Tests de sécurité de bout en bout
 
-Lancés par la CI (job d'installation réelle) dans une instance GLPI jetable :
+Lancés par la CI (`ci.yml`, trois jobs par version de GLPI) par `.github/scripts/security-e2e.sh`, dans des
+instances GLPI jetables :
+
+| Job (GLPI 11 et 12) | Étapes de `security-e2e.sh`, dans l'ordre |
+|---|---|
+| matrice d'accès, profils limités | `matrix-limited` : gestionnaire, puis sans droit, lecteur et général en parallèle, entre deux comptages |
+| matrice d'accès du super-admin, édition, XSS, purge | `matrix-admin edit xss purge` |
+| navigateur | `xss-data js a11y old-urls` ; trois navigateurs en parallèle, chacun sur sa tranche de pages (`BROWSER_SHARDS`) |
+
+Chaque job crée son propre jeu de données : une étape ne doit compter que sur celles de son job. Les jobs
+« Installation reelle sur GLPI (Docker) » et « Installation reelle sur GLPI 12 (Docker) », exigés par la protection
+des branches, font le bilan : ils échouent si un job de leur version échoue, est annulé ou ne tourne pas.
+
 
 | Script | Rôle |
 |---|---|
@@ -29,7 +41,7 @@ seul (menus, onglets, sous-pages, `front/*.php`, fiches) et signale les codes 40
 tort, les pages blanches, les erreurs PHP et JavaScript, le fil d'Ariane absent ou différent du
 menu, et les écrans qu'aucun menu n'atteint. Une nouvelle page est parcourue sans rien modifier.
 
-Les anciennes adresses sont vérifiées par `old-urls.py` (job d'installation réelle de `ci.yml`,
+Les anciennes adresses sont vérifiées par `old-urls.py` (job « navigateur » de `ci.yml`,
 GLPI 11 et 12). Une page déplacée ajoute sa ligne à `old-urls.txt` ; une ancre de la
 configuration déplacée n'a rien à ajouter (le script lit la carte `data-anchors` de la page).
 
