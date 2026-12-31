@@ -93,9 +93,15 @@ final class ParkMachineRankingBatchTest extends GrcmanagerIntegrationTestCase
         self::insert(ProductAlias::getTable(), [
             'alias' => "PHPU Viewer $p", 'plugin_grcmanager_canonicalproducts_id' => $canonicalId,
         ]);
-        $software = self::insert('glpi_softwares', ['name' => "PHPU Viewer $p", 'entities_id' => 0, 'is_recursive' => 1]);
+        $software = self::insert(
+            'glpi_softwares',
+            ['name' => "PHPU Viewer $p", 'entities_id' => 0, 'is_recursive' => 1]
+        );
         foreach (['1.0', '2.0'] as $v => $version) {
-            $this->versions[] = self::insert('glpi_softwareversions', ['name' => $version, 'softwares_id' => $software]);
+            $this->versions[] = self::insert(
+                'glpi_softwareversions',
+                ['name' => $version, 'softwares_id' => $software]
+            );
             for ($c = 0; $c < 4; $c++) {
                 // La CVE 0 est commune à tous les produits.
                 $cve = $c === 0 ? 'CVE-2099-770000' : "CVE-2099-77$p$v$c" . '0';
@@ -187,7 +193,8 @@ final class ParkMachineRankingBatchTest extends GrcmanagerIntegrationTestCase
                 $restricted[$id][$cve] = $platforms;
             }
             $cves[$id][$cve] = [
-                'cvss' => $row['cvss_score'] !== null ? (float) $row['cvss_score'] : null, 'is_kev' => false, 'epss' => null,
+                'cvss' => $row['cvss_score'] !== null ? (float) $row['cvss_score'] : null, 'is_kev' => false,
+                'epss' => null,
             ];
         }
         $known = OperatingSystemInventory::platformsOf(array_map(
@@ -239,7 +246,9 @@ final class ParkMachineRankingBatchTest extends GrcmanagerIntegrationTestCase
             $this->assertEquals($expected, $this->ranking());
         }
         $_SESSION = $session;
-        $hidden = array_values(array_filter($this->computers, static fn (int $i): bool => $i % 3 === 2, ARRAY_FILTER_USE_KEY));
+        $hidden = array_values(
+            array_filter($this->computers, static fn (int $i): bool => $i % 3 === 2, ARRAY_FILTER_USE_KEY)
+        );
         $this->assertSame([], array_intersect($hidden, array_keys($this->ranking())), 'Entité cachée.');
 
         // Sans le droit de lire les ordinateurs : aucun.

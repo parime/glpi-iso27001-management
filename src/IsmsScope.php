@@ -288,7 +288,7 @@ class IsmsScope extends CommonDBTM
             return null;
         }
         $linked ??= new LinkedItems();
-        $object = is_a($itemtype, CommonDBTM::class, true) ? $linked->get($itemtype, $itemsId) : null;
+        $object = $linked->get($itemtype, $itemsId);
         if ($object === null) {
             return null;
         }
@@ -399,7 +399,7 @@ class IsmsScope extends CommonDBTM
         // Issue 2042 : objets du périmètre lus par type.
         $linked = new LinkedItems();
         foreach (array_unique(array_column($rows, 'itemtype')) as $itemtype) {
-            if (in_array($itemtype, Rules::ITEMTYPES, true) && is_a($itemtype, CommonDBTM::class, true)) {
+            if (in_array($itemtype, Rules::ITEMTYPES, true)) {
                 $linked->load($itemtype, array_column(array_filter(
                     $rows,
                     static fn (array $row): bool => $row['itemtype'] === $itemtype

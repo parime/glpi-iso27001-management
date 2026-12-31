@@ -515,11 +515,13 @@ class GapStockReport extends CommonGLPI
             __('Age (days)', 'grcmanager'), __('Days overdue', 'grcmanager'),
             __('Effectiveness verified', 'grcmanager'),
         ]];
-        foreach (self::rows($filters, $today) as $row) {
+        $rows = self::rows($filters, $today);
+        $linked = (new LinkedItems())->load(User::class, array_column($rows, 'users_id'));
+        foreach ($rows as $row) {
             if ($row['closed'] !== null && $row['closed'] < $periodStart) {
                 continue;
             }
-            $row = self::decorate($row, $today);
+            $row = self::decorate($row, $today, $linked);
             $end = $row['closed'] ?? $today;
             $lines[] = Csv::neutralizeRow([
                 (string) $row['kind_label'], (string) $row['id'], (string) $row['title'],

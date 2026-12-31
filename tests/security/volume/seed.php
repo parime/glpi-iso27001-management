@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager as Grc;
+use GlpiPlugin\Grcmanager\Tests\Security\Volume\VolumeSeed;
 
 require dirname(__DIR__, 5) . '/vendor/autoload.php';
 
@@ -25,88 +26,7 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 ini_set('memory_limit', '1G');
-
-/**
- * Lignes insérées par lots ; les plages d'identifiants créées sont gardées dans la configuration, pour
- * que la purge ne retire que ce que le script a créé, même après un arrêt brutal.
- */
-final class VolumeSeed
-{
-    private const CONTEXT = 'grcmanager_volume_seed';
-    private const BATCH = 500;
-
-    /** @var list<array{string, int, int}> */
-    private array $ranges = [];
-
-    public function __construct(public readonly string $now)
-    {
-        $saved = Config::getConfigurationValues(self::CONTEXT)['ranges'] ?? '[]';
-        $this->ranges = json_decode((string) $saved, true) ?: [];
-    }
-
-    public static function own(string $table): string
-    {
-        return str_starts_with($table, 'glpi_') ? $table : 'glpi_plugin_grcmanager_' . $table;
-    }
-
-    /**
-     * @param list<array<string, mixed>> $rows toutes avec les mêmes colonnes
-     * @return list<int> identifiants, dans l'ordre
-     */
-    public function insert(string $table, array $rows): array
-    {
-        global $DB;
-
-        $table = self::own($table);
-        if ($rows === []) {
-            return [];
-        }
-        $dates = array_filter(
-            ['date_creation' => $this->now, 'date_mod' => $this->now],
-            static fn (string $field): bool => $DB->fieldExists($table, $field),
-            ARRAY_FILTER_USE_KEY
-        );
-        $first = 1 + (int) ($DB->request(['SELECT' => ['MAX' => 'id AS last'], 'FROM' => $table])->current()['last'] ?? 0);
-        $this->remember($table, $first, $first + count($rows) - 1);
-        $ids = [];
-        foreach (array_chunk($rows, self::BATCH) as $batch) {
-            $values = [];
-            foreach ($batch as $row) {
-                $id = $first + count($ids);
-                $ids[] = $id;
-                $row = ['id' => $id] + $row + $dates;
-                $values[] = '(' . implode(',', array_map(
-                    static fn ($value): string => $value === null ? 'NULL' : (string) $DB->quoteValue($value),
-                    $row
-                )) . ')';
-            }
-            $columns = implode(',', array_map($DB->quoteName(...), array_keys($row)));
-            $DB->doQuery('INSERT INTO ' . $DB->quoteName($table) . " ($columns) VALUES " . implode(',', $values));
-        }
-        printf("%-60s %7d\n", $table, count($rows));
-
-        return $ids;
-    }
-
-    private function remember(string $table, int $from, int $to): void
-    {
-        $this->ranges[] = [$table, $from, $to];
-        Config::setConfigurationValues(self::CONTEXT, ['ranges' => json_encode($this->ranges)]);
-    }
-
-    public function purge(): void
-    {
-        global $DB;
-
-        foreach (array_reverse($this->ranges) as [$table, $from, $to]) {
-            if ($DB->tableExists($table)) {
-                $DB->delete($table, [['id' => ['>=', $from]], ['id' => ['<=', $to]]]);
-            }
-        }
-        $this->ranges = [];
-        Config::deleteConfigurationValues(self::CONTEXT, ['ranges']);
-    }
-}
+require __DIR__ . '/VolumeSeed.php';
 
 global $DB, $GLPI_CACHE;
 
@@ -146,7 +66,11 @@ for ($i = 1; $i <= 5; $i++) {
     }
     $sites = array_merge($sites, $seed->insert('glpi_entities', $rows));
 }
-$DB->update('glpi_entities', ['sons_cache' => null, 'ancestors_cache' => null], [new \Glpi\DBAL\QueryExpression('true')]);
+$DB->update(
+    'glpi_entities',
+    ['sons_cache' => null, 'ancestors_cache' => null],
+    [new \Glpi\DBAL\QueryExpression('true')]
+);
 $entities = array_merge(array_values($subsidiaries), $sites);
 $entityOf = static fn (int $i): int => $entities[$i % count($entities)];
 
@@ -181,7 +105,9 @@ foreach ($rights as $right => $value) {
 $seed->insert('glpi_profilerights', $rows);
 $password = Auth::getPasswordHash(getenv('GRC_VOLUME_PASSWORD') ?: 'volume');
 $accounts = [];
-foreach (['volume-admin' => [4, 0], 'volume-filiale' => [$profile, $subsidiaries[1]]] as $login => [$profileId, $entity]) {
+foreach (
+    ['volume-admin' => [4, 0], 'volume-filiale' => [$profile, $subsidiaries[1]]] as $login => [$profileId, $entity]
+) {
     $accounts[] = $account = $seed->insert('glpi_users', [[
         'name' => $login, 'password' => $password, 'password_last_update' => $now, 'is_active' => 1,
         'authtype' => Auth::DB_GLPI, 'entities_id' => $entity, 'profiles_id' => $profileId, 'language' => 'fr_FR',
@@ -250,7 +176,9 @@ foreach ($computers as $i => $computer) {
     for ($j = 0; $j < 20; $j++) {
         $rows[] = [
             'items_id' => $computer, 'itemtype' => 'Computer', 'entities_id' => $entityOf($i),
-            'softwareversions_id' => $versions[(5 * (($i * 7 + $j * 13) % count($softwares)) + $j % 5) % count($versions)],
+            'softwareversions_id' => $versions[
+                (5 * (($i * 7 + $j * 13) % count($softwares)) + $j % 5) % count($versions)
+            ],
         ];
     }
 }
@@ -297,7 +225,9 @@ foreach ($products as $i => $product) {
         $remediations[] = [
             'plugin_grcmanager_canonicalproducts_id' => $product, 'cve_id' => $cves[$i * $perProduct + $j],
             'date_first_seen' => $seen, 'date_start' => $seen, 'date_last_seen' => date('Y-m-d'),
-            'date_fixed' => $j % 3 === 0 ? date('Y-m-d') : null, 'level' => $pick(['critical', 'high', 'medium', 'low']),
+            'date_fixed' => $j % 3 === 0 ? date('Y-m-d') : null, 'level' => $pick(
+                ['critical', 'high', 'medium', 'low']
+            ),
             'date_level' => $seen,
         ];
     }
@@ -310,7 +240,9 @@ foreach ($computers as $i => $computer) {
     for ($j = 0; $j < 4; $j++) {
         $score = mt_rand(20, 100) / 10;
         $rows[] = [
-            'entities_id' => $entityOf($i), 'computers_id' => $computer, 'cve_id' => $cves[($i * 4 + $j * 7) % count($cves)],
+            'entities_id' => $entityOf($i), 'computers_id' => $computer, 'cve_id' => $cves[
+                ($i * 4 + $j * 7) % count($cves)
+            ],
             'sources' => 'defender', 'applications' => '["Volume logiciel"]', 'score' => $score,
             'level' => $score >= 9 ? 'critical' : ($score >= 7 ? 'high' : ($score >= 4 ? 'medium' : 'low')),
             'is_critical' => (int) ($score >= 9), 'date_first_seen' => $day(-200, -1), 'date_start' => $day(-200, -1),
@@ -384,7 +316,8 @@ $reviews = [];
 foreach ($risks as $i => $risk) {
     $entity = $i % 25 === 0 ? 0 : $entityOf($i);
     $items[] = [
-        'plugin_grcmanager_risks_id' => $risk, 'itemtype' => 'Computer', 'items_id' => $computers[$i % count($computers)],
+        'plugin_grcmanager_risks_id' => $risk, 'itemtype' => 'Computer',
+        'items_id' => $computers[$i % count($computers)],
     ];
     if ($i % 5 === 0) {
         $items[] = [
@@ -402,7 +335,8 @@ foreach ($risks as $i => $risk) {
             'status' => $pick(['planned', 'in_progress', 'done']), 'cost' => mt_rand(100, 9000),
         ];
         $reviews[] = [
-            'entities_id' => $entity, 'plugin_grcmanager_risks_id' => $risk, 'date_review' => $day(-400, -1) . ' 10:00:00',
+            'entities_id' => $entity, 'plugin_grcmanager_risks_id' => $risk,
+            'date_review' => $day(-400, -1) . ' 10:00:00',
             'probability' => 'possible', 'impact' => 'medium', 'risk_level' => 'medium', 'computed_score' => 9,
             'status' => 'identified', 'users_id' => $users[$i % count($users)],
         ];
@@ -417,8 +351,11 @@ foreach ($suppliers as $i => $supplier) {
     for ($j = 0; $j < 2; $j++) {
         $rows[] = [
             'entities_id' => $entityOf($i), 'is_recursive' => 0, 'suppliers_id' => $supplier,
-            'title' => "Volume - risque fournisseur $i.$j", 'risk_level' => $pick(['low', 'medium', 'high', 'critical']),
-            'computed_score' => mt_rand(1, 25), 'review_date' => $day(-90, 200), 'users_id' => $users[$i % count($users)],
+            'title' => "Volume - risque fournisseur $i.$j", 'risk_level' => $pick(
+                ['low', 'medium', 'high', 'critical']
+            ),
+            'computed_score' => mt_rand(1, 25), 'review_date' => $day(-90, 200),
+            'users_id' => $users[$i % count($users)],
             'status' => $pick(['identified', 'in_treatment', 'accepted', 'closed']),
         ];
     }
@@ -427,9 +364,12 @@ $supplierRisks = $seed->insert('supplierrisks', $rows);
 $rows = [];
 $certifications = [];
 foreach ($suppliers as $i => $supplier) {
-    $rows[] = ['suppliers_id' => $supplier, 'score' => mt_rand(0, 100), 'tier' => $pick(['critical', 'important', 'standard'])];
+    $rows[] = [
+        'suppliers_id' => $supplier, 'score' => mt_rand(0, 100), 'tier' => $pick(['critical', 'important', 'standard']),
+    ];
     $certifications[] = [
-        'entities_id' => $entityOf($i), 'suppliers_id' => $supplier, 'type' => 'iso27001', 'name' => 'Certificat fictif',
+        'entities_id' => $entityOf($i), 'suppliers_id' => $supplier, 'type' => 'iso27001',
+        'name' => 'Certificat fictif',
         'issue_date' => $day(-900, -300), 'valid_until' => $day(-100, 700),
     ];
 }
@@ -460,7 +400,9 @@ $incidentCves = [];
 foreach ($incidents as $i => $incident) {
     $key = ['plugin_grcmanager_securityincidents_id' => $incident];
     $actors[] = $key + ['users_id' => $users[$i % count($users)], 'type' => CommonITILActor::REQUESTER];
-    $actors[] = $key + ['users_id' => $i % 30 === 0 ? $accounts[1] : $users[$i % count($users)], 'type' => CommonITILActor::ASSIGN];
+    $actors[] = $key + [
+        'users_id' => $i % 30 === 0 ? $accounts[1] : $users[$i % count($users)], 'type' => CommonITILActor::ASSIGN,
+    ];
     $items[] = $key + ['itemtype' => 'Computer', 'items_id' => $computers[$i % count($computers)]];
     for ($j = 0; $j < 3; $j++) {
         $tasks[] = $key + [
@@ -479,7 +421,8 @@ $seed->insert('securityincidentcves', $incidentCves);
 $rows = [];
 for ($i = 0; $i < $n(200); $i++) {
     $rows[] = [
-        'title' => sprintf('Volume - audit %03d', $i), 'entities_id' => $entityOf($i), 'planned_date' => $day(-700, 200),
+        'title' => sprintf('Volume - audit %03d', $i), 'entities_id' => $entityOf($i),
+        'planned_date' => $day(-700, 200),
         'status' => $pick(['planned', 'in_progress', 'completed']), 'users_id' => $users[$i % count($users)],
     ];
 }
@@ -489,7 +432,8 @@ foreach ($audits as $i => $audit) {
     for ($j = 0; $j < 10; $j++) {
         $rows[] = [
             'plugin_grcmanager_audits_id' => $audit, 'ref_type' => 'control', 'rank' => $j,
-            'code' => $catalogue[($i * 10 + $j) % count($catalogue)]['code'], 'result' => $pick(['compliant', 'nc_minor']),
+            'code' => $catalogue[($i * 10 + $j) % count($catalogue)]['code'],
+            'result' => $pick(['compliant', 'nc_minor']),
         ];
     }
 }
@@ -512,7 +456,8 @@ foreach ($controls as $i => $control) {
     for ($j = 1; $j <= 4; $j++) {
         $tests[] = [
             'plugin_grcmanager_controls_id' => $control, 'test_date' => $day(-300 * $j, -300 * $j + 250),
-            'result' => $pick(['effective', 'effective', 'partial', 'ineffective']), 'users_id' => $users[$i % count($users)],
+            'result' => $pick(['effective', 'effective', 'partial', 'ineffective']),
+            'users_id' => $users[$i % count($users)],
         ];
     }
     if ($i % 2 === 0) {
@@ -533,7 +478,8 @@ for ($i = 0; $i < $n(1000); $i++) {
         'title' => sprintf('Volume - politique %04d', $i), 'code' => sprintf('VOL-%04d', $i), 'version' => '1.0',
         'category' => $i % 3 === 0 ? 'operating_procedure' : 'policy', 'status' => $i % 4 === 0 ? 'draft' : 'approved',
         'approval_date' => $i % 4 === 0 ? null : $day(-500, -10), 'next_review_date' => $day(-60, 400),
-        'users_id' => $users[$i % count($users)], 'entities_id' => $i % 10 === 0 ? 0 : $entityOf($i), 'is_recursive' => 1,
+        'users_id' => $users[$i % count($users)], 'entities_id' => $i % 10 === 0 ? 0 : $entityOf($i),
+        'is_recursive' => 1,
         'confidentiality' => $i % 30 === 0 ? 'restricted' : 'internal',
     ];
 }
@@ -556,7 +502,8 @@ foreach ($policies as $i => $policy) {
     // Une politique sur cinq rattachée à une norme, dont une que le compte de filiale n'a pas forcément.
     if ($i % 5 === 0) {
         $standards[] = [
-            'itemtype' => Grc\Policy::class, 'items_id' => $policy, 'standard' => $i % 10 === 0 ? 'iso9001' : 'iso27001',
+            'itemtype' => Grc\Policy::class, 'items_id' => $policy,
+            'standard' => $i % 10 === 0 ? 'iso9001' : 'iso27001',
         ];
     }
 }
@@ -573,7 +520,11 @@ foreach ($campaigns as $i => $campaign) {
         'plugin_grcmanager_policies_id' => $campaignPolicies[$i], 'itemtype' => 'Entity',
         'items_id' => $everyone ? 0 : $entityOf($i), 'is_recursive' => (int) $everyone,
     ];
-    for ($index = $everyone ? 0 : $i % count($entities); $index < count($users); $index += $everyone ? 1 : count($entities)) {
+    for (
+        $index = $everyone ? 0 : $i % count($entities);
+        $index < count($users);
+        $index += $everyone ? 1 : count($entities)
+    ) {
         $rows[] = [
             'plugin_grcmanager_policycampaigns_id' => $campaign, 'users_id' => $users[$index],
             'entities_id' => $entityOf($index), 'date_acknowledged' => mt_rand(0, 2) === 0 ? null : $now,
@@ -591,7 +542,9 @@ $targets = [
     [Grc\Control::class, $controls], [Grc\Policy::class, $policies], [Grc\Risk::class, $risks],
     ['PluginGrcmanagerSecurityIncident', $incidents], ['Supplier', $suppliers],
 ];
-$next = 1 + (int) ($DB->request(['SELECT' => ['MAX' => 'id AS last'], 'FROM' => 'glpi_documents'])->current()['last'] ?? 0);
+$next = 1 + (int) (
+    $DB->request(['SELECT' => ['MAX' => 'id AS last'], 'FROM' => 'glpi_documents'])->current()['last'] ?? 0
+);
 for ($i = 0; $i < $n(5000); $i++) {
     $entity = $i % 10 === 0 ? 0 : $entityOf($i);
     $documents[] = [
@@ -622,11 +575,18 @@ for ($i = 0; $i < $n(500); $i++) {
         'title' => "Volume - obligation $i", 'review_date' => $day(-90, 300),
         'compliance_status' => $pick(['compliant', 'partial', 'non_compliant', 'not_assessed']),
     ];
-    $objectives[] = $common + ['title' => "Volume - objectif $i", 'target_date' => $day(-90, 300), 'status' => 'in_progress'];
-    $processing[] = $common + ['name' => "Volume - traitement $i", 'status' => 'active', 'last_review_date' => $day(-500, -1)];
-    $processes[] = $common + ['name' => "Volume - processus $i", 'rto_hours' => 8, 'rpo_hours' => 4, 'bia_date' => $day(-500, -1)];
+    $objectives[] = $common + [
+        'title' => "Volume - objectif $i", 'target_date' => $day(-90, 300), 'status' => 'in_progress',
+    ];
+    $processing[] = $common + [
+        'name' => "Volume - traitement $i", 'status' => 'active', 'last_review_date' => $day(-500, -1),
+    ];
+    $processes[] = $common + [
+        'name' => "Volume - processus $i", 'rto_hours' => 8, 'rpo_hours' => 4, 'bia_date' => $day(-500, -1),
+    ];
     $context[] = $common + [
-        'name' => "Volume - partie intéressée $i", 'kind' => $i % 2 === 0 ? 'party' : 'issue', 'review_date' => $day(-90, 300),
+        'name' => "Volume - partie intéressée $i", 'kind' => $i % 2 === 0 ? 'party' : 'issue',
+        'review_date' => $day(-90, 300),
     ];
 }
 $seed->insert('complianceobligations', $rows);
@@ -655,7 +615,10 @@ $seed->insert('businessprocessrecoveries', $rows);
 $seed->insert('businessprocesses_risks', $links);
 $rows = [];
 for ($i = 0; $i < $n(100); $i++) {
-    $rows[] = ['title' => "Volume - formation $i", 'entities_id' => $i % 5 === 0 ? 0 : $entityOf($i), 'renewal_period_months' => 12];
+    $rows[] = [
+        'title' => "Volume - formation $i", 'entities_id' => $i % 5 === 0 ? 0 : $entityOf($i),
+        'renewal_period_months' => 12,
+    ];
 }
 $trainings = $seed->insert('trainings', $rows);
 $rows = [];
@@ -671,9 +634,13 @@ foreach ($trainings as $i => $training) {
 $seed->insert('trainings_users', $rows);
 
 $GLPI_CACHE->clear();
+// Petit facteur : la dernière fiche quand il y en a moins.
+$at = static fn (array $ids, int $rank): int => $ids[min($rank, count($ids) - 1)];
 echo json_encode([
-    'subsidiary' => $subsidiaries[1], 'control' => $own[$subsidiaries[1]][0], 'risk' => $risks[50], 'incident' => $incidents[50],
-    'policy' => $policies[51], 'supplier' => $suppliers[50], 'audit' => $audits[50], 'computer' => $computers[50],
-    'supplierrisk' => $supplierRisks[100], 'businessprocess' => $processes[50], 'training' => $trainings[50],
-    'campaign' => $campaigns[0], 'software' => $softwares[0],
+    'subsidiary' => $at($subsidiaries, 1), 'control' => $at($own[$at($subsidiaries, 1)], 0), 'risk' => $at($risks, 50),
+    'incident' => $at($incidents, 50),
+    'policy' => $at($policies, 51), 'supplier' => $at($suppliers, 50), 'audit' => $at($audits, 50),
+    'computer' => $at($computers, 50), 'supplierrisk' => $at($supplierRisks, 100),
+    'businessprocess' => $at($processes, 50), 'training' => $at($trainings, 50),
+    'campaign' => $at($campaigns, 0), 'software' => $at($softwares, 0),
 ]), "\n";

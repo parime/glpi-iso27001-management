@@ -879,7 +879,12 @@ class PolicyAcknowledgement extends CommonGLPI
             $progress[$policyId] = [
                 'campaign' => $campaign,
                 'progress' => AcknowledgementRules::progress(
-                    self::expectedLines($campaign, $lines[(int) $campaign['id']] ?? [], $members[$policyId] ?? null, true),
+                    self::expectedLines(
+                        $campaign,
+                        $lines[(int) $campaign['id']] ?? [],
+                        $members[$policyId] ?? null,
+                        true
+                    ),
                     (string) $campaign['due_date'],
                     $today
                 ),

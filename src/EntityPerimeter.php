@@ -93,7 +93,10 @@ final class EntityPerimeter
             && !Session::haveTranslations(Entity::class, 'completename')
         ) {
             self::$allNames[$language] = true;
-            $entities = ['SELECT' => ['id', 'completename'], 'FROM' => 'glpi_entities', 'WHERE' => ['completename' => ['<>', '']]];
+            $entities = [
+                'SELECT' => ['id', 'completename'], 'FROM' => 'glpi_entities',
+                'WHERE' => ['completename' => ['<>', '']],
+            ];
             foreach ($DB->request($entities) as $row) {
                 self::$names[$language . '#' . (int) $row['id']] = (string) $row['completename'];
             }
@@ -213,8 +216,8 @@ final class EntityPerimeter
     }
 
     /**
-     * Lignes que la personne peut lire (ou modifier, selon $right), dans le même ordre : canRow() sur chacune, avec les normes de
-     * tous les éléments lues en une seule requête.
+     * Lignes que la personne peut lire (ou modifier, selon $right), dans le même ordre : canRow() sur chacune, avec
+     * les normes de tous les éléments lues en une seule requête.
      *
      * @param iterable<array<string, mixed>> $rows lignes lues en entier
      * @return list<array<string, mixed>>

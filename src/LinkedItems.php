@@ -130,7 +130,9 @@ final class LinkedItems
      */
     public function can(string $itemtype, int $id, int $right = READ): bool
     {
-        return $id > 0 && ($this->allowed["$itemtype#$id#$right"] ??= (bool) $this->get($itemtype, $id)?->can($id, $right));
+        return $id > 0 && (
+            $this->allowed["$itemtype#$id#$right"] ??= (bool) $this->get($itemtype, $id)?->can($id, $right)
+        );
     }
 
     /**
@@ -160,8 +162,13 @@ final class LinkedItems
      * @param list<string> $order
      * @return array<int, list<array<string, mixed>>>
      */
-    public static function rowsBy(string $table, string $field, iterable $ids, array $where = [], array $order = []): array
-    {
+    public static function rowsBy(
+        string $table,
+        string $field,
+        iterable $ids,
+        array $where = [],
+        array $order = []
+    ): array {
         global $DB;
 
         $values = [];
@@ -201,7 +208,9 @@ final class LinkedItems
      */
     private function dropdownName(string $itemtype, int $id, ?array $row): string
     {
-        if (is_a($itemtype, CommonDropdown::class, true) || in_array($itemtype, [Contact::class, Socket::class], true)) {
+        if (
+            is_a($itemtype, CommonDropdown::class, true) || in_array($itemtype, [Contact::class, Socket::class], true)
+        ) {
             return (string) Dropdown::getDropdownName($itemtype::getTable(), $id);
         }
         $name = (string) ($row[$itemtype::getNameField()] ?? '');

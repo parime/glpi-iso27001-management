@@ -151,7 +151,9 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
         $p = 'glpi_plugin_grcmanager_';
         for ($k = 0; $k < $count; $k++) {
             $i = count($this->ids[Risk::class] ?? []);
-            $entity = ['entities_id' => [0, $this->visible, $this->hidden][$i % 3], 'is_recursive' => intdiv($i, 3) % 2];
+            $entity = [
+                'entities_id' => [0, $this->visible, $this->hidden][$i % 3], 'is_recursive' => intdiv($i, 3) % 2,
+            ];
             $user = $this->users[$i % count($this->users)];
             $past = $this->today('-' . ($i % 20 + 5) . ' days');
             $new = fn (string $itemtype, array $row): int
@@ -244,7 +246,8 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
             }
             foreach ($activityLinks as $link) {
                 self::insert("{$p}processingactivities_items", [
-                    'plugin_grcmanager_processingactivities_id' => $activity, 'itemtype' => $link[0], 'items_id' => $link[1],
+                    'plugin_grcmanager_processingactivities_id' => $activity, 'itemtype' => $link[0],
+                    'items_id' => $link[1],
                 ]);
             }
             $audit = $new(Audit::class, [
@@ -368,7 +371,10 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
             $entities[] = $this->createTestEntity(0, "PHPU entité $i");
         }
         foreach ([...$entities, 99999999] as $id) {
-            $this->assertSame((string) Dropdown::getDropdownName(Entity::getTable(), $id), EntityPerimeter::entityName($id));
+            $this->assertSame(
+                (string) Dropdown::getDropdownName(Entity::getTable(), $id),
+                EntityPerimeter::entityName($id)
+            );
         }
         $this->assertSame([], LinkedItems::rowsBy(Risk::getTable(), 'id', []));
         $this->assertNull($linked->get(Risk::class, 99999999));
@@ -460,7 +466,9 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
                     'SELECT'     => ['c.code'],
                     'FROM'       => 'glpi_plugin_grcmanager_controls_risks AS l',
                     'INNER JOIN' => [
-                        Control::getTable() . ' AS c' => ['FKEY' => ['l' => 'plugin_grcmanager_controls_id', 'c' => 'id']],
+                        Control::getTable() . ' AS c' => [
+                            'FKEY' => ['l' => 'plugin_grcmanager_controls_id', 'c' => 'id'],
+                        ],
                     ],
                     'WHERE'      => [
                         'l.plugin_grcmanager_risks_id' => $id,
@@ -649,7 +657,12 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
                 $events = array_filter(
                     ComplianceEvent::collect($begin, $end, $usersId),
                     static fn (array $event): bool => str_contains(serialize($event), 'PHPU document')
-                        || (!Document::canView() && str_contains(serialize($event), FormPreset::hiddenName(Document::class)))
+                        || (
+                            !Document::canView() && str_contains(
+                                serialize($event),
+                                FormPreset::hiddenName(Document::class)
+                            )
+                        )
                 );
                 $this->assertCount($expected, $events, "$session, $usersId");
                 $shown += count($events);
@@ -789,7 +802,9 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
                 'autre' => [$other, []], 'sans éditeur' => [0, []],
                 'autre, sous licence' => [$other, [['number' => 1]]],
                 'sans éditeur, expirée' => [0, [['number' => 9, 'expire' => '2020-01-01']]],
-                'autre, licence cachée' => [$other, [['number' => 1, 'entities_id' => $this->hidden, 'is_recursive' => 0]]],
+                'autre, licence cachée' => [
+                    $other, [['number' => 1, 'entities_id' => $this->hidden, 'is_recursive' => 0]],
+                ],
             ] as $name => [$manufacturer, $licences]
         ) {
             $ids[$name] = self::insert(\Software::getTable(), [
@@ -804,7 +819,8 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
             }
             foreach ($licences as $licence) {
                 self::insert('glpi_softwarelicenses', $licence + [
-                    'name' => "PHPU licence $name", 'softwares_id' => $ids[$name], 'entities_id' => 0, 'is_recursive' => 1,
+                    'name' => "PHPU licence $name", 'softwares_id' => $ids[$name], 'entities_id' => 0,
+                    'is_recursive' => 1,
                 ]);
             }
         }
@@ -887,7 +903,11 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
             'name' => ['LIKE', 'PHPU dérogation%'], 'NOT' => ['date_notified' => null],
         ]));
 
-        $DB->update(Evidence::getTable(), ['date_notified' => date('Y-m-d H:i:s'), 'tickets_id' => 1], [new \Glpi\DBAL\QueryExpression('1')]);
+        $DB->update(
+            Evidence::getTable(),
+            ['date_notified' => date('Y-m-d H:i:s'), 'tickets_id' => 1],
+            [new \Glpi\DBAL\QueryExpression('1')]
+        );
         $queries = self::queries(function () use (&$second): void {
             $second = Evidence::runReminders($this->today());
         });

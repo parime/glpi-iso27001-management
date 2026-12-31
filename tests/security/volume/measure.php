@@ -23,7 +23,11 @@ if (PHP_SAPI !== 'cli' || !in_array($mode, ['pages', 'crons', 'compare'], true))
 
 if ($mode === 'compare') {
     [$before, $after] = array_map(
-        static fn (string $file): array => array_column(json_decode((string) file_get_contents($file), true), null, 'page'),
+        static fn (string $file): array => array_column(
+            json_decode((string) file_get_contents($file), true),
+            null,
+            'page'
+        ),
         [$argv[2], $argv[3]]
     );
     echo "| Page | Temps (ms) | Requêtes SQL | Mémoire (Mo) |\n|---|---|---|---|\n";
@@ -57,7 +61,10 @@ global $DB, $CFG_GLPI;
 /** @param list<array{page: string, ms: int, queries: int, mb: float|int}> $results */
 $report = static function (array $results, string $file): void {
     usort($results, static fn (array $a, array $b): int => [$b['ms'], $b['queries']] <=> [$a['ms'], $a['queries']]);
-    file_put_contents($file, json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    file_put_contents(
+        $file,
+        json_encode($results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+    );
     $slow = array_filter($results, static fn (array $r): bool => $r['ms'] >= SLOW_MS || $r['queries'] >= MANY_QUERIES);
     foreach ($slow as $row) {
         printf("%6d ms %6d SQL %5d Mo %s %s\n", $row['ms'], $row['queries'], $row['mb'], $row['status'], $row['page']);
@@ -105,7 +112,8 @@ if ($mode === 'crons') {
             }
             $results[] = [
                 'page' => 'cron ' . $row['name'] . $pass, 'ms' => intdiv(hrtime(true) - $start, 1_000_000),
-                'queries' => $questions() - $before - 1, 'mb' => round(memory_get_peak_usage() / 1_048_576), 'status' => $status,
+                'queries' => $questions() - $before - 1, 'mb' => round(memory_get_peak_usage() / 1_048_576),
+                'status' => $status,
             ];
         }
         $DB->rollBack();
@@ -121,7 +129,10 @@ $request = static function (string $path, ?array $post = null, string $probe = '
     $curl = curl_init($base . $path);
     curl_setopt_array($curl, [
         CURLOPT_RETURNTRANSFER => true, CURLOPT_COOKIEFILE => $jar, CURLOPT_COOKIEJAR => $jar, CURLOPT_TIMEOUT => 600,
-        CURLOPT_HTTPHEADER => array_merge(['X-Requested-With: XMLHttpRequest'], $probe === '' ? [] : ["X-Grc-Probe: $probe"]),
+        CURLOPT_HTTPHEADER => array_merge(
+            ['X-Requested-With: XMLHttpRequest'],
+            $probe === '' ? [] : ["X-Grc-Probe: $probe"]
+        ),
     ]);
     if ($post !== null) {
         curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($post));
@@ -146,11 +157,16 @@ $pages = [];
 $plugin = dirname(__DIR__, 3);
 foreach (glob("$plugin/front/*.php") ?: [] as $file) {
     $name = basename($file, '.php');
-    if (!preg_match('/\.(form|public|send|ics|report|pdf|view|dossier|postmortem|stats|import|mine)$/', $name) && $name !== 'mcp') {
+    if (
+        $name !== 'mcp'
+        && !preg_match('/\.(form|public|send|ics|report|pdf|view|dossier|postmortem|stats|import|mine)$/', $name)
+    ) {
         $pages[$name] = "/plugins/grcmanager/front/$name.php";
     }
 }
-foreach (['auditevidencerequest.mine', 'accessreview.mine', 'reportedrisk.mine', 'control.report', 'risk.report'] as $name) {
+foreach (
+    ['auditevidencerequest.mine', 'accessreview.mine', 'reportedrisk.mine', 'control.report', 'risk.report'] as $name
+) {
     $pages[$name] = "/plugins/grcmanager/front/$name.php";
 }
 // Fiches du jeu de données et chacun de leurs onglets, puis onglets du plugin sur les fiches de GLPI.
@@ -188,7 +204,8 @@ foreach (
     }
     foreach (array_keys($item->defineAllTabs()) as $tab) {
         if ($tab !== '-1' && $tab !== 'no_all_tab' && (!$core || str_contains((string) $tab, 'rcmanager'))) {
-            $pages["$short > " . basename(str_replace('\\', '/', (string) $tab))] = '/ajax/common.tabs.php?' . http_build_query([
+            $title = "$short > " . basename(str_replace('\\', '/', (string) $tab));
+            $pages[$title] = '/ajax/common.tabs.php?' . http_build_query([
                 '_target' => $item::getFormURL(), '_itemtype' => $class, '_glpi_tab' => $tab, 'id' => $id,
             ]);
         }
@@ -196,7 +213,8 @@ foreach (
 }
 foreach (array_keys((new Central())->defineAllTabs()) as $tab) {
     if (str_contains((string) $tab, 'rcmanager')) {
-        $pages['Central > ' . basename(str_replace('\\', '/', (string) $tab))] = '/ajax/common.tabs.php?' . http_build_query([
+        $title = 'Central > ' . basename(str_replace('\\', '/', (string) $tab));
+        $pages[$title] = '/ajax/common.tabs.php?' . http_build_query([
             '_target' => '/front/central.php', '_itemtype' => 'Central', '_glpi_tab' => $tab, 'id' => 0,
         ]);
     }
@@ -208,7 +226,11 @@ foreach (plugin_grcmanager_dashboard_cards([]) as $key => $card) {
     ]);
 }
 if (isset($argv[4])) {
-    $pages = array_filter($pages, static fn (string $name): bool => (bool) preg_match("~$argv[4]~", $name), ARRAY_FILTER_USE_KEY);
+    $pages = array_filter(
+        $pages,
+        static fn (string $name): bool => (bool) preg_match("~$argv[4]~", $name),
+        ARRAY_FILTER_USE_KEY
+    );
 }
 
 $save = getenv('GRC_VOLUME_SAVE') ?: '';

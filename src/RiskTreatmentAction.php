@@ -425,7 +425,13 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
     {
         return array_map(
             RiskTreatmentItem::refresh(...),
-            LinkedItems::rowsBy(self::getTable(), 'plugin_grcmanager_risks_id', $riskIds, [], ['due_date ASC', 'id ASC'])
+            LinkedItems::rowsBy(
+                self::getTable(),
+                'plugin_grcmanager_risks_id',
+                $riskIds,
+                [],
+                ['due_date ASC', 'id ASC']
+            )
         );
     }
 
