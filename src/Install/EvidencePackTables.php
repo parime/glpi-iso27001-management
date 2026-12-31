@@ -49,7 +49,7 @@ final class EvidencePackTables implements FeatureTables
                 `files_count` int NOT NULL DEFAULT 0 COMMENT 'Pieces incluses',
                 `expired_count` int NOT NULL DEFAULT 0 COMMENT 'Preuves expirees signalees',
                 `skipped_count` int NOT NULL DEFAULT 0 COMMENT 'Pieces ecartees par la limite de taille',
-                `documents` longtext COMMENT 'Documents cites (JSON), pour les droits de lecture',
+                `documents` longtext COMMENT 'Documents inclus (JSON), pour les droits de lecture',
                 `items` longtext COMMENT 'Fiches citees (JSON), pour les droits de lecture',
                 `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Auteur de la generation',
                 `date_creation` timestamp NULL DEFAULT NULL,
