@@ -25,9 +25,10 @@ use Override;
 
 /**
  * Issue #2005 : rappel d'un délai fixé par l'organisme de certification (CertificationReminder).
+ * Issue #2013 : rapport d'audit interne remis à la direction (AuditManagement).
  *
- * Quelle que soit la cible, validateSendTo() n'accepte qu'un compte qui lit les audits et les
- * non-conformités dans l'entité de l'audit, et a accès à l'une de ses normes.
+ * Quelle que soit la cible, validateSendTo() n'accepte qu'un compte qui lit les audits (et, pour un
+ * délai, les non-conformités) dans l'entité de l'audit, et a accès à l'une de ses normes.
  */
 class NotificationTargetAudit extends NotificationTarget
 {
@@ -36,18 +37,32 @@ class NotificationTargetAudit extends NotificationTarget
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_OWNER = 2005;
     public const TARGET_FINDING_OWNERS = 2006;
+    public const TARGET_MANAGEMENT = 2007;
+    public const TARGET_DELIVERY_RECIPIENT = 2008;
 
     #[Override]
     public function getEvents()
     {
-        return [CertificationReminder::EVENT => __('Certification body deadline approaching', 'grcmanager')];
+        return [
+            CertificationReminder::EVENT => __('Certification body deadline approaching', 'grcmanager'),
+            AuditManagement::EVENT       => __('Audit report delivered to management', 'grcmanager'),
+        ];
     }
 
     #[Override]
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(self::TARGET_OWNER, __('Audit owner', 'grcmanager'));
-        $this->addTarget(self::TARGET_FINDING_OWNERS, __('Owners of the findings still to send', 'grcmanager'));
+        if ($event !== AuditManagement::EVENT) {
+            $this->addTarget(self::TARGET_FINDING_OWNERS, __('Owners of the findings still to send', 'grcmanager'));
+        }
+        if ($event !== CertificationReminder::EVENT) {
+            $this->addTarget(
+                self::TARGET_MANAGEMENT,
+                __('Management receiving the audit reports (plugin configuration)', 'grcmanager')
+            );
+            $this->addTarget(self::TARGET_DELIVERY_RECIPIENT, __('Recipient of the report', 'grcmanager'));
+        }
     }
 
     #[Override]
@@ -56,6 +71,10 @@ class NotificationTargetAudit extends NotificationTarget
         $users = match ((int) ($data['items_id'] ?? 0)) {
             self::TARGET_OWNER          => [(int) ($this->obj->fields['users_id_responsible'] ?? 0)],
             self::TARGET_FINDING_OWNERS => array_map('intval', (array) ($options['owners'] ?? [])),
+            self::TARGET_MANAGEMENT     => $this->obj instanceof Audit
+                ? array_keys(AuditManagement::members($this->obj))
+                : [],
+            self::TARGET_DELIVERY_RECIPIENT => [(int) ($options['recipient'] ?? 0)],
             default                     => [],
         };
         foreach ($users as $usersId) {
@@ -68,7 +87,7 @@ class NotificationTargetAudit extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
-        if (!self::canReceive((int) ($infos['users_id'] ?? 0), $this->obj->fields ?? [])) {
+        if (!self::canReceive((int) ($infos['users_id'] ?? 0), $this->obj->fields ?? [], (string) $event)) {
             return false;
         }
 
@@ -78,13 +97,17 @@ class NotificationTargetAudit extends NotificationTarget
     /**
      * @param array<string, mixed> $fields champs de l'audit
      */
-    public static function canReceive(int $usersId, array $fields): bool
+    public static function canReceive(int $usersId, array $fields, string $event = ''): bool
     {
+        // Le message de remise du rapport ne dit rien des constats.
+        $rights = [Audit::RIGHTNAME => READ]
+            + ($event === AuditManagement::EVENT ? [] : [Nonconformity::RIGHTNAME => READ]);
+
         return NotificationSupport::canReceive(
             $usersId,
             (int) ($fields['entities_id'] ?? 0),
             (bool) ($fields['is_recursive'] ?? false),
-            [Audit::RIGHTNAME => READ, Nonconformity::RIGHTNAME => READ]
+            $rights
         ) && ItemStandard::canReceiveItem(Audit::class, $fields, $usersId);
     }
 
@@ -106,8 +129,18 @@ class NotificationTargetAudit extends NotificationTarget
                 . 'Nothing is changed automatically.',
             'grcmanager'
         );
-        $this->data['##auditdeadline.url##'] = $base
-            . Audit::getFormURLWithID((int) ($this->obj->fields['id'] ?? 0), false);
+        $url = $base . Audit::getFormURLWithID((int) ($this->obj->fields['id'] ?? 0), false);
+        $this->data['##auditdeadline.url##'] = $url;
+        $recipient = (int) ($options['recipient'] ?? 0);
+        $this->data['##auditreport.action##'] = $this->data['##auditdeadline.action##'];
+        $this->data['##auditreport.audit##'] = $this->data['##auditdeadline.audit##'];
+        $this->data['##auditreport.date##'] = (string) Html::convDate($options['delivery_date'] ?? null);
+        $this->data['##auditreport.recipient##'] = $recipient > 0 ? (string) getUserName($recipient) : '';
+        $this->data['##auditreport.advice##'] = __(
+            'Open the audit to read its conclusions. The report itself is not attached to this message.',
+            'grcmanager'
+        );
+        $this->data['##auditreport.url##'] = $url;
 
         $this->getTags();
         foreach ($this->tag_descriptions[NotificationTarget::TAG_LANGUAGE] as $tag => $values) {
@@ -129,6 +162,12 @@ class NotificationTargetAudit extends NotificationTarget
             'auditdeadline.count'    => __('Findings still to send', 'grcmanager'),
             'auditdeadline.advice'   => __('What to do', 'grcmanager'),
             'auditdeadline.url'      => __('View the audit', 'grcmanager'),
+            'auditreport.action'     => _n('Event', 'Events', 1),
+            'auditreport.audit'      => __('Audit', 'grcmanager'),
+            'auditreport.date'       => __('Delivery date', 'grcmanager'),
+            'auditreport.recipient'  => __('Recipient', 'grcmanager'),
+            'auditreport.advice'     => __('What to do', 'grcmanager'),
+            'auditreport.url'        => __('View the audit', 'grcmanager'),
         ];
         foreach ($tags as $tag => $label) {
             $this->addTagToList(['tag' => $tag, 'label' => $label, 'value' => true]);

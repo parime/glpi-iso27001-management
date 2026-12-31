@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2013 : état de la génération planifiée du dossier de preuves, commun à la page des dossiers et à
+   la configuration. Variable : s (EvidencePackRun::status()). #}
+<ul class="list-unstyled small mb-0">
+  <li class="mb-1"><i class="ti ti-building me-1 text-azure"></i>{{ __('Perimeter (entity)', 'grcmanager') }} : {{ s.perimeter }}</li>
+  <li class="mb-1"><i class="ti ti-user-check me-1 text-azure"></i>{{ __('Responsible person', 'grcmanager') }} : {{ s.responsible }}</li>
+  <li class="mb-1"><i class="ti ti-repeat me-1 text-azure"></i>{{ s.frequency }}, {{ _n('%d pack kept', '%d packs kept', s.keep, 'grcmanager')|format(s.keep) }}</li>
+  {% if s.last_status == 'done' %}
+    <li class="mb-1"><span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Last scheduled pack generated on %s', 'grcmanager')|format(s.last_date) }}</span></li>
+  {% elseif s.last_status == 'running' %}
+    <li class="mb-1"><span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-hourglass me-1"></i>{{ __('Generation in progress since %s', 'grcmanager')|format(s.last_date) }}</span></li>
+  {% elseif not s.last_status %}
+    <li class="mb-1"><i class="ti ti-clock-play me-1 text-azure"></i>{{ __('The first pack is generated at the next run of the automatic action.', 'grcmanager') }}</li>
+  {% endif %}
+  {% if s.next %}
+    <li class="mb-1"><i class="ti ti-calendar-event me-1 text-azure"></i>{{ __('Next pack from %s', 'grcmanager')|format(s.next) }}</li>
+  {% endif %}
+</ul>
+{% if s.last_error %}
+  <div class="alert alert-danger py-2 mt-2 mb-0" data-pack-schedule-failed>
+    <div class="fw-bold"><i class="ti ti-alert-triangle me-1"></i>{{ __('The last scheduled generation failed (%s)', 'grcmanager')|format(s.last_date) }}</div>
+    <div>{{ s.last_error }}</div>
+  </div>
+{% endif %}
+{% if s.late or s.not_cli %}
+  <div class="alert alert-warning py-2 mt-2 mb-0" data-pack-schedule-late>
+    <i class="ti ti-clock-exclamation me-1"></i>{{ s.not_cli
+      ? __('The automatic action "evidencepack" must be in CLI mode: from a page, GLPI does not generate the pack.', 'grcmanager')
+      : __('The automatic action "evidencepack" has not run for several days: check that the system scheduler (cron) runs the automatic actions of GLPI.', 'grcmanager') }}
+    {% if s.cron_url %}<a href="{{ s.cron_url }}" class="text-decoration-underline">{{ __('Open the automatic action', 'grcmanager') }}</a>{% endif %}
+  </div>
+{% endif %}

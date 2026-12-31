@@ -30,7 +30,8 @@ use User;
  * les sources de « Mon espace GRC » appliquent alors les droits et les entités de cette personne,
  * et les textes sont dans sa langue. La session d'origine (et sa langue) est toujours rétablie.
  *
- * Lecture seule : aucune écriture n'est faite sous l'identité de la personne.
+ * eachProfile() est en lecture seule : aucune écriture n'est faite sous l'identité de la personne.
+ * firstProfile() (issue #2013) sert à la génération planifiée du dossier de preuves.
  */
 final class UserSessionScope
 {
@@ -41,14 +42,82 @@ final class UserSessionScope
      */
     public static function eachProfile(int $usersId, callable $callback): array
     {
+        $results = [];
+        self::within($usersId, static function (array $profileIds) use ($callback, &$results): void {
+            foreach ($profileIds as $profilesId) {
+                if (self::activate($profilesId)) {
+                    $results[] = $callback();
+                }
+            }
+        });
+
+        return $results;
+    }
+
+    /**
+     * Issue #2013 : traitement fait avec un seul profil de la personne, comme si elle s'était connectée :
+     * son profil par défaut s'il convient, sinon le premier qui convient. Les droits de plusieurs profils
+     * ne s'additionnent jamais. Contrairement à eachProfile(), le traitement peut écrire : ce qu'il crée
+     * a cette personne pour auteur.
+     *
+     * @template T
+     * @param callable(): bool $accepts le profil actif permet-il ce traitement ?
+     * @param callable(): T $callback
+     * @return T|null null si aucun profil ne convient, ou si le compte est introuvable
+     */
+    public static function firstProfile(int $usersId, callable $accepts, callable $callback): mixed
+    {
+        $result = null;
+        self::within(
+            $usersId,
+            static function (array $profileIds, User $user) use ($accepts, $callback, &$result): void {
+                $default = (int) ($user->fields['profiles_id'] ?? 0);
+                usort(
+                    $profileIds,
+                    static fn (int $a, int $b): int => [$a !== $default, $a] <=> [$b !== $default, $b]
+                );
+                foreach ($profileIds as $profilesId) {
+                    if (self::activate($profilesId) && $accepts()) {
+                        $result = $callback();
+
+                        return;
+                    }
+                }
+            }
+        );
+
+        return $result;
+    }
+
+    /** Compte avec lequel la personne pourrait se connecter aujourd'hui. */
+    public static function isUsable(int $usersId, ?string $now = null): bool
+    {
         $user = new User();
         if ($usersId <= 0 || !$user->getFromDB($usersId)) {
-            return [];
+            return false;
+        }
+        $now ??= date('Y-m-d H:i:s');
+        $begin = (string) ($user->fields['begin_date'] ?? '');
+        $end = (string) ($user->fields['end_date'] ?? '');
+
+        return !empty($user->fields['is_active'])
+            && empty($user->fields['is_deleted'])
+            && ($begin === '' || $begin <= $now)
+            && ($end === '' || $end > $now);
+    }
+
+    /**
+     * @param callable(list<int>, User): void $callback reçoit les profils de la personne
+     */
+    private static function within(int $usersId, callable $callback): void
+    {
+        $user = new User();
+        if ($usersId <= 0 || !$user->getFromDB($usersId)) {
+            return;
         }
         $saved = $_SESSION;
         $savedLanguage = (string) ($_SESSION['glpilanguage'] ?? '');
         $language = (string) ($user->fields['language'] ?: ($GLOBALS['CFG_GLPI']['language'] ?? ''));
-        $results = [];
         try {
             // Sans ces clés, GLPI ne considère plus la session comme celle d'une tâche automatique,
             // qui a tous les droits.
@@ -67,19 +136,13 @@ final class UserSessionScope
                 Session::loadLanguage($language);
             }
             Session::initEntityProfiles($usersId);
-            foreach (array_keys($_SESSION['glpiprofiles'] ?? []) as $profilesId) {
-                if (self::activate((int) $profilesId)) {
-                    $results[] = $callback();
-                }
-            }
+            $callback(array_map('intval', array_keys($_SESSION['glpiprofiles'] ?? [])), $user);
         } finally {
             $_SESSION = $saved;
             if ($language !== '' && $language !== $savedLanguage) {
                 Session::loadLanguage($savedLanguage);
             }
         }
-
-        return $results;
     }
 
     /**

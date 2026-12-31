@@ -660,6 +660,12 @@ class AuditProgramme extends CommonGLPI
         ) {
             return false;
         }
+        // Issue #2013 : direction choisie dans la configuration.
+        $choices = AuditManagement::recipientChoices($audit);
+        if ($choices !== [] && !isset($choices[$recipientId])) {
+            return false;
+        }
+        $previous = self::delivery($audit->getID());
         $DB->updateOrInsert(self::DELIVERIES_TABLE, [
             'delivery_date'      => $date,
             'users_id_recipient' => $recipientId,
@@ -676,6 +682,14 @@ class AuditProgramme extends CommonGLPI
                 getUserName($recipientId)
             ),
         ], '', Log::HISTORY_LOG_SIMPLE_MESSAGE);
+        // Un commentaire corrigé ne prévient pas la direction une seconde fois.
+        if (
+            $previous === null
+            || (string) $previous['delivery_date'] !== $date
+            || (int) $previous['users_id_recipient'] !== $recipientId
+        ) {
+            AuditManagement::notifyDelivery($audit, $date, $recipientId);
+        }
 
         return true;
     }
@@ -1059,6 +1073,9 @@ class AuditProgramme extends CommonGLPI
                 $cell['audits'] = array_map($decorate, $cell['audits']);
                 // Lot 3 : planifier un audit depuis une case sans audit à venir.
                 $cell['can_plan'] = Rules::canPlanCell($cell['state'], (int) $year, $today);
+                // Issue #2013 : date proposée, modifiable avant de planifier.
+                $cell['plan_date'] = $cell['can_plan'] ? Rules::plannedDate((int) $year, $today) : null;
+                $cell['plan_min'] = max($today, $year . '-01-01');
             }
             unset($cell);
         }
@@ -1131,17 +1148,17 @@ class AuditProgramme extends CommonGLPI
 
     /**
      * Champs d'un audit interne planifié pour un processus et une année du programme : dans
-     * l'entité du processus, à la date proposée par ProgrammeRules::plannedDate(). Null pour une
-     * année passée.
+     * l'entité du processus, à la date choisie ou, sans choix, à celle proposée par
+     * ProgrammeRules::plannedDate(). Null pour une année passée ou une date hors de l'année.
      *
      * @param array<string, mixed> $process ligne de plannableProcess()
      * @return array<string, mixed>|null
      */
-    public static function planInput(array $process, int $year, ?string $today = null): ?array
+    public static function planInput(array $process, int $year, ?string $today = null, mixed $chosen = null): ?array
     {
         global $DB;
 
-        $date = Rules::plannedDate($year, $today ?? date('Y-m-d'));
+        $date = Rules::chosenDate($chosen, $year, $today ?? date('Y-m-d'));
         if ($date === null) {
             return null;
         }
@@ -1228,6 +1245,7 @@ class AuditProgramme extends CommonGLPI
             'delivery'       => $delivery,
             'delivery_date'  => $delivery['delivery_date'] ?? '',
             'delivery_text'  => Html::convDate($delivery['delivery_date'] ?? null),
+            'recipient_choices' => AuditManagement::recipientChoices($audit),
             'recipient_id'   => (int) ($delivery['users_id_recipient'] ?? 0),
             'recipient'      => $delivery !== null ? (string) getUserName((int) $delivery['users_id_recipient']) : '',
             'programme_url'  => self::getSearchURL(),

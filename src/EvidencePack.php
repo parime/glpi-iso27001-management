@@ -23,8 +23,10 @@ use Document;
 use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Install\EvidencePackScheduleTables;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidencePackRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Evidence\EvidencePackScheduleRules as ScheduleRules;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceRecurrenceRules as RecurrenceRules;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceValidity;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
@@ -647,19 +649,26 @@ class EvidencePack extends CommonGLPI
 
     /**
      * Génère l'archive du périmètre et l'archive comme document restreint. Renvoie l'identifiant du
-     * dossier, ou un message d'erreur.
+     * dossier, ou un message d'erreur et son code (EvidencePackScheduleRules::ERROR_*).
      *
-     * @return array{id: int, error: string}
+     * @param int $runId passage de la génération planifiée (#2013), 0 pour une génération à la main
+     * @return array{id: int, error: string, code: string}
      */
-    public static function generate(int $entityId): array
+    public static function generate(int $entityId, int $runId = 0): array
     {
         global $DB;
 
         if (!self::isPerimeterAllowed($entityId)) {
-            return ['id' => 0, 'error' => __('This perimeter is not among your active entities.', 'grcmanager')];
+            return self::failure(
+                __('This perimeter is not among your active entities.', 'grcmanager'),
+                ScheduleRules::ERROR_RIGHTS
+            );
         }
         if (!class_exists(\ZipArchive::class)) {
-            return ['id' => 0, 'error' => __('The PHP zip extension is missing on the server.', 'grcmanager')];
+            return self::failure(
+                __('The PHP zip extension is missing on the server.', 'grcmanager'),
+                ScheduleRules::ERROR_ZIP
+            );
         }
         if (function_exists('set_time_limit')) {
             set_time_limit(600);
@@ -671,7 +680,10 @@ class EvidencePack extends CommonGLPI
 
         $zip = new \ZipArchive();
         if ($zip->open($path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
-            return ['id' => 0, 'error' => __('The archive could not be created.', 'grcmanager')];
+            return self::failure(
+                __('The archive could not be created.', 'grcmanager'),
+                ScheduleRules::ERROR_ARCHIVE
+            );
         }
         $hashes = [];
         $added = 0;
@@ -688,16 +700,27 @@ class EvidencePack extends CommonGLPI
             $hashes[$document['entry']] = $hash;
             // Les fichiers ajoutés ne sont lus qu'à la fermeture : on ferme régulièrement.
             if (++$added % self::REOPEN_EVERY === 0) {
-                $zip->close();
-                $zip->open($path, \ZipArchive::CREATE);
+                if (!$zip->close() || $zip->open($path, \ZipArchive::CREATE) !== true) {
+                    self::removeTemporary($path);
+
+                    return self::failure(
+                        __('The archive could not be created.', 'grcmanager'),
+                        ScheduleRules::ERROR_ARCHIVE
+                    );
+                }
             }
         }
-        $index = PdfRenderer::renderHtmlToPdf(self::renderIndex($entityId, $data, $now));
+        $index = PdfRenderer::renderHtmlToPdf(self::renderIndex($entityId, $data, $now, $runId > 0));
         $hashes = ['index.pdf' => hash('sha256', $index)] + $hashes;
         $zip->addFromString('index.pdf', $index);
         $zip->addFromString('SHA256SUMS.txt', Rules::checksums($hashes));
         if (!$zip->close()) {
-            return ['id' => 0, 'error' => __('The archive could not be created.', 'grcmanager')];
+            self::removeTemporary($path);
+
+            return self::failure(
+                __('The archive could not be created.', 'grcmanager'),
+                ScheduleRules::ERROR_ARCHIVE
+            );
         }
         $sha256 = (string) hash_file('sha256', $path);
         $size = (int) filesize($path);
@@ -721,6 +744,7 @@ class EvidencePack extends CommonGLPI
             'items'          => (string) json_encode(self::citedItems($data['groups'])),
             'users_id'       => (int) Session::getLoginUserID(),
             'date_creation'  => $now,
+            EvidencePackScheduleTables::RUN_FK => $runId,
         ]);
         $packId = (int) $DB->insertId();
 
@@ -740,21 +764,35 @@ class EvidencePack extends CommonGLPI
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
         if ($documentsId <= 0) {
             $DB->delete(self::TABLE, ['id' => $packId]);
-            if (is_file($path)) {
-                // Archive temporaire construite ci-dessus dans GLPI_TMP_DIR, jamais un chemin reçu.
-                unlink($path); // nosemgrep: php.lang.security.unlink-use.unlink-use
-            }
+            self::removeTemporary($path);
 
-            return ['id' => 0, 'error' => __('The archive could not be stored as a document.', 'grcmanager')];
+            return self::failure(
+                __('The archive could not be stored as a document.', 'grcmanager'),
+                ScheduleRules::ERROR_STORAGE
+            );
         }
         RestrictedDocument::registerFor($documentsId, self::class, $packId);
         $DB->update(self::TABLE, ['documents_id' => $documentsId], ['id' => $packId]);
         AuditLog::record('export', self::class, $packId, 0, 'success', [
             'entities_id' => $entityId,
             'files'       => count($included),
-        ]);
+        ] + ($runId > 0 ? ['scheduled' => true] : []));
 
-        return ['id' => $packId, 'error' => ''];
+        return ['id' => $packId, 'error' => '', 'code' => ''];
+    }
+
+    /** @return array{id: int, error: string, code: string} */
+    private static function failure(string $error, string $code): array
+    {
+        return ['id' => 0, 'error' => $error, 'code' => $code];
+    }
+
+    /** Archive temporaire construite par generate() dans GLPI_TMP_DIR, jamais un chemin reçu. */
+    private static function removeTemporary(string $path): void
+    {
+        if (is_file($path)) {
+            unlink($path); // nosemgrep: php.lang.security.unlink-use.unlink-use
+        }
     }
 
     /**
@@ -780,7 +818,7 @@ class EvidencePack extends CommonGLPI
     /**
      * @param array<string, mixed> $data
      */
-    public static function renderIndex(int $entityId, array $data, string $now): string
+    public static function renderIndex(int $entityId, array $data, string $now, bool $scheduled = false): string
     {
         $documents = $data['documents'];
         foreach ($data['groups'] as $g => $group) {
@@ -810,6 +848,7 @@ class EvidencePack extends CommonGLPI
             'generated_at_label' => sprintf(__('Generated on %s', 'grcmanager'), Html::convDateTime($now)),
             'perimeter'          => Dropdown::getDropdownName('glpi_entities', $entityId),
             'author'             => getUserName((int) Session::getLoginUserID()),
+            'scheduled'          => $scheduled,
             'groups'             => $data['groups'],
             'summary'            => $summary,
             'size_mb'            => round($summary['bytes'] / 1048576, 1),
@@ -919,6 +958,7 @@ class EvidencePack extends CommonGLPI
                 'expired'   => (int) $row['expired_count'],
                 'skipped'   => (int) $row['skipped_count'],
                 'exists'    => $exists,
+                'scheduled' => (int) $row[EvidencePackScheduleTables::RUN_FK] > 0,
                 'url'       => $readable
                     ? $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . $documentsId
                     : '',
@@ -979,6 +1019,11 @@ class EvidencePack extends CommonGLPI
                 \GlpiPlugin\Grcmanager\Config\Block\EvidencePackBlock::ANCHOR
             ),
             'packs'        => self::history(),
+            // Issue #2013 : génération planifiée (null sans accès à son périmètre).
+            'schedule'     => EvidencePackRun::status(),
+            'schedule_link' => \GlpiPlugin\Grcmanager\Config\SettingsLink::data(
+                \GlpiPlugin\Grcmanager\Config\Block\EvidencePackScheduleBlock::ANCHOR
+            ),
         ]);
     }
 }

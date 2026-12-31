@@ -110,16 +110,25 @@
                         {% endfor %}
                         {# Lot 3 : planifier un audit pré-rempli pour ce processus et cette année. #}
                         {% if new_audit_url and cell.can_plan %}
-                           <form method="post" action="{{ action }}" class="mt-1 grc-programme-plan">
+                           <details class="mt-1 grc-programme-plan">
+                           <summary class="btn btn-sm btn-ghost-primary py-0 px-1"
+                              title="{{ __('Plan an internal audit of %1$s in %2$d', 'grcmanager')|format(row.label, year) }}"
+                              aria-label="{{ __('Plan an internal audit of %1$s in %2$d', 'grcmanager')|format(row.label, year) }}">
+                              <i class="ti ti-calendar-plus me-1"></i>{{ __('Plan', 'grcmanager') }}
+                           </summary>
+                           <form method="post" action="{{ action }}" class="mt-1 d-inline-flex flex-wrap justify-content-center gap-1">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="process_id" value="{{ row.id }}">
                               <input type="hidden" name="year" value="{{ year }}">
-                              <button type="submit" name="plan_audit" value="1" class="btn btn-sm btn-ghost-primary py-0 px-1"
-                                 title="{{ __('Plan an internal audit of %1$s in %2$d', 'grcmanager')|format(row.label, year) }}"
-                                 aria-label="{{ __('Plan an internal audit of %1$s in %2$d', 'grcmanager')|format(row.label, year) }}">
-                                 <i class="ti ti-calendar-plus me-1"></i>{{ __('Plan', 'grcmanager') }}
+                              {# Issue #2013 : date proposée, modifiable avant de créer l'audit. #}
+                              <input type="date" name="planned_date" class="form-control form-control-sm w-auto" required
+                                 value="{{ cell.plan_date }}" min="{{ cell.plan_min }}" max="{{ year }}-12-31"
+                                 aria-label="{{ __('Planned date', 'grcmanager') }}">
+                              <button type="submit" name="plan_audit" value="1" class="btn btn-sm btn-primary">
+                                 <i class="ti ti-check me-1"></i>{{ __('Create the audit', 'grcmanager') }}
                               </button>
                            </form>
+                           </details>
                         {% endif %}
                      </td>
                   {% endfor %}
