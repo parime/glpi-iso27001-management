@@ -89,7 +89,7 @@ final class ContinuityPlanApprovalTest extends GrcmanagerIntegrationTestCase
 
     public function testTheSubstituteOfAnAbsentApproverAnswersAndBothNamesAreKept(): void
     {
-        $holder = $this->createTestUser('Alice', 'Direction');
+        $holder = $this->createTestUser('Alice', 'Alphadir');
         $substitute = $this->createTestUser('Bob', 'Suppleant');
         $this->absent($holder, $substitute);
         $plan = $this->plan('Recovery of the payroll', ['users_id_approver' => $holder]);
@@ -105,7 +105,7 @@ final class ContinuityPlanApprovalTest extends GrcmanagerIntegrationTestCase
         DelegationConfig::save([DelegationRules::TYPE_CONTINUITY_APPROVAL]);
         $this->assertTrue(ContinuityPlanVersion::awaitsAnswerFrom($versionId, $substitute));
         $this->assertCount(1, self::approvals($holder));
-        $this->assertStringContainsString('Direction', self::approvals($substitute)[0]);
+        $this->assertStringContainsString('Alphadir', self::approvals($substitute)[0]);
         $this->assertFalse(
             ContinuityPlanVersion::answer($versionId, $holder, false, '', $substitute),
             'Refus sans motif.'
@@ -127,7 +127,7 @@ final class ContinuityPlanApprovalTest extends GrcmanagerIntegrationTestCase
 
     public function testAPlanInTheTrashNoLongerAwaitsAnAnswer(): void
     {
-        $approver = $this->createTestUser('Alice', 'Direction');
+        $approver = $this->createTestUser('Alice', 'Alphadir');
         $plan = $this->plan('Abandoned plan', ['users_id_approver' => $approver]);
         $versionId = ContinuityPlanVersion::submit($plan, '');
         $this->assertCount(1, ContinuityPlanVersion::pendingForUser($approver));
@@ -138,15 +138,15 @@ final class ContinuityPlanApprovalTest extends GrcmanagerIntegrationTestCase
 
     public function testTheApproverReadsTheFrozenContentOnly(): void
     {
-        $approver = $this->createTestUser('Alice', 'Direction');
+        $approver = $this->createTestUser('Alice', 'Alphadir');
         $plan = $this->plan('Frozen plan', ['users_id_approver' => $approver, 'scope' => 'Server room (fictitious)']);
         $versionId = ContinuityPlanVersion::submit($plan, '');
         $full = $plan->pdfHtml($versionId);
         $html = $plan->pdfHtml($versionId, true);
         $this->assertStringContainsString('Server room (fictitious)', $html);
-        $this->assertStringContainsString('History of versions', $full);
-        $this->assertStringNotContainsString('History of versions', $html);
-        $this->assertStringNotContainsString('Plan tests', $html);
+        $this->assertStringContainsString(__('History of versions', 'grcmanager'), $full);
+        $this->assertStringNotContainsString(__('History of versions', 'grcmanager'), $html);
+        $this->assertStringNotContainsString(_n('Plan test', 'Plan tests', 2, 'grcmanager'), $html);
     }
 
     public function testEmailsOnlyReachPeopleWhoCanReadOrAnswer(): void
@@ -270,7 +270,7 @@ final class ContinuityPlanApprovalTest extends GrcmanagerIntegrationTestCase
 
         // Un élément supprimé de GLPI est signalé et peut être retiré.
         (new Computer())->delete(['id' => $servers['SRV-ORDER-1']], true);
-        $this->assertStringContainsString('This item no longer exists in GLPI.', $this->tab($plan));
+        $this->assertStringContainsString(__('This item no longer exists in GLPI.', 'grcmanager'), $this->tab($plan));
         $this->assertTrue(ContinuityPlanDependency::remove($plan, $rows[0]['id']));
         $this->assertCount(1, ContinuityPlanDependency::forPlan($plan));
 

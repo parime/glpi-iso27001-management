@@ -224,7 +224,7 @@ final class PrivacyAssignmentTest extends GrcmanagerIntegrationTestCase
             Delegation::onBehalfLabel($me, $holder),
             Dpia::viewData($activity)['signature']
         );
-        $this->assertContains('Opinion signed', array_column(Delegation::journal(), 'decision'));
+        $this->assertContains(__('Opinion signed', 'grcmanager'), array_column(Delegation::journal(), 'decision'));
     }
 
     public function testALegitimateInterestAssessmentAwaitsTheGroupOnlyWithoutANamedDpo(): void
@@ -252,7 +252,7 @@ final class PrivacyAssignmentTest extends GrcmanagerIntegrationTestCase
             ]);
             $this->assertSame(['dora@example.test'], $this->recipients(DataSubjectRequest::class));
             $body = $this->lastBody(DataSubjectRequest::class);
-            $this->assertStringContainsString('Access (article 15)', $body);
+            $this->assertStringContainsString(rawurlencode(DataSubjectRequest::class . '_'), $body, 'Lien vers la demande.');
             $this->assertStringNotContainsString('Secrete', $body);
             $this->assertStringNotContainsString('confidentiel', $body);
             $this->assertStringNotContainsString('##', $body);
