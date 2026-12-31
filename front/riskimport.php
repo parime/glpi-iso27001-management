@@ -132,7 +132,7 @@ if (isset($_POST['undo_import'])) {
         'kept'          => $undone['kept'],
     ], (int) $run->fields['entities_id']);
     Session::addMessageAfterRedirect(htmlescape(sprintf(
-        __('Import undone: %1$d risks deleted, %2$d kept.', 'grcmanager'),
+        __('Import undone. Risks deleted: %1$d, kept: %2$d.', 'grcmanager'),
         $undone['deleted'],
         $undone['kept']
     )), false, $undone['deleted'] > 0 ? INFO : WARNING);

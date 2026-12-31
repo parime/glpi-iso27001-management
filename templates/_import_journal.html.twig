@@ -41,7 +41,7 @@
               <td>{{ run.updated }}</td>
               <td>
                 {% if run.date_undo %}
-                  <div class="small">{{ __('Undone on %1$s: %2$d risks deleted', 'grcmanager')|format(run.date_undo|formatted_datetime, run.deleted) }}</div>
+                  <div class="small">{{ __('Undone on %1$s, risks deleted: %2$d', 'grcmanager')|format(run.date_undo|formatted_datetime, run.deleted) }}</div>
                 {% endif %}
                 {% if run.left > 0 and can_undo %}
                   <a class="btn btn-sm btn-outline-secondary" href="{{ page_url }}?undo={{ run.id }}"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('See what can be undone', 'grcmanager') }}</a>
