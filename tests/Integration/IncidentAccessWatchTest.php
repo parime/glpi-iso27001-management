@@ -38,7 +38,7 @@ final class IncidentAccessWatchTest extends GrcmanagerIntegrationTestCase
         // Référence : premier passage, rien à signaler.
         IncidentAccessWatch::storeSnapshot(['profiles' => [], 'users' => []]);
         $DB->update('glpi_plugin_grcmanager_securityincidentconfig', ['access_snapshot' => null], ['id' => 1]);
-        $this->assertSame([], IncidentAccessWatch::check());
+        $this->assertSame([], IncidentAccessWatch::checkAccess());
 
         // Un nouveau profil reçoit le droit « Voir (auteur) », puis est attribué à un utilisateur.
         $profileId = (int) (new Profile())->add(['name' => 'PHPUnit accès incidents ' . bin2hex(random_bytes(3))]);
@@ -50,7 +50,7 @@ final class IncidentAccessWatchTest extends GrcmanagerIntegrationTestCase
         (new Profile_User())->add(['users_id' => $userId, 'profiles_id' => $profileId, 'entities_id' => 0]);
 
         $queuedBefore = countElementsInTable('glpi_queuednotifications');
-        $changes = IncidentAccessWatch::check();
+        $changes = IncidentAccessWatch::checkAccess();
         $types = array_column($changes, 'type');
         $this->assertContains('right_granted', $types);
         $this->assertContains('profile_assigned', $types);
@@ -65,6 +65,6 @@ final class IncidentAccessWatchTest extends GrcmanagerIntegrationTestCase
         $this->assertGreaterThanOrEqual($queuedBefore, countElementsInTable('glpi_queuednotifications'));
 
         // Sans nouveau changement : rien.
-        $this->assertSame([], IncidentAccessWatch::check());
+        $this->assertSame([], IncidentAccessWatch::checkAccess());
     }
 }

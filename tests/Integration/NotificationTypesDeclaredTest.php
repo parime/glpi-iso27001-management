@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use Notification;
 use NotificationTarget;
 
 /**
@@ -73,6 +74,11 @@ final class NotificationTypesDeclaredTest extends GrcmanagerIntegrationTestCase
         foreach ($rows as $row) {
             $itemtype = (string) $row['itemtype'];
             $this->assertContains($itemtype, self::declaredTypes(), self::help($itemtype));
+
+            // GLPI retire l'onglet principal de la fiche quand le type n'est pas un objet de la base.
+            $notification = new Notification();
+            $this->assertTrue($notification->getFromDB((int) $row['id']));
+            $this->assertArrayHasKey('Notification$main', $notification->defineAllTabs(), $itemtype);
 
             // La fiche affiche le nom du type et l'événement choisi.
             $item = getItemForItemtype($itemtype);

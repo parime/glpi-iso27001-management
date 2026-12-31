@@ -17,7 +17,7 @@
 
 namespace GlpiPlugin\Grcmanager;
 
-use CommonGLPI;
+use CommonDBTM;
 use CronTask;
 use GlpiPlugin\Grcmanager\Services\Incident\AccessSnapshot;
 use NotificationEvent;
@@ -28,8 +28,12 @@ use PluginGrcmanagerSecurityIncident;
  * incidents de sécurité change : droits d'un profil accordés ou étendus, profil donnant accès
  * attribué, module désactivé. Chaque écart est aussi inscrit dans le journal d'audit. Rien n'est
  * modifié automatiquement : l'alerte laisse la décision au RSSI.
+ *
+ * Issue #2010 : objet de la base (la ligne de configuration du module, qui porte l'instantané des accès).
+ * Pour un type sans table, GLPI retire de la fiche de la notification son onglet principal : ses
+ * notifications ne pouvaient être ni activées ni désactivées. Aucun droit n'ouvre cet objet.
  */
-class IncidentAccessWatch extends CommonGLPI
+class IncidentAccessWatch extends CommonDBTM
 {
     public const ACCESS_CHANGED_EVENT = 'access_changed';
     public const MODULE_DISABLED_EVENT = 'module_disabled';
@@ -39,6 +43,41 @@ class IncidentAccessWatch extends CommonGLPI
     public static function getTypeName($nb = 0)
     {
         return __('Access to the security incidents module', 'grcmanager');
+    }
+
+    public static function getTable($classname = null)
+    {
+        return self::CONFIG_TABLE;
+    }
+
+    /**
+     * Seul critère de l'onglet « Filtre » d'une notification : la table n'a pas de colonne « name », que
+     * GLPI propose par défaut.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function rawSearchOptions()
+    {
+        return [
+            ['id' => 'common', 'name' => self::getTypeName()],
+            [
+                'id'            => 2,
+                'table'         => self::CONFIG_TABLE,
+                'field'         => 'id',
+                'name'          => __('ID'),
+                'datatype'      => 'number',
+                'massiveaction' => false,
+            ],
+        ];
+    }
+
+    /** Objet notifié : la ligne de configuration, pour qu'un filtre posé sur la notification s'évalue. */
+    private static function notifiedItem(): self
+    {
+        $item = new self();
+        $item->getFromDB(1);
+
+        return $item;
     }
 
     /**
@@ -109,7 +148,7 @@ class IncidentAccessWatch extends CommonGLPI
      *     type: string, profiles_id: int, users_id: int, entities_id: int, before: int, after: int
      * }>
      */
-    public static function check(): array
+    public static function checkAccess(): array
     {
         $current = self::currentSnapshot();
         $previous = self::storedSnapshot();
@@ -123,7 +162,7 @@ class IncidentAccessWatch extends CommonGLPI
             AuditLog::record('rights_change', 'Profile', $change['profiles_id'], 0, 'success', $change);
         }
         if ($changes !== []) {
-            NotificationEvent::raiseEvent(self::ACCESS_CHANGED_EVENT, new self(), [
+            NotificationEvent::raiseEvent(self::ACCESS_CHANGED_EVENT, self::notifiedItem(), [
                 'changes' => $changes,
                 'widens'  => AccessSnapshot::widensAccess($changes),
             ]);
@@ -137,12 +176,12 @@ class IncidentAccessWatch extends CommonGLPI
      */
     public static function moduleDisabled(): void
     {
-        NotificationEvent::raiseEvent(self::MODULE_DISABLED_EVENT, new self(), ['changes' => []]);
+        NotificationEvent::raiseEvent(self::MODULE_DISABLED_EVENT, self::notifiedItem(), ['changes' => []]);
     }
 
     public static function cronAccesswatch(CronTask $task): int
     {
-        $changes = self::check();
+        $changes = self::checkAccess();
         $task->addVolume(count($changes));
 
         return $changes === [] ? 0 : 1;
