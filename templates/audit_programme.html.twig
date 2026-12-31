@@ -69,8 +69,9 @@
          {% if p.clauses_never is not empty %}
             <div class="alert alert-warning" id="grc-programme-alert-clauses">
                <i class="ti ti-alert-triangle me-1"></i>
-               {{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditUncovered') }}
-               {% for c in p.clauses_never %}<span class="badge bg-red-lt ms-1">{{ c.code }}</span>{% endfor %}
+               <div>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditUncovered') }}
+                  <div class="d-flex flex-wrap gap-1 mt-1">{% for c in p.clauses_never %}<span class="badge bg-red-lt">{{ c.code }}</span>{% endfor %}</div>
+               </div>
             </div>
          {% endif %}
          {% if p.controls_never > 0 %}
@@ -147,8 +148,10 @@
          {% endif %}
          {% if p.unassigned is not empty %}
             <div class="alert alert-info mt-3 mb-0" id="grc-programme-unassigned">
-               <i class="ti ti-info-circle me-1"></i>{{ __('Audits of the cycle with no audited process (choose them in the "Programme and independence" tab of the audit):', 'grcmanager') }}
-               {% for a in p.unassigned %}<a href="{{ a.url }}" class="badge bg-secondary-lt ms-1">{{ a.title }} ({{ a.date_text }})</a>{% endfor %}
+               <i class="ti ti-info-circle me-1"></i>
+               <div>{{ __('Audits of the cycle with no audited process (choose them in the "Programme and independence" tab of the audit):', 'grcmanager') }}
+                  <div class="d-flex flex-wrap gap-1 mt-1">{% for a in p.unassigned %}<a href="{{ a.url }}" class="badge bg-secondary-lt text-wrap">{{ a.title }} ({{ a.date_text }})</a>{% endfor %}</div>
+               </div>
             </div>
          {% endif %}
       </div>

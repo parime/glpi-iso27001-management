@@ -18,10 +18,9 @@
 <h2>{{ __('Sampling programme of the certification body', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-summary">
   <tr><td>{{ __('Prepared by', 'grcmanager') }}</td><td>{{ generated_by }}</td></tr>
-  <tr><td>{{ __('Perimeter (entity)', 'grcmanager') }}</td><td>{{ perimeter }}</td></tr>
   <tr><td>{{ __('Certification cycle', 'grcmanager') }}</td><td>{{ plan.years|first }} - {{ plan.years|last }}</td></tr>
-  <tr><td>{{ __('Processes', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ plan.total }}</td></tr>
-  <tr><td>{{ __('Processes not sampled over the cycle', 'grcmanager') }}</td><td class="grcmanager-pdf-summary-number">{{ plan.never }}</td></tr>
+  <tr><td>{{ __('Processes', 'grcmanager') }}</td><td>{{ plan.total }}</td></tr>
+  <tr><td>{{ __('Processes not sampled over the cycle', 'grcmanager') }}</td><td>{{ plan.never }}</td></tr>
 </table>
 
 {% if plan.columns is empty %}

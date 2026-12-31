@@ -11,10 +11,10 @@ case $ROLE in
   *)
     contains "plan d'echantillonnage : PDF" "%PDF-" oui "$(body "$P/certificationsampling.pdf.php" | head -c 8)"
     contains "mesures bloquees : PDF" "%PDF-" oui "$(body "$P/controlblocker.export.php?format=pdf" | head -c 8)"
-    contains "constat : processus de A propose" "Processus constat securite A" oui \
-      "$(body "$P/nonconformity.form.php?id=$(id nc_process_A)")"
-    contains "constat : processus de B" "Processus constat securite B" $SEE_B \
-      "$(body "$P/nonconformity.form.php?id=$(id nc_process_A)")" ;;
+    finding_form=$(tab 'GlpiPlugin%5CGrcmanager%5CNonconformity' 'GlpiPlugin%5CGrcmanager%5CNonconformity$main' \
+      "$(id nc_process_A)")
+    contains "constat : processus de A propose" "Processus constat securite A" oui "$finding_form"
+    contains "constat : processus de B" "Processus constat securite B" $SEE_B "$finding_form" ;;
 esac
 case $ROLE in
   none|reader)
