@@ -162,6 +162,8 @@ final class WhistleblowingTables implements FeatureTables
     /**
      * Mode (visites de GLPI ou ligne de commande) de la tâche qui envoie les courriels de GLPI : là où les
      * courriels partent, l'avis groupé part aussi, même sans planificateur sur le serveur.
+     *
+     * @return CronTask::MODE_INTERNAL|CronTask::MODE_EXTERNAL
      */
     private static function mailQueueMode(): int
     {
@@ -173,7 +175,9 @@ final class WhistleblowingTables implements FeatureTables
             'WHERE'  => ['itemtype' => 'QueuedNotification', 'name' => 'queuednotification'],
         ])->current();
 
-        return (int) ($row['mode'] ?? 0) ?: CronTask::MODE_EXTERNAL;
+        return (int) ($row['mode'] ?? 0) === CronTask::MODE_INTERNAL
+            ? CronTask::MODE_INTERNAL
+            : CronTask::MODE_EXTERNAL;
     }
 
     /** Tâche déjà enregistrée mais jamais lancée : même mode que l'envoi des courriels. */
