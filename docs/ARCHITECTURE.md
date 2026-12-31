@@ -26,7 +26,8 @@ découverts et assemblés automatiquement, sans modifier les listes centrales.
 | une exception justifiée d'un contrôle de sécurité commun | `.glpi-security-exceptions.d/<issue>-<sujet>` (même syntaxe, une ligne par exception, avec sa raison) | `.glpi-security-exceptions` |
 
 Restent des listes partagées, à toucher le moins possible et seulement en ajoutant des lignes :
-`setup.php` (enregistrement des classes, droits), `grcmanager.xml`, `README.md` / `README.en.md`, `phpstan.neon.dist`. Les fichiers propres à la fonctionnalité (sa classe, sa page `front/`,
+`setup.php` (enregistrement des classes, droits, types d'objets notifiés : sans cette déclaration, la
+notification ne peut pas être activée depuis sa fiche), `grcmanager.xml`, `README.md` / `README.en.md`, `phpstan.neon.dist`. Les fichiers propres à la fonctionnalité (sa classe, sa page `front/`,
 ses gabarits, ses tests unitaires et d'intégration) sont nouveaux et ne gênent personne.
 
 #### Tables : `src/Install/<Fonctionnalité>Tables.php`
@@ -264,7 +265,8 @@ without changing the central lists.
 | a justified exception to a common security check | `.glpi-security-exceptions.d/<issue>-<topic>` (same syntax, one exception per line, with its reason) | `.glpi-security-exceptions` |
 
 Shared lists remain, to be touched as little as possible and only by adding lines: `setup.php`
-(class registration, rights), `grcmanager.xml`, `README.md` / `README.en.md`, `phpstan.neon.dist`. The feature's own files (its class, its `front/` page, its templates, its unit and
+(class registration, rights, notified item types: without this declaration, the notification cannot
+be enabled from its form), `grcmanager.xml`, `README.md` / `README.en.md`, `phpstan.neon.dist`. The feature's own files (its class, its `front/` page, its templates, its unit and
 integration tests) are new and bother nobody.
 
 - **Tables**: `FeatureTablesRegistry` discovers the classes implementing `FeatureTables`
