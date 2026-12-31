@@ -130,4 +130,20 @@ final class CompetenceRulesTest extends TestCase
             }
         }
     }
+
+    public function testFilledGapsAreThoseWithoutAnyGapLeftOnTheCompetence(): void
+    {
+        $gap = static fn (int $person, int $competence, int $level): array => [
+            'person' => $person, 'competence_id' => $competence, 'level' => $level,
+        ];
+        $filled = Rules::filledGaps(
+            [$gap(1, 10, 2), $gap(2, 10, 2), $gap(3, 11, 1)],
+            [$gap(2, 10, 3), $gap(1, 11, 2)]
+        );
+        $this->assertSame(
+            [Rules::gapKey(1, 10, 2) => true, Rules::gapKey(3, 11, 1) => true],
+            $filled,
+            'Un niveau exigé différent ne comble pas l\'écart.'
+        );
+    }
 }
