@@ -45,6 +45,13 @@ TemplateRenderer::getInstance()->display('@grcmanager/dashboard_views.html.twig'
     'url'    => \GlpiPlugin\Grcmanager\Dashboard::getSearchURL(),
 ]);
 
+// Rien d'inscrit : par où commencer, plutôt que des cartes à zéro.
+if ($view === 'isms') {
+    TemplateRenderer::getInstance()->display('@grcmanager/dashboard_first_steps.html.twig', [
+        'steps' => \GlpiPlugin\Grcmanager\Services\Ui\FirstSteps::steps(),
+    ]);
+}
+
 $key = $views[$view]['key'];
 if ($view === 'perimeters') {
     // Issue #536 : consolidé de l'entité active, par entité enfant (entités de la session seules).

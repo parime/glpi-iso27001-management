@@ -34,6 +34,7 @@ Session::checkRight(RiskTreatmentAction::$rightname, READ);
 \GlpiPlugin\Grcmanager\PageHelp::show('risktreatmentaction');
 
 $params = QueryBuilder::manageParams(RiskTreatmentAction::class, $_GET);
+\GlpiPlugin\Grcmanager\Services\Ui\RegisterGuide::show(RiskTreatmentAction::class, $params);
 \GlpiPlugin\Grcmanager\Services\Ui\SearchPage::show(
     RiskTreatmentAction::class,
     $params,

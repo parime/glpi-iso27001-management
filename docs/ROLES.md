@@ -137,12 +137,12 @@ une revue de direction préparée avec des chiffres.
 1. **GRC & Conformité > Risques**, bouton **Ajouter** : catégorie, probabilité, impact (le niveau
    se calcule), propriétaire, date de revue. Exemple : « Départ d'un administrateur sans passation »,
    catégorie Humain, propriétaire Bruno Petit.
-2. Pour démarrer vite : **Catalogue de risques types** (au-dessus de la liste) pour importer des
-   risques courants, ou **Import / export CSV** pour reprendre un registre tenu en tableur (analyse
+2. Pour démarrer vite : onglet **Risques types** pour importer des risques courants,
+   ou onglet **Import et export** pour reprendre un registre tenu en tableur (analyse
    à blanc avant l'import).
-3. Sur la fiche du risque, choisir la décision de traitement (accepter, mitiger, transférer, éviter)
+3. Sur la fiche du risque, choisir la décision de traitement (accepter, réduire, transférer, éviter)
    et remplir le **Plan de traitement du risque** : une action, un responsable, une échéance.
-4. **Cartographie des risques** (au-dessus de la liste) pour présenter la matrice ; onglet
+4. Onglet **Carte des risques** pour présenter la matrice ; onglet
    **Appétence et tolérance au risque** de la rubrique pour voir les risques qui dépassent le seuil.
 
 **SoA par entité**
@@ -202,8 +202,9 @@ Objectif : savoir ce qui est attendu de soi, et le faire, sans parcourir tout le
    ou se révoque depuis la même fenêtre. Les anciens liens fondés sur le jeton personnel GLPI ne
    fonctionnent plus : créez-en un nouveau.
 
-Raccourci : sur **GRC & Conformité > Risques**, le bouton **Mes risques** filtre la liste sur les
-risques dont vous êtes propriétaire.
+Raccourci : sur **GRC & Conformité > Risques**, la vue **Mes risques**, au-dessus de la liste,
+montre les risques dont vous êtes propriétaire. Les autres registres (plan de traitement, mesures,
+preuves, audits, non-conformités) ont aussi leurs vues : en retard, à examiner, les miennes.
 
 ## Auditeur
 

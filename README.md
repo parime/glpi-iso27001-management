@@ -60,7 +60,7 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
 
 **Risques**
 - **Registre de risques génériques** : catégorie (humain/processus/physique/tiers/technique),
-  probabilité, impact, niveau de risque calculé, décision de traitement (accepter/mitiger/
+  probabilité, impact, niveau de risque calculé, décision de traitement (accepter/réduire/
   transférer/éviter), propriétaire, justification, date de revue ; matrice probabilité x impact
   administrable et cartographie interactive.
 - **Méthodes de cotation CVSS, OWASP et DREAD** : niveaux proposés sur votre matrice, calcul expliqué,
@@ -360,7 +360,7 @@ nombre d'éléments qui attendent l'utilisateur.
 |---|---|
 | Tableau de bord | Tableau de bord, Score de maturité, Évaluation par référentiel, Calendrier de conformité, Contrôles de cohérence |
 | Risques | Risques, Risques fournisseurs, Analyse d'impact, Effet domino, Dérogations |
-| Conformité | Contrôles Annexe A (SoA), Référentiels, Exigences SMSI, Obligations, Registre des traitements, Registre des violations, Politiques, Preuves, Couverture des preuves, Sécurité physique |
+| Conformité | Mesures de l'Annexe A (SoA), Référentiels, Exigences SMSI, Obligations, Registre des traitements, Registre des violations, Politiques, Preuves, Couverture des preuves, Sécurité physique |
 | Audits et amélioration | Audits internes, Non-conformités, Objectifs ISMS, Revues de direction |
 | Opérations | Revues des accès, Hygiène des comptes, Revues périodiques, Formations, Exercices de crise, Processus métier |
 | Sécurité technique | Contrôles techniques automatiques, Vulnérabilités du parc, Machines les plus exposées, Logiciels à surveiller, Licences logicielles, Produits, Matrice des flux, Fuites de données |
@@ -445,7 +445,7 @@ bord, API, notifications, contrôles de cohérence).
 
 - **Données communes** : les référentiels, le catalogue de l'Annexe A, les exigences des articles 4
   à 10 et les politiques restent communs à toutes les entités. La SoA commune est dans l'entité racine, lisible des sous-entités.
-- **Une SoA par entité** : dans une filiale, la liste des mesures (Conformité > Contrôles Annexe A)
+- **Une SoA par entité** : dans une filiale, la liste des mesures (Conformité > Mesures de l'Annexe A)
   indique la SoA suivie et propose **Créer la SoA de cette entité**. La copie reprend l'applicabilité
   et les justifications ; chaque mesure est à revoir et à mettre en œuvre dans la filiale. Ses
   sous-entités suivent cette SoA. L'approbation par la direction et la numérotation des versions sont
