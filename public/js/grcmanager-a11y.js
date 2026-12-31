@@ -37,6 +37,7 @@
  *   portent seules une information donnée par leur infobulle (WCAG 1.1.1, RGAA 1.1) ;
  * - libellé sans attribut for : relié au seul champ qui le suit dans le même bloc (WCAG 1.3.1,
  *   RGAA 11.1). Rien n'est deviné s'il y a plusieurs champs ;
+ * - titres : niveau annoncé sans saut (aria-level), sur les pages du plugin (WCAG 1.3.1, RGAA 9.1) ;
  * - texte d'aide (form-hint, form-text) : relié par aria-describedby au seul champ de son bloc
  *   (WCAG 1.3.1, RGAA 11.1) ;
  * - champ refusé par le navigateur à l'envoi : aria-invalid et message écrit sous le champ, relié par
@@ -490,6 +491,33 @@
         });
     };
 
+    // Titres sans saut de niveau (WCAG 1.3.1, RGAA 9.1) : ceux des formulaires génériques de GLPI passent de h1 à
+    // h3 ou h4. Le niveau annoncé est corrigé par aria-level ; deux titres de même rang gardent le même niveau.
+    const setLevels = function () {
+        if (!pluginPage) {
+            return;
+        }
+        const parents = [];
+        document.querySelectorAll('main#page :is(h1, h2, h3, h4, h5, h6)').forEach(function (heading) {
+            if (heading.getClientRects().length === 0 || (heading.hasAttribute('aria-level') && !heading.hasAttribute('data-grc-level'))) {
+                return;
+            }
+            const own = Number(heading.tagName.charAt(1));
+            while (parents.length > 0 && parents[parents.length - 1].own >= own) {
+                parents.pop();
+            }
+            const level = parents.length === 0 ? own : Math.min(own, parents[parents.length - 1].level + 1);
+            parents.push({own: own, level: level});
+            if (level === own) {
+                heading.removeAttribute('aria-level');
+                heading.removeAttribute('data-grc-level');
+            } else {
+                heading.setAttribute('aria-level', String(level));
+                heading.setAttribute('data-grc-level', '');
+            }
+        });
+    };
+
     // GLPI 11 : l'infobulle du filtre de la chronologie (incidents) nomme un bloc sans rôle, que les lecteurs
     // d'écran ignorent, et laisse sans nom le bouton qu'il contient.
     const nameWrapper = function (wrapper) {
@@ -515,6 +543,7 @@
         each('.form-hint:not([data-grc-hint]), .form-text:not([data-grc-hint])', linkHint);
         each('.table-responsive, .overflow-auto, pre, :has(> table.table)', nameScroller);
         setTips();
+        setLevels();
         each('.filter-timeline > div[data-bs-toggle="tooltip"]:not([role])', nameWrapper);
     };
     const watchContent = function () {

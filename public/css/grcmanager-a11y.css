@@ -1660,3 +1660,17 @@ main#page .select2-selection[aria-invalid="true"] {
     outline: 2px solid currentcolor;
     outline-offset: 2px;
 }
+
+/* Cibles d'au moins 24 px (WCAG 2.5.8) : titres des blocs dépliants et liens listés les uns sous les autres. */
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"]) details > summary {
+    min-height: 24px;
+    padding-top: 0.125rem;
+    padding-bottom: 0.125rem;
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+    .grc-link-list a {
+    display: inline-block;
+    min-height: 24px;
+    padding: 0.125rem 0;
+}
