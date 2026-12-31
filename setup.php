@@ -736,6 +736,53 @@ function plugin_init_grcmanager(): void
                 = \GlpiPlugin\Grcmanager\AuditorAccess::getIcon();
         }
     }
+    // Types proposés dans les fiches de Configuration > Notifications (notification et modèle). Sans cette
+    // déclaration, GLPI laisse le champ « Type » vide et refuse l'enregistrement : la notification ne peut
+    // être ni activée ni modifiée. Toute nouvelle notification du plugin ajoute ici le type de son objet
+    // (contrôlé par NotificationTypesDeclaredTest).
+    foreach (
+        [
+            PluginGrcmanagerSecurityIncident::class,
+            \GlpiPlugin\Grcmanager\AccessReview::class,
+            \GlpiPlugin\Grcmanager\AuditEvidenceRequest::class,
+            \GlpiPlugin\Grcmanager\BackupAlert::class,
+            \GlpiPlugin\Grcmanager\BreachExposure::class,
+            \GlpiPlugin\Grcmanager\BusinessProcess::class,
+            \GlpiPlugin\Grcmanager\CalibrationPlan::class,
+            \GlpiPlugin\Grcmanager\CompetenceGapAlert::class,
+            \GlpiPlugin\Grcmanager\ComplianceEvent::class,
+            \GlpiPlugin\Grcmanager\ComplianceObligation::class,
+            \GlpiPlugin\Grcmanager\ContextItem::class,
+            \GlpiPlugin\Grcmanager\Control::class,
+            \GlpiPlugin\Grcmanager\CrisisAlert::class,
+            \GlpiPlugin\Grcmanager\DoraTlpt::class,
+            \GlpiPlugin\Grcmanager\Evidence::class,
+            \GlpiPlugin\Grcmanager\IncidentAccessWatch::class,
+            \GlpiPlugin\Grcmanager\IsmsChange::class,
+            \GlpiPlugin\Grcmanager\NonconformingOutput::class,
+            \GlpiPlugin\Grcmanager\Nonconformity::class,
+            \GlpiPlugin\Grcmanager\PersonalDigest::class,
+            \GlpiPlugin\Grcmanager\PersonnelCompliance::class,
+            \GlpiPlugin\Grcmanager\PhysicalSecurityAssessment::class,
+            \GlpiPlugin\Grcmanager\Policy::class,
+            \GlpiPlugin\Grcmanager\PolicyVersion::class,
+            \GlpiPlugin\Grcmanager\ReadinessAlert::class,
+            \GlpiPlugin\Grcmanager\ReportedRisk::class,
+            \GlpiPlugin\Grcmanager\ResponsibilityAcknowledgement::class,
+            \GlpiPlugin\Grcmanager\Risk::class,
+            \GlpiPlugin\Grcmanager\RiskIndicator::class,
+            \GlpiPlugin\Grcmanager\RiskTreatmentAction::class,
+            \GlpiPlugin\Grcmanager\ServiceStatus::class,
+            \GlpiPlugin\Grcmanager\SoaVersion::class,
+            \GlpiPlugin\Grcmanager\SupplierRisk::class,
+            \GlpiPlugin\Grcmanager\Training::class,
+            \GlpiPlugin\Grcmanager\VulnerabilityDigest::class,
+            \GlpiPlugin\Grcmanager\Waiver::class,
+            \GlpiPlugin\Grcmanager\WhistleblowReport::class,
+        ] as $notifiedItemtype
+    ) {
+        Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);
+    }
     // Onglet « GRC Manager » des profils : attribuer les droits du plugin sans passer par la base.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\Profile::class, ['addtabon' => [Profile::class]]);
     // Issue #141 : le ticket créé par le ticket récurrent d'une revue devient son ticket en cours ;
