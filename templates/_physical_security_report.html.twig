@@ -19,7 +19,7 @@
       <div class="d-flex flex-wrap gap-2 align-items-center">
          <div class="me-auto">
             <h3 class="card-title mb-1"><i class="ti ti-file-certificate me-2"></i>{{ __('Report for the auditor', 'grcmanager') }}</h3>
-            <div class="text-muted small">{{ __('Archiving keeps a dated copy of the report in the Documents tab of each assessed A.7 control that you can modify. It can only be read by people allowed to read this assessment.', 'grcmanager') }}</div>
+            <div class="text-muted small">{% if report.can_archive %}{{ __('Archiving keeps a dated copy of the report in the Documents tab of each assessed A.7 control that you can modify. It can only be read by people allowed to read this assessment.', 'grcmanager') }}{% else %}{{ __('Checklist, findings, actions and zones of this assessment, for the auditor.', 'grcmanager') }}{% endif %}</div>
          </div>
          <a href="{{ report.pdf_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Report (PDF)', 'grcmanager') }}</a>
          {% if report.can_archive and report.ready %}

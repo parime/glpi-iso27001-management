@@ -16,10 +16,15 @@ case $ROLE in
     expect "archivage du rapport de site sans droit" 403 "$(archive_site "$(id physical_A)")"
     ;;
   reader)
+    contains "export des ecarts de chiffrement : poste de A" "PC securite A" oui "$(body "$ENC_CSV")"
     contains "export des ecarts de chiffrement : aucun poste de B" "PC securite B" non "$(body "$ENC_CSV")"
     expect "archivage du rapport de site en lecture seule" 403 "$(archive_site "$(id physical_A)")"
     ;;
+  limited|general)
+    expect "archivage du rapport de site sans droit de creer un document" 403 "$(archive_site "$(id physical_A)")"
+    ;;
   admin)
+    contains "export des ecarts de chiffrement : poste de B" "PC securite B" oui "$(body "$ENC_CSV")"
     expect "archivage du rapport de site, super-admin" 302 "$(archive_site "$(id physical_A)")"
     expect "archivage du rapport de site sans jeton CSRF" 403 \
       "$(code -d "plugin_grcmanager_physicalsecurityassessments_id=$(id physical_A)&archive_report=1" "$SITE_FORM")"

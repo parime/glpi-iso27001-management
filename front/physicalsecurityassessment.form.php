@@ -38,7 +38,10 @@ if (isset($_POST['add'])) {
     Html::back();
 } elseif (isset($_POST['purge'])) {
     $item->check((int) ($_POST['id'] ?? 0), PURGE);
-    $item->delete($_POST, true);
+    if (!$item->delete($_POST, true)) {
+        // Issue #2004 : rapport archivé comme preuve, le message explique le refus.
+        Html::back();
+    }
     Html::redirect(PhysicalSecurity::getPageURL());
 } elseif (isset($_POST['update'])) {
     $item->check((int) ($_POST['id'] ?? 0), UPDATE);
