@@ -50,6 +50,7 @@ final class EvidencePackTables implements FeatureTables
                 `expired_count` int NOT NULL DEFAULT 0 COMMENT 'Preuves expirees signalees',
                 `skipped_count` int NOT NULL DEFAULT 0 COMMENT 'Pieces ecartees par la limite de taille',
                 `documents` longtext COMMENT 'Documents inclus (JSON), pour les droits de lecture',
+                `items` longtext COMMENT 'Fiches citees (JSON), pour les droits de lecture',
                 `users_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Auteur de la generation',
                 `date_creation` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -68,6 +69,18 @@ final class EvidencePackTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        // Issue #2005 : politiques et risques fournisseurs nommés dans l'index.
+        if ($DB->tableExists(self::PACKS) && !$DB->fieldExists(self::PACKS, 'items', false)) {
+            $migration->addField(
+                self::PACKS,
+                'items',
+                'longtext',
+                ['after' => 'documents', 'comment' => 'Fiches citees (JSON), pour les droits de lecture']
+            );
+            $migration->migrationOneTable(self::PACKS);
+        }
     }
 
     public static function pluginClasses(): array

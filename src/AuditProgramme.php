@@ -21,6 +21,7 @@ use CommonGLPI;
 use Config;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Audit\ChecklistRules;
+use GlpiPlugin\Grcmanager\Services\Audit\IndependenceRules;
 use GlpiPlugin\Grcmanager\Services\Audit\ProgrammeRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Perimeter\PerimeterRules;
 use GlpiPlugin\Grcmanager\Services\Responsibility\ResponsibilityRules;
@@ -317,19 +318,41 @@ class AuditProgramme extends CommonGLPI
     public static function conflicts(Audit $audit, ?int $leadAuditor = null): array
     {
         $auditors = self::auditors($audit, $leadAuditor);
+        if ($auditors === []) {
+            return [];
+        }
+        $groups = self::groupsOf($auditors);
+
+        // Issue #2005 : responsables des processus métier visés.
+        return array_merge(
+            self::activityConflicts($audit, $auditors, $groups),
+            AuditBusinessProcess::conflicts($audit->getID(), $auditors, $groups)
+        );
+    }
+
+    /**
+     * Conflits avec les processus de la matrice des responsabilités.
+     *
+     * @param list<int> $auditors
+     * @param array<int, list<int>> $groups
+     * @return list<array<string, mixed>>
+     */
+    private static function activityConflicts(Audit $audit, array $auditors, array $groups): array
+    {
         $scope = self::scopeProcesses($audit);
         $processIds = array_keys($scope);
-        if ($auditors === [] || $processIds === []) {
+        if ($processIds === []) {
             return [];
         }
         $assignments = ResponsibilityActivity::assignmentsFor($processIds);
-        $conflicts = Rules::conflicts($auditors, self::groupsOf($auditors), $assignments);
+        $conflicts = Rules::conflicts($auditors, $groups, $assignments);
         $waivers = self::waivers($audit->getID());
         $labels = self::processLabels($processIds);
         $roles = ResponsibilityActivity::getRoles();
         foreach ($conflicts as &$conflict) {
             $key = Rules::conflictKey($conflict['users_id'], $conflict['process_id']);
             $conflict['key'] = $key;
+            $conflict['kind'] = IndependenceRules::KIND_ACTIVITY;
             $conflict['user'] = (string) getUserName($conflict['users_id']);
             $conflict['process'] = $labels[$conflict['process_id']] ?? '';
             $conflict['role_label'] = $roles[$conflict['role']] ?? $conflict['role'];
@@ -343,6 +366,34 @@ class AuditProgramme extends CommonGLPI
         unset($conflict);
 
         return $conflicts;
+    }
+
+    /**
+     * Issue #2005 : lignes de la grille dont la personne interrogée est aussi un auditeur de l'audit
+     * interne. Simple signalement, réservé à qui peut lire la grille.
+     *
+     * @return list<array{line: int, title: string, user: string}>
+     */
+    public static function selfInterviews(Audit $audit): array
+    {
+        if (!self::isInternal($audit) || !AuditChecklist::canViewFor($audit)) {
+            return [];
+        }
+        $lines = array_column(AuditChecklist::getLines($audit->getID()), null, 'id');
+        $flagged = IndependenceRules::selfInterviews(
+            self::auditors($audit),
+            array_map(static fn (array $line): int => (int) $line['users_id_auditee'], $lines)
+        );
+        $list = [];
+        foreach ($flagged as $lineId => $userId) {
+            $list[] = [
+                'line'  => (int) $lineId,
+                'title' => AuditChecklist::lineTitle($lines[$lineId]),
+                'user'  => (string) getUserName($userId),
+            ];
+        }
+
+        return $list;
     }
 
     /**
@@ -444,15 +495,23 @@ class AuditProgramme extends CommonGLPI
      * Enregistre la justification d'un conflit existant (texte d'au moins
      * ProgrammeRules::MIN_JUSTIFICATION_LENGTH caractères), tracée dans l'historique de l'audit.
      */
-    public static function justify(Audit $audit, int $userId, int $processId, mixed $text): bool
-    {
+    public static function justify(
+        Audit $audit,
+        int $userId,
+        int $processId,
+        mixed $text,
+        string $kind = IndependenceRules::KIND_ACTIVITY
+    ): bool {
         global $DB;
 
         $justification = Rules::cleanJustification($text);
         if (!Rules::isValidJustification($justification)) {
             return false;
         }
-        $key = Rules::conflictKey($userId, $processId);
+        $business = $kind === IndependenceRules::KIND_BUSINESS;
+        $key = $business
+            ? IndependenceRules::businessKey($userId, $processId)
+            : Rules::conflictKey($userId, $processId);
         $conflict = null;
         foreach (self::conflicts($audit) as $candidate) {
             if ($candidate['key'] === $key) {
@@ -462,21 +521,26 @@ class AuditProgramme extends CommonGLPI
         if ($conflict === null || $conflict['waiver'] !== null) {
             return false;
         }
-        $DB->insert(self::WAIVERS_TABLE, [
-            'plugin_grcmanager_audits_id' => $audit->getID(),
-            'users_id'                    => $userId,
-            self::ACTIVITY_FK             => $processId,
-            'justification'               => $justification,
-            'users_id_author'             => (int) Session::getLoginUserID(),
-            'date_creation'               => date('Y-m-d H:i:s'),
-        ]);
+        if ($business) {
+            AuditBusinessProcess::addWaiver($audit->getID(), $userId, $processId, $justification);
+        } else {
+            $DB->insert(self::WAIVERS_TABLE, [
+                'plugin_grcmanager_audits_id' => $audit->getID(),
+                'users_id'                    => $userId,
+                self::ACTIVITY_FK             => $processId,
+                'justification'               => $justification,
+                'users_id_author'             => (int) Session::getLoginUserID(),
+                'date_creation'               => date('Y-m-d H:i:s'),
+            ]);
+        }
         Log::history($audit->getID(), Audit::class, [
             0,
             '',
             sprintf(
                 __('Independence conflict justified: %1$s on %2$s (%3$s)', 'grcmanager'),
                 $conflict['user'],
-                $conflict['process'],
+                // L'historique se lit sans le droit des processus métier : pas de nom de processus.
+                $business ? BusinessProcess::getTypeName(1) : $conflict['process'],
                 $justification
             ),
         ], '', Log::HISTORY_LOG_SIMPLE_MESSAGE);
@@ -596,6 +660,12 @@ class AuditProgramme extends CommonGLPI
         ) {
             return false;
         }
+        // Issue #2013 : direction choisie dans la configuration.
+        $choices = AuditManagement::recipientChoices($audit);
+        if ($choices !== [] && !isset($choices[$recipientId])) {
+            return false;
+        }
+        $previous = self::delivery($audit->getID());
         $DB->updateOrInsert(self::DELIVERIES_TABLE, [
             'delivery_date'      => $date,
             'users_id_recipient' => $recipientId,
@@ -612,6 +682,14 @@ class AuditProgramme extends CommonGLPI
                 getUserName($recipientId)
             ),
         ], '', Log::HISTORY_LOG_SIMPLE_MESSAGE);
+        // Un commentaire corrigé ne prévient pas la direction une seconde fois.
+        if (
+            $previous === null
+            || (string) $previous['delivery_date'] !== $date
+            || (int) $previous['users_id_recipient'] !== $recipientId
+        ) {
+            AuditManagement::notifyDelivery($audit, $date, $recipientId);
+        }
 
         return true;
     }
@@ -790,7 +868,8 @@ class AuditProgramme extends CommonGLPI
             'objectives'     => (string) ($audit->fields['objectives'] ?? ''),
             'scope'          => (string) ($audit->fields['scope'] ?? ''),
             'criteria'       => (string) ($audit->fields['criteria'] ?? ''),
-            'processes'      => count(self::processIds($audit->getID())),
+            'processes'      => count(self::processIds($audit->getID()))
+                + count(AuditBusinessProcess::ids($audit->getID())),
             'competences'    => array_values(array_map(
                 static fn (array $competence): string => $competence['status'],
                 $competences
@@ -843,7 +922,11 @@ class AuditProgramme extends CommonGLPI
         $delivery = $checks['delivery'];
 
         return [
-            'processes' => array_values(self::processLabels(self::processIds($audit->getID()))),
+            'processes' => array_merge(
+                array_values(self::processLabels(self::processIds($audit->getID()))),
+                array_values(AuditBusinessProcess::names($audit->getID()))
+            ),
+            'self_interviews' => self::selfInterviews($audit),
             'checks'    => $lines,
             'gaps'      => $checks['gaps'],
             'auditors'  => $auditors,
@@ -990,6 +1073,9 @@ class AuditProgramme extends CommonGLPI
                 $cell['audits'] = array_map($decorate, $cell['audits']);
                 // Lot 3 : planifier un audit depuis une case sans audit à venir.
                 $cell['can_plan'] = Rules::canPlanCell($cell['state'], (int) $year, $today);
+                // Issue #2013 : date proposée, modifiable avant de planifier.
+                $cell['plan_date'] = $cell['can_plan'] ? Rules::plannedDate((int) $year, $today) : null;
+                $cell['plan_min'] = max($today, $year . '-01-01');
             }
             unset($cell);
         }
@@ -1062,17 +1148,17 @@ class AuditProgramme extends CommonGLPI
 
     /**
      * Champs d'un audit interne planifié pour un processus et une année du programme : dans
-     * l'entité du processus, à la date proposée par ProgrammeRules::plannedDate(). Null pour une
-     * année passée.
+     * l'entité du processus, à la date choisie ou, sans choix, à celle proposée par
+     * ProgrammeRules::plannedDate(). Null pour une année passée ou une date hors de l'année.
      *
      * @param array<string, mixed> $process ligne de plannableProcess()
      * @return array<string, mixed>|null
      */
-    public static function planInput(array $process, int $year, ?string $today = null): ?array
+    public static function planInput(array $process, int $year, ?string $today = null, mixed $chosen = null): ?array
     {
         global $DB;
 
-        $date = Rules::plannedDate($year, $today ?? date('Y-m-d'));
+        $date = Rules::chosenDate($chosen, $year, $today ?? date('Y-m-d'));
         if ($date === null) {
             return null;
         }
@@ -1148,12 +1234,18 @@ class AuditProgramme extends CommonGLPI
             'action'         => self::getFormURL(),
             'choices'        => self::processChoices($audit),
             'selected'       => self::processIds($audit->getID()),
+            'business_choices'  => AuditBusinessProcess::choices($audit),
+            'business_selected' => AuditBusinessProcess::ids($audit->getID()),
+            'business_names'    => array_values(AuditBusinessProcess::names($audit->getID())),
+            'self_interviews'   => self::selfInterviews($audit),
+            'checklist_url'     => AuditChecklist::getAuditTabURL($audit->getID()),
             'conflicts'      => self::conflicts($audit),
             'auditors'       => array_map(static fn (int $id): string => (string) getUserName($id), $auditors),
             'min_length'     => Rules::MIN_JUSTIFICATION_LENGTH,
             'delivery'       => $delivery,
             'delivery_date'  => $delivery['delivery_date'] ?? '',
             'delivery_text'  => Html::convDate($delivery['delivery_date'] ?? null),
+            'recipient_choices' => AuditManagement::recipientChoices($audit),
             'recipient_id'   => (int) ($delivery['users_id_recipient'] ?? 0),
             'recipient'      => $delivery !== null ? (string) getUserName((int) $delivery['users_id_recipient']) : '',
             'programme_url'  => self::getSearchURL(),
@@ -1176,6 +1268,7 @@ class AuditProgramme extends CommonGLPI
         foreach ([self::PROCESSES_TABLE, self::WAIVERS_TABLE, self::DELIVERIES_TABLE] as $table) {
             $DB->delete($table, ['plugin_grcmanager_audits_id' => $auditId]);
         }
+        AuditBusinessProcess::purgeAudit($auditId);
     }
 
     public static function purgeProcess(int $processId): void

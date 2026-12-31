@@ -72,6 +72,13 @@ use GlpiPlugin\Grcmanager\SupplierRisk;
 use GlpiPlugin\Grcmanager\NotificationTargetReportedRisk;
 use GlpiPlugin\Grcmanager\CrisisAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetCrisisAlert;
+use GlpiPlugin\Grcmanager\Audit;
+use GlpiPlugin\Grcmanager\AuditManagement;
+use GlpiPlugin\Grcmanager\EvidencePackRun;
+use GlpiPlugin\Grcmanager\NotificationTargetAudit;
+use GlpiPlugin\Grcmanager\NotificationTargetEvidencePackRun;
+use GlpiPlugin\Grcmanager\LicenseExpiryAlert;
+use GlpiPlugin\Grcmanager\NotificationTargetLicenseExpiryAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetPersonalDigest;
 use GlpiPlugin\Grcmanager\PersonalDigest;
 use GlpiPlugin\Grcmanager\ReportedRisk;
@@ -581,6 +588,28 @@ final class NotificationTemplateDefaults
                 [NotificationTargetBackupAlert::TARGET_CISO_GROUP],
                 'Sauvegarde attendue non arrivée', '',
             ],
+            // Issue #2007 : licences logicielles utilisées arrivant à échéance (A.5.32).
+            'license_expiring' => [
+                // Nom repris du code (événement de NotificationTargetLicenseExpiryAlert).
+                LicenseExpiryAlert::class, LicenseExpiryAlert::EVENT, 'Software licenses about to expire', '',
+                [NotificationTargetLicenseExpiryAlert::TARGET_CISO_GROUP],
+                'Licences logicielles arrivant à échéance', '',
+            ],
+            // Issue #2013 : échec de la génération planifiée du dossier de preuves (désactivée par défaut).
+            'evidence_pack_failed' => [
+                EvidencePackRun::class, EvidencePackRun::EVENT_FAILED, 'Scheduled evidence pack not generated', '',
+                [
+                    NotificationTargetEvidencePackRun::TARGET_RESPONSIBLE,
+                    NotificationTargetEvidencePackRun::TARGET_SCHEDULE_AUTHOR,
+                ],
+                'Dossier de preuves planifié non généré', '',
+            ],
+            // Issue #2013 : rapport d'audit remis à la direction. Inactive, et direction vide au départ.
+            'audit_report_delivered' => [
+                Audit::class, AuditManagement::EVENT, 'Audit report delivered to management', '',
+                [NotificationTargetAudit::TARGET_MANAGEMENT],
+                'Rapport d\'audit remis à la direction', '', '', '', false,
+            ],
             // Issue #774, lot 3 : écarts de compétence sans formation planifiée (article 7.2).
             // Issue #1567 : commentaire sans le SMSI, commun à toutes les normes ; c'est la description de
             // la tâche planifiée (CompetenceGapAlert::cronInfo()), déjà extraite et traduite.
@@ -756,6 +785,36 @@ final class NotificationTemplateDefaults
                     . $line('Number of assets with a late backup', '##backupalert.total##') . "\n\n"
                     . "##backupalert.advice##\n\n"
                     . $line('View the backup coverage', '##backupalert.url##'));
+
+            case 'evidence_pack_failed':
+                // Textes repris du code (balises et conseil de NotificationTargetEvidencePackRun).
+                $title = $head('##evidencepack.action##', '##evidencepack.perimeter##');
+
+                return self::plain($title, $title . "\n\n"
+                    . "##evidencepack.error##\n\n"
+                    . $line('Responsible person', '##evidencepack.responsible##') . "\n"
+                    . $line('Start of the period', '##evidencepack.period##') . "\n\n"
+                    . "##evidencepack.advice##\n\n"
+                    . $line('Open the evidence packs', '##evidencepack.url##'));
+
+            case 'audit_report_delivered':
+                // Textes repris du code (balises de NotificationTargetAudit).
+                $title = $head('##auditreport.action##', '##auditreport.audit##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('Delivery date', '##auditreport.date##') . "\n"
+                    . $line('Recipient', '##auditreport.recipient##') . "\n\n"
+                    . "##auditreport.advice##\n\n"
+                    . $line('View the audit', '##auditreport.url##'));
+
+            case 'license_expiring':
+                // Textes repris du code (balises et conseil de NotificationTargetLicenseExpiryAlert).
+                $title = $head('##licenseexpiry.action##', '##licenseexpiry.entity##');
+
+                return self::plain($title, $title . "\n\n"
+                    . "##licenseexpiry.licenses##\n\n"
+                    . "##licenseexpiry.advice##\n\n"
+                    . $line('View the software licenses', '##licenseexpiry.url##'));
 
             case 'context_review':
                 $title = $head('##contextitem.action##', '##contextitem.name##');

@@ -228,6 +228,7 @@ class CertificationFinding extends CommonGLPI
                 'response_due' => BodyResponseRules::normalizeDate($row['body_response_due_date'] ?? null),
                 'evidence_due' => BodyResponseRules::normalizeDate($row['body_evidence_due_date'] ?? null),
                 'entities_id'  => (int) $row['entities_id'],
+                'responsible'  => (int) ($row['users_id_responsible'] ?? 0),
             ];
         }
 
@@ -262,8 +263,12 @@ class CertificationFinding extends CommonGLPI
         ]), false);
         $documents = self::documentsByFinding(array_map(static fn (array $r): int => (int) $r['id'], $rows));
 
+        // Issue #2013 : nom actuel du processus choisi, sinon le nom saisi.
+        $processes = array_column(CertificationSampling::processes(), 'label', 'id');
+
         $findings = [];
         foreach ($rows as $row) {
+            $processId = (int) $row[FindingProcess::COLUMN];
             $category = Rules::categoryOf((string) $row['finding_type'], (string) $row['severity']);
             $lift = Rules::liftState((string) $row['status']);
             $id = (int) $row['id'];
@@ -276,7 +281,8 @@ class CertificationFinding extends CommonGLPI
                 'category'          => $category,
                 'category_label'    => $category !== null ? $categories[$category] : '',
                 'category_style'    => self::categoryStyle($category),
-                'process'           => (string) $row['audited_process'],
+                'process'           => $processes[$processId] ?? (string) $row['audited_process'],
+                'process_id'        => $processId,
                 'requirement'       => (string) $row['requirement_reference'],
                 'site'              => (int) $row['locations_id'] > 0
                     ? (string) Dropdown::getDropdownName('glpi_locations', (int) $row['locations_id'])

@@ -36,6 +36,10 @@ final class SamplingPlanRulesTest extends TestCase
         self::assertFalse(Rules::findingConcernsProcess('Fournisseurs', 'A.8.8', 'Accès', ['A.5.15']));
         self::assertFalse(Rules::findingConcernsProcess('', '', '', []), 'rien de saisi : aucun rapprochement');
         self::assertFalse(Rules::findingConcernsProcess('', '8.1', 'Exploitation', ['A.8.1']), 'clause et mesure');
+        // Issue #2013 : processus choisi par identifiant.
+        self::assertTrue(Rules::findingConcernsProcess('Ancien nom', '', 'Accès', [], 7, 7));
+        self::assertFalse(Rules::findingConcernsProcess('Accès', '', 'Accès', [], 7, 8), 'homonyme');
+        self::assertTrue(Rules::findingConcernsProcess('Accès', 'A.5.15', 'Accès', ['A.5.15'], 7, 8), 'mesure');
         self::assertSame(['A.5.15', 'A.5.18', '9.2'], Rules::splitCodes(' a.5.15, A.5.18 /9.2 ,A.5.15'));
     }
 

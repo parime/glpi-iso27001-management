@@ -342,6 +342,8 @@ class Nonconformity extends NonconformityBase
                 $input[$field] = mb_substr(trim((string) $input[$field]), 0, 255);
             }
         }
+        // Issue #2013 : processus choisi parmi ceux des entités de la session.
+        $input = FindingProcess::normalize($input, $this->fields);
         if (array_key_exists('locations_id', $input)) {
             $input['locations_id'] = max(0, (int) $input['locations_id']);
         }
@@ -954,6 +956,8 @@ class Nonconformity extends NonconformityBase
             'process_labels'         => array_values(array_unique(array_filter(
                 array_column(CertificationSampling::processes(), 'label')
             ))),
+            // Issue #2013 : processus désigné par son identifiant.
+            'process_choices'        => FindingProcess::choices((int) ($this->fields[FindingProcess::COLUMN] ?? 0)),
             'certification_category' => CertificationAuditRules::categoryOf(
                 $findingType ?: 'nonconformity',
                 (string) ($this->fields['severity'] ?: 'minor')

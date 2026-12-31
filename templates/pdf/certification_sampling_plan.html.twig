@@ -1,0 +1,64 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2013 : plan d'échantillonnage de l'organisme de certification sur le cycle de trois ans. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Sampling programme of the certification body', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Prepared by', 'grcmanager') }}</td><td>{{ generated_by }}</td></tr>
+  <tr><td>{{ __('Certification cycle', 'grcmanager') }}</td><td>{{ plan.years|first }} - {{ plan.years|last }}</td></tr>
+  <tr><td>{{ __('Processes', 'grcmanager') }}</td><td>{{ plan.total }}</td></tr>
+  <tr><td>{{ __('Processes not sampled over the cycle', 'grcmanager') }}</td><td>{{ plan.never }}</td></tr>
+</table>
+
+{% if plan.columns is empty %}
+  <p>{{ __('No certification audit in this cycle.', 'grcmanager') }}</p>
+{% endif %}
+{% if plan.rows is empty %}
+  <p>{{ __('No process in this perimeter.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th>{{ __('Process', 'grcmanager') }}</th>
+        {% for year in plan.years %}
+          {% set year_columns = plan.columns|filter(c => c.year == year) %}
+          {% for c in year_columns %}
+            <th>{{ year }}<br>{{ c.title }}<br>{{ c.type_label }}{% if c.date %}, {{ c.date }}{% endif %}</th>
+          {% else %}
+            <th>{{ year }}<br>{{ __('No certification audit', 'grcmanager') }}</th>
+          {% endfor %}
+        {% endfor %}
+        {% if plan.show_findings %}<th>{{ __('Findings not lifted', 'grcmanager') }}</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in plan.rows %}
+        <tr>
+          <td>{{ row.label }}</td>
+          {% for year in plan.years %}
+            {% set year_columns = plan.columns|filter(c => c.year == year) %}
+            {% for c in year_columns %}
+              <td>{{ row.cells[c.id] ? __('Sampled', 'grcmanager') : '-' }}</td>
+            {% else %}
+              <td>-</td>
+            {% endfor %}
+          {% endfor %}
+          {% if plan.show_findings %}<td>{{ row.open_findings }}</td>{% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}

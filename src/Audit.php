@@ -568,6 +568,8 @@ class Audit extends AuditBase
         AuditChecklist::purgeAudit($this->getID());
         // Issue #773 : processus audités, justifications d'indépendance, remise du rapport.
         AuditProgramme::purgeAudit($this->getID());
+        // Issue #2005 : rappels des délais de l'organisme.
+        CertificationReminder::purgeAudit($this->getID());
     }
 
     public function post_addItem()

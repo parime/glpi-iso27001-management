@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d independence conflict(s) to justify: an auditor performs, approves or owns an audited process. See the \"Programme and independence\" tab."
+msgstr "%d conflicto(s) de independencia por justificar: un auditor realiza, aprueba o es propietario de un proceso auditado. Consulte la pestaña «Programa e independencia»."
+
+msgid "Action plan sent for %s"
+msgstr "Plan de acciones enviado para %s"
+
+msgid "Also an auditor of this audit"
+msgstr "También auditor de esta auditoría"
+
+msgid "Also included: the documents attached directly to the policies and to the supplier risks, and the archived post-incident reports (A.5.27). The report of an incident linked to an internal alert or to a personal data breach is never added: give it to the auditor yourself if needed."
+msgstr "También se incluyen los documentos adjuntos directamente a las políticas y a los riesgos de proveedores, y los informes posteriores al incidente archivados (A.5.27). El informe de un incidente vinculado a una alerta interna o a una violación de datos personales nunca se añade: entréguelo usted mismo al auditor si es necesario."
+
+msgid "An auditor is also the person interviewed on these lines of the checklist: have the line audited by someone else, or choose another person to interview."
+msgstr "Un auditor es también la persona entrevistada en estas líneas de la lista: haga que otra persona audite la línea o elija a otra persona para entrevistar."
+
+msgid "An auditor must not audit their own work (ISO 19011). An auditor who performs or approves an audited process in the responsibility matrix, directly or through a group, is in conflict; so is the owner of an audited business process, or a member of its department. A process whose Annex A controls (responsibility matrix) are audited in the checklist or linked to the audit is checked too. The audit cannot be started or closed until each conflict is justified; the justification is kept with its author and date."
+msgstr "Un auditor no debe auditar su propio trabajo (ISO 19011). Un auditor que realiza o aprueba un proceso auditado en la matriz de responsabilidades, directamente o a través de un grupo, está en conflicto; también lo está el propietario de un proceso de negocio auditado o un miembro de su departamento. También se comprueba un proceso cuyos controles del Anexo A (matriz de responsabilidades) se auditan en la lista o están vinculados a la auditoría. La auditoría no puede iniciarse ni cerrarse hasta que cada conflicto esté justificado; la justificación se conserva con su autor y su fecha."
+
+msgid "An auditor performs, approves or owns an audited process: justify each conflict below, or change the auditor, before starting or closing the audit."
+msgstr "Un auditor realiza, aprueba o es propietario de un proceso auditado: justifique cada conflicto a continuación, o cambie de auditor, antes de iniciar o cerrar la auditoría."
+
+msgid "Audited business processes"
+msgstr "Procesos de negocio auditados"
+
+msgid "Audited business processes: %d"
+msgstr "Procesos de negocio auditados: %d"
+
+msgid "Auditor also interviewed on their own checklist"
+msgstr "Auditor también entrevistado en su propia lista"
+
+msgid "Business processes of the continuity register. Their owner and their department are compared with the auditors."
+msgstr "Procesos de negocio del registro de continuidad. Su propietario y su departamento se comparan con los auditores."
+
+msgid "Certification body deadline approaching"
+msgstr "Plazo del organismo de certificación próximo"
+
+msgid "Certification body deadlines"
+msgstr "Plazos del organismo de certificación"
+
+msgid "Days left"
+msgstr "Días restantes"
+
+msgid "Department in charge of the business process"
+msgstr "Departamento responsable del proceso de negocio"
+
+msgid "Documents attached to the policies"
+msgstr "Documentos adjuntos a las políticas"
+
+msgid "Documents attached to the supplier risks"
+msgstr "Documentos adjuntos a los riesgos de proveedores"
+
+msgid "Download the evidence pack of %s"
+msgstr "Descargar el dossier de evidencias del %s"
+
+msgid "Findings still to send"
+msgstr "Hallazgos pendientes de enviar"
+
+msgid "For the ticked findings only. Complete findings are ticked in advance. Findings already sent, or to be completed at the request of the body, are updated in their own form."
+msgstr "Solo para los hallazgos marcados. Los hallazgos completos están marcados de antemano. Los hallazgos ya enviados, o por completar a petición del organismo, se actualizan en su propia ficha."
+
+msgid "Mark the action plan as sent today"
+msgstr "Marcar el plan de acciones como enviado hoy"
+
+msgid "No document attached"
+msgstr "Ningún documento adjunto"
+
+msgid "No finding changed: tick at least one finding whose action plan is still to send."
+msgstr "Ningún hallazgo modificado: marque al menos un hallazgo cuyo plan de acciones esté pendiente de enviar."
+
+msgid "Open the checklist"
+msgstr "Abrir la lista"
+
+msgid "Open the evidence packs"
+msgstr "Abrir los dossieres de evidencias"
+
+msgid "Owner of the business process"
+msgstr "Propietario del proceso de negocio"
+
+msgid "Owners of the findings still to send"
+msgstr "Responsables de los hallazgos pendientes de enviar"
+
+msgid "Post-incident reports"
+msgstr "Informes posteriores al incidente"
+
+msgid "Reminds the deadlines set by the certification body (action plan, evidence)"
+msgstr "Recuerda los plazos fijados por el organismo de certificación (plan de acciones, evidencias)"
+
+msgid "Role in the process"
+msgstr "Función en el proceso"
+
+msgid "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+msgstr "Complete los hallazgos, envíe el documento al organismo de certificación y anote después la fecha de envío. Nada se modifica automáticamente."
+
+msgid "View the audit"
+msgstr "Ver la auditoría"
+
+msgid "business process"
+msgstr "proceso de negocio"
+
+msgid "%d item with a document"
+msgid_plural "%d items with a document"
+msgstr[0] "%d ficha con un documento"
+msgstr[1] "%d fichas con un documento"
+
+msgid "Action plan marked as sent today for %d finding."
+msgid_plural "Action plan marked as sent today for %d findings."
+msgstr[0] "Plan de acciones marcado como enviado hoy para %d hallazgo."
+msgstr[1] "Plan de acciones marcado como enviado hoy para %d hallazgos."

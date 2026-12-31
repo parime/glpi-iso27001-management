@@ -117,16 +117,22 @@
    {% else %}
       {{ fields.dropdownArrayField('severity', item.fields['severity'] ?: 'minor', severities, __('Severity', 'grcmanager')) }}
    {% endif %}
-   {# Issue #772, lot 2 : processus du programme d'audit proposés, pour rapprocher le constat du
-      plan d'audit de l'organisme (texte libre accepté). #}
+   {# Issue #2013 : processus du programme d'audit, choisi par son identifiant : le constat le suit s'il
+      change de nom. #}
+   {% if process_choices is not empty %}
+      {{ fields.dropdownArrayField('plugin_grcmanager_responsibilityactivities_id', item.fields['plugin_grcmanager_responsibilityactivities_id'], process_choices, __('Audited process', 'grcmanager'), {
+         'display_emptychoice': true,
+      }) }}
+   {% endif %}
+   {# Issue #772, lot 2 : nom employé dans le rapport d'audit, texte libre. #}
    {% set process_list %}
       <datalist id="grc-audited-process-list">
          {% for label in process_labels %}<option value="{{ label }}"></option>{% endfor %}
       </datalist>
    {% endset %}
-   {{ fields.textField('audited_process', item.fields['audited_process'], __('Audited process', 'grcmanager'), {
+   {{ fields.textField('audited_process', item.fields['audited_process'], process_choices is empty ? __('Audited process', 'grcmanager') : __('Process name in the report', 'grcmanager'), {
       'additional_attributes': {'list': 'grc-audited-process-list', 'autocomplete': 'off'},
-      'add_field_html': process_list,
+      'add_field_html': process_list ~ (process_choices is empty ? '' : hints.hint(__('Only if the report uses another name. Left empty, the name of the chosen process is used.', 'grcmanager'))),
    }) }}
    {{ fields.textField('requirement_reference', item.fields['requirement_reference'], __('Clause or control', 'grcmanager'), {
       'placeholder': 'A.8.8',

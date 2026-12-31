@@ -1,0 +1,49 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2013 : direction qui reçoit les rapports d'audit interne (vide à l'installation). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set am = audit_management %}
+<div class="card mb-3" id="grc-audit-management">
+  <div class="card-body">
+    <h2 class="h4"><i class="ti ti-mail-forward me-1"></i>{{ __('Management receiving the audit reports', 'grcmanager') }}</h2>
+    <p class="text-muted">
+      {{ __('When a report is delivered, the recipient is then chosen among these people only. Without any choice here, every user of the entity of the audit is offered.', 'grcmanager') }}
+    </p>
+    <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <fieldset class="row g-3 m-0 p-0" {{ am.can_edit ? '' : 'disabled' }}>
+        <div class="col-md-6">
+          {{ fields.dropdownField('Group', 'audit_management_groups', am.groups, _n('Group', 'Groups', 2), {
+            'multiple': true, 'values': am.groups, 'is_horizontal': false, 'full_width': true,
+            'readonly': not am.can_edit, 'rand': 'grcauditmanagementgroups',
+          }) }}
+        </div>
+        <div class="col-md-6">
+          {{ fields.dropdownField('User', 'audit_management_users', am.users, __('People', 'grcmanager'), {
+            'multiple': true, 'values': am.users, 'right': 'all', 'is_horizontal': false, 'full_width': true,
+            'readonly': not am.can_edit, 'rand': 'grcauditmanagementusers',
+          }) }}
+        </div>
+      </fieldset>
+      <p class="small mb-3"><i class="ti {{ am.notification_active ? 'ti-bell' : 'ti-bell-off' }} me-1 text-azure"></i>{{ am.notification_active
+          ? __('These people are notified when the report is delivered, if they can read the audit in GLPI.', 'grcmanager')
+          : __('No email is sent: enable the notification "Audit report delivered to management" to warn these people. Only those who can read the audit in GLPI receive it.', 'grcmanager') }}
+        {% if am.notification_url %}<a href="{{ am.notification_url }}" class="ms-1 text-decoration-underline">{{ __('Open the notification', 'grcmanager') }}</a>{% endif %}</p>
+      {% if am.can_edit %}
+        <button type="submit" name="save_audit_management" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Save') }}</button>
+      {% endif %}
+    </form>
+  </div>
+</div>

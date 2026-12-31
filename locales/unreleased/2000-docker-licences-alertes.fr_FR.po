@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Licenses of the image components"
+msgstr "Licences des composants des images"
+
+msgid "no active service in the inventory"
+msgstr "aucun service actif dans l'inventaire"
+
+#, php-format
+msgid "SBOM available for %1$d of %2$d active services"
+msgstr "SBOM disponible pour %1$d service(s) actif(s) sur %2$d"
+
+#, php-format
+msgid "%d service(s) with a watched license"
+msgstr "%d service(s) avec une licence surveillée"
+
+#, php-format
+msgid "%d service(s) with components of unknown license"
+msgstr "%d service(s) avec des composants de licence inconnue"
+
+msgid "View the component licenses"
+msgstr "Voir les licences des composants"
+
+msgid "No license to watch is set in the Docker inventory: nothing can be flagged."
+msgstr "Aucune licence à surveiller n'est réglée dans l'inventaire Docker : rien ne peut être signalé."
+
+#, php-format
+msgid "Watched licenses: %s"
+msgstr "Licences surveillées : %s"
+
+msgid "A service without an SBOM is not counted as compliant. These are facts, not legal advice: have the flagged licenses reviewed."
+msgstr "Un service sans SBOM n'est pas compté comme conforme. Ce sont des faits, pas un avis juridique : faites examiner les licences signalées."
+
+msgid "Runtime alerts (Falco)"
+msgstr "Alertes d'exécution (Falco)"
+
+msgid "no Falco connection in the Docker inventory: no alert is read"
+msgstr "aucune connexion Falco dans l'inventaire Docker : aucune alerte n'est lue"
+
+#, php-format
+msgid "%1$d alert(s) over the last %2$d days"
+msgstr "%1$d alerte(s) sur les %2$d derniers jours"
+
+#, php-format
+msgid "%d not linked to a service"
+msgstr "%d sans service rattaché"
+
+msgid "not linked to a service"
+msgstr "sans service rattaché"
+
+msgid "View the runtime alerts"
+msgstr "Voir les alertes d'exécution"
+
+msgid "More than 48 hours ago: recent alerts may be missing."
+msgstr "Il y a plus de 48 heures : des alertes récentes peuvent manquer."
+
+#, php-format
+msgid "%1$d time(s), last on %2$s"
+msgstr "%1$d fois, la dernière le %2$s"
+
+#, php-format
+msgid "%1$d alerts: the %2$d most severe are shown."
+msgstr "%1$d alertes : les %2$d plus graves sont affichées."
+
+msgid "No alert proves nothing if the reading is old or failed: check the last reading of each connection."
+msgstr "L'absence d'alerte ne prouve rien si la lecture est ancienne ou en échec : vérifiez la dernière lecture de chaque connexion."

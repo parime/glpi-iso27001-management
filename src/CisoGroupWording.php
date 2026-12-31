@@ -75,6 +75,25 @@ final class CisoGroupWording
         );
     }
 
+    /** Destinataires de l'alerte des licences logicielles arrivant à échéance (configuration). */
+    public static function licenseRecipients(): string
+    {
+        return IsmsWording::pick(
+            __(
+                'Recipients: by default the CISO group of GRC Manager; the technician in charge of the license, '
+                    . 'profiles, groups or users can be added in the GLPI notification. Each recipient must be '
+                    . 'able to read the software licenses page in the entity.',
+                'grcmanager'
+            ),
+            __(
+                'Recipients: by default the group with access to all audits of GRC Manager; the technician in '
+                    . 'charge of the license, profiles, groups or users can be added in the GLPI notification. '
+                    . 'Each recipient must be able to read the software licenses page in the entity.',
+                'grcmanager'
+            )
+        );
+    }
+
     /** Aide de la surveillance des fuites de données (configuration). */
     public static function breachHelp(): string
     {

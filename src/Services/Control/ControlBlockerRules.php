@@ -181,6 +181,26 @@ final class ControlBlockerRules
         return in_array($sort, self::SORTS, true) ? (string) $sort : self::SORTS[0];
     }
 
+    /** Catégorie du filtre de la vue globale, vide pour toutes. */
+    public static function normalizeCategory(mixed $category): string
+    {
+        return in_array($category, self::CATEGORIES, true) ? (string) $category : '';
+    }
+
+    /**
+     * Blocages d'une seule catégorie ($category vide : tous).
+     *
+     * @param list<array<string, mixed>> $blockers
+     * @return list<array<string, mixed>>
+     */
+    public static function ofCategory(array $blockers, string $category): array
+    {
+        return $category === '' ? $blockers : array_values(array_filter(
+            $blockers,
+            static fn (array $blocker): bool => $blocker['category'] === $category
+        ));
+    }
+
     public static function normalizeOrder(mixed $order): string
     {
         return strtoupper((string) $order) === 'DESC' ? 'DESC' : 'ASC';

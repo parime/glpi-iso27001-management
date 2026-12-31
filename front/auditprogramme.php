@@ -47,10 +47,13 @@ if (isset($_POST['plan_audit'])) {
     if ($process === null) {
         throw new \Glpi\Exception\Http\AccessDeniedHttpException();
     } else {
-        $input = AuditProgramme::planInput($process, (int) ($_POST['year'] ?? 0));
+        $input = AuditProgramme::planInput($process, (int) ($_POST['year'] ?? 0), null, $_POST['planned_date'] ?? null);
         if ($input === null) {
             Session::addMessageAfterRedirect(
-                __('An audit can only be planned for the current year or a later one.', 'grcmanager'),
+                __(
+                    'Choose a date that is not past, in the year of the box: an audit cannot be planned in the past.',
+                    'grcmanager'
+                ),
                 false,
                 ERROR
             );

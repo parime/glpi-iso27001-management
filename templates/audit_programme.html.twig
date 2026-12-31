@@ -69,8 +69,9 @@
          {% if p.clauses_never is not empty %}
             <div class="alert alert-warning" id="grc-programme-alert-clauses">
                <i class="ti ti-alert-triangle me-1"></i>
-               {{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditUncovered') }}
-               {% for c in p.clauses_never %}<span class="badge bg-red-lt ms-1">{{ c.code }}</span>{% endfor %}
+               <div>{{ call('GlpiPlugin\\Grcmanager\\IsmsWording::auditUncovered') }}
+                  <div class="d-flex flex-wrap gap-1 mt-1">{% for c in p.clauses_never %}<span class="badge bg-red-lt">{{ c.code }}</span>{% endfor %}</div>
+               </div>
             </div>
          {% endif %}
          {% if p.controls_never > 0 %}
@@ -110,16 +111,25 @@
                         {% endfor %}
                         {# Lot 3 : planifier un audit pré-rempli pour ce processus et cette année. #}
                         {% if new_audit_url and cell.can_plan %}
-                           <form method="post" action="{{ action }}" class="mt-1 grc-programme-plan">
+                           <details class="mt-1 grc-programme-plan">
+                           <summary class="btn btn-sm btn-ghost-primary py-0 px-1"
+                              title="{{ __('Plan an internal audit of %1$s in %2$d', 'grcmanager')|format(row.label, year) }}"
+                              aria-label="{{ __('Plan an internal audit of %1$s in %2$d', 'grcmanager')|format(row.label, year) }}">
+                              <i class="ti ti-calendar-plus me-1"></i>{{ __('Plan', 'grcmanager') }}
+                           </summary>
+                           <form method="post" action="{{ action }}" class="mt-1 d-inline-flex flex-wrap justify-content-center gap-1">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="process_id" value="{{ row.id }}">
                               <input type="hidden" name="year" value="{{ year }}">
-                              <button type="submit" name="plan_audit" value="1" class="btn btn-sm btn-ghost-primary py-0 px-1"
-                                 title="{{ __('Plan an internal audit of %1$s in %2$d', 'grcmanager')|format(row.label, year) }}"
-                                 aria-label="{{ __('Plan an internal audit of %1$s in %2$d', 'grcmanager')|format(row.label, year) }}">
-                                 <i class="ti ti-calendar-plus me-1"></i>{{ __('Plan', 'grcmanager') }}
+                              {# Issue #2013 : date proposée, modifiable avant de créer l'audit. #}
+                              <input type="date" name="planned_date" class="form-control form-control-sm w-auto" required
+                                 value="{{ cell.plan_date }}" min="{{ cell.plan_min }}" max="{{ year }}-12-31"
+                                 aria-label="{{ __('Planned date', 'grcmanager') }}">
+                              <button type="submit" name="plan_audit" value="1" class="btn btn-sm btn-primary">
+                                 <i class="ti ti-check me-1"></i>{{ __('Create the audit', 'grcmanager') }}
                               </button>
                            </form>
+                           </details>
                         {% endif %}
                      </td>
                   {% endfor %}
@@ -138,8 +148,10 @@
          {% endif %}
          {% if p.unassigned is not empty %}
             <div class="alert alert-info mt-3 mb-0" id="grc-programme-unassigned">
-               <i class="ti ti-info-circle me-1"></i>{{ __('Audits of the cycle with no audited process (choose them in the "Programme and independence" tab of the audit):', 'grcmanager') }}
-               {% for a in p.unassigned %}<a href="{{ a.url }}" class="badge bg-secondary-lt ms-1">{{ a.title }} ({{ a.date_text }})</a>{% endfor %}
+               <i class="ti ti-info-circle me-1"></i>
+               <div>{{ __('Audits of the cycle with no audited process (choose them in the "Programme and independence" tab of the audit):', 'grcmanager') }}
+                  <div class="d-flex flex-wrap gap-1 mt-1">{% for a in p.unassigned %}<a href="{{ a.url }}" class="badge bg-secondary-lt text-wrap">{{ a.title }} ({{ a.date_text }})</a>{% endfor %}</div>
+               </div>
             </div>
          {% endif %}
       </div>

@@ -178,7 +178,8 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
   lecture seule) : services, stacks, nœuds et dernier import réussi de chaque connexion sur A.5.9 ;
   écarts de version et vulnérabilités Harbor des images sur A.8.8 ; configuration des services et
   part des images venant d'un registre maîtrisé sur A.8.9 ; changements de version des 90 derniers
-  jours sur A.8.32. Les images vulnérables (critiques ou hautes) apparaissent aussi sur la page des
+  jours sur A.8.32 ; avec la version 0.34.0 ou plus récente, licences des composants des images
+  (SBOM) sur A.5.32 et alertes d'exécution de Falco sur A.8.16. Les images vulnérables (critiques ou hautes) apparaissent aussi sur la page des
   vulnérabilités du parc. On ne voit que ce que l'on voit dans l'inventaire Docker (droits, entités
   actives). Sans le plugin, rien ne change.
 - Avec le plugin [Configuration GLPI Auto](https://github.com/parime/Configuration-glpi-auto) 1.30.0

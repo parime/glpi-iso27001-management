@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Encryption tool"
+msgstr "Encryption tool"
+
+msgid "Encryption algorithm"
+msgstr "Encryption algorithm"
+
+msgid "Remark on the algorithm"
+msgstr "Remark on the algorithm"
+
+msgid "ISO/IEC 27001, controls A.8.24, A.8.1, A.7.9 and A.7.10"
+msgstr "ISO/IEC 27001, controls A.8.24, A.8.1, A.7.9 and A.7.10"
+
+msgid "Every computer that must be encrypted and is not, or that uses a weak algorithm. Computers of unknown state are not included."
+msgstr "Every computer that must be encrypted and is not, or that uses a weak algorithm. Computers of unknown state are not included."
+
+#, php-format
+msgid "Security patches: %1$d%% of the computers are within their target delay, %2$d late"
+msgstr "Security patches: %1$d%% of the computers are within their target delay, %2$d late"
+
+msgid "Report for the auditor"
+msgstr "Report for the auditor"
+
+msgid "Archiving keeps a dated copy of the report in the Documents tab of each assessed A.7 control that you can modify. It can only be read by people allowed to read this assessment."
+msgstr "Archiving keeps a dated copy of the report in the Documents tab of each assessed A.7 control that you can modify. It can only be read by people allowed to read this assessment."
+
+msgid "To archive the report as evidence, assess at least one control and set the status of the assessment to \"Completed\"."
+msgstr "To archive the report as evidence, assess at least one control and set the status of the assessment to \"Completed\"."
+
+msgid "You cannot modify any of the assessed controls in the Statement of Applicability of this entity: the report was not archived."
+msgstr "You cannot modify any of the assessed controls in the Statement of Applicability of this entity: the report was not archived."
+
+msgid "The report could not be archived."
+msgstr "The report could not be archived."
+
+#, php-format
+msgid "Physical security report - %1$s (%2$s)"
+msgstr "Physical security report - %1$s (%2$s)"
+
+msgid "This assessment has a report archived as evidence on the controls: it cannot be deleted while that evidence is kept. Delete the archived report first if you no longer need it."
+msgstr "This assessment has a report archived as evidence on the controls: it cannot be deleted while that evidence is kept. Delete the archived report first if you no longer need it."
+
+#, php-format
+msgid "attached to %d control"
+msgid_plural "attached to %d controls"
+msgstr[0] "attached to %d control"
+msgstr[1] "attached to %d controls"
+
+#, php-format
+msgid "Report archived as evidence on %d control."
+msgid_plural "Report archived as evidence on %d controls."
+msgstr[0] "Report archived as evidence on %d control."
+msgstr[1] "Report archived as evidence on %d controls."

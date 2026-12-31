@@ -861,7 +861,10 @@ class AuditChecklist extends CommonGLPI
         $findings = self::auditFindings($auditId);
         $results = self::getResults();
         $types = self::getRefTypes();
-        $reviews = AuditWorksheetReview::present(self::loadAudit($auditId), $lines, $links);
+        $audit = self::loadAudit($auditId);
+        $reviews = AuditWorksheetReview::present($audit, $lines, $links);
+        // Issue #2005 : personne interrogée qui est aussi un auditeur de cet audit interne.
+        $selfInterviews = $audit !== null ? array_column(AuditProgramme::selfInterviews($audit), 'user', 'line') : [];
         $rows = [];
         foreach ($lines as $line) {
             $id = (int) $line['id'];
@@ -888,6 +891,7 @@ class AuditChecklist extends CommonGLPI
                 'question'      => (string) $line['question'],
                 'auditee_id'    => (int) $line['users_id_auditee'],
                 'auditee'       => self::userName((int) $line['users_id_auditee']),
+                'is_auditor'    => isset($selfInterviews[$id]),
                 'evidence'      => (string) $line['evidence'],
                 'documents'     => $lineDocs,
                 'document_ids'  => array_column($lineDocs, 'id'),
