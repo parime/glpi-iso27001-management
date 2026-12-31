@@ -60,7 +60,14 @@ final class FindingProcessTables implements FeatureTables
         }
         $done = Config::getConfigurationValues(self::CONFIG_CONTEXT, [self::LINKED_AT]);
         if (($done[self::LINKED_AT] ?? '') === '') {
-            FindingProcess::linkByName();
+            if (countElementsInTable($table) > 0) {
+                // Très ancienne version : l'entité des constats est ajoutée plus loin dans la même mise à
+                // jour. Rapprochement remis à la mise à jour suivante, sans poser le repère.
+                if (!$DB->fieldExists($table, 'entities_id', false)) {
+                    return;
+                }
+                FindingProcess::linkByName();
+            }
             Config::setConfigurationValues(self::CONFIG_CONTEXT, [self::LINKED_AT => date('Y-m-d H:i:s')]);
         }
     }
