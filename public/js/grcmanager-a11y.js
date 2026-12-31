@@ -38,6 +38,7 @@
  * - libellé sans attribut for : relié au seul champ qui le suit dans le même bloc (WCAG 1.3.1,
  *   RGAA 11.1). Rien n'est deviné s'il y a plusieurs champs ;
  * - titres : niveau annoncé sans saut (aria-level), sur les pages du plugin (WCAG 1.3.1, RGAA 9.1) ;
+ * - champ de date de GLPI : le champ visible prend le nom de son libellé (WCAG 4.1.2, RGAA 11.1) ;
  * - texte d'aide (form-hint, form-text) : relié par aria-describedby au seul champ de son bloc
  *   (WCAG 1.3.1, RGAA 11.1) ;
  * - champ refusé par le navigateur à l'envoi : aria-invalid et message écrit sous le champ, relié par
@@ -437,6 +438,7 @@
         const text = node.textContent.replace(/\s+/g, ' ').trim();
         // Dans un lien, un bouton ou un libellé, l'élément parent a déjà le focus.
         if (help === '' || help === text || node.hasAttribute('tabindex') || node.classList.contains('select2-selection__rendered')
+            || node.querySelector(focusable) !== null
             || node.closest('a, button, label, summary, .select2-container, .flatpickr-calendar, [role="tab"], [aria-hidden="true"]') !== null) {
             return;
         }
@@ -518,15 +520,25 @@
         });
     };
 
-    // GLPI 11 : l'infobulle du filtre de la chronologie (incidents) nomme un bloc sans rôle, que les lecteurs
+    // GLPI : l'infobulle du filtre de la chronologie ou des volets (incidents) nomme un bloc sans rôle, que les lecteurs
     // d'écran ignorent, et laisse sans nom le bouton qu'il contient.
     const nameWrapper = function (wrapper) {
-        const button = wrapper.querySelector('button:not([aria-label]):not([title])');
+        const buttons = wrapper.querySelectorAll('button:not([aria-label]):not([title])');
         const name = wrapper.getAttribute('aria-label') || wrapper.getAttribute('title')
             || wrapper.getAttribute('data-bs-original-title') || '';
         wrapper.setAttribute('role', 'group');
-        if (button !== null && name !== '' && button.textContent.trim() === '') {
-            button.setAttribute('aria-label', name);
+        buttons.forEach(function (button) {
+            if (name !== '' && button.textContent.trim() === '') {
+                button.setAttribute('aria-label', name);
+            }
+        });
+    };
+    // Champ de date de GLPI : le champ visible, créé par flatpickr, n'a ni nom ni libellé.
+    const nameDate = function (input) {
+        const field = input.closest('.form-field');
+        const label = field === null ? null : field.querySelector('label');
+        if (label !== null && input.labels.length === 0) {
+            input.setAttribute('aria-label', label.textContent.replace(/\*/g, '').replace(/\s+/g, ' ').trim());
         }
     };
     const complete = function () {
@@ -545,6 +557,8 @@
         setTips();
         setLevels();
         each('.filter-timeline > div[data-bs-toggle="tooltip"]:not([role])', nameWrapper);
+        each('span[data-bs-toggle="tooltip"]:not([role]):has(> button.switch-panel-width)', nameWrapper);
+        each('.flatpickr input:not([type="hidden"]):not([aria-label])', nameDate);
     };
     const watchContent = function () {
         let timer = null;

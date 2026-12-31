@@ -56,6 +56,14 @@ Corrections : nom de la fiche dans l'en-tête, titres des onglets (h2 sous le ti
 frise des phases d'un incident, lien du bandeau d'échéance, dépliants « Comment est-ce calculé ? »,
 onglet « Normes ». Les défauts restants viennent du cœur de GLPI (voir plus bas).
 
+Nouvelle passe avec le jeu de données des tests de sécurité, plus complet, en thème clair : 221 couples
+(fiche, onglet), dont 184 sans violation détectée. Les défauts relevés étaient surtout des titres qui sautent un
+niveau et des cibles de moins de 24 px : ils sont corrigés par le script et la feuille de style communs.
+Remesurés sur un échantillon de fiches et de pages, ils ne se produisent plus.
+
+**Compte limité** (gestionnaire d'une seule entité, thème clair) : 242 pages, dont 213 sans violation détectée. Il
+restait des titres qui sautent un niveau, corrigés de la même façon, et les défauts du cœur de GLPI listés plus bas.
+
 ### Corrections suivantes
 
 Ces corrections datent d'après les mesures ci-dessus, qui n'ont pas été refaites sur toutes les pages :
@@ -108,17 +116,13 @@ chaque champ. Dans le questionnaire, chaque groupe de champs porte le texte de s
 
 ### Dans le plugin
 
-Les deux derniers points sont les couples (page, règle) qui restent dans
+Le dernier point correspond aux couples (page, règle) qui restent dans
 `tests/security/a11y-baseline.json` :
 
 - **Erreurs signalées par le serveur** dans les écrans de GLPI (pas les pages publiques) : elles s'affichent dans
   une notification de GLPI, sans lien avec le champ en cause.
 - **Compléments posés par script** : sans JavaScript, la portée des en-têtes de tableau, le nom de
-  quelques icônes, le lien des aides et l'affichage des infobulles au clavier manquent.
-- **Ordre des titres sous GLPI 11** : l'en-tête des formulaires génériques (h3) et les titres de
-  leurs sections viennent du cœur de GLPI 11. Sont concernés les formulaires des registres RGPD,
-  des modèles de messages de crise, des scénarios, des procédures de remédiation, des campagnes de
-  maturité, ainsi que les listes des événements de conformité et des règles de couverture.
+  quelques icônes, le lien des aides, le niveau annoncé des titres et l'affichage des infobulles au clavier manquent.
 - **Taille des cibles** (WCAG 2.5.8) : cases à cocher des actions de masse (20 px) dans les
   listes des exigences du SMSI, des mesures, des actions de traitement et de l'exposition aux
   fuites. Ces cases sont dessinées par le cœur de GLPI.
@@ -130,8 +134,9 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
 `tests/security/a11y-check.py`) ou les admet dans la référence :
 
 - champ de date créé par `fields.dateField` (champ visible `*_input` de flatpickr) sans libellé
-  associé, sur les fiches de politique et d'audit ;
-- titres de section des formulaires génériques (`card-subtitle fs-4`) qui sautent un niveau ;
+  associé : nommé par le plugin sur ses propres pages ;
+- titres de section des formulaires génériques (`card-subtitle fs-4`) qui sautent un niveau : corrigé par
+  le plugin (`aria-level`) sur ses propres pages ;
 - formulaire de ticket utilisé par les incidents de sécurité : éditeur TinyMCE dans une iframe
   sans titre, champ d'ajout de fichier sans libellé, attribut `aria-controls` invalide sur
   l'accordéon, deux régions portant le même nom ;
@@ -160,10 +165,8 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
   consigné dans l'issue.
 - **États des boutons** (survol, appui, focus) : les scripts ci-dessous mesurent les pages au repos,
   pointeur hors de la page. Un test unitaire contrôle les couleurs choisies par le plugin.
-- **Fiches sans exemple dans le jeu de test** : la passe des fiches existantes n'a couvert que les
-  formulaires dont la liste contenait au moins une fiche.
-- **Compte limité** : la passe complète de décembre 2026 a utilisé le compte super-administrateur.
-  Le compte limité a été audité en novembre 2026.
+- **Fiches sans exemple dans le jeu de test** : 125 formulaires n'avaient aucune fiche à ouvrir depuis leur liste. Une
+  partie ne s'ouvre que depuis l'onglet d'une autre fiche.
 - **Documents produits par le plugin** (rapports PDF, présentations, exports CSV) : non évalués.
 
 ## Méthode

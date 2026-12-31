@@ -73,6 +73,16 @@ keyboard only (Tab key) and checks, in the plugin content: visible focus, access
 keyboard trap, main action button reached. This automated check does not replace a test with a
 screen reader.
 
+### Fuller data set and limited account
+
+New pass with the security test data set, which is fuller, in the light theme: 221 (record, tab) pairs, of which
+184 with no violation detected. The defects found were mostly headings that skip a level and targets under 24 px:
+they are fixed by the common script and style sheet. Measured again on a sample of records and pages, they no
+longer occur.
+
+**Limited account** (manager of a single entity, light theme): 242 pages, of which 213 with no violation detected. What
+was left was headings that skip a level, fixed in the same way, and the GLPI core defects listed below.
+
 ### Narrow screens, input errors and tooltips
 
 `tests/security/a11y-reflow.py` measures what the two other checks do not see. On the 268 pages that
@@ -104,17 +114,13 @@ each group of fields carries the text of its question.
 
 ### In the plugin
 
-The last two points are the (page, rule) pairs still listed in
+The last point matches the (page, rule) pairs still listed in
 `tests/security/a11y-baseline.json`:
 
 - **Errors reported by the server** in the GLPI screens (not the public pages): they are shown in a GLPI
   notification, with no link to the field involved.
 - **Additions made by a script**: without JavaScript, the scope of table headers, the name of a
-  few icons, the link of help texts and the keyboard display of tooltips are missing.
-- **Heading order under GLPI 11**: the header of generic forms (h3) and the titles of their
-  sections come from the GLPI 11 core. This affects the forms of the GDPR registers, crisis
-  message templates, scenarios, remediation playbooks and maturity campaigns, as well as the
-  compliance event and coverage rule lists.
+  few icons, the link of help texts, the announced level of headings and the keyboard display of tooltips are missing.
 - **Target size** (WCAG 2.5.8): the 20 px mass action check boxes in the lists of ISMS
   requirements, controls, treatment actions and breach exposure. These check boxes are drawn by the
   GLPI core.
@@ -126,8 +132,9 @@ The continuous integration check excludes these core elements (the `CORE` list i
 `tests/security/a11y-check.py`) or allows them in the baseline:
 
 - date field created by `fields.dateField` (the visible flatpickr `*_input` field) with no
-  associated label, on the policy and audit forms;
-- section titles of generic forms (`card-subtitle fs-4`) that skip a level;
+  associated label: named by the plugin on its own pages;
+- section titles of generic forms (`card-subtitle fs-4`) that skip a level: fixed by the plugin
+  (`aria-level`) on its own pages;
 - ticket form used by security incidents: TinyMCE editor in an iframe with no title, file upload
   field with no label, invalid `aria-controls` attribute on the accordion, two regions with the
   same name;
@@ -154,10 +161,8 @@ The continuous integration check excludes these core elements (the `CORE` list i
   [sheet of the five journeys](ACCESSIBILITY_NVDA.en.md), and will be recorded in the issue.
 - **Button states** (hover, press, focus): the scripts below measure pages at rest, with the pointer
   outside the page. A unit test checks the colours chosen by the plugin.
-- **Records missing from the test data set**: the pass on existing records only covered the forms
-  whose list held at least one record.
-- **Limited account**: the full December 2026 pass used the super-administrator account. The
-  limited account was audited in November 2026.
+- **Records missing from the test data set**: 125 forms had no record to open from their list. Some of them only
+  open from the tab of another record.
 - **Documents produced by the plugin** (PDF reports, presentations, CSV exports): not evaluated.
 
 ## Method
