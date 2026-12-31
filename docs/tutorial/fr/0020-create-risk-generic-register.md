@@ -1,6 +1,7 @@
 ### Créer un risque dans le registre générique
 
-Depuis **GRC & Conformité > Risques**, la liste est vide tant qu'aucun risque n'a été créé.
+Depuis **GRC & Conformité > Risques**, la liste est vide tant qu'aucun risque n'a été créé. Un
+encadré propose alors de choisir des **risques types**, de créer un risque ou d'importer un fichier CSV.
 
 ![Registre de risques vide](screenshots/tutorial/03-risk-list-empty.png)
 
@@ -15,7 +16,7 @@ calculés automatiquement à partir de la probabilité et de l'impact, selon la 
 
 ![Risque enregistré avec niveau et score calculés](screenshots/tutorial/05-risk-created-level.png)
 
-Le propriétaire du risque peut ensuite fixer une décision de traitement (accepter/mitiger/
+Le propriétaire du risque peut ensuite fixer une décision de traitement (accepter/réduire/
 transférer/éviter) accompagnée d'une justification.
 
 ![Décision de traitement et justification avant enregistrement](screenshots/tutorial/06-risk-treatment-filled.png)
@@ -23,6 +24,7 @@ transférer/éviter) accompagnée d'une justification.
 ![Décision de traitement enregistrée](screenshots/tutorial/07-risk-treatment-saved.png)
 
 La liste affiche ensuite chaque risque avec des badges colorés pour la catégorie, le niveau de
-risque, l'impact et le traitement.
+risque, l'impact et le traitement. Au-dessus, des vues toutes prêtes montrent d'un clic les risques **à
+traiter en premier**, **en attente de revue** ou les vôtres.
 
 ![Registre de risques avec badges colorés](screenshots/tutorial/08-risk-list-with-badges.png)
