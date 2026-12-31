@@ -24,7 +24,6 @@
 
 ### Fixed
 
-- **Plan d'audit de l'organisme** (issue #2013) : les constats y suivent les mêmes droits que dans leur
-  liste.
+- **Plan d'audit de l'organisme** (issue #2013) : affichage des constats aligné sur leur liste.
 - **Programme d'audit** (issue #2013) : la liste des exigences non couvertes passe à la ligne au lieu de
   dépasser de l'écran.

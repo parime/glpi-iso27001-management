@@ -19,5 +19,5 @@
 
 ### Fixed
 
-- Page des rapports de scanners et onglet « Tests automatiques » : le nom d'un ordinateur et le lien d'une
-  non-conformité ne sont donnés qu'aux personnes qui peuvent les lire (issue #2012).
+- Page des rapports de scanners et onglet « Tests automatiques » : affichage des ordinateurs et des
+  non-conformités aligné sur leurs fiches (issue #2012).

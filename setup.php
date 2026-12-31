@@ -376,11 +376,6 @@ function plugin_init_grcmanager(): void
         'addtabon' => \GlpiPlugin\Grcmanager\ProcessingActivity::getTabItemtypes(),
     ]);
 
-    // Issue #2005 : type proposé dans la fiche des notifications (rappel des délais de l'organisme) ;
-    // sans lui, GLPI refuse d'enregistrer la fiche et la notification ne peut pas être activée.
-    Plugin::registerClass(\GlpiPlugin\Grcmanager\Audit::class, ['notificationtemplates_types' => true]);
-    // Issue #2013 : idem pour l'échec du dossier de preuves planifié.
-    Plugin::registerClass(\GlpiPlugin\Grcmanager\EvidencePackRun::class, ['notificationtemplates_types' => true]);
 
     // Issue #183 : onglet « Expositions à des fuites de données » sur la fiche de l'utilisateur (registre
     // sensible), et clé d'API Have I Been Pwned chiffrée par GLPI (configuration sécurisée).
@@ -750,6 +745,7 @@ function plugin_init_grcmanager(): void
         [
             PluginGrcmanagerSecurityIncident::class,
             \GlpiPlugin\Grcmanager\AccessReview::class,
+            \GlpiPlugin\Grcmanager\Audit::class,
             \GlpiPlugin\Grcmanager\AuditEvidenceRequest::class,
             \GlpiPlugin\Grcmanager\BackupAlert::class,
             \GlpiPlugin\Grcmanager\BreachExposure::class,
@@ -763,8 +759,10 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\CrisisAlert::class,
             \GlpiPlugin\Grcmanager\DoraTlpt::class,
             \GlpiPlugin\Grcmanager\Evidence::class,
+            \GlpiPlugin\Grcmanager\EvidencePackRun::class,
             \GlpiPlugin\Grcmanager\IncidentAccessWatch::class,
             \GlpiPlugin\Grcmanager\IsmsChange::class,
+            \GlpiPlugin\Grcmanager\LicenseExpiryAlert::class,
             \GlpiPlugin\Grcmanager\NonconformingOutput::class,
             \GlpiPlugin\Grcmanager\Nonconformity::class,
             \GlpiPlugin\Grcmanager\PersonalDigest::class,
