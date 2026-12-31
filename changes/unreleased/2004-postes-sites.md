@@ -16,3 +16,5 @@
 
 - La déclaration de sauvegarde de la clé de récupération est retirée quand l'ordinateur est supprimé
   définitivement (issue #2004). La mise à jour retire aussi celles qui étaient restées.
+- Le rapport PDF d'un site n'indique plus « Pas encore d'action » pour une mesure conforme ou non évaluée
+  (issue #2004).
