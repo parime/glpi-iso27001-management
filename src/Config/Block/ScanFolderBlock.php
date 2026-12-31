@@ -103,12 +103,17 @@ final class ScanFolderBlock extends ConfigBlock
         }
         $folder = new ScanFolder();
         $id = (int) ($_POST['scan_folder'] ?? 0);
-        if ($id > 0 || isset($_POST['delete_scan_folder'])) {
-            if (!$folder->getFromDB($id) || !Session::haveAccessToEntity((int) $folder->fields['entities_id'])) {
-                throw new \Glpi\Exception\Http\AccessDeniedHttpException();
-            }
+        if (
+            $id > 0
+            && (!$folder->getFromDB($id) || !Session::haveAccessToEntity((int) $folder->fields['entities_id']))
+        ) {
+            throw new \Glpi\Exception\Http\AccessDeniedHttpException();
         }
-        isset($_POST['delete_scan_folder']) ? self::delete($folder) : self::save($folder);
+        if (isset($_POST['save_scan_folder'])) {
+            self::save($folder);
+        } elseif ($id > 0) {
+            self::delete($folder);
+        }
         MovedSettings::redirect(self::ANCHOR);
 
         return true;

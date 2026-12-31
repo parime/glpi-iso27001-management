@@ -81,6 +81,9 @@ class ScanFolder extends CommonDBTM
     /** Fichiers lus au plus par dossier et par passage. */
     public const MAX_FILES = 50;
 
+    /** Fichiers nommés au plus dans une notification. */
+    public const MAX_LISTED = 20;
+
     /** Lectures montrées au plus. */
     private const MAX_JOURNAL = 50;
 

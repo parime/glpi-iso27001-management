@@ -37,9 +37,6 @@ class NotificationTargetScanFolder extends NotificationTarget
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_CISO_GROUP = 2017;
 
-    /** Fichiers nommés au plus dans un message. */
-    private const MAX_LISTED = 20;
-
     #[Override]
     public function getEvents()
     {
@@ -85,11 +82,11 @@ class NotificationTargetScanFolder extends NotificationTarget
             $lines[] = '- ' . ScanFolder::reasonLabel($error);
         }
         $problems = $folder->problems();
-        foreach (array_slice($problems, 0, self::MAX_LISTED) as $problem) {
+        foreach (array_slice($problems, 0, ScanFolder::MAX_LISTED) as $problem) {
             $lines[] = sprintf('- %1$s: %2$s', $problem['file'], ScanFolder::reasonLabel($problem['reason']));
         }
-        if (count($problems) > self::MAX_LISTED) {
-            $lines[] = sprintf(__('Other files: %d', 'grcmanager'), count($problems) - self::MAX_LISTED);
+        if (count($problems) > ScanFolder::MAX_LISTED) {
+            $lines[] = sprintf(__('Other files: %d', 'grcmanager'), count($problems) - ScanFolder::MAX_LISTED);
         }
         $entity = (int) ($folder->fields['entities_id'] ?? 0);
         $this->data['##scanfolder.action##'] = $this->getAllEvents()[$event] ?? '';
