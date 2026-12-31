@@ -48,7 +48,8 @@
  *   Les répétitions du même texte avec la même explication n'ajoutent pas d'arrêt à la touche Tab.
  *
  * GrcManagerA11y.chart(élément) : graphique echarts dont les textes et les axes suivent la palette de GLPI
- * (gris foncé illisible sur les palettes sombres sinon, WCAG 1.4.3 et 1.4.11).
+ * (gris foncé illisible sur les palettes sombres sinon, WCAG 1.4.3 et 1.4.11) et qui suit la largeur de
+ * son cadre. GrcManagerA11y.drawChart(fonction) : charge echarts si besoin, puis dessine.
  */
 (function () {
     'use strict';
@@ -183,7 +184,7 @@
             nameTextStyle: {color: color},
             axisLine: {lineStyle: {color: color}},
         };
-        return window.echarts.init(node, {
+        const instance = window.echarts.init(node, {
             textStyle: {color: color},
             title: {textStyle: {color: color}, subtextStyle: {color: color}},
             legend: {textStyle: {color: color}},
@@ -193,9 +194,32 @@
             valueAxis: axis,
             timeAxis: axis,
         });
+        // Zoom, écran étroit, onglet ouvert après coup : le dessin suit la largeur de son cadre.
+        node.style.overflow = 'hidden';
+        if (typeof window.ResizeObserver === 'function') {
+            new window.ResizeObserver(function () { instance.resize(); }).observe(node);
+        }
+
+        return instance;
     };
 
-    window.GrcManagerA11y = {announce: announce, chart: chart};
+    // echarts, fourni par GLPI, n'est chargé que par les pages qui dessinent un graphique.
+    const drawChart = function (draw) {
+        if (typeof window.echarts !== 'undefined') {
+            draw();
+            return;
+        }
+        let script = document.getElementById('grcmanager-echarts');
+        if (script === null) {
+            script = document.createElement('script');
+            script.id = 'grcmanager-echarts';
+            script.src = window.CFG_GLPI.root_doc + '/lib/echarts.min.js';
+            document.head.appendChild(script);
+        }
+        script.addEventListener('load', draw);
+    };
+
+    window.GrcManagerA11y = {announce: announce, chart: chart, drawChart: drawChart};
 
     const pluginPage = window.location.pathname.indexOf('/plugins/grcmanager/') !== -1;
     let headingTimer = null;
@@ -489,7 +513,7 @@
         each('i.ti:not([aria-hidden]):not([aria-label]):not([role])', setIcon);
         each('label:not([for])', linkLabel);
         each('.form-hint:not([data-grc-hint]), .form-text:not([data-grc-hint])', linkHint);
-        each('.table-responsive, .overflow-auto, pre', nameScroller);
+        each('.table-responsive, .overflow-auto, pre, :has(> table.table)', nameScroller);
         setTips();
         each('.filter-timeline > div[data-bs-toggle="tooltip"]:not([role])', nameWrapper);
     };

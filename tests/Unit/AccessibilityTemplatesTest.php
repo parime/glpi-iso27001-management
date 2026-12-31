@@ -64,6 +64,7 @@ final class AccessibilityTemplatesTest extends TestCase
             self::assertStringNotContainsString('echarts.init(', $source, basename($file) . ' : GrcManagerA11y.chart()');
             if (str_contains($source, 'GrcManagerA11y.chart(')) {
                 ++$charts;
+                self::assertStringContainsString('_draw_chart.html.twig', $source, basename($file));
                 self::assertMatchesRegularExpression('/role="img"\s+aria-label=/', $source, basename($file));
             }
         }

@@ -97,13 +97,6 @@
          }, true);
       };
       select.addEventListener('change', draw);
-      if (typeof window.echarts === 'undefined') {
-         const script = document.createElement('script');
-         script.src = '{{ config('root_doc') }}/lib/echarts.min.js';
-         script.onload = draw;
-         document.head.appendChild(script);
-      } else {
-         draw();
-      }
+      {{ include('@grcmanager/_draw_chart.html.twig', {}, with_context = false) }}
    })();
 </script>

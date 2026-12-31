@@ -113,7 +113,7 @@ def targets(page):
             yield name + '@fiche', BASE + '/plugins/grcmanager/front/%s?id=%s' % (name, match.group(1))
 
 
-def check(page, label, url, scripted=True):
+def check(page, label, url):
     """Nombre de défauts de la page, ou None si elle ne répond pas par une page HTML."""
     page.set_viewport_size({'width': 1440, 'height': 1000})
     try:
@@ -143,7 +143,8 @@ def check(page, label, url, scripted=True):
     page.evaluate("""() => document.querySelectorAll('form').forEach((f) => { if (!f.noValidate) f.checkValidity(); })""")
     page.wait_for_timeout(100)
     errors = page.evaluate(ERRORS, CORE)
-    if errors['bad'] and scripted:
+    # Pages publiques : pas de script du plugin, le serveur relie lui-même ses messages aux champs.
+    if errors['bad'] and page.evaluate('() => !!window.GrcManagerA11y'):
         problems.append("erreur non reliée à son champ : %s" % ', '.join(errors['bad'][:8]))
     hints = page.evaluate(HINTS, CORE)
     print('A11Y-REFLOW %s : %d défaut(s), %d champ(s) obligatoire(s) vides, aides %d dont %d non reliée(s)' % (
@@ -169,7 +170,7 @@ def main():
         # Pages publiques : sans session, sans script du plugin.
         public = browser.new_context().new_page()
         for url in [u for u in os.environ.get('A11Y_URLS', '').split('|') if u]:
-            count = check(public, re.sub(r'\?.*', '', url.rsplit('/', 1)[-1]) + ' (public)', BASE + url, False)
+            count = check(public, re.sub(r'\?.*', '', url.rsplit('/', 1)[-1]) + ' (public)', BASE + url)
             if count is not None:
                 pages += 1
                 total += count

@@ -1584,7 +1584,7 @@ main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[ac
  * directement dans une carte défile dans son cadre, sans élargir la page.
  */
 @media (max-width: 991.98px) {
-    main#page :is(.card-body, .card, .tab-pane, form, details, section, .alert, [class*="col"]):has(> table.table) {
+    main#page :is(.card-body, .card, .container-fluid, .tab-pane, form, details, section, .alert, [class*="col"]):has(> table.table) {
         overflow-x: auto;
     }
 }
@@ -1596,12 +1596,12 @@ main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[ac
  */
 @media (max-width: 767.98px) {
     main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
-        :is(.d-flex, .card-header, .card-actions, .btn-group, .btn-list):not(.flex-nowrap, .search-container *, .search-card *, .itil-object *) {
+        :is(.d-flex, .alert, .card-header, .card-actions, .btn-group, .btn-list):not(.flex-nowrap, .search-container *, .search-card *, .itil-object *) {
         flex-wrap: wrap;
     }
 
     main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
-        :is(.d-flex, .card-header, .card-actions, .row) > * {
+        :is(.d-flex, .alert, .card-header, .card-actions, .row) > * {
         min-width: 0;
         max-width: 100%;
     }
