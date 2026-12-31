@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Encryption tool"
+msgstr "Narzędzie szyfrujące"
+
+msgid "Encryption algorithm"
+msgstr "Algorytm szyfrowania"
+
+msgid "Remark on the algorithm"
+msgstr "Uwaga dotycząca algorytmu"
+
+msgid "ISO/IEC 27001, controls A.8.24, A.8.1, A.7.9 and A.7.10"
+msgstr "ISO/IEC 27001, zabezpieczenia A.8.24, A.8.1, A.7.9 i A.7.10"
+
+msgid "Every computer that must be encrypted and is not, or that uses a weak algorithm. Computers of unknown state are not included."
+msgstr "Wszystkie komputery, które muszą być zaszyfrowane, a nie są, lub używają słabego algorytmu. Komputery o nieznanym stanie nie są uwzględnione."
+
+#, php-format
+msgid "Security patches: %1$d%% of the computers are within their target delay, %2$d late"
+msgstr "Poprawki bezpieczeństwa: %1$d%% komputerów mieści się w terminie docelowym, %2$d spóźnionych"
+
+msgid "Report for the auditor"
+msgstr "Raport dla audytora"
+
+msgid "Archiving keeps a dated copy of the report in the Documents tab of each assessed A.7 control that you can modify. It can only be read by people allowed to read this assessment."
+msgstr "Archiwizacja zachowuje datowaną kopię raportu na karcie Dokumenty każdego ocenionego zabezpieczenia A.7, które możesz modyfikować. Mogą ją czytać tylko osoby uprawnione do odczytu tej oceny."
+
+msgid "To archive the report as evidence, assess at least one control and set the status of the assessment to \"Completed\"."
+msgstr "Aby zarchiwizować raport jako dowód, oceń co najmniej jedno zabezpieczenie i ustaw status oceny na „Ukończone”."
+
+msgid "You cannot modify any of the assessed controls in the Statement of Applicability of this entity: the report was not archived."
+msgstr "Nie możesz modyfikować żadnego z ocenionych zabezpieczeń w Deklaracji stosowania tej jednostki: raport nie został zarchiwizowany."
+
+msgid "The report could not be archived."
+msgstr "Nie udało się zarchiwizować raportu."
+
+#, php-format
+msgid "Physical security report - %1$s (%2$s)"
+msgstr "Raport bezpieczeństwa fizycznego - %1$s (%2$s)"
+
+msgid "This assessment has a report archived as evidence on the controls: it cannot be deleted while that evidence is kept. Delete the archived report first if you no longer need it."
+msgstr "Ta ocena ma raport zarchiwizowany jako dowód przy zabezpieczeniach: nie można jej usunąć, dopóki ten dowód jest przechowywany. Jeśli raport nie jest już potrzebny, najpierw go usuń."
+
+#, php-format
+msgid "attached to %d control"
+msgid_plural "attached to %d controls"
+msgstr[0] "dołączono do %d zabezpieczenia"
+msgstr[1] "dołączono do %d zabezpieczeń"
+msgstr[2] "dołączono do %d zabezpieczeń"
+
+#, php-format
+msgid "Report archived as evidence on %d control."
+msgid_plural "Report archived as evidence on %d controls."
+msgstr[0] "Raport zarchiwizowano jako dowód przy %d zabezpieczeniu."
+msgstr[1] "Raport zarchiwizowano jako dowód przy %d zabezpieczeniach."
+msgstr[2] "Raport zarchiwizowano jako dowód przy %d zabezpieczeniach."

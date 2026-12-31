@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use CommonDBTM;
 use CommonGLPI;
 use Computer;
 use ComputerType;
@@ -26,6 +27,7 @@ use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\DiskEncryptionTables;
 use GlpiPlugin\Grcmanager\Services\Compliance\DiskEncryptionRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use Html;
 use Session;
 
@@ -46,6 +48,9 @@ use Session;
 class DiskEncryption extends CommonGLPI
 {
     public const RIGHTNAME = SectionRights::ASSET;
+
+    /** Mesures dont la fiche montre le cadre de preuve (issue #2004 : A.7.9 et A.7.10). */
+    public const EVIDENCE_CODES = ['A.8.24', 'A.8.1', 'A.7.9', 'A.7.10'];
 
     /** Ordinateurs listés au plus sur la page (écarts d'abord). */
     public const MAX_ROWS = 300;
@@ -299,6 +304,84 @@ class DiskEncryption extends CommonGLPI
         return (bool) $ok;
     }
 
+    /**
+     * Issue #2004 : un ordinateur supprimé définitivement emporte la déclaration de sauvegarde de sa
+     * clé (Hooks::ITEM_PURGE, hook.php).
+     */
+    public static function forgetComputer(CommonDBTM $item): void
+    {
+        global $DB;
+
+        if ($item instanceof Computer) {
+            $DB->delete(DiskEncryptionTables::KEYS, ['computers_id' => (int) $item->getID()]);
+        }
+    }
+
+    // ------------------------------------------------------------------ Export des écarts.
+
+    public static function exportUrl(): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/diskencryption.export.php';
+    }
+
+    /**
+     * Écarts de chiffrement (en-tête compris) pour l'export CSV, sans la limite d'affichage de la page.
+     * Seuls les ordinateurs que la personne peut lire y figurent ; la clé de récupération n'existe pas
+     * dans le plugin, seule sa déclaration est exportée.
+     *
+     * @return list<list<string>>
+     */
+    public static function csvRows(): array
+    {
+        $gaps = array_values(array_filter(
+            self::rows(),
+            static fn (array $row): bool => (bool) $row['is_gap']
+                && (new Computer())->can((int) $row['id'], READ)
+        ));
+        usort($gaps, static fn (array $a, array $b): int => strnatcasecmp((string) $a['name'], (string) $b['name']));
+        $keys = self::keyDeclarations(array_map(static fn (array $row): int => (int) $row['id'], $gaps));
+        $infos = self::statusInfos();
+        $strengths = [
+            Rules::ALGO_WEAK   => __('Weak algorithm', 'grcmanager'),
+            Rules::ALGO_LEGACY => __('Older algorithm or mode', 'grcmanager'),
+        ];
+        $lines = [[
+            Computer::getTypeName(1),
+            __('Entity'),
+            __('Type'),
+            __('Location'),
+            __('State', 'grcmanager'),
+            __('Volumes not encrypted', 'grcmanager'),
+            __('Encryption tool', 'grcmanager'),
+            __('Encryption algorithm', 'grcmanager'),
+            __('Remark on the algorithm', 'grcmanager'),
+            __('Last inventory', 'grcmanager'),
+            __('Recovery key backed up (declared)', 'grcmanager'),
+            __('Backup date', 'grcmanager'),
+        ]];
+        foreach ($gaps as $row) {
+            $key = $keys[(int) $row['id']] ?? ['is_backed_up' => false, 'backup_date' => ''];
+            $lines[] = Csv::neutralizeRow([
+                (string) $row['name'],
+                (string) $row['entity'],
+                (string) $row['type'],
+                (string) $row['location'],
+                $infos[$row['status']]['label'] ?? (string) $row['status'],
+                implode(', ', $row['clear_volumes']),
+                implode(', ', $row['tools']),
+                implode(', ', $row['algorithms']),
+                $strengths[$row['strength']] ?? '',
+                (string) $row['last_inventory'],
+                $key['is_backed_up'] ? __('Yes') : __('Not declared', 'grcmanager'),
+                $key['backup_date'],
+            ]);
+        }
+
+        return $lines;
+    }
+
     // ------------------------------------------------------------------ Page.
 
     /**
@@ -344,6 +427,7 @@ class DiskEncryption extends CommonGLPI
                 \GlpiPlugin\Grcmanager\Config\Block\DiskEncryptionBlock::ANCHOR
             ),
             'action'          => self::getSearchURL(),
+            'export_url'      => self::exportUrl(),
             'audit_url'       => ComplianceAudit::getSearchURL(),
             'computer_url'    => Computer::getSearchURL(),
             'today'           => date('Y-m-d'),
@@ -359,15 +443,15 @@ class DiskEncryption extends CommonGLPI
     // ------------------------------------------------------------------ Preuves, tableau de bord.
 
     /**
-     * Preuve des mesures A.8.24 et A.8.1 : taux, date du calcul, nombre d'écarts. Null si la mesure
-     * n'est pas concernée ou sans les droits.
+     * Preuve des mesures A.8.24, A.8.1, A.7.9 (biens hors des locaux) et A.7.10 (supports de
+     * stockage) : taux, date du calcul, nombre d'écarts. Null si la mesure n'est pas concernée ou sans les droits.
      *
      * @return array{rate: ?int, laptop_rate: ?int, required: int, gaps: int, unknown: int, weak: int,
      *     date: string, url: string}|null
      */
     public static function evidence(string $code): ?array
     {
-        if (!in_array($code, ['A.8.24', 'A.8.1'], true) || !self::canView()) {
+        if (!in_array($code, self::EVIDENCE_CODES, true) || !self::canView()) {
             return null;
         }
         $summary = self::summary();

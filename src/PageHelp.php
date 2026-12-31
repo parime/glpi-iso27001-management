@@ -505,7 +505,7 @@ class PageHelp
                         . 'effectiveness test of the control to keep the evidence.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO/IEC 27001, controls A.8.24 and A.8.1', 'grcmanager'),
+                'reference' => __('ISO/IEC 27001, controls A.8.24, A.8.1, A.7.9 and A.7.10', 'grcmanager'),
             ],
             // Issue #835 : audit de sécurité de l'Active Directory.
             'adsecurityaudit' => [

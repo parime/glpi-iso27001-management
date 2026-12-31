@@ -243,6 +243,29 @@ final class PhysicalSecurityRules
         ];
     }
 
+    /**
+     * Issue #2004 : mesures sur lesquelles le rapport d'une évaluation terminée vaut preuve, celles qui ont
+     * réellement été évaluées.
+     *
+     * @param array<string, mixed> $states code => état
+     * @return list<string>
+     */
+    public static function evidenceCodes(string $status, array $states): array
+    {
+        if (self::normalizeStatus($status) !== self::STATUS_COMPLETED) {
+            return [];
+        }
+
+        return array_values(array_filter(
+            self::CONTROL_CODES,
+            static fn (string $code): bool => in_array(
+                self::normalizeState($states[$code] ?? ''),
+                [self::STATE_COMPLIANT, self::STATE_PARTIAL, self::STATE_NONCOMPLIANT],
+                true
+            )
+        ));
+    }
+
     /** Un constat partiel ou non conforme peut devenir une action corrective (CAPA). */
     public static function needsAction(string $state): bool
     {
