@@ -63,6 +63,7 @@ if (!isset($_GET['sort'])) {
     $_GET['sort'] = 2;
     $_GET['order'] = 'DESC';
 }
+\GlpiPlugin\Grcmanager\Services\Ui\RegisterGuide::show(ControlTest::class);
 Search::show(ControlTest::class);
 
 Html::footer();

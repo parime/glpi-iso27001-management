@@ -66,6 +66,8 @@ final class RiskRegisterImport
         ) {
             $labels[$column] = array_flip(array_map('strval', $values));
         }
+        // « Mitiger » est devenu « Réduire » en français : un fichier exporté avant reste reconnu.
+        $labels['treatment'] += ['Mitiger' => 'mitigate'];
         // Issue #706, lot 2 : avec des libellés personnalisés, le libellé par défaut (traduit) reste
         // reconnu, pour un fichier préparé avant le renommage.
         $defaults = [

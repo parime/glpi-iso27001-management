@@ -300,7 +300,12 @@ function plugin_init_grcmanager(): void
     // Issue #1076 : messages annoncés aux lecteurs d'écran (zones role=status et role=alert, filtres
     // des listes), sur toutes les pages pour les onglets GRC des fiches du cœur.
     // Issue #1949 : onglet courant visible dans une barre d'onglets qui défile.
-    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js', 'js/grcmanager-tabs.js'];
+    // Page de configuration : sommaire de l'onglet et retour sur le bloc enregistré.
+    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = [
+        'js/grcmanager-a11y.js',
+        'js/grcmanager-tabs.js',
+        'js/grcmanager-config.js',
+    ];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture
     // seule sur la fiche de chaque actif potentiellement lié (voir

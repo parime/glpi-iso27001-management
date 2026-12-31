@@ -31,16 +31,20 @@ Session::checkRight(\GlpiPlugin\Grcmanager\Evidence::RIGHTNAME, READ);
 \GlpiPlugin\Grcmanager\Menu::showSection(\GlpiPlugin\Grcmanager\Evidence::class);
 \GlpiPlugin\Grcmanager\PageHelp::show('evidence');
 
-TemplateRenderer::getInstance()->display('@grcmanager/_list_toolbar.html.twig', ['notice' => __(
-    'A validity date is entered from the "Evidence validity" tab of a control, supplier risk, audit or policy, for '
-        . 'each attached document.',
-    'grcmanager'
-)]);
+// Registre vide : RegisterGuide donne la marche à suivre.
+if (!\GlpiPlugin\Grcmanager\Services\Ui\RegisterGuide::isEmpty(\GlpiPlugin\Grcmanager\Evidence::class)) {
+    TemplateRenderer::getInstance()->display('@grcmanager/_list_toolbar.html.twig', ['notice' => __(
+        'A validity date is entered from the "Evidence validity" tab of a control, supplier risk, audit or policy, for '
+            . 'each attached document.',
+        'grcmanager'
+    )]);
+}
 
 if (!isset($_GET['sort'])) {
     $_GET['sort'] = 4;
     $_GET['order'] = 'ASC';
 }
+\GlpiPlugin\Grcmanager\Services\Ui\RegisterGuide::show(\GlpiPlugin\Grcmanager\Evidence::class);
 Search::show(\GlpiPlugin\Grcmanager\Evidence::class);
 
 Html::footer();

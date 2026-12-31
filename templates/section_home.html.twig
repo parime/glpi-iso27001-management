@@ -41,7 +41,7 @@
                   {% for row in todo %}
                      <li class="d-flex flex-wrap align-items-center gap-2 py-1 border-bottom">
                         {% if row.urgency == 'overdue' %}
-                           <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alarm me-1" aria-hidden="true"></i>{{ __('%d day(s) late', 'grcmanager')|format(row.days_late) }}</span>
+                           <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alarm me-1" aria-hidden="true"></i>{{ _n('%d day late', '%d days late', row.days_late, 'grcmanager')|format(row.days_late) }}</span>
                         {% elseif row.urgency == 'soon' %}
                            <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('Due soon', 'grcmanager') }}</span>
                         {% endif %}
