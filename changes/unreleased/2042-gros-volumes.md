@@ -10,5 +10,4 @@
 ### Fixed
 
 - **Postes les plus exposés et rapport des risques** (issue #2042) : ces deux écrans s'arrêtaient faute de mémoire
-  avec plusieurs milliers de postes ou de risques. Le rapport PDF des risques est maintenant mis en page par
-  parties, dans un seul fichier ; compter une trentaine de secondes pour 3 000 risques.
+  avec plusieurs milliers de postes ou de risques.

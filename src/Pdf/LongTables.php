@@ -375,16 +375,24 @@ final class LongTables
                 $columns
             );
         }
-        // Le tableau prend toute la largeur. Trop large, il perd d'abord ce qui dépasse le plus long mot de chaque
-        // colonne ; si cela ne suffit pas, les mots les plus longs sont coupés (wrap()).
+        // Trop large, le tableau perd d'abord ce qui dépasse le plus long mot de chaque colonne ; si cela ne suffit
+        // pas, les colonnes les plus larges sont réduites à parts égales et leurs mots coupés (wrap()).
         $spare = array_sum($widths) - array_sum($min);
-        if (array_sum($widths) > $total && array_sum($min) < $total && $spare > 0) {
+        if (array_sum($min) > $total) {
+            asort($min);
+            $left = $total;
+            foreach (array_keys($min) as $rank => $column) {
+                $widths[$column] = min($min[$column], $left / ($count - $rank));
+                $left -= $widths[$column];
+            }
+        } elseif (array_sum($widths) > $total && $spare > 0) {
             $ratio = ($total - array_sum($min)) / $spare;
             $widths = array_map(
                 static fn (int $column): float => $min[$column] + $ratio * ($widths[$column] - $min[$column]),
                 $columns
             );
         }
+        // Le tableau prend toute la largeur.
         $scale = $total / array_sum($widths);
         $edges = [self::LEFT + self::BORDER / 2];
         foreach ($widths as $width) {

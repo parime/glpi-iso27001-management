@@ -1152,6 +1152,21 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
      */
     public static function cronRegulatorydeadlines(CronTask $task): int
     {
+        $quota = new TaskQuota();
+        $count = self::runRegulatoryAlerts($quota);
+        $task->addVolume($count);
+
+        return $quota->finish($task, $count);
+    }
+
+    /**
+     * Issue #2042 : au-delà du plafond, l'alerte attend le passage suivant ; les échéances qui peuvent encore être
+     * tenues d'abord, la plus proche en premier.
+     *
+     * @return int nombre d'alertes ajoutées
+     */
+    public static function runRegulatoryAlerts(TaskQuota $quota): int
+    {
         global $DB;
 
         $labels = self::getRegulatoryLabels();
@@ -1164,7 +1179,6 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
                 'OR'         => self::regulatedCriteria(),
             ],
         ]);
-        $quota = new TaskQuota();
         $due = [];
         foreach ($rows as $row) {
             $alerted = json_decode((string) ($row['regulatory_alerts'] ?? ''), true);
@@ -1176,8 +1190,6 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
                 $due[] = [$row, $alerted, $toAlert];
             }
         }
-        // Issue #2042 : au-delà du plafond, l'alerte attend le passage suivant ; les échéances qui peuvent encore
-        // être tenues d'abord, la plus proche en premier.
         $rank = static fn (array $entry): array => min(array_map(
             static fn (array $deadline): array => [
                 $deadline['status'] === RegulatoryDeadlines::STATUS_OVERDUE ? 1 : 0,
@@ -1239,9 +1251,8 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
                 );
             }
         }
-        $task->addVolume($count);
 
-        return $quota->finish($task, $count);
+        return $count;
     }
 
     /**

@@ -25,6 +25,7 @@ use Document;
 use Document_Item;
 use Dropdown;
 use Entity;
+use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Audit;
 use GlpiPlugin\Grcmanager\AuditBatch;
 use GlpiPlugin\Grcmanager\AuditProgramme;
@@ -48,6 +49,7 @@ use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\LinkedItems;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\OperatingProcedure;
+use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Pdf\RiskRegisterReport;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
@@ -429,23 +431,31 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
         }
     }
 
-    public function testTheRiskRegisterPdfKeepsEveryRiskInSeveralParts(): void
+    public function testTheRiskRegisterPdfHasEverySectionInOneFile(): void
     {
         $empty = array_fill_keys(array_keys(RiskRegisterReport::build()['risks'][0]), '');
-        $risks = [];
-        for ($i = 0; $i < 2 * RiskRegisterReport::PART_LINES + 1; $i++) {
-            $risks[] = ['title' => "Ligne-$i."] + $empty;
-        }
-        $parts = RiskRegisterReport::parts([
-            'report_title' => 'PHPU', 'generated_at_label' => '', 'risks' => $risks, 'accepted' => [],
-            'levels' => Risk::getRiskLevels(), 'positions' => [], 'by_level' => ['data' => []], 'matrix_size' => '5',
-            'open_count' => 0, 'total_count' => count($risks), 'financial_exposure' => null,
-        ]);
-        $this->assertCount(4, $parts, 'Trois parties du tableau, puis les acceptations.');
-        $html = implode('', $parts);
-        foreach (array_keys($risks) as $i) {
-            $this->assertSame(1, substr_count($html, "Ligne-$i."));
-        }
+        $pages = static function (int $count, ?array $exposure) use ($empty): int {
+            $risks = [];
+            for ($i = 0; $i < $count; $i++) {
+                $risks[] = ['title' => "Ligne-$i."] + $empty;
+            }
+            $pdf = PdfRenderer::renderHtmlToPdf(
+                TemplateRenderer::getInstance()->render('@grcmanager/pdf/risk_register_report.html.twig', [
+                    'report_title' => 'PHPU', 'generated_at_label' => '', 'risks' => $risks, 'accepted' => [],
+                    'levels' => Risk::getRiskLevels(), 'positions' => [], 'by_level' => ['data' => []],
+                    'matrix_size' => '5', 'open_count' => ['label' => '', 'number' => 0],
+                    'total_count' => $count, 'financial_exposure' => $exposure,
+                ]),
+                'landscape'
+            );
+            self::assertStringStartsWith('%PDF-', $pdf);
+
+            return (int) preg_match_all('~/Type /Page\b(?!s)~', $pdf);
+        };
+        $this->assertSame(2, $pages(3, null), 'Le tableau, puis les acceptations sur une nouvelle page.');
+        $total = ['count' => 0, 'before' => '', 'after' => '', 'avoided' => ''];
+        $this->assertSame(3, $pages(3, ['rows' => [], 'total' => $total]), 'Exposition financière à la fin.');
+        $this->assertGreaterThan(8, $pages(300, null));
     }
 
     public function testResidualSuggestionReadsTheSameControls(): void
