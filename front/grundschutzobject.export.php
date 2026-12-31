@@ -16,6 +16,7 @@
  */
 
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Grcmanager\GrundschutzCheck;
 use GlpiPlugin\Grcmanager\GrundschutzObject;
 use GlpiPlugin\Grcmanager\Services\Export\RegisterDownload;
@@ -26,12 +27,16 @@ Session::checkRight(GrundschutzObject::RIGHTNAME, READ);
 if (!GrundschutzObject::isModuleEnabled()) {
     throw new AccessDeniedHttpException();
 }
+$objectId = (int) ($_GET['id'] ?? 0);
 $object = new GrundschutzObject();
-$object->check((int) ($_GET['id'] ?? 0), READ);
+if ($objectId <= 0) {
+    throw new NotFoundHttpException();
+}
+$object->check($objectId, READ);
 
 RegisterDownload::send(
     GrundschutzCheck::class,
-    (int) $object->getID(),
-    'it-grundschutz-' . $object->getID() . '-' . date('Y-m-d'),
+    $objectId,
+    'it-grundschutz-' . $objectId . '-' . date('Y-m-d'),
     ($_GET['format'] ?? '') === 'pdf'
 );
