@@ -106,7 +106,8 @@ final class ConnectorHealthTest extends GrcmanagerIntegrationTestCase
         $this->assertCount(1, $row['reasons']);
         $this->assertNotSame('', $row['reasons'][0]);
         $this->assertSame(self::DATE, $row['success']);
-        $this->assertSame('kuma', ConnectorHealth::rows()[0]['key'], 'en échec d\'abord');
+        // En échec d'abord, y compris à côté des connecteurs déjà réglés d'une instance partagée.
+        $this->assertSame(ConnectorHealth::STATE_ERROR, ConnectorHealth::rows()[0]['state']);
         $this->assertCount(1, ConnectorHealth::failures(['kuma']));
     }
 
