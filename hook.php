@@ -1046,6 +1046,8 @@ function plugin_grcmanager_forget_processing_activity_item(CommonDBTM $item): vo
 function plugin_grcmanager_forget_quality_item(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\CalibrationPlan::forgetAsset($item);
+    // Issue #2004 : et la déclaration de sauvegarde de la clé de récupération d'un ordinateur.
+    \GlpiPlugin\Grcmanager\DiskEncryption::forgetComputer($item);
     \GlpiPlugin\Grcmanager\NonconformingOutput::forgetItem($item);
     // Issue #1876 : les étapes ISO/IEC 27036 suivies pour un fournisseur partent avec lui.
     \GlpiPlugin\Grcmanager\Iso27036Relationship::forgetSupplier($item);

@@ -677,4 +677,32 @@ class PatchCompliance extends CommonGLPI
             'icon'   => self::getIcon(),
         ];
     }
+
+    /**
+     * Issue #2004 : constat de la préparation à la certification (mesure A.8.8), null sans les droits ou
+     * sans ordinateur dont la date du dernier correctif est connue.
+     */
+    public static function readinessFact(): ?string
+    {
+        if (!self::canView()) {
+            return null;
+        }
+        $summary = self::summary();
+        if ($summary['rate'] === null) {
+            return null;
+        }
+        $fact = sprintf(
+            __('Security patches: %1$d%% of the computers are within their target delay, %2$d late', 'grcmanager'),
+            $summary['rate'],
+            $summary[Rules::STATUS_LATE]
+        );
+        if ($summary['late_critical_servers'] > 0) {
+            $fact .= ', ' . sprintf(
+                __('%d critical server(s) late', 'grcmanager'),
+                $summary['late_critical_servers']
+            );
+        }
+
+        return $fact;
+    }
 }
