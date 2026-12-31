@@ -48,7 +48,7 @@ class ContinuityPlanDependency extends CommonGLPI
 
     public static function getTypeName($nb = 0)
     {
-        return _n('Dependency', 'Dependencies', $nb, 'grcmanager');
+        return __('Dependencies', 'grcmanager');
     }
 
     public static function getIcon()

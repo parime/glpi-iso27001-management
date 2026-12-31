@@ -29,10 +29,8 @@ case $ROLE in
     expect "dependances d'un plan sans jeton CSRF" 403 \
       "$(code -d "add_dependencies=1&id=$(id continuityplan_A)" "$P/continuityplan.form.php")" ;;
 esac
-# Avis du DPO : sans AIPD enregistree il n'y a rien a signer, et sans droit la page est refusee avant.
-sign=404
-case $ROLE in none|general|reader) sign=403 ;; esac
-expect "front/dpia.form.php : signer l'avis du DPO" $sign \
+# Avis du DPO : aucun de ces profils n'est le DPO, meme avec le droit de modifier l'AIPD.
+expect "front/dpia.form.php : signer l'avis du DPO" 403 \
   "$(code -d "sign_opinion=1&plugin_grcmanager_processingactivities_id=$(id processing_A)&_glpi_csrf_token=$(csrf)" "$P/dpia.form.php")"
 expect "ajouter le groupe DPO aux notifications sans jeton CSRF" 403 \
   "$(code -d "add_dpo_notifications=1&notifications[]=1" "$P/config.php")"
