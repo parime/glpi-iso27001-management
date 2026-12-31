@@ -201,6 +201,9 @@ final class PersonnelComplianceScreensTest extends GrcmanagerIntegrationTestCase
         ]);
         $alone = $this->userIn($entity, 'PHPU1513Nmg', ['begin_date' => $longAgo, 'date_creation' => $longAgo]);
 
+        // Issue #2042 : personne à prévenir dans toute l'instance, la tâche se termine sans erreur.
+        $this->assertSame([], PersonnelComplianceProvider::records([]));
+
         // Personne sans responsable : rien à prévenir, aucune ligne créée.
         $this->assertFalse(PersonnelCompliance::notifyManager($alone));
         $this->assertSame(0, countElementsInTable(PersonnelComplianceProvider::RECORDS_TABLE, ['users_id' => $alone]));

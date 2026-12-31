@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Html;
 use Session;
+use User;
 
 /**
  * Issue #870 : rapport du stock d'écarts pour démontrer la clause 10 (amélioration, non-conformités
@@ -345,18 +346,21 @@ class GapStockReport extends CommonGLPI
             if ($row['closed'] !== null) {
                 continue;
             }
-            $open[] = self::decorate($row, $today);
+            $open[] = $row;
         }
+        // Issue 2042 : noms des responsables lus ensemble.
+        $linked = (new LinkedItems())->load(User::class, array_column($rows, 'users_id'));
+        $open = array_map(static fn (array $row): array => self::decorate($row, $today, $linked), $open);
         usort($open, static fn (array $a, array $b): int => [$b['overdue_days'], $b['age']]
             <=> [$a['overdue_days'], $a['age']]);
         $severities = ['' => '-'] + Nonconformity::getSeverities();
         $entities = [];
         foreach (array_keys($summary['open']['by_entity']) as $id) {
-            $entities[$id] = Dropdown::getDropdownName('glpi_entities', (int) $id);
+            $entities[$id] = EntityPerimeter::entityName((int) $id);
         }
         $owners = [];
         foreach (array_keys($summary['open']['by_owner']) as $id) {
-            $owners[$id] = (int) $id > 0 ? (string) getUserName((int) $id) : __('No owner', 'grcmanager');
+            $owners[$id] = (int) $id > 0 ? $linked->userName((int) $id) : __('No owner', 'grcmanager');
         }
         $maxStock = 1;
         foreach ($summary['trend'] as $point) {
@@ -408,7 +412,7 @@ class GapStockReport extends CommonGLPI
      * @param array<string, mixed> $row
      * @return array<string, mixed>
      */
-    private static function decorate(array $row, string $today): array
+    private static function decorate(array $row, string $today, LinkedItems $linked): array
     {
         $severities = Nonconformity::getSeverities();
         $kinds = self::kindLabels();
@@ -418,8 +422,8 @@ class GapStockReport extends CommonGLPI
             'kind_label'     => $kinds[$row['kind']] ?? $row['kind'],
             'origin_label'   => $origins[$row['origin']] ?? $row['origin'],
             'severity_label' => $severities[$row['severity']] ?? '-',
-            'entity'         => Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
-            'owner'          => $row['users_id'] > 0 ? (string) getUserName((int) $row['users_id']) : '',
+            'entity'         => EntityPerimeter::entityName((int) $row['entities_id']),
+            'owner'          => $linked->userName((int) $row['users_id']),
             'age'            => Rules::days((string) $row['created'], $today),
             'overdue_days'   => Rules::overdueDays($row, $today),
             'created_label'  => Html::convDate((string) $row['created']),
@@ -465,7 +469,7 @@ class GapStockReport extends CommonGLPI
         }
         $options = [];
         foreach ($ids as $id) {
-            $options[$id] = Dropdown::getDropdownName('glpi_entities', $id);
+            $options[$id] = EntityPerimeter::entityName($id);
         }
         asort($options);
 
@@ -511,11 +515,13 @@ class GapStockReport extends CommonGLPI
             __('Age (days)', 'grcmanager'), __('Days overdue', 'grcmanager'),
             __('Effectiveness verified', 'grcmanager'),
         ]];
-        foreach (self::rows($filters, $today) as $row) {
+        $rows = self::rows($filters, $today);
+        $linked = (new LinkedItems())->load(User::class, array_column($rows, 'users_id'));
+        foreach ($rows as $row) {
             if ($row['closed'] !== null && $row['closed'] < $periodStart) {
                 continue;
             }
-            $row = self::decorate($row, $today);
+            $row = self::decorate($row, $today, $linked);
             $end = $row['closed'] ?? $today;
             $lines[] = Csv::neutralizeRow([
                 (string) $row['kind_label'], (string) $row['id'], (string) $row['title'],
