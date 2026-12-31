@@ -19,9 +19,10 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Pdf;
 
+use Dompdf\Canvas;
 use Dompdf\Dompdf;
+use Dompdf\Frame;
 use Dompdf\Options;
-use Glpi\Application\View\TemplateRenderer;
 
 /**
  * Rendu HTML -> PDF réutilisable par les 3 rapports d'audit externe (SoA, registre de risques,
@@ -38,17 +39,43 @@ use Glpi\Application\View\TemplateRenderer;
  */
 final class PdfRenderer
 {
+    /** Longs tableaux d'un gabarit, écrits par LongTables. */
+    private const TABLES_START = '<!-- pdf-tables -->';
+    private const TABLES_END = '<!-- /pdf-tables -->';
+    /** Fin du style, de l'en-tête et du pied de page communs (_pdf_style.html.twig). */
+    public const HEAD_END = '<!-- /pdf-head -->';
+
+    private const MARK = 'grcmanager-pdf-rest';
+
     /**
      * @param 'portrait'|'landscape' $orientation issue #1234 : paysage pour les tableaux larges.
      */
     public static function renderHtmlToPdf(string $html, string $orientation = 'portrait'): string
     {
-        $dompdf = self::dompdf();
-        $dompdf->loadHtml($html, 'UTF-8');
-        $dompdf->setPaper('A4', $orientation === 'landscape' ? 'landscape' : 'portrait');
-        $dompdf->render();
+        $canvas = null;
+        $rest = $html;
+        $head = strstr($html, self::HEAD_END, true) ?: '';
+        preg_match_all('~<style>.*?</style>~s', substr($html, strlen($head)), $styles);
+        $head .= implode('', $styles[0]);
+        // Issue #2042 : avant, tableaux, après ; ce qui suit des tableaux commence sur une nouvelle page.
+        while (str_contains($rest, self::TABLES_START)) {
+            [$before, $rest] = explode(self::TABLES_START, $rest, 2);
+            [$tables, $rest] = explode(self::TABLES_END, $rest, 2) + [1 => ''];
+            $y = 0.0;
+            $dompdf = self::renderPart(
+                $canvas === null ? $before : $head . $before,
+                $orientation,
+                $canvas,
+                $y
+            );
+            $canvas = $dompdf->getCanvas();
+            (new LongTables($canvas, $dompdf->getFontMetrics(), $html, $y))->draw($tables);
+        }
+        if ($canvas !== null && trim($rest) === '') {
+            return $canvas->output();
+        }
 
-        return $dompdf->output();
+        return self::renderPart($canvas === null ? $rest : $head . $rest, $orientation, $canvas)->output();
     }
 
     /**
@@ -61,27 +88,14 @@ final class PdfRenderer
      */
     public static function renderPartsToPdf(array $parts, string $orientation = 'portrait'): string
     {
-        // Issue #2042 : un registre de plusieurs milliers de lignes demande plus que le délai par défaut.
+        // Issue #2042 : un dossier de plusieurs milliers de lignes demande plus que le délai par défaut.
         if (count($parts) > 5 && function_exists('set_time_limit')) {
             set_time_limit(600);
         }
         $canvas = null;
         foreach ($parts as $html) {
-            $dompdf = self::dompdf();
-            if ($canvas === null) {
-                $dompdf->setPaper('A4', $orientation);
-            } else {
-                // Suite de la numérotation : Dompdf compte les pages sur le corps du document.
-                $html .= sprintf('<style>body { counter-reset: page %d; }</style>', $canvas->get_page_count());
-                $canvas->new_page();
-                $dompdf->setCanvas($canvas);
-                $dompdf->getFontMetrics()->setCanvas($canvas);
-            }
-            $dompdf->loadHtml($html, 'UTF-8');
-            $dompdf->render();
-            $canvas = $dompdf->getCanvas();
+            $canvas = self::renderPart($html, $orientation, $canvas)->getCanvas();
             // Les objets de Dompdf se référencent en boucle : libérés avant la partie suivante.
-            unset($dompdf);
             gc_collect_cycles();
         }
 
@@ -89,31 +103,38 @@ final class PdfRenderer
     }
 
     /**
-     * Issue #2042 : rapport dont la liste $context[$key] est longue, mis en page par parties de $size lignes.
-     * Le gabarit montre son introduction seulement si first_part, et le nombre total dans total_count.
-     *
-     * @param array<string, mixed> $context
+     * @param 'portrait'|'landscape' $orientation
+     * @param Canvas|null $canvas document à continuer, sur une nouvelle page
+     * @param float|null $end reçoit la hauteur où la partie se termine
      */
-    public static function renderListToPdf(string $template, array $context, string $key, int $size = 50): string
-    {
-        $parts = [];
-        foreach (array_chunk($context[$key], $size) ?: [[]] as $index => $rows) {
-            $parts[] = TemplateRenderer::getInstance()->render(
-                $template,
-                [$key => $rows, 'first_part' => $index === 0, 'total_count' => count($context[$key])] + $context
-            );
-        }
-
-        return self::renderPartsToPdf($parts);
-    }
-
-    private static function dompdf(): Dompdf
+    private static function renderPart(string $html, string $orientation, ?Canvas $canvas, ?float &$end = null): Dompdf
     {
         $options = new Options();
         $options->set('isRemoteEnabled', false);
         $options->set('defaultFont', 'DejaVu Sans');
         $options->set('chroot', GLPI_DOC_DIR);
+        $dompdf = new Dompdf($options);
+        if ($end !== null) {
+            $html .= '<div class="' . self::MARK . '" style="margin-top: 20px;"></div>';
+            $dompdf->setCallbacks([['event' => 'end_frame', 'f' => static function (Frame $frame) use (&$end): void {
+                $node = $frame->get_node();
+                if ($node instanceof \DOMElement && $node->getAttribute('class') === self::MARK) {
+                    $end = (float) $frame->get_position('y');
+                }
+            }]]);
+        }
+        if ($canvas === null) {
+            $dompdf->setPaper('A4', $orientation === 'landscape' ? 'landscape' : 'portrait');
+        } else {
+            // Suite de la numérotation : Dompdf compte les pages sur le corps du document.
+            $html .= sprintf('<style>body { counter-reset: page %d; }</style>', $canvas->get_page_count());
+            $canvas->new_page();
+            $dompdf->setCanvas($canvas);
+            $dompdf->getFontMetrics()->setCanvas($canvas);
+        }
+        $dompdf->loadHtml($html, 'UTF-8');
+        $dompdf->render();
 
-        return new Dompdf($options);
+        return $dompdf;
     }
 }

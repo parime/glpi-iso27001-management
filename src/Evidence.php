@@ -522,11 +522,14 @@ class Evidence extends EvidenceBase
 
     public static function cronEvidencereminder(CronTask $task): int
     {
-        $result = self::runReminders(date('Y-m-d'));
+        // Issue #2042 : un seul plafond pour les trois sortes de rappels.
+        $quota = new TaskQuota();
         // Issue #886 : rappels des preuves récurrentes (notification seule, sans ticket).
-        $result['notified'] += EvidenceRecurrence::runReminders(date('Y-m-d'));
+        $recurring = EvidenceRecurrence::runReminders(date('Y-m-d'), $quota);
+        $result = self::runReminders(date('Y-m-d'), $quota);
+        $result['notified'] += $recurring;
         // Issue #1867 : certifications et pièces de sécurité des fournisseurs, même délai d'alerte.
-        $result['tickets'] += SupplierCertification::runReminders(date('Y-m-d'));
+        $result['tickets'] += SupplierCertification::runReminders(date('Y-m-d'), $quota);
         $task->addVolume($result['notified'] + $result['tickets']);
         $task->log(sprintf(
             __('%d reminder(s), %d renewal ticket(s).', 'grcmanager'),
@@ -534,44 +537,85 @@ class Evidence extends EvidenceBase
             $result['tickets']
         ));
 
-        return ($result['notified'] + $result['tickets']) > 0 ? 1 : 0;
+        return $quota->finish($task, $result['notified'] + $result['tickets']);
     }
 
     /**
+     * Les responsables sont prévenus d'abord, puis les tickets sont ouverts, l'échéance la plus proche ou la plus
+     * ancienne en premier. Un responsable à prévenir le dernier jour l'est toujours : le lendemain, la preuve
+     * est expirée.
+     *
      * @return array{notified: int, tickets: int}
      */
-    public static function runReminders(string $today): array
+    public static function runReminders(string $today, ?TaskQuota $quota = null): array
     {
-        global $DB;
-
+        $quota ??= new TaskQuota();
         $result = ['notified' => 0, 'tickets' => 0];
-        foreach ($DB->request(['FROM' => self::getTable(), 'WHERE' => ['NOT' => ['valid_until' => null]]]) as $row) {
-            // Issue #2042 : seules les preuves à rappeler sont relues, avec leur élément.
-            $reminder = EvidenceValidity::reminderDue($row['valid_until'], $row['date_notified'], $today);
-            $ticket = EvidenceValidity::ticketDue($row['valid_until'], (int) $row['tickets_id'], $today);
+        $due = self::dueRows($today);
+        foreach ($due['reminders'] as $row) {
             $evidence = new self();
-            if (
-                (!$reminder && !$ticket)
-                || !$evidence->getFromDB((int) $row['id'])
-                || $evidence->getParent() === null
-            ) {
+            if (!$quota->take((string) $row['valid_until'] <= $today) || !$evidence->getFromDB((int) $row['id'])) {
                 continue;
             }
-            if ($reminder) {
-                NotificationEvent::raiseEvent(self::EXPIRING_EVENT, $evidence);
-                $evidence->update(['id' => $evidence->getID(), 'date_notified' => date('Y-m-d H:i:s')]);
-                $result['notified']++;
+            NotificationEvent::raiseEvent(self::EXPIRING_EVENT, $evidence);
+            $evidence->update(['id' => $evidence->getID(), 'date_notified' => date('Y-m-d H:i:s')]);
+            $result['notified']++;
+        }
+        foreach ($due['tickets'] as $row) {
+            $evidence = new self();
+            if (!$quota->take() || !$evidence->getFromDB((int) $row['id'])) {
+                continue;
             }
-            if ($ticket) {
-                $ticketsId = $evidence->openRenewalTicket();
-                if ($ticketsId > 0) {
-                    $evidence->update(['id' => $evidence->getID(), 'tickets_id' => $ticketsId]);
-                    $result['tickets']++;
-                }
+            $ticketsId = $evidence->openRenewalTicket();
+            if ($ticketsId > 0) {
+                $evidence->update(['id' => $evidence->getID(), 'tickets_id' => $ticketsId]);
+                $result['tickets']++;
             }
         }
 
         return $result;
+    }
+
+    /**
+     * Preuves à rappeler et preuves à renouveler, dont l'élément existe encore (issue #2042 : éléments lus
+     * ensemble, et non preuve par preuve).
+     *
+     * @return array{reminders: list<array<string, mixed>>, tickets: list<array<string, mixed>>}
+     */
+    private static function dueRows(string $today): array
+    {
+        global $DB;
+
+        $due = ['reminders' => [], 'tickets' => []];
+        $parents = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'itemtype', 'items_id', 'valid_until', 'date_notified', 'tickets_id'],
+                'FROM'   => self::getTable(),
+                'WHERE'  => ['NOT' => ['valid_until' => null], 'itemtype' => EvidenceValidity::ITEMTYPES],
+                'ORDER'  => ['valid_until', 'id'],
+            ]) as $row
+        ) {
+            if (EvidenceValidity::reminderDue($row['valid_until'], $row['date_notified'], $today)) {
+                $due['reminders'][] = $row;
+            } elseif (EvidenceValidity::ticketDue($row['valid_until'], (int) $row['tickets_id'], $today)) {
+                $due['tickets'][] = $row;
+            } else {
+                continue;
+            }
+            $parents[(string) $row['itemtype']][(int) $row['items_id']] = (int) $row['items_id'];
+        }
+        $known = [];
+        foreach ($parents as $itemtype => $ids) {
+            if (is_a($itemtype, CommonDBTM::class, true)) {
+                $known[$itemtype] = LinkedItems::rowsBy($itemtype::getTable(), 'id', $ids);
+            }
+        }
+
+        return array_map(static fn (array $rows): array => array_values(array_filter(
+            $rows,
+            static fn (array $row): bool => isset($known[(string) $row['itemtype']][(int) $row['items_id']])
+        )), $due);
     }
 
     /** Issue #886 : le rythme part avec la validité. */

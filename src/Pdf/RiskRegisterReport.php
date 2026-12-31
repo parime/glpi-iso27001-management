@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Pdf;
 
-use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\LinkedItems;
 use GlpiPlugin\Grcmanager\Risk;
@@ -41,9 +40,6 @@ use User;
  */
 final class RiskRegisterReport
 {
-    /** Lignes d'une partie du PDF (parts()). */
-    public const PART_LINES = 100;
-
     /**
      * Risques des entités de la session, triés par titre.
      *
@@ -72,33 +68,6 @@ final class RiskRegisterReport
         }
 
         return ['risks' => $risks, 'accepted' => $accepted];
-    }
-
-    /**
-     * Rapport en parties successives d'un même PDF (PdfRenderer::renderPartsToPdf()) : un registre de
-     * plusieurs milliers de risques en une seule partie dépassait la mémoire de PHP. Jusqu'à PART_LINES
-     * risques, deux parties : le tableau, puis les acceptations (qui commençaient déjà une page).
-     *
-     * @param array<string, mixed> $context variables du gabarit, risks et accepted compris
-     * @return non-empty-list<string>
-     */
-    public static function parts(array $context): array
-    {
-        $risks = array_chunk($context['risks'], self::PART_LINES) ?: [[]];
-        $accepted = array_chunk($context['accepted'], self::PART_LINES) ?: [[]];
-        $pages = array_merge(
-            array_map(static fn (array $rows): array => ['risks' => $rows, 'accepted' => null], $risks),
-            array_map(static fn (array $rows): array => ['risks' => null, 'accepted' => $rows], $accepted)
-        );
-        $parts = [];
-        foreach ($pages as $index => $page) {
-            $parts[] = TemplateRenderer::getInstance()->render(
-                '@grcmanager/pdf/risk_register_report.html.twig',
-                $page + ['first_part' => $index === 0, 'last_part' => $index === count($pages) - 1] + $context
-            );
-        }
-
-        return $parts;
     }
 
     /**

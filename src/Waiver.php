@@ -582,40 +582,54 @@ class Waiver extends WaiverBase
 
     public static function cronWaiverreminder(CronTask $task): int
     {
-        $result = self::runReminders(date('Y-m-d'));
+        $quota = new TaskQuota();
+        $result = self::runReminders(date('Y-m-d'), $quota);
         $task->addVolume($result['notified'] + $result['tickets']);
 
-        return ($result['notified'] + $result['tickets']) > 0 ? 1 : 0;
+        return $quota->finish($task, $result['notified'] + $result['tickets']);
     }
 
     /**
+     * Responsables à prévenir d'abord, puis tickets, comme Evidence::runReminders().
+     *
      * @return array{notified: int, tickets: int}
      */
-    public static function runReminders(string $today): array
+    public static function runReminders(string $today, ?TaskQuota $quota = null): array
     {
         global $DB;
 
+        $quota ??= new TaskQuota();
         $result = ['notified' => 0, 'tickets' => 0];
         $where = ['status' => WaiverRules::STATUS_APPROVED, 'is_deleted' => 0, 'NOT' => ['date_end' => null]];
-        foreach ($DB->request(['FROM' => self::getTable(), 'WHERE' => $where]) as $row) {
+        $reminders = $tickets = [];
+        foreach (
+            $DB->request(['FROM' => self::getTable(), 'WHERE' => $where, 'ORDER' => ['date_end', 'id']]) as $row
+        ) {
             // Issue #2042 : seules les dérogations à rappeler sont relues.
-            $reminder = WaiverRules::reminderDue($row['status'], $row['date_end'], $row['date_notified'], $today);
-            $ticket = WaiverRules::ticketDue($row['status'], $row['date_end'], (int) $row['tickets_id'], $today);
+            if (WaiverRules::reminderDue($row['status'], $row['date_end'], $row['date_notified'], $today)) {
+                $reminders[] = $row;
+            } elseif (WaiverRules::ticketDue($row['status'], $row['date_end'], (int) $row['tickets_id'], $today)) {
+                $tickets[] = $row;
+            }
+        }
+        foreach ($reminders as $row) {
             $waiver = new self();
-            if ((!$reminder && !$ticket) || !$waiver->getFromDB((int) $row['id'])) {
+            if (!$quota->take((string) $row['date_end'] <= $today) || !$waiver->getFromDB((int) $row['id'])) {
                 continue;
             }
-            if ($reminder) {
-                NotificationEvent::raiseEvent(self::EXPIRING_EVENT, $waiver);
-                $waiver->update(['id' => $waiver->getID(), 'date_notified' => date('Y-m-d H:i:s')]);
-                $result['notified']++;
+            NotificationEvent::raiseEvent(self::EXPIRING_EVENT, $waiver);
+            $waiver->update(['id' => $waiver->getID(), 'date_notified' => date('Y-m-d H:i:s')]);
+            $result['notified']++;
+        }
+        foreach ($tickets as $row) {
+            $waiver = new self();
+            if (!$quota->take() || !$waiver->getFromDB((int) $row['id'])) {
+                continue;
             }
-            if ($ticket) {
-                $ticketsId = $waiver->openReevaluationTicket();
-                if ($ticketsId > 0) {
-                    $waiver->update(['id' => $waiver->getID(), 'tickets_id' => $ticketsId]);
-                    $result['tickets']++;
-                }
+            $ticketsId = $waiver->openReevaluationTicket();
+            if ($ticketsId > 0) {
+                $waiver->update(['id' => $waiver->getID(), 'tickets_id' => $ticketsId]);
+                $result['tickets']++;
             }
         }
 
