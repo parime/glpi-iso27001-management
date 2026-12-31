@@ -58,6 +58,9 @@ final class AuditBatch
     /** @var array<int, list<array{id: int, itemtype: string, items_id: int, role: string}>>|null */
     private ?array $assignments = null;
 
+    /** @var array<int, list<array<string, mixed>>>|null */
+    private ?array $businessWaivers = null;
+
     private LinkedItems $linked;
 
     /**
@@ -104,7 +107,10 @@ final class AuditBatch
             $this->groups[$userId] = array_map('intval', array_column($rows, 'groups_id'));
         }
         $this->competences = AuditProgramme::competences($users);
-        $this->linked = (new LinkedItems())->load(\User::class, $users);
+        $this->linked = (new LinkedItems())->load(\User::class, $users)->load(
+            BusinessProcess::class,
+            array_column(array_merge(...$this->businessProcesses), AuditBusinessProcess::PROCESS_FK)
+        );
     }
 
     /** @return list<array{id: int, users_id: int, role: string}> */
@@ -196,6 +202,26 @@ final class AuditBatch
         }
 
         return array_intersect_key($this->assignments, array_flip($activityIds));
+    }
+
+    /** Comptes et processus métier des audits du lot. */
+    public function linked(): LinkedItems
+    {
+        return $this->linked;
+    }
+
+    /** @return list<array<string, mixed>> justifications des conflits avec les processus métier */
+    public function businessWaivers(int $auditId): array
+    {
+        $this->businessWaivers ??= LinkedItems::rowsBy(
+            AuditBusinessProcessTables::WAIVERS,
+            self::AUDIT_FK,
+            array_keys($this->businessProcesses),
+            [],
+            ['id']
+        );
+
+        return $this->businessWaivers[$auditId] ?? [];
     }
 
     public function userName(int $userId): string

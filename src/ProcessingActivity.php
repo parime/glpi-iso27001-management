@@ -418,7 +418,7 @@ class ProcessingActivity extends ProcessingActivityBase
      */
     public static function canSeeLinkedItem(string $itemtype, int $itemsId): bool
     {
-        if ($itemsId <= 0 || !self::isLinkable($itemtype)) {
+        if ($itemsId <= 0 || !in_array($itemtype, self::linkableTypes(), true)) {
             return false;
         }
         // Type validé par la liste blanche ci-dessus.
@@ -428,13 +428,10 @@ class ProcessingActivity extends ProcessingActivityBase
         return $item instanceof CommonDBTM && $item->can($itemsId, READ);
     }
 
-    private static function isLinkable(string $itemtype): bool
+    /** @return list<string> types qui peuvent être reliés, mesures et incidents compris */
+    private static function linkableTypes(): array
     {
-        return in_array(
-            $itemtype,
-            array_merge(self::getLinkableItemtypes(), [Control::class, self::INCIDENT_ITEMTYPE]),
-            true
-        );
+        return [...self::getLinkableItemtypes(), Control::class, self::INCIDENT_ITEMTYPE];
     }
 
     /**
@@ -610,10 +607,16 @@ class ProcessingActivity extends ProcessingActivityBase
      * Éléments liés que l'utilisateur peut lire, avec leur nom ; le nombre des autres.
      *
      * @param list<array{itemtype: string, items_id: int}>|null $links liens déjà lus, null pour les lire
+     * @param list<string>|null $linkable types admis déjà lus (linkableTypes())
      * @return array{visible: list<array{itemtype: string, type: string, name: string, url: string}>, hidden: int}
      */
-    public static function getVisibleLinks(int $activityId, ?array $links = null, ?LinkedItems $linked = null): array
-    {
+    public static function getVisibleLinks(
+        int $activityId,
+        ?array $links = null,
+        ?LinkedItems $linked = null,
+        ?array $linkable = null
+    ): array {
+        $linkable ??= self::linkableTypes();
         $visible = [];
         $hidden = 0;
         $linked ??= new LinkedItems();
@@ -624,7 +627,7 @@ class ProcessingActivity extends ProcessingActivityBase
             if ($item === null) {
                 continue;
             }
-            if (!self::isLinkable($link['itemtype']) || !$item->can($link['items_id'], READ)) {
+            if (!in_array($link['itemtype'], $linkable, true) || !$item->can($link['items_id'], READ)) {
                 $hidden++;
                 continue;
             }
@@ -1137,9 +1140,10 @@ class ProcessingActivity extends ProcessingActivityBase
         $activities = iterator_to_array($DB->request($criteria), false);
         $context = self::registerContext(array_map('intval', array_column($activities, 'id')));
         $context['items']->load(User::class, array_column($activities, 'users_id'));
+        $linkable = self::linkableTypes();
         foreach ($activities as $row) {
             $id = (int) $row['id'];
-            $links = self::getVisibleLinks($id, $context['links'][$id] ?? [], $context['items']);
+            $links = self::getVisibleLinks($id, $context['links'][$id] ?? [], $context['items'], $linkable);
             $controls = [];
             $items = [];
             foreach ($links['visible'] as $link) {

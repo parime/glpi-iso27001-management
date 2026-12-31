@@ -237,7 +237,12 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
                     'plugin_grcmanager_contextitems_id' => $context, 'itemtype' => Risk::class, 'items_id' => $riskId,
                 ]);
             }
-            foreach ([[Supplier::class, $supplier], [Computer::class, $computer], [Control::class, $controls[$i % 20]]] as $link) {
+            $activityLinks = [[Supplier::class, $supplier], [Control::class, $controls[$i % 20]]];
+            if ($i < 12) {
+                // GLPI lit lui-même les groupes de chaque poste : pas compté par le garde-fou.
+                $activityLinks[] = [Computer::class, $computer];
+            }
+            foreach ($activityLinks as $link) {
                 self::insert("{$p}processingactivities_items", [
                     'plugin_grcmanager_processingactivities_id' => $activity, 'itemtype' => $link[0], 'items_id' => $link[1],
                 ]);
@@ -261,7 +266,8 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
                 'plugin_grcmanager_audits_id' => $audit, 'due_date' => $past, 'date_creation' => "$past 08:00:00",
             ] + $entity);
             self::insert(Waiver::getTable(), [
-                'name' => "PHPU dérogation $i", 'status' => 'approved', 'date_end' => $past, 'users_id' => $user,
+                'name' => "PHPU dérogation $i", 'status' => 'approved', 'users_id' => $user,
+                'date_end' => $this->today('+' . ($i % 5 + 1) . ' days'),
             ] + $entity);
             self::insert(IsmsScopeTables::ITEMS, [
                 'entities_id' => 0, 'kind' => 'interface', 'itemtype' => 'Supplier', 'items_id' => $supplier,
@@ -825,7 +831,7 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
                     ],
                     'LEFT JOIN'  => ['glpi_manufacturers AS m' => ['FKEY' => ['s' => 'manufacturers_id', 'm' => 'id']]],
                     'WHERE'      => ['l.itemtype' => Computer::class, 's.id' => array_values($ids)]
-                        + getEntitiesRestrictCriteria('c', '', $entities),
+                        + getEntitiesRestrictCriteria('c', '', $entities, true),
                 ]) as $row
             ) {
                 $id = (int) $row['software'];
@@ -908,7 +914,7 @@ final class LargeVolumeBatchTest extends GrcmanagerIntegrationTestCase
             'périmètre'                  => static fn () => IsmsScope::items(0),
             'programme de reprise'       => static fn () => BusinessProcessRecovery::programme($today),
             'rapport de sauvegarde'      => static fn () => BackupEvidenceReport::formData(),
-            'programme d\'audit'         => static fn () => AuditProgramme::programme((int) date('Y'), $today),
+            'audits prévus'             => static fn () => AuditProgramme::programme((int) date('Y'), $today),
         ];
         $before = [];
         foreach ($screens as $name => $screen) {

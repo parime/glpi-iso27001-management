@@ -321,7 +321,7 @@ class AuditProgramme extends CommonGLPI
                 $audit->getID(),
                 $auditors,
                 $groups,
-                $batch?->businessProcessIds($audit->getID())
+                $batch
             )
         );
     }

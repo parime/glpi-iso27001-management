@@ -33,6 +33,7 @@ use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 use Html;
 use Log;
 use Session;
+use User;
 
 /**
  * Issue #377, troisième étape : stratégie de reprise d'un processus métier (ISO 22301 8.4.4,
@@ -387,10 +388,16 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      *
      * @param list<array<string, mixed>>|null $tests lignes de test déjà lues, dans cet ordre
      * @param array<int, list<array<string, mixed>>>|null $evidence preuves déjà lues (evidenceLinksOf())
+     * @param LinkedItems|null $linked documents et comptes déjà lus
      * @return list<array<string, mixed>>
      */
-    public static function getForProcess(BusinessProcess $process, ?array $tests = null, ?array $evidence = null): array
-    {
+    public static function getForProcess(
+        BusinessProcess $process,
+        ?array $tests = null,
+        ?array $evidence = null,
+        ?LinkedItems $linked = null
+    ): array {
+        $linked ??= new LinkedItems();
         $rto = (int) ($process->fields['rto_hours'] ?? 0);
         $rpo = (int) ($process->fields['rpo_hours'] ?? 0);
         $rows = [];
@@ -415,10 +422,10 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
                 'exercise_hidden' => $exerciseId > 0 && $exercise === null,
                 'asset'           => $item !== null ? self::itemLabel($item) : '',
                 'asset_url'       => $item?->getLinkURL() ?? '',
-                'by'              => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
+                'by'              => $linked->userName((int) $row['users_id']),
                 'comment'         => (string) $row['comment'],
                 // Issue #1647 : preuves jointes au test.
-                'evidence'        => self::evidenceFor((int) $row['id'], $evidence[(int) $row['id']] ?? []),
+                'evidence'        => self::evidenceFor((int) $row['id'], $evidence[(int) $row['id']] ?? [], $linked),
             ] + self::evaluate($row, $rto, $rpo);
         }
 
@@ -554,10 +561,13 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         );
         $default = BusinessProcessReminder::frequency(BusinessProcessReminder::RECOVERY_REVIEW);
         $evidence = self::evidenceLinksOf(array_map('intval', array_column(array_merge(...$allTests), 'id')));
+        $linked = (new LinkedItems())
+            ->load(Document::class, array_column(array_merge(...$evidence), 'documents_id'))
+            ->load(User::class, array_column(array_merge(...$allTests), 'users_id'));
         foreach (EntityPerimeter::readableRows($process, $rows) as $row) {
             $process->getFromResultSet($row);
             $process->post_getFromDB();
-            $tests = self::getForProcess($process, $allTests[(int) $row['id']] ?? [], $evidence);
+            $tests = self::getForProcess($process, $allTests[(int) $row['id']] ?? [], $evidence, $linked);
             $programme = self::processProgramme($process, $tests, $today, $default);
             $current = $programme['coverage'][end($years)] ?? RecoveryExerciseRules::RESULT_UNTESTED;
             $result['counts']['total']++;
@@ -1043,14 +1053,15 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      * @param list<array<string, mixed>>|null $links liens déjà lus (evidenceLinksOf())
      * @return list<array{id: int, name: string, url: string}>
      */
-    public static function evidenceFor(int $testsId, ?array $links = null): array
+    public static function evidenceFor(int $testsId, ?array $links = null, ?LinkedItems $linked = null): array
     {
         global $CFG_GLPI;
 
         $documents = [];
-        $document = new Document();
+        $linked ??= new LinkedItems();
         foreach ($links ?? self::evidenceLinks($testsId) as $link) {
-            if (!$document->getFromDB((int) $link['documents_id'])) {
+            $document = $linked->get(Document::class, (int) $link['documents_id']);
+            if ($document === null) {
                 continue;
             }
             $documents[] = [

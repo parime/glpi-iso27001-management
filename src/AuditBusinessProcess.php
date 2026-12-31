@@ -159,41 +159,40 @@ final class AuditBusinessProcess
      *
      * @param list<int> $auditors
      * @param array<int, list<int>> $groupsOfUser
-     * @param list<int>|null $ids processus déjà lus (ids())
+     * @param AuditBatch|null $batch audits lus ensemble
      * @return list<array<string, mixed>>
      */
-    public static function conflicts(int $auditId, array $auditors, array $groupsOfUser, ?array $ids = null): array
-    {
-        global $DB;
-
-        $ids ??= self::ids($auditId);
+    public static function conflicts(
+        int $auditId,
+        array $auditors,
+        array $groupsOfUser,
+        ?AuditBatch $batch = null
+    ): array {
+        $ids = $batch?->businessProcessIds($auditId) ?? self::ids($auditId);
         if ($ids === [] || $auditors === []) {
             return [];
         }
+        $linked = $batch?->linked() ?? (new LinkedItems())->load(BusinessProcess::class, $ids);
         $owners = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['id', 'users_id', 'groups_id'],
-                'FROM'   => BusinessProcess::getTable(),
-                'WHERE'  => ['id' => $ids],
-            ]) as $row
-        ) {
-            $owners[(int) $row['id']] = [
-                'users_id' => (int) $row['users_id'], 'groups_id' => (int) $row['groups_id'],
-            ];
+        foreach ($ids as $id) {
+            $fields = $linked->get(BusinessProcess::class, $id)?->fields;
+            if ($fields !== null) {
+                $owners[$id] = ['users_id' => (int) $fields['users_id'], 'groups_id' => (int) $fields['groups_id']];
+            }
         }
-        $names = self::names($auditId);
-        $waivers = self::waivers($auditId);
+        // Issue #2042 : noms et justifications lus seulement s'il y a un conflit.
+        $found = IndependenceRules::ownerConflicts($auditors, $groupsOfUser, $owners);
+        $waivers = $found === [] ? [] : self::waivers($batch?->businessWaivers($auditId) ?? self::waiverRows($auditId));
         $conflicts = [];
-        foreach (IndependenceRules::ownerConflicts($auditors, $groupsOfUser, $owners) as $conflict) {
+        foreach ($found as $conflict) {
             $key = IndependenceRules::businessKey($conflict['users_id'], $conflict['process_id']);
             $conflicts[] = $conflict + [
                 'key'        => $key,
-                'user'       => (string) getUserName($conflict['users_id']),
+                'user'       => $linked->userName($conflict['users_id']),
                 'process'    => sprintf(
                     __('%1$s: %2$s', 'grcmanager'),
                     BusinessProcess::getTypeName(1),
-                    $names[$conflict['process_id']] ?? ''
+                    $linked->linkName(BusinessProcess::class, $conflict['process_id'])
                 ),
                 'role_label' => $conflict['groups_id'] > 0
                     ? __('Department in charge of the business process', 'grcmanager')
@@ -209,17 +208,20 @@ final class AuditBusinessProcess
         return $conflicts;
     }
 
+    /** @return list<array<string, mixed>> */
+    private static function waiverRows(int $auditId): array
+    {
+        return LinkedItems::rowsBy(Tables::WAIVERS, self::AUDIT_FK, [$auditId], [], ['id'])[$auditId] ?? [];
+    }
+
     /**
+     * @param list<array<string, mixed>> $rows
      * @return array<string, array<string, mixed>>
      */
-    private static function waivers(int $auditId): array
+    private static function waivers(array $rows): array
     {
-        global $DB;
-
         $waivers = [];
-        foreach (
-            $DB->request(['FROM' => Tables::WAIVERS, 'WHERE' => [self::AUDIT_FK => $auditId], 'ORDER' => 'id']) as $row
-        ) {
+        foreach ($rows as $row) {
             $waivers[IndependenceRules::businessKey((int) $row['users_id'], (int) $row[self::PROCESS_FK])] = [
                 'id'            => (int) $row['id'],
                 'justification' => (string) $row['justification'],
