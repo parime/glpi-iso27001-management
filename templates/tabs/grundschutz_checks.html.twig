@@ -34,6 +34,10 @@
       <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-file-check me-1" aria-hidden="true"></i>{{ __('With evidence: %1$d of %2$d', 'grcmanager')|format(summary.proven, summary.applicable) }}</span>
       {% if summary.late > 0 %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-clock-exclamation me-1" aria-hidden="true"></i>{{ __('Overdue: %d', 'grcmanager')|format(summary.late) }}</span>{% endif %}
     </div>
+    <div class="d-flex flex-wrap gap-2 mt-3" id="grcmanager-grundschutz-export">
+      <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}&amp;format=csv"><i class="ti ti-file-spreadsheet me-1" aria-hidden="true"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+      <a class="btn btn-outline-primary btn-sm" href="{{ export_url }}&amp;format=pdf"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Export PDF', 'grcmanager') }}</a>
+    </div>
   </div>
 </div>
 
