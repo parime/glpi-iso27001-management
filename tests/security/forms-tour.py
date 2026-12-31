@@ -30,6 +30,11 @@ FORMS = """() => [...document.querySelectorAll('form[action*="/plugins/grcmanage
   + (f.getAttribute('formaction') || '') + ' ' + (f.dataset.action || '')).join(' ')"""
 LINKS = """() => [...document.querySelectorAll('a[href*="/plugins/grcmanager/front/"]')]
   .map(a => a.getAttribute('href'))"""
+CONTENT = """() => {
+  const copy = document.documentElement.cloneNode(true);
+  copy.querySelectorAll('script').forEach(node => node.remove());
+  return copy.outerHTML;
+}"""
 SKIP = ('.export.php', '.pdf.php', '.csv.php', '.ics.php', '.public.php', '.download.php', '.send.php')
 FAILURE = re.compile(r'Fatal error|Uncaught |Twig.{0,20}Error|glpi-debug-alert|<b>(?:Warning|Notice|Deprecated)</b>')
 
@@ -77,7 +82,7 @@ class Tour:
                 if names and not (page.group(1).endswith('.form.php') and 'id' in names):
                     self.links.setdefault(page.group(1) + ' ' + ' '.join(sorted(names)), page.group(0))
         # Sans les scripts : axe-core contient lui-même des messages d'erreur.
-        match = FAILURE.search(re.sub(r'<script\b.*?</script>', '', self.page.content(), flags=re.S))
+        match = FAILURE.search(self.page.evaluate(CONTENT))
         if match:
             self.errors.append([self.where, 'PHP : ' + match.group(0)])
 

@@ -183,7 +183,10 @@ class ConsistencyCheck extends CommonGLPI
             ],
             'record_without_title'                 => [
                 'label' => __('Records without a title', 'grcmanager'),
-                'fix'   => __('Open the record and give it a title, so that it can be found in the lists.', 'grcmanager'),
+                'fix'   => __(
+                    'Open the record and give it a title, so that it can be found in the lists.',
+                    'grcmanager'
+                ),
             ],
             'control_without_approved_policy'      => [
                 'label' => __(
