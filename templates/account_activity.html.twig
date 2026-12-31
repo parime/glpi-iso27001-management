@@ -18,7 +18,7 @@
 <form method="get" action="{{ url }}" class="card card-body mb-3" id="grc-account-activity-filters">
   <div class="row g-2 align-items-end">
     <div class="col-12 col-md-3">
-      {{ fields.dropdownField('User', 'users_id', filters.users_id, __('Account', 'grcmanager'), {'right': 'all', 'display_emptychoice': true, 'is_horizontal': false, 'full_width': true, 'rand': 'grcaccountactivity'}) }}
+      {{ fields.dropdownField('User', 'users_id', filters.users_id, __('Account', 'grcmanager'), {'right': 'all', 'display_emptychoice': true, 'is_horizontal': false, 'full_width': true}) }}
     </div>
     <div class="col-6 col-md-2">
       <label class="form-label" for="grc-activity-from">{{ __('From', 'grcmanager') }}</label>

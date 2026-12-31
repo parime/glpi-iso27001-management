@@ -3,9 +3,9 @@
 
 Un formulaire du plugin est soit une page (fiche ouverte par ?id=), soit la seule adresse d'envoi d'un
 formulaire affiché dans l'onglet d'une autre fiche. Le script ouvre les fiches données par
-« setup.php forms », chacun de leurs onglets, puis les pages de front/, et relève l'adresse de chaque
-formulaire rencontré. Il signale aussi les pages en erreur, les erreurs JavaScript et, avec FORMS_AXE=1, les
-violations axe-core des fiches et de leurs onglets.
+« setup.php forms », chacun de leurs onglets, les pages de front/, puis les pages liées, et relève
+l'adresse de chaque formulaire rencontré. Il signale aussi les pages en erreur, les erreurs
+JavaScript et, avec FORMS_AXE=1, les violations axe-core des fiches et de leurs onglets.
 
 Usage : forms-tour.py <url> <compte:mot de passe> <fichier JSON de « setup.php forms »> <rapport.json>
 Variables : FORMS_SHARD=i/n (tranches parallèles), FORMS_AXE=1.
@@ -20,9 +20,16 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FRONT = os.path.join(HERE, '..', '..', 'front')
 TAB_LINKS = '#tabspanel a.nav-link[data-glpi-ajax-content]'
+LOADED = """() => {
+  const pane = document.querySelector('.tab-pane.active[id^="tab-"]');
+  return pane && pane.textContent.trim() !== ''
+    && !pane.querySelector(':scope > .spinner-border, :scope > * > .spinner-border');
+}"""
 FORMS = """() => [...document.querySelectorAll('form[action*="/plugins/grcmanager/front/"], [data-action*=".form.php"],'
   + '[formaction*="/plugins/grcmanager/front/"]')].map(f => (f.getAttribute('action') || '') + ' '
   + (f.getAttribute('formaction') || '') + ' ' + (f.dataset.action || '')).join(' ')"""
+LINKS = """() => [...document.querySelectorAll('a[href*="/plugins/grcmanager/front/"]')]
+  .map(a => a.getAttribute('href'))"""
 SKIP = ('.export.php', '.pdf.php', '.csv.php', '.ics.php', '.public.php', '.download.php')
 FAILURE = re.compile(r'Fatal error|Uncaught |Twig.{0,20}Error|glpi-debug-alert|<b>(?:Warning|Notice|Deprecated)</b>')
 
@@ -45,13 +52,31 @@ class Tour:
     def __init__(self, page, base, axe):
         self.page, self.base, self.axe = page, base, axe
         self.seen, self.errors, self.violations, self.where = {}, [], {}, ''
-        page.on('pageerror', lambda exc: self.errors.append([self.where, 'JavaScript : ' + str(exc)[:300]]))
+        self.links = {}  # une adresse par page et jeu de paramètres
+        self.watch()
+
+    def watch(self):
+        self.page.set_default_timeout(60000)
+        self.page.on('dialog', lambda dialog: dialog.dismiss())
+        self.page.on('pageerror', lambda exc: self.errors.append([self.where, 'JavaScript : ' + str(exc)[:300]]))
 
     def collect(self):
+        # Une page front/X.form.php affichée est elle-même un formulaire.
+        page = re.search(r'/front/([a-z0-9_]+\.form\.php)', self.page.url)
+        if page and '/plugins/grcmanager/' in self.page.url:
+            self.seen.setdefault(page.group(1), self.where)
         found = re.findall(r'/front/([a-z0-9_]+\.form\.php)', self.page.evaluate(FORMS))
         for name in found:
             self.seen.setdefault(name, self.where)
-        match = FAILURE.search(self.page.content())
+        for link in self.page.evaluate(LINKS):
+            page = re.search(r'/plugins/grcmanager/front/([a-z0-9_.]+\.php)\?([^#]+)', link)
+            if page and not page.group(1).endswith(SKIP):
+                names = {part.partition('=')[0] for part in page.group(2).split('&')} - {'forcetab'}
+                # Fiches : déjà ouvertes, onglet par onglet.
+                if names and not (page.group(1).endswith('.form.php') and 'id' in names):
+                    self.links.setdefault(page.group(1) + ' ' + ' '.join(sorted(names)), page.group(0))
+        # Sans les scripts : axe-core contient lui-même des messages d'erreur.
+        match = FAILURE.search(re.sub(r'<script\b.*?</script>', '', self.page.content(), flags=re.S))
         if match:
             self.errors.append([self.where, 'PHP : ' + match.group(0)])
 
@@ -60,6 +85,7 @@ class Tour:
             return
         import importlib
         audit = importlib.import_module('a11y-audit')
+        self.page.wait_for_timeout(500)  # fondu de l'onglet, puis corrections de grcmanager-a11y.js
         for v in self.page.evaluate(audit.RUN, [audit.CORE, audit.TAGS]):
             self.violations.setdefault(v['id'], []).append([self.where, v['impact'], v['count'], v['examples']])
 
@@ -69,40 +95,61 @@ class Tour:
         except Exception:  # onglet qui interroge le serveur en continu
             pass
 
-    def open(self, path):
+    def open(self, path, again=False):
         self.where = path
         try:
             resp = self.page.goto(self.base + path, wait_until='load')
-        except Exception as exc:  # téléchargement
-            return None if 'Download' in str(exc) else self.errors.append([path, type(exc).__name__])
+        except Exception as exc:
+            if 'Download' in str(exc):
+                return None
+            # Chromium à court de mémoire : nouvel onglet du navigateur, un seul nouvel essai.
+            if 'crash' in str(exc) and not again:
+                self.page = self.page.context.new_page()
+                self.watch()
+                return self.open(path, True)
+            return self.errors.append([path, str(exc)[:200]])
         status = resp.status if resp else 0
-        if status >= 500 or (status >= 400 and '?id=' in path):
+        # Sans paramètre ou en adresse d'envoi, un refus 4xx est la réponse voulue.
+        if status >= 500 or (status >= 400 and '?' in path and '.form.php' not in path):
             self.errors.append([path, 'HTTP %d' % status])
         if status != 200 or 'text/html' not in resp.headers.get('content-type', ''):
             return None
         self.rest()
         return self.page.url
 
+    def subform(self):
+        """Bouton « Ajouter » de GLPI qui charge le formulaire dans l'onglet (coût, tâche d'un incident)."""
+        found = self.page.evaluate("""() => {
+          const button = document.querySelector('.tab-pane.active[id^="tab-"] [onclick*="viewAdd"], .action-task.answer-action');
+          if (button !== null) { button.click(); }
+          return button !== null;
+        }""")
+        if found:
+            self.page.wait_for_timeout(500)
+            self.rest()
+
     def record(self, path):
         url = self.open(path)
         if url is None:
             return
-        name = re.search(r'/front/([a-z0-9_]+\.form\.php)\?id=', path)
-        if name and '/plugins/' in path and '/front/' + name.group(1) in url:
-            self.seen.setdefault(name.group(1), path)
         if self.axe is not None:
             self.page.add_script_tag(content=self.axe)
         keys = self.page.evaluate("""(sel) => [...document.querySelectorAll(sel)].map(a => decodeURIComponent(
           ((a.getAttribute('href') || '').match(/forcetab=([^&]+)/) || ['', ''])[1]))""", TAB_LINKS)
+        self.subform()
         self.collect()
+        self.check()
         for index, key in enumerate(keys):
-            if 'grcmanager' not in key.lower():
+            tab = self.page.locator(TAB_LINKS).nth(index)
+            # Un seul onglet : GLPI cache la liste, le contenu est déjà affiché.
+            if 'grcmanager' not in key.lower() or not tab.is_visible():
                 continue
             self.where = path + '#' + key
             try:
-                self.page.locator(TAB_LINKS).nth(index).click(timeout=10000)
-                self.page.wait_for_timeout(300)
+                tab.click(timeout=10000)
+                self.page.wait_for_function(LOADED, timeout=20000)
                 self.rest()
+                self.subform()
                 self.collect()
                 self.check()
             except Exception as exc:
@@ -115,7 +162,7 @@ def tour(base, account, source, out):
     with open(source, encoding='utf-8') as fh:
         paths = json.load(fh)
     paths += ['/plugins/grcmanager/front/' + n for n in sorted(os.listdir(FRONT))
-              if n.endswith('.php') and not n.endswith(SKIP + ('.form.php',))]
+              if n.endswith('.php') and not n.endswith(SKIP + ('.form.php',))] + ['/front/preference.php']
     shard, _, count = os.environ.get('FORMS_SHARD', '1/1').partition('/')
     axe = None
     if os.environ.get('FORMS_AXE', '') == '1':
@@ -128,8 +175,6 @@ def tour(base, account, source, out):
         browser = p.chromium.launch()
         context = browser.new_context(viewport={'width': 1440, 'height': 1000}, bypass_csp=True)
         page = context.new_page()
-        page.set_default_timeout(60000)
-        page.on('dialog', lambda dialog: dialog.dismiss())
         page.goto(base + '/index.php')
         page.fill('input[name="login_name"]', login)
         page.fill('input[type="password"]', password)
@@ -137,9 +182,16 @@ def tour(base, account, source, out):
         page.wait_for_load_state('load')
         run = Tour(page, base, axe)
         for path in paths[int(shard) - 1::int(count)]:
-            if '.form.php?id=' in path:
+            if '.form.php?id=' in path or path == '/front/preference.php':
                 run.record(path)
             elif run.open(path) is not None:
+                run.collect()
+        # Pages ouvertes par un lien (grille d'un système d'IA, évaluation d'un produit, cotation...).
+        done = set()
+        while set(run.links) - done:
+            key = min(set(run.links) - done)
+            done.add(key)
+            if run.open(run.links[key]) is not None:
                 run.collect()
         browser.close()
     with open(out, 'w', encoding='utf-8') as fh:

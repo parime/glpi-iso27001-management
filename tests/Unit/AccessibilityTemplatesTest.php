@@ -56,6 +56,26 @@ final class AccessibilityTemplatesTest extends TestCase
         self::assertSame([], $unnamed);
     }
 
+    /** GLPI réduit à un entier le « rand » d'une liste d'utilisateurs : un mot donne 0, le libellé la perd. */
+    public function testUserListsKeepTheRandomNumberOfGlpi(): void
+    {
+        $broken = [];
+        foreach (self::screens() as $file) {
+            preg_match_all(
+                "#dropdownField(\((?:'(?:\\\\.|[^'\\\\])*'|[^()']|(?1))*\))#s",
+                (string) file_get_contents($file),
+                $calls
+            );
+            foreach ($calls[1] as $call) {
+                if (str_starts_with($call, "('User'") && preg_match("#'rand':\s*'#", $call) === 1) {
+                    $broken[] = basename($file) . ' : ' . $call;
+                }
+            }
+        }
+
+        self::assertSame([], $broken);
+    }
+
     public function testChartsFollowThePaletteAndHaveAName(): void
     {
         $charts = 0;

@@ -33,7 +33,7 @@
             <div class="form-hint">{{ __('Leave empty to use the last initial or recertification audit completed.', 'grcmanager') }}</div>
          </div>
          <div class="col-md-6 col-xl-3">
-            {{ fields.dropdownField('User', 'owner', readiness.settings.owner, __('Owner of the preparation', 'grcmanager'), {'right': 'all', 'full_width': true, 'is_horizontal': false, 'rand': 'grcreadinessowner'}) }}
+            {{ fields.dropdownField('User', 'owner', readiness.settings.owner, __('Owner of the preparation', 'grcmanager'), {'right': 'all', 'full_width': true, 'is_horizontal': false}) }}
             <div class="form-hint">{{ __('Empty: the owner of the target audit.', 'grcmanager') }}</div>
          </div>
          <div class="col-md-3 col-xl-1">

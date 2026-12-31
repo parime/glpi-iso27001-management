@@ -106,7 +106,6 @@
             {{ fields.dropdownField('User', 'users_id_owner', profile.users_id_owner|default(0), __('Secure development owner', 'grcmanager'), {
                'right': 'all',
                'entity': entities_id,
-               'rand': 'grcappsecowner',
                'add_field_html': hints.hint(tech_owner_name ? __('Empty: the technical owner of the application (%s).', 'grcmanager')|format(tech_owner_name) : __('Person accountable for the security of the development of this application.', 'grcmanager')),
             }) }}
             {{ fields.textField('repository_url', profile.repository_url|default(''), __('Code repository', 'grcmanager'), {

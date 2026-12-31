@@ -13,3 +13,8 @@
   sous le champ à corriger, ou au-dessus du formulaire quand il ne désigne pas un champ. Les fichiers joints sont à
   choisir de nouveau.
 - **Infobulles au clavier** (issue #2035) : l'explication suit son élément quand la page défile, au lieu de se fermer.
+- **Listes d'utilisateurs** (issue #2035) : dans 16 formulaires (évaluation d'une application, demandes de preuves,
+  liste de contrôle d'audit, campagne de maturité...), le libellé d'une liste d'utilisateurs désigne maintenant bien
+  sa liste, y compris quand la page en a plusieurs.
+- **Exigences ISO/IEC 27035 et nomenclatures logicielles d'un fournisseur** (issue #2035) : liens assez espacés pour être visés et ordre
+  des titres respecté.

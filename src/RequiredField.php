@@ -231,7 +231,8 @@ final class RequiredField
             $found ??= [];
             $table = $itemtype::getTable();
             $rows = [];
-            foreach ($DB->request(['FROM' => $table, 'WHERE' => ['OR' => [[$field => ''], [$field => null]]]]) as $row) {
+            $empty = ['OR' => [[$field => ''], [$field => null]]];
+            foreach ($DB->request(['FROM' => $table, 'WHERE' => $empty]) as $row) {
                 if (!self::isNamedOtherwise($row) && (int) ($row['is_deleted'] ?? 0) === 0) {
                     $rows[] = $row;
                 }
