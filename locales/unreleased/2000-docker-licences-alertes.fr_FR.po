@@ -10,7 +10,7 @@ msgstr "aucun service actif dans l'inventaire"
 
 #, php-format
 msgid "SBOM available for %1$d of %2$d active services"
-msgstr "SBOM disponible pour %1$d services actifs sur %2$d"
+msgstr "SBOM disponible pour %1$d service(s) actif(s) sur %2$d"
 
 #, php-format
 msgid "%d service(s) with a watched license"
