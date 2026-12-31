@@ -224,7 +224,7 @@ final class PrivacyAssignmentTest extends GrcmanagerIntegrationTestCase
             Delegation::onBehalfLabel($me, $holder),
             Dpia::viewData($activity)['signature']
         );
-        $this->assertContains(__('Opinion signed', 'grcmanager'), array_column(Delegation::journal(), 'decision'));
+        $this->assertContains(array_values(Dpia::delegatedDecisionLabels())[0], array_column(Delegation::journal(), 'decision'));
     }
 
     public function testALegitimateInterestAssessmentAwaitsTheGroupOnlyWithoutANamedDpo(): void

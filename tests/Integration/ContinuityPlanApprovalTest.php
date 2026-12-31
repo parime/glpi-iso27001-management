@@ -144,9 +144,9 @@ final class ContinuityPlanApprovalTest extends GrcmanagerIntegrationTestCase
         $full = $plan->pdfHtml($versionId);
         $html = $plan->pdfHtml($versionId, true);
         $this->assertStringContainsString('Server room (fictitious)', $html);
-        $this->assertStringContainsString(__('History of versions', 'grcmanager'), $full);
-        $this->assertStringNotContainsString(__('History of versions', 'grcmanager'), $html);
-        $this->assertStringNotContainsString(_n('Plan test', 'Plan tests', 2, 'grcmanager'), $html);
+        $this->assertStringContainsString('class="plan-history"', $full);
+        $this->assertStringNotContainsString('class="plan-history"', $html);
+        $this->assertStringNotContainsString('class="plan-tests"', $html);
     }
 
     public function testEmailsOnlyReachPeopleWhoCanReadOrAnswer(): void
@@ -270,7 +270,7 @@ final class ContinuityPlanApprovalTest extends GrcmanagerIntegrationTestCase
 
         // Un élément supprimé de GLPI est signalé et peut être retiré.
         (new Computer())->delete(['id' => $servers['SRV-ORDER-1']], true);
-        $this->assertStringContainsString(__('This item no longer exists in GLPI.', 'grcmanager'), $this->tab($plan));
+        $this->assertStringContainsString('data-grc-item-missing', $this->tab($plan));
         $this->assertTrue(ContinuityPlanDependency::remove($plan, $rows[0]['id']));
         $this->assertCount(1, ContinuityPlanDependency::forPlan($plan));
 

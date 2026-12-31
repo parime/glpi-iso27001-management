@@ -54,7 +54,7 @@
                            {% else %}{{ row.order }}{% endif %}
                         </td>
                         {% if row.missing %}
-                           <td colspan="3" class="text-muted"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('This item no longer exists in GLPI.', 'grcmanager') }}</td>
+                           <td colspan="3" class="text-muted" data-grc-item-missing><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('This item no longer exists in GLPI.', 'grcmanager') }}</td>
                         {% else %}
                            <td><a href="{{ row.url }}">{{ row.name }}</a></td>
                            <td>{{ row.type }}</td>

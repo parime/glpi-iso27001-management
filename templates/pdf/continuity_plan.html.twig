@@ -100,7 +100,7 @@
 {% endif %}
 
 {% if not content_only|default(false) %}
-<h2>{{ _n('Plan test', 'Plan tests', 2, 'grcmanager') }}</h2>
+<h2 class="plan-tests">{{ _n('Plan test', 'Plan tests', 2, 'grcmanager') }}</h2>
 {% if tests is empty %}
   <p>{{ __('No test recorded yet.', 'grcmanager') }}</p>
 {% else %}
@@ -116,7 +116,7 @@
   </table>
 {% endif %}
 
-<h2>{{ __('History of versions', 'grcmanager') }}</h2>
+<h2 class="plan-history">{{ __('History of versions', 'grcmanager') }}</h2>
 {% if history is empty %}
   <p>{{ __('No version submitted yet.', 'grcmanager') }}</p>
 {% else %}
