@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A test that you cannot view is already set: it is kept if you choose none."
+msgstr "Ein Test, den Sie nicht einsehen können, ist bereits eingestellt: Er bleibt erhalten, wenn Sie keinen auswählen."
+
+msgid "Add a watched folder"
+msgstr "Überwachten Ordner hinzufügen"
+
+msgid "After reading"
+msgstr "Nach dem Lesen"
+
+#, php-format
+msgid "Allowed: %s and their sub-folders. The folder must already exist."
+msgstr "Erlaubt: %s und deren Unterordner. Der Ordner muss bereits vorhanden sein."
+
+msgid "Being read"
+msgstr "Wird gelesen"
+
+msgid "Each problem is reported once. The other reports of the folder are read normally, and no file is deleted."
+msgstr "Jedes Problem wird nur einmal gemeldet. Die anderen Berichte des Ordners werden normal gelesen, und keine Datei wird gelöscht."
+
+msgid "Entity of the findings"
+msgstr "Entität der Feststellungen"
+
+msgid "Events of the \"Penetration test\" type of the compliance calendar. Every report of the folder is attached to it."
+msgstr "Ereignisse vom Typ \"Penetrationstest\" des Compliance-Kalenders. Jeder Bericht des Ordners wird damit verknüpft."
+
+msgid "File moved"
+msgstr "Datei verschoben"
+
+msgid "File refused"
+msgstr "Datei abgelehnt"
+
+msgid "Folder no longer watched. Its files and the findings already imported are kept."
+msgstr "Der Ordner wird nicht mehr überwacht. Seine Dateien und die bereits importierten Feststellungen bleiben erhalten."
+
+msgid "Folder on the server"
+msgstr "Ordner auf dem Server"
+
+msgid "GLPI could not save the findings: see the GLPI log, then drop the file again."
+msgstr "GLPI konnte die Feststellungen nicht speichern: Prüfen Sie das GLPI-Protokoll und legen Sie die Datei erneut ab."
+
+msgid "GLPI may not open this file: check its access rights, then drop it again."
+msgstr "GLPI darf diese Datei nicht öffnen: Prüfen Sie die Zugriffsrechte und legen Sie sie erneut ab."
+
+msgid "GLPI may not read this folder: give read access to the account that runs the automatic actions."
+msgstr "GLPI darf diesen Ordner nicht lesen: Geben Sie dem Konto, das die automatischen Aktionen ausführt, Leserechte."
+
+msgid "GLPI never deletes a file. A report already imported is not read again. To move the files, GLPI needs write access to the folder."
+msgstr "GLPI löscht nie eine Datei. Ein bereits importierter Bericht wird nicht erneut gelesen. Um Dateien zu verschieben, benötigt GLPI Schreibrechte für den Ordner."
+
+#, php-format
+msgid "GLPI reads the ZAP, Nuclei, Nmap and Burp Suite reports dropped in a folder of the server, with the same checks as an import by hand. Files read: %1$s, %2$d MB at most, once they have not changed for %3$d minutes. Sub-folders and symbolic links are ignored."
+msgstr "GLPI liest die Berichte von ZAP, Nuclei, Nmap und Burp Suite, die in einem Ordner des Servers abgelegt werden, mit denselben Prüfungen wie beim Import von Hand. Gelesene Dateien: %1$s, höchstens %2$d MB, sobald sie seit %3$d Minuten unverändert sind. Unterordner und symbolische Links werden ignoriert."
+
+msgid "Imported"
+msgstr "Importiert"
+
+msgid "Leave the file where it is"
+msgstr "Datei an ihrem Platz lassen"
+
+msgid "Move it to the \"imported\" or \"rejected\" sub-folder"
+msgstr "In den Unterordner \"imported\" oder \"rejected\" verschieben"
+
+msgid "No folder is allowed on this server yet. The person who administers the server adds this line to config/local_define.php, with the folder of their choice:"
+msgstr "Auf diesem Server ist noch kein Ordner erlaubt. Die Person, die den Server verwaltet, fügt diese Zeile mit dem gewünschten Ordner in config/local_define.php ein:"
+
+msgid "No watched folder."
+msgstr "Kein überwachter Ordner."
+
+msgid "No watched folder: reports are imported by hand."
+msgstr "Kein überwachter Ordner: Berichte werden von Hand importiert."
+
+msgid "Not read"
+msgstr "Nicht gelesen"
+
+#, php-format
+msgid "Not saved: %s"
+msgstr "Nicht gespeichert: %s"
+
+msgid "Not saved: choose a penetration test you can view."
+msgstr "Nicht gespeichert: Wählen Sie einen Penetrationstest, den Sie einsehen können."
+
+msgid "Not saved: give the folder a name."
+msgstr "Nicht gespeichert: Geben Sie dem Ordner einen Namen."
+
+msgid "Not saved: this folder is already watched."
+msgstr "Nicht gespeichert: Dieser Ordner wird bereits überwacht."
+
+#, php-format
+msgid "Other files: %d"
+msgstr "Weitere Dateien: %d"
+
+msgid "Penetration tests: watched folders"
+msgstr "Penetrationstests: überwachte Ordner"
+
+msgid "Problems found"
+msgstr "Gefundene Probleme"
+
+msgid "Read automatically"
+msgstr "Automatisch gelesen"
+
+msgid "Read this folder every hour (automatic action \"scanfolder\")"
+msgstr "Diesen Ordner stündlich lesen (automatische Aktion \"scanfolder\")"
+
+msgid "Reading this file stopped the task (too heavy for the server). It will not be tried again: export a smaller report."
+msgstr "Das Lesen dieser Datei hat die Aufgabe abgebrochen (zu groß für den Server). Es wird nicht erneut versucht: Exportieren Sie einen kleineren Bericht."
+
+msgid "Reads the security test reports dropped in the watched folders"
+msgstr "Liest die Berichte von Sicherheitstests, die in den überwachten Ordnern abgelegt werden"
+
+msgid "Reports attached"
+msgstr "Verknüpfte Berichte"
+
+#, php-format
+msgid "Reports imported: %1$d, refused: %2$d, still being copied: %3$d."
+msgstr "Importierte Berichte: %1$d, abgelehnt: %2$d, noch im Kopiervorgang: %3$d."
+
+msgid "Reports read automatically"
+msgstr "Automatisch gelesene Berichte"
+
+msgid "Security test reports not read"
+msgstr "Berichte von Sicherheitstests nicht gelesen"
+
+msgid "Set the watched folders"
+msgstr "Überwachte Ordner einstellen"
+
+msgid "Stop watching this folder"
+msgstr "Diesen Ordner nicht mehr überwachen"
+
+msgid "Stop watching this folder and delete its reading log? The files and the findings are kept."
+msgstr "Diesen Ordner nicht mehr überwachen und sein Leseprotokoll löschen? Die Dateien und die Feststellungen bleiben erhalten."
+
+msgid "The file is incomplete: its copy or the scan stopped before the end. Drop it again."
+msgstr "Die Datei ist unvollständig: Die Kopie oder der Scan wurde vorzeitig beendet. Legen Sie sie erneut ab."
+
+msgid "The folder must exist, without a symbolic link in its path, outside the web folder and the files folder of GLPI."
+msgstr "Der Ordner muss vorhanden sein, ohne symbolischen Link im Pfad, außerhalb des Webordners und des Dateiordners von GLPI."
+
+msgid "This is not a ZAP, Nuclei, Nmap or Burp Suite report: import it by hand on this page."
+msgstr "Dies ist kein Bericht von ZAP, Nuclei, Nmap oder Burp Suite: Importieren Sie ihn von Hand auf dieser Seite."
+
+msgid "View the automatic readings"
+msgstr "Automatische Lesevorgänge anzeigen"
+
+msgid "Vulnerabilities reported by the \"vuln\" and \"vulners\" scripts are read too. Such a finding is not closed just because it is missing from a later scan, as Nmap does not say which scripts were run: add --script-args vulns.showall, or record a retest."
+msgstr "Schwachstellen, die von den Skripten \"vuln\" und \"vulners\" gemeldet werden, werden ebenfalls gelesen. Eine solche Feststellung wird nicht allein deshalb geschlossen, weil sie in einem späteren Scan fehlt, denn Nmap gibt nicht an, welche Skripte ausgeführt wurden: Ergänzen Sie --script-args vulns.showall oder erfassen Sie einen Nachtest."
+
+msgid "Watched folder of security test reports"
+msgid_plural "Watched folders of security test reports"
+msgstr[0] "Überwachter Ordner für Berichte von Sicherheitstests"
+msgstr[1] "Überwachte Ordner für Berichte von Sicherheitstests"
+
+#, php-format
+msgid "more than %d files in this folder: choose another one or empty it."
+msgstr "mehr als %d Dateien in diesem Ordner: Wählen Sie einen anderen oder leeren Sie ihn."
+
+msgid "this folder does not exist on the server, or GLPI may not open it."
+msgstr "dieser Ordner ist auf dem Server nicht vorhanden, oder GLPI darf ihn nicht öffnen."
+
+msgid "this folder is already being read."
+msgstr "dieser Ordner wird bereits gelesen."
+
+msgid "this folder is not under a folder allowed on the server, or it belongs to GLPI."
+msgstr "dieser Ordner liegt nicht unter einem auf dem Server erlaubten Ordner, oder er gehört zu GLPI."
+
+msgid "this path goes through a symbolic link: give the real path of the folder."
+msgstr "dieser Pfad führt über einen symbolischen Link: Geben Sie den echten Pfad des Ordners an."

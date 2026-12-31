@@ -37,8 +37,8 @@ use XMLReader;
  *   https://nmap.org/book/man-port-scanning-basics.html
  *
  * Nmap ne donne pas de gravité : un port ouvert est de niveau faible par convention du plugin
- * (ScannerReports::SCORE_EXPOSURE). Seul l'état « open » est retenu. Les sorties des scripts NSE ne
- * sont pas lues : leur structure XML n'est pas décrite par la documentation de Nmap.
+ * (ScannerReports::SCORE_EXPOSURE). Seul l'état « open » est retenu. Issue #2017 : vulnérabilités signalées
+ * par les scripts NSE, voir NmapScripts.
  */
 final class NmapReport implements ScannerReportParser
 {
@@ -90,6 +90,7 @@ final class NmapReport implements ScannerReportParser
         $seenRoot = false;
         $start = '';
         $end = '';
+        $scripts = new NmapScripts('');
         $ok = @$reader->read();
         while ($ok) {
             if ($reader->nodeType !== XMLReader::ELEMENT) {
@@ -102,13 +103,14 @@ final class NmapReport implements ScannerReportParser
                 }
                 $seenRoot = true;
                 $start = self::epoch((string) $reader->getAttribute('start'));
+                $scripts = new NmapScripts((string) $reader->getAttribute('args'));
                 $ok = @$reader->read();
                 continue;
             }
             if ($reader->localName === 'host' && $reader->depth === 1) {
                 $node = XmlReport::expand($reader);
                 if ($node !== null) {
-                    self::host($node, $out, $index);
+                    self::host($node, $out, $index, $scripts);
                 }
                 $ok = @$reader->next();
                 continue;
@@ -131,7 +133,7 @@ final class NmapReport implements ScannerReportParser
      * @param array<string, mixed> $out
      * @param array<string, int>   $index
      */
-    private static function host(DOMElement $node, array &$out, array &$index): void
+    private static function host(DOMElement $node, array &$out, array &$index, NmapScripts $scripts): void
     {
         $status = XmlReport::child($node, 'status');
         if ($status === null || $status->getAttribute('state') !== 'up') {
@@ -157,8 +159,14 @@ final class NmapReport implements ScannerReportParser
         if (($out['hosts'][$host] ?? '') === '') {
             $out['hosts'][$host] = $hostname;
         }
+        $hostScripts = XmlReport::child($node, 'hostscript');
+        if ($hostScripts !== null) {
+            $scripts->read($hostScripts, ['host' => $host, 'hostname' => $hostname, 'port' => ''], $out, $index);
+        }
         $ports = XmlReport::child($node, 'ports');
         foreach ($ports === null ? [] : XmlReport::children($ports, 'port') as $port) {
+            $number = ScannerReports::port($port->getAttribute('portid'), $port->getAttribute('protocol'));
+            $scripts->read($port, ['host' => $host, 'hostname' => $hostname, 'port' => $number], $out, $index);
             $state = XmlReport::child($port, 'state');
             if ($state === null || $state->getAttribute('state') !== 'open') {
                 $out['skipped']++;
@@ -174,7 +182,7 @@ final class NmapReport implements ScannerReportParser
             PentestReports::add($out, $index, [
                 'host'         => $host,
                 'hostname'     => $hostname,
-                'port'         => ScannerReports::port($port->getAttribute('portid'), $port->getAttribute('protocol')),
+                'port'         => $number,
                 'test_id'      => self::TEST_OPEN_PORT,
                 'name'         => ScannerReports::text($label !== '' ? $label : '?'),
                 'severity'     => $score,

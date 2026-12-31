@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Exemple fictif (adresses 192.0.2.0/24), écrit d'après https://nmap.org/book/nse-api.html, https://nmap.org/nsedoc/lib/vulns.html et https://svn.nmap.org/nmap/scripts/vulners.nse. -->
+<nmaprun scanner="nmap" args="nmap -sV --script vuln -oX nse.xml 192.0.2.60" start="1772446500" version="7.98" xmloutputversion="1.05">
+<host><status state="up" reason="syn-ack" reason_ttl="0"/>
+<address addr="192.0.2.60" addrtype="ipv4"/>
+<hostnames><hostname name="srv-nse.example.test" type="PTR"/></hostnames>
+<ports>
+<port protocol="tcp" portid="53"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="domain" product="ISC BIND" version="9.8.2rc1" method="probed" conf="10"/>
+<script id="vulners" output="&#xa;  cpe:/a:isc:bind:9.8.2rc1: &#xa;    &#x9;CVE-2012-1667&#x9;8.5&#x9;https://vulners.com/cve/CVE-2012-1667">
+<table key="cpe:/a:isc:bind:9.8.2rc1">
+<table>
+<elem key="is_exploit">false</elem>
+<elem key="cvss">8.5</elem>
+<elem key="id">CVE-2012-1667</elem>
+<elem key="type">cve</elem>
+</table>
+<table>
+<elem key="is_exploit">false</elem>
+<elem key="cvss">4.3</elem>
+<elem key="id">CVE-2015-4620</elem>
+<elem key="type">cve</elem>
+</table>
+<table>
+<elem key="is_exploit">true</elem>
+<elem key="cvss">0.0</elem>
+<elem key="id">EXPLOITPACK:0000</elem>
+<elem key="type">exploitpack</elem>
+</table>
+</table>
+</script></port>
+<port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="https" method="table" conf="3"/>
+<script id="http-title" output="Fictive"><elem key="title">Fictive</elem></script>
+<script id="ssl-poodle" output="&#xa;  VULNERABLE:&#xa;  SSL POODLE information leak&#xa;    State: VULNERABLE&#xa;    IDs:  CVE:CVE-2014-3566  BID:70574&#xa;">
+<table key="CVE-2014-3566">
+<elem key="title">SSL POODLE information leak</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="ids">
+<elem>CVE:CVE-2014-3566</elem>
+<elem>BID:70574</elem>
+</table>
+<table key="refs">
+<elem>https://www.openssl.org/~bodo/ssl-poodle.pdf</elem>
+</table>
+</table>
+</script>
+<script id="http-vuln-fictive" output="&#xa;  VULNERABLE:&#xa;  First fictive weakness&#xa;    State: LIKELY VULNERABLE&#xa;    IDs:  BID:1&#xa;&#xa;  Second fictive weakness&#xa;    State: VULNERABLE (Exploitable)&#xa;    IDs:  BID:2&#xa;    Risk factor: High  CVSSv2: 9.3 (HIGH) (AV:N/AC:M/Au:N/C:C/I:C/A:C)  CVSSv3: 7.8&#xa;">
+<table key="1">
+<elem key="title">First fictive weakness</elem>
+<elem key="state">LIKELY VULNERABLE</elem>
+<table key="ids"><elem>BID:1</elem></table>
+</table>
+<table key="2">
+<elem key="title">Second fictive weakness</elem>
+<elem key="state">VULNERABLE (Exploitable)</elem>
+<table key="ids"><elem>BID:2</elem></table>
+<table key="scores">
+<elem key="CVSSv2">9.3 (HIGH) (AV:N/AC:M/Au:N/C:C/I:C/A:C)</elem>
+<elem key="CVSSv3">7.8</elem>
+</table>
+</table>
+<table key="3">
+<elem key="title">Third fictive weakness</elem>
+<elem key="state">NOT VULNERABLE</elem>
+</table>
+</script></port>
+</ports>
+<hostscript><script id="smb-vuln-ms17-010" output="&#xa;  VULNERABLE:&#xa;  Remote Code Execution vulnerability in Microsoft SMBv1 servers (ms17-010)&#xa;    State: VULNERABLE&#xa;    IDs:  CVE:CVE-2017-0143&#xa;    Risk factor: HIGH&#xa;">
+<table key="CVE-2017-0143">
+<elem key="title">Remote Code Execution vulnerability in Microsoft SMBv1 servers (ms17-010)</elem>
+<elem key="state">VULNERABLE</elem>
+<table key="ids">
+<elem>CVE:CVE-2017-0143</elem>
+</table>
+</table>
+</script></hostscript>
+</host>
+<runstats><finished time="1772446560" exit="success"/><hosts up="1" down="0" total="1"/></runstats>
+</nmaprun>

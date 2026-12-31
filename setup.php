@@ -782,6 +782,8 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\VulnerabilityDigest::class,
             \GlpiPlugin\Grcmanager\Waiver::class,
             \GlpiPlugin\Grcmanager\WhistleblowReport::class,
+            // Issue #2017 : rapports de tests de sécurité non lus dans un dossier surveillé.
+            \GlpiPlugin\Grcmanager\ScanFolder::class,
         ] as $notifiedItemtype
     ) {
         Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);

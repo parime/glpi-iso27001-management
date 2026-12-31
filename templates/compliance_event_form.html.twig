@@ -40,5 +40,9 @@
       {{ fields.htmlField('', supplier_name|e, __('Provider', 'grcmanager')) }}
    {% endif %}
    {{ fields.textareaField('scope', item.fields['scope'], __('Scope', 'grcmanager')) }}
+   {% if scan_reports is not empty %}
+      {% set reports_html = include('@grcmanager/_scan_reports.html.twig', {lines: scan_reports}, with_context = false) %}
+      {{ fields.htmlField('', reports_html, __('Reports attached', 'grcmanager'), {'full_width': true}) }}
+   {% endif %}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments', 'grcmanager'), {'full_width': true}) }}
 {% endblock %}
