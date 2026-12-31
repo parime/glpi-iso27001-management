@@ -25,6 +25,8 @@ use GlpiPlugin\Grcmanager\SettingLabel;
 /** Réglages lisibles dans la comparaison d'un fichier : nom, valeur, et rien de plus que ce que la personne peut lire. */
 final class SettingLabelTest extends GrcmanagerIntegrationTestCase
 {
+    use ForcesEnglishLanguage;
+
     public function testAKnownModuleNamesTheSetting(): void
     {
         $this->assertStringContainsString('Uptime Kuma', SettingLabel::label('uptimekuma_url'));
@@ -38,8 +40,8 @@ final class SettingLabelTest extends GrcmanagerIntegrationTestCase
 
     public function testValuesAreReadable(): void
     {
-        $this->assertSame(__('Yes'), SettingLabel::value('zabbix_enabled', '1'));
-        $this->assertSame(__('No'), SettingLabel::value('zabbix_enabled', '0'));
+        $this->assertSame('Yes', SettingLabel::value('zabbix_enabled', '1'));
+        $this->assertSame('No', SettingLabel::value('zabbix_enabled', '0'));
         $this->assertSame('iso27001, gdpr', SettingLabel::value('active_standards', '["iso27001","gdpr"]'));
         $this->assertSame('[["a"]]', SettingLabel::value('x', '[["a"]]'));
         $this->assertSame('["coupé...', SettingLabel::value('x', '["coupé...'));

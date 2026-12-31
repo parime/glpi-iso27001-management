@@ -25,9 +25,9 @@ use NotificationTarget;
 use Override;
 
 /**
- * Lecture automatique d'un connecteur en échec, puis rétablie (ConnectorAlert::checkReadings()). Destinataires réglables
- * dans Configuration > Notifications (groupe RSSI par défaut) ; validateSendTo() n'accepte qu'un compte GLPI qui
- * peut lire la page du connecteur dans son entité, quelle que soit la cible. Ni adresse, ni secret.
+ * Lecture automatique d'un connecteur en échec, puis rétablie (ConnectorAlert::checkReadings()). Destinataires
+ * réglables dans Configuration > Notifications (groupe RSSI par défaut) ; validateSendTo() n'accepte qu'un compte
+ * GLPI qui peut lire la page du connecteur dans son entité, quelle que soit la cible. Ni adresse, ni secret.
  */
 class NotificationTargetConnectorAlert extends NotificationTarget
 {

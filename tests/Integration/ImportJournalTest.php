@@ -92,7 +92,9 @@ final class ImportJournalTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         ['run' => $run, 'ids' => $ids] = $this->import(['a', 'b', 'c', 'd', 'e', 'f']);
-        $other = (int) (new Risk())->add(['title' => 'Risque saisi à la main', 'probability' => 'rare', 'impact' => 'low']);
+        $other = (int) (new Risk())->add([
+            'title' => 'Risque saisi à la main', 'probability' => 'rare', 'impact' => 'low',
+        ]);
         $this->assertCount(6, $run->review()['removable']);
 
         $this->assertTrue((new Risk())->update(['id' => $ids['b'], 'title' => 'Titre corrigé']));

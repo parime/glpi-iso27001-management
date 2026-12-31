@@ -63,8 +63,8 @@ use Software;
  *
  * « entity » : entité du connecteur, null s'il vaut pour toutes.
  *
- * @phpstan-type Source array{entity: int|null, name: string, anchor: string, automatic: bool|null, state: string, date: string,
- *     success: string, reasons: list<string>}
+ * @phpstan-type Source array{entity: int|null, name: string, anchor: string, automatic: bool|null, state: string,
+ *     date: string, success: string, reasons: list<string>}
  * @phpstan-type Row array{key: string, group: string, page: string, entity: int|null, name: string,
  *     anchor: string, automatic: bool|null, state: string, date: string, success: string, reasons: list<string>}
  */
