@@ -46,6 +46,7 @@ use GlpiPlugin\Grcmanager\NotificationTargetControl;
 use GlpiPlugin\Grcmanager\NotificationTargetEvidence;
 use GlpiPlugin\Grcmanager\NotificationTargetIncidentAccessWatch;
 use GlpiPlugin\Grcmanager\NotificationTargetRiskIndicator;
+use GlpiPlugin\Grcmanager\NotificationTargetScanFolder;
 use GlpiPlugin\Grcmanager\NotificationTargetSoaVersion;
 use GlpiPlugin\Grcmanager\NotificationTargetTraining;
 use GlpiPlugin\Grcmanager\NotificationTargetVulnerabilityDigest;
@@ -67,6 +68,7 @@ use GlpiPlugin\Grcmanager\NotificationTargetRisk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTargetAlert;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
+use GlpiPlugin\Grcmanager\ScanFolder;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use GlpiPlugin\Grcmanager\SupplierRisk;
 use GlpiPlugin\Grcmanager\NotificationTargetReportedRisk;
@@ -587,6 +589,13 @@ final class NotificationTemplateDefaults
                 [NotificationTargetBackupAlert::TARGET_CISO_GROUP],
                 'Sauvegarde attendue non arrivée', '',
             ],
+            // Issue #2017 : dossier surveillé des rapports de tests d'intrusion illisible, ou rapport refusé.
+            'scanfolder_failure' => [
+                // Nom repris du code (événement de NotificationTargetScanFolder).
+                ScanFolder::class, ScanFolder::EVENT, 'Security test reports not read', '',
+                [NotificationTargetScanFolder::TARGET_CISO_GROUP],
+                'Rapports de tests de sécurité non lus', '',
+            ],
             // Issue #774, lot 3 : écarts de compétence sans formation planifiée (article 7.2).
             // Issue #1567 : commentaire sans le SMSI, commun à toutes les normes ; c'est la description de
             // la tâche planifiée (CompetenceGapAlert::cronInfo()), déjà extraite et traduite.
@@ -762,6 +771,16 @@ final class NotificationTemplateDefaults
                     . $line('Number of assets with a late backup', '##backupalert.total##') . "\n\n"
                     . "##backupalert.advice##\n\n"
                     . $line('View the backup coverage', '##backupalert.url##'));
+
+            case 'scanfolder_failure':
+                // Textes repris du code (balises et conseil de NotificationTargetScanFolder).
+                $title = $head('##scanfolder.action##', '##scanfolder.name##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('Entity', '##scanfolder.entity##') . "\n\n"
+                    . "##scanfolder.problems##\n\n"
+                    . "##scanfolder.advice##\n\n"
+                    . $line('View the automatic readings', '##scanfolder.url##'));
 
             case 'context_review':
                 $title = $head('##contextitem.action##', '##contextitem.name##');

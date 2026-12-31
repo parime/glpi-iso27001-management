@@ -290,6 +290,8 @@ class ComplianceEvent extends ComplianceEventBase
             'statuses'       => self::getStatuses(),
             'default_type'   => ComplianceCalendarRules::DEFAULT_EVENT_TYPE,
             'default_status' => ComplianceCalendarRules::DEFAULT_STATUS,
+            // Issue #2017 : rapports de scanners rattachés à ce test d'intrusion.
+            'scan_reports'   => ScanFolder::reportsOf($this),
         ]);
 
         return true;

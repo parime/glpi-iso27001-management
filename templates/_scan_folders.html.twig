@@ -1,0 +1,76 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2017 : lectures automatiques des dossiers surveillés. Reçoit « card » (ScanFolder::scannerCard()). Les noms
+   de fichiers viennent du serveur : affichés échappés par Twig, comme tout le reste. #}
+{% set states = {
+   'imported': {'label': __('Imported', 'grcmanager'), 'color': 'success', 'icon': 'ti-check'},
+   'same': {'label': __('Already imported', 'grcmanager'), 'color': 'secondary', 'icon': 'ti-copy-check'},
+   'refused': {'label': __('Refused', 'grcmanager'), 'color': 'danger', 'icon': 'ti-file-x'},
+   'reading': {'label': __('Being read', 'grcmanager'), 'color': 'info', 'icon': 'ti-loader'},
+} %}
+<div class="card mb-3" id="grc-scan-folders">
+   <div class="card-header"><h2 class="card-title h3"><i class="ti ti-folder-search me-2"></i>{{ __('Reports read automatically', 'grcmanager') }}</h2></div>
+   <div class="card-body">
+      {% for folder in card.folders %}
+         <div class="mb-2">
+            <strong class="text-break">{{ folder.name }}</strong>
+            {% if folder.is_active %}
+               <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-player-play me-1"></i>{{ __('Read automatically', 'grcmanager') }}</span>
+            {% else %}
+               <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Not read', 'grcmanager') }}</span>
+            {% endif %}
+            {% if folder.event %}<a class="small text-decoration-underline" href="{{ folder.event.url }}">{{ folder.event.name }}</a>{% endif %}
+            <div class="small text-muted">{{ folder.last_label ? __('Last run: %s', 'grcmanager')|format(folder.last_label) : __('No run yet.', 'grcmanager') }}{% if folder.last_label and not folder.error_label %} {{ folder.summary }}{% endif %}</div>
+            {% if folder.error_label %}<div class="small text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ folder.error_label }}</div>{% endif %}
+         </div>
+      {% else %}
+         <p class="text-muted mb-2">{{ __('No watched folder: reports are imported by hand.', 'grcmanager') }}</p>
+      {% endfor %}
+      {% if card.can_settings %}<a class="small text-decoration-underline" href="{{ card.settings_url }}">{{ __('Set the watched folders', 'grcmanager') }}</a>{% endif %}
+   </div>
+   {% if card.files is not empty %}
+      <div class="table-responsive">
+         <table class="table table-sm table-vcenter card-table">
+            <thead><tr>
+               <th>{{ __('Date', 'grcmanager') }}</th>
+               <th>{{ __('File', 'grcmanager') }}</th>
+               <th>{{ __('Result', 'grcmanager') }}</th>
+               <th class="text-end">{{ __('Findings', 'grcmanager') }}</th>
+               <th class="text-end">{{ __('New or reappeared', 'grcmanager') }}</th>
+               <th class="text-end">{{ __('Fixed since the previous scan', 'grcmanager') }}</th>
+            </tr></thead>
+            <tbody>
+            {% for file in card.files %}
+               {% set state = states[file.status] ?? states.refused %}
+               <tr>
+                  <td class="text-nowrap">{{ file.date_label }}</td>
+                  <td class="text-break">{{ file.file_name }}<div class="small text-muted">{{ file.folder_name }}</div></td>
+                  <td>
+                     <span class="badge bg-{{ state.color }}-subtle text-{{ state.color }}-emphasis"><i class="ti {{ state.icon }} me-1"></i>{{ state.label }}</span>
+                     {% if file.is_moved %}<span class="small text-muted ms-1">{{ __('File moved', 'grcmanager') }}</span>{% endif %}
+                     {% if file.reason_label %}<div class="small">{{ file.reason_label }}</div>{% endif %}
+                  </td>
+                  {% if file.status == 'imported' %}
+                     <td class="text-end">{{ file.finding_count }}</td><td class="text-end">{{ file.new_count }}</td><td class="text-end">{{ file.resolved_count }}</td>
+                  {% else %}
+                     <td class="text-end text-muted">-</td><td class="text-end text-muted">-</td><td class="text-end text-muted">-</td>
+                  {% endif %}
+               </tr>
+            {% endfor %}
+            </tbody>
+         </table>
+      </div>
+   {% endif %}
+</div>

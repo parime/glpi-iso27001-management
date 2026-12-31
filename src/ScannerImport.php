@@ -31,6 +31,8 @@ use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 use GlpiPlugin\Grcmanager\Services\Cve\RemediationRules;
 use GlpiPlugin\Grcmanager\Services\Scanner\FindingDecisionRules;
+use GlpiPlugin\Grcmanager\Services\Scanner\NmapReport;
+use GlpiPlugin\Grcmanager\Services\Scanner\NmapScripts;
 use GlpiPlugin\Grcmanager\Services\Scanner\ScannerReports as Reports;
 use GlpiPlugin\Grcmanager\Services\Scanner\ScannerTracking as Tracking;
 use Html;
@@ -240,11 +242,15 @@ class ScannerImport extends CommonGLPI
      * ordinateurs que la personne voit), resolve : « hosts » (défaut : constat absent d'une analyse
      * plus récente du même hôte corrigé), « all » (lecture complète d'un connecteur : tout constat
      * ouvert de cet outil absent de la lecture passe « corrigé », même sur un hôte qui n'y figure
-     * plus) ou « none » (lecture incomplète : rien n'est corrigé).
+     * plus) ou « none » (lecture incomplète : rien n'est corrigé), event (test d'intrusion du calendrier
+     * de conformité auquel le rapport est rattaché, issue #2017).
+     *
+     * Issue #2017 : un contre-test plus récent que l'analyse, un faux positif et un risque accepté ne sont
+     * jamais changés par la lecture d'un rapport.
      *
      * @param array<string, mixed> $parsed
      * @param array{entity: int, file_name: string, sha256: string, uuid: string, scan_date?: string,
-     *     scope?: list<int>|null, resolve?: string} $meta
+     *     scope?: list<int>|null, resolve?: string, event?: int} $meta
      * @return array{error: string, scanner: string, findings: int, hosts: int, unmatched: int,
      *     resolved: int, new: int, persistent: int, truncated: bool, skipped: int, id: int, replayed: bool}
      */
@@ -273,9 +279,12 @@ class ScannerImport extends CommonGLPI
             'scan_end'    => ($parsed['report']['scan_end'] ?? '') !== '' ? $parsed['report']['scan_end'] : null,
             'file_name'   => mb_substr((string) $meta['file_name'], 0, 255),
             'file_sha256' => (string) $meta['sha256'],
-            'users_id'    => (int) Session::getLoginUserID(),
+            'users_id'    => (int) ($meta['users_id'] ?? Session::getLoginUserID()),
             'date_import' => $now,
         ];
+        if ((int) ($meta['event'] ?? 0) > 0) {
+            $row[Tables::EVENT_FK] = (int) $meta['event'];
+        }
         if ($importId > 0) {
             $DB->update(Tables::IMPORTS, $row, ['id' => $importId]);
         } else {
@@ -303,13 +312,34 @@ class ScannerImport extends CommonGLPI
         // d'intrusion, seulement si le réglage n'exige pas un contre-test daté.
         $resolved = 0;
         $resolve = (string) ($meta['resolve'] ?? 'hosts');
-        $autoResolve = $resolve !== 'none'
+        $autoResolve = $resolve !== 'none' && !$parsed['truncated']
             && (!Reports::isApplication($scanner) || !PentestFindings::retestRequired());
         foreach ($autoResolve ? array_keys($parsed['hosts']) : [] as $host) {
             $where = [
                 'entities_id' => $entity,
                 'scanner'     => $scanner,
                 'host'        => (string) $host,
+                'is_resolved' => 0,
+                'last_seen'   => ['<', $scanDate],
+            ];
+            if (($seenKeys[$host] ?? []) !== []) {
+                $where[] = ['NOT' => ['finding_key' => $seenKeys[$host]]];
+            }
+            if ($scanner === NmapReport::SCANNER) {
+                // Issue #2017 : Nmap ne dit pas si le script a été relancé, voir NmapScripts.
+                $where[] = ['NOT' => ['test_id' => ['LIKE', NmapScripts::TEST_PREFIX . '%']]];
+            }
+            $resolved += self::resolveWhere($where, $scanDate);
+        }
+        foreach ($autoResolve ? ($parsed['cleared'] ?? []) : [] as $cleared) {
+            $host = (string) $cleared['host'];
+            $testId = (string) $cleared['test_id'];
+            $where = [
+                'entities_id' => $entity,
+                'scanner'     => $scanner,
+                'host'        => $host,
+                'port'        => (string) $cleared['port'],
+                'test_id'     => str_ends_with($testId, ':') ? ['LIKE', $testId . '%'] : $testId,
                 'is_resolved' => 0,
                 'last_seen'   => ['<', $scanDate],
             ];
@@ -366,7 +396,8 @@ class ScannerImport extends CommonGLPI
     }
 
     /**
-     * Passe « corrigé » les constats ouverts qui répondent au critère ; rend leur nombre.
+     * Passe « corrigé » les constats ouverts qui répondent au critère, sauf si un contre-test du même jour
+     * ou plus récent que l'analyse les a trouvés encore présents ; rend leur nombre.
      *
      * @param array<int|string, mixed> $where
      */
@@ -374,6 +405,11 @@ class ScannerImport extends CommonGLPI
     {
         global $DB;
 
+        $where[] = ['OR' => [
+            ['retest_date' => null],
+            ['retest_date' => ['<', substr($scanDate, 0, 10)]],
+            ['retest_result' => ['<>', PentestFindings::RESULT_PRESENT]],
+        ]];
         $ids = array_column(iterator_to_array($DB->request([
             'SELECT' => ['id'], 'FROM' => Tables::FINDINGS, 'WHERE' => $where,
         ]), false), 'id');
@@ -456,12 +492,17 @@ class ScannerImport extends CommonGLPI
                 (int) $current['is_resolved'] === 1          => Tracking::STORE_NEW,
                 default                                      => Tracking::STORE_PERSISTENT,
             };
-            $update = $fields + $update + [
-                'last_seen'     => $scanDate,
-                'is_resolved'   => 0,
-                'date_resolved' => null,
-                Tables::FK      => $importId,
-            ];
+            $update = $fields + $update + ['last_seen' => $scanDate, Tables::FK => $importId];
+            // Issue #2017 : contre-test « corrigé » du même jour ou plus récent que l'analyse : il décide.
+            if (
+                (int) $current['is_resolved'] === 1
+                && (string) $current['retest_result'] === PentestFindings::RESULT_FIXED
+                && (string) $current['retest_date'] >= substr($scanDate, 0, 10)
+            ) {
+                $status = Tracking::STORE_OLDER;
+            } else {
+                $update += ['is_resolved' => 0, 'date_resolved' => null];
+            }
         }
         if ($update !== []) {
             $DB->update(Tables::FINDINGS, $update, ['id' => (int) $current['id']]);
@@ -1051,6 +1092,8 @@ class ScannerImport extends CommonGLPI
             $import['trend'] = $older === null ? null : (int) $import['finding_count'] - (int) $older['finding_count'];
             $import['scan_label'] = (string) Html::convDateTime((string) $import['scan_start']);
             $import['scanner_label'] = self::scannerLabel((string) $import['scanner']);
+            // Issue #2017 : test d'intrusion de rattachement, nommé seulement à qui peut le lire.
+            $import['event'] = ScanFolder::eventLink((int) $import[Tables::EVENT_FK]);
         }
         unset($import);
 
@@ -1074,6 +1117,8 @@ class ScannerImport extends CommonGLPI
             'pentest'       => PentestFindings::pageData(),
             // Issue #1480 : connecteur Tenable Security Center.
             'tenablesc'     => TenableSc::scannerCard(),
+            // Issue #2017 : dossiers surveillés et journal de leurs lectures.
+            'scan_folders'  => ScanFolder::scannerCard(),
             'computer_name' => $computerName,
             'can_manage'    => self::canManage(),
             'can_ticket'    => self::canManage() && (bool) Session::haveRight(Ticket::$rightname, CREATE),
