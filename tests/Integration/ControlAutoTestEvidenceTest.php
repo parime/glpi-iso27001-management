@@ -208,7 +208,7 @@ final class ControlAutoTestEvidenceTest extends GrcmanagerIntegrationTestCase
 
         ob_start();
         RiskResidualSuggestion::displayTabContentForItem($risk);
-        $this->assertStringContainsString('0 / 1', (string) ob_get_clean());
+        $this->assertStringContainsString('data-grc-auto-tests="0/1"', (string) ob_get_clean());
 
         $DB->update(ControlAutoTest::getTable(), ['is_active' => 0], ['id' => $test->getID()]);
         $this->assertSame(1.0, RiskResidualSuggestion::compute($risk->fields)['coverage'], 'En pause : ignoré.');

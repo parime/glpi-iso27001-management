@@ -125,7 +125,7 @@ final class FindingDecisionTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('Fictive reason', $row['decision_view']['reason']);
         $this->assertSame([$id], FindingDecision::idsByState()[Rules::ACCEPTED]);
         // Reste ouvert et compté.
-        $this->assertSame(1.0, ScannerImport::openHighFindings([0]));
+        $this->assertSame(1, ScannerImport::openCounts()['high']);
         $this->assertCount(1, ScannerImport::pageData(['source' => 'all', 'status' => 'open'])['rows']);
         $this->assertCount(1, ScannerImport::pageData(['source' => 'all', 'status' => Rules::ACCEPTED])['rows']);
         $this->assertSame(1, PentestFindings::evidence('A.8.29')['decisions'][Rules::ACCEPTED] ?? 0);
@@ -158,7 +158,7 @@ final class FindingDecisionTest extends GrcmanagerIntegrationTestCase
         $this->assertNotSame('', $row['decision_view']['author']);
         $this->assertNotSame('', $row['decision_view']['date']);
         $this->assertTrue($row['can_reopen']);
-        $this->assertSame(0.0, (float) ScannerImport::openHighFindings([0]));
+        $this->assertSame(0, ScannerImport::openCounts()['high']);
         $this->assertSame([], ScannerImport::pageData(['source' => 'all', 'status' => 'open'])['rows']);
         $this->assertCount(1, ScannerImport::pageData(['source' => 'all', 'status' => Rules::FALSE_POSITIVE])['rows']);
         $this->assertSame(0, FindingDecision::openNonconformity($id));
@@ -168,7 +168,7 @@ final class FindingDecisionTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(FindingDecision::reopenFalsePositive($id));
         $this->assertFalse(FindingDecision::reopenFalsePositive($id));
         $this->assertSame(Rules::NONE, $this->row($id)['decision']);
-        $this->assertSame(1.0, ScannerImport::openHighFindings([0]));
+        $this->assertSame(1, ScannerImport::openCounts()['high']);
     }
 
     public function testOneNonconformityLinkedBothWays(): void
