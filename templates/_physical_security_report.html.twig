@@ -1,0 +1,44 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2004 : rapport PDF d'une évaluation de site, à télécharger ou à archiver comme preuve sur les
+   mesures A.7.x évaluées, et rapports déjà archivés. #}
+<div class="card mb-3" id="grc-physical-report">
+   <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+         <div class="me-auto">
+            <h3 class="card-title mb-1"><i class="ti ti-file-certificate me-2"></i>{{ __('Report for the auditor', 'grcmanager') }}</h3>
+            <div class="text-muted small">{% if report.can_archive %}{{ __('Archiving keeps a dated copy of the report in the Documents tab of each assessed A.7 control that you can modify. It can only be read by people allowed to read this assessment.', 'grcmanager') }}{% else %}{{ __('Checklist, findings, actions and zones of this assessment, for the auditor.', 'grcmanager') }}{% endif %}</div>
+         </div>
+         <a href="{{ report.pdf_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Report (PDF)', 'grcmanager') }}</a>
+         {% if report.can_archive and report.ready %}
+            <form method="post" action="{{ action }}">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+               <input type="hidden" name="plugin_grcmanager_physicalsecurityassessments_id" value="{{ assessment_id }}">
+               <button type="submit" name="archive_report" value="1" class="btn btn-sm btn-primary" id="grc-physical-archive"><i class="ti ti-archive me-1"></i>{{ __('Archive as evidence', 'grcmanager') }}</button>
+            </form>
+         {% endif %}
+      </div>
+      {% if report.can_archive and not report.ready %}
+         <div class="small mt-2"><i class="ti ti-info-circle me-1"></i>{{ __('To archive the report as evidence, assess at least one control and set the status of the assessment to "Completed".', 'grcmanager') }}</div>
+      {% endif %}
+      {% if report.archives is not empty %}
+         <ul class="list-unstyled small mt-2 mb-0" id="grc-physical-archives">
+            {% for archive in report.archives %}
+               <li><i class="ti ti-paperclip me-1"></i><a class="text-decoration-underline" href="{{ archive.url }}">{{ archive.name }}</a> <span class="text-muted">{{ archive.date }} · {{ _n('attached to %d control', 'attached to %d controls', archive.controls, 'grcmanager')|format(archive.controls) }}</span></li>
+            {% endfor %}
+         </ul>
+      {% endif %}
+   </div>
+</div>

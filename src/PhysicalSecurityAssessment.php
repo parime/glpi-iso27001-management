@@ -282,6 +282,29 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
         }
     }
 
+    /**
+     * Issue #2004 : le rapport archivé comme preuve se lit avec le droit de lire l'évaluation ; il
+     * deviendrait illisible si celle-ci disparaissait.
+     */
+    public function pre_deleteItem()
+    {
+        if (PhysicalSecurityReport::archiveCount($this) > 0) {
+            Session::addMessageAfterRedirect(
+                htmlescape(__(
+                    'This assessment has a report archived as evidence on the controls: it cannot be deleted while '
+                        . 'that evidence is kept. Delete the archived report first if you no longer need it.',
+                    'grcmanager'
+                )),
+                false,
+                ERROR
+            );
+
+            return false;
+        }
+
+        return parent::pre_deleteItem();
+    }
+
     public function cleanDBonPurge()
     {
         PhysicalSecurityCheck::purgeAssessment($this->getID());
@@ -645,13 +668,23 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
      * Rapport de l'évaluation d'un site pour l'auditeur (issue #778, lot 2) : en-tête, score, grille
      * A.7.1 à A.7.14 avec constats, preuves et actions, puis les zones et leurs contrôles d'accès.
      * Calculé à la demande avec les droits de la personne (l'appelant a fait check(READ)), rien
-     * n'est conservé.
+     * n'est conservé, sauf archivage demandé (PhysicalSecurityReport).
+     *
+     * $archived : le rapport conservé sera lu par d'autres personnes. Une non-conformité ou une politique,
+     * lues avec un autre droit que l'évaluation, n'y figurent que par leur numéro.
      */
-    public static function renderPdf(self $assessment): string
+    public static function renderPdf(self $assessment, bool $archived = false): string
     {
         $rows = PhysicalSecurityCheck::present($assessment);
+        if ($archived) {
+            $rows = PhysicalSecurityReport::withoutFindingTitles($rows, $assessment->getID());
+        }
         $policyId = (int) ($assessment->fields['plugin_grcmanager_policies_id'] ?? 0);
         $policies = self::policyOptions();
+        $policy = $policies[$policyId] ?? '';
+        if ($archived && $policy !== '') {
+            $policy = PhysicalSecurityReport::numbered(Policy::getTypeName(1), $policyId);
+        }
         $assessor = (int) ($assessment->fields['users_id'] ?? 0);
         $statuses = self::getStatuses();
         $status = Rules::normalizeStatus($assessment->fields['status'] ?? '');
@@ -675,7 +708,7 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
             'assessor'           => $assessor > 0 ? getUserName($assessor) : '',
             'status'             => $statuses[$status] ?? '',
             'next_date'          => empty($next) ? '' : (string) Html::convDate((string) $next),
-            'policy'             => $policies[$policyId] ?? '',
+            'policy'             => $policy,
             'comment'            => (string) ($assessment->fields['comment'] ?? ''),
             'summary'            => Rules::summary(array_column($rows, 'state')),
             'states'             => PhysicalSecurity::stateBadges(),

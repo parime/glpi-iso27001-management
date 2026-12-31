@@ -244,6 +244,7 @@ class PhysicalSecurity extends CommonGLPI
         return [
             'id'          => $id,
             'url'         => PhysicalSecurityAssessment::getFormURLWithID($id),
+            'pdf_url'     => PhysicalSecurityAssessment::pdfURL($id),
             'name'        => (string) $row['name'],
             'site'        => PhysicalSecurityAssessment::siteName((int) $row['locations_id']),
             'entity'      => Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),

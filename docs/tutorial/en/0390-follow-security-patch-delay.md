@@ -22,3 +22,6 @@ plugin right and the native right to read computers.
 5. On controls A.8.8 and A.8.19, the "Security patches" box shows the rate, the late computers and
    the date of the computation. The dashboard offers the card "Computers with security patches on
    time (%)" and risk indicators the source "Critical servers with overdue patches".
+6. The **Certification readiness** page repeats the rate and the number of late computers in the
+   Statement of Applicability step, with a link to this page. This finding does not change the state of
+   the step.

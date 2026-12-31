@@ -451,6 +451,7 @@ class PhysicalSecurityCheck
             'action'             => PhysicalSecurityAssessment::getFormURL(),
             'documents'          => self::assessmentDocuments($assessment->getID()),
             'has_previous'       => PhysicalSecurityAssessment::previousAssessmentId($assessment) > 0,
+            'report'             => PhysicalSecurityReport::cardData($assessment),
         ]);
     }
 }
