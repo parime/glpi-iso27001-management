@@ -44,10 +44,15 @@ final class DockerInventoryEvidence
     public const SECTION_VULNERABILITIES = 'vulnerabilities';
     public const SECTION_CONFIGURATION = 'configuration';
     public const SECTION_CHANGES = 'changes';
+    public const SECTION_LICENSES = 'licenses';
+    public const SECTION_RUNTIME = 'runtime';
 
     /** Mesures de l'Annexe A et preuves Docker de chacune. */
     public const CONTROLS = [
         'A.5.9'  => [self::SECTION_INVENTORY],
+        // Issue #2000 : méthodes absentes des versions anciennes du plugin (rien ne s'affiche alors).
+        'A.5.32' => [self::SECTION_LICENSES],
+        'A.8.16' => [self::SECTION_RUNTIME],
         'A.8.8'  => [self::SECTION_GAPS, self::SECTION_VULNERABILITIES],
         'A.8.9'  => [self::SECTION_CONFIGURATION],
         'A.8.32' => [self::SECTION_CHANGES],
@@ -58,6 +63,9 @@ final class DockerInventoryEvidence
 
     /** Lignes détaillées au plus par preuve (les compteurs portent sur tout). */
     public const MAX_ROWS = 10;
+
+    /** Licences citées au plus par service (A.5.32). */
+    public const MAX_LICENSES = 5;
 
     /** Au-delà, le dernier import réussi d'une connexion est ancien : l'inventaire n'est plus frais. */
     public const STALE_HOURS = 48;
@@ -182,6 +190,8 @@ final class DockerInventoryEvidence
                 self::SECTION_VULNERABILITIES => self::vulnerabilities($data, $allowed),
                 self::SECTION_CONFIGURATION   => self::configuration($data, $allowed),
                 self::SECTION_CHANGES         => self::changes($data, $allowed),
+                self::SECTION_LICENSES        => self::licenses($data, $allowed),
+                self::SECTION_RUNTIME         => self::runtime($data, $allowed, $now),
                 default                       => null,
             };
             if ($built !== null) {
@@ -383,6 +393,124 @@ final class DockerInventoryEvidence
             'total' => self::count($data['total'] ?? count($rows)),
             'days'  => self::CHANGE_DAYS,
         ];
+    }
+
+    /**
+     * Issue #2000 : licences des composants des images déployées (Evidence::imageLicenses(), A.5.32).
+     * Un service sans SBOM reste compté à part, et une liste à surveiller vide est signalée : dans ces
+     * deux cas, « aucune licence signalée » ne prouve rien.
+     *
+     * @param array<string, mixed> $data
+     * @param array<int, true> $allowed
+     * @return array<string, mixed>
+     */
+    private static function licenses(array $data, array $allowed): array
+    {
+        $infos = is_array($data['levels'] ?? null) ? $data['levels'] : [];
+        $rows = [];
+        foreach (self::visibleRows($data['services'] ?? [], $allowed) as $row) {
+            $counts = is_array($row['levels'] ?? null) ? $row['levels'] : [];
+            $levels = [];
+            foreach ($infos as $level => $info) {
+                $badge = self::countBadge((string) $level, $counts[$level] ?? 0, $info);
+                if ($badge['count'] > 0) {
+                    $levels[] = $badge;
+                }
+            }
+            $licenses = self::texts($row['licenses'] ?? []);
+            $rows[] = [
+                'service'       => self::text($row['service'] ?? ''),
+                'url'           => self::url($row['url'] ?? ''),
+                'stack'         => self::text($row['stack'] ?? ''),
+                'image'         => self::text($row['image'] ?? ''),
+                'tag'           => self::text($row['tag'] ?? ''),
+                'sbom_url'      => self::url($row['sbom_url'] ?? ''),
+                'levels'        => $levels,
+                'licenses'      => array_slice($licenses, 0, self::MAX_LICENSES),
+                'more_licenses' => max(0, count($licenses) - self::MAX_LICENSES),
+            ];
+        }
+        $services = self::count($data['active_services'] ?? 0);
+
+        return [
+            'watched'      => self::texts($data['watched'] ?? []),
+            'services'     => $services,
+            'with_sbom'    => max(0, $services - self::count($data['without_sbom'] ?? 0)),
+            'with_unknown' => self::count($data['with_unknown'] ?? 0),
+            'rows'         => array_slice($rows, 0, self::MAX_ROWS),
+            'total'        => self::count($data['services_total'] ?? count($rows)),
+            'page_url'     => self::url($data['page_url'] ?? ''),
+        ];
+    }
+
+    /**
+     * Issue #2000 : alertes d'exécution lues dans Falco (Evidence::runtimeAlerts(), A.8.16). Sans
+     * connexion Falco, ou avec une lecture ancienne, un compte à zéro ne prouve rien : les sources et
+     * leur dernière lecture sont toujours données.
+     *
+     * Les sources n'ont pas d'`entities_id` dans l'API : elle les limite elle-même aux entités actives.
+     *
+     * @param array<string, mixed> $data
+     * @param array<int, true> $allowed
+     * @return array<string, mixed>
+     */
+    private static function runtime(array $data, array $allowed, string $now): array
+    {
+        $sources = [];
+        foreach (is_array($data['sources'] ?? null) ? $data['sources'] : [] as $source) {
+            if (!is_array($source)) {
+                continue;
+            }
+            $last = self::text($source['last_read'] ?? '');
+            $sources[] = [
+                'name'      => self::text($source['name'] ?? ''),
+                'last_read' => $last,
+                'freshness' => self::freshness($last, $now),
+                'status'    => self::text($source['status'] ?? ''),
+            ];
+        }
+        $infos = is_array($data['priorities'] ?? null) ? $data['priorities'] : [];
+        $byPriority = is_array($data['by_priority'] ?? null) ? $data['by_priority'] : [];
+        $counts = [];
+        foreach ($infos as $priority => $info) {
+            $badge = self::countBadge((string) $priority, $byPriority[$priority] ?? 0, $info);
+            if ($badge['count'] > 0) {
+                $counts[] = $badge;
+            }
+        }
+        $rows = [];
+        foreach (self::visibleRows($data['alerts'] ?? [], $allowed) as $row) {
+            $priority = self::text($row['priority'] ?? '');
+            $rows[] = [
+                'rule'        => self::text($row['rule'] ?? ''),
+                'priority'    => self::info($priority, $infos[$priority] ?? null),
+                'occurrences' => self::count($row['occurrences'] ?? 0),
+                'last_date'   => self::text($row['last_date'] ?? ''),
+                'has_service' => self::count($row['services_id'] ?? 0) > 0,
+            ];
+        }
+
+        return [
+            'sources'  => $sources,
+            'days'     => self::count($data['recent_days'] ?? 0),
+            'counts'   => $counts,
+            'rows'     => array_slice($rows, 0, self::MAX_ROWS),
+            'total'    => self::count($data['alerts_total'] ?? count($rows)),
+            'unlinked' => self::count($data['unlinked_total'] ?? 0),
+            'page_url' => self::url($data['page_url'] ?? ''),
+        ];
+    }
+
+    /**
+     * Textes non vides d'une liste.
+     *
+     * @return list<string>
+     */
+    private static function texts(mixed $values): array
+    {
+        $texts = array_map(self::text(...), is_array($values) ? $values : []);
+
+        return array_values(array_filter($texts, static fn (string $text): bool => $text !== ''));
     }
 
     /**

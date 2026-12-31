@@ -124,7 +124,7 @@ l'organisation. Compter une demi-heure.
    **GRC & Conformité > Risques** : seuls les risques de la filiale apparaissent.
 
 Options : avec le plugin [Inventaire Docker](https://github.com/parime/glpi-docker-inventory) actif,
-ses données deviennent des preuves (A.5.9, A.8.8, A.8.9, A.8.32) sans réglage supplémentaire ; il
+ses données deviennent des preuves (A.5.9, A.5.32, A.8.8, A.8.9, A.8.16, A.8.32) sans réglage supplémentaire ; il
 en va de même avec les plugins assetsign et Wazuh.
 
 ## RSSI ou responsable du SMSI

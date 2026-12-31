@@ -31,3 +31,7 @@ dans GLPI. Il faut le droit du plugin et le droit natif de lecture des ordinateu
    montre le taux, les actifs critiques sans journalisation, les plateformes à la conservation
    insuffisante et la date du calcul. Les indicateurs de risque proposent la source « Actifs
    critiques sans journalisation (%) ».
+7. Avec le plugin Inventaire Docker (0.34.0 ou plus récent) et une connexion Falco, la fiche de la
+   mesure A.8.16 montre aussi, dans **Preuves de l'inventaire Docker**, les alertes d'exécution
+   récentes de vos conteneurs, par priorité, et la dernière lecture de chaque connexion. Regardez cette
+   date d'abord : sans lecture récente et réussie, l'absence d'alerte ne prouve rien.
