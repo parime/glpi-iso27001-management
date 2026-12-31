@@ -45,7 +45,7 @@
                            <span class="badge bg-{{ state.color }}-subtle text-{{ state.color }}-emphasis"><i class="ti {{ state.icon }} me-1" aria-hidden="true"></i>{{ state.label }}</span>
                            {% if row.state == 'error' %}
                               <div class="mt-1">{{ row.reasons|join(' ') }}</div>
-                              {% if row.success %}<div class="small text-muted">{{ __('Last successful reading', 'grcmanager') }} : {{ row.success|formatted_datetime }}</div>{% endif %}
+                              {% if row.success %}<div class="small text-muted">{{ __('%1$s: %2$s', 'grcmanager')|format(__('Last successful reading', 'grcmanager'), row.success|formatted_datetime) }}</div>{% endif %}
                            {% elseif row.date %}
                               <span class="small text-muted">{{ row.date|formatted_datetime }}</span>
                            {% endif %}

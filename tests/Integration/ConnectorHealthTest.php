@@ -21,7 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Config\Block\ConnectorHealthBlock;
 use GlpiPlugin\Grcmanager\Config\Block\VeeamConnectorBlock;
-use GlpiPlugin\Grcmanager\Config\ConnectorHealth;
+use GlpiPlugin\Grcmanager\ConnectorHealth;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;

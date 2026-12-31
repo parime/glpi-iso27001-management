@@ -17,23 +17,14 @@
 
 declare(strict_types=1);
 
-namespace GlpiPlugin\Grcmanager\Config;
+namespace GlpiPlugin\Grcmanager;
 
 use Glpi\Application\View\TemplateRenderer;
-use GlpiPlugin\Grcmanager\BackupCoverage;
-use GlpiPlugin\Grcmanager\CodeSecurity;
-use GlpiPlugin\Grcmanager\ConfigurationCompliance;
-use GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert;
-use GlpiPlugin\Grcmanager\DependencyTrack;
-use GlpiPlugin\Grcmanager\EndpointCompliance;
-use GlpiPlugin\Grcmanager\EsetProtectAlert;
+use GlpiPlugin\Grcmanager\Config\BackupWatchSettings;
+use GlpiPlugin\Grcmanager\Config\Block;
+use GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings;
+use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\Installer;
-use GlpiPlugin\Grcmanager\LogCoverage;
-use GlpiPlugin\Grcmanager\MantraAwareness;
-use GlpiPlugin\Grcmanager\ParkVulnerability;
-use GlpiPlugin\Grcmanager\ScannerImport;
-use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;
-use GlpiPlugin\Grcmanager\SentinelOneAlert;
 use GlpiPlugin\Grcmanager\Services\Backup\VeeamConfig;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig;
 use GlpiPlugin\Grcmanager\Services\DependencyTrack\DependencyTrackConfig;
@@ -52,12 +43,6 @@ use GlpiPlugin\Grcmanager\Services\TenableSc\TenableScConfig;
 use GlpiPlugin\Grcmanager\Services\Training\MantraConfig;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections;
-use GlpiPlugin\Grcmanager\SophosCentralAlert;
-use GlpiPlugin\Grcmanager\TenableSc;
-use GlpiPlugin\Grcmanager\TrendVisionOneAlert;
-use GlpiPlugin\Grcmanager\UptimeKumaMonitoring;
-use GlpiPlugin\Grcmanager\Virtualization;
-use GlpiPlugin\Grcmanager\ZabbixMonitoring;
 use Session;
 
 /**

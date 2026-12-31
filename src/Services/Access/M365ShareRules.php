@@ -80,7 +80,10 @@ final class M365ShareRules
         'tenant'    => ['tenant', 'tenantname', 'locataire', 'domain'],
         'site'      => ['site', 'sitename', 'team', 'teamname', 'onedrive', 'library', 'equipe'],
         'url'       => ['siteurl', 'url', 'weburl', 'adresse'],
-        'item'      => ['item', 'itempath', 'itemurl', 'folder', 'file', 'path', 'element', 'dossier', 'fichier', 'chemin'],
+        'item'      => [
+            'item', 'itempath', 'itemurl', 'folder', 'file', 'path', 'element', 'dossier', 'fichier',
+            'chemin',
+        ],
         'identity'  => [
             'identity', 'user', 'username', 'userprincipalname', 'upn', 'email', 'principal', 'member',
             'account', 'compte', 'utilisateur', 'identite', 'membre',

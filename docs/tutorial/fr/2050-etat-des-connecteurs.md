@@ -3,7 +3,7 @@
 Un mot de passe expiré, un certificat changé, et une lecture automatique s'arrête sans bruit : la page garde les
 anciennes données. GRC le dit maintenant à deux endroits.
 
-1. Ouvrez une page dont les données viennent d'un outil, par exemple **Sécurité des actifs** ou **Virtualisation**. Si
+1. Ouvrez une page dont les données viennent d'un outil, par exemple **Sécurité du parc** ou **Virtualisation**. Si
    la dernière lecture a échoué, un encadré rouge l'annonce en haut : nom de l'outil, raison, et date de la dernière
    lecture réussie quand elle est connue.
 2. Si vous avez le droit de configurer GRC, cliquez sur le nom de l'outil : le bloc de ses réglages s'ouvre. Sinon,

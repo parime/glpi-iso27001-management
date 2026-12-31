@@ -154,7 +154,8 @@ final class AccessibilityTemplatesTest extends TestCase
     public function testDeletionsAskForConfirmation(): void
     {
         $attributes = '(?:\{%.*?%\}|\{\{.*?\}\}|"[^"]*"|\'[^\']*\'|[^>"\'])*?';
-        $asks = static fn (string $tag): bool => str_contains($tag, 'data-grc-confirm=') || str_contains($tag, 'confirm(');
+        $asks = static fn (string $tag): bool
+            => str_contains($tag, 'data-grc-confirm=') || str_contains($tag, 'confirm(');
         $silent = [];
         $found = 0;
         foreach (self::screens() as $file) {

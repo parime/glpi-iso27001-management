@@ -26,12 +26,15 @@
                <li>
                   {% if failure.url %}
                      <a class="text-decoration-underline" href="{{ failure.url }}">{{ failure.name }}</a>
-                  {%- else %}
+                  {% else %}
                      {{ failure.name }}
-                  {%- endif %} : {{ failure.reasons|join(' ') }}
-                  {% if failure.success %}
-                     <span class="text-muted">({{ __('Last successful reading', 'grcmanager') }} : {{ failure.success|formatted_datetime }})</span>
                   {% endif %}
+                  <div>
+                     {{ failure.reasons|join(' ') }}
+                     {% if failure.success %}
+                        <span class="text-muted">{{ __('%1$s: %2$s', 'grcmanager')|format(__('Last successful reading', 'grcmanager'), failure.success|formatted_datetime) }}</span>
+                     {% endif %}
+                  </div>
                </li>
             {% endfor %}
          </ul>

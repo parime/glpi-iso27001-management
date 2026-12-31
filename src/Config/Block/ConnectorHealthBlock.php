@@ -21,7 +21,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
-use GlpiPlugin\Grcmanager\Config\ConnectorHealth;
+use GlpiPlugin\Grcmanager\ConnectorHealth;
 
 /**
  * En tête de l'onglet Connecteurs : état de la dernière lecture de chaque connecteur réglé, raison d'un

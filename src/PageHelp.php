@@ -18,7 +18,6 @@
 namespace GlpiPlugin\Grcmanager;
 
 use Glpi\Application\View\TemplateRenderer;
-use GlpiPlugin\Grcmanager\Config\ConnectorHealth;
 use GlpiPlugin\Grcmanager\Feature\FeatureRegistry;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 
