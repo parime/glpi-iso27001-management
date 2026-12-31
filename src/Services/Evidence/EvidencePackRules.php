@@ -42,6 +42,12 @@ final class EvidencePackRules
     /** Dossier des pièces dans l'archive (chaque pièce n'y figure qu'une fois). */
     public const FILES_FOLDER = 'evidence';
 
+    /** Formats déjà compressés : rangés tels quels dans l'archive, les compresser encore ne gagne rien. */
+    private const COMPRESSED = [
+        '7z', 'avi', 'bz2', 'docx', 'gif', 'gz', 'jpeg', 'jpg', 'mov', 'mp3', 'mp4', 'odp', 'ods', 'odt',
+        'pdf', 'png', 'pptx', 'rar', 'tgz', 'webp', 'xlsx', 'xz', 'zip',
+    ];
+
     public static function normalizeMaxMb(mixed $value): int
     {
         if (!is_numeric($value)) {
@@ -100,6 +106,48 @@ final class EvidencePackRules
         }
 
         return self::FILES_FOLDER . '/' . $documentsId . '-' . $safe;
+    }
+
+    public static function isCompressed(string $entry): bool
+    {
+        return in_array(strtolower(pathinfo($entry, PATHINFO_EXTENSION)), self::COMPRESSED, true);
+    }
+
+    /**
+     * Index découpé en parties d'au plus $size lignes. Une ligne par pièce : un tableau ne se coupe
+     * qu'entre deux lignes, une mesure aux nombreuses pièces déborderait sinon de la page. Chaque partie
+     * reprend le titre du groupe en cours ; il y a toujours au moins une partie.
+     *
+     * @param list<array<string, mixed>> $groups groupes de EvidencePack::collect()
+     * @return list<list<array{title: string, lines: list<array<string, mixed>>}>>
+     */
+    public static function indexParts(array $groups, int $size): array
+    {
+        $size = max(1, $size);
+        $parts = [];
+        $part = [];
+        $used = 0;
+        foreach ($groups as $group) {
+            $lines = [];
+            foreach ($group['rows'] as $row) {
+                foreach ($row['links'] ?: [null] as $link) {
+                    $lines[] = ['link' => $link] + $row;
+                }
+            }
+            do {
+                if ($used >= $size) {
+                    $parts[] = $part;
+                    $part = [];
+                    $used = 0;
+                }
+                $taken = array_splice($lines, 0, $size - $used);
+                $part[] = ['title' => (string) $group['title'], 'lines' => $taken];
+                $used += max(1, count($taken));
+            } while ($lines !== []);
+        }
+        $parts[] = $part;
+
+        return $parts;
     }
 
     /**

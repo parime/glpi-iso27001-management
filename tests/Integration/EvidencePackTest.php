@@ -6,8 +6,10 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\EvidencePack;
+use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\RestrictedDocument;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidencePackRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Evidence\EvidencePackScheduleRules as ScheduleRules;
 
 /**
  * Issue #868 : dossier de preuves exportable pour l'auditeur (archive ZIP par périmètre).
@@ -140,5 +142,89 @@ final class EvidencePackTest extends GrcmanagerIntegrationTestCase
         $result = EvidencePack::generate(987654321);
         $this->assertSame(0, $result['id']);
         $this->assertNotSame('', $result['error']);
+    }
+
+    /** @return list<string> archives restées dans le dossier temporaire de GLPI */
+    private static function temporaryArchives(): array
+    {
+        return glob(GLPI_TMP_DIR . '/evidence-pack-entity0-*') ?: [];
+    }
+
+    /**
+     * Issue #2030 : une mesure aux nombreuses pièces. Chacune a sa ligne : dans une seule ligne de tableau, les
+     * dernières sortaient de la page.
+     */
+    public function testIndexOfAControlWithManyItemsRunsOverSeveralPages(): void
+    {
+        $data = EvidencePack::collect(0);
+        $documents = [];
+        $links = [];
+        for ($id = 1; $id <= 600; $id++) {
+            $documents[$id] = [
+                'state' => Rules::STATE_INCLUDED, 'size' => 10, 'sha256' => hash('sha256', (string) $id),
+            ];
+            $links[] = [
+                'documents_id' => $id, 'name' => sprintf('Fictive item %04d.', $id), 'date' => '2032-01-01 10:00:00',
+                'valid_until' => null, 'expired' => false, 'stale' => false, 'next_due' => null,
+                'entry' => 'evidence/' . $id . '-item.txt',
+            ];
+        }
+        $rows = [['code' => 'A.5.1', 'title' => 'Fictive', 'applicable' => true, 'status' => '', 'links' => $links]];
+        $parts = EvidencePack::renderIndex(
+            0,
+            ['groups' => [['title' => 'Fictive group', 'rows' => $rows]], 'documents' => $documents] + $data,
+            '2032-01-01 10:00:00'
+        );
+        $this->assertCount(6, $parts);
+        $html = implode('', $parts);
+        foreach ($documents as $id => $document) {
+            $this->assertSame(1, substr_count($html, sprintf('Fictive item %04d.', $id)));
+            $this->assertStringContainsString($document['sha256'], $html);
+        }
+
+        $pages = static fn (string $pdf): int => (int) preg_match_all('#/Type /Page\b#', $pdf);
+        $total = $pages(PdfRenderer::renderPartsToPdf($parts));
+        $this->assertGreaterThan(15, $total, 'The rows are spread over the pages.');
+        $this->assertSame(
+            array_sum(array_map(static fn (string $part): int => $pages(PdfRenderer::renderPartsToPdf([$part])), $parts)),
+            $total,
+            'Each part starts on a new page of the same PDF.'
+        );
+    }
+
+    /** Issue #2030 : l'archive temporaire ne reste ni après un succès, ni après un échec. */
+    public function testTheTemporaryArchiveIsAlwaysRemoved(): void
+    {
+        global $DB;
+
+        $this->attachedDocument($this->rootControl(), 'Fictive evidence', "evidence\n");
+        $before = self::temporaryArchives();
+        $this->assertSame('', EvidencePack::generate(0)['error']);
+        $this->assertSame($before, self::temporaryArchives());
+
+        // Le type de document ZIP refusé : l'archive ne peut pas être enregistrée.
+        $packs = countElementsInTable(EvidencePack::TABLE);
+        $documents = countElementsInTable('glpi_documents');
+        $DB->update('glpi_documenttypes', ['is_uploadable' => 0], ['ext' => 'zip']);
+        $result = EvidencePack::generate(0);
+        $this->assertSame(ScheduleRules::ERROR_STORAGE, $result['code']);
+        $this->assertSame($packs, countElementsInTable(EvidencePack::TABLE));
+        $this->assertSame($documents, countElementsInTable('glpi_documents'), 'No document without its archive.');
+        $this->assertSame($before, self::temporaryArchives());
+    }
+
+    /** Issue #2030 : une pièce disparue pendant la génération ne donne jamais une archive incomplète. */
+    public function testAMissingFileNeverGivesAPartialArchive(): void
+    {
+        $write = new \ReflectionMethod(EvidencePack::class, 'writeZip');
+        $path = GLPI_TMP_DIR . '/pack-test-' . uniqid() . '.zip';
+        $files = ['evidence/1-missing.txt' => GLPI_DOC_DIR . '/absent-' . uniqid() . '.txt'];
+        try {
+            $written = @$write->invoke(null, $path, $files, ['index.pdf' => 'index']);
+        } catch (\Throwable) {
+            $written = false;
+        }
+        $this->assertFalse($written);
+        $this->assertFileDoesNotExist($path);
     }
 }
