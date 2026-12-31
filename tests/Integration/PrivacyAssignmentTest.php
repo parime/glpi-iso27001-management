@@ -252,7 +252,7 @@ final class PrivacyAssignmentTest extends GrcmanagerIntegrationTestCase
             ]);
             $this->assertSame(['dora@example.test'], $this->recipients(DataSubjectRequest::class));
             $body = $this->lastBody(DataSubjectRequest::class);
-            $this->assertStringContainsString(rawurlencode(DataSubjectRequest::class . '_'), $body, 'Lien vers la demande.');
+            $this->assertStringContainsString(rawurlencode(DataSubjectRequest::class . '_'), $body);
             $this->assertStringNotContainsString('Secrete', $body);
             $this->assertStringNotContainsString('confidentiel', $body);
             $this->assertStringNotContainsString('##', $body);
