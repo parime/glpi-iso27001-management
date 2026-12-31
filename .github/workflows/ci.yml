@@ -371,10 +371,11 @@ jobs:
           # un incident, enregistrer un risque ne doit pas effacer ses liens vers des actifs que
           # l'utilisateur ne voit pas, et un demandeur ne peut pas approuver sa propre SoA.
           # old-urls (issue #1050) : anciennes adresses (tests/security/old-urls.txt) et anciennes ancres de
-          # la configuration redirigees, avec un fil d'Ariane, en super-admin et en lecteur. Le parcours
+          # la configuration redirigees, avec un fil d'Ariane, en super-admin et en lecteur ; en premier
+          # parce que setup.php ne se relance pas juste apres les ecritures du gestionnaire. Le parcours
           # de toutes les pages est celui de la securite commune (security.yml).
-          - nom: profils limites, anciennes adresses
-            etapes: matrix-limited old-urls
+          - nom: anciennes adresses, profils limites
+            etapes: old-urls matrix-limited
           # - matrix-admin : le super-admin garde l'acces a tout, apres les ecritures du gestionnaire ;
           # - edit (issue #980) : formulaires cles modifies et enregistres dans un vrai navigateur (#951) ;
           # - xss : une charge piegee dans chaque champ texte libre, aucune page ni onglet ne doit la
@@ -530,8 +531,8 @@ jobs:
       fail-fast: false
       matrix:
         include: # memes etapes que sur GLPI 11, voir les commentaires de glpi11-securite
-          - nom: profils limites, anciennes adresses
-            etapes: matrix-limited old-urls
+          - nom: anciennes adresses, profils limites
+            etapes: old-urls matrix-limited
           - nom: super-admin, edition, XSS, JavaScript, accessibilite, purge
             etapes: matrix-admin edit xss js a11y purge
     steps:

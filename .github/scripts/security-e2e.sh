@@ -162,7 +162,7 @@ case $STEP in
   # Issue #1050 : anciennes adresses et anciennes ancres de la configuration, en super-admin puis
   # en lecteur de l'entite A (jeu de donnees de setup.php).
   old-urls)
-    setup > /dev/null
+    ids=$(setup) || { echo "::error::setup.php echoue : $ids"; exit 1; }
     sharded tests/security/old-urls.py "$BROWSER_BASE" glpi:glpi 'iso-lecteur:Secrev#2026'
     ;;
   a11y)

@@ -5,7 +5,7 @@ instances GLPI jetables :
 
 | Job (GLPI 11 et 12) | Étapes de `security-e2e.sh`, dans l'ordre |
 |---|---|
-| profils limités, anciennes adresses | `matrix-limited old-urls` ; `matrix-limited` : gestionnaire, puis sans droit, lecteur et général en parallèle, entre deux comptages |
+| anciennes adresses, profils limités | `old-urls matrix-limited` ; `matrix-limited` : gestionnaire, puis sans droit, lecteur et général en parallèle, entre deux comptages |
 | super-admin, édition, XSS, JavaScript, accessibilité, purge | `matrix-admin edit xss js a11y purge` ; `matrix-admin` : gestionnaire, puis super-admin |
 
 `js`, `a11y` et `old-urls` ouvrent trois navigateurs en parallèle, chacun sur sa tranche de pages
@@ -45,7 +45,7 @@ seul (menus, onglets, sous-pages, `front/*.php`, fiches) et signale les codes 40
 tort, les pages blanches, les erreurs PHP et JavaScript, le fil d'Ariane absent ou différent du
 menu, et les écrans qu'aucun menu n'atteint. Une nouvelle page est parcourue sans rien modifier.
 
-Les anciennes adresses sont vérifiées par `old-urls.py` (job « profils limités, anciennes adresses » de `ci.yml`,
+Les anciennes adresses sont vérifiées par `old-urls.py` (job « anciennes adresses, profils limités » de `ci.yml`,
 GLPI 11 et 12). Une page déplacée ajoute sa ligne à `old-urls.txt` ; une ancre de la
 configuration déplacée n'a rien à ajouter (le script lit la carte `data-anchors` de la page).
 
