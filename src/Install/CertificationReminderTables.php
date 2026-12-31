@@ -131,10 +131,7 @@ final class CertificationReminderTables implements FeatureTables
             $line('Audit', '##auditdeadline.audit##'),
             $line('Days left', '##auditdeadline.daysleft##'),
             $line('Findings still to send', '##auditdeadline.count##'),
-        ]) . "\n\n" . $t(
-            'Complete the findings, send the document to the certification body, then record the sending date. '
-                . 'Nothing is changed automatically.'
-        ) . "\n\n" . $line('View the audit', '##auditdeadline.url##');
+        ]) . "\n\n##auditdeadline.advice##\n\n" . $line('View the audit', '##auditdeadline.url##');
 
         return ['subject' => $title, 'content_text' => $text, 'content_html' => nl2br(htmlescape($text))];
     }

@@ -93,8 +93,11 @@ msgstr "Recuerda los plazos fijados por el organismo de certificación (plan de 
 msgid "Role in the process"
 msgstr "Función en el proceso"
 
-msgid "Sent"
-msgstr "Enviado"
+msgid "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+msgstr "Complete los hallazgos, envíe el documento al organismo de certificación y anote después la fecha de envío. Nada se modifica automáticamente."
+
+msgid "View the audit"
+msgstr "Ver la auditoría"
 
 msgid "business process"
 msgstr "proceso de negocio"

@@ -94,8 +94,11 @@ msgstr "Przypomina o terminach wyznaczonych przez jednostkę certyfikującą (pl
 msgid "Role in the process"
 msgstr "Rola w procesie"
 
-msgid "Sent"
-msgstr "Wysłano"
+msgid "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+msgstr "Uzupełnij ustalenia, wyślij dokument do jednostki certyfikującej, a następnie zapisz datę wysłania. Nic nie zmienia się automatycznie."
+
+msgid "View the audit"
+msgstr "Zobacz audyt"
 
 msgid "business process"
 msgstr "proces biznesowy"

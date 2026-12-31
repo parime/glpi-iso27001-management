@@ -93,8 +93,11 @@ msgstr "Ricorda le scadenze fissate dall'organismo di certificazione (piano d'az
 msgid "Role in the process"
 msgstr "Ruolo nel processo"
 
-msgid "Sent"
-msgstr "Inviato"
+msgid "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+msgstr "Completare i rilievi, inviare il documento all'organismo di certificazione, quindi annotare la data di invio. Nulla viene modificato automaticamente."
+
+msgid "View the audit"
+msgstr "Visualizza l'audit"
 
 msgid "business process"
 msgstr "processo aziendale"

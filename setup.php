@@ -376,6 +376,10 @@ function plugin_init_grcmanager(): void
         'addtabon' => \GlpiPlugin\Grcmanager\ProcessingActivity::getTabItemtypes(),
     ]);
 
+    // Issue #2005 : type proposé dans la fiche des notifications (rappel des délais de l'organisme) ;
+    // sans lui, GLPI refuse d'enregistrer la fiche et la notification ne peut pas être activée.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\Audit::class, ['notificationtemplates_types' => true]);
+
     // Issue #183 : onglet « Expositions à des fuites de données » sur la fiche de l'utilisateur (registre
     // sensible), et clé d'API Have I Been Pwned chiffrée par GLPI (configuration sécurisée).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\BreachExposure::class, ['addtabon' => [User::class]]);

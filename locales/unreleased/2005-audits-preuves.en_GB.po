@@ -93,8 +93,11 @@ msgstr "Reminds the deadlines set by the certification body (action plan, eviden
 msgid "Role in the process"
 msgstr "Role in the process"
 
-msgid "Sent"
-msgstr "Sent"
+msgid "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+msgstr "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+
+msgid "View the audit"
+msgstr "View the audit"
 
 msgid "business process"
 msgstr "business process"

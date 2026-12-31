@@ -113,6 +113,14 @@ final class CertificationReminderTest extends GrcmanagerIntegrationTestCase
         return countElementsInTable(Tables::REMINDERS, ['plugin_grcmanager_audits_id' => $audit->getID()]);
     }
 
+    public function testTheNotificationCanBeActivatedFromItsForm(): void
+    {
+        global $CFG_GLPI;
+
+        // GLPI ne propose dans la fiche que les types déclarés, et refuse un enregistrement sans type.
+        $this->assertContains(Audit::class, $CFG_GLPI['notificationtemplates_types']);
+    }
+
     public function testNothingHappensUntilTheNotificationIsEnabled(): void
     {
         $audit = $this->audit();

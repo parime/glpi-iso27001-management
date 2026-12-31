@@ -134,11 +134,13 @@
       {# Issue #2005 : auditeur interrogé sur une ligne de sa propre grille, signalé sans bloquer. #}
       {% if self_interviews is not empty %}
          <div class="alert alert-warning" id="grc-self-interviews">
-            <div class="mb-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('An auditor is also the person interviewed on these lines of the checklist: have the line audited by someone else, or choose another person to interview.', 'grcmanager') }}</div>
-            <ul class="mb-1">
-               {% for s in self_interviews %}<li>{{ s.user }} - {{ s.title }}</li>{% endfor %}
-            </ul>
-            <a href="{{ checklist_url }}" class="text-decoration-underline">{{ __('Open the checklist', 'grcmanager') }}</a>
+            <div>
+               <div class="mb-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('An auditor is also the person interviewed on these lines of the checklist: have the line audited by someone else, or choose another person to interview.', 'grcmanager') }}</div>
+               <ul class="mb-1">
+                  {% for s in self_interviews %}<li>{{ s.user }} - {{ s.title }}</li>{% endfor %}
+               </ul>
+               <a href="{{ checklist_url }}" class="text-decoration-underline">{{ __('Open the checklist', 'grcmanager') }}</a>
+            </div>
          </div>
       {% endif %}
       {% if conflicts is empty %}

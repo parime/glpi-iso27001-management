@@ -93,8 +93,11 @@ msgstr "Erinnert an die Fristen der Zertifizierungsstelle (Maßnahmenplan, Nachw
 msgid "Role in the process"
 msgstr "Rolle im Prozess"
 
-msgid "Sent"
-msgstr "Gesendet"
+msgid "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+msgstr "Vervollständigen Sie die Feststellungen, senden Sie das Dokument an die Zertifizierungsstelle und tragen Sie dann das Sendedatum ein. Nichts wird automatisch geändert."
+
+msgid "View the audit"
+msgstr "Audit anzeigen"
 
 msgid "business process"
 msgstr "Geschäftsprozess"

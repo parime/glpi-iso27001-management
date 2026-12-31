@@ -93,8 +93,11 @@ msgstr "Rappelle les délais fixés par l'organisme de certification (plan d'act
 msgid "Role in the process"
 msgstr "Rôle dans le processus"
 
-msgid "Sent"
-msgstr "Envoyé"
+msgid "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+msgstr "Complétez les constats, envoyez le document à l'organisme de certification, puis notez la date d'envoi. Rien n'est modifié automatiquement."
+
+msgid "View the audit"
+msgstr "Voir l'audit"
 
 msgid "business process"
 msgstr "processus métier"
