@@ -19,6 +19,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Document_Item;
+use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Compliance\ComplianceAuditScore;
 use GlpiPlugin\Grcmanager\Services\Consistency\ConsistencyRules;
@@ -784,6 +785,29 @@ class ControlBlocker extends CommonGLPI
         }
 
         return $lines;
+    }
+
+    /**
+     * Issue #2013 : la vue en HTML pour le PDF, avec les lignes de l'export CSV.
+     *
+     * @param list<list<string>> $lines voir csvRows(), en-tête compris
+     */
+    public static function renderPdf(array $lines, int $blocked, int $total, string $category): string
+    {
+        return TemplateRenderer::getInstance()->render('@grcmanager/pdf/control_blockers.html.twig', [
+            'report_title'       => self::getTypeName(Session::getPluralNumber()),
+            'generated_at_label' => sprintf(
+                __('Generated on %s', 'grcmanager'),
+                Html::convDateTime(date('Y-m-d H:i:s'))
+            ),
+            'generated_by'       => getUserName((int) Session::getLoginUserID()),
+            'perimeter'          => Dropdown::getDropdownName('glpi_entities', (int) Session::getActiveEntity()),
+            'category_label'     => (string) (self::getCategories()[$category]['label'] ?? ''),
+            'blocked'            => $blocked,
+            'total'              => $total,
+            'header'             => $lines[0] ?? [],
+            'lines'              => array_slice($lines, 1),
+        ]);
     }
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)

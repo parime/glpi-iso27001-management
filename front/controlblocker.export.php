@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager\ControlBlocker;
+use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Control\ControlBlockerRules;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
@@ -28,15 +29,30 @@ if (!ControlBlocker::canView()) {
 }
 
 $category = ControlBlockerRules::normalizeCategory($_GET['category'] ?? null);
+$collected = ControlBlocker::collect();
+$rows = ControlBlocker::rows(
+    $collected,
+    ControlBlockerRules::normalizeSort($_GET['sort'] ?? null),
+    ControlBlockerRules::normalizeOrder($_GET['order'] ?? null),
+    $category
+);
 $lines = ControlBlocker::csvRows(
-    ControlBlocker::rows(
-        ControlBlocker::collect(),
-        ControlBlockerRules::normalizeSort($_GET['sort'] ?? null),
-        ControlBlockerRules::normalizeOrder($_GET['order'] ?? null),
-        $category
-    ),
+    $rows,
     ControlBlockerRules::ofCategory(ControlBlocker::soaBlockers(), $category)
 );
+
+// Issue #2013 : les mêmes lignes en PDF.
+if (($_GET['format'] ?? '') === 'pdf') {
+    $pdf = PdfRenderer::renderHtmlToPdf(
+        ControlBlocker::renderPdf($lines, count($rows), count($collected), $category),
+        'landscape'
+    );
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: attachment; filename="mesures-bloquees-' . date('Y-m-d') . '.pdf"');
+    header('Content-Length: ' . strlen($pdf));
+    echo $pdf;
+    exit;
+}
 
 header('Content-Type: text/csv; charset=UTF-8');
 header('Content-Disposition: attachment; filename="mesures-bloquees-' . date('Y-m-d') . '.csv"');

@@ -18,11 +18,13 @@
 namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
+use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules;
 use GlpiPlugin\Grcmanager\Services\Audit\ProgrammeRules;
 use GlpiPlugin\Grcmanager\Services\Audit\SamplingPlanRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Responsibility\ResponsibilityRules;
+use Html;
 use Session;
 
 /**
@@ -166,7 +168,9 @@ class CertificationSampling extends CommonGLPI
 
         $processes = self::processes();
         $matrix = Rules::matrix(array_column($processes, 'label', 'id'), $sampled, $auditIds);
-        $openByProcess = self::openFindingsByProcess($processes, array_column($all, 'id'));
+        // Issue #2013 : les constats sont aussi des non-conformités, avec leur propre droit.
+        $showFindings = CertificationFinding::canView();
+        $openByProcess = $showFindings ? self::openFindingsByProcess($processes, array_column($all, 'id')) : [];
         foreach ($matrix['rows'] as &$row) {
             $row['open_findings'] = $openByProcess[$row['id']] ?? 0;
             $row['findings_url'] = CertificationFinding::getSearchURL() . '?process=' . $row['id'];
@@ -178,6 +182,7 @@ class CertificationSampling extends CommonGLPI
         unset($row);
 
         return $matrix + [
+            'show_findings' => $showFindings,
             'start'        => $start,
             'years'        => $years,
             'current_year' => (int) substr($today, 0, 4),
@@ -222,7 +227,9 @@ class CertificationSampling extends CommonGLPI
             (string) $finding['process'],
             (string) $finding['requirement'],
             $process['label'],
-            $process['codes']
+            $process['codes'],
+            (int) ($finding['process_id'] ?? 0),
+            $process['id']
         );
     }
 
@@ -293,7 +300,8 @@ class CertificationSampling extends CommonGLPI
             $audit->fields['planned_date'] ?? null
         );
         $previous = Rules::previousAudits($dates, $audit->getID(), $date);
-        $findings = CertificationFinding::findings($previous);
+        $showFindings = CertificationFinding::canView();
+        $findings = $showFindings ? CertificationFinding::findings($previous) : [];
         $controlIds = EntityPerimeter::controlIdsByCode((int) ($audit->fields['entities_id'] ?? 0));
         $titles = array_column($all, 'title', 'id');
 
@@ -314,6 +322,7 @@ class CertificationSampling extends CommonGLPI
             }
             $rows[] = $process + self::screens($process, $controlIds) + [
                 'findings'      => $related,
+                'show_findings' => $showFindings,
                 'open_findings' => $open,
                 'findings_url'  => CertificationFinding::getSearchURL() . '?process=' . $processId,
                 'raci_url'      => ResponsibilityActivity::canView()
@@ -323,6 +332,25 @@ class CertificationSampling extends CommonGLPI
         }
 
         return $rows;
+    }
+
+    /**
+     * Issue #2013 : plan d'échantillonnage en HTML pour le PDF.
+     *
+     * @param array<string, mixed> $plan résultat de plan()
+     */
+    public static function renderPdf(array $plan): string
+    {
+        return TemplateRenderer::getInstance()->render('@grcmanager/pdf/certification_sampling_plan.html.twig', [
+            'report_title'       => self::getTypeName(),
+            'generated_at_label' => sprintf(
+                __('Generated on %s', 'grcmanager'),
+                Html::convDateTime(date('Y-m-d H:i:s'))
+            ),
+            'generated_by'       => getUserName((int) Session::getLoginUserID()),
+            'perimeter'          => Dropdown::getDropdownName('glpi_entities', (int) Session::getActiveEntity()),
+            'plan'               => $plan,
+        ]);
     }
 
     // ---------------------------------------------------------------------------------------------

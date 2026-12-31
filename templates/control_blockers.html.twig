@@ -31,6 +31,7 @@
             {% endif %}
             {% if rows is not empty or general is not empty %}
                <a class="btn btn-sm btn-outline-primary" id="grc-blockers-export" href="{{ export_url }}?sort={{ sort }}&amp;order={{ order }}&amp;category={{ category }}"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+               <a class="btn btn-sm btn-outline-primary" id="grc-blockers-pdf" href="{{ export_url }}?format=pdf&amp;sort={{ sort }}&amp;order={{ order }}&amp;category={{ category }}"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Export PDF', 'grcmanager') }}</a>
             {% endif %}
          </span>
       </div>
