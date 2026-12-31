@@ -2,7 +2,7 @@
 # Tests de securite de bout en bout, communs aux jobs GLPI 11 et GLPI 12 (issue #980) : avant, la
 # matrice d'acces et le test XSS ne tournaient que sur GLPI 11.
 #
-# Usage : security-e2e.sh matrix|matrix-limited|matrix-admin|xss|xss-data|js|edit|old-urls|a11y|purge [url GLPI]
+# Usage : security-e2e.sh matrix|matrix-limited|matrix-admin|xss|js|edit|old-urls|a11y|purge [url GLPI]
 #   matrix : matrice de controle d'acces (profils limites a une entite, puis super-admin). La CI la lance
 #            en deux moities, dans deux jobs, chacun sur sa propre instance :
 #   matrix-limited : gestionnaire de l'entite A, puis profils sans droit, lecteur et general, en
@@ -11,7 +11,6 @@
 #            moities : des controles des autres profils portent sur ce qu'il a ecrit (reponse du canal
 #            d'alerte, lue sans jamais son nom), et seraient sans objet sans lui.
 #   xss    : charge piegee dans chaque champ texte libre, aucune page ne la restitue sans echappement
-#   xss-data : donnees piegees seulement (avant js, a11y et old-urls, sur l'instance du navigateur)
 #   js     : erreurs JavaScript et boites de dialogue dans Chromium (tests/security/js-errors.py), dans
 #            l'image Playwright officielle : Playwright n'installe pas Chromium sur le runner Ubuntu 26.04
 #   a11y   : accessibilite (tests/security/a11y-check.py, axe-core) sur des pages cles, en theme clair
@@ -158,12 +157,6 @@ case $STEP in
     xss=$(setup xss "$ids")
     bash tests/security/xss-check.sh "$BASE" "$ids" "$xss"
     ;;
-  xss-data)
-    ids=$(slim "$(setup)")
-    xss=$(setup xss "$ids")
-    jq -e 'length > 0' <<< "$xss" > /dev/null || { echo "::error::donnees piegees absentes : $xss"; exit 1; }
-    echo "OK  donnees piegees creees ($(jq length <<< "$xss") objets)"
-    ;;
   js) sharded tests/security/js-errors.py "$BROWSER_BASE" front ;;
   edit) browser tests/security/edit-scenarios.py "$BROWSER_BASE" "$(slim "$(setup)")" ;;
   # Issue #1050 : anciennes adresses et anciennes ancres de la configuration, en super-admin puis
@@ -193,5 +186,5 @@ case $STEP in
     setup > /dev/null || { echo "::error::setup.php echoue apres la purge"; exit 1; }
     echo "OK  jeu de donnees purge puis recree"
     ;;
-  *) echo "usage : $0 matrix|matrix-limited|matrix-admin|xss|xss-data|js|edit|old-urls|a11y|purge [url]" >&2; exit 2 ;;
+  *) echo "usage : $0 matrix|matrix-limited|matrix-admin|xss|js|edit|old-urls|a11y|purge [url]" >&2; exit 2 ;;
 esac

@@ -253,7 +253,7 @@ jobs:
       - name: PHPUnit (unit tests)
         run: vendor/bin/phpunit --testsuite unit
 
-  # Installations reelles : quatre jobs par version de GLPI, chacun avec sa propre instance (action
+  # Installations reelles : trois jobs par version de GLPI, chacun avec sa propre instance (action
   # .github/actions/glpi-instance) et son propre jeu de donnees, au lieu d'un seul job d'une heure.
   # Les etapes d'un meme job se suivent parce qu'elles partagent leur etat ; ne pas multiplier les
   # jobs : le compte GitHub n'en fait tourner que 20 a la fois, tous depots confondus.
@@ -275,7 +275,6 @@ jobs:
       - uses: ./.github/actions/glpi-instance # zizmor: ignore[self-repository]
         with:
           glpi: '11'
-          full-cycle: 'true'
 
       # Issue #1501 : couverture de la suite d'integration pour SonarQube Cloud, mesuree ici seulement
       # (GLPI 11, version principale) et pas sur GLPI 12 : meme code, un seul rapport suffit. pcov
@@ -371,26 +370,24 @@ jobs:
           # l'entite B (incidents, revues d'acces, contrats, actifs), le lecteur ne peut pas s'assigner
           # un incident, enregistrer un risque ne doit pas effacer ses liens vers des actifs que
           # l'utilisateur ne voit pas, et un demandeur ne peut pas approuver sa propre SoA.
-          - nom: matrice d'acces, profils limites
-            etapes: matrix-limited
+          # old-urls (issue #1050) : anciennes adresses (tests/security/old-urls.txt) et anciennes ancres de
+          # la configuration redirigees, avec un fil d'Ariane, en super-admin et en lecteur. Le parcours
+          # de toutes les pages est celui de la securite commune (security.yml).
+          - nom: profils limites, anciennes adresses
+            etapes: matrix-limited old-urls
           # - matrix-admin : le super-admin garde l'acces a tout, apres les ecritures du gestionnaire ;
           # - edit (issue #980) : formulaires cles modifies et enregistres dans un vrai navigateur (#951) ;
           # - xss : une charge piegee dans chaque champ texte libre, aucune page ni onglet ne doit la
           #   restituer sans echappement ;
-          # - purge (issue #1002) : purge du jeu de donnees, apres tout ce que les etapes precedentes ont
-          #   ecrit, puis nouvelle creation.
-          - nom: matrice d'acces du super-admin, edition, XSS, purge
-            etapes: matrix-admin edit xss purge
-          # - xss-data : les pages ouvertes ensuite contiennent les charges piegees ;
           # - js (issue #978) : aucune erreur JavaScript ni boite de dialogue (charge XSS executee) sur
           #   l'accueil et les pages du plugin. Image Docker Playwright epinglee (#980) : Playwright
           #   n'installe pas Chromium sur Ubuntu 26.04 ;
           # - a11y (issue #663) : accessibilite (axe-core) de pages cles, themes clair et sombre ;
-          # - old-urls (issue #1050) : anciennes adresses (tests/security/old-urls.txt) et anciennes
-          #   ancres de la configuration redirigees, avec un fil d'Ariane, en super-admin et en lecteur.
-          #   Le parcours de toutes les pages est celui de la securite commune (security.yml).
-          - nom: navigateur (JavaScript, accessibilite, anciennes adresses)
-            etapes: xss-data js a11y old-urls
+          # - purge (issue #1002) : purge du jeu de donnees, puis nouvelle creation.
+          # Ordre et job communs voulus : js et a11y lisent des pages remplies par les etapes precedentes
+          # (registres, historiques, dossiers de preuves, charges piegees), sinon des tableaux seraient vides.
+          - nom: super-admin, edition, XSS, JavaScript, accessibilite, purge
+            etapes: matrix-admin edit xss js a11y purge
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
         with:
@@ -399,7 +396,6 @@ jobs:
       - uses: ./.github/actions/glpi-instance # zizmor: ignore[self-repository]
         with:
           glpi: '11'
-          full-cycle: 'false'
 
       - name: Controles de securite de bout en bout
         env:
@@ -493,7 +489,6 @@ jobs:
       - uses: ./.github/actions/glpi-instance # zizmor: ignore[self-repository]
         with:
           glpi: '12'
-          full-cycle: 'true'
 
       - name: Suite d'integration sur GLPI 12
         # Dependances de dev APRES toutes les commandes console : elles embarquent leur propre
@@ -535,12 +530,10 @@ jobs:
       fail-fast: false
       matrix:
         include: # memes etapes que sur GLPI 11, voir les commentaires de glpi11-securite
-          - nom: matrice d'acces, profils limites
-            etapes: matrix-limited
-          - nom: matrice d'acces du super-admin, edition, XSS, purge
-            etapes: matrix-admin edit xss purge
-          - nom: navigateur (JavaScript, accessibilite, anciennes adresses)
-            etapes: xss-data js a11y old-urls
+          - nom: profils limites, anciennes adresses
+            etapes: matrix-limited old-urls
+          - nom: super-admin, edition, XSS, JavaScript, accessibilite, purge
+            etapes: matrix-admin edit xss js a11y purge
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
         with:
@@ -549,7 +542,6 @@ jobs:
       - uses: ./.github/actions/glpi-instance # zizmor: ignore[self-repository]
         with:
           glpi: '12'
-          full-cycle: 'false'
 
       - name: Controles de securite de bout en bout
         env:

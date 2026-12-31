@@ -1,17 +1,13 @@
 name: Instance GLPI avec le plugin
 description: >-
-  Demarre MariaDB et GLPI (11 ou 12) dans Docker, y copie le plugin de ce depot, l'installe et l'active.
+  Demarre MariaDB et GLPI (11 ou 12) dans Docker, y copie le plugin de ce depot, le passe par un cycle
+  complet (installation, activation, desactivation, desinstallation) et le laisse reinstalle et actif.
   Conteneurs « mariadb » et « glpi », GLPI sur http://localhost:8080. Commun a tous les jobs
   d'installation reelle de ci.yml : chacun a sa propre instance.
 inputs:
   glpi:
     description: Version majeure de GLPI, 11 ou 12.
     required: true
-  full-cycle:
-    description: >-
-      « true » : installation, activation, desactivation, desinstallation, puis reinstallation (job
-      d'integration) ; « false » : installation et activation seulement.
-    default: 'false'
 runs:
   using: composite
   steps:
@@ -161,7 +157,7 @@ runs:
         '
 
     - name: Installe, active puis desinstalle le plugin (cycle complet), puis le reinstalle (GLPI 11)
-      if: ${{ inputs.glpi == '11' && inputs.full-cycle == 'true' }}
+      if: ${{ inputs.glpi == '11' }}
       shell: bash
       run: |
         docker exec glpi php bin/console plugin:install grcmanager --force --no-interaction
@@ -173,26 +169,12 @@ runs:
         docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
 
     - name: Installe, active puis desinstalle le plugin (cycle complet), puis le reinstalle (GLPI 12)
-      if: ${{ inputs.glpi == '12' && inputs.full-cycle == 'true' }}
+      if: ${{ inputs.glpi == '12' }}
       shell: bash
       run: |
         docker exec glpi php bin/console plugin:install grcmanager --username=glpi --no-interaction
         docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
         docker exec glpi php bin/console plugin:deactivate grcmanager --no-interaction
         docker exec glpi php bin/console plugin:uninstall grcmanager --no-interaction
-        docker exec glpi php bin/console plugin:install grcmanager --username=glpi --no-interaction
-        docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
-
-    - name: Installe et active le plugin (GLPI 11)
-      if: ${{ inputs.glpi == '11' && inputs.full-cycle != 'true' }}
-      shell: bash
-      run: |
-        docker exec glpi php bin/console plugin:install grcmanager --force --no-interaction
-        docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
-
-    - name: Installe et active le plugin (GLPI 12)
-      if: ${{ inputs.glpi == '12' && inputs.full-cycle != 'true' }}
-      shell: bash
-      run: |
         docker exec glpi php bin/console plugin:install grcmanager --username=glpi --no-interaction
         docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
