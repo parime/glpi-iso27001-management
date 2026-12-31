@@ -153,6 +153,26 @@ final class ServiceStatusRules
     }
 
     /**
+     * Un Problème déjà résolu ou clos vient d'être lié à un service déjà en panne. Si la même saisie
+     * change aussi l'état, ce choix est respecté : la page propose alors le retour, sans l'appliquer.
+     */
+    public static function autoBackOnLink(
+        bool $autoEnabled,
+        string $statusBefore,
+        string $status,
+        int $problemsIdBefore,
+        int $problemsId,
+        int $problemStatus
+    ): bool {
+        return $autoEnabled
+            && self::isDisrupted($status)
+            && self::normalizeStatus($statusBefore) === $status
+            && $problemsId > 0
+            && $problemsId !== $problemsIdBefore
+            && self::isProblemResolved($problemStatus);
+    }
+
+    /**
      * État suggéré par les sondes Uptime Kuma liées au service : une sonde en panne suggère une
      * panne, une sonde en attente une perturbation, une maintenance une maintenance ; toutes en
      * service suggèrent Opérationnel. Aucune sonde connue : pas de suggestion.

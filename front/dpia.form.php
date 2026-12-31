@@ -36,7 +36,12 @@ if (isset($_POST['save'])) {
     if ($dpia === null) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
-    if (isset($_POST['approve'])) {
+    if (isset($_POST['sign_opinion'])) {
+        // Issue #2026 : personne nommée, membre du groupe DPO ou remplaçant déclaré d'un absent.
+        if (!$dpia->signOpinion($activity, (int) Session::getLoginUserID())) {
+            throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+        }
+    } elseif (isset($_POST['approve'])) {
         $dpia->approve();
     } elseif (isset($_POST['reopen'])) {
         $dpia->reopen();

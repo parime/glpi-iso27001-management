@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Config\EvidenceSourceSettings;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\EvidenceSource;
 use GlpiPlugin\Grcmanager\Policy;
+use GlpiPlugin\Grcmanager\Services\Access\EntraGraphClient;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceSourceRules as Rules;
 
 /**
@@ -224,5 +225,59 @@ final class EvidenceSourceLibraryTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(0, $run['proposals'], 'jamais de renouvellement sans lecture');
         $this->assertSame(1, $run['errors']);
         $this->assertSame(1, EvidenceSourceSettings::lastRun()['errors']);
+    }
+
+    /**
+     * Issue #2021 : fichier importé depuis SharePoint, avec les réponses de la documentation de Microsoft
+     * Graph (voir SharePointLibraryReader).
+     */
+    public function testTheProposedFileIsImportedFromSharePoint(): void
+    {
+        [$evidence] = $this->evidence();
+        EvidenceSource::saveFor($evidence, [
+            'source_type' => Rules::TYPE_SHAREPOINT, 'library_key' => $this->libraryKey(), 'library_folder' => '2026',
+            'validity_days' => 90,
+        ]);
+        $sourceId = (int) EvidenceSource::forEvidences([$evidence->getID()])[$evidence->getID()]['id'];
+        $file = [
+            'id' => '01A', 'name' => 'Report march.txt', 'size' => 19,
+            'lastModifiedDateTime' => '2026-03-04T10:00:00Z', 'file' => ['mimeType' => 'text/plain'],
+        ];
+        $download = 'https://phpu1513.sharepoint.com/_layouts/15/download.aspx?tempauth=x';
+        $calls = [];
+        $graph = new EntraGraphClient(
+            '11111111-2222-3333-4444-555555555555',
+            'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
+            'fictitious-secret',
+            static function (string $method, string $url, array $headers) use ($file, $download, &$calls): array {
+                $calls[] = [$method, $url, array_key_exists('Authorization', $headers)];
+                $body = match (true) {
+                    $method === 'POST'                 => ['access_token' => 't'],
+                    $url === $download                 => 'fictitious evidence',
+                    str_contains($url, '/drives?')     => ['value' => [['id' => 'b!e', 'name' => 'Evidence']]],
+                    str_contains($url, ':/children?')  => ['value' => [$file]],
+                    str_contains($url, '/root:/2026/') => $file + ['@microsoft.graph.downloadUrl' => $download],
+                    default                            => ['id' => 'phpu1513.sharepoint.com,a,b'],
+                };
+
+                return [
+                    'status' => 200, 'body' => is_string($body) ? $body : (string) json_encode($body),
+                    'retry_after' => 0,
+                ];
+            }
+        );
+        $client = static fn (): EntraGraphClient => $graph;
+        $this->assertTrue(EvidenceSource::checkSource($sourceId, $client));
+        $this->assertNotSame([], $calls);
+        $this->assertNotContains($download, array_column($calls, 1), 'rien n\'est téléchargé sans clic');
+
+        $import = EvidenceSource::import($evidence, $client);
+        $this->assertSame('', $import['error']);
+        $this->assertNotNull($import['valid_until']);
+        $this->assertContains(['GET', $download, false], $calls, 'sans le jeton');
+        $document = new \Document();
+        $this->assertTrue($document->getFromDB($import['documents_id']));
+        $this->assertSame('Report march.txt', $document->fields['name']);
+        $this->assertSame([], glob(GLPI_TMP_DIR . '/grcevidence*') ?: [], 'copie temporaire supprimée');
     }
 }

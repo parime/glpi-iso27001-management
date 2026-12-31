@@ -21,7 +21,8 @@ neither IP address, nor browser, nor name. It stays closed until an administrato
 6. The handlers receive every morning, from 8 am, an internal email that gives only the number of new
    reports and new messages of the previous day and a link to the list. An immediate email would leave
    the exact time of each report in the mail queue of GLPI. The automatic action **whistleblowdigest**
-   must be enabled (**Setup > Automatic actions**). In **GRC > ISMS organisation > Alert reports**, they see the deadline badges: **acknowledgement of receipt within
+   must be enabled (**Setup > Automatic actions**); a notice, in the settings and on the list, tells when
+   it has not run for a day. In **GRC > ISMS organisation > Alert reports**, they see the deadline badges: **acknowledgement of receipt within
    7 days**, **feedback within 3 months**.
 7. On the report, **Acknowledge receipt**, then **Answer the author** (tick the box when the message
    informs them of the action taken) and **Close the report** with its outcome. The author reads

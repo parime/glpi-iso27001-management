@@ -31,7 +31,7 @@ use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
  *
  * Lecture seule : seuls le nom, la taille et la date de modification des fichiers ordinaires du
  * dossier lui-même sont lus (ni liens, ni sous-dossiers, ni fichiers cachés) ; aucun fichier n'est
- * ouvert, déplacé ni supprimé.
+ * déplacé ni supprimé, et un fichier n'est ouvert que pour l'importer, sur clic (issue #2021).
  *
  * @phpstan-import-type Candidate from EvidenceSourceRules
  */
@@ -95,13 +95,9 @@ final class EvidenceSourceFolder
         if ($realDir === false || $names === false) {
             return $out;
         }
-        $seen = 0;
         foreach ($names as $name) {
             if ($name === '.' || $name === '..' || $name === '' || $name[0] === '.') {
                 continue;
-            }
-            if (++$seen > EvidenceSourceRules::MAX_ENTRIES) {
-                break;
             }
             $path = $realDir . DIRECTORY_SEPARATOR . $name;
             if (is_link($path) || !is_file($path)) {
@@ -121,5 +117,26 @@ final class EvidenceSourceFolder
         }
 
         return $out;
+    }
+
+    /**
+     * Issue #2021 : chemin réel du fichier proposé, pour l'importer ; null s'il n'est plus là, s'il a changé
+     * depuis la proposition (autre date) ou s'il n'est plus acceptable (lien, taille, extension).
+     */
+    public static function file(string $dir, string $name, string $date, int $maxBytes): ?string
+    {
+        $realDir = realpath($dir);
+        if ($realDir === false || $name === '' || $name !== basename($name) || str_contains($name, '\\')) {
+            return null;
+        }
+        $path = $realDir . DIRECTORY_SEPARATOR . $name;
+        if (is_link($path) || !is_file($path)) {
+            return null;
+        }
+        $mtime = @filemtime($path);
+        $size = @filesize($path);
+
+        return $mtime !== false && $size !== false && date('Y-m-d H:i:s', $mtime) === $date
+            && EvidenceSourceRules::acceptedFile($name, $size, $maxBytes) ? $path : null;
     }
 }

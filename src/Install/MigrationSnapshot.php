@@ -294,9 +294,14 @@ final class MigrationSnapshot
             $copy = SnapshotPolicy::copyName($table);
             // Structure exacte (colonnes, index, moteur, interclassement) : ordre de structure.
             $create = $DB->doQuery('SHOW CREATE TABLE `' . $table . '`')->fetch_row();
-            $count = (int) ($DB->request(['COUNT' => 'cpt', 'FROM' => $table])->current()['cpt'] ?? 0);
-            $hasCopy = isset($previous[$copy]);
-            unset($previous[$copy]);
+            // Table de travail : structure notée, contenu jamais copié (une ancienne copie est supprimée).
+            $withContent = !in_array($table, DataBackup::WITHOUT_CONTENT, true);
+            $count = $withContent
+                ? (int) ($DB->request(['COUNT' => 'cpt', 'FROM' => $table])->current()['cpt'] ?? 0) : 0;
+            $hasCopy = $withContent && isset($previous[$copy]);
+            if ($withContent) {
+                unset($previous[$copy]);
+            }
             if ($hasCopy && self::sameColumnsTable($table, $copy)) {
                 $refill[] = $table;
             } else {

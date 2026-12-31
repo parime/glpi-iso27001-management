@@ -28,9 +28,14 @@ use GlpiPlugin\Grcmanager\CompetenceGapAlert;
 use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\ContextItem;
+use GlpiPlugin\Grcmanager\ContinuityPlan;
+use GlpiPlugin\Grcmanager\ContinuityPlanReminder;
+use GlpiPlugin\Grcmanager\ContinuityPlanVersion;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlAutoTest;
 use GlpiPlugin\Grcmanager\ControlTestReminder;
+use GlpiPlugin\Grcmanager\DataBreach;
+use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\IncidentAccessWatch;
 use GlpiPlugin\Grcmanager\KriAlert;
@@ -42,10 +47,12 @@ use GlpiPlugin\Grcmanager\NotificationTargetBusinessProcess;
 use GlpiPlugin\Grcmanager\NotificationTargetCompetenceGapAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetContextItem;
 use GlpiPlugin\Grcmanager\NotificationTargetComplianceEvent;
+use GlpiPlugin\Grcmanager\NotificationTargetContinuityPlan;
 use GlpiPlugin\Grcmanager\NotificationTargetControl;
 use GlpiPlugin\Grcmanager\NotificationTargetEvidence;
 use GlpiPlugin\Grcmanager\NotificationTargetIncidentAccessWatch;
 use GlpiPlugin\Grcmanager\NotificationTargetRiskIndicator;
+use GlpiPlugin\Grcmanager\NotificationTargetScanFolder;
 use GlpiPlugin\Grcmanager\NotificationTargetSoaVersion;
 use GlpiPlugin\Grcmanager\NotificationTargetTraining;
 use GlpiPlugin\Grcmanager\NotificationTargetVulnerabilityDigest;
@@ -67,6 +74,7 @@ use GlpiPlugin\Grcmanager\NotificationTargetRisk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTargetAlert;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
+use GlpiPlugin\Grcmanager\ScanFolder;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use GlpiPlugin\Grcmanager\SupplierRisk;
 use GlpiPlugin\Grcmanager\NotificationTargetReportedRisk;
@@ -487,6 +495,13 @@ final class NotificationTemplateDefaults
                     . 'configuration de GRC Manager (vulnérabilités exploitées, probablement exploitées, '
                     . 'critiques et élevées du parc).',
             ],
+            // Issue #2017 : dossier surveillé des rapports de tests d'intrusion illisible, ou rapport refusé.
+            'scanfolder_failure' => [
+                // Nom repris du code (événement de NotificationTargetScanFolder).
+                ScanFolder::class, ScanFolder::EVENT, 'Security test reports not read', '',
+                [NotificationTargetScanFolder::TARGET_CISO_GROUP],
+                'Rapports de tests de sécurité non lus', '',
+            ],
             'policy_review' => [
                 Policy::class, 'policy_review_due', 'Security policy review due',
                 $sentByTask . 'a security policy reaches or passes its next review date.', $owner,
@@ -610,6 +625,21 @@ final class NotificationTemplateDefaults
                 ],
                 'Dossier de preuves planifié non généré', '',
             ],
+            // Issue #2021 : dossier de preuves planifié prêt. Inactive au départ.
+            'evidence_pack_ready' => [
+                EvidencePackRun::class, EvidencePackRun::EVENT_READY, 'Scheduled evidence pack ready', '',
+                [
+                    NotificationTargetEvidencePackRun::TARGET_RESPONSIBLE,
+                    NotificationTargetEvidencePackRun::TARGET_SCHEDULE_AUTHOR,
+                ],
+                'Dossier de preuves planifié prêt', '', '', '', false,
+            ],
+            // Issue #2021 : renouvellement proposé par la source surveillée d'une preuve. Inactive au départ.
+            'evidence_renewal_proposed' => [
+                Evidence::class, Evidence::RENEWAL_EVENT, 'Evidence renewal proposed', '',
+                [NotificationTargetEvidence::TARGET_RESPONSIBLE],
+                'Renouvellement de preuve proposé', '', '', '', false,
+            ],
             // Issue #2013 : rapport d'audit remis à la direction. Inactive, et direction vide au départ.
             'audit_report_delivered' => [
                 Audit::class, AuditManagement::EVENT, 'Audit report delivered to management', '',
@@ -696,6 +726,44 @@ final class NotificationTemplateDefaults
                 ServiceStatus::class, ServiceStatusSubscription::EVENT, 'Change of state of a service', '',
                 [NotificationTargetServiceStatus::TARGET_SUBSCRIBERS],
                 'Changement d\'état d\'un service', '',
+            ],
+            // Issue #2026 : plans de continuité, demandes de droits et violations de données. Inactives au
+            // départ ; noms repris du code (événements des classes NotificationTarget*).
+            'continuityplan_approval_request' => [
+                ContinuityPlan::class, ContinuityPlanVersion::REQUEST_EVENT, 'Continuity plan approval requested', '',
+                [NotificationTargetContinuityPlan::TARGET_APPROVERS],
+                'Approbation d\'un plan de continuité demandée', '', '', '', false,
+            ],
+            'continuityplan_approval_decision' => [
+                ContinuityPlan::class, ContinuityPlanVersion::DECISION_EVENT, 'Continuity plan approval decision', '',
+                [NotificationTargetContinuityPlan::TARGET_REQUESTER, NotificationTargetContinuityPlan::TARGET_OWNER],
+                'Décision sur un plan de continuité', '', '', '', false,
+            ],
+            'continuityplan_review' => [
+                ContinuityPlan::class, ContinuityPlanReminder::EVENT, 'Continuity plan to review', '',
+                [NotificationTargetContinuityPlan::TARGET_OWNER, NotificationTargetContinuityPlan::TARGET_CISO_GROUP],
+                'Plan de continuité à revoir', '', '', '', false,
+            ],
+            'datasubjectrequest_new' => [
+                DataSubjectRequest::class, DataSubjectRequest::NEW_EVENT, 'New data subject request', '',
+                PrivacyCaseNotificationTarget::DEFAULT_TARGETS,
+                'Nouvelle demande de droits', '', '', '', false,
+            ],
+            'datasubjectrequest_deadline' => [
+                DataSubjectRequest::class, DataSubjectRequest::DEADLINE_EVENT,
+                'Data subject request: deadline close or passed', '',
+                PrivacyCaseNotificationTarget::DEFAULT_TARGETS,
+                'Demande de droits : échéance proche ou dépassée', '', '', '', false,
+            ],
+            'databreach_new' => [
+                DataBreach::class, DataBreach::NEW_EVENT, 'New data breach recorded', '',
+                PrivacyCaseNotificationTarget::DEFAULT_TARGETS,
+                'Nouvelle violation de données inscrite', '', '', '', false,
+            ],
+            'databreach_deadline' => [
+                DataBreach::class, DataBreach::DEADLINE_EVENT, 'Data breach: 72 h deadline close or passed', '',
+                PrivacyCaseNotificationTarget::DEFAULT_TARGETS,
+                'Violation de données : délai de 72 h proche ou dépassé', '', '', '', false,
             ],
             // Issue #1897 : alerte de crise, adressée à une personne à la fois.
             'crisis_alert' => [
@@ -802,6 +870,29 @@ final class NotificationTemplateDefaults
                     . $line('Start of the period', '##evidencepack.period##') . "\n\n"
                     . "##evidencepack.advice##\n\n"
                     . $line('Open the evidence packs', '##evidencepack.url##'));
+
+            case 'evidence_pack_ready':
+                // Textes repris du code (balises et conseil de NotificationTargetEvidencePackRun).
+                $title = $head('##evidencepack.action##', '##evidencepack.perimeter##');
+
+                return self::plain($title, $title . "\n\n"
+                    . "##evidencepack.advice##\n\n"
+                    . $line('Responsible person', '##evidencepack.responsible##') . "\n"
+                    . $line('Start of the period', '##evidencepack.period##') . "\n\n"
+                    . $line('Open the evidence packs', '##evidencepack.url##'));
+
+            case 'evidence_renewal_proposed':
+                // Textes repris du code (balises et conseil de NotificationTargetEvidence).
+                $title = $head('##evidence.action##', '##evidence.document##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('Item', '##evidence.item##') . "\n"
+                    . $line('New file', '##evidence.file##') . "\n"
+                    . $line('Date of the file', '##evidence.filedate##') . "\n"
+                    . $line('Valid until', '##evidence.validuntil##') . "\n"
+                    . $line('Proposed validity date', '##evidence.proposeduntil##') . "\n\n"
+                    . "##evidence.advice##\n\n"
+                    . $line('View the item', '##evidence.url##'));
 
             case 'audit_report_delivered':
                 // Textes repris du code (balises de NotificationTargetAudit).
@@ -1175,6 +1266,16 @@ final class NotificationTemplateDefaults
                     'content_html' => $html,
                 ]);
 
+            case 'scanfolder_failure':
+                // Textes repris du code (balises et conseil de NotificationTargetScanFolder).
+                $title = $head('##scanfolder.action##', '##scanfolder.name##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('Entity', '##scanfolder.entity##') . "\n\n"
+                    . "##scanfolder.problems##\n\n"
+                    . "##scanfolder.advice##\n\n"
+                    . $line('View the automatic readings', '##scanfolder.url##'));
+
             case 'policy_review':
                 $title = $head('##policy.action##', '##policy.title##');
 
@@ -1234,6 +1335,55 @@ final class NotificationTemplateDefaults
                         NotificationHtml::link('##policyapproval.url##', $link),
                     ]),
                 ];
+
+            case 'datasubjectrequest_new':
+            case 'datasubjectrequest_deadline':
+                $title = $head('##datasubjectrequest.action##', '##datasubjectrequest.id##');
+
+                return self::simple($title, $title, [
+                    $line('Right exercised', '##datasubjectrequest.type##'),
+                    $line('Date of receipt', '##datasubjectrequest.received##'),
+                    $line('Deadline', '##datasubjectrequest.deadline##'),
+                    $line('State of the deadline', '##datasubjectrequest.state##'),
+                ], [], '##datasubjectrequest.url##', $t('Open the record in GLPI'), $head);
+
+            case 'databreach_new':
+            case 'databreach_deadline':
+                $title = $head('##databreach.action##', '##databreach.id##');
+
+                return self::simple($title, $title, [
+                    $line('Became known on', '##databreach.known##'),
+                    $line('Deadline', '##databreach.deadline##'),
+                    $line('State of the deadline', '##databreach.state##'),
+                ], [], '##databreach.url##', $t('Open the record in GLPI'), $head);
+
+            case 'continuityplan_approval_request':
+                $title = $head('##continuityplan.action##', '##continuityplan.name## ##continuityplan.version##');
+
+                return self::simple($title, $title, [
+                    $line('Requester', '##continuityplan.requester##'),
+                    $line('Request date', '##continuityplan.date##'),
+                    $line('Comment', '##continuityplan.comment##'),
+                ], [], '##continuityplan.approvalurl##', $t('Read the frozen version and answer'), $head);
+
+            case 'continuityplan_approval_decision':
+                $title = $head('##continuityplan.name## ##continuityplan.version##', '##continuityplan.decision##');
+
+                return self::simple($head('##continuityplan.action##', $title), $title, [
+                    $line('Decision', '##continuityplan.decision##'),
+                    $line('Comments of the approvers', '##continuityplan.comments##'),
+                ], [], '##continuityplan.url##', $t('Open the continuity plan'), $head);
+
+            case 'continuityplan_review':
+                $title = $head('##continuityplan.action##', '##continuityplan.name##');
+
+                return self::simple($title, $title, [
+                    $line('Review date', '##continuityplan.reviewdate##'),
+                    $line('Deadline', '##continuityplan.reviewstate##'),
+                    $line('Owner of the plan', '##continuityplan.owner##'),
+                ], [
+                    '##continuityplan.advice##',
+                ], '##continuityplan.url##', $t('Open the continuity plan'), $head);
 
             case 'policy_approval_decision':
                 $title = $head('##policyapproval.title## ##policyapproval.version##', '##policyapproval.decision##');

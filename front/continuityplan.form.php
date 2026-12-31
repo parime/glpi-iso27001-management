@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager\ContinuityPlan;
+use GlpiPlugin\Grcmanager\ContinuityPlanDependency;
 use GlpiPlugin\Grcmanager\ContinuityPlanTesting;
 use GlpiPlugin\Grcmanager\ContinuityPlanVersion;
 use GlpiPlugin\Grcmanager\Menu;
@@ -85,6 +86,20 @@ if (isset($_POST['add'])) {
             ERROR
         );
     }
+    Html::back();
+} elseif (isset($_POST['add_dependencies'])) {
+    // Issue #2026 : dépendances choisies parmi les propositions de la cartographie du SI.
+    $item->check($planId, UPDATE);
+    $keys = array_values(array_filter((array) ($_POST['dependencies'] ?? []), 'is_string'));
+    ContinuityPlanDependency::add($item, $keys);
+    Html::back();
+} elseif (isset($_POST['remove_dependency'])) {
+    $item->check($planId, UPDATE);
+    ContinuityPlanDependency::remove($item, (int) $_POST['remove_dependency']);
+    Html::back();
+} elseif (isset($_POST['order_dependencies'])) {
+    $item->check($planId, UPDATE);
+    ContinuityPlanDependency::reorder($item, (array) ($_POST['orders'] ?? []));
     Html::back();
 } elseif (isset($_POST['add_test'])) {
     $item->check($planId, UPDATE);

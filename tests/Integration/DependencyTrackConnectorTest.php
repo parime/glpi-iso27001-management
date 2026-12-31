@@ -179,6 +179,45 @@ final class DependencyTrackConnectorTest extends GrcmanagerIntegrationTestCase
         self::assertNull(DependencyTrackFeature::controlEvidence('A.5.1'));
     }
 
+    public function testSevereFindingsFeedTheRiskIndicatorAndTheDashboardCard(): void
+    {
+        $source = DependencyTrackFeature::riskIndicatorSources()['dependencytrack_severe'];
+        $measure = static fn (array $perimeter): ?float => ($source['compute'])($perimeter);
+        self::assertSame([], DependencyTrackFeature::dashboardCards(), 'aucun projet lu : pas de carte');
+        self::assertNull($measure([0]));
+
+        DependencyTrack::synchronize($this->client());
+        self::assertNull($measure([0]), 'aucun projet rattaché : non mesurable, pas zéro');
+        self::assertSame(0, DependencyTrack::severeFindingsCard()['number']);
+        $appliance = $this->appliance('portail-demo');
+        DependencyTrack::link($this->projectId(MockDependencyTrack::PORTAIL), (int) $appliance->getID());
+
+        $expected = DependencyTrackFeature::controlEvidence('A.8.28')['critical'] ?? 0;
+        self::assertGreaterThan(0, $expected);
+        self::assertLessThan(7, $expected, 'les constats moyens ou faibles ne comptent pas');
+        self::assertSame((float) $expected, $measure([0]));
+        self::assertNull($measure([]));
+        self::assertNull($measure([999999]), 'application hors du périmètre');
+        self::assertArrayHasKey('grcmanager_dependencytrack_severe', DependencyTrackFeature::dashboardCards());
+        $card = DependencyTrack::severeFindingsCard();
+        self::assertSame($expected, $card['number']);
+        self::assertStringContainsString('#grc-dependency-track', $card['url']);
+
+        // Sans le droit : la carte d'un tableau de bord partagé ne montre rien.
+        $saved = $_SESSION['glpiactiveprofile'][SectionRights::ASSET];
+        try {
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = 0;
+            $hidden = DependencyTrack::severeFindingsCard();
+            self::assertSame(0, $hidden['number']);
+            self::assertSame('', $hidden['url']);
+        } finally {
+            $_SESSION['glpiactiveprofile'][SectionRights::ASSET] = $saved;
+        }
+
+        self::assertTrue($appliance->delete(['id' => $appliance->getID()]));
+        self::assertNull($measure([0]), 'application à la corbeille');
+    }
+
     public function testTicketIsCreatedOnlyOnRequestAndOnlyOnce(): void
     {
         DependencyTrack::synchronize($this->client());

@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.126.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.127.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -754,8 +754,11 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\ComplianceEvent::class,
             \GlpiPlugin\Grcmanager\ComplianceObligation::class,
             \GlpiPlugin\Grcmanager\ContextItem::class,
+            \GlpiPlugin\Grcmanager\ContinuityPlan::class,
             \GlpiPlugin\Grcmanager\Control::class,
             \GlpiPlugin\Grcmanager\CrisisAlert::class,
+            \GlpiPlugin\Grcmanager\DataBreach::class,
+            \GlpiPlugin\Grcmanager\DataSubjectRequest::class,
             \GlpiPlugin\Grcmanager\DoraTlpt::class,
             \GlpiPlugin\Grcmanager\Evidence::class,
             \GlpiPlugin\Grcmanager\EvidencePackRun::class,
@@ -782,6 +785,8 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\VulnerabilityDigest::class,
             \GlpiPlugin\Grcmanager\Waiver::class,
             \GlpiPlugin\Grcmanager\WhistleblowReport::class,
+            // Issue #2017 : rapports de tests de sécurité non lus dans un dossier surveillé.
+            \GlpiPlugin\Grcmanager\ScanFolder::class,
         ] as $notifiedItemtype
     ) {
         Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);

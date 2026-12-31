@@ -46,7 +46,10 @@
             <input type="checkbox" class="form-check-input" name="auto_operational" value="1" {{ service_status_settings.auto ? 'checked' }} {{ can_edit_config ? '' : 'disabled' }}>
             <span class="form-check-label">{{ __('Set a service back to operational when its linked problem is solved', 'grcmanager') }}</span>
           </label>
-          <div class="form-hint">{{ __('Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, empties its message and warns its subscribers. The history shows it as automatic.', 'grcmanager') }}</div>
+          <div class="form-hint">{{ __('Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, shows the message below and warns its subscribers. Linking a problem that is already solved does the same. The history shows it as automatic.', 'grcmanager') }}</div>
+          <label class="form-label mt-3" for="grc-service-back-message">{{ __('Message when a service is back to operational', 'grcmanager') }}</label>
+          <input type="text" class="form-control" id="grc-service-back-message" name="back_message" maxlength="{{ service_status_settings.message_max }}" value="{{ service_status_settings.back_message }}" {{ can_edit_config ? '' : 'disabled' }}>
+          <div class="form-hint">{{ __('Replaces the message of the outage, on the page and in the e-mail to the subscribers. Leave it empty for no message.', 'grcmanager') }}</div>
         </div>
         <div class="col-md-8">
           <label class="form-label" for="dropdown_processes__862">{{ __('Services shown', 'grcmanager') }}</label>

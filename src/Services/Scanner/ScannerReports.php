@@ -182,6 +182,9 @@ final class ScannerReports
         if (self::refusedDoctype($head)) {
             return ['error' => self::ERROR_DOCTYPE] + $empty;
         }
+        if (self::hiddenProlog($head)) {
+            return ['error' => self::ERROR_INVALID] + $empty;
+        }
         foreach (self::parsers() as $parser) {
             if ($parser::accepts($head)) {
                 return ['scanner' => $parser::scanner()] + $parser::parseFile($path);
@@ -212,6 +215,33 @@ final class ScannerReports
         }
 
         return stripos($rest, '<!DOCTYPE') !== false;
+    }
+
+    /**
+     * Issue #2017 : vrai si l'élément principal d'un XML n'est pas visible dans le début du fichier : une
+     * DTD pourrait alors suivre sans avoir été contrôlée (long commentaire, autre codage). Passe les
+     * instructions, les commentaires et la DTD déjà admise par refusedDoctype(). Faux pour un autre format.
+     */
+    public static function hiddenProlog(string $head): bool
+    {
+        $rest = ltrim(str_starts_with($head, "\xEF\xBB\xBF") ? substr($head, 3) : $head);
+        if (!str_starts_with($rest, '<')) {
+            return false;
+        }
+        foreach ([self::ALLOWED_DOCTYPE, self::NMAP_DOCTYPE, self::BURP_DOCTYPE] as $doctype) {
+            $rest = (string) preg_replace($doctype, '', $rest, 1);
+        }
+        $rest = ltrim($rest);
+        while (str_starts_with($rest, '<?') || str_starts_with($rest, '<!--')) {
+            $close = str_starts_with($rest, '<?') ? '?>' : '-->';
+            $end = strpos($rest, $close, 2);
+            if ($end === false) {
+                return true;
+            }
+            $rest = ltrim(substr($rest, $end + strlen($close)));
+        }
+
+        return preg_match('/^<[A-Za-z_]/', $rest) !== 1;
     }
 
     /**

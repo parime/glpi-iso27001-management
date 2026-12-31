@@ -34,14 +34,14 @@
                      <div class="small"><a href="{{ doc.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Renewal ticket #%d', 'grcmanager')|format(doc.tickets_id) }}</a></div>
                   {% endif %}
                </td>
-               <td><span class="badge {{ doc.status_class }}">{{ doc.status_label }}</span></td>
+               <td><span class="badge text-wrap text-start {{ doc.status_class }}">{{ doc.status_label }}</span></td>
                {% if can_edit %}
                   <td><input type="date" class="form-control form-control-sm" name="valid_until" form="{{ form_id }}" value="{{ doc.valid_until }}" aria-label="{{ __('Valid until', 'grcmanager') }} - {{ doc.name }}"></td>
                   <td>
                      <div class="d-flex flex-wrap gap-1 align-items-center">
                         <span class="small text-muted">{{ __('Interval', 'grcmanager') }}</span>
                         <input type="number" class="form-control form-control-sm" style="width: 5em" min="1" max="{{ max_count }}" name="period_count" form="{{ form_id }}" value="{{ doc.rhythm.count }}" aria-label="{{ __('Interval', 'grcmanager') }} - {{ doc.name }}">
-                        <select class="form-select form-select-sm w-auto" name="period_unit" form="{{ form_id }}" aria-label="{{ __('Recurring renewal', 'grcmanager') }} - {{ doc.name }}">
+                        <select class="form-select form-select-sm" style="min-width: 10em" name="period_unit" form="{{ form_id }}" aria-label="{{ __('Recurring renewal', 'grcmanager') }} - {{ doc.name }}">
                            {% for value, label in units %}
                               <option value="{{ value }}"{% if value == doc.rhythm.unit %} selected{% endif %}>{{ label }}</option>
                            {% endfor %}

@@ -53,9 +53,6 @@ final class EvidenceSourceRules
     public const DEFAULT_MAX_MB = 50;
     public const MAX_MAX_MB = 1024;
 
-    /** Entrées lues au plus dans un dossier ou une bibliothèque. */
-    public const MAX_ENTRIES = 1000;
-
     /** Bibliothèques SharePoint autorisées au plus. */
     public const MAX_LIBRARIES = 50;
 
@@ -336,5 +333,27 @@ final class EvidenceSourceRules
 
         return $root . ($path === '' ? '' : ':/' . $path . ':') . '/children'
             . '?$select=id,name,size,lastModifiedDateTime,file,folder&$top=200';
+    }
+
+    /**
+     * Requête Graph d'un fichier d'un dossier : GET /drives/{id}/root:/{chemin}
+     * (https://learn.microsoft.com/en-us/graph/api/driveitem-get?view=graph-rest-1.0), avec son adresse de
+     * téléchargement et la facette « malware »
+     * (https://learn.microsoft.com/en-us/graph/api/resources/driveitem?view=graph-rest-1.0).
+     */
+    public static function fileRequest(string $driveId, string $folder, string $name): ?string
+    {
+        if ($name === '' || preg_match('#[/\\\\\x00-\x1F]#', $name) === 1) {
+            return null;
+        }
+        $children = self::childrenRequest($driveId, $folder);
+        $folder = self::normalizeLibraryFolder($folder);
+        if ($children === null || $folder === null) {
+            return null;
+        }
+        $path = array_map('rawurlencode', array_merge($folder === '' ? [] : explode('/', $folder), [$name]));
+
+        return 'drives/' . $driveId . '/root:/' . implode('/', $path)
+            . '?$select=id,name,size,lastModifiedDateTime,file,malware,@microsoft.graph.downloadUrl';
     }
 }

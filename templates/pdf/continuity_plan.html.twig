@@ -67,6 +67,24 @@
   <p><strong>{{ __('Suppliers', 'grcmanager') }} :</strong> {{ plan.suppliers|join(', ') }}</p>
 {% endif %}
 
+{# Issue #2026 : absent d'une version figée avant cette fonction. #}
+{% if plan.dependency_items|default([]) is not empty %}
+  <h2>{{ __('Dependencies to restore, in order', 'grcmanager') }}</h2>
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr><th>{{ __('Order', 'grcmanager') }}</th><th>{{ _n('Item', 'Items', 1) }}</th><th>{{ __('Type') }}</th><th>{{ __('Layer', 'grcmanager') }}</th></tr>
+    </thead>
+    <tbody>
+      {% for row in plan.dependency_items %}
+        <tr><td>{{ row.order }}</td><td>{{ row.name }}</td><td>{{ row.type }}</td><td>{{ row.layer }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% if plan.dependency_hidden|default(0) > 0 %}
+  <p>{{ _n('%d dependency is not named: the person who submitted or printed this plan cannot read it.', '%d dependencies are not named: the person who submitted or printed this plan cannot read them.', plan.dependency_hidden, 'grcmanager')|format(plan.dependency_hidden) }}</p>
+{% endif %}
+
 <h2>{{ __('Content of the plan', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-table">
   <tbody>
@@ -81,7 +99,8 @@
   {% include '@grcmanager/pdf/_official_contacts_table.html.twig' with {'contacts': contacts, 'perimeter': perimeter} only %}
 {% endif %}
 
-<h2>{{ _n('Plan test', 'Plan tests', 2, 'grcmanager') }}</h2>
+{% if not content_only|default(false) %}
+<h2 class="plan-tests">{{ _n('Plan test', 'Plan tests', 2, 'grcmanager') }}</h2>
 {% if tests is empty %}
   <p>{{ __('No test recorded yet.', 'grcmanager') }}</p>
 {% else %}
@@ -97,7 +116,7 @@
   </table>
 {% endif %}
 
-<h2>{{ __('History of versions', 'grcmanager') }}</h2>
+<h2 class="plan-history">{{ __('History of versions', 'grcmanager') }}</h2>
 {% if history is empty %}
   <p>{{ __('No version submitted yet.', 'grcmanager') }}</p>
 {% else %}
@@ -116,4 +135,5 @@
       {% endfor %}
     </tbody>
   </table>
+{% endif %}
 {% endif %}

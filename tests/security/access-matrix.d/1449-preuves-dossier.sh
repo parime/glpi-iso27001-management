@@ -17,10 +17,15 @@ if [ "$ROLE" = reader ]; then
     "$(src_post "$(id policy_A)" "$(id document_A)" "save_source=1&source_type=folder&folder=preuves")"
   expect "front/evidencesource.form.php : accepter un renouvellement en lecture seule" 403 \
     "$(src_post "$(id policy_A)" "$(id document_A)" "accept_renewal=1")"
+  # Issue #2021 : import du fichier propose, memes controles.
+  expect "front/evidencesource.form.php : importer un fichier en lecture seule" 403 \
+    "$(src_post "$(id policy_A)" "$(id document_A)" "import_renewal=1")"
 fi
 if [ "$ROLE" = limited ]; then
   expect "front/evidencesource.form.php : preuve de l'entite B" 403 \
     "$(src_post "$(id policy_B)" "$(id document_B)" "save_source=1&source_type=folder&folder=preuves")"
+  expect "front/evidencesource.form.php : importer un fichier de l'entite B" 403 \
+    "$(src_post "$(id policy_B)" "$(id document_B)" "import_renewal=1")"
 fi
 if [ "$ROLE" = limited ] || [ "$ROLE" = admin ]; then
   expect "front/evidencesource.form.php : en GET" 400 "$(code "$P/evidencesource.form.php")"

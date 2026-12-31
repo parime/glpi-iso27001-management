@@ -56,6 +56,37 @@ final class XmlReport
     }
 
     /**
+     * Issue #2017 : vrai si le fichier n'est pas un document XML entier (copie interrompue). Lu en flux,
+     * avec les mêmes refus que les lecteurs ; un rapport lu en partie ne doit pas passer pour complet.
+     */
+    public static function isBroken(string $path): bool
+    {
+        $reader = new XMLReader();
+        $previous = libxml_use_internal_errors(true);
+        libxml_clear_errors();
+        try {
+            if (!@$reader->open($path, null, LIBXML_NONET | LIBXML_COMPACT)) {
+                return true;
+            }
+            self::secure($reader);
+            while (@$reader->read()) {
+                continue;
+            }
+            $reader->close();
+            foreach (libxml_get_errors() as $error) {
+                if ($error->level === LIBXML_ERR_FATAL) {
+                    return true;
+                }
+            }
+        } finally {
+            libxml_clear_errors();
+            libxml_use_internal_errors($previous);
+        }
+
+        return false;
+    }
+
+    /**
      * Lit un contenu XML en mémoire (tests), avec les mêmes refus que le fichier.
      *
      * @param callable(XMLReader): array<string, mixed> $read

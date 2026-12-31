@@ -1,0 +1,2 @@
+# Issue #2026 : page personnelle de l'approbateur d'un plan de continuité.
+crawl orphan front/continuityplanapproval.php : page personnelle de l'approbateur, atteinte par Mon espace et la notification quand une version d'un plan de continuité l'attend ; l'administrateur du parcours n'en a aucune

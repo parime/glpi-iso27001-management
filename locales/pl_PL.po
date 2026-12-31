@@ -89525,3 +89525,701 @@ msgstr "Nie udało się zarchiwizować raportu."
 
 msgid "View the waiver"
 msgstr "Zobacz odstępstwo"
+
+msgid ""
+"A test that you cannot view is already set: it is kept if you choose none."
+msgstr ""
+"Ustawiono już test, którego nie możesz wyświetlić: zostanie zachowany, jeśli "
+"nie wybierzesz żadnego."
+
+msgid "Add a watched folder"
+msgstr "Dodaj obserwowany folder"
+
+msgid "After reading"
+msgstr "Po odczycie"
+
+#, php-format
+msgid "Allowed: %s and their sub-folders. The folder must already exist."
+msgstr "Dozwolone: %s i ich podfoldery. Folder musi już istnieć."
+
+msgid "Being read"
+msgstr "Trwa odczyt"
+
+msgid ""
+"Each problem is reported once. The other reports of the folder are read "
+"normally, and no file is deleted."
+msgstr ""
+"Każdy problem jest zgłaszany tylko raz. Pozostałe raporty z folderu są "
+"odczytywane normalnie i żaden plik nie jest usuwany."
+
+msgid "Entity of the findings"
+msgstr "Jednostka ustaleń"
+
+msgid ""
+"Events of the \"Penetration test\" type of the compliance calendar. Every "
+"report of the folder is attached to it."
+msgstr ""
+"Wydarzenia typu \"Test penetracyjny\" z kalendarza zgodności. Każdy raport z "
+"folderu jest z nim powiązany."
+
+msgid "File moved"
+msgstr "Plik przeniesiony"
+
+msgid "File refused"
+msgstr "Plik odrzucony"
+
+msgid ""
+"Folder no longer watched. Its files and the findings already imported are "
+"kept."
+msgstr ""
+"Folder nie jest już obserwowany. Jego pliki i zaimportowane ustalenia "
+"zostają zachowane."
+
+msgid "Folder on the server"
+msgstr "Folder na serwerze"
+
+msgid ""
+"GLPI could not save the findings: see the GLPI log, then drop the file again."
+msgstr ""
+"GLPI nie mogło zapisać ustaleń: sprawdź dziennik GLPI, a następnie umieść "
+"plik ponownie."
+
+msgid ""
+"GLPI may not open this file: check its access rights, then drop it again."
+msgstr ""
+"GLPI nie może otworzyć tego pliku: sprawdź prawa dostępu, a następnie umieść "
+"go ponownie."
+
+msgid ""
+"GLPI may not read this folder: give read access to the account that runs the "
+"automatic actions."
+msgstr ""
+"GLPI nie może odczytać tego folderu: nadaj prawo odczytu kontu, które "
+"uruchamia akcje automatyczne."
+
+msgid ""
+"GLPI never deletes a file. A report already imported is not read again. To "
+"move the files, GLPI needs write access to the folder."
+msgstr ""
+"GLPI nigdy nie usuwa pliku. Zaimportowany raport nie jest odczytywany "
+"ponownie. Aby przenosić pliki, GLPI potrzebuje prawa zapisu w folderze."
+
+#, php-format
+msgid ""
+"GLPI reads the ZAP, Nuclei, Nmap and Burp Suite reports dropped in a folder "
+"of the server, with the same checks as an import by hand. Files read: %1$s, "
+"%2$d MB at most, once they have not changed for %3$d minutes. Sub-folders "
+"and symbolic links are ignored."
+msgstr ""
+"GLPI odczytuje raporty ZAP, Nuclei, Nmap i Burp Suite umieszczone w folderze "
+"na serwerze, z tymi samymi kontrolami co przy imporcie ręcznym. Odczytywane "
+"pliki: %1$s, najwyżej %2$d MB, gdy nie zmieniły się od %3$d minut. "
+"Podfoldery i dowiązania symboliczne są pomijane."
+
+msgid "Imported"
+msgstr "Zaimportowano"
+
+msgid "Leave the file where it is"
+msgstr "Pozostaw plik na miejscu"
+
+msgid "Move it to the \"imported\" or \"rejected\" sub-folder"
+msgstr "Przenieś go do podfolderu \"imported\" lub \"rejected\""
+
+msgid ""
+"No folder is allowed on this server yet. The person who administers the "
+"server adds this line to config/local_define.php, with the folder of their "
+"choice:"
+msgstr ""
+"Na tym serwerze nie dozwolono jeszcze żadnego folderu. Osoba administrująca "
+"serwerem dodaje ten wiersz w config/local_define.php, z wybranym folderem:"
+
+msgid "No watched folder."
+msgstr "Brak obserwowanych folderów."
+
+msgid "No watched folder: reports are imported by hand."
+msgstr "Brak obserwowanych folderów: raporty są importowane ręcznie."
+
+msgid "Not read"
+msgstr "Nieodczytywany"
+
+#, php-format
+msgid "Not saved: %s"
+msgstr "Nie zapisano: %s"
+
+msgid "Not saved: choose a penetration test you can view."
+msgstr "Nie zapisano: wybierz test penetracyjny, który możesz wyświetlić."
+
+msgid "Not saved: give the folder a name."
+msgstr "Nie zapisano: podaj nazwę folderu."
+
+msgid "Not saved: this folder is already watched."
+msgstr "Nie zapisano: ten folder jest już obserwowany."
+
+#, php-format
+msgid "Other files: %d"
+msgstr "Inne pliki: %d"
+
+msgid "Penetration tests: watched folders"
+msgstr "Testy penetracyjne: obserwowane foldery"
+
+msgid "Problems found"
+msgstr "Znalezione problemy"
+
+msgid "Read automatically"
+msgstr "Odczytywany automatycznie"
+
+msgid "Read this folder every hour (automatic action \"scanfolder\")"
+msgstr "Odczytuj ten folder co godzinę (akcja automatyczna \"scanfolder\")"
+
+msgid ""
+"Reading this file stopped the task (too heavy for the server). It will not "
+"be tried again: export a smaller report."
+msgstr ""
+"Odczyt tego pliku przerwał zadanie (zbyt duży dla serwera). Nie zostanie "
+"powtórzony: wyeksportuj mniejszy raport."
+
+msgid "Reads the security test reports dropped in the watched folders"
+msgstr ""
+"Odczytuje raporty z testów bezpieczeństwa umieszczone w obserwowanych "
+"folderach"
+
+msgid "Reports attached"
+msgstr "Powiązane raporty"
+
+#, php-format
+msgid "Reports imported: %1$d, refused: %2$d, still being copied: %3$d."
+msgstr "Zaimportowane raporty: %1$d, odrzucone: %2$d, nadal kopiowane: %3$d."
+
+msgid "Reports read automatically"
+msgstr "Raporty odczytane automatycznie"
+
+msgid "Security test reports not read"
+msgstr "Nieodczytane raporty z testów bezpieczeństwa"
+
+msgid "Set the watched folders"
+msgstr "Ustaw obserwowane foldery"
+
+msgid "Stop watching this folder"
+msgstr "Przestań obserwować ten folder"
+
+msgid ""
+"Stop watching this folder and delete its reading log? The files and the "
+"findings are kept."
+msgstr ""
+"Przestać obserwować ten folder i usunąć jego dziennik odczytów? Pliki i "
+"ustalenia zostają zachowane."
+
+msgid ""
+"The file is incomplete: its copy or the scan stopped before the end. Drop it "
+"again."
+msgstr ""
+"Plik jest niekompletny: kopiowanie lub skanowanie zatrzymało się przed "
+"końcem. Umieść go ponownie."
+
+msgid ""
+"The folder must exist, without a symbolic link in its path, outside the web "
+"folder and the files folder of GLPI."
+msgstr ""
+"Folder musi istnieć, bez dowiązania symbolicznego w ścieżce, poza folderem "
+"WWW i folderem plików GLPI."
+
+msgid ""
+"This is not a ZAP, Nuclei, Nmap or Burp Suite report: import it by hand on "
+"this page."
+msgstr ""
+"To nie jest raport ZAP, Nuclei, Nmap ani Burp Suite: zaimportuj go ręcznie "
+"na tej stronie."
+
+msgid "View the automatic readings"
+msgstr "Zobacz odczyty automatyczne"
+
+msgid ""
+"Vulnerabilities reported by the \"vuln\" and \"vulners\" scripts are read "
+"too. Such a finding is not closed just because it is missing from a later "
+"scan, as Nmap does not say which scripts were run: add --script-args "
+"vulns.showall, or record a retest."
+msgstr ""
+"Odczytywane są też podatności zgłoszone przez skrypty \"vuln\" i "
+"\"vulners\". Takie ustalenie nie jest zamykane tylko dlatego, że brakuje go "
+"w późniejszym skanowaniu, ponieważ Nmap nie podaje, które skrypty "
+"uruchomiono: dodaj --script-args vulns.showall lub zapisz test ponowny."
+
+msgid "Watched folder of security test reports"
+msgid_plural "Watched folders of security test reports"
+msgstr[0] "Obserwowany folder raportów z testów bezpieczeństwa"
+msgstr[1] "Obserwowane foldery raportów z testów bezpieczeństwa"
+msgstr[2] "Obserwowanych folderów raportów z testów bezpieczeństwa"
+
+#, php-format
+msgid "more than %d files in this folder: choose another one or empty it."
+msgstr "więcej niż %d plików w tym folderze: wybierz inny lub opróżnij go."
+
+msgid "this folder does not exist on the server, or GLPI may not open it."
+msgstr "ten folder nie istnieje na serwerze lub GLPI nie może go otworzyć."
+
+msgid "this folder is already being read."
+msgstr "ten folder jest już odczytywany."
+
+msgid ""
+"this folder is not under a folder allowed on the server, or it belongs to "
+"GLPI."
+msgstr ""
+"ten folder nie znajduje się w folderze dozwolonym na serwerze lub należy do "
+"GLPI."
+
+msgid ""
+"this path goes through a symbolic link: give the real path of the folder."
+msgstr ""
+"ta ścieżka prowadzi przez dowiązanie symboliczne: podaj rzeczywistą ścieżkę "
+"folderu."
+
+msgid "%d scheduled perimeter"
+msgid_plural "%d scheduled perimeters"
+msgstr[0] "%d zaplanowany zakres"
+msgstr[1] "%d zaplanowane zakresy"
+msgstr[2] "%d zaplanowanych zakresów"
+
+msgid ""
+"An evidence can follow a folder of the server or a SharePoint library. When "
+"a newer file is dropped there, GRC proposes to renew its validity date in "
+"the \"Evidence validities\" tab of the item; the date only changes when "
+"someone accepts it, and the decision is kept in the audit log. Nothing is "
+"written in the folder or in SharePoint. Checking only reads the name, size "
+"and date of the files; a file is copied into GLPI only when someone clicks "
+"\"Import the file and renew\"."
+msgstr ""
+"Dowód może śledzić folder serwera lub bibliotekę SharePoint. Gdy pojawi się "
+"tam nowszy plik, GRC proponuje odnowienie daty ważności na karcie „Ważność "
+"dowodów” elementu; data zmienia się dopiero po akceptacji, a decyzja jest "
+"zapisywana w dzienniku audytu. Nic nie jest zapisywane w folderze ani w "
+"SharePoint. Sprawdzanie odczytuje tylko nazwę, rozmiar i datę plików; plik "
+"jest kopiowany do GLPI tylko wtedy, gdy ktoś kliknie „Importuj plik i odnów”."
+
+msgid ""
+"Copies the new file into the GLPI documents, attaches it to this item, then "
+"renews the validity."
+msgstr ""
+"Kopiuje nowy plik do dokumentów GLPI, dołącza go do tego elementu, a "
+"następnie odnawia ważność."
+
+msgid "Date of the file"
+msgstr "Data pliku"
+
+msgid "Each perimeter has its own frequency and responsible person."
+msgstr "Każdy zakres ma własną częstotliwość i osobę odpowiedzialną."
+
+msgid "Evidence renewal proposed"
+msgstr "Zaproponowano odnowienie dowodu"
+
+msgid "File imported and attached to the item. Validity renewed until %s."
+msgstr "Plik zaimportowany i dołączony do elementu. Ważność odnowiona do %s."
+
+msgid "Import the file and renew"
+msgstr "Importuj plik i odnów"
+
+msgid "Last generation failed"
+msgstr "Ostatnie generowanie nie powiodło się"
+
+msgid "Last imported file:"
+msgstr "Ostatnio zaimportowany plik:"
+
+msgid "Microsoft reports that this file contains malware: it was not imported."
+msgstr ""
+"Microsoft zgłasza, że ten plik zawiera złośliwe oprogramowanie: nie został "
+"zaimportowany."
+
+msgid "New file"
+msgstr "Nowy plik"
+
+msgid ""
+"Open the item, then the \"Evidence validities\" tab: import the file, renew "
+"the validity or ignore the file. Nothing changes until you choose."
+msgstr ""
+"Otwórz element, a następnie kartę „Ważność dowodów”: zaimportuj plik, odnów "
+"ważność lub zignoruj plik. Nic się nie zmieni, dopóki nie wybierzesz."
+
+msgid "Perimeter removed from the scheduled generation. Its packs are kept."
+msgstr ""
+"Zakres usunięty z zaplanowanego generowania. Jego pakiety zostają zachowane."
+
+msgid "Proposed validity date"
+msgstr "Proponowana data ważności"
+
+msgid "Remove this perimeter"
+msgstr "Usuń ten zakres"
+
+msgid "Schedule a perimeter"
+msgstr "Zaplanuj zakres"
+
+msgid "Schedule another perimeter"
+msgstr "Zaplanuj kolejny zakres"
+
+msgid "Scheduled evidence pack ready"
+msgstr "Zaplanowany pakiet dowodów gotowy"
+
+msgid ""
+"Stop the scheduled generation for this perimeter? The packs already "
+"generated are kept."
+msgstr ""
+"Zatrzymać zaplanowane generowanie dla tego zakresu? Wygenerowane już pakiety "
+"zostają zachowane."
+
+msgid ""
+"The evidence pack is ready. It is not attached to this message: download it "
+"from GLPI, with your own rights."
+msgstr ""
+"Pakiet dowodów jest gotowy. Nie jest dołączony do tej wiadomości: pobierz go "
+"z GLPI, z własnymi uprawnieniami."
+
+msgid ""
+"The file exceeds the maximum size of the watched sources or of the GLPI "
+"documents: it was not imported."
+msgstr ""
+"Plik przekracza maksymalny rozmiar monitorowanych źródeł lub dokumentów "
+"GLPI: nie został zaimportowany."
+
+msgid ""
+"The pack stays in GLPI and is never attached to a message. If it cannot be "
+"generated, the responsible person and the person who set up the schedule are "
+"notified. To be notified when it is ready too, enable the \"Scheduled "
+"evidence pack ready\" notification in Setup > Notifications."
+msgstr ""
+"Pakiet pozostaje w GLPI i nigdy nie jest dołączany do wiadomości. Jeśli nie "
+"można go wygenerować, powiadamiana jest osoba odpowiedzialna oraz osoba, "
+"która ustawiła harmonogram. Aby otrzymywać powiadomienie także o gotowości, "
+"włącz powiadomienie „Zaplanowany pakiet dowodów gotowy” w Konfiguracja > "
+"Powiadomienia."
+
+msgid ""
+"The proposed file has changed or is no longer in the watched source. Click "
+"\"Check now\", then try again."
+msgstr ""
+"Proponowany plik zmienił się lub nie ma go już w monitorowanym źródle. "
+"Kliknij „Sprawdź teraz”, a następnie spróbuj jeszcze raz."
+
+msgid ""
+"This folder has too many files to be read to the end, the newest one could "
+"be missed. Choose a sub-folder with fewer files."
+msgstr ""
+"Ten folder zawiera zbyt wiele plików, aby odczytać go do końca, najnowszy "
+"mógłby zostać pominięty. Wybierz podfolder z mniejszą liczbą plików."
+
+msgid ""
+"This perimeter already has a scheduled generation: change the existing one."
+msgstr "Ten zakres ma już zaplanowane generowanie: zmień istniejące."
+
+msgid ""
+"To warn the renewal owner by email, enable the \"Evidence renewal proposed\" "
+"notification in Setup > Notifications. It is disabled at first."
+msgstr ""
+"Aby powiadomić e-mailem osobę odpowiedzialną za odnowienie, włącz "
+"powiadomienie „Zaproponowano odnowienie dowodu” w Konfiguracja > "
+"Powiadomienia. Początkowo jest wyłączone."
+
+msgid ""
+"The linked problem is already solved: the service is back to operational."
+msgstr "Powiązany problem jest już rozwiązany: usługa znów działa."
+
+msgid "Service state changed"
+msgstr "Zmieniono stan usługi"
+
+msgid "Open critical or high findings of the applications (Dependency-Track)"
+msgstr ""
+"Otwarte krytyczne lub wysokie ustalenia dotyczące aplikacji (Dependency-"
+"Track)"
+
+msgid "Service restored"
+msgstr "Usługa przywrócona"
+
+msgid ""
+"Disabled by default: the page then only proposes it. When enabled, solving "
+"or closing the GLPI problem linked to a service turns it green at once, "
+"shows the message below and warns its subscribers. Linking a problem that is "
+"already solved does the same. The history shows it as automatic."
+msgstr ""
+"Domyślnie wyłączone: strona tylko to proponuje. Po włączeniu rozwiązanie lub "
+"zamknięcie problemu GLPI powiązanego z usługą natychmiast zmienia jej stan "
+"na zielony, wyświetla poniższy komunikat i powiadamia subskrybentów. "
+"Powiązanie już rozwiązanego problemu działa tak samo. Historia oznacza to "
+"jako automatyczne."
+
+msgid "Message when a service is back to operational"
+msgstr "Komunikat, gdy usługa znów działa"
+
+msgid ""
+"Replaces the message of the outage, on the page and in the e-mail to the "
+"subscribers. Leave it empty for no message."
+msgstr ""
+"Zastępuje komunikat o awarii na stronie i w wiadomości e-mail do "
+"subskrybentów. Pozostaw puste, aby nie wyświetlać komunikatu."
+
+msgid ""
+"Automatic return is enabled: when the linked problem is solved, or if you "
+"link a problem that is already solved, this service goes back to operational "
+"and its subscribers are warned."
+msgstr ""
+"Automatyczny powrót jest włączony: gdy powiązany problem zostanie rozwiązany "
+"lub gdy powiążesz już rozwiązany problem, usługa wraca do działania, a jej "
+"subskrybenci są powiadamiani."
+
+msgid ""
+"The daily summary has not run for a day: the people in charge are not "
+"informed of new reports. Check that the automatic action "
+"\"whistleblowdigest\" is enabled and that the scheduled tasks of GLPI are "
+"running."
+msgstr ""
+"Codzienne podsumowanie nie zostało uruchomione od doby: osoby odpowiedzialne "
+"nie są informowane o nowych zgłoszeniach. Sprawdź, czy automatyczna akcja "
+"„whistleblowdigest” jest włączona i czy zaplanowane zadania GLPI działają."
+
+#, php-format
+msgid ""
+"%d dependency is not named: the person who submitted or printed this plan "
+"cannot read it."
+msgid_plural ""
+"%d dependencies are not named: the person who submitted or printed this plan "
+"cannot read them."
+msgstr[0] ""
+"%d zależność nie jest wymieniona: osoba, która przesłała lub wydrukowała ten "
+"plan, nie może jej odczytać."
+msgstr[1] ""
+"%d zależności nie są wymienione: osoba, która przesłała lub wydrukowała ten "
+"plan, nie może ich odczytać."
+msgstr[2] ""
+"%d zależności nie jest wymienionych: osoba, która przesłała lub wydrukowała "
+"ten plan, nie może ich odczytać."
+
+#, php-format
+msgid "%d other dependency that you cannot read."
+msgid_plural "%d other dependencies that you cannot read."
+msgstr[0] "%d inna zależność, której nie możesz odczytać."
+msgstr[1] "%d inne zależności, których nie możesz odczytać."
+msgstr[2] "%d innych zależności, których nie możesz odczytać."
+
+msgid ""
+"1 is restored first; two items with the same number are restored in parallel."
+msgstr ""
+"1 jest odtwarzany jako pierwszy; dwa elementy z tym samym numerem są "
+"odtwarzane równolegle."
+
+msgid "Add the DPO group"
+msgstr "Dodaj grupę IOD"
+
+msgid "Add the ticked items"
+msgstr "Dodaj zaznaczone elementy"
+
+msgid ""
+"Answer each request; a rejection needs a comment so that the author can "
+"correct the plan."
+msgstr ""
+"Odpowiedz na każdą prośbę; odrzucenie wymaga komentarza, aby autor mógł "
+"poprawić plan."
+
+msgid "Choose"
+msgstr "Wybierz"
+
+msgid "Continuity plan approval decision"
+msgstr "Decyzja o zatwierdzeniu planu ciągłości"
+
+msgid "Continuity plan approval requested"
+msgstr "Prośba o zatwierdzenie planu ciągłości"
+
+msgid "Continuity plan approval"
+msgstr "Zatwierdzenie planu ciągłości"
+
+msgid "Continuity plan reviews"
+msgstr "Przeglądy planów ciągłości"
+
+msgid "Continuity plan to approve"
+msgstr "Plan ciągłości do zatwierdzenia"
+
+msgid "Continuity plan to review"
+msgstr "Plan ciągłości do przeglądu"
+
+#, php-format
+msgid "DPO group added to %d notification."
+msgid_plural "DPO group added to %d notifications."
+msgstr[0] "Grupa IOD dodana do %d powiadomienia."
+msgstr[1] "Grupa IOD dodana do %d powiadomień."
+msgstr[2] "Grupa IOD dodana do %d powiadomień."
+
+msgid "DPO opinion on an impact assessment"
+msgstr "Opinia IOD o ocenie skutków"
+
+msgid "DPO opinion to give"
+msgstr "Opinia IOD do wydania"
+
+msgid "Data breach to decide on"
+msgstr "Naruszenie danych do rozstrzygnięcia"
+
+msgid "Data breach: 72 h deadline close or passed"
+msgstr "Naruszenie danych: termin 72 godzin bliski lub przekroczony"
+
+msgid "Data subject request: deadline close or passed"
+msgstr "Wniosek osoby, której dane dotyczą: termin bliski lub przekroczony"
+
+msgid "Dependencies to restore, in order"
+msgstr "Zależności do odtworzenia, w kolejności"
+
+msgid "Group handling the record"
+msgstr "Grupa prowadząca sprawę"
+
+msgid "Group in charge"
+msgstr "Grupa odpowiedzialna"
+
+msgid ""
+"Items the covered processes depend on, from the network to the applications. "
+"Tick those to restore: they are added after the others, and nothing is added "
+"without your choice."
+msgstr ""
+"Elementy, od których zależą objęte procesy, od sieci po aplikacje. Zaznacz "
+"te do odtworzenia: zostaną dodane po pozostałych, a nic nie jest dodawane "
+"bez Twojego wyboru."
+
+msgid ""
+"Link the covered processes to the plan first: the items they depend on will "
+"be proposed here."
+msgstr ""
+"Najpierw powiąż objęte procesy z planem: elementy, od których zależą, "
+"zostaną tu zaproponowane."
+
+msgid "New data breach recorded"
+msgstr "Zarejestrowano nowe naruszenie danych"
+
+msgid "New data subject request"
+msgstr "Nowy wniosek osoby, której dane dotyczą"
+
+msgid "No continuity plan is awaiting your approval."
+msgstr "Żaden plan ciągłości nie czeka na Twoje zatwierdzenie."
+
+msgid "No dependency chosen yet."
+msgstr "Nie wybrano jeszcze żadnej zależności."
+
+msgid "No notification was chosen: nothing has changed."
+msgstr "Nie wybrano żadnego powiadomienia: nic się nie zmieniło."
+
+msgid ""
+"No other item: everything the map knows about the covered processes is "
+"already in the plan."
+msgstr ""
+"Brak innych elementów: wszystko, co mapa wie o objętych procesach, jest już "
+"w planie."
+
+msgid "Notifications without the DPO group"
+msgstr "Powiadomienia bez grupy IOD"
+
+msgid "Open the IT system map"
+msgstr "Otwórz mapę systemu informatycznego"
+
+#, php-format
+msgid "Opinion signed by %1$s on %2$s"
+msgstr "Opinia podpisana przez %1$s dnia %2$s"
+
+msgid "Opinion signed"
+msgstr "Opinia podpisana"
+
+msgid "Owner of the plan"
+msgstr "Właściciel planu"
+
+msgid "Person handling the record"
+msgstr "Osoba prowadząca sprawę"
+
+msgid "Privacy deadlines"
+msgstr "Terminy ochrony danych"
+
+msgid "Proposed by the IT system map"
+msgstr "Proponowane przez mapę systemu informatycznego"
+
+#, php-format
+msgid "Recovery order of %s"
+msgstr "Kolejność odtworzenia: %s"
+
+msgid "Reminds the deadlines of data subject requests and data breaches (GDPR)"
+msgstr ""
+"Przypomina o terminach wniosków osób, których dane dotyczą, i naruszeń "
+"danych (RODO)"
+
+msgid ""
+"Reminds the reviews of continuity and recovery plans that are due soon or "
+"overdue"
+msgstr ""
+"Przypomina o zbliżających się lub zaległych przeglądach planów ciągłości i "
+"odtworzenia"
+
+msgid "Remove from the plan"
+msgstr "Usuń z planu"
+
+msgid "Save the order"
+msgstr "Zapisz kolejność"
+
+msgid "Sign the opinion"
+msgstr "Podpisz opinię"
+
+msgid "State of the deadline"
+msgstr "Stan terminu"
+
+msgid ""
+"The assessment has changed: the opinion of the DPO must be signed again."
+msgstr "Ocena uległa zmianie: opinia IOD musi zostać ponownie podpisana."
+
+msgid ""
+"The continuity and recovery plans awaiting your approval: read the frozen "
+"version, then approve or reject it with a comment."
+msgstr ""
+"Plany ciągłości i odtworzenia czekające na Twoje zatwierdzenie: przeczytaj "
+"zamrożoną wersję, a następnie zatwierdź ją lub odrzuć z komentarzem."
+
+msgid ""
+"The recorded opinion of the DPO is not signed yet. Any later change to the "
+"assessment removes the signature."
+msgstr ""
+"Zapisana opinia IOD nie jest jeszcze podpisana. Każda późniejsza zmiana "
+"oceny usuwa podpis."
+
+msgid ""
+"The substitute gives the opinion on the assessments he can already modify, "
+"for the absent member of the DPO group."
+msgstr ""
+"Zastępca wydaje opinię o ocenach, które już może modyfikować, w imieniu "
+"nieobecnego członka grupy IOD."
+
+msgid ""
+"These notifications can be sent to the DPO group but do not list it among "
+"their recipients. Tick those to complete: the other recipients stay the "
+"same, and a disabled notification stays disabled."
+msgstr ""
+"Te powiadomienia mogą być wysyłane do grupy IOD, ale nie ma jej wśród "
+"odbiorców. Zaznacz te do uzupełnienia: pozostali odbiorcy się nie zmieniają, "
+"a wyłączone powiadomienie pozostaje wyłączone."
+
+msgid "This item no longer exists in GLPI."
+msgstr "Ten element nie istnieje już w GLPI."
+
+msgid "Used by"
+msgstr "Używane przez"
+
+msgid ""
+"Without a named person, the record appears in My space for every member of "
+"this group who can read it."
+msgstr ""
+"Bez wskazanej osoby sprawa pojawia się w sekcji Moja przestrzeń każdego "
+"członka tej grupy, który może ją odczytać."
+
+msgid ""
+"You do not have the right to read the IT system map: no item can be proposed."
+msgstr ""
+"Nie masz prawa odczytu mapy systemu informatycznego: nie można zaproponować "
+"żadnego elementu."
+
+msgid "Open the continuity plan"
+msgstr "Otwórz plan ciągłości"
+
+msgid "Open the record in GLPI"
+msgstr "Otwórz sprawę w GLPI"
+
+msgid ""
+"Check that the plan still matches the organisation, then have a new version "
+"approved."
+msgstr ""
+"Sprawdź, czy plan nadal odpowiada organizacji, a następnie poddaj "
+"zatwierdzeniu nową wersję."

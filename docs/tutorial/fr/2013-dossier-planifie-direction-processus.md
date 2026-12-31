@@ -4,17 +4,25 @@
 
 1. Dans la configuration du plugin, trouvez **Génération planifiée du dossier de preuves**
    (désactivée par défaut).
-2. Activez **Générer automatiquement le dossier de preuves**, puis choisissez le périmètre, la
+2. Sous **Planifier un périmètre**, activez **Générer automatiquement le dossier de preuves**, puis choisissez le périmètre, la
    fréquence et la **personne responsable**. Le dossier contient exactement ce que cette personne
    obtiendrait en cliquant elle-même sur **Générer le dossier de preuves** : elle doit donc avoir le
    droit de modifier les mesures dans cette entité.
 3. Indiquez le nombre de **dossiers planifiés conservés**, puis **Enregistrer**. Les plus anciens sont
    supprimés. Un dossier généré à la main, ou rattaché à une fiche, n'est jamais supprimé.
 
+Pour un autre site ou une autre entité, ouvrez **Planifier un autre périmètre** : chaque périmètre a sa
+fréquence et sa personne responsable. **Retirer ce périmètre** arrête sa planification et garde ses
+dossiers.
+
 La page **Conformité > Dossier de preuves** affiche la dernière génération, la prochaine et, en cas
 d'échec, la cause et la correction. La personne responsable et celle qui a réglé la planification
 sont aussi prévenues par une notification GLPI. La génération est retentée chaque jour, sans jamais
 créer deux dossiers pour la même période.
+
+Pour être aussi prévenu quand un dossier est prêt, activez la notification « Dossier de preuves planifié
+prêt » dans **Configuration > Notifications** (désactivée au départ). Seules les personnes qui peuvent
+lire le dossier la reçoivent ; il n'est jamais joint au message.
 
 La planification a besoin du planificateur du système (cron) : l'action automatique « evidencepack »
 fonctionne en mode CLI seulement.

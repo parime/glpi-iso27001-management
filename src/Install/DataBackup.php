@@ -60,6 +60,12 @@ final class DataBackup
         'glpi_plugin_grcmanager_securityincidentevidences',
     ];
 
+    /**
+     * Tables de travail, vidées en une heure : compteurs de débit et sel du canal d'alerte. Leur contenu
+     * n'est ni exporté ni copié avant une migration, il ne sert à rien une fois restauré.
+     */
+    public const WITHOUT_CONTENT = [WhistleblowingTables::THROTTLES, WhistleblowingTables::SALTS];
+
     public static function directory(): string
     {
         return GLPI_PLUGIN_DOC_DIR . '/grcmanager/backups';
@@ -207,6 +213,9 @@ final class DataBackup
                 }
                 $columns = array_keys($DB->listFields($table, false));
                 $writer->beginTable($table, $scope['mode'], $columns);
+                if (in_array($table, self::WITHOUT_CONTENT, true)) {
+                    continue;
+                }
                 foreach (self::readRows($table, $columns, $scope['where']) as $row) {
                     $writer->row($row);
                 }

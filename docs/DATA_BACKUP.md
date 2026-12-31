@@ -27,7 +27,8 @@ files/_plugins/grcmanager/backups/grcmanager-<version>-<date>-<heure>-<suffixe>.
   ne se relisent qu'avec la même clé (`config/glpicrypt.key`). Sauvegardez cette clé avec la base.
 - **Refus** : si le fichier ne peut pas être écrit en entier (disque plein, dossier non accessible
   en écriture), la désinstallation est **refusée** avec un message, et rien n'est effacé.
-- **Pas dans le fichier** : les documents eux-mêmes (fichiers joints), les modèles de notification
+- **Pas dans le fichier** : les données de travail du canal d'alerte anonyme (tables vides dans le
+  fichier et dans la copie avant migration), les documents eux-mêmes (fichiers joints), les modèles de notification
   (recréés à la réinstallation, les modifications faites à la main sont perdues) et les tâches
   automatiques (recréées avec leurs réglages par défaut).
 
