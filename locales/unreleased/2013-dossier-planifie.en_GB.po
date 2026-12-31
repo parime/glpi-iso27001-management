@@ -157,6 +157,9 @@ msgstr "The last scheduled generation failed (%s)"
 msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
 msgstr "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
 
+msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
+msgstr "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
+
 msgid "The previous generation stopped before the end (server stopped, not enough memory). It is tried again at the next run."
 msgstr "The previous generation stopped before the end (server stopped, not enough memory). It is tried again at the next run."
 

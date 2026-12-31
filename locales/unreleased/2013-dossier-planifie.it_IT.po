@@ -157,6 +157,9 @@ msgstr "L'ultima generazione pianificata non è riuscita (%s)"
 msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
 msgstr "Il fascicolo resta in GLPI e non è inviato a nessuno. Se non può essere generato, vengono avvisate la persona responsabile e quella che ha impostato la pianificazione."
 
+msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
+msgstr "I fascicoli si scaricano in GRC e conformità > Audit ed evidenze > Fascicolo."
+
 msgid "The previous generation stopped before the end (server stopped, not enough memory). It is tried again at the next run."
 msgstr "La generazione precedente si è interrotta prima della fine (server fermo, memoria insufficiente). Viene ritentata alla prossima esecuzione."
 

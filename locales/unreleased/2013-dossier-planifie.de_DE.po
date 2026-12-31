@@ -157,6 +157,9 @@ msgstr "Die letzte geplante Erstellung ist fehlgeschlagen (%s)"
 msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
 msgstr "Das Paket bleibt in GLPI und wird an niemanden gesendet. Kann es nicht erstellt werden, werden die verantwortliche Person und die Person, die die Planung eingerichtet hat, benachrichtigt."
 
+msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
+msgstr "Die Pakete werden unter GRC & Compliance > Audits und Nachweise > Nachweispaket heruntergeladen."
+
 msgid "The previous generation stopped before the end (server stopped, not enough memory). It is tried again at the next run."
 msgstr "Die vorige Erstellung wurde vorzeitig beendet (Server angehalten, zu wenig Speicher). Sie wird bei der nächsten Ausführung erneut versucht."
 

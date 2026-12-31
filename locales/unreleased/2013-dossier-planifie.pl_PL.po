@@ -160,6 +160,9 @@ msgstr "Ostatnie zaplanowane generowanie nie powiodło się (%s)"
 msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
 msgstr "Pakiet pozostaje w GLPI i nie jest do nikogo wysyłany. Jeśli nie można go wygenerować, powiadamiane są osoba odpowiedzialna i osoba, która ustawiła harmonogram."
 
+msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
+msgstr "Pakiety pobiera się w GRC i zgodność > Audyty i dowody > Pakiet dowodów."
+
 msgid "The previous generation stopped before the end (server stopped, not enough memory). It is tried again at the next run."
 msgstr "Poprzednie generowanie zatrzymało się przed końcem (zatrzymany serwer, za mało pamięci). Zostanie ponowione przy następnym uruchomieniu."
 

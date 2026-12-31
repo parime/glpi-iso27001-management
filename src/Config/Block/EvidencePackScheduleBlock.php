@@ -83,7 +83,6 @@ final class EvidencePackScheduleBlock extends ConfigBlock
             'min_keep'         => Rules::MIN_KEEP,
             'max_keep'         => Rules::MAX_KEEP,
             'notifications_on' => (bool) ($CFG_GLPI['use_notifications'] ?? false),
-            'page_url'         => EvidencePack::getSearchURL(),
         ]];
     }
 

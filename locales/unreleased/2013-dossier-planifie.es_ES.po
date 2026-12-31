@@ -157,6 +157,9 @@ msgstr "La última generación programada ha fallado (%s)"
 msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
 msgstr "El dossier permanece en GLPI y no se envía a nadie. Si no se puede generar, se avisa a la persona responsable y a quien configuró la programación."
 
+msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
+msgstr "Los dossieres se descargan en GRC y cumplimiento > Auditorías y evidencias > Dossier."
+
 msgid "The previous generation stopped before the end (server stopped, not enough memory). It is tried again at the next run."
 msgstr "La generación anterior se detuvo antes del final (servidor detenido, memoria insuficiente). Se reintenta en la próxima ejecución."
 

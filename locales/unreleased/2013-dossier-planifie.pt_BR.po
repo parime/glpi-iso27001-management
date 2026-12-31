@@ -157,6 +157,9 @@ msgstr "A última geração agendada falhou (%s)"
 msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
 msgstr "O dossiê permanece no GLPI e não é enviado a ninguém. Se não puder ser gerado, a pessoa responsável e a que configurou o agendamento são avisadas."
 
+msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
+msgstr "Os dossiês são baixados em GRC e Conformidade > Auditorias e evidências > Dossiê."
+
 msgid "The previous generation stopped before the end (server stopped, not enough memory). It is tried again at the next run."
 msgstr "A geração anterior parou antes do fim (servidor parado, memória insuficiente). Ela é tentada novamente na próxima execução."
 

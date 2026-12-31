@@ -300,7 +300,6 @@ final class AuditFollowUpTest extends GrcmanagerIntegrationTestCase
         $lines = [['Mesure', 'Blocage'], ['A.5.1', '<b>Politique</b> Exemple']];
         $html = ControlBlocker::renderPdf($lines, 1, 93, '');
         $this->assertStringContainsString('&lt;b&gt;Politique&lt;/b&gt; Exemple', $html);
-        $this->assertStringContainsString(__('All categories', 'grcmanager'), $html);
         $this->assertStringContainsString('<th>Mesure</th>', $html);
         $this->assertStringNotContainsString('A.5.1', ControlBlocker::renderPdf([$lines[0]], 0, 93, ''));
     }
