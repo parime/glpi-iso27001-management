@@ -93,7 +93,9 @@ final class RegisterGuideTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $DB->insert($itemtype::getTable(), $fields + ['entities_id' => $_SESSION['glpiactive_entity']]);
+        $table = $itemtype::getTable();
+        $entity = $DB->fieldExists($table, 'entities_id') ? ['entities_id' => $_SESSION['glpiactive_entity']] : [];
+        $DB->insert($table, $fields + $entity);
 
         return (int) $DB->insertId();
     }
@@ -225,6 +227,17 @@ final class RegisterGuideTest extends GrcmanagerIntegrationTestCase
             $this->assertNotSame([], RegisterGuide::guide($type)['actions'] ?? [], $type);
         }
         $this->assertSame([], RegisterGuide::guide(\Computer::class));
+        // Chaque page affiche son encadré sans erreur, tests d'efficacité compris (table sans entité).
+        foreach ([...$types, Control::class] as $type) {
+            ob_start();
+            RegisterGuide::show($type, ['criteria' => []]);
+            $this->assertIsString(ob_get_clean(), $type);
+        }
+        global $DB;
+        $DB->delete(ControlTest::getTable(), [new \Glpi\DBAL\QueryExpression('true')]);
+        $this->assertTrue(RegisterGuide::isEmpty(ControlTest::class));
+        $this->add(ControlTest::class, ['plugin_grcmanager_controls_id' => 1]);
+        $this->assertFalse(RegisterGuide::isEmpty(ControlTest::class));
         ob_start();
         RegisterGuide::show(Risk::class);
         $html = (string) ob_get_clean();

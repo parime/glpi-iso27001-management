@@ -70,7 +70,13 @@ final class RegisterGuide
      */
     public static function isEmpty(string $itemtype): bool
     {
-        return EntityPerimeter::count($itemtype::getTable()) === 0;
+        global $DB;
+
+        $table = $itemtype::getTable();
+        // Tests d'efficacité : la fiche suit l'entité de sa mesure et n'en porte pas elle-même.
+        return $DB->fieldExists($table, 'entities_id')
+            ? EntityPerimeter::count($table) === 0
+            : countElementsInTable($table) === 0;
     }
 
     /**
