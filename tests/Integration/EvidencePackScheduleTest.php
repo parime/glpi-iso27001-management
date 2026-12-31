@@ -259,6 +259,14 @@ final class EvidencePackScheduleTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('duplicate', $this->schedule($person), 'une planification par périmètre');
         $this->assertSame('', $this->schedule($person, ['entities_id' => $entity, 'frequency' => 'weekly']));
         $this->assertCount(2, EvidencePackRun::reachableSchedules());
+        // Un identifiant par champ « personne responsable » : en double, le second menu ne s'ouvrait pas.
+        $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render(
+            EvidencePackScheduleBlock::template(),
+            EvidencePackScheduleBlock::data()
+        );
+        preg_match_all('/<select[^>]* id=["\'](dropdown_pack_schedule_user\d+)["\']/', $html, $fields);
+        $this->assertGreaterThanOrEqual(2, count($fields[1]));
+        $this->assertSame(array_unique($fields[1]), $fields[1]);
         $this->assertSame($gone, EvidencePackRun::reachableSchedule($first)['users_id'] ?? 0);
         $second = (int) (EvidencePackRun::scheduleOf($entity)['id'] ?? 0);
         $this->assertSame('duplicate', EvidencePackRun::saveSchedule(['entities_id' => 0], $second));

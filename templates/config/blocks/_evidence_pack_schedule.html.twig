@@ -12,7 +12,8 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issues #2013 et #2021 : génération planifiée du dossier de preuves, une planification par périmètre
+{# « rand » : un nombre, GLPI en fait l'identifiant du champ (un texte donnerait 0 pour tous).
+   Issues #2013 et #2021 : génération planifiée du dossier de preuves, une planification par périmètre
    (désactivée par défaut). #}
 {% set ps = pack_schedule %}
 {% macro schedule_form(ps, s, token) %}
@@ -42,7 +43,7 @@
           'is_horizontal': false,
           'full_width': true,
           'readonly': not ps.can_edit,
-          'rand': 'grcpackscheduleuser' ~ s.id,
+          'rand': 2021000000 + s.id,
           'helper': __('Must be able to generate this pack themselves (right to update the controls, in this entity).', 'grcmanager'),
         }) }}
       </div>

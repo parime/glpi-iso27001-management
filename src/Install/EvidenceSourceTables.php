@@ -27,8 +27,9 @@ use Migration;
 /**
  * Issue #1449 : source surveillée d'une preuve (dossier du serveur ou bibliothèque SharePoint), une
  * ligne par validité de preuve (issue #145), avec le dernier fichier accepté ou écarté, le
- * renouvellement proposé et le dernier document importé (issue #2021). Tâche automatique « evidencesourcewatch », désactivée par défaut. Créée si
- * absente à chaque installation ou mise à jour, supprimée à la désinstallation.
+ * renouvellement proposé et le dernier document importé (issue #2021). Tâche automatique
+ * « evidencesourcewatch », désactivée par défaut. Créée si absente à chaque installation ou mise à jour,
+ * supprimée à la désinstallation.
  */
 final class EvidenceSourceTables implements FeatureTables
 {
