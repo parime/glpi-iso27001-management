@@ -45,10 +45,18 @@ use Session;
  *   interrompu après l'archivage est clos sans rien régénérer.
  * - Conservation : les dossiers planifiés les plus anciens sont retirés, jamais un dossier généré à la
  *   main ni un dossier rattaché à une fiche.
+ *
+ * Issue #2021 : plusieurs périmètres, chacun avec sa planification ; ils se suivent dans un même passage de
+ * l'action automatique, et l'échec de l'un n'empêche pas les autres. Une notification, désactivée au départ,
+ * annonce un dossier prêt à qui peut le lire.
+ *
+ * @phpstan-type Schedule array{id: int, is_active: bool, entities_id: int, users_id: int, frequency: string,
+ *     keep_count: int, users_id_author: int, date_mod: string}
  */
 class EvidencePackRun extends EvidencePackRunBase
 {
     public const EVENT_FAILED = 'evidence_pack_failed';
+    public const EVENT_READY = 'evidence_pack_ready';
     public const CRON_NAME = 'evidencepack';
 
     public const NOTHING_TO_DO = 'nothing';
@@ -104,55 +112,81 @@ class EvidencePackRun extends EvidencePackRunBase
     // ------------------------------------------------------------------ Réglage.
 
     /**
-     * @return array{is_active: bool, entities_id: int, users_id: int, frequency: string, keep_count: int,
-     *     users_id_author: int, date_mod: string}
+     * Planifications, une par périmètre (issue #2021).
+     *
+     * @return list<Schedule>
      */
-    public static function schedule(): array
+    public static function schedules(): array
     {
         global $DB;
 
-        $row = $DB->tableExists(Tables::SCHEDULES)
-            ? $DB->request(['FROM' => Tables::SCHEDULES, 'ORDER' => 'id', 'LIMIT' => 1])->current()
-            : null;
+        $schedules = [];
+        if ($DB->tableExists(Tables::SCHEDULES)) {
+            foreach ($DB->request(['FROM' => Tables::SCHEDULES, 'ORDER' => 'id']) as $row) {
+                $schedules[] = [
+                    'id'              => (int) $row['id'],
+                    'is_active'       => !empty($row['is_active']),
+                    'entities_id'     => (int) $row['entities_id'],
+                    'users_id'        => (int) $row['users_id'],
+                    'frequency'       => Rules::normalizeFrequency($row['frequency']),
+                    'keep_count'      => Rules::normalizeKeep($row['keep_count']),
+                    'users_id_author' => (int) $row['users_id_author'],
+                    'date_mod'        => (string) ($row['date_mod'] ?? ''),
+                ];
+            }
+        }
 
-        return [
-            'is_active'       => !empty($row['is_active']),
-            'entities_id'     => (int) ($row['entities_id'] ?? 0),
-            'users_id'        => (int) ($row['users_id'] ?? 0),
-            'frequency'       => Rules::normalizeFrequency($row['frequency'] ?? null),
-            'keep_count'      => Rules::normalizeKeep($row['keep_count'] ?? null),
-            'users_id_author' => (int) ($row['users_id_author'] ?? 0),
-            'date_mod'        => (string) ($row['date_mod'] ?? ''),
-        ];
+        return $schedules;
     }
 
     /**
-     * Le réglage se lit et se modifie par qui a accès à son périmètre ; tant que rien n'est planifié, par
-     * toute personne qui peut générer un dossier.
+     * Planifications des périmètres accessibles dans la session : les seules montrées et modifiables.
+     *
+     * @return list<Schedule>
      */
-    public static function scheduleIsReachable(): bool
+    public static function reachableSchedules(): array
     {
-        $schedule = self::schedule();
+        return array_values(array_filter(
+            self::schedules(),
+            static fn (array $schedule): bool => EvidencePack::isPerimeterAllowed($schedule['entities_id'])
+        ));
+    }
 
-        return !$schedule['is_active'] || EvidencePack::isPerimeterAllowed($schedule['entities_id']);
+    /** @return Schedule|null */
+    public static function reachableSchedule(int $id): ?array
+    {
+        return array_column(self::reachableSchedules(), null, 'id')[$id] ?? null;
+    }
+
+    /** @return Schedule|null */
+    public static function scheduleOf(int $entityId): ?array
+    {
+        return array_column(self::schedules(), null, 'entities_id')[$entityId] ?? null;
     }
 
     /**
-     * Enregistre le réglage ; l'action automatique le suit. La personne désignée doit pouvoir générer
-     * elle-même le dossier du périmètre, et la personne qui règle avoir accès à ce périmètre.
+     * Ajoute une planification ($id = 0) ou la modifie ; l'action automatique suit. La personne désignée
+     * doit pouvoir générer elle-même le dossier du périmètre, et la personne qui règle avoir accès à ce
+     * périmètre, et à l'ancien s'il change. Un périmètre n'a qu'une planification.
      *
      * @param array<string, mixed> $input
      * @return string '' ou une erreur (voir errorMessages())
      */
-    public static function saveSchedule(array $input): string
+    public static function saveSchedule(array $input, int $id = 0): string
     {
         global $DB;
 
         $entityId = (int) ($input['entities_id'] ?? -1);
         $usersId = (int) ($input['users_id'] ?? 0);
         $active = !empty($input['is_active']);
-        if (!self::scheduleIsReachable() || !EvidencePack::isPerimeterAllowed($entityId)) {
+        if (
+            !EvidencePack::canGenerate() || !EvidencePack::isPerimeterAllowed($entityId)
+            || ($id !== 0 && self::reachableSchedule($id) === null)
+        ) {
             return 'perimeter';
+        }
+        if ((self::scheduleOf($entityId)['id'] ?? $id) !== $id) {
+            return 'duplicate';
         }
         if ($active) {
             $error = self::accountError($usersId, $entityId);
@@ -169,12 +203,34 @@ class EvidencePackRun extends EvidencePackRunBase
             'users_id_author' => (int) Session::getLoginUserID(),
             'date_mod'        => Session::getCurrentTime() ?: date('Y-m-d H:i:s'),
         ];
-        $row = $DB->request(['FROM' => Tables::SCHEDULES, 'ORDER' => 'id', 'LIMIT' => 1])->current();
-        if ($row === null) {
+        if ($id === 0) {
             $DB->insert(Tables::SCHEDULES, $values);
         } else {
-            $DB->update(Tables::SCHEDULES, $values, ['id' => (int) $row['id']]);
+            $DB->update(Tables::SCHEDULES, $values, ['id' => $id]);
         }
+        self::syncCronTask();
+
+        return '';
+    }
+
+    /** Retire une planification ; les dossiers déjà générés restent. */
+    public static function deleteSchedule(int $id): bool
+    {
+        global $DB;
+
+        if (!EvidencePack::canGenerate() || self::reachableSchedule($id) === null) {
+            return false;
+        }
+        $DB->delete(Tables::SCHEDULES, ['id' => $id]);
+        self::syncCronTask();
+
+        return true;
+    }
+
+    /** L'action automatique est activée tant qu'un périmètre, visible ou non dans la session, est planifié. */
+    private static function syncCronTask(): void
+    {
+        $active = in_array(true, array_column(self::schedules(), 'is_active'), true);
         $task = self::cronTask();
         if ($task !== null && ((int) $task->fields['state'] === CronTask::STATE_DISABLE) === $active) {
             $task->update([
@@ -182,8 +238,6 @@ class EvidencePackRun extends EvidencePackRunBase
                 'state' => $active ? CronTask::STATE_WAITING : CronTask::STATE_DISABLE,
             ]);
         }
-
-        return '';
     }
 
     /** '' si la personne peut générer elle-même le dossier du périmètre. */
@@ -231,6 +285,10 @@ class EvidencePackRun extends EvidencePackRunBase
     public static function errorMessages(): array
     {
         return [
+            'duplicate'             => __(
+                'This perimeter already has a scheduled generation: change the existing one.',
+                'grcmanager'
+            ),
             'perimeter'             => __('This perimeter is not among your active entities.', 'grcmanager'),
             Rules::ERROR_ACCOUNT    => __(
                 'The responsible person has no usable GLPI account (missing, disabled or expired). Choose another '
@@ -284,37 +342,71 @@ class EvidencePackRun extends EvidencePackRunBase
 
     public static function cronEvidencepack(CronTask $task): int
     {
-        $outcome = self::runDue();
-        if ($outcome === self::COMMAND_LINE_ONLY) {
+        $outcomes = self::runAll();
+        if (in_array(self::COMMAND_LINE_ONLY, $outcomes, true)) {
             $task->log(__(
                 'The evidence pack is only generated by the system scheduler (CLI mode), not from a page.',
                 'grcmanager'
             ));
         }
-        if ($outcome === self::FAILED) {
-            $task->log(self::errorMessage((string) (self::last()['error'] ?? '')));
+        foreach (array_keys($outcomes, self::FAILED, true) as $entityId) {
+            $task->log(sprintf(
+                __('%1$s: %2$s'),
+                (string) Dropdown::getDropdownName('glpi_entities', $entityId),
+                self::errorMessage((string) (self::last($entityId)['error'] ?? '') ?: Rules::ERROR_UNEXPECTED)
+            ));
         }
-        if ($outcome !== self::GENERATED) {
-            return 0;
-        }
-        $task->addVolume(1);
+        $generated = count(array_keys($outcomes, self::GENERATED, true));
+        $task->addVolume($generated);
 
-        return 1;
+        return $generated > 0 ? 1 : 0;
     }
 
-    /** Génère le dossier de la période en cours s'il manque. */
-    public static function runDue(?string $now = null): string
+    /**
+     * Génère, périmètre par périmètre, le dossier de la période en cours s'il manque.
+     *
+     * @return array<int, string> périmètre => résultat
+     */
+    public static function runAll(?string $now = null): array
+    {
+        $now ??= Session::getCurrentTime() ?: date('Y-m-d H:i:s');
+        $schedules = array_filter(self::schedules(), static fn (array $s): bool => $s['is_active']);
+        if (!(self::$forceCommandLine ?? isCommandLine())) {
+            return array_fill_keys(array_column($schedules, 'entities_id'), self::COMMAND_LINE_ONLY);
+        }
+        // Périmètres déjà essayés dans la période en dernier : un dossier qui arrête le serveur à chaque essai
+        // (mémoire) ne prive pas les autres du leur.
+        $attempts = array_map(static fn (array $schedule): int => self::attempts($schedule, $now), $schedules);
+        array_multisort($attempts, array_column($schedules, 'id'), $schedules);
+        $outcomes = [];
+        foreach ($schedules as $schedule) {
+            try {
+                $outcomes[$schedule['entities_id']] = self::runSchedule($schedule, $now);
+            } catch (\Throwable $e) {
+                ErrorHandler::logCaughtException($e);
+                $outcomes[$schedule['entities_id']] = self::FAILED;
+            }
+        }
+
+        return $outcomes;
+    }
+
+    /** @param Schedule $schedule */
+    private static function attempts(array $schedule, string $now): int
+    {
+        $run = new self();
+
+        return $run->getFromDBByCrit([
+            'entities_id'  => $schedule['entities_id'],
+            'period_start' => Rules::periodStart($schedule['frequency'], $now),
+        ]) ? (int) $run->fields['attempts'] : 0;
+    }
+
+    /** @param Schedule $schedule */
+    private static function runSchedule(array $schedule, string $now): string
     {
         global $DB;
 
-        $schedule = self::schedule();
-        if (!$schedule['is_active']) {
-            return self::NOTHING_TO_DO;
-        }
-        if (!(self::$forceCommandLine ?? isCommandLine())) {
-            return self::COMMAND_LINE_ONLY;
-        }
-        $now ??= Session::getCurrentTime() ?: date('Y-m-d H:i:s');
         $run = self::claim($schedule, $now);
         if ($run === null) {
             return self::NOTHING_TO_DO;
@@ -455,6 +547,9 @@ class EvidencePackRun extends EvidencePackRunBase
             'plugin_grcmanager_evidencepacks_id' => $packId,
         ], ['id' => $this->getID()]);
         $this->signal($error);
+        if ($error === '') {
+            NotificationEvent::raiseEvent(self::EVENT_READY, $this);
+        }
     }
 
     /** Note la cause d'un échec. Un même échec n'est notifié qu'une fois par période ; il reste affiché. */
@@ -514,33 +609,42 @@ class EvidencePackRun extends EvidencePackRunBase
 
     // ------------------------------------------------------------------ Affichage.
 
-    /** @return array<string, mixed>|null dernier passage du périmètre planifié */
-    public static function last(): ?array
+    /** @return array<string, mixed>|null dernier passage du périmètre */
+    public static function last(int $entityId): ?array
     {
         global $DB;
 
         return $DB->request([
             'FROM'  => self::getTable(),
-            'WHERE' => ['entities_id' => self::schedule()['entities_id']],
+            'WHERE' => ['entities_id' => $entityId],
             'ORDER' => ['date_mod DESC', 'id DESC'],
             'LIMIT' => 1,
         ])->current();
     }
 
     /**
-     * État de la planification, pour la page des dossiers et la configuration. Null sans accès au
-     * périmètre planifié.
+     * État des planifications actives accessibles, pour la page des dossiers.
      *
-     * @return array<string, mixed>|null
+     * @return list<array<string, mixed>>
      */
-    public static function status(?string $now = null): ?array
+    public static function statuses(?string $now = null): array
     {
-        $schedule = self::schedule();
-        if (!self::scheduleIsReachable()) {
-            return null;
-        }
+        return array_values(array_map(
+            static fn (array $schedule): array => self::status($schedule, $now),
+            array_filter(self::reachableSchedules(), static fn (array $s): bool => $s['is_active'])
+        ));
+    }
+
+    /**
+     * État d'une planification, pour la page des dossiers et la configuration.
+     *
+     * @param Schedule $schedule
+     * @return array<string, mixed>
+     */
+    public static function status(array $schedule, ?string $now = null): array
+    {
         $now ??= Session::getCurrentTime() ?: date('Y-m-d H:i:s');
-        $last = $schedule['is_active'] ? self::last() : null;
+        $last = $schedule['is_active'] ? self::last($schedule['entities_id']) : null;
         $task = self::cronTask();
         $lastRun = $task !== null ? ($task->fields['lastrun'] ?? null) : null;
         $status = (string) ($last['status'] ?? '');

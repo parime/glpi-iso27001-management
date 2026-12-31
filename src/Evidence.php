@@ -58,6 +58,9 @@ class Evidence extends EvidenceBase
 
     public const EXPIRING_EVENT = 'evidence_expiring';
 
+    /** Issue #2021 : renouvellement proposé par la source surveillée (EvidenceSource). */
+    public const RENEWAL_EVENT = 'evidence_renewal_proposed';
+
     /** Éléments et documents déjà lus pour un lot de preuves, null pour les lire en base. */
     private ?EvidenceBatch $batch = null;
 

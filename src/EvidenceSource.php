@@ -19,6 +19,7 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
 use CronTask;
+use Document;
 use GlpiPlugin\Grcmanager\Config\Block\EvidenceSourceBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Config\EvidenceSourceSettings as Settings;
@@ -29,6 +30,7 @@ use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceSourceFolder;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceSourceRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Evidence\SharePointLibraryReader;
 use Html;
+use NotificationEvent;
 use Session;
 use Toolbox;
 
@@ -41,7 +43,11 @@ use Toolbox;
  * la vérification (sur clic, ou par la tâche automatique « evidencesourcewatch », désactivée par
  * défaut) trouve un fichier plus récent, elle PROPOSE une nouvelle date de validité : la preuve ne
  * change que sur clic, et l'acceptation est journalisée (maîtrise des informations documentées).
- * Rien n'est écrit dans le dossier ni dans SharePoint, aucun fichier n'est ouvert.
+ * Rien n'est écrit dans le dossier ni dans SharePoint.
+ *
+ * Issue #2021 : le fichier proposé peut être importé comme document GLPI rattaché à l'élément, seulement
+ * sur clic (import()) ; la vérification, elle, n'ouvre aucun fichier. Le responsable du renouvellement peut
+ * être prévenu d'une proposition (Evidence::RENEWAL_EVENT, notification désactivée au départ).
  */
 class EvidenceSource extends CommonDBTM
 {
@@ -55,6 +61,9 @@ class EvidenceSource extends CommonDBTM
     public const ERROR_FOLDER = 'folder_not_found';
     public const ERROR_LIBRARY_DENIED = 'library_not_allowed';
     public const ERROR_GRAPH = 'graph_not_configured';
+
+    /** Issue #2021 : import refusé, la cause est déjà dans les messages de la session. */
+    public const ERROR_REFUSED = 'refused';
 
     /** Sources vérifiées au plus par passage de la tâche automatique. */
     public const MAX_PER_RUN = 500;
@@ -233,9 +242,10 @@ class EvidenceSource extends CommonDBTM
      *
      * @param array<string, mixed> $row
      * @param (\Closure(): ?EntraGraphClient)|null $client client Graph (créé à la demande)
+     * @param bool $scheduled tâche automatique : plus de pages lues, aucune page web n'attend la réponse
      * @return array{files: list<array{name: string, size: int, date: string}>, ignored: int, error: string}
      */
-    public static function inspect(array $row, ?\Closure $client = null): array
+    public static function inspect(array $row, ?\Closure $client = null, bool $scheduled = false): array
     {
         $empty = ['files' => [], 'ignored' => 0];
         $type = (string) ($row['source_type'] ?? '');
@@ -265,7 +275,8 @@ class EvidenceSource extends CommonDBTM
                 (string) $row['site_url'],
                 (string) $row['library'],
                 (string) $row['library_folder'],
-                Settings::maxBytes()
+                Settings::maxBytes(),
+                $scheduled ? EntraGraphClient::MAX_PAGES_SCHEDULED : EntraGraphClient::MAX_PAGES
             );
         }
 
@@ -278,7 +289,7 @@ class EvidenceSource extends CommonDBTM
      *
      * @param (\Closure(): ?EntraGraphClient)|null $client
      */
-    public static function checkSource(int $sourceId, ?\Closure $client = null): bool
+    public static function checkSource(int $sourceId, ?\Closure $client = null, bool $scheduled = false): bool
     {
         $source = new self();
         if (!$source->getFromDB($sourceId)) {
@@ -288,7 +299,7 @@ class EvidenceSource extends CommonDBTM
         if (!$evidence->getFromDB((int) $source->fields['plugin_grcmanager_evidences_id'])) {
             return false;
         }
-        $result = self::inspect($source->fields, $client);
+        $result = self::inspect($source->fields, $client, $scheduled);
         $now = Session::getCurrentTime() ?? date('Y-m-d H:i:s');
         $update = [
             'id'            => $source->getID(),
@@ -311,7 +322,16 @@ class EvidenceSource extends CommonDBTM
                 'proposed_date' => $newest['date'],
             ];
         }
+        // Le même fichier retrouvé à la vérification suivante n'est pas une nouvelle proposition.
+        $isNew = $proposed && $newest !== null
+            && [$newest['name'], $newest['date']] !== [
+                (string) $source->fields['proposed_name'],
+                (string) ($source->fields['proposed_date'] ?? ''),
+            ];
         $source->update($update);
+        if ($isNew) {
+            NotificationEvent::raiseEvent(Evidence::RENEWAL_EVENT, $evidence);
+        }
 
         return $proposed || !empty($source->fields['proposed_date']);
     }
@@ -320,8 +340,10 @@ class EvidenceSource extends CommonDBTM
      * Accepte le renouvellement proposé : nouvelle date de validité, collecte du rythme récurrent
      * (#886) à la date du fichier, puis entrée du journal d'audit. Renvoie la nouvelle date, ou null
      * s'il n'y a rien à accepter.
+     *
+     * @param int $importedId document créé depuis le fichier proposé (import()), 0 sinon
      */
-    public static function accept(Evidence $evidence): ?string
+    public static function accept(Evidence $evidence, int $importedId = 0): ?string
     {
         $source = new self();
         if (
@@ -347,10 +369,111 @@ class EvidenceSource extends CommonDBTM
             'file_date'        => $fileDate,
             'valid_until_from' => $before,
             'valid_until_to'   => $validUntil,
-        ]);
+        ] + ($importedId > 0 ? ['imported_document' => $importedId] : []));
         self::acknowledge($source, $fileDate);
 
         return $validUntil;
+    }
+
+    /**
+     * Issue #2021 : importe le fichier proposé comme document GLPI rattaché à l'élément de la preuve, puis
+     * accepte le renouvellement. Appelée seulement sur clic. Le document déjà en place reste rattaché. Mêmes
+     * contrôles qu'un fichier déposé à la main (droit de créer un document, taille, type réel du contenu) ;
+     * un fichier changé depuis la proposition n'est pas importé.
+     *
+     * @param (\Closure(): ?EntraGraphClient)|null $client
+     * @return array{valid_until: ?string, documents_id: int, error: string}
+     */
+    public static function import(Evidence $evidence, ?\Closure $client = null): array
+    {
+        $failed = static fn (string $error): array => ['valid_until' => null, 'documents_id' => 0, 'error' => $error];
+        $source = new self();
+        if (!$evidence->can($evidence->getID(), UPDATE) || !Document::canCreate()) {
+            return $failed('rights');
+        }
+        if (
+            !$source->getFromDBByCrit(['plugin_grcmanager_evidences_id' => $evidence->getID()])
+            || empty($source->fields['proposed_date'])
+        ) {
+            return $failed(SharePointLibraryReader::ERROR_CHANGED);
+        }
+        $file = self::proposedFile($source->fields, $client);
+        if ($file['error'] !== '') {
+            return $failed($file['error']);
+        }
+        $name = (string) $source->fields['proposed_name'];
+        $documentsId = ControlTest::createEvidenceDocument($file['path'], $name, [
+            'name'         => $name,
+            'entities_id'  => (int) $evidence->fields['entities_id'],
+            'is_recursive' => (int) $evidence->fields['is_recursive'],
+            'itemtype'     => (string) $evidence->fields['itemtype'],
+            'items_id'     => (int) $evidence->fields['items_id'],
+        ]);
+        if ($file['temporary']) {
+            // Fichier temporaire créé par proposedFile() dans GLPI_TMP_DIR, jamais un chemin reçu.
+            unlink($file['path']); // nosemgrep: php.lang.security.unlink-use.unlink-use
+        }
+        if ($documentsId <= 0) {
+            return $failed(self::ERROR_REFUSED);
+        }
+        $source->update(['id' => $source->getID(), 'documents_id_imported' => $documentsId]);
+
+        return ['valid_until' => self::accept($evidence, $documentsId), 'documents_id' => $documentsId, 'error' => ''];
+    }
+
+    /**
+     * Fichier proposé, lisible sur le serveur : celui du dossier surveillé, ou une copie temporaire du
+     * fichier SharePoint (à supprimer par l'appelant).
+     *
+     * @param array<string, mixed> $row
+     * @param (\Closure(): ?EntraGraphClient)|null $client
+     * @return array{path: string, temporary: bool, error: string}
+     */
+    private static function proposedFile(array $row, ?\Closure $client): array
+    {
+        global $CFG_GLPI;
+
+        $failed = static fn (string $error): array => ['path' => '', 'temporary' => false, 'error' => $error];
+        $name = (string) $row['proposed_name'];
+        $date = (string) $row['proposed_date'];
+        $maxBytes = min(Settings::maxBytes(), (int) $CFG_GLPI['document_max_size'] * 1024 * 1024);
+        // Taille connue depuis la proposition : rien n'est téléchargé pour rien.
+        if ((int) $row['proposed_size'] > $maxBytes) {
+            return $failed(SharePointLibraryReader::ERROR_FILE_SIZE);
+        }
+        if ((string) $row['source_type'] === Rules::TYPE_FOLDER) {
+            $base = Settings::directory();
+            $dir = $base === null ? null : EvidenceSourceFolder::resolve($base, (string) $row['folder']);
+            $path = $dir === null ? null : EvidenceSourceFolder::file($dir, $name, $date, $maxBytes);
+
+            return $path === null
+                ? $failed(SharePointLibraryReader::ERROR_CHANGED)
+                : ['path' => $path, 'temporary' => false, 'error' => ''];
+        }
+        if (Settings::library((string) $row['site_url'], (string) $row['library']) === null) {
+            return $failed(self::ERROR_LIBRARY_DENIED);
+        }
+        $graph = $client !== null ? $client() : self::graphClient();
+        if ($graph === null) {
+            return $failed(self::ERROR_GRAPH);
+        }
+        $file = (new SharePointLibraryReader($graph))->fetchFile(
+            (string) $row['site_url'],
+            (string) $row['library'],
+            (string) $row['library_folder'],
+            $name,
+            $date,
+            $maxBytes
+        );
+        if ($file['error'] !== '') {
+            return $failed($file['error']);
+        }
+        $path = (string) tempnam(GLPI_TMP_DIR, 'grcevidence');
+        if ($path === '' || file_put_contents($path, $file['content']) === false) {
+            return $failed('storage');
+        }
+
+        return ['path' => $path, 'temporary' => true, 'error' => ''];
     }
 
     /**
@@ -442,6 +565,7 @@ class EvidenceSource extends CommonDBTM
                     'date'        => (string) Html::convDateTime($proposedDate),
                     'valid_until' => (string) Rules::proposedValidUntil($proposedDate, $validityDays),
                 ] : null,
+                'imported'       => self::importedDocument((int) ($row['documents_id_imported'] ?? 0)),
                 'acknowledged'   => !empty($row['acknowledged_date'])
                     ? (string) Html::convDateTime($row['acknowledged_date']) : '',
             ];
@@ -460,10 +584,43 @@ class EvidenceSource extends CommonDBTM
             )),
             'max_validity'     => Rules::MAX_VALIDITY_DAYS,
             'auto_enabled'     => Settings::isEnabled(),
+            'can_import'       => Document::canCreate(),
             'config_url'       => Settings::canEdit()
                 ? ConfigTabs::anchorUrl(EvidenceSourceBlock::ANCHOR) : '',
             'action'           => self::formUrl(),
         ];
+    }
+
+    /**
+     * Renouvellement proposé d'une preuve, en texte (notification) ; null s'il n'y en a pas.
+     *
+     * @return array{name: string, date: string, valid_until: string}|null
+     */
+    public static function proposalOf(int $evidencesId): ?array
+    {
+        $row = self::forEvidences([$evidencesId])[$evidencesId] ?? null;
+        $date = (string) ($row['proposed_date'] ?? '');
+
+        return $row === null || $date === '' ? null : [
+            'name'        => (string) $row['proposed_name'],
+            'date'        => (string) Html::convDateTime($date),
+            'valid_until' => (string) Html::convDate(Rules::proposedValidUntil($date, (int) $row['validity_days'])),
+        ];
+    }
+
+    /**
+     * Dernier document importé, s'il existe encore et se lit.
+     *
+     * @return array{name: string, url: string}|null
+     */
+    private static function importedDocument(int $documentsId): ?array
+    {
+        $document = new Document();
+        if (!Evidence::canReadDocument($documentsId) || !$document->getFromDB($documentsId)) {
+            return null;
+        }
+
+        return ['name' => $document->getName(), 'url' => Document::getFormURLWithID($documentsId)];
     }
 
     public static function formUrl(): string
@@ -511,6 +668,26 @@ class EvidenceSource extends CommonDBTM
                     . 'permissions.',
                 'grcmanager'
             ),
+            EntraGraphClient::ERROR_TOO_LARGE => __(
+                'This folder has too many files to be read to the end, the newest one could be missed. Choose a '
+                    . 'sub-folder with fewer files.',
+                'grcmanager'
+            ),
+            SharePointLibraryReader::ERROR_CHANGED => __(
+                'The proposed file has changed or is no longer in the watched source. Click "Check now", then try '
+                    . 'again.',
+                'grcmanager'
+            ),
+            SharePointLibraryReader::ERROR_MALWARE => __(
+                'Microsoft reports that this file contains malware: it was not imported.',
+                'grcmanager'
+            ),
+            SharePointLibraryReader::ERROR_FILE_SIZE => __(
+                'The file exceeds the maximum size of the watched sources or of the GLPI documents: it was not '
+                    . 'imported.',
+                'grcmanager'
+            ),
+            'storage'                  => __('The file could not be saved.', 'grcmanager'),
             EntraGraphClient::ERROR_NOT_FOUND => __('The SharePoint site cannot be found.', 'grcmanager'),
             default                    => __('The source could not be read. Try again later.', 'grcmanager'),
         };
@@ -583,7 +760,7 @@ class EvidenceSource extends CommonDBTM
             ]) as $row
         ) {
             $run['sources']++;
-            if (self::checkSource((int) $row['id'], $shared)) {
+            if (self::checkSource((int) $row['id'], $shared, true)) {
                 $run['proposals']++;
             }
             $source = new self();

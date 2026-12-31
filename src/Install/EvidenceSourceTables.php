@@ -26,8 +26,8 @@ use Migration;
 
 /**
  * Issue #1449 : source surveillée d'une preuve (dossier du serveur ou bibliothèque SharePoint), une
- * ligne par validité de preuve (issue #145), avec le dernier fichier accepté ou écarté et le
- * renouvellement proposé. Tâche automatique « evidencesourcewatch », désactivée par défaut. Créée si
+ * ligne par validité de preuve (issue #145), avec le dernier fichier accepté ou écarté, le
+ * renouvellement proposé et le dernier document importé (issue #2021). Tâche automatique « evidencesourcewatch », désactivée par défaut. Créée si
  * absente à chaque installation ou mise à jour, supprimée à la désinstallation.
  */
 final class EvidenceSourceTables implements FeatureTables
@@ -52,6 +52,7 @@ final class EvidenceSourceTables implements FeatureTables
                 `proposed_name` varchar(255) NOT NULL DEFAULT '',
                 `proposed_size` bigint NOT NULL DEFAULT 0,
                 `proposed_date` timestamp NULL DEFAULT NULL COMMENT 'Fichier propose, null : aucune proposition',
+                `documents_id_imported` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Dernier fichier importe',
                 `last_check` timestamp NULL DEFAULT NULL,
                 `last_error` varchar(32) NOT NULL DEFAULT '',
                 `ignored_count` int NOT NULL DEFAULT 0 COMMENT 'Fichiers ecartes (type ou taille)',
@@ -60,7 +61,8 @@ final class EvidenceSourceTables implements FeatureTables
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `plugin_grcmanager_evidences_id` (`plugin_grcmanager_evidences_id`),
                 KEY `source_type` (`source_type`),
-                KEY `proposed_date` (`proposed_date`)
+                KEY `proposed_date` (`proposed_date`),
+                KEY `documents_id_imported` (`documents_id_imported`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
 
@@ -78,6 +80,19 @@ final class EvidenceSourceTables implements FeatureTables
 
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        // Issue #2021 : document importé depuis la source, sur clic.
+        if ($DB->tableExists(self::SOURCES) && !$DB->fieldExists(self::SOURCES, 'documents_id_imported', false)) {
+            $migration->addField(
+                self::SOURCES,
+                'documents_id_imported',
+                'fkey',
+                ['after' => 'proposed_date', 'comment' => 'Dernier fichier importe']
+            );
+            $migration->addKey(self::SOURCES, 'documents_id_imported');
+            $migration->migrationOneTable(self::SOURCES);
+        }
     }
 
     public static function uninstall(Migration $migration): void

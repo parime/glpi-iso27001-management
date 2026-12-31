@@ -610,6 +610,21 @@ final class NotificationTemplateDefaults
                 ],
                 'Dossier de preuves planifié non généré', '',
             ],
+            // Issue #2021 : dossier de preuves planifié prêt. Inactive au départ.
+            'evidence_pack_ready' => [
+                EvidencePackRun::class, EvidencePackRun::EVENT_READY, 'Scheduled evidence pack ready', '',
+                [
+                    NotificationTargetEvidencePackRun::TARGET_RESPONSIBLE,
+                    NotificationTargetEvidencePackRun::TARGET_SCHEDULE_AUTHOR,
+                ],
+                'Dossier de preuves planifié prêt', '', '', '', false,
+            ],
+            // Issue #2021 : renouvellement proposé par la source surveillée d'une preuve. Inactive au départ.
+            'evidence_renewal_proposed' => [
+                Evidence::class, Evidence::RENEWAL_EVENT, 'Evidence renewal proposed', '',
+                [NotificationTargetEvidence::TARGET_RESPONSIBLE],
+                'Renouvellement de preuve proposé', '', '', '', false,
+            ],
             // Issue #2013 : rapport d'audit remis à la direction. Inactive, et direction vide au départ.
             'audit_report_delivered' => [
                 Audit::class, AuditManagement::EVENT, 'Audit report delivered to management', '',
@@ -802,6 +817,29 @@ final class NotificationTemplateDefaults
                     . $line('Start of the period', '##evidencepack.period##') . "\n\n"
                     . "##evidencepack.advice##\n\n"
                     . $line('Open the evidence packs', '##evidencepack.url##'));
+
+            case 'evidence_pack_ready':
+                // Textes repris du code (balises et conseil de NotificationTargetEvidencePackRun).
+                $title = $head('##evidencepack.action##', '##evidencepack.perimeter##');
+
+                return self::plain($title, $title . "\n\n"
+                    . "##evidencepack.advice##\n\n"
+                    . $line('Responsible person', '##evidencepack.responsible##') . "\n"
+                    . $line('Start of the period', '##evidencepack.period##') . "\n\n"
+                    . $line('Open the evidence packs', '##evidencepack.url##'));
+
+            case 'evidence_renewal_proposed':
+                // Textes repris du code (balises et conseil de NotificationTargetEvidence).
+                $title = $head('##evidence.action##', '##evidence.document##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('Item', '##evidence.item##') . "\n"
+                    . $line('New file', '##evidence.file##') . "\n"
+                    . $line('Date of the file', '##evidence.filedate##') . "\n"
+                    . $line('Valid until', '##evidence.validuntil##') . "\n"
+                    . $line('Proposed validity date', '##evidence.proposeduntil##') . "\n\n"
+                    . "##evidence.advice##\n\n"
+                    . $line('View the item', '##evidence.url##'));
 
             case 'audit_report_delivered':
                 // Textes repris du code (balises de NotificationTargetAudit).

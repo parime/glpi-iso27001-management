@@ -29,7 +29,8 @@
         <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-folder-x me-1"></i>{{ __('Folder not found', 'grcmanager') }}</span>
       {% endif %}
     </h2>
-    <p class="small mb-2">{{ __('An evidence can follow a folder of the server or a SharePoint library. When a newer file is dropped there, GRC proposes to renew its validity date in the "Evidence validities" tab of the item; the date only changes when someone accepts it, and the decision is kept in the audit log. Nothing is written in the folder or in SharePoint, and files are never opened: only their name, size and date are read.', 'grcmanager') }}</p>
+    <p class="small mb-2">{{ __('An evidence can follow a folder of the server or a SharePoint library. When a newer file is dropped there, GRC proposes to renew its validity date in the "Evidence validities" tab of the item; the date only changes when someone accepts it, and the decision is kept in the audit log. Nothing is written in the folder or in SharePoint. Checking only reads the name, size and date of the files; a file is copied into GLPI only when someone clicks "Import the file and renew".', 'grcmanager') }}</p>
+    <p class="small mb-2"><i class="ti ti-mail me-1"></i>{{ __('To warn the renewal owner by email, enable the "Evidence renewal proposed" notification in Setup > Notifications. It is disabled at first.', 'grcmanager') }}</p>
     <p class="small mb-2">
       {% if s.last_date %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-clock me-1"></i>{{ __('Last run: %s', 'grcmanager')|format(s.last_date) }}</span>
