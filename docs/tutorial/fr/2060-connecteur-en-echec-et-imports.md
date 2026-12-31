@@ -17,13 +17,29 @@ d'hameçonnage, choisissez la colonne de chaque champ et laissez cochée la case
 import**. Au fichier suivant, vos choix sont déjà faits : vérifiez, changez au besoin, importez. Le bouton **Utiliser
 plutôt la reconnaissance automatique** revient à la proposition de GRC.
 
-**Un mauvais fichier dans le registre des risques.**
+**Un mauvais fichier importé.** Registre des risques, déclaration d'applicabilité, référentiel personnalisé, alertes
+EDR / XDR, simulation d'hameçonnage, SBOM ou VEX : la marche à suivre est la même.
 
-1. Ouvrez **Risques**, puis la page d'import. En bas, **Derniers imports** donne la date, le fichier et la personne.
-2. Cliquez sur **Voir ce qui peut être annulé**. Rien n'est supprimé à cette étape : vous lisez la liste des risques qui
-   seront supprimés, et celle des risques gardés avec la raison.
+1. Ouvrez la page où vous avez importé le fichier. En bas, **Derniers imports** donne la date, le fichier et la
+   personne.
+2. Cliquez sur **Voir ce qui peut être annulé**. Rien ne change à cette étape. Vous lisez trois listes : ce qui sera
+   supprimé, ce qui sera remis comme avant (ancienne et nouvelle valeur de chaque champ), et ce qui sera gardé avec la
+   raison.
 3. Cliquez sur **Annuler l'import** et répondez à la question.
 
-Un risque modifié depuis, ou auquel on a ajouté une action, un document ou un ticket, est gardé. Les risques qui
-existaient avant et que le fichier a modifiés gardent leurs nouvelles valeurs : les anciennes sont dans leur onglet
-**Historique**. La suppression est définitive.
+Un élément ajouté par l'import part seulement si personne n'y a touché : modifié, évalué ou relié à autre chose depuis,
+il est gardé. Un champ modifié par l'import retrouve son ancienne valeur seulement s'il a encore celle du fichier. Il
+faut le droit de supprimer pour supprimer, et le droit de modifier pour remettre une valeur. La suppression est
+définitive.
+
+| Import | Ce que fait l'annulation |
+| --- | --- |
+| Registre des risques | Supprime les risques ajoutés ; remet les champs, les mesures et les actifs des autres. Un champ qui demande une signature ou une validation se change depuis la fiche du risque. |
+| Déclaration d'applicabilité | Remet les anciennes valeurs de chaque mesure. Rien n'est supprimé. |
+| Référentiel personnalisé | Supprime le référentiel ajouté, sauf s'il est activé, évalué ou relié à une preuve. Pour une nouvelle version, revient à la précédente exigence par exigence. |
+| Alertes EDR / XDR | Supprime les incidents créés. Un incident existant que le fichier a complété reste tel quel. |
+| Simulation d'hameçonnage | Vide la campagne, qui reste. Impossible si le fichier a remplacé des résultats plus anciens : ces données personnelles ne sont pas gardées en double, importez le bon fichier. |
+| SBOM et VEX | Supprime la nomenclature et ses déclarations VEX ; remet les déclarations remplacées. |
+
+Une mesure de la déclaration d'applicabilité a maintenant un onglet **Historique** : il garde chaque valeur remplacée,
+par un import, par son annulation ou à la main.
