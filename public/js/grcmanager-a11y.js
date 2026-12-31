@@ -717,8 +717,11 @@
 
     // Titres sans saut de niveau (WCAG 1.3.1, RGAA 9.1) : ceux des formulaires génériques de GLPI passent de h1 à
     // h3 ou h4. Le niveau annoncé est corrigé par aria-level ; deux titres de même rang gardent le même niveau.
+    // Dans une fiche de GLPI, seuls les titres de l'onglet du plugin sont corrigés.
     const setLevels = function () {
-        if (!pluginPage) {
+        const scope = pluginPage ? document.body
+            : document.querySelector('.tab-pane.active:is([id^="tab-GlpiPlugin_Grcmanager_"], [id^="tab-PluginGrcmanager"])');
+        if (scope === null) {
             return;
         }
         const parents = [];
@@ -732,6 +735,9 @@
             }
             const level = parents.length === 0 ? own : Math.min(own, parents[parents.length - 1].level + 1);
             parents.push({own: own, level: level});
+            if (!scope.contains(heading)) {
+                return;
+            }
             if (level === own) {
                 heading.removeAttribute('aria-level');
                 heading.removeAttribute('data-grc-level');

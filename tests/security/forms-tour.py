@@ -54,8 +54,8 @@ def not_covered():
 
 
 class Tour:
-    def __init__(self, page, base, axe):
-        self.page, self.base, self.axe = page, base, axe
+    def __init__(self, page, base, password, axe):
+        self.page, self.base, self.password, self.axe = page, base, password, axe
         self.seen, self.errors, self.violations, self.where = {}, [], {}, ''
         self.links = {}  # une adresse par page et jeu de paramètres
         self.watch()
@@ -121,6 +121,12 @@ class Tour:
         if status != 200 or 'text/html' not in resp.headers.get('content-type', ''):
             return None
         self.rest()
+        # GLPI 12 : mot de passe redemandé avant d'afficher un compte.
+        if '/ReAuth/' in self.page.url:
+            self.page.fill('input[name="user_input"]', self.password)
+            self.page.click('form[action$="/ReAuth/Verify"] button[type="submit"]')
+            self.page.wait_for_load_state('load')
+            self.rest()
         return self.page.url
 
     def subform(self):
@@ -187,7 +193,7 @@ def tour(base, account, source, out):
         page.fill('input[type="password"]', password)
         page.click('button[type="submit"]')
         page.wait_for_load_state('load')
-        run = Tour(page, base, axe)
+        run = Tour(page, base, password, axe)
         for path in paths[int(shard) - 1::int(count)]:
             if '.form.php?id=' in path or path == '/front/preference.php':
                 run.record(path)
