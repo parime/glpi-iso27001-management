@@ -130,7 +130,8 @@ $request = static function (string $path, ?array $post = null, string $probe = '
     curl_setopt_array($curl, [
         CURLOPT_RETURNTRANSFER => true, CURLOPT_COOKIEFILE => $jar, CURLOPT_COOKIEJAR => $jar, CURLOPT_TIMEOUT => 600,
         CURLOPT_HTTPHEADER => array_merge(
-            ['X-Requested-With: XMLHttpRequest'],
+            // Onglets : requête AJAX ; connexion : GLPI 11 cherche alors le jeton du formulaire ailleurs.
+            $post === null ? ['X-Requested-With: XMLHttpRequest'] : [],
             $probe === '' ? [] : ["X-Grc-Probe: $probe"]
         ),
     ]);
@@ -143,7 +144,7 @@ $request = static function (string $path, ?array $post = null, string $probe = '
 preg_match('/name="_glpi_csrf_token" value="([^"]*)"/', (string) curl_exec($request('/')), $token);
 curl_exec($request('/front/login.php', [
     'login_name' => $argv[2], 'login_password' => getenv('GRC_VOLUME_PASSWORD') ?: 'volume', 'noAUTO' => 1,
-    '_glpi_csrf_token' => $token[1] ?? '',
+    'auth' => 'local', '_glpi_csrf_token' => $token[1] ?? '',
 ]));
 $central = $request('/front/central.php');
 curl_exec($central);
