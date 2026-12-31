@@ -12768,9 +12768,6 @@ msgstr ""
 "siendo necesaria, o ciérrela una vez regularizada la situación. Se abrirá un "
 "ticket de reevaluación al vencimiento."
 
-msgid "View the waiver"
-msgstr "Ver la excepción"
-
 msgid "Nothing was changed automatically."
 msgstr "No se ha modificado nada automáticamente."
 
@@ -34620,9 +34617,6 @@ msgid ""
 msgstr ""
 "Informe archivado como evidencia de los requisitos 10.1 y 10.2 (pestaña "
 "Documentos). El paquete de evidencias lo incluye."
-
-msgid "The report could not be archived."
-msgstr "No se pudo archivar el informe."
 
 msgid ""
 "Shows the backlog of non-conformities, other findings and corrective "
@@ -89045,3 +89039,1057 @@ msgstr ""
 
 msgid "One amount per currency: they are never converted nor added together."
 msgstr "Un importe por moneda: nunca se convierten ni se suman."
+
+msgid "Licenses of the image components"
+msgstr "Licencias de los componentes de las imágenes"
+
+msgid "no active service in the inventory"
+msgstr "ningún servicio activo en el inventario"
+
+#, php-format
+msgid "SBOM available for %1$d of %2$d active services"
+msgstr "SBOM disponible para %1$d de %2$d servicios activos"
+
+#, php-format
+msgid "%d service(s) with a watched license"
+msgstr "%d servicio(s) con una licencia vigilada"
+
+#, php-format
+msgid "%d service(s) with components of unknown license"
+msgstr "%d servicio(s) con componentes de licencia desconocida"
+
+msgid "View the component licenses"
+msgstr "Ver las licencias de los componentes"
+
+msgid ""
+"No license to watch is set in the Docker inventory: nothing can be flagged."
+msgstr ""
+"No hay ninguna licencia que vigilar definida en el inventario Docker: no se "
+"puede señalar nada."
+
+#, php-format
+msgid "Watched licenses: %s"
+msgstr "Licencias vigiladas: %s"
+
+msgid ""
+"A service without an SBOM is not counted as compliant. These are facts, not "
+"legal advice: have the flagged licenses reviewed."
+msgstr ""
+"Un servicio sin SBOM no se cuenta como conforme. Son hechos, no un dictamen "
+"jurídico: haga revisar las licencias señaladas."
+
+msgid "Runtime alerts (Falco)"
+msgstr "Alertas de ejecución (Falco)"
+
+msgid "no Falco connection in the Docker inventory: no alert is read"
+msgstr ""
+"ninguna conexión Falco en el inventario Docker: no se lee ninguna alerta"
+
+#, php-format
+msgid "%1$d alert(s) over the last %2$d days"
+msgstr "%1$d alerta(s) en los últimos %2$d días"
+
+#, php-format
+msgid "%d not linked to a service"
+msgstr "%d sin servicio asociado"
+
+msgid "not linked to a service"
+msgstr "sin servicio asociado"
+
+msgid "View the runtime alerts"
+msgstr "Ver las alertas de ejecución"
+
+msgid "More than 48 hours ago: recent alerts may be missing."
+msgstr "Hace más de 48 horas: pueden faltar alertas recientes."
+
+#, php-format
+msgid "%1$d time(s), last on %2$s"
+msgstr "%1$d vez/veces, la última el %2$s"
+
+#, php-format
+msgid "%1$d alerts: the %2$d most severe are shown."
+msgstr "%1$d alertas: se muestran las %2$d más graves."
+
+msgid ""
+"No alert proves nothing if the reading is old or failed: check the last "
+"reading of each connection."
+msgstr ""
+"La ausencia de alertas no prueba nada si la lectura es antigua o ha fallado: "
+"compruebe la última lectura de cada conexión."
+
+msgid "Encryption tool"
+msgstr "Herramienta de cifrado"
+
+msgid "Encryption algorithm"
+msgstr "Algoritmo de cifrado"
+
+msgid "Remark on the algorithm"
+msgstr "Observación sobre el algoritmo"
+
+msgid "ISO/IEC 27001, controls A.8.24, A.8.1, A.7.9 and A.7.10"
+msgstr "ISO/IEC 27001, controles A.8.24, A.8.1, A.7.9 y A.7.10"
+
+msgid ""
+"Every computer that must be encrypted and is not, or that uses a weak "
+"algorithm. Computers of unknown state are not included."
+msgstr ""
+"Todos los equipos que deben estar cifrados y no lo están, o que usan un "
+"algoritmo débil. Los equipos de estado desconocido no se incluyen."
+
+#, php-format
+msgid ""
+"Security patches: %1$d%% of the computers are within their target delay, "
+"%2$d late"
+msgstr ""
+"Parches de seguridad: el %1$d %% de los equipos está dentro de su plazo "
+"objetivo, %2$d con retraso"
+
+msgid "Report for the auditor"
+msgstr "Informe para el auditor"
+
+msgid ""
+"Archiving keeps a dated copy of the report in the Documents tab of each "
+"assessed A.7 control that you can modify. It can only be read by people "
+"allowed to read this assessment."
+msgstr ""
+"Al archivar se guarda una copia fechada del informe en la pestaña Documentos "
+"de cada control A.7 evaluado que usted puede modificar. Solo pueden leerla "
+"las personas autorizadas a leer esta evaluación."
+
+msgid ""
+"To archive the report as evidence, assess at least one control and set the "
+"status of the assessment to \"Completed\"."
+msgstr ""
+"Para archivar el informe como evidencia, evalúe al menos un control y ponga "
+"el estado de la evaluación en «Completada»."
+
+msgid ""
+"You cannot modify any of the assessed controls in the Statement of "
+"Applicability of this entity: the report was not archived."
+msgstr ""
+"No puede modificar ninguno de los controles evaluados en la Declaración de "
+"Aplicabilidad de esta entidad: el informe no se ha archivado."
+
+#, php-format
+msgid "Physical security report - %1$s (%2$s)"
+msgstr "Informe de seguridad física - %1$s (%2$s)"
+
+msgid ""
+"This assessment has a report archived as evidence on the controls: it cannot "
+"be deleted while that evidence is kept. Delete the archived report first if "
+"you no longer need it."
+msgstr ""
+"Esta evaluación tiene un informe archivado como evidencia en los controles: "
+"no se puede eliminar mientras se conserve esa evidencia. Elimine primero el "
+"informe archivado si ya no lo necesita."
+
+#, php-format
+msgid "attached to %d control"
+msgid_plural "attached to %d controls"
+msgstr[0] "adjunto a %d control"
+msgstr[1] "adjunto a %d controles"
+
+#, php-format
+msgid "Report archived as evidence on %d control."
+msgid_plural "Report archived as evidence on %d controls."
+msgstr[0] "Informe archivado como evidencia en %d control."
+msgstr[1] "Informe archivado como evidencia en %d controles."
+
+msgid ""
+"%d independence conflict(s) to justify: an auditor performs, approves or "
+"owns an audited process. See the \"Programme and independence\" tab."
+msgstr ""
+"%d conflicto(s) de independencia por justificar: un auditor realiza, aprueba "
+"o es propietario de un proceso auditado. Consulte la pestaña «Programa e "
+"independencia»."
+
+msgid "Action plan sent for %s"
+msgstr "Plan de acciones enviado para %s"
+
+msgid "Also an auditor of this audit"
+msgstr "También auditor de esta auditoría"
+
+msgid ""
+"Also included: the documents attached directly to the policies and to the "
+"supplier risks, and the archived post-incident reports (A.5.27). The report "
+"of an incident linked to an internal alert or to a personal data breach is "
+"never added: give it to the auditor yourself if needed."
+msgstr ""
+"También se incluyen los documentos adjuntos directamente a las políticas y a "
+"los riesgos de proveedores, y los informes posteriores al incidente "
+"archivados (A.5.27). El informe de un incidente vinculado a una alerta "
+"interna o a una violación de datos personales nunca se añade: entréguelo "
+"usted mismo al auditor si es necesario."
+
+msgid ""
+"An auditor is also the person interviewed on these lines of the checklist: "
+"have the line audited by someone else, or choose another person to interview."
+msgstr ""
+"Un auditor es también la persona entrevistada en estas líneas de la lista: "
+"haga que otra persona audite la línea o elija a otra persona para "
+"entrevistar."
+
+msgid ""
+"An auditor must not audit their own work (ISO 19011). An auditor who "
+"performs or approves an audited process in the responsibility matrix, "
+"directly or through a group, is in conflict; so is the owner of an audited "
+"business process, or a member of its department. A process whose Annex A "
+"controls (responsibility matrix) are audited in the checklist or linked to "
+"the audit is checked too. The audit cannot be started or closed until each "
+"conflict is justified; the justification is kept with its author and date."
+msgstr ""
+"Un auditor no debe auditar su propio trabajo (ISO 19011). Un auditor que "
+"realiza o aprueba un proceso auditado en la matriz de responsabilidades, "
+"directamente o a través de un grupo, está en conflicto; también lo está el "
+"propietario de un proceso de negocio auditado o un miembro de su "
+"departamento. También se comprueba un proceso cuyos controles del Anexo A "
+"(matriz de responsabilidades) se auditan en la lista o están vinculados a la "
+"auditoría. La auditoría no puede iniciarse ni cerrarse hasta que cada "
+"conflicto esté justificado; la justificación se conserva con su autor y su "
+"fecha."
+
+msgid ""
+"An auditor performs, approves or owns an audited process: justify each "
+"conflict below, or change the auditor, before starting or closing the audit."
+msgstr ""
+"Un auditor realiza, aprueba o es propietario de un proceso auditado: "
+"justifique cada conflicto a continuación, o cambie de auditor, antes de "
+"iniciar o cerrar la auditoría."
+
+msgid "Audited business processes"
+msgstr "Procesos de negocio auditados"
+
+msgid "Audited business processes: %d"
+msgstr "Procesos de negocio auditados: %d"
+
+msgid "Auditor also interviewed on their own checklist"
+msgstr "Auditor también entrevistado en su propia lista"
+
+msgid ""
+"Business processes of the continuity register. Their owner and their "
+"department are compared with the auditors."
+msgstr ""
+"Procesos de negocio del registro de continuidad. Su propietario y su "
+"departamento se comparan con los auditores."
+
+msgid "Certification body deadline approaching"
+msgstr "Plazo del organismo de certificación próximo"
+
+msgid "Certification body deadlines"
+msgstr "Plazos del organismo de certificación"
+
+msgid "Days left"
+msgstr "Días restantes"
+
+msgid "Department in charge of the business process"
+msgstr "Departamento responsable del proceso de negocio"
+
+msgid "Documents attached to the policies"
+msgstr "Documentos adjuntos a las políticas"
+
+msgid "Documents attached to the supplier risks"
+msgstr "Documentos adjuntos a los riesgos de proveedores"
+
+msgid "Download the evidence pack of %s"
+msgstr "Descargar el dossier de evidencias del %s"
+
+msgid "Findings still to send"
+msgstr "Hallazgos pendientes de enviar"
+
+msgid ""
+"For the ticked findings only. Complete findings are ticked in advance. "
+"Findings already sent, or to be completed at the request of the body, are "
+"updated in their own form."
+msgstr ""
+"Solo para los hallazgos marcados. Los hallazgos completos están marcados de "
+"antemano. Los hallazgos ya enviados, o por completar a petición del "
+"organismo, se actualizan en su propia ficha."
+
+msgid "Mark the action plan as sent today"
+msgstr "Marcar el plan de acciones como enviado hoy"
+
+msgid "No document attached"
+msgstr "Ningún documento adjunto"
+
+msgid ""
+"No finding changed: tick at least one finding whose action plan is still to "
+"send."
+msgstr ""
+"Ningún hallazgo modificado: marque al menos un hallazgo cuyo plan de "
+"acciones esté pendiente de enviar."
+
+msgid "Open the checklist"
+msgstr "Abrir la lista"
+
+msgid "Open the evidence packs"
+msgstr "Abrir los dossieres de evidencias"
+
+msgid "Owner of the business process"
+msgstr "Propietario del proceso de negocio"
+
+msgid "Owners of the findings still to send"
+msgstr "Responsables de los hallazgos pendientes de enviar"
+
+msgid "Post-incident reports"
+msgstr "Informes posteriores al incidente"
+
+msgid ""
+"Reminds the deadlines set by the certification body (action plan, evidence)"
+msgstr ""
+"Recuerda los plazos fijados por el organismo de certificación (plan de "
+"acciones, evidencias)"
+
+msgid "Role in the process"
+msgstr "Función en el proceso"
+
+msgid ""
+"Complete the findings, send the document to the certification body, then "
+"record the sending date. Nothing is changed automatically."
+msgstr ""
+"Complete los hallazgos, envíe el documento al organismo de certificación y "
+"anote después la fecha de envío. Nada se modifica automáticamente."
+
+msgid "View the audit"
+msgstr "Ver la auditoría"
+
+msgid "business process"
+msgstr "proceso de negocio"
+
+msgid "%d item with a document"
+msgid_plural "%d items with a document"
+msgstr[0] "%d ficha con un documento"
+msgstr[1] "%d fichas con un documento"
+
+msgid "Action plan marked as sent today for %d finding."
+msgid_plural "Action plan marked as sent today for %d findings."
+msgstr[0] "Plan de acciones marcado como enviado hoy para %d hallazgo."
+msgstr[1] "Plan de acciones marcado como enviado hoy para %d hallazgos."
+
+#, php-format
+msgid "%1$s. %2$s"
+msgstr "%1$s. %2$s"
+
+#, php-format
+msgid "%d expiring license(s) reported."
+msgstr "%d licencia(s) próxima(s) a caducar notificada(s)."
+
+#, php-format
+msgid "- %1$s: license \"%2$s\" expires on %3$s"
+msgstr "- %1$s: la licencia «%2$s» caduca el %3$s"
+
+msgid "Action to take"
+msgstr "Qué hacer"
+
+msgid "Alert before a software license expires"
+msgstr "Alerta antes de que caduque una licencia de software"
+
+msgid "All controls"
+msgstr "Todos los controles"
+
+msgid "Approval rejected"
+msgstr "Aprobación rechazada"
+
+msgid "Automatic action \"licenseexpiry\", once a day."
+msgstr "Acción automática «licenseexpiry», una vez al día."
+
+#, php-format
+msgid "Awaiting approval since %s"
+msgstr "Pendiente de aprobación desde el %s"
+
+msgid "Blocker"
+msgstr "Bloqueo"
+
+msgid "Check the connection in Docker Inventory, then run the import again."
+msgstr ""
+"Compruebe la conexión en Docker Inventory y vuelva a ejecutar la importación."
+
+msgid "Concerns the whole Statement of Applicability"
+msgstr "Afecta a toda la Declaración de Aplicabilidad"
+
+#, php-format
+msgid "Docker inventory out of date: %s"
+msgstr "Inventario de Docker desactualizado: %s"
+
+msgid "Expired container configuration exceptions"
+msgstr "Excepciones de configuración de contenedores caducadas"
+
+#, php-format
+msgid "Expired exceptions: %d"
+msgstr "Excepciones caducadas: %d"
+
+#, php-format
+msgid "Expired forms: %d"
+msgstr "Fichas caducadas: %d"
+
+msgid "Fix the configuration of the services, or record a justified exception."
+msgstr ""
+"Corrija la configuración de los servicios o registre una excepción "
+"justificada."
+
+msgid "Fix the finding, or renew the exception with a new end date."
+msgstr "Corrija el hallazgo o renueve la excepción con una nueva fecha de fin."
+
+msgid ""
+"GLPI also has its own license alert (Administration > Entities > "
+"Notifications tab): it covers every license, even unused or already renewed. "
+"Enable only one of the two to avoid duplicate emails."
+msgstr ""
+"GLPI también tiene su propia alerta de licencias (Administración > Entidades "
+"> pestaña Notificaciones): abarca todas las licencias, incluso las no "
+"utilizadas o ya renovadas. Active solo una de las dos para evitar correos "
+"duplicados."
+
+msgid "Handover forms expired without signature"
+msgstr "Fichas de entrega caducadas sin firma"
+
+#, php-format
+msgid "IT charter not signed by everyone: %s"
+msgstr "Carta de uso informático no firmada por todos: %s"
+
+#, php-format
+msgid "Last successful import on %s"
+msgstr "Última importación correcta el %s"
+
+msgid "License expiration alert"
+msgstr "Alerta de caducidad de licencia"
+
+msgid "License expiration alert saved."
+msgstr "Alerta de caducidad de licencias guardada."
+
+msgid "Licenses about to expire"
+msgstr "Licencias próximas a caducar"
+
+msgid "Line manager of the person"
+msgstr "Responsable jerárquico de la persona"
+
+msgid "Never imported successfully"
+msgstr "Nunca importado correctamente"
+
+msgid "No control is blocked in this category among the checks you can read."
+msgstr ""
+"Ningún control está bloqueado en esta categoría, entre las comprobaciones "
+"que puede leer."
+
+msgid "Number of licenses about to expire"
+msgstr "Número de licencias próximas a caducar"
+
+msgid ""
+"Once a day, GLPI looks for the licenses that are in use, expire soon and "
+"have no renewal recorded, then sends one notification per entity. A license "
+"is reported once per expiration date. Nothing is changed automatically."
+msgstr ""
+"Una vez al día, GLPI busca las licencias en uso que caducan pronto sin "
+"renovación registrada y envía una notificación por entidad. Cada licencia se "
+"notifica una sola vez por fecha de caducidad. Nada se modifica "
+"automáticamente."
+
+msgid "Only the blockers of this category are counted and exported."
+msgstr "Solo se cuentan y exportan los bloqueos de esta categoría."
+
+#, php-format
+msgid "Open critical or high findings: %d"
+msgstr "Hallazgos críticos o altos abiertos: %d"
+
+#, php-format
+msgid "Other licenses not listed here: %d"
+msgstr "Otras licencias no indicadas aquí: %d"
+
+msgid ""
+"Recipients: by default the CISO group of GRC Manager; the technician in "
+"charge of the license, profiles, groups or users can be added in the GLPI "
+"notification. Each recipient must be able to read the software licenses page "
+"in the entity."
+msgstr ""
+"Destinatarios: por defecto el grupo CISO de GRC Manager; el técnico "
+"responsable de la licencia, perfiles, grupos o usuarios pueden añadirse en "
+"la notificación de GLPI. Cada destinatario debe poder leer la página de "
+"licencias de software en la entidad."
+
+msgid "Remind the approvers who have not answered yet."
+msgstr "Recuérdelo a los aprobadores que aún no han respondido."
+
+msgid "Remind the people who have not signed yet, from the AssetSign campaign."
+msgstr ""
+"Recuérdelo a las personas que aún no han firmado, desde la campaña de "
+"AssetSign."
+
+msgid "Remove the filter"
+msgstr "Quitar el filtro"
+
+msgid ""
+"Renew each license or plan its replacement, then record the new license or "
+"the new date in GLPI. A license is reported once per expiration date. "
+"Nothing is changed automatically."
+msgstr ""
+"Renueve cada licencia o prevea su sustitución y registre la nueva licencia o "
+"la nueva fecha en GLPI. Cada licencia se notifica una sola vez por fecha de "
+"caducidad. Nada se modifica automáticamente."
+
+msgid "Return forms expired without signature"
+msgstr "Fichas de devolución caducadas sin firma"
+
+msgid "Risky container configuration"
+msgstr "Configuración de contenedores con riesgo"
+
+msgid "Send a new form to sign, then move the expired one to the trash."
+msgstr "Envíe una nueva ficha para firmar y mueva la caducada a la papelera."
+
+#, php-format
+msgid "Services with critical or high vulnerabilities: %d"
+msgstr "Servicios con vulnerabilidades críticas o altas: %d"
+
+msgid "Set the number of days"
+msgstr "Ajustar el número de días"
+
+#, php-format
+msgid "Signed by %1$d people out of %2$d"
+msgstr "Firmada por %1$d personas de %2$d"
+
+msgid "Software licenses about to expire"
+msgstr "Licencias de software próximas a caducar"
+
+msgid "Statement of Applicability not approved"
+msgstr "Declaración de Aplicabilidad no aprobada"
+
+msgid "Submit the Statement of Applicability to management for approval."
+msgstr ""
+"Someta la Declaración de Aplicabilidad a la aprobación de la dirección."
+
+msgid ""
+"Take the reason for the rejection into account, then submit the policy again."
+msgstr "Tenga en cuenta el motivo del rechazo y vuelva a someter la política."
+
+msgid "Technician in charge of the license"
+msgstr "Técnico responsable de la licencia"
+
+msgid "The number of days before expiration is 0: no license will be reported."
+msgstr ""
+"El número de días antes de la caducidad es 0: no se notificará ninguna "
+"licencia."
+
+msgid "Update the images of these services, then scan them again."
+msgstr "Actualice las imágenes de estos servicios y vuelva a analizarlas."
+
+msgid "View the software licenses"
+msgstr "Ver las licencias de software"
+
+msgid "Vulnerable container images"
+msgstr "Imágenes de contenedores vulnerables"
+
+msgid "Warn before a license in use expires"
+msgstr "Avisar antes de que caduque una licencia en uso"
+
+msgid "Warns before a software license in use expires with no renewal recorded"
+msgstr ""
+"Avisa antes de que caduque una licencia de software en uso sin renovación "
+"registrada"
+
+msgid ""
+"Recipients: by default the group with access to all audits of GRC Manager; "
+"the technician in charge of the license, profiles, groups or users can be "
+"added in the GLPI notification. Each recipient must be able to read the "
+"software licenses page in the entity."
+msgstr ""
+"Destinatarios: por defecto el grupo con acceso a todas las auditorías de GRC "
+"Manager; el técnico responsable de la licencia, perfiles, grupos o usuarios "
+"pueden añadirse en la notificación de GLPI. Cada destinatario debe poder "
+"leer la página de licencias de software en la entidad."
+
+#, php-format
+msgid "%d retest"
+msgid_plural "%d retests"
+msgstr[0] "%d nueva prueba"
+msgstr[1] "%d nuevas pruebas"
+
+#, php-format
+msgid "%1$d of %2$d passed"
+msgstr "%1$d de %2$d superadas"
+
+#, php-format
+msgid "%1$s, severity %2$s, first seen on %3$s."
+msgstr "%1$s, gravedad %2$s, visto por primera vez el %3$s."
+
+msgid "A non-conformity is already open for this finding."
+msgstr "Ya hay una no conformidad abierta para este hallazgo."
+
+msgid "Accept the risk for a time"
+msgstr "Aceptar el riesgo por un tiempo"
+
+msgid "Accept the risk or false positive"
+msgstr "Aceptar el riesgo o falso positivo"
+
+msgid ""
+"Accepting the risk creates a waiver that another person must approve. On the "
+"review date, the finding is to be handled again."
+msgstr ""
+"Aceptar el riesgo crea una excepción que otra persona debe aprobar. En la "
+"fecha de revisión, el hallazgo vuelve a estar por tratar."
+
+msgid "Add the history to the evidence"
+msgstr "Añadir el historial a las evidencias"
+
+msgid ""
+"Adds a PDF of the last 12 months to the documents of the control, and so to "
+"the evidence pack."
+msgstr ""
+"Añade un PDF de los últimos 12 meses a los documentos del control y, por "
+"tanto, al dossier de evidencias."
+
+msgid "All findings"
+msgstr "Todos los hallazgos"
+
+msgid ""
+"An accepted risk stays among the open findings; a false positive does not."
+msgstr ""
+"Un riesgo aceptado sigue entre los hallazgos abiertos; un falso positivo no."
+
+#, php-format
+msgid ""
+"Automated test \"%1$s\", checked from %2$s to %3$s: %4$d passed, %5$d "
+"failed, %6$d not measured. Condition of failure: %7$s."
+msgstr ""
+"Prueba automática «%1$s», comprobada del %2$s al %3$s: %4$d superada(s), "
+"%5$d fallida(s), %6$d sin medir. Condición de fallo: %7$s."
+
+#, php-format
+msgid "Automated test history %1$s: %2$s (%3$s)"
+msgstr "Historial de prueba automática %1$s: %2$s (%3$s)"
+
+msgid "Automated test history"
+msgstr "Historial de prueba automática"
+
+msgid "Automated test of a control back to green"
+msgstr "Prueba automática de un control de nuevo en verde"
+
+msgid ""
+"Check the result and the text first: nothing is recorded without this click. "
+"An ineffective result opens a non-conformity."
+msgstr ""
+"Compruebe primero el resultado y el texto: no se registra nada sin este "
+"clic. Un resultado ineficaz abre una no conformidad."
+
+msgid "Computer you cannot view"
+msgstr "Ordenador que no puede ver"
+
+msgid ""
+"Creates a non-conformity with the finding and its solution, to follow the "
+"corrective action. Nothing is created without this click."
+msgstr ""
+"Crea una no conformidad con el hallazgo y su solución, para seguir la acción "
+"correctiva. No se crea nada sin este clic."
+
+msgid "False positive: the vulnerability does not exist"
+msgstr "Falso positivo: la vulnerabilidad no existe"
+
+msgid "Finding marked as a false positive."
+msgstr "Hallazgo marcado como falso positivo."
+
+msgid "Finding reopened: it is to be handled again."
+msgstr "Hallazgo reabierto: vuelve a estar por tratar."
+
+msgid ""
+"History added to the documents of the control: it is now part of the "
+"evidence pack."
+msgstr ""
+"Historial añadido a los documentos del control: ya forma parte del dossier "
+"de evidencias."
+
+msgid "Last history added to the evidence"
+msgstr "Último historial añadido a las evidencias"
+
+msgid "Limited by its automated tests"
+msgstr "Limitado por sus pruebas automáticas"
+
+msgid "No history was added to the evidence."
+msgstr "No se ha añadido ningún historial a las evidencias."
+
+msgid "No recent result"
+msgstr "Ningún resultado reciente"
+
+msgid "Not a false positive: reopen"
+msgstr "No es un falso positivo: reabrir"
+
+msgid "Not saved: give the reason and a review date after today."
+msgstr ""
+"No guardado: indique el motivo y una fecha de revisión posterior a hoy."
+
+msgid "Not saved: give the reason."
+msgstr "No guardado: indique el motivo."
+
+msgid ""
+"On each risk, a residual rating is suggested from the linked controls, their "
+"tests and the treatment plan: a risk already assessed only changes once the "
+"suggestion is accepted."
+msgstr ""
+"En cada riesgo se propone una valoración residual a partir de los controles "
+"vinculados, sus pruebas y el plan de tratamiento: un riesgo ya evaluado solo "
+"cambia cuando se acepta la propuesta."
+
+msgid "Open a non-conformity"
+msgstr "Abrir una no conformidad"
+
+msgid "Record an effectiveness test from this history"
+msgstr "Registrar una prueba de eficacia a partir de este historial"
+
+msgid "Review date (accepted risk only)"
+msgstr "Fecha de revisión (solo riesgo aceptado)"
+
+#, php-format
+msgid "Review date passed on %s"
+msgstr "Fecha de revisión vencida el %s"
+
+msgid "Risk acceptance awaiting approval"
+msgstr "Aceptación del riesgo pendiente de aprobación"
+
+msgid "Risk acceptance expired: to be handled"
+msgstr "Aceptación del riesgo vencida: por tratar"
+
+msgid "Risk acceptance rejected: to be handled"
+msgstr "Aceptación del riesgo rechazada: por tratar"
+
+#, php-format
+msgid "Risk accepted: %1$s on %2$s"
+msgstr "Riesgo aceptado: %1$s en %2$s"
+
+msgid "Security test finding"
+msgstr "Hallazgo de prueba de seguridad"
+
+#, php-format
+msgid "Suggested: %s"
+msgstr "Propuesto: %s"
+
+#, php-format
+msgid ""
+"The automated tests of a control, when it has any, are a fourth limit: its "
+"effect cannot exceed the share of its active tests that passed at their last "
+"check (within %d days). They never raise the effect."
+msgstr ""
+"Las pruebas automáticas de un control, si las tiene, son un cuarto límite: "
+"su efecto no puede superar la proporción de sus pruebas activas superadas en "
+"su última comprobación (en los últimos %d días). Nunca aumentan el efecto."
+
+msgid "The last history added to the evidence is attached to the test."
+msgstr "El último historial añadido a las evidencias se adjunta a la prueba."
+
+msgid "The non-conformity could not be created."
+msgstr "No se ha podido crear la no conformidad."
+
+msgid ""
+"The test passes again. Nothing was closed automatically: check whether the "
+"ticket or the non-conformity opened for this failure, if any, can be closed."
+msgstr ""
+"La prueba vuelve a superarse. No se ha cerrado nada automáticamente: "
+"compruebe si el ticket o la no conformidad abiertos por este fallo, si los "
+"hay, pueden cerrarse."
+
+msgid "This history is already among the evidence of the control."
+msgstr "Este historial ya está entre las evidencias del control."
+
+msgid ""
+"This retest was added to the history; a more recent retest decides the state "
+"of the finding, which stays open."
+msgstr ""
+"Esta nueva prueba se ha añadido al historial; otra más reciente decide el "
+"estado del hallazgo, que sigue abierto."
+
+msgid "To attach the history to the test, first add it to the evidence."
+msgstr ""
+"Para adjuntar el historial a la prueba, añádalo primero a las evidencias."
+
+#, php-format
+msgid "To be reviewed on %s"
+msgstr "A revisar el %s"
+
+msgid ""
+"Waiver created: the risk is accepted once another person has approved it. "
+"Until then, the finding is still to be handled."
+msgstr ""
+"Excepción creada: el riesgo se acepta cuando otra persona la aprueba. Hasta "
+"entonces, el hallazgo sigue por tratar."
+
+msgid "%d pack kept"
+msgid_plural "%d packs kept"
+msgstr[0] "%d dossier conservado"
+msgstr[1] "%d dossieres conservados"
+
+msgid ""
+"A generation is already scheduled for an entity you do not have access to. "
+"Only a person with access to it can change this setting."
+msgstr ""
+"Ya hay una generación programada para una entidad a la que no tiene acceso. "
+"Solo una persona con acceso a ella puede cambiar este ajuste."
+
+msgid "Audit report delivered to management"
+msgstr "Informe de auditoría entregado a la dirección"
+
+msgid "Cause of the failure"
+msgstr "Causa del fallo"
+
+msgid ""
+"Choose a date that is not past, in the year of the box: an audit cannot be "
+"planned in the past."
+msgstr ""
+"Elija una fecha no pasada, dentro del año de la casilla: una auditoría no se "
+"planifica en el pasado."
+
+msgid "Create the audit"
+msgstr "Crear la auditoría"
+
+msgid "Every quarter"
+msgstr "Cada trimestre"
+
+msgid "Every year"
+msgstr "Cada año"
+
+msgid ""
+"GLPI prepares the evidence pack at the chosen frequency, exactly as if the "
+"responsible person clicked \"Generate the evidence pack\": same documents, "
+"with their rights, and the same people can download it."
+msgstr ""
+"GLPI prepara el dossier de evidencias con la frecuencia elegida, exactamente "
+"como si la persona responsable pulsara el botón de generación: los mismos "
+"documentos, con sus derechos, y las mismas personas pueden descargarlo."
+
+msgid "Generate the evidence pack automatically"
+msgstr "Generar automáticamente el dossier de evidencias"
+
+msgid "Generates the scheduled evidence pack"
+msgstr "Genera el dossier de evidencias programado"
+
+msgid "Generation in progress since %s"
+msgstr "Generación en curso desde el %s"
+
+msgid "Last scheduled pack generated on %s"
+msgstr "Último dossier programado generado el %s"
+
+msgid "Management receiving the audit reports"
+msgstr "Dirección destinataria de los informes de auditoría"
+
+msgid "Management receiving the audit reports (plugin configuration)"
+msgstr ""
+"Dirección destinataria de los informes de auditoría (configuración del "
+"plugin)"
+
+msgid "Management receiving the audit reports saved."
+msgstr "Dirección destinataria de los informes de auditoría guardada."
+
+msgid ""
+"Must be able to generate this pack themselves (right to update the controls, "
+"in this entity)."
+msgstr ""
+"Debe poder generar este dossier por sí misma (derecho a modificar los "
+"controles, en esta entidad)."
+
+msgid "Next pack from %s"
+msgstr "Próximo dossier a partir del %s"
+
+msgid "No certification audit in this cycle."
+msgstr "Ninguna auditoría de certificación en este ciclo."
+
+msgid ""
+"No email is sent: enable the notification \"Audit report delivered to "
+"management\" to warn these people. Only those who can read the audit in GLPI "
+"receive it."
+msgstr ""
+"No se envía ningún correo: active la notificación «Informe de auditoría "
+"entregado a la dirección» para avisar a estas personas. Solo la reciben "
+"quienes pueden leer la auditoría en GLPI."
+
+msgid "No process in this perimeter."
+msgstr "Ningún proceso en este perímetro."
+
+msgid "Not visible with your profile"
+msgstr "No visible con su perfil"
+
+msgid ""
+"Notifications are disabled in GLPI (Setup > Notifications): a failure is "
+"shown on the page but no email leaves."
+msgstr ""
+"Las notificaciones están desactivadas en GLPI (Configuración > "
+"Notificaciones): un fallo se muestra en la página, pero no sale ningún "
+"correo."
+
+msgid ""
+"Older ones are deleted. A pack generated by hand, or attached to an item, is "
+"never deleted."
+msgstr ""
+"Los más antiguos se eliminan. Un dossier generado a mano, o adjunto a una "
+"ficha, nunca se elimina."
+
+msgid ""
+"Only if the report uses another name. Left empty, the name of the chosen "
+"process is used."
+msgstr ""
+"Solo si el informe usa otro nombre. Si se deja vacío, se toma el nombre del "
+"proceso elegido."
+
+msgid ""
+"Open the audit to read its conclusions. The report itself is not attached to "
+"this message."
+msgstr ""
+"Abra la auditoría para leer sus conclusiones. El informe no se adjunta a "
+"este mensaje."
+
+msgid "Open the notification"
+msgstr "Abrir la notificación"
+
+msgid "Person responsible for the evidence pack"
+msgstr "Persona responsable del dossier de evidencias"
+
+msgid "Person who set up the schedule"
+msgstr "Persona que configuró la programación"
+
+msgid "Process name in the report"
+msgstr "Nombre del proceso en el informe"
+
+msgid "Process of another entity"
+msgstr "Proceso de otra entidad"
+
+msgid "Processes not sampled over the cycle"
+msgstr "Procesos no muestreados en el ciclo"
+
+msgid "Recipient of the report"
+msgstr "Destinatario del informe"
+
+msgid "Responsible person"
+msgstr "Persona responsable"
+
+msgid "Scheduled"
+msgstr "Programado"
+
+msgid "Scheduled evidence pack"
+msgid_plural "Scheduled evidence packs"
+msgstr[0] "Dossier de evidencias programado"
+msgstr[1] "Dossieres de evidencias programados"
+
+msgid "Scheduled evidence pack not generated"
+msgstr "Dossier de evidencias programado no generado"
+
+msgid "Scheduled generation"
+msgstr "Generación programada"
+
+msgid "Scheduled generation of the evidence pack"
+msgstr "Generación programada del dossier de evidencias"
+
+msgid "Scheduled generation of the evidence pack saved."
+msgstr "Generación programada del dossier de evidencias guardada."
+
+msgid "Scheduled packs kept"
+msgstr "Dossieres programados conservados"
+
+msgid ""
+"The archive could not be created: check the free space and the permissions "
+"of the temporary folder of GLPI."
+msgstr ""
+"No se pudo crear el archivo: compruebe el espacio libre y los permisos de la "
+"carpeta temporal de GLPI."
+
+msgid ""
+"The archive could not be stored as a document: check that ZIP files are "
+"allowed in the document types of GLPI, and the free space."
+msgstr ""
+"No se pudo guardar el archivo como documento: compruebe que los ficheros ZIP "
+"están permitidos en los tipos de documentos de GLPI, y el espacio libre."
+
+msgid ""
+"The automatic action \"evidencepack\" has not run for several days: check "
+"that the system scheduler (cron) runs the automatic actions of GLPI."
+msgstr ""
+"La acción automática «evidencepack» no se ejecuta desde hace varios días: "
+"compruebe que el planificador del sistema (cron) lanza las acciones "
+"automáticas de GLPI."
+
+msgid ""
+"The automatic action \"evidencepack\" must be in CLI mode: from a page, GLPI "
+"does not generate the pack."
+msgstr ""
+"La acción automática «evidencepack» debe estar en modo CLI: desde una "
+"página, GLPI no genera el dossier."
+
+msgid ""
+"The evidence pack is only generated by the system scheduler (CLI mode), not "
+"from a page."
+msgstr ""
+"El dossier de evidencias solo lo genera el planificador del sistema (modo "
+"CLI), no una página."
+
+msgid "The first pack is generated at the next run of the automatic action."
+msgstr ""
+"El primer dossier se genera en la próxima ejecución de la acción automática."
+
+msgid ""
+"The generation is tried again every day until it succeeds. The packs already "
+"archived are kept."
+msgstr ""
+"La generación se reintenta cada día hasta que funcione. Los dossieres ya "
+"archivados se conservan."
+
+msgid "The last scheduled generation failed (%s)"
+msgstr "La última generación programada ha fallado (%s)"
+
+msgid ""
+"The pack is kept in GLPI and is not sent to anyone. If it cannot be "
+"generated, the responsible person and the person who set up the schedule are "
+"notified."
+msgstr ""
+"El dossier permanece en GLPI y no se envía a nadie. Si no se puede generar, "
+"se avisa a la persona responsable y a quien configuró la programación."
+
+msgid ""
+"The packs are downloaded in GRC & Compliance > Audits and evidence > "
+"Evidence pack."
+msgstr ""
+"Los dossieres se descargan en GRC y cumplimiento > Auditorías y evidencias > "
+"Dossier."
+
+msgid ""
+"The previous generation stopped before the end (server stopped, not enough "
+"memory). It is tried again at the next run."
+msgstr ""
+"La generación anterior se detuvo antes del final (servidor detenido, memoria "
+"insuficiente). Se reintenta en la próxima ejecución."
+
+msgid ""
+"The responsible person cannot generate the evidence pack of this perimeter: "
+"they need the right to update the controls, in this entity. Change their "
+"profile or choose another person."
+msgstr ""
+"La persona responsable no puede generar el dossier de evidencias de este "
+"perímetro: necesita el derecho a modificar los controles, en esta entidad. "
+"Cambie su perfil o elija a otra persona."
+
+msgid ""
+"The responsible person has no usable GLPI account (missing, disabled or "
+"expired). Choose another person."
+msgstr ""
+"La persona responsable no tiene una cuenta de GLPI utilizable (inexistente, "
+"desactivada o caducada). Elija a otra persona."
+
+msgid ""
+"These people are notified when the report is delivered, if they can read the "
+"audit in GLPI."
+msgstr ""
+"Se avisa a estas personas cuando se entrega el informe, si pueden leer la "
+"auditoría en GLPI."
+
+msgid "Unexpected error: the details are in the php-errors log of GLPI."
+msgstr ""
+"Error inesperado: los detalles están en el registro php-errors de GLPI."
+
+msgid ""
+"When a report is delivered, the recipient is then chosen among these people "
+"only. Without any choice here, every user of the entity of the audit is "
+"offered."
+msgstr ""
+"Al entregar un informe, el destinatario se elige entonces solo entre estas "
+"personas. Si no se elige nada aquí, se proponen todos los usuarios de la "
+"entidad de la auditoría."
+
+msgid "scheduled generation"
+msgstr "generación programada"
+
+msgid "The report could not be archived."
+msgstr "No se ha podido archivar el informe."
+
+msgid "View the waiver"
+msgstr "Ver la excepción"
