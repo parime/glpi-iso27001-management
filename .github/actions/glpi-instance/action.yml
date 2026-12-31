@@ -1,0 +1,180 @@
+name: Instance GLPI avec le plugin
+description: >-
+  Demarre MariaDB et GLPI (11 ou 12) dans Docker, y copie le plugin de ce depot, le passe par un cycle
+  complet (installation, activation, desactivation, desinstallation) et le laisse reinstalle et actif.
+  Conteneurs « mariadb » et « glpi », GLPI sur http://localhost:8080. Commun a tous les jobs
+  d'installation reelle de ci.yml : chacun a sa propre instance.
+inputs:
+  glpi:
+    description: Version majeure de GLPI, 11 ou 12.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Choisit l'image de GLPI
+      id: image
+      shell: bash
+      env:
+        GLPI: ${{ inputs.glpi }}
+      run: |
+        case $GLPI in
+          11) image=glpi/glpi:11.0.12 ;;
+          12) image=glpi/glpi:12.0.1 ;;
+          *) echo "::error::version de GLPI inconnue : $GLPI"; exit 1 ;;
+        esac
+        echo "image=$image" >> "$GITHUB_OUTPUT"
+
+    # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.20.0).
+    - uses: parime/glpi-plugin-security/.github/actions/docker-pull@9e0766926771644d97a2a2f85d074eac52fce9ec # v1.20.0
+      with:
+        images: mariadb:11 ${{ steps.image.outputs.image }}
+
+    - name: Demarre MariaDB
+      shell: bash
+      run: |
+        docker network create grcmanager-ci
+        docker run -d --name mariadb --network grcmanager-ci \
+          -e MARIADB_ROOT_PASSWORD=glpi_password \
+          -e MARIADB_DATABASE=glpidb \
+          -e MARIADB_USER=glpi_user \
+          -e MARIADB_PASSWORD=glpi_password \
+          mariadb:11
+
+        echo "Attente que MariaDB accepte les connexions..."
+        for i in $(seq 1 30); do
+          docker exec mariadb mariadb-admin ping -h 127.0.0.1 -u root -pglpi_password --silent && break
+          sleep 2
+        done
+
+    - name: Demarre GLPI (auto-installation via l'image officielle)
+      if: ${{ inputs.glpi == '11' }}
+      shell: bash
+      env:
+        IMAGE: ${{ steps.image.outputs.image }}
+      run: |
+        docker run -d --name glpi --network grcmanager-ci -p 8080:80 \
+          -e TIMEZONE=Europe/Paris \
+          -e GLPI_DB_HOST=mariadb \
+          -e GLPI_DB_PORT=3306 \
+          -e GLPI_DB_NAME=glpidb \
+          -e GLPI_DB_USER=glpi_user \
+          -e GLPI_DB_PASSWORD=glpi_password \
+          "$IMAGE"
+
+        echo "Attente que l'auto-installation de GLPI soit terminee..."
+        ready=0
+        for i in $(seq 1 60); do
+          docker exec glpi test -f /var/glpi/config/config_db.php && { ready=1; break; }
+          sleep 5
+        done
+        if [ "$ready" != "1" ]; then
+          echo "::error::GLPI n'a jamais termine son auto-installation (config_db.php absent)."
+          docker logs glpi --tail 200
+          exit 1
+        fi
+
+    - name: Demarre GLPI 12 et installe sa base
+      if: ${{ inputs.glpi == '12' }}
+      shell: bash
+      env:
+        IMAGE: ${{ steps.image.outputs.image }}
+      run: |
+        docker run -d --name glpi --network grcmanager-ci -p 8080:80 -e TIMEZONE=Europe/Paris "$IMAGE"
+        for i in $(seq 1 12); do
+          docker exec glpi php bin/console database:install --db-host=mariadb --db-name=glpidb \
+            --db-user=glpi_user --db-password=glpi_password --no-interaction && exit 0
+          echo "database:install pas encore pret (tentative $i/12), nouvel essai dans 5s..."
+          sleep 5
+        done
+        exit 1
+
+    # Les .mo ne sont pas versionnés (#985) : compilés depuis les .po et les fragments
+    # locales/unreleased/ avant les tests (notifications par langue lues dans les .mo).
+    - name: Compile translations (.mo)
+      shell: bash
+      run: |
+        sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends gettext
+        python3 tools/build_locales.py
+
+    - name: Copie le plugin dans le conteneur GLPI
+      if: ${{ inputs.glpi == '11' }}
+      shell: bash
+      run: |
+        docker exec glpi mkdir -p /var/www/glpi/plugins/grcmanager
+        docker cp ./. glpi:/var/www/glpi/plugins/grcmanager
+        docker exec -u root glpi chown -R www-data:www-data /var/www/glpi/plugins/grcmanager
+
+    - name: Installe les dependances de production du plugin
+      if: ${{ inputs.glpi == '11' }}
+      shell: bash
+      run: |
+        docker exec glpi sh -c '
+          export COMPOSER_HOME=/tmp/composer-home
+          mkdir -p "$COMPOSER_HOME"
+          cd /tmp
+          php -r "copy(\"https://getcomposer.org/installer\", \"composer-setup.php\");"
+          php composer-setup.php --install-dir=/tmp --filename=composer.phar
+        '
+        docker exec glpi sh -c '
+          export COMPOSER_HOME=/tmp/composer-home
+          cd /var/www/glpi/plugins/grcmanager
+          php /tmp/composer.phar install --no-interaction --prefer-dist --no-dev
+        '
+
+    - name: database:update (idempotent, absorbe la fin de l'auto-installation)
+      if: ${{ inputs.glpi == '11' }}
+      shell: bash
+      run: |
+        ready=0
+        for i in $(seq 1 12); do
+          if docker exec glpi php bin/console database:update --force --no-interaction; then
+            ready=1
+            break
+          fi
+          echo "database:update pas encore pret (tentative $i/12), nouvel essai dans 5s..."
+          sleep 5
+        done
+        if [ "$ready" != "1" ]; then
+          echo "::error::database:update a echoue apres 12 tentatives."
+          exit 1
+        fi
+
+    - name: Copie le plugin et installe ses dependances de production
+      if: ${{ inputs.glpi == '12' }}
+      shell: bash
+      run: |
+        docker exec glpi mkdir -p /var/www/glpi/plugins/grcmanager
+        docker cp ./. glpi:/var/www/glpi/plugins/grcmanager
+        docker exec -u root glpi chown -R www-data:www-data /var/www/glpi/plugins/grcmanager
+        docker exec glpi sh -c '
+          export COMPOSER_HOME=/tmp/composer-home
+          mkdir -p "$COMPOSER_HOME"
+          cd /tmp
+          php -r "copy(\"https://getcomposer.org/installer\", \"composer-setup.php\");"
+          php composer-setup.php --install-dir=/tmp --filename=composer.phar
+          cd /var/www/glpi/plugins/grcmanager
+          php /tmp/composer.phar install --no-interaction --prefer-dist --no-dev
+        '
+
+    - name: Installe, active puis desinstalle le plugin (cycle complet), puis le reinstalle (GLPI 11)
+      if: ${{ inputs.glpi == '11' }}
+      shell: bash
+      run: |
+        docker exec glpi php bin/console plugin:install grcmanager --force --no-interaction
+        docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
+        docker exec glpi php bin/console plugin:list --no-interaction
+        docker exec glpi php bin/console plugin:deactivate grcmanager --no-interaction
+        docker exec glpi php bin/console plugin:uninstall grcmanager --no-interaction
+        docker exec glpi php bin/console plugin:install grcmanager --force --no-interaction
+        docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
+
+    - name: Installe, active puis desinstalle le plugin (cycle complet), puis le reinstalle (GLPI 12)
+      if: ${{ inputs.glpi == '12' }}
+      shell: bash
+      run: |
+        docker exec glpi php bin/console plugin:install grcmanager --username=glpi --no-interaction
+        docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
+        docker exec glpi php bin/console plugin:deactivate grcmanager --no-interaction
+        docker exec glpi php bin/console plugin:uninstall grcmanager --no-interaction
+        docker exec glpi php bin/console plugin:install grcmanager --username=glpi --no-interaction
+        docker exec glpi php bin/console plugin:activate grcmanager --no-interaction
