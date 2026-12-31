@@ -257,6 +257,31 @@ final class CompetenceRules
     }
 
     /**
+     * Issue #774 (complément) : écarts déjà signalés qui sont comblés, c'est-à-dire que la personne
+     * n'a plus aucun écart sur la compétence, quel que soit le niveau. Une formation seulement
+     * planifiée ne comble rien : l'écart est toujours là.
+     *
+     * @param list<array{person: int, competence_id: int, level: int}> $reported
+     * @param list<array{person: int, competence_id: int}> $current tous les écarts du moment
+     * @return array<string, true> clés (gapKey()) des écarts comblés
+     */
+    public static function filledGaps(array $reported, array $current): array
+    {
+        $open = [];
+        foreach ($current as $gap) {
+            $open[$gap['person'] . '|' . $gap['competence_id']] = true;
+        }
+        $filled = [];
+        foreach ($reported as $gap) {
+            if (!isset($open[$gap['person'] . '|' . $gap['competence_id']])) {
+                $filled[self::gapKey($gap['person'], $gap['competence_id'], $gap['level'])] = true;
+            }
+        }
+
+        return $filled;
+    }
+
+    /**
      * Lot 3 : écarts sans formation planifiée pas encore signalés au responsable.
      *
      * @template T of array{person: int, competence_id: int, level: int}
