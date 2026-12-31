@@ -132,7 +132,12 @@
    <div class="card mb-3" id="grc-encryption-list">
       <div class="card-header">
          <h2 class="card-title h3"><i class="ti ti-list-details me-2"></i>{{ __('Computers that must be encrypted', 'grcmanager') }}</h2>
-         <div class="card-actions"><span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span></div>
+         <div class="card-actions d-flex flex-wrap gap-2 align-items-center">
+            {% if summary.gaps > 0 %}
+               <a class="btn btn-sm btn-outline-secondary" id="grc-encryption-export" href="{{ export_url }}" title="{{ __('Every computer that must be encrypted and is not, or that uses a weak algorithm. Computers of unknown state are not included.', 'grcmanager') }}"><i class="ti ti-file-type-csv me-1"></i>{{ __('Export the gaps (CSV)', 'grcmanager') }}</a>
+            {% endif %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ total_rows }}</span>
+         </div>
       </div>
       {% if rows is empty %}
          <div class="card-body text-muted">{{ __('No computer concerned in your entities.', 'grcmanager') }}</div>

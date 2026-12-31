@@ -20,6 +20,7 @@ use Glpi\Exception\Http\BadRequestHttpException;
 use GlpiPlugin\Grcmanager\PhysicalSecurity;
 use GlpiPlugin\Grcmanager\PhysicalSecurityAssessment;
 use GlpiPlugin\Grcmanager\PhysicalSecurityCheck;
+use GlpiPlugin\Grcmanager\PhysicalSecurityReport;
 use GlpiPlugin\Grcmanager\PhysicalSecurityTapa;
 use GlpiPlugin\Grcmanager\PhysicalSecurityZone;
 
@@ -37,11 +38,28 @@ if (isset($_POST['add'])) {
     Html::back();
 } elseif (isset($_POST['purge'])) {
     $item->check((int) ($_POST['id'] ?? 0), PURGE);
-    $item->delete($_POST, true);
+    if (!$item->delete($_POST, true)) {
+        // Issue #2004 : rapport archivé comme preuve, le message explique le refus.
+        Html::back();
+    }
     Html::redirect(PhysicalSecurity::getPageURL());
 } elseif (isset($_POST['update'])) {
     $item->check((int) ($_POST['id'] ?? 0), UPDATE);
     $item->update($_POST);
+    Html::back();
+} elseif (isset($_POST['archive_report'])) {
+    // Issue #2004 : rapport PDF archivé comme preuve. Lecture de l'évaluation ici ; création de documents et
+    // modification de chaque mesure contrôlées par PhysicalSecurityReport::archive().
+    $item->check((int) ($_POST[PhysicalSecurityAssessment::FK] ?? 0), READ);
+    if (!PhysicalSecurityReport::canArchive()) {
+        throw new AccessDeniedHttpException();
+    }
+    $result = PhysicalSecurityReport::archive($item);
+    Session::addMessageAfterRedirect(
+        htmlescape(PhysicalSecurityReport::message($result)),
+        false,
+        $result['error'] === '' ? INFO : ERROR
+    );
     Html::back();
 } elseif (
     isset($_POST['save_check']) || isset($_POST['add_zone']) || isset($_POST['save_zone'])

@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Encryption tool"
+msgstr "Strumento di cifratura"
+
+msgid "Encryption algorithm"
+msgstr "Algoritmo di cifratura"
+
+msgid "Remark on the algorithm"
+msgstr "Nota sull'algoritmo"
+
+msgid "ISO/IEC 27001, controls A.8.24, A.8.1, A.7.9 and A.7.10"
+msgstr "ISO/IEC 27001, controlli A.8.24, A.8.1, A.7.9 e A.7.10"
+
+msgid "Every computer that must be encrypted and is not, or that uses a weak algorithm. Computers of unknown state are not included."
+msgstr "Tutti i computer che devono essere cifrati e non lo sono, o che usano un algoritmo debole. I computer in stato sconosciuto non sono inclusi."
+
+#, php-format
+msgid "Security patches: %1$d%% of the computers are within their target delay, %2$d late"
+msgstr "Patch di sicurezza: il %1$d%% dei computer rispetta il termine previsto, %2$d in ritardo"
+
+msgid "Report for the auditor"
+msgstr "Report per l'auditor"
+
+msgid "Archiving keeps a dated copy of the report in the Documents tab of each assessed A.7 control that you can modify. It can only be read by people allowed to read this assessment."
+msgstr "L'archiviazione conserva una copia datata del report nella scheda Documenti di ogni controllo A.7 valutato che potete modificare. Possono leggerla solo le persone autorizzate a leggere questa valutazione."
+
+msgid "To archive the report as evidence, assess at least one control and set the status of the assessment to \"Completed\"."
+msgstr "Per archiviare il report come evidenza, valutate almeno un controllo e impostate lo stato della valutazione su «Completata»."
+
+msgid "You cannot modify any of the assessed controls in the Statement of Applicability of this entity: the report was not archived."
+msgstr "Non potete modificare nessuno dei controlli valutati nella Dichiarazione di Applicabilità di questa entità: il report non è stato archiviato."
+
+msgid "The report could not be archived."
+msgstr "Impossibile archiviare il report."
+
+#, php-format
+msgid "Physical security report - %1$s (%2$s)"
+msgstr "Report di sicurezza fisica - %1$s (%2$s)"
+
+msgid "This assessment has a report archived as evidence on the controls: it cannot be deleted while that evidence is kept. Delete the archived report first if you no longer need it."
+msgstr "Questa valutazione ha un report archiviato come evidenza sui controlli: non può essere eliminata finché l'evidenza è conservata. Eliminate prima il report archiviato se non serve più."
+
+#, php-format
+msgid "attached to %d control"
+msgid_plural "attached to %d controls"
+msgstr[0] "allegato a %d controllo"
+msgstr[1] "allegato a %d controlli"
+
+#, php-format
+msgid "Report archived as evidence on %d control."
+msgid_plural "Report archived as evidence on %d controls."
+msgstr[0] "Report archiviato come evidenza su %d controllo."
+msgstr[1] "Report archiviato come evidenza su %d controlli."
