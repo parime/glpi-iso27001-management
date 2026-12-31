@@ -49,12 +49,12 @@ class ImportJournal extends CommonDBTM
     private const IGNORED_FIELDS = ['date_mod' => true, 'date_target_alert' => true, 'annual_loss_expectancy' => true];
 
     /**
-     * Tables qui citent un élément sans être un ajout de quelqu'un : historique, envois, consultations, verrou
-     * de lecture, et ce journal.
+     * Tables qui citent un élément sans être un ajout de quelqu'un : historique, rappels et envois, consultations,
+     * verrou de lecture, et ce journal.
      */
     private const IGNORED_TABLES = [
-        'glpi_logs', 'glpi_queuednotifications', 'glpi_queuedwebhooks', 'glpi_objectlocks',
-        'glpi_plugin_grcmanager_auditlogs', Tables::ITEMS,
+        'glpi_logs', 'glpi_alerts', 'glpi_queuednotifications', 'glpi_queuedwebhooks', 'glpi_objectlocks',
+        'glpi_plugin_grcmanager_auditlogs', 'glpi_plugin_grcmanager_documentaccesses', Tables::ITEMS,
     ];
 
     public static function getTable($classname = null)
