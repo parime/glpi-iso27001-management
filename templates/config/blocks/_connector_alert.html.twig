@@ -1,0 +1,60 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Notification au premier échec d'une lecture automatique (ConnectorAlert), sous l'état des connecteurs. #}
+{% set ca = connector_alert %}
+<div class="card mb-3" id="grc-connector-alert">
+   <div class="card-body">
+      <h2 class="h4 d-flex align-items-center flex-wrap gap-2">
+         <span><i class="ti ti-bell-ringing me-1" aria-hidden="true"></i>{{ __('Be warned when a connector fails', 'grcmanager') }}</span>
+         {% if ca.enabled %}
+            <span class="badge bg-success-subtle text-success-emphasis" data-grc-connector-alert="on">{{ __('Alert enabled', 'grcmanager') }}</span>
+         {% else %}
+            <span class="badge bg-secondary-subtle text-secondary-emphasis" data-grc-connector-alert="off">{{ __('Alert disabled', 'grcmanager') }}</span>
+         {% endif %}
+      </h2>
+      <p>{{ __('One message at the first failed automatic reading of a connector, one when it works again. Nothing is repeated in between.', 'grcmanager') }}</p>
+      {% if ca.enabled and not ca.notifications_on %}
+         <div class="alert alert-warning" data-grc-connector-alert-off>{{ __('Notifications are disabled in GLPI (Setup > Notifications): no message is sent. A failure in progress is reported as soon as they are enabled.', 'grcmanager') }}</div>
+      {% elseif ca.enabled and not ca.active %}
+         <div class="alert alert-warning" data-grc-connector-alert-off>{{ __('The "Failure" notification is inactive in GLPI: no message is sent.', 'grcmanager') }}</div>
+      {% endif %}
+      {% if ca.enabled and not ca.has_group %}
+         <div class="alert alert-warning" data-grc-connector-alert-nobody>{{ __('The default group of recipients is not set in GRC Manager: choose recipients in the notification, or nobody is warned.', 'grcmanager') }}</div>
+      {% endif %}
+      <p class="small text-muted mb-2">
+         {{ call('GlpiPlugin\\Grcmanager\\CisoGroupWording::connectorRecipients') }}
+      </p>
+      {% if ca.links or ca.cron_url %}
+         <p class="small d-flex flex-wrap gap-3 mb-3">
+            {% for link in ca.links %}
+               <a class="text-decoration-underline" href="{{ link.url }}">{{ __('Recipients and text: %s', 'grcmanager')|format(link.label) }}</a>
+            {% endfor %}
+            {% if ca.cron_url %}
+               <a class="text-decoration-underline" href="{{ ca.cron_url }}">{{ __('Open the automatic action', 'grcmanager') }}</a>
+            {% endif %}
+         </p>
+      {% endif %}
+      {% if can_edit_config %}
+         <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <div class="form-check form-switch mb-3">
+               <input type="checkbox" class="form-check-input" role="switch" id="grc-connector-alert-enabled" name="connector_alert_enabled" value="1" {{ ca.enabled ? 'checked' }}>
+               <label class="form-check-label" for="grc-connector-alert-enabled">{{ __('Warn at the first failed automatic reading', 'grcmanager') }}</label>
+            </div>
+            <button type="submit" class="btn btn-primary" name="save_connector_alert" value="1"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save', 'grcmanager') }}</button>
+         </form>
+      {% endif %}
+   </div>
+</div>
