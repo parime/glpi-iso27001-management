@@ -2826,7 +2826,7 @@ final class Installer
             $DB->doQuery($query);
         }
         // Issue #2026 : groupe chargé des demandes et des violations, signature de l'avis du DPO.
-        PrivacyAssignmentTables::migrate($migration);
+        PrivacyAssignmentColumns::migrate($migration);
         if (!$DB->tableExists(self::EBIOS_STUDIES_TABLE)) {
             $query = "CREATE TABLE `" . self::EBIOS_STUDIES_TABLE . "` (
                 `id` int {$keySign} NOT NULL AUTO_INCREMENT,

@@ -1,0 +1,181 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#, php-format
+msgid "%d dependency is not named: the person who submitted or printed this plan cannot read it."
+msgid_plural "%d dependencies are not named: the person who submitted or printed this plan cannot read them."
+msgstr[0] "%d zależność nie jest wymieniona: osoba, która przesłała lub wydrukowała ten plan, nie może jej odczytać."
+msgstr[1] "%d zależności nie są wymienione: osoba, która przesłała lub wydrukowała ten plan, nie może ich odczytać."
+msgstr[2] "%d zależności nie jest wymienionych: osoba, która przesłała lub wydrukowała ten plan, nie może ich odczytać."
+
+#, php-format
+msgid "%d other dependency that you cannot read."
+msgid_plural "%d other dependencies that you cannot read."
+msgstr[0] "%d inna zależność, której nie możesz odczytać."
+msgstr[1] "%d inne zależności, których nie możesz odczytać."
+msgstr[2] "%d innych zależności, których nie możesz odczytać."
+
+msgid "1 is restored first; two items with the same number are restored in parallel."
+msgstr "1 jest odtwarzany jako pierwszy; dwa elementy z tym samym numerem są odtwarzane równolegle."
+
+msgid "Add the DPO group"
+msgstr "Dodaj grupę IOD"
+
+msgid "Add the ticked items"
+msgstr "Dodaj zaznaczone elementy"
+
+msgid "Answer each request; a rejection needs a comment so that the author can correct the plan."
+msgstr "Odpowiedz na każdą prośbę; odrzucenie wymaga komentarza, aby autor mógł poprawić plan."
+
+msgid "Choose"
+msgstr "Wybierz"
+
+msgid "Continuity plan approval decision"
+msgstr "Decyzja o zatwierdzeniu planu ciągłości"
+
+msgid "Continuity plan approval requested"
+msgstr "Prośba o zatwierdzenie planu ciągłości"
+
+msgid "Continuity plan approval"
+msgstr "Zatwierdzenie planu ciągłości"
+
+msgid "Continuity plan reviews"
+msgstr "Przeglądy planów ciągłości"
+
+msgid "Continuity plan to approve"
+msgstr "Plan ciągłości do zatwierdzenia"
+
+msgid "Continuity plan to review"
+msgstr "Plan ciągłości do przeglądu"
+
+#, php-format
+msgid "DPO group added to %d notification."
+msgid_plural "DPO group added to %d notifications."
+msgstr[0] "Grupa IOD dodana do %d powiadomienia."
+msgstr[1] "Grupa IOD dodana do %d powiadomień."
+msgstr[2] "Grupa IOD dodana do %d powiadomień."
+
+msgid "DPO opinion on an impact assessment"
+msgstr "Opinia IOD o ocenie skutków"
+
+msgid "DPO opinion to give"
+msgstr "Opinia IOD do wydania"
+
+msgid "Data breach to decide on"
+msgstr "Naruszenie danych do rozstrzygnięcia"
+
+msgid "Data breach: 72 h deadline close or passed"
+msgstr "Naruszenie danych: termin 72 godzin bliski lub przekroczony"
+
+msgid "Data subject request: deadline close or passed"
+msgstr "Wniosek osoby, której dane dotyczą: termin bliski lub przekroczony"
+
+msgid "Dependencies to restore, in order"
+msgstr "Zależności do odtworzenia, w kolejności"
+
+msgid "Group handling the record"
+msgstr "Grupa prowadząca sprawę"
+
+msgid "Group in charge"
+msgstr "Grupa odpowiedzialna"
+
+msgid "Items the covered processes depend on, from the network to the applications. Tick those to restore: they are added after the others, and nothing is added without your choice."
+msgstr "Elementy, od których zależą objęte procesy, od sieci po aplikacje. Zaznacz te do odtworzenia: zostaną dodane po pozostałych, a nic nie jest dodawane bez Twojego wyboru."
+
+msgid "Link the covered processes to the plan first: the items they depend on will be proposed here."
+msgstr "Najpierw powiąż objęte procesy z planem: elementy, od których zależą, zostaną tu zaproponowane."
+
+msgid "New data breach recorded"
+msgstr "Zarejestrowano nowe naruszenie danych"
+
+msgid "New data subject request"
+msgstr "Nowy wniosek osoby, której dane dotyczą"
+
+msgid "No continuity plan is awaiting your approval."
+msgstr "Żaden plan ciągłości nie czeka na Twoje zatwierdzenie."
+
+msgid "No dependency chosen yet."
+msgstr "Nie wybrano jeszcze żadnej zależności."
+
+msgid "No notification was chosen: nothing has changed."
+msgstr "Nie wybrano żadnego powiadomienia: nic się nie zmieniło."
+
+msgid "No other item: everything the map knows about the covered processes is already in the plan."
+msgstr "Brak innych elementów: wszystko, co mapa wie o objętych procesach, jest już w planie."
+
+msgid "Notifications without the DPO group"
+msgstr "Powiadomienia bez grupy IOD"
+
+msgid "Open the IT system map"
+msgstr "Otwórz mapę systemu informatycznego"
+
+#, php-format
+msgid "Opinion signed by %1$s on %2$s"
+msgstr "Opinia podpisana przez %1$s dnia %2$s"
+
+msgid "Opinion signed"
+msgstr "Opinia podpisana"
+
+msgid "Owner of the plan"
+msgstr "Właściciel planu"
+
+msgid "Person handling the record"
+msgstr "Osoba prowadząca sprawę"
+
+msgid "Privacy deadlines"
+msgstr "Terminy ochrony danych"
+
+msgid "Proposed by the IT system map"
+msgstr "Proponowane przez mapę systemu informatycznego"
+
+#, php-format
+msgid "Recovery order of %s"
+msgstr "Kolejność odtworzenia: %s"
+
+msgid "Reminds the deadlines of data subject requests and data breaches (GDPR)"
+msgstr "Przypomina o terminach wniosków osób, których dane dotyczą, i naruszeń danych (RODO)"
+
+msgid "Reminds the reviews of continuity and recovery plans that are due soon or overdue"
+msgstr "Przypomina o zbliżających się lub zaległych przeglądach planów ciągłości i odtworzenia"
+
+msgid "Remove from the plan"
+msgstr "Usuń z planu"
+
+msgid "Save the order"
+msgstr "Zapisz kolejność"
+
+msgid "Sign the opinion"
+msgstr "Podpisz opinię"
+
+msgid "State of the deadline"
+msgstr "Stan terminu"
+
+msgid "The assessment has changed: the opinion of the DPO must be signed again."
+msgstr "Ocena uległa zmianie: opinia IOD musi zostać ponownie podpisana."
+
+msgid "The continuity and recovery plans awaiting your approval: read the frozen version, then approve or reject it with a comment."
+msgstr "Plany ciągłości i odtworzenia czekające na Twoje zatwierdzenie: przeczytaj zamrożoną wersję, a następnie zatwierdź ją lub odrzuć z komentarzem."
+
+msgid "The recorded opinion of the DPO is not signed yet. Any later change to the assessment removes the signature."
+msgstr "Zapisana opinia IOD nie jest jeszcze podpisana. Każda późniejsza zmiana oceny usuwa podpis."
+
+msgid "The substitute gives the opinion on the assessments he can already modify, for the absent member of the DPO group."
+msgstr "Zastępca wydaje opinię o ocenach, które już może modyfikować, w imieniu nieobecnego członka grupy IOD."
+
+msgid "These notifications can be sent to the DPO group but do not list it among their recipients. Tick those to complete: the other recipients stay the same, and a disabled notification stays disabled."
+msgstr "Te powiadomienia mogą być wysyłane do grupy IOD, ale nie ma jej wśród odbiorców. Zaznacz te do uzupełnienia: pozostali odbiorcy się nie zmieniają, a wyłączone powiadomienie pozostaje wyłączone."
+
+msgid "This item no longer exists in GLPI."
+msgstr "Ten element nie istnieje już w GLPI."
+
+msgid "Used by"
+msgstr "Używane przez"
+
+msgid "Without a named person, the record appears in My space for every member of this group who can read it."
+msgstr "Bez wskazanej osoby sprawa pojawia się w sekcji Moja przestrzeń każdego członka tej grupy, który może ją odczytać."
+
+msgid "You do not have the right to read the IT system map: no item can be proposed."
+msgstr "Nie masz prawa odczytu mapy systemu informatycznego: nie można zaproponować żadnego elementu."

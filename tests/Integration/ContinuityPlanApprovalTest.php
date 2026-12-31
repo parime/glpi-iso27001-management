@@ -148,7 +148,7 @@ final class ContinuityPlanApprovalTest extends GrcmanagerIntegrationTestCase
 
     public function testEmailsOnlyReachPeopleWhoCanReadOrAnswer(): void
     {
-        $approver = $this->mailUser('Alice', 0);
+        $approver = $this->mailUser('Alice', 1); // Libre-service : aucun droit sur la continuité.
         $owner = $this->mailUser('Bob', 0);
         $this->enableNotification(ContinuityPlan::class, ContinuityPlanVersion::REQUEST_EVENT);
         $this->enableNotification(ContinuityPlan::class, ContinuityPlanVersion::DECISION_EVENT);

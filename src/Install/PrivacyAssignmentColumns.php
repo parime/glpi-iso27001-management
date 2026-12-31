@@ -32,7 +32,7 @@ use Migration;
  * Appelée par Installer.php après la création des trois tables, qu'il gère lui-même : cette classe
  * n'est donc pas de celles que FeatureTablesRegistry découvre.
  */
-final class PrivacyAssignmentTables
+final class PrivacyAssignmentColumns
 {
     private const CASES = ['glpi_plugin_grcmanager_datasubjectrequests', 'glpi_plugin_grcmanager_databreaches'];
     private const DPIAS = 'glpi_plugin_grcmanager_dpias';
