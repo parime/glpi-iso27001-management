@@ -7,6 +7,142 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.126.0] - 2026-12-31
+
+### Added
+
+- **Licences des images et alertes d'exécution de l'inventaire Docker** (issue #2000, mesures A.5.32 et
+  A.8.16). Avec le plugin Inventaire Docker 0.34.0 ou plus récent, le champ « Preuves de l'inventaire
+  Docker » montre sur A.5.32 les services dont le SBOM est connu et ceux qui ont une licence surveillée
+  ou inconnue, et sur A.8.16 les alertes de Falco des derniers jours, par priorité, avec la dernière
+  lecture de chaque connexion. Un service sans SBOM, une liste de licences vide ou une lecture ancienne
+  sont signalés. Lecture seule ; rien ne change sans le plugin ou avec une version plus ancienne.
+
+- **Écarts de chiffrement en CSV** (issue #2004, mesures A.8.24 et A.8.1). Le bouton « Exporter les écarts
+  (CSV) » de la page Chiffrement des disques télécharge tous les écarts, limités aux ordinateurs que la
+  personne peut lire. Le cadre de preuve figure aussi sur les mesures A.7.9 (biens hors des locaux) et
+  A.7.10 (supports de stockage).
+- **Correctifs dans la préparation à la certification** (issue #2004, mesure A.8.8). L'étape de la
+  Déclaration d'Applicabilité donne le taux d'ordinateurs dans leur délai cible, les retards et les serveurs
+  critiques en retard, sans changer l'état de l'étape.
+- **Rapport de site archivé comme preuve** (issue #2004, mesures A.7.1 à A.7.14). Le rapport PDF d'une
+  évaluation terminée peut être archivé sur chaque mesure évaluée. Une évaluation dont un rapport est archivé
+  ne peut plus être supprimée tant que ce rapport est conservé. L'onglet « Sécurité physique » d'un lieu a un
+  lien PDF sur chaque ligne.
+
+- **Dossier de preuves plus complet** (issue #2005, mesures A.5.1, A.5.19 et A.5.27). Le dossier
+  comprend maintenant les documents joints directement aux politiques et aux risques fournisseurs,
+  ainsi que les rapports post-incident archivés. L'index PDF les range dans leurs propres parties.
+  Le rapport d'un incident lié à une alerte interne ou à une violation de données personnelles n'est
+  pas ajouté : il se remet à la main si besoin.
+- **Dossier de preuves depuis l'espace auditeur** (issue #2005). Une personne qui a déjà le droit de
+  l'ouvrir trouve, sur la page de l'audit, le bouton de téléchargement du dernier dossier du
+  périmètre et le lien vers la page des dossiers.
+- **Rappel des délais de l'organisme de certification** (issue #2005, article 10.2). Dans les sept
+  jours avant la date d'envoi du plan d'actions ou des preuves, le responsable de l'audit et ceux des
+  constats encore à envoyer peuvent recevoir un rappel, une fois par délai. La notification est
+  **désactivée par défaut** : elle s'active dans Configuration > Notifications, « Échéance de
+  l'organisme de certification proche ». Ces deux délais apparaissent aussi dans le calendrier de conformité.
+- **Plan d'actions envoyé pour plusieurs constats** (issue #2005). L'onglet Réponse à l'organisme
+  permet de cocher les constats et de noter l'envoi à la date du jour en une fois.
+- **Indépendance des auditeurs étendue** (issue #2005, article 9.2, ISO 19011). Un audit interne
+  indique les processus métier qu'il audite : leur propriétaire et les membres de leur service sont
+  comparés aux auditeurs, et chaque conflit se justifie comme les autres. Un auditeur qui est aussi
+  la personne interrogée sur une ligne de sa grille est signalé, sans bloquer l'audit.
+
+- **Mesures bloquées : filtre par catégorie et export CSV** (issue #2007). La page n'affiche, ne
+  compte et n'exporte que la catégorie choisie ; le fichier reprend le filtre et le tri de l'écran.
+- **Mesures bloquées : nouvelles sources** (issue #2007). Imports Docker Inventory trop anciens
+  (A.5.9), images de conteneurs vulnérables (A.8.8), configuration à risque et exceptions expirées
+  (A.8.9), fiches de remise ou de restitution AssetSign expirées sans signature (A.5.9, A.5.10,
+  A.5.11), charte informatique non signée par tous (A.5.10, A.6.3), politiques en attente
+  d'approbation ou refusées (A.5.1). La Déclaration d'Applicabilité non approuvée est signalée une
+  fois pour toute la page, sans compter comme un blocage de chaque mesure.
+- **Alerte avant l'échéance d'une licence logicielle** (issue #2007, A.5.32), à activer dans
+  **Configuration > Plugins > GRC Manager**, onglet Parc : une notification par entité pour les
+  licences utilisées, bientôt expirées et sans renouvellement saisi, une seule fois par date
+  d'échéance. Désactivée par défaut.
+- **Écarts de compétence : destinataire « Responsable hiérarchique de la personne »** (issue #2007),
+  à ajouter dans la notification GLPI. Il reçoit les écarts de ses collaborateurs qu'il peut lire.
+
+- **Suites données aux constats de tests d'intrusion et de scanners** (issue #2012, mesures A.8.8 et A.8.29).
+  Un constat peut être classé « risque accepté » ou « faux positif », avec un motif obligatoire, son auteur
+  et sa date. Accepter le risque crée une dérogation à faire approuver par une autre personne, avec une date
+  de révision : à l'échéance, le constat est de nouveau à traiter. Un risque accepté reste compté parmi les
+  constats ouverts ; un faux positif en sort et est compté à part. Une non-conformité s'ouvre en un clic,
+  une seule par constat, avec un lien dans les deux sens. Tous les contre-tests d'un constat sont conservés ;
+  ceux déjà enregistrés sont repris.
+- **Historique des tests automatiques d'une mesure utilisable comme preuve** (issue #2012). Un clic ajoute un
+  PDF des douze derniers mois aux documents de la mesure, donc au dossier de preuves. Un test d'efficacité
+  est proposé d'après cet historique et n'est enregistré qu'après votre clic. Nouvelle notification
+  « Test automatique d'une mesure revenu au vert », livrée désactivée.
+
+- **Dossier de preuves généré automatiquement** (issue #2013, article 7.5). Dans **Configuration >
+  Plugins > GRC Manager**, une planification prépare le dossier chaque semaine, mois, trimestre ou
+  année. Le dossier est celui que la personne responsable désignée obtiendrait en cliquant elle-même
+  sur le bouton : mêmes documents, mêmes lecteurs. Le nombre de dossiers planifiés conservés se
+  règle ; un dossier généré à la main ou rattaché à une fiche n'est jamais supprimé. Un échec
+  s'affiche sur la page et prévient la personne responsable. Désactivé par défaut ; demande le
+  planificateur du système (mode CLI).
+- **Direction destinataire des rapports d'audit interne** (issue #2013, article 9.2). La configuration
+  désigne les personnes ou les groupes de la direction : le destinataire de la remise se choisit
+  parmi eux, et une notification, désactivée par défaut, les prévient. Livré vide : rien ne change.
+- **Date choisie au moment de planifier un audit** depuis le programme (issue #2013) : la date proposée
+  peut être changée, dans l'année de la case.
+- **Plan d'échantillonnage de l'organisme et mesures bloquées en PDF** (issue #2013), avec le cycle, le
+  filtre et le tri affichés.
+
+- **Nombre de blocages dans le titre de l'onglet « Ce qui bloque cette mesure »** (issue #2019). Il est
+  calculé à chaque ouverture de la fiche avec les droits et les entités de la personne : c'est
+  exactement le nombre de blocages que l'onglet lui montre. Il suit la préférence GLPI des compteurs
+  dans les onglets.
+
+### Changed
+
+- **Écarts de compétence** (issue #2007) : un écart comblé puis réapparu est signalé de nouveau, et
+  chaque destinataire reçoit les écarts des entités qu'il peut lire. Un responsable qui ne voit
+  qu'une partie des entités est donc prévenu pour cette partie.
+
+- **Risque résiduel proposé** (issue #2012) : les tests automatiques d'une mesure peuvent limiter son effet,
+  avec l'explication à l'écran. Un risque déjà évalué ne change jamais seul.
+
+- **Processus d'un constat choisi dans la liste des processus** (issue #2013). Le constat suit le
+  processus quand celui-ci change de nom, et deux processus de même nom ne se confondent plus. Les
+  constats existants sont reliés à la mise à jour quand un seul processus porte le nom saisi ; ce nom
+  n'est jamais modifié.
+
+- **Mesures bloquées et contrôles de cohérence plus rapides** (issue #2019). Les preuves, leurs éléments
+  et leurs documents sont lus en une fois au lieu d'une dizaine de requêtes par preuve. La préparation
+  à la certification, le tableau de bord et le dossier de revue de direction, qui utilisent le même
+  calcul, en profitent aussi. Les résultats affichés ne changent pas.
+
+### Fixed
+
+- La déclaration de sauvegarde de la clé de récupération est retirée quand l'ordinateur est supprimé
+  définitivement (issue #2004). La mise à jour retire aussi celles qui étaient restées.
+- Le rapport PDF d'un site n'indique plus « Pas encore d'action » pour une mesure conforme ou non évaluée
+  (issue #2004).
+
+- **Notifications du plugin de nouveau réglables depuis leur fiche** (issue #2010). Dans Configuration >
+  Notifications, le champ « Type » des notifications et des modèles du plugin était vide et GLPI refusait
+  l'enregistrement. Elles peuvent maintenant être activées, désactivées, renommées et adressées à d'autres
+  destinataires. Aucune notification ne change d'état à la mise à jour : celles qui sont livrées
+  désactivées le restent.
+- **Alertes d'accès au module des incidents : fiche complète** (issue #2010). Les deux notifications
+  « Accès aux incidents de sécurité modifiés » et « Module des incidents de sécurité désactivé »
+  n'avaient pas d'onglet principal : leur fiche permet maintenant de les activer ou de les désactiver.
+
+- Page des rapports de scanners et onglet « Tests automatiques » : affichage des ordinateurs et des
+  non-conformités aligné sur leurs fiches (issue #2012).
+
+- **Plan d'audit de l'organisme** (issue #2013) : affichage des constats aligné sur leur liste.
+- **Programme d'audit** (issue #2013) : la liste des exigences non couvertes passe à la ligne au lieu de
+  dépasser de l'écran.
+
+- **Textes illisibles dans les palettes sombres de GLPI** (#2016). Aide des formulaires, textes et boutons de
+  couleur, étiquettes et fonds clairs des écrans du plugin suivent maintenant le thème, en palette sombre
+  comme en palette claire. Les écrans de GLPI ne sont pas modifiés.
+
 ## [2.125.0] - 2026-12-30
 
 ### Added

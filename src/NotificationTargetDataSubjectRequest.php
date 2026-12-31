@@ -29,6 +29,11 @@ use Override;
  */
 class NotificationTargetDataSubjectRequest extends PrivacyCaseNotificationTarget
 {
+    // Redéclarées ici : le contrôle commun ne lit que les constantes de la classe elle-même.
+    public const TARGET_DPO_GROUP = PrivacyCaseNotificationTarget::TARGET_DPO_GROUP;
+    public const TARGET_HANDLER = PrivacyCaseNotificationTarget::TARGET_HANDLER;
+    public const TARGET_HANDLER_GROUP = PrivacyCaseNotificationTarget::TARGET_HANDLER_GROUP;
+
     #[Override]
     public function getEvents()
     {
