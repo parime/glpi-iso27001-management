@@ -41,7 +41,10 @@ if (!AuditProgramme::isInternal($audit)) {
 }
 
 if (isset($_POST['save_processes'])) {
-    AuditProgramme::setProcesses($audit, (array) ($_POST['processes'] ?? []));
+    // Sans processus proposé, le champ n'est pas affiché : ceux déjà enregistrés restent.
+    if (AuditProgramme::processChoices($audit) !== []) {
+        AuditProgramme::setProcesses($audit, (array) ($_POST['processes'] ?? []));
+    }
     // Issue #2005 : champ présent seulement pour qui peut lire les processus métier.
     if (isset($_POST['has_business_processes'])) {
         AuditBusinessProcess::set($audit, (array) ($_POST['business_processes'] ?? []));
