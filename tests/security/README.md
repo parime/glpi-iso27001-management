@@ -9,7 +9,8 @@ instances GLPI jetables :
 | matrice d'accès du super-admin, édition, XSS, purge | `matrix-admin edit xss purge` |
 | navigateur | `xss-data js a11y old-urls` ; trois navigateurs en parallèle, chacun sur sa tranche de pages (`BROWSER_SHARDS`) |
 
-Chaque job crée son propre jeu de données : une étape ne doit compter que sur celles de son job. Les jobs
+Chaque job crée son propre jeu de données : une étape ne doit compter que sur celles de son job. En particulier,
+le passage du super-admin (`admin`) ne voit rien de ce que les autres profils ont écrit. Les jobs
 « Installation reelle sur GLPI (Docker) » et « Installation reelle sur GLPI 12 (Docker) », exigés par la protection
 des branches, font le bilan : ils échouent si un job de leur version échoue, est annulé ou ne tourne pas.
 

@@ -37,7 +37,15 @@ case $ROLE in
   limited)
     form=$(curl -s -c "$JAR" -b "$JAR" "$F?id=$(id whistleblow_A)")
     contains "fiche : reponse enregistree" "Reponse matrice" oui "$form"
-    contains "fiche : jamais le code de suivi" "$(id portal_token_wb_code_whistleblow_A)" non "$form" ;;
+    contains "fiche : jamais le code de suivi" "$(id portal_token_wb_code_whistleblow_A)" non "$form"
+    # L'auteur anonyme lit la reponse avec son code, sans compte. Controle fait ici, juste apres l'envoi, et
+    # non par le super-admin : la CI lance les deux profils sur deux instances separees.
+    wb_jar=$(mktemp)
+    wb_public() { curl -s -c "$wb_jar" -b "$wb_jar" -H "Sec-Fetch-Site: $(site "$@")" "$@"; }
+    wb_token=$(wb_public "$P/whistleblowing.php" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//')
+    contains "canal public : reponse du gestionnaire lue" "Reponse matrice" oui \
+      "$(wb_public -d "action=follow&code=$(id portal_token_wb_code_whistleblow_A)&_glpi_csrf_token=$wb_token" "$P/whistleblowing.php")"
+    rm -f "$wb_jar" ;;
 esac
 wb_config=403; [ "$ROLE" = admin ] && wb_config=302
 expect "regler le canal d'alerte" $wb_config \
@@ -73,7 +81,6 @@ if [ "$ROLE" = admin ]; then
   follow_a=$(abody -d "action=follow&code=$(id portal_token_wb_code_whistleblow_A)&_glpi_csrf_token=$(atoken)" "$S")
   contains "canal public : suivi du signalement de A" "Signalement anonyme securite A" oui "$follow_a"
   contains "canal public : jamais le nom du gestionnaire" "iso-gestionnaire" non "$follow_a"
-  contains "canal public : reponse du gestionnaire lue" "Reponse matrice" oui "$follow_a"
   message=$(abody -d "action=message&code=$code_sent&content=Complement+fictif&_glpi_csrf_token=$(atoken)" "$S")
   contains "canal public : message de l'auteur" "grc-wb-message-sent" oui "$message"
   # Le code n'est jamais lu dans l'adresse : la page montre le formulaire, pas le signalement.
