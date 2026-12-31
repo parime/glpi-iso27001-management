@@ -697,6 +697,9 @@ function plugin_init_grcmanager(): void
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RiskFinancialEstimate::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class],
     ]);
+    // Issue #2017 : type de la notification « Rapports de tests de sécurité non lus », proposé dans les fiches de
+    // Configuration > Notifications.
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\ScanFolder::class, ['notificationtemplates_types' => true]);
     // Issue #1865 : onglet « Ressources » du risque (coût et charge de ses actions) et de la mesure.
     Plugin::registerClass(\GlpiPlugin\Grcmanager\IsmsResourceTab::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\Risk::class, \GlpiPlugin\Grcmanager\Control::class],

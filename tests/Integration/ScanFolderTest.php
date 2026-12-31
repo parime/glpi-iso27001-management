@@ -337,6 +337,7 @@ final class ScanFolderTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($notification->getFromDBByCrit([
             'itemtype' => ScanFolder::class, 'event' => ScanFolder::EVENT,
         ]), 'Notification créée à l\'installation.');
+        $this->assertContains(ScanFolder::class, $CFG_GLPI['notificationtemplates_types'], 'Modifiable dans GLPI.');
         (new \NotificationTarget())->add([
             'notifications_id' => $notification->getID(), 'type' => \Notification::PROFILE_TYPE, 'items_id' => 4,
         ]);
