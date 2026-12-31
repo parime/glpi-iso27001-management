@@ -12,7 +12,7 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #1871 : équipements d'une zone ou d'un conduit, voir Iec62443ZoneItem::displayTabContentForItem(). #}
+{# Issue #1871 : éléments de GLPI rattachés à une fiche, voir RegisterItemsTrait::displayTabContentForItem(). #}
 {# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
 <div class="grcmanager-content" hidden></div>
 {% import 'components/form/fields_macros.html.twig' as fields %}
@@ -20,10 +20,10 @@
 {% if can_edit and itemtypes is not empty %}
 <form method="post" action="{{ form_url }}" class="card card-body mb-3">
   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
-  <input type="hidden" name="id" value="{{ zone_id }}">
+  <input type="hidden" name="id" value="{{ record_id }}">
   <div class="row g-2 align-items-end">
     <div class="col-md-10">
-      {{ fields.dropdownItemsFromItemtypes('items_id', __('Devices', 'grcmanager'), {
+      {{ fields.dropdownItemsFromItemtypes('items_id', label, {
          'itemtypes': itemtypes,
          'itemtype_name': 'itemtype',
          'items_id_name': 'items_id',
@@ -40,11 +40,11 @@
 </form>
 {% endif %}
 
-<p class="text-muted">{{ __('Devices of this zone or conduit: controllers, workstations, network devices. A controller is usually recorded in GLPI as a device (peripheral) or as an asset type of your own.', 'grcmanager') }}</p>
+<p class="text-muted">{{ texts.intro }}</p>
 {% if items is empty %}
-  <p class="text-muted">{{ __('No device to show.', 'grcmanager') }}</p>
+  <p class="text-muted">{{ texts.empty }}</p>
 {% else %}
-  <div class="table-responsive">
+  <div class="table-responsive" tabindex="0" role="region" aria-label="{{ label }}">
     <table class="table table-sm table-hover table-vcenter">
       <thead>
         <tr>
@@ -64,7 +64,7 @@
               <td class="text-end">
                 <form method="post" action="{{ form_url }}">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
-                  <input type="hidden" name="id" value="{{ zone_id }}">
+                  <input type="hidden" name="id" value="{{ record_id }}">
                   <input type="hidden" name="link_id" value="{{ item.link_id }}">
                   <button type="submit" name="unlink_item" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }} {{ item.name }}" data-grc-confirm="{{ __('Remove this link?', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                 </form>
@@ -77,5 +77,5 @@
   </div>
 {% endif %}
 {% if has_hidden %}
-  <p class="text-muted small">{{ __('Some devices are not shown: you do not have the right to see them.', 'grcmanager') }}</p>
+  <p class="text-muted small">{{ texts.hidden }}</p>
 {% endif %}

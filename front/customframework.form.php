@@ -187,6 +187,10 @@ TemplateRenderer::getInstance()->display('@grcmanager/custom_framework_form.html
     'profile_applied' => !empty($framework->fields['date_profile'])
         ? Html::convDateTime((string) $framework->fields['date_profile']) : '',
     'control_url'     => Control::getFormURL(),
+    // Issue #1873 : vérification par objet cible, pour un catalogue du BSI activé.
+    'grundschutz_url' => \GlpiPlugin\Grcmanager\GrundschutzObject::canView()
+        && isset(\GlpiPlugin\Grcmanager\GrundschutzObject::frameworks()[$id])
+        ? \GlpiPlugin\Grcmanager\GrundschutzObject::getSearchURL() : '',
     'assessment_url'  => FrameworkAssessment::getSearchURL() . '?framework=' . $key,
     'referentials_url' => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/referentiels.php#grcmanager-'
         . $key . '-body',

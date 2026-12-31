@@ -80,6 +80,7 @@ final class RequiredField
         EnvironmentalAspect::class => 'name',
         EnvironmentalEmergency::class => 'name',
         EnvironmentalIndicator::class => 'name',
+        GrundschutzObject::class => 'name',
         Iec62443Zone::class => 'name',
         IsmsChange::class => 'name',
         IsmsCommunication::class => 'name',
