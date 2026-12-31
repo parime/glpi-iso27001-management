@@ -36,7 +36,19 @@
  * - icônes : aria-hidden quand elles décorent un texte, role="img" et nom accessible quand elles
  *   portent seules une information donnée par leur infobulle (WCAG 1.1.1, RGAA 1.1) ;
  * - libellé sans attribut for : relié au seul champ qui le suit dans le même bloc (WCAG 1.3.1,
- *   RGAA 11.1). Rien n'est deviné s'il y a plusieurs champs.
+ *   RGAA 11.1). Rien n'est deviné s'il y a plusieurs champs ;
+ * - texte d'aide (form-hint, form-text) : relié par aria-describedby au seul champ de son bloc
+ *   (WCAG 1.3.1, RGAA 11.1) ;
+ * - champ refusé par le navigateur à l'envoi : aria-invalid et message écrit sous le champ, relié par
+ *   aria-describedby, retiré dès que la valeur convient (WCAG 3.3.1 et 3.3.3, RGAA 11.10) ;
+ * - cadre qui défile en largeur sans rien contenir d'atteignable au clavier : il le devient, avec un nom
+ *   (WCAG 2.1.1, RGAA 7.3) ;
+ * - explication donnée par une infobulle (attribut title d'un badge ou d'un texte) : le premier élément
+ *   qui la porte s'atteint au clavier et l'affiche ; Échap la ferme (WCAG 1.4.13 et 2.1.1, RGAA 10.13).
+ *   Les répétitions du même texte avec la même explication n'ajoutent pas d'arrêt à la touche Tab.
+ *
+ * GrcManagerA11y.chart(élément) : graphique echarts dont les textes et les axes suivent la palette de GLPI
+ * (gris foncé illisible sur les palettes sombres sinon, WCAG 1.4.3 et 1.4.11).
  */
 (function () {
     'use strict';
@@ -162,7 +174,28 @@
         });
     };
 
-    window.GrcManagerA11y = {announce: announce};
+    // Couleurs du texte de la page, pour que les graphiques restent lisibles avec toutes les palettes.
+    const chart = function (node) {
+        const color = window.getComputedStyle(node).color;
+        const axis = {
+            axisLabel: {color: color},
+            axisName: {color: color},
+            nameTextStyle: {color: color},
+            axisLine: {lineStyle: {color: color}},
+        };
+        return window.echarts.init(node, {
+            textStyle: {color: color},
+            title: {textStyle: {color: color}, subtextStyle: {color: color}},
+            legend: {textStyle: {color: color}},
+            gauge: {title: {color: color}, axisLabel: {color: color}, detail: {color: color}},
+            radar: axis,
+            categoryAxis: axis,
+            valueAxis: axis,
+            timeAxis: axis,
+        });
+    };
+
+    window.GrcManagerA11y = {announce: announce, chart: chart};
 
     const pluginPage = window.location.pathname.indexOf('/plugins/grcmanager/') !== -1;
     let headingTimer = null;
@@ -235,6 +268,204 @@
             label.htmlFor = fields[0].id;
         }
     };
+    let nextId = 0;
+    const identify = function (node, prefix) {
+        if (node.id === '') {
+            nextId += 1;
+            node.id = 'grcmanager-' + prefix + '-' + String(nextId);
+        }
+        return node.id;
+    };
+    // Une liste select2 cache le champ d'origine : la description va aussi sur l'élément qui a le focus.
+    const focusTargets = function (field) {
+        const next = field.nextElementSibling;
+        const selection = next !== null && next.classList.contains('select2-container')
+            ? next.querySelector('.select2-selection') : null;
+        return selection === null ? [field] : [field, selection];
+    };
+    const describe = function (field, id, add) {
+        focusTargets(field).forEach(function (node) {
+            const ids = (node.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (value) {
+                return value !== '' && value !== id;
+            });
+            if (add) {
+                ids.push(id);
+            }
+            if (ids.length === 0) {
+                node.removeAttribute('aria-describedby');
+            } else {
+                node.setAttribute('aria-describedby', ids.join(' '));
+            }
+        });
+    };
+    const fieldSelector = 'select, textarea, input:not([type="hidden"]):not([type="submit"]):not([type="button"])'
+        + ':not(.select2-search__field)';
+    const linkHint = function (hint) {
+        hint.setAttribute('data-grc-hint', '');
+        if (hint.parentElement === null || (hint.id !== '' && document.querySelector('[aria-describedby~="' + CSS.escape(hint.id) + '"]') !== null)) {
+            return;
+        }
+        const fields = Array.prototype.filter.call(hint.parentElement.querySelectorAll(fieldSelector), function (field) {
+            return (field.compareDocumentPosition(hint) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+        });
+        if (fields.length === 1) {
+            describe(fields[0], identify(hint, 'hint'), true);
+        }
+    };
+
+    // Champs refusés par le navigateur : la bulle native disparaît, le message écrit sous le champ reste.
+    const errors = new WeakMap();
+    const setInvalid = function (field, invalid) {
+        focusTargets(field).forEach(function (node) {
+            if (invalid) {
+                node.setAttribute('aria-invalid', 'true');
+            } else {
+                node.removeAttribute('aria-invalid');
+            }
+        });
+    };
+    const clearError = function (field) {
+        const message = errors.get(field);
+        if (message !== undefined) {
+            describe(field, message.id, false);
+            message.remove();
+            errors.delete(field);
+            setInvalid(field, false);
+        }
+    };
+    const showError = function (field) {
+        let message = errors.get(field);
+        if (message === undefined) {
+            message = document.createElement('div');
+            message.className = 'grcmanager-field-error';
+            identify(message, 'error');
+            // Sous le groupe du champ (unité, bouton...), la liste select2 ou l'étiquette d'une case.
+            const next = field.nextElementSibling;
+            const anchor = field.closest('.input-group, .form-check')
+                || (next !== null && next.classList.contains('select2-container') ? next : field);
+            anchor.insertAdjacentElement('afterend', message);
+            errors.set(field, message);
+            describe(field, message.id, true);
+        }
+        message.textContent = field.validationMessage;
+        setInvalid(field, true);
+    };
+    const watchErrors = function () {
+        // « invalid » ne remonte pas : écouté à la descente.
+        document.addEventListener('invalid', function (event) {
+            const field = event.target;
+            if (field instanceof HTMLElement && field.getClientRects().length > 0 && isOurs(field)) {
+                showError(field);
+            }
+        }, true);
+        const recheck = function (event) {
+            const field = event.target;
+            if (!(field instanceof HTMLElement) || !errors.has(field)) {
+                return;
+            }
+            // validity ne relance pas l'événement « invalid », au contraire de checkValidity().
+            if (field.validity.valid) {
+                clearError(field);
+            } else {
+                showError(field);
+            }
+        };
+        document.addEventListener('input', recheck);
+        document.addEventListener('change', recheck);
+        // select2 prévient par un événement jQuery, que addEventListener ne reçoit pas.
+        if (typeof window.jQuery === 'function') {
+            window.jQuery(document).on('change', 'select', recheck);
+        }
+    };
+
+    const focusable = 'a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea, [tabindex="0"]';
+    const nameScroller = function (box) {
+        const added = box.hasAttribute('data-grc-scroller');
+        const scrolls = box.scrollWidth > box.clientWidth + 1 && box.clientWidth > 0;
+        if (added && !scrolls) {
+            ['tabindex', 'role', 'aria-label', 'data-grc-scroller'].forEach(function (name) { box.removeAttribute(name); });
+        }
+        if (added || !scrolls || box.hasAttribute('tabindex') || box.querySelector(focusable) !== null) {
+            return;
+        }
+        const card = box.closest('.card, section');
+        const heading = card === null ? null : card.querySelector('.card-title, h2, h3, h4');
+        const caption = box.querySelector('caption');
+        const name = [caption, heading, document.querySelector('h1')].map(function (node) {
+            return node === null ? '' : node.textContent.replace(/\s+/g, ' ').trim();
+        }).find(function (text) { return text !== ''; });
+        box.setAttribute('data-grc-scroller', '');
+        box.setAttribute('tabindex', '0');
+        if (name !== undefined && !box.hasAttribute('role')) {
+            box.setAttribute('role', 'region');
+            box.setAttribute('aria-label', name);
+        }
+    };
+
+    // Infobulles : l'attribut title reste (lu par les lecteurs d'écran) ; le texte s'affiche au focus.
+    const tipSelector = 'span[title], small[title], code[title], div.badge[title], [data-bs-original-title]:is(span, small, code)';
+    const tipText = function (node) {
+        return (node.getAttribute('title') || node.getAttribute('data-bs-original-title') || '').replace(/\s+/g, ' ').trim();
+    };
+    const setTip = function (node, known) {
+        const help = tipText(node);
+        const text = node.textContent.replace(/\s+/g, ' ').trim();
+        // Dans un lien, un bouton ou un libellé, l'élément parent a déjà le focus.
+        if (help === '' || help === text || node.hasAttribute('tabindex') || node.classList.contains('select2-selection__rendered')
+            || node.closest('a, button, label, summary, .select2-container, .flatpickr-calendar, [role="tab"], [aria-hidden="true"]') !== null) {
+            return;
+        }
+        const key = text + '\n' + help;
+        if (!known.has(key)) {
+            known.add(key);
+            node.setAttribute('tabindex', '0');
+            node.setAttribute('data-grc-tip', '');
+        }
+    };
+    const setTips = function () {
+        const known = new Set();
+        document.querySelectorAll('[data-grc-tip]').forEach(function (node) {
+            if (node.getClientRects().length > 0) {
+                known.add(node.textContent.replace(/\s+/g, ' ').trim() + '\n' + tipText(node));
+            }
+        });
+        document.querySelectorAll(tipSelector).forEach(function (node) {
+            if (node.getClientRects().length > 0 && isOurs(node)) {
+                setTip(node, known);
+            }
+        });
+    };
+    const watchTips = function () {
+        const bubble = document.createElement('div');
+        bubble.className = 'grcmanager-tip';
+        bubble.setAttribute('aria-hidden', 'true');
+        bubble.hidden = true;
+        document.body.appendChild(bubble);
+        const hide = function () { bubble.hidden = true; };
+        document.addEventListener('focusin', function (event) {
+            const node = event.target;
+            // GLPI affiche déjà au focus les infobulles de Bootstrap.
+            if (!(node instanceof HTMLElement) || !node.hasAttribute('data-grc-tip') || node.dataset.bsToggle === 'tooltip') {
+                hide();
+                return;
+            }
+            bubble.textContent = tipText(node);
+            bubble.hidden = false;
+            const box = node.getBoundingClientRect();
+            const below = box.bottom + 6 + bubble.offsetHeight <= window.innerHeight;
+            const left = Math.min(box.left, document.documentElement.clientWidth - bubble.offsetWidth - 8);
+            bubble.style.left = String(Math.max(8, left)) + 'px';
+            bubble.style.top = String(below ? box.bottom + 6 : Math.max(8, box.top - bubble.offsetHeight - 6)) + 'px';
+        });
+        document.addEventListener('focusout', hide);
+        document.addEventListener('scroll', hide, true);
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                hide();
+            }
+        });
+    };
+
     // GLPI 11 : l'infobulle du filtre de la chronologie (incidents) nomme un bloc sans rôle, que les lecteurs
     // d'écran ignorent, et laisse sans nom le bouton qu'il contient.
     const nameWrapper = function (wrapper) {
@@ -257,15 +488,24 @@
         each('th:not([scope]):not([role])', setScope);
         each('i.ti:not([aria-hidden]):not([aria-label]):not([role])', setIcon);
         each('label:not([for])', linkLabel);
+        each('.form-hint:not([data-grc-hint]), .form-text:not([data-grc-hint])', linkHint);
+        each('.table-responsive, .overflow-auto, pre', nameScroller);
+        setTips();
         each('.filter-timeline > div[data-bs-toggle="tooltip"]:not([role])', nameWrapper);
     };
     const watchContent = function () {
         let timer = null;
-        complete();
-        new MutationObserver(function () {
+        const later = function () {
             window.clearTimeout(timer);
             timer = window.setTimeout(complete, 200);
-        }).observe(document.body, {subtree: true, childList: true});
+        };
+        complete();
+        new MutationObserver(later).observe(document.body, {subtree: true, childList: true});
+        // Largeur changée, onglet ou bloc ouvert : d'autres cadres défilent, d'autres textes sont visibles.
+        window.addEventListener('resize', later);
+        document.addEventListener('shown.bs.tab', later);
+        document.addEventListener('shown.bs.collapse', later);
+        document.addEventListener('toggle', later, true);
     };
 
     const start = function () {
@@ -274,6 +514,8 @@
         watchMessages();
         watchFilters();
         watchHeading();
+        watchErrors();
+        watchTips();
         watchContent();
     };
     if (document.readyState === 'loading') {

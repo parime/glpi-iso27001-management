@@ -25,8 +25,24 @@
    </select>
 </div>
 <div id="grc-risk-simulation-chart" class="grc-risk-simulation-chart" style="height: 320px;"
-     role="img" aria-label="{{ __('Loss exceedance curve, before and after treatment', 'grcmanager') }}"
+     role="img" aria-label="{{ __('Loss exceedance curve, before and after treatment', 'grcmanager') }}" aria-describedby="grc-risk-simulation-summary"
      data-chart="{{ chart|json_encode }}"></div>
+{# Issue #663 : les points de la courbe en chiffres, pour qui ne voit pas le graphique ou n'a pas de souris. #}
+<details class="mt-2" id="grc-risk-simulation-data">
+   <summary>{{ __('Values of the curve', 'grcmanager') }}</summary>
+   <div class="table-responsive">
+      <table class="table table-sm">
+         <thead>
+            <tr>
+               <th scope="col">{{ __('Curve', 'grcmanager') }}</th>
+               <th scope="col" class="text-end">{{ chart.x_label }}</th>
+               <th scope="col" class="text-end">{{ chart.y_label }}</th>
+            </tr>
+         </thead>
+         <tbody></tbody>
+      </table>
+   </div>
+</details>
 <script>
    (function () {
       const node = document.getElementById('grc-risk-simulation-chart');
@@ -36,10 +52,25 @@
       }
       const data = JSON.parse(node.dataset.chart);
       const numbers = new Intl.NumberFormat(document.documentElement.lang || undefined, {maximumFractionDigits: 0});
+      const rows = document.querySelector('#grc-risk-simulation-data tbody');
       let chart = null;
+      const fill = function (curves) {
+         rows.replaceChildren();
+         [[data.before_label, curves.before], [data.after_label, curves.after]].forEach(function (curve) {
+            curve[1].forEach(function (point) {
+               const row = rows.insertRow();
+               [curve[0], numbers.format(point[0]), numbers.format(point[1]) + ' %'].forEach(function (value, index) {
+                  const cell = row.insertCell();
+                  cell.textContent = value;
+                  cell.className = index === 0 ? '' : 'text-end';
+               });
+            });
+         });
+      };
       const draw = function () {
          const curves = data.curves[select.value] || data.curves.portfolio;
-         chart = chart || window.echarts.init(node);
+         fill(curves);
+         chart = chart || window.GrcManagerA11y.chart(node);
          chart.setOption({
             grid: {left: 60, right: 30, top: 40, bottom: 70},
             legend: {bottom: 0, data: [data.before_label, data.after_label]},

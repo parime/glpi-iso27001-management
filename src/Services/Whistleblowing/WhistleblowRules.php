@@ -180,6 +180,17 @@ final class WhistleblowRules
         return self::messageError($text);
     }
 
+    /** Champ du formulaire public concerné par une erreur, ou une chaîne vide (issue #663). */
+    public static function errorField(string $error): string
+    {
+        return match ($error) {
+            self::ERROR_CATEGORY                                        => 'category',
+            self::ERROR_SUBJECT_REQUIRED, self::ERROR_SUBJECT_TOO_LONG => 'name',
+            self::ERROR_TEXT_REQUIRED, self::ERROR_TEXT_TOO_LONG       => 'content',
+            default                                                     => '',
+        };
+    }
+
     /** Erreur d'un message (auteur ou gestionnaire), ou null. */
     public static function messageError(string $text): ?string
     {

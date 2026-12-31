@@ -1578,3 +1578,85 @@ main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[ac
 [data-glpi-theme-dark="1"] .grcmanager-section-subnav .nav-link.active {
     background-color: color-mix(in srgb, var(--tblr-body-color) 12%, transparent);
 }
+
+/*
+ * Issue #663 : écrans étroits et zoom à 200 % (WCAG 1.4.10 et 1.4.4, RGAA 10.11 et 10.4). Un tableau posé
+ * directement dans une carte défile dans son cadre, sans élargir la page.
+ */
+@media (max-width: 991.98px) {
+    main#page :is(.card-body, .card, .tab-pane, form, details, section, .alert, [class*="col"]):has(> table.table) {
+        overflow-x: auto;
+    }
+}
+
+/*
+ * Sous 768 px (téléphone, ou zoom à 400 % sur un écran de bureau) : les lignes de boutons, de filtres et de
+ * champs passent à la ligne, les textes insécables aussi, sauf dans les tableaux, qui défilent. Les listes et
+ * barres d'outils de GLPI gardent leur mise en page.
+ */
+@media (max-width: 767.98px) {
+    main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+        :is(.d-flex, .card-header, .card-actions, .btn-group, .btn-list):not(.flex-nowrap, .search-container *, .search-card *, .itil-object *) {
+        flex-wrap: wrap;
+    }
+
+    main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+        :is(.d-flex, .card-header, .card-actions, .row) > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+        :is(.form-control, .form-select, .select2-container, img) {
+        max-width: 100%;
+    }
+
+    main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[action*="/plugins/grcmanager/"])
+        :is(.badge, .btn, .text-nowrap, .card-title, code):not(table *, .search-container *, .search-card *, .navbar *) {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        text-align: start;
+        white-space: normal;
+    }
+}
+
+/* Message d'un champ refusé, écrit sous le champ par grcmanager-a11y.js (WCAG 3.3.1, RGAA 11.10). */
+.grcmanager-field-error {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    color: #a61e1e;
+}
+
+[data-glpi-theme-dark="1"] .grcmanager-field-error {
+    color: #ffb3b3;
+}
+
+main#page [aria-invalid="true"]:is(input, select, textarea),
+main#page .select2-selection[aria-invalid="true"] {
+    border-color: #d63939;
+    border-width: 2px;
+}
+
+/* Explication d'une infobulle affichée au clavier (WCAG 1.4.13, RGAA 10.13). */
+.grcmanager-tip {
+    position: fixed;
+    z-index: 1090;
+    max-width: min(24rem, calc(100vw - 1rem));
+    padding: 0.375rem 0.625rem;
+    border: 1px solid #fff;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: #fff;
+    background: #1d273b;
+    pointer-events: none;
+}
+
+.grcmanager-tip[hidden] {
+    display: none;
+}
+
+[data-grc-tip]:focus-visible,
+[data-grc-scroller]:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
+}

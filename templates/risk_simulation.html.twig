@@ -136,7 +136,7 @@
                </div>
                <div class="col-xl-7">
                   <h3 class="h4 mb-1">{{ __('Loss exceedance curve', 'grcmanager') }}</h3>
-                  <p class="small text-secondary mb-2">{{ __('A point (X, Y) reads: the loss of the year exceeds X with a probability of Y %.', 'grcmanager') }}</p>
+                  <p class="small text-secondary mb-2" id="grc-risk-simulation-summary">{{ __('A point (X, Y) reads: the loss of the year exceeds X with a probability of Y %.', 'grcmanager') }}</p>
                   {% include '@grcmanager/_risk_simulation_chart.html.twig' with {chart: result.chart, choices: result.choices} only %}
                </div>
             </div>

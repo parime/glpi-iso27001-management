@@ -78,7 +78,7 @@
                               <form method="post" action="{{ form_url }}" class="d-inline">
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="links_id" value="{{ link.id }}">
-                                 <button type="submit" name="remove_link" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the link', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
+                                 <button type="submit" name="remove_link" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the link', 'grcmanager') }}" aria-label="{{ __('Remove the link', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
                               </form>
                            </td>
                         {% endif %}

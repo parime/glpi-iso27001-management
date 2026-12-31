@@ -179,7 +179,7 @@
       }
       const draw = function () {
          const themes = JSON.parse(radar.dataset.themes);
-         window.echarts.init(radar).setOption({
+         window.GrcManagerA11y.chart(radar).setOption({
             tooltip: {},
             legend: {bottom: 0, data: [radar.dataset.current, radar.dataset.target]},
             radar: {indicator: themes.map(function (t) { return {name: t.label, max: 5}; })},

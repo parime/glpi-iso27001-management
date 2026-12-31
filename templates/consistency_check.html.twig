@@ -198,7 +198,7 @@
       }
       const draw = function () {
          const points = JSON.parse(chart.dataset.history);
-         window.echarts.init(chart).setOption({
+         window.GrcManagerA11y.chart(chart).setOption({
             grid: {left: 40, right: 40, top: 20, bottom: 50},
             legend: {bottom: 0, data: [chart.dataset.scoreLabel, chart.dataset.gapsLabel]},
             tooltip: {trigger: 'axis'},
