@@ -794,6 +794,7 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\WhistleblowReport::class,
             // Issue #2017 : rapports de tests de sécurité non lus dans un dossier surveillé.
             \GlpiPlugin\Grcmanager\ScanFolder::class,
+            \GlpiPlugin\Grcmanager\ConnectorAlert::class,
         ] as $notifiedItemtype
     ) {
         Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);

@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use Appliance;
+use Computer;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Config\BackupWatchSettings;
 use GlpiPlugin\Grcmanager\Config\Block;
@@ -44,6 +46,7 @@ use GlpiPlugin\Grcmanager\Services\Training\MantraConfig;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConfig;
 use GlpiPlugin\Grcmanager\Services\Virtualization\VirtualizationConnections;
 use Session;
+use Software;
 
 /**
  * État de la dernière lecture de chaque connecteur réglé, lu dans les bilans que chacun garde déjà :
@@ -52,15 +55,18 @@ use Session;
  * adresse, ni secret : nom, date, et raison d'un échec dans les mots du connecteur.
  *
  * Droits : ceux de la page où les données se lisent ; une connexion rattachée à une entité hors de
- * portée n'est pas montrée.
+ * portée n'est pas montrée (rows()). Les lectures internes (read()) donnent l'entité sans rien filtrer :
+ * seule l'action automatique de ConnectorAlert les lit ainsi, sans personne connectée (automaticReadings()).
  *
  * « automatic » : null si l'outil n'est lu que sur clic. « success » : date de la dernière lecture réussie,
  * vide quand le connecteur ne garde que la date de son dernier passage (« date »).
  *
- * @phpstan-type Source array{name: string, anchor: string, automatic: bool|null, state: string, date: string,
+ * « entity » : entité du connecteur, null s'il vaut pour toutes.
+ *
+ * @phpstan-type Source array{entity: int|null, name: string, anchor: string, automatic: bool|null, state: string, date: string,
  *     success: string, reasons: list<string>}
- * @phpstan-type Row array{key: string, page: string, name: string, anchor: string, automatic: bool|null,
- *     state: string, date: string, success: string, reasons: list<string>}
+ * @phpstan-type Row array{key: string, group: string, page: string, entity: int|null, name: string,
+ *     anchor: string, automatic: bool|null, state: string, date: string, success: string, reasons: list<string>}
  */
 final class ConnectorHealth
 {
@@ -127,7 +133,9 @@ final class ConnectorHealth
                 continue;
             }
             foreach (self::read($group) as $key => $row) {
-                $rows[] = ['key' => $key, 'page' => $page::getTypeName(Session::getPluralNumber())] + $row;
+                if ($row['entity'] === null || Session::haveAccessToEntity($row['entity'])) {
+                    $rows[] = self::identified($group, $key, $page, $row);
+                }
             }
         }
         $rank = [self::STATE_ERROR => 0, self::STATE_NEVER => 1, self::STATE_OK => 2];
@@ -135,6 +143,68 @@ final class ConnectorHealth
             <=> [$rank[$b['state']], mb_strtolower($b['name'])]);
 
         return $rows;
+    }
+
+    /**
+     * Connecteurs lus automatiquement, de toutes les entités et sans droit vérifié : réservé à l'action
+     * automatique ConnectorAlert, qui n'a pas de personne connectée et vérifie les droits de chaque
+     * destinataire (pageRights()). Ne jamais montrer ce résultat dans une page : voir rows().
+     *
+     * @return array<string, Row> par clé de connecteur
+     */
+    public static function automaticReadings(): array
+    {
+        $rows = [];
+        foreach (self::groups() as $group => $page) {
+            foreach (self::read($group) as $key => $row) {
+                if ($row['automatic'] === true) {
+                    $rows[$key] = self::identified($group, $key, $page, $row);
+                }
+            }
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param class-string<\CommonGLPI> $page
+     * @param Source $row
+     * @return Row
+     */
+    private static function identified(string $group, string $key, string $page, array $row): array
+    {
+        return [
+            'key' => $key, 'group' => $group, 'page' => $page::getTypeName(Session::getPluralNumber()),
+        ] + $row;
+    }
+
+    /**
+     * Droits de lecture de la page d'un groupe (ceux de canView()), pour un destinataire de notification.
+     *
+     * @return array<string, int> vide pour un groupe inconnu : personne ne reçoit rien
+     */
+    public static function pageRights(string $group): array
+    {
+        return match (true) {
+            !isset(self::groups()[$group]) => [],
+            in_array($group, ['sentinelone', 'edr'], true) => [SecurityIncidentEdrImport::RIGHTNAME => READ],
+            $group === 'code'   => [CodeSecurity::RIGHTNAME => READ, Appliance::$rightname => READ],
+            $group === 'dtrack' => [ParkVulnerability::RIGHTNAME => READ, Software::$rightname => READ],
+            $group === 'mantra' => [MantraAwareness::RIGHTNAME => READ],
+            default             => [SectionRights::ASSET => READ, Computer::$rightname => READ],
+        };
+    }
+
+    /** Chemin, sans la racine de GLPI, de la page où se lisent les données d'un groupe. */
+    public static function pagePath(string $group): string
+    {
+        $page = self::groups()[$group] ?? null;
+
+        return match (true) {
+            $page === null                             => '',
+            $page === SecurityIncidentEdrImport::class => '/plugins/grcmanager/front/securityincidentedrimport.php',
+            default                                    => $page::getSearchURL(false),
+        };
     }
 
     /** @param class-string<\CommonGLPI> $page */
@@ -214,9 +284,11 @@ final class ConnectorHealth
         ?bool $automatic,
         string $date,
         array $reasons,
-        string $success = ''
+        string $success = '',
+        ?int $entity = null
     ): array {
         return [
+            'entity'    => $entity,
             'name'      => $name,
             'anchor'    => $anchor,
             'automatic' => $automatic,
@@ -262,10 +334,7 @@ final class ConnectorHealth
     {
         $rows = [];
         foreach (SentinelOneConnections::all() as $connection) {
-            if (
-                !SentinelOneConnections::isConfigured($connection)
-                || !Session::haveAccessToEntity($connection['entities_id'])
-            ) {
+            if (!SentinelOneConnections::isConfigured($connection)) {
                 continue;
             }
             $run = SentinelOneConnections::lastRun($connection);
@@ -274,7 +343,9 @@ final class ConnectorHealth
                 'grc-sentinelone',
                 SentinelOneConfig::isEnabled() && $connection['is_active'] === 1,
                 (string) ($run['date'] ?? ''),
-                self::stepReasons($run, SentinelOneAlert::errorLabel(...))
+                self::stepReasons($run, SentinelOneAlert::errorLabel(...)),
+                '',
+                (int) $connection['entities_id']
             );
         }
 
@@ -303,14 +374,16 @@ final class ConnectorHealth
         ];
         $rows = [];
         foreach ($vendors as $key => [$name, $anchor, $config, $alerts]) {
-            if ($config::isConfigured() && Session::haveAccessToEntity($config::entityId())) {
+            if ($config::isConfigured()) {
                 $run = $config::lastRun();
                 $rows[$key] = self::row(
                     $name,
                     $anchor,
                     $config::isEnabled(),
                     (string) ($run['date'] ?? ''),
-                    self::stepReasons($run, $alerts::errorLabel(...))
+                    self::stepReasons($run, $alerts::errorLabel(...)),
+                    '',
+                    $config::entityId()
                 );
             }
         }
@@ -321,7 +394,7 @@ final class ConnectorHealth
     /** @return array<string, Source> */
     private static function zabbix(): array
     {
-        if (!ZabbixConfig::isConfigured() || !Session::haveAccessToEntity(ZabbixConfig::entity())) {
+        if (!ZabbixConfig::isConfigured()) {
             return [];
         }
         $read = ZabbixConfig::lastRead();
@@ -332,14 +405,15 @@ final class ConnectorHealth
             ZabbixConfig::isEnabled(),
             $read['date'],
             self::reason($read['error'], ZabbixMonitoring::errorMessage(...)),
-            $read['date']
+            $read['date'],
+            ZabbixConfig::entity()
         )];
     }
 
     /** @return array<string, Source> */
     private static function kuma(): array
     {
-        if (!UptimeKumaConfig::isConfigured() || !Session::haveAccessToEntity(UptimeKumaConfig::entity())) {
+        if (!UptimeKumaConfig::isConfigured()) {
             return [];
         }
         $read = UptimeKumaConfig::lastRead();
@@ -353,7 +427,8 @@ final class ConnectorHealth
                 $read['error'],
                 static fn (string $code): string => UptimeKumaMonitoring::errorMessage($code, $read['page'])
             ),
-            $read['date']
+            $read['date'],
+            UptimeKumaConfig::entity()
         )];
     }
 
@@ -362,10 +437,7 @@ final class ConnectorHealth
     {
         $rows = [];
         foreach (VirtualizationConnections::all() as $connection) {
-            if (
-                !VirtualizationConnections::isConfigured($connection)
-                || !Session::haveAccessToEntity(VirtualizationConnections::entityOf($connection))
-            ) {
+            if (!VirtualizationConnections::isConfigured($connection)) {
                 continue;
             }
             $read = VirtualizationConnections::lastRead($connection['id']);
@@ -378,7 +450,8 @@ final class ConnectorHealth
                     $read['error'],
                     static fn (string $code): string => Virtualization::errorMessage($code, $connection['source'])
                 ),
-                $read['date']
+                $read['date'],
+                VirtualizationConnections::entityOf($connection)
             );
         }
 
@@ -417,10 +490,7 @@ final class ConnectorHealth
         $rows = [];
         foreach (LogApiRules::PLATFORMS as $platform) {
             $read = LogApiConfig::lastRead($platform);
-            if (
-                !LogApiConfig::isConfigured($platform)
-                || ($read['date'] !== '' && !Session::haveAccessToEntity($read['entity']))
-            ) {
+            if (!LogApiConfig::isConfigured($platform)) {
                 continue;
             }
             $rows['log-' . $platform] = self::row(
@@ -431,7 +501,9 @@ final class ConnectorHealth
                 self::reason(
                     $read['error'],
                     static fn (string $code): string => LogCoverage::apiErrorMessage($code, $platform)
-                )
+                ),
+                '',
+                $read['date'] === '' ? null : (int) $read['entity']
             );
         }
 
@@ -446,7 +518,7 @@ final class ConnectorHealth
     private static function veeam(): array
     {
         $entity = VeeamConfig::scheduleEntity();
-        if (!VeeamConfig::isConfigured() || ($entity >= 0 && !Session::haveAccessToEntity($entity))) {
+        if (!VeeamConfig::isConfigured()) {
             return [];
         }
         $run = VeeamConfig::lastScheduledRun();
@@ -459,7 +531,8 @@ final class ConnectorHealth
             $planned,
             max($run['date'], $success),
             $planned ? self::reason($run['error'], Block\VeeamConnectorBlock::scheduleError(...)) : [],
-            $success
+            $success,
+            $entity >= 0 ? $entity : null
         )];
     }
 
@@ -467,7 +540,7 @@ final class ConnectorHealth
     private static function backupFolder(): array
     {
         $entity = BackupWatchSettings::entityId();
-        if (BackupWatchSettings::relativeDir() === '' || ($entity >= 0 && !Session::haveAccessToEntity($entity))) {
+        if (BackupWatchSettings::relativeDir() === '') {
             return [];
         }
         $run = BackupWatchSettings::lastRun();
@@ -477,7 +550,9 @@ final class ConnectorHealth
             Block\BackupWatchBlock::ANCHOR,
             BackupWatchSettings::isEnabled(),
             $run['date'],
-            self::reason($run['error'], BackupWatchSettings::folderErrorMessage(...))
+            self::reason($run['error'], BackupWatchSettings::folderErrorMessage(...)),
+            '',
+            $entity >= 0 ? $entity : null
         )];
     }
 
@@ -535,7 +610,7 @@ final class ConnectorHealth
     /** @return array<string, Source> */
     private static function tenable(): array
     {
-        if (!TenableScConfig::isConfigured() || !Session::haveAccessToEntity(TenableScConfig::entity())) {
+        if (!TenableScConfig::isConfigured()) {
             return [];
         }
         $run = TenableScConfig::lastRun();
@@ -545,14 +620,16 @@ final class ConnectorHealth
             Block\TenableScBlock::ANCHOR,
             TenableScConfig::isEnabled(),
             (string) ($run['date'] ?? ''),
-            self::reason((string) ($run['steps']['error'] ?? ''), TenableSc::errorLabel(...))
+            self::reason((string) ($run['steps']['error'] ?? ''), TenableSc::errorLabel(...)),
+            '',
+            TenableScConfig::entity()
         )];
     }
 
     /** @return array<string, Source> */
     private static function mantra(): array
     {
-        if (!MantraConfig::isConfigured() || !Session::haveAccessToEntity(MantraConfig::entityId())) {
+        if (!MantraConfig::isConfigured()) {
             return [];
         }
         $run = MantraConfig::lastRun();
@@ -562,7 +639,9 @@ final class ConnectorHealth
             Block\MantraConnectorBlock::ANCHOR,
             MantraConfig::isEnabled(),
             (string) ($run['date'] ?? ''),
-            self::stepReasons($run, MantraAwareness::errorLabel(...))
+            self::stepReasons($run, MantraAwareness::errorLabel(...)),
+            '',
+            MantraConfig::entityId()
         )];
     }
 }
