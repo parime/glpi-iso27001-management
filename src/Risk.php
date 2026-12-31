@@ -134,6 +134,9 @@ class Risk extends RiskBase
      */
     public const BUSINESS_DATA_ITEMTYPES = [BusinessData::class];
 
+    /** Issue #1873 : objets cibles d'IT-Grundschutz (démarche 200-3), de la même façon. */
+    public const GRUNDSCHUTZ_ITEMTYPES = [GrundschutzObject::class];
+
     /**
      * Issue #1871 : zones et conduits IEC 62443, par la même table de liaison et pour la même raison ;
      * proposés seulement quand le référentiel est activé (Iec62443Zone::canView()).
@@ -1016,6 +1019,7 @@ class Risk extends RiskBase
             'data_groups'         => $dataGroups,
             // Issue #1871 : zones et conduits IEC 62443 concernés, quand le référentiel est activé.
             'industrial_groups'   => self::linkGroups(self::INDUSTRIAL_ITEMTYPES, $linkedIdsByType),
+            'grundschutz_groups'  => self::linkGroups(self::GRUNDSCHUTZ_ITEMTYPES, $linkedIdsByType),
             // Issue #378 : position par rapport à l'appétence, acceptation formelle, KRI liés.
             'appetite_position'   => $isNew
                 ? RiskAppetiteRules::UNDEFINED
@@ -1331,7 +1335,8 @@ class Risk extends RiskBase
             self::getLinkableItemtypes(),
             self::SUPPLIER_ITEMTYPES,
             self::BUSINESS_DATA_ITEMTYPES,
-            self::INDUSTRIAL_ITEMTYPES
+            self::INDUSTRIAL_ITEMTYPES,
+            self::GRUNDSCHUTZ_ITEMTYPES
         );
     }
 

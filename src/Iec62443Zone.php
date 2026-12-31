@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443CatalogDefaults as Catalog;
 use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443Rules;
 use GlpiPlugin\Grcmanager\Services\Iec62443\Iec62443ZoneRules as Rules;
 use GlpiPlugin\Grcmanager\Traits\FrameworkGatedRegisterTrait;
+use GlpiPlugin\Grcmanager\Traits\LinkedRisksTrait;
 use Log;
 use Session;
 use User;
@@ -51,6 +52,7 @@ use User;
 class Iec62443Zone extends Iec62443ZoneBase
 {
     use FrameworkGatedRegisterTrait;
+    use LinkedRisksTrait;
 
     public const RIGHTNAME = SectionRights::REGULATION;
 
@@ -212,7 +214,7 @@ class Iec62443Zone extends Iec62443ZoneBase
 
     public function cleanDBonPurge()
     {
-        Iec62443ZoneItem::forgetZone((int) $this->getID());
+        Iec62443ZoneItem::forgetRecord((int) $this->getID());
         Risk::forgetLinkedItem($this);
     }
 
@@ -242,19 +244,6 @@ class Iec62443Zone extends Iec62443ZoneBase
         return $zone === null
             ? ['name' => __('Item not visible', 'grcmanager'), 'url' => '']
             : ['name' => $zone->getName(), 'url' => $zone->getLinkURL()];
-    }
-
-    /**
-     * Nom du responsable : droit de lire les comptes, puis entité. Pas de can() ici : sous GLPI 12, il
-     * refuse aussi un compte tant que le mot de passe n'a pas été ressaisi.
-     */
-    private static function ownerName(int $userId): string
-    {
-        return match (true) {
-            $userId <= 0                                            => '',
-            FormPreset::readableId(User::class, $userId) === 0      => __('Item not visible', 'grcmanager'),
-            default                                                 => (string) getUserName($userId),
-        };
     }
 
     /**
@@ -296,7 +285,7 @@ class Iec62443Zone extends Iec62443ZoneBase
             'LIMIT' => self::MAX_ROWS + 1,
         ]), false);
         $overview['truncated'] = count($rows) > self::MAX_ROWS;
-        $equipped = Iec62443ZoneItem::zonesWithItems();
+        $equipped = Iec62443ZoneItem::recordsWithItems();
         foreach (array_slice($rows, 0, self::MAX_ROWS) as $row) {
             if (
                 $registerEntity !== null
@@ -354,27 +343,6 @@ class Iec62443Zone extends Iec62443ZoneBase
     }
 
     /**
-     * Risques liés que la personne peut lire.
-     *
-     * @return list<array{name: string, url: string, level: array<string, mixed>}>
-     */
-    private function linkedRisks(): array
-    {
-        $risks = [];
-        foreach (Risk::canView() ? Risk::getRisksLinkedToItem(self::class, (int) $this->getID()) : [] as $row) {
-            if ((new Risk())->can((int) $row['id'], READ)) {
-                $risks[] = [
-                    'name'  => (string) $row['title'],
-                    'url'   => Risk::getFormURLWithID((int) $row['id']),
-                    'level' => Risk::riskLevelBadgeData($row['risk_level']),
-                ];
-            }
-        }
-
-        return $risks;
-    }
-
-    /**
      * Crée dans le registre un risque « niveau visé non atteint », lié à la zone, à apprécier par une
      * personne. Le risque déjà créé pour la zone est repris.
      *
@@ -390,31 +358,14 @@ class Iec62443Zone extends Iec62443ZoneBase
             __('Security level not reached: %s (IEC 62443)', 'grcmanager'),
             (string) $this->fields['name']
         ), 0, 255);
-        foreach (Risk::canView() ? Risk::getRisksLinkedToItem(self::class, (int) $this->getID()) : [] as $risk) {
-            if ($risk['title'] === $title) {
-                return (int) $risk['id'];
-            }
-        }
-        $input = [
-            'entities_id' => (int) $this->fields['entities_id'],
-            'title'       => $title,
-            'description' => implode("\n", array_map(static fn (array $gap): string => sprintf(
-                __('%1$s %2$s: level reached %3$d, level aimed for %4$d', 'grcmanager'),
-                $gap['group'],
-                $gap['name'],
-                $gap['achieved'],
-                $gap['target']
-            ), $gaps)),
-            'category'    => 'technical',
-            'probability' => 'possible',
-            'impact'      => 'high',
-            'status'      => 'identified',
-            'users_id'    => (int) Session::getLoginUserID(),
-            'linked_items_' . str_replace('\\', '_', self::class) => [(int) $this->getID()],
-        ];
-        $risk = new Risk();
 
-        return $risk->can(-1, CREATE, $input) ? (int) $risk->add($input) : 0;
+        return $this->addLinkedRisk($title, implode("\n", array_map(static fn (array $gap): string => sprintf(
+            __('%1$s %2$s: level reached %3$d, level aimed for %4$d', 'grcmanager'),
+            $gap['group'],
+            $gap['name'],
+            $gap['achieved'],
+            $gap['target']
+        ), $gaps)));
     }
 
     // ------------------------------------------------------------------ Fiche.

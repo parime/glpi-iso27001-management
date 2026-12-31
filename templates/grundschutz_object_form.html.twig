@@ -1,0 +1,75 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1873 : fiche d'un objet cible d'IT-Grundschutz, voir GrundschutzObject::showForm(). #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@grcmanager/_hint.html.twig' as hints %}
+
+{% block form_fields %}
+   {% set framework_id = item.fields['plugin_grcmanager_customframeworks_id'] %}
+   <div class="col-12 mb-3 d-flex flex-wrap align-items-center gap-2">
+      {% if framework %}<span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-books me-1" aria-hidden="true"></i>{{ framework.name }}</span>{% endif %}
+      {% if applicable is not null %}<a class="text-decoration-underline" href="{{ check_url }}"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{{ _n('%d requirement applies to this object', '%d requirements apply to this object', applicable, 'grcmanager')|format(applicable) }}</a>{% endif %}
+      <a class="text-decoration-underline" href="{{ list_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to the target objects', 'grcmanager') }}</a>
+      {% if item.isNewItem() %}
+         <input type="hidden" name="plugin_grcmanager_customframeworks_id" value="{{ framework_id }}">
+         {% for other in frameworks %}{% if other.id != framework_id %}<a class="text-decoration-underline" href="{{ form_url }}?framework={{ other.id }}">{{ __('Use the catalog "%s" instead', 'grcmanager')|format(other.name) }}</a>{% endif %}{% endfor %}
+      {% endif %}
+   </div>
+
+   {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': true,
+      'add_field_html': hints.hint(__('One item, or a group of similar items, e.g. "Payroll application" or "Office workstations".', 'grcmanager')),
+   }) }}
+   {% if owner_hidden %}
+      {{ fields.htmlField('', __('Item not visible', 'grcmanager')|e, __('Owner', 'grcmanager')) }}
+   {% else %}
+      {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Owner', 'grcmanager'), {
+         'right': 'all',
+         'entity': item.fields['entities_id'],
+      }) }}
+   {% endif %}
+   {{ fields.dropdownArrayField('security_level', item.fields['security_level'], levels, __('Security level', 'grcmanager'), {
+      'add_field_html': hints.hint(__('High: the requirements of the high level are added, and the risks of the object must be looked at.', 'grcmanager')),
+   }) }}
+   {{ fields.textareaField('comment', item.fields['comment'], __('Description', 'grcmanager'), {'full_width': true}) }}
+
+   {{ fields.smallTitle(__('Requirements to apply', 'grcmanager'), 'ti ti-list-check') }}
+   <fieldset class="col-12 mb-3" id="grcmanager-grundschutz-categories">
+      <legend class="h4">{{ __('Categories that describe the object', 'grcmanager') }}</legend>
+      <p class="text-muted">{{ __('Also tick the more general categories: a mail server is a mail application, an application and a host system. The number is that of the requirements of the category.', 'grcmanager') }}
+         <a class="text-decoration-underline" href="{{ library_url }}/blob/main/documentation/namespaces/target_object_categories.csv" target="_blank" rel="noopener noreferrer">{{ __('BSI list of the categories and of their parents', 'grcmanager') }}</a></p>
+      <input type="hidden" name="categories[]" value="">
+      <div class="row g-1">
+         {% for choice in choices.categories|default([]) %}
+            <div class="col-sm-6 col-lg-3"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="categories[]" value="{{ choice.name }}"{{ choice.checked ? ' checked' : '' }}><span class="form-check-label">{{ choice.name }} <span class="text-muted">({{ choice.count }})</span></span></label></div>
+         {% endfor %}
+      </div>
+      {% if general > 0 or item.fields['covers_general'] %}
+         <input type="hidden" name="covers_general" value="0">
+         <label class="form-check mt-2 mb-0"><input class="form-check-input" type="checkbox" name="covers_general" value="1"{{ item.fields['covers_general'] ? ' checked' : '' }}><span class="form-check-label">{{ __('Requirements without category: the object stands for the whole organisation', 'grcmanager') }} <span class="text-muted">({{ general }})</span></span></label>
+      {% endif %}
+   </fieldset>
+   <details class="col-12 mb-3"{% for choice in choices.modules|default([]) %}{% if choice.checked %} open{% endif %}{% endfor %}>
+      <summary class="h4">{{ __('Only some modules (optional)', 'grcmanager') }}</summary>
+      <p class="text-muted">{{ __('Without a choice, every module of the catalog applies. Tick modules only to share the work between several target objects.', 'grcmanager') }}</p>
+      <input type="hidden" name="modules[]" value="">
+      <div class="row g-1">
+         {% for choice in choices.modules|default([]) %}
+            <div class="col-sm-6 col-lg-4"><label class="form-check mb-0"><input class="form-check-input" type="checkbox" name="modules[]" value="{{ choice.name }}"{{ choice.checked ? ' checked' : '' }}><span class="form-check-label">{{ choice.name }} <span class="text-muted">({{ choice.count }})</span></span></label></div>
+         {% endfor %}
+      </div>
+   </details>
+{% endblock %}

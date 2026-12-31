@@ -1,0 +1,103 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1873 : objets cibles d'IT-Grundschutz. Voir front/grundschutzobject.php et GrundschutzObject::overview(). #}
+<div class="container-fluid">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="mb-0"><i class="ti ti-target me-2" aria-hidden="true"></i>{{ __('Target objects', 'grcmanager') }}</h2>
+    {% if can_create %}
+      <div class="d-flex flex-wrap gap-2">
+        {% for framework in frameworks %}
+          <a class="btn {{ loop.first ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ form_url }}?framework={{ framework.id }}"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ frameworks|length > 1 ? __('Add a target object: %s', 'grcmanager')|format(framework.name) : __('Add a target object', 'grcmanager') }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% for framework in frameworks %}
+    {% if framework.uncovered > 0 %}
+      <div class="alert alert-info d-block">
+        <div><i class="ti ti-building me-1" aria-hidden="true"></i>{{ __('%1$s: %2$d requirements name no category. They concern the whole organisation and no target object carries them yet.', 'grcmanager')|format(framework.name, framework.uncovered) }}</div>
+        {% if can_create %}<a class="text-decoration-underline" href="{{ form_url }}?framework={{ framework.id }}&amp;general=1">{{ __('Create the target object of the whole organisation', 'grcmanager') }}</a>{% endif %}
+      </div>
+    {% endif %}
+  {% endfor %}
+  {% if truncated %}
+    <div class="alert alert-info">{{ __('Only the first %d records are shown.', 'grcmanager')|format(max_rows) }}</div>
+  {% endif %}
+
+  {% if objects is empty %}
+    <div class="alert alert-info">{{ __('No target object yet. Start with your most important application or server, then group similar items.', 'grcmanager') }}</div>
+  {% else %}
+    <div class="row g-3 mb-3" id="grcmanager-grundschutz-total">
+      {% for tile in [
+        {label: __('Compliance', 'grcmanager'), value: total.rate is null ? '-' : total.rate ~ ' %', icon: 'ti-gauge', color: 'green'},
+        {label: __('Requirements assessed', 'grcmanager'), value: total.assessed ~ ' / ' ~ total.applicable, icon: 'ti-list-check', color: 'blue'},
+        {label: __('Mandatory requirements not met', 'grcmanager'), value: total.must_gaps, icon: 'ti-alert-triangle', color: total.must_gaps > 0 ? 'red' : 'green'},
+        {label: __('Overdue', 'grcmanager'), value: total.late, icon: 'ti-clock-exclamation', color: total.late > 0 ? 'orange' : 'green'},
+      ] %}
+        <div class="col-6 col-lg-3">
+          <div class="card card-sm"><div class="card-body d-flex align-items-center gap-3">
+            <span class="badge bg-{{ tile.color }}-subtle text-{{ tile.color }}-emphasis p-2"><i class="ti {{ tile.icon }} fs-2" aria-hidden="true"></i></span>
+            <div><div class="h2 mb-0">{{ tile.value }}</div><div class="text-muted small">{{ tile.label }}</div></div>
+          </div></div>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="text-muted">{{ __('Compliant counts 1, partially compliant 0.5, not assessed 0. Not applicable requirements are left out, and an optional requirement (KANN) only counts once assessed.', 'grcmanager') }}</p>
+    <div class="card mb-3" id="grcmanager-grundschutz-objects">
+      <div class="table-responsive" tabindex="0" role="region" aria-label="{{ __('Target objects', 'grcmanager') }}">
+        <table class="table table-sm table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Name') }}</th>
+              <th>{{ __('Categories', 'grcmanager') }}</th>
+              <th>{{ __('Security level', 'grcmanager') }}</th>
+              <th>{{ __('Check', 'grcmanager') }}</th>
+              <th>{{ __('To handle', 'grcmanager') }}</th>
+              <th>{{ __('GLPI items', 'grcmanager') }}</th>
+              <th>{{ __('Owner', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in objects %}
+              <tr>
+                <td><a class="fw-bold text-decoration-underline" href="{{ row.url }}">{{ row.name }}</a>
+                  <div class="small text-muted"><span class="visually-hidden">{{ __('Entity', 'grcmanager') }} </span>{{ row.entity }}{% if frameworks|length > 1 %}, {{ row.framework }}{% endif %}</div></td>
+                <td>
+                  {% if row.general %}<span class="badge bg-purple-subtle text-purple-emphasis me-1">{{ __('Whole organisation', 'grcmanager') }}</span>{% endif %}
+                  {% for name in row.categories|slice(0, 4) %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ name }}</span>{% endfor %}
+                  {% if row.categories|length > 4 %}<span class="text-muted small">+{{ row.categories|length - 4 }}</span>{% endif %}
+                </td>
+                <td>{% if row.is_high %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-shield-up me-1" aria-hidden="true"></i>{{ __('High', 'grcmanager') }}</span>{% else %}{{ __('Normal', 'grcmanager') }}{% endif %}</td>
+                <td>{{ include('@grcmanager/_grundschutz_progress.html.twig', {summary: row.summary}, with_context: false) }}
+                  <a class="small text-decoration-underline" href="{{ row.check_url }}" aria-label="{{ __('Open the check of %s', 'grcmanager')|format(row.name) }}">{{ __('Open the check', 'grcmanager') }}</a></td>
+                <td>
+                  {% if row.summary.must_gaps > 0 %}<span class="badge bg-red-subtle text-red-emphasis me-1"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Mandatory not met: %d', 'grcmanager')|format(row.summary.must_gaps) }}</span>{% endif %}
+                  {% if row.summary.late > 0 %}<span class="badge bg-orange-subtle text-orange-emphasis"><i class="ti ti-clock-exclamation me-1" aria-hidden="true"></i>{{ __('Overdue: %d', 'grcmanager')|format(row.summary.late) }}</span>{% endif %}
+                  {% if row.summary.must_gaps == 0 and row.summary.late == 0 %}-{% endif %}
+                </td>
+                <td>{% if row.has_items %}<i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Attached', 'grcmanager') }}{% else %}<span class="text-muted">{{ __('None', 'grcmanager') }}</span>{% endif %}</td>
+                <td>{{ row.owner ?: '-' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+  {% for framework in frameworks %}
+    {{ include('@grcmanager/_grundschutz_source.html.twig', {framework: framework, licence_url: licence_url, library: library}, with_context: false) }}
+  {% endfor %}
+</div>
