@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\ControlBlockerEvidence;
 use GlpiPlugin\Grcmanager\Services\Control\AssetsignEvidence;
 use GlpiPlugin\Grcmanager\Services\Control\AssetsignEvidenceProvider;
 use GlpiPlugin\Grcmanager\Services\People\PersonnelComplianceProvider;
@@ -247,5 +248,48 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
         self::assertFalse(AssetsignEvidenceProvider::isAvailable());
         self::assertNull(AssetsignEvidenceProvider::fetchSummary());
         self::assertNull(AssetsignEvidenceProvider::fetchCharterSummary());
+    }
+
+    /** Issue #2007 : fiches expirées et charte peu signée bloquent leurs mesures, entités actives seulement. */
+    public function testExpiredFormsAndUnsignedCharterBlockTheirControls(): void
+    {
+        global $DB;
+
+        foreach ([[$this->mine, 1], [$this->other, 5]] as [$entity, $count]) {
+            for ($i = 0; $i < $count; $i++) {
+                $DB->insert(AssetsignEvidence::TABLE, [
+                    'type' => AssetsignEvidence::TYPE_RETURN, 'status' => 6, 'entities_id' => $entity, 'is_deleted' => 0,
+                ]);
+            }
+            $DB->insert(AssetsignEvidence::CAMPAIGNS_TABLE, [
+                'entities_id' => $entity, 'name' => 'Charte ' . $count, 'date_creation' => '2026-01-10 09:00:00',
+                'type' => AssetsignEvidence::CAMPAIGN_TYPE_CHARTER,
+            ]);
+            $DB->insert(AssetsignEvidence::ATTESTATIONS_TABLE, [
+                'plugin_assetsign_campaigns_id' => (int) $DB->insertId(), 'status' => 0,
+            ]);
+        }
+        $right = $_SESSION['glpiactiveprofile'][AssetsignEvidence::RIGHTNAME] ?? null;
+        try {
+            $_SESSION['glpiactiveprofile'][AssetsignEvidence::RIGHTNAME] = 0;
+            self::assertSame([], ControlBlockerEvidence::forControl('A.5.11', '2026-06-30'), 'Sans droit AssetSign.');
+
+            $_SESSION['glpiactiveprofile'][AssetsignEvidence::RIGHTNAME] = READ;
+            $forms = ControlBlockerEvidence::forControl('A.5.11', '2026-06-30');
+            self::assertCount(1, $forms);
+            self::assertStringContainsString('1', $forms[0]['detail']);
+            self::assertStringNotContainsString('6', $forms[0]['detail'], 'Fiches de l\'autre entité non comptées.');
+            $charter = array_column(ControlBlockerEvidence::forControl('A.6.3', '2026-06-30'), 'name');
+            self::assertCount(1, $charter);
+            self::assertStringContainsString('Charte 1', $charter[0]);
+            self::assertSame([], ControlBlockerEvidence::forControl('A.5.9', '2026-06-30'));
+            self::assertSame([], ControlBlockerEvidence::forControl('A.6.3', '2026-01-20'), 'Délai de signature.');
+        } finally {
+            if ($right === null) {
+                unset($_SESSION['glpiactiveprofile'][AssetsignEvidence::RIGHTNAME]);
+            } else {
+                $_SESSION['glpiactiveprofile'][AssetsignEvidence::RIGHTNAME] = $right;
+            }
+        }
     }
 }

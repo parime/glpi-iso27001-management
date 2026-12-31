@@ -23,8 +23,7 @@ use GlpiPlugin\Grcmanager\ControlBlocker;
 use GlpiPlugin\Grcmanager\Services\Control\ControlBlockerRules;
 
 // Issue #867 : mesures bloquées de la SoA de l'entité active, triables et filtrées par catégorie
-// (#2007). Lecture seule : chaque
-// blocage renvoie à l'écran à corriger, rien n'est modifié.
+// (#2007). Lecture seule : chaque blocage renvoie à l'écran à corriger, rien n'est modifié.
 Session::checkRight(ControlBlocker::RIGHTNAME, READ);
 if (!ControlBlocker::canView()) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
