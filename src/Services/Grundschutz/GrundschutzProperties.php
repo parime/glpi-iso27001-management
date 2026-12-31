@@ -24,7 +24,7 @@ namespace GlpiPlugin\Grcmanager\Services\Grundschutz;
  * catalogues de la « Stand-der-Technik-Bibliothek »). PHP pur.
  *
  * Noms et valeurs lus dans les fichiers officiels, jamais devinés :
- * - champs : https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/blob/main/documentation/datamodel/OSCAL-Felder-BSI.md
+ * - champs : documentation/datamodel/OSCAL-Felder-BSI.md du dépôt LIBRARY_URL
  *   (« sec_level » sur l'exigence ; « modal_verb » et « target_object_categories », séparées par des virgules,
  *   sur sa partie « statement ») ;
  * - valeurs : documentation/namespaces/security_level.csv et modal_verbs.csv du même dépôt.

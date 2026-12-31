@@ -64,7 +64,7 @@
               {% if selected.owner_hidden %}
                 {{ hidden.field(__('Owner', 'grcmanager'), {'is_horizontal': false, 'full_width': true}) }}
               {% else %}
-                {{ fields.dropdownField('User', 'users_id', selected.users_id, __('Owner', 'grcmanager'), {'right': 'all', 'entity': entity, 'is_horizontal': false, 'full_width': true, 'rand': 'grcgsowner', 'aria_label': __('Owner', 'grcmanager')}) }}
+                {{ fields.dropdownField('User', 'users_id', selected.users_id, __('Owner', 'grcmanager'), {'right': 'all', 'entity': entity, 'is_horizontal': false, 'full_width': true, 'aria_label': __('Owner', 'grcmanager')}) }}
               {% endif %}
             </div>
             <div class="col-md-4">
@@ -183,7 +183,7 @@
               </select>
             </div>
             <div class="col-md-3">
-              {{ fields.dropdownField('User', 'users_id', 0, __('Owner', 'grcmanager'), {'right': 'all', 'entity': entity, 'is_horizontal': false, 'full_width': true, 'rand': 'grcgsbulkowner', 'aria_label': __('Owner', 'grcmanager')}) }}
+              {{ fields.dropdownField('User', 'users_id', 0, __('Owner', 'grcmanager'), {'right': 'all', 'entity': entity, 'is_horizontal': false, 'full_width': true, 'aria_label': __('Owner', 'grcmanager')}) }}
             </div>
             <div class="col-md-3">
               <label class="form-label" for="grc-gs-bulk-due">{{ __('Due date', 'grcmanager') }}</label>

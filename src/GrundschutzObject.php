@@ -490,7 +490,8 @@ class GrundschutzObject extends GrundschutzObjectBase
                 self::FRAMEWORK_FK, 'users_id', 'categories', 'modules', 'covers_general', 'security_level',
             ]);
             $asked = (int) ($options['framework'] ?? 0);
-            $this->fields[self::FRAMEWORK_FK] = isset($frameworks[$asked]) ? $asked : (int) array_key_first($frameworks);
+            $this->fields[self::FRAMEWORK_FK] = isset($frameworks[$asked])
+                ? $asked : (int) array_key_first($frameworks);
             $this->fields['covers_general'] = (int) !empty($options['general']);
         }
         $frameworkId = (int) $this->fields[self::FRAMEWORK_FK];

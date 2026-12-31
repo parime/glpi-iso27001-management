@@ -85,8 +85,8 @@ final class GrundschutzCheck extends CommonGLPI
         global $DB;
 
         $rows = [];
-        $where = [self::OBJECT_FK => $objectIds];
-        foreach ($objectIds === [] ? [] : $DB->request(['FROM' => GrundschutzTables::CHECKS, 'WHERE' => $where]) as $row) {
+        $query = ['FROM' => GrundschutzTables::CHECKS, 'WHERE' => [self::OBJECT_FK => $objectIds]];
+        foreach ($objectIds === [] ? [] : $DB->request($query) as $row) {
             $rows[(int) $row[self::OBJECT_FK]][(int) $row[self::REQUIREMENT_FK]] = $row;
         }
 
@@ -191,7 +191,10 @@ final class GrundschutzCheck extends CommonGLPI
             }
             $values['date_due'] = $date === '' ? null : $date;
         }
-        $links = ['users_id' => [User::class, self::ERROR_USER], 'documents_id' => [Document::class, self::ERROR_DOCUMENT]];
+        $links = [
+            'users_id'     => [User::class, self::ERROR_USER],
+            'documents_id' => [Document::class, self::ERROR_DOCUMENT],
+        ];
         foreach ($links as $field => [$itemtype, $refusal]) {
             if (array_key_exists($field, $input)) {
                 $posted = max(0, (int) $input[$field]);

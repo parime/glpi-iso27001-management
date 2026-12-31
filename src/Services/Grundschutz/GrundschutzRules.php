@@ -96,12 +96,12 @@ final class GrundschutzRules
             $mustGaps += (int) (($requirement['obligation'] ?? '') === Properties::MUST
                 && in_array(self::STATE_GAP, $state, true));
             if (($requirement['obligation'] ?? '') !== Properties::MAY || !in_array(self::STATE_TO_DO, $state, true)) {
-                $counted[] = (string) $id;
+                $counted[] = 'r' . $id;
             }
         }
         $rows = [];
         foreach ($checks as $id => $check) {
-            $rows[(string) $id] = $check;
+            $rows['r' . $id] = $check;
         }
 
         return Assessment::summary($counted, $rows) + ['must_gaps' => $mustGaps, 'late' => $late];
