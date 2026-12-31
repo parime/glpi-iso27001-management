@@ -385,19 +385,19 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      * Tests d'un processus, du plus récent au plus ancien. L'exercice et l'élément ne sont nommés que
      * s'ils sont lisibles.
      *
+     * @param list<array<string, mixed>>|null $tests lignes de test déjà lues, dans cet ordre
      * @return list<array<string, mixed>>
      */
-    public static function getForProcess(BusinessProcess $process): array
+    public static function getForProcess(BusinessProcess $process, ?array $tests = null): array
     {
         $rto = (int) ($process->fields['rto_hours'] ?? 0);
         $rpo = (int) ($process->fields['rpo_hours'] ?? 0);
         $rows = [];
-        foreach (
-            (new self())->find(
-                ['plugin_grcmanager_businessprocesses_id' => (int) $process->getID()],
-                ['test_date DESC', 'id DESC']
-            ) as $row
-        ) {
+        $tests ??= (new self())->find(
+            ['plugin_grcmanager_businessprocesses_id' => (int) $process->getID()],
+            ['test_date DESC', 'id DESC']
+        );
+        foreach ($tests as $row) {
             $exerciseId = (int) $row[self::EXERCISE_FIELD];
             $exercise = self::readableExercise($exerciseId);
             $item = self::readableItem((string) $row['itemtype'], (int) $row['items_id']);
@@ -491,11 +491,16 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      * pluriannuelle.
      *
      * @param list<array<string, mixed>> $tests tests évalués (getForProcess()), du plus récent au plus ancien
+     * @param int|null $default fréquence de la revue périodique, en mois, si elle est déjà lue
      * @return array<string, mixed>
      */
-    public static function processProgramme(BusinessProcess $process, array $tests, string $today): array
-    {
-        $default = BusinessProcessReminder::frequency(BusinessProcessReminder::RECOVERY_REVIEW);
+    public static function processProgramme(
+        BusinessProcess $process,
+        array $tests,
+        string $today,
+        ?int $default = null
+    ): array {
+        $default ??= BusinessProcessReminder::frequency(BusinessProcessReminder::RECOVERY_REVIEW);
         $own = RecoveryExerciseRules::sanitizeFrequencyMonths($process->fields['recovery_test_months'] ?? 0);
         $due = BusinessProcessReminder::recoveryDueDate(
             $tests[0]['test_date'] ?? null,
@@ -535,12 +540,21 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         }
         $process = new BusinessProcess();
         $criteria = getEntitiesRestrictCriteria(BusinessProcess::getTable(), '', '', true);
-        foreach ((new BusinessProcess())->find($criteria, ['name ASC'], 1000) as $row) {
-            if (!$process->getFromDB((int) $row['id']) || !$process->can($process->getID(), READ)) {
-                continue;
-            }
-            $tests = self::getForProcess($process);
-            $programme = self::processProgramme($process, $tests, $today);
+        $rows = $process->find($criteria, ['name ASC'], 1000);
+        // Issue 2042 : tests de tous les processus et fréquence de la revue lus une seule fois.
+        $allTests = LinkedItems::rowsBy(
+            self::getTable(),
+            'plugin_grcmanager_businessprocesses_id',
+            array_column($rows, 'id'),
+            [],
+            ['test_date DESC', 'id DESC']
+        );
+        $default = BusinessProcessReminder::frequency(BusinessProcessReminder::RECOVERY_REVIEW);
+        foreach (EntityPerimeter::readableRows($process, $rows) as $row) {
+            $process->getFromResultSet($row);
+            $process->post_getFromDB();
+            $tests = self::getForProcess($process, $allTests[(int) $row['id']] ?? []);
+            $programme = self::processProgramme($process, $tests, $today, $default);
             $current = $programme['coverage'][end($years)] ?? RecoveryExerciseRules::RESULT_UNTESTED;
             $result['counts']['total']++;
             if ($programme['due_status'] === ControlTestRules::DUE_OVERDUE) {

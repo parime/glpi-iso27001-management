@@ -91,49 +91,81 @@ class RiskResidualSuggestion extends CommonGLPI
      */
     public static function linkedControls(int $riskId, int $entityId): array
     {
+        return self::linkedControlsOf([['id' => $riskId, 'entities_id' => $entityId]])[$riskId] ?? [];
+    }
+
+    /**
+     * Issue 2042 : linkedControls() de plusieurs risques, lus ensemble.
+     *
+     * @param array<int, array<string, mixed>> $risks lignes des risques (id et entities_id)
+     * @return array<int, list<array<string, mixed>>> risque => mesures liées
+     */
+    public static function linkedControlsOf(array $risks): array
+    {
         global $DB;
 
+        $entities = [];
+        foreach ($risks as $risk) {
+            $entities[(int) ($risk['id'] ?? 0)] = (int) ($risk['entities_id'] ?? 0);
+        }
+        $linked = array_fill_keys(array_keys($entities), []);
         $controls = [];
-        foreach (
-            $DB->request([
-                'SELECT'     => ['controls.id', 'controls.code', 'controls.implementation_status'],
-                'FROM'       => 'glpi_plugin_grcmanager_controls_risks AS links',
-                'INNER JOIN' => [
-                    Control::getTable() . ' AS controls' => [
-                        'FKEY' => ['links' => 'plugin_grcmanager_controls_id', 'controls' => 'id'],
+        foreach (array_chunk(array_keys($entities), 1000) as $riskIds) {
+            foreach (
+                $DB->request([
+                    'SELECT'     => [
+                        'links.plugin_grcmanager_risks_id', 'controls.id', 'controls.code',
+                        'controls.implementation_status', 'controls.entities_id',
                     ],
-                ],
-                'WHERE'      => array_merge([
-                    'links.plugin_grcmanager_risks_id' => $riskId,
-                    ['NOT' => ['controls.applicability' => 'no']],
-                ], EntityPerimeter::controlCriteria($entityId, 'controls')),
-                'ORDER'      => 'controls.code ASC',
-            ]) as $row
-        ) {
-            $controls[(int) $row['id']] = [
-                'id'       => (int) $row['id'],
-                'code'     => (string) $row['code'],
-                'status'   => (string) $row['implementation_status'],
-                'test'     => null,
-                'maturity' => null,
-                'auto_tests' => null,
-            ];
+                    'FROM'       => 'glpi_plugin_grcmanager_controls_risks AS links',
+                    'INNER JOIN' => [
+                        Control::getTable() . ' AS controls' => [
+                            'FKEY' => ['links' => 'plugin_grcmanager_controls_id', 'controls' => 'id'],
+                        ],
+                    ],
+                    'WHERE'      => [
+                        'links.plugin_grcmanager_risks_id' => $riskIds,
+                        ['NOT' => ['controls.applicability' => 'no']],
+                    ],
+                    'ORDER'      => 'controls.code ASC',
+                ]) as $row
+            ) {
+                $riskId = (int) $row['plugin_grcmanager_risks_id'];
+                // Seulement les mesures de la SoA qui s'applique à l'entité du risque.
+                if ((int) $row['entities_id'] !== EntityPerimeter::soaEntity($entities[$riskId])) {
+                    continue;
+                }
+                $id = (int) $row['id'];
+                $controls[$id] = $id;
+                $linked[$riskId][$id] = [
+                    'id'       => $id,
+                    'code'     => (string) $row['code'],
+                    'status'   => (string) $row['implementation_status'],
+                    'test'     => null,
+                    'maturity' => null,
+                    'auto_tests' => null,
+                ];
+            }
         }
         if ($controls === []) {
-            return [];
+            return $linked;
         }
-        foreach (self::autoTests(array_keys($controls)) as $controlId => $share) {
-            $controls[$controlId]['auto_tests'] = $share;
-        }
-        foreach (self::retainedTests(array_keys($controls)) as $controlId => $result) {
-            $controls[$controlId]['test'] = $result;
-        }
-        $maturity = self::maturityLevels($entityId, array_column($controls, 'code'));
-        foreach ($controls as $id => $control) {
-            $controls[$id]['maturity'] = $maturity[$control['code']] ?? null;
+        $autoTests = self::autoTests(array_values($controls));
+        $results = self::retainedTests(array_values($controls));
+        $maturity = self::maturityLevels(array_values(array_unique(
+            array_intersect_key($entities, array_filter($linked))
+        )));
+        foreach ($linked as $riskId => $rows) {
+            $entityId = $entities[$riskId];
+            foreach ($rows as $id => $control) {
+                $rows[$id]['auto_tests'] = $autoTests[$id] ?? null;
+                $rows[$id]['test'] = $results[$id] ?? null;
+                $rows[$id]['maturity'] = $maturity[$entityId][$control['code']] ?? null;
+            }
+            $linked[$riskId] = array_values($rows);
         }
 
-        return array_values($controls);
+        return $linked;
     }
 
     /**
@@ -205,20 +237,20 @@ class RiskResidualSuggestion extends CommonGLPI
      * Niveau actuel des mesures dans la campagne de maturité la plus récente de l'entité du risque
      * qui les évalue (#603).
      *
-     * @param list<string> $codes
-     * @return array<string, int> code => niveau de 0 à 5
+     * @param list<int> $entityIds
+     * @return array<int, array<string, int>> entité => code => niveau de 0 à 5
      */
-    private static function maturityLevels(int $entityId, array $codes): array
+    private static function maturityLevels(array $entityIds): array
     {
         global $DB;
 
-        if ($codes === [] || !$DB->tableExists(MaturityCampaignTables::ASSESSMENTS)) {
+        if (!$DB->tableExists(MaturityCampaignTables::ASSESSMENTS)) {
             return [];
         }
         $levels = [];
         foreach (
             $DB->request([
-                'SELECT'     => ['assessments.code', 'assessments.current_level'],
+                'SELECT'     => ['campaigns.entities_id', 'assessments.code', 'assessments.current_level'],
                 'FROM'       => MaturityCampaignTables::ASSESSMENTS . ' AS assessments',
                 'INNER JOIN' => [
                     MaturityCampaignTables::CAMPAIGNS . ' AS campaigns' => [
@@ -226,14 +258,13 @@ class RiskResidualSuggestion extends CommonGLPI
                     ],
                 ],
                 'WHERE'      => [
-                    'campaigns.entities_id' => $entityId,
-                    'assessments.code'      => $codes,
+                    'campaigns.entities_id' => $entityIds,
                     ['NOT' => ['assessments.current_level' => null]],
                 ],
                 'ORDER'      => ['campaigns.campaign_date DESC', 'campaigns.id DESC'],
             ]) as $row
         ) {
-            $levels[(string) $row['code']] ??= (int) $row['current_level'];
+            $levels[(int) $row['entities_id']][(string) $row['code']] ??= (int) $row['current_level'];
         }
 
         return $levels;

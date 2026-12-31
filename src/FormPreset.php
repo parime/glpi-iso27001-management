@@ -73,14 +73,21 @@ final class FormPreset
         if (!$item instanceof CommonDBTM) {
             return 0;
         }
+
+        return $item->getFromDB($id) && self::isReadable($item) ? $id : 0;
+    }
+
+    /** La personne peut-elle lire cet objet, déjà chargé ? */
+    public static function isReadable(CommonDBTM $item): bool
+    {
         // can() applique aussi les restrictions des plugins (documents restreints), sauf pour les types que
         // GLPI 12 protège par la ressaisie du mot de passe : voir isHidden().
-        $readable = $item instanceof User || $item instanceof Group
-            // nosemgrep: glpi-item-method-without-can, glpi-visibility-from-canviewitem-only
-            ? $item->getFromDB($id) && $item->canViewItem()
-            : $item->can($id, READ);
+        if ($item instanceof User || $item instanceof Group) {
+            // nosemgrep: glpi-visibility-from-canviewitem-only
+            return $item::canView() && $item->canViewItem();
+        }
 
-        return $readable ? $id : 0;
+        return (bool) $item->can($item->getID(), READ);
     }
 
     /**
@@ -141,11 +148,17 @@ final class FormPreset
             return '';
         }
         if (self::isHidden($itemtype, $id)) {
-            return $itemtype === Supplier::class
-                ? __('Supplier not visible', 'grcmanager') : __('Item not visible', 'grcmanager');
+            return self::hiddenName($itemtype);
         }
 
         return (string) Dropdown::getDropdownName($itemtype::getTable(), $id);
+    }
+
+    /** Ce qui remplace le nom d'un objet que la personne ne peut pas lire. */
+    public static function hiddenName(string $itemtype): string
+    {
+        return $itemtype === Supplier::class
+            ? __('Supplier not visible', 'grcmanager') : __('Item not visible', 'grcmanager');
     }
 
     /**

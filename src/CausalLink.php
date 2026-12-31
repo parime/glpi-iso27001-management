@@ -191,9 +191,10 @@ class CausalLink extends CausalLinkBase
             $field = $itemtype === PluginGrcmanagerSecurityIncident::class ? 'name' : 'title';
             $item = new $itemtype();
             $group = [];
-            foreach ($item->find([], [$field . ' ASC'], self::MAX_CHOICES) as $row) {
+            $rows = $item->find([], [$field . ' ASC'], self::MAX_CHOICES);
+            foreach (EntityPerimeter::readableRows($item, $rows) as $row) {
                 $key = self::key($itemtype, (int) $row['id']);
-                if ($key !== $exclude && $item->getFromDB((int) $row['id']) && $item->can($item->getID(), READ)) {
+                if ($key !== $exclude) {
                     // Le numéro distingue deux éléments de même titre.
                     $group[$key] = sprintf('%s (#%d)', $row[$field], $row['id']);
                 }

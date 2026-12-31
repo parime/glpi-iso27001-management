@@ -536,7 +536,7 @@ class BusinessProcess extends BusinessProcessBase
                 'needs'        => RecoveryNeeds::report($process, $needsContext),
                 'name'         => (string) $fields['name'],
                 'category'     => $categories[(int) ($fields[BusinessProcessCategory::PROCESS_FIELD] ?? 0)] ?? '',
-                'entity'       => (string) Dropdown::getDropdownName('glpi_entities', (int) $fields['entities_id']),
+                'entity'       => EntityPerimeter::entityName((int) $fields['entities_id']),
                 'owner'        => (int) $fields['users_id'] > 0 ? getUserName((int) $fields['users_id']) : '',
                 'group'        => (int) $fields['groups_id'] > 0
                     ? (string) Dropdown::getDropdownName('glpi_groups', (int) $fields['groups_id']) : '',
@@ -580,7 +580,7 @@ class BusinessProcess extends BusinessProcessBase
             // Recette des parcours de certification : nom de l'entité (en-tête « Périmètre : »), pas un
             // booléen qui s'affichait « Périmètre : 1 ».
             'perimeter'          => EntityPerimeter::isMultiEntity()
-                ? (string) Dropdown::getDropdownName('glpi_entities', $only !== null
+                ? EntityPerimeter::entityName($only !== null
                     ? (int) $only->fields['entities_id'] : Session::getActiveEntity())
                 : '',
             'show_summary'       => $only === null,
@@ -632,7 +632,7 @@ class BusinessProcess extends BusinessProcessBase
             $analysis = self::analyze($process);
             $line = [
                 (string) $row['name'],
-                (string) Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
+                EntityPerimeter::entityName((int) $row['entities_id']),
                 (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
                 self::criticityName((int) $row['businesscriticities_id']),
                 $categories[(int) ($row[BusinessProcessCategory::PROCESS_FIELD] ?? 0)] ?? '',

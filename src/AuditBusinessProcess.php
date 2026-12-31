@@ -159,13 +159,14 @@ final class AuditBusinessProcess
      *
      * @param list<int> $auditors
      * @param array<int, list<int>> $groupsOfUser
+     * @param list<int>|null $ids processus déjà lus (ids())
      * @return list<array<string, mixed>>
      */
-    public static function conflicts(int $auditId, array $auditors, array $groupsOfUser): array
+    public static function conflicts(int $auditId, array $auditors, array $groupsOfUser, ?array $ids = null): array
     {
         global $DB;
 
-        $ids = self::ids($auditId);
+        $ids ??= self::ids($auditId);
         if ($ids === [] || $auditors === []) {
             return [];
         }

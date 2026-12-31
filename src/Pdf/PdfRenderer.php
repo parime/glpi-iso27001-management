@@ -51,19 +51,20 @@ final class PdfRenderer
     }
 
     /**
-     * Un seul PDF (A4 portrait) à partir de plusieurs documents HTML, mis en page l'un après l'autre sur le
+     * Un seul PDF (A4) à partir de plusieurs documents HTML, mis en page l'un après l'autre sur le
      * même canevas : la mémoire dépend de la plus longue partie, pas de la longueur du rapport. Chaque
      * partie commence sur une nouvelle page, la numérotation continue.
      *
      * @param non-empty-list<string> $parts
+     * @param 'portrait'|'landscape' $orientation
      */
-    public static function renderPartsToPdf(array $parts): string
+    public static function renderPartsToPdf(array $parts, string $orientation = 'portrait'): string
     {
         $canvas = null;
         foreach ($parts as $html) {
             $dompdf = self::dompdf();
             if ($canvas === null) {
-                $dompdf->setPaper('A4');
+                $dompdf->setPaper('A4', $orientation);
             } else {
                 // Suite de la numérotation : Dompdf compte les pages sur le corps du document.
                 $html .= sprintf('<style>body { counter-reset: page %d; }</style>', $canvas->get_page_count());

@@ -416,6 +416,20 @@ class RiskTreatmentAction extends RiskTreatmentActionBase
     }
 
     /**
+     * Issue 2042 : getActionsForRisk() pour plusieurs risques, en une requête.
+     *
+     * @param list<int> $riskIds
+     * @return array<int, list<array<string, mixed>>> par risque ; un risque sans action est absent
+     */
+    public static function getActionsForRisks(array $riskIds): array
+    {
+        return array_map(
+            RiskTreatmentItem::refresh(...),
+            LinkedItems::rowsBy(self::getTable(), 'plugin_grcmanager_risks_id', $riskIds, [], ['due_date ASC', 'id ASC'])
+        );
+    }
+
+    /**
      * Used by Risk's own closure validation (a risk being mitigated/transferred
      * cannot be closed with zero recorded treatment actions, see its own docblock) - a plain COUNT
      * rather than getActionsForRisk() to avoid fetching every row just to check "at least one".
