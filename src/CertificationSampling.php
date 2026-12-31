@@ -334,6 +334,13 @@ class CertificationSampling extends CommonGLPI
         return $rows;
     }
 
+    public static function getPdfURL(): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/certificationsampling.pdf.php';
+    }
+
     /**
      * Issue #2013 : plan d'échantillonnage en HTML pour le PDF.
      *
