@@ -75,6 +75,7 @@
                 <th scope="col">{{ __('Control', 'grcmanager') }}</th>
                 <th scope="col">{{ __('Implementation status', 'grcmanager') }}</th>
                 <th scope="col">{{ __('Latest test', 'grcmanager') }}</th>
+                <th scope="col">{{ _n('Automated test', 'Automated tests', 2, 'grcmanager') }}</th>
                 <th scope="col">{{ __('Maturity', 'grcmanager') }}</th>
                 <th scope="col">{{ __('Effect', 'grcmanager') }}</th>
               </tr>
@@ -85,6 +86,7 @@
                   <td><a href="{{ control.url }}">{{ control.code }}</a> <span class="text-muted">{{ control.title }}</span></td>
                   <td>{{ control.status }}</td>
                   <td>{% if control.test %}{{ include('@grcmanager/_badge.html.twig', control.test, with_context = false) }}{% else %}<span class="text-muted">{{ __('No test', 'grcmanager') }}</span>{% endif %}</td>
+                  <td>{% if control.auto_tests %}{% set all_passed = control.auto_tests.passed == control.auto_tests.total %}<span class="badge bg-{{ all_passed ? 'success' : 'danger' }}-subtle text-{{ all_passed ? 'success' : 'danger' }}-emphasis" data-grc-auto-tests="{{ control.auto_tests.passed }}/{{ control.auto_tests.total }}"><i class="ti ti-robot me-1" aria-hidden="true"></i>{{ __('%1$d of %2$d passed', 'grcmanager')|format(control.auto_tests.passed, control.auto_tests.total) }}</span>{% else %}<span class="text-muted">{{ __('No recent result', 'grcmanager') }}</span>{% endif %}</td>
                   <td>{% if control.maturity is not null %}{{ control.maturity }} / 5{% else %}<span class="text-muted">{{ __('Not assessed', 'grcmanager') }}</span>{% endif %}</td>
                   <td><strong>{{ control.effect }} %</strong> <div class="small text-muted">{{ control.limit }}</div></td>
                 </tr>

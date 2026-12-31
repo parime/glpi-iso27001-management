@@ -23,6 +23,7 @@ use CommonGLPI;
 use GlpiPlugin\Grcmanager\Compat\Csrf;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\MaturityCampaignTables;
+use GlpiPlugin\Grcmanager\Services\Control\ControlAutoTestRules;
 use GlpiPlugin\Grcmanager\Services\Risk\ResidualSuggestionRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Risk\ResidualSuggestionSettings;
 use GlpiPlugin\Grcmanager\Services\Risk\RatingApprovalSettings;
@@ -33,7 +34,8 @@ use Session;
 
 /**
  * Issue #1444 : cotation résiduelle proposée d'après les mesures liées au risque (statut, dernier
- * test d'efficacité, maturité) et les actions terminées de son plan, et alerte quand une mesure
+ * test d'efficacité, maturité, tests automatiques) et les actions terminées de son plan, et alerte
+ * quand une mesure
  * liée est en échec alors que le risque était jugé acceptable (clauses 6.1.3 et 8.3).
  *
  * Une proposition, jamais un changement automatique : la formule (ResidualSuggestionRules) est
@@ -82,9 +84,10 @@ class RiskResidualSuggestion extends CommonGLPI
 
     /**
      * Mesures liées applicables au risque, dans la SoA qui s'applique à son entité, avec leur
-     * dernier test retenu et leur maturité.
+     * dernier test retenu, leur maturité et leurs tests automatiques (issue #2012).
      *
-     * @return list<array{id: int, code: string, status: string, test: ?string, maturity: ?int}>
+     * @return list<array{id: int, code: string, status: string, test: ?string, maturity: ?int,
+     *     auto_tests: array{passed: int, total: int, share: float}|null}>
      */
     public static function linkedControls(int $riskId, int $entityId): array
     {
@@ -113,10 +116,14 @@ class RiskResidualSuggestion extends CommonGLPI
                 'status'   => (string) $row['implementation_status'],
                 'test'     => null,
                 'maturity' => null,
+                'auto_tests' => null,
             ];
         }
         if ($controls === []) {
             return [];
+        }
+        foreach (self::autoTests(array_keys($controls)) as $controlId => $share) {
+            $controls[$controlId]['auto_tests'] = $share;
         }
         foreach (self::retainedTests(array_keys($controls)) as $controlId => $result) {
             $controls[$controlId]['test'] = $result;
@@ -168,6 +175,33 @@ class RiskResidualSuggestion extends CommonGLPI
     }
 
     /**
+     * Issue #2012 : tests automatiques actifs de chaque mesure, réussis à leur dernier relevé récent.
+     *
+     * @param list<int> $controlIds
+     * @return array<int, array{passed: int, total: int, share: float}>
+     */
+    private static function autoTests(array $controlIds): array
+    {
+        global $DB;
+
+        $tests = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['plugin_grcmanager_controls_id', 'is_active', 'last_result', 'last_check_date'],
+                'FROM'   => ControlAutoTest::getTable(),
+                'WHERE'  => ['plugin_grcmanager_controls_id' => $controlIds, 'is_active' => 1],
+            ]) as $row
+        ) {
+            $tests[(int) $row['plugin_grcmanager_controls_id']][] = $row;
+        }
+
+        return array_filter(array_map(
+            static fn (array $rows): ?array => ControlAutoTestRules::passingShare($rows, date('Y-m-d')),
+            $tests
+        ));
+    }
+
+    /**
      * Niveau actuel des mesures dans la campagne de maturité la plus récente de l'entité du risque
      * qui les évalue (#603).
      *
@@ -215,6 +249,7 @@ class RiskResidualSuggestion extends CommonGLPI
      *
      * @return array{
      *     controls: list<array{id: int, code: string, status: string, test: ?string, maturity: ?int,
+     *         auto_tests: array{passed: int, total: int, share: float}|null,
      *         effect: float, limited_by: string, failing: bool}>,
      *     actions_total: int,
      *     actions_done: int,
@@ -242,9 +277,10 @@ class RiskResidualSuggestion extends CommonGLPI
             $effect = Rules::controlEffect(
                 (string) $control['status'],
                 $control['test'] ?? null,
-                isset($control['maturity']) ? (int) $control['maturity'] : null
+                isset($control['maturity']) ? (int) $control['maturity'] : null,
+                isset($control['auto_tests']['share']) ? (float) $control['auto_tests']['share'] : null
             );
-            $controls[$index] += $effect;
+            $controls[$index] += $effect + ['auto_tests' => null];
             $effects[] = $effect['effect'];
             $failing += $effect['failing'] ? 1 : 0;
         }
@@ -483,6 +519,7 @@ class RiskResidualSuggestion extends CommonGLPI
         return match ($control['limited_by']) {
             Rules::LIMIT_TEST     => __('Limited by its latest test', 'grcmanager'),
             Rules::LIMIT_MATURITY => __('Limited by its maturity', 'grcmanager'),
+            Rules::LIMIT_AUTO_TEST => __('Limited by its automated tests', 'grcmanager'),
             default               => __('Limited by its implementation status', 'grcmanager'),
         };
     }
@@ -508,6 +545,7 @@ class RiskResidualSuggestion extends CommonGLPI
                 'status'   => $statuses[$control['status']] ?? $control['status'],
                 'test'     => $control['test'] === null ? null : $tests[$control['test']] ?? null,
                 'maturity' => $control['maturity'],
+                'auto_tests' => $control['auto_tests'],
                 'effect'   => (int) round($control['effect'] * 100),
                 'limit'    => self::limitLabel($control),
                 'failing'  => $control['failing'],

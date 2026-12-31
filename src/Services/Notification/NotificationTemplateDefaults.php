@@ -355,6 +355,12 @@ final class NotificationTemplateDefaults
                 [NotificationTargetControl::TARGET_TESTER, NotificationTargetControl::TARGET_CISO_GROUP],
                 'Test automatique d\'une mesure toujours en échec', '',
             ],
+            // Issue #2012 : retour au vert, créée désactivée (dernier champ).
+            'controlautotest_recovered' => [
+                Control::class, ControlAutoTest::EVENT_RECOVERED, 'Automated test of a control back to green', '',
+                [NotificationTargetControl::TARGET_TESTER, NotificationTargetControl::TARGET_CISO_GROUP],
+                'Test automatique d\'une mesure revenu au vert', '', '', '', false,
+            ],
             'kri_alert' => [
                 RiskIndicator::class, KriAlert::EVENT_ALERT, 'Risk indicator in alert',
                 'Sent by GRC Manager when a key risk indicator (KRI) turns red, or orange depending on the '
@@ -880,6 +886,7 @@ final class NotificationTemplateDefaults
 
             case 'controlautotest_failed':
             case 'controlautotest_escalated':
+            case 'controlautotest_recovered':
                 // Conseil fourni par NotificationTargetControl (texte du code, traduit par langue).
                 $advice = '##controlautotest.advice##';
                 $title = $head('##controlautotest.action##', '##controlautotest.control##');

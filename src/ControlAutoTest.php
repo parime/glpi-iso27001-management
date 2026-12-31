@@ -24,8 +24,10 @@ use CommonGLPI;
 use CommonITILActor;
 use Config;
 use CronTask;
+use Document;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ControlAutoTestTables;
+use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
 use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Control\ControlAutoTestRules as Rules;
@@ -72,6 +74,8 @@ class ControlAutoTest extends CommonDBTM
 
     public const EVENT_FAILED = 'controlautotest_failed';
     public const EVENT_ESCALATED = 'controlautotest_escalated';
+    /** Issue #2012 : retour au vert après un échec signalé ; notification livrée désactivée. */
+    public const EVENT_RECOVERED = 'controlautotest_recovered';
 
     public const CONFIG_CONTEXT = 'plugin:grcmanager';
     public const ESCALATION_KEY = 'controlautotest_escalation_days';
@@ -478,9 +482,13 @@ class ControlAutoTest extends CommonDBTM
             $result,
             $today
         );
+        $previous = [
+            'failing_since'  => $this->fields['failing_since'] ?? null,
+            'notified_level' => (int) ($this->fields['notified_level'] ?? 0),
+        ];
         $step = Rules::notificationStep(
             $result,
-            (int) ($this->fields['notified_level'] ?? 0),
+            $previous['notified_level'],
             $failingSince,
             self::escalationDays(),
             $today
@@ -496,7 +504,10 @@ class ControlAutoTest extends CommonDBTM
         $DB->update(self::getTable(), $fields, ['id' => $this->getID()]);
         $this->fields = $fields + $this->fields;
 
-        if ($step['event'] !== null) {
+        if ($step['event'] === 'recovered') {
+            // Début et niveau de l'échec qui vient de finir : déjà effacés du test.
+            $this->notify(self::EVENT_RECOVERED, $previous);
+        } elseif ($step['event'] !== null) {
             $this->notify($step['event'] === 'escalated' ? self::EVENT_ESCALATED : self::EVENT_FAILED);
         }
 
@@ -504,17 +515,19 @@ class ControlAutoTest extends CommonDBTM
     }
 
     /**
-     * Notification « test automatique en échec » ou « ... escaladé », sur la mesure
+     * Notification « test automatique en échec », « ... escaladé » ou « ... revenu au vert », sur la mesure
      * (NotificationTargetControl : responsable du plan de test, groupe RSSI pour l'escalade).
+     *
+     * @param array<string, mixed> $overrides champs du test tels qu'à la fin de l'échec
      */
-    private function notify(string $event): void
+    private function notify(string $event, array $overrides = []): void
     {
         $control = $this->getControl();
         if ($control === null) {
             return;
         }
         NotificationEvent::raiseEvent($event, $control, [
-            'autotest' => $this->fields + ['id' => $this->getID()],
+            'autotest' => $overrides + $this->fields + ['id' => $this->getID()],
         ]);
     }
 
@@ -532,6 +545,24 @@ class ControlAutoTest extends CommonDBTM
             'WHERE' => ['plugin_grcmanager_controlautotests_id' => $testsId],
             'ORDER' => ['check_date DESC', 'id DESC'],
             'LIMIT' => max(1, $limit),
+        ]), false));
+    }
+
+    /**
+     * Issue #2012 : relevés de la période qui sert de preuve (douze mois), du plus récent au plus ancien.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function evidenceHistory(int $testsId): array
+    {
+        global $DB;
+
+        $since = date('Y-m-d', (int) strtotime('-' . Rules::EVIDENCE_MONTHS . ' months'));
+
+        return array_values(iterator_to_array($DB->request([
+            'FROM'  => ControlAutoTestTables::RESULTS,
+            'WHERE' => ['plugin_grcmanager_controlautotests_id' => $testsId, 'check_date' => ['>=', $since]],
+            'ORDER' => ['check_date DESC', 'id DESC'],
         ]), false));
     }
 
@@ -585,6 +616,169 @@ class ControlAutoTest extends CommonDBTM
         $task->log(sprintf(__('%1$d automated test(s) checked, %2$d failed.', 'grcmanager'), $done, $failed));
 
         return $done > 0 ? 1 : 0;
+    }
+
+    // ----------------------------------------------------------------------------------------
+    // Preuve et test d'efficacité (issue #2012)
+    // ----------------------------------------------------------------------------------------
+
+    /** Droit de joindre une preuve à la mesure : la modifier, lui joindre un document, en créer un. */
+    public static function canArchive(Control $control): bool
+    {
+        return $control->can($control->getID(), UPDATE)
+            && $control->canAddItem('Document')
+            && (bool) Document::canCreate();
+    }
+
+    /** Dernier historique archivé, encore joint à la mesure et lisible par la personne ; 0 sinon. */
+    public function archivedDocument(): int
+    {
+        $documentsId = (int) ($this->fields['documents_id_evidence'] ?? 0);
+        $controlsId = (int) ($this->fields['plugin_grcmanager_controls_id'] ?? 0);
+
+        return $documentsId > 0
+            && Evidence::isDocumentLinked(Control::class, $controlsId, $documentsId)
+            && Evidence::canReadDocument($documentsId) ? $documentsId : 0;
+    }
+
+    /**
+     * Archive l'historique des douze derniers mois en PDF, joint aux documents de la mesure : il entre
+     * ainsi dans le dossier de preuves. Un historique inchangé depuis le dernier archivage n'est pas
+     * archivé deux fois. Ni le nom ni la valeur de l'indicateur n'y figurent : tout lecteur de la mesure
+     * peut lire ce document, pas forcément l'indicateur.
+     *
+     * @return array{id: int, created: bool} document joint (0 : refusé ou aucun relevé)
+     */
+    public function archiveHistory(): array
+    {
+        return SourceLock::run(self::getTable(), (int) $this->getID(), function (): ?array {
+            $this->getFromDB((int) $this->getID());
+
+            return $this->archiveHistoryLocked();
+        }) ?? ['id' => 0, 'created' => false];
+    }
+
+    /**
+     * @return array{id: int, created: bool}|null
+     */
+    private function archiveHistoryLocked(): ?array
+    {
+        global $DB;
+
+        $control = $this->getControl();
+        $history = self::evidenceHistory((int) $this->getID());
+        if ($control === null || $history === [] || !self::canArchive($control)) {
+            return null;
+        }
+        $hash = hash('sha256', (string) json_encode([$this->label(), array_map(static fn (array $row): array => [
+            $row['check_date'], $row['result'], $row['fail_level'], $row['threshold'],
+        ], $history)]));
+        $existing = $this->archivedDocument();
+        if ($existing > 0 && hash_equals((string) $this->fields['evidence_hash'], $hash)) {
+            return ['id' => $existing, 'created' => false];
+        }
+        $code = (string) $control->fields['code'];
+        $path = (string) tempnam(GLPI_TMP_DIR, 'grcautotest');
+        file_put_contents($path, PdfRenderer::renderHtmlToPdf($this->renderHistory($control, $history)));
+        $documentsId = ControlTest::createEvidenceDocument(
+            $path,
+            sprintf('test-automatique-%s-%d-%s.pdf', str_replace('.', '-', $code), $this->getID(), date('Ymd-His')),
+            [
+                'name'         => mb_substr(sprintf(
+                    __('Automated test history %1$s: %2$s (%3$s)', 'grcmanager'),
+                    $code,
+                    $this->label(),
+                    Html::convDate(date('Y-m-d'))
+                ), 0, 255),
+                'entities_id'  => (int) $control->fields['entities_id'],
+                'is_recursive' => (int) ($control->fields['is_recursive'] ?? 0),
+                'itemtype'     => Control::class,
+                'items_id'     => $control->getID(),
+            ]
+        );
+        // Fichier temporaire créé ci-dessus dans GLPI_TMP_DIR, jamais un chemin reçu.
+        unlink($path); // nosemgrep: php.lang.security.unlink-use.unlink-use
+        if ($documentsId <= 0) {
+            return null;
+        }
+        RestrictedDocument::register($documentsId, $control);
+        $fields = ['documents_id_evidence' => $documentsId, 'evidence_hash' => $hash];
+        $DB->update(self::getTable(), $fields, ['id' => $this->getID()]);
+        $this->fields = $fields + $this->fields;
+        AuditLog::record('export', self::class, (int) $this->getID(), 0, 'success', [
+            'control' => $code, 'document' => $documentsId, 'results' => count($history),
+        ]);
+
+        return ['id' => $documentsId, 'created' => true];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $history
+     */
+    public function renderHistory(Control $control, array $history): string
+    {
+        $results = self::getResults();
+        $code = (string) $control->fields['code'];
+
+        return TemplateRenderer::getInstance()->render('@grcmanager/pdf/control_auto_test_history.html.twig', [
+            'report_title'       => __('Automated test history', 'grcmanager'),
+            'generated_at_label' => sprintf(
+                __('Generated on %s', 'grcmanager'),
+                Html::convDateTime(date('Y-m-d H:i:s'))
+            ),
+            'author'             => getUserName((int) Session::getLoginUserID()),
+            'code'               => $code,
+            'control_title'      => Control::getControlTitle($code),
+            'label'              => $this->label(),
+            'condition'          => $this->conditionLabel(),
+            'summary'            => Rules::summarize($history),
+            'from'               => $history[count($history) - 1]['check_date'],
+            'to'                 => $history[0]['check_date'],
+            'rows'               => array_map(static fn (array $row): array => [
+                'date'      => (string) $row['check_date'],
+                'result'    => ($results[(string) $row['result']] ?? $results[Rules::NOT_MEASURED])['label'],
+                'condition' => self::conditionText((string) $row['fail_level'], $row['threshold']),
+                'author'    => (int) $row['is_automatic'] === 1
+                    ? __('Automatic action', 'grcmanager')
+                    : ((int) $row['users_id'] > 0 ? (string) getUserName((int) $row['users_id']) : ''),
+            ], $history),
+        ]);
+    }
+
+    /**
+     * Test d'efficacité proposé d'après l'historique : formulaire prérempli, enregistré seulement quand
+     * la personne le valide (front/controltest.form.php, mêmes contrôles qu'une saisie ordinaire).
+     *
+     * @return array{result: string, date: string, comment: string, documents_id: int}|null
+     */
+    public function effectivenessProposal(): ?array
+    {
+        $history = self::evidenceHistory((int) $this->getID());
+        $result = Rules::proposedTestResult($history);
+        if ($result === null) {
+            return null;
+        }
+        $summary = Rules::summarize($history);
+
+        return [
+            'result'       => $result,
+            'date'         => (string) $history[0]['check_date'],
+            'comment'      => sprintf(
+                __(
+                    'Automated test "%1$s", checked from %2$s to %3$s: %4$d passed, %5$d failed, %6$d not measured. '
+                        . 'Condition of failure: %7$s.',
+                    'grcmanager'
+                ),
+                $this->label(),
+                Html::convDate((string) $history[count($history) - 1]['check_date']),
+                Html::convDate((string) $history[0]['check_date']),
+                $summary['passed'],
+                $summary['failed'],
+                $summary['not_measured'],
+                $this->conditionLabel()
+            ),
+            'documents_id' => $this->archivedDocument(),
+        ];
     }
 
     // ----------------------------------------------------------------------------------------
@@ -804,6 +998,8 @@ class ControlAutoTest extends CommonDBTM
 
     private static function showForControl(Control $control): void
     {
+        global $CFG_GLPI;
+
         $controlsId = (int) $control->getID();
         $canEdit = (bool) $control->can($controlsId, UPDATE);
         $results = self::getResults();
@@ -830,6 +1026,9 @@ class ControlAutoTest extends CommonDBTM
             }
             $ticket = $test->openTicket();
             $ncId = (int) $row['plugin_grcmanager_nonconformities_id'];
+            $nonconformity = new Nonconformity();
+            $ncReadable = $ncId > 0 && $canViewNc && $nonconformity->can($ncId, READ);
+            $documentsId = $test->archivedDocument();
             $tests[] = [
                 'id'            => (int) $row['id'],
                 'label'         => $test->label(),
@@ -858,7 +1057,12 @@ class ControlAutoTest extends CommonDBTM
                 'history'       => $history,
                 'summary'       => Rules::summarize($history),
                 'ticket_url'    => $ticket !== null ? Ticket::getFormURLWithID($ticket->getID()) : '',
-                'nc_url'        => $ncId > 0 && $canViewNc ? Nonconformity::getFormURLWithID($ncId) : '',
+                'nc_url'        => $ncReadable ? Nonconformity::getFormURLWithID($ncId) : '',
+                // Issue #2012 : historique archivé en preuve, test d'efficacité proposé.
+                'evidence_url'  => $documentsId > 0
+                    ? $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . $documentsId
+                    : '',
+                'proposal'      => $canEdit ? $test->effectivenessProposal() : null,
                 'has_nc'        => $ncId > 0,
                 'can_edit_rule' => $canEdit && $kriVisible,
             ];
@@ -869,6 +1073,9 @@ class ControlAutoTest extends CommonDBTM
             'can_edit'        => $canEdit,
             'can_ticket'      => $canTicket,
             'can_nc'          => $canNc,
+            'can_archive'     => self::canArchive($control),
+            'test_results'    => ControlTest::getResults(),
+            'test_form_url'   => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/controltest.form.php',
             'tests'           => $tests,
             'kri_choices'     => $canEdit ? self::kriChoices($control) : [],
             'can_create_kri'  => RiskIndicator::canCreate(),

@@ -99,6 +99,12 @@
       {{ fields.htmlField('', maturity_html, __('Maturity by control', 'grcmanager'), {'full_width': true}) }}
    {% endif %}
 
+   {# Issue #2012 : constat de scanner ou de test d'intrusion à l'origine de la non-conformité. #}
+   {% if scanner_findings is not empty %}
+      {% set findings_html = include('@grcmanager/_finding_backlinks.html.twig', {lines: scanner_findings}, with_context = false) %}
+      {{ fields.htmlField('', findings_html, __('Security test finding', 'grcmanager'), {'full_width': true}) }}
+   {% endif %}
+
    {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true}) }}
    {# Issue #772 : constat d'un audit de certification : vocabulaire et référence de l'organisme. #}
    {% if certification %}

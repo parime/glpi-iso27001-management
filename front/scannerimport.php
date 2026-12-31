@@ -15,8 +15,12 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\FindingDecision;
+use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\PentestFindings;
 use GlpiPlugin\Grcmanager\ScannerImport;
+use GlpiPlugin\Grcmanager\Services\Scanner\FindingDecisionRules;
+use GlpiPlugin\Grcmanager\Waiver;
 
 // Issue #543 : rapports de scanners de vulnérabilités (Greenbone / OpenVAS ; Nessus, Qualys et
 // InsightVM, issue #841), Parc > Sécurité du parc > Vulnérabilités. Droit du plugin et lecture native
@@ -162,7 +166,75 @@ if (isset($_POST['scanner_retest'])) {
         false,
         $saved ? INFO : ERROR
     );
+    if (
+        $saved && ($_POST['retest_result'] ?? '') === PentestFindings::RESULT_FIXED
+        && (int) (ScannerImport::getFinding((int) $_POST['finding'])['is_resolved'] ?? 1) === 0
+    ) {
+        Session::addMessageAfterRedirect(htmlescape(__(
+            'This retest was added to the history; a more recent retest decides the state of the finding, which '
+                . 'stays open.',
+            'grcmanager'
+        )), false, WARNING);
+    }
     Html::redirect($page . '#grc-scanner-findings');
+}
+
+// Issue #2012 : risque accepté (dérogation à approuver) ou faux positif, avec un motif.
+if (isset($_POST['finding_decision'])) {
+    Session::checkRight(ScannerImport::RIGHTNAME, UPDATE);
+    $findingId = (int) ($_POST['finding'] ?? 0);
+    if (ScannerImport::getFinding($findingId) === null) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    $reason = (string) ($_POST['decision_reason'] ?? '');
+    if (($_POST['decision'] ?? '') === FindingDecisionRules::FALSE_POSITIVE) {
+        $saved = FindingDecision::markFalsePositive($findingId, $reason);
+        $message = $saved
+            ? __('Finding marked as a false positive.', 'grcmanager')
+            : __('Not saved: give the reason.', 'grcmanager');
+    } else {
+        if (!Waiver::canCreate()) {
+            throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+        }
+        $saved = FindingDecision::requestAcceptance($findingId, $reason, (string) ($_POST['review_date'] ?? '')) > 0;
+        $message = $saved
+            ? __(
+                'Waiver created: the risk is accepted once another person has approved it. Until then, the '
+                    . 'finding is still to be handled.',
+                'grcmanager'
+            )
+            : __('Not saved: give the reason and a review date after today.', 'grcmanager');
+    }
+    Session::addMessageAfterRedirect(htmlescape($message), false, $saved ? INFO : ERROR);
+    Html::redirect(FindingDecision::findingUrl($findingId));
+}
+
+if (isset($_POST['finding_reopen'])) {
+    Session::checkRight(ScannerImport::RIGHTNAME, UPDATE);
+    if (!FindingDecision::reopenFalsePositive((int) ($_POST['finding'] ?? 0))) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    Session::addMessageAfterRedirect(htmlescape(__('Finding reopened: it is to be handled again.', 'grcmanager')));
+    Html::redirect(FindingDecision::findingUrl((int) $_POST['finding']));
+}
+
+if (isset($_POST['finding_nonconformity'])) {
+    Session::checkRight(ScannerImport::RIGHTNAME, UPDATE);
+    if (!Nonconformity::canCreate() || ScannerImport::getFinding((int) ($_POST['finding'] ?? 0)) === null) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    $ncId = FindingDecision::openNonconformity((int) $_POST['finding']);
+    if ($ncId > 0 && (new Nonconformity())->can($ncId, READ)) {
+        Html::redirect(Nonconformity::getFormURLWithID($ncId));
+    }
+    Session::addMessageAfterRedirect(
+        htmlescape($ncId > 0
+            ? __('A non-conformity is already open for this finding.', 'grcmanager')
+            : __('The non-conformity could not be created.', 'grcmanager')),
+        false,
+        $ncId > 0 ? INFO : ERROR
+    );
+    Html::redirect(FindingDecision::findingUrl((int) $_POST['finding']));
 }
 
 if (isset($_POST['delete_manual_finding'])) {
@@ -200,6 +272,7 @@ ScannerImport::showPage([
     'severity'     => is_string($_GET['severity'] ?? null) ? $_GET['severity'] : '',
     'computers_id' => (int) ($_GET['computers_id'] ?? 0),
     'source'       => is_string($_GET['source'] ?? null) ? $_GET['source'] : '',
+    'finding'      => (int) ($_GET['finding'] ?? 0),
 ]);
 
 Html::footer();

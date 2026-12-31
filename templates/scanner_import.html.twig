@@ -151,6 +151,7 @@
             <select name="status" class="form-select form-select-sm w-auto" aria-label="{{ __('Status', 'grcmanager') }}">
                <option value="open" {{ filters.status == 'open' ? 'selected' }}>{{ __('Open', 'grcmanager') }}</option>
                <option value="resolved" {{ filters.status == 'resolved' ? 'selected' }}>{{ __('Fixed', 'grcmanager') }}</option>
+               {% for key, info in decision_labels %}<option value="{{ key }}" {{ filters.status == key ? 'selected' }}>{{ info.label }}</option>{% endfor %}
                <option value="all" {{ filters.status == 'all' ? 'selected' }}>{{ __('All', 'grcmanager') }}</option>
             </select>
             <select name="source" class="form-select form-select-sm w-auto" aria-label="{{ __('Source', 'grcmanager') }}">
@@ -164,8 +165,16 @@
             </select>
             <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'grcmanager') }}</button>
             {% if filters.computers_id > 0 %}<a class="small" href="{{ action }}">{{ __('All computers', 'grcmanager') }}</a>{% endif %}
+            {% if filters.finding > 0 %}<a class="small text-decoration-underline" href="{{ action }}">{{ __('All findings', 'grcmanager') }}</a>{% endif %}
          </form>
       </div>
+      {# Issue #2012 : décisions prises, toujours comptées ; un risque accepté reste un constat ouvert. #}
+      {% if decision_counters is not empty %}
+         <div class="card-body py-2 d-flex flex-wrap align-items-center gap-2" id="grc-finding-decisions">
+            {% for counter in decision_counters %}<a href="{{ counter.url }}" class="badge bg-{{ counter.color }}-subtle text-{{ counter.color }}-emphasis" data-grc-decision-count="{{ counter.state }}"><i class="ti {{ counter.icon }} me-1" aria-hidden="true"></i>{{ counter.label }} <strong>{{ counter.count }}</strong></a>{% endfor %}
+            <span class="small text-muted">{{ __('An accepted risk stays among the open findings; a false positive does not.', 'grcmanager') }}</span>
+         </div>
+      {% endif %}
       {% if rows is empty %}
          <div class="card-body text-muted">
             <i class="ti ti-info-circle me-1"></i>{{ imports is empty ? __('No report imported yet. Import a report from your vulnerability scanner to list the vulnerabilities found on the network.', 'grcmanager') : __('No finding matches these filters.', 'grcmanager') }}
@@ -197,7 +206,7 @@
                         {% if row.other_scanners is not empty %}<div class="small"><span class="badge bg-secondary-subtle text-secondary-emphasis" title="{{ __('Another scanner reports the same CVEs on this computer: the finding is counted once in the 360° security view.', 'grcmanager') }}"><i class="ti ti-copy me-1"></i>{{ __('Also seen by: %s', 'grcmanager')|format(row.other_scanners|join(', ')) }}</span></div>{% endif %}
                         {% if row.solution %}<details class="small"><summary>{{ __('Solution', 'grcmanager') }}{% if row.solution_type %} ({{ row.solution_type }}){% endif %}</summary><div class="text-break" style="white-space: pre-line">{{ row.solution }}</div></details>{% endif %}
                      </td>
-                     <td>{% if row.computer_url %}<a href="{{ row.computer_url }}"><i class="ti ti-device-desktop me-1"></i>{{ row.computer_name }}</a>{% else %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-link-off me-1"></i>{{ __('Not matched', 'grcmanager') }}</span>{% endif %}<div class="small text-muted">{{ row.host }}{% if row.hostname and row.hostname != row.host %} · {{ row.hostname }}{% endif %}</div></td>
+                     <td>{% if row.computer_url %}<a href="{{ row.computer_url }}"><i class="ti ti-device-desktop me-1"></i>{{ row.computer_name }}</a>{% elseif row.computers_id > 0 %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-lock me-1"></i>{{ __('Computer you cannot view', 'grcmanager') }}</span>{% else %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-link-off me-1"></i>{{ __('Not matched', 'grcmanager') }}</span>{% endif %}<div class="small text-muted">{{ row.host }}{% if row.hostname and row.hostname != row.host %} · {{ row.hostname }}{% endif %}</div></td>
                      <td class="text-nowrap small">{{ row.port }}</td>
                      <td class="text-nowrap small">
                         {% if row.tracking.status == 'new' %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-sparkles me-1"></i>{{ __('Appeared', 'grcmanager') }}</span>
@@ -207,6 +216,7 @@
                         {% if row.retest_label %}
                            <div class="mt-1"><span class="badge bg-{{ row.retest_result == 'fixed' ? 'success' : 'warning' }}-subtle text-{{ row.retest_result == 'fixed' ? 'success' : 'warning' }}-emphasis"{% if row.retest_comment %} title="{{ row.retest_comment }}"{% endif %}><i class="ti {{ row.retest_result == 'fixed' ? 'ti-calendar-check' : 'ti-calendar-x' }} me-1"></i>{{ row.retest_result == 'fixed' ? __('Retest of %s: fixed', 'grcmanager')|format(row.retest_label) : __('Retest of %s: still present', 'grcmanager')|format(row.retest_label) }}</span></div>
                         {% endif %}
+                        {{ include('@grcmanager/_finding_decision.html.twig', {row: row}, with_context = false) }}
                      </td>
                      <td class="text-nowrap small">
                         {% if row.remediation %}<span class="badge {{ row.remediation.badge.class }}"><i class="{{ row.remediation.badge.icon }} me-1"></i>{{ row.remediation.badge.label }}</span>
@@ -215,14 +225,15 @@
                      <td>
                         {% if row.ticket_url %}
                            <a href="{{ row.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %d', 'grcmanager')|format(row.tickets_id) }}</a>
-                        {% elseif can_ticket and (row.computer_url or row.is_application) and not row.is_resolved %}
+                        {% elseif can_ticket and (row.computer_url or (row.is_application and row.computers_id == 0)) and not row.is_resolved and row.decision != 'false_positive' %}
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="finding" value="{{ row.id }}">
                               <button type="submit" name="scanner_ticket" value="1" class="btn btn-sm btn-outline-secondary text-wrap" title="{{ row.computer_url ? __('Creates a ticket linked to the computer, with the finding and its solution. Nothing is created without this click.', 'grcmanager') : __('Creates a ticket with the finding and its solution. Nothing is created without this click.', 'grcmanager') }}"><i class="ti ti-ticket me-1"></i>{{ __('Propose a ticket', 'grcmanager') }}</button>
                            </form>
                         {% endif %}
-                        {% if can_manage and not row.is_resolved %}
+                        {{ include('@grcmanager/_finding_actions.html.twig', {row: row, action: action, tomorrow: pentest.tomorrow}, with_context = false) }}
+                        {% if can_manage and not row.is_resolved and row.decision != 'false_positive' %}
                            {# Issue #1439 : contre-test daté ; « corrigé » clôt le constat. #}
                            <details class="mt-1">
                               <summary class="btn btn-sm btn-outline-primary text-wrap"><i class="ti ti-calendar-check me-1"></i>{{ __('Record a retest', 'grcmanager') }}</summary>

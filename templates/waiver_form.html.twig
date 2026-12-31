@@ -64,6 +64,12 @@
       'add_field_html': hints.hint(__('CVE identifiers separated by commas, e.g. CVE-2099-10001. Once the waiver is approved, these vulnerabilities follow its end date instead of the remediation deadline, then become overdue again if it expires.', 'grcmanager')),
    }) }}
 
+   {# Issue #2012 : constats dont cette dérogation accepte le risque. #}
+   {% if scanner_findings is not empty %}
+      {% set findings_html = include('@grcmanager/_finding_backlinks.html.twig', {lines: scanner_findings}, with_context = false) %}
+      {{ fields.htmlField('', findings_html, __('Security test finding', 'grcmanager'), {'full_width': true}) }}
+   {% endif %}
+
    {{ fields.smallTitle(__('Assets concerned', 'grcmanager'), 'ti ti-device-desktop', '', '', 2) }}
    {% for group in groups %}
       {{ fields.dropdownField(group.itemtype, group.field, group.values, group.label, {'multiple': true}) }}

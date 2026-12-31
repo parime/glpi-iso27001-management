@@ -1,0 +1,38 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2012 : décision prise sur un constat (risque accepté, faux positif) et historique de ses
+   contre-tests. Reçoit « row » (FindingDecision::present()). #}
+{% if row.decision_view %}
+   {% set view = row.decision_view %}
+   <div class="mt-1" data-grc-decision="{{ row.decision }}">
+      <span class="badge bg-{{ view.color }}-subtle text-{{ view.color }}-emphasis text-wrap text-start"><i class="ti {{ view.icon }} me-1" aria-hidden="true"></i>{{ view.label }}</span>
+      {% if view.until %}<div>{{ row.decision == 'expired' ? __('Review date passed on %s', 'grcmanager')|format(view.until) : __('To be reviewed on %s', 'grcmanager')|format(view.until) }}</div>{% endif %}
+      {% if view.author %}<div class="text-muted">{{ __('%1$s, on %2$s', 'grcmanager')|format(view.author, view.date) }}</div>{% endif %}
+      {% if view.reason %}<details><summary>{{ __('Reason', 'grcmanager') }}</summary><div class="text-break text-wrap" style="white-space: pre-line">{{ view.reason }}</div></details>{% endif %}
+      {% if view.url %}<a class="text-decoration-underline" href="{{ view.url }}">{{ __('View the waiver', 'grcmanager') }}</a>{% endif %}
+   </div>
+{% endif %}
+{% if row.retests is not empty %}
+   <details class="mt-1" data-grc-retests="{{ row.retests|length }}">
+      <summary>{{ _n('%d retest', '%d retests', row.retests|length, 'grcmanager')|format(row.retests|length) }}</summary>
+      <ul class="list-unstyled mb-0 text-wrap">
+         {% for retest in row.retests %}
+            <li class="mt-1"><i class="ti {{ retest.fixed ? 'ti-calendar-check text-success' : 'ti-calendar-x text-warning' }} me-1" aria-hidden="true"></i>{{ retest.fixed ? __('Retest of %s: fixed', 'grcmanager')|format(retest.date) : __('Retest of %s: still present', 'grcmanager')|format(retest.date) }}
+               {% if retest.author %}<div class="text-muted">{{ retest.author }}</div>{% endif %}
+               {% if retest.comment %}<div class="text-break" style="white-space: pre-line">{{ retest.comment }}</div>{% endif %}</li>
+         {% endfor %}
+      </ul>
+   </details>
+{% endif %}

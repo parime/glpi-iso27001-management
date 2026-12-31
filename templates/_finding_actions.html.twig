@@ -1,0 +1,60 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2012 : suites données à un constat, sur clic seulement : non-conformité, risque accepté ou faux
+   positif, réouverture. Reçoit « row » (FindingDecision::present()), « action » et « tomorrow ». #}
+{% if row.nc_url %}
+   <div class="mt-1"><a class="text-decoration-underline" href="{{ row.nc_url }}"><i class="ti ti-alert-hexagon me-1" aria-hidden="true"></i>{{ __('View the non-conformity', 'grcmanager') }}</a></div>
+{% elseif row.has_nc %}
+   <div class="mt-1 small text-muted"><i class="ti ti-alert-hexagon me-1" aria-hidden="true"></i>{{ __('A non-conformity is already open for this finding.', 'grcmanager') }}</div>
+{% elseif row.can_open_nc %}
+   <form method="post" action="{{ action }}" class="mt-1">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+      <input type="hidden" name="finding" value="{{ row.id }}">
+      <button type="submit" name="finding_nonconformity" value="1" class="btn btn-sm btn-outline-secondary text-wrap" title="{{ __('Creates a non-conformity with the finding and its solution, to follow the corrective action. Nothing is created without this click.', 'grcmanager') }}"><i class="ti ti-alert-hexagon me-1" aria-hidden="true"></i>{{ __('Open a non-conformity', 'grcmanager') }}</button>
+   </form>
+{% endif %}
+{% if row.can_decide %}
+   <details class="mt-1">
+      <summary class="btn btn-sm btn-outline-secondary text-wrap"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ row.can_accept ? __('Accept the risk or false positive', 'grcmanager') : __('False positive', 'grcmanager') }}</summary>
+      <form method="post" action="{{ action }}" class="mt-2 d-flex flex-column gap-1 small" style="min-width: 14rem;">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="finding" value="{{ row.id }}">
+         {% if row.can_accept %}
+            <label for="grc-decision-{{ row.id }}">{{ __('Decision', 'grcmanager') }}</label>
+            <select class="form-select form-select-sm" id="grc-decision-{{ row.id }}" name="decision" required>
+               <option value="">-----</option>
+               <option value="accepted">{{ __('Accept the risk for a time', 'grcmanager') }}</option>
+               <option value="false_positive">{{ __('False positive: the vulnerability does not exist', 'grcmanager') }}</option>
+            </select>
+         {% else %}
+            <input type="hidden" name="decision" value="false_positive">
+         {% endif %}
+         <label for="grc-decision-reason-{{ row.id }}">{{ __('Reason', 'grcmanager') }}</label>
+         <textarea class="form-control form-control-sm" id="grc-decision-reason-{{ row.id }}" name="decision_reason" rows="2" maxlength="2000" required></textarea>
+         {% if row.can_accept %}
+            <label for="grc-decision-date-{{ row.id }}">{{ __('Review date (accepted risk only)', 'grcmanager') }}</label>
+            <input type="date" class="form-control form-control-sm" id="grc-decision-date-{{ row.id }}" name="review_date" min="{{ tomorrow }}">
+            <div class="text-muted">{{ __('Accepting the risk creates a waiver that another person must approve. On the review date, the finding is to be handled again.', 'grcmanager') }}</div>
+         {% endif %}
+         <button type="submit" name="finding_decision" value="1" class="btn btn-sm btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+      </form>
+   </details>
+{% elseif row.can_reopen %}
+   <form method="post" action="{{ action }}" class="mt-1">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+      <input type="hidden" name="finding" value="{{ row.id }}">
+      <button type="submit" name="finding_reopen" value="1" class="btn btn-sm btn-outline-secondary text-wrap"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Not a false positive: reopen', 'grcmanager') }}</button>
+   </form>
+{% endif %}

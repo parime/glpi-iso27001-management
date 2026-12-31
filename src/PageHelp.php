@@ -302,6 +302,10 @@ class PageHelp
                     'Identify risks, assess them, decide on a treatment (reduce, accept, transfer, avoid) and set a '
                         . 'review date. The owner is notified when it is due.',
                     'grcmanager'
+                ) . ' ' . __(
+                    'On each risk, a residual rating is suggested from the linked controls, their tests and the '
+                        . 'treatment plan: a risk already assessed only changes once the suggestion is accepted.',
+                    'grcmanager'
                 ),
                 'reference' => __('ISO 27001, 6.1.2 and 6.1.3; 8.2 and 8.3', 'grcmanager'),
             ],

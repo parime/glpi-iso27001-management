@@ -35,6 +35,9 @@ use Migration;
  * saisie manuelle) : adresse et confiance de chaque constat, contre-test daté (date, résultat,
  * commentaire, auteur) qui clôt un constat corrigé.
  *
+ * Issue #2012 : historique de tous les contre-tests (table à part, le constat garde le dernier), faux
+ * positif motivé, dérogation qui porte l'acceptation du risque et non-conformité ouverte sur clic.
+ *
  * Tables créées si absentes (rejouable), supprimées à la désinstallation. Aucune autre table n'est
  * modifiée.
  */
@@ -44,7 +47,11 @@ final class ScannerImportTables implements FeatureTables
 
     public const FINDINGS = 'glpi_plugin_grcmanager_scannerfindings';
 
+    public const RETESTS = 'glpi_plugin_grcmanager_scannerfindingretests';
+
     public const FK = 'plugin_grcmanager_scannerimports_id';
+
+    public const FINDING_FK = 'plugin_grcmanager_scannerfindings_id';
 
     public static function install(string $keySign, string $charset, string $collation): void
     {
@@ -111,13 +118,40 @@ final class ScannerImportTables implements FeatureTables
                 `retest_result` varchar(16) NOT NULL DEFAULT '' COMMENT 'fixed ou present',
                 `retest_comment` text,
                 `retest_users_id` int {$keySign} NOT NULL DEFAULT 0,
+                `is_false_positive` tinyint NOT NULL DEFAULT 0,
+                `false_positive_reason` text,
+                `false_positive_date` timestamp NULL DEFAULT NULL,
+                `users_id_falsepositive` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Auteur du faux positif',
+                `plugin_grcmanager_waivers_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Risque accepte',
+                `plugin_grcmanager_nonconformities_id` int {$keySign} NOT NULL DEFAULT 0
+                    COMMENT 'Non-conformite ouverte sur clic',
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `finding` (`entities_id`, `finding_key`),
                 KEY `host` (`host`),
                 KEY `computers_id` (`computers_id`),
                 KEY `is_resolved` (`is_resolved`),
                 KEY `" . self::FK . "` (`" . self::FK . "`),
-                KEY `tickets_id` (`tickets_id`)
+                KEY `tickets_id` (`tickets_id`),
+                KEY `is_false_positive` (`is_false_positive`),
+                KEY `users_id_falsepositive` (`users_id_falsepositive`),
+                KEY `plugin_grcmanager_waivers_id` (`plugin_grcmanager_waivers_id`),
+                KEY `plugin_grcmanager_nonconformities_id` (`plugin_grcmanager_nonconformities_id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
+        }
+
+        if (!$DB->tableExists(self::RETESTS)) {
+            $DB->doQuery("CREATE TABLE `" . self::RETESTS . "` (
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `" . self::FINDING_FK . "` int {$keySign} NOT NULL DEFAULT 0,
+                `retest_date` date NOT NULL,
+                `result` varchar(16) NOT NULL DEFAULT '' COMMENT 'fixed ou present',
+                `comment` text,
+                `users_id` int {$keySign} NOT NULL DEFAULT 0,
+                `date_creation` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                KEY `" . self::FINDING_FK . "` (`" . self::FINDING_FK . "`),
+                KEY `retest_date` (`retest_date`),
+                KEY `users_id` (`users_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
     }
@@ -143,6 +177,77 @@ final class ScannerImportTables implements FeatureTables
             $migration->migrationOneTable(self::FINDINGS);
         }
         self::migrateRetest($migration);
+        self::migrateDecisions($migration);
+        self::copyLastRetests();
+    }
+
+    /**
+     * Issue #2012 : faux positif, dérogation et non-conformité d'un constat.
+     */
+    private static function migrateDecisions(Migration $migration): void
+    {
+        global $DB;
+
+        if (!$DB->tableExists(self::FINDINGS) || $DB->fieldExists(self::FINDINGS, 'is_false_positive')) {
+            return;
+        }
+        $keySign = \DBConnection::getDefaultPrimaryKeySignOption();
+        $id = "int {$keySign} NOT NULL DEFAULT 0";
+        $after = 'retest_users_id';
+        foreach (
+            [
+                'is_false_positive'                    => ['tinyint NOT NULL DEFAULT 0', ''],
+                'false_positive_reason'                => ['text', ''],
+                'false_positive_date'                  => ['timestamp NULL DEFAULT NULL', ''],
+                'users_id_falsepositive'               => [$id, 'Auteur du faux positif'],
+                'plugin_grcmanager_waivers_id'         => [$id, 'Risque accepte'],
+                'plugin_grcmanager_nonconformities_id' => [$id, 'Non-conformite ouverte sur clic'],
+            ] as $field => [$type, $comment]
+        ) {
+            $options = ['after' => $after] + ($comment === '' ? [] : ['comment' => $comment]);
+            $migration->addField(self::FINDINGS, $field, $type, $options);
+            $after = $field;
+        }
+        $keys = [
+            'is_false_positive', 'users_id_falsepositive', 'plugin_grcmanager_waivers_id',
+            'plugin_grcmanager_nonconformities_id',
+        ];
+        foreach ($keys as $key) {
+            $migration->addKey(self::FINDINGS, $key);
+        }
+        $migration->migrationOneTable(self::FINDINGS);
+    }
+
+    /**
+     * Issue #2012 : le contre-test déjà enregistré sur un constat devient la première ligne de son
+     * historique. Rejouable : un constat qui a déjà un historique n'est pas repris.
+     */
+    private static function copyLastRetests(): void
+    {
+        global $DB;
+
+        if (!$DB->tableExists(self::FINDINGS) || !$DB->tableExists(self::RETESTS)) {
+            return;
+        }
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'retest_date', 'retest_result', 'retest_comment', 'retest_users_id'],
+                'FROM'   => self::FINDINGS,
+                'WHERE'  => ['NOT' => ['retest_date' => null], 'retest_result' => ['<>', '']],
+            ]) as $row
+        ) {
+            if (countElementsInTable(self::RETESTS, [self::FINDING_FK => (int) $row['id']]) > 0) {
+                continue;
+            }
+            $DB->insert(self::RETESTS, [
+                self::FINDING_FK => (int) $row['id'],
+                'retest_date'    => $row['retest_date'],
+                'result'         => $row['retest_result'],
+                'comment'        => $row['retest_comment'],
+                'users_id'       => (int) $row['retest_users_id'],
+                'date_creation'  => $row['retest_date'] . ' 00:00:00',
+            ]);
+        }
     }
 
     /**
@@ -182,6 +287,7 @@ final class ScannerImportTables implements FeatureTables
 
     public static function uninstall(Migration $migration): void
     {
+        $migration->dropTable(self::RETESTS);
         $migration->dropTable(self::FINDINGS);
         $migration->dropTable(self::IMPORTS);
     }
