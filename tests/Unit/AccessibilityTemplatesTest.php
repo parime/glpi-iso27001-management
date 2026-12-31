@@ -61,7 +61,7 @@ final class AccessibilityTemplatesTest extends TestCase
         $charts = 0;
         foreach (self::screens() as $file) {
             $source = (string) file_get_contents($file);
-            self::assertStringNotContainsString('echarts.init(', $source, basename($file) . ' : GrcManagerA11y.chart()');
+            self::assertStringNotContainsString('echarts.init(', $source, basename($file));
             if (str_contains($source, 'GrcManagerA11y.chart(')) {
                 ++$charts;
                 self::assertStringContainsString('_draw_chart.html.twig', $source, basename($file));
@@ -124,8 +124,9 @@ final class AccessibilityTemplatesTest extends TestCase
         $tooLong = SupplierReportRules::collect([
             'kind' => 'risk', 'name' => $long, 'description' => $long, 'contact' => $long,
         ])['errors'];
-        self::assertSame(['kind', 'name', 'description'], array_map([SupplierReportRules::class, 'errorField'], $empty));
-        self::assertSame(['name', 'description', 'contact'], array_map([SupplierReportRules::class, 'errorField'], $tooLong));
+        $field = [SupplierReportRules::class, 'errorField'];
+        self::assertSame(['kind', 'name', 'description'], array_map($field, $empty));
+        self::assertSame(['name', 'description', 'contact'], array_map($field, $tooLong));
         self::assertSame('', SupplierReportRules::errorField('unknown'));
     }
 }
