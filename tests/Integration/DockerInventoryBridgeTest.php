@@ -9,8 +9,8 @@ use GlpiPlugin\Grcmanager\Services\Control\DockerInventoryEvidenceProvider;
 
 /**
  * Docker Inventory #10 : preuves du plugin Inventaire Docker sur les mesures A.5.9, A.5.32,
- * A.8.8, A.8.9, A.8.16 et A.8.32. Sans le plugin, rien ne s'affiche ; avec lui, les preuves citent les objets fictifs de
- * l'entité active et jamais ceux d'une entité non autorisée. Marqueurs et noms fictifs seulement,
+ * A.8.8, A.8.9, A.8.16 et A.8.32. Sans le plugin, rien ne s'affiche ; avec lui, les preuves citent
+ * les objets fictifs de l'entité active et jamais ceux d'une entité non autorisée. Marqueurs et noms fictifs seulement,
  * jamais de libellé traduit (CI en anglais, instance de développement en français).
  */
 final class DockerInventoryBridgeTest extends GrcmanagerIntegrationTestCase
