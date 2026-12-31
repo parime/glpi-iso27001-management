@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules as Rules;
 use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
 use Log;
+use NotificationEvent;
 use Session;
 use Ticket;
 
@@ -43,6 +44,10 @@ class DataSubjectRequest extends DataSubjectRequestBase
     use GdprScopedTrait;
 
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
+
+    /** Issue #2026 : événements de notification (nouvelle fiche, échéance proche ou dépassée). */
+    public const NEW_EVENT = 'datasubjectrequest_new';
+    public const DEADLINE_EVENT = 'datasubjectrequest_deadline';
 
     public static function getTable($classname = null)
     {
@@ -161,7 +166,10 @@ class DataSubjectRequest extends DataSubjectRequestBase
     private function normalizeInput(array $input)
     {
         // L'échéance et le ticket ne se saisissent jamais.
-        unset($input['date_due'], $input['tickets_id']);
+        unset($input['date_due'], $input['tickets_id'], $input['reminder_key']);
+        if (array_key_exists('groups_id', $input)) {
+            $input['groups_id'] = max(0, (int) $input['groups_id']);
+        }
         if (array_key_exists('request_type', $input)) {
             $input['request_type'] = Rules::normalizeType($input['request_type']);
         }
@@ -223,6 +231,7 @@ class DataSubjectRequest extends DataSubjectRequestBase
     {
         parent::post_addItem();
         AuditLog::record('create', self::class, (int) $this->getID());
+        NotificationEvent::raiseEvent(self::NEW_EVENT, $this);
     }
 
     public function post_updateItem($history = true)
@@ -322,6 +331,9 @@ class DataSubjectRequest extends DataSubjectRequestBase
         if ((int) $this->fields['users_id'] > 0) {
             $input['_users_id_assign'] = (int) $this->fields['users_id'];
         }
+        if ((int) $this->fields['groups_id'] > 0) {
+            $input['_groups_id_assign'] = (int) $this->fields['groups_id'];
+        }
         $ticketsId = (int) (new Ticket())->add($input);
         if ($ticketsId <= 0) {
             return 0;
@@ -338,6 +350,10 @@ class DataSubjectRequest extends DataSubjectRequestBase
     public function showForm($ID, array $options = []): bool
     {
         $this->initForm($ID, $options);
+        if ($this->isNewItem() && (int) ($this->fields['groups_id'] ?? 0) === 0) {
+            // Issue #2026 : proposé, la personne peut le changer avant d'enregistrer.
+            $this->fields['groups_id'] = IsmsRoles::groupId(IsmsRoles::ROLE_DPO);
+        }
         $activities = [0 => Dropdown::EMPTY_VALUE];
         $visible = getEntitiesRestrictCriteria(ProcessingActivity::getTable());
         foreach ((new ProcessingActivity())->find($visible, ['name ASC']) as $row) {
@@ -402,6 +418,10 @@ class DataSubjectRequest extends DataSubjectRequestBase
         $tab[] = [
             'id' => 9, 'table' => $table, 'field' => 'requester', 'name' => __('Requester', 'grcmanager'),
             'datatype' => 'string',
+        ];
+        $tab[] = [
+            'id' => 10, 'table' => 'glpi_groups', 'field' => 'completename', 'linkfield' => 'groups_id',
+            'name' => __('Group in charge', 'grcmanager'), 'datatype' => 'dropdown',
         ];
         $tab[] = [
             'id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),

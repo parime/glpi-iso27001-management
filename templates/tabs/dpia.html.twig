@@ -134,6 +134,7 @@
       <label class="form-label" for="grc-dpia-opinion">{{ __('Opinion of the DPO', 'grcmanager') }}</label>
       <textarea id="grc-dpia-opinion" name="dpo_opinion" class="form-control" rows="3" {{ off }}>{{ dpia.dpo_opinion|default('') }}</textarea>
       {% if opinion_date %}<div class="form-hint">{{ opinion_date }}</div>{% endif %}
+      {% if signature %}<div class="mt-1"><span class="badge bg-green-lt"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ signature }}</span></div>{% endif %}
     </div>
     <div class="col-12">
       <label class="form-label" for="grc-dpia-views">{{ __('Views of the people concerned', 'grcmanager') }}</label>
@@ -147,6 +148,16 @@
     </div>
   {% endif %}
 </form>
+
+{% if can_sign %}
+  {# Issue #2026 : avis enregistré, à signer par le DPO, un membre de son groupe ou son remplaçant. #}
+  <form method="post" action="{{ form_url }}" class="alert alert-info d-flex flex-wrap align-items-center gap-2 mt-3" id="grc-dpia-sign">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+    <input type="hidden" name="{{ fk }}" value="{{ activity.getID() }}">
+    <span><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('The recorded opinion of the DPO is not signed yet. Any later change to the assessment removes the signature.', 'grcmanager') }}</span>
+    <button type="submit" name="sign_opinion" value="1" class="btn btn-sm btn-primary ms-auto"><i class="ti ti-signature me-1" aria-hidden="true"></i>{{ __('Sign the opinion', 'grcmanager') }}</button>
+  </form>
+{% endif %}
 
 {% if can_edit and exists %}
   <hr>

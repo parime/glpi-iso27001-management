@@ -141,6 +141,7 @@ class ContinuityPlan extends ContinuityPlanBase
     {
         $tabs = [];
         $this->addDefaultFormTab($tabs)
+            ->addStandardTab(ContinuityPlanDependency::class, $tabs, $options)
             ->addStandardTab(ContinuityPlanVersion::class, $tabs, $options)
             ->addStandardTab(ContinuityPlanTesting::class, $tabs, $options)
             ->addStandardTab(Document_Item::class, $tabs, $options)
@@ -443,6 +444,7 @@ class ContinuityPlan extends ContinuityPlanBase
         parent::post_purgeItem();
         $planId = (int) $this->getID();
         $DB->delete(ContinuityPlanTables::ITEMS, [self::FK => $planId]);
+        $DB->delete(ContinuityPlanTables::DEPENDENCIES, [self::FK => $planId]);
         ContinuityPlanVersion::purgePlan($planId);
         $DB->delete(ContinuityPlanTables::TESTS, [self::FK => $planId]);
         CrisisAlert::purgeFor($this);
@@ -573,11 +575,18 @@ class ContinuityPlan extends ContinuityPlanBase
             return false;
         }
         $item = new $itemtype();
-        if (!$item->getFromDB($itemsId) || !$item->can($item->getID(), READ)) {
-            return false;
-        }
+
+        return $item->getFromDB($itemsId) && $item->can($item->getID(), READ) && $this->inScope($item);
+    }
+
+    /** L'élément, hors corbeille, est-il visible depuis l'entité du plan ? */
+    public function inScope(CommonDBTM $item): bool
+    {
         if (!empty($item->fields['is_deleted'])) {
             return false;
+        }
+        if (!$item->isEntityAssign()) {
+            return true;
         }
         $planEntity = (int) ($this->fields['entities_id'] ?? Session::getActiveEntity());
         $itemEntity = (int) ($item->fields['entities_id'] ?? 0);
@@ -925,6 +934,8 @@ class ContinuityPlan extends ContinuityPlanBase
         $others = $this->coveredOthers();
         $snapshot['scenarios'] = array_column($others['scenarios'], 'name');
         $snapshot['suppliers'] = array_column($others['suppliers'], 'name');
+        // Issue #2026 : dépendances choisies dans la cartographie, dans l'ordre de reprise.
+        $snapshot += ContinuityPlanDependency::snapshot($this);
 
         return $snapshot;
     }
@@ -1170,8 +1181,11 @@ class ContinuityPlan extends ContinuityPlanBase
 
     /**
      * Plan en HTML pour PdfRenderer : contenu actuel, ou contenu figé d'une version soumise.
+     *
+     * @param bool $contentOnly issue #2026 : la version figée seule, sans les tests, l'historique ni les
+     *     contacts officiels, pour un approbateur qui n'a pas de droit sur la continuité
      */
-    public function pdfHtml(int $versionId = 0): string
+    public function pdfHtml(int $versionId = 0, bool $contentOnly = false): string
     {
         $planId = (int) $this->getID();
         $version = $versionId > 0 ? ContinuityPlanVersion::getVersion($planId, $versionId) : null;
@@ -1191,10 +1205,11 @@ class ContinuityPlan extends ContinuityPlanBase
             'date_approved'      => (string) ($this->fields['date_approved'] ?? ''),
             'next_review'        => (string) ($this->fields['next_review_date'] ?? ''),
             'text_fields'        => self::textFieldLabels(),
-            'history'            => ContinuityPlanVersion::present($planId),
-            'tests'              => ContinuityPlanTesting::forPlan($this),
-            'show_contacts'      => OfficialContact::canView(),
-            'contacts'           => OfficialContact::forContinuityPlan($this),
+            'content_only'       => $contentOnly,
+            'history'            => $contentOnly ? [] : ContinuityPlanVersion::present($planId),
+            'tests'              => $contentOnly ? [] : ContinuityPlanTesting::forPlan($this),
+            'show_contacts'      => !$contentOnly && OfficialContact::canView(),
+            'contacts'           => $contentOnly ? [] : OfficialContact::forContinuityPlan($this),
             // Recette des parcours de certification : nom de l'entité (en-tête « Périmètre : »), pas un
             // booléen qui s'affichait « Périmètre : 1 ».
             'perimeter'          => EntityPerimeter::isMultiEntity()

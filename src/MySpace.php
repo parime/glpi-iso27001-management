@@ -167,6 +167,8 @@ class MySpace extends CommonGLPI
             'ai_act_obligation'    => [__('AI Act obligation', 'grcmanager'), 'ti-robot'],
             'soa_approval'         => [__('SoA approval', 'grcmanager'), 'ti-signature'],
             'policy_approval'      => [__('Policy to approve', 'grcmanager'), 'ti-signature'],
+            // Issue #2026 : version d'un plan de continuité ou de reprise à approuver.
+            'continuity_approval'  => [__('Continuity plan to approve', 'grcmanager'), 'ti-signature'],
             // Issue #1958 : risque signalé par un collaborateur, pour qui peut le trier.
             'reported_risk'        => [__('Reported risk to triage', 'grcmanager'), 'ti-message-report'],
             // Issue #885 : modifications de cotation de risque à valider.
@@ -188,6 +190,9 @@ class MySpace extends CommonGLPI
             'service_report'       => [__('Service report to produce', 'grcmanager'), 'ti-report-analytics'],
             'service_review'       => [__('Service review to hold', 'grcmanager'), 'ti-users-group'],
             'data_subject_request' => [__('Data subject request', 'grcmanager'), 'ti-user-shield'],
+            // Issue #2026 : violation à notifier ou non, avis du DPO attendu sur une analyse d'impact.
+            'data_breach'          => [__('Data breach to decide on', 'grcmanager'), 'ti-file-alert'],
+            'dpo_opinion'          => [__('DPO opinion to give', 'grcmanager'), 'ti-user-shield'],
             'audit'                => [__('Audit', 'grcmanager'), 'ti-clipboard-check'],
             'evidence_request'     => [__('Audit evidence to provide', 'grcmanager'), 'ti-file-upload'],
             'evidence_review'      => [__('Audit evidence to review', 'grcmanager'), 'ti-file-search'],

@@ -274,7 +274,7 @@ class Delegation extends DelegationBase
 
         $infos = DelegationConfig::typeInfos();
         $decisions = AccessReview::getDecisionLabels() + SoaVersion::getAnswerLabels()
-            + ProjectSecurity::decisionLabels();
+            + ProjectSecurity::decisionLabels() + Dpia::delegatedDecisionLabels();
         $rows = [];
         foreach (
             $DB->request([

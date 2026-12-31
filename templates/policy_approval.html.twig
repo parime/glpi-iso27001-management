@@ -13,11 +13,12 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #611 : politiques de sécurité qui attendent la décision de l'approbateur connecté. Ouvert sans
-   droit sur le plugin aux approbateurs désignés. #}
+   droit sur le plugin aux approbateurs désignés. Issue #2026 : sert aussi aux plans de continuité
+   (empty_text, list_url, list_label, list_icon). #}
 {% if my_pending is empty %}
    <div class="card mb-3">
       <div class="card-body">
-         <p class="mb-0"><i class="ti ti-circle-check text-success me-1"></i>{{ __('No security policy is awaiting your approval.', 'grcmanager') }}</p>
+         <p class="mb-0"><i class="ti ti-circle-check text-success me-1"></i>{{ empty_text|default(__('No security policy is awaiting your approval.', 'grcmanager')) }}</p>
       </div>
    </div>
 {% endif %}
@@ -50,6 +51,9 @@
    </div>
 {% endfor %}
 
-{% if policies_url %}
+{% if list_url|default('') %}
+   <a href="{{ list_url }}" class="btn btn-link"><i class="ti {{ list_icon }} me-1" aria-hidden="true"></i>{{ list_label }}</a>
+{% endif %}
+{% if policies_url|default('') %}
    <a href="{{ policies_url }}" class="btn btn-link"><i class="ti ti-shield-lock me-1"></i>{{ __('All security policies', 'grcmanager') }}</a>
 {% endif %}

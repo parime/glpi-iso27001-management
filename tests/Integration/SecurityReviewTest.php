@@ -202,7 +202,9 @@ final class SecurityReviewTest extends GrcmanagerIntegrationTestCase
             $reflection = new \ReflectionClass($class);
             $class = $reflection->getName(); // casse réelle (le nom de fichier est en minuscules)
             foreach ($reflection->getReflectionConstants() as $constant) {
-                if ($constant->getDeclaringClass()->getName() === $class && is_int($constant->getValue())) {
+                // Classe elle-même ou classe mère du plugin (cibles communes à plusieurs notifications).
+                $declaring = $constant->getDeclaringClass()->getName();
+                if (str_starts_with($declaring, 'GlpiPlugin\\Grcmanager\\') && is_int($constant->getValue())) {
                     $this->assertGreaterThanOrEqual(1000, $constant->getValue(), "$class::{$constant->getName()}");
                     $own[] = $constant->getValue();
                 }

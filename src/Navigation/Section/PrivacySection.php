@@ -66,7 +66,7 @@ final class PrivacySection extends AbstractSection
 
     public static function todoSources(): array
     {
-        return ['data_subject_request'];
+        return ['data_subject_request', 'data_breach', 'dpo_opinion'];
     }
 
     public static function pages(): array

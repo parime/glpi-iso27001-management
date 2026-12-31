@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use CronTask;
+use GlpiPlugin\Grcmanager\ContinuityPlanReminder;
 use Migration;
 
 /**
@@ -27,6 +29,7 @@ use Migration;
  * - éléments couverts : processus métier, scénarios de crise, fournisseurs (liens, rien n'est copié) ;
  * - versions soumises à l'approbation, figées (contenu en JSON et empreinte SHA-256), et réponses des
  *   approbateurs ;
+ * - dépendances du plan choisies dans la cartographie du SI, avec leur ordre de reprise (issue #2026) ;
  * - tests du plan (exercice, test de reprise), avec leur résultat et l'action créée depuis un écart.
  * Tables créées si absentes (rejouable), supprimées à la désinstallation.
  */
@@ -34,6 +37,7 @@ final class ContinuityPlanTables implements FeatureTables
 {
     public const PLANS = 'glpi_plugin_grcmanager_continuityplans';
     public const ITEMS = 'glpi_plugin_grcmanager_continuityplans_items';
+    public const DEPENDENCIES = 'glpi_plugin_grcmanager_continuityplans_dependencies';
     public const VERSIONS = 'glpi_plugin_grcmanager_continuityplanversions';
     public const APPROVERS = 'glpi_plugin_grcmanager_continuityplanversions_users';
     public const TESTS = 'glpi_plugin_grcmanager_continuityplantests';
@@ -68,6 +72,8 @@ final class ContinuityPlanTables implements FeatureTables
                 `review_months` int NOT NULL DEFAULT 0 COMMENT 'Periodicite de revue, 0 : reglage par defaut',
                 `date_approved` date DEFAULT NULL,
                 `next_review_date` date DEFAULT NULL,
+                `review_reminder_key` varchar(32) NOT NULL DEFAULT ''
+                    COMMENT 'Dernier rappel de revue envoye (etat et date)',
                 `comment` text,
                 `is_deleted` tinyint NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
@@ -92,6 +98,19 @@ final class ContinuityPlanTables implements FeatureTables
                 `plugin_grcmanager_continuityplans_id` int {$keySign} NOT NULL DEFAULT 0,
                 `itemtype` varchar(100) NOT NULL DEFAULT '',
                 `items_id` int {$keySign} NOT NULL DEFAULT 0,
+                `date_creation` timestamp NULL DEFAULT NULL,
+                PRIMARY KEY (`id`),
+                UNIQUE KEY `unicity` (`plugin_grcmanager_continuityplans_id`, `itemtype`, `items_id`),
+                KEY `item` (`itemtype`, `items_id`)
+            ) {$suffix}");
+        }
+        if (!$DB->tableExists(self::DEPENDENCIES)) {
+            $DB->doQuery("CREATE TABLE `" . self::DEPENDENCIES . "` (
+                `id` int {$keySign} NOT NULL AUTO_INCREMENT,
+                `plugin_grcmanager_continuityplans_id` int {$keySign} NOT NULL DEFAULT 0,
+                `itemtype` varchar(100) NOT NULL DEFAULT '',
+                `items_id` int {$keySign} NOT NULL DEFAULT 0,
+                `recovery_order` int NOT NULL DEFAULT 0 COMMENT 'Ordre de reprise, 1 en premier',
                 `date_creation` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `unicity` (`plugin_grcmanager_continuityplans_id`, `itemtype`, `items_id`),
@@ -126,10 +145,13 @@ final class ContinuityPlanTables implements FeatureTables
                 `status` varchar(16) NOT NULL DEFAULT 'pending',
                 `comment` text,
                 `date_answered` timestamp NULL DEFAULT NULL,
+                `users_id_substitute` int {$keySign} NOT NULL DEFAULT 0
+                    COMMENT 'Remplacant qui a repondu pour un approbateur absent',
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `unicity` (`plugin_grcmanager_continuityplanversions_id`, `users_id`),
                 KEY `users_id` (`users_id`),
-                KEY `status` (`status`)
+                KEY `status` (`status`),
+                KEY `users_id_substitute` (`users_id_substitute`)
             ) {$suffix}");
         }
         if (!$DB->tableExists(self::TESTS)) {
@@ -155,10 +177,37 @@ final class ContinuityPlanTables implements FeatureTables
                 KEY `item` (`itemtype`, `items_id`)
             ) {$suffix}");
         }
+        // Issue #2026 : rappel avant la date de revue, puis quand elle est dépassée.
+        CronTask::Register(
+            ContinuityPlanReminder::class,
+            ContinuityPlanReminder::CRON_NAME,
+            DAY_TIMESTAMP,
+            [
+                'comment' => 'Rappelle les plans de continuité à revoir',
+                'mode'    => CronTask::MODE_EXTERNAL,
+            ]
+        );
     }
 
+    /** Issue #2026 : remplaçant qui a répondu, rappel de revue déjà envoyé. */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if (!$DB->fieldExists(self::PLANS, 'review_reminder_key', false)) {
+            $migration->addField(self::PLANS, 'review_reminder_key', "varchar(32) NOT NULL DEFAULT ''", [
+                'after'   => 'next_review_date',
+                'comment' => 'Dernier rappel de revue envoye (etat et date)',
+            ]);
+        }
+        if (!$DB->fieldExists(self::APPROVERS, 'users_id_substitute', false)) {
+            $migration->addField(self::APPROVERS, 'users_id_substitute', 'fkey', [
+                'after'   => 'date_answered',
+                'comment' => 'Remplacant qui a repondu pour un approbateur absent',
+            ]);
+            $migration->addKey(self::APPROVERS, 'users_id_substitute');
+        }
+        $migration->executeMigration();
     }
 
     public static function uninstall(Migration $migration): void
@@ -166,12 +215,17 @@ final class ContinuityPlanTables implements FeatureTables
         $migration->dropTable(self::TESTS);
         $migration->dropTable(self::APPROVERS);
         $migration->dropTable(self::VERSIONS);
+        $migration->dropTable(self::DEPENDENCIES);
         $migration->dropTable(self::ITEMS);
         $migration->dropTable(self::PLANS);
     }
 
     public static function pluginClasses(): array
     {
-        return [\GlpiPlugin\Grcmanager\ContinuityPlan::class];
+        return [
+            \GlpiPlugin\Grcmanager\ContinuityPlan::class,
+            // Issue #2026 : approbation et revue des plans.
+            \GlpiPlugin\Grcmanager\NotificationTargetContinuityPlan::class,
+        ];
     }
 }

@@ -28,9 +28,14 @@ use GlpiPlugin\Grcmanager\CompetenceGapAlert;
 use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\ContextItem;
+use GlpiPlugin\Grcmanager\ContinuityPlan;
+use GlpiPlugin\Grcmanager\ContinuityPlanReminder;
+use GlpiPlugin\Grcmanager\ContinuityPlanVersion;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlAutoTest;
 use GlpiPlugin\Grcmanager\ControlTestReminder;
+use GlpiPlugin\Grcmanager\DataBreach;
+use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\IncidentAccessWatch;
 use GlpiPlugin\Grcmanager\KriAlert;
@@ -42,6 +47,7 @@ use GlpiPlugin\Grcmanager\NotificationTargetBusinessProcess;
 use GlpiPlugin\Grcmanager\NotificationTargetCompetenceGapAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetContextItem;
 use GlpiPlugin\Grcmanager\NotificationTargetComplianceEvent;
+use GlpiPlugin\Grcmanager\NotificationTargetContinuityPlan;
 use GlpiPlugin\Grcmanager\NotificationTargetControl;
 use GlpiPlugin\Grcmanager\NotificationTargetEvidence;
 use GlpiPlugin\Grcmanager\NotificationTargetIncidentAccessWatch;
@@ -721,6 +727,44 @@ final class NotificationTemplateDefaults
                 [NotificationTargetServiceStatus::TARGET_SUBSCRIBERS],
                 'Changement d\'état d\'un service', '',
             ],
+            // Issue #2026 : plans de continuité, demandes de droits et violations de données. Inactives au
+            // départ ; noms repris du code (événements des classes NotificationTarget*).
+            'continuityplan_approval_request' => [
+                ContinuityPlan::class, ContinuityPlanVersion::REQUEST_EVENT, 'Continuity plan approval requested', '',
+                [NotificationTargetContinuityPlan::TARGET_APPROVERS],
+                'Approbation d\'un plan de continuité demandée', '', '', '', false,
+            ],
+            'continuityplan_approval_decision' => [
+                ContinuityPlan::class, ContinuityPlanVersion::DECISION_EVENT, 'Continuity plan approval decision', '',
+                [NotificationTargetContinuityPlan::TARGET_REQUESTER, NotificationTargetContinuityPlan::TARGET_OWNER],
+                'Décision sur un plan de continuité', '', '', '', false,
+            ],
+            'continuityplan_review' => [
+                ContinuityPlan::class, ContinuityPlanReminder::EVENT, 'Continuity plan to review', '',
+                [NotificationTargetContinuityPlan::TARGET_OWNER, NotificationTargetContinuityPlan::TARGET_CISO_GROUP],
+                'Plan de continuité à revoir', '', '', '', false,
+            ],
+            'datasubjectrequest_new' => [
+                DataSubjectRequest::class, DataSubjectRequest::NEW_EVENT, 'New data subject request', '',
+                PrivacyCaseNotificationTarget::DEFAULT_TARGETS,
+                'Nouvelle demande de droits', '', '', '', false,
+            ],
+            'datasubjectrequest_deadline' => [
+                DataSubjectRequest::class, DataSubjectRequest::DEADLINE_EVENT,
+                'Data subject request: deadline close or passed', '',
+                PrivacyCaseNotificationTarget::DEFAULT_TARGETS,
+                'Demande de droits : échéance proche ou dépassée', '', '', '', false,
+            ],
+            'databreach_new' => [
+                DataBreach::class, DataBreach::NEW_EVENT, 'New data breach recorded', '',
+                PrivacyCaseNotificationTarget::DEFAULT_TARGETS,
+                'Nouvelle violation de données inscrite', '', '', '', false,
+            ],
+            'databreach_deadline' => [
+                DataBreach::class, DataBreach::DEADLINE_EVENT, 'Data breach: 72 h deadline close or passed', '',
+                PrivacyCaseNotificationTarget::DEFAULT_TARGETS,
+                'Violation de données : délai de 72 h proche ou dépassé', '', '', '', false,
+            ],
             // Issue #1897 : alerte de crise, adressée à une personne à la fois.
             'crisis_alert' => [
                 // Textes repris du code (NotificationTargetCrisisAlert).
@@ -1291,6 +1335,55 @@ final class NotificationTemplateDefaults
                         NotificationHtml::link('##policyapproval.url##', $link),
                     ]),
                 ];
+
+            case 'datasubjectrequest_new':
+            case 'datasubjectrequest_deadline':
+                $title = $head('##datasubjectrequest.action##', '##datasubjectrequest.id##');
+
+                return self::simple($title, $title, [
+                    $line('Right exercised', '##datasubjectrequest.type##'),
+                    $line('Date of receipt', '##datasubjectrequest.received##'),
+                    $line('Deadline', '##datasubjectrequest.deadline##'),
+                    $line('State of the deadline', '##datasubjectrequest.state##'),
+                ], [], '##datasubjectrequest.url##', $t('Open the record in GLPI'), $head);
+
+            case 'databreach_new':
+            case 'databreach_deadline':
+                $title = $head('##databreach.action##', '##databreach.id##');
+
+                return self::simple($title, $title, [
+                    $line('Became known on', '##databreach.known##'),
+                    $line('Deadline', '##databreach.deadline##'),
+                    $line('State of the deadline', '##databreach.state##'),
+                ], [], '##databreach.url##', $t('Open the record in GLPI'), $head);
+
+            case 'continuityplan_approval_request':
+                $title = $head('##continuityplan.action##', '##continuityplan.name## ##continuityplan.version##');
+
+                return self::simple($title, $title, [
+                    $line('Requester', '##continuityplan.requester##'),
+                    $line('Request date', '##continuityplan.date##'),
+                    $line('Comment', '##continuityplan.comment##'),
+                ], [], '##continuityplan.approvalurl##', $t('Read the frozen version and answer'), $head);
+
+            case 'continuityplan_approval_decision':
+                $title = $head('##continuityplan.name## ##continuityplan.version##', '##continuityplan.decision##');
+
+                return self::simple($head('##continuityplan.action##', $title), $title, [
+                    $line('Decision', '##continuityplan.decision##'),
+                    $line('Comments of the approvers', '##continuityplan.comments##'),
+                ], [], '##continuityplan.url##', $t('Open the continuity plan'), $head);
+
+            case 'continuityplan_review':
+                $title = $head('##continuityplan.action##', '##continuityplan.name##');
+
+                return self::simple($title, $title, [
+                    $line('Review date', '##continuityplan.reviewdate##'),
+                    $line('Deadline', '##continuityplan.reviewstate##'),
+                    $line('Owner of the plan', '##continuityplan.owner##'),
+                ], [
+                    '##continuityplan.advice##',
+                ], '##continuityplan.url##', $t('Open the continuity plan'), $head);
 
             case 'policy_approval_decision':
                 $title = $head('##policyapproval.title## ##policyapproval.version##', '##policyapproval.decision##');

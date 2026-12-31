@@ -31,11 +31,15 @@ use GlpiPlugin\Grcmanager\AuditWorksheetReview;
 use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\Control;
+use GlpiPlugin\Grcmanager\ContinuityPlanVersion;
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\ControlWording;
 use GlpiPlugin\Grcmanager\CrisisAlert;
 use GlpiPlugin\Grcmanager\MySpace;
+use GlpiPlugin\Grcmanager\DataBreach;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
+use GlpiPlugin\Grcmanager\Delegation;
+use GlpiPlugin\Grcmanager\Dpia;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\IsmsCommunicationOccurrence;
@@ -65,7 +69,9 @@ use GlpiPlugin\Grcmanager\Services\Itsm\ServiceAgreementRules;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
 use GlpiPlugin\Grcmanager\Services\Pci\PciTraRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
+use GlpiPlugin\Grcmanager\Services\Privacy\DataBreachRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\DataSubjectRequestRules;
+use GlpiPlugin\Grcmanager\Services\Privacy\DpiaRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\LegitimateInterestRules;
 use GlpiPlugin\Grcmanager\Services\Responsibility\AcknowledgementRules;
 use GlpiPlugin\Grcmanager\Services\Review\PeriodicReviewCatalog;
@@ -78,6 +84,7 @@ use GlpiPlugin\Grcmanager\TabLink;
 use GlpiPlugin\Grcmanager\Training;
 use GlpiPlugin\Grcmanager\TrainingQuiz;
 use Html;
+use Group_User;
 use Session;
 
 /**
@@ -120,6 +127,7 @@ final class MySpaceProvider
             self::aiActObligations($usersId, $today),
             self::soaApprovals($usersId),
             self::policyApprovals($usersId),
+            self::continuityApprovals($usersId),
             self::ratingApprovals($usersId),
             self::reportedRisks(),
             self::projectSignoffs($usersId),
@@ -130,6 +138,8 @@ final class MySpaceProvider
             self::capacityReviews($usersId),
             self::serviceAgreements($usersId),
             self::dataSubjectRequests($usersId),
+            self::dataBreaches($usersId),
+            self::dpoOpinions($usersId),
             self::audits($usersId),
             self::evidenceRequests($usersId),
             self::evidenceReviews($usersId),
@@ -770,6 +780,28 @@ final class MySpaceProvider
     }
 
     /**
+     * Issue #2026 : versions de plans de continuité qui attendent la réponse de la personne.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function continuityApprovals(int $usersId): array
+    {
+        $list = [];
+        foreach (ContinuityPlanVersion::pendingForUser($usersId) as $row) {
+            $list[] = self::candidate(
+                'continuity_approval',
+                (int) $row['id'],
+                sprintf(__('%1$s, version %2$s', 'grcmanager'), (string) $row['name'], (string) $row['version']),
+                null,
+                ContinuityPlanVersion::getPageURL(),
+                true
+            );
+        }
+
+        return $list;
+    }
+
+    /**
      * Issue #885 : modifications de cotation de risque dont l'étape en cours attend la personne
      * (membre du groupe de l'étape, ni l'auteur ni un valideur d'une étape précédente).
      *
@@ -1007,6 +1039,18 @@ final class MySpaceProvider
                 $onBehalf($row)
             );
         }
+        // Issue #2026 : versions de plans de continuité de l'approbateur absent.
+        foreach (ContinuityPlanVersion::pendingOnBehalf($usersId) as $row) {
+            $list[] = self::candidate(
+                'continuity_approval',
+                (int) $row['id'],
+                sprintf(__('%1$s, version %2$s', 'grcmanager'), (string) $row['name'], (string) $row['version']),
+                null,
+                ContinuityPlanVersion::getPageURL(),
+                true,
+                $onBehalf($row)
+            );
+        }
         // Issue #1361 : étapes de validation d'une modification de cotation du valideur absent.
         foreach (RiskRatingRequest::pendingOnBehalf($usersId) as $row) {
             $list[] = self::candidate(
@@ -1083,7 +1127,7 @@ final class MySpaceProvider
             return [];
         }
         $list = [];
-        foreach (self::rows(DataSubjectRequest::class, ['users_id' => $usersId, 'is_deleted' => 0]) as $row) {
+        foreach (self::rows(DataSubjectRequest::class, self::handledBy($usersId) + ['is_deleted' => 0]) as $row) {
             if (DataSubjectRequestRules::isClosed((string) $row['status'])) {
                 continue;
             }
@@ -1107,6 +1151,95 @@ final class MySpaceProvider
      *
      * @return list<array<string, mixed>>
      */
+    /**
+     * Issue #2026 : dossiers confiés à la personne, ou à l'un de ses groupes tant que personne n'est nommé.
+     *
+     * @return array<string, mixed>
+     */
+    private static function handledBy(int $usersId): array
+    {
+        $mine = ['users_id' => $usersId];
+        $groups = array_map('intval', array_column(Group_User::getUserGroups($usersId), 'id'));
+
+        return ['OR' => $groups === [] ? [$mine] : [$mine, ['users_id' => 0, 'groups_id' => $groups]]];
+    }
+
+    /**
+     * Issue #2026 : violations de données dont la notification à l'autorité reste à décider (72 h).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function dataBreaches(int $usersId): array
+    {
+        if (!DataBreach::canView()) {
+            return [];
+        }
+        $list = [];
+        $where = self::handledBy($usersId)
+            + ['authority_decision' => DataBreachRules::DEFAULT_DECISION, 'is_deleted' => 0];
+        foreach (self::rows(DataBreach::class, $where) as $row) {
+            $id = (int) $row['id'];
+            $state = DataBreach::stateOf($row);
+            $list[] = self::candidate(
+                'data_breach',
+                $id,
+                (string) $row['name'],
+                substr((string) $state['deadline'], 0, 10),
+                DataBreach::getFormURLWithID($id),
+                true,
+                $state['label']
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #2026 : analyses d'impact complètes auxquelles il ne manque que l'avis du DPO, pour la personne
+     * nommée, sinon pour chaque membre du groupe DPO (ou le remplaçant déclaré d'un absent) qui peut
+     * modifier la fiche.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function dpoOpinions(int $usersId): array
+    {
+        global $DB;
+
+        if (!Dpia::canView() || !ProcessingActivity::canUpdate()) {
+            return [];
+        }
+        $waiting = [];
+        foreach ($DB->request(['FROM' => Dpia::getTable(), 'WHERE' => ['status' => DpiaRules::STATUS_DRAFT]]) as $row) {
+            if (DpiaRules::missingForApproval($row) === ['dpo_opinion']) {
+                $waiting[(int) $row[Dpia::ACTIVITY_FK]] = (int) $row['users_id_dpo'];
+            }
+        }
+        $list = [];
+        $where = ['id' => array_keys($waiting), 'is_deleted' => 0];
+        foreach ($waiting === [] ? [] : self::rows(ProcessingActivity::class, $where) as $row) {
+            $activity = new ProcessingActivity();
+            $id = (int) $row['id'];
+            $namedId = $waiting[$id];
+            if (!$activity->can($id, UPDATE) || ($namedId > 0 && $namedId !== $usersId)) {
+                continue;
+            }
+            $holderId = Dpia::opinionSignerFor($activity, $namedId, $usersId);
+            if ($holderId !== null) {
+                $list[] = self::candidate(
+                    'dpo_opinion',
+                    $id,
+                    (string) $row['name'],
+                    null,
+                    TabLink::forItem(ProcessingActivity::class, $id, Dpia::class),
+                    true,
+                    $holderId > 0 ? Delegation::onBehalfLabel($usersId, $holderId) : ''
+                );
+            }
+        }
+
+        return $list;
+    }
+
     /**
      * Issue #538 : demandes de preuves d'audit confiées à la personne, sans droit sur le plugin : le
      * lien ouvre « Mes demandes de preuves ».

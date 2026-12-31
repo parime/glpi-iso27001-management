@@ -62,6 +62,19 @@ final class ContinuityPlanFeature implements MenuPagesProvider, PageHelpProvider
                 ),
                 'reference' => __('ISO/IEC 27001, controls A.5.29 and A.5.30; ISO 22301', 'grcmanager'),
             ],
+            // Issue #2026 : page de l'approbateur, ouverte aussi sans droit sur la continuité.
+            'continuityplanapproval' => [
+                'purpose'   => __(
+                    'The continuity and recovery plans awaiting your approval: read the frozen version, then '
+                        . 'approve or reject it with a comment.',
+                    'grcmanager'
+                ),
+                'expected'  => __(
+                    'Answer each request; a rejection needs a comment so that the author can correct the plan.',
+                    'grcmanager'
+                ),
+                'reference' => __('ISO/IEC 27001, controls A.5.29 and A.5.30; ISO 22301', 'grcmanager'),
+            ],
         ];
     }
 

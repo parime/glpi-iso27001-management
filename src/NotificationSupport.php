@@ -67,6 +67,21 @@ final class NotificationSupport
     }
 
     /**
+     * Issue #2026 : les notifications de GLPI sont actives, et au moins une l'est pour cet événement.
+     *
+     * @param class-string $itemtype
+     */
+    public static function isActive(string $itemtype, string $event): bool
+    {
+        global $CFG_GLPI;
+
+        return !empty($CFG_GLPI['use_notifications'])
+            && countElementsInTable('glpi_notifications', [
+                'itemtype' => $itemtype, 'event' => $event, 'is_active' => 1,
+            ]) > 0;
+    }
+
+    /**
      * Le compte GLPI peut-il recevoir une notification sur un objet de cette entité ?
      *
      * @param array<string, int> $rights    droit => valeur, tous exigés sur un même profil

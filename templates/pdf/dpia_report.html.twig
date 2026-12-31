@@ -77,5 +77,6 @@
 <h3>{{ __('Opinion of the DPO', 'grcmanager') }}{{ dpo_name ? ' (' ~ dpo_name ~ ')' : '' }}</h3>
 <p>{{ dpia.dpo_opinion|default('')|nl2br }}</p>
 {% if opinion_date %}<p>{{ opinion_date }}</p>{% endif %}
+{% if signature %}<p>{{ signature }}</p>{% endif %}
 <h3>{{ __('Views of the people concerned', 'grcmanager') }}</h3>
 <p>{{ dpia.data_subjects_views|default('')|nl2br }}</p>

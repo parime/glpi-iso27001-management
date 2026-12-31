@@ -172,6 +172,15 @@ final class IsmsRoles
         return ['changes' => $changes, 'invalid' => $invalid];
     }
 
+    /** Issue #2026 : la personne est-elle membre du groupe de ce rôle ? */
+    public static function isMember(string $role, int $usersId): bool
+    {
+        $groupsId = self::groupId($role);
+
+        return $groupsId > 0 && $usersId > 0
+            && countElementsInTable(Group_User::getTable(), ['groups_id' => $groupsId, 'users_id' => $usersId]) > 0;
+    }
+
     /**
      * Membres actifs du groupe (titulaires et suppléants), par nom.
      *

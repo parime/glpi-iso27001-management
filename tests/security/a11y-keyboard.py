@@ -46,6 +46,7 @@ SCREENS = [
     ('auditevidencerequest.mine.php', None),
     # Approuver une politique.
     ('policyapproval.php', None),
+    ('continuityplanapproval.php', None),
     ('policy.form.php@fiche', 'button[name="update"]'),
 ]
 

@@ -112,6 +112,21 @@ final class DelegationConfig
                 ),
                 'icon'  => 'ti-shield-lock',
             ],
+            // Issue #2026 : plans de continuité et avis du DPO.
+            DelegationRules::TYPE_CONTINUITY_APPROVAL => [
+                'label' => __('Continuity plan approval', 'grcmanager'),
+                'help'  => $approvalHelp,
+                'icon'  => 'ti-file-text-shield',
+            ],
+            DelegationRules::TYPE_DPO_OPINION => [
+                'label' => __('DPO opinion on an impact assessment', 'grcmanager'),
+                'help'  => __(
+                    'The substitute gives the opinion on the assessments he can already modify, for the absent '
+                        . 'member of the DPO group.',
+                    'grcmanager'
+                ),
+                'icon'  => 'ti-user-shield',
+            ],
         ];
     }
 }
