@@ -2,9 +2,14 @@
 # Tests de securite de bout en bout, communs aux jobs GLPI 11 et GLPI 12 (issue #980) : avant, la
 # matrice d'acces et le test XSS ne tournaient que sur GLPI 11.
 #
-# Usage : security-e2e.sh matrix|xss|js|edit|old-urls|a11y|purge [url GLPI]
-#   matrix : matrice de controle d'acces (profils limites a une entite, puis super-admin)
+# Usage : security-e2e.sh matrix|matrix-limited|matrix-admin|xss|xss-data|js|edit|old-urls|a11y|purge [url GLPI]
+#   matrix : matrice de controle d'acces (profils limites a une entite, puis super-admin), soit les deux
+#            moities suivantes a la suite ; la CI les lance dans deux jobs, chacun sur sa propre instance
+#   matrix-limited : gestionnaire de l'entite A, puis profils sans droit, lecteur et general, en
+#            parallele (sessions separees), entre deux comptages des lignes de chaque table
+#   matrix-admin   : super-admin
 #   xss    : charge piegee dans chaque champ texte libre, aucune page ne la restitue sans echappement
+#   xss-data : donnees piegees seulement (avant js, a11y et old-urls, sur l'instance du navigateur)
 #   js     : erreurs JavaScript et boites de dialogue dans Chromium (tests/security/js-errors.py), dans
 #            l'image Playwright officielle : Playwright n'installe pas Chromium sur le runner Ubuntu 26.04
 #   a11y   : accessibilite (tests/security/a11y-check.py, axe-core) sur des pages cles, en theme clair
@@ -13,7 +18,8 @@
 #   old-urls : anciennes adresses et anciennes ancres de la configuration redirigees vers leur
 #            nouvelle place (tests/security/old-urls.py, liste old-urls.txt, issue #1050)
 #   purge  : purge du jeu de donnees (tests/security/purge.php), puis nouvelle creation
-# Variable : GLPI_CONTAINER (conteneur GLPI, par defaut « glpi »).
+# Variables : GLPI_CONTAINER (conteneur GLPI, par defaut « glpi ») ; BROWSER_SHARDS (js, a11y et
+# old-urls : nombre de navigateurs lances en parallele, chacun sur sa tranche de pages, 3 par defaut).
 set -euo pipefail
 STEP=$1 BASE=${2:-http://localhost:8080} C=${GLPI_CONTAINER:-glpi}
 # Image officielle Playwright Python, epinglee par digest : Chromium et ses bibliotheques ; le paquet
@@ -26,8 +32,33 @@ setup() { docker exec -u www-data "$C" php /var/www/glpi/plugins/grcmanager/test
 # (port 80) echouaient (ERR_CONNECTION_REFUSED).
 BROWSER_BASE=${BROWSER_BASE:-http://localhost}
 browser() {
-  docker run --rm --network "container:$C" --ipc=host -v "$PWD:/w:ro" -w /w "$PLAYWRIGHT_IMAGE" \
+  docker run --rm -e BROWSER_SHARD --network "container:$C" --ipc=host -v "$PWD:/w:ro" -w /w "$PLAYWRIGHT_IMAGE" \
     sh -c 'pip install --quiet --disable-pip-version-check playwright==1.57.0 && exec python "$@"' sh "$@"
+}
+# Lance des commandes en parallele, affiche leurs journaux l'un apres l'autre, puis echoue si l'une
+# d'elles a echoue : parallel <fonction> <argument>..., une execution de la fonction par argument.
+parallel() {
+  local fn=$1 dir st=0 i pids=() a; shift
+  [ $# -gt 0 ] || { echo "::error::aucune commande a lancer en parallele"; return 1; }
+  dir=$(mktemp -d)
+  for a in "$@"; do
+    ( "$fn" "$a" ) > "$dir/${#pids[@]}" 2>&1 &
+    pids+=($!)
+  done
+  for i in "${!pids[@]}"; do
+    wait "${pids[$i]}" || st=1
+    cat "$dir/$i"
+  done
+  rm -rf "$dir"
+  return $st
+}
+# Le meme script sur toutes ses pages, reparties entre BROWSER_SHARDS navigateurs (une session chacun).
+SHARDS=${BROWSER_SHARDS:-3}
+sharded() {
+  local args=("$@") list=() i
+  one_shard() { BROWSER_SHARD=$1 browser "${args[@]}"; }
+  for i in $(seq 1 "$SHARDS"); do list+=("$i/$SHARDS"); done
+  parallel one_shard "${list[@]}"
 }
 # Les identifiants du jeu de donnees passent par un fichier : en argument, leur JSON depassait la
 # limite d'un argument sous Linux (128 Kio, « Argument list too long ») a mesure que le jeu grandit.
@@ -42,80 +73,99 @@ matrix() {
   rm -f "$f"
 }
 
+# Jeu de donnees de la matrice, dans $ids : cree, puis recree pour verifier qu'il se relance.
+matrix_data() {
+  # bin/console tourne en root dans les jobs : rend files/ a Apache (www-data).
+  docker exec -u root "$C" chown -R www-data:www-data /var/glpi/files
+  ids=$(setup); echo "$ids"
+  # Issue #1002 : le jeu de donnees se relance sans erreur et sans doublon sur une base deja
+  # utilisee : memes identifiants (hors liens du portail fournisseur, recrees a chaque passage) et
+  # meme nombre de lignes dans chaque table du plugin.
+  counts_first=$(setup counts)
+  ids_again=$(setup) || { echo "::error::setup.php echoue a la deuxieme execution sur la meme base"; exit 1; }
+  same='with_entries(select(.key | startswith("portal_token_") | not))'
+  [ "$(jq -S "$same" <<< "$ids")" = "$(jq -S "$same" <<< "$ids_again")" ] \
+    || { echo "::error::setup.php relance ne retrouve pas les memes objets"; diff <(jq -S "$same" <<< "$ids") <(jq -S "$same" <<< "$ids_again") || true; exit 1; }
+  counts_again=$(setup counts)
+  [ "$counts_first" = "$counts_again" ] \
+    || { echo "::error::setup.php relance a cree des doublons"; diff <(jq -S . <<< "$counts_first") <(jq -S . <<< "$counts_again") || true; exit 1; }
+  echo "OK  jeu de donnees relance sans erreur ni doublon"
+  # La deuxieme execution recree les liens du portail fournisseur : ce sont eux qui sont valides.
+  ids=$ids_again
+}
+matrix_limited() {
+  matrix limited iso-gestionnaire 'Secrev#2026' "$ids"
+  links=$(setup risk-links "$(jq -r .risk <<< "$ids")")
+  jq -e --arg b "Computer:$(jq -r .computer_B <<< "$ids")" 'index($b) != null' <<< "$links" > /dev/null \
+    || { echo "::error::enregistrer le risque a efface le lien vers un actif invisible pour l'utilisateur : $links"; exit 1; }
+  approvers=$(setup soa-approvers)
+  jq -e --argjson me "$(jq -r .manager <<< "$ids")" '.approvers | index($me) == null' <<< "$approvers" > /dev/null \
+    || { echo "::error::le demandeur s'est designe approbateur de sa propre SoA : $approvers"; exit 1; }
+  echo "OK  liens du risque conserves ($links), demandeur absent des approbateurs ($approvers)"
+  # Issue #375 : enregistrer le traitement de A ne retire pas l'ordinateur de B, invisible pour lui.
+  plinks=$(setup processing-links "$(jq -r .processing_A <<< "$ids")")
+  jq -e --arg b "Computer:$(jq -r .computer_B <<< "$ids")" --arg a "Computer:$(jq -r .computer_A <<< "$ids")" \
+    'index($b) != null and index($a) != null' <<< "$plinks" > /dev/null \
+    || { echo "::error::enregistrer le traitement a modifie un lien vers un actif invisible pour l'utilisateur : $plinks"; exit 1; }
+  echo "OK  liens du traitement conserves ($plinks)"
+  # Issue #1472 : aucune tache planifiee ne tourne pendant le passage des profils sans droit ou en
+  # lecture. Le conteneur GLPI les lance de lui-meme : l'alerte « competencegaps » ou la photo
+  # mensuelle de maturite, ecrites par une tache, etaient imputees au profil en cours. Les taches
+  # sont remises en attente a la fin, meme en cas d'echec.
+  crons=$(setup crons-off) || { echo "::error::impossible de suspendre les taches planifiees"; exit 1; }
+  trap 'setup crons-on "$crons" > /dev/null || true' EXIT
+  echo "Taches planifiees suspendues pendant le comptage : $crons"
+  counts_before=$(setup counts)
+  # Aucun de ces trois profils n'ecrit de donnee du SMSI : ils passent en parallele, chacun avec sa session.
+  read_only_profile() {
+    case $1 in
+      none)    matrix none iso-sans-droit 'Secrev#2026' "$ids" ;;
+      reader)  matrix reader iso-lecteur 'Secrev#2026' "$ids" ;;
+      # Registres sensibles : droit general du SMSI sans le droit dedie.
+      general) matrix general iso-general 'Secrev#2026' "$ids" ;;
+    esac
+  }
+  parallel read_only_profile none reader general || exit 1
+  counts_after=$(setup counts)
+  setup crons-on "$crons" > /dev/null; trap - EXIT
+  # Issue #1079 : le fragment 877 tourne desormais pour ces profils ; chacun y regle son propre
+  # recapitulatif par e-mail (une ligne par utilisateur dans personaldigests), ouvert a toute
+  # session par conception (#877). Ce n'est pas une donnee du SMSI : la table est hors comparaison.
+  # La photo mensuelle de maturite (maturitysnapshots), ecrite par la seule tache « maturitysnapshot »,
+  # est de nouveau comparee : les taches sont suspendues pendant le comptage (issue #1472).
+  # Issue #876 : chaque appel au serveur MCP (front/mcp.php, fragment 876-mcp) compte les appels du
+  # jeton et les echecs de l'adresse IP dans mcpthrottles : compteurs de limitation de debit, pas une
+  # donnee du SMSI ; la table est hors comparaison.
+  own='del(.glpi_plugin_grcmanager_personaldigests)'
+  own="$own | del(.glpi_plugin_grcmanager_mcpthrottles)"
+  counts_before=$(jq -cS "$own" <<< "$counts_before"); counts_after=$(jq -cS "$own" <<< "$counts_after")
+  [ "$counts_before" = "$counts_after" ] || { echo "::error::un profil sans droit ou en lecture seule a cree ou supprime des donnees"; echo "avant : $counts_before"; echo "apres : $counts_after"; exit 1; }
+  echo "OK  aucune ligne creee ni supprimee par les profils sans droit et lecteur"
+}
+matrix_admin() { matrix admin glpi glpi "$ids"; }
+
 case $STEP in
-  matrix)
-    # bin/console tourne en root dans les jobs : rend files/ a Apache (www-data).
-    docker exec -u root "$C" chown -R www-data:www-data /var/glpi/files
-    ids=$(setup); echo "$ids"
-    # Issue #1002 : le jeu de donnees se relance sans erreur et sans doublon sur une base deja
-    # utilisee : memes identifiants (hors liens du portail fournisseur, recrees a chaque passage) et
-    # meme nombre de lignes dans chaque table du plugin.
-    counts_first=$(setup counts)
-    ids_again=$(setup) || { echo "::error::setup.php echoue a la deuxieme execution sur la meme base"; exit 1; }
-    same='with_entries(select(.key | startswith("portal_token_") | not))'
-    [ "$(jq -S "$same" <<< "$ids")" = "$(jq -S "$same" <<< "$ids_again")" ] \
-      || { echo "::error::setup.php relance ne retrouve pas les memes objets"; diff <(jq -S "$same" <<< "$ids") <(jq -S "$same" <<< "$ids_again") || true; exit 1; }
-    counts_again=$(setup counts)
-    [ "$counts_first" = "$counts_again" ] \
-      || { echo "::error::setup.php relance a cree des doublons"; diff <(jq -S . <<< "$counts_first") <(jq -S . <<< "$counts_again") || true; exit 1; }
-    echo "OK  jeu de donnees relance sans erreur ni doublon"
-    # La deuxieme execution recree les liens du portail fournisseur : ce sont eux qui sont valides.
-    ids=$ids_again
-    matrix limited iso-gestionnaire 'Secrev#2026' "$ids"
-    links=$(setup risk-links "$(jq -r .risk <<< "$ids")")
-    jq -e --arg b "Computer:$(jq -r .computer_B <<< "$ids")" 'index($b) != null' <<< "$links" > /dev/null \
-      || { echo "::error::enregistrer le risque a efface le lien vers un actif invisible pour l'utilisateur : $links"; exit 1; }
-    approvers=$(setup soa-approvers)
-    jq -e --argjson me "$(jq -r .manager <<< "$ids")" '.approvers | index($me) == null' <<< "$approvers" > /dev/null \
-      || { echo "::error::le demandeur s'est designe approbateur de sa propre SoA : $approvers"; exit 1; }
-    echo "OK  liens du risque conserves ($links), demandeur absent des approbateurs ($approvers)"
-    # Issue #375 : enregistrer le traitement de A ne retire pas l'ordinateur de B, invisible pour lui.
-    plinks=$(setup processing-links "$(jq -r .processing_A <<< "$ids")")
-    jq -e --arg b "Computer:$(jq -r .computer_B <<< "$ids")" --arg a "Computer:$(jq -r .computer_A <<< "$ids")" \
-      'index($b) != null and index($a) != null' <<< "$plinks" > /dev/null \
-      || { echo "::error::enregistrer le traitement a modifie un lien vers un actif invisible pour l'utilisateur : $plinks"; exit 1; }
-    echo "OK  liens du traitement conserves ($plinks)"
-    # Issue #1472 : aucune tache planifiee ne tourne pendant le passage des profils sans droit ou en
-    # lecture. Le conteneur GLPI les lance de lui-meme : l'alerte « competencegaps » ou la photo
-    # mensuelle de maturite, ecrites par une tache, etaient imputees au profil en cours. Les taches
-    # sont remises en attente a la fin, meme en cas d'echec.
-    crons=$(setup crons-off) || { echo "::error::impossible de suspendre les taches planifiees"; exit 1; }
-    trap 'setup crons-on "$crons" > /dev/null || true' EXIT
-    echo "Taches planifiees suspendues pendant le comptage : $crons"
-    counts_before=$(setup counts)
-    matrix none iso-sans-droit 'Secrev#2026' "$ids"
-    matrix reader iso-lecteur 'Secrev#2026' "$ids"
-    # Registres sensibles : droit general du SMSI sans le droit dedie.
-    matrix general iso-general 'Secrev#2026' "$ids"
-    counts_after=$(setup counts)
-    setup crons-on "$crons" > /dev/null; trap - EXIT
-    # Issue #1079 : le fragment 877 tourne desormais pour ces profils ; chacun y regle son propre
-    # recapitulatif par e-mail (une ligne par utilisateur dans personaldigests), ouvert a toute
-    # session par conception (#877). Ce n'est pas une donnee du SMSI : la table est hors comparaison.
-    # La photo mensuelle de maturite (maturitysnapshots), ecrite par la seule tache « maturitysnapshot »,
-    # est de nouveau comparee : les taches sont suspendues pendant le comptage (issue #1472).
-    # Issue #876 : chaque appel au serveur MCP (front/mcp.php, fragment 876-mcp) compte les appels du
-    # jeton et les echecs de l'adresse IP dans mcpthrottles : compteurs de limitation de debit, pas une
-    # donnee du SMSI ; la table est hors comparaison.
-    own='del(.glpi_plugin_grcmanager_personaldigests)'
-    own="$own | del(.glpi_plugin_grcmanager_mcpthrottles)"
-    counts_before=$(jq -cS "$own" <<< "$counts_before"); counts_after=$(jq -cS "$own" <<< "$counts_after")
-    [ "$counts_before" = "$counts_after" ] || { echo "::error::un profil sans droit ou en lecture seule a cree ou supprime des donnees"; echo "avant : $counts_before"; echo "apres : $counts_after"; exit 1; }
-    echo "OK  aucune ligne creee ni supprimee par les profils sans droit et lecteur"
-    matrix admin glpi glpi "$ids"
-    ;;
+  matrix) matrix_data; matrix_limited; matrix_admin ;;
+  matrix-limited) matrix_data; matrix_limited ;;
+  matrix-admin) matrix_data; matrix_admin ;;
   xss)
     ids=$(slim "$(setup)")
     xss=$(setup xss "$ids")
     bash tests/security/xss-check.sh "$BASE" "$ids" "$xss"
     ;;
-  js) browser tests/security/js-errors.py "$BROWSER_BASE" front ;;
+  xss-data)
+    ids=$(slim "$(setup)")
+    xss=$(setup xss "$ids")
+    jq -e 'length > 0' <<< "$xss" > /dev/null || { echo "::error::donnees piegees absentes : $xss"; exit 1; }
+    echo "OK  donnees piegees creees ($(jq length <<< "$xss") objets)"
+    ;;
+  js) sharded tests/security/js-errors.py "$BROWSER_BASE" front ;;
   edit) browser tests/security/edit-scenarios.py "$BROWSER_BASE" "$(slim "$(setup)")" ;;
   # Issue #1050 : anciennes adresses et anciennes ancres de la configuration, en super-admin puis
   # en lecteur de l'entite A (jeu de donnees de setup.php).
   old-urls)
     setup > /dev/null
-    browser tests/security/old-urls.py "$BROWSER_BASE" glpi:glpi 'iso-lecteur:Secrev#2026'
+    sharded tests/security/old-urls.py "$BROWSER_BASE" glpi:glpi 'iso-lecteur:Secrev#2026'
     ;;
   a11y)
     # Issue #663 : la palette est lue a la connexion ; celle par defaut est rendue au compte a la fin.
@@ -123,7 +173,7 @@ case $STEP in
     st=0
     for p in default darker; do
       palette "$p"
-      browser tests/security/a11y-check.py "$BROWSER_BASE" "$p" || st=1
+      sharded tests/security/a11y-check.py "$BROWSER_BASE" "$p" || st=1
     done
     palette default
     exit $st
@@ -138,5 +188,5 @@ case $STEP in
     setup > /dev/null || { echo "::error::setup.php echoue apres la purge"; exit 1; }
     echo "OK  jeu de donnees purge puis recree"
     ;;
-  *) echo "usage : $0 matrix|xss|js|edit|old-urls|a11y|purge [url]" >&2; exit 2 ;;
+  *) echo "usage : $0 matrix|matrix-limited|matrix-admin|xss|xss-data|js|edit|old-urls|a11y|purge [url]" >&2; exit 2 ;;
 esac
