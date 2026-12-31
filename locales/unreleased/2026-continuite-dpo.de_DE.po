@@ -182,5 +182,5 @@ msgstr "Kontinuitätsplan öffnen"
 msgid "Open the record in GLPI"
 msgstr "Vorgang in GLPI öffnen"
 
-msgid "Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically."
-msgstr "Prüfen Sie, ob der Plan noch zur Organisation passt, bereiten Sie dann eine neue Version vor und lassen Sie sie genehmigen. Es wird nichts automatisch geändert."
+msgid "Check that the plan still matches the organisation, then have a new version approved."
+msgstr "Prüfen Sie, ob der Plan noch zur Organisation passt, und lassen Sie dann eine neue Version genehmigen."

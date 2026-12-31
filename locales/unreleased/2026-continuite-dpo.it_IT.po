@@ -182,5 +182,5 @@ msgstr "Apri il piano di continuità"
 msgid "Open the record in GLPI"
 msgstr "Apri la pratica in GLPI"
 
-msgid "Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically."
-msgstr "Verifichi che il piano corrisponda ancora all'organizzazione, poi prepari una nuova versione e la faccia approvare. Nulla viene modificato automaticamente."
+msgid "Check that the plan still matches the organisation, then have a new version approved."
+msgstr "Verifichi che il piano corrisponda ancora all'organizzazione, poi faccia approvare una nuova versione."

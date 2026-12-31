@@ -171,6 +171,7 @@ class NotificationTargetContinuityPlan extends NotificationTarget
         $status = ContinuityPlanVersion::versionStatusLabels()[$version['status'] ?? ''][0] ?? '';
         $due = (string) ($options['due_date'] ?? $fields['next_review_date'] ?? '');
         $review = $event === ContinuityPlanReminder::EVENT;
+        $overdue = ($options['review_state'] ?? '') === Rules::REVIEW_OVERDUE;
 
         $this->data['##continuityplan.action##'] = $this->getAllEvents()[$event] ?? '';
         $this->data['##continuityplan.name##'] = (string) ($fields['name'] ?? '');
@@ -191,13 +192,13 @@ class NotificationTargetContinuityPlan extends NotificationTarget
         $this->data['##continuityplan.comments##'] = implode("\n", $comments);
         $this->data['##continuityplan.reviewdate##'] = (string) Html::convDate($due);
         $this->data['##continuityplan.reviewstate##'] = match (true) {
-            !$review                                                          => '',
-            ($options['review_state'] ?? '') === Rules::REVIEW_OVERDUE => _x('deadline passed', 'Overdue', 'grcmanager'),
-            default                                                           => __('Due soon', 'grcmanager'),
+            !$review => '',
+            $overdue => _x('deadline passed', 'Overdue', 'grcmanager'),
+            default  => __('Due soon', 'grcmanager'),
         };
         $this->data['##continuityplan.advice##'] = $review
             ? __(
-                'Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically.',
+                'Check that the plan still matches the organisation, then have a new version approved.',
                 'grcmanager'
             )
             : '';

@@ -750,7 +750,8 @@ final class NotificationTemplateDefaults
                 'Nouvelle demande de droits', '', '', '', false,
             ],
             'datasubjectrequest_deadline' => [
-                DataSubjectRequest::class, DataSubjectRequest::DEADLINE_EVENT, 'Data subject request: deadline close or passed', '',
+                DataSubjectRequest::class, DataSubjectRequest::DEADLINE_EVENT,
+                'Data subject request: deadline close or passed', '',
                 PrivacyCaseNotificationTarget::DEFAULT_TARGETS,
                 'Demande de droits : échéance proche ou dépassée', '', '', '', false,
             ],

@@ -119,7 +119,11 @@ final class PrivacyAssignmentTest extends GrcmanagerIntegrationTestCase
 
         $this->assertSame([(int) $request->getID()], self::space($member, 'data_subject_request'));
         $this->assertSame([(int) $breach->getID()], self::space($member, 'data_breach'));
-        $this->assertSame([(int) $named->getID()], self::space($other, 'data_subject_request'), 'La personne nommée seule.');
+        $this->assertSame(
+            [(int) $named->getID()],
+            self::space($other, 'data_subject_request'),
+            'La personne nommée seule.'
+        );
         $this->assertSame([], self::space($other, 'data_breach'));
 
         // Décision prise : plus rien à faire.

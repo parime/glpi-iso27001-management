@@ -106,7 +106,10 @@ final class ContinuityPlanApprovalTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue(ContinuityPlanVersion::awaitsAnswerFrom($versionId, $substitute));
         $this->assertCount(1, self::approvals($holder));
         $this->assertStringContainsString('Direction', self::approvals($substitute)[0]);
-        $this->assertFalse(ContinuityPlanVersion::answer($versionId, $holder, false, '', $substitute), 'Refus sans motif.');
+        $this->assertFalse(
+            ContinuityPlanVersion::answer($versionId, $holder, false, '', $substitute),
+            'Refus sans motif.'
+        );
         $this->assertTrue(ContinuityPlanVersion::answer($versionId, $holder, true, '', $substitute));
         $this->assertFalse(ContinuityPlanVersion::answer($versionId, $holder, true, ''), 'Une seule réponse.');
 
