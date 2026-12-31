@@ -512,7 +512,7 @@ final class GrundschutzCheck extends CommonGLPI
                 __('Generated on %s', 'grcmanager'),
                 Html::convDateTime(date('Y-m-d H:i:s'))
             ),
-            'perimeter'          => Dropdown::getDropdownName(Entity::getTable(), (int) $object->fields['entities_id']),
+            'entity'             => Dropdown::getDropdownName(Entity::getTable(), (int) $object->fields['entities_id']),
             'framework'          => $framework,
             'level'              => GrundschutzObject::securityLevels()[$object->fields['security_level']] ?? '',
             'categories'         => Properties::decode($object->fields['categories']),

@@ -6,7 +6,7 @@ avec un pourcentage d'avancement :
 
 1. **Choisir les normes à gérer** : le bouton **Ouvrir le réglage** mène à l'encadré **Normes
    actives**, juste sous la liste (ISO/IEC 27001, ISO 9001, ISO 14001, ISO 45001, TAPA, RGPD).
-   Cochez celles que vous gérez, puis cliquez sur **Sauvegarder**. Gardez-en au moins une : sans
+   Cochez celles que vous gérez, puis cliquez sur **Enregistrer**. Gardez-en au moins une : sans
    aucune case cochée, rien n'est modifié et un message le signale. Sur une installation neuve,
    enregistrez même sans changement pour confirmer le choix. Après une mise à jour, l'étape est
    déjà faite : vos normes restent celles que vous utilisiez.

@@ -19,6 +19,7 @@
   <h2>{{ __('Summary', 'grcmanager') }}</h2>
   <table class="grcmanager-pdf-summary">
     {% for label, value in {
+      (__('Entity', 'grcmanager')): entity,
       (__('Security level', 'grcmanager')): level,
       (__('Categories', 'grcmanager')): categories|join(', '),
       (__('Owner', 'grcmanager')): owner,
