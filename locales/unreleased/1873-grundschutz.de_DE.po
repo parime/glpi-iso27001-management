@@ -253,12 +253,6 @@ msgstr[0] "%d Anforderung gilt für dieses Objekt"
 msgstr[1] "%d Anforderungen gelten für dieses Objekt"
 
 #, php-format
-msgid "%d requirement"
-msgid_plural "%d requirements"
-msgstr[0] "%d Anforderung"
-msgstr[1] "%d Anforderungen"
-
-#, php-format
 msgid "And %d other gap."
 msgid_plural "And %d other gaps."
 msgstr[0] "Und %d weitere Abweichung."

@@ -130,7 +130,7 @@
     <input type="hidden" name="id" value="{{ object_id }}">
     {{ check.keep(filters, page) }}
     <div class="card mb-3" id="grcmanager-grundschutz-lines">
-      <div class="card-header"><h3 class="card-title mb-0">{{ _n('%d requirement', '%d requirements', found, 'grcmanager')|format(found) }}</h3></div>
+      <div class="card-header"><h3 class="card-title mb-0">{{ __('%1$s: %2$d', 'grcmanager')|format(__('Requirements', 'grcmanager'), found) }}</h3></div>
       <div class="table-responsive" tabindex="0" role="region" aria-label="{{ __('Requirements', 'grcmanager') }}">
         <table class="table table-sm table-vcenter card-table">
           <thead>

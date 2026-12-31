@@ -530,7 +530,7 @@ class GrundschutzObject extends GrundschutzObjectBase
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        if (!$item instanceof self || $item->isNewItem() || !self::canView()) {
+        if (!$item instanceof self || $item->isNewItem() || !self::isModuleEnabled() || !self::canView()) {
             return '';
         }
 
