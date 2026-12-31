@@ -45,10 +45,10 @@ msgid "This assessment has a report archived as evidence on the controls: it can
 msgstr "Esta avaliação tem um relatório arquivado como evidência nos controles: ela não pode ser excluída enquanto essa evidência for mantida. Exclua primeiro o relatório arquivado se não precisar mais dele."
 
 #, php-format
-msgid "%d control"
-msgid_plural "%d controls"
-msgstr[0] "%d controle"
-msgstr[1] "%d controles"
+msgid "attached to %d control"
+msgid_plural "attached to %d controls"
+msgstr[0] "anexado a %d controle"
+msgstr[1] "anexado a %d controles"
 
 #, php-format
 msgid "Report archived as evidence on %d control."

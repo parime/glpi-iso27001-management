@@ -36,7 +36,7 @@
       {% if report.archives is not empty %}
          <ul class="list-unstyled small mt-2 mb-0" id="grc-physical-archives">
             {% for archive in report.archives %}
-               <li><i class="ti ti-paperclip me-1"></i><a class="text-decoration-underline" href="{{ archive.url }}">{{ archive.name }}</a> <span class="text-muted">{{ archive.date }} · {{ _n('%d control', '%d controls', archive.controls, 'grcmanager')|format(archive.controls) }}</span></li>
+               <li><i class="ti ti-paperclip me-1"></i><a class="text-decoration-underline" href="{{ archive.url }}">{{ archive.name }}</a> <span class="text-muted">{{ archive.date }} · {{ _n('attached to %d control', 'attached to %d controls', archive.controls, 'grcmanager')|format(archive.controls) }}</span></li>
             {% endfor %}
          </ul>
       {% endif %}
