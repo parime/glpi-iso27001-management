@@ -25,3 +25,5 @@ faut le droit du plugin et le droit natif de lecture des ordinateurs.
    retards et la date du calcul. Le tableau de bord propose la carte « Ordinateurs aux correctifs
    dans les délais (%) » et les indicateurs de risque la source « Serveurs critiques avec
    correctifs en retard ».
+6. La page **Préparation à la certification** reprend le taux et le nombre de retards à l'étape de la
+   Déclaration d'Applicabilité, avec un lien vers cette page. Ce constat ne change pas l'état de l'étape.

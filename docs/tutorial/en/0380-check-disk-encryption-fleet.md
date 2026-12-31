@@ -22,7 +22,12 @@ native right to read computers.
    the last inventory. Encrypt the computer, then wait for the next inventory.
 6. **Recovery key backed up (declared)** column: tick the box and enter the date when the key is
    backed up (directory, team vault). Only this declaration is kept.
-7. On controls A.8.24 and A.8.1, the "Disk encryption" box shows the rate, the date of the
+   It is removed when the computer is permanently deleted.
+7. **Export the gaps (CSV)**, above the list, downloads every gap, including those beyond the rows
+   shown, to follow them up with the team or hand them to the auditor. The file only contains the
+   computers you can read, and never a recovery key. Computers of unknown state are not included.
+8. On controls A.8.24, A.8.1, A.7.9 (assets off-premises) and A.7.10 (storage media), the "Disk
+   encryption" box shows the rate, the date of the
    computation and the number of gaps. In the tests tab of the control, the technical check
    "Computers with an unencrypted disk" (A.8.24) or "Laptops with an unencrypted disk" (A.8.1) is
    recorded as an effectiveness test. The dashboard offers the card "Computers that must be

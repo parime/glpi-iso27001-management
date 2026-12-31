@@ -206,7 +206,7 @@ final class PatchComplianceTest extends GrcmanagerIntegrationTestCase
         $fact = PatchCompliance::readinessFact();
         $this->assertNotNull($fact);
         $this->assertStringContainsString('66', $fact);
-        $steps = json_encode(\GlpiPlugin\Grcmanager\CertificationReadiness::steps());
+        $steps = json_encode(\GlpiPlugin\Grcmanager\CertificationReadiness::report());
         $this->assertStringContainsString('patchcompliance.php', (string) $steps, 'Lien vers la page.');
 
         $right = $_SESSION['glpiactiveprofile']['computer'];
