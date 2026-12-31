@@ -297,7 +297,9 @@ final class EnvironmentalIndicatorTest extends GrcmanagerIntegrationTestCase
         ob_start();
         EnvironmentalIndicator::showOverview();
         $this->assertStringContainsString('grc-environmental-indicators', (string) ob_get_clean());
-        $this->assertStringContainsString('criteria', EnvironmentalIndicator::dueUrl());
+        parse_str((string) parse_url(EnvironmentalIndicator::dueUrl(), PHP_URL_QUERY), $query);
+        $this->assertCount(1, $query['criteria'], 'Un seul groupe de critères.');
+        $this->assertCount(2, $query['criteria'][0]['criteria']);
 
         $ncId = $missed->createNonconformity();
         $this->assertGreaterThan(0, $ncId);

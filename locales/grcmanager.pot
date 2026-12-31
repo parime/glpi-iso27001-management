@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 12:11+0000\n"
+"POT-Creation-Date: 2026-12-30 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3126,7 +3126,7 @@ msgstr ""
 #: src/ControlBlocker.php:270 src/ParkRemediation.php:517
 #: src/PhysicalSecurity.php:362 src/PhysicalSecurityCheck.php:270
 #: src/QrqcBoardView.php:354 src/RiskProfiles.php:146
-#: src/Services/Dashboard/DashboardCardService.php:630
+#: src/Services/Dashboard/DashboardCardService.php:632
 #: templates/pdf/backup_evidence_report.html.twig
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/physical_security_page.html.twig
@@ -3189,7 +3189,7 @@ msgstr ""
 #: hook.php:52 src/Pptx/ManagementReviewDeck.php:110
 #: src/Pptx/ManagementReviewDeck.php:208 src/Pptx/RiskCommitteeDeck.php:117
 #: src/Pptx/RiskCommitteeDeck.php:210
-#: src/Services/Dashboard/DashboardCardService.php:146
+#: src/Services/Dashboard/DashboardCardService.php:148
 #: src/Services/Dashboard/PilotageCards.php:829
 #: templates/dashboard_perimeters.html.twig
 #: templates/pdf/management_review_dossier.html.twig
@@ -3198,16 +3198,16 @@ msgstr ""
 msgid "Open risks"
 msgstr ""
 
-#: hook.php:58 src/Services/Dashboard/DashboardCardService.php:180
+#: hook.php:58 src/Services/Dashboard/DashboardCardService.php:182
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Risks by level"
 msgstr ""
 
-#: hook.php:64 src/Services/Dashboard/DashboardCardService.php:217
+#: hook.php:64 src/Services/Dashboard/DashboardCardService.php:219
 msgid "Risks by category"
 msgstr ""
 
-#: hook.php:70 src/Services/Dashboard/DashboardCardService.php:248
+#: hook.php:70 src/Services/Dashboard/DashboardCardService.php:250
 msgid "Risks pending review"
 msgstr ""
 
@@ -3222,7 +3222,7 @@ msgstr ""
 msgid "My GRC space"
 msgstr ""
 
-#: hook.php:90 src/Services/Dashboard/DashboardCardService.php:278
+#: hook.php:90 src/Services/Dashboard/DashboardCardService.php:280
 msgid "Expired evidence or evidence to renew"
 msgstr ""
 
@@ -3230,35 +3230,35 @@ msgstr ""
 msgid "SoA controls reviewed"
 msgstr ""
 
-#: hook.php:103 src/Services/Dashboard/DashboardCardService.php:341
+#: hook.php:103 src/Services/Dashboard/DashboardCardService.php:343
 msgid "SoA controls by applicability"
 msgstr ""
 
-#: hook.php:109 src/Services/Dashboard/DashboardCardService.php:375
+#: hook.php:109 src/Services/Dashboard/DashboardCardService.php:377
 msgid "SoA controls by implementation status"
 msgstr ""
 
-#: hook.php:116 src/Services/Dashboard/DashboardCardService.php:432
+#: hook.php:116 src/Services/Dashboard/DashboardCardService.php:434
 #: src/Services/Dashboard/PilotageCards.php:830
 #: templates/dashboard_perimeters.html.twig
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Open non-conformities"
 msgstr ""
 
-#: hook.php:122 src/Services/Dashboard/DashboardCardService.php:469
+#: hook.php:122 src/Services/Dashboard/DashboardCardService.php:471
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Overdue corrective/preventive actions"
 msgstr ""
 
-#: hook.php:128 src/Services/Dashboard/DashboardCardService.php:510
+#: hook.php:128 src/Services/Dashboard/DashboardCardService.php:512
 msgid "Internal audits by status"
 msgstr ""
 
-#: hook.php:135 src/Services/Dashboard/DashboardCardService.php:549
+#: hook.php:135 src/Services/Dashboard/DashboardCardService.php:551
 msgid "Supplier risks by level"
 msgstr ""
 
-#: hook.php:141 src/Services/Dashboard/DashboardCardService.php:585
+#: hook.php:141 src/Services/Dashboard/DashboardCardService.php:587
 msgid "Suppliers with at least one open high/critical risk"
 msgstr ""
 
@@ -3382,43 +3382,43 @@ msgstr ""
 msgid "Progress towards certification"
 msgstr ""
 
-#: hook.php:343 src/Services/Dashboard/DashboardCardService.php:605
+#: hook.php:343 src/Services/Dashboard/DashboardCardService.php:607
 msgid "Training completion rate"
 msgstr ""
 
-#: hook.php:349 src/Services/Dashboard/DashboardCardService.php:624
+#: hook.php:349 src/Services/Dashboard/DashboardCardService.php:626
 msgid "Pass rate of assessed training sessions"
 msgstr ""
 
-#: hook.php:355 src/Services/Dashboard/DashboardCardService.php:696
+#: hook.php:355 src/Services/Dashboard/DashboardCardService.php:698
 msgid "Participants overdue for training renewal"
 msgstr ""
 
-#: hook.php:361 src/Services/Dashboard/DashboardCardService.php:735
+#: hook.php:361 src/Services/Dashboard/DashboardCardService.php:737
 msgid "Management reviews by status"
 msgstr ""
 
-#: hook.php:368 src/Services/Dashboard/DashboardCardService.php:769
+#: hook.php:368 src/Services/Dashboard/DashboardCardService.php:771
 msgid "Policies pending review"
 msgstr ""
 
-#: hook.php:374 src/Services/Dashboard/DashboardCardService.php:804
+#: hook.php:374 src/Services/Dashboard/DashboardCardService.php:806
 msgid "Security policies by status"
 msgstr ""
 
-#: hook.php:381 src/Services/Dashboard/DashboardCardService.php:848
+#: hook.php:381 src/Services/Dashboard/DashboardCardService.php:850
 msgid "Non-compliant obligations"
 msgstr ""
 
-#: hook.php:387 src/Services/Dashboard/DashboardCardService.php:877
+#: hook.php:387 src/Services/Dashboard/DashboardCardService.php:879
 msgid "Obligations pending review"
 msgstr ""
 
-#: hook.php:393 src/Services/Dashboard/DashboardCardService.php:908
+#: hook.php:393 src/Services/Dashboard/DashboardCardService.php:910
 msgid "Obligations by type"
 msgstr ""
 
-#: hook.php:399 src/Services/Dashboard/DashboardCardService.php:942
+#: hook.php:399 src/Services/Dashboard/DashboardCardService.php:944
 msgid "Obligations by compliance status"
 msgstr ""
 
@@ -3432,49 +3432,49 @@ msgstr ""
 
 #: hook.php:426 src/ConsistencyCheck.php:281 src/Pptx/RiskCommitteeDeck.php:133
 #: src/RiskIndicator.php:241
-#: src/Services/Dashboard/DashboardCardService.php:1028
+#: src/Services/Dashboard/DashboardCardService.php:1030
 #: templates/pdf/management_review_dossier.html.twig
 #: templates/pdf/risk_committee_report.html.twig
 #: templates/risk_committee_report.html.twig
 msgid "Overdue risk treatment actions"
 msgstr ""
 
-#: hook.php:432 src/Services/Dashboard/DashboardCardService.php:1071
+#: hook.php:432 src/Services/Dashboard/DashboardCardService.php:1073
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Risks to mitigate/transfer with no treatment plan"
 msgstr ""
 
-#: hook.php:439 src/Services/Dashboard/DashboardCardService.php:1136
+#: hook.php:439 src/Services/Dashboard/DashboardCardService.php:1138
 #: templates/pdf/management_review_dossier.html.twig
 #: templates/risk_appetite.html.twig
 msgid "Open risks above appetite"
 msgstr ""
 
 #: hook.php:445 src/RiskIndicator.php:240
-#: src/Services/Dashboard/DashboardCardService.php:1153
+#: src/Services/Dashboard/DashboardCardService.php:1155
 #: templates/pdf/management_review_dossier.html.twig
 #: templates/risk_appetite.html.twig
 msgid "Open risks above tolerance"
 msgstr ""
 
-#: hook.php:451 src/Services/Dashboard/DashboardCardService.php:1180
+#: hook.php:451 src/Services/Dashboard/DashboardCardService.php:1182
 #: templates/pdf/management_review_dossier.html.twig
 msgid "Risk indicators (KRI) by status"
 msgstr ""
 
-#: hook.php:457 src/Services/Dashboard/DashboardCardService.php:1227
+#: hook.php:457 src/Services/Dashboard/DashboardCardService.php:1229
 msgid "Risk indicators (KRI) in the red"
 msgstr ""
 
-#: hook.php:463 src/Services/Dashboard/DashboardCardService.php:1207
+#: hook.php:463 src/Services/Dashboard/DashboardCardService.php:1209
 msgid "Risk indicators (KRI) in the red and orange by month"
 msgstr ""
 
-#: hook.php:470 src/Services/Dashboard/DashboardCardService.php:1247
+#: hook.php:470 src/Services/Dashboard/DashboardCardService.php:1249
 msgid "Business processes without a BIA or with an overdue BIA"
 msgstr ""
 
-#: hook.php:476 src/Services/Dashboard/DashboardCardService.php:1267
+#: hook.php:476 src/Services/Dashboard/DashboardCardService.php:1269
 msgid "Business processes whose last recovery test exceeded the RTO"
 msgstr ""
 
@@ -3538,7 +3538,7 @@ msgstr ""
 msgid "Average time to closure (hours)"
 msgstr ""
 
-#: hook.php:601 src/Services/Dashboard/DashboardCardService.php:986
+#: hook.php:601 src/Services/Dashboard/DashboardCardService.php:988
 msgid "Average incident response time (hours)"
 msgstr ""
 
@@ -3727,7 +3727,7 @@ msgstr ""
 #: src/Nonconformity.php:700 src/PatchCompliance.php:180
 #: src/RiskScoringLabels.php:87 src/ScannerImport.php:166
 #: src/ServerHealth.php:103 src/SupplierCriticality.php:722
-#: src/SupplierSecurityTab.php:215 src/Traits/RiskAssessmentTrait.php:123
+#: src/SupplierSecurityTab.php:217 src/Traits/RiskAssessmentTrait.php:123
 #: src/Traits/RiskAssessmentTrait.php:139
 #: src/Traits/RiskAssessmentTrait.php:323
 #: templates/_backup_profiles_card.html.twig
@@ -4474,7 +4474,7 @@ msgstr ""
 #: src/Iso27036Relationship.php:532 src/OccupationalRisk.php:146
 #: src/RiskScoringLabels.php:86 src/ScannerImport.php:167
 #: src/ShareAccess.php:268 src/SupplierCriticality.php:725
-#: src/SupplierSecurityTab.php:214 src/Traits/RiskAssessmentTrait.php:122
+#: src/SupplierSecurityTab.php:216 src/Traits/RiskAssessmentTrait.php:122
 #: src/Traits/RiskAssessmentTrait.php:138
 #: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:144
 #: templates/park_vulnerabilities.html.twig templates/risk_heatmap.html.twig
@@ -4490,7 +4490,7 @@ msgstr ""
 #: src/Iso27036Relationship.php:531 src/OccupationalRisk.php:147
 #: src/RiskScoringLabels.php:85 src/ScannerImport.php:168
 #: src/ShareAccess.php:267 src/SupplierCriticality.php:728
-#: src/SupplierSecurityTab.php:213 src/Traits/RiskAssessmentTrait.php:121
+#: src/SupplierSecurityTab.php:215 src/Traits/RiskAssessmentTrait.php:121
 #: src/Traits/RiskAssessmentTrait.php:137
 #: src/Traits/RiskAssessmentTrait.php:321 templates/risk_heatmap.html.twig
 msgid "Medium"
@@ -4505,7 +4505,7 @@ msgstr ""
 #: src/Iso27036Relationship.php:530 src/OccupationalRisk.php:148
 #: src/RiskScoringLabels.php:84 src/ScannerImport.php:169
 #: src/ShareAccess.php:266 src/SupplierCriticality.php:731
-#: src/SupplierSecurityTab.php:212 src/Traits/RiskAssessmentTrait.php:120
+#: src/SupplierSecurityTab.php:214 src/Traits/RiskAssessmentTrait.php:120
 #: src/Traits/RiskAssessmentTrait.php:136
 #: src/Traits/RiskAssessmentTrait.php:320 templates/risk_heatmap.html.twig
 msgid "Low"
@@ -9048,7 +9048,7 @@ msgstr ""
 msgid "Processes it"
 msgstr ""
 
-#: src/BusinessDataItem.php:223 src/BusinessProcessItem.php:193
+#: src/BusinessDataItem.php:223 src/BusinessProcessItem.php:196
 msgid "Choose an item to link."
 msgstr ""
 
@@ -9316,7 +9316,7 @@ msgstr[1] ""
 msgid "Dependencies"
 msgstr ""
 
-#: src/BusinessProcessItem.php:210
+#: src/BusinessProcessItem.php:213
 msgid "This item is already linked to the process."
 msgstr ""
 
@@ -23747,7 +23747,7 @@ msgstr ""
 msgid "Triggers and coordinates the response"
 msgstr ""
 
-#: src/EnvironmentalEmergency.php:535
+#: src/EnvironmentalEmergency.php:536
 #: src/Feature/EnvironmentalEmergencyFeature.php:81
 msgid "Environmental emergency exercises due"
 msgstr ""
@@ -46468,7 +46468,7 @@ msgstr ""
 msgid "Progress towards certification (out of 100)"
 msgstr ""
 
-#: src/Services/Dashboard/DashboardCardService.php:308
+#: src/Services/Dashboard/DashboardCardService.php:310
 #, php-format
 msgid "SoA controls reviewed (%d total)"
 msgstr ""
@@ -69992,6 +69992,7 @@ msgid ""
 msgstr ""
 
 #: templates/config/blocks/_secnumcloud.html.twig
+#: templates/tabs/_finops_costs.html.twig
 msgid "Cloud provider"
 msgstr ""
 
@@ -94421,6 +94422,61 @@ msgstr ""
 msgid ""
 "Ticks \"Access approved\" or \"To remove\" on the accounts still to review "
 "that have a suggestion. Accounts to examine are left for you to decide."
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+#, php-format
+msgid "%s of the spending imported into FinOps in this currency"
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+#, php-format
+msgid "%s with the indirect dependencies"
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+msgid "Cloud costs (FinOps)"
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+msgid "Cost of the linked items"
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+msgid ""
+"Imported cost of the cloud resources attached to these items, to help "
+"prioritise continuity. An item shared by several processes counts in full in "
+"each of them: do not add the processes together. The business criticality is "
+"not changed."
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+msgid ""
+"Imported costs of your entities, to assess your dependency on this supplier "
+"(A.5.19, A.5.22, A.5.23). GLPI contracts and licenses are not included. The "
+"criticality of the supplier is not changed."
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+#, php-format
+msgid "Last %1$d complete months: %2$s to %3$s"
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+#, php-format
+msgid "Months with a cost: %1$d of %2$d"
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+msgid "One amount per currency: they are never converted nor added together."
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+msgid "Open in FinOps"
+msgstr ""
+
+#: templates/tabs/_finops_costs.html.twig
+msgid "With the indirect dependencies"
 msgstr ""
 
 #: templates/tabs/_service_capacity.html.twig

@@ -1,0 +1,71 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1992 : coûts cloud lus dans le plugin FinOps (GlpiPlugin\Grcmanager\FinopsCosts). « costs » vaut
+   null sans FinOps, sans droit ou sans coût : rien n'est affiché. « lines » : coûts d'un processus. #}
+{% if costs|default(null) %}
+{% set is_process = costs.lines is defined %}
+<div class="card mt-3" id="grc-finops-costs">
+  <div class="card-body">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <h4 class="mb-0"><i class="ti ti-coins me-1" aria-hidden="true"></i>{{ __('Cloud costs (FinOps)', 'grcmanager') }}</h4>
+      <span class="badge bg-blue-subtle text-blue-emphasis"><i class="ti ti-calendar me-1" aria-hidden="true"></i>{{ __('Last %1$d complete months: %2$s to %3$s', 'grcmanager')|format(costs.max_months, costs.from, costs.to) }}</span>
+      {% if costs.months < costs.max_months %}
+        <span class="badge bg-yellow-subtle text-yellow-emphasis"><i class="ti ti-calendar-question me-1" aria-hidden="true"></i>{{ __('Months with a cost: %1$d of %2$d', 'grcmanager')|format(costs.months, costs.max_months) }}</span>
+      {% endif %}
+      <a class="btn btn-sm btn-outline-secondary ms-auto" href="{{ costs.url }}"><i class="ti ti-external-link me-1" aria-hidden="true"></i>{{ __('Open in FinOps', 'grcmanager') }}</a>
+    </div>
+    <ul class="list-unstyled mb-2">
+      {% for total in costs.totals %}
+        <li>
+          <strong class="fs-3">{{ total.cost|formatted_number }} {{ total.currency }}</strong>
+          {% if total.share|default(null) is not null %}
+            <span class="text-muted ms-1">{{ __('%s of the spending imported into FinOps in this currency', 'grcmanager')|format(total.share|formatted_number ~ ' %') }}</span>
+          {% endif %}
+          {% if is_process and total.all != total.cost %}
+            <span class="text-muted ms-1">{{ __('%s with the indirect dependencies', 'grcmanager')|format(total.all|formatted_number ~ ' ' ~ total.currency) }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    {% if is_process %}
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter mb-2">
+          <thead><tr>
+            <th scope="col">{{ __('Cloud provider', 'grcmanager') }}</th>
+            <th scope="col" class="text-end">{{ __('Cost of the linked items', 'grcmanager') }}</th>
+            {% if costs.has_indirect %}<th scope="col" class="text-end">{{ __('With the indirect dependencies', 'grcmanager') }}</th>{% endif %}
+          </tr></thead>
+          <tbody>
+          {% for line in costs.lines %}
+            <tr>
+              <td><i class="ti ti-cloud me-1" aria-hidden="true"></i>{{ line.provider ?: '-' }}</td>
+              <td class="text-end text-nowrap">{{ line.cost|formatted_number }} {{ line.currency }}</td>
+              {% if costs.has_indirect %}<td class="text-end text-nowrap">{{ line.all|formatted_number }} {{ line.currency }}</td>{% endif %}
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted mb-0">{{ __('Imported cost of the cloud resources attached to these items, to help prioritise continuity. An item shared by several processes counts in full in each of them: do not add the processes together. The business criticality is not changed.', 'grcmanager') }}</p>
+    {% else %}
+      <p class="mb-2">{% for provider in costs.providers %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-cloud me-1" aria-hidden="true"></i>{{ provider ?: '-' }}</span>{% endfor %}</p>
+      <p class="small text-muted mb-0">{{ __('Imported costs of your entities, to assess your dependency on this supplier (A.5.19, A.5.22, A.5.23). GLPI contracts and licenses are not included. The criticality of the supplier is not changed.', 'grcmanager') }}</p>
+    {% endif %}
+    {% if costs.totals|length > 1 %}
+      <p class="small text-muted mb-0">{{ __('One amount per currency: they are never converted nor added together.', 'grcmanager') }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

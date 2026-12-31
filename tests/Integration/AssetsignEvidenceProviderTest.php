@@ -21,6 +21,7 @@ namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\Services\Control\AssetsignEvidence;
 use GlpiPlugin\Grcmanager\Services\Control\AssetsignEvidenceProvider;
+use GlpiPlugin\Grcmanager\Services\People\PersonnelComplianceProvider;
 
 /**
  * Issue #1513 : preuves lues dans les tables du plugin assetsign (remises et restitutions signées,
@@ -58,7 +59,8 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
             AssetsignEvidence::CAMPAIGNS_TABLE => "$entity, `name` varchar(255) NOT NULL DEFAULT '',
                 `type` int NOT NULL DEFAULT 0, `date_creation` timestamp NULL DEFAULT NULL",
             AssetsignEvidence::ATTESTATIONS_TABLE => '`plugin_assetsign_campaigns_id` int unsigned NOT NULL DEFAULT 0,
-                `status` int NOT NULL DEFAULT 0',
+                `users_id` int unsigned NOT NULL DEFAULT 0, `status` int NOT NULL DEFAULT 0,
+                `date_answered` timestamp NULL DEFAULT NULL, `date_creation` timestamp NULL DEFAULT NULL',
         ];
         foreach ($tables as $table => $columns) {
             $DB->doQuery(
@@ -165,7 +167,7 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
         $charter = AssetsignEvidence::CAMPAIGN_TYPE_CHARTER;
         $campaign($this->mine, 'Charte 2025', '2025-01-10 09:00:00', $charter, [$signed]);
         $campaign($this->mine, 'Charte 2026', '2026-01-10 09:00:00', $charter, [
-            $signed, $signed, $signed, 0,
+            $signed, $signed, $signed, 0, AssetsignEvidence::ATTESTATION_IGNORED,
         ]);
         $campaign($this->mine, 'Autre campagne', '2026-02-01 09:00:00', 0, [$signed]);
         $campaign($this->other, 'Charte autre entité', '2026-03-01 09:00:00', $charter, [0]);
@@ -179,6 +181,35 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
             'total'       => 4,
             'rate'        => 75,
         ]], $charter);
+    }
+
+    public function testIgnoredPersonIsNotShownAsPending(): void
+    {
+        global $DB;
+
+        $answers = [
+            'Charte 2025' => [101 => AssetsignEvidence::ATTESTATION_SIGNED],
+            'Charte 2026' => [
+                101 => AssetsignEvidence::ATTESTATION_IGNORED, 102 => AssetsignEvidence::ATTESTATION_IGNORED, 103 => 0,
+            ],
+        ];
+        foreach ($answers as $name => $people) {
+            $DB->insert(AssetsignEvidence::CAMPAIGNS_TABLE, [
+                'entities_id' => $this->mine, 'name' => $name, 'type' => AssetsignEvidence::CAMPAIGN_TYPE_CHARTER,
+            ]);
+            $id = (int) $DB->insertId();
+            foreach ($people as $usersId => $status) {
+                $DB->insert(AssetsignEvidence::ATTESTATIONS_TABLE, [
+                    'plugin_assetsign_campaigns_id' => $id, 'users_id' => $usersId, 'status' => $status,
+                ]);
+            }
+        }
+
+        $charters = PersonnelComplianceProvider::charters([101, 102, 103]) ?? [];
+        self::assertSame('signed', $charters[101]['status']);
+        self::assertSame('Charte 2025', $charters[101]['campaign']);
+        self::assertArrayNotHasKey(102, $charters);
+        self::assertSame('pending', $charters[103]['status']);
     }
 
     public function testLinksRequireTheAssetsignReadRight(): void

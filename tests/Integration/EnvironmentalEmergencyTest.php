@@ -269,7 +269,9 @@ final class EnvironmentalEmergencyTest extends GrcmanagerIntegrationTestCase
         ob_start();
         EnvironmentalEmergency::showOverview();
         $this->assertStringContainsString('grc-environmental-emergencies', (string) ob_get_clean());
-        $this->assertStringContainsString('criteria', EnvironmentalEmergency::dueUrl());
+        parse_str((string) parse_url(EnvironmentalEmergency::dueUrl(), PHP_URL_QUERY), $query);
+        $this->assertCount(1, $query['criteria'], 'Un seul groupe de critères.');
+        $this->assertCount(2, $query['criteria'][0]['criteria']);
 
         $ncId = $ready->createNonconformity();
         $this->assertGreaterThan(0, $ncId);

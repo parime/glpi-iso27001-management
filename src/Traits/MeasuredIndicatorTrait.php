@@ -243,13 +243,14 @@ trait MeasuredIndicatorTrait
     {
         return self::getSearchURL() . '?' . http_build_query([
             'reset'    => 'reset',
-            'criteria' => [
+            // Un seul groupe, qui se combine en bloc avec les autres filtres de la liste.
+            'criteria' => [['link' => 'AND', 'criteria' => [
                 ['field' => self::SEARCH_NEXT, 'searchtype' => 'contains', 'value' => 'NULL'],
                 [
                     'link'  => 'OR', 'field' => self::SEARCH_NEXT, 'searchtype' => 'lessthan',
                     'value' => CalibrationPlan::today(),
                 ],
-            ],
+            ]]],
         ]);
     }
 

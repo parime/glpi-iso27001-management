@@ -88427,3 +88427,54 @@ msgstr ""
 
 msgid "Legislative file on the Senate website (in French)"
 msgstr "Dokumentacja legislacyjna na stronie Senatu (po francusku)"
+
+msgid "Cloud costs (FinOps)"
+msgstr "Koszty chmury (FinOps)"
+
+#, php-format
+msgid "Last %1$d complete months: %2$s to %3$s"
+msgstr "Ostatnie pełne miesiące (%1$d): od %2$s do %3$s"
+
+#, php-format
+msgid "Months with a cost: %1$d of %2$d"
+msgstr "Miesiące z kosztem: %1$d z %2$d"
+
+msgid "Open in FinOps"
+msgstr "Otwórz w FinOps"
+
+#, php-format
+msgid "%s of the spending imported into FinOps in this currency"
+msgstr "%s wydatków zaimportowanych do FinOps w tej walucie"
+
+#, php-format
+msgid "%s with the indirect dependencies"
+msgstr "%s z zależnościami pośrednimi"
+
+msgid "Cost of the linked items"
+msgstr "Koszt powiązanych elementów"
+
+msgid "With the indirect dependencies"
+msgstr "Z zależnościami pośrednimi"
+
+msgid ""
+"Imported cost of the cloud resources attached to these items, to help "
+"prioritise continuity. An item shared by several processes counts in full in "
+"each of them: do not add the processes together. The business criticality is "
+"not changed."
+msgstr ""
+"Zaimportowany koszt zasobów chmury przypisanych do tych elementów, pomocny w "
+"ustalaniu priorytetów ciągłości. Element wspólny dla kilku procesów liczy "
+"się w całości w każdym z nich: nie sumuj procesów. Krytyczność biznesowa nie "
+"jest zmieniana."
+
+msgid ""
+"Imported costs of your entities, to assess your dependency on this supplier "
+"(A.5.19, A.5.22, A.5.23). GLPI contracts and licenses are not included. The "
+"criticality of the supplier is not changed."
+msgstr ""
+"Zaimportowane koszty Twoich jednostek, aby ocenić zależność od tego dostawcy "
+"(A.5.19, A.5.22, A.5.23). Umowy i licencje GLPI nie są uwzględnione. "
+"Krytyczność dostawcy nie jest zmieniana."
+
+msgid "One amount per currency: they are never converted nor added together."
+msgstr "Jedna kwota na walutę: kwoty nigdy nie są przeliczane ani sumowane."

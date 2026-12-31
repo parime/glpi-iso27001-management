@@ -347,6 +347,8 @@ final class PersonnelComplianceProvider
                 'WHERE'      => [
                     "$attestations.users_id" => $ids,
                     "$campaigns.type"        => AssetsignEvidence::CAMPAIGN_TYPE_CHARTER,
+                    // Personne ignorée : la campagne ne lui demande rien, la précédente fait foi.
+                    'NOT'                    => ["$attestations.status" => AssetsignEvidence::ATTESTATION_IGNORED],
                 ],
                 'ORDER'      => ["$campaigns.id DESC"],
             ]) as $row

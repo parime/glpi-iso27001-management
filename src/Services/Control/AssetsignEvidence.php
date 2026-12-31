@@ -114,6 +114,8 @@ final class AssetsignEvidence
     public const ATTESTATIONS_TABLE    = 'glpi_plugin_assetsign_attestations';
     public const CAMPAIGN_TYPE_CHARTER = 1;
     public const ATTESTATION_SIGNED    = 1;
+    /** Personne ignorée avec justificatif : plus rien n'est attendu d'elle (issue assetsign #587). */
+    public const ATTESTATION_IGNORED   = 3;
     public const CHARTER_CONTROLS      = ['A.5.10', 'A.6.3'];
 
     public static function isCharterControl(string $code): bool
