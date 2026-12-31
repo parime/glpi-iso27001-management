@@ -8,9 +8,6 @@ msgid_plural "%d packs kept"
 msgstr[0] "%d dossier conservé"
 msgstr[1] "%d dossiers conservés"
 
-msgid "A generation is already scheduled for an entity you do not have access to. Only a person with access to it can change this setting."
-msgstr "Une génération est déjà planifiée pour une entité à laquelle vous n'avez pas accès. Seule une personne qui y a accès peut modifier ce réglage."
-
 msgid "Audit report delivered to management"
 msgstr "Rapport d'audit remis à la direction"
 
@@ -153,9 +150,6 @@ msgstr "La génération est retentée chaque jour jusqu'à ce qu'elle réussisse
 
 msgid "The last scheduled generation failed (%s)"
 msgstr "La dernière génération planifiée a échoué (%s)"
-
-msgid "The pack is kept in GLPI and is not sent to anyone. If it cannot be generated, the responsible person and the person who set up the schedule are notified."
-msgstr "Le dossier reste dans GLPI et n'est envoyé à personne. S'il ne peut pas être généré, la personne responsable et celle qui a réglé la planification sont prévenues."
 
 msgid "The packs are downloaded in GRC & Compliance > Audits and evidence > Evidence pack."
 msgstr "Les dossiers se téléchargent dans GRC & Conformité > Audits et preuves > Dossier de preuves."

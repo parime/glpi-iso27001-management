@@ -27,14 +27,14 @@ use Migration;
 /**
  * Issue #2013 : génération planifiée du dossier de preuves.
  *
- * - réglage (une ligne, créée au premier enregistrement) : actif ou non, périmètre, personne
+ * - réglages, un par périmètre (issue #2021 ; aucun au départ) : actif ou non, périmètre, personne
  *   responsable, fréquence, dossiers conservés ;
  * - passages : un par périmètre et par période (clé unique), avec leur résultat ;
  * - lien du dossier vers son passage (0 : dossier généré à la main) ;
  * - action automatique « evidencepack », quotidienne, enregistrée désactivée : elle suit le réglage. En
  *   ligne de commande seulement (voir EvidencePackRun).
  *
- * La notification d'échec est créée avec les autres (NotificationTemplateDefaults).
+ * Les notifications (échec, dossier prêt) sont créées avec les autres (NotificationTemplateDefaults).
  */
 final class EvidencePackScheduleTables implements FeatureTables
 {

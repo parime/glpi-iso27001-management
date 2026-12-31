@@ -119,4 +119,93 @@ final class SharePointLibraryReaderTest extends TestCase
         $this->assertSame(EntraGraphClient::ERROR_INVALID, $invalid['error']);
         $this->assertSame([], $this->calls, 'Aucune requête pour une adresse refusée.');
     }
+
+    /** @return list<array{status: int, body: string}> site puis bibliothèque */
+    private static function library(): array
+    {
+        return [
+            self::ok(['id' => 'contoso.sharepoint.com,aaa,bbb']),
+            self::ok(['value' => [['id' => 'b!docs', 'name' => 'Documents']]]),
+        ];
+    }
+
+    public function testTheNewestFileIsFoundOnTheLastPageOfALargeFolder(): void
+    {
+        $pages = [];
+        for ($page = 1; $page <= 8; $page++) {
+            $items = [];
+            for ($i = 0; $i < 200; $i++) {
+                $items[] = self::item("old-$page-$i.pdf", 10, '2025-01-01', ['file' => []]);
+            }
+            $next = ['@odata.nextLink' => EntraGraphClient::V1 . 'drives/b!docs/root/children?$skiptoken=' . $page];
+            $pages[] = self::ok(['value' => $items] + $next);
+        }
+        // Une page peut être vide et suivie d'une autre.
+        $pages[] = self::ok(['value' => [], '@odata.nextLink' => EntraGraphClient::V1 . 'drives/b!docs/last']);
+        $pages[] = self::ok(['value' => [self::item('newest.pdf', 10, '2026-03-04', ['file' => []])]]);
+        $result = $this->reader([...self::library(), ...$pages])
+            ->read('https://contoso.sharepoint.com/sites/Quality', 'Documents', '', 5000);
+        $this->assertSame('', $result['error']);
+        $this->assertSame(['newest.pdf'], array_column($result['files'], 'name'));
+
+        // Limite de pages atteinte, ou suite hors de Graph : une erreur, jamais un « plus récent » douteux.
+        $limited = $this->reader([...self::library(), ...$pages])
+            ->read('https://contoso.sharepoint.com/sites/Quality', 'Documents', '', 5000, 9);
+        $this->assertSame(EntraGraphClient::ERROR_TOO_LARGE, $limited['error']);
+        $this->assertSame([], $limited['files']);
+        $elsewhere = $this->reader([
+            ...self::library(),
+            self::ok(['value' => [], '@odata.nextLink' => 'https://evil.example.com/next']),
+        ])->read('https://contoso.sharepoint.com/sites/Quality', 'Documents', '', 5000);
+        $this->assertSame(EntraGraphClient::ERROR_TOO_LARGE, $elsewhere['error']);
+    }
+
+    public function testOnlyTheProposedFileIsDownloaded(): void
+    {
+        $url = 'https://contoso.sharepoint.com/_layouts/15/download.aspx?tempauth=x';
+        $item = self::item('Report #1 (é).pdf', 7, '2026-03-04', ['file' => []]) + [
+            '@microsoft.graph.downloadUrl' => $url,
+        ];
+        $date = (new \DateTimeImmutable('2026-03-04T10:00:00Z'))
+            ->setTimezone(new \DateTimeZone(date_default_timezone_get()))->format('Y-m-d H:i:s');
+        $fetch = fn (array $responses, int $max = 5000): array => $this->reader([...self::library(), ...$responses])
+            ->fetchFile(
+                'https://contoso.sharepoint.com/sites/Quality',
+                'Documents',
+                'Audits/2026',
+                'Report #1 (é).pdf',
+                $date,
+                $max
+            );
+
+        $this->assertSame(
+            ['content' => 'content', 'error' => ''],
+            $fetch([self::ok($item), ['status' => 200, 'body' => 'content']])
+        );
+        $this->assertStringContainsString(
+            'drives/b!docs/root:/Audits/2026/Report%20%231%20%28%C3%A9%29.pdf?',
+            $this->calls[3]['url']
+        );
+        $this->assertSame($url, $this->calls[4]['url']);
+
+        $changed = ['lastModifiedDateTime' => '2026-03-05T10:00:00Z'] + $item;
+        $this->assertSame(SharePointLibraryReader::ERROR_CHANGED, $fetch([self::ok($changed)])['error']);
+        $this->assertSame(
+            SharePointLibraryReader::ERROR_CHANGED,
+            $fetch([['status' => 404, 'body' => '{}']])['error']
+        );
+        $malware = $item + ['malware' => ['description' => 'x']];
+        $this->assertSame(SharePointLibraryReader::ERROR_MALWARE, $fetch([self::ok($malware)])['error']);
+        $this->assertSame(SharePointLibraryReader::ERROR_FILE_SIZE, $fetch([self::ok($item)], 5)['error']);
+        $this->assertSame(
+            SharePointLibraryReader::ERROR_FILE_SIZE,
+            $fetch([self::ok($item), ['status' => 200, 'body' => 'content too long']], 10)['error']
+        );
+        $this->assertSame(
+            EntraGraphClient::ERROR_FORBIDDEN,
+            $fetch([self::ok($item), ['status' => 403, 'body' => '']])['error']
+        );
+        $plain = ['@microsoft.graph.downloadUrl' => 'http://contoso.sharepoint.com/x'] + $item;
+        $this->assertSame(EntraGraphClient::ERROR_INVALID, $fetch([self::ok($plain)])['error']);
+    }
 }

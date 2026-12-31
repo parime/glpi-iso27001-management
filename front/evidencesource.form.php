@@ -79,6 +79,21 @@ if (isset($_POST['save_source'])) {
             Html::convDate($validUntil)
         )));
     }
+} elseif (isset($_POST['import_renewal'])) {
+    // Issue #2021 : le fichier n'est copié dans GLPI que sur ce clic.
+    $import = EvidenceSource::import($evidence);
+    if ($import['valid_until'] !== null) {
+        Session::addMessageAfterRedirect(htmlescape(sprintf(
+            __('File imported and attached to the item. Validity renewed until %s.', 'grcmanager'),
+            Html::convDate($import['valid_until'])
+        )));
+    } elseif ($import['error'] !== EvidenceSource::ERROR_REFUSED) {
+        Session::addMessageAfterRedirect(
+            htmlescape(EvidenceSource::errorMessage($import['error'])),
+            false,
+            ERROR
+        );
+    }
 } elseif (isset($_POST['dismiss_renewal'])) {
     EvidenceSource::dismiss($evidence);
 }

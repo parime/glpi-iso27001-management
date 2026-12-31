@@ -13,6 +13,7 @@ use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Policy;
 use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceSourceRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Evidence\SharePointLibraryReader;
 
 /**
  * Issue #1449 : une preuve suit un dossier surveillé ; un fichier plus récent propose une nouvelle
@@ -228,5 +229,127 @@ final class EvidenceSourceTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('log-review.xlsx', $this->sourceRow($evidence)['proposed_name']);
         $evidence->getFromDB($evidence->getID());
         $this->assertSame('2026-01-31', $evidence->fields['valid_until']);
+    }
+
+    public function testProposedFileIsImportedOnlyOnClickWithTheRights(): void
+    {
+        $evidence = $this->evidence('2026-01-31');
+        $itemsId = (int) $evidence->fields['items_id'];
+        $links = ['itemtype' => Policy::class, 'items_id' => $itemsId];
+        EvidenceSource::saveFor($evidence, [
+            'source_type' => Rules::TYPE_FOLDER, 'folder' => 'imports', 'validity_days' => 90,
+        ]);
+        $sourceId = (int) $this->sourceRow($evidence)['id'];
+        $this->drop('imports', 'report.txt', (int) strtotime('2026-03-04 10:00:00'));
+        $this->assertTrue(EvidenceSource::checkSource($sourceId));
+        $this->assertSame(1, countElementsInTable('glpi_documents_items', $links), 'rien sans clic');
+
+        // Sans droit de créer un document, puis fichier changé depuis la proposition : rien n'est créé.
+        $saved = $_SESSION['glpiactiveprofile']['document'];
+        $_SESSION['glpiactiveprofile']['document'] = READ;
+        $this->assertSame('rights', EvidenceSource::import($evidence)['error']);
+        $_SESSION['glpiactiveprofile']['document'] = $saved;
+        $this->drop('imports', 'report.txt', (int) strtotime('2026-03-05 10:00:00'));
+        $this->assertSame(SharePointLibraryReader::ERROR_CHANGED, EvidenceSource::import($evidence)['error']);
+        $this->assertSame(1, countElementsInTable('glpi_documents_items', $links));
+
+        $this->assertTrue(EvidenceSource::checkSource($sourceId));
+        $import = EvidenceSource::import($evidence);
+        $this->assertSame('', $import['error']);
+        $this->assertSame('2026-06-03', $import['valid_until']);
+        $document = new \Document();
+        $this->assertTrue($document->getFromDB($import['documents_id']));
+        $this->assertSame('report.txt', $document->fields['name']);
+        $this->assertSame((int) $evidence->fields['entities_id'], (int) $document->fields['entities_id']);
+        $this->assertSame(
+            'fictitious evidence',
+            file_get_contents(GLPI_DOC_DIR . '/' . $document->fields['filepath'])
+        );
+        $this->assertSame(2, countElementsInTable('glpi_documents_items', $links), 'l\'ancien document reste');
+        $this->assertFileExists($this->root . '/imports/report.txt', 'le dossier surveillé ne change pas');
+        $row = $this->sourceRow($evidence);
+        $this->assertSame($import['documents_id'], (int) $row['documents_id_imported']);
+        $this->assertNull($row['proposed_date']);
+        $data = EvidenceSource::tabData(Evidence::getDocumentsFor($this->policy($itemsId)));
+        $this->assertSame('report.txt', $data['sources'][0]['imported']['name'] ?? '');
+        // Second clic : plus rien à importer.
+        $this->assertSame(SharePointLibraryReader::ERROR_CHANGED, EvidenceSource::import($evidence)['error']);
+        $this->assertSame(2, countElementsInTable('glpi_documents_items', $links));
+    }
+
+    public function testMisleadingContentIsNotImported(): void
+    {
+        $evidence = $this->evidence('2026-01-31');
+        EvidenceSource::saveFor($evidence, ['source_type' => Rules::TYPE_FOLDER, 'folder' => 'fake']);
+        // Texte présenté comme un PDF.
+        $this->drop('fake', 'report.pdf', (int) strtotime('2026-03-04 10:00:00'));
+        $this->assertTrue(EvidenceSource::checkSource((int) $this->sourceRow($evidence)['id']));
+        $this->assertSame(EvidenceSource::ERROR_REFUSED, EvidenceSource::import($evidence)['error']);
+        $evidence->getFromDB($evidence->getID());
+        $this->assertSame('2026-01-31', $evidence->fields['valid_until']);
+        $this->assertNotNull($this->sourceRow($evidence)['proposed_date'], 'la proposition reste');
+    }
+
+    public function testTheOwnerIsNotifiedOncePerProposalWhenEnabled(): void
+    {
+        global $CFG_GLPI, $DB, $GLPI_CACHE;
+
+        $where = ['itemtype' => Evidence::class, 'event' => Evidence::RENEWAL_EVENT];
+        $this->assertSame(
+            1,
+            countElementsInTable('glpi_notifications', $where + ['is_active' => 0]),
+            'désactivée au départ'
+        );
+        $evidence = $this->evidence('2026-01-31');
+        // Sous-entité insérée directement : cache des fils de getSonsOf() réinitialisé.
+        $GLPI_CACHE->delete('sons_cache_glpi_entities_0');
+        $owner = $this->createTestUser('Resp2021', 'Exemple');
+        (new \Profile_User())->deleteByCriteria(['users_id' => $owner], true);
+        (new \Profile_User())->add([
+            'users_id' => $owner, 'profiles_id' => 4, 'entities_id' => 0, 'is_recursive' => 1,
+        ]);
+        (new \UserEmail())->add(['users_id' => $owner, 'email' => 'resp2021@example.org', 'is_default' => 1]);
+        $evidence->update(['id' => $evidence->getID(), 'users_id' => $owner]);
+        EvidenceSource::saveFor($evidence, ['source_type' => Rules::TYPE_FOLDER, 'folder' => 'mail']);
+        $sourceId = (int) $this->sourceRow($evidence)['id'];
+        $queued = static fn (): int => countElementsInTable('glpi_queuednotifications', [
+            'itemtype' => Evidence::class, 'items_id' => $evidence->getID(), 'event' => Evidence::RENEWAL_EVENT,
+        ]);
+        $config = [$CFG_GLPI['use_notifications'], $CFG_GLPI['notifications_mailing']];
+        $CFG_GLPI['use_notifications'] = $CFG_GLPI['notifications_mailing'] = 1;
+        try {
+            $this->drop('mail', 'march.pdf', (int) strtotime('2026-03-04 10:00:00'));
+            $this->assertTrue(EvidenceSource::checkSource($sourceId));
+            $this->assertSame(0, $queued(), 'désactivée : aucun envoi');
+
+            $DB->update('glpi_notifications', ['is_active' => 1], $where);
+            $this->assertTrue(EvidenceSource::checkSource($sourceId));
+            $this->assertSame(0, $queued(), 'même fichier : pas une nouvelle proposition');
+            $this->drop('mail', 'april.pdf', (int) strtotime('2026-04-04 10:00:00'));
+            $this->assertTrue(EvidenceSource::checkSource($sourceId));
+            $this->assertSame(1, $queued());
+            $mail = $DB->request(['FROM' => 'glpi_queuednotifications', 'WHERE' => [
+                'itemtype' => Evidence::class, 'items_id' => $evidence->getID(),
+            ]])->current();
+            $this->assertSame('resp2021@example.org', $mail['recipient']);
+            $this->assertStringContainsString('april.pdf', (string) $mail['body_text']);
+
+            // Profil sans lecture des mesures : plus aucun envoi.
+            $DB->update('glpi_profiles_users', ['profiles_id' => 1], ['users_id' => $owner]);
+            $this->drop('mail', 'may.pdf', (int) strtotime('2026-05-04 10:00:00'));
+            $this->assertTrue(EvidenceSource::checkSource($sourceId));
+            $this->assertSame(1, $queued());
+        } finally {
+            [$CFG_GLPI['use_notifications'], $CFG_GLPI['notifications_mailing']] = $config;
+            $GLPI_CACHE->delete('sons_cache_glpi_entities_0');
+        }
+    }
+
+    private function policy(int $id): Policy
+    {
+        $policy = new Policy();
+        $this->assertTrue($policy->getFromDB($id));
+
+        return $policy;
     }
 }

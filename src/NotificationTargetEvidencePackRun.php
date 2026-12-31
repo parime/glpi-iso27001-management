@@ -26,7 +26,8 @@ use NotificationTarget;
 use Override;
 
 /**
- * Issue #2013 : échec de la génération planifiée du dossier de preuves (EvidencePackRun). Destinataires
+ * Issue #2013 : échec de la génération planifiée du dossier de preuves (EvidencePackRun) ; issue #2021 :
+ * dossier prêt (désactivée au départ), annoncé seulement à qui peut le lire. Destinataires
  * par défaut : la personne responsable et celle qui a réglé la planification, car le compte de la
  * première peut être la cause de l'échec. Quelle que soit la cible, validateSendTo() n'accepte qu'un
  * compte qui lit les mesures dans l'entité du périmètre.
@@ -42,7 +43,10 @@ class NotificationTargetEvidencePackRun extends NotificationTarget
     #[Override]
     public function getEvents()
     {
-        return [EvidencePackRun::EVENT_FAILED => __('Scheduled evidence pack not generated', 'grcmanager')];
+        return [
+            EvidencePackRun::EVENT_FAILED => __('Scheduled evidence pack not generated', 'grcmanager'),
+            EvidencePackRun::EVENT_READY  => __('Scheduled evidence pack ready', 'grcmanager'),
+        ];
     }
 
     #[Override]
@@ -57,7 +61,9 @@ class NotificationTargetEvidencePackRun extends NotificationTarget
     {
         $usersId = match ((int) ($data['items_id'] ?? 0)) {
             self::TARGET_RESPONSIBLE     => (int) ($this->obj->fields['users_id'] ?? 0),
-            self::TARGET_SCHEDULE_AUTHOR => EvidencePackRun::schedule()['users_id_author'],
+            self::TARGET_SCHEDULE_AUTHOR => EvidencePackRun::scheduleOf(
+                (int) ($this->obj->fields['entities_id'] ?? 0)
+            )['users_id_author'] ?? 0,
             default                      => 0,
         };
         if ($usersId > 0) {
@@ -68,13 +74,28 @@ class NotificationTargetEvidencePackRun extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        $usersId = (int) ($infos['users_id'] ?? 0);
         $entity = (int) ($this->obj->fields['entities_id'] ?? 0);
         $rights = [EvidencePack::RIGHTNAME => READ];
-        if (!NotificationSupport::canReceive((int) ($infos['users_id'] ?? 0), $entity, false, $rights)) {
+        if (!NotificationSupport::canReceive($usersId, $entity, false, $rights)) {
+            return false;
+        }
+        if ($event === EvidencePackRun::EVENT_READY && !$this->canReadPack($usersId)) {
             return false;
         }
 
         return parent::validateSendTo($event, $infos, $notify_me, $emitter);
+    }
+
+    /** Un même profil de la personne lui permet-il de lire le dossier, comme sur la page des dossiers ? */
+    private function canReadPack(int $usersId): bool
+    {
+        $packId = (int) ($this->obj->fields['plugin_grcmanager_evidencepacks_id'] ?? 0);
+
+        return UserSessionScope::isUsable($usersId) && in_array(true, UserSessionScope::eachProfile(
+            $usersId,
+            static fn (): bool => EvidencePack::canRead($packId)
+        ), true);
     }
 
     #[Override]
@@ -88,13 +109,20 @@ class NotificationTargetEvidencePackRun extends NotificationTarget
         $this->data['##evidencepack.perimeter##'] = (string) Dropdown::getDropdownName('glpi_entities', $entity);
         $this->data['##evidencepack.period##'] = (string) Html::convDate($fields['period_start'] ?? null);
         $this->data['##evidencepack.responsible##'] = (string) getUserName((int) ($fields['users_id'] ?? 0));
-        $this->data['##evidencepack.error##'] = EvidencePackRun::errorMessage(
+        $ready = $event === EvidencePackRun::EVENT_READY;
+        $this->data['##evidencepack.error##'] = $ready ? '' : EvidencePackRun::errorMessage(
             (string) ($fields['error'] ?? '') ?: EvidencePackScheduleRules::ERROR_UNEXPECTED
         );
-        $this->data['##evidencepack.advice##'] = __(
-            'The generation is tried again every day until it succeeds. The packs already archived are kept.',
-            'grcmanager'
-        );
+        $this->data['##evidencepack.advice##'] = $ready
+            ? __(
+                'The evidence pack is ready. It is not attached to this message: download it from GLPI, with your '
+                    . 'own rights.',
+                'grcmanager'
+            )
+            : __(
+                'The generation is tried again every day until it succeeds. The packs already archived are kept.',
+                'grcmanager'
+            );
         $this->data['##evidencepack.url##'] = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/')
             . EvidencePack::getSearchURL(false) . '?entities_id=' . $entity;
 
