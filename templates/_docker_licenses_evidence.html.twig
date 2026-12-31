@@ -1,0 +1,61 @@
+{# Issue #2000 : licences des composants des images déployées (A.5.32), lues dans Inventaire Docker. #}
+<div class="mb-1" data-docker-section="licenses">
+   <strong>{{ __('Licenses of the image components', 'grcmanager') }}</strong> :
+   {% if lic.services == 0 %}
+      <span class="text-muted">{{ __('no active service in the inventory', 'grcmanager') }}</span>
+   {% else %}
+      <span class="badge {{ lic.with_sbom == lic.services ? 'bg-green-lt' : 'bg-yellow-lt' }} me-1">
+         <i class="ti ti-file-check me-1"></i>
+         {{- __('SBOM available for %1$d of %2$d active services', 'grcmanager')|format(lic.with_sbom, lic.services) -}}
+      </span>
+      {% if lic.with_sbom > 0 and lic.watched is not empty %}
+         <span class="badge {{ lic.total > 0 ? 'bg-yellow-lt' : 'bg-green-lt' }} me-1">
+            <i class="ti ti-license me-1"></i>
+            {{- __('%d service(s) with a watched license', 'grcmanager')|format(lic.total) -}}
+         </span>
+      {% endif %}
+      {% if lic.with_unknown > 0 %}
+         <span class="badge bg-secondary-lt me-1"><i class="ti ti-help-circle me-1"></i>
+            {{- __('%d service(s) with components of unknown license', 'grcmanager')|format(lic.with_unknown) -}}
+         </span>
+      {% endif %}
+   {% endif %}
+   {% if lic.page_url %}<a href="{{ lic.page_url }}">{{ __('View the component licenses', 'grcmanager') }}</a>{% endif %}
+</div>
+{% if lic.watched is empty %}
+   <div class="text-warning-emphasis mb-1"><i class="ti ti-alert-triangle me-1"></i>
+      {{- __('No license to watch is set in the Docker inventory: nothing can be flagged.', 'grcmanager') -}}
+   </div>
+{% else %}
+   <small class="text-muted d-block mb-1">
+      {{- __('Watched licenses: %s', 'grcmanager')|format(lic.watched|join(', ')) -}}
+   </small>
+{% endif %}
+{% if lic.rows is not empty %}
+   <ul class="mb-1">
+      {% for r in lic.rows %}
+         <li>
+            {% if r.url %}<a href="{{ r.url }}">{{ r.service }}</a>{% else %}{{ r.service }}{% endif %}
+            {% if r.stack %}<span class="text-muted">({{ r.stack }})</span>{% endif %}
+            {% set image = r.image ~ (r.tag ? ':' ~ r.tag : '') %}
+            {% if r.sbom_url %}<a href="{{ r.sbom_url }}"><code>{{ image }}</code></a>
+            {% else %}<code>{{ image }}</code>{% endif %} :
+            {% for l in r.levels %}
+               <span class="badge bg-{{ l.color }}-lt me-1"><i class="{{ l.icon }} me-1"></i>{{ l.label }} : {{ l.count }}</span>
+            {% endfor %}
+            {{ r.licenses|join(', ') }}
+            {% if r.more_licenses > 0 %}
+               <span class="text-muted">{{ __('and %d more', 'grcmanager')|format(r.more_licenses) }}</span>
+            {% endif %}
+         </li>
+      {% endfor %}
+   </ul>
+   {% if lic.total > lic.rows|length %}
+      <small class="text-muted d-block">
+         {{- __('%1$d services: the first %2$d are shown.', 'grcmanager')|format(lic.total, lic.rows|length) -}}
+      </small>
+   {% endif %}
+{% endif %}
+<small class="form-hint d-block">
+   {{- __('A service without an SBOM is not counted as compliant. These are facts, not legal advice: have the flagged licenses reviewed.', 'grcmanager') -}}
+</small>

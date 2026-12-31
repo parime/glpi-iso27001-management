@@ -1,0 +1,64 @@
+{# Issue #2000 : alertes d'exécution de Falco (A.8.16), lues dans Inventaire Docker. #}
+<div class="mb-1" data-docker-section="runtime">
+   <strong>{{ __('Runtime alerts (Falco)', 'grcmanager') }}</strong> :
+   {% if run.sources is empty %}
+      <span class="text-muted">{{ __('no Falco connection in the Docker inventory: no alert is read', 'grcmanager') }}</span>
+   {% endif %}
+   {% if run.sources is not empty or run.total > 0 %}
+      <span class="badge {{ run.total > 0 ? 'bg-blue-lt' : 'bg-secondary-lt' }} me-1"><i class="ti ti-urgent me-1"></i>
+         {{- __('%1$d alert(s) over the last %2$d days', 'grcmanager')|format(run.total, run.days) -}}
+      </span>
+      {% for c in run.counts %}
+         <span class="badge bg-{{ c.color }}-lt me-1"><i class="{{ c.icon }} me-1"></i>{{ c.label }} : {{ c.count }}</span>
+      {% endfor %}
+      {% if run.unlinked > 0 %}
+         <span class="badge bg-secondary-lt me-1"><i class="ti ti-unlink me-1"></i>
+            {{- __('%d not linked to a service', 'grcmanager')|format(run.unlinked) -}}
+         </span>
+      {% endif %}
+      {% if run.page_url %}<a href="{{ run.page_url }}">{{ __('View the runtime alerts', 'grcmanager') }}</a>{% endif %}
+   {% endif %}
+</div>
+{% if run.sources is not empty %}
+   <ul class="mb-1">
+      {% for s in run.sources %}
+         <li>
+            {{ s.name }} :
+            {% if s.freshness == 'never' %}
+               <span class="badge bg-red-lt"><i class="ti ti-clock-x me-1"></i>{{ __('never read', 'grcmanager') }}</span>
+            {% else %}
+               <span class="badge {{ s.freshness == 'stale' ? 'bg-yellow-lt' : 'bg-azure-lt' }}"
+                     {% if s.freshness == 'stale' %}title="{{ __('More than 48 hours ago: recent alerts may be missing.', 'grcmanager') }}"{% endif %}>
+                  <i class="ti {{ s.freshness == 'stale' ? 'ti-clock-exclamation' : 'ti-clock' }} me-1"></i>
+                  {{- __('last reading: %s', 'grcmanager')|format(s.last_read|formatted_datetime) -}}
+               </span>
+            {% endif %}
+            {% if s.status %}<span class="text-muted">({{ s.status }})</span>{% endif %}
+         </li>
+      {% endfor %}
+   </ul>
+{% endif %}
+{% if run.rows is not empty %}
+   <ul class="mb-1">
+      {% for r in run.rows %}
+         <li>
+            <span class="badge bg-{{ r.priority.color }}-lt me-1"><i class="{{ r.priority.icon }} me-1"></i>{{ r.priority.label }}</span>
+            {{ r.rule }} :
+            {{ __('%1$d time(s), last on %2$s', 'grcmanager')|format(r.occurrences, r.last_date|formatted_datetime) }}
+            {% if not r.has_service %}
+               <span class="text-muted">({{ __('not linked to a service', 'grcmanager') }})</span>
+            {% endif %}
+         </li>
+      {% endfor %}
+   </ul>
+   {% if run.total > run.rows|length %}
+      <small class="text-muted d-block">
+         {{- __('%1$d alerts: the %2$d most severe are shown.', 'grcmanager')|format(run.total, run.rows|length) -}}
+      </small>
+   {% endif %}
+{% endif %}
+{% if run.sources is not empty %}
+   <small class="form-hint d-block">
+      {{- __('No alert proves nothing if the reading is old or failed: check the last reading of each connection.', 'grcmanager') -}}
+   </small>
+{% endif %}
