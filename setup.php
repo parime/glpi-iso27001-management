@@ -376,7 +376,6 @@ function plugin_init_grcmanager(): void
         'addtabon' => \GlpiPlugin\Grcmanager\ProcessingActivity::getTabItemtypes(),
     ]);
 
-
     // Issue #183 : onglet « Expositions à des fuites de données » sur la fiche de l'utilisateur (registre
     // sensible), et clé d'API Have I Been Pwned chiffrée par GLPI (configuration sécurisée).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\BreachExposure::class, ['addtabon' => [User::class]]);
