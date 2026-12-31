@@ -56,7 +56,7 @@ final class GrundschutzCheck extends CommonGLPI
 
     public static function getTypeName($nb = 0)
     {
-        return __('Check', 'grcmanager');
+        return __('Verification', 'grcmanager');
     }
 
     public static function getIcon()
