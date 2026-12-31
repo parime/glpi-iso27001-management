@@ -585,8 +585,8 @@ class ScannerImport extends CommonGLPI
     /**
      * Constats visibles (entités de la session ou périmètre donné), les plus graves d'abord.
      *
-     * @param array<string, mixed> $where
-     * @param list<int>|null       $entityIds
+     * @param array<int|string, mixed> $where
+     * @param list<int>|null           $entityIds
      * @return list<array<string, mixed>>
      */
     public static function findings(array $where = [], ?array $entityIds = null, int $limit = self::MAX_ROWS): array

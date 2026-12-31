@@ -48,6 +48,9 @@ use Session;
  */
 class EvidencePackRun extends EvidencePackRunBase
 {
+    /** Même droit que le dossier de preuves (repris par EvidencePackRunBase). */
+    public const RIGHTNAME = EvidencePack::RIGHTNAME;
+
     public const EVENT_FAILED = 'evidence_pack_failed';
     public const CRON_NAME = 'evidencepack';
 
