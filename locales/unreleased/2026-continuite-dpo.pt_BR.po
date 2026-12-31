@@ -175,3 +175,12 @@ msgstr "Sem uma pessoa nomeada, o processo aparece em Meu espaço de cada membro
 
 msgid "You do not have the right to read the IT system map: no item can be proposed."
 msgstr "Você não tem o direito de ler o mapa do SI: nenhum item pode ser proposto."
+
+msgid "Open the continuity plan"
+msgstr "Abrir o plano de continuidade"
+
+msgid "Open the record in GLPI"
+msgstr "Abrir o processo no GLPI"
+
+msgid "Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically."
+msgstr "Verifique se o plano ainda corresponde à organização, depois prepare uma nova versão e solicite a sua aprovação. Nada é alterado automaticamente."

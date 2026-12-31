@@ -175,3 +175,12 @@ msgstr "Sans personne nommée, le dossier apparaît dans Mon espace de chaque me
 
 msgid "You do not have the right to read the IT system map: no item can be proposed."
 msgstr "Vous n'avez pas le droit de lire la cartographie du SI : aucun élément ne peut être proposé."
+
+msgid "Open the continuity plan"
+msgstr "Ouvrir le plan de continuité"
+
+msgid "Open the record in GLPI"
+msgstr "Ouvrir le dossier dans GLPI"
+
+msgid "Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically."
+msgstr "Vérifiez que le plan correspond toujours à l'organisation, puis préparez une nouvelle version et faites-la approuver. Rien n'est modifié automatiquement."

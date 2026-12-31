@@ -195,6 +195,12 @@ class NotificationTargetContinuityPlan extends NotificationTarget
             ($options['review_state'] ?? '') === Rules::REVIEW_OVERDUE => _x('deadline passed', 'Overdue', 'grcmanager'),
             default                                                           => __('Due soon', 'grcmanager'),
         };
+        $this->data['##continuityplan.advice##'] = $review
+            ? __(
+                'Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically.',
+                'grcmanager'
+            )
+            : '';
         $this->data['##continuityplan.approvalurl##'] = ContinuityPlanVersion::getPageURL(true);
         $this->data['##continuityplan.url##'] = $this->formatURL(
             $options['additionnaloption']['usertype'] ?? self::GLPI_USER,
@@ -225,7 +231,8 @@ class NotificationTargetContinuityPlan extends NotificationTarget
             'continuityplan.reviewdate'  => __('Review date', 'grcmanager'),
             'continuityplan.reviewstate' => __('Deadline', 'grcmanager'),
             'continuityplan.approvalurl' => __('Approval page URL', 'grcmanager'),
-            'continuityplan.url'         => __('URL'),
+            'continuityplan.advice'      => __('Advice', 'grcmanager'),
+            'continuityplan.url'         => __('Open the continuity plan', 'grcmanager'),
         ];
         foreach ($tags as $tag => $label) {
             $this->addTagToList(['tag' => $tag, 'label' => $label, 'value' => true]);

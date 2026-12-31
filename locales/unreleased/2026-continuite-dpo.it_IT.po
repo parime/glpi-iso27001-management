@@ -175,3 +175,12 @@ msgstr "Senza una persona nominata, la pratica appare in Il mio spazio di ogni m
 
 msgid "You do not have the right to read the IT system map: no item can be proposed."
 msgstr "Non ha il diritto di leggere la mappa del sistema informativo: nessun elemento può essere proposto."
+
+msgid "Open the continuity plan"
+msgstr "Apri il piano di continuità"
+
+msgid "Open the record in GLPI"
+msgstr "Apri la pratica in GLPI"
+
+msgid "Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically."
+msgstr "Verifichi che il piano corrisponda ancora all'organizzazione, poi prepari una nuova versione e la faccia approvare. Nulla viene modificato automaticamente."

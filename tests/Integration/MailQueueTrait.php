@@ -43,7 +43,10 @@ trait MailQueueTrait
         try {
             $test();
         } finally {
-            $CFG_GLPI = array_merge($CFG_GLPI, $saved);
+            // Clé par clé : GLPI 12 garde sa configuration dans un objet, pas dans un tableau.
+            foreach ($saved as $key => $value) {
+                $CFG_GLPI[$key] = $value;
+            }
         }
     }
 

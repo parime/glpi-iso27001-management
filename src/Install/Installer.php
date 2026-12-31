@@ -332,6 +332,9 @@ final class Installer
         \GlpiPlugin\Grcmanager\DataSubjectRequest::class,
         // Issue #620 : registre des violations de données personnelles.
         \GlpiPlugin\Grcmanager\DataBreach::class,
+        // Issue #2026 : notifications des demandes de droits et des violations de données.
+        \GlpiPlugin\Grcmanager\NotificationTargetDataSubjectRequest::class,
+        \GlpiPlugin\Grcmanager\NotificationTargetDataBreach::class,
         // Issue #378 : indicateurs de risque et leurs relevés.
         \GlpiPlugin\Grcmanager\RiskIndicator::class,
         \GlpiPlugin\Grcmanager\RiskIndicatorValue::class,
@@ -6332,6 +6335,10 @@ final class Installer
         $this->unseedNotification(\GlpiPlugin\Grcmanager\PhysicalSecurityAssessment::class);
         // Issue #608 : revue des enjeux et des parties intéressées.
         $this->unseedNotification(\GlpiPlugin\Grcmanager\ContextItem::class);
+        // Issue #2026 : plans de continuité, demandes de droits et violations de données.
+        $this->unseedNotification(\GlpiPlugin\Grcmanager\ContinuityPlan::class);
+        $this->unseedNotification(\GlpiPlugin\Grcmanager\DataSubjectRequest::class);
+        $this->unseedNotification(\GlpiPlugin\Grcmanager\DataBreach::class);
 
         // Absorption de glpi-security-incidents (ROADMAP.md "Version 2.0") : colonnes ajoutées sur
         // les tables cœur pour la gestion de modèles - même dérivation que le plugin absorbé

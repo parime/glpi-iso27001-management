@@ -133,7 +133,7 @@ abstract class PrivacyCaseNotificationTarget extends NotificationTarget
             'action' => _n('Event', 'Events', 1),
             'id'     => __('ID'),
             'entity' => Entity::getTypeName(1),
-            'url'    => __('URL'),
+            'url'    => __('Open the record in GLPI', 'grcmanager'),
         ] + array_map(static fn (array $detail): string => $detail[0], $this->details());
         foreach ($tags as $tag => $label) {
             $this->addTagToList(['tag' => $this->prefix() . '.' . $tag, 'label' => $label, 'value' => true]);

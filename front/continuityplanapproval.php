@@ -20,7 +20,6 @@ use GlpiPlugin\Grcmanager\ContinuityPlan;
 use GlpiPlugin\Grcmanager\ContinuityPlanVersion;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\MySpace;
-use GlpiPlugin\Grcmanager\PageHelp;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\PolicyVersion;
 
@@ -82,7 +81,7 @@ if ($mine === []) {
 }
 
 Menu::header(ContinuityPlan::class, __('Continuity plan approval', 'grcmanager'));
-PageHelp::show('continuityplanapproval');
+\GlpiPlugin\Grcmanager\PageHelp::show('continuityplanapproval');
 
 $rows = [];
 foreach ($mine as $row) {

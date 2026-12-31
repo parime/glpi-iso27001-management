@@ -179,3 +179,12 @@ msgstr "Bez wskazanej osoby sprawa pojawia się w sekcji Moja przestrzeń każde
 
 msgid "You do not have the right to read the IT system map: no item can be proposed."
 msgstr "Nie masz prawa odczytu mapy systemu informatycznego: nie można zaproponować żadnego elementu."
+
+msgid "Open the continuity plan"
+msgstr "Otwórz plan ciągłości"
+
+msgid "Open the record in GLPI"
+msgstr "Otwórz sprawę w GLPI"
+
+msgid "Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically."
+msgstr "Sprawdź, czy plan nadal odpowiada organizacji, a następnie przygotuj nową wersję i poddaj ją zatwierdzeniu. Nic nie jest zmieniane automatycznie."

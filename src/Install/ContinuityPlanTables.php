@@ -150,8 +150,8 @@ final class ContinuityPlanTables implements FeatureTables
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `unicity` (`plugin_grcmanager_continuityplanversions_id`, `users_id`),
                 KEY `users_id` (`users_id`),
-                KEY `users_id_substitute` (`users_id_substitute`),
-                KEY `status` (`status`)
+                KEY `status` (`status`),
+                KEY `users_id_substitute` (`users_id_substitute`)
             ) {$suffix}");
         }
         if (!$DB->tableExists(self::TESTS)) {
@@ -222,6 +222,10 @@ final class ContinuityPlanTables implements FeatureTables
 
     public static function pluginClasses(): array
     {
-        return [\GlpiPlugin\Grcmanager\ContinuityPlan::class];
+        return [
+            \GlpiPlugin\Grcmanager\ContinuityPlan::class,
+            // Issue #2026 : approbation et revue des plans.
+            \GlpiPlugin\Grcmanager\NotificationTargetContinuityPlan::class,
+        ];
     }
 }

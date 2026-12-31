@@ -175,3 +175,12 @@ msgstr "Without a named person, the record appears in My space for every member 
 
 msgid "You do not have the right to read the IT system map: no item can be proposed."
 msgstr "You do not have the right to read the IT system map: no item can be proposed."
+
+msgid "Open the continuity plan"
+msgstr "Open the continuity plan"
+
+msgid "Open the record in GLPI"
+msgstr "Open the record in GLPI"
+
+msgid "Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically."
+msgstr "Check that the plan still matches the organisation, then prepare a new version and have it approved. Nothing is changed automatically."

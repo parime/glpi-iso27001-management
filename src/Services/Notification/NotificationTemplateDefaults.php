@@ -1381,8 +1381,7 @@ final class NotificationTemplateDefaults
                     $line('Deadline', '##continuityplan.reviewstate##'),
                     $line('Owner of the plan', '##continuityplan.owner##'),
                 ], [
-                    $t('Check that the plan still matches the organisation, then prepare a new version and have it '
-                        . 'approved. Nothing is changed automatically.'),
+                    '##continuityplan.advice##',
                 ], '##continuityplan.url##', $t('Open the continuity plan'), $head);
 
             case 'policy_approval_decision':
