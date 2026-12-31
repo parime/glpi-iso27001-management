@@ -15,6 +15,8 @@
  * -------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Grcmanager\ImportJournal;
+use GlpiPlugin\Grcmanager\ImportRecorder;
 use GlpiPlugin\Grcmanager\Services\Control\ControlCsvImportService;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 
@@ -85,6 +87,14 @@ if (isset($_POST['import'])) {
             $implementationStatuses
         );
 
+        $controls = [];
+        $codes = \GlpiPlugin\Grcmanager\EntityPerimeter::controlIdsByCode();
+        foreach ($result['valid'] as $validRow) {
+            $controls[] = (int) ($codes[$validRow['code']] ?? 0);
+        }
+        // Journal des imports : les valeurs remplacées sont gardées pour pouvoir annuler.
+        $recorder = new ImportRecorder(\GlpiPlugin\Grcmanager\Control::class);
+        $recorder->watch(\GlpiPlugin\Grcmanager\Control::class, $controls);
         // Par CommonDBTM::update() et non un UPDATE brut : l'historique de chaque mesure garde qui
         // a changé l'applicabilité ou la justification par l'import (preuve d'audit de la SoA).
         foreach ($result['valid'] as $validRow) {
@@ -106,6 +116,8 @@ if (isset($_POST['import'])) {
                 'is_reviewed'           => 1,
             ]);
         }
+        $recorder->collect(\GlpiPlugin\Grcmanager\Control::class, $controls);
+        $recorder->save(basename((string) $_FILES['soa_file']['name']));
 
         $reasonLabels = [
             ControlCsvImportService::REASON_UNKNOWN_CODE            =>
@@ -143,6 +155,7 @@ if (isset($_POST['import'])) {
 \Glpi\Application\View\TemplateRenderer::getInstance()->display('@grcmanager/control_csv.html.twig', [
     'can_edit'      => Session::haveRight(\GlpiPlugin\Grcmanager\Control::$rightname, UPDATE),
     'import_result' => $importResult,
+    'journal'       => ImportJournal::latest(\GlpiPlugin\Grcmanager\Control::class),
 ]);
 
 Html::footer();

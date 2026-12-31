@@ -243,5 +243,7 @@
         </table>
       </div>
     {% endif %}
+
+    {{ include('@grcmanager/_import_journal.html.twig', {journal: ci.journal}) }}
   </div>
 </div>

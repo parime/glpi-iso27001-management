@@ -124,6 +124,7 @@ class PhishingResult extends CommonGLPI
             'example_url'  => self::getImportURL() . '?example=1',
             'anonymize_url' => PhishingCampaign::getFormURL(),
             'max_mb'       => Rules::MAX_BYTES / 1048576,
+            'journal'      => ImportJournal::latest(PhishingCampaign::class, $item),
             'remedial'     => $remedial,
             'group_label'  => Group::getTypeName(1),
             'remedial_url' => $remedial > 0 && Training::canCreate()
@@ -343,6 +344,30 @@ class PhishingResult extends CommonGLPI
             'unmatched' => count($unmatched),
             'ignored'   => $ignored,
         ];
+    }
+
+    /**
+     * Annulation du premier import d'une campagne : résultats individuels supprimés, compteurs rendus à leurs valeurs
+     * d'avant (ImportUndo\PhishingType, qui contrôle les droits).
+     *
+     * @param array<string, mixed> $counters colonnes de la campagne
+     */
+    public static function clearImport(PhishingCampaign $campaign, array $counters): bool
+    {
+        global $DB;
+
+        $DB->delete(PhishingTables::RESULTS, [PhishingCampaign::FK => $campaign->getID()]);
+        $done = $DB->update(
+            PhishingCampaign::getTable(),
+            $counters + ['date_mod' => date('Y-m-d H:i:s')],
+            ['id' => $campaign->getID()]
+        );
+        \Log::history($campaign->getID(), PhishingCampaign::class, [0, '', __(
+            'Import undone: results and rates deleted',
+            'grcmanager'
+        )], '', \Log::HISTORY_LOG_SIMPLE_MESSAGE);
+
+        return (bool) $done;
     }
 
     /**

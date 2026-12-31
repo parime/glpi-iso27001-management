@@ -20,18 +20,24 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
+use GlpiPlugin\Grcmanager\ImportUndo\ImportedType;
 use GlpiPlugin\Grcmanager\Install\ImportJournalTables as Tables;
+use GlpiPlugin\Grcmanager\Services\Import\ImportChanges;
 use Html;
 use Session;
 
 /**
- * Trace d'un import confirmé et annulation de ce qu'il a créé (idée reprise de Configuration GLPI Auto).
+ * Trace d'un import confirmé et annulation de ce qu'il a fait (idée reprise de Configuration GLPI Auto). Commun à tous
+ * les imports : ce qui est propre à un type est dans ImportUndo\ImportedType.
  *
- * Annuler ne supprime qu'un élément créé par l'import et resté tel quel : même contenu, et rien de rattaché ni de
- * retiré depuis (action de traitement, document, ticket, actif, mesure...). Le reste est gardé et la raison est
- * donnée. Un élément que l'import a modifié garde ses nouvelles valeurs : son ancien état n'est pas connu ici.
+ * - Élément créé par l'import : supprimé s'il est resté tel quel, même contenu et rien de rattaché ni de retiré depuis
+ *   (action de traitement, document, ticket, actif, mesure, évaluation...).
+ * - Élément modifié par l'import : chaque champ retrouve son ancienne valeur s'il a encore celle posée par l'import.
  *
- * Droits : ceux de GLPI sur chaque élément, READ pour le voir dans la liste, PURGE pour le retirer.
+ * Le reste est gardé et la raison est donnée. Rien n'est fait sans l'avoir montré.
+ *
+ * Droits : ceux de GLPI sur chaque élément, READ pour le voir dans la liste, PURGE pour le retirer, UPDATE pour lui
+ * rendre ses anciennes valeurs.
  */
 class ImportJournal extends CommonDBTM
 {
@@ -44,9 +50,6 @@ class ImportJournal extends CommonDBTM
 
     /** Durée de conservation du journal (jours). */
     private const KEPT_DAYS = 365;
-
-    /** Champs qui changent sans que personne ne modifie l'élément (date, actions automatiques du registre). */
-    private const IGNORED_FIELDS = ['date_mod' => true, 'date_target_alert' => true, 'annual_loss_expectancy' => true];
 
     /**
      * Tables qui citent un élément sans être un ajout de quelqu'un : historique, rappels et envois, consultations,
@@ -67,38 +70,75 @@ class ImportJournal extends CommonDBTM
         return _n('Import', 'Imports', $nb, 'grcmanager');
     }
 
+    /** Page d'annulation, commune à tous les imports. */
+    public static function getFormURL($full = true)
+    {
+        global $CFG_GLPI;
+
+        return ($full ? $CFG_GLPI['root_doc'] : '') . '/plugins/grcmanager/front/importjournal.form.php';
+    }
+
     // ------------------------------------------------------------------ Enregistrement.
 
     /**
-     * @param class-string<CommonDBTM> $itemtype
-     * @param list<int> $created éléments créés, dans leur état final
-     * @return int identifiant, 0 si l'import n'a rien créé ni modifié
+     * Appelé par ImportRecorder::save().
+     *
+     * @param array<string, list<int>> $created type => éléments créés, dans leur état final
+     * @param array<string, array<int, array<string, array{old: mixed, new: mixed}>>> $changed type => élément =>
+     *     champs changés
+     * @return int identifiant, 0 si l'import n'a rien changé
      */
-    public static function record(string $itemtype, array $created, int $updated, string $file): int
-    {
+    public static function record(
+        string $kind,
+        array $created,
+        array $changed,
+        string $file,
+        ?CommonDBTM $owner = null,
+        string $note = '',
+        int $completed = 0
+    ): int {
         global $DB;
 
-        if ($created === [] && $updated === 0) {
+        $createdCount = array_sum(array_map('count', $created));
+        $updatedCount = array_sum(array_map('count', $changed)) + $completed;
+        if ($createdCount + $updatedCount === 0 && $note === '') {
             return 0;
         }
         self::prune();
         $run = new self();
         $id = (int) $run->add([
-            'entities_id'   => (int) ($_SESSION['glpiactive_entity'] ?? 0),
-            'itemtype'      => $itemtype,
-            'file_name'     => mb_substr($file, 0, 255),
-            'users_id'      => (int) Session::getLoginUserID(),
-            'created_count' => count($created),
-            'updated_count' => $updated,
+            'entities_id'    => $owner !== null && $owner->isEntityAssign()
+                ? (int) $owner->getEntityID() : (int) ($_SESSION['glpiactive_entity'] ?? 0),
+            'itemtype'       => $kind,
+            'owner_itemtype' => $owner !== null ? $owner::class : '',
+            'owner_items_id' => $owner !== null ? (int) $owner->getID() : 0,
+            'file_name'      => mb_substr($file, 0, 255),
+            'note'           => $note,
+            'users_id'       => (int) Session::getLoginUserID(),
+            'created_count'  => $createdCount,
+            'updated_count'  => $updatedCount,
         ]);
-        if ($id > 0) {
-            foreach (self::signatures($itemtype, $created) as $itemsId => $signature) {
+        if ($id <= 0) {
+            return 0;
+        }
+        foreach ($created as $type => $ids) {
+            foreach (self::signatures($type, $ids) as $itemsId => $signature) {
                 $DB->insert(Tables::ITEMS, [
                     Tables::FK   => $id,
-                    'itemtype'   => $itemtype,
+                    'itemtype'   => $type,
                     'items_id'   => $itemsId,
                     'item_hash'  => $signature['item'],
                     'links_hash' => $signature['links'],
+                ]);
+            }
+        }
+        foreach ($changed as $type => $items) {
+            foreach ($items as $itemsId => $changes) {
+                $DB->insert(Tables::ITEMS, [
+                    Tables::FK   => $id,
+                    'itemtype'   => $type,
+                    'items_id'   => $itemsId,
+                    'old_values' => ImportChanges::encode($changes),
                 ]);
             }
         }
@@ -121,192 +161,343 @@ class ImportJournal extends CommonDBTM
             $DB->delete(Tables::ITEMS, [Tables::FK => $old]);
             $DB->delete(Tables::RUNS, ['id' => $old]);
         }
+        // Les anciennes valeurs d'un élément supprimé depuis ne servent plus à rien.
+        foreach ($DB->request(['SELECT' => ['itemtype'], 'DISTINCT' => true, 'FROM' => Tables::ITEMS]) as $row) {
+            $table = ImportedType::get((string) $row['itemtype'])?->table();
+            if ($table === null) {
+                continue;
+            }
+            $gone = array_column(iterator_to_array($DB->request([
+                'SELECT'    => [Tables::ITEMS . '.id'],
+                'FROM'      => Tables::ITEMS,
+                'LEFT JOIN' => [$table => ['ON' => [Tables::ITEMS => 'items_id', $table => 'id']]],
+                'WHERE'     => [Tables::ITEMS . '.itemtype' => $row['itemtype'], $table . '.id' => null],
+            ]), false), 'id');
+            if ($gone !== []) {
+                $DB->delete(Tables::ITEMS, ['id' => $gone]);
+            }
+        }
     }
 
     // ------------------------------------------------------------------ Lecture.
 
+    /** Fiche à laquelle l'import appartient ; null pour un registre, ou si elle a été supprimée. */
+    public function owner(): ?CommonDBTM
+    {
+        $itemtype = (string) $this->fields['owner_itemtype'];
+        $owner = is_a($itemtype, CommonDBTM::class, true) ? new $itemtype() : null; // nosemgrep
+
+        return $owner !== null && $owner->getFromDB((int) $this->fields['owner_items_id']) ? $owner : null;
+    }
+
+    private function type(): ?ImportedType
+    {
+        return ImportedType::get((string) $this->fields['itemtype']);
+    }
+
     /**
-     * Derniers imports de ce type, des entités de la session.
+     * Encadré « Derniers imports » d'une page (templates/_import_journal.html.twig) : imports de ce type, des entités
+     * de la session ou de la fiche donnée. Vide sans le droit d'ouvrir la page.
      *
-     * @param class-string<CommonDBTM> $itemtype
-     * @return list<array{id: int, date: string, file: string, user: string, created: int, updated: int,
-     *     deleted: int, date_undo: string, left: int}>
+     * @return array{runs: list<array<string, mixed>>, can_undo: bool}
      */
-    public static function latest(string $itemtype): array
+    public static function latest(string $kind, ?CommonDBTM $owner = null): array
     {
         global $DB;
 
-        if (!$DB->tableExists(Tables::RUNS)) {
-            return [];
+        $type = ImportedType::get($kind);
+        if ($type === null || !$DB->tableExists(Tables::RUNS) || !$type->canOpen($owner)) {
+            return ['runs' => [], 'can_undo' => false];
         }
+        $where = $owner !== null
+            ? ['owner_itemtype' => $owner::class, 'owner_items_id' => (int) $owner->getID()]
+            : ['owner_itemtype' => ''] + getEntitiesRestrictCriteria(Tables::RUNS);
         $runs = [];
         foreach (
             $DB->request([
                 'FROM'  => Tables::RUNS,
-                'WHERE' => ['itemtype' => $itemtype] + getEntitiesRestrictCriteria(Tables::RUNS),
+                'WHERE' => ['itemtype' => $kind] + $where,
                 'ORDER' => ['id DESC'],
                 'LIMIT' => self::MAX_SHOWN,
             ]) as $row
         ) {
             $runs[] = [
                 'id'        => (int) $row['id'],
+                'url'       => self::getFormURL() . '?id=' . (int) $row['id'],
                 'date'      => (string) $row['date_creation'],
                 'file'      => (string) $row['file_name'],
                 'user'      => (int) $row['users_id'] > 0 ? (string) getUserName((int) $row['users_id']) : '',
+                'note'      => $type->noteLabel((string) $row['note']),
                 'created'   => (int) $row['created_count'],
                 'updated'   => (int) $row['updated_count'],
                 'deleted'   => (int) $row['deleted_count'],
+                'restored'  => (int) $row['restored_count'],
                 'date_undo' => (string) ($row['date_undo'] ?? ''),
                 'left'      => countElementsInTable(Tables::ITEMS, [Tables::FK => (int) $row['id']]),
             ];
         }
 
-        return $runs;
+        return ['runs' => $runs, 'can_undo' => $type->canUndo($owner)];
     }
 
-    /**
-     * Import de ce type que la personne peut voir, sinon null.
-     *
-     * @param class-string<CommonDBTM> $itemtype
-     */
-    public static function accessible(int $id, string $itemtype): ?self
+    /** Import que la personne peut voir : droit de sa page, et accès à son entité ou à sa fiche ; sinon null. */
+    public static function accessible(int $id): ?self
     {
         $run = new self();
+        if ($id <= 0 || !$run->getFromDB($id)) {
+            return null;
+        }
+        $owner = $run->owner();
+        if ($owner === null && $run->fields['owner_itemtype'] !== '') {
+            return null;
+        }
+        $reachable = $owner !== null
+            ? $owner->can((int) $owner->getID(), READ)
+            : Session::haveAccessToEntity((int) $run->fields['entities_id']);
 
-        return $id > 0 && $run->getFromDB($id) && $run->fields['itemtype'] === $itemtype
-            && Session::haveAccessToEntity((int) $run->fields['entities_id']) ? $run : null;
+        return $reachable && ($run->type()?->canOpen($owner) ?? false) ? $run : null;
     }
 
     /**
-     * Ce que l'annulation supprimerait et garderait, pour la personne connectée. « hidden » : éléments qu'elle
-     * ne peut pas lire, gardés ; « gone » : déjà supprimés.
+     * Ce que l'annulation supprimerait, remettrait et garderait, pour la personne connectée. « hidden » : éléments
+     * qu'elle ne peut pas lire, gardés ; « gone » : déjà supprimés. Un élément modifié peut être à la fois dans
+     * « restorable » et dans « kept », pour des champs différents.
      *
-     * @return array{removable: array<int, array{name: string, url: string}>,
-     *     kept: array<int, array{name: string, url: string, reason: string}>, hidden: int, gone: int}
+     * @return array{
+     *     removable: list<array{line: int, type: string, id: int, name: string, url: string}>,
+     *     restorable: list<array{line: int, type: string, id: int, name: string, url: string,
+     *         changes: array<string, array{old: mixed, new: mixed}>, all: array<string, array{old: mixed, new: mixed}>}>,
+     *     kept: list<array{type: string, id: int, name: string, url: string, reason: string, fields: list<string>}>,
+     *     hidden: int, gone: int}
      */
     public function review(): array
     {
         global $DB;
 
-        $review = ['removable' => [], 'kept' => [], 'hidden' => 0, 'gone' => 0];
-        $itemtype = (string) $this->fields['itemtype'];
-        if (!is_a($itemtype, CommonDBTM::class, true)) {
-            return $review;
-        }
+        $review = ['removable' => [], 'restorable' => [], 'kept' => [], 'hidden' => 0, 'gone' => 0];
         $lines = [];
-        foreach ($DB->request(['FROM' => Tables::ITEMS, 'WHERE' => [Tables::FK => (int) $this->getID()]]) as $row) {
-            $lines[(int) $row['items_id']] = $row;
+        foreach (
+            $DB->request([
+                'FROM' => Tables::ITEMS, 'WHERE' => [Tables::FK => (int) $this->getID()], 'ORDER' => ['id'],
+            ]) as $line
+        ) {
+            $lines[(string) $line['itemtype']][(int) $line['items_id']] = $line;
         }
-        $signatures = self::signatures($itemtype, array_keys($lines));
-        foreach ($lines as $itemsId => $line) {
-            $item = new $itemtype();
-            if (!isset($signatures[$itemsId]) || !$item->getFromDB($itemsId)) {
-                $review['gone']++;
+        foreach ($lines as $key => $typeLines) {
+            $type = ImportedType::get($key);
+            if ($type === null) {
+                $review['hidden'] += count($typeLines);
                 continue;
             }
-            if (!$item->can($itemsId, READ)) {
-                $review['hidden']++;
-                continue;
+            $created = array_filter(
+                $typeLines,
+                static fn (array $line): bool => (string) $line['old_values'] === ''
+            );
+            $signatures = self::signatures($key, array_keys($created));
+            $values = $type->values(array_keys(array_diff_key($typeLines, $created)));
+            foreach ($type->rows(array_keys($typeLines)) as $id => $row) {
+                $line = $typeLines[$id];
+                unset($typeLines[$id]);
+                if (!$type->can($id, READ)) {
+                    $review['hidden']++;
+                    continue;
+                }
+                $entry = ['type' => $key, 'id' => $id] + $type->describe($row);
+                $changes = ImportChanges::decode($line['old_values']);
+                if ($changes === null) {
+                    $reason = match (true) {
+                        $signatures[$id]['item'] !== $line['item_hash']   => self::REASON_MODIFIED,
+                        $signatures[$id]['links'] !== $line['links_hash'] => self::REASON_LINKED,
+                        !$type->can($id, PURGE)                           => self::REASON_RIGHT,
+                        default                                           => '',
+                    };
+                    if ($reason === '') {
+                        $review['removable'][] = ['line' => (int) $line['id']] + $entry;
+                    } else {
+                        $review['kept'][] = $entry + ['reason' => $reason, 'fields' => []];
+                    }
+                    continue;
+                }
+                $reasons = self::keptFields($type, $row, $changes, $values[$id]);
+                $restore = array_diff_key($changes, $reasons);
+                if ($restore !== []) {
+                    $review['restorable'][] = ['line' => (int) $line['id']] + $entry
+                        + ['changes' => $restore, 'all' => $changes];
+                }
+                foreach (array_unique($reasons) as $reason) {
+                    $review['kept'][] = $entry
+                        + ['reason' => $reason, 'fields' => array_map('strval', array_keys($reasons, $reason, true))];
+                }
             }
-            $entry = ['name' => (string) $item->fields[$itemtype::getNameField()], 'url' => $item->getLinkURL()];
-            $reason = match (true) {
-                $signatures[$itemsId]['item'] !== $line['item_hash']   => self::REASON_MODIFIED,
-                $signatures[$itemsId]['links'] !== $line['links_hash'] => self::REASON_LINKED,
-                !$item->can($itemsId, PURGE)                           => self::REASON_RIGHT,
-                default                                                => '',
-            };
-            if ($reason === '') {
-                $review['removable'][$itemsId] = $entry;
-            } else {
-                $review['kept'][$itemsId] = $entry + ['reason' => $reason];
-            }
+            $review['gone'] += count($typeLines);
         }
 
         return $review;
     }
 
-    public static function reasonLabel(string $reason): string
+    /**
+     * Champs d'un élément modifié qui gardent leur valeur actuelle, avec la raison.
+     *
+     * @param array<string, mixed> $row
+     * @param array<string, array{old: mixed, new: mixed}> $changes
+     * @param array<string, mixed> $current
+     * @return array<string, string>
+     */
+    private static function keptFields(ImportedType $type, array $row, array $changes, array $current): array
+    {
+        if (!$type->can((int) $row['id'], UPDATE)) {
+            return array_fill_keys(array_keys($changes), ImportedType::HELD_RIGHT);
+        }
+        $split = ImportChanges::split($changes, $current);
+
+        return array_fill_keys($split['touched'], ImportedType::HELD_TOUCHED)
+            + ($split['restore'] !== [] ? $type->held($row, $current, $split['restore'], $split['touched']) : []);
+    }
+
+    public static function reasonLabel(string $reason, ?ImportedType $type = null): string
     {
         return match ($reason) {
-            self::REASON_MODIFIED => __('Modified since the import', 'grcmanager'),
-            self::REASON_LINKED   => __('Something was added to it or removed from it since the import', 'grcmanager'),
-            self::REASON_RIGHT    => __('You are not allowed to delete it', 'grcmanager'),
-            default               => $reason,
+            self::REASON_MODIFIED        => __('Modified since the import', 'grcmanager'),
+            self::REASON_LINKED          => $type?->linkedLabel()
+                ?? __('Something was added to it or removed from it since the import', 'grcmanager'),
+            self::REASON_RIGHT           => __('You are not allowed to delete it', 'grcmanager'),
+            ImportedType::HELD_RIGHT     => __('You are not allowed to modify it', 'grcmanager'),
+            ImportedType::HELD_TOUCHED   => __('Changed again since the import', 'grcmanager'),
+            ImportedType::HELD_DEPENDENT => __(
+                'Putting it back would erase or contradict what was entered since the import',
+                'grcmanager'
+            ),
+            ImportedType::HELD_DECISION  => __(
+                'The register requires a decision here (signature, validation or treatment plan): change it from the '
+                    . 'form',
+                'grcmanager'
+            ),
+            ImportedType::HELD_LINK      => __(
+                'Linked to an item that was deleted or that you cannot read',
+                'grcmanager'
+            ),
+            default                      => $reason,
         };
     }
 
     // ------------------------------------------------------------------ Annulation.
 
     /**
-     * Retire définitivement ce que review() déclare intact, calculé de nouveau ici : l'état a pu changer depuis
-     * l'affichage de la question.
+     * Fait ce que review() annonce, calculé de nouveau ici : l'état a pu changer depuis l'affichage de la question.
+     * Ce qui est traité sort du journal ; le reste y demeure, et pourra être annulé plus tard s'il le devient.
      *
-     * @return array{deleted: int, kept: int}
+     * @return array{deleted: int, restored: int, kept: int} éléments ; un élément remis en partie compte aussi comme
+     *     gardé
      */
     public function undo(): array
     {
         global $DB;
 
         $review = $this->review();
-        $itemtype = (string) $this->fields['itemtype'];
-        $deleted = 0;
-        foreach (array_keys($review['removable']) as $itemsId) {
-            $item = new $itemtype();
-            if ($item->can($itemsId, PURGE) && $item->delete(['id' => $itemsId], true)) {
-                $DB->delete(Tables::ITEMS, [Tables::FK => (int) $this->getID(), 'items_id' => $itemsId]);
-                $deleted++;
+        $done = ['deleted' => 0, 'restored' => 0];
+        $kept = [];
+        foreach ($review['kept'] as $entry) {
+            $kept[$entry['type'] . ':' . $entry['id']] = true;
+        }
+        foreach ($review['removable'] as $entry) {
+            $type = ImportedType::get($entry['type']);
+            if ($type !== null && $type->can($entry['id'], PURGE) && $type->delete($entry['id'])) {
+                $DB->delete(Tables::ITEMS, ['id' => $entry['line']]);
+                $done['deleted']++;
+            } else {
+                $kept[$entry['type'] . ':' . $entry['id']] = true;
             }
         }
-        $kept = count($review['kept']) + $review['hidden'] + count($review['removable']) - $deleted;
-        if ($deleted > 0) {
+        foreach ($review['restorable'] as $entry) {
+            $type = ImportedType::get($entry['type']);
+            $old = array_map(static fn (array $change): mixed => $change['old'], $entry['changes']);
+            if ($type !== null && $type->can($entry['id'], UPDATE)) {
+                $type->restore($entry['id'], $old);
+            }
+            // Relu en base : seul compte ce qui a vraiment retrouvé son ancienne valeur.
+            $current = $type?->values([$entry['id']])[$entry['id']] ?? [];
+            $left = array_filter(
+                $entry['all'],
+                static fn (array $change, string $field): bool => !array_key_exists($field, $old)
+                    || !array_key_exists($field, $current) || !ImportChanges::same($current[$field], $change['old']),
+                ARRAY_FILTER_USE_BOTH
+            );
+            if ($left === []) {
+                $DB->delete(Tables::ITEMS, ['id' => $entry['line']]);
+            } else {
+                $DB->update(Tables::ITEMS, ['old_values' => ImportChanges::encode($left)], ['id' => $entry['line']]);
+                $kept[$entry['type'] . ':' . $entry['id']] = true;
+            }
+            $done['restored'] += count($left) < count($entry['all']) ? 1 : 0;
+        }
+        if (array_sum($done) > 0) {
             $this->update([
-                'id'            => (int) $this->getID(),
-                'deleted_count' => (int) $this->fields['deleted_count'] + $deleted,
-                'date_undo'     => Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
+                'id'             => (int) $this->getID(),
+                'deleted_count'  => (int) $this->fields['deleted_count'] + $done['deleted'],
+                'restored_count' => (int) $this->fields['restored_count'] + $done['restored'],
+                'date_undo'      => Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
             ]);
         }
 
-        return ['deleted' => $deleted, 'kept' => $kept];
+        return $done + ['kept' => count($kept) + $review['hidden']];
     }
 
     // ------------------------------------------------------------------ Empreintes.
 
     /**
-     * Empreintes de chaque élément présent : son contenu, et les lignes des autres tables qui le citent, par sa
-     * clé étrangère ou par « itemtype » et « items_id » (tables de GLPI et des plugins).
+     * Empreintes de chaque élément présent : son contenu, et ce qui le cite (citations(), ImportedType::extraLinks()).
      *
-     * @param class-string<CommonDBTM> $itemtype
      * @param list<int> $ids
      * @return array<int, array{item: string, links: string}>
      */
-    private static function signatures(string $itemtype, array $ids): array
+    private static function signatures(string $key, array $ids): array
     {
-        global $DB;
-
-        if ($ids === []) {
+        $type = ImportedType::get($key);
+        $rows = $type?->rows($ids) ?? [];
+        if ($type === null || $rows === []) {
             return [];
         }
-        $items = [];
-        foreach ($DB->request(['FROM' => $itemtype::getTable(), 'WHERE' => ['id' => $ids]]) as $row) {
-            $items[(int) $row['id']] = self::hash([array_diff_key($row, self::IGNORED_FIELDS)]);
-        }
-        $links = array_fill_keys(array_keys($items), []);
-        foreach (self::citingColumns($itemtype) as [$table, $column, $where]) {
-            foreach (
-                $DB->request(['FROM' => $table, 'WHERE' => $where + [$column => $ids], 'ORDER' => ['id']]) as $row
-            ) {
-                $itemsId = (int) $row[$column];
-                if (isset($links[$itemsId])) {
-                    $links[$itemsId][] = [$table, $column, array_diff_key($row, self::IGNORED_FIELDS)];
-                }
-            }
-        }
+        $links = self::citations($key, array_keys($rows));
+        $extra = $type->extraLinks(array_keys($rows));
         $signatures = [];
-        foreach ($items as $itemsId => $hash) {
-            $signatures[$itemsId] = ['item' => $hash, 'links' => self::hash($links[$itemsId])];
+        foreach ($rows as $id => $row) {
+            $signatures[$id] = [
+                'item'  => self::hash([array_diff_key($row, ImportedType::IGNORED_FIELDS)]),
+                'links' => self::hash(array_merge($links[$id] ?? [], $extra[$id] ?? [])),
+            ];
         }
 
         return $signatures;
+    }
+
+    /**
+     * Lignes des autres tables qui citent un élément, par sa clé étrangère ou par « itemtype » et « items_id » (tables
+     * de GLPI et des plugins).
+     *
+     * @param list<int> $ids
+     * @return array<int, list<array{0: string, 1: string, 2: array<string, mixed>}>>
+     */
+    public static function citations(string $key, array $ids): array
+    {
+        global $DB;
+
+        $type = ImportedType::get($key);
+        $links = [];
+        if ($type === null || $ids === []) {
+            return $links;
+        }
+        foreach (self::citingColumns($key, (string) getForeignKeyFieldForTable($type->table())) as $citing) {
+            [$table, $column, $where] = $citing;
+            foreach (
+                $DB->request(['FROM' => $table, 'WHERE' => $where + [$column => $ids], 'ORDER' => ['id']]) as $row
+            ) {
+                $links[(int) $row[$column]][] = [
+                    $table, $column, array_diff_key($row, ImportedType::IGNORED_FIELDS),
+                ];
+            }
+        }
+
+        return $links;
     }
 
     /** @param array<mixed> $rows */
@@ -318,14 +509,12 @@ class ImportJournal extends CommonDBTM
     /**
      * Colonnes des autres tables qui peuvent citer un élément de ce type.
      *
-     * @param class-string<CommonDBTM> $itemtype
      * @return list<array{0: string, 1: string, 2: array<string, string>}> table, colonne, filtre
      */
-    private static function citingColumns(string $itemtype): array
+    private static function citingColumns(string $itemtype, string $foreignKey): array
     {
         global $DB;
 
-        $foreignKey = (string) getForeignKeyFieldForItemType($itemtype);
         $columns = [];
         foreach (
             $DB->request([
@@ -365,25 +554,73 @@ class ImportJournal extends CommonDBTM
     // ------------------------------------------------------------------ Page.
 
     /**
-     * Données de l'encadré d'annulation (templates/_import_undo.html.twig).
+     * Données de la page d'annulation (templates/import_undo.html.twig).
      *
      * @return array<string, mixed>
      */
     public function undoData(): array
     {
         $review = $this->review();
+        $labels = static fn (ImportedType $type, array $fields): array => array_values(array_filter(array_map(
+            [$type, 'fieldLabel'],
+            $fields
+        )));
+        $restorable = [];
+        foreach ($review['restorable'] as $entry) {
+            $type = ImportedType::get($entry['type']);
+            $fields = [];
+            foreach ($type !== null ? $entry['changes'] : [] as $field => $change) {
+                if ($type->fieldLabel($field) !== '') {
+                    $fields[] = [
+                        'label' => $type->fieldLabel($field),
+                        'new'   => self::shorten($type->fieldValue($field, $change['new'])),
+                        'old'   => self::shorten($type->fieldValue($field, $change['old'])),
+                    ];
+                }
+            }
+            $restorable[] = ['name' => $entry['name'], 'url' => $entry['url'], 'fields' => $fields];
+        }
+        $kept = [];
+        foreach ($review['kept'] as $entry) {
+            $type = ImportedType::get($entry['type']);
+            $kept[] = [
+                'name'   => $entry['name'],
+                'url'    => $entry['url'],
+                'reason' => self::reasonLabel($entry['reason'], $type),
+                'fields' => $type !== null ? implode(', ', $labels($type, $entry['fields'])) : '',
+            ];
+        }
 
         return [
-            'id'        => (int) $this->getID(),
-            'file'      => (string) $this->fields['file_name'],
-            'date'      => (string) Html::convDateTime((string) $this->fields['date_creation']),
-            'updated'   => (int) $this->fields['updated_count'],
-            'removable' => array_values($review['removable']),
-            'kept'      => array_values(array_map(
-                static fn (array $entry): array => ['reason' => self::reasonLabel($entry['reason'])] + $entry,
-                $review['kept']
-            )),
-            'hidden'    => $review['hidden'],
+            'id'         => (int) $this->getID(),
+            'file'       => (string) $this->fields['file_name'],
+            'date'       => (string) Html::convDateTime((string) $this->fields['date_creation']),
+            'note'       => (string) $this->type()?->noteLabel((string) $this->fields['note']),
+            'removable'  => $review['removable'],
+            'restorable' => $restorable,
+            'kept'       => $kept,
+            'hidden'     => $review['hidden'],
+            'action'     => self::getFormURL(),
+            'back'       => $this->pageUrl(),
         ];
+    }
+
+    private static function shorten(string $text): string
+    {
+        $text = trim(\Glpi\RichText\RichText::getTextFromHtml($text, false));
+
+        return mb_strlen($text) > 80 ? mb_substr($text, 0, 77) . '...' : $text;
+    }
+
+    /** Page de l'import, où mène le retour. */
+    public function pageUrl(): string
+    {
+        return (string) $this->type()?->pageUrl($this->owner());
+    }
+
+    /** En-tête de la page d'annulation, dans la rubrique de l'import. */
+    public function showHeader(string $title): void
+    {
+        $this->type()?->header($title, self::getFormURL());
     }
 }

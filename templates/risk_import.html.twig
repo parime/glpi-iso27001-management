@@ -15,10 +15,6 @@
 
 {# Issue #602 : import CSV du registre des risques (analyse à blanc, confirmation) et export. #}
 
-{% if undo %}
-  {{ include('@grcmanager/_import_undo.html.twig') }}
-{% endif %}
-
 {% if analysis %}
   <div class="card mb-3 border-primary" id="grc-risk-import-analysis">
     <div class="card-header">
@@ -121,7 +117,7 @@
   </div>
 </div>
 
-{% if not analysis and not undo and can_import %}
+{% if not analysis and can_import %}
   <div class="card mb-3">
     <div class="card-header">
       <h2 class="card-title mb-0"><i class="ti ti-file-import me-1"></i>{{ __('Import a risk register from a file', 'grcmanager') }}</h2>
@@ -182,6 +178,4 @@
   </div>
 {% endif %}
 
-{% if imports is not empty %}
-  {{ include('@grcmanager/_import_journal.html.twig') }}
-{% endif %}
+{{ include('@grcmanager/_import_journal.html.twig') }}

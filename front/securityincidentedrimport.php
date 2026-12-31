@@ -19,6 +19,9 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert;
 use GlpiPlugin\Grcmanager\EsetProtectAlert;
 use GlpiPlugin\Grcmanager\ImportColumns;
+use GlpiPlugin\Grcmanager\ImportJournal;
+use GlpiPlugin\Grcmanager\ImportRecorder;
+use GlpiPlugin\Grcmanager\ImportUndo\IncidentType;
 use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;
 use GlpiPlugin\Grcmanager\SentinelOneAlert;
 use GlpiPlugin\Grcmanager\SophosCentralAlert;
@@ -164,6 +167,11 @@ if (isset($_POST['import']) && $valid) {
         (string) $pending['name'],
         hash('sha256', $raw)
     );
+    $recorder = new ImportRecorder(PluginGrcmanagerSecurityIncident::class);
+    $recorder->collect(PluginGrcmanagerSecurityIncident::class, $result['created']);
+    $completed = count(array_unique($result['updated']));
+    $note = $completed > 0 ? IncidentType::NOTE_COMPLETED : '';
+    $recorder->save((string) $pending['name'], null, $note, $completed);
     if (!empty($_POST['keep_columns']) && $mapping !== []) {
         ImportColumns::remember(ImportColumns::EDR, $mapping, array_keys(EdrCsvImport::FIELDS), $parsed['headers']);
     }
@@ -223,6 +231,7 @@ if (isset($_POST['import']) && $valid) {
 \GlpiPlugin\Grcmanager\PageHelp::show('securityincidentedrimport');
 TemplateRenderer::getInstance()->display('@grcmanager/edr_import.html.twig', $params + [
     'step'        => $step,
+    'journal'     => $step !== 'mapping' ? ImportJournal::latest(PluginGrcmanagerSecurityIncident::class) : null,
     'edr_reviews' => $step === 'upload'
         ? array_values(array_filter([
             SentinelOneAlert::reviewData(),
