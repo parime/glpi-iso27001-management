@@ -1,0 +1,15 @@
+### Changed
+
+- **Contrôles de cohérence** (issue #2035) : une règle « Fiches sans titre » liste les fiches enregistrées sans titre
+  avant cette version. Elles restent modifiables.
+
+### Fixed
+
+- **Fiches sans titre** (issue #2035) : une fiche ne s'enregistre plus sans son titre (ou son nom, son sujet, sa
+  description pour une action), depuis un formulaire, une action en masse, un import ou l'API, et une modification ne
+  peut plus l'effacer. Les tâches planifiées et les connecteurs continuent de créer leurs fiches, avec un titre
+  provisoire si la source n'en donne pas.
+- **Formulaire refusé par le serveur** (issue #2035) : la saisie revient dans le formulaire et le message est écrit
+  sous le champ à corriger, ou au-dessus du formulaire quand il ne désigne pas un champ. Les fichiers joints sont à
+  choisir de nouveau.
+- **Infobulles au clavier** (issue #2035) : l'explication suit son élément quand la page défile, au lieu de se fermer.

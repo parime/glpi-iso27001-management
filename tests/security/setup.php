@@ -14,6 +14,8 @@
  *   php plugins/grcmanager/tests/security/setup.php risk-links <risk>   liens actifs du risque, JSON
  *   php plugins/grcmanager/tests/security/setup.php soa-approvers       approbateurs de la dernière
  *                                                                       version de SoA, JSON
+ *   php plugins/grcmanager/tests/security/setup.php forms '<json>'      complète le jeu de données pour ouvrir
+ *                                                                       tous les formulaires, JSON des pages
  *   php plugins/grcmanager/tests/security/setup.php crons-off           désactive les tâches planifiées
  *                                                                       (#1472), JSON des ids
  *   php plugins/grcmanager/tests/security/setup.php crons-on '<json>'   les remet en attente
@@ -600,6 +602,18 @@ if ($mode === 'xss') {
         require $fragment;
     }
     echo json_encode($out), "\n";
+    exit(0);
+}
+
+if ($mode === 'forms') {
+    // Parcours des formulaires (forms-tour.py) : normes et modules activés, fiches manquantes créées.
+    // À part, car la matrice d'accès compte les fiches et teste les normes désactivées.
+    $ids = json_decode((string) ($argv[2] ?? ''), true);
+    if (!is_array($ids)) {
+        fwrite(STDERR, "Usage : setup.php forms '<json du mode normal>'\n");
+        exit(1);
+    }
+    require __DIR__ . '/setup-forms.php';
     exit(0);
 }
 

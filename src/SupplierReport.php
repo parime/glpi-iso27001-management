@@ -664,7 +664,7 @@ class SupplierReport extends CommonGLPI
         if ($decision === Rules::STATUS_RISK_CREATED) {
             $risk = new SupplierRisk();
             $input = [
-                'title'        => (string) $report['name'],
+                'title'        => RequiredField::orPlaceholder((string) $report['name'], SupplierRisk::class),
                 'description'  => self::originText($report),
                 'suppliers_id' => $suppliersId,
                 'category'     => 'third_party',
@@ -679,7 +679,10 @@ class SupplierReport extends CommonGLPI
         } elseif ($decision === Rules::STATUS_INCIDENT_CREATED) {
             $incident = new PluginGrcmanagerSecurityIncident();
             $input = [
-                'name'        => mb_substr((string) $report['name'], 0, 250),
+                'name'        => RequiredField::orPlaceholder(
+                    mb_substr((string) $report['name'], 0, 250),
+                    PluginGrcmanagerSecurityIncident::class
+                ),
                 // Contenu riche de GLPI : le texte du fournisseur est échappé, jamais du HTML.
                 'content'     => nl2br(htmlescape(self::originText($report))),
                 'date'        => (string) $report['date_creation'],

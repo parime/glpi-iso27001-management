@@ -19,7 +19,7 @@
    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
    {% if resource %}<input type="hidden" name="id" value="{{ resource.id }}">{% endif %}
    <div class="col-md-4">
-      <label class="form-label" for="{{ uid }}-name">{{ __('Resource', 'grcmanager') }}</label>
+      <label class="form-label required" for="{{ uid }}-name">{{ __('Resource', 'grcmanager') }}</label>
       <input type="text" class="form-control" id="{{ uid }}-name" name="name" maxlength="255" required value="{{ resource.name|default('') }}" placeholder="{{ __('For example: mailbox storage', 'grcmanager') }}">
    </div>
    <div class="col-md-3">

@@ -67,7 +67,7 @@
                         {{ form.field_error('grc-wb-category', 'category', field_errors) }}
                      </div>
                      <div class="mb-3">
-                        <label class="form-label" for="grc-wb-name">{{ __('Subject', 'grcmanager') }}</label>
+                        <label class="form-label required" for="grc-wb-name">{{ __('Subject', 'grcmanager') }}</label>
                         <input type="text" class="form-control" id="grc-wb-name" name="name" maxlength="{{ max_subject }}" required value="{{ values.name }}"{{ form.field_attributes('grc-wb-name', 'name', field_errors, true) }}>
                         {{ form.field_error('grc-wb-name', 'name', field_errors) }}
                         <div class="form-hint" id="grc-wb-name-hint">{{ __('A few words, for example "Shared passwords in the accounting department".', 'grcmanager') }}</div>
@@ -94,7 +94,7 @@
                   <form method="post" id="grc-wb-follow-form" autocomplete="off">
                      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                      <input type="hidden" name="action" value="follow">
-                     <label class="form-label" for="grc-wb-code">{{ __('Follow-up code', 'grcmanager') }}</label>
+                     <label class="form-label required" for="grc-wb-code">{{ __('Follow-up code', 'grcmanager') }}</label>
                      <input type="password" class="form-control mb-2" id="grc-wb-code" name="code" maxlength="80" required autocomplete="off" spellcheck="false" aria-describedby="{{ follow_error ? 'grc-wb-follow-error ' }}grc-wb-code-hint"{{ follow_error ? ' aria-invalid="true" autofocus' }}>
                      <button type="submit" class="btn btn-outline-primary" id="grc-wb-follow"><i class="ti ti-eye me-1" aria-hidden="true"></i>{{ __('See my report', 'grcmanager') }}</button>
                   </form>

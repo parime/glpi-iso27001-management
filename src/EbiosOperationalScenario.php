@@ -100,7 +100,7 @@ class EbiosOperationalScenario extends EbiosElement
         $stakeholderId = (int) $strategic->fields[EbiosStakeholder::getForeignKeyField()];
 
         $riskId = (new Risk())->add([
-            'title'         => (string) $this->fields['name'],
+            'title'         => RequiredField::orPlaceholder((string) $this->fields['name'], Risk::class),
             'description'   => $this->registerDescription($study, $strategic, $event),
             'category'      => $stakeholderId > 0 ? 'third_party' : 'technical',
             // Issue #706 : valeurs de l'échelle de la matrice du registre (4x4 ou 5x5).

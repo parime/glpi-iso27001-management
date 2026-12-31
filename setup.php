@@ -890,6 +890,14 @@ function plugin_init_grcmanager(): void
         \GlpiPlugin\Grcmanager\Services\Dashboard\StandardDashboardFilter::class,
     ];
 
+    // Fiche enregistrée sans son titre : refus commun à tous les types (formulaire, action en masse, import, API),
+    // et champ en cause transmis à la page affichée après le refus.
+    \GlpiPlugin\Grcmanager\RequiredField::register($PLUGIN_HOOKS);
+    $formErrors = \GlpiPlugin\Grcmanager\FormErrors::headerTag($_SERVER);
+    if ($formErrors !== null) {
+        $PLUGIN_HOOKS[Hooks::ADD_HEADER_TAG]['grcmanager'] = [$formErrors];
+    }
+
     // Encarts de l'accueil : état des services en interface simplifiée (issue #862), formations en
     // attente de la personne connectée dans les deux interfaces (issue #1956).
     $PLUGIN_HOOKS[Hooks::DISPLAY_CENTRAL]['grcmanager'] = [

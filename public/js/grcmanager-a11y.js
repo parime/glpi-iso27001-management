@@ -43,6 +43,9 @@
  *   (WCAG 1.3.1, RGAA 11.1) ;
  * - champ refusé par le navigateur à l'envoi : aria-invalid et message écrit sous le champ, relié par
  *   aria-describedby, retiré dès que la valeur convient (WCAG 3.3.1 et 3.3.3, RGAA 11.10) ;
+ * - fiche refusée par le serveur : la saisie revient dans le formulaire, le champ en cause (balise meta de
+ *   FormErrors) porte le message et reçoit le focus ; sans champ désigné, les messages sont rappelés
+ *   au-dessus du formulaire (WCAG 3.3.1, 3.3.4 et 3.3.7, RGAA 11.10) ;
  * - cadre qui défile en largeur sans rien contenir d'atteignable au clavier : il le devient, avec un nom
  *   (WCAG 2.1.1, RGAA 7.3) ;
  * - explication donnée par une infobulle (attribut title d'un badge ou d'un texte) : le premier élément
@@ -359,7 +362,7 @@
             setInvalid(field, false);
         }
     };
-    const showError = function (field) {
+    const showError = function (field, text) {
         let message = errors.get(field);
         if (message === undefined) {
             message = document.createElement('div');
@@ -373,7 +376,7 @@
             errors.set(field, message);
             describe(field, message.id, true);
         }
-        message.textContent = field.validationMessage;
+        message.textContent = text || field.validationMessage;
         setInvalid(field, true);
     };
     const watchErrors = function () {
@@ -401,6 +404,213 @@
         // select2 prévient par un événement jQuery, que addEventListener ne reçoit pas.
         if (typeof window.jQuery === 'function') {
             window.jQuery(document).on('change', 'select', recheck);
+        }
+    };
+
+    // Saisie d'un formulaire du plugin, gardée dans l'onglet du navigateur (sessionStorage) le temps de
+    // l'envoi : la page suivante la reprend si le serveur a refusé la fiche, et l'efface dans tous les cas.
+    const draftKey = 'grcmanager-form-draft';
+    const draftDelay = 10 * 60 * 1000;
+    const isDate = function (field) {
+        return field.closest('.flatpickr') !== null;
+    };
+    const draftFields = function (form) {
+        return Array.prototype.filter.call(form.elements, function (field) {
+            return field.name !== '' && !field.disabled
+                && ['submit', 'button', 'image', 'reset', 'password', 'fieldset'].indexOf(field.type) === -1
+                && (field.type !== 'hidden' || isDate(field));
+        });
+    };
+    // Formulaire reconnu d'une page à l'autre : adresse d'envoi et champs cachés, hors jeton CSRF.
+    const formKey = function (form) {
+        const hidden = Array.prototype.filter.call(form.elements, function (field) {
+            return field.type === 'hidden' && field.name !== '' && field.name.charAt(0) !== '_' && !isDate(field)
+                && !/\[\]$/.test(field.name);
+        }).map(function (field) {
+            return field.name + '=' + field.value;
+        });
+        return new URL(form.getAttribute('action') || '', window.location.href).pathname + '?' + hidden.sort().join('&');
+    };
+    const pageKey = function () {
+        return window.location.pathname + '#' + (new URLSearchParams(window.location.search).get('id') || '0');
+    };
+    const readDraft = function (field) {
+        const entry = {name: field.name, type: field.type};
+        if (field.type === 'checkbox' || field.type === 'radio') {
+            entry.value = field.value;
+            entry.checked = field.checked;
+        } else if (field.tagName === 'SELECT') {
+            entry.options = Array.prototype.map.call(field.selectedOptions, function (option) {
+                return [option.value, option.textContent];
+            });
+        } else if (field.type !== 'file') {
+            entry.value = field.value;
+        } else {
+            entry.filled = field.files.length > 0;
+        }
+        return entry;
+    };
+    const keepDraft = function (event) {
+        const form = event.target;
+        const button = event.submitter ? event.submitter.name : '';
+        if (event.defaultPrevented || !(form instanceof HTMLFormElement) || form.method !== 'post' || !isOurs(form)
+            || ['delete', 'purge', 'restore'].indexOf(button) !== -1) {
+            return;
+        }
+        try {
+            window.sessionStorage.setItem(draftKey, JSON.stringify({
+                page: pageKey(), form: formKey(form), at: Date.now(), fields: draftFields(form).map(readDraft),
+            }));
+        } catch (ignore) {
+            // Stockage refusé ou plein : la page se comporte comme avant.
+        }
+    };
+    const takeDraft = function () {
+        try {
+            const text = window.sessionStorage.getItem(draftKey);
+            window.sessionStorage.removeItem(draftKey);
+            const draft = text === null ? null : JSON.parse(text);
+            return draft !== null && draft.page === pageKey() && Date.now() - draft.at < draftDelay ? draft : null;
+        } catch (ignore) {
+            return null;
+        }
+    };
+    const writeText = function (field, value) {
+        const picker = isDate(field) ? field.closest('.flatpickr')._flatpickr : undefined;
+        const editor = typeof window.tinymce === 'object' && window.tinymce !== null && field.id !== ''
+            ? window.tinymce.get(field.id) : null;
+        if (picker !== undefined) {
+            picker.setDate(value, false);
+        } else {
+            field.value = value;
+        }
+        if (editor !== null) {
+            editor.setContent(value);
+        }
+    };
+    const writeOptions = function (field, options) {
+        options.forEach(function (option) {
+            // Liste chargée à la demande : seules ses valeurs déjà choisies existent dans la page.
+            if (!Array.prototype.some.call(field.options, function (known) { return known.value === option[0]; })) {
+                field.add(new Option(option[1], option[0]));
+            }
+        });
+        Array.prototype.forEach.call(field.options, function (known) {
+            known.selected = options.some(function (option) { return option[0] === known.value; });
+        });
+    };
+    const writeDraft = function (form, draft) {
+        const seen = {};
+        const changed = [];
+        let files = false;
+        const fields = draftFields(form);
+        draft.fields.forEach(function (entry) {
+            const boxes = entry.type === 'checkbox' || entry.type === 'radio';
+            const key = entry.name + (boxes ? '=' + entry.value : '');
+            seen[key] = (seen[key] || 0) + 1;
+            const field = fields.filter(function (candidate) {
+                return candidate.name === entry.name && candidate.type === entry.type
+                    && (!boxes || candidate.value === entry.value);
+            })[seen[key] - 1];
+            if (field === undefined || field.readOnly && !isDate(field)) {
+                return;
+            }
+            const before = JSON.stringify(readDraft(field));
+            if (boxes) {
+                field.checked = entry.checked;
+            } else if (entry.options !== undefined) {
+                writeOptions(field, entry.options);
+            } else if (entry.type === 'file') {
+                files = files || entry.filled;
+            } else {
+                writeText(field, entry.value);
+            }
+            if (before !== JSON.stringify(readDraft(field))) {
+                changed.push(field);
+            }
+        });
+        // select2 et les blocs affichés selon un choix suivent la valeur reprise.
+        changed.forEach(function (field) {
+            if (typeof window.jQuery === 'function' && field.tagName === 'SELECT') {
+                window.jQuery(field).trigger('change');
+            } else {
+                field.dispatchEvent(new Event('change', {bubbles: true}));
+            }
+        });
+        return files;
+    };
+    // Champs désignés par le serveur (FormErrors) : nom => message.
+    const serverErrors = function () {
+        const meta = document.querySelector('meta[name="grcmanager-form-errors"]');
+        try {
+            return meta === null ? {} : JSON.parse(meta.content);
+        } catch (ignore) {
+            return {};
+        }
+    };
+    const summarize = function (form, texts) {
+        const box = document.createElement('div');
+        box.className = 'alert alert-danger w-100 grcmanager-form-refusal';
+        box.setAttribute('role', 'group');
+        box.setAttribute('tabindex', '-1');
+        texts.forEach(function (text) {
+            const line = document.createElement('div');
+            line.textContent = text;
+            box.appendChild(line);
+        });
+        box.setAttribute('aria-label', texts[0]);
+        form.insertAdjacentElement('beforebegin', box);
+        return box;
+    };
+    const watchRefusal = function () {
+        const draft = takeDraft();
+        document.addEventListener('submit', keepDraft);
+        const toasts = document.querySelectorAll('#messages_after_redirect .toast');
+        const refusals = Array.prototype.filter.call(toasts, function (toast) {
+            return toast.querySelector('.bg-danger') !== null;
+        });
+        // Une information à côté de l'erreur : la fiche a été enregistrée en partie, la page montre l'état réel.
+        const saved = document.querySelector('#messages_after_redirect .toast .bg-info') !== null;
+        if (draft === null || refusals.length === 0 || saved) {
+            return;
+        }
+        const named = serverErrors();
+        const texts = refusals.map(function (toast) {
+            return toast.querySelector('.toast-body').innerText.trim();
+        });
+        const recover = function () {
+            const form = Array.prototype.find.call(document.querySelectorAll('form[method="post" i]'), function (candidate) {
+                return isOurs(candidate) && formKey(candidate) === draft.form;
+            });
+            if (form === undefined) {
+                return false;
+            }
+            const files = writeDraft(form, draft);
+            const fields = Object.keys(named).map(function (name) {
+                const field = draftFields(form).find(function (candidate) { return candidate.name === name; });
+                if (field !== undefined) {
+                    showError(field, named[name]);
+                }
+                return field;
+            }).filter(function (field) { return field !== undefined; });
+            if (files && typeof window.__ === 'function') {
+                texts.push(window.__('Choose the files again: the browser does not keep them.', domain));
+            }
+            const target = fields.length > 0 && !files ? fields[0] : summarize(form, texts);
+            if (form.getClientRects().length > 0) {
+                focusTargets(target).pop().focus();
+            }
+            return true;
+        };
+        // Le contenu des onglets arrive après la page.
+        if (!recover()) {
+            const observer = new MutationObserver(function () {
+                if (recover()) {
+                    observer.disconnect();
+                }
+            });
+            observer.observe(document.body, {subtree: true, childList: true});
+            window.setTimeout(function () { observer.disconnect(); }, 15000);
         }
     };
 
@@ -468,7 +678,21 @@
         bubble.setAttribute('aria-hidden', 'true');
         bubble.hidden = true;
         document.body.appendChild(bubble);
-        const hide = function () { bubble.hidden = true; };
+        let shownFor = null;
+        const hide = function () {
+            shownFor = null;
+            bubble.hidden = true;
+        };
+        const place = function () {
+            if (shownFor === null) {
+                return;
+            }
+            const box = shownFor.getBoundingClientRect();
+            const below = box.bottom + 6 + bubble.offsetHeight <= window.innerHeight;
+            const left = Math.min(box.left, document.documentElement.clientWidth - bubble.offsetWidth - 8);
+            bubble.style.left = String(Math.max(8, left)) + 'px';
+            bubble.style.top = String(below ? box.bottom + 6 : Math.max(8, box.top - bubble.offsetHeight - 6)) + 'px';
+        };
         document.addEventListener('focusin', function (event) {
             const node = event.target;
             // GLPI affiche déjà au focus les infobulles de Bootstrap.
@@ -476,16 +700,14 @@
                 hide();
                 return;
             }
+            shownFor = node;
             bubble.textContent = tipText(node);
             bubble.hidden = false;
-            const box = node.getBoundingClientRect();
-            const below = box.bottom + 6 + bubble.offsetHeight <= window.innerHeight;
-            const left = Math.min(box.left, document.documentElement.clientWidth - bubble.offsetWidth - 8);
-            bubble.style.left = String(Math.max(8, left)) + 'px';
-            bubble.style.top = String(below ? box.bottom + 6 : Math.max(8, box.top - bubble.offsetHeight - 6)) + 'px';
+            place();
         });
         document.addEventListener('focusout', hide);
-        document.addEventListener('scroll', hide, true);
+        // La touche Tab fait défiler la page jusqu'à l'élément : la bulle le suit au lieu de se fermer.
+        document.addEventListener('scroll', place, true);
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') {
                 hide();
@@ -582,6 +804,7 @@
         watchFilters();
         watchHeading();
         watchErrors();
+        watchRefusal();
         watchTips();
         watchContent();
     };
