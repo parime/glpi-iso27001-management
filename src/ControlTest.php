@@ -569,7 +569,7 @@ class ControlTest extends ControlTestBase
      *
      * @param string               $path            fichier reçu (déjà vérifié par is_uploaded_file())
      * @param string               $clientName      nom annoncé par le navigateur
-     * @param array<string, mixed> $extra           champs ajoutés au document (itemtype, items_id)
+     * @param array<string, mixed> $extra           champs du document (itemtype, items_id, name, entities_id...)
      * @param bool                 $checkCreateRight exiger le droit GLPI de créer ce document
      * @return int document créé, 0 en cas de refus (message en session)
      */
@@ -624,9 +624,9 @@ class ControlTest extends ControlTestBase
             return $refuse(__('The file could not be saved.', 'grcmanager'));
         }
         $input = [
-            'name'                    => $name,
+            'name'                    => (string) ($extra['name'] ?? $name),
             'entities_id'             => (int) ($extra['entities_id'] ?? Session::getActiveEntity()),
-            'is_recursive'            => 0,
+            'is_recursive'            => (int) ($extra['is_recursive'] ?? 0),
             '_filename'               => [$prefix . $name],
             '_prefix_filename'        => [$prefix],
             '_only_if_upload_succeed' => 1,

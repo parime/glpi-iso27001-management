@@ -979,6 +979,8 @@ class Nonconformity extends NonconformityBase
             'ad_audit_draft'  => $adAuditDraft,
             // Issue #1908 : écart proposé depuis l'audit de configuration de GLPI.
             'cga_audit_draft' => $cgaDraft,
+            // Issue #2012 : constat de scanner ou de test d'intrusion à l'origine.
+            'scanner_findings' => FindingDecision::linesFor(self::class, (int) $this->getID()),
             'physical_lines'  => $this->isNewItem() ? [] : PhysicalSecurityCheck::linesForFinding($this->getID()),
             'corrective_hint' => CapaRequirementService::isCapaMandatory($findingType)
                 ? __('Required to close or verify this non-conformity.', 'grcmanager')

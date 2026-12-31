@@ -195,6 +195,11 @@
             </div>
           {% endif %}
         </details>
+
+        {{ include('@grcmanager/_control_auto_test_evidence.html.twig', {
+          test: test, controls_id: controls_id, form_url: form_url, test_form_url: test_form_url,
+          can_archive: can_archive, test_results: test_results,
+        }, with_context = false) }}
       </div>
     </div>
   {% else %}

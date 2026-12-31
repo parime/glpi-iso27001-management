@@ -1,0 +1,168 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#, php-format
+msgid "%d retest"
+msgid_plural "%d retests"
+msgstr[0] "%d test ponowny"
+msgstr[1] "%d testy ponowne"
+msgstr[2] "%d testów ponownych"
+
+#, php-format
+msgid "%1$d of %2$d passed"
+msgstr "%1$d z %2$d zaliczonych"
+
+#, php-format
+msgid "%1$s, severity %2$s, first seen on %3$s."
+msgstr "%1$s, waga %2$s, po raz pierwszy zauważono %3$s."
+
+msgid "A non-conformity is already open for this finding."
+msgstr "Dla tego ustalenia jest już otwarta niezgodność."
+
+msgid "Accept the risk for a time"
+msgstr "Zaakceptuj ryzyko na pewien czas"
+
+msgid "Accept the risk or false positive"
+msgstr "Zaakceptuj ryzyko lub fałszywy alarm"
+
+msgid "Accepting the risk creates a waiver that another person must approve. On the review date, the finding is to be handled again."
+msgstr "Akceptacja ryzyka tworzy odstępstwo, które musi zatwierdzić inna osoba. W dniu przeglądu ustalenie znów wymaga obsługi."
+
+msgid "Add the history to the evidence"
+msgstr "Dodaj historię do dowodów"
+
+msgid "Adds a PDF of the last 12 months to the documents of the control, and so to the evidence pack."
+msgstr "Dodaje plik PDF z ostatnich 12 miesięcy do dokumentów zabezpieczenia, a więc do pakietu dowodów."
+
+msgid "All findings"
+msgstr "Wszystkie ustalenia"
+
+msgid "An accepted risk stays among the open findings; a false positive does not."
+msgstr "Zaakceptowane ryzyko pozostaje wśród otwartych ustaleń; fałszywy alarm nie."
+
+#, php-format
+msgid "Automated test \"%1$s\", checked from %2$s to %3$s: %4$d passed, %5$d failed, %6$d not measured. Condition of failure: %7$s."
+msgstr "Test automatyczny „%1$s”, sprawdzany od %2$s do %3$s: zaliczone: %4$d, niezaliczone: %5$d, niezmierzone: %6$d. Warunek niepowodzenia: %7$s."
+
+#, php-format
+msgid "Automated test history %1$s: %2$s (%3$s)"
+msgstr "Historia testu automatycznego %1$s: %2$s (%3$s)"
+
+msgid "Automated test history"
+msgstr "Historia testu automatycznego"
+
+msgid "Automated test of a control back to green"
+msgstr "Test automatyczny zabezpieczenia znów na zielono"
+
+msgid "Check the result and the text first: nothing is recorded without this click. An ineffective result opens a non-conformity."
+msgstr "Najpierw sprawdź wynik i tekst: bez tego kliknięcia nic nie zostanie zapisane. Wynik nieskuteczny otwiera niezgodność."
+
+msgid "Computer you cannot view"
+msgstr "Komputer, którego nie możesz zobaczyć"
+
+msgid "Creates a non-conformity with the finding and its solution, to follow the corrective action. Nothing is created without this click."
+msgstr "Tworzy niezgodność z ustaleniem i jego rozwiązaniem, aby śledzić działanie korygujące. Bez tego kliknięcia nic nie powstaje."
+
+msgid "False positive: the vulnerability does not exist"
+msgstr "Fałszywy alarm: podatność nie istnieje"
+
+msgid "Finding marked as a false positive."
+msgstr "Ustalenie oznaczono jako fałszywy alarm."
+
+msgid "Finding reopened: it is to be handled again."
+msgstr "Ustalenie otwarto ponownie: znów wymaga obsługi."
+
+msgid "History added to the documents of the control: it is now part of the evidence pack."
+msgstr "Historię dodano do dokumentów zabezpieczenia: należy teraz do pakietu dowodów."
+
+msgid "Last history added to the evidence"
+msgstr "Ostatnia historia dodana do dowodów"
+
+msgid "Limited by its automated tests"
+msgstr "Ograniczone przez testy automatyczne"
+
+msgid "No history was added to the evidence."
+msgstr "Nie dodano żadnej historii do dowodów."
+
+msgid "No recent result"
+msgstr "Brak aktualnego wyniku"
+
+msgid "Not a false positive: reopen"
+msgstr "To nie fałszywy alarm: otwórz ponownie"
+
+msgid "Not saved: give the reason and a review date after today."
+msgstr "Nie zapisano: podaj powód i datę przeglądu późniejszą niż dzisiaj."
+
+msgid "Not saved: give the reason."
+msgstr "Nie zapisano: podaj powód."
+
+msgid "On each risk, a residual rating is suggested from the linked controls, their tests and the treatment plan: a risk already assessed only changes once the suggestion is accepted."
+msgstr "Dla każdego ryzyka proponowana jest ocena rezydualna na podstawie powiązanych zabezpieczeń, ich testów i planu postępowania: ryzyko już ocenione zmienia się dopiero po przyjęciu propozycji."
+
+msgid "Open a non-conformity"
+msgstr "Otwórz niezgodność"
+
+msgid "Record an effectiveness test from this history"
+msgstr "Zarejestruj test skuteczności na podstawie tej historii"
+
+msgid "Review date (accepted risk only)"
+msgstr "Data przeglądu (tylko zaakceptowane ryzyko)"
+
+#, php-format
+msgid "Review date passed on %s"
+msgstr "Data przeglądu minęła %s"
+
+msgid "Risk acceptance awaiting approval"
+msgstr "Akceptacja ryzyka czeka na zatwierdzenie"
+
+msgid "Risk acceptance expired: to be handled"
+msgstr "Akceptacja ryzyka wygasła: do obsługi"
+
+msgid "Risk acceptance rejected: to be handled"
+msgstr "Akceptacja ryzyka odrzucona: do obsługi"
+
+#, php-format
+msgid "Risk accepted: %1$s on %2$s"
+msgstr "Ryzyko zaakceptowane: %1$s na %2$s"
+
+msgid "Security test finding"
+msgstr "Ustalenie z testu bezpieczeństwa"
+
+#, php-format
+msgid "Suggested: %s"
+msgstr "Proponowane: %s"
+
+#, php-format
+msgid "The automated tests of a control, when it has any, are a fourth limit: its effect cannot exceed the share of its active tests that passed at their last check (within %d days). They never raise the effect."
+msgstr "Testy automatyczne zabezpieczenia, jeśli istnieją, są czwartym ograniczeniem: jego efekt nie może przekroczyć udziału aktywnych testów zaliczonych przy ostatnim sprawdzeniu (w ciągu %d dni). Nigdy nie zwiększają efektu."
+
+msgid "The last history added to the evidence is attached to the test."
+msgstr "Ostatnia historia dodana do dowodów jest dołączana do testu."
+
+msgid "The non-conformity could not be created."
+msgstr "Nie udało się utworzyć niezgodności."
+
+msgid "The test passes again. Nothing was closed automatically: check whether the ticket or the non-conformity opened for this failure, if any, can be closed."
+msgstr "Test znów jest zaliczony. Niczego nie zamknięto automatycznie: sprawdź, czy zgłoszenie lub niezgodność otwarte z powodu tego niepowodzenia, jeśli istnieją, można zamknąć."
+
+msgid "This history is already among the evidence of the control."
+msgstr "Ta historia jest już wśród dowodów zabezpieczenia."
+
+msgid "This retest was added to the history; a more recent retest decides the state of the finding, which stays open."
+msgstr "Ten test ponowny dodano do historii; o stanie ustalenia decyduje nowszy test, więc pozostaje ono otwarte."
+
+msgid "To attach the history to the test, first add it to the evidence."
+msgstr "Aby dołączyć historię do testu, najpierw dodaj ją do dowodów."
+
+#, php-format
+msgid "To be reviewed on %s"
+msgstr "Do przeglądu %s"
+
+msgid "View the waiver"
+msgstr "Zobacz odstępstwo"
+
+msgid "Waiver created: the risk is accepted once another person has approved it. Until then, the finding is still to be handled."
+msgstr "Utworzono odstępstwo: ryzyko jest zaakceptowane, gdy zatwierdzi je inna osoba. Do tego czasu ustalenie nadal wymaga obsługi."

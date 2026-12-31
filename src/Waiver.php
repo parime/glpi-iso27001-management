@@ -180,6 +180,8 @@ class Waiver extends WaiverBase
             'cve_ids'  => implode(', ', $this->isNewItem()
                 ? Services\Cve\RemediationRules::parseCveIds((string) ($options['cve_ids'] ?? ''))
                 : ParkRemediation::getWaiverCves((int) $ID)),
+            // Issue #2012 : constats de scanner ou de test d'intrusion couverts.
+            'scanner_findings' => FindingDecision::linesFor(self::class, (int) $ID),
         ]);
 
         return true;

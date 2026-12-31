@@ -62,6 +62,9 @@ final class ControlAutoTestTables implements FeatureTables
                 `tickets_id` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Ticket cree sur clic',
                 `plugin_grcmanager_nonconformities_id` int {$keySign} NOT NULL DEFAULT 0
                     COMMENT 'Non-conformite ouverte sur clic',
+                `documents_id_evidence` int {$keySign} NOT NULL DEFAULT 0
+                    COMMENT 'Dernier historique archive en preuve',
+                `evidence_hash` varchar(64) NOT NULL DEFAULT '' COMMENT 'Empreinte de l historique archive',
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -71,7 +74,8 @@ final class ControlAutoTestTables implements FeatureTables
                 KEY `last_result` (`last_result`),
                 KEY `users_id` (`users_id`),
                 KEY `tickets_id` (`tickets_id`),
-                KEY `plugin_grcmanager_nonconformities_id` (`plugin_grcmanager_nonconformities_id`)
+                KEY `plugin_grcmanager_nonconformities_id` (`plugin_grcmanager_nonconformities_id`),
+                KEY `documents_id_evidence` (`documents_id_evidence`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
 
@@ -110,8 +114,25 @@ final class ControlAutoTestTables implements FeatureTables
         );
     }
 
+    /** Issue #2012 : historique archivé en preuve de la mesure. */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if (!$DB->tableExists(self::TESTS) || $DB->fieldExists(self::TESTS, 'documents_id_evidence')) {
+            return;
+        }
+        $keySign = \DBConnection::getDefaultPrimaryKeySignOption();
+        $migration->addField(self::TESTS, 'documents_id_evidence', "int {$keySign} NOT NULL DEFAULT 0", [
+            'after'   => 'plugin_grcmanager_nonconformities_id',
+            'comment' => 'Dernier historique archive en preuve',
+        ]);
+        $migration->addField(self::TESTS, 'evidence_hash', "varchar(64) NOT NULL DEFAULT ''", [
+            'after'   => 'documents_id_evidence',
+            'comment' => 'Empreinte de l historique archive',
+        ]);
+        $migration->addKey(self::TESTS, 'documents_id_evidence');
+        $migration->migrationOneTable(self::TESTS);
     }
 
     public static function uninstall(Migration $migration): void

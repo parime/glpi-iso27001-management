@@ -205,6 +205,34 @@ final class ControlAutoTestTest extends GrcmanagerIntegrationTestCase
         $this->assertSame($nonconformities, countElementsInTable(Nonconformity::getTable()), 'Aucune NC automatique.');
     }
 
+    /** Issue #2012 : retour au vert, envoyé seulement si la notification est activée. */
+    public function testBackToGreenIsSentOnlyWhenEnabled(): void
+    {
+        global $DB;
+
+        $tester = $this->user('Greta', 'Verte', $this->profile([Control::RIGHTNAME => READ]));
+        $control = $this->control('A.8.7', $tester);
+        foreach ([0 => 0, 1 => 1] as $active => $expected) {
+            $DB->update('glpi_notifications', ['is_active' => $active], [
+                'itemtype' => Control::class, 'event' => ControlAutoTest::EVENT_RECOVERED,
+            ]);
+            $kri = $this->kri();
+            $kri->recordValue(12, date('Y-m-d'));
+            $test = $this->fresh(ControlAutoTest::createFor($control, [
+                'plugin_grcmanager_riskindicators_id' => $kri->getID(),
+                'fail_level'                          => Rules::FAIL_RED,
+            ]));
+            $DB->delete('glpi_queuednotifications', ['itemtype' => Control::class, 'items_id' => $control->getID()]);
+            $kri->recordValue(1, date('Y-m-d'));
+            $this->assertSame(Rules::PASSED, $test->evaluate(false));
+            $mails = $this->mailsFor($control, 'greta@example.org');
+            $this->assertCount($expected, $mails);
+            foreach ($mails as $mail) {
+                $this->assertStringNotContainsString('##', (string) $mail['body_text']);
+            }
+        }
+    }
+
     public function testTicketAndNonconformityAreCreatedOnClickOnlyWhenFailing(): void
     {
         $control = $this->control('A.8.24');
