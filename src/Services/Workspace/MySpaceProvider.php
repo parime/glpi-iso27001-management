@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\AuditWorksheetReview;
 use GlpiPlugin\Grcmanager\ComplianceEvent;
 use GlpiPlugin\Grcmanager\ComplianceObligation;
 use GlpiPlugin\Grcmanager\Control;
+use GlpiPlugin\Grcmanager\ContinuityPlanVersion;
 use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\ControlWording;
 use GlpiPlugin\Grcmanager\CrisisAlert;
@@ -120,6 +121,7 @@ final class MySpaceProvider
             self::aiActObligations($usersId, $today),
             self::soaApprovals($usersId),
             self::policyApprovals($usersId),
+            self::continuityApprovals($usersId),
             self::ratingApprovals($usersId),
             self::reportedRisks(),
             self::projectSignoffs($usersId),
@@ -770,6 +772,28 @@ final class MySpaceProvider
     }
 
     /**
+     * Issue #2026 : versions de plans de continuité qui attendent la réponse de la personne.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function continuityApprovals(int $usersId): array
+    {
+        $list = [];
+        foreach (ContinuityPlanVersion::pendingForUser($usersId) as $row) {
+            $list[] = self::candidate(
+                'continuity_approval',
+                (int) $row['id'],
+                sprintf(__('%1$s, version %2$s', 'grcmanager'), (string) $row['name'], (string) $row['version']),
+                null,
+                ContinuityPlanVersion::getPageURL(),
+                true
+            );
+        }
+
+        return $list;
+    }
+
+    /**
      * Issue #885 : modifications de cotation de risque dont l'étape en cours attend la personne
      * (membre du groupe de l'étape, ni l'auteur ni un valideur d'une étape précédente).
      *
@@ -1003,6 +1027,18 @@ final class MySpaceProvider
                 sprintf(__('%1$s, version %2$s', 'grcmanager'), (string) $row['title'], (string) $row['version']),
                 null,
                 PolicyVersion::getPageURL(),
+                true,
+                $onBehalf($row)
+            );
+        }
+        // Issue #2026 : versions de plans de continuité de l'approbateur absent.
+        foreach (ContinuityPlanVersion::pendingOnBehalf($usersId) as $row) {
+            $list[] = self::candidate(
+                'continuity_approval',
+                (int) $row['id'],
+                sprintf(__('%1$s, version %2$s', 'grcmanager'), (string) $row['name'], (string) $row['version']),
+                null,
+                ContinuityPlanVersion::getPageURL(),
                 true,
                 $onBehalf($row)
             );
