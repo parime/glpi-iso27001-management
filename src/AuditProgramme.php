@@ -168,29 +168,19 @@ class AuditProgramme extends CommonGLPI
     /**
      * Activités que l'audit peut viser (voir processChoices()), lignes complètes.
      *
+     * @param list<array<string, mixed>>|null $activities activités de la session, déjà lues
      * @return array<int, array<string, mixed>>
      */
-    private static function fittingActivities(Audit $audit): array
+    private static function fittingActivities(Audit $audit, ?array $activities = null): array
     {
-        global $DB;
-
-        $table = ResponsibilityActivity::getTable();
-        if (!$DB->tableExists($table)) {
-            return [];
-        }
+        $activities ??= ResponsibilityActivity::visibleActivities();
         $entityId = (int) ($audit->fields['entities_id'] ?? 0);
         $parents = EntityPerimeter::parents();
         $chain = PerimeterRules::chain($entityId, $parents);
         $subtree = PerimeterRules::subtree($entityId, $parents);
         $recursive = !empty($audit->fields['is_recursive']);
         $choices = [];
-        foreach (
-            $DB->request([
-                'FROM'  => $table,
-                'WHERE' => EntityPerimeter::criteria($table),
-                'ORDER' => ['ranking', 'id'],
-            ]) as $row
-        ) {
+        foreach ($activities as $row) {
             $fits = Rules::processFitsAudit(
                 (int) $row['entities_id'],
                 !empty($row['is_recursive']),
@@ -354,8 +344,11 @@ class AuditProgramme extends CommonGLPI
         if ($processIds === []) {
             return [];
         }
-        $assignments = ResponsibilityActivity::assignmentsFor($processIds);
+        $assignments = $batch?->assignments($processIds) ?? ResponsibilityActivity::assignmentsFor($processIds);
         $conflicts = Rules::conflicts($auditors, $groups, $assignments);
+        if ($conflicts === []) {
+            return [];
+        }
         $waivers = self::waivers($audit->getID());
         $labels = self::processLabels($processIds);
         $roles = ResponsibilityActivity::getRoles();
@@ -445,7 +438,7 @@ class AuditProgramme extends CommonGLPI
         $audited = self::auditedControlCodes($audit, $batch);
         $processCodes = [];
         if ($audited !== []) {
-            foreach (self::fittingActivities($audit) as $id => $row) {
+            foreach (self::fittingActivities($audit, $batch?->activities()) as $id => $row) {
                 $processCodes[$id] = ResponsibilityRules::splitCodes((string) ($row['control_codes'] ?? ''));
             }
         }

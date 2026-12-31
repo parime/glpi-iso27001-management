@@ -386,9 +386,10 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      * s'ils sont lisibles.
      *
      * @param list<array<string, mixed>>|null $tests lignes de test déjà lues, dans cet ordre
+     * @param array<int, list<array<string, mixed>>>|null $evidence preuves déjà lues (evidenceLinksOf())
      * @return list<array<string, mixed>>
      */
-    public static function getForProcess(BusinessProcess $process, ?array $tests = null): array
+    public static function getForProcess(BusinessProcess $process, ?array $tests = null, ?array $evidence = null): array
     {
         $rto = (int) ($process->fields['rto_hours'] ?? 0);
         $rpo = (int) ($process->fields['rpo_hours'] ?? 0);
@@ -397,6 +398,8 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
             ['plugin_grcmanager_businessprocesses_id' => (int) $process->getID()],
             ['test_date DESC', 'id DESC']
         );
+        // Issue #2042 : preuves de tous les tests lues ensemble.
+        $evidence ??= self::evidenceLinksOf(array_map('intval', array_column($tests, 'id')));
         foreach ($tests as $row) {
             $exerciseId = (int) $row[self::EXERCISE_FIELD];
             $exercise = self::readableExercise($exerciseId);
@@ -415,7 +418,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
                 'by'              => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
                 'comment'         => (string) $row['comment'],
                 // Issue #1647 : preuves jointes au test.
-                'evidence'        => self::evidenceFor((int) $row['id']),
+                'evidence'        => self::evidenceFor((int) $row['id'], $evidence[(int) $row['id']] ?? []),
             ] + self::evaluate($row, $rto, $rpo);
         }
 
@@ -550,10 +553,11 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
             ['test_date DESC', 'id DESC']
         );
         $default = BusinessProcessReminder::frequency(BusinessProcessReminder::RECOVERY_REVIEW);
+        $evidence = self::evidenceLinksOf(array_map('intval', array_column(array_merge(...$allTests), 'id')));
         foreach (EntityPerimeter::readableRows($process, $rows) as $row) {
             $process->getFromResultSet($row);
             $process->post_getFromDB();
-            $tests = self::getForProcess($process, $allTests[(int) $row['id']] ?? []);
+            $tests = self::getForProcess($process, $allTests[(int) $row['id']] ?? [], $evidence);
             $programme = self::processProgramme($process, $tests, $today, $default);
             $current = $programme['coverage'][end($years)] ?? RecoveryExerciseRules::RESULT_UNTESTED;
             $result['counts']['total']++;
@@ -983,6 +987,21 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
     }
 
     /**
+     * @param list<int> $testIds
+     * @return array<int, list<array<string, mixed>>> test => liens Document_Item
+     */
+    private static function evidenceLinksOf(array $testIds): array
+    {
+        return LinkedItems::rowsBy(
+            Document_Item::getTable(),
+            'items_id',
+            $testIds,
+            ['itemtype' => self::class],
+            ['id ASC']
+        );
+    }
+
+    /**
      * @return list<array<string, mixed>> liens Document_Item du test
      */
     private static function evidenceLinks(int $testsId): array
@@ -1021,15 +1040,16 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      * Preuves d'un test, pour l'affichage : appelé seulement pour un test dont le processus est
      * lisible. Le lien de téléchargement passe par le test (Document::canViewFile()).
      *
+     * @param list<array<string, mixed>>|null $links liens déjà lus (evidenceLinksOf())
      * @return list<array{id: int, name: string, url: string}>
      */
-    public static function evidenceFor(int $testsId): array
+    public static function evidenceFor(int $testsId, ?array $links = null): array
     {
         global $CFG_GLPI;
 
         $documents = [];
         $document = new Document();
-        foreach (self::evidenceLinks($testsId) as $link) {
+        foreach ($links ?? self::evidenceLinks($testsId) as $link) {
             if (!$document->getFromDB((int) $link['documents_id'])) {
                 continue;
             }

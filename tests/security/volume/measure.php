@@ -90,21 +90,24 @@ if ($mode === 'crons') {
         $task->getFromDB((int) $row['id']);
         $status = 'ok';
         $DB->beginTransaction();
-        $before = $questions();
-        $start = hrtime(true);
-        memory_reset_peak_usage();
-        try {
-            ob_start();
-            $status = (string) $row['itemtype']::$method($task);
-        } catch (Throwable $error) {
-            $status = $error::class . ' ' . $error->getMessage();
-        } finally {
-            ob_end_clean();
+        // Le premier passage envoie les rappels et crée les tickets ; le second est celui de tous les jours.
+        foreach (['', ' (2e passage)'] as $pass) {
+            $before = $questions();
+            $start = hrtime(true);
+            memory_reset_peak_usage();
+            try {
+                ob_start();
+                $status = (string) $row['itemtype']::$method($task);
+            } catch (Throwable $error) {
+                $status = $error::class . ' ' . $error->getMessage();
+            } finally {
+                ob_end_clean();
+            }
+            $results[] = [
+                'page' => 'cron ' . $row['name'] . $pass, 'ms' => intdiv(hrtime(true) - $start, 1_000_000),
+                'queries' => $questions() - $before - 1, 'mb' => round(memory_get_peak_usage() / 1_048_576), 'status' => $status,
+            ];
         }
-        $results[] = [
-            'page' => 'cron ' . $row['name'], 'ms' => intdiv(hrtime(true) - $start, 1_000_000),
-            'queries' => $questions() - $before - 1, 'mb' => round(memory_get_peak_usage() / 1_048_576), 'status' => $status,
-        ];
         $DB->rollBack();
     }
     $report($results, $argv[2]);

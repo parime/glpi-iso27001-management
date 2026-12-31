@@ -196,11 +196,10 @@ final class BusinessProcessReminder
         $recoveryMonths = self::frequency(self::RECOVERY_REVIEW);
         $lastTests = self::lastTests();
         $process = new BusinessProcess();
-        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => BusinessProcess::getTable()]) as $row) {
+        foreach ($DB->request(['FROM' => BusinessProcess::getTable()]) as $row) {
             $processId = (int) $row['id'];
-            if (!$process->getFromDB($processId)) {
-                continue;
-            }
+            $process->getFromResultSet($row);
+            $process->post_getFromDB();
             $dueDates = self::dueDates($process->fields, $lastTests[$processId] ?? null, $biaMonths, $recoveryMonths);
             foreach ($dueDates as $event => $due) {
                 $field = self::KEY_FIELDS[$event];

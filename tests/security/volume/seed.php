@@ -485,6 +485,16 @@ for ($i = 0; $i < $n(200); $i++) {
 }
 $audits = $seed->insert('audits', $rows);
 $rows = [];
+foreach ($audits as $i => $audit) {
+    for ($j = 0; $j < 10; $j++) {
+        $rows[] = [
+            'plugin_grcmanager_audits_id' => $audit, 'ref_type' => 'control', 'rank' => $j,
+            'code' => $catalogue[($i * 10 + $j) % count($catalogue)]['code'], 'result' => $pick(['compliant', 'nc_minor']),
+        ];
+    }
+}
+$seed->insert('auditchecklistitems', $rows);
+$rows = [];
 for ($i = 0; $i < $n(1000); $i++) {
     $closed = $i % 2 === 0;
     $rows[] = [
@@ -552,17 +562,25 @@ foreach ($policies as $i => $policy) {
 }
 $seed->insert('policies_controls', array_values($links));
 $seed->insert('items_standards', $standards);
+$campaignPolicies = array_column($campaigns, 'plugin_grcmanager_policies_id');
 $campaigns = $seed->insert('policycampaigns', $campaigns);
 $rows = [];
+$audiences = [];
 foreach ($campaigns as $i => $campaign) {
-    for ($j = 0; $j < min(100, count($users)); $j++) {
-        $index = ($i * 11 + $j) % count($users);
+    // Une politique sur quarante s'adresse à toute l'organisation, les autres à un site.
+    $everyone = $i % 40 === 0;
+    $audiences[] = [
+        'plugin_grcmanager_policies_id' => $campaignPolicies[$i], 'itemtype' => 'Entity',
+        'items_id' => $everyone ? 0 : $entityOf($i), 'is_recursive' => (int) $everyone,
+    ];
+    for ($index = $everyone ? 0 : $i % count($entities); $index < count($users); $index += $everyone ? 1 : count($entities)) {
         $rows[] = [
             'plugin_grcmanager_policycampaigns_id' => $campaign, 'users_id' => $users[$index],
-            'entities_id' => $entityOf($index), 'date_acknowledged' => $j % 3 === 0 ? null : $now,
+            'entities_id' => $entityOf($index), 'date_acknowledged' => mt_rand(0, 2) === 0 ? null : $now,
         ];
     }
 }
+$seed->insert('policyaudiences', $audiences);
 $seed->insert('policycampaigns_users', $rows);
 
 // 5 000 preuves : un document, son lien et sa durée de validité.
@@ -624,6 +642,16 @@ foreach ($processes as $i => $process) {
     $links[] = $key + ['plugin_grcmanager_risks_id' => $risks[$i % count($risks)]];
 }
 $seed->insert('businessprocesses_items', $items);
+$rows = [];
+foreach ($processes as $i => $process) {
+    for ($j = 0; $j < 3; $j++) {
+        $rows[] = [
+            'plugin_grcmanager_businessprocesses_id' => $process, 'test_date' => $day(-900, -1),
+            'measured_minutes' => mt_rand(30, 900), 'measured_rpo_minutes' => mt_rand(0, 400),
+        ];
+    }
+}
+$seed->insert('businessprocessrecoveries', $rows);
 $seed->insert('businessprocesses_risks', $links);
 $rows = [];
 for ($i = 0; $i < $n(100); $i++) {

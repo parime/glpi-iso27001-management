@@ -52,6 +52,12 @@ final class AuditBatch
     /** @var array<int, array<string, mixed>> */
     private array $competences;
 
+    /** @var list<array<string, mixed>>|null activités de la session, lues seulement si une grille le demande */
+    private ?array $activities = null;
+
+    /** @var array<int, list<array{id: int, itemtype: string, items_id: int, role: string}>>|null */
+    private ?array $assignments = null;
+
     private LinkedItems $linked;
 
     /**
@@ -165,6 +171,31 @@ final class AuditBatch
         }
 
         return $competences;
+    }
+
+    /** @return list<array<string, mixed>> ResponsibilityActivity::visibleActivities() */
+    public function activities(): array
+    {
+        return $this->activities ??= ResponsibilityActivity::visibleActivities();
+    }
+
+    /**
+     * ResponsibilityActivity::assignmentsFor() : affectations des processus des audits du lot.
+     *
+     * @param list<int> $activityIds
+     * @return array<int, list<array{id: int, itemtype: string, items_id: int, role: string}>>
+     */
+    public function assignments(array $activityIds): array
+    {
+        if ($this->assignments === null) {
+            $ids = array_map('intval', array_column($this->activities(), 'id'));
+            foreach ($this->processes as $rows) {
+                $ids = array_merge($ids, array_map('intval', array_column($rows, AuditProgramme::ACTIVITY_FK)));
+            }
+            $this->assignments = ResponsibilityActivity::assignmentsFor(array_values(array_unique($ids)));
+        }
+
+        return array_intersect_key($this->assignments, array_flip($activityIds));
     }
 
     public function userName(int $userId): string
