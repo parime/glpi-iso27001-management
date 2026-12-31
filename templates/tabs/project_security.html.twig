@@ -230,7 +230,7 @@
                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
                      <input type="hidden" name="projects_id" value="{{ projects_id }}">
                      <div class="col-12">
-                        <label class="form-label" for="grc-project-risk-title">{{ __('What could happen?', 'grcmanager') }}</label>
+                        <label class="form-label required" for="grc-project-risk-title">{{ __('What could happen?', 'grcmanager') }}</label>
                         <input type="text" class="form-control" id="grc-project-risk-title" name="title" maxlength="255" required placeholder="{{ __('E.g. "Customer data exposed during the migration"', 'grcmanager') }}">
                      </div>
                      <div class="col-md-6">

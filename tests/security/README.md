@@ -11,6 +11,9 @@ Lancés par la CI (job d'installation réelle) dans une instance GLPI jetable :
 | `a11y-check.py` | axe-core sur des pages clés, en thème clair puis sombre (`a11y-palette.php`) : aucune violation grave des règles d'accessibilité déjà corrigées (#663) ; cliquet sur toutes les règles : aucun nouveau couple (page, règle) en défaut hors de `a11y-baseline.json` |
 | `a11y-audit.py` | audit complet (toutes les règles axe-core WCAG 2.2 A et AA et bonnes pratiques) de toutes les pages de `front/`, nœuds en défaut par page et par règle, en JSON et en Markdown ; lancé à la main sur une instance, en tranches parallèles (`A11Y_SHARD=i/n`, puis `--report`) ; avec `A11Y_RECORDS=1`, fiches existantes (première fiche de chaque liste) onglet par onglet (#663) |
 | `a11y-keyboard.py` | parcours au clavier seul des écrans des cinq parcours clés (déclarer un incident, coter un risque, valider une mesure, répondre à une demande de preuve, approuver une politique) : focus visible, nom accessible, piège au clavier, bouton d'action atteint ; lancé à la main sur une instance (#663) |
+| `a11y-reflow.py` | largeur de 320 px et zoom de 200 % sans défilement horizontal, cadres défilants atteints au clavier, erreurs reliées à leur champ, aides sans champ comptées ; pages publiques avec `A11Y_URLS` ; lancé à la main sur une instance (#663) |
+| `forms-tour.py`, `setup-forms.php` | combien de formulaires `front/*.form.php` sont vraiment affichés avec le jeu de données ; ouvre les fiches de chaque type, chacun de leurs onglets, puis toutes les pages liées ; erreurs PHP et JavaScript relevées, axe-core avec `FORMS_AXE=1` ; un formulaire jamais affiché est en échec, sauf s'il est dans `forms-not-covered.txt` avec sa raison ; lancé à la main sur une instance jetable, dont il change les réglages (#2035) |
+| `edit-scenarios.py` | modifie des fiches dans Chromium et relit les valeurs ; refus du serveur : saisie gardée, message relié au champ (#2035) |
 | `old-urls.py` | anciennes adresses (`old-urls.txt`) et anciennes ancres de la configuration (`config.php#<bloc>`, carte `data-anchors`) redirigées vers leur nouvelle place, avec un fil d'Ariane, en super-admin puis en lecteur (#1050) |
 | `purge.php` | supprime le jeu de données (entités et comptes « Securite ISO … », objets nommés « … securite ») d'une instance de test partagée ; `--dry-run` compte sans supprimer |
 | `section-only-profile.php`, `section-only-profile.sh` | jeu de données et contrôles communs des profils « une seule rubrique » (droits par rubrique, #1481), inclus par les fragments `1481-droits-*` |
@@ -41,6 +44,19 @@ python3 tests/security/old-urls.py http://localhost:8080 glpi:glpi 'iso-lecteur:
 # Parcours de toutes les pages (clone de glpi-plugin-security à côté du plugin)
 GLPI_CONTAINER=glpi bash ../glpi-plugin-security/checks/check-pages.sh . grcmanager ''   'php plugins/grcmanager/tests/security/setup.php' error 3000 'glpi:glpi iso-lecteur:Secrev#2026'
 ```
+
+## Parcours des formulaires (#2035)
+
+```sh
+# Active toutes les normes et les options, complète le jeu de données et donne la liste des fiches à ouvrir
+docker exec -u www-data glpi php plugins/grcmanager/tests/security/setup.php forms | tail -1 > fiches.json
+FORMS_AXE=1 python3 tests/security/forms-tour.py http://localhost:8080 glpi:glpi fiches.json rapport.json
+# En tranches parallèles : FORMS_SHARD=1/3, 2/3, 3/3, puis
+python3 tests/security/forms-tour.py --report rapport-1.json rapport-2.json rapport-3.json
+```
+
+Un nouveau formulaire sans donnée d'essai apparaît en échec : ajouter une fiche dans `setup.d/`, ou une ligne
+« nom.form.php raison » dans `forms-not-covered.txt`.
 
 ## Ajouter les tests d'une fonctionnalité : un nouveau fichier par script
 

@@ -64,7 +64,7 @@
       <form method="post" action="{{ form_url }}" class="card card-body h-100">
         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
         <input type="hidden" name="plugin_grcmanager_securityincidents_id" value="{{ item.getID() }}">
-        <label class="form-label" for="grc-task-name">{{ __('Add a task specific to this incident', 'grcmanager') }}</label>
+        <label class="form-label required" for="grc-task-name">{{ __('Add a task specific to this incident', 'grcmanager') }}</label>
         <div class="d-flex flex-wrap gap-2">
           <select name="phase" class="form-select" style="max-width: 11rem" aria-label="{{ __('Phase', 'grcmanager') }}">
             {% for key, label in phases %}<option value="{{ key }}">{{ label }}</option>{% endfor %}

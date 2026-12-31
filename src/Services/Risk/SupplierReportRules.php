@@ -81,6 +81,18 @@ final class SupplierReportRules
         return self::bounded($uses, self::DEFAULT_USES, self::MAX_USES);
     }
 
+    /** Champ du formulaire public concerné par une erreur, ou une chaîne vide (issue #663). */
+    public static function errorField(string $error): string
+    {
+        return match ($error) {
+            self::ERROR_KIND                                                    => 'kind',
+            self::ERROR_NAME_REQUIRED, self::ERROR_NAME_TOO_LONG               => 'name',
+            self::ERROR_DESCRIPTION_REQUIRED, self::ERROR_DESCRIPTION_TOO_LONG => 'description',
+            self::ERROR_CONTACT_TOO_LONG                                        => 'contact',
+            default                                                             => '',
+        };
+    }
+
     /**
      * Déclaration reçue, nettoyée et contrôlée. Seuls ces champs sont lus : le fournisseur, l'entité
      * et le lien viennent du jeton, jamais du formulaire. Un texte trop long est refusé, pas tronqué.

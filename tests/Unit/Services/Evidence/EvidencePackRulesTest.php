@@ -71,4 +71,55 @@ final class EvidencePackRulesTest extends TestCase
         self::assertSame(1, $summary[Rules::STATE_TOO_LARGE]);
         self::assertSame(150, $summary['bytes']);
     }
+
+    public function testCompressedFormatsAreStoredAsIs(): void
+    {
+        $this->assertTrue(Rules::isCompressed('evidence/12-Report.PDF'));
+        $this->assertTrue(Rules::isCompressed('evidence/12-scan.jpeg'));
+        $this->assertFalse(Rules::isCompressed('evidence/12-journal.csv'));
+        $this->assertFalse(Rules::isCompressed('evidence/12-pdf'));
+    }
+
+    /** @return array<string, mixed> */
+    private static function row(string $code, int $links): array
+    {
+        return ['code' => $code, 'links' => array_map(
+            static fn (int $n): array => ['name' => $code . '#' . $n],
+            $links > 0 ? range(1, $links) : []
+        )];
+    }
+
+    public function testIndexKeepsEveryItemOnItsOwnLineAcrossParts(): void
+    {
+        $groups = [
+            ['title' => 'Controls', 'rows' => [self::row('A.5.1', 7), self::row('A.5.2', 0), self::row('A.5.3', 1)]],
+            ['title' => 'Policies', 'rows' => []],
+            ['title' => 'Reports', 'rows' => [self::row('9.2', 2)]],
+        ];
+        $parts = Rules::indexParts($groups, 4);
+
+        $names = [];
+        foreach ($parts as $part) {
+            $lines = array_merge(...array_column($part, 'lines'));
+            $this->assertLessThanOrEqual(4, count($lines));
+            foreach ($lines as $line) {
+                $names[] = $line['link']['name'] ?? $line['code'] . ' empty';
+            }
+        }
+        $this->assertSame([
+            'A.5.1#1', 'A.5.1#2', 'A.5.1#3', 'A.5.1#4', 'A.5.1#5', 'A.5.1#6', 'A.5.1#7',
+            'A.5.2 empty', 'A.5.3#1', '9.2#1', '9.2#2',
+        ], $names);
+        // Un groupe coupé reprend son titre ; un groupe vide garde le sien.
+        $this->assertSame(
+            [['Controls'], ['Controls'], ['Controls', 'Policies', 'Reports']],
+            array_map(static fn (array $part): array => array_column($part, 'title'), $parts)
+        );
+    }
+
+    public function testShortIndexHasASinglePart(): void
+    {
+        $this->assertSame([[]], Rules::indexParts([], 250));
+        $this->assertCount(1, Rules::indexParts([['title' => 'Controls', 'rows' => [self::row('A.5.1', 4)]]], 4));
+    }
 }

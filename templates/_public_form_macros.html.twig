@@ -1,0 +1,50 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #663 : formulaires publics, sans script. Chaque champ en erreur est annoncé avec son message
+   (aria-invalid, aria-describedby) et reçoit le focus à l'affichage ; le résumé renvoie aux champs. #}
+
+{# Attributs d'un champ : aide (« <id>-hint »), erreur (« <id>-error ») et focus du premier champ en erreur. #}
+{% macro field_attributes(id, key, field_errors, has_hint) %}
+   {%- set error = field_errors[key] ?? '' -%}
+   {%- if error %} aria-invalid="true"{% endif -%}
+   {%- if error or has_hint %} aria-describedby="{{ ((error ? id ~ '-error' : '') ~ (has_hint ? ' ' ~ id ~ '-hint' : ''))|trim }}"{% endif -%}
+   {%- if error and field_errors|keys|first == key %} autofocus{% endif -%}
+{% endmacro %}
+
+{# Message d'erreur sous le champ. #}
+{% macro field_error(id, key, field_errors) %}
+   {% if field_errors[key] ?? '' %}
+      <div class="text-danger-emphasis fw-bold mt-1" id="{{ id }}-error"><i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ field_errors[key] }}</div>
+   {% endif %}
+{% endmacro %}
+
+{# Résumé des erreurs ; anchors : champ => identifiant dans la page. #}
+{% macro error_summary(id, errors, field_errors, anchors, note) %}
+   {% if errors is not empty %}
+      <div class="alert alert-danger d-block" id="{{ id }}" role="alert">
+         <h2 class="h4 alert-title"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Nothing was sent yet', 'grcmanager') }}</h2>
+         <ul class="mb-0">
+            {% for error in errors %}
+               {% set anchor = '' %}
+               {% for key, message in field_errors %}
+                  {% if message == error or error ends with message %}{% set anchor = anchors[key] ?? anchor %}{% endif %}
+               {% endfor %}
+               <li>{% if anchor %}<a class="text-danger-emphasis fw-bold text-decoration-underline d-inline-block py-1" href="#{{ anchor }}">{{ error }}</a>{% else %}{{ error }}{% endif %}</li>
+            {% endfor %}
+         </ul>
+         {% if note %}<div class="small mt-1">{{ note }}</div>{% endif %}
+      </div>
+   {% endif %}
+{% endmacro %}

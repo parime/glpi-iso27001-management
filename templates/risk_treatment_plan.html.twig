@@ -47,8 +47,8 @@
                   {% endfor %}
                {% endif %}
                <div class="col-md-5">
-                  <label class="form-label" for="grc-action-description">{{ __('Action description', 'grcmanager') }}</label>
-                  <input type="text" id="grc-action-description" name="description" class="form-control">
+                  <label class="form-label required" for="grc-action-description">{{ __('Action description', 'grcmanager') }}</label>
+                  <input type="text" id="grc-action-description" name="description" class="form-control" required>
                   {% if linkable %}
                      <div class="form-hint d-none" data-grc-link-hint>{{ __('Optional for a linked item: its name is used when left empty.', 'grcmanager') }}</div>
                   {% endif %}
@@ -72,10 +72,13 @@
                   var form = document.getElementById('grc-treatment-add');
                   var select = form.querySelector('[data-grc-link-kind]');
                   var hint = form.querySelector('[data-grc-link-hint]');
+                  var description = document.getElementById('grc-action-description');
                   function refresh() {
                      form.querySelectorAll('[data-grc-link-item]').forEach(function (block) {
                         block.classList.toggle('d-none', block.dataset.grcLinkItem !== select.value);
                      });
+                     description.required = select.value === '';
+                     description.labels[0].classList.toggle('required', description.required);
                      if (hint) {
                         hint.classList.toggle('d-none', select.value === '');
                      }

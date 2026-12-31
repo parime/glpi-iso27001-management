@@ -142,7 +142,7 @@ final class EvidencePackAttachedItemsTest extends GrcmanagerIntegrationTestCase
         $this->assertNotContains($other, array_merge(...array_values($contents)));
 
         $data = EvidencePack::collect(0);
-        $index = EvidencePack::renderIndex(0, $data, '2032-01-01 10:00:00');
+        $index = implode('', EvidencePack::renderIndex(0, $data, '2032-01-01 10:00:00'));
         $this->assertStringContainsString('Politique fictive 2005', $index);
         $this->assertStringNotContainsString('Politique sans document 2005', $index);
 

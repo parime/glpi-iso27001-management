@@ -32,7 +32,7 @@
          <input type="text" class="form-control" id="{{ prefix }}-component" name="component" maxlength="255" required value="{{ threat.component }}" placeholder="{{ __('For example: login page, API to the payroll service', 'grcmanager') }}">
       </div>
       <div class="col-md-6">
-         <label class="form-label" for="{{ prefix }}-description">{{ __('Threat', 'grcmanager') }}</label>
+         <label class="form-label required" for="{{ prefix }}-description">{{ __('Threat', 'grcmanager') }}</label>
          <textarea class="form-control" id="{{ prefix }}-description" name="description" rows="3" required>{{ threat.description }}</textarea>
       </div>
       <div class="col-md-6">

@@ -179,7 +179,7 @@
       }
       const draw = function () {
          const themes = JSON.parse(radar.dataset.themes);
-         window.echarts.init(radar).setOption({
+         window.GrcManagerA11y.chart(radar).setOption({
             tooltip: {},
             legend: {bottom: 0, data: [radar.dataset.current, radar.dataset.target]},
             radar: {indicator: themes.map(function (t) { return {name: t.label, max: 5}; })},
@@ -192,13 +192,6 @@
             }]
          });
       };
-      if (typeof window.echarts === 'undefined') {
-         const script = document.createElement('script');
-         script.src = '{{ config('root_doc') }}/lib/echarts.min.js';
-         script.onload = draw;
-         document.head.appendChild(script);
-      } else {
-         draw();
-      }
+      {{ include('@grcmanager/_draw_chart.html.twig', {}, with_context = false) }}
    })();
 </script>

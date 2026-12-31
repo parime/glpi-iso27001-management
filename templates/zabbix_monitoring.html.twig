@@ -259,7 +259,7 @@
                                     <option value="{{ id }}" {{ id == service.process_id ? 'selected' }}>{{ name }}</option>
                                  {% endfor %}
                               </select>
-                              <button type="submit" class="btn btn-sm btn-outline-primary" name="link_zabbix_service" value="1" title="{{ __('Save', 'grcmanager') }}"><i class="ti ti-device-floppy"></i></button>
+                              <button type="submit" class="btn btn-sm btn-outline-primary" name="link_zabbix_service" value="1" title="{{ __('Save', 'grcmanager') }}" aria-label="{{ __('Save', 'grcmanager') }}"><i class="ti ti-device-floppy"></i></button>
                            </form>
                         {% elseif not service.process_url %}
                            <span class="text-muted">-</span>

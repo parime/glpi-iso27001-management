@@ -55,7 +55,7 @@
             </div>
             <div class="row g-3">
                <div class="col-lg-7">
-                  <label class="form-label" for="grc-crisis-subject-{{ m.id }}">{{ __('Subject', 'grcmanager') }}</label>
+                  <label class="form-label required" for="grc-crisis-subject-{{ m.id }}">{{ __('Subject', 'grcmanager') }}</label>
                   <input type="text" class="form-control grc-crisis-subject" id="grc-crisis-subject-{{ m.id }}" name="subject" value="{{ m.subject }}" maxlength="255" required>
                   <label class="form-label mt-2" for="grc-crisis-body-{{ m.id }}">{{ __('Message', 'grcmanager') }}</label>
                   <textarea class="form-control grc-crisis-body" id="grc-crisis-body-{{ m.id }}" name="body" rows="14" required>{{ m.body }}</textarea>
