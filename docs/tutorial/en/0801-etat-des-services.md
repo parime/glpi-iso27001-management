@@ -21,5 +21,10 @@ simplified interface.
    message, useful for the review of the incident.
 6. To skip that click, tick **Set a service back to operational when its linked problem is solved**
    in the same settings block (disabled by default). As soon as the technician solves or closes the
-   GLPI problem, the service turns green, its message is emptied and its subscribers receive the
-   usual e-mail. The history marks this change with an **Automatic** badge.
+   GLPI problem, the service turns green and its subscribers receive the usual e-mail. Linking an
+   already solved problem to a service that is down does the same. The history marks this change with
+   an **Automatic** badge.
+7. The field **Message when a service is back to operational** contains "Service restored": change it,
+   or empty it to show no message. It replaces the message of the outage when the service turns green.
+8. Each change of state, made by hand or automatic, is also written in the **security audit log**
+   (action **Service state changed**), with the state before and after.

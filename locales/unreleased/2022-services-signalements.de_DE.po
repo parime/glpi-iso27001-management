@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "The linked problem is already solved: the service is back to operational."
+msgstr "Das verknüpfte Problem ist bereits gelöst: Der Dienst ist wieder betriebsbereit."
+
+msgid "Service state changed"
+msgstr "Dienststatus geändert"
+
+msgid "Open critical or high findings of the applications (Dependency-Track)"
+msgstr "Offene kritische oder hohe Befunde der Anwendungen (Dependency-Track)"
+
+msgid "Service restored"
+msgstr "Dienst wiederhergestellt"
+
+msgid "Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, shows the message below and warns its subscribers. Linking a problem that is already solved does the same. The history shows it as automatic."
+msgstr "Standardmäßig deaktiviert: Die Seite schlägt es dann nur vor. Wenn aktiviert, setzt das Lösen oder Schließen des mit einem Dienst verknüpften GLPI-Problems den Dienst sofort auf Grün, zeigt die folgende Nachricht an und benachrichtigt seine Abonnenten. Das Verknüpfen eines bereits gelösten Problems bewirkt dasselbe. Der Verlauf zeigt dies als automatisch an."
+
+msgid "Message when a service is back to operational"
+msgstr "Nachricht, wenn ein Dienst wieder betriebsbereit ist"
+
+msgid "Replaces the message of the outage, on the page and in the e-mail to the subscribers. Leave it empty for no message."
+msgstr "Ersetzt die Nachricht zum Ausfall auf der Seite und in der E-Mail an die Abonnenten. Leer lassen, um keine Nachricht anzuzeigen."
+
+msgid "Automatic return is enabled: when the linked problem is solved, or if you link a problem that is already solved, this service goes back to operational and its subscribers are warned."
+msgstr "Die automatische Rückkehr ist aktiviert: Wenn das verknüpfte Problem gelöst wird oder Sie ein bereits gelöstes Problem verknüpfen, wird dieser Dienst wieder betriebsbereit und seine Abonnenten werden benachrichtigt."
+
+msgid "The daily summary has not run for a day: the people in charge are not informed of new reports. Check that the automatic action \"whistleblowdigest\" is enabled and that the scheduled tasks of GLPI are running."
+msgstr "Die tägliche Zusammenfassung wurde seit einem Tag nicht ausgeführt: Die zuständigen Personen werden nicht über neue Meldungen informiert. Prüfen Sie, ob die automatische Aktion „whistleblowdigest“ aktiviert ist und die geplanten Aufgaben von GLPI laufen."

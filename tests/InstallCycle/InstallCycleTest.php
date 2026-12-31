@@ -100,6 +100,24 @@ final class InstallCycleTest extends TestCase
         ])->count();
     }
 
+    /** @return list<string> types d'éléments du plugin qui ont encore une notification ou un modèle */
+    private static function notificationTypes(): array
+    {
+        global $DB;
+
+        $types = [];
+        foreach (['glpi_notifications', 'glpi_notificationtemplates'] as $table) {
+            $rows = $DB->request([
+                'FROM' => $table, 'WHERE' => ['itemtype' => ['LIKE', 'GlpiPlugin\\\\Grcmanager\\\\%']],
+            ]);
+            foreach ($rows as $row) {
+                $types[(string) $row['itemtype']] = true;
+            }
+        }
+
+        return array_keys($types);
+    }
+
     public function testUninstallKeepsOnlyProbativeTablesAndInstallRestoresTheSchema(): void
     {
         $tables = self::tables();
@@ -107,11 +125,13 @@ final class InstallCycleTest extends TestCase
         $this->assertNotEmpty($tables);
         $this->assertContains(Installer::RIGHT_NAME, $rights);
         $this->assertGreaterThan(0, self::cronTasks());
+        $this->assertNotSame([], self::notificationTypes());
 
         $this->assertTrue(plugin_grcmanager_uninstall());
         $this->assertSame(self::KEPT_TABLES, self::tables(), 'Tables laissées par la désinstallation');
         $this->assertSame([], self::rightNames(), 'Droits laissés dans les profils');
         $this->assertSame(0, self::cronTasks(), 'Tâches automatiques laissées');
+        $this->assertSame([], self::notificationTypes(), 'Notifications laissées par la désinstallation');
 
         // GLPI garde en mémoire la liste des tables (DBmysql::tableExists()) : désinstallation et
         // installation sont d'ordinaire deux requêtes, ici un seul processus.

@@ -74,6 +74,10 @@
    {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Handled by', 'grcmanager'), {
       'right': 'all',
    }) }}
+   {{ fields.dropdownField('Group', 'groups_id', item.fields['groups_id'], __('Group in charge', 'grcmanager'), {
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(__('Without a named person, the record appears in My space for every member of this group who can read it.', 'grcmanager')),
+   }) }}
    {{ fields.datetimeField('date_awareness', item.fields['date_awareness'], __('Became known on', 'grcmanager'), {
       'required': true,
       'add_field_html': hints.hint(__('When the organisation became reasonably certain that personal data were affected: the %d h deadline to notify runs from then (article 33.1).', 'grcmanager')|format(hours_to_notify)),

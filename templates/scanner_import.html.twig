@@ -63,7 +63,7 @@
             <ul class="small mb-2 ps-3">
                <li><b>ZAP</b> : {{ __('generate the "Traditional JSON Report" or "Traditional XML Report" (Report menu, or the -J or -x option of the packaged scans).', 'grcmanager') }}</li>
                <li><b>Nuclei</b> : {{ __('run the scan with the -jsonl -o results.jsonl options (or -json-export results.json).', 'grcmanager') }}</li>
-               <li><b>Nmap</b> : {{ __('run the scan with the -oX results.xml option: each open port becomes a low finding to review.', 'grcmanager') }}</li>
+               <li><b>Nmap</b> : {{ __('run the scan with the -oX results.xml option: each open port becomes a low finding to review.', 'grcmanager') }} {{ __('Vulnerabilities reported by the "vuln" and "vulners" scripts are read too. Such a finding is not closed just because it is missing from a later scan, as Nmap does not say which scripts were run: add --script-args vulns.showall, or record a retest.', 'grcmanager') }}</li>
                <li><b>Burp Suite</b> : {{ __('select the issues, then Report issues, the XML format.', 'grcmanager') }}</li>
                <li><b>CSV</b> : {{ __('any other tool or the report of a provider: columns host, name and severity, and optionally port, test_id, cve, solution, location, tool and date (see the example file).', 'grcmanager') }}</li>
             </ul>
@@ -319,6 +319,11 @@
       {{ include('@grcmanager/_tenable_sc_scanner.html.twig', {card: tenablesc}) }}
    {% endif %}
 
+   {# Issue #2017 : dossiers surveillés et journal de leurs lectures. #}
+   {% if scan_folders %}
+      {{ include('@grcmanager/_scan_folders.html.twig', {card: scan_folders}, with_context = false) }}
+   {% endif %}
+
    {# Historique des imports. #}
    <div class="card mb-3" id="grc-scanner-history">
       <div class="card-header"><h2 class="card-title h3"><i class="ti ti-history me-2"></i>{{ __('Import history', 'grcmanager') }}</h2></div>
@@ -344,7 +349,7 @@
                   <tr>
                      <td class="text-nowrap">{{ import.scan_label }}</td>
                      <td>{{ import.scanner_label }}</td>
-                     <td>{{ import.task_name }}<div class="small text-muted text-break">{{ import.file_name }}</div></td>
+                     <td>{{ import.task_name }}<div class="small text-muted text-break">{{ import.file_name }}</div>{% if import.event %}<a class="small text-decoration-underline" href="{{ import.event.url }}">{{ import.event.name }}</a>{% endif %}</td>
                      <td class="text-end">{{ import.host_count }}{% if import.unmatched_count > 0 %} <span class="badge bg-warning-subtle text-warning-emphasis" title="{{ __('Hosts not matched to a computer', 'grcmanager') }}"><i class="ti ti-link-off"></i> {{ import.unmatched_count }}</span>{% endif %}</td>
                      <td class="text-nowrap">
                         {% for key, info in levels %}<span class="badge bg-{{ info.color }}-subtle text-{{ info.color }}-emphasis me-1" title="{{ info.label }}">{{ import[key ~ '_count'] }}</span>{% endfor %}

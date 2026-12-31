@@ -11,7 +11,11 @@ Dans l'onglet **Validités des preuves** de l'élément, enregistrez d'abord une
 **Renouvellement depuis une source surveillée**, choisissez la source (sous-dossier du serveur ou
 bibliothèque SharePoint) et la durée de validité, et enregistrez. **Vérifier maintenant** cherche un
 fichier plus récent ; s'il y en a un, GRC propose une nouvelle date (date du fichier + durée).
-**Renouveler la validité** l'applique, **Ignorer ce fichier** l'écarte : les deux sont inscrits au
-journal d'audit. Rien ne change sans ce clic, et rien n'est écrit dans le dossier ni dans SharePoint.
+**Importer le fichier et renouveler** copie ce fichier dans les documents de GLPI, le rattache à
+l'élément, puis applique la date ; l'ancien document reste en place. **Renouveler la validité** applique
+la date sans copier le fichier, **Ignorer ce fichier** l'écarte : tout est inscrit au journal d'audit. Rien ne change sans ce clic, et rien n'est écrit dans le dossier ni dans SharePoint.
 L'action automatique quotidienne `evidencesourcewatch`, désactivée par défaut, fait la même
 vérification chaque jour.
+
+Pour prévenir par courriel la personne responsable du renouvellement, activez la notification
+« Renouvellement de preuve proposé » dans **Configuration > Notifications** (désactivée au départ).

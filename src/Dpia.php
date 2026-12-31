@@ -20,6 +20,8 @@ namespace GlpiPlugin\Grcmanager;
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\DpiaBase;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
+use GlpiPlugin\Grcmanager\Services\Delegation\DelegationRules;
 use GlpiPlugin\Grcmanager\Services\Privacy\DpiaRules;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
 use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
@@ -32,6 +34,10 @@ use Session;
  * fiche du registre des traitements, dont elle reprend les droits et l'entité. Une AIPD approuvée est
  * figée : la rouvrir retire l'approbation. Le statut de la fiche et le registre des risques ne changent
  * que sur une action de l'utilisateur.
+ *
+ * Issue #2026 : l'avis du DPO peut être signé, par la personne nommée, par un membre du groupe DPO (rôles
+ * du SMSI) ou par le remplaçant déclaré d'un absent. Signer exige déjà de pouvoir modifier la fiche, et
+ * toute modification de l'analyse retire la signature.
  */
 class Dpia extends DpiaBase
 {
@@ -43,6 +49,9 @@ class Dpia extends DpiaBase
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
 
     public const ACTIVITY_FK = 'plugin_grcmanager_processingactivities_id';
+
+    /** Issue #2026 : décision inscrite au journal des délégations. */
+    public const DECISION_SIGNED = 'dpo_opinion_signed';
 
     public static function getTable($classname = null)
     {
@@ -188,8 +197,110 @@ class Dpia extends DpiaBase
         if ($dpia === null) {
             return (bool) (new self())->add($input + [self::ACTIVITY_FK => $activityId]);
         }
+        if ((int) $dpia->fields['users_id_dpo_signer'] > 0 && self::contentChanged($dpia->fields, $input)) {
+            // L'avis a été signé sur un autre contenu : il est à signer de nouveau.
+            $input += ['users_id_dpo_signer' => 0, 'users_id_dpo_holder' => 0, 'date_dpo_signature' => null];
+            Session::addMessageAfterRedirect(htmlescape(__(
+                'The assessment has changed: the opinion of the DPO must be signed again.',
+                'grcmanager'
+            )), false, WARNING);
+        }
 
         return $dpia->update($input + ['id' => (int) $dpia->getID()]);
+    }
+
+    /**
+     * @param array<string, mixed> $fields contenu enregistré
+     * @param array<string, mixed> $input  contenu saisi
+     */
+    private static function contentChanged(array $fields, array $input): bool
+    {
+        foreach (['description', 'necessity', 'measures', 'data_subjects_views', 'dpo_opinion'] as $field) {
+            $texts = [(string) ($fields[$field] ?? ''), (string) $input[$field]];
+            [$before, $after] = str_replace("\r\n", "\n", array_map(trim(...), $texts));
+            if ($before !== $after) {
+                return true;
+            }
+        }
+
+        return DpiaRules::normalizeCriteria($fields['criteria'] ?? '')
+                !== DpiaRules::normalizeCriteria($input['criteria'])
+            || DpiaRules::normalizeRisks($fields['risk_assessment'] ?? '')
+                !== DpiaRules::normalizeRisks($input['risk_assessment']);
+    }
+
+    /** Issue #2026 : la personne peut-elle donner l'avis du DPO en son nom (nommée, ou groupe DPO) ? */
+    private static function isDpo(int $usersId, int $namedId): bool
+    {
+        return $usersId > 0 && ($usersId === $namedId || IsmsRoles::isMember(IsmsRoles::ROLE_DPO, $usersId));
+    }
+
+    /**
+     * Issue #2026 : pour qui la personne signerait l'avis : 0 en son nom, l'identifiant du titulaire absent
+     * qu'elle remplace, null si elle ne peut pas signer. Le droit de modifier la fiche se vérifie à part.
+     */
+    public static function opinionSignerFor(ProcessingActivity $activity, int $namedId, int $usersId): ?int
+    {
+        if (self::isDpo($usersId, $namedId)) {
+            return 0;
+        }
+        foreach (array_keys(Delegation::holdersFor($usersId, DelegationRules::TYPE_DPO_OPINION)) as $holderId) {
+            // Le remplaçant ne signe pas là où le titulaire lui-même n'a aucun accès.
+            if (
+                self::isDpo($holderId, $namedId)
+                && EntityPerimeter::userReachesEntity($holderId, (int) $activity->fields['entities_id'])
+            ) {
+                return $holderId;
+            }
+        }
+
+        return null;
+    }
+
+    /** Issue #2026 : signe l'avis enregistré. Refusé sans avis, déjà signé, approuvé, ou sans ce rôle. */
+    public function signOpinion(ProcessingActivity $activity, int $usersId): bool
+    {
+        return SourceLock::run(self::getTable(), (int) $this->getID(), function () use ($activity, $usersId): ?bool {
+            $this->getFromDB((int) $this->getID());
+            $holderId = self::opinionSignerFor($activity, (int) $this->fields['users_id_dpo'], $usersId);
+            if (
+                $holderId === null || $this->fields['status'] === DpiaRules::STATUS_APPROVED
+                || trim((string) $this->fields['dpo_opinion']) === ''
+                || (int) $this->fields['users_id_dpo_signer'] > 0
+            ) {
+                return null;
+            }
+            $signed = $this->update([
+                'id'                  => (int) $this->getID(),
+                'users_id_dpo_signer' => $usersId,
+                'users_id_dpo_holder' => $holderId,
+                'date_dpo_signature'  => Session::getCurrentTime() ?? date('Y-m-d H:i:s'),
+            ]);
+            if ($signed && $holderId > 0) {
+                Delegation::record(
+                    DelegationRules::TYPE_DPO_OPINION,
+                    ProcessingActivity::class,
+                    (int) $activity->getID(),
+                    (int) $activity->fields['entities_id'],
+                    sprintf(__('%1$s: %2$s'), self::getTypeName(1), (string) $activity->fields['name']),
+                    self::DECISION_SIGNED,
+                    $holderId,
+                    $usersId
+                );
+            }
+
+            return $signed ? true : null;
+        }) ?? false;
+    }
+
+    /**
+     * Libellé de la signature dans le journal des décisions déléguées.
+     *
+     * @return array<string, string>
+     */
+    public static function delegatedDecisionLabels(): array
+    {
+        return [self::DECISION_SIGNED => __('Opinion signed', 'grcmanager')];
     }
 
     /**
@@ -349,9 +460,35 @@ class Dpia extends DpiaBase
                 ? getUserName((int) $fields['users_id_approval']) : '',
             'approval_date'        => (string) Html::convDateTime($fields['date_approval'] ?? null),
             'opinion_date'         => (string) Html::convDateTime($fields['date_dpo_opinion'] ?? null),
+            'signature'            => self::signatureText($fields),
+            'can_sign'             => $canEdit && $dpia !== null && $status !== DpiaRules::STATUS_APPROVED
+                && trim((string) $fields['dpo_opinion']) !== '' && (int) $fields['users_id_dpo_signer'] === 0
+                && self::opinionSignerFor(
+                    $activity,
+                    (int) $fields['users_id_dpo'],
+                    (int) Session::getLoginUserID()
+                ) !== null,
             'risk'                 => self::linkedRisk($fields),
             'can_send_to_register' => $canEdit && Risk::canCreate() && $dpia !== null && $worst !== null,
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $fields
+     */
+    private static function signatureText(array $fields): string
+    {
+        $signerId = (int) ($fields['users_id_dpo_signer'] ?? 0);
+        $holderId = (int) ($fields['users_id_dpo_holder'] ?? 0);
+        if ($signerId <= 0) {
+            return '';
+        }
+
+        return sprintf(
+            __('Opinion signed by %1$s on %2$s', 'grcmanager'),
+            $holderId > 0 ? Delegation::onBehalfLabel($signerId, $holderId) : (string) getUserName($signerId),
+            (string) Html::convDateTime($fields['date_dpo_signature'] ?? null)
+        );
     }
 
     /**

@@ -1,0 +1,129 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2026 : onglet « Dépendances » d'un plan de continuité : éléments à rétablir, par ordre de
+   reprise, et propositions tirées de la cartographie du SI. Voir ContinuityPlanDependency. #}
+{% set csrf = can_edit ? call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') : '' %}
+{% if locked %}
+   <div class="alert alert-info"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('This plan is awaiting approval or approved: its content is frozen. Prepare a new version in the Versions and approval tab to change it.', 'grcmanager') }}</div>
+{% endif %}
+
+<div class="card mb-3" id="grc-continuity-dependencies">
+   <div class="card-header"><h2 class="card-title h3"><i class="ti ti-sitemap me-2" aria-hidden="true"></i>{{ __('Dependencies to restore, in order', 'grcmanager') }}</h2></div>
+   {% if rows is empty %}
+      <div class="card-body"><p class="text-muted mb-0">{{ __('No dependency chosen yet.', 'grcmanager') }}</p></div>
+   {% else %}
+      {% if can_edit %}
+         {# Formulaire séparé : la touche Entrée dans un champ d'ordre enregistre l'ordre, elle ne retire rien. #}
+         <form method="post" action="{{ action }}" id="grc-continuity-dependency-remove">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+            <input type="hidden" name="id" value="{{ plan_id }}">
+         </form>
+      {% endif %}
+      <form method="post" action="{{ action }}">
+         {% if can_edit %}
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+            <input type="hidden" name="id" value="{{ plan_id }}">
+         {% endif %}
+         <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+               <thead><tr>
+                  <th style="width: 7rem">{{ __('Order', 'grcmanager') }}</th>
+                  <th>{{ _n('Item', 'Items', 1) }}</th>
+                  <th>{{ __('Type') }}</th>
+                  <th>{{ __('Layer', 'grcmanager') }}</th>
+                  {% if can_edit %}<th class="w-1"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
+               </tr></thead>
+               <tbody>
+                  {% for row in rows %}
+                     <tr>
+                        <td>
+                           {% if can_edit and row.visible %}
+                              <input type="number" class="form-control form-control-sm" name="orders[{{ row.id }}]" value="{{ row.order }}" min="1" max="{{ max_order }}" aria-label="{{ __('Recovery order of %s', 'grcmanager')|format(row.name) }}">
+                           {% else %}{{ row.order }}{% endif %}
+                        </td>
+                        {% if row.missing %}
+                           <td colspan="3" class="text-muted" data-grc-item-missing><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('This item no longer exists in GLPI.', 'grcmanager') }}</td>
+                        {% else %}
+                           <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                           <td>{{ row.type }}</td>
+                           <td><i class="ti {{ row.icon }} me-1" aria-hidden="true"></i>{{ row.layer }}</td>
+                        {% endif %}
+                        {% if can_edit %}
+                           <td><button type="submit" form="grc-continuity-dependency-remove" name="remove_dependency" value="{{ row.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the plan', 'grcmanager') }}" aria-label="{{ __('Remove from the plan', 'grcmanager') }}"><i class="ti ti-x" aria-hidden="true"></i></button></td>
+                        {% endif %}
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+         {% if can_edit %}
+            <div class="card-footer d-flex flex-wrap align-items-center gap-3">
+               <button type="submit" name="order_dependencies" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save the order', 'grcmanager') }}</button>
+               <span class="text-muted small">{{ __('1 is restored first; two items with the same number are restored in parallel.', 'grcmanager') }}</span>
+            </div>
+         {% endif %}
+      </form>
+   {% endif %}
+   {% if hidden > 0 %}
+      <div class="card-footer text-muted small"><i class="ti ti-eye-off me-1" aria-hidden="true"></i>{{ _n('%d other dependency that you cannot read.', '%d other dependencies that you cannot read.', hidden, 'grcmanager')|format(hidden) }}</div>
+   {% endif %}
+</div>
+
+{% if can_edit %}
+   <div class="card" id="grc-continuity-dependency-suggestions">
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-stack-2 me-2" aria-hidden="true"></i>{{ __('Proposed by the IT system map', 'grcmanager') }}</h2></div>
+      {% if suggestions is empty %}
+         <div class="card-body"><p class="text-muted mb-0">
+            {% if not has_map %}
+               {{ __('You do not have the right to read the IT system map: no item can be proposed.', 'grcmanager') }}
+            {% elseif not has_processes %}
+               {{ __('Link the covered processes to the plan first: the items they depend on will be proposed here.', 'grcmanager') }}
+            {% else %}
+               {{ __('No other item: everything the map knows about the covered processes is already in the plan.', 'grcmanager') }}
+               <a href="{{ map_url }}">{{ __('Open the IT system map', 'grcmanager') }}</a>
+            {% endif %}
+         </p></div>
+      {% else %}
+         <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+            <input type="hidden" name="id" value="{{ plan_id }}">
+            <div class="card-body pb-0"><p class="text-muted mb-3">{{ __('Items the covered processes depend on, from the network to the applications. Tick those to restore: they are added after the others, and nothing is added without your choice.', 'grcmanager') }}</p></div>
+            <div class="table-responsive">
+               <table class="table table-vcenter card-table">
+                  <thead><tr>
+                     <th class="w-1"><span class="visually-hidden">{{ __('Choose', 'grcmanager') }}</span></th>
+                     <th>{{ _n('Item', 'Items', 1) }}</th>
+                     <th>{{ __('Type') }}</th>
+                     <th>{{ __('Layer', 'grcmanager') }}</th>
+                     <th>{{ __('Used by', 'grcmanager') }}</th>
+                  </tr></thead>
+                  <tbody>
+                     {% for row in suggestions %}
+                        <tr>
+                           <td><input type="checkbox" class="form-check-input" name="dependencies[]" value="{{ row.key }}" aria-label="{{ row.type }} {{ row.name }}"></td>
+                           <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                           <td>{{ row.type }}</td>
+                           <td><i class="ti {{ row.icon }} me-1" aria-hidden="true"></i>{{ row.layer }}</td>
+                           <td>{{ row.processes|join(', ') }}</td>
+                        </tr>
+                     {% endfor %}
+                  </tbody>
+               </table>
+            </div>
+            <div class="card-footer"><button type="submit" name="add_dependencies" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add the ticked items', 'grcmanager') }}</button></div>
+         </form>
+      {% endif %}
+   </div>
+{% endif %}

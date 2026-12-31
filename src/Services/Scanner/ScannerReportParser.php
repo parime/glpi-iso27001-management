@@ -34,7 +34,9 @@ namespace GlpiPlugin\Grcmanager\Services\Scanner;
  *   cves (liste), solution_type, solution }, plus score_source (ScannerReports::SCORE_*, issue #841,
  *   '' si absent : score CVSS donné par l'outil) ;
  * - skipped : résultats d'information (gravité nulle, faux positifs, erreurs) non gardés ;
- * - truncated : true si le fichier dépassait le nombre de constats lus.
+ * - truncated : true si le fichier dépassait le nombre de constats lus ;
+ * - cleared (facultatif, issue #2017) : liste de { host, port, test_id } que l'outil déclare corrigés ; un
+ *   test_id terminé par « : » vaut pour tous les tests qui commencent ainsi.
  */
 interface ScannerReportParser
 {

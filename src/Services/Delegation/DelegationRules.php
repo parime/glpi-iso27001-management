@@ -42,6 +42,11 @@ final class DelegationRules
     // Issue #1868 : visa du RSSI sur un jalon de sécurité d'un projet.
     public const TYPE_PROJECT_SIGNOFF = 'project_signoff';
 
+    // Issue #2026 : approbation d'une version d'un plan de continuité ou de reprise.
+    public const TYPE_CONTINUITY_APPROVAL = 'continuity_approval';
+    // Issue #2026 : avis du DPO sur une analyse d'impact, donné par un membre du groupe DPO.
+    public const TYPE_DPO_OPINION = 'dpo_opinion';
+
     /** Types de décisions délégables, dans l'ordre d'affichage. */
     public const TYPES = [
         self::TYPE_ACCESS_REVIEW,
@@ -49,6 +54,8 @@ final class DelegationRules
         self::TYPE_POLICY_APPROVAL,
         self::TYPE_RATING_APPROVAL,
         self::TYPE_PROJECT_SIGNOFF,
+        self::TYPE_CONTINUITY_APPROVAL,
+        self::TYPE_DPO_OPINION,
     ];
 
     /**

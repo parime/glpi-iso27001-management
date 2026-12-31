@@ -23,7 +23,8 @@ pas ouvert.
 6. Les gestionnaires reçoivent chaque matin, à partir de 8 h, un courriel interne qui donne seulement le
    nombre de nouveaux signalements et de nouveaux messages de la veille et un lien vers la liste. Un envoi
    immédiat laisserait l'heure exacte de chaque signalement dans la file d'envoi de GLPI. La tâche
-   automatique **whistleblowdigest** doit être active (**Configuration > Actions automatiques**). Dans
+   automatique **whistleblowdigest** doit être active (**Configuration > Actions automatiques**) ; un
+   encadré le signale, dans les réglages et sur la liste, si elle n'a pas tourné depuis un jour. Dans
    **GRC > Organisation du SMSI > Signalements d'alerte**, ils voient les badges des délais :
    **accusé de réception sous 7 jours**, **retour d'information sous 3 mois**.
 7. Sur la fiche, **Accuser réception**, puis **Répondre à l'auteur** (cochez la case quand le

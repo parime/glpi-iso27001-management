@@ -19,10 +19,12 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Whistleblowing;
 
+use CronTask;
 use GlpiPlugin\Grcmanager\Install\WhistleblowingTables as Tables;
 use GlpiPlugin\Grcmanager\WhistleblowChannel;
 use GlpiPlugin\Grcmanager\WhistleblowReport;
 use NotificationEvent;
+use Session;
 
 /**
  * Avis groupé aux gestionnaires du canal d'alerte : une fois par jour, à partir d'une heure fixe, un
@@ -57,6 +59,27 @@ final class WhistleblowDigest
 
         return self::send(WhistleblowChannel::RECEIVED_EVENT, self::pendingReports($today), Tables::REPORTS)
             + self::send(WhistleblowChannel::MESSAGE_EVENT, self::pendingMessages($today), Tables::MESSAGES);
+    }
+
+    /**
+     * Tâche planifiée de l'avis : arrêtée si elle est désactivée ou n'a pas tourné depuis un jour, les
+     * gestionnaires ne seraient alors plus prévenus.
+     *
+     * @return array{stopped: bool, url: string}
+     */
+    public static function taskState(?int $time = null): array
+    {
+        $task = new CronTask();
+        if (!$task->getFromDBbyName(WhistleblowReport::class, self::CRON_NAME)) {
+            return ['stopped' => true, 'url' => ''];
+        }
+        $lastRun = (int) strtotime((string) ($task->fields['lastrun'] ?? ''));
+
+        return [
+            'stopped' => (int) $task->fields['state'] === CronTask::STATE_DISABLE
+                || $lastRun < ($time ?? time()) - DAY_TIMESTAMP,
+            'url'     => (bool) Session::haveRight('config', READ) ? CronTask::getFormURLWithID($task->getID()) : '',
+        ];
     }
 
     /**

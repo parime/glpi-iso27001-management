@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "The linked problem is already solved: the service is back to operational."
+msgstr "Il problema collegato è già risolto: il servizio è tornato operativo."
+
+msgid "Service state changed"
+msgstr "Stato di un servizio modificato"
+
+msgid "Open critical or high findings of the applications (Dependency-Track)"
+msgstr "Rilievi critici o alti aperti delle applicazioni (Dependency-Track)"
+
+msgid "Service restored"
+msgstr "Servizio ripristinato"
+
+msgid "Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, shows the message below and warns its subscribers. Linking a problem that is already solved does the same. The history shows it as automatic."
+msgstr "Disattivato per impostazione predefinita: la pagina lo propone soltanto. Se attivato, la risoluzione o la chiusura del problema GLPI collegato a un servizio lo riporta subito al verde, mostra il messaggio seguente e avvisa i suoi iscritti. Collegare un problema già risolto ha lo stesso effetto. La cronologia lo indica come automatico."
+
+msgid "Message when a service is back to operational"
+msgstr "Messaggio quando un servizio torna operativo"
+
+msgid "Replaces the message of the outage, on the page and in the e-mail to the subscribers. Leave it empty for no message."
+msgstr "Sostituisce il messaggio del guasto, nella pagina e nell'e-mail agli iscritti. Lasciare vuoto per non mostrare alcun messaggio."
+
+msgid "Automatic return is enabled: when the linked problem is solved, or if you link a problem that is already solved, this service goes back to operational and its subscribers are warned."
+msgstr "Il ritorno automatico è attivato: quando il problema collegato è risolto, o se si collega un problema già risolto, questo servizio torna operativo e i suoi iscritti vengono avvisati."
+
+msgid "The daily summary has not run for a day: the people in charge are not informed of new reports. Check that the automatic action \"whistleblowdigest\" is enabled and that the scheduled tasks of GLPI are running."
+msgstr "Il riepilogo giornaliero non viene eseguito da un giorno: le persone responsabili non sono informate delle nuove segnalazioni. Verificare che l'azione automatica «whistleblowdigest» sia attivata e che le attività pianificate di GLPI siano in esecuzione."

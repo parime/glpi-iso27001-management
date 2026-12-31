@@ -229,6 +229,7 @@ class WhistleblowReport extends WhistleblowReportBase
             'filter'     => $filter,
             'list_url'   => self::getSearchURL(),
             'enabled'    => WhistleblowChannel::isEnabled(),
+            'task'       => WhistleblowDigest::taskState(),
             'public_url' => WhistleblowChannel::publicURL(),
         ];
     }

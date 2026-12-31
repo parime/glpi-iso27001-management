@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%d dependency is not named: the person who submitted or printed this plan cannot read it."
+msgid_plural "%d dependencies are not named: the person who submitted or printed this plan cannot read them."
+msgstr[0] "%d dependencia no se nombra: la persona que envió o imprimió este plan no puede leerla."
+msgstr[1] "%d dependencias no se nombran: la persona que envió o imprimió este plan no puede leerlas."
+
+#, php-format
+msgid "%d other dependency that you cannot read."
+msgid_plural "%d other dependencies that you cannot read."
+msgstr[0] "%d otra dependencia que no puede leer."
+msgstr[1] "%d otras dependencias que no puede leer."
+
+msgid "1 is restored first; two items with the same number are restored in parallel."
+msgstr "1 se restablece primero; dos elementos con el mismo número se restablecen en paralelo."
+
+msgid "Add the DPO group"
+msgstr "Añadir el grupo DPD"
+
+msgid "Add the ticked items"
+msgstr "Añadir los elementos marcados"
+
+msgid "Answer each request; a rejection needs a comment so that the author can correct the plan."
+msgstr "Responda a cada solicitud; un rechazo requiere un comentario para que el autor pueda corregir el plan."
+
+msgid "Choose"
+msgstr "Elegir"
+
+msgid "Continuity plan approval decision"
+msgstr "Decisión de aprobación de un plan de continuidad"
+
+msgid "Continuity plan approval requested"
+msgstr "Aprobación de un plan de continuidad solicitada"
+
+msgid "Continuity plan approval"
+msgstr "Aprobación de un plan de continuidad"
+
+msgid "Continuity plan reviews"
+msgstr "Revisiones de los planes de continuidad"
+
+msgid "Continuity plan to approve"
+msgstr "Plan de continuidad por aprobar"
+
+msgid "Continuity plan to review"
+msgstr "Plan de continuidad por revisar"
+
+#, php-format
+msgid "DPO group added to %d notification."
+msgid_plural "DPO group added to %d notifications."
+msgstr[0] "Grupo DPD añadido a %d notificación."
+msgstr[1] "Grupo DPD añadido a %d notificaciones."
+
+msgid "DPO opinion on an impact assessment"
+msgstr "Dictamen del DPD sobre una evaluación de impacto"
+
+msgid "DPO opinion to give"
+msgstr "Dictamen del DPD por emitir"
+
+msgid "Data breach to decide on"
+msgstr "Brecha de datos por decidir"
+
+msgid "Data breach: 72 h deadline close or passed"
+msgstr "Brecha de datos: plazo de 72 h próximo o vencido"
+
+msgid "Data subject request: deadline close or passed"
+msgstr "Solicitud de derechos: plazo próximo o vencido"
+
+msgid "Dependencies to restore, in order"
+msgstr "Dependencias por restablecer, en orden"
+
+msgid "Group handling the record"
+msgstr "Grupo que tramita el expediente"
+
+msgid "Group in charge"
+msgstr "Grupo encargado"
+
+msgid "Items the covered processes depend on, from the network to the applications. Tick those to restore: they are added after the others, and nothing is added without your choice."
+msgstr "Elementos de los que dependen los procesos cubiertos, desde la red hasta las aplicaciones. Marque los que deben restablecerse: se añaden después de los demás y no se añade nada sin su elección."
+
+msgid "Link the covered processes to the plan first: the items they depend on will be proposed here."
+msgstr "Vincule primero los procesos cubiertos al plan: los elementos de los que dependen se propondrán aquí."
+
+msgid "New data breach recorded"
+msgstr "Nueva brecha de datos registrada"
+
+msgid "New data subject request"
+msgstr "Nueva solicitud de derechos"
+
+msgid "No continuity plan is awaiting your approval."
+msgstr "Ningún plan de continuidad espera su aprobación."
+
+msgid "No dependency chosen yet."
+msgstr "Todavía no se ha elegido ninguna dependencia."
+
+msgid "No notification was chosen: nothing has changed."
+msgstr "No se eligió ninguna notificación: nada ha cambiado."
+
+msgid "No other item: everything the map knows about the covered processes is already in the plan."
+msgstr "Ningún otro elemento: todo lo que la cartografía conoce de los procesos cubiertos ya está en el plan."
+
+msgid "Notifications without the DPO group"
+msgstr "Notificaciones sin el grupo DPD"
+
+msgid "Open the IT system map"
+msgstr "Abrir la cartografía del SI"
+
+#, php-format
+msgid "Opinion signed by %1$s on %2$s"
+msgstr "Dictamen firmado por %1$s el %2$s"
+
+msgid "Opinion signed"
+msgstr "Dictamen firmado"
+
+msgid "Owner of the plan"
+msgstr "Responsable del plan"
+
+msgid "Person handling the record"
+msgstr "Persona que tramita el expediente"
+
+msgid "Privacy deadlines"
+msgstr "Plazos de privacidad"
+
+msgid "Proposed by the IT system map"
+msgstr "Propuestas por la cartografía del SI"
+
+#, php-format
+msgid "Recovery order of %s"
+msgstr "Orden de recuperación de %s"
+
+msgid "Reminds the deadlines of data subject requests and data breaches (GDPR)"
+msgstr "Recuerda los plazos de las solicitudes de derechos y de las brechas de datos (RGPD)"
+
+msgid "Reminds the reviews of continuity and recovery plans that are due soon or overdue"
+msgstr "Recuerda las revisiones próximas o atrasadas de los planes de continuidad y de recuperación"
+
+msgid "Remove from the plan"
+msgstr "Quitar del plan"
+
+msgid "Save the order"
+msgstr "Guardar el orden"
+
+msgid "Sign the opinion"
+msgstr "Firmar el dictamen"
+
+msgid "State of the deadline"
+msgstr "Estado del plazo"
+
+msgid "The assessment has changed: the opinion of the DPO must be signed again."
+msgstr "La evaluación ha cambiado: el dictamen del DPD debe firmarse de nuevo."
+
+msgid "The continuity and recovery plans awaiting your approval: read the frozen version, then approve or reject it with a comment."
+msgstr "Los planes de continuidad y de recuperación que esperan su aprobación: lea la versión congelada y apruébela o rechácela con un comentario."
+
+msgid "The recorded opinion of the DPO is not signed yet. Any later change to the assessment removes the signature."
+msgstr "El dictamen registrado del DPD aún no está firmado. Cualquier cambio posterior de la evaluación retira la firma."
+
+msgid "The substitute gives the opinion on the assessments he can already modify, for the absent member of the DPO group."
+msgstr "El sustituto emite el dictamen sobre las evaluaciones que ya puede modificar, por el miembro ausente del grupo DPD."
+
+msgid "These notifications can be sent to the DPO group but do not list it among their recipients. Tick those to complete: the other recipients stay the same, and a disabled notification stays disabled."
+msgstr "Estas notificaciones pueden enviarse al grupo DPD, pero no lo tienen entre sus destinatarios. Marque las que desea completar: los demás destinatarios no cambian y una notificación desactivada sigue desactivada."
+
+msgid "This item no longer exists in GLPI."
+msgstr "Este elemento ya no existe en GLPI."
+
+msgid "Used by"
+msgstr "Utilizado por"
+
+msgid "Without a named person, the record appears in My space for every member of this group who can read it."
+msgstr "Sin una persona designada, el expediente aparece en Mi espacio de cada miembro de este grupo que puede leerlo."
+
+msgid "You do not have the right to read the IT system map: no item can be proposed."
+msgstr "No tiene permiso para leer la cartografía del SI: no se puede proponer ningún elemento."
+
+msgid "Open the continuity plan"
+msgstr "Abrir el plan de continuidad"
+
+msgid "Open the record in GLPI"
+msgstr "Abrir el expediente en GLPI"
+
+msgid "Check that the plan still matches the organisation, then have a new version approved."
+msgstr "Compruebe que el plan sigue correspondiendo a la organización, y haga aprobar después una nueva versión."

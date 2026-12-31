@@ -23,10 +23,13 @@ use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\ContinuityPlanTables;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Continuity\ContinuityPlanRules as Rules;
+use GlpiPlugin\Grcmanager\Services\Delegation\DelegationRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalRules;
 use Html;
+use NotificationEvent;
 use Session;
 use User;
 
@@ -43,6 +46,10 @@ use User;
  * - le contenu est figé pendant l'approbation et après : une modification passe par une nouvelle
  *   version, explicitement préparée. La version approuvée précédente reste en vigueur jusque-là.
  *
+ * Issue #2026 : un approbateur sans droit sur la continuité lit la version figée et répond depuis sa
+ * page (front/continuityplanapproval.php), et son remplaçant déclaré répond pour lui pendant une absence
+ * si ce type de décision est délégable. La demande et la décision peuvent être notifiées par courriel.
+ *
  * Le statut du plan ne change que par ces actions explicites ; aucun droit n'est modifié.
  */
 class ContinuityPlanVersion extends CommonGLPI
@@ -50,6 +57,10 @@ class ContinuityPlanVersion extends CommonGLPI
     public const RIGHTNAME = Installer::CONTINUITY_RIGHT;
 
     public const VERSION_FK = 'plugin_grcmanager_continuityplanversions_id';
+
+    /** Issue #2026 : événements de notification, sur le plan (NotificationTargetContinuityPlan). */
+    public const REQUEST_EVENT = 'continuityplan_approval_request';
+    public const DECISION_EVENT = 'continuityplan_approval_decision';
 
     public static function getTypeName($nb = 0)
     {
@@ -158,7 +169,8 @@ class ContinuityPlanVersion extends CommonGLPI
     /**
      * Réponses des approbateurs d'une version.
      *
-     * @return list<array{users_id: int, name: string, status: string, comment: string, date_answered: string}>
+     * @return list<array{users_id: int, name: string, status: string, comment: string, date_answered: string,
+     *     users_id_substitute: int}>
      */
     public static function getApprovers(int $versionId): array
     {
@@ -178,6 +190,7 @@ class ContinuityPlanVersion extends CommonGLPI
                 'status'        => (string) $row['status'],
                 'comment'       => (string) $row['comment'],
                 'date_answered' => (string) ($row['date_answered'] ?? ''),
+                'users_id_substitute' => (int) $row['users_id_substitute'],
             ];
         }
 
@@ -187,17 +200,118 @@ class ContinuityPlanVersion extends CommonGLPI
     /** La version en attente du plan attend-elle la réponse de cette personne ? */
     public static function awaitsUser(int $planId, int $usersId): bool
     {
-        $pending = self::pending($planId);
-        if ($pending === null || $usersId <= 0) {
-            return false;
+        return in_array($planId, array_map('intval', array_column(
+            self::pendingForUser($usersId),
+            ContinuityPlan::FK
+        )), true);
+    }
+
+    /** Page de l'approbateur (issue #2026), ouverte aussi sans droit sur la continuité. */
+    public static function getPageURL(bool $absolute = false): string
+    {
+        global $CFG_GLPI;
+
+        $base = $absolute ? rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/') : $CFG_GLPI['root_doc'];
+
+        return $base . '/plugins/grcmanager/front/continuityplanapproval.php';
+    }
+
+    /**
+     * Issue #2026 : versions qui attendent la réponse de cette personne (plans à la corbeille exclus),
+     * avec le nom du plan.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function pendingForUser(int $usersId): array
+    {
+        global $DB;
+
+        if ($usersId <= 0) {
+            return [];
         }
-        foreach (self::getApprovers((int) $pending['id']) as $approver) {
-            if ($approver['users_id'] === $usersId && $approver['status'] === PolicyApprovalRules::ANSWER_PENDING) {
-                return true;
+        $versions = [];
+        foreach (
+            $DB->request([
+                'SELECT'     => ['versions.*', 'plans.name'],
+                'FROM'       => ContinuityPlanTables::VERSIONS . ' AS versions',
+                'INNER JOIN' => [
+                    ContinuityPlanTables::APPROVERS . ' AS approvers' => [
+                        'FKEY' => ['approvers' => self::VERSION_FK, 'versions' => 'id'],
+                    ],
+                    ContinuityPlanTables::PLANS . ' AS plans' => [
+                        'FKEY' => ['plans' => 'id', 'versions' => ContinuityPlan::FK],
+                    ],
+                ],
+                'WHERE'      => [
+                    'versions.status'    => PolicyApprovalRules::VERSION_PENDING,
+                    'approvers.users_id' => $usersId,
+                    'approvers.status'   => PolicyApprovalRules::ANSWER_PENDING,
+                    'plans.is_deleted'   => 0,
+                ],
+                'ORDER'      => 'versions.id DESC',
+            ]) as $row
+        ) {
+            $versions[] = $row;
+        }
+
+        return $versions;
+    }
+
+    /**
+     * Issue #2026 : versions qui attendent un approbateur absent que $substituteId remplace, sauf celles
+     * qu'il approuve lui-même. Chaque ligne porte le titulaire (comme PolicyVersion::pendingOnBehalf()).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function pendingOnBehalf(int $substituteId): array
+    {
+        $versions = [];
+        $holders = Delegation::holdersFor($substituteId, DelegationRules::TYPE_CONTINUITY_APPROVAL);
+        foreach ($holders as $holderId => $period) {
+            foreach (self::pendingForUser($holderId) as $row) {
+                if (self::canAnswerOnBehalf((int) $row['id'], $holderId, $substituteId)) {
+                    $versions[] = $row + [
+                        'on_behalf_of'   => $holderId,
+                        'on_behalf_name' => getUserName($holderId),
+                        'absent_until'   => (string) Html::convDateTime($period['end']),
+                    ];
+                }
             }
         }
 
-        return false;
+        return $versions;
+    }
+
+    /** Délégation en cours, titulaire en attente, et remplaçant hors des approbateurs de la version. */
+    public static function canAnswerOnBehalf(int $versionId, int $holderId, int $substituteId): bool
+    {
+        if (!Delegation::isSubstituteOf($substituteId, $holderId, DelegationRules::TYPE_CONTINUITY_APPROVAL)) {
+            return false;
+        }
+        $approvers = self::getApprovers($versionId);
+        $pending = array_filter(
+            $approvers,
+            static fn (array $approver): bool => $approver['status'] === PolicyApprovalRules::ANSWER_PENDING
+        );
+
+        return DelegationRules::canAnswerApproval(
+            $substituteId,
+            $holderId,
+            array_column($approvers, 'users_id'),
+            array_column($pending, 'users_id')
+        );
+    }
+
+    /**
+     * Issue #2026 : la personne attend-elle devant cette version, pour elle-même ou pour un absent ?
+     * C'est ce qui ouvre la version figée à un approbateur sans droit sur la continuité, le temps de
+     * répondre.
+     */
+    public static function awaitsAnswerFrom(int $versionId, int $usersId): bool
+    {
+        $rows = array_merge(self::pendingForUser($usersId), self::pendingOnBehalf($usersId));
+
+        return in_array($versionId, array_map('intval', array_column($rows, 'id')), true);
     }
 
     /**
@@ -302,22 +416,50 @@ class ContinuityPlanVersion extends CommonGLPI
         AuditLog::record('approval_request', ContinuityPlan::class, $planId, 0, 'success', [
             'version' => $version, 'approvers' => count($users),
         ]);
+        NotificationEvent::raiseEvent(self::REQUEST_EVENT, $plan, ['version_id' => $versionId]);
 
         return $versionId;
     }
 
     /**
-     * Réponse d'un approbateur de la version en attente. Un refus exige un commentaire.
+     * Réponse d'un approbateur de la version en attente. Un refus exige un commentaire. Issue #2026 :
+     * $substituteId répond pour le compte de $usersId, absent. Une seule réponse à la fois est traitée.
      */
-    public static function answer(int $versionId, int $usersId, bool $approve, string $comment): bool
-    {
+    public static function answer(
+        int $versionId,
+        int $usersId,
+        bool $approve,
+        string $comment,
+        int $substituteId = 0
+    ): bool {
+        return SourceLock::run(
+            ContinuityPlanTables::VERSIONS,
+            $versionId,
+            static fn (array $row): bool => self::answerLocked($row, $usersId, $approve, $comment, $substituteId)
+        ) ?? false;
+    }
+
+    /**
+     * @param array<string, mixed> $row version relue sous verrou
+     */
+    private static function answerLocked(
+        array $row,
+        int $usersId,
+        bool $approve,
+        string $comment,
+        int $substituteId
+    ): bool {
         global $DB;
 
+        $versionId = (int) $row['id'];
+
         $comment = trim($comment);
-        $row = $DB->request(['FROM' => ContinuityPlanTables::VERSIONS, 'WHERE' => ['id' => $versionId]])->current();
+        $plan = new ContinuityPlan();
         if (
-            !is_array($row) || (!$approve && $comment === '')
+            (!$approve && $comment === '')
             || $row['status'] !== PolicyApprovalRules::VERSION_PENDING
+            || !$plan->getFromDB((int) $row[ContinuityPlan::FK]) || !empty($plan->fields['is_deleted'])
+            || ($substituteId > 0 && !self::canAnswerOnBehalf($versionId, $usersId, $substituteId))
         ) {
             return false;
         }
@@ -326,6 +468,7 @@ class ContinuityPlanVersion extends CommonGLPI
             'status'        => $approve ? PolicyApprovalRules::ANSWER_APPROVED : PolicyApprovalRules::ANSWER_REJECTED,
             'comment'       => $comment,
             'date_answered' => $now,
+            'users_id_substitute' => max(0, $substituteId),
         ], [
             self::VERSION_FK => $versionId,
             'users_id'       => $usersId,
@@ -334,11 +477,27 @@ class ContinuityPlanVersion extends CommonGLPI
         if ($DB->affectedRows() === 0) {
             return false;
         }
-        $planId = (int) $row[ContinuityPlan::FK];
+        $planId = (int) $plan->getID();
         AuditLog::record('approval_decision', ContinuityPlan::class, $planId, 0, 'success', [
             'version' => (string) $row['version'],
             'answer'  => $approve ? PolicyApprovalRules::ANSWER_APPROVED : PolicyApprovalRules::ANSWER_REJECTED,
         ]);
+        if ($substituteId > 0) {
+            Delegation::record(
+                DelegationRules::TYPE_CONTINUITY_APPROVAL,
+                ContinuityPlan::class,
+                $planId,
+                (int) $plan->fields['entities_id'],
+                sprintf(
+                    __('%1$s, version %2$s', 'grcmanager'),
+                    (string) $plan->fields['name'],
+                    (string) $row['version']
+                ),
+                $approve ? PolicyApprovalRules::ANSWER_APPROVED : PolicyApprovalRules::ANSWER_REJECTED,
+                $usersId,
+                $substituteId
+            );
+        }
         $status = PolicyApprovalRules::versionStatus(
             array_column(self::getApprovers($versionId), 'status'),
             (int) $row['quorum']
@@ -351,23 +510,21 @@ class ContinuityPlanVersion extends CommonGLPI
             ['status' => $status, 'date_answered' => $now],
             ['id' => $versionId]
         );
-        $plan = new ContinuityPlan();
-        if ($plan->getFromDB($planId)) {
-            if ($status === PolicyApprovalRules::VERSION_APPROVED) {
-                $today = substr($now, 0, 10);
-                $months = Rules::effectiveReviewMonths(
-                    (int) $plan->fields['review_months'],
-                    ContinuityPlan::settings()['review_months']
-                );
-                $plan->workflowUpdate([
-                    'status'           => Rules::STATUS_APPROVED,
-                    'date_approved'    => $today,
-                    'next_review_date' => Rules::nextReviewDate($today, $months),
-                ]);
-            } else {
-                $plan->workflowUpdate(['status' => Rules::STATUS_DRAFT]);
-            }
+        if ($status === PolicyApprovalRules::VERSION_APPROVED) {
+            $today = substr($now, 0, 10);
+            $months = Rules::effectiveReviewMonths(
+                (int) $plan->fields['review_months'],
+                ContinuityPlan::settings()['review_months']
+            );
+            $plan->workflowUpdate([
+                'status'           => Rules::STATUS_APPROVED,
+                'date_approved'    => $today,
+                'next_review_date' => Rules::nextReviewDate($today, $months),
+            ]);
+        } else {
+            $plan->workflowUpdate(['status' => Rules::STATUS_DRAFT]);
         }
+        NotificationEvent::raiseEvent(self::DECISION_EVENT, $plan, ['version_id' => $versionId]);
 
         return true;
     }
@@ -384,7 +541,11 @@ class ContinuityPlanVersion extends CommonGLPI
         $DB->update(ContinuityPlanTables::VERSIONS, [
             'status'        => PolicyApprovalRules::VERSION_WITHDRAWN,
             'date_answered' => date('Y-m-d H:i:s'),
-        ], ['id' => (int) $pending['id']]);
+        ], ['id' => (int) $pending['id'], 'status' => PolicyApprovalRules::VERSION_PENDING]);
+        if ($DB->affectedRows() === 0) {
+            // Un approbateur vient de répondre : sa décision reste.
+            return false;
+        }
         $plan->workflowUpdate(['status' => Rules::STATUS_DRAFT]);
         AuditLog::record('approval_withdraw', ContinuityPlan::class, (int) $plan->getID(), 0, 'success', [
             'version' => (string) $pending['version'],
@@ -456,7 +617,11 @@ class ContinuityPlanVersion extends CommonGLPI
                 'comment'      => (string) $row['comment'],
                 'fingerprint'  => (string) $row['fingerprint'],
                 'pdf_url'      => ContinuityPlan::getExportURL($planId, (int) $row['id']),
-                'approvers'    => array_map(static fn (array $approver): array => $approver + [
+                'approvers'    => array_map(static fn (array $approver): array => [
+                    'name' => $approver['users_id_substitute'] > 0
+                        ? Delegation::onBehalfLabel($approver['users_id_substitute'], $approver['users_id'])
+                        : $approver['name'],
+                ] + $approver + [
                     'status_label'  => $answers[$approver['status']] ?? $approver['status'],
                     'answered_text' => $approver['date_answered'] === ''
                         ? '' : Html::convDateTime($approver['date_answered']),

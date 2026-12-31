@@ -70,7 +70,7 @@ use GlpiPlugin\Grcmanager\Compat\Http;
  *   429 avec Retry-After en secondes) : https://learn.microsoft.com/en-us/defender-endpoint/api/common-errors
  *
  * @phpstan-type HttpResult array{status: int, body: string, retry_after: int, error?: string}
- * @phpstan-type Transport Closure(string, string, array<string, string>, ?string): HttpResult
+ * @phpstan-type Transport Closure(string, string, array<string, string>, ?string, int=): HttpResult
  */
 final class EntraGraphClient implements MfaDirectoryReader
 {
@@ -195,6 +195,9 @@ final class EntraGraphClient implements MfaDirectoryReader
 
     public const TIMEOUT = 20;
 
+    /** Issue #2021 : délai du téléchargement d'un fichier (secondes). */
+    public const DOWNLOAD_TIMEOUT = 120;
+
     private const GUID = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i';
 
     /** @var Transport */
@@ -236,10 +239,11 @@ final class EntraGraphClient implements MfaDirectoryReader
             string $method,
             string $url,
             array $headers,
-            ?string $body
+            ?string $body,
+            int $timeout = self::TIMEOUT
         ): array {
             $error = null;
-            $response = Http::send($method, $url, $headers, $error, self::TIMEOUT, $body);
+            $response = Http::send($method, $url, $headers, $error, $timeout, $body);
 
             return $response + ['error' => (string) $error];
         };
@@ -352,7 +356,37 @@ final class EntraGraphClient implements MfaDirectoryReader
      */
     public function fetchCollection(string $url, int $maxPages = self::MAX_PAGES, array $headers = []): array
     {
-        $out = ['items' => [], 'pages' => 0, 'complete' => false, 'error' => ''];
+        $items = [];
+        $read = $this->eachPage($url, static function (array $page) use (&$items): void {
+            foreach ($page as $item) {
+                $items[] = $item;
+            }
+        }, $maxPages, $headers);
+
+        unset($read['refused_link']);
+
+        return ['items' => $items] + $read;
+    }
+
+    /**
+     * Issue #2021 : comme fetchCollection(), page par page, sans garder tous les éléments en mémoire (dossier
+     * de plusieurs milliers de fichiers). Les pages se suivent jusqu'à l'absence de @odata.nextLink (« To read
+     * all results, you must continue to call Microsoft Graph with the @odata.nextLink property […] until the
+     * @odata.nextLink property is no longer returned », https://learn.microsoft.com/en-us/graph/paging) ;
+     * complete = false si la limite de pages est atteinte avant ; refused_link = true si la page suivante,
+     * annoncée hors de la ressource interrogée, n'a pas été lue.
+     *
+     * @param Closure(list<array<string, mixed>>): void $onPage
+     * @param array<string, string> $headers
+     * @return array{pages: int, complete: bool, error: string, refused_link: bool}
+     */
+    public function eachPage(
+        string $url,
+        Closure $onPage,
+        int $maxPages = self::MAX_PAGES,
+        array $headers = []
+    ): array {
+        $out = ['pages' => 0, 'complete' => false, 'error' => '', 'refused_link' => false];
         $ready = $this->ready($url);
         if ($ready !== '') {
             return ['error' => $ready] + $out;
@@ -371,18 +405,38 @@ final class EntraGraphClient implements MfaDirectoryReader
                 return ['error' => self::ERROR_INVALID] + $out;
             }
             $out['pages']++;
-            foreach ($page['value'] as $item) {
-                if (is_array($item)) {
-                    $out['items'][] = $item;
-                }
-            }
+            $onPage(array_values(array_filter($page['value'], 'is_array')));
             $link = $page['@odata.nextLink'] ?? null;
             // Page suivante : seulement sur la ressource interrogée, jamais vers un autre hôte.
             $next = is_string($link) && str_starts_with($link, $this->base) ? $link : null;
+            $out['refused_link'] = $next === null && is_string($link) && $link !== '';
         }
         $out['complete'] = true;
 
         return $out;
+    }
+
+    /**
+     * Issue #2021 : contenu d'un fichier par son adresse de téléchargement pré-authentifiée
+     * (@microsoft.graph.downloadUrl, lue juste avant). Le jeton n'y est jamais envoyé : « You don't need to
+     * include an Authorization header when you access the download URL »
+     * (https://learn.microsoft.com/en-us/graph/api/driveitem-get-content?view=graph-rest-1.0).
+     *
+     * @return array{content: string, error: string}
+     */
+    public function download(string $url, int $maxBytes): array
+    {
+        if (!str_starts_with($url, 'https://')) {
+            return ['content' => '', 'error' => self::ERROR_INVALID];
+        }
+        $this->requests++;
+        $result = ($this->transport)('GET', $url, [], null, self::DOWNLOAD_TIMEOUT);
+        $error = self::errorOf($result['status']);
+        if ($error === '' && strlen($result['body']) > $maxBytes) {
+            $error = self::ERROR_TOO_LARGE;
+        }
+
+        return ['content' => $error === '' ? $result['body'] : '', 'error' => $error];
     }
 
     /**

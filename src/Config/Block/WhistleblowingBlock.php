@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Install\Installer;
+use GlpiPlugin\Grcmanager\Services\Whistleblowing\WhistleblowDigest;
 use GlpiPlugin\Grcmanager\WhistleblowChannel;
 use Session;
 
@@ -63,6 +64,7 @@ final class WhistleblowingBlock extends ConfigBlock
                 'public_url' => WhistleblowChannel::publicURL(),
                 'entities'   => WhistleblowChannel::entityChoices(),
                 'max_intro'  => WhistleblowChannel::MAX_INTRO,
+                'task'       => WhistleblowDigest::taskState(),
                 'can_enable' => (bool) Session::haveRight('config', UPDATE),
             ],
         ];

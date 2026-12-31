@@ -1019,8 +1019,8 @@ class EvidencePack extends CommonGLPI
                 \GlpiPlugin\Grcmanager\Config\Block\EvidencePackBlock::ANCHOR
             ),
             'packs'        => self::history(),
-            // Issue #2013 : génération planifiée (null sans accès à son périmètre).
-            'schedule'     => EvidencePackRun::status(),
+            // Issues #2013 et #2021 : générations planifiées des périmètres accessibles.
+            'schedules'    => EvidencePackRun::statuses(),
             'schedule_link' => \GlpiPlugin\Grcmanager\Config\SettingsLink::data(
                 \GlpiPlugin\Grcmanager\Config\Block\EvidencePackScheduleBlock::ANCHOR
             ),

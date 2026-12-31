@@ -79,6 +79,21 @@ final class ServiceStatusRulesTest extends TestCase
         );
     }
 
+    public function testLinkingASolvedProblemReturnsOnlyAServiceAlreadyDisrupted(): void
+    {
+        $solved = Rules::PROBLEM_SOLVED;
+        $outage = Rules::OUTAGE;
+        $this->assertTrue(Rules::autoBackOnLink(true, $outage, $outage, 0, 7, $solved));
+        $this->assertTrue(Rules::autoBackOnLink(true, $outage, $outage, 6, 7, Rules::PROBLEM_CLOSED), 'Remplacé.');
+        $this->assertFalse(Rules::autoBackOnLink(false, $outage, $outage, 0, 7, $solved), 'Réglage désactivé.');
+        $this->assertFalse(Rules::autoBackOnLink(true, $outage, $outage, 7, 7, $solved), 'Déjà lié.');
+        $this->assertFalse(Rules::autoBackOnLink(true, $outage, $outage, 7, 0, $solved), 'Lien retiré.');
+        $this->assertFalse(Rules::autoBackOnLink(true, $outage, $outage, 0, 7, 2), 'Problème en cours.');
+        $this->assertFalse(Rules::autoBackOnLink(true, '', $outage, 0, 7, $solved), 'Panne déclarée à l\'instant.');
+        $this->assertFalse(Rules::autoBackOnLink(true, $outage, Rules::DEGRADED, 0, 7, $solved), 'État choisi.');
+        $this->assertFalse(Rules::autoBackOnLink(true, Rules::OPERATIONAL, Rules::OPERATIONAL, 0, 7, $solved));
+    }
+
     public function testMonitorsOnlySuggestAState(): void
     {
         $this->assertNull(Rules::suggestFromMonitors([]));

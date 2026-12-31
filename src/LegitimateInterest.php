@@ -355,10 +355,18 @@ class LegitimateInterest extends LegitimateInterestBase
      */
     public static function awaitsOpinionOf(?array $assessment, int $usersId): bool
     {
-        return $assessment !== null && $usersId > 0
-            && $assessment['status'] === Rules::STATUS_DRAFT
-            && (int) $assessment['users_id_dpo'] === $usersId
-            && trim((string) $assessment['dpo_opinion']) === '';
+        if (
+            $assessment === null || $usersId <= 0 || $assessment['status'] !== Rules::STATUS_DRAFT
+            || trim((string) $assessment['dpo_opinion']) !== ''
+        ) {
+            return false;
+        }
+        $namedId = (int) $assessment['users_id_dpo'];
+
+        // Issue #2026 : sans personne nommée, le groupe DPO, une fois le reste de l'analyse rempli.
+        return $namedId > 0
+            ? $namedId === $usersId
+            : IsmsRoles::isMember(IsmsRoles::ROLE_DPO, $usersId) && Rules::missingForApproval($assessment) === [];
     }
 
     /**

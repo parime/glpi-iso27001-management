@@ -23,3 +23,6 @@ without ever changing anything there, to show them next to your applications.
    KEV and EPSS signals. On controls A.8.28 and A.8.30 of the SoA, the **Software composition
    analysis (Dependency-Track)** frame sums up the applications analysed, the open critical or high
    findings, those not analysed yet and the blocking policy violations.
+7. To follow this number over time, create a risk indicator (KRI) with the source **Open critical or
+   high findings of the applications (Dependency-Track)**, or add the card of the same name to a
+   dashboard. Only the applications linked to a project already read are counted.

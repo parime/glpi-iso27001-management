@@ -1,0 +1,30 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "The linked problem is already solved: the service is back to operational."
+msgstr "Powiązany problem jest już rozwiązany: usługa znów działa."
+
+msgid "Service state changed"
+msgstr "Zmieniono stan usługi"
+
+msgid "Open critical or high findings of the applications (Dependency-Track)"
+msgstr "Otwarte krytyczne lub wysokie ustalenia dotyczące aplikacji (Dependency-Track)"
+
+msgid "Service restored"
+msgstr "Usługa przywrócona"
+
+msgid "Disabled by default: the page then only proposes it. When enabled, solving or closing the GLPI problem linked to a service turns it green at once, shows the message below and warns its subscribers. Linking a problem that is already solved does the same. The history shows it as automatic."
+msgstr "Domyślnie wyłączone: strona tylko to proponuje. Po włączeniu rozwiązanie lub zamknięcie problemu GLPI powiązanego z usługą natychmiast zmienia jej stan na zielony, wyświetla poniższy komunikat i powiadamia subskrybentów. Powiązanie już rozwiązanego problemu działa tak samo. Historia oznacza to jako automatyczne."
+
+msgid "Message when a service is back to operational"
+msgstr "Komunikat, gdy usługa znów działa"
+
+msgid "Replaces the message of the outage, on the page and in the e-mail to the subscribers. Leave it empty for no message."
+msgstr "Zastępuje komunikat o awarii na stronie i w wiadomości e-mail do subskrybentów. Pozostaw puste, aby nie wyświetlać komunikatu."
+
+msgid "Automatic return is enabled: when the linked problem is solved, or if you link a problem that is already solved, this service goes back to operational and its subscribers are warned."
+msgstr "Automatyczny powrót jest włączony: gdy powiązany problem zostanie rozwiązany lub gdy powiążesz już rozwiązany problem, usługa wraca do działania, a jej subskrybenci są powiadamiani."
+
+msgid "The daily summary has not run for a day: the people in charge are not informed of new reports. Check that the automatic action \"whistleblowdigest\" is enabled and that the scheduled tasks of GLPI are running."
+msgstr "Codzienne podsumowanie nie zostało uruchomione od doby: osoby odpowiedzialne nie są informowane o nowych zgłoszeniach. Sprawdź, czy automatyczna akcja „whistleblowdigest” jest włączona i czy zaplanowane zadania GLPI działają."

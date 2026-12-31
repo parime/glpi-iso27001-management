@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use GlpiPlugin\Grcmanager\Traits\LinkedProcessingActivitiesTrait;
 use Html;
 use Log;
+use NotificationEvent;
 use PluginGrcmanagerSecurityIncident;
 use Session;
 
@@ -51,6 +52,10 @@ class DataBreach extends DataBreachBase
     use LinkedProcessingActivitiesTrait;
 
     public const RIGHTNAME = ProcessingActivity::RIGHTNAME;
+
+    /** Issue #2026 : événements de notification (nouvelle fiche, échéance proche ou dépassée). */
+    public const NEW_EVENT = 'databreach_new';
+    public const DEADLINE_EVENT = 'databreach_deadline';
 
     public const INCIDENT_FK = 'plugin_grcmanager_securityincidents_id';
 
@@ -245,6 +250,10 @@ class DataBreach extends DataBreachBase
      */
     private function normalizeInput(array $input)
     {
+        unset($input['reminder_key']);
+        if (array_key_exists('groups_id', $input)) {
+            $input['groups_id'] = max(0, (int) $input['groups_id']);
+        }
         $enums = [
             'risk_level'         => Rules::normalizeRiskLevel(...),
             'authority_decision' => Rules::normalizeAuthorityDecision(...),
@@ -346,6 +355,7 @@ class DataBreach extends DataBreachBase
         parent::post_addItem();
         $this->syncActivitiesFromInput();
         AuditLog::record('create', self::class, (int) $this->getID(), (int) ($this->fields[self::INCIDENT_FK] ?? 0));
+        NotificationEvent::raiseEvent(self::NEW_EVENT, $this);
     }
 
     public function post_updateItem($history = true)
@@ -563,6 +573,10 @@ class DataBreach extends DataBreachBase
     public function showForm($ID, array $options = []): bool
     {
         $this->initForm($ID, $options);
+        if ($this->isNewItem() && (int) ($this->fields['groups_id'] ?? 0) === 0) {
+            // Issue #2026 : proposé, la personne peut le changer avant d'enregistrer.
+            $this->fields['groups_id'] = IsmsRoles::groupId(IsmsRoles::ROLE_DPO);
+        }
         $activityIds = $this->isNewItem() ? [] : self::getActivityIds((int) $ID);
         // Création depuis un incident : proposition préremplie, à relire avant d'enregistrer.
         $fromIncident = $this->isNewItem() ? (int) ($options[self::INCIDENT_FK] ?? 0) : 0;
@@ -762,6 +776,10 @@ class DataBreach extends DataBreachBase
         $tab[] = [
             'id' => 11, 'table' => $table, 'field' => 'records_count',
             'name' => __('Records concerned (approx.)', 'grcmanager'), 'datatype' => 'number',
+        ];
+        $tab[] = [
+            'id' => 12, 'table' => 'glpi_groups', 'field' => 'completename', 'linkfield' => 'groups_id',
+            'name' => __('Group in charge', 'grcmanager'), 'datatype' => 'dropdown',
         ];
         $tab[] = [
             'id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),

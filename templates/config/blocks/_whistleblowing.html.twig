@@ -44,6 +44,9 @@
     <div class="alert alert-info" id="grc-whistleblowing-right">
       <i class="ti ti-lock me-1"></i>{{ __('No profile can read the reports by default, not even Super-Admin. Give the right "Alert channel reports" only to the people in charge of handling them (Administration > Profiles > GRC Manager tab); they are informed once a day, by an internal email that gives only the number of new reports and a link to the list.', 'grcmanager') }}
     </div>
+    {% if wb.enabled and wb.task.stopped %}
+      {{ include('@grcmanager/_whistleblow_task_stopped.html.twig', {task: wb.task}, with_context: false) }}
+    {% endif %}
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <div class="form-check form-switch mb-3">

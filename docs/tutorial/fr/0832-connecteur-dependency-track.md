@@ -25,3 +25,6 @@ sans jamais rien y modifier, pour les montrer à côté de vos applications.
    **Analyse de la composition logicielle (Dependency-Track)** résume les applications analysées,
    les constats critiques ou élevés ouverts, ceux qui ne sont pas encore analysés et les violations
    bloquantes des règles.
+7. Pour suivre ce nombre dans le temps, créez un indicateur de risque (KRI) avec la source
+   **Constats critiques ou élevés ouverts des applications (Dependency-Track)**, ou ajoutez la carte
+   du même nom à un tableau de bord. Seules les applications rattachées à un projet déjà lu comptent.

@@ -754,8 +754,11 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\ComplianceEvent::class,
             \GlpiPlugin\Grcmanager\ComplianceObligation::class,
             \GlpiPlugin\Grcmanager\ContextItem::class,
+            \GlpiPlugin\Grcmanager\ContinuityPlan::class,
             \GlpiPlugin\Grcmanager\Control::class,
             \GlpiPlugin\Grcmanager\CrisisAlert::class,
+            \GlpiPlugin\Grcmanager\DataBreach::class,
+            \GlpiPlugin\Grcmanager\DataSubjectRequest::class,
             \GlpiPlugin\Grcmanager\DoraTlpt::class,
             \GlpiPlugin\Grcmanager\Evidence::class,
             \GlpiPlugin\Grcmanager\EvidencePackRun::class,
@@ -782,6 +785,8 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\VulnerabilityDigest::class,
             \GlpiPlugin\Grcmanager\Waiver::class,
             \GlpiPlugin\Grcmanager\WhistleblowReport::class,
+            // Issue #2017 : rapports de tests de sécurité non lus dans un dossier surveillé.
+            \GlpiPlugin\Grcmanager\ScanFolder::class,
         ] as $notifiedItemtype
     ) {
         Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);

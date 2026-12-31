@@ -22,5 +22,10 @@ page d'accueil de l'interface simplifiée.
    son message, utile à la revue de l'incident.
 6. Pour ne plus avoir à cliquer, cochez dans le même bloc de réglages **Repasser un service en
    opérationnel quand son Problème lié est résolu** (désactivé par défaut). Dès que le technicien
-   résout ou clôt le Problème GLPI, le service repasse au vert, son message est vidé et ses abonnés
-   reçoivent le courriel habituel. L'historique marque ce changement d'un badge **Automatique**.
+   résout ou clôt le Problème GLPI, le service repasse au vert et ses abonnés reçoivent le courriel
+   habituel. Lier un Problème déjà résolu à un service en panne a le même effet. L'historique marque
+   ce changement d'un badge **Automatique**.
+7. Le champ **Message quand un service est rétabli** contient « Service rétabli » : modifiez-le, ou
+   videz-le pour n'afficher aucun message. Il remplace le message de la panne au retour au vert.
+8. Chaque changement d'état, fait à la main ou automatique, est aussi inscrit au **journal d'audit de
+   sécurité** (action **État d'un service modifié**), avec l'état avant et après.

@@ -20,6 +20,7 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\BadRequestHttpException;
 use GlpiPlugin\Grcmanager\BusinessProcess;
 use GlpiPlugin\Grcmanager\Menu;
+use GlpiPlugin\Grcmanager\Services\Continuity\ServiceStatusRules as Rules;
 use GlpiPlugin\Grcmanager\ServiceStatus;
 
 // Issue #862 : état des services (Assistance > Crise et continuité, onglet « État des services »).
@@ -43,9 +44,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         throw new BadRequestHttpException();
     }
+    $state = ServiceStatus::currentStates([$processId])[$processId]['status'] ?? '';
+    $returned = $done && isset($_POST['update_status']) && $state === Rules::OPERATIONAL
+        && Rules::isDisrupted(Rules::normalizeStatus($_POST['status'] ?? ''));
+    $saved = $returned
+        ? __('The linked problem is already solved: the service is back to operational.', 'grcmanager')
+        : __('State of the service saved.', 'grcmanager');
     Session::addMessageAfterRedirect(
         htmlescape($done
-            ? __('State of the service saved.', 'grcmanager')
+            ? $saved
             : __(
                 'The state of this service cannot be changed: check that the service status is enabled and '
                     . 'that the service is shown.',

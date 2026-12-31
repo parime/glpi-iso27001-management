@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2017 : rapports de scanners rattachés à un test d'intrusion. Reçoit « lines » (ScanFolder::reportsOf()). #}
+{% for line in lines %}
+   <div class="mb-1"><a class="text-decoration-underline" href="{{ line.url }}">{{ line.label }}</a>
+      <span class="text-muted small ms-1">{{ _n('%d finding', '%d findings', line.findings, 'grcmanager')|format(line.findings) }}</span></div>
+{% endfor %}

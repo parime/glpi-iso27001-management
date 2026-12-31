@@ -38,6 +38,8 @@ use Migration;
  * Issue #2012 : historique de tous les contre-tests (table à part, le constat garde le dernier), faux
  * positif motivé, dérogation qui porte l'acceptation du risque et non-conformité ouverte sur clic.
  *
+ * Issue #2017 : test d'intrusion du calendrier de conformité auquel un rapport est rattaché.
+ *
  * Tables créées si absentes (rejouable), supprimées à la désinstallation. Aucune autre table n'est
  * modifiée.
  */
@@ -50,6 +52,9 @@ final class ScannerImportTables implements FeatureTables
     public const RETESTS = 'glpi_plugin_grcmanager_scannerfindingretests';
 
     public const FK = 'plugin_grcmanager_scannerimports_id';
+
+    /** Test d'intrusion du calendrier de conformité (ComplianceEvent), issue #2017. */
+    public const EVENT_FK = 'plugin_grcmanager_complianceevents_id';
 
     public const FINDING_FK = 'plugin_grcmanager_scannerfindings_id';
 
@@ -80,10 +85,12 @@ final class ScannerImportTables implements FeatureTables
                 `file_sha256` char(64) NOT NULL DEFAULT '',
                 `users_id` int {$keySign} NOT NULL DEFAULT 0,
                 `date_import` timestamp NULL DEFAULT NULL,
+                `" . self::EVENT_FK . "` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Test d intrusion rattache',
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `report` (`entities_id`, `scanner`, `report_uuid`),
                 KEY `scan_start` (`scan_start`),
-                KEY `users_id` (`users_id`)
+                KEY `users_id` (`users_id`),
+                KEY `" . self::EVENT_FK . "` (`" . self::EVENT_FK . "`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
 
@@ -175,6 +182,15 @@ final class ScannerImportTables implements FeatureTables
                 'after' => 'severity',
             ]);
             $migration->migrationOneTable(self::FINDINGS);
+        }
+        if ($DB->tableExists(self::IMPORTS) && !$DB->fieldExists(self::IMPORTS, self::EVENT_FK)) {
+            $keySign = \DBConnection::getDefaultPrimaryKeySignOption();
+            $migration->addField(self::IMPORTS, self::EVENT_FK, "int {$keySign} NOT NULL DEFAULT 0", [
+                'after'   => 'date_import',
+                'comment' => 'Test d intrusion rattache',
+            ]);
+            $migration->addKey(self::IMPORTS, self::EVENT_FK);
+            $migration->migrationOneTable(self::IMPORTS);
         }
         self::migrateRetest($migration);
         self::migrateDecisions($migration);

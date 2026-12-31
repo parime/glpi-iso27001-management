@@ -44,6 +44,10 @@
       </div>
    </div>
 
+   {% if enabled and task.stopped %}
+      {{ include('@grcmanager/_whistleblow_task_stopped.html.twig', {task: task}, with_context: false) }}
+   {% endif %}
+
    {% if rows is empty %}
       <div class="alert alert-success" id="grc-wb-empty"><i class="ti ti-circle-check me-1"></i>{{ __('No report in this list.', 'grcmanager') }}</div>
    {% else %}

@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A test that you cannot view is already set: it is kept if you choose none."
+msgstr "È già impostato un test che non può consultare: viene mantenuto se non ne sceglie nessuno."
+
+msgid "Add a watched folder"
+msgstr "Aggiungi una cartella sorvegliata"
+
+msgid "After reading"
+msgstr "Dopo la lettura"
+
+#, php-format
+msgid "Allowed: %s and their sub-folders. The folder must already exist."
+msgstr "Consentito: %s e le loro sottocartelle. La cartella deve già esistere."
+
+msgid "Being read"
+msgstr "Lettura in corso"
+
+msgid "Each problem is reported once. The other reports of the folder are read normally, and no file is deleted."
+msgstr "Ogni problema viene segnalato una sola volta. Gli altri report della cartella vengono letti normalmente e nessun file viene eliminato."
+
+msgid "Entity of the findings"
+msgstr "Entità dei rilievi"
+
+msgid "Events of the \"Penetration test\" type of the compliance calendar. Every report of the folder is attached to it."
+msgstr "Eventi di tipo \"Penetration test\" del calendario di conformità. Ogni report della cartella viene collegato a questo evento."
+
+msgid "File moved"
+msgstr "File spostato"
+
+msgid "File refused"
+msgstr "File rifiutato"
+
+msgid "Folder no longer watched. Its files and the findings already imported are kept."
+msgstr "La cartella non è più sorvegliata. I suoi file e i rilievi già importati vengono conservati."
+
+msgid "Folder on the server"
+msgstr "Cartella sul server"
+
+msgid "GLPI could not save the findings: see the GLPI log, then drop the file again."
+msgstr "GLPI non ha potuto salvare i rilievi: consulti il registro di GLPI, poi depositi di nuovo il file."
+
+msgid "GLPI may not open this file: check its access rights, then drop it again."
+msgstr "GLPI non può aprire questo file: verifichi i diritti di accesso, poi lo depositi di nuovo."
+
+msgid "GLPI may not read this folder: give read access to the account that runs the automatic actions."
+msgstr "GLPI non può leggere questa cartella: dia il diritto di lettura all'account che esegue le azioni automatiche."
+
+msgid "GLPI never deletes a file. A report already imported is not read again. To move the files, GLPI needs write access to the folder."
+msgstr "GLPI non elimina mai un file. Un report già importato non viene riletto. Per spostare i file, GLPI deve poter scrivere nella cartella."
+
+#, php-format
+msgid "GLPI reads the ZAP, Nuclei, Nmap and Burp Suite reports dropped in a folder of the server, with the same checks as an import by hand. Files read: %1$s, %2$d MB at most, once they have not changed for %3$d minutes. Sub-folders and symbolic links are ignored."
+msgstr "GLPI legge i report di ZAP, Nuclei, Nmap e Burp Suite depositati in una cartella del server, con gli stessi controlli di un'importazione manuale. File letti: %1$s, %2$d MB al massimo, quando non cambiano da %3$d minuti. Le sottocartelle e i collegamenti simbolici vengono ignorati."
+
+msgid "Imported"
+msgstr "Importato"
+
+msgid "Leave the file where it is"
+msgstr "Lasciare il file dove si trova"
+
+msgid "Move it to the \"imported\" or \"rejected\" sub-folder"
+msgstr "Spostarlo nella sottocartella \"imported\" o \"rejected\""
+
+msgid "No folder is allowed on this server yet. The person who administers the server adds this line to config/local_define.php, with the folder of their choice:"
+msgstr "Nessuna cartella è ancora consentita su questo server. La persona che amministra il server aggiunge questa riga in config/local_define.php, con la cartella che preferisce:"
+
+msgid "No watched folder."
+msgstr "Nessuna cartella sorvegliata."
+
+msgid "No watched folder: reports are imported by hand."
+msgstr "Nessuna cartella sorvegliata: i report vengono importati a mano."
+
+msgid "Not read"
+msgstr "Non letta"
+
+#, php-format
+msgid "Not saved: %s"
+msgstr "Non salvato: %s"
+
+msgid "Not saved: choose a penetration test you can view."
+msgstr "Non salvato: scelga un penetration test che può consultare."
+
+msgid "Not saved: give the folder a name."
+msgstr "Non salvato: dia un nome alla cartella."
+
+msgid "Not saved: this folder is already watched."
+msgstr "Non salvato: questa cartella è già sorvegliata."
+
+#, php-format
+msgid "Other files: %d"
+msgstr "Altri file: %d"
+
+msgid "Penetration tests: watched folders"
+msgstr "Penetration test: cartelle sorvegliate"
+
+msgid "Problems found"
+msgstr "Problemi trovati"
+
+msgid "Read automatically"
+msgstr "Letta automaticamente"
+
+msgid "Read this folder every hour (automatic action \"scanfolder\")"
+msgstr "Leggere questa cartella ogni ora (azione automatica \"scanfolder\")"
+
+msgid "Reading this file stopped the task (too heavy for the server). It will not be tried again: export a smaller report."
+msgstr "La lettura di questo file ha interrotto l'attività (troppo pesante per il server). Non verrà ritentata: esporti un report più piccolo."
+
+msgid "Reads the security test reports dropped in the watched folders"
+msgstr "Legge i report dei test di sicurezza depositati nelle cartelle sorvegliate"
+
+msgid "Reports attached"
+msgstr "Report collegati"
+
+#, php-format
+msgid "Reports imported: %1$d, refused: %2$d, still being copied: %3$d."
+msgstr "Report importati: %1$d, rifiutati: %2$d, ancora in copia: %3$d."
+
+msgid "Reports read automatically"
+msgstr "Report letti automaticamente"
+
+msgid "Security test reports not read"
+msgstr "Report dei test di sicurezza non letti"
+
+msgid "Set the watched folders"
+msgstr "Impostare le cartelle sorvegliate"
+
+msgid "Stop watching this folder"
+msgstr "Smettere di sorvegliare questa cartella"
+
+msgid "Stop watching this folder and delete its reading log? The files and the findings are kept."
+msgstr "Smettere di sorvegliare questa cartella ed eliminare il suo registro di lettura? I file e i rilievi vengono conservati."
+
+msgid "The file is incomplete: its copy or the scan stopped before the end. Drop it again."
+msgstr "Il file è incompleto: la copia o la scansione si è fermata prima della fine. Lo depositi di nuovo."
+
+msgid "The folder must exist, without a symbolic link in its path, outside the web folder and the files folder of GLPI."
+msgstr "La cartella deve esistere, senza collegamenti simbolici nel percorso, fuori dalla cartella web e dalla cartella dei file di GLPI."
+
+msgid "This is not a ZAP, Nuclei, Nmap or Burp Suite report: import it by hand on this page."
+msgstr "Non è un report di ZAP, Nuclei, Nmap o Burp Suite: lo importi a mano in questa pagina."
+
+msgid "View the automatic readings"
+msgstr "Vedere le letture automatiche"
+
+msgid "Vulnerabilities reported by the \"vuln\" and \"vulners\" scripts are read too. Such a finding is not closed just because it is missing from a later scan, as Nmap does not say which scripts were run: add --script-args vulns.showall, or record a retest."
+msgstr "Vengono lette anche le vulnerabilità segnalate dagli script \"vuln\" e \"vulners\". Un rilievo di questo tipo non viene chiuso solo perché manca in una scansione successiva, dato che Nmap non indica quali script sono stati eseguiti: aggiunga --script-args vulns.showall oppure registri un nuovo test."
+
+msgid "Watched folder of security test reports"
+msgid_plural "Watched folders of security test reports"
+msgstr[0] "Cartella sorvegliata dei report dei test di sicurezza"
+msgstr[1] "Cartelle sorvegliate dei report dei test di sicurezza"
+
+#, php-format
+msgid "more than %d files in this folder: choose another one or empty it."
+msgstr "più di %d file in questa cartella: ne scelga un'altra o la svuoti."
+
+msgid "this folder does not exist on the server, or GLPI may not open it."
+msgstr "questa cartella non esiste sul server, oppure GLPI non può aprirla."
+
+msgid "this folder is already being read."
+msgstr "questa cartella è già in corso di lettura."
+
+msgid "this folder is not under a folder allowed on the server, or it belongs to GLPI."
+msgstr "questa cartella non si trova in una cartella consentita sul server, oppure appartiene a GLPI."
+
+msgid "this path goes through a symbolic link: give the real path of the folder."
+msgstr "questo percorso passa da un collegamento simbolico: indichi il percorso reale della cartella."

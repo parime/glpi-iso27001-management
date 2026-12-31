@@ -25,7 +25,8 @@ use UserEmail;
 
 /**
  * Issue #145 : prévient le responsable du renouvellement qu'une preuve arrive à échéance
- * (Evidence::runReminders()).
+ * (Evidence::runReminders()), ou qu'un fichier plus récent propose de la renouveler (issue #2021,
+ * EvidenceSource::checkSource()). Le nom de ce fichier ne part qu'à un compte qui peut lire la preuve.
  */
 class NotificationTargetEvidence extends NotificationTarget
 {
@@ -41,6 +42,7 @@ class NotificationTargetEvidence extends NotificationTarget
     {
         return [
             Evidence::EXPIRING_EVENT => __('Evidence to renew', 'grcmanager'),
+            Evidence::RENEWAL_EVENT  => __('Evidence renewal proposed', 'grcmanager'),
         ];
     }
 
@@ -83,9 +85,24 @@ class NotificationTargetEvidence extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
-        return $this->isChannelRecipient($infos)
-            ? $this->channelAccepts((string) $event)
-            : parent::validateSendTo($event, $infos, $notify_me, $emitter);
+        if ($this->isChannelRecipient($infos)) {
+            return $this->channelAccepts((string) $event);
+        }
+        if ($event === Evidence::RENEWAL_EVENT && !$this->canReadEvidence((int) ($infos['users_id'] ?? 0))) {
+            return false;
+        }
+
+        return parent::validateSendTo($event, $infos, $notify_me, $emitter);
+    }
+
+    private function canReadEvidence(int $usersId): bool
+    {
+        $id = (int) ($this->obj->fields['id'] ?? 0);
+
+        return UserSessionScope::isUsable($usersId) && in_array(true, UserSessionScope::eachProfile(
+            $usersId,
+            static fn (): bool => (bool) (new Evidence())->can($id, READ)
+        ), true);
     }
 
     #[Override]
@@ -115,6 +132,17 @@ class NotificationTargetEvidence extends NotificationTarget
             )
             : '';
 
+        // Issue #2021 : fichier trouvé dans la source surveillée et date de validité proposée.
+        $source = $event === Evidence::RENEWAL_EVENT ? EvidenceSource::proposalOf($evidence->getID()) : null;
+        $this->data['##evidence.file##']         = $source['name'] ?? '';
+        $this->data['##evidence.filedate##']     = $source['date'] ?? '';
+        $this->data['##evidence.proposeduntil##'] = $source['valid_until'] ?? '';
+        $this->data['##evidence.advice##']       = __(
+            'Open the item, then the "Evidence validities" tab: import the file, renew the validity or ignore the '
+                . 'file. Nothing changes until you choose.',
+            'grcmanager'
+        );
+
         $this->getTags();
         foreach ($this->tag_descriptions[NotificationTarget::TAG_LANGUAGE] as $tag => $values) {
             if (!isset($this->data[$tag])) {
@@ -132,6 +160,10 @@ class NotificationTargetEvidence extends NotificationTarget
             'evidence.item'       => __('Item', 'grcmanager'),
             'evidence.validuntil' => __('Valid until', 'grcmanager'),
             'evidence.nextdue'    => __('Next renewal due', 'grcmanager'),
+            'evidence.file'       => __('New file', 'grcmanager'),
+            'evidence.filedate'   => __('Date of the file', 'grcmanager'),
+            'evidence.proposeduntil' => __('Proposed validity date', 'grcmanager'),
+            'evidence.advice'     => __('What to do', 'grcmanager'),
             'evidence.url'        => __('URL'),
         ];
         foreach ($tags as $tag => $label) {
