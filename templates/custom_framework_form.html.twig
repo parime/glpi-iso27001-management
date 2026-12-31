@@ -242,9 +242,6 @@
     <button type="submit" name="purge" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete the framework', 'grcmanager') }}</button>
   </form>
 {% endif %}
-{% if can_purge or (perimeter and perimeter.can_create) %}
-  {% include '@grcmanager/_confirm_forms.html.twig' %}
-{% endif %}
 
 <script>
   document.querySelectorAll('.grcmanager-ref-filter').forEach(function (input) {

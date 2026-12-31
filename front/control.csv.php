@@ -63,9 +63,7 @@ if (isset($_POST['import'])) {
         $handle = fopen($_FILES['soa_file']['tmp_name'], 'r');
         $header = fgetcsv($handle, 0, ';');
 
-        if ($header !== false && $header[0] === "\xEF\xBB\xBF" . 'code') {
-            $header[0] = 'code';
-        }
+        $header = $header === false ? false : ControlCsvImportService::normalizeHeaders($header);
 
         while (($line = fgetcsv($handle, 0, ';')) !== false) {
             if ($header === false || count($line) !== count($header)) {

@@ -1324,5 +1324,7 @@ class PageHelp
             unset($text['reference']);
         }
         TemplateRenderer::getInstance()->display('@grcmanager/_page_help.html.twig', ['page' => $page] + $text);
+        // Lectures en échec dont dépend la page : sans cela, une liste ancienne passe pour à jour.
+        ConnectorHealth::showFailures($page);
     }
 }

@@ -61,7 +61,7 @@
                   </td>
                   <td>{{ row.entity }}</td>
                   {{ ui.line(name, row, years, o) }}
-                  {% if can_edit %}<td><button type="submit" name="remove" value="{{ row.id }}" class="btn btn-sm btn-outline-danger" title="{{ __('Remove this line', 'grcmanager') }}" aria-label="{{ __('Remove this line', 'grcmanager') }}" formnovalidate><i class="ti ti-trash"></i></button></td>{% endif %}
+                  {% if can_edit %}<td><button type="submit" name="remove" value="{{ row.id }}" class="btn btn-sm btn-outline-danger" title="{{ __('Remove this line', 'grcmanager') }}" aria-label="{{ __('Remove this line', 'grcmanager') }}" formnovalidate data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-trash"></i></button></td>{% endif %}
                 </tr>
               {% endfor %}
               {% if can_edit %}

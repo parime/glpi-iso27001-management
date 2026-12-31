@@ -166,6 +166,7 @@
             <li>{{ __('Items: name; optional id, collections, username, uri, passwordRevisionDate (or revisionDate, last_changed) and holders (email addresses separated by commas).', 'grcmanager') }}</li>
             <li>{{ __('Members: email; optional name, type or role (owner, admin, user, custom), status (active, invited, revoked), collections and twoFactorEnabled (yes/no).', 'grcmanager') }}</li>
             <li>{{ __('Bitwarden or Vaultwarden: produce the file with the Bitwarden command line (bw list items and bw list org-members) and keep only these columns, without the passwords.', 'grcmanager') }}</li>
+            <li>{{ __('French column names are accepted too, with or without accents.', 'grcmanager') }}</li>
             <li>{{ __('Privileged access management (PAM) solution: export the accounts list or the safes members report without the passwords.', 'grcmanager') }}</li>
          </ul>
          {% if imports is not empty %}
@@ -184,7 +185,7 @@
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="source" value="{{ import.source }}">
                               <input type="hidden" name="kind" value="{{ import.kind }}">
-                              <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_vault" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
+                              <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_vault" value="1" data-grc-confirm="{{ __('Delete this import? Its data leaves this page until a file is imported again.', 'grcmanager') }}"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
                            </form>
                         </td>
                      {% endif %}

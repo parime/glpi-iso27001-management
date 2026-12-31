@@ -21,7 +21,7 @@
       <input type="hidden" name="systems_id" value="{{ systems_id }}">
       <input type="hidden" name="topic" value="{{ topic }}">
       <input type="hidden" name="links_id" value="{{ link_id }}">
-      <button type="submit" name="remove" value="1" class="btn btn-sm btn-ghost-secondary" title="{{ label }}" aria-label="{{ label }}"><i class="ti {{ icon }}" aria-hidden="true"></i></button>
+      <button type="submit" name="remove" value="1" class="btn btn-sm btn-ghost-secondary" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}" title="{{ label }}" aria-label="{{ label }}"><i class="ti {{ icon }}" aria-hidden="true"></i></button>
    </form>
 {% endmacro %}
 <div class="card mb-3" id="grc-ai-risk-grid">

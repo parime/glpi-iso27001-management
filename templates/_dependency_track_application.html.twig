@@ -56,7 +56,7 @@
                   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="project_id" value="{{ p.id }}">
                   <input type="hidden" name="appliances_id" value="{{ appliances_id }}">
-                  <button type="submit" name="unlink_project" value="1" class="btn btn-sm btn-ghost-danger"><i class="ti ti-unlink me-1"></i>{{ __('Unlink', 'grcmanager') }}</button>
+                  <button type="submit" name="unlink_project" value="1" class="btn btn-sm btn-ghost-danger" data-grc-confirm="{{ __('Remove this link?', 'grcmanager') }}"><i class="ti ti-unlink me-1"></i>{{ __('Unlink', 'grcmanager') }}</button>
                </form>
             {% endif %}
          </div>

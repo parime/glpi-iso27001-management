@@ -77,7 +77,7 @@
                         <input type="hidden" name="itemtype" value="{{ itemtype }}">
                         <input type="hidden" name="items_id" value="{{ items_id }}">
                         <input type="hidden" name="plugin_grcmanager_processingactivities_id" value="{{ a.id }}">
-                        <button type="submit" name="unlink_item" value="1" class="btn btn-sm btn-outline-danger" title="{{ __('Unlink', 'grcmanager') }}" aria-label="{{ __('Unlink', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
+                        <button type="submit" name="unlink_item" value="1" class="btn btn-sm btn-outline-danger" title="{{ __('Unlink', 'grcmanager') }}" aria-label="{{ __('Unlink', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this link?', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
                      </form>
                   </td>
                {% endif %}
