@@ -142,7 +142,9 @@ final class CompetenceGapAlertRecipientsTest extends GrcmanagerIntegrationTestCa
         $none = $this->recipient('Denis', $profile, [$other]);
         $alix = $this->person('Alix', $entityA);
         $basile = $this->person('Basile', $entityB);
-        $training = (int) (new Training())->add(['title' => 'PHPUnit formation cachée 2007', 'entities_id' => $entityA]);
+        $training = (int) (new Training())->add([
+            'title' => 'PHPUnit formation cachée 2007', 'entities_id' => $entityA,
+        ]);
 
         $alert = $this->alert([
             ['person' => $alix, 'competence_id' => 1, 'level' => 2, 'trainings' => [], 'entities' => [$entityA]],

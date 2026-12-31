@@ -65,7 +65,10 @@ final class EvidenceBlockerRulesTest extends TestCase
         self::assertSame([], Rules::hardening(null));
         self::assertSame([], Rules::hardening($summary(0, 0, 0)));
         $found = Rules::hardening($summary(1, 2, 4));
-        self::assertSame([Rules::KIND_RISKY_CONFIGURATION, Rules::KIND_EXPIRED_EXCEPTIONS], array_column($found, 'kind'));
+        self::assertSame(
+            [Rules::KIND_RISKY_CONFIGURATION, Rules::KIND_EXPIRED_EXCEPTIONS],
+            array_column($found, 'kind')
+        );
         self::assertSame(['high', 'medium'], array_column($found, 'severity'));
         self::assertSame([3, 4], array_column($found, 'count'));
         self::assertSame('medium', Rules::hardening($summary(0, 2, 0))[0]['severity']);
@@ -86,7 +89,8 @@ final class EvidenceBlockerRulesTest extends TestCase
     public function testCharterBlocksOnlyAfterTheGracePeriod(): void
     {
         $charter = static fn (string $name, ?string $date, int $signed, int $total): array => [
-            'entities_id' => 1, 'campaign' => $name, 'date' => $date, 'signed' => $signed, 'total' => $total, 'rate' => 0,
+            'entities_id' => 1, 'campaign' => $name, 'date' => $date, 'signed' => $signed,
+            'total' => $total, 'rate' => 0,
         ];
         $found = Rules::charters([
             $charter('récente', '2026-06-15 09:00:00', 0, 10),

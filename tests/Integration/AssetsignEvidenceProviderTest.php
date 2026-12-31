@@ -258,7 +258,8 @@ final class AssetsignEvidenceProviderTest extends GrcmanagerIntegrationTestCase
         foreach ([[$this->mine, 1], [$this->other, 5]] as [$entity, $count]) {
             for ($i = 0; $i < $count; $i++) {
                 $DB->insert(AssetsignEvidence::TABLE, [
-                    'type' => AssetsignEvidence::TYPE_RETURN, 'status' => 6, 'entities_id' => $entity, 'is_deleted' => 0,
+                    'type' => AssetsignEvidence::TYPE_RETURN, 'status' => 6, 'entities_id' => $entity,
+                    'is_deleted' => 0,
                 ]);
             }
             $DB->insert(AssetsignEvidence::CAMPAIGNS_TABLE, [
