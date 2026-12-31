@@ -252,6 +252,8 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
 
     public function testLinkingASolvedProblemSetsTheServiceBackAndIsAudited(): void
     {
+        global $DB;
+
         $mail = $this->process('Mail service 862 link');
         $solved = $this->problem('Mail outage 862 link');
         $this->solve($solved);
@@ -281,6 +283,17 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
             [[Rules::OPERATIONAL, Rules::OUTAGE, false], [Rules::OUTAGE, Rules::OPERATIONAL, true]],
             array_map(static fn (array $d): array => [$d['before'], $d['after'], $d['automatic']], $audit)
         );
+        $rows = AuditLog::present(iterator_to_array($DB->request([
+            'FROM'  => AuditLog::getTable(),
+            'WHERE' => ['action' => ServiceStatus::AUDIT_ACTION, 'id' => ['>', $last]],
+            'ORDER' => 'id DESC',
+        ]), false));
+        $infos = ServiceStatus::statusInfos();
+        $this->assertStringContainsString(
+            'Mail service 862 link : ' . $infos[Rules::OUTAGE]['label'] . ' > ' . $infos[Rules::OPERATIONAL]['label'],
+            $rows[0]['object']
+        );
+        $this->assertStringEndsWith(')', $rows[0]['object'], 'Retour automatique indiqué.');
         $this->assertSame([$mail, $solved, 0], [
             $audit[1]['service_id'], $audit[1]['problems_id'], (int) $audit[1]['entities_id'],
         ]);

@@ -801,6 +801,25 @@ class ServiceStatus extends ServiceStatusBase
     }
 
     /**
+     * Objet d'une entrée du journal d'audit : service (nommé si la personne peut le lire), état avant et
+     * après, retour automatique ou non.
+     */
+    public static function auditLabel(string $details): string
+    {
+        $data = json_decode($details, true);
+        $data = is_array($data) ? $data : [];
+        $process = new BusinessProcess();
+        $processId = (int) ($data['service_id'] ?? 0);
+        $name = $processId > 0 && $process->getFromDB($processId) && $process->can($processId, READ)
+            ? (string) $process->fields['name'] : self::getTypeName() . ' #' . $processId;
+        $infos = self::statusInfos();
+
+        return $name . ' : ' . $infos[Rules::normalizeStatus($data['before'] ?? '')]['label']
+            . ' > ' . $infos[Rules::normalizeStatus($data['after'] ?? '')]['label']
+            . (empty($data['automatic']) ? '' : ' (' . __('Automatic', 'grcmanager') . ')');
+    }
+
+    /**
      * Lot 3 (hook item_update de Problem) : le Problème vient de passer à Résolu ou Clos. Les services
      * affichés qui lui sont liés et encore perturbés repassent en Opérationnel, si la fonction et le
      * réglage « retour automatique » sont activés. Le message court devient le message de retour au vert

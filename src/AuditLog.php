@@ -392,7 +392,9 @@ class AuditLog extends CommonGLPI
                 ? \Dropdown::getDropdownName('glpi_profiles', (int) $row['profiles_id'])
                 : '';
             $itemtype = (string) $row['itemtype'];
-            $row['object'] = self::objectLabel($itemtype, (int) $row['items_id']);
+            $row['object'] = $row['action'] === ServiceStatus::AUDIT_ACTION
+                ? ServiceStatus::auditLabel((string) $row['details'])
+                : self::objectLabel($itemtype, (int) $row['items_id']);
             $incidentId = (int) $row['plugin_grcmanager_securityincidents_id'];
             $row['incident_url'] = $incidentId > 0
                 ? \PluginGrcmanagerSecurityIncident::getFormURLWithID($incidentId)
