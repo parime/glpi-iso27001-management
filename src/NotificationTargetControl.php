@@ -50,6 +50,8 @@ class NotificationTargetControl extends NotificationTarget
             // Issue #1440 : test automatique de la mesure en échec, puis escaladé après N jours.
             ControlAutoTest::EVENT_FAILED    => __('Automated test of a control failed', 'grcmanager'),
             ControlAutoTest::EVENT_ESCALATED => __('Automated test of a control still failing', 'grcmanager'),
+            // Issue #2012 : retour au vert, livrée désactivée.
+            ControlAutoTest::EVENT_RECOVERED => __('Automated test of a control back to green', 'grcmanager'),
         ];
     }
 
@@ -78,6 +80,9 @@ class NotificationTargetControl extends NotificationTarget
                 $notifies = match ($this->raiseevent) {
                     ControlAutoTest::EVENT_ESCALATED => true,
                     ControlAutoTest::EVENT_FAILED    => false,
+                    // Retour au vert : seulement si l'échec lui avait été signalé.
+                    ControlAutoTest::EVENT_RECOVERED => (int) ($options['autotest']['notified_level'] ?? 0)
+                        >= ControlAutoTestRules::NOTIFIED_ESCALATED,
                     default => ControlTestRules::notifiesCiso(ControlTestReminder::cisoMode(), $status),
                 };
                 if ($groupsId > 0 && $notifies) {
@@ -104,7 +109,13 @@ class NotificationTargetControl extends NotificationTarget
     #[Override]
     public function addDataForTemplate($event, $options = [])
     {
-        if ($event === ControlAutoTest::EVENT_FAILED || $event === ControlAutoTest::EVENT_ESCALATED) {
+        if (
+            in_array(
+                $event,
+                [ControlAutoTest::EVENT_FAILED, ControlAutoTest::EVENT_ESCALATED, ControlAutoTest::EVENT_RECOVERED],
+                true
+            )
+        ) {
             $this->addAutoTestData($event, $options);
 
             return;
@@ -182,11 +193,17 @@ class NotificationTargetControl extends NotificationTarget
             date('Y-m-d')
         );
         $this->data['##controlautotest.tester##']       = $testerId > 0 ? getUserName($testerId) : '';
-        $this->data['##controlautotest.advice##']       = __(
-            'Nothing was corrected automatically. Open the "Automated tests" tab of the control to see the history, '
-                . 'then create a ticket or a non-conformity if needed.',
-            'grcmanager'
-        );
+        $this->data['##controlautotest.advice##']       = $event === ControlAutoTest::EVENT_RECOVERED
+            ? __(
+                'The test passes again. Nothing was closed automatically: check whether the ticket or the '
+                    . 'non-conformity opened for this failure, if any, can be closed.',
+                'grcmanager'
+            )
+            : __(
+                'Nothing was corrected automatically. Open the "Automated tests" tab of the control to see the '
+                    . 'history, then create a ticket or a non-conformity if needed.',
+                'grcmanager'
+            );
         $this->data['##controlautotest.brandcolor##']   = ControlTestReminder::brandColor();
         $this->data['##controlautotest.url##']          = $this->formatURL(
             $options['additionnaloption']['usertype'] ?? self::GLPI_USER,

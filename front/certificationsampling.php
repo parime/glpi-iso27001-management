@@ -87,6 +87,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/certification_sampling.htm
     'plan'           => $plan,
     'start_choices'  => $startChoices,
     'action'         => CertificationSampling::getSearchURL(),
+    'pdf_url'        => CertificationSampling::getPdfURL(),
     'new_audit_url'  => Audit::canCreate() ? Audit::getFormURL() : '',
     'raci_url'       => ResponsibilityActivity::canView() ? ResponsibilityActivity::getSearchURL() : '',
     'findings_url'   => CertificationFinding::canView() ? CertificationFinding::getSearchURL() : '',

@@ -19,7 +19,10 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\Config\Block\LicenseExpiryAlertBlock;
 use GlpiPlugin\Grcmanager\ConsistencyCheck;
+use GlpiPlugin\Grcmanager\LicenseExpiryAlert;
+use GlpiPlugin\Grcmanager\NotificationTargetLicenseExpiryAlert;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\License\LicenseComplianceRules as Rules;
 use GlpiPlugin\Grcmanager\Services\License\LicenseInventory;
@@ -421,5 +424,143 @@ final class SoftwareLicenseComplianceTest extends GrcmanagerIntegrationTestCase
         ));
         $this->assertCount(1, $rows);
         $this->assertStringStartsWith("'=", Csv::neutralizeCell($rows[0][3]));
+    }
+
+    /** Compte d'une seule entité, avec ou sans le droit de lire les licences. */
+    private function licenceReader(string $firstname, int $entityId, bool $licences = true): int
+    {
+        global $DB;
+
+        $profileId = (int) (new \Profile())->add([
+            'name' => 'PhpUnitDemo licences ' . $firstname . $this->suffix, 'interface' => 'central',
+        ]);
+        $rights = [
+            LicenseExpiryAlert::RIGHTNAME => READ, \Software::$rightname => READ,
+            \SoftwareLicense::$rightname => $licences ? READ : 0,
+        ];
+        foreach ($rights as $name => $value) {
+            $DB->updateOrInsert('glpi_profilerights', ['rights' => $value], [
+                'profiles_id' => $profileId, 'name' => $name,
+            ]);
+        }
+        $usersId = $this->createTestUser($firstname, 'Licence2007');
+        $DB->delete('glpi_profiles_users', ['users_id' => $usersId]);
+        (new \Profile_User())->add([
+            'users_id' => $usersId, 'profiles_id' => $profileId, 'entities_id' => $entityId, 'is_recursive' => 0,
+        ]);
+        (new \UserEmail())->add([
+            'users_id' => $usersId, 'email' => strtolower($firstname) . '@phpunit2007.example', 'is_default' => 1,
+        ]);
+
+        return $usersId;
+    }
+
+    /**
+     * Issue #2007 : une alerte par entité, une fois par date d'échéance, seulement à qui lit les
+     * licences de l'entité.
+     */
+    public function testExpiryAlertIsSentOncePerDateToReadersOfTheEntityOnly(): void
+    {
+        global $DB, $CFG_GLPI;
+
+        $DB->delete(LicenseExpiryAlert::getTable(), ['id' => ['>', 0]]);
+        $readers = [
+            'Hugo'  => $this->licenceReader('Hugo', $this->head),
+            'Fatou' => $this->licenceReader('Fatou', $this->hidden),
+            'Nina'  => $this->licenceReader('Nina', $this->head, false),
+        ];
+        $software = $this->software('Visio 2007', $this->microsoft);
+        $ids = [];
+        foreach (['Siege' => $this->head, 'Cachee' => $this->hidden] as $name => $entity) {
+            $this->computerWith($software, $entity);
+            $ids[$name] = (int) (new \SoftwareLicense())->add([
+                'name' => 'Licence' . $name . $this->suffix, 'softwares_id' => $software, 'entities_id' => $entity,
+                'number' => 5, 'expire' => '2026-12-15',
+            ]);
+        }
+        // Technicien responsable de la licence cachée, sans droit dans l'entité de celle-ci.
+        $DB->update('glpi_softwarelicenses', ['users_id_tech' => $readers['Hugo']], ['id' => $ids['Cachee']]);
+
+        $notification = $DB->request([
+            'FROM'  => 'glpi_notifications',
+            'WHERE' => ['itemtype' => LicenseExpiryAlert::class, 'event' => LicenseExpiryAlert::EVENT],
+        ])->current();
+        $this->assertIsArray($notification, 'Notification créée à l\'installation.');
+        $DB->delete('glpi_notificationtargets', ['notifications_id' => $notification['id']]);
+        $group = (int) (new \Group())->add(['name' => 'PhpUnitDemo 2007', 'entities_id' => 0, 'is_recursive' => 1]);
+        foreach ($readers as $usersId) {
+            (new \Group_User())->add(['groups_id' => $group, 'users_id' => $usersId]);
+        }
+        $targets = [
+            [NotificationTargetLicenseExpiryAlert::TARGET_LICENSE_TECH, \Notification::USER_TYPE],
+            [$group, \Notification::GROUP_TYPE],
+        ];
+        foreach ($targets as [$itemsId, $type]) {
+            $DB->insert('glpi_notificationtargets', [
+                'notifications_id' => $notification['id'], 'items_id' => $itemsId, 'type' => $type,
+            ]);
+        }
+
+        $saved = [$CFG_GLPI['use_notifications'] ?? 0, $CFG_GLPI['notifications_mailing'] ?? 0];
+        $CFG_GLPI['use_notifications'] = 1;
+        $CFG_GLPI['notifications_mailing'] = 1;
+        try {
+            $now = self::TODAY . ' 08:00:00';
+            $this->assertGreaterThanOrEqual(2, LicenseExpiryAlert::runAlerts($now));
+            $this->assertSame(0, LicenseExpiryAlert::runAlerts($now), 'Une fois par date d\'échéance.');
+        } finally {
+            [$CFG_GLPI['use_notifications'], $CFG_GLPI['notifications_mailing']] = $saved;
+        }
+
+        $mails = [];
+        foreach (
+            $DB->request([
+                'FROM'  => 'glpi_queuednotifications',
+                'WHERE' => ['itemtype' => LicenseExpiryAlert::class, 'recipient' => ['LIKE', '%@phpunit2007.example']],
+            ]) as $row
+        ) {
+            $mails[$row['recipient']] = ($mails[$row['recipient']] ?? '') . $row['body_text'];
+        }
+        ksort($mails);
+        $this->assertSame(['fatou@phpunit2007.example', 'hugo@phpunit2007.example'], array_keys($mails));
+        $this->assertStringContainsString('LicenceSiege', $mails['hugo@phpunit2007.example']);
+        $this->assertStringNotContainsString('LicenceCachee', $mails['hugo@phpunit2007.example']);
+        $this->assertStringContainsString('LicenceCachee', $mails['fatou@phpunit2007.example']);
+        $this->assertStringNotContainsString('LicenceSiege', $mails['fatou@phpunit2007.example']);
+
+        // Date repoussée puis de nouveau proche : signalée de nouveau.
+        $DB->update('glpi_softwarelicenses', ['expire' => '2027-12-15'], ['id' => $ids['Siege']]);
+        $this->assertSame(0, LicenseExpiryAlert::runAlerts(self::TODAY . ' 09:00:00'));
+        $this->assertGreaterThanOrEqual(1, LicenseExpiryAlert::runAlerts('2027-12-01 08:00:00'));
+    }
+
+    public function testExpiryAlertIsOffByDefaultAndFollowsItsSwitch(): void
+    {
+        $task = LicenseExpiryAlert::cronTask();
+        $this->assertNotNull($task);
+        $enabled = LicenseExpiryAlert::isEnabled();
+        try {
+            LicenseExpiryAlert::setEnabled(false);
+            $this->assertSame(\CronTask::STATE_DISABLE, (int) LicenseExpiryAlert::cronTask()?->fields['state']);
+            $this->assertSame(0, LicenseExpiryAlert::cronLicenseexpiry($task), 'Rien sans l\'interrupteur.');
+            $this->assertTrue(LicenseExpiryAlert::setEnabled(true));
+            $this->assertFalse(LicenseExpiryAlert::setEnabled(true), 'Valeur inchangée.');
+            $this->assertSame(\CronTask::STATE_WAITING, (int) LicenseExpiryAlert::cronTask()?->fields['state']);
+            $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render(
+                LicenseExpiryAlertBlock::template(),
+                LicenseExpiryAlertBlock::data() + ['csrf_token' => '']
+            );
+            $this->assertStringContainsString('data-license-alert-state="on"', $html);
+        } finally {
+            LicenseExpiryAlert::setEnabled($enabled);
+        }
+        $this->assertArrayHasKey('description', LicenseExpiryAlert::cronInfo(LicenseExpiryAlert::CRON_NAME));
+        $this->assertSame([], LicenseExpiryAlert::cronInfo('autre'));
+    }
+
+    public function testNoExpiryAlertWithoutHorizon(): void
+    {
+        LicenseInventory::save('Microsoft', '', 0);
+        $this->assertSame([], SoftwareLicenseCompliance::expiringEverywhere(self::TODAY));
     }
 }

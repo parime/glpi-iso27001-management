@@ -67,7 +67,7 @@
           {% for document in row.documents %}<br><span class="grc-muted">{{ document.name }}</span>{% endfor %}
         </td>
         <td>
-          {% if row.finding_id %}{{ row.finding_title }}{% if row.finding_status %}<br><span class="grc-muted">{{ row.finding_status }}</span>{% endif %}{% else %}<span class="grc-muted">{{ __('No action yet', 'grcmanager') }}</span>{% endif %}
+          {% if row.finding_id %}{{ row.finding_title }}{% if row.finding_status %}<br><span class="grc-muted">{{ row.finding_status }}</span>{% endif %}{% elseif row.can_raise %}<span class="grc-muted">{{ __('No action yet', 'grcmanager') }}</span>{% endif %}
         </td>
       </tr>
     {% endfor %}

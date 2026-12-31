@@ -89,7 +89,8 @@
                         <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ row.type_label }}</span>
                      </td>
                      <td>{% if row.question %}<div class="small">{{ row.question|nl2br }}</div>{% else %}<span class="text-muted small">{{ __('No question yet', 'grcmanager') }}</span>{% endif %}</td>
-                     <td>{% if row.auditee %}<i class="ti ti-user me-1"></i>{{ row.auditee }}{% else %}<span class="text-muted small">-</span>{% endif %}</td>
+                     <td>{% if row.auditee %}<i class="ti ti-user me-1"></i>{{ row.auditee }}{% if row.is_auditor %}
+                        <div><span class="badge bg-warning-subtle text-warning-emphasis grc-checklist-self"><i class="ti ti-alert-triangle me-1"></i>{{ __('Also an auditor of this audit', 'grcmanager') }}</span></div>{% endif %}{% else %}<span class="text-muted small">-</span>{% endif %}</td>
                      <td>
                         {% if row.evidence %}<div class="small">{{ row.evidence|nl2br }}</div>{% endif %}
                         {% for doc in row.documents %}

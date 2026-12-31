@@ -1,0 +1,41 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2012 : historique d'un test automatique, joint aux preuves de la mesure. Sans le nom ni la
+   valeur de l'indicateur, réservés à qui peut le voir. #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+<h2>{{ __('Summary', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-summary">
+  <tr><td>{{ __('Control', 'grcmanager') }}</td><td>{{ code }} - {{ control_title }}</td></tr>
+  <tr><td>{{ _n('Automated test', 'Automated tests', 1, 'grcmanager') }}</td><td>{{ label }}</td></tr>
+  <tr><td>{{ __('The test fails when', 'grcmanager') }}</td><td>{{ condition }}</td></tr>
+  <tr><td>{{ __('Period', 'grcmanager') }}</td><td>{{ from|formatted_date }} - {{ to|formatted_date }}</td></tr>
+  <tr><td>{{ __('Passed', 'grcmanager') }}</td><td>{{ summary.passed }}{% if summary.rate is not null %} ({{ summary.rate }} %){% endif %}</td></tr>
+  <tr><td>{{ __('Failed', 'grcmanager') }}</td><td>{{ summary.failed }}</td></tr>
+  <tr><td>{{ __('Not measured', 'grcmanager') }}</td><td>{{ summary.not_measured }}</td></tr>
+  <tr><td>{{ __('Prepared by', 'grcmanager') }}</td><td>{{ author }}</td></tr>
+</table>
+
+<h2>{{ __('History (evidence of monitoring)', 'grcmanager') }}</h2>
+<table class="grcmanager-pdf-table">
+  <thead><tr>
+    <th>{{ __('Date') }}</th><th>{{ __('Result', 'grcmanager') }}</th><th>{{ __('The test fails when', 'grcmanager') }}</th><th>{{ __('Checked by', 'grcmanager') }}</th>
+  </tr></thead>
+  <tbody>
+    {% for row in rows %}
+      <tr><td>{{ row.date|formatted_date }}</td><td>{{ row.result }}</td><td>{{ row.condition }}</td><td>{{ row.author }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

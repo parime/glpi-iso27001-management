@@ -259,4 +259,69 @@ final class DiskEncryptionTest extends GrcmanagerIntegrationTestCase
             $_SESSION['glpiactiveprofile']['computer'] = $right;
         }
     }
+
+    /** Issue #2004 : export des écarts, limité à ce que la personne peut lire, sans formule. */
+    public function testCsvExportListsTheReadableGapsOnly(): void
+    {
+        global $DB;
+
+        $DB->update('glpi_computers', ['name' => '=1+1 PhpUnitDemo'], ['id' => $this->pc['laptop_clear']]);
+        $this->assertTrue(DiskEncryption::declareKey($this->pc['desktop_weak'], true, '2026-01-15'));
+        DiskEncryption::reset();
+
+        $rows = DiskEncryption::csvRows();
+        $header = array_shift($rows);
+        $this->assertNotNull($header);
+        $names = array_column($rows, 0);
+        $this->assertCount(3, $rows, 'Trois écarts : ni les postes chiffrés, ni l\'état inconnu.');
+        $this->assertContains('\'=1+1 PhpUnitDemo', $names, 'Formule neutralisée.');
+        $this->assertNotContains('PhpUnitDemo portable caché', $names, 'Entité hors de la session.');
+        foreach ($rows as $row) {
+            $this->assertCount(count($header), $row);
+        }
+        $weak = array_values(array_filter($rows, static fn (array $r): bool => $r[0] === 'PhpUnitDemo poste DES'))[0];
+        $this->assertSame(['VeraCrypt', 'DES'], [$weak[6], $weak[7]]);
+        $this->assertNotSame('', $weak[8], 'Algorithme faible signalé.');
+        $this->assertSame('2026-01-15', $weak[11], 'Date de la déclaration.');
+        $this->assertStringEndsWith('front/diskencryption.export.php', DiskEncryption::pageData()['export_url']);
+
+        $right = $_SESSION['glpiactiveprofile']['computer'];
+        // Droit de lecture limité aux ordinateurs attribués : les autres quittent l'export.
+        $_SESSION['glpiactiveprofile']['computer'] = READ_ASSIGNED;
+        DiskEncryption::reset();
+        try {
+            $this->assertCount(1, DiskEncryption::csvRows(), 'En-tête seul.');
+        } finally {
+            $_SESSION['glpiactiveprofile']['computer'] = $right;
+            DiskEncryption::reset();
+        }
+    }
+
+    public function testEvidenceAlsoCoversAssetsOffPremisesAndStorageMedia(): void
+    {
+        $this->assertSame(DiskEncryption::evidence('A.8.24'), DiskEncryption::evidence('A.7.9'));
+        $this->assertNotNull(DiskEncryption::evidence('A.7.10'));
+        $this->assertNull(DiskEncryption::evidence('A.7.1'));
+    }
+
+    /** Issue #2004 : la déclaration de clé part avec l'ordinateur supprimé définitivement. */
+    public function testPurgedComputerTakesItsKeyDeclarationAway(): void
+    {
+        global $DB;
+
+        $id = $this->pc['laptop_ok'];
+        $this->assertTrue(DiskEncryption::declareKey($id, true, '2026-01-15'));
+        $computer = new \Computer();
+        $this->assertTrue($computer->delete(['id' => $id]), 'Mise à la corbeille.');
+        $this->assertCount(1, DiskEncryption::keyDeclarations([$id]), 'Gardée tant que le poste est récupérable.');
+        $this->assertTrue($computer->delete(['id' => $id], true));
+        $this->assertSame([], DiskEncryption::keyDeclarations([$id]));
+
+        // Déclarations orphelines d'avant : retirées par la mise à jour, les autres restent.
+        $DB->insert(DiskEncryptionTables::KEYS, ['computers_id' => 999999999, 'is_backed_up' => 1]);
+        $this->assertTrue(DiskEncryption::declareKey($this->pc['laptop_clear'], true, '2026-01-15'));
+        DiskEncryptionTables::migrate(new \Migration('0'));
+        $this->assertSame([], DiskEncryption::keyDeclarations([999999999]));
+        $this->assertCount(1, DiskEncryption::keyDeclarations([$this->pc['laptop_clear']]));
+    }
 }

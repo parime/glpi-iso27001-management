@@ -52,6 +52,23 @@ final class ResidualSuggestionRulesTest extends TestCase
         self::assertSame(0.0, Rules::controlEffect('unknown', null, null)['effect']);
     }
 
+    /** Issue #2012 : les tests automatiques limitent l'effet d'une mesure, sans jamais l'augmenter. */
+    public function testAutomatedTestsOnlyLimitTheEffect(): void
+    {
+        self::assertSame(
+            ['effect' => 0.5, 'limited_by' => Rules::LIMIT_AUTO_TEST, 'failing' => false],
+            Rules::controlEffect('verified', 'effective', null, 0.5)
+        );
+        self::assertSame(
+            ['effect' => 0.0, 'limited_by' => Rules::LIMIT_AUTO_TEST, 'failing' => false],
+            Rules::controlEffect('verified', 'effective', null, 0.0)
+        );
+        self::assertSame(
+            Rules::controlEffect('in_progress', null, null),
+            Rules::controlEffect('in_progress', null, null, 1.0)
+        );
+    }
+
     public function testAFailedTestCancelsTheControlAndMarksItFailing(): void
     {
         $effect = Rules::controlEffect('implemented', 'ineffective', 4);

@@ -72,6 +72,36 @@ final class ItemStandard
     }
 
     /**
+     * Lit en une requête les normes de plusieurs objets d'une classe commune, avant de vérifier leurs
+     * droits un par un (EntityPerimeter::readableRows()). Sans effet pour une autre classe.
+     *
+     * @param list<int> $ids
+     */
+    public static function preload(string $itemtype, array $ids): void
+    {
+        global $DB;
+
+        if (!in_array($itemtype, self::ITEMTYPES, true)) {
+            return;
+        }
+        $missing = array_values(array_unique(array_filter(
+            $ids,
+            static fn (int $id): bool => $id > 0 && !isset(self::$cache[$itemtype . '#' . $id])
+        )));
+        if ($missing === []) {
+            return;
+        }
+        $found = array_fill_keys($missing, []);
+        $rows = $DB->request(['FROM' => self::TABLE, 'WHERE' => ['itemtype' => $itemtype, 'items_id' => $missing]]);
+        foreach ($rows as $row) {
+            $found[(int) $row['items_id']][] = (string) $row['standard'];
+        }
+        foreach ($found as $id => $standards) {
+            self::$cache[$itemtype . '#' . $id] = StandardRules::normalize($standards);
+        }
+    }
+
+    /**
      * Rattache l'objet aux normes $standards (normes connues seulement), à la place des précédentes.
      * Une liste vide retire tout rattachement.
      *

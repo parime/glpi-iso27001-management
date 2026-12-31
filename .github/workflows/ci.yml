@@ -35,7 +35,7 @@ jobs:
   # exigé. Push sur main ou dev, nuit, lancement manuel, tout autre fichier : tout tourne. Même
   # liste que heavy-paths dans security.yml.
   changes:
-    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.19.0
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.20.0
     with:
       heavy-paths: '@documentation docs/INTEGRATION*.md docs/tutorial/'
 
@@ -265,8 +265,8 @@ jobs:
     env:
       GLPI_IMAGE: glpi/glpi:11.0.12
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.19.0).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@04824344f1f02ea3a7b3dad25d94a617818acad6 # v1.19.0
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.20.0).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@9e0766926771644d97a2a2f85d074eac52fce9ec # v1.20.0
         with:
           images: mariadb:11 ${{ env.GLPI_IMAGE }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
@@ -495,8 +495,8 @@ jobs:
     # chaque propriete redeclaree a sa propre valeur sans toucher au coeur.
     runs-on: ubuntu-latest
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.19.0).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@04824344f1f02ea3a7b3dad25d94a617818acad6 # v1.19.0
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.20.0).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@9e0766926771644d97a2a2f85d074eac52fce9ec # v1.20.0
         with:
           images: glpi/glpi:11.0.0 glpi/glpi:11.0.12 glpi/glpi:12.0.1 php:8.2-cli php:8.3-cli php:8.4-cli php:8.5-cli
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
@@ -534,8 +534,8 @@ jobs:
     env:
       GLPI12_IMAGE: glpi/glpi:12.0.1
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.19.0).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@04824344f1f02ea3a7b3dad25d94a617818acad6 # v1.19.0
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.20.0).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@9e0766926771644d97a2a2f85d074eac52fce9ec # v1.20.0
         with:
           images: mariadb:11 ${{ env.GLPI12_IMAGE }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
@@ -659,7 +659,7 @@ jobs:
   sonar:
     needs: real-glpi-install
     if: ${{ !cancelled() }}
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.19.0 # meme version que security.yml
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.20.0 # meme version que security.yml
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:

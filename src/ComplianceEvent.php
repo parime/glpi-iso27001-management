@@ -156,6 +156,9 @@ class ComplianceEvent extends ComplianceEventBase
             'readiness'         => [CertificationReadiness::getTypeName(), 'ti-certificate'],
             // Issue #778 : réévaluation annuelle de la sécurité physique de chaque site.
             'physical_security' => [PhysicalSecurity::getTypeName(), 'ti-building-fortress'],
+            // Issue #2005 : plan d'actions et preuves à envoyer à l'organisme de certification.
+            'body_response'     => [CertificationResponse::getTypeName(), 'ti-send'],
+            'body_evidence'     => [CertificationResponse::getTypeName(), 'ti-paperclip'],
         ];
     }
 
@@ -319,7 +322,9 @@ class ComplianceEvent extends ComplianceEventBase
             // Issue #761 : échéances conseillées de la préparation à la certification.
             CertificationReadiness::calendarDeadlines(),
             // Issue #778 : réévaluation de la sécurité physique de chaque site.
-            PhysicalSecurity::calendarDeadlines()
+            PhysicalSecurity::calendarDeadlines(),
+            // Issue #2005 : délais fixés par l'organisme de certification.
+            CertificationResponse::calendarDeadlines()
         );
 
         $events = [];

@@ -23,7 +23,13 @@ plugin et le droit natif de lecture des ordinateurs.
    dernier inventaire. Chiffrez le poste, puis attendez le prochain inventaire.
 6. Colonne **Clé de récupération sauvegardée (déclarée)** : cochez la case et saisissez la date
    quand la clé est sauvegardée (annuaire, coffre de l'équipe). Seule cette déclaration est gardée.
-7. Sur la fiche des mesures A.8.24 et A.8.1, le cadre « Chiffrement des disques » montre le taux,
+   Elle est retirée quand l'ordinateur est supprimé définitivement.
+7. **Exporter les écarts (CSV)**, au-dessus de la liste, télécharge tous les écarts, y compris au-delà
+   des lignes affichées, pour les suivre avec l'équipe ou les remettre à l'auditeur. Le fichier ne
+   contient que les ordinateurs que vous pouvez lire, et jamais de clé de récupération. Les
+   ordinateurs d'état inconnu n'y figurent pas.
+8. Sur la fiche des mesures A.8.24, A.8.1, A.7.9 (biens hors des locaux) et A.7.10 (supports de
+   stockage), le cadre « Chiffrement des disques » montre le taux,
    la date du calcul et le nombre d'écarts. Dans l'onglet des tests de la mesure, le contrôle
    technique « Postes avec un disque non chiffré » (A.8.24) ou « Portables avec un disque non
    chiffré » (A.8.1) s'enregistre comme test d'efficacité. Le tableau de bord propose la carte

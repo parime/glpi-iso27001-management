@@ -441,6 +441,24 @@ final class ProgrammeRules
         return min($planned, sprintf('%04d-12-31', $year));
     }
 
+    /**
+     * Date retenue au moment de planifier (issue #2013) : celle choisie si elle est valide, dans l'année
+     * de la case et pas encore passée ; sans choix, celle de plannedDate() ; null sinon.
+     */
+    public static function chosenDate(mixed $chosen, int $year, string $today): ?string
+    {
+        $proposed = self::plannedDate($year, $today);
+        $chosen = is_string($chosen) ? trim($chosen) : '';
+        if ($proposed === null || $chosen === '') {
+            return $proposed;
+        }
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $chosen);
+        $valid = $date !== false && $date->format('Y-m-d') === $chosen
+            && (int) $date->format('Y') === $year && $chosen >= $today;
+
+        return $valid ? $chosen : null;
+    }
+
     /** Une case du programme propose-t-elle de planifier un audit ? Sans audit à venir, année non passée. */
     public static function canPlanCell(string $state, int $year, string $today): bool
     {

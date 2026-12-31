@@ -25,8 +25,11 @@ use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Policy;
+use GlpiPlugin\Grcmanager\PolicyVersion;
 use GlpiPlugin\Grcmanager\SectionRights;
 use GlpiPlugin\Grcmanager\Services\Control\ControlBlockerRules;
+use GlpiPlugin\Grcmanager\Services\Export\Csv;
+use GlpiPlugin\Grcmanager\SoaVersion;
 
 /**
  * Issue #867 : ce qui bloque une mesure, sur des données fictives. Indépendant de la langue : seuls
@@ -187,5 +190,105 @@ final class ControlBlockerTest extends GrcmanagerIntegrationTestCase
             $_SESSION['glpiactiveentities'] = $active;
             $_SESSION['glpiactiveentities_string'] = $activeString;
         }
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function policyBlockers(int $controlId, int $policyId): array
+    {
+        return array_values(array_filter(
+            ControlBlocker::collect($controlId)[$controlId]['blockers'],
+            static fn (array $b): bool => $b['url'] === Policy::getFormURLWithID($policyId)
+                && $b['category'] === ControlBlockerRules::CATEGORY_POLICY && $b['fix'] !== ''
+        ));
+    }
+
+    /** Issue #2007 : politique soumise ou refusée, distinguée d'un simple brouillon. */
+    public function testPendingAndRejectedPolicyVersionsAreTold(): void
+    {
+        global $DB;
+
+        $ids = $this->seed();
+        $draft = array_column($this->policyBlockers($ids['policy_control'], $ids['policy']), 'detail');
+        $DB->insert(PolicyVersion::getTable(), [
+            'plugin_grcmanager_policies_id' => $ids['policy'], 'version' => '1.0', 'status' => 'pending',
+            'date_creation' => '2026-02-03 10:00:00',
+        ]);
+        $pending = array_column($this->policyBlockers($ids['policy_control'], $ids['policy']), 'detail');
+        $this->assertStringContainsString('2026', implode(' ', $pending), 'Date de la demande.');
+        $DB->insert(PolicyVersion::getTable(), [
+            'plugin_grcmanager_policies_id' => $ids['policy'], 'version' => '1.0', 'status' => 'rejected',
+        ]);
+        $rejected = array_column($this->policyBlockers($ids['policy_control'], $ids['policy']), 'detail');
+        $this->assertNotSame($draft, $pending);
+        $this->assertNotSame($pending, $rejected);
+        $this->assertNotSame($draft, $rejected);
+    }
+
+    /** Issue #2007 : la SoA non approuvée est signalée une fois, pas sur chaque mesure. */
+    public function testUnapprovedSoaIsReportedOnceForTheWholeSoa(): void
+    {
+        global $DB;
+
+        $DB->delete(SoaVersion::getTable(), ['id' => ['>', 0]]);
+        $never = ControlBlocker::soaBlockers();
+        $this->assertCount(1, $never);
+        $this->assertSame('high', $never[0]['severity']);
+        $this->assertStringEndsWith('/front/soaapproval.php', $never[0]['url']);
+
+        $version = ['entities_id' => EntityPerimeter::soaEntity(), 'version' => 1, 'status' => 'approved'];
+        $DB->insert(SoaVersion::getTable(), $version + ['fingerprint' => str_repeat('0', 64)]);
+        $this->assertSame('medium', ControlBlocker::soaBlockers()[0]['severity'], 'Modifiée depuis son approbation.');
+        $DB->insert(SoaVersion::getTable(), [
+            'version' => 2, 'status' => 'pending', 'date_creation' => '2026-02-03 10:00:00',
+        ] + $version);
+        $this->assertStringContainsString('2026', ControlBlocker::soaBlockers()[0]['detail']);
+        $DB->update(SoaVersion::getTable(), ['fingerprint' => SoaVersion::currentFingerprint()], ['version' => 1]);
+        $this->assertSame([], ControlBlocker::soaBlockers());
+
+        $right = $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] ?? 0;
+        $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = 0;
+        try {
+            $this->assertSame([], ControlBlocker::soaBlockers());
+        } finally {
+            $_SESSION['glpiactiveprofile'][SectionRights::CONTROL] = $right;
+        }
+    }
+
+    /** Issue #2007 : filtre par catégorie, et export limité à ce que la page montre, sans formule. */
+    public function testCategoryFilterAndCsvExport(): void
+    {
+        global $DB;
+
+        $ids = $this->seed();
+        $other = $this->createTestEntity(0, 'Entité fictive 2007');
+        $DB->update(Nonconformity::getTable(), ['title' => '=HYPERLINK("http://exemple.test")'], [
+            'id' => $ids['nonconformity'],
+        ]);
+        $DB->insert(Nonconformity::getTable(), [
+            'title' => 'Constat caché 2007', 'status' => 'open', 'finding_type' => 'nonconformity',
+            'severity' => 'major', 'requirement_reference' => 'A.5.7', 'entities_id' => $other,
+        ]);
+        $active = [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']];
+        $_SESSION['glpiactiveentities'] = [0];
+        $_SESSION['glpiactiveentities_string'] = "'0'";
+        try {
+            $category = ControlBlockerRules::CATEGORY_NONCONFORMITY;
+            $rows = ControlBlocker::rows(ControlBlocker::collect(), 'code', 'ASC', $category);
+            foreach ($rows as $row) {
+                $this->assertSame([$category], $this->categories($row['blockers']));
+                $this->assertSame(count($row['blockers']), $row['summary']['total']);
+            }
+            $lines = Csv::neutralizeRows(ControlBlocker::csvRows($rows, []));
+        } finally {
+            [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']] = $active;
+        }
+        $names = array_column($lines, 4);
+        $this->assertContains('\'=HYPERLINK("http://exemple.test")', $names);
+        $this->assertNotContains('Constat caché 2007', $names, 'Non-conformité d\'une autre entité.');
+        $this->assertCount(7, $lines[0]);
+
+        $general = [['severity' => 'high', 'category' => 'soa', 'name' => 'SoA', 'detail' => 'd', 'fix' => 'f']];
+        $this->assertSame('SoA', ControlBlocker::csvRows([], $general)[1][4]);
+        $this->assertStringEndsWith('/front/controlblocker.export.php', ControlBlocker::getExportURL());
     }
 }

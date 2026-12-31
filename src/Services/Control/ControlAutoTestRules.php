@@ -31,8 +31,8 @@ use GlpiPlugin\Grcmanager\Services\Risk\KriRules;
  * dès l'égalité, comme les seuils des KRI).
  *
  * Escalade : au premier échec, le responsable du plan de test est prévenu ; si l'échec dure depuis
- * N jours (réglage, 0 : jamais), le groupe RSSI l'est aussi. Une réussite remet le compteur à zéro ;
- * un relevé impossible ne change rien.
+ * N jours (réglage, 0 : jamais), le groupe RSSI l'est aussi. Une réussite remet le compteur à zéro et,
+ * après un échec signalé, annonce le retour au vert (issue #2012) ; un relevé impossible ne change rien.
  */
 final class ControlAutoTestRules
 {
@@ -54,6 +54,12 @@ final class ControlAutoTestRules
     /** Escalade par défaut après 7 jours d'échec ; 0 la désactive, 365 au plus. */
     public const DEFAULT_ESCALATION_DAYS = 7;
     public const MAX_ESCALATION_DAYS = 365;
+
+    /** Issue #2012 : période d'un historique archivé ou résumé pour un test d'efficacité, en mois. */
+    public const EVIDENCE_MONTHS = 12;
+
+    /** Au-delà, un résultat est trop ancien pour décrire l'état actuel de la mesure, en jours. */
+    public const FRESH_DAYS = 31;
 
     /** Historique affiché sur la fiche de la mesure (les plus récents). */
     public const HISTORY_LIMIT = 60;
@@ -170,12 +176,12 @@ final class ControlAutoTestRules
     /**
      * Prochaine étape de la notification d'un test, après un relevé.
      *
-     * - Réussite : rien à envoyer, l'état revient à « personne prévenue ».
+     * - Réussite : l'état revient à « personne prévenue » ; retour au vert annoncé si l'échec l'avait été.
      * - Échec pas encore signalé : le responsable du plan de test est prévenu.
      * - Échec qui dure depuis au moins N jours (N > 0), pas encore escaladé : le groupe RSSI l'est.
      * - Relevé impossible : rien ne change.
      *
-     * @return array{event: ?string, notified: int} event : 'failed', 'escalated' ou null
+     * @return array{event: ?string, notified: int} event : 'failed', 'escalated', 'recovered' ou null
      */
     public static function notificationStep(
         string $result,
@@ -185,7 +191,10 @@ final class ControlAutoTestRules
         string $today
     ): array {
         if ($result === self::PASSED) {
-            return ['event' => null, 'notified' => self::NOTIFIED_NONE];
+            return [
+                'event'    => $notified >= self::NOTIFIED_OWNER ? 'recovered' : null,
+                'notified' => self::NOTIFIED_NONE,
+            ];
         }
         if ($result !== self::FAILED) {
             return ['event' => null, 'notified' => $notified];
@@ -202,6 +211,59 @@ final class ControlAutoTestRules
         }
 
         return ['event' => null, 'notified' => $notified];
+    }
+
+    /**
+     * Issue #2012 : résultat de test d'efficacité proposé d'après un historique, à confirmer par une
+     * personne : inefficace si le dernier relevé mesuré est en échec, partiellement efficace si la
+     * période compte un échec, efficace sinon ; null sans relevé mesuré.
+     *
+     * @param list<array<string, mixed>> $history du plus récent au plus ancien
+     */
+    public static function proposedTestResult(array $history): ?string
+    {
+        $results = array_values(array_filter(
+            array_map(static fn (array $row): string => (string) ($row['result'] ?? ''), $history),
+            static fn (string $result): bool => in_array($result, [self::PASSED, self::FAILED], true)
+        ));
+        if ($results === []) {
+            return null;
+        }
+        if ($results[0] === self::FAILED) {
+            return ControlTestRules::RESULT_INEFFECTIVE;
+        }
+
+        return in_array(self::FAILED, $results, true)
+            ? ControlTestRules::RESULT_PARTIAL
+            : ControlTestRules::RESULT_EFFECTIVE;
+    }
+
+    /**
+     * Issue #2012 : part des tests actifs d'une mesure réussis à leur dernier relevé, de 0 à 1 ; null si
+     * aucun n'a de résultat récent. Un test en pause, non mesuré ou relevé il y a trop longtemps est ignoré.
+     *
+     * @param list<array<string, mixed>> $tests lignes des tests (is_active, last_result, last_check_date)
+     * @return array{passed: int, total: int, share: float}|null
+     */
+    public static function passingShare(array $tests, string $today): ?array
+    {
+        $limit = date('Y-m-d', (int) strtotime($today . ' -' . self::FRESH_DAYS . ' days'));
+        $total = 0;
+        $passed = 0;
+        foreach ($tests as $test) {
+            $result = (string) ($test['last_result'] ?? '');
+            if (
+                (int) ($test['is_active'] ?? 0) !== 1
+                || !in_array($result, [self::PASSED, self::FAILED], true)
+                || substr((string) ($test['last_check_date'] ?? ''), 0, 10) < $limit
+            ) {
+                continue;
+            }
+            $total++;
+            $passed += $result === self::PASSED ? 1 : 0;
+        }
+
+        return $total === 0 ? null : ['passed' => $passed, 'total' => $total, 'share' => $passed / $total];
     }
 
     /**

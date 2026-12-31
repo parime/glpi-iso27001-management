@@ -552,6 +552,13 @@
                {% endif %}
             {% endif %}
          {% endif %}
+         {# Issue #2000 : licences des images (A.5.32) et alertes d'exécution (A.8.16). #}
+         {% if docker.licenses is defined %}
+            {% include '@grcmanager/_docker_licenses_evidence.html.twig' with {'lic': docker.licenses} only %}
+         {% endif %}
+         {% if docker.runtime is defined %}
+            {% include '@grcmanager/_docker_runtime_evidence.html.twig' with {'run': docker.runtime} only %}
+         {% endif %}
          <small class="form-hint d-block mt-1">
             {{- __('Read live from the Docker inventory plugin, on your active entities and within your rights there. Read only: nothing is changed.', 'grcmanager') -}}
          </small>
@@ -699,7 +706,7 @@
       {{ fields.htmlField('', software_licenses_html, __('Software license compliance', 'grcmanager'), {'full_width': true}) }}
    {% endif %}
 
-   {# Issue #847 : chiffrement des disques du parc (A.8.24, A.8.1), dans les entités de la personne. #}
+   {# Issue #847 : chiffrement des disques du parc (A.8.24, A.8.1, A.7.9, A.7.10), dans les entités de la personne. #}
    {% if disk_encryption is defined and disk_encryption is not null %}
       {% set disk_encryption_html %}
          <div id="grc-disk-encryption-evidence">

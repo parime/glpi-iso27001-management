@@ -302,6 +302,10 @@ class PageHelp
                     'Identify risks, assess them, decide on a treatment (reduce, accept, transfer, avoid) and set a '
                         . 'review date. The owner is notified when it is due.',
                     'grcmanager'
+                ) . ' ' . __(
+                    'On each risk, a residual rating is suggested from the linked controls, their tests and the '
+                        . 'treatment plan: a risk already assessed only changes once the suggestion is accepted.',
+                    'grcmanager'
                 ),
                 'reference' => __('ISO 27001, 6.1.2 and 6.1.3; 8.2 and 8.3', 'grcmanager'),
             ],
@@ -501,7 +505,7 @@ class PageHelp
                         . 'effectiveness test of the control to keep the evidence.',
                     'grcmanager'
                 ),
-                'reference' => __('ISO/IEC 27001, controls A.8.24 and A.8.1', 'grcmanager'),
+                'reference' => __('ISO/IEC 27001, controls A.8.24, A.8.1, A.7.9 and A.7.10', 'grcmanager'),
             ],
             // Issue #835 : audit de sécurité de l'Active Directory.
             'adsecurityaudit' => [

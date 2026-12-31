@@ -47,6 +47,21 @@ if (isset($_POST['update'])) {
     // Relevé à la demande : dernière valeur enregistrée de l'indicateur, sans relancer sa source.
     $test->evaluate(false);
     Session::addMessageAfterRedirect(htmlescape(__('Automated test checked.', 'grcmanager')));
+} elseif (isset($_POST['archive_history'])) {
+    // Issue #2012 : historique joint aux preuves de la mesure, donc au dossier de preuves.
+    $control = $test->getControl();
+    if ($control === null || !ControlAutoTest::canArchive($control)) {
+        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+    }
+    $archived = $test->archiveHistory();
+    Session::addMessageAfterRedirect(htmlescape(match (true) {
+        $archived['created'] => __(
+            'History added to the documents of the control: it is now part of the evidence pack.',
+            'grcmanager'
+        ),
+        $archived['id'] > 0  => __('This history is already among the evidence of the control.', 'grcmanager'),
+        default              => __('No history was added to the evidence.', 'grcmanager'),
+    }), false, $archived['id'] > 0 ? INFO : ERROR);
 } elseif (isset($_POST['create_ticket'])) {
     Session::checkRight(Ticket::$rightname, CREATE);
     $ticketsId = $test->createTicket();

@@ -108,18 +108,24 @@ final class SamplingPlanRules
     }
 
     /**
-     * Le constat porte-t-il sur le processus ? Même libellé de processus, ou une de ses clauses ou
-     * mesures est une mesure de l'Annexe A du processus.
+     * Le constat porte-t-il sur le processus ? Processus choisi sur le constat ; sans choix, même libellé ;
+     * ou une de ses clauses ou mesures est une mesure de l'Annexe A du processus.
      *
+     * @param int $findingProcessId processus choisi sur le constat (0 : aucun, issue #2013)
      * @param list<string> $processCodes mesures de l'Annexe A du processus
      */
     public static function findingConcernsProcess(
         string $findingProcess,
         string $findingRequirement,
         string $processLabel,
-        array $processCodes
+        array $processCodes,
+        int $findingProcessId = 0,
+        int $processId = 0
     ): bool {
-        $label = self::normalizeLabel($processLabel);
+        if ($findingProcessId > 0 && $findingProcessId === $processId) {
+            return true;
+        }
+        $label = $findingProcessId > 0 ? '' : self::normalizeLabel($processLabel);
         if ($label !== '' && self::normalizeLabel($findingProcess) === $label) {
             return true;
         }

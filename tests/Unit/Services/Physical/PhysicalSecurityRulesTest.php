@@ -113,4 +113,20 @@ final class PhysicalSecurityRulesTest extends TestCase
         );
         $this->assertSame([], Rules::zoneWarnings(Rules::ZONE_SENSITIVE, ['badge'], true));
     }
+
+    /** Issue #2004 : seules les mesures évaluées d'une évaluation terminée reçoivent le rapport. */
+    public function testEvidenceCodes(): void
+    {
+        $states = [
+            'A.7.10' => Rules::STATE_PARTIAL,
+            'A.7.1'  => Rules::STATE_COMPLIANT,
+            'A.7.2'  => Rules::STATE_NONCOMPLIANT,
+            'A.7.3'  => Rules::STATE_NOT_ASSESSED,
+            'A.7.4'  => Rules::STATE_NOT_APPLICABLE,
+            'A.5.1'  => Rules::STATE_COMPLIANT,
+        ];
+        $this->assertSame(['A.7.1', 'A.7.2', 'A.7.10'], Rules::evidenceCodes(Rules::STATUS_COMPLETED, $states));
+        $this->assertSame([], Rules::evidenceCodes(Rules::STATUS_IN_PROGRESS, $states), 'Évaluation en cours.');
+        $this->assertSame([], Rules::evidenceCodes(Rules::STATUS_COMPLETED, []), 'Rien d\'évalué.');
+    }
 }
