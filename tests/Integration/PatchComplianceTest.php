@@ -199,4 +199,24 @@ final class PatchComplianceTest extends GrcmanagerIntegrationTestCase
             $_SESSION['glpiactiveprofile']['computer'] = $right;
         }
     }
+
+    /** Issue #2004 : constat de la préparation à la certification. */
+    public function testCertificationReadinessFact(): void
+    {
+        $fact = PatchCompliance::readinessFact();
+        $this->assertNotNull($fact);
+        $this->assertStringContainsString('66', $fact);
+        $steps = json_encode(\GlpiPlugin\Grcmanager\CertificationReadiness::steps());
+        $this->assertStringContainsString('patchcompliance.php', (string) $steps, 'Lien vers la page.');
+
+        $right = $_SESSION['glpiactiveprofile']['computer'];
+        $_SESSION['glpiactiveprofile']['computer'] = 0;
+        PatchCompliance::reset();
+        try {
+            $this->assertNull(PatchCompliance::readinessFact());
+        } finally {
+            $_SESSION['glpiactiveprofile']['computer'] = $right;
+            PatchCompliance::reset();
+        }
+    }
 }

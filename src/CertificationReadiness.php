@@ -898,6 +898,12 @@ class CertificationReadiness extends CommonGLPI
             $facts[] = $encryption;
             $links[] = self::link(DiskEncryption::getTypeName(), DiskEncryption::getSearchURL(), 'ti-lock');
         }
+        // Issue #2004 : retard des correctifs de sécurité (A.8.8), sans effet sur l'état.
+        $patches = PatchCompliance::readinessFact();
+        if ($patches !== null) {
+            $facts[] = $patches;
+            $links[] = self::link(PatchCompliance::getTypeName(), PatchCompliance::getSearchURL(), 'ti-refresh-alert');
+        }
         // Issue #852 : couverture MFA (A.8.5), sans effet sur l'état.
         $mfa = MfaCoverage::readinessFact();
         if ($mfa !== null) {

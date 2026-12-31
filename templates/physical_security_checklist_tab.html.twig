@@ -17,6 +17,7 @@
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% set v = {'is_horizontal': false} %}
 
+{% include '@grcmanager/_physical_security_report.html.twig' with {'report': report, 'action': action, 'assessment_id': assessment_id} only %}
 <div class="card" id="grc-physical-checklist">
    <div class="card-header">
       <h3 class="card-title"><i class="ti ti-list-check me-2"></i>{{ __('Physical security checklist', 'grcmanager') }}</h3>

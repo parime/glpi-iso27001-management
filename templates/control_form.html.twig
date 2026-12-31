@@ -699,7 +699,7 @@
       {{ fields.htmlField('', software_licenses_html, __('Software license compliance', 'grcmanager'), {'full_width': true}) }}
    {% endif %}
 
-   {# Issue #847 : chiffrement des disques du parc (A.8.24, A.8.1), dans les entités de la personne. #}
+   {# Issue #847 : chiffrement des disques du parc (A.8.24, A.8.1, A.7.9, A.7.10), dans les entités de la personne. #}
    {% if disk_encryption is defined and disk_encryption is not null %}
       {% set disk_encryption_html %}
          <div id="grc-disk-encryption-evidence">

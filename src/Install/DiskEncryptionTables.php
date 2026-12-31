@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use Glpi\DBAL\QuerySubQuery;
 use Migration;
 
 /**
@@ -55,8 +56,18 @@ final class DiskEncryptionTables implements FeatureTables
         $migration->dropTable(self::KEYS);
     }
 
+    /**
+     * Issue #2004 : déclarations restées après la suppression définitive de leur ordinateur.
+     */
     public static function migrate(Migration $migration): void
     {
+        global $DB;
+
+        if ($DB->tableExists(self::KEYS)) {
+            $DB->delete(self::KEYS, [
+                'NOT' => ['computers_id' => new QuerySubQuery(['SELECT' => 'id', 'FROM' => 'glpi_computers'])],
+            ]);
+        }
     }
 
     public static function pluginClasses(): array

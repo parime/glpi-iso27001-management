@@ -1749,7 +1749,7 @@ class Control extends ControlBase
             'secure_development'      => SecureDevelopment::evidence($code),
             // Issue #779 : conformité des licences logicielles, preuve de la mesure A.5.32.
             'software_licenses'       => SoftwareLicenseCompliance::evidence($code),
-            // Issue #847 : chiffrement des disques du parc, preuve des mesures A.8.24 et A.8.1.
+            // Issue #847 : chiffrement des disques du parc, preuve des mesures A.8.24, A.8.1, A.7.9 et A.7.10.
             'disk_encryption'         => DiskEncryption::evidence($code),
             // Issue #854 : retard des correctifs de sécurité, preuve des mesures A.8.8 et A.8.19.
             'patch_compliance'        => PatchCompliance::evidence($code),

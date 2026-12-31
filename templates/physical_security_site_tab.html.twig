@@ -41,6 +41,7 @@
                   <th>{{ __('Assessor', 'grcmanager') }}</th>
                   <th>{{ __('Score', 'grcmanager') }}</th>
                   <th>{{ __('Next assessment', 'grcmanager') }}</th>
+                  <th>{{ __('Report', 'grcmanager') }}</th>
                </tr>
             </thead>
             <tbody>
@@ -51,6 +52,7 @@
                   <td>{{ row.assessor ?: '-' }}</td>
                   <td>{% if row.summary.score is not null %}<span class="badge bg-blue-subtle text-blue-emphasis">{{ row.summary.score }}%</span>{% else %}-{% endif %}</td>
                   <td>{{ row.next ?: '-' }}</td>
+                  <td><a href="{{ row.pdf_url }}" class="grc-physical-site-pdf text-nowrap" title="{{ __('Checklist, findings, actions and zones of this assessment, for the auditor.', 'grcmanager') }}"><i class="ti ti-file-type-pdf me-1"></i>PDF<span class="visually-hidden"> {{ row.date }}</span></a></td>
                </tr>
             {% endfor %}
             </tbody>
