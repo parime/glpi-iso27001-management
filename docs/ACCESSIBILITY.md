@@ -76,6 +76,34 @@ parcours clés et vérifie, dans le contenu du plugin : focus visible, nom acces
 piège au clavier, bouton d'action principal atteint. Ce contrôle automatique ne remplace pas
 l'essai avec un lecteur d'écran.
 
+### Écrans étroits, erreurs de saisie et infobulles
+
+`tests/security/a11y-reflow.py` mesure ce que les deux autres contrôles ne voient pas. Sur les
+268 pages qui s'ouvrent sans paramètre (GLPI 12.0.2, super-administrateur, jeu de données des tests
+de sécurité, décembre 2026), le premier passage relevait 147 défauts. Après corrections, il en
+restait 11 ; les dix pages concernées ou proches ont été corrigées puis mesurées à nouveau, sans défaut :
+
+- **largeur de 320 px** : 53 pages défilaient dans les deux sens. Les lignes de boutons et de filtres passent
+  maintenant à la ligne et les tableaux défilent dans leur cadre. À 720 px (zoom de 200 % sur un écran de
+  1440 px), aucune page ne débordait ;
+- **cadres qui défilent** : ils s'atteignent au clavier et portent un nom ;
+- **erreurs de saisie** : un champ refusé par le navigateur porte `aria-invalid` et un message écrit dessous,
+  relié par `aria-describedby`, retiré dès que la valeur convient ;
+- **textes d'aide** : 448 des 521 aides relevées sont reliées à leur champ, contre 7 avant. Les autres concernent
+  plusieurs champs ou une liste : rien n'est deviné ;
+- **infobulles** : l'explication d'un badge ou d'un en-tête s'affiche aussi au clavier et se ferme avec Échap.
+  Une même explication répétée dans la page n'ajoute qu'un seul arrêt à la touche Tab ;
+- **graphiques** : textes et axes suivent la palette de GLPI, le dessin suit la largeur de l'écran, et la courbe
+  de la simulation des pertes a un tableau de ses valeurs.
+
+### Pages publiques
+
+Le canal de signalement anonyme, le questionnaire fournisseur, le signalement par un fournisseur et la page de
+confiance s'ouvrent sans compte et sans script. Mesurés avec axe-core (toutes les règles ci-dessous), y
+compris après un envoi refusé : aucun défaut, et aucun défilement horizontal à 320 px. Après un refus, le titre de la page commence par
+« Erreur », le premier champ en cause reçoit le focus, son message lui est relié et le résumé renvoie à
+chaque champ. Dans le questionnaire, chaque groupe de champs porte le texte de sa question.
+
 ## Défauts connus
 
 ### Dans le plugin
@@ -83,10 +111,10 @@ l'essai avec un lecteur d'écran.
 Les deux derniers points sont les couples (page, règle) qui restent dans
 `tests/security/a11y-baseline.json` :
 
-- **Informations données par une infobulle** : certains badges portent leur explication dans une
-  infobulle, qu'on n'atteint qu'à la souris. Le badge lui-même a toujours un texte.
-- **Compléments posés par script** : sans JavaScript, la portée des en-têtes de tableau et le nom de
-  quelques icônes manquent.
+- **Erreurs signalées par le serveur** dans les écrans de GLPI (pas les pages publiques) : elles s'affichent dans
+  une notification de GLPI, sans lien avec le champ en cause.
+- **Compléments posés par script** : sans JavaScript, la portée des en-têtes de tableau, le nom de
+  quelques icônes, le lien des aides et l'affichage des infobulles au clavier manquent.
 - **Ordre des titres sous GLPI 11** : l'en-tête des formulaires génériques (h3) et les titres de
   leurs sections viennent du cœur de GLPI 11. Sont concernés les formulaires des registres RGPD,
   des modèles de messages de crise, des scénarios, des procédures de remédiation, des campagnes de
@@ -153,6 +181,8 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
     par page et par règle ;
   - `tests/security/a11y-check.py` : contrôle et cliquet en intégration continue, avec
     `tests/security/a11y-palette.php` pour le thème sombre.
+  - `tests/security/a11y-reflow.py` : largeur de 320 px, zoom de 200 %, cadres défilants, erreurs et aides
+    reliées aux champs, à la demande.
 - **Environnements** : GLPI 12.0 pour l'audit complet ; GLPI 11.0 et 12.0 en intégration continue,
   avec le jeu de données des tests de sécurité.
 

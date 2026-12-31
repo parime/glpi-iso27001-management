@@ -102,6 +102,7 @@
             </p>
             <div class="row g-3">
                <div class="col-xl-5">
+                  <div class="table-responsive">
                   <table class="table table-sm table-vcenter mb-2">
                      <thead>
                         <tr>
@@ -128,6 +129,7 @@
                         </tr>
                      </tbody>
                   </table>
+                  </div>
                   {% if result.treated == 0 %}
                      <p class="small text-secondary mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('No risk has values after treatment yet: both columns are equal. Fill in the "After treatment" column of the financial estimate of the risks.', 'grcmanager') }}</p>
                   {% else %}

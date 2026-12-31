@@ -73,6 +73,33 @@ keyboard only (Tab key) and checks, in the plugin content: visible focus, access
 keyboard trap, main action button reached. This automated check does not replace a test with a
 screen reader.
 
+### Narrow screens, input errors and tooltips
+
+`tests/security/a11y-reflow.py` measures what the two other checks do not see. On the 268 pages that
+open without a parameter (GLPI 12.0.2, super-administrator, security test data set, December 2026),
+the first pass found 147 defects. After the fixes 11 were left; the ten pages involved or close to
+them were fixed and measured again, with no defect:
+
+- **320 px width**: 53 pages scrolled in both directions. Rows of buttons and filters now wrap, and tables
+  scroll inside their own frame. At 720 px (200 % zoom on a 1440 px screen), no page overflowed;
+- **scrolling frames**: they can be reached with the keyboard and have a name;
+- **input errors**: a field refused by the browser carries `aria-invalid` and a message written below it,
+  linked by `aria-describedby`, removed as soon as the value is right;
+- **help texts**: 448 of the 521 help texts found are linked to their field, against 7 before. The others
+  are about several fields or a list: nothing is guessed;
+- **tooltips**: the explanation of a badge or of a header is also shown with the keyboard and closes with
+  Escape. The same explanation repeated in a page adds a single Tab stop;
+- **charts**: texts and axes follow the GLPI palette, the drawing follows the screen width, and the curve of
+  the loss simulation has a table of its values.
+
+### Public pages
+
+The anonymous alert channel, the supplier questionnaire, the report by a supplier and the trust page open
+without an account and without a script. Measured with axe-core (all the rules below), including after a refused
+sending: no defect, and no horizontal scrolling at 320 px. After a refusal, the page title starts with "Error", the first field involved
+gets the focus, its message is linked to it and the summary links to each field. In the questionnaire,
+each group of fields carries the text of its question.
+
 ## Known defects
 
 ### In the plugin
@@ -80,10 +107,10 @@ screen reader.
 The last two points are the (page, rule) pairs still listed in
 `tests/security/a11y-baseline.json`:
 
-- **Information given by a tooltip**: some badges carry their explanation in a tooltip that can only
-  be reached with a mouse. The badge itself always has a text.
-- **Additions made by a script**: without JavaScript, the scope of table headers and the name of a
-  few icons are missing.
+- **Errors reported by the server** in the GLPI screens (not the public pages): they are shown in a GLPI
+  notification, with no link to the field involved.
+- **Additions made by a script**: without JavaScript, the scope of table headers, the name of a
+  few icons, the link of help texts and the keyboard display of tooltips are missing.
 - **Heading order under GLPI 11**: the header of generic forms (h3) and the titles of their
   sections come from the GLPI 11 core. This affects the forms of the GDPR registers, crisis
   message templates, scenarios, remediation playbooks and maturity campaigns, as well as the
@@ -147,6 +174,8 @@ The continuous integration check excludes these core elements (the `CORE` list i
     and by rule;
   - `tests/security/a11y-check.py`: check and ratchet in continuous integration, with
     `tests/security/a11y-palette.php` for the dark theme.
+  - `tests/security/a11y-reflow.py`: 320 px width, 200 % zoom, scrolling frames, errors and help texts linked to
+    their fields, on demand.
 - **Environments**: GLPI 12.0 for the full audit; GLPI 11.0 and 12.0 in continuous integration,
   with the security test data set.
 
