@@ -167,7 +167,53 @@ final class LicenseInventory
     }
 
     /**
-     * Installations lues, avec leur logiciel et l'éditeur de celui-ci.
+     * Issue #2042 : logiciels qui peuvent donner un constat, soit d'un éditeur surveillé (et non ignoré),
+     * soit avec une licence. Les installations des autres ne sont pas lues : elles ne comptent jamais.
+     *
+     * @return list<int>
+     */
+    private static function relevantSoftware(): array
+    {
+        global $DB;
+
+        $settings = self::settings();
+        $relevant = [];
+        foreach (
+            $DB->request([
+                'SELECT'     => ['glpi_softwares.id', 'glpi_softwares.name', 'glpi_manufacturers.name AS manufacturer'],
+                'FROM'       => 'glpi_softwares',
+                'INNER JOIN' => [
+                    'glpi_manufacturers' => ['FKEY' => [
+                        'glpi_softwares'     => 'manufacturers_id',
+                        'glpi_manufacturers' => 'id',
+                    ]],
+                ],
+                'WHERE'      => ['glpi_softwares.is_deleted' => 0, 'glpi_softwares.is_template' => 0],
+            ]) as $row
+        ) {
+            if (
+                LicenseComplianceRules::isWatchedPublisher((string) $row['manufacturer'], $settings['publishers'])
+                && !LicenseComplianceRules::isIgnoredSoftware((string) $row['name'], $settings['ignored'])
+            ) {
+                $relevant[(int) $row['id']] = true;
+            }
+        }
+        foreach (
+            $DB->request([
+                'SELECT'   => ['softwares_id'],
+                'DISTINCT' => true,
+                'FROM'     => 'glpi_softwarelicenses',
+                'WHERE'    => ['is_deleted' => 0, 'is_template' => 0],
+            ]) as $row
+        ) {
+            $relevant[(int) $row['softwares_id']] = true;
+        }
+
+        return array_keys($relevant);
+    }
+
+    /**
+     * Installations de ces logiciels, avec leur logiciel et l'éditeur de celui-ci.
      *
      * @return list<array{install: Install, software: Software}>
      */
@@ -176,6 +222,10 @@ final class LicenseInventory
         global $DB, $CFG_GLPI;
 
         $rows = [];
+        $relevant = self::relevantSoftware();
+        if ($relevant === []) {
+            return [];
+        }
         foreach ($CFG_GLPI['software_types'] ?? [] as $itemtype) {
             $assetCriteria = self::assetCriteria($itemtype, $restrict);
             if ($assetCriteria === null) {
@@ -218,6 +268,7 @@ final class LicenseInventory
                     'glpi_items_softwareversions.is_deleted' => 0,
                     'glpi_softwares.is_deleted'              => 0,
                     'glpi_softwares.is_template'             => 0,
+                    'glpi_softwares.id'                      => $relevant,
                 ] + $assetCriteria,
             ]);
             foreach ($iterator as $row) {
