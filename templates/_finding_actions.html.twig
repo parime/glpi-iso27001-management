@@ -28,7 +28,7 @@
 {% if row.can_decide %}
    <details class="mt-1">
       <summary class="btn btn-sm btn-outline-secondary text-wrap"><i class="ti ti-gavel me-1" aria-hidden="true"></i>{{ row.can_accept ? __('Accept the risk or false positive', 'grcmanager') : __('False positive', 'grcmanager') }}</summary>
-      <form method="post" action="{{ action }}" class="mt-2 d-flex flex-column gap-1 small" style="min-width: 14rem;">
+      <form method="post" action="{{ action }}" class="mt-2 d-flex flex-column gap-1 small" style="min-width: 12.5rem;">
          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="finding" value="{{ row.id }}">
          {% if row.can_accept %}

@@ -38,13 +38,13 @@
         <input type="hidden" name="method" value="technical">
         <input type="hidden" name="test_date" value="{{ proposal.date }}">
         <input type="hidden" name="documents_id" value="{{ proposal.documents_id }}">
-        <div class="col-md-3">
+        <div class="col-md-4">
           <label class="form-label" for="grc-auto-test-result-{{ test.id }}">{{ __('Result', 'grcmanager') }}</label>
           <select id="grc-auto-test-result-{{ test.id }}" name="result" class="form-select">
             {% for key, info in test_results %}<option value="{{ key }}" {{ key == proposal.result ? 'selected' : '' }}>{{ info.label }}</option>{% endfor %}
           </select>
         </div>
-        <div class="col-md-9">
+        <div class="col-md-8">
           <label class="form-label" for="grc-auto-test-comment-{{ test.id }}">{{ __('Finding', 'grcmanager') }}</label>
           <textarea id="grc-auto-test-comment-{{ test.id }}" name="comment" class="form-control" rows="3">{{ proposal.comment }}</textarea>
         </div>

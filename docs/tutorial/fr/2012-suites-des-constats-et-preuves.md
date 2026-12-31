@@ -7,7 +7,7 @@ parfois il n'existe pas. Dites-le dans GRC, avec la raison : personne n'aura à 
    (voir {{step:0625-tests-intrusion-analyses-applicatives}}) et trouvez le constat. Exemple fictif :
    « Version de TLS ancienne » sur `portail.example.test`.
 2. Cliquez sur **Accepter le risque ou faux positif**, puis choisissez :
-   - **Accepter le risque pour un temps** : écrivez le motif et la date de révision. GRC crée une dérogation. Une
+   - **Accepter le risque pour un temps** : écrivez la raison et la date de révision. GRC crée une dérogation. Une
      autre personne doit l'approuver ; d'ici là, le constat reste à traiter ;
    - **Faux positif** : écrivez pourquoi la vulnérabilité n'existe pas. Le constat quitte la liste des constats
      ouverts. Vous pourrez le rouvrir.
