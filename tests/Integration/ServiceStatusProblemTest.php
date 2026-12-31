@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Config;
+use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\BusinessProcess;
 use GlpiPlugin\Grcmanager\Install\ServiceStatusSubscriptionTables as SubscriptionTables;
 use GlpiPlugin\Grcmanager\Install\ServiceStatusTables as Tables;
@@ -185,7 +186,7 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(2, $queued(), 'Les abonnés sont prévenus du retour au vert.');
 
         $service = self::service($mail);
-        $this->assertSame('', $service['message']);
+        $this->assertSame(ServiceStatus::settings()['back_message'], $service['message']);
         $this->assertSame($problem, $service['problem']['id'], 'Le Problème reste lié.');
         $this->assertFalse($service['propose_back']);
         $this->assertTrue($service['automatic']);
@@ -221,6 +222,129 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
         $this->solve($problem);
         $this->assertSame(Rules::OUTAGE, self::stateOf($mail));
         $this->assertSame(1, countElementsInTable(Tables::HISTORY));
+    }
+
+    /** @return list<array<string, mixed>> détails des changements d'état du journal d'audit, du plus ancien au plus récent */
+    private static function auditDetails(int $afterId): array
+    {
+        global $DB;
+
+        return array_map(
+            static fn (array $row): array => json_decode((string) $row['details'], true)
+                + ['items_id' => (int) $row['items_id'], 'entities_id' => $row['entities_id']],
+            iterator_to_array($DB->request([
+                'FROM'  => AuditLog::getTable(),
+                'WHERE' => ['action' => ServiceStatus::AUDIT_ACTION, 'id' => ['>', $afterId]],
+                'ORDER' => 'id',
+            ]), false)
+        );
+    }
+
+    private static function lastAuditId(): int
+    {
+        global $DB;
+
+        $row = $DB->request(['SELECT' => 'id', 'FROM' => AuditLog::getTable(), 'ORDER' => 'id DESC', 'LIMIT' => 1])
+            ->current();
+
+        return (int) ($row['id'] ?? 0);
+    }
+
+    public function testLinkingASolvedProblemSetsTheServiceBackAndIsAudited(): void
+    {
+        $mail = $this->process('Mail service 862 link');
+        $solved = $this->problem('Mail outage 862 link');
+        $this->solve($solved);
+        $this->enable([$mail], true);
+        Config::setConfigurationValues(ServiceStatus::CONFIG_CONTEXT, [ServiceStatus::BACK_MESSAGE_KEY => 'All good']);
+        $last = self::lastAuditId();
+
+        // Panne déclarée avec un Problème déjà résolu : le choix de la personne est respecté.
+        $input = ['status' => Rules::OUTAGE, 'message' => 'Down'];
+        $this->assertTrue(ServiceStatus::changeStatus($mail, $input + ['problems_id' => $solved]));
+        $this->assertSame(Rules::OUTAGE, self::stateOf($mail));
+        // Même Problème toujours lié : rien de nouveau.
+        $this->assertTrue(ServiceStatus::changeStatus($mail, $input + ['problems_id' => $solved]));
+        $this->assertSame(Rules::OUTAGE, self::stateOf($mail));
+        $this->assertTrue(ServiceStatus::changeStatus($mail, $input));
+
+        // Lié pendant la panne : retour automatique, message réglé, historique et journal d'audit.
+        $this->assertTrue(ServiceStatus::changeStatus($mail, $input + ['problems_id' => $solved]));
+        $service = self::service($mail);
+        $this->assertSame(Rules::OPERATIONAL, $service['status']);
+        $this->assertSame('All good', $service['message']);
+        $this->assertSame($solved, $service['problem']['id']);
+        $this->assertTrue($service['automatic']);
+        $audit = self::auditDetails($last);
+        $this->assertCount(2, $audit);
+        $this->assertSame(
+            [[Rules::OPERATIONAL, Rules::OUTAGE, false], [Rules::OUTAGE, Rules::OPERATIONAL, true]],
+            array_map(static fn (array $d): array => [$d['before'], $d['after'], $d['automatic']], $audit)
+        );
+        $this->assertSame([$mail, $solved, 0], [
+            $audit[1]['service_id'], $audit[1]['problems_id'], (int) $audit[1]['entities_id'],
+        ]);
+    }
+
+    public function testLinkingASolvedProblemOnlyProposesTheReturnWithoutTheSetting(): void
+    {
+        $mail = $this->process('Mail service 862 link');
+        $solved = $this->problem('Mail outage 862 link');
+        $this->solve($solved);
+        $this->enable([$mail], false);
+        $input = ['status' => Rules::OUTAGE, 'message' => 'Down'];
+        $this->assertTrue(ServiceStatus::changeStatus($mail, $input));
+        $this->assertTrue(ServiceStatus::changeStatus($mail, $input + ['problems_id' => $solved]));
+        $this->assertSame(Rules::OUTAGE, self::stateOf($mail));
+        $this->assertTrue(self::service($mail)['propose_back']);
+    }
+
+    public function testAnOpenProblemDoesNotSetTheServiceBack(): void
+    {
+        $mail = $this->process('Mail service 862 link');
+        $this->enable([$mail], true);
+        $input = ['status' => Rules::OUTAGE, 'message' => 'Down'];
+        $this->assertTrue(ServiceStatus::changeStatus($mail, $input));
+        $open = $this->problem('Mail outage 862 open');
+        $this->assertTrue(ServiceStatus::changeStatus($mail, $input + ['problems_id' => $open]));
+        $this->assertSame(Rules::OUTAGE, self::stateOf($mail));
+    }
+
+    public function testBackMessageReplacesTheOutageMessageAndDoesNotStayForTheNextOutage(): void
+    {
+        $mail = $this->process('Mail service 862 message');
+        $this->enable([$mail], false);
+        $default = ServiceStatus::settings()['back_message'];
+        $this->assertNotSame('', $default, 'Message livré tant que rien n\'est enregistré.');
+        $change = fn (string $status, string $message): string => ServiceStatus::changeStatus(
+            $mail,
+            ['status' => $status, 'message' => $message]
+        ) ? self::service($mail)['message'] : 'refused';
+
+        $this->assertSame('Down', $change(Rules::OUTAGE, 'Down'));
+        $last = self::lastAuditId();
+        $this->assertSame('Still down', $change(Rules::OUTAGE, 'Still down'));
+        $this->assertSame([], self::auditDetails($last), 'Message seul : pas un changement d\'état.');
+        // Champ laissé tel quel, retour au vert puis nouvelle panne.
+        $this->assertSame($default, $change(Rules::OPERATIONAL, 'Still down'));
+        $this->assertSame('', $change(Rules::OUTAGE, $default));
+        // Message écrit par la personne : gardé.
+        $this->assertSame('Fixed by Paul', $change(Rules::OPERATIONAL, 'Fixed by Paul'));
+        $this->assertSame('Down again', $change(Rules::OUTAGE, 'Down again'));
+        $this->assertTrue(ServiceStatus::backToOperational($mail));
+        $this->assertSame($default, self::service($mail)['message']);
+        $this->assertSame('Works tonight', $change(Rules::OPERATIONAL, 'Works tonight'));
+        $this->assertSame('Works tonight', $change(Rules::MAINTENANCE, 'Works tonight'));
+
+        // Réglage vidé : aucun message ; réglage absent du formulaire : inchangé.
+        ServiceStatus::saveSettings(['enabled' => '1', 'processes' => [$mail], 'back_message' => '  ']);
+        $this->assertSame('', ServiceStatus::settings()['back_message']);
+        $this->assertTrue(ServiceStatus::backToOperational($mail));
+        $this->assertSame('', self::service($mail)['message']);
+        ServiceStatus::saveSettings(['enabled' => '1', 'processes' => [$mail]]);
+        $this->assertSame('', ServiceStatus::settingsData()['back_message']);
+        ServiceStatus::saveSettings(['enabled' => '1', 'processes' => [$mail], 'back_message' => " Back \n online "]);
+        $this->assertSame('Back online', ServiceStatus::pageData()['back_message']);
     }
 
     public function testSettingIsSavedWithTheServiceStatusBlock(): void

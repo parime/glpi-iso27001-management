@@ -108,7 +108,7 @@ final class WhistleblowingTables implements FeatureTables
         }
         CronTask::Register(WhistleblowReport::class, WhistleblowDigest::CRON_NAME, HOUR_TIMESTAMP, [
             'comment' => 'Avis groupe quotidien aux gestionnaires du canal d alerte',
-            'mode'    => CronTask::MODE_EXTERNAL,
+            'mode'    => self::mailQueueMode(),
         ]);
         if (!$DB->tableExists(self::SALTS)) {
             $DB->doQuery("CREATE TABLE `" . self::SALTS . "` (
@@ -152,10 +152,40 @@ final class WhistleblowingTables implements FeatureTables
             $migration->migrationOneTable(self::REPORTS);
         }
         self::forgetQueuedNotifications();
+        self::followMailQueue();
 
         if ($DB->request(['FROM' => 'glpi_profilerights', 'WHERE' => ['name' => self::RIGHT]])->count() === 0) {
             ProfileRight::addProfileRights([self::RIGHT]);
         }
+    }
+
+    /**
+     * Mode (visites de GLPI ou ligne de commande) de la tâche qui envoie les courriels de GLPI : là où les
+     * courriels partent, l'avis groupé part aussi, même sans planificateur sur le serveur.
+     */
+    private static function mailQueueMode(): int
+    {
+        global $DB;
+
+        $row = $DB->request([
+            'SELECT' => ['mode'],
+            'FROM'   => 'glpi_crontasks',
+            'WHERE'  => ['itemtype' => 'QueuedNotification', 'name' => 'queuednotification'],
+        ])->current();
+
+        return (int) ($row['mode'] ?? 0) ?: CronTask::MODE_EXTERNAL;
+    }
+
+    /** Tâche déjà enregistrée mais jamais lancée : même mode que l'envoi des courriels. */
+    private static function followMailQueue(): void
+    {
+        global $DB;
+
+        $DB->update('glpi_crontasks', ['mode' => self::mailQueueMode()], [
+            'itemtype' => WhistleblowReport::class,
+            'name'     => WhistleblowDigest::CRON_NAME,
+            'lastrun'  => null,
+        ]);
     }
 
     /**

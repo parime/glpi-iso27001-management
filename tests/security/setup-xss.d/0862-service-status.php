@@ -21,4 +21,6 @@ $shownServices[] = (int) $out['servicestatus_process'];
 \Config::setConfigurationValues('plugin:grcmanager', [
     'service_status_enabled'   => '1',
     'service_status_processes' => json_encode($shownServices),
+    // Issue #2022 : message de retour au vert.
+    'service_status_back_message' => mb_substr($canary, 0, 255),
 ]);

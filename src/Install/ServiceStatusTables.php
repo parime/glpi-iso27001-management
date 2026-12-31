@@ -44,6 +44,8 @@ final class ServiceStatusTables implements FeatureTables
         'service_status_processes',
         // Lot 3 : retour automatique en Opérationnel quand le Problème lié est résolu.
         'service_status_auto_operational',
+        // Message affiché quand un service repasse en Opérationnel.
+        'service_status_back_message',
     ];
 
     public static function install(string $keySign, string $charset, string $collation): void

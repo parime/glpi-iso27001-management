@@ -112,6 +112,8 @@ class AuditLog extends CommonGLPI
             AuditWorksheetReview::ACTION_REOPEN => __('Audit worksheet reopened', 'grcmanager'),
             // Issue #1907 : documents mis à la corbeille ou comptes anonymisés à leur échéance.
             'retention_disposal' => __('Due data disposed of (GDPR)', 'grcmanager'),
+            // État des services : panne, perturbation, maintenance, retour au vert (manuel ou automatique).
+            ServiceStatus::AUDIT_ACTION => __('Service state changed', 'grcmanager'),
         ];
     }
 

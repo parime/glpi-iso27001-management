@@ -19,7 +19,10 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use GlpiPlugin\Grcmanager\Config\Block\WhistleblowingBlock;
+use GlpiPlugin\Grcmanager\Install\DataBackup;
 use GlpiPlugin\Grcmanager\Install\WhistleblowingTables as Tables;
+use GlpiPlugin\Grcmanager\Services\DataBackup\BackupFileReader;
 use GlpiPlugin\Grcmanager\Services\Whistleblowing\WhistleblowDigest;
 use GlpiPlugin\Grcmanager\Services\Whistleblowing\WhistleblowRules as Rules;
 use GlpiPlugin\Grcmanager\WhistleblowChannel;
@@ -184,6 +187,56 @@ final class WhistleblowDigestTest extends GrcmanagerIntegrationTestCase
         WhistleblowDigest::run(time() + 3600);
         $this->assertSame(0, countElementsInTable(Tables::SALTS));
         $this->assertSame(0, countElementsInTable(Tables::THROTTLES));
+    }
+
+    public function testHourlyCountersAreNotInTheExports(): void
+    {
+        $this->submit('PHPUnit digest export');
+        WhistleblowChannel::hitIp('request', Rules::LIMIT_IP_REQUESTS);
+        $tables = [Tables::REPORTS, Tables::THROTTLES, Tables::SALTS];
+        $file = DataBackup::export(null, $tables);
+        try {
+            $rows = [];
+            foreach ((new BackupFileReader($file['path']))->tables() as $section) {
+                $rows[$section['table']] = count(iterator_to_array($section['rows'], false));
+            }
+        } finally {
+            unlink($file['path']);
+        }
+        $this->assertGreaterThan(0, $rows[Tables::REPORTS]);
+        $this->assertSame([0, 0], [$rows[Tables::THROTTLES], $rows[Tables::SALTS]]);
+    }
+
+    public function testAStoppedTaskIsReportedOnTheSettingsAndTheList(): void
+    {
+        global $DB;
+
+        $task = ['itemtype' => WhistleblowReport::class, 'name' => WhistleblowDigest::CRON_NAME];
+        $set = static fn (array $values) => $DB->update('glpi_crontasks', $values, $task);
+        $set(['state' => 1, 'lastrun' => date('Y-m-d H:i:s', time() - 3600)]);
+        $this->assertFalse(WhistleblowDigest::taskState()['stopped']);
+        $this->assertStringContainsString('crontask.form.php?id=', WhistleblowDigest::taskState()['url']);
+        $this->assertFalse(WhistleblowReport::listData('open')['task']['stopped']);
+        $set(['lastrun' => date('Y-m-d H:i:s', time() - 2 * DAY_TIMESTAMP)]);
+        $this->assertTrue(WhistleblowDigest::taskState()['stopped']);
+        $set(['state' => 0, 'lastrun' => date('Y-m-d H:i:s')]);
+        $this->assertTrue(WhistleblowingBlock::data()['whistleblowing']['task']['stopped']);
+    }
+
+    public function testTheTaskRunsWhereTheMailQueueRunsUnlessItAlreadyRan(): void
+    {
+        global $DB;
+
+        $task = ['itemtype' => WhistleblowReport::class, 'name' => WhistleblowDigest::CRON_NAME];
+        $queue = ['itemtype' => 'QueuedNotification', 'name' => 'queuednotification'];
+        $mode = static fn (): int => (int) $DB->request(['FROM' => 'glpi_crontasks', 'WHERE' => $task])->current()['mode'];
+        $DB->update('glpi_crontasks', ['mode' => \CronTask::MODE_INTERNAL], $queue);
+        $DB->update('glpi_crontasks', ['mode' => \CronTask::MODE_EXTERNAL, 'lastrun' => '2026-01-02 08:00:00'], $task);
+        Tables::migrate(new \Migration('0'));
+        $this->assertSame(\CronTask::MODE_EXTERNAL, $mode(), 'Une tâche qui tourne garde son mode.');
+        $DB->update('glpi_crontasks', ['lastrun' => null], $task);
+        Tables::migrate(new \Migration('0'));
+        $this->assertSame(\CronTask::MODE_INTERNAL, $mode());
     }
 
     public function testNotificationsOfEarlierVersionsAreRemovedAndTheirReportsAnnounced(): void

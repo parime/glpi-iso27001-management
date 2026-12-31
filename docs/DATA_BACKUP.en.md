@@ -26,7 +26,8 @@ files/_plugins/grcmanager/backups/grcmanager-<version>-<date>-<time>-<suffix>.js
   same key (`config/glpicrypt.key`). Back up this key with the database.
 - **Refusal**: if the file cannot be written entirely (disk full, folder not writable), the
   uninstallation is **refused** with a message, and nothing is deleted.
-- **Not in the file**: the documents themselves (attached files), notification templates (created
+- **Not in the file**: the working data of the anonymous alert channel (empty tables in the file and
+  in the copy made before a migration), the documents themselves (attached files), notification templates (created
   again on reinstall, manual changes are lost) and automatic actions (created again with their
   default settings).
 

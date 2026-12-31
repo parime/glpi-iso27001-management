@@ -624,6 +624,83 @@ class DependencyTrack extends CommonGLPI
     }
 
     /**
+     * Constats critiques ou élevés encore ouverts des applications rattachées, null si aucun de leurs
+     * projets n'a été lu : une absence de lecture n'est pas un zéro.
+     *
+     * @param list<int> $appliances
+     */
+    private static function countSevere(array $appliances): ?int
+    {
+        $projects = [Tables::PROJECTS . '.appliances_id' => $appliances];
+        if (
+            $appliances === []
+            || countElementsInTable(Tables::PROJECTS, $projects + ['NOT' => ['date_read' => null]]) === 0
+        ) {
+            return null;
+        }
+
+        return count(self::findingRows($projects + [
+            Tables::FINDINGS . '.severity' => ['CRITICAL', 'HIGH'],
+        ], false, null));
+    }
+
+    /**
+     * KRI : constats critiques ou élevés ouverts dans le périmètre (aussi relevé par la tâche planifiée,
+     * sans session).
+     *
+     * @param list<int> $perimeter
+     */
+    public static function severeFindings(array $perimeter): ?float
+    {
+        global $DB;
+
+        if ($perimeter === []) {
+            return null;
+        }
+        $appliances = array_column(iterator_to_array($DB->request([
+            'SELECT' => ['id'],
+            'FROM'   => Appliance::getTable(),
+            'WHERE'  => ['is_deleted' => 0, 'entities_id' => $perimeter],
+        ]), false), 'id');
+        $count = self::countSevere(array_map('intval', $appliances));
+
+        return $count === null ? null : (float) $count;
+    }
+
+    /** La carte n'est proposée que si des projets ont été lus. */
+    public static function hasProjects(): bool
+    {
+        global $DB;
+
+        return $DB->tableExists(Tables::PROJECTS) && countElementsInTable(Tables::PROJECTS) > 0;
+    }
+
+    /**
+     * Carte du tableau de bord, limitée aux applications visibles. Un tableau de bord est partagé : sans
+     * les droits, la carte garde sa forme et n'affiche rien.
+     *
+     * @param array<string, mixed> $params
+     * @return array{number: int, url: string, label: string, icon: string}
+     */
+    public static function severeFindingsCard(array $params = []): array
+    {
+        $allowed = self::canView();
+
+        return [
+            'number' => $allowed ? (self::countSevere(self::visibleApplianceIds()) ?? 0) : 0,
+            'url'    => $allowed && ParkVulnerability::canView()
+                ? ParkVulnerability::getSearchURL() . '#grc-dependency-track' : '',
+            'label'  => (string) ($params['label'] ?? self::severeFindingsLabel()),
+            'icon'   => self::getIcon(),
+        ];
+    }
+
+    public static function severeFindingsLabel(): string
+    {
+        return __('Open critical or high findings of the applications (Dependency-Track)', 'grcmanager');
+    }
+
+    /**
      * Applications non supprimées des entités de la session qui ont un projet rattaché.
      *
      * @return list<int>
