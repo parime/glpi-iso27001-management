@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Config\Block;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
+use GlpiPlugin\Grcmanager\DpoNotifications;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\IsmsRoles;
 use Session;
@@ -59,11 +60,16 @@ final class IsmsRolesBlock extends ConfigBlock
     {
         return [
             'isms_roles' => IsmsRoles::summary(),
+            // Issue #2026 : notifications existantes sans le groupe DPO.
+            'dpo_notifications' => array_values(DpoNotifications::missing()),
         ];
     }
 
     public static function handle(): bool
     {
+        if (isset($_POST['add_dpo_notifications'])) {
+            return self::addDpoNotifications();
+        }
         if (!isset($_POST['update_isms_roles'])) {
             return false;
         }
@@ -82,6 +88,23 @@ final class IsmsRolesBlock extends ConfigBlock
         if ($result['invalid'] === []) {
             Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'grcmanager')));
         }
+        MovedSettings::redirect(self::ANCHOR);
+
+        return true;
+    }
+
+    /** Issue #2026 : le groupe DPO rejoint les notifications cochées, et elles seules. */
+    private static function addDpoNotifications(): bool
+    {
+        Session::checkRight(Installer::RIGHT_NAME, UPDATE);
+        Session::checkRight(\Notification::$rightname, UPDATE);
+        $count = DpoNotifications::add(array_map('intval', array_values((array) ($_POST['notifications'] ?? []))));
+        Session::addMessageAfterRedirect(htmlescape($count > 0
+            ? sprintf(
+                _n('DPO group added to %d notification.', 'DPO group added to %d notifications.', $count, 'grcmanager'),
+                $count
+            )
+            : __('No notification was chosen: nothing has changed.', 'grcmanager')));
         MovedSettings::redirect(self::ANCHOR);
 
         return true;

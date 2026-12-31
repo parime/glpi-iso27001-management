@@ -190,6 +190,9 @@ class MySpace extends CommonGLPI
             'service_report'       => [__('Service report to produce', 'grcmanager'), 'ti-report-analytics'],
             'service_review'       => [__('Service review to hold', 'grcmanager'), 'ti-users-group'],
             'data_subject_request' => [__('Data subject request', 'grcmanager'), 'ti-user-shield'],
+            // Issue #2026 : violation à notifier ou non, avis du DPO attendu sur une analyse d'impact.
+            'data_breach'          => [__('Data breach to decide on', 'grcmanager'), 'ti-file-alert'],
+            'dpo_opinion'          => [__('DPO opinion to give', 'grcmanager'), 'ti-user-shield'],
             'audit'                => [__('Audit', 'grcmanager'), 'ti-clipboard-check'],
             'evidence_request'     => [__('Audit evidence to provide', 'grcmanager'), 'ti-file-upload'],
             'evidence_review'      => [__('Audit evidence to review', 'grcmanager'), 'ti-file-search'],

@@ -54,6 +54,10 @@
    {{ fields.dropdownField('User', 'users_id', item.fields['users_id'], __('Handled by', 'grcmanager'), {
       'right': 'all',
    }) }}
+   {{ fields.dropdownField('Group', 'groups_id', item.fields['groups_id'], __('Group in charge', 'grcmanager'), {
+      'entity': item.fields['entities_id'],
+      'add_field_html': hints.hint(__('Without a named person, the record appears in My space for every member of this group who can read it.', 'grcmanager')),
+   }) }}
    {{ fields.dropdownArrayField('plugin_grcmanager_processingactivities_id', item.fields['plugin_grcmanager_processingactivities_id'], activities, __('Processing activity concerned', 'grcmanager')) }}
 
    <div class="col-12"><h2 class="h4 border-bottom pb-1 mt-3"><i class="ti ti-calendar-plus me-1"></i>{{ __('Extension of the deadline', 'grcmanager') }}</h2></div>

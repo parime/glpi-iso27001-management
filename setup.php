@@ -757,6 +757,8 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\ContinuityPlan::class,
             \GlpiPlugin\Grcmanager\Control::class,
             \GlpiPlugin\Grcmanager\CrisisAlert::class,
+            \GlpiPlugin\Grcmanager\DataBreach::class,
+            \GlpiPlugin\Grcmanager\DataSubjectRequest::class,
             \GlpiPlugin\Grcmanager\DoraTlpt::class,
             \GlpiPlugin\Grcmanager\Evidence::class,
             \GlpiPlugin\Grcmanager\EvidencePackRun::class,
