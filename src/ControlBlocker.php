@@ -402,16 +402,11 @@ class ControlBlocker extends CommonGLPI
         }
         $grace = ConsistencyCheck::getSettings()['nonconformity_overdue']['threshold'] ?? 0;
         $grace = is_int($grace) ? $grace : 0;
-        $item = new Nonconformity();
-        foreach (
-            $DB->request([
-                'FROM'  => Nonconformity::getTable(),
-                'WHERE' => ['id' => array_keys($ncControls), ['NOT' => ['status' => Nonconformity::CLOSED_STATUSES]]],
-            ]) as $row
-        ) {
-            if (!EntityPerimeter::canRow($item, $row)) {
-                continue;
-            }
+        $open = $DB->request([
+            'FROM'  => Nonconformity::getTable(),
+            'WHERE' => ['id' => array_keys($ncControls), ['NOT' => ['status' => Nonconformity::CLOSED_STATUSES]]],
+        ]);
+        foreach (EntityPerimeter::readableRows(new Nonconformity(), $open) as $row) {
             $overdue = ConsistencyRules::nonconformityOverdue($row, $today, $grace);
             $add($ncControls[(int) $row['id']], self::blocker(
                 Rules::CATEGORY_NONCONFORMITY,
@@ -442,17 +437,14 @@ class ControlBlocker extends CommonGLPI
         if ($targets === [] || !Policy::canView()) {
             return;
         }
-        $item = new Policy();
         $drafts = [
             'FROM'  => Policy::getTable(),
             'WHERE' => ['status' => PolicyLifecycle::STATUS_DRAFT],
             'ORDER' => 'title',
         ];
         $rows = [];
-        foreach ($DB->request($drafts) as $row) {
-            if (EntityPerimeter::canRow($item, $row)) {
-                $rows[(int) $row['id']] = $row;
-            }
+        foreach (EntityPerimeter::readableRows(new Policy(), $DB->request($drafts)) as $row) {
+            $rows[(int) $row['id']] = $row;
         }
         $versions = PolicyVersion::latestByPolicy(array_keys($rows));
         foreach ($rows as $id => $row) {
@@ -576,13 +568,15 @@ class ControlBlocker extends CommonGLPI
             return;
         }
         $labels = null;
+        $outcomes = [];
         foreach ($byCode as $code => $ids) {
             $ids = array_values(array_filter($ids, $applicable));
             if ($ids === []) {
                 continue;
             }
             foreach (ControlTestRules::technicalChecksFor((string) $code, ComplianceAuditScore::CHECKS) as $check) {
-                $outcome = ComplianceAudit::runCheck($check);
+                // Un même contrôle sert à plusieurs mesures : une seule lecture du parc.
+                $outcome = $outcomes[$check] ??= ComplianceAudit::runCheck($check);
                 if (!$outcome['evaluated']) {
                     continue;
                 }
@@ -816,8 +810,23 @@ class ControlBlocker extends CommonGLPI
             return '';
         }
 
-        // Pas de compteur : il faudrait évaluer toutes les sources à chaque ouverture de la fiche.
-        return self::createTabEntry(__('What blocks this control', 'grcmanager'), 0, null, self::getIcon());
+        // Nombre calculé à chaque ouverture avec les droits de la personne, jamais enregistré.
+        $id = (int) $item->getID();
+        $count = ($_SESSION['glpishow_count_on_tabs'] ?? false) && $item->can($id, READ)
+            ? count(self::blockersOf($id))
+            : 0;
+
+        return self::createTabEntry(__('What blocks this control', 'grcmanager'), $count, null, self::getIcon());
+    }
+
+    /**
+     * Blocages d'une mesure, tels que l'onglet les montre à la personne.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function blockersOf(int $controlId): array
+    {
+        return self::collect($controlId)[$controlId]['blockers'] ?? [];
     }
 
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
@@ -826,10 +835,10 @@ class ControlBlocker extends CommonGLPI
         if (!$item instanceof Control || !self::canView() || !$item->can($item->getID(), READ)) {
             return false;
         }
-        $entry = self::collect($item->getID())[$item->getID()] ?? ['blockers' => []];
+        $blockers = self::blockersOf((int) $item->getID());
         TemplateRenderer::getInstance()->display('@grcmanager/control_blockers_tab.html.twig', [
-            'blockers'   => $entry['blockers'],
-            'summary'    => Rules::summarize($entry['blockers']),
+            'blockers'   => $blockers,
+            'summary'    => Rules::summarize($blockers),
             'categories' => self::getCategories(),
             'severities' => self::getSeverityStyles(),
             'list_url'   => self::getSearchURL(),

@@ -20,7 +20,6 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use CommonGLPI;
 use Config;
-use Document;
 use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\AiSystem\AiImpactRules;
@@ -762,11 +761,9 @@ class ConsistencyCheck extends CommonGLPI
 
     /**
      * Élément listé seulement s'il est lisible par la personne (droit, entité, restrictions propres
-     * à l'objet).
-     *
-     * @param array<string, mixed>|null $row ligne entière de la table de l'objet, si déjà lue
+     * à l'objet). Pour des lignes déjà lues : EntityPerimeter::readableRows().
      */
-    private static function canRead(string $itemtype, int $id, ?array $row = null): bool
+    private static function canRead(string $itemtype, int $id): bool
     {
         static $items = [];
         $items[$itemtype] ??= getItemForItemtype($itemtype);
@@ -775,8 +772,7 @@ class ConsistencyCheck extends CommonGLPI
             return false;
         }
 
-        // Issue #1149 : ligne déjà lue en entier, sans relire l'objet (une requête par ligne).
-        return $row !== null ? EntityPerimeter::canRow($item, $row) : $item->can($id, READ);
+        return $item->can($id, READ);
     }
 
     /**
@@ -813,22 +809,25 @@ class ConsistencyCheck extends CommonGLPI
         callable $detail,
         callable $name
     ): array {
-        $total = 0;
-        $gaps = [];
+        $candidates = [];
         foreach ($rows as $row) {
-            // Issue #1585 : une ligne que la personne ne peut pas lire ne compte ni dans le total ni
-            // dans les écarts (le score et l'historique ne reflètent que ce qu'elle voit).
-            if (!$candidate($row) || !self::canRead($itemtype, (int) $row['id'], $row)) {
-                continue;
+            if ($candidate($row)) {
+                $candidates[] = $row;
             }
-            $total++;
+        }
+        $item = getItemForItemtype($itemtype);
+        // Issue #1585 : une ligne que la personne ne peut pas lire ne compte ni dans le total ni
+        // dans les écarts (le score et l'historique ne reflètent que ce qu'elle voit).
+        $readable = $item instanceof CommonDBTM ? EntityPerimeter::readableRows($item, $candidates) : [];
+        $gaps = [];
+        foreach ($readable as $row) {
             $text = $detail($row);
             if ($text !== null) {
                 $gaps[] = self::gap($itemtype, (int) $row['id'], $name($row), $text);
             }
         }
 
-        return ['total' => $total, 'gaps' => $gaps];
+        return ['total' => count($readable), 'gaps' => $gaps];
     }
 
     private static function reviewDetail(mixed $date, ?string $state): ?string
@@ -1248,58 +1247,59 @@ class ConsistencyCheck extends CommonGLPI
         }
         $table = Evidence::getTable();
         $where = [['NOT' => ["$table.valid_until" => null]]] + getEntitiesRestrictCriteria($table, '', '', true);
-        $total = 0;
+        $linked = EvidenceBatch::linkedRows(
+            $DB->request(['FROM' => $table, 'WHERE' => $where, 'ORDER' => 'valid_until'])
+        );
+        $total = count($linked);
         $gaps = [];
-        $evidence = new Evidence();
-        foreach ($DB->request(['FROM' => $table, 'WHERE' => $where, 'ORDER' => 'valid_until']) as $row) {
-            $linked = Evidence::isDocumentLinked(
-                (string) $row['itemtype'],
-                (int) $row['items_id'],
-                (int) $row['documents_id']
-            );
-            if (!$linked) {
-                continue;
-            }
-            $total++;
-            if (!ConsistencyRules::isExpired($row['valid_until'], $today) || !$evidence->can((int) $row['id'], READ)) {
-                continue;
-            }
-            $parent = Evidence::loadParent((string) $row['itemtype'], (int) $row['items_id']);
-            if ($parent === null) {
-                continue;
-            }
-            $gaps[] = self::gap(
-                (string) $row['itemtype'],
-                (int) $row['items_id'],
-                sprintf(
-                    '%1$s: %2$s',
-                    $parent instanceof Control ? self::controlName($parent->fields) : $parent->getName(),
-                    FormPreset::linkName(Document::class, (int) $row['documents_id'])
-                ),
+        // Éléments et documents lus en une fois par type, et non pour chaque preuve.
+        $batch = new EvidenceBatch();
+        $expired = $batch->readableRows(array_values(array_filter(
+            $linked,
+            static fn (array $row): bool => ConsistencyRules::isExpired($row['valid_until'], $today)
+        )));
+        foreach ($expired as $row) {
+            $gaps[] = self::evidenceGap(
+                $batch,
+                $row,
                 sprintf(__('Valid until %s', 'grcmanager'), Html::convDate((string) $row['valid_until']))
             );
         }
         // Issue #886 : preuve récurrente non renouvelée à temps (prochaine échéance dépassée).
-        $recurring = EvidenceRecurrence::staleForSession($today);
+        $recurring = EvidenceRecurrence::staleForSession($today, $batch);
         $total += $recurring['total'];
         foreach ($recurring['stale'] as $stale) {
-            $parent = Evidence::loadParent($stale['itemtype'], $stale['items_id']);
-            if ($parent === null) {
-                continue;
-            }
-            $gaps[] = self::gap(
-                $stale['itemtype'],
-                $stale['items_id'],
-                sprintf(
-                    '%1$s: %2$s',
-                    $parent instanceof Control ? self::controlName($parent->fields) : $parent->getName(),
-                    FormPreset::linkName(Document::class, (int) $stale['documents_id'])
-                ),
+            $gaps[] = self::evidenceGap(
+                $batch,
+                $stale,
                 sprintf(__('Recurring renewal due on %s', 'grcmanager'), Html::convDate($stale['next_due']))
             );
         }
 
         return ['total' => $total, 'gaps' => $gaps];
+    }
+
+    /**
+     * Écart d'une preuve lisible par la personne (EvidenceBatch), donc de son élément et son document.
+     *
+     * @param array<string, mixed> $row preuve : itemtype, items_id, documents_id
+     * @return array<string, mixed>
+     */
+    private static function evidenceGap(EvidenceBatch $batch, array $row, string $detail): array
+    {
+        $itemtype = (string) $row['itemtype'];
+        $parent = $batch->parent($itemtype, (int) $row['items_id']);
+
+        return self::gap(
+            $itemtype,
+            (int) $row['items_id'],
+            sprintf(
+                '%1$s: %2$s',
+                $parent instanceof Control ? self::controlName($parent->fields) : (string) $parent?->getName(),
+                $batch->documentName((int) $row['documents_id'])
+            ),
+            $detail
+        );
     }
 
     /**

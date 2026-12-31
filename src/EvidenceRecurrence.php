@@ -230,39 +230,39 @@ class EvidenceRecurrence extends CommonDBTM
 
     /**
      * Preuves récurrentes non renouvelées à temps que la personne peut lire (contrôles de
-     * cohérence, tableau de bord).
+     * cohérence, tableau de bord). $batch : éléments et documents déjà lus par l'appelant.
      *
      * @return array{total: int, stale: list<array{itemtype: string, items_id: int, documents_id: int,
      *     next_due: string}>}
      */
-    public static function staleForSession(string $today): array
+    public static function staleForSession(string $today, ?EvidenceBatch $batch = null): array
     {
         $result = ['total' => 0, 'stale' => []];
         if (!Evidence::canView()) {
             return $result;
         }
-        $evidence = new Evidence();
-        foreach (self::activeRows(true) as $row) {
-            $itemtype = (string) $row['itemtype'];
-            $itemsId = (int) $row['items_id'];
-            $documentsId = (int) $row['documents_id'];
-            if (!Evidence::isDocumentLinked($itemtype, $itemsId, $documentsId)) {
-                continue;
-            }
-            $result['total']++;
+        $linked = EvidenceBatch::linkedRows(self::activeRows(true));
+        $result['total'] = count($linked);
+        $stale = [];
+        foreach ($linked as $row) {
             $state = self::describe($row, $row['document_date'] ?? null, $today);
-            if (
-                $state['status'] !== Rules::STATUS_STALE
-                || !$evidence->can((int) $row['plugin_grcmanager_evidences_id'], READ)
-            ) {
-                continue;
+            if ($state['status'] === Rules::STATUS_STALE) {
+                $stale[] = ['next_due' => (string) $state['next_due']] + $row;
             }
-            $result['stale'][] = [
-                'itemtype'     => $itemtype,
-                'items_id'     => $itemsId,
-                'documents_id' => $documentsId,
-                'next_due'     => (string) $state['next_due'],
-            ];
+        }
+        $readable = ($batch ?? new EvidenceBatch())->readableIds(array_map(
+            static fn (array $row): int => (int) $row['plugin_grcmanager_evidences_id'],
+            $stale
+        ));
+        foreach ($stale as $row) {
+            if (isset($readable[(int) $row['plugin_grcmanager_evidences_id']])) {
+                $result['stale'][] = [
+                    'itemtype'     => (string) $row['itemtype'],
+                    'items_id'     => (int) $row['items_id'],
+                    'documents_id' => (int) $row['documents_id'],
+                    'next_due'     => $row['next_due'],
+                ];
+            }
         }
 
         return $result;
