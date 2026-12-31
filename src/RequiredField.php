@@ -82,7 +82,6 @@ final class RequiredField
         EnvironmentalIndicator::class => 'name',
         Iec62443Zone::class => 'name',
         IsmsChange::class => 'name',
-        IsmsChangeTask::class => 'name',
         IsmsCommunication::class => 'name',
         IsmsFunction::class => 'name',
         LossEvent::class => 'name',
@@ -100,7 +99,6 @@ final class RequiredField
         QrqcBoard::class => 'name',
         QuestionnaireAnswer::class => 'name',
         RegulatoryChange::class => 'name',
-        RegulatoryChangeTask::class => 'name',
         ReportedRisk::class => 'name',
         ResponsibilityActivity::class => 'name',
         RetentionRule::class => 'name',
@@ -131,10 +129,12 @@ final class RequiredField
         EbiosStakeholder::class => 'name',
         EbiosSupport::class => 'name',
         EnergyConsumption::class => 'name',
+        IsmsChangeTask::class => 'name',
         MaturityCampaign::class => 'name',
         NetworkFlow::class => 'name',
         PciTra::class => 'name',
         PluginGrcmanagerSecurityIncident::class => 'name',
+        RegulatoryChangeTask::class => 'name',
         RiskTreatmentAction::class => 'description',
         ServiceReport::class => 'name',
         ServiceReview::class => 'name',
@@ -271,7 +271,9 @@ final class RequiredField
 
     private static function refuse(CommonDBTM $item, string $field): void
     {
-        $fromForm = isset($item->input['_add']) || isset($item->input['_update']);
+        // Bouton du formulaire, transmis par GLPI ou lu dans l'envoi quand la page choisit elle-même les champs.
+        $fromForm = isset($item->input['_add']) || isset($item->input['_update'])
+            || isset($_POST['add']) || isset($_POST['update']);
         $message = sprintf(
             __('%1$s: the field "%2$s" is required. Nothing was saved.', 'grcmanager'),
             $item::getTypeName(1),

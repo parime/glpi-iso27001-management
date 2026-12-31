@@ -4,10 +4,20 @@
  * Mode « forms » de tests/security/setup.php : complète le jeu de données pour que forms-tour.py affiche
  * tous les formulaires du plugin, puis donne la liste des fiches à ouvrir (JSON). Relançable.
  *
- * Variables reçues : $DB, $ids (jeu de données).
+ * Variables reçues : celles des fragments de setup.d/ ($DB, $ids, $a, $b, $add, $insertOnce).
  */
 
 \GlpiPlugin\Grcmanager\ActiveStandards::save(\GlpiPlugin\Grcmanager\Services\Standard\StandardRules::KNOWN);
+\GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::save(
+    \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::keys()
+);
+\Config::setConfigurationValues('plugin:grcmanager', array_fill_keys([
+    'crisis_alert_enabled', 'dtrack_enabled', 'financial_estimate_enabled', 'policy_approval_enabled',
+    'retention_disposal_enabled', 'review_enabled', 'risk_rating_approval_enabled',
+    'risk_residual_suggestion_enabled', 'service_status_enabled', 'supplier_portal_enabled',
+    'supplier_posture_enabled', 'supplier_report_enabled', 'tenablesc_enabled', 'trust_center_enabled',
+    'whistleblowing_enabled',
+], '1'));
 
 // Première et dernière fiche de chaque type du plugin qui a son propre formulaire.
 $pages = [];
