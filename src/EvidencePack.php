@@ -46,8 +46,8 @@ use Session;
  *   l'index. Une preuve dont la date de validité est dépassée est signalée dans l'index, sans être
  *   incluse.
  * - L'archive est écrite en une fois (ZipArchive sur un fichier temporaire, chaque pièce lue depuis
- *   le disque à la fermeture) et l'index est mis en page par parties, dans une limite de taille réglable : les pièces qui la feraient
- *   dépasser sont signalées dans l'index.
+ *   le disque à la fermeture) et l'index mis en page par parties, dans une limite de taille réglable :
+ *   les pièces qui la feraient dépasser sont signalées dans l'index.
  * - L'archive est archivée comme document restreint (RestrictedDocument) : lisible par son auteur,
  *   et par qui peut lire chacune des pièces qu'elle cite, dans l'entité du périmètre.
  *

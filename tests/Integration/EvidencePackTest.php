@@ -186,7 +186,10 @@ final class EvidencePackTest extends GrcmanagerIntegrationTestCase
         $total = $pages(PdfRenderer::renderPartsToPdf($parts));
         $this->assertGreaterThan(15, $total, 'The rows are spread over the pages.');
         $this->assertSame(
-            array_sum(array_map(static fn (string $part): int => $pages(PdfRenderer::renderPartsToPdf([$part])), $parts)),
+            array_sum(array_map(
+                static fn (string $part): int => $pages(PdfRenderer::renderPartsToPdf([$part])),
+                $parts
+            )),
             $total,
             'Each part starts on a new page of the same PDF.'
         );
