@@ -174,6 +174,24 @@ final class EntityPerimeter
     }
 
     /**
+     * Lignes que la personne peut lire, dans le même ordre : canRow() sur chacune, avec les normes de
+     * tous les éléments lues en une seule requête.
+     *
+     * @param iterable<array<string, mixed>> $rows lignes lues en entier
+     * @return list<array<string, mixed>>
+     */
+    public static function readableRows(CommonDBTM $item, iterable $rows): array
+    {
+        $rows = is_array($rows) ? array_values($rows) : iterator_to_array($rows, false);
+        ItemStandard::preload($item::class, array_map(
+            static fn (array $row): int => (int) ($row['id'] ?? 0),
+            $rows
+        ));
+
+        return array_values(array_filter($rows, static fn (array $row): bool => self::canRow($item, $row)));
+    }
+
+    /**
      * Entité active de la session (racine hors session).
      */
     public static function activeEntity(): int

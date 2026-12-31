@@ -261,10 +261,9 @@ class PolicyCoverage extends CommonGLPI
         }
         $item = new Policy();
         $policies = [];
-        foreach ($DB->request(['FROM' => Policy::getTable(), 'WHERE' => ['id' => $ids]]) as $row) {
-            if (EntityPerimeter::canRow($item, $row)) {
-                $policies[(int) $row['id']] = $row;
-            }
+        $rows = $DB->request(['FROM' => Policy::getTable(), 'WHERE' => ['id' => $ids]]);
+        foreach (EntityPerimeter::readableRows($item, $rows) as $row) {
+            $policies[(int) $row['id']] = $row;
         }
 
         return $policies;

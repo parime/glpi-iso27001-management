@@ -58,6 +58,9 @@ class Evidence extends EvidenceBase
 
     public const EXPIRING_EVENT = 'evidence_expiring';
 
+    /** Éléments et documents déjà lus pour un lot de preuves, null pour les lire en base. */
+    private ?EvidenceBatch $batch = null;
+
     public static function getTable($classname = null)
     {
         return 'glpi_plugin_grcmanager_evidences';
@@ -100,8 +103,27 @@ class Evidence extends EvidenceBase
         return $itemsId > 0 && $parent->getFromDB($itemsId) ? $parent : null;
     }
 
+    /**
+     * Preuve dont les droits se vérifient avec les éléments et documents déjà lus par $batch : mêmes
+     * contrôles, sans relire la base pour chaque preuve.
+     */
+    public static function withBatch(EvidenceBatch $batch): self
+    {
+        $evidence = new self();
+        $evidence->batch = $batch;
+
+        return $evidence;
+    }
+
     public function getParent(): ?CommonDBTM
     {
+        if ($this->batch !== null) {
+            return $this->batch->parent(
+                (string) ($this->fields['itemtype'] ?? ''),
+                (int) ($this->fields['items_id'] ?? 0)
+            );
+        }
+
         return self::loadParent(
             (string) ($this->fields['itemtype'] ?? ''),
             (int) ($this->fields['items_id'] ?? 0)
@@ -117,8 +139,14 @@ class Evidence extends EvidenceBase
     public function canViewItem(): bool
     {
         $parent = $this->getParent();
-        return $parent !== null && $parent->can($parent->getID(), READ)
-            && self::canReadDocument((int) $this->fields['documents_id']);
+        if ($parent === null || !$parent->can($parent->getID(), READ)) {
+            return false;
+        }
+        $documentsId = (int) $this->fields['documents_id'];
+
+        return $this->batch !== null
+            ? $this->batch->canReadDocument($documentsId)
+            : self::canReadDocument($documentsId);
     }
 
     public function canUpdateItem(): bool
