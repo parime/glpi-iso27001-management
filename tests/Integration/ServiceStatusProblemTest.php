@@ -366,6 +366,11 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
         ServiceStatus::saveSettings(['enabled' => '1', 'processes' => [$mail], 'auto_operational' => '1']);
         $this->assertTrue(ServiceStatus::settings()['auto']);
         $this->assertTrue(ServiceStatus::settingsData()['auto']);
+        // Services déjà choisis repris dans le formulaire : enregistrer le bloc ne les retire pas.
+        $this->assertMatchesRegularExpression(
+            '/<option[^>]*value="' . $mail . '"[^>]*selected|"values":\["?' . $mail . '"?\]/',
+            ServiceStatus::settingsData()['processes_dropdown']
+        );
         $this->assertTrue(ServiceStatus::pageData()['auto']);
         ServiceStatus::saveSettings(['enabled' => '1', 'processes' => [$mail]]);
         $this->assertFalse(ServiceStatus::settings()['auto']);

@@ -198,6 +198,8 @@ class ServiceStatus extends ServiceStatusBase
             'processes_dropdown' => BusinessProcess::dropdown([
                 'name'     => 'processes[]',
                 'multiple' => true,
+                // GLPI 11 lit la sélection multiple dans « value », pas dans « values ».
+                'value'    => $settings['processes'],
                 'values'   => $settings['processes'],
                 'entity'   => $_SESSION['glpiactiveentities'] ?? [],
                 'display'  => false,

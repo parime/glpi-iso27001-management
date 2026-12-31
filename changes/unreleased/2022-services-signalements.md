@@ -12,3 +12,8 @@
   les réglages et sur la liste des signalements, avertit quand la tâche planifiée `whistleblowdigest` n'a pas
   tourné depuis un jour. À l'installation, elle suit le mode de la tâche d'envoi des courriels de GLPI. Les
   sauvegardes du plugin contiennent les signalements et les échanges, sans les données de travail du canal.
+
+### Fixed
+
+- **État des services sous GLPI 11** (issue #2022) : la liste « Services affichés » reprend les services déjà
+  choisis, et enregistrer le bloc de réglages les conserve.
