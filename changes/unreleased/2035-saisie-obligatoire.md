@@ -16,5 +16,5 @@
 - **Listes d'utilisateurs** (issue #2035) : dans 16 formulaires (évaluation d'une application, demandes de preuves,
   liste de contrôle d'audit, campagne de maturité...), le libellé d'une liste d'utilisateurs désigne maintenant bien
   sa liste, y compris quand la page en a plusieurs.
-- **Exigences ISO/IEC 27035 et nomenclatures logicielles d'un fournisseur** (issue #2035) : liens assez espacés pour être visés et ordre
-  des titres respecté.
+- **Exigences ISO/IEC 27035, vulnérabilités d'un poste, nomenclatures d'un fournisseur** (issue #2035) : liens
+  soulignés et assez espacés pour être visés, ordre des titres respecté.

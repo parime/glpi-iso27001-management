@@ -30,7 +30,7 @@ FORMS = """() => [...document.querySelectorAll('form[action*="/plugins/grcmanage
   + (f.getAttribute('formaction') || '') + ' ' + (f.dataset.action || '')).join(' ')"""
 LINKS = """() => [...document.querySelectorAll('a[href*="/plugins/grcmanager/front/"]')]
   .map(a => a.getAttribute('href'))"""
-SKIP = ('.export.php', '.pdf.php', '.csv.php', '.ics.php', '.public.php', '.download.php')
+SKIP = ('.export.php', '.pdf.php', '.csv.php', '.ics.php', '.public.php', '.download.php', '.send.php')
 FAILURE = re.compile(r'Fatal error|Uncaught |Twig.{0,20}Error|glpi-debug-alert|<b>(?:Warning|Notice|Deprecated)</b>')
 
 
@@ -57,7 +57,8 @@ class Tour:
 
     def watch(self):
         self.page.set_default_timeout(60000)
-        self.page.on('dialog', lambda dialog: dialog.dismiss())
+        # « Quitter la page ? » d'un formulaire ouvert : oui ; toute autre question : non.
+        self.page.on('dialog', lambda dialog: dialog.accept() if dialog.type == 'beforeunload' else dialog.dismiss())
         self.page.on('pageerror', lambda exc: self.errors.append([self.where, 'JavaScript : ' + str(exc)[:300]]))
 
     def collect(self):
@@ -120,7 +121,8 @@ class Tour:
     def subform(self):
         """Bouton « Ajouter » de GLPI qui charge le formulaire dans l'onglet (coût, tâche d'un incident)."""
         found = self.page.evaluate("""() => {
-          const button = document.querySelector('.tab-pane.active[id^="tab-"] [onclick*="viewAdd"], .action-task.answer-action');
+          const button = document.querySelector('.tab-pane.active[id^="tab-"] [onclick*="viewAdd"]')
+            || document.querySelector('.action-task.answer-action');
           if (button !== null) { button.click(); }
           return button !== null;
         }""")

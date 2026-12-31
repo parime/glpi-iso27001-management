@@ -1,1 +1,2 @@
-# x
+# Formulaires jamais affichés par forms-tour.py, avec la raison : « nom.form.php raison ».
+# Vide depuis l'issue #2035 : tous sont affichés avec le jeu de données de « setup.php forms ».

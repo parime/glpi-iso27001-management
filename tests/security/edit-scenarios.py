@@ -142,8 +142,11 @@ class Run:
         try:
             if not self.open(scenario, url):
                 return
-            self.page.evaluate("(name) => { document.querySelector('form [name=\"' + name + '\"]').form.noValidate = true; }",
-                               required)
+            self.page.evaluate("""(name) => {
+              const field = document.querySelector('form [name="' + name + '"]');
+              field.required = false;
+              field.form.noValidate = true;
+            }""", required)
             wanted = {required: ''}
             for name in selects:
                 got = self.field(name)

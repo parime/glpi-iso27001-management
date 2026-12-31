@@ -155,6 +155,16 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
 - page « Élément introuvable » : lien « Revenir à la page précédente » bleu sur fond rouge
   (1,5:1).
 
+## Formulaires ouverts par les tests (#2035)
+
+`tests/security/forms-tour.py` ouvre les fiches de chaque type, tous les onglets du plugin, puis les pages liées, et
+compte les formulaires vraiment affichés : 199 sur 199, contre 74 auparavant. Les écarts qui restent sur ces pages
+viennent du cœur de GLPI (chronologie des tickets, icônes de statut, titre de page des fiches).
+
+Quand le serveur refuse une fiche, la saisie revient dans le formulaire et le message est relié à son champ
+(`aria-invalid`, `aria-describedby`) si l'information manquante est le titre ou le nom. Les autres refus sont rappelés
+au-dessus du formulaire, sans désigner de champ.
+
 ## Ce qui n'a pas été vérifié
 
 - **Vérification manuelle au clavier seul et au lecteur d'écran (NVDA)** sur les cinq parcours
@@ -165,8 +175,6 @@ Le contrôle en intégration continue exclut ces éléments du cœur (liste `COR
   consigné dans l'issue.
 - **États des boutons** (survol, appui, focus) : les scripts ci-dessous mesurent les pages au repos,
   pointeur hors de la page. Un test unitaire contrôle les couleurs choisies par le plugin.
-- **Fiches sans exemple dans le jeu de test** : 125 formulaires n'avaient aucune fiche à ouvrir depuis leur liste. Une
-  partie ne s'ouvre que depuis l'onglet d'une autre fiche.
 - **Documents produits par le plugin** (rapports PDF, présentations, exports CSV) : non évalués.
 
 ## Méthode

@@ -152,6 +152,16 @@ The continuous integration check excludes these core elements (the `CORE` list i
 - initials of the avatars in the ticket timeline below the contrast threshold;
 - "Item not found" page: "Return to previous page" link in blue on a red background (1.5:1).
 
+## Forms opened by the tests (#2035)
+
+`tests/security/forms-tour.py` opens the records of each type, every plugin tab, then the linked pages, and counts the
+forms actually displayed: 199 out of 199, against 74 before. The remaining gaps of these pages belong to the GLPI core
+(ticket timeline, status icons, page title of the records).
+
+When the server refuses a record, what was typed comes back in the form and the message is tied to its field
+(`aria-invalid`, `aria-describedby`) when the missing information is the title or the name. The other refusals are
+recalled above the form, without naming a field.
+
 ## What has not been checked
 
 - **Manual check with the keyboard only and with a screen reader (NVDA)** on the five key journeys
@@ -161,8 +171,6 @@ The continuous integration check excludes these core elements (the `CORE` list i
   [sheet of the five journeys](ACCESSIBILITY_NVDA.en.md), and will be recorded in the issue.
 - **Button states** (hover, press, focus): the scripts below measure pages at rest, with the pointer
   outside the page. A unit test checks the colours chosen by the plugin.
-- **Records missing from the test data set**: 125 forms had no record to open from their list. Some of them only
-  open from the tab of another record.
 - **Documents produced by the plugin** (PDF reports, presentations, CSV exports): not evaluated.
 
 ## Method
