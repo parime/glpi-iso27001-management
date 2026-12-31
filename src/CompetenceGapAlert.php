@@ -23,7 +23,9 @@ use CronTask;
 use GlpiPlugin\Grcmanager\Compat\Base\CompetenceGapAlertBase;
 use GlpiPlugin\Grcmanager\Services\Competence\CompetenceRules as Rules;
 use NotificationEvent;
+use Profile_User;
 use Session;
+use User;
 
 /**
  * Issue #774, lot 3 : prévient le responsable des écarts de compétence (article 7.2) qui n'ont
@@ -31,12 +33,15 @@ use Session;
  * planned training »). Aucune modification automatique : ni inscription, ni session, ni droit.
  *
  * Chaque envoi est enregistré ici avec les écarts signalés (personne, compétence, niveau exigé) :
- * un écart n'est signalé qu'une fois (tant qu'il reste dans l'historique des dernières alertes).
+ * un écart n'est signalé qu'une fois (tant qu'il reste dans l'historique des dernières alertes). Un
+ * écart comblé est marqué « filled » dans l'alerte qui l'a signalé : s'il réapparaît (formation
+ * périmée, preuve expirée), il est signalé de nouveau.
  *
  * Droits : la tâche automatique calcule les écarts de toutes les entités (comme GLPI le fait pour
- * toute tâche) ; un destinataire ne reçoit l'alerte que s'il lit la rubrique « Personnes et
- * sensibilisation » et les utilisateurs dans chacune des entités des fonctions concernées
- * (perimeter(), NotificationTargetCompetenceGapAlert::validateSendTo(), issue #1557).
+ * toute tâche) ; chaque destinataire ne reçoit que les écarts qu'il peut lire (visibleGaps()) :
+ * rubrique « Personnes et sensibilisation » et utilisateurs dans chacune des entités des fonctions
+ * qui exigent la compétence (issue #1557), et personne visible depuis ses entités. Un responsable
+ * d'une seule entité reçoit donc la part de son entité ; sans rien à lire, il ne reçoit rien.
  */
 class CompetenceGapAlert extends CompetenceGapAlertBase
 {
@@ -51,6 +56,23 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
 
     /** Alertes conservées : au-delà, les plus anciennes sont supprimées. */
     private const KEPT = 100;
+
+    /** Droits exigés pour lire un écart (rubrique et utilisateurs). */
+    private const RIGHTS = [self::RIGHTNAME => READ, 'user' => READ];
+
+    /**
+     * Tous les écarts sans formation planifiée au moment de l'envoi, pour donner à chaque
+     * destinataire un total limité à ce qu'il lit. Non enregistré.
+     *
+     * @var list<array{person: int, competence_id: int, level: int, trainings: list<int>, entities?: list<int>}>
+     */
+    private array $unplanned = [];
+
+    /** @var array<int, array<int, bool>> destinataire => entité => droits de lecture */
+    private array $granted = [];
+
+    /** @var array<int, list<int>> personne => ses entités */
+    private array $personEntities = [];
 
     public static function getTable($classname = null)
     {
@@ -72,12 +94,8 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
      */
     public function gaps(): array
     {
-        $gaps = json_decode((string) ($this->fields['gaps'] ?? ''), true);
-        if (!is_array($gaps)) {
-            return [];
-        }
         $list = [];
-        foreach ($gaps as $gap) {
+        foreach ($this->rawGaps() as $gap) {
             if (is_array($gap) && isset($gap['person'], $gap['competence_id'], $gap['level'])) {
                 $list[] = [
                     'person'        => (int) $gap['person'],
@@ -94,28 +112,176 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
     }
 
     /**
-     * Issue #1557 : entités où un destinataire doit lire les personnes de l'alerte, celles des fonctions
-     * de ses écarts. Une alerte enregistrée avant cette version ne les connaît pas : toutes les entités
-     * (la règle annoncée jusque-là, lire les personnes de tout le SMSI).
-     *
-     * @return non-empty-list<int>
+     * @return array<mixed> écarts tels qu'enregistrés (JSON)
      */
-    public function perimeter(): array
+    private function rawGaps(): array
     {
-        $entities = [];
-        foreach ($this->gaps() as $gap) {
-            if (!isset($gap['entities']) || $gap['entities'] === []) {
-                return self::allEntities();
-            }
-            $entities = array_merge($entities, $gap['entities']);
-        }
-        $entities = array_values(array_unique($entities));
-        sort($entities);
+        $gaps = json_decode((string) ($this->fields['gaps'] ?? ''), true);
 
-        return $entities === [] ? self::allEntities() : $entities;
+        return is_array($gaps) ? $gaps : [];
+    }
+
+    // ------------------------------------------------------------------ Part d'un destinataire.
+
+    /**
+     * Écarts de l'alerte que ce destinataire peut lire.
+     *
+     * @param bool $reportsOnly seulement les personnes dont il est le responsable hiérarchique
+     * @return list<array{person: int, competence_id: int, level: int, trainings: list<int>, entities?: list<int>}>
+     */
+    public function visibleGaps(int $usersId, bool $reportsOnly = false): array
+    {
+        return $this->filterVisible($this->gaps(), $usersId, $reportsOnly);
     }
 
     /**
+     * Nombre d'écarts sans formation planifiée, déjà signalés compris, que ce destinataire peut lire.
+     * Hors envoi (alerte relue), le total enregistré n'est donné qu'à qui lit toute l'alerte.
+     */
+    public function visibleTotal(int $usersId, bool $reportsOnly = false): int
+    {
+        if ($this->unplanned !== []) {
+            return count($this->filterVisible($this->unplanned, $usersId, $reportsOnly));
+        }
+        $visible = count($this->visibleGaps($usersId, $reportsOnly));
+
+        return !$reportsOnly && $visible === count($this->gaps())
+            ? max($visible, (int) ($this->fields['total'] ?? 0))
+            : $visible;
+    }
+
+    /**
+     * @template T of array{person: int, competence_id: int, level: int, entities?: list<int>}
+     * @param list<T> $gaps
+     * @return list<T>
+     */
+    private function filterVisible(array $gaps, int $usersId, bool $reportsOnly): array
+    {
+        if ($usersId <= 0) {
+            return [];
+        }
+        if ($reportsOnly) {
+            $supervisors = self::supervisors(array_column($gaps, 'person'));
+            $gaps = array_filter(
+                $gaps,
+                static fn (array $gap): bool => ($supervisors[$gap['person']] ?? 0) === $usersId
+            );
+        }
+
+        return array_values(array_filter(
+            $gaps,
+            fn (array $gap): bool => $this->canReadEverywhere($usersId, ($gap['entities'] ?? []) ?: self::allEntities())
+                && $this->canReadPerson($usersId, $gap['person'])
+        ));
+    }
+
+    /**
+     * @param list<int> $entities
+     */
+    private function canReadEverywhere(int $usersId, array $entities): bool
+    {
+        foreach ($entities as $entity) {
+            if (!$this->canReadIn($usersId, $entity)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function canReadIn(int $usersId, int $entity): bool
+    {
+        return $this->granted[$usersId][$entity]
+            ??= NotificationSupport::canReceive($usersId, $entity, false, self::RIGHTS);
+    }
+
+    /** Personne visible : au moins une de ses entités est lue (même règle que la fiche d'un utilisateur). */
+    private function canReadPerson(int $usersId, int $personId): bool
+    {
+        $this->personEntities[$personId] ??= array_values(array_map(
+            'intval',
+            Profile_User::getUserEntities($personId, true)
+        ));
+        foreach ($this->personEntities[$personId] as $entity) {
+            if ($this->canReadIn($usersId, $entity)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Titres des formations proposées que ce destinataire peut lire : formation de l'une de ses
+     * entités, ou formation récursive d'une entité parente d'une entité de l'écart.
+     *
+     * @param list<array{trainings: list<int>, entities?: list<int>, ...}> $gaps
+     * @return array<int, string>
+     */
+    public function visibleTrainings(int $usersId, array $gaps): array
+    {
+        global $DB;
+
+        $ids = [];
+        $entities = [];
+        foreach ($gaps as $gap) {
+            $ids = array_merge($ids, $gap['trainings']);
+            $entities = array_merge($entities, $gap['entities'] ?? []);
+        }
+        if ($ids === []) {
+            return [];
+        }
+        $parents = [];
+        foreach (array_unique($entities) as $entity) {
+            $parents += array_fill_keys(array_map('intval', getAncestorsOf('glpi_entities', $entity)), true);
+        }
+        $visible = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'entities_id', 'is_recursive'],
+                'FROM'   => Training::getTable(),
+                'WHERE'  => ['id' => array_values(array_unique($ids))],
+            ]) as $row
+        ) {
+            $entity = (int) $row['entities_id'];
+            if (((int) $row['is_recursive'] === 1 && isset($parents[$entity])) || $this->canReadIn($usersId, $entity)) {
+                $visible[] = (int) $row['id'];
+            }
+        }
+
+        return Competence::trainingTitles($visible);
+    }
+
+    /**
+     * Responsable hiérarchique (champ « Responsable » de l'utilisateur GLPI) de chaque personne.
+     *
+     * @param list<int> $personIds
+     * @return array<int, int> personne => responsable, sans les personnes qui n'en ont pas
+     */
+    public static function supervisors(array $personIds): array
+    {
+        global $DB;
+
+        $supervisors = [];
+        if ($personIds === []) {
+            return $supervisors;
+        }
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'users_id_supervisor'],
+                'FROM'   => User::getTable(),
+                'WHERE'  => ['id' => array_values(array_unique($personIds)), 'users_id_supervisor' => ['>', 0]],
+            ]) as $row
+        ) {
+            $supervisors[(int) $row['id']] = (int) $row['users_id_supervisor'];
+        }
+
+        return $supervisors;
+    }
+
+    /**
+     * Entités à lire pour un écart enregistré sans ses entités (avant l'issue #1557) : toutes.
+     *
      * @return non-empty-list<int>
      */
     private static function allEntities(): array
@@ -158,7 +324,8 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
     }
 
     /**
-     * Signale les écarts sans formation planifiée qui ne l'ont pas encore été. Le responsable est
+     * Signale les écarts sans formation planifiée qui ne l'ont pas encore été, ou qui sont revenus
+     * après avoir été comblés. Le responsable est
      * celui de la préparation à la certification ; d'autres destinataires (groupe RSSI, profils)
      * se règlent dans la notification.
      *
@@ -172,7 +339,9 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
             return 0;
         }
         $unplanned = [];
-        foreach (CompetenceMatrix::data(null, false)['gaps'] as $gap) {
+        $current = CompetenceMatrix::data(null, false)['gaps'];
+        self::markFilled($current);
+        foreach ($current as $gap) {
             if ($gap['planned'] !== []) {
                 continue;
             }
@@ -201,6 +370,7 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
         if ($id <= 0 || !$alert->getFromDB($id)) {
             return 0;
         }
+        $alert->unplanned = $unplanned;
         $raised = NotificationEvent::raiseEvent(self::EVENT, $alert);
         $DB->update(self::getTable(), ['is_sent' => (int) $raised], ['id' => $id]);
         self::prune();
@@ -209,7 +379,42 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
     }
 
     /**
-     * Écarts déjà signalés.
+     * Marque, dans les alertes enregistrées, les écarts comblés depuis leur signalement : ils seront
+     * signalés de nouveau s'ils reviennent.
+     *
+     * @param list<array{person: int, competence_id: int, ...}> $current tous les écarts du moment
+     */
+    private static function markFilled(array $current): void
+    {
+        global $DB;
+
+        foreach ($DB->request(['FROM' => self::getTable()]) as $row) {
+            $alert = new self();
+            $alert->fields = $row;
+            $filled = Rules::filledGaps($alert->gaps(), $current);
+            $raw = $alert->rawGaps();
+            $changed = false;
+            foreach ($raw as $i => $gap) {
+                if (
+                    is_array($gap) && empty($gap['filled'])
+                    && isset($gap['person'], $gap['competence_id'], $gap['level'], $filled[Rules::gapKey(
+                        (int) $gap['person'],
+                        (int) $gap['competence_id'],
+                        (int) $gap['level']
+                    )])
+                ) {
+                    $raw[$i]['filled'] = date('Y-m-d');
+                    $changed = true;
+                }
+            }
+            if ($changed) {
+                $DB->update(self::getTable(), ['gaps' => json_encode($raw)], ['id' => (int) $row['id']]);
+            }
+        }
+    }
+
+    /**
+     * Écarts déjà signalés et pas comblés depuis.
      *
      * @return array<string, true>
      */
@@ -221,8 +426,13 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
         foreach ($DB->request(['FROM' => self::getTable()]) as $row) {
             $alert = new self();
             $alert->fields = $row;
-            foreach ($alert->gaps() as $gap) {
-                $keys[Rules::gapKey($gap['person'], $gap['competence_id'], $gap['level'])] = true;
+            foreach ($alert->rawGaps() as $gap) {
+                if (
+                    is_array($gap) && empty($gap['filled'])
+                    && isset($gap['person'], $gap['competence_id'], $gap['level'])
+                ) {
+                    $keys[Rules::gapKey((int) $gap['person'], (int) $gap['competence_id'], (int) $gap['level'])] = true;
+                }
             }
         }
 

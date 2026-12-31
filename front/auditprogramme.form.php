@@ -16,7 +16,9 @@
  */
 
 use GlpiPlugin\Grcmanager\Audit;
+use GlpiPlugin\Grcmanager\AuditBusinessProcess;
 use GlpiPlugin\Grcmanager\AuditProgramme;
+use GlpiPlugin\Grcmanager\Services\Audit\IndependenceRules;
 use GlpiPlugin\Grcmanager\Services\Audit\ProgrammeRules;
 
 /**
@@ -39,12 +41,19 @@ if (!AuditProgramme::isInternal($audit)) {
 }
 
 if (isset($_POST['save_processes'])) {
-    AuditProgramme::setProcesses($audit, (array) ($_POST['processes'] ?? []));
+    // Sans processus proposé, le champ n'est pas affiché : ceux déjà enregistrés restent.
+    if (AuditProgramme::processChoices($audit) !== []) {
+        AuditProgramme::setProcesses($audit, (array) ($_POST['processes'] ?? []));
+    }
+    // Issue #2005 : champ présent seulement pour qui peut lire les processus métier.
+    if (isset($_POST['has_business_processes'])) {
+        AuditBusinessProcess::set($audit, (array) ($_POST['business_processes'] ?? []));
+    }
     $open = array_filter(AuditProgramme::conflicts($audit), static fn (array $c): bool => $c['waiver'] === null);
     if ($open !== []) {
         Session::addMessageAfterRedirect(
             __(
-                'An auditor performs or approves an audited process: justify each conflict below, or change the '
+                'An auditor performs, approves or owns an audited process: justify each conflict below, or change the '
                     . 'auditor, before starting or closing the audit.',
                 'grcmanager'
             ),
@@ -58,7 +67,8 @@ if (isset($_POST['save_processes'])) {
             $audit,
             (int) ($_POST['users_id'] ?? 0),
             (int) ($_POST['process_id'] ?? 0),
-            $_POST['justification'] ?? ''
+            $_POST['justification'] ?? '',
+            (string) ($_POST['kind'] ?? IndependenceRules::KIND_ACTIVITY)
         )
     ) {
         Session::addMessageAfterRedirect(

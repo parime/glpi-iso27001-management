@@ -1,0 +1,1 @@
+translated-assertion tests/Integration/ControlBlockerBatchTest.php::testControlTitlesFollowTheLanguage : le test charge lui-même chaque langue puis rétablit celle de départ ; il vérifie justement que le titre suit la langue (issue #2019).

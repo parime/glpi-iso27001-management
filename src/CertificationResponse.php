@@ -21,6 +21,7 @@ use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Audit\BodyResponseRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules;
+use GlpiPlugin\Grcmanager\Services\Calendar\ComplianceCalendarRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use Html;
 use Session;
@@ -38,8 +39,9 @@ use Session;
  * - le comptage des réponses et des preuves encore à envoyer, pour « Préparation à la
  *   certification ».
  *
- * Lecture seule : les dates d'envoi et la décision de l'organisme se saisissent sur la fiche du
- * constat, rien n'est modifié automatiquement. Droits de l'audit et des non-conformités, entités
+ * Les dates d'envoi et la décision de l'organisme se saisissent sur la fiche du constat ; l'onglet
+ * permet aussi de noter l'envoi du plan d'actions, aujourd'hui, pour plusieurs constats (issue
+ * #2005). Rien n'est modifié automatiquement. Droits de l'audit et des non-conformités, entités
  * de la session.
  */
 class CertificationResponse extends CommonGLPI
@@ -67,6 +69,14 @@ class CertificationResponse extends CommonGLPI
         global $CFG_GLPI;
 
         return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/certificationresponse.php?audit=' . $auditId;
+    }
+
+    /** Envoi du plan d'actions noté pour plusieurs constats. */
+    public static function formUrl(): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/certificationresponse.form.php';
     }
 
     // ------------------------------------------------------------------ Libellés.
@@ -262,6 +272,7 @@ class CertificationResponse extends CommonGLPI
             $finding['evidence'] = $evidenceStates[$evidence];
             $finding['evidence_date_label'] = (string) Html::convDate($finding['evidence_date']);
             $finding['missing'] = $missing;
+            $finding['can_mark'] = Rules::canMarkSent($response);
         }
         unset($finding);
 
@@ -365,6 +376,102 @@ class CertificationResponse extends CommonGLPI
         ];
     }
 
+    // ------------------------------------------------------------------ Envoi du plan d'actions.
+
+    /** Droit de modifier les non-conformités ; chaque constat est ensuite contrôlé un par un. */
+    public static function canMark(): bool
+    {
+        return Nonconformity::canUpdate();
+    }
+
+    /**
+     * Issue #2005 : note l'envoi du plan d'actions à la date du jour pour les constats choisis de cet
+     * audit, s'il n'a jamais été envoyé et si la personne peut modifier le constat. Ni le statut, ni la
+     * décision de l'organisme ne changent.
+     *
+     * @param array<mixed> $findingIds
+     * @return int nombre de constats modifiés
+     */
+    public static function markSent(int $auditId, array $findingIds, ?string $today = null): int
+    {
+        $today ??= date('Y-m-d');
+        $report = self::report($auditId, $today);
+        if ($report === null) {
+            return 0;
+        }
+        $wanted = array_map('intval', array_filter($findingIds, 'is_scalar'));
+        $count = 0;
+        foreach ($report['findings'] as $row) {
+            $finding = new Nonconformity();
+            if (
+                $row['can_mark'] && in_array($row['id'], $wanted, true)
+                && $finding->can($row['id'], UPDATE)
+                && $finding->update(['id' => $row['id'], 'body_response_date' => $today])
+            ) {
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
+    // ------------------------------------------------------------------ Calendrier de conformité.
+
+    /**
+     * Issue #2005 : délais fixés par l'organisme, audits visibles seulement. Fait quand plus rien
+     * n'est à envoyer.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function calendarDeadlines(): array
+    {
+        if (!self::canView()) {
+            return [];
+        }
+        $today = date('Y-m-d');
+        $audits = array_values(array_filter(
+            CertificationFinding::externalAudits(),
+            static fn (array $a): bool => $a['response_due'] !== null || $a['evidence_due'] !== null
+        ));
+        $byAudit = [];
+        foreach (CertificationFinding::findings(array_column($audits, 'id')) as $finding) {
+            $byAudit[$finding['audit_id']][] = $finding;
+        }
+        $labels = CertificationReminder::kindLabels();
+        $list = [];
+        foreach ($audits as $audit) {
+            $summary = Rules::summary(array_map(
+                static fn (array $f): array => [
+                    'response_state' => $f['response_state'],
+                    'evidence_state' => $f['evidence_state'],
+                ],
+                self::annotate($byAudit[$audit['id']] ?? [], $audit, $today)
+            ));
+            foreach (
+                [
+                    CertificationReminder::KIND_RESPONSE => [$audit['response_due'], $summary['responses_to_send']],
+                    CertificationReminder::KIND_EVIDENCE => [$audit['evidence_due'], $summary['evidence_to_send']],
+                ] as $kind => [$due, $toSend]
+            ) {
+                if ($due === null) {
+                    continue;
+                }
+                $list[] = [
+                    'source'   => 'body_' . $kind,
+                    'id'       => $audit['id'],
+                    'name'     => sprintf(__('%1$s: %2$s', 'grcmanager'), $labels[$kind], $audit['title']),
+                    'range'    => ComplianceCalendarRules::dayRange($due),
+                    'users_id' => $audit['responsible'],
+                    'url'      => $audit['url'],
+                    'done'     => $toSend === 0,
+                    'label'    => self::getTypeName(),
+                ];
+            }
+        }
+
+        return $list;
+    }
+
     // ------------------------------------------------------------------ Onglet de l'audit.
 
     private static function isExternal(CommonGLPI $item): bool
@@ -406,6 +513,9 @@ class CertificationResponse extends CommonGLPI
             'findings_url' => CertificationFinding::getSearchURL() . '?audit=' . $item->getID(),
             'lift_states'  => CertificationFinding::getLiftStates(),
             'soon_days'    => Rules::SOON_DAYS,
+            'audit_id'     => $item->getID(),
+            'form_url'     => self::formUrl(),
+            'can_mark'     => self::canMark() && array_filter(array_column($report['findings'], 'can_mark')) !== [],
         ]);
 
         return true;

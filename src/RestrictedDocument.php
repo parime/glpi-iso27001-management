@@ -191,6 +191,37 @@ class RestrictedDocument
     }
 
     /**
+     * Lit en une requête la source de plusieurs documents, avant de vérifier leurs droits un par un.
+     *
+     * @param list<int> $documentsIds
+     */
+    public static function preload(array $documentsIds): void
+    {
+        global $DB;
+
+        $missing = array_values(array_unique(array_filter(
+            $documentsIds,
+            static fn (int $id): bool => $id > 0 && !array_key_exists($id, self::$cache)
+        )));
+        if ($missing === []) {
+            return;
+        }
+        $found = array_fill_keys($missing, null);
+        foreach (
+            $DB->request([
+                'SELECT' => ['documents_id', 'itemtype', 'items_id'],
+                'FROM'   => self::TABLE,
+                'WHERE'  => ['documents_id' => $missing],
+            ]) as $row
+        ) {
+            $found[(int) $row['documents_id']] ??= [
+                'itemtype' => (string) $row['itemtype'], 'items_id' => (int) $row['items_id'],
+            ];
+        }
+        self::$cache = $found + self::$cache;
+    }
+
+    /**
      * L'utilisateur courant peut-il lire l'objet dont provient ce document ? Vrai pour un
      * document qui n'est pas dans le registre.
      */

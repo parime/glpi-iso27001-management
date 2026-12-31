@@ -28,12 +28,15 @@ use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
  *
  * Formule, volontairement simple pour être expliquée à un auditeur :
  *
- * 1. Effet de chaque mesure liée applicable, de 0 à 1 : le plus faible de trois signaux.
+ * 1. Effet de chaque mesure liée applicable, de 0 à 1 : le plus faible de quatre signaux.
  *    - statut de mise en œuvre : non démarrée 0, en cours 0,25, mise en œuvre 0,75, vérifiée 1 ;
  *    - dernier test d'efficacité retenu : efficace 1, partiellement efficace 0,5, inefficace 0
  *      (aucun test : pas de limite) ;
- *    - maturité de la dernière campagne (#603) : niveau / 5 (non évaluée : pas de limite).
- *    Une mesure dont le dernier test est inefficace est « en échec ».
+ *    - maturité de la dernière campagne (#603) : niveau / 5 (non évaluée : pas de limite) ;
+ *    - tests automatiques actifs (#2012) : part de ceux réussis à leur dernier relevé (aucun relevé
+ *      récent : pas de limite). Ils peuvent limiter l'effet d'une mesure, jamais l'augmenter.
+ *    Une mesure dont le dernier test d'efficacité est inefficace est « en échec » ; un test automatique,
+ *    qui peut varier d'un jour à l'autre, ne suffit pas à la déclarer telle.
  * 2. Couverture du risque, de 0 à 1 : moyenne de l'effet moyen des mesures et de la part des
  *    actions terminées du plan (seulement les éléments présents ; ni mesure ni action : aucune
  *    proposition).
@@ -66,6 +69,7 @@ final class ResidualSuggestionRules
     public const LIMIT_STATUS   = 'status';
     public const LIMIT_TEST     = 'test';
     public const LIMIT_MATURITY = 'maturity';
+    public const LIMIT_AUTO_TEST = 'auto_test';
 
     public const DEFAULT_MAX_STEPS = 2;
     public const MIN_MAX_STEPS = 1;
@@ -77,10 +81,15 @@ final class ResidualSuggestionRules
     /**
      * Effet d'une mesure, de 0 à 1, et signal qui le limite.
      *
+     * @param float|null $autoTestShare part des tests automatiques réussis, de 0 à 1 (null : aucun)
      * @return array{effect: float, limited_by: string, failing: bool}
      */
-    public static function controlEffect(string $status, ?string $testResult, ?int $maturityLevel): array
-    {
+    public static function controlEffect(
+        string $status,
+        ?string $testResult,
+        ?int $maturityLevel,
+        ?float $autoTestShare = null
+    ): array {
         $effect = self::STATUS_FACTORS[$status] ?? 0.0;
         $limitedBy = self::LIMIT_STATUS;
         $testFactor = $testResult === null ? null : (self::TEST_FACTORS[$testResult] ?? null);
@@ -94,6 +103,10 @@ final class ResidualSuggestionRules
                 $effect = $maturity;
                 $limitedBy = self::LIMIT_MATURITY;
             }
+        }
+        if ($autoTestShare !== null && max(0.0, $autoTestShare) < $effect) {
+            $effect = max(0.0, $autoTestShare);
+            $limitedBy = self::LIMIT_AUTO_TEST;
         }
 
         return [

@@ -342,6 +342,8 @@ class Nonconformity extends NonconformityBase
                 $input[$field] = mb_substr(trim((string) $input[$field]), 0, 255);
             }
         }
+        // Issue #2013 : processus choisi parmi ceux des entités de la session.
+        $input = FindingProcess::normalize($input, $this->fields);
         if (array_key_exists('locations_id', $input)) {
             $input['locations_id'] = max(0, (int) $input['locations_id']);
         }
@@ -954,6 +956,8 @@ class Nonconformity extends NonconformityBase
             'process_labels'         => array_values(array_unique(array_filter(
                 array_column(CertificationSampling::processes(), 'label')
             ))),
+            // Issue #2013 : processus désigné par son identifiant.
+            'process_choices'        => FindingProcess::choices((int) ($this->fields[FindingProcess::COLUMN] ?? 0)),
             'certification_category' => CertificationAuditRules::categoryOf(
                 $findingType ?: 'nonconformity',
                 (string) ($this->fields['severity'] ?: 'minor')
@@ -975,6 +979,8 @@ class Nonconformity extends NonconformityBase
             'ad_audit_draft'  => $adAuditDraft,
             // Issue #1908 : écart proposé depuis l'audit de configuration de GLPI.
             'cga_audit_draft' => $cgaDraft,
+            // Issue #2012 : constat de scanner ou de test d'intrusion à l'origine.
+            'scanner_findings' => FindingDecision::linesFor(self::class, (int) $this->getID()),
             'physical_lines'  => $this->isNewItem() ? [] : PhysicalSecurityCheck::linesForFinding($this->getID()),
             'corrective_hint' => CapaRequirementService::isCapaMandatory($findingType)
                 ? __('Required to close or verify this non-conformity.', 'grcmanager')

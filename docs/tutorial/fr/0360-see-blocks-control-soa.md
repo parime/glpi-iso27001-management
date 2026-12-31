@@ -5,7 +5,8 @@ une seule liste ce que ses autres écrans signalent déjà, sans rien recalculer
 
 1. Ouvrir une mesure de la **Déclaration d'applicabilité**, onglet **Ce qui bloque cette mesure** :
    chaque blocage indique sa gravité, sa catégorie (contrôle technique, preuve, politique, test
-   d'efficacité, non-conformité, dérogation, SoA), le détail et la marche à suivre.
+   d'efficacité, non-conformité, dérogation, SoA), le détail et la marche à suivre. Le nombre de
+   blocages de la mesure est dans le titre de l'onglet.
 2. Cliquer sur **Corriger** : l'écran concerné s'ouvre (onglet Documents de la mesure, onglet des
    tests, fiche de la non-conformité, de la politique ou de la dérogation, contrôles techniques).
 3. Pour une vue d'ensemble, ouvrir **Mesures bloquées** dans la barre d'onglets de la rubrique

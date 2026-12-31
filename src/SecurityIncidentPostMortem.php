@@ -43,6 +43,15 @@ use Session;
  */
 class SecurityIncidentPostMortem extends CommonGLPI
 {
+    /** Début du nom de fichier d'un rapport archivé : le distingue des autres pièces de l'incident. */
+    private const FILE_PREFIX = 'rapport-post-incident-';
+
+    /** Issue #2005 : ce document généré par le plugin est-il un rapport post-incident ? */
+    public static function isReportFile(string $filename): bool
+    {
+        return str_starts_with($filename, self::FILE_PREFIX) && str_ends_with(strtolower($filename), '.pdf');
+    }
+
     public static function getTypeName($nb = 0)
     {
         return __('Post-incident report', 'grcmanager');
@@ -268,7 +277,7 @@ class SecurityIncidentPostMortem extends CommonGLPI
      */
     public static function archive(PluginGrcmanagerSecurityIncident $incident): int
     {
-        $fileName = sprintf('rapport-post-incident-%d-%s.pdf', $incident->getID(), date('Ymd-His'));
+        $fileName = sprintf(self::FILE_PREFIX . '%d-%s.pdf', $incident->getID(), date('Ymd-His'));
         if (file_put_contents(GLPI_TMP_DIR . '/' . $fileName, self::renderPdf($incident)) === false) {
             return 0;
         }

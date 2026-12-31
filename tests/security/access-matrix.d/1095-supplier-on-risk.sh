@@ -12,9 +12,9 @@ esac
 contains "fiche Fournisseur, onglet Securite : section des risques generaux" \
   'id="grc-supplier-general-risks"' $SEE_GENERAL_RISKS "$general_tab"
 contains "fiche Fournisseur, onglet Securite : risque general de A" \
-  "risk.form.php?id=$(id supplier_general_risk_A)\"" $SEE_GENERAL_RISKS "$general_tab"
+  "front/risk.form.php?id=$(id supplier_general_risk_A)\"" $SEE_GENERAL_RISKS "$general_tab"
 contains "fiche Fournisseur, onglet Securite : risque general de B" \
-  "risk.form.php?id=$(id supplier_general_risk_B)\"" $SEE_B "$general_tab"
+  "front/risk.form.php?id=$(id supplier_general_risk_B)\"" $SEE_B "$general_tab"
 case $ROLE in
   limited|admin)
     contains "fiche du risque de A : rubrique Fournisseurs lies" 'linked_items_Supplier' oui \

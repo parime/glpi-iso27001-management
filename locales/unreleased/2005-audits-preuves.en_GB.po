@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%d independence conflict(s) to justify: an auditor performs, approves or owns an audited process. See the \"Programme and independence\" tab."
+msgstr "%d independence conflict(s) to justify: an auditor performs, approves or owns an audited process. See the \"Programme and independence\" tab."
+
+msgid "Action plan sent for %s"
+msgstr "Action plan sent for %s"
+
+msgid "Also an auditor of this audit"
+msgstr "Also an auditor of this audit"
+
+msgid "Also included: the documents attached directly to the policies and to the supplier risks, and the archived post-incident reports (A.5.27). The report of an incident linked to an internal alert or to a personal data breach is never added: give it to the auditor yourself if needed."
+msgstr "Also included: the documents attached directly to the policies and to the supplier risks, and the archived post-incident reports (A.5.27). The report of an incident linked to an internal alert or to a personal data breach is never added: give it to the auditor yourself if needed."
+
+msgid "An auditor is also the person interviewed on these lines of the checklist: have the line audited by someone else, or choose another person to interview."
+msgstr "An auditor is also the person interviewed on these lines of the checklist: have the line audited by someone else, or choose another person to interview."
+
+msgid "An auditor must not audit their own work (ISO 19011). An auditor who performs or approves an audited process in the responsibility matrix, directly or through a group, is in conflict; so is the owner of an audited business process, or a member of its department. A process whose Annex A controls (responsibility matrix) are audited in the checklist or linked to the audit is checked too. The audit cannot be started or closed until each conflict is justified; the justification is kept with its author and date."
+msgstr "An auditor must not audit their own work (ISO 19011). An auditor who performs or approves an audited process in the responsibility matrix, directly or through a group, is in conflict; so is the owner of an audited business process, or a member of its department. A process whose Annex A controls (responsibility matrix) are audited in the checklist or linked to the audit is checked too. The audit cannot be started or closed until each conflict is justified; the justification is kept with its author and date."
+
+msgid "An auditor performs, approves or owns an audited process: justify each conflict below, or change the auditor, before starting or closing the audit."
+msgstr "An auditor performs, approves or owns an audited process: justify each conflict below, or change the auditor, before starting or closing the audit."
+
+msgid "Audited business processes"
+msgstr "Audited business processes"
+
+msgid "Audited business processes: %d"
+msgstr "Audited business processes: %d"
+
+msgid "Auditor also interviewed on their own checklist"
+msgstr "Auditor also interviewed on their own checklist"
+
+msgid "Business processes of the continuity register. Their owner and their department are compared with the auditors."
+msgstr "Business processes of the continuity register. Their owner and their department are compared with the auditors."
+
+msgid "Certification body deadline approaching"
+msgstr "Certification body deadline approaching"
+
+msgid "Certification body deadlines"
+msgstr "Certification body deadlines"
+
+msgid "Days left"
+msgstr "Days left"
+
+msgid "Department in charge of the business process"
+msgstr "Department in charge of the business process"
+
+msgid "Documents attached to the policies"
+msgstr "Documents attached to the policies"
+
+msgid "Documents attached to the supplier risks"
+msgstr "Documents attached to the supplier risks"
+
+msgid "Download the evidence pack of %s"
+msgstr "Download the evidence pack of %s"
+
+msgid "Findings still to send"
+msgstr "Findings still to send"
+
+msgid "For the ticked findings only. Complete findings are ticked in advance. Findings already sent, or to be completed at the request of the body, are updated in their own form."
+msgstr "For the ticked findings only. Complete findings are ticked in advance. Findings already sent, or to be completed at the request of the body, are updated in their own form."
+
+msgid "Mark the action plan as sent today"
+msgstr "Mark the action plan as sent today"
+
+msgid "No document attached"
+msgstr "No document attached"
+
+msgid "No finding changed: tick at least one finding whose action plan is still to send."
+msgstr "No finding changed: tick at least one finding whose action plan is still to send."
+
+msgid "Open the checklist"
+msgstr "Open the checklist"
+
+msgid "Open the evidence packs"
+msgstr "Open the evidence packs"
+
+msgid "Owner of the business process"
+msgstr "Owner of the business process"
+
+msgid "Owners of the findings still to send"
+msgstr "Owners of the findings still to send"
+
+msgid "Post-incident reports"
+msgstr "Post-incident reports"
+
+msgid "Reminds the deadlines set by the certification body (action plan, evidence)"
+msgstr "Reminds the deadlines set by the certification body (action plan, evidence)"
+
+msgid "Role in the process"
+msgstr "Role in the process"
+
+msgid "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+msgstr "Complete the findings, send the document to the certification body, then record the sending date. Nothing is changed automatically."
+
+msgid "View the audit"
+msgstr "View the audit"
+
+msgid "business process"
+msgstr "business process"
+
+msgid "%d item with a document"
+msgid_plural "%d items with a document"
+msgstr[0] "%d item with a document"
+msgstr[1] "%d items with a document"
+
+msgid "Action plan marked as sent today for %d finding."
+msgid_plural "Action plan marked as sent today for %d findings."
+msgstr[0] "Action plan marked as sent today for %d finding."
+msgstr[1] "Action plan marked as sent today for %d findings."

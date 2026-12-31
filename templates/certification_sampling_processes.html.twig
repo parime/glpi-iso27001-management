@@ -40,7 +40,9 @@
                   {% if f.audit_title %}<span class="text-muted small ms-1">({{ f.audit_title }})</span>{% endif %}
                </div>
             {% else %}
+               {% if not p.show_findings %}<span class="text-muted small"><i class="ti ti-lock me-1"></i>{{ __('Not visible with your profile', 'grcmanager') }}</span>{% else %}
                <span class="text-muted small">{{ __('No finding of a previous audit on this process.', 'grcmanager') }}</span>
+               {% endif %}
             {% endfor %}
             {% if p.findings is not empty %}
                <a href="{{ p.findings_url }}" class="small"><i class="ti ti-external-link me-1"></i>{{ __('See these findings and their evidence', 'grcmanager') }}</a>

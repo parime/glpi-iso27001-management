@@ -23,12 +23,14 @@ use CommonDBTM;
 use CommonGLPI;
 use Computer;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\DBAL\QuerySubQuery;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\ScannerImportTables as Tables;
 use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
 use GlpiPlugin\Grcmanager\Services\Concurrency\SourceLock;
 use GlpiPlugin\Grcmanager\Services\Cve\ParkVulnerabilitySync;
 use GlpiPlugin\Grcmanager\Services\Cve\RemediationRules;
+use GlpiPlugin\Grcmanager\Services\Scanner\FindingDecisionRules;
 use GlpiPlugin\Grcmanager\Services\Scanner\ScannerReports as Reports;
 use GlpiPlugin\Grcmanager\Services\Scanner\ScannerTracking as Tracking;
 use Html;
@@ -69,6 +71,9 @@ class ScannerImport extends CommonGLPI
 
     /** Imports listés au plus dans l'historique. */
     public const MAX_HISTORY = 100;
+
+    /** Constats ouverts : ni corrigés, ni faux positifs (issue #2012). */
+    public const OPEN = ['is_resolved' => 0, 'is_false_positive' => 0];
 
     /** Constats lus au plus pour la page. */
     public const MAX_ROWS = 500;
@@ -580,8 +585,8 @@ class ScannerImport extends CommonGLPI
     /**
      * Constats visibles (entités de la session ou périmètre donné), les plus graves d'abord.
      *
-     * @param array<string, mixed> $where
-     * @param list<int>|null       $entityIds
+     * @param array<int|string, mixed> $where
+     * @param list<int>|null           $entityIds
      * @return list<array<string, mixed>>
      */
     public static function findings(array $where = [], ?array $entityIds = null, int $limit = self::MAX_ROWS): array
@@ -636,7 +641,8 @@ class ScannerImport extends CommonGLPI
             $DB->request([
                 'SELECT' => ['severity', 'host', 'computers_id'],
                 'FROM'   => Tables::FINDINGS,
-                'WHERE'  => ['is_resolved' => 0] + self::restrict(Tables::FINDINGS, $entityIds),
+                // Issue #2012 : sans les faux positifs ; un risque accepté reste compté.
+                'WHERE'  => self::OPEN + self::restrict(Tables::FINDINGS, $entityIds),
             ]) as $row
         ) {
             $level = Reports::severityLevel((float) $row['severity']);
@@ -679,7 +685,7 @@ class ScannerImport extends CommonGLPI
     public static function unmatchedHosts(): array
     {
         $hosts = [];
-        foreach (self::findings(['computers_id' => 0, 'is_resolved' => 0], null, Reports::MAX_FINDINGS) as $row) {
+        foreach (self::findings(['computers_id' => 0] + self::OPEN, null, Reports::MAX_FINDINGS) as $row) {
             $host = (string) $row['host'];
             $hosts[$host] ??= [
                 'host' => $host, 'hostname' => (string) $row['hostname'], 'count' => 0, 'severity' => 0.0,
@@ -706,7 +712,7 @@ class ScannerImport extends CommonGLPI
             return [];
         }
 
-        return self::findings(['computers_id' => (int) $item->getID(), 'is_resolved' => 0]);
+        return self::findings(['computers_id' => (int) $item->getID()] + self::OPEN);
     }
 
     /**
@@ -805,6 +811,8 @@ class ScannerImport extends CommonGLPI
             : [];
         $open = array_values(array_filter($rows, static fn (array $row): bool => (int) $row['is_resolved'] === 0));
         $flags = Tracking::duplicates($open, self::knownCves(array_column($open, 'computers_id')));
+        // Issue #2012 : décision prise ; un risque accepté suit la date de fin de sa dérogation.
+        $rows = FindingDecision::withStates($rows, $today);
         foreach ($rows as &$row) {
             $row['tracking'] = Tracking::status($row, $today);
             $row['remediation'] = null;
@@ -812,7 +820,7 @@ class ScannerImport extends CommonGLPI
                 $isKev = array_intersect_key($kev, array_flip($row['cve_list'])) !== [];
                 $state = RemediationRules::state(
                     Tracking::remediationRecord($row, $isKev),
-                    null,
+                    $row['waiver_end'],
                     $today,
                     $settings
                 );
@@ -870,6 +878,11 @@ class ScannerImport extends CommonGLPI
             return false;
         }
         $entityId = AuditEntity::of(self::class, $importId);
+        $DB->delete(Tables::RETESTS, [
+            Tables::FINDING_FK => new QuerySubQuery([
+                'SELECT' => 'id', 'FROM' => Tables::FINDINGS, 'WHERE' => [Tables::FK => $importId],
+            ]),
+        ]);
         $DB->delete(Tables::FINDINGS, [Tables::FK => $importId]);
         $DB->delete(Tables::IMPORTS, ['id' => $importId]);
         AuditLog::record('purge', self::class, $importId, entitiesId: $entityId);
@@ -901,6 +914,7 @@ class ScannerImport extends CommonGLPI
         if (
             $finding === null || !self::canManage() || !(bool) Session::haveRight(Ticket::$rightname, CREATE)
             || ($finding['computers_id'] === 0 && !$application) || (int) $finding['is_resolved'] === 1
+            || (int) $finding['is_false_positive'] === 1
         ) {
             return 0;
         }
@@ -957,15 +971,27 @@ class ScannerImport extends CommonGLPI
     // ------------------------------------------------------------------ Page.
 
     /**
-     * @param array<string, mixed> $filters severity, status (open, resolved, all), computers_id
+     * @param array<string, mixed> $filters severity, status (open, resolved, all, ou état d'une décision,
+     *     FindingDecisionRules::COUNTED), computers_id, finding (un seul constat)
      * @return array<string, mixed>
      */
     public static function pageData(array $filters = []): array
     {
         $where = [];
-        $status = in_array($filters['status'] ?? '', ['open', 'resolved', 'all'], true) ? $filters['status'] : 'open';
-        if ($status !== 'all') {
-            $where['is_resolved'] = $status === 'resolved' ? 1 : 0;
+        $decisions = FindingDecision::idsByState();
+        $statuses = array_merge(['open', 'resolved', 'all'], FindingDecisionRules::COUNTED);
+        $status = in_array($filters['status'] ?? '', $statuses, true) ? $filters['status'] : 'open';
+        if (isset($decisions[$status])) {
+            $where['id'] = $decisions[$status] === [] ? [0] : $decisions[$status];
+        } elseif ($status === 'resolved') {
+            $where['is_resolved'] = 1;
+        } elseif ($status === 'open') {
+            $where += self::OPEN;
+        }
+        $findingId = (int) ($filters['finding'] ?? 0);
+        if ($findingId > 0) {
+            // Lien retour d'une dérogation ou d'une non-conformité.
+            $where = ['id' => $findingId];
         }
         $severity = in_array($filters['severity'] ?? '', Reports::SEVERITIES, true) ? $filters['severity'] : '';
         // Issue #1439 : scanners d'infrastructure, ou tests d'intrusion et analyses applicatives.
@@ -997,10 +1023,11 @@ class ScannerImport extends CommonGLPI
             $id = $row['computers_id'];
             if ($id > 0 && !isset($names[$id])) {
                 $computer = new Computer();
-                $names[$id] = $computer->getFromDB($id) ? (string) $computer->fields['name'] : '';
+                $names[$id] = $computer->can($id, READ) ? (string) $computer->fields['name'] : '';
             }
-            $row['computer_name'] = $id > 0 ? ($names[$id] ?? '') : '';
-            $row['computer_url'] = $id > 0 ? Computer::getFormURLWithID($id) : '';
+            $readable = $id > 0 && $names[$id] !== '';
+            $row['computer_name'] = $readable ? $names[$id] : '';
+            $row['computer_url'] = $readable ? Computer::getFormURLWithID($id) : '';
             $row['ticket_url'] = (int) $row['tickets_id'] > 0 ? Ticket::getFormURLWithID((int) $row['tickets_id']) : '';
             $row['last_seen_label'] = (string) Html::convDateTime((string) $row['last_seen']);
             $row['scanner_label'] = self::scannerLabel((string) $row['scanner']);
@@ -1010,7 +1037,7 @@ class ScannerImport extends CommonGLPI
                 : '';
         }
         unset($row);
-        $rows = self::annotate($rows);
+        $rows = FindingDecision::present(self::annotate($rows));
         $imports = self::imports();
         foreach ($imports as $index => &$import) {
             // Issue #841 : évolution comparée à l'import précédent du même outil.
@@ -1035,7 +1062,14 @@ class ScannerImport extends CommonGLPI
             'unmatched'     => self::unmatchedHosts(),
             'filters'       => [
                 'status' => $status, 'severity' => $severity, 'computers_id' => $computerId, 'source' => $source,
+                'finding' => $findingId,
             ],
+            // Issue #2012 : risques acceptés et faux positifs, toujours comptés.
+            'decision_counters' => FindingDecision::counters($decisions),
+            'decision_labels'   => array_intersect_key(
+                FindingDecision::labels(),
+                array_flip(FindingDecisionRules::COUNTED)
+            ),
             // Issue #1439 : saisie manuelle, contre-test, libellés de confiance.
             'pentest'       => PentestFindings::pageData(),
             // Issue #1480 : connecteur Tenable Security Center.
@@ -1136,7 +1170,7 @@ class ScannerImport extends CommonGLPI
         $imports = self::imports();
         // Issue #1439 : constats de tests d'intrusion ouverts, dont ceux saisis à la main (sans import).
         $pentest = count(self::findings(
-            ['scanner' => Reports::APPLICATION_SCANNERS, 'is_resolved' => 0],
+            ['scanner' => Reports::APPLICATION_SCANNERS] + self::OPEN,
             null,
             Reports::MAX_FINDINGS
         ));

@@ -90,7 +90,40 @@ final class ControlAutoTestRulesTest extends TestCase
         self::assertSame(['event' => null, 'notified' => Rules::NOTIFIED_OWNER], $step, 'Non mesuré : rien ne change.');
 
         $step = Rules::notificationStep(Rules::PASSED, Rules::NOTIFIED_ESCALATED, null, 7, '2026-03-20');
-        self::assertSame(['event' => null, 'notified' => Rules::NOTIFIED_NONE], $step, 'Réussite : réarmé.');
+        self::assertSame(['event' => 'recovered', 'notified' => Rules::NOTIFIED_NONE], $step, 'Retour au vert.');
+
+        $step = Rules::notificationStep(Rules::PASSED, Rules::NOTIFIED_NONE, null, 7, '2026-03-20');
+        self::assertSame(['event' => null, 'notified' => Rules::NOTIFIED_NONE], $step, 'Aucun échec signalé.');
+    }
+
+    /** Issue #2012 : résultat proposé, jamais plus favorable que l'historique. */
+    public function testProposedTestResult(): void
+    {
+        $row = static fn (string $result): array => ['result' => $result];
+        self::assertNull(Rules::proposedTestResult([]));
+        self::assertNull(Rules::proposedTestResult([$row(Rules::NOT_MEASURED)]));
+        self::assertSame('effective', Rules::proposedTestResult([$row(Rules::NOT_MEASURED), $row(Rules::PASSED)]));
+        self::assertSame('partial', Rules::proposedTestResult([$row(Rules::PASSED), $row(Rules::FAILED)]));
+        self::assertSame('ineffective', Rules::proposedTestResult([$row(Rules::FAILED), $row(Rules::PASSED)]));
+    }
+
+    /** Issue #2012 : tests en pause, non mesurés ou trop anciens ignorés. */
+    public function testPassingShare(): void
+    {
+        $test = static fn (string $result, string $date, int $active = 1): array => [
+            'is_active' => $active, 'last_result' => $result, 'last_check_date' => $date,
+        ];
+        self::assertNull(Rules::passingShare([], '2026-03-31'));
+        self::assertNull(Rules::passingShare([
+            $test(Rules::PASSED, '2026-03-30', 0),
+            $test(Rules::NOT_MEASURED, '2026-03-30'),
+            $test(Rules::PASSED, '2026-02-27'),
+            ['is_active' => 1, 'last_result' => null, 'last_check_date' => null],
+        ], '2026-03-31'));
+        self::assertSame(['passed' => 1, 'total' => 2, 'share' => 0.5], Rules::passingShare([
+            $test(Rules::PASSED, '2026-02-28'),
+            $test(Rules::FAILED, '2026-03-31'),
+        ], '2026-03-31'));
     }
 
     public function testSummaryCountsAndRate(): void

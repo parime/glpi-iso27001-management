@@ -204,6 +204,15 @@ final class BodyResponseRules
         );
     }
 
+    /**
+     * Issue #2005 : l'envoi du plan d'actions peut-il être noté en une fois ? Oui s'il n'a jamais été
+     * envoyé. Un plan à compléter demande une nouvelle décision de l'organisme, à saisir sur le constat.
+     */
+    public static function canMarkSent(string $state): bool
+    {
+        return in_array($state, [self::RESPONSE_TO_SEND, self::RESPONSE_DUE_SOON, self::RESPONSE_OVERDUE], true);
+    }
+
     public static function evidenceNeedsAction(string $state): bool
     {
         return in_array($state, [self::EVIDENCE_TO_SEND, self::EVIDENCE_DUE_SOON, self::EVIDENCE_OVERDUE], true);

@@ -33,7 +33,7 @@
 <h2>{{ __('Evidence pack', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-summary">
   <tr><td>{{ __('Perimeter', 'grcmanager') }}</td><td><strong>{{ perimeter }}</strong></td></tr>
-  <tr><td>{{ __('Prepared by', 'grcmanager') }}</td><td>{{ author }}</td></tr>
+  <tr><td>{{ __('Prepared by', 'grcmanager') }}</td><td>{{ author }}{% if scheduled %} ({{ __('scheduled generation', 'grcmanager') }}){% endif %}</td></tr>
   <tr><td>{{ __('Files included', 'grcmanager') }}</td><td>{{ summary.included }} ({{ __('%s MB', 'grcmanager')|format(size_mb) }}, {{ __('limit %d MB', 'grcmanager')|format(max_mb) }})</td></tr>
   <tr><td>{{ __('Not included', 'grcmanager') }}</td><td>
     {{ m.pill(states.expired.label ~ ' : ' ~ summary.expired, 'danger') }}
@@ -68,6 +68,8 @@
             </td>
           {% endif %}
         </tr>
+      {% else %}
+        <tr><td colspan="3" class="muted">{{ __('No document attached', 'grcmanager') }}</td></tr>
       {% endfor %}
     </tbody>
   </table>

@@ -28,7 +28,7 @@
 {# Issue #773 : indépendance et compétence des auditeurs (ISO 19011). #}
 {% if internal and open_conflicts > 0 %}
   <div class="alert alert-warning" id="grc-team-independence">
-    <i class="ti ti-alert-triangle me-1"></i>{{ __('%d independence conflict(s) to justify: an auditor performs or approves an audited process. See the "Programme and independence" tab.', 'grcmanager')|format(open_conflicts) }}
+    <i class="ti ti-alert-triangle me-1"></i>{{ __('%d independence conflict(s) to justify: an auditor performs, approves or owns an audited process. See the "Programme and independence" tab.', 'grcmanager')|format(open_conflicts) }}
   </div>
 {% endif %}
 <table class="table table-hover card-table mb-3">
