@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A waiver was attached to one of its components or removed since the import"
+msgstr "A waiver was attached to one of its components or removed since the import"
+
+msgid "Assessed or linked to another item since the import"
+msgstr "Assessed or linked to another item since the import"
+
+msgid "Changed again since the import"
+msgstr "Changed again since the import"
+
+msgid "Enabled, assessed or linked to another item since the import"
+msgstr "Enabled, assessed or linked to another item since the import"
+
+msgid "Import undone. Deleted: %1$d, put back as before: %2$d, kept: %3$d."
+msgstr "Import undone. Deleted: %1$d, put back as before: %2$d, kept: %3$d."
+
+msgid "Import undone: results and rates deleted"
+msgstr "Import undone: results and rates deleted"
+
+msgid "Items you cannot read, kept: %d"
+msgstr "Items you cannot read, kept: %d"
+
+msgid "Linked to an item that was deleted or that you cannot read"
+msgstr "Linked to an item that was deleted or that you cannot read"
+
+msgid "Nothing has been undone yet."
+msgstr "Nothing has been undone yet."
+
+msgid "Nothing was undone. Deleted: %1$d, put back as before: %2$d, kept: %3$d."
+msgstr "Nothing was undone. Deleted: %1$d, put back as before: %2$d, kept: %3$d."
+
+msgid "Position in the file"
+msgstr "Position in the file"
+
+msgid "Putting it back would erase or contradict what was entered since the import"
+msgstr "Putting it back would erase or contradict what was entered since the import"
+
+msgid "Read the three lists, then confirm. An item that someone has changed, assessed or linked since the import is always kept, with the reason."
+msgstr "Read the three lists, then confirm. An item that someone has changed, assessed or linked since the import is always kept, with the reason."
+
+msgid "SBOM %1$s, version %2$s"
+msgstr "SBOM %1$s, version %2$s"
+
+msgid "Take back an import made with the wrong file: what it added is deleted, and the values it changed are put back as before."
+msgstr "Take back an import made with the wrong file: what it added is deleted, and the values it changed are put back as before."
+
+msgid "Technical details only"
+msgstr "Technical details only"
+
+msgid "The incident completed by this file keeps the added alerts, indicators and links: an investigation may rely on them. Remove them from the incident if needed."
+msgstr "The incident completed by this file keeps the added alerts, indicators and links: an investigation may rely on them. Remove them from the incident if needed."
+
+msgid "The register requires a decision here (signature, validation or treatment plan): change it from the form"
+msgstr "The register requires a decision here (signature, validation or treatment plan): change it from the form"
+
+msgid "This file replaced earlier results, which are personal data and were not kept. To correct the campaign, import the right file."
+msgstr "This file replaced earlier results, which are personal data and were not kept. To correct the campaign, import the right file."
+
+msgid "This file replaced the previous SBOM of the same version, which was not kept. If you need it, import it again."
+msgstr "This file replaced the previous SBOM of the same version, which was not kept. If you need it, import it again."
+
+msgid "Undo an import"
+msgstr "Undo an import"
+
+msgid "Undo the import"
+msgstr "Undo the import"
+
+msgid "Undo this import? Deleted for good: %1$d. Put back as before: %2$d. The rest is kept."
+msgstr "Undo this import? Deleted for good: %1$d. Put back as before: %2$d. The rest is kept."
+
+msgid "Undone on %1$s. Deleted: %2$d, put back as before: %3$d."
+msgstr "Undone on %1$s. Deleted: %2$d, put back as before: %3$d."
+
+msgid "Value put back"
+msgstr "Value put back"
+
+msgid "Value set by the import"
+msgstr "Value set by the import"
+
+msgid "Will be kept as it is: %d"
+msgstr "Will be kept as it is: %d"
+
+msgid "Will be put back as before: %d"
+msgstr "Will be put back as before: %d"
+
+msgid "Wrong file? Undo its import: what it added is deleted, and the values it changed are put back as before, unless someone has touched them since. You see the list first, nothing happens before you confirm."
+msgstr "Wrong file? Undo its import: what it added is deleted, and the values it changed are put back as before, unless someone has touched them since. You see the list first, nothing happens before you confirm."
+
+msgid "You are not allowed to modify it"
+msgstr "You are not allowed to modify it"
+
+msgid "You are not allowed to undo this import"
+msgstr "You are not allowed to undo this import"

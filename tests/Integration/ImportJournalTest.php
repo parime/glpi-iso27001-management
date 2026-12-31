@@ -211,7 +211,7 @@ final class ImportJournalTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $control = (int) (new Control())->add(['code' => 'A.5.1', 'entities_id' => $this->createTestEntity(
+        $control = (int) (new Control())->add(['code' => 'A.5.1', 'theme' => 'organizational', 'entities_id' => $this->createTestEntity(
             0,
             'PhpUnitDemo SoA ' . $this->suffix
         )]);

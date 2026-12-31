@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A waiver was attached to one of its components or removed since the import"
+msgstr "Se ha asociado o quitado una excepción a uno de sus componentes desde la importación"
+
+msgid "Assessed or linked to another item since the import"
+msgstr "Evaluado o vinculado a otro elemento desde la importación"
+
+msgid "Changed again since the import"
+msgstr "Cambiado de nuevo desde la importación"
+
+msgid "Enabled, assessed or linked to another item since the import"
+msgstr "Activado, evaluado o vinculado a otro elemento desde la importación"
+
+msgid "Import undone. Deleted: %1$d, put back as before: %2$d, kept: %3$d."
+msgstr "Importación deshecha. Eliminados: %1$d, restablecidos: %2$d, conservados: %3$d."
+
+msgid "Import undone: results and rates deleted"
+msgstr "Importación deshecha: resultados y tasas eliminados"
+
+msgid "Items you cannot read, kept: %d"
+msgstr "Elementos que usted no puede leer, conservados: %d"
+
+msgid "Linked to an item that was deleted or that you cannot read"
+msgstr "Vinculado a un elemento eliminado o que usted no puede leer"
+
+msgid "Nothing has been undone yet."
+msgstr "Todavía no se ha deshecho nada."
+
+msgid "Nothing was undone. Deleted: %1$d, put back as before: %2$d, kept: %3$d."
+msgstr "No se ha deshecho nada. Eliminados: %1$d, restablecidos: %2$d, conservados: %3$d."
+
+msgid "Position in the file"
+msgstr "Posición en el archivo"
+
+msgid "Putting it back would erase or contradict what was entered since the import"
+msgstr "Restablecerlo borraría o contradiría lo que se ha introducido desde la importación"
+
+msgid "Read the three lists, then confirm. An item that someone has changed, assessed or linked since the import is always kept, with the reason."
+msgstr "Lea las tres listas y después confirme. Un elemento que alguien ha modificado, evaluado o vinculado desde la importación siempre se conserva, con el motivo."
+
+msgid "SBOM %1$s, version %2$s"
+msgstr "SBOM %1$s, versión %2$s"
+
+msgid "Take back an import made with the wrong file: what it added is deleted, and the values it changed are put back as before."
+msgstr "Revertir una importación hecha con el archivo equivocado: lo que añadió se elimina y los valores que cambió se restablecen."
+
+msgid "Technical details only"
+msgstr "Solo detalles técnicos"
+
+msgid "The incident completed by this file keeps the added alerts, indicators and links: an investigation may rely on them. Remove them from the incident if needed."
+msgstr "El incidente completado por este archivo conserva las alertas, los indicadores y los vínculos añadidos: una investigación puede basarse en ellos. Quítelos desde el incidente si es necesario."
+
+msgid "The register requires a decision here (signature, validation or treatment plan): change it from the form"
+msgstr "El registro exige aquí una decisión (firma, validación o plan de tratamiento): cámbielo desde la ficha"
+
+msgid "This file replaced earlier results, which are personal data and were not kept. To correct the campaign, import the right file."
+msgstr "Este archivo sustituyó resultados anteriores, que son datos personales y no se conservaron. Para corregir la campaña, importe el archivo correcto."
+
+msgid "This file replaced the previous SBOM of the same version, which was not kept. If you need it, import it again."
+msgstr "Este archivo sustituyó la SBOM anterior de la misma versión, que no se conservó. Si la necesita, impórtela de nuevo."
+
+msgid "Undo an import"
+msgstr "Deshacer una importación"
+
+msgid "Undo the import"
+msgstr "Deshacer la importación"
+
+msgid "Undo this import? Deleted for good: %1$d. Put back as before: %2$d. The rest is kept."
+msgstr "¿Deshacer esta importación? Eliminados definitivamente: %1$d. Restablecidos: %2$d. El resto se conserva."
+
+msgid "Undone on %1$s. Deleted: %2$d, put back as before: %3$d."
+msgstr "Deshecha el %1$s. Eliminados: %2$d, restablecidos: %3$d."
+
+msgid "Value put back"
+msgstr "Valor restablecido"
+
+msgid "Value set by the import"
+msgstr "Valor puesto por la importación"
+
+msgid "Will be kept as it is: %d"
+msgstr "Se conservarán tal cual: %d"
+
+msgid "Will be put back as before: %d"
+msgstr "Se restablecerán: %d"
+
+msgid "Wrong file? Undo its import: what it added is deleted, and the values it changed are put back as before, unless someone has touched them since. You see the list first, nothing happens before you confirm."
+msgstr "¿Archivo equivocado? Deshaga su importación: lo que añadió se elimina y los valores que cambió se restablecen, salvo si alguien los ha tocado desde entonces. Primero ve la lista, no ocurre nada antes de su confirmación."
+
+msgid "You are not allowed to modify it"
+msgstr "No tiene permiso para modificarlo"
+
+msgid "You are not allowed to undo this import"
+msgstr "No tiene permiso para deshacer esta importación"

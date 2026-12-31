@@ -95,7 +95,7 @@ final class FrameworkType extends ImportedType
             'name'        => __('Name'),
             'version'     => __('Version', 'grcmanager'),
             'source'      => __('Source', 'grcmanager'),
-            'copyright'   => __('Licence', 'grcmanager'),
+            'copyright'   => __('Licence or terms of use', 'grcmanager'),
             'date_import' => __('Last import', 'grcmanager'),
             'users_id'    => __('Imported by', 'grcmanager'),
             default       => '',

@@ -36,20 +36,11 @@ msgstr "Connettori: avvisa una volta quando una lettura automatica non riesce"
 msgid "Data read"
 msgstr "Dati letti"
 
-msgid "Delete for good the risks created by this import (%d)? They cannot be recovered. The others are kept."
-msgstr "Eliminare definitivamente i rischi creati da questa importazione (%d)? Non potranno essere recuperati. Gli altri vengono conservati."
-
-msgid "Existing risks updated by this import: %d. They keep their new values; the former values of their fields are in the History tab of each risk."
-msgstr "Rischi esistenti aggiornati da questa importazione: %d. Mantengono i nuovi valori; i valori precedenti dei campi sono nella scheda Storico di ogni rischio."
-
 msgid "Failure noticed on"
 msgstr "Errore rilevato il"
 
 msgid "ID %d"
 msgstr "ID %d"
-
-msgid "Import undone. Risks deleted: %1$d, kept: %2$d."
-msgstr "Importazione annullata. Rischi eliminati: %1$d, conservati: %2$d."
 
 msgid "Keep everything"
 msgstr "Conservare tutto"
@@ -68,12 +59,6 @@ msgstr "Attesa massima (secondi)"
 
 msgid "Modified since the import"
 msgstr "Modificato dopo l'importazione"
-
-msgid "No risk of this import can be deleted."
-msgstr "Nessun rischio di questa importazione può essere eliminato."
-
-msgid "Nothing has been deleted yet."
-msgstr "Non è ancora stato eliminato nulla."
 
 msgid "Nothing to do: the data is up to date again."
 msgstr "Niente da fare: i dati sono di nuovo aggiornati."
@@ -117,15 +102,6 @@ msgstr "Destinatari: per impostazione predefinita il gruppo con accesso a tutti 
 msgid "Report frequency"
 msgstr "Frequenza del rapporto"
 
-msgid "Risks added"
-msgstr "Rischi aggiunti"
-
-msgid "Risks updated"
-msgstr "Rischi aggiornati"
-
-msgid "Risks you cannot read, kept: %d"
-msgstr "Rischi che non è possibile leggere, conservati: %d"
-
 msgid "See what can be undone"
 msgstr "Vedere cosa può essere annullato"
 
@@ -141,14 +117,8 @@ msgstr "Il gruppo di destinatari predefinito non è impostato in GRC Manager: sc
 msgid "Undo the import of \"%1$s\" (%2$s)"
 msgstr "Annullare l'importazione di \"%1$s\" (%2$s)"
 
-msgid "Undo the import (risks to delete: %d)"
-msgstr "Annullare l'importazione (rischi da eliminare: %d)"
-
 msgid "Undo"
 msgstr "Annullamento"
-
-msgid "Undone on %1$s, risks deleted: %2$d"
-msgstr "Annullato il %1$s, rischi eliminati: %2$d"
 
 msgid "Unencrypted connection allowed"
 msgstr "Connessione non cifrata consentita"
@@ -174,17 +144,8 @@ msgstr "Canale di segnalazione"
 msgid "Will be deleted: %d"
 msgstr "Saranno eliminati: %d"
 
-msgid "Will be kept: %d"
-msgstr "Saranno conservati: %d"
-
-msgid "Wrong file? Undo its import: the risks it created and that nobody has touched since are deleted. You first see what will be deleted and what will be kept."
-msgstr "File sbagliato? Annullare la sua importazione: i rischi che ha creato e che nessuno ha toccato da allora vengono eliminati. Prima si vede cosa sarà eliminato e cosa sarà conservato."
-
 msgid "You are not allowed to delete it"
 msgstr "Non si è autorizzati a eliminarlo"
-
-msgid "You are not allowed to delete risks"
-msgstr "Non si è autorizzati a eliminare rischi"
 
 msgid "Connector failure alert"
 msgid_plural "Connector failure alerts"

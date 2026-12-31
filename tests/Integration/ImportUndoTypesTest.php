@@ -78,7 +78,7 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
         FrameworkConfig::reset();
     }
 
-    private function run(int $id): ImportJournal
+    private function openRun(int $id): ImportJournal
     {
         $run = ImportJournal::accessible($id);
         $this->assertNotNull($run);
@@ -88,7 +88,7 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
 
     private function lastRun(string $kind, ?CommonDBTM $owner = null): ImportJournal
     {
-        return $this->run((int) (ImportJournal::latest($kind, $owner)['runs'][0]['id'] ?? 0));
+        return $this->openRun((int) (ImportJournal::latest($kind, $owner)['runs'][0]['id'] ?? 0));
     }
 
     private function without(string $right, int $bits): void
@@ -119,7 +119,7 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
         $entity = $this->createTestEntity(0, 'PhpUnitDemo SoA ' . random_int(100000, 999999));
         $_SESSION['glpiactiveentities'][$entity] = $entity;
         $_SESSION['glpiactiveentities_string'] = self::entitiesString(array_values($_SESSION['glpiactiveentities']));
-        $id = (int) (new Control())->add(['code' => 'A.5.1', 'entities_id' => $entity]);
+        $id = (int) (new Control())->add(['code' => 'A.5.1', 'theme' => 'organizational', 'entities_id' => $entity]);
         $this->assertGreaterThan(0, $id);
         $DB->update(Control::getTable(), $before, ['id' => $id]);
 
@@ -134,7 +134,7 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue((new Control())->update(['id' => $id, 'is_reviewed' => 1] + $values));
         $recorder->collect(Control::class, [$id]);
 
-        return $this->run($recorder->save('soa.csv'));
+        return $this->openRun($recorder->save('soa.csv'));
     }
 
     /** @return array<string, mixed> */
@@ -236,7 +236,7 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
             $recorder->collect(CustomRequirement::class, $requirements($id));
         }
 
-        return ['run' => $this->run($recorder->save('referentiel.csv')), 'id' => $id];
+        return ['run' => $this->openRun($recorder->save('referentiel.csv')), 'id' => $id];
     }
 
     /** @return array<string, int> code => identifiant */
@@ -297,7 +297,8 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
     public function testTheNewVersionOfAFrameworkIsTakenBack(): void
     {
         ['id' => $id] = $this->importFramework(0, "X-1;T;Un;;A.5.1\nX-2;T;Deux;;\n", 'v1');
-        ['run' => $run] = $this->importFramework($id, "X-1;T;Un modifié;;A.5.1\nX-3;T;Trois;;\nX-4;T;Quatre;;\n", 'v2');
+        $lines = "X-1;T;Un modifié;;A.5.1\nX-3;T;Trois;;\nX-4;T;Quatre;;\n";
+        ['run' => $run] = $this->importFramework($id, $lines, 'v2');
         $new = $this->requirements($id);
         (new \Document_Item())->add([
             'documents_id' => (int) (new \Document())->add(['name' => 'Preuve fictive', 'entities_id' => 0]),
@@ -337,7 +338,7 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
         $recorder = new ImportRecorder(PluginGrcmanagerSecurityIncident::class);
         $recorder->collect(PluginGrcmanagerSecurityIncident::class, $result['created']);
 
-        return ['run' => $this->run($recorder->save('export.csv')), 'created' => $result['created']];
+        return ['run' => $this->openRun($recorder->save('export.csv')), 'created' => $result['created']];
     }
 
     public function testUntouchedIncidentsAreDeletedAndTheRightFileCanBeImported(): void
@@ -363,7 +364,7 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
     public function testACompletedIncidentIsOnlyExplained(): void
     {
         $recorder = new ImportRecorder(PluginGrcmanagerSecurityIncident::class);
-        $run = $this->run($recorder->save('export.csv', null, IncidentType::NOTE_COMPLETED, 1));
+        $run = $this->openRun($recorder->save('export.csv', null, IncidentType::NOTE_COMPLETED, 1));
         $this->assertSame(1, (int) $run->fields['updated_count']);
         $this->assertSame(['deleted' => 0, 'restored' => 0, 'kept' => 0], $run->undo());
         $latest = ImportJournal::latest(PluginGrcmanagerSecurityIncident::class)['runs'][0];
@@ -388,13 +389,15 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
     {
         $email = 'hame-' . random_int(100000, 999999) . '@example.org';
         $this->createTestUser('Alix', 'Fictif', ['_useremails' => [-1 => $email]]);
-        $parsed = PhishingRules::parse("email,status,reported\n$email,Clicked Link,FALSE\ninconnu@example.org,Email Sent,\n");
+        $parsed = PhishingRules::parse(
+            "email,status,reported\n$email,Clicked Link,FALSE\ninconnu@example.org,Email Sent,\n"
+        );
         $recorder = new ImportRecorder(PhishingCampaign::class);
         $recorder->watch(PhishingCampaign::class, [(int) $campaign->getID()]);
         PhishingResult::import($campaign, $parsed['rows'], PhishingRules::guessMapping($parsed['headers']), $file);
         $recorder->collect(PhishingCampaign::class, [(int) $campaign->getID()]);
 
-        return $this->run($recorder->save($file, $campaign));
+        return $this->openRun($recorder->save($file, $campaign));
     }
 
     private function resultCount(PhishingCampaign $campaign): int

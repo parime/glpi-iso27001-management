@@ -578,17 +578,15 @@ class ImportJournal extends CommonDBTM
                     ];
                 }
             }
-            $restorable[] = ['name' => $entry['name'], 'url' => $entry['url'], 'fields' => $fields];
+            $restorable[] = ['fields' => $fields] + $entry;
         }
         $kept = [];
         foreach ($review['kept'] as $entry) {
             $type = ImportedType::get($entry['type']);
             $kept[] = [
-                'name'   => $entry['name'],
-                'url'    => $entry['url'],
                 'reason' => self::reasonLabel($entry['reason'], $type),
                 'fields' => $type !== null ? implode(', ', $labels($type, $entry['fields'])) : '',
-            ];
+            ] + $entry;
         }
 
         return [

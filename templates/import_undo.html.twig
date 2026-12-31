@@ -15,7 +15,7 @@
 {# Annulation d'un import, quel que soit son type : ce qui sera supprimé, remis et gardé, avant la question. « undo » :
    ImportJournal::undoData(). #}
 {% macro item(entry) %}
-  <a class="text-decoration-underline" href="{{ entry.url }}" target="_blank" rel="noopener">{{ entry.name ?: __('(untitled)', 'grcmanager') }}</a>
+  <a class="text-decoration-underline" href="{{ entry.url }}" target="_blank" rel="noopener">{{ entry.name ?: '#' ~ entry.id }}</a>
 {% endmacro %}
 {% import _self as undo_macros %}
 {% set deletions = undo.removable|length %}

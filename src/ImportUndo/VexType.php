@@ -41,11 +41,7 @@ final class VexType extends SbomType
     public function describe(array $row): array
     {
         return [
-            'name' => trim(sprintf(
-                __('VEX %1$s %2$s', 'grcmanager'),
-                $row['vulnerability_id'],
-                $row['component']
-            )),
+            'name' => trim('VEX ' . $row['vulnerability_id'] . ' ' . $row['component']),
             'url'  => $this->ownerUrl($row),
         ];
     }
