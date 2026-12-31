@@ -32,7 +32,7 @@
                <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-player-pause me-1"></i>{{ __('Not read', 'grcmanager') }}</span>
             {% endif %}
             {% if folder.event %}<a class="small text-decoration-underline" href="{{ folder.event.url }}">{{ folder.event.name }}</a>{% endif %}
-            <div class="small text-muted">{{ folder.last_label ? __('Last run: %s', 'grcmanager')|format(folder.last_label) : __('No run yet.', 'grcmanager') }}{% if folder.last_label and not folder.error_label %} {{ folder.summary }}{% endif %}</div>
+            <div class="small text-muted">{{ folder.last_label ? __('Last run: %s', 'grcmanager')|format(folder.last_label) : __('No run yet.', 'grcmanager') }}{% if folder.last_label and not folder.error_label %}<br>{{ folder.summary }}{% endif %}</div>
             {% if folder.error_label %}<div class="small text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ folder.error_label }}</div>{% endif %}
          </div>
       {% else %}
