@@ -224,7 +224,7 @@ final class ServiceStatusProblemTest extends GrcmanagerIntegrationTestCase
         $this->assertSame(1, countElementsInTable(Tables::HISTORY));
     }
 
-    /** @return list<array<string, mixed>> détails des changements d'état du journal d'audit, du plus ancien au plus récent */
+    /** @return list<array<string, mixed>> changements d'état du journal d'audit, du plus ancien au plus récent */
     private static function auditDetails(int $afterId): array
     {
         global $DB;

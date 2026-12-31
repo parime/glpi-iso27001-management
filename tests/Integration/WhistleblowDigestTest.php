@@ -229,7 +229,9 @@ final class WhistleblowDigestTest extends GrcmanagerIntegrationTestCase
 
         $task = ['itemtype' => WhistleblowReport::class, 'name' => WhistleblowDigest::CRON_NAME];
         $queue = ['itemtype' => 'QueuedNotification', 'name' => 'queuednotification'];
-        $mode = static fn (): int => (int) $DB->request(['FROM' => 'glpi_crontasks', 'WHERE' => $task])->current()['mode'];
+        $mode = static fn (): int => (int) $DB->request([
+            'FROM' => 'glpi_crontasks', 'WHERE' => $task,
+        ])->current()['mode'];
         $DB->update('glpi_crontasks', ['mode' => \CronTask::MODE_INTERNAL], $queue);
         $DB->update('glpi_crontasks', ['mode' => \CronTask::MODE_EXTERNAL, 'lastrun' => '2026-01-02 08:00:00'], $task);
         Tables::migrate(new \Migration('0'));

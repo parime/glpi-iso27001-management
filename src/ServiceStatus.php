@@ -825,8 +825,8 @@ class ServiceStatus extends ServiceStatusBase
      * Lot 3 (hook item_update de Problem) : le Problème vient de passer à Résolu ou Clos. Les services
      * affichés qui lui sont liés et encore perturbés repassent en Opérationnel, si la fonction et le
      * réglage « retour automatique » sont activés. Le message court devient le message de retour au vert
-     * (comme le retour proposé) et le Problème reste lié pour l'historique ; l'historique note la personne qui a résolu le
-     * Problème et le caractère automatique ; les abonnés reçoivent la notification habituelle.
+     * (comme le retour proposé) et le Problème reste lié pour l'historique ; l'historique note la personne qui a
+     * résolu le Problème et le caractère automatique ; les abonnés reçoivent la notification habituelle.
      *
      * Aucun droit du plugin n'est demandé à la personne qui résout le Problème : c'est la conséquence
      * d'une résolution que GLPI a déjà autorisée, décidée à l'avance par l'administrateur.
