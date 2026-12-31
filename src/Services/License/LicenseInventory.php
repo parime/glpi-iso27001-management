@@ -31,6 +31,8 @@ use Config;
  *   hors corbeille et gabarits ;
  * - licences de ses entités actives, et licences récursives de leurs entités parentes (règle native
  *   getEntitiesRestrictCriteria(..., true)), hors corbeille et gabarits.
+ * everywhere() lit tout, sans droit ni entité : réservé à la tâche automatique des licences à
+ * échéance (LicenseExpiryAlert), qui vérifie ensuite les droits de chaque destinataire.
  * Rien n'est écrit dans les tables de GLPI.
  *
  * NOTE : dépend du $DB et du $CFG_GLPI de GLPI, hors de l'analyse en PHP pur (phpstan.neon.dist).
@@ -112,13 +114,33 @@ final class LicenseInventory
      */
     public static function visible(): array
     {
+        return self::read(true);
+    }
+
+    /**
+     * Même lecture sur toutes les entités et tous les types d'actifs (tâche automatique seulement).
+     *
+     * @return array{software: array<int, Software>, installs: list<Install>, licences: list<Licence>,
+     *     assignments: list<Assignment>, ancestors: array<int, list<int>>}
+     */
+    public static function everywhere(): array
+    {
+        return self::read(false);
+    }
+
+    /**
+     * @return array{software: array<int, Software>, installs: list<Install>, licences: list<Licence>,
+     *     assignments: list<Assignment>, ancestors: array<int, list<int>>}
+     */
+    private static function read(bool $restrict): array
+    {
         $installs = [];
         $software = [];
-        foreach (self::installRows() as $row) {
+        foreach (self::installRows($restrict) as $row) {
             $installs[] = $row['install'];
             $software[$row['software']['id']] = $row['software'];
         }
-        $licences = self::licences(array_keys($software));
+        $licences = self::licences(array_keys($software), $restrict);
         $assignments = self::assignments(array_map(static fn (array $l): int => $l['id'], $licences));
         $entities = [];
         foreach ($installs as $install) {
@@ -145,17 +167,17 @@ final class LicenseInventory
     }
 
     /**
-     * Installations visibles, avec leur logiciel et l'éditeur de celui-ci.
+     * Installations lues, avec leur logiciel et l'éditeur de celui-ci.
      *
      * @return list<array{install: Install, software: Software}>
      */
-    private static function installRows(): array
+    private static function installRows(bool $restrict): array
     {
         global $DB, $CFG_GLPI;
 
         $rows = [];
         foreach ($CFG_GLPI['software_types'] ?? [] as $itemtype) {
-            $assetCriteria = self::assetCriteria($itemtype);
+            $assetCriteria = self::assetCriteria($itemtype, $restrict);
             if ($assetCriteria === null) {
                 continue;
             }
@@ -221,13 +243,13 @@ final class LicenseInventory
     }
 
     /**
-     * Licences visibles de ces logiciels : entités actives, et licences récursives des entités
+     * Licences de ces logiciels ; avec restriction : entités actives, et licences récursives des entités
      * parentes (règle native de GLPI).
      *
      * @param list<int> $softwareIds
      * @return list<Licence>
      */
-    private static function licences(array $softwareIds): array
+    private static function licences(array $softwareIds, bool $restrict): array
     {
         global $DB;
 
@@ -245,7 +267,7 @@ final class LicenseInventory
                 'softwares_id' => $softwareIds,
                 'is_deleted'   => 0,
                 'is_template'  => 0,
-            ] + getEntitiesRestrictCriteria('glpi_softwarelicenses', '', '', true),
+            ] + ($restrict ? getEntitiesRestrictCriteria('glpi_softwarelicenses', '', '', true) : []),
             'ORDER'  => ['id'],
         ]);
         foreach ($iterator as $row) {
@@ -303,11 +325,14 @@ final class LicenseInventory
      *
      * @return array<mixed>|null
      */
-    private static function assetCriteria(mixed $itemtype): ?array
+    private static function assetCriteria(mixed $itemtype, bool $restrict): ?array
     {
         global $DB;
 
-        if (!is_string($itemtype) || !is_a($itemtype, \CommonDBTM::class, true) || !$itemtype::canView()) {
+        if (!is_string($itemtype) || !is_a($itemtype, \CommonDBTM::class, true)) {
+            return null;
+        }
+        if ($restrict && !$itemtype::canView()) {
             return null;
         }
         $itemTable = $itemtype::getTable();
@@ -322,6 +347,10 @@ final class LicenseInventory
             if ($DB->fieldExists($itemTable, $flag)) {
                 $criteria["{$itemTable}.{$flag}"] = 0;
             }
+        }
+
+        if (!$restrict) {
+            return $criteria;
         }
 
         return $criteria + getEntitiesRestrictCriteria(

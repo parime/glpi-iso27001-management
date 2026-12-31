@@ -177,6 +177,34 @@ class PolicyVersion extends PolicyVersionBase
         return null;
     }
 
+    /**
+     * Dernière version soumise de chaque politique (statut et date de la demande).
+     *
+     * @param list<int> $policyIds
+     * @return array<int, array<string, mixed>>
+     */
+    public static function latestByPolicy(array $policyIds): array
+    {
+        global $DB;
+
+        $versions = [];
+        if ($policyIds === []) {
+            return $versions;
+        }
+        foreach (
+            $DB->request([
+                'SELECT' => ['plugin_grcmanager_policies_id', 'status', 'date_creation'],
+                'FROM'   => self::getTable(),
+                'WHERE'  => ['plugin_grcmanager_policies_id' => $policyIds],
+                'ORDER'  => 'id DESC',
+            ]) as $row
+        ) {
+            $versions[(int) $row['plugin_grcmanager_policies_id']] ??= $row;
+        }
+
+        return $versions;
+    }
+
     public static function hasPending(int $policyId): bool
     {
         return self::latest($policyId, PolicyApprovalRules::VERSION_PENDING) !== null;

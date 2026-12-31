@@ -27,7 +27,9 @@ use GlpiPlugin\Grcmanager\Services\Control\ControlBlockerRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Control\ControlTestRules;
 use GlpiPlugin\Grcmanager\Services\Control\SentinelOneEvidenceProvider;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidence;
+use GlpiPlugin\Grcmanager\Services\Control\SoaApprovalLogic;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidenceProvider;
+use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use Html;
 use Session;
@@ -42,7 +44,9 @@ use Session;
  * manquantes ou expirées, dérogations expirées, politiques non revues, justifications), des tests
  * d'efficacité (dernier résultat, échéance du plan de test), des non-conformités ouvertes, du statut
  * des politiques et des contrôles techniques automatiques (ComplianceAudit, couverture Wazuh et
- * SentinelOne). Chaque ligne renvoie à l'écran à corriger. Lecture seule : rien n'est modifié.
+ * SentinelOne), des preuves Docker Inventory et AssetSign (ControlBlockerEvidence) et des approbations
+ * (politiques, SoA). La SoA non approuvée concerne toutes les mesures : elle est signalée une fois, à
+ * part (soaBlockers()), sans rendre chaque mesure « bloquée ». Chaque ligne renvoie à l'écran à corriger. Lecture seule : rien n'est modifié.
  *
  * Droits : lecture de la SoA ; chaque source garde ses propres droits et un élément que la personne
  * ne peut pas lire (droit, entité) n'est jamais cité.
@@ -178,6 +182,7 @@ class ControlBlocker extends CommonGLPI
         self::addPolicies($byCode, $add);
         self::addTechnicalChecks($byCode, $applicable, $add);
         self::addCoverage($byCode, $applicable, $add);
+        self::addPluginEvidence($byCode, $applicable, $today, $add);
         self::addAutoTests(array_values(array_filter(array_keys($controls), $applicable)), $add);
 
         foreach ($controls as $id => $entry) {
@@ -422,7 +427,8 @@ class ControlBlocker extends CommonGLPI
     }
 
     /**
-     * Politiques encore en brouillon : non approuvées, elles bloquent la mesure A.5.1.
+     * Politiques encore en brouillon : non approuvées, elles bloquent la mesure A.5.1. Une version
+     * soumise aux approbateurs, ou refusée par eux, le dit : l'action n'est pas la même.
      *
      * @param array<string, list<int>> $byCode
      */
@@ -440,18 +446,119 @@ class ControlBlocker extends CommonGLPI
             'WHERE' => ['status' => PolicyLifecycle::STATUS_DRAFT],
             'ORDER' => 'title',
         ];
+        $rows = [];
         foreach ($DB->request($drafts) as $row) {
-            if (!EntityPerimeter::canRow($item, $row)) {
-                continue;
+            if (EntityPerimeter::canRow($item, $row)) {
+                $rows[(int) $row['id']] = $row;
             }
+        }
+        $versions = PolicyVersion::latestByPolicy(array_keys($rows));
+        foreach ($rows as $id => $row) {
+            $version = $versions[$id] ?? ['status' => ''];
+            [$detail, $fix] = match ($version['status']) {
+                PolicyApprovalRules::VERSION_PENDING => [
+                    sprintf(
+                        __('Awaiting approval since %s', 'grcmanager'),
+                        Html::convDate(substr((string) $version['date_creation'], 0, 10))
+                    ),
+                    __('Remind the approvers who have not answered yet.', 'grcmanager'),
+                ],
+                PolicyApprovalRules::VERSION_REJECTED => [
+                    __('Approval rejected', 'grcmanager'),
+                    __('Take the reason for the rejection into account, then submit the policy again.', 'grcmanager'),
+                ],
+                default => [
+                    __('Not approved yet', 'grcmanager'),
+                    __('Have the policy approved by management.', 'grcmanager'),
+                ],
+            };
             $add($targets, self::blocker(
                 Rules::CATEGORY_POLICY,
                 ConsistencyRules::SEVERITY_MEDIUM,
                 (string) $row['title'],
-                __('Not approved yet', 'grcmanager'),
-                Policy::getFormURLWithID((int) $row['id']),
-                __('Have the policy approved by management.', 'grcmanager')
+                $detail,
+                Policy::getFormURLWithID($id),
+                $fix
             ));
+        }
+    }
+
+    /**
+     * Issue #2007 : la SoA suivie par l'entité active n'est pas approuvée, ou a changé depuis. Vide si
+     * la version en cours est approuvée, si la SoA est vide, sans le droit de lire ses versions ou si
+     * ISO 27001 n'est pas une norme active.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function soaBlockers(): array
+    {
+        global $CFG_GLPI;
+
+        if (!self::canView() || !SoaVersion::canView()) {
+            return [];
+        }
+        if (countElementsInTable(Control::getTable(), EntityPerimeter::controlCriteria()) === 0) {
+            return [];
+        }
+        $approved = SoaVersion::latest(SoaApprovalLogic::VERSION_APPROVED);
+        $state = SoaApprovalLogic::currentState(
+            $approved !== null ? (string) $approved['fingerprint'] : null,
+            SoaVersion::currentFingerprint()
+        );
+        if ($state === 'up_to_date') {
+            return [];
+        }
+        $detail = $state === 'never_approved'
+            ? __('Never approved', 'grcmanager')
+            : sprintf(
+                __('Changed since version %s was approved', 'grcmanager'),
+                (string) ($approved['version'] ?? '')
+            );
+        $pending = SoaVersion::latest(SoaApprovalLogic::VERSION_PENDING);
+        if ($pending !== null) {
+            $detail = sprintf(
+                __('%1$s. %2$s', 'grcmanager'),
+                $detail,
+                sprintf(
+                    __('Awaiting approval since %s', 'grcmanager'),
+                    Html::convDate(substr((string) $pending['date_creation'], 0, 10))
+                )
+            );
+        }
+
+        return [self::blocker(
+            Rules::CATEGORY_SOA,
+            $state === 'never_approved' ? ConsistencyRules::SEVERITY_HIGH : ConsistencyRules::SEVERITY_MEDIUM,
+            __('Statement of Applicability not approved', 'grcmanager'),
+            $detail,
+            $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/soaapproval.php',
+            $pending !== null
+                ? __('Remind the approvers who have not answered yet.', 'grcmanager')
+                : __('Submit the Statement of Applicability to management for approval.', 'grcmanager')
+        )];
+    }
+
+    /**
+     * Preuves des plugins Docker Inventory et AssetSign (issue #2007).
+     *
+     * @param array<string, list<int>> $byCode
+     */
+    private static function addPluginEvidence(
+        array $byCode,
+        callable $applicable,
+        string $today,
+        callable $add
+    ): void {
+        foreach ($byCode as $code => $ids) {
+            $ids = array_values(array_filter($ids, $applicable));
+            if ($ids === []) {
+                continue;
+            }
+            foreach (ControlBlockerEvidence::forControl((string) $code, $today) as $blocker) {
+                foreach ($ids as $id) {
+                    $add([$id], ['url' => $blocker['url'] ?: Control::getFormURLWithID($id)] + $blocker);
+                }
+            }
         }
     }
 
@@ -601,16 +708,17 @@ class ControlBlocker extends CommonGLPI
     // ---------------------------------------------------------------------------------------------
 
     /**
-     * Lignes de la vue globale : mesures qui ont au moins un blocage, triées.
+     * Lignes de la vue globale : mesures qui ont au moins un blocage (de la catégorie choisie), triées.
      *
      * @param array<int, array{control: array<string, mixed>, blockers: list<array<string, mixed>>}> $collected
      * @return list<array<string, mixed>>
      */
-    public static function rows(array $collected, string $sort, string $order): array
+    public static function rows(array $collected, string $sort, string $order, string $category = ''): array
     {
         $rows = [];
         foreach ($collected as $id => $entry) {
-            if ($entry['blockers'] === []) {
+            $blockers = Rules::ofCategory($entry['blockers'], $category);
+            if ($blockers === []) {
                 continue;
             }
             $code = (string) $entry['control']['code'];
@@ -619,12 +727,62 @@ class ControlBlocker extends CommonGLPI
                 'code'     => $code,
                 'title'    => Control::getControlTitle($code),
                 'url'      => self::getControlTabURL($id),
-                'summary'  => Rules::summarize($entry['blockers']),
-                'blockers' => $entry['blockers'],
+                'summary'  => Rules::summarize($blockers),
+                'blockers' => $blockers,
             ];
         }
 
         return Rules::sortRows($rows, $sort, $order);
+    }
+
+    public static function getExportURL(): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/controlblocker.export.php';
+    }
+
+    /**
+     * Issue #2007 : export CSV, un blocage par ligne, dans l'ordre de la page ; d'abord ce qui concerne
+     * toute la SoA. Cellules brutes : la page d'export les neutralise (Csv::neutralizeRow()).
+     *
+     * @param list<array<string, mixed>> $rows voir rows()
+     * @param list<array<string, mixed>> $general voir soaBlockers()
+     * @return list<list<string>>
+     */
+    public static function csvRows(array $rows, array $general): array
+    {
+        $lines = [[
+            __('Control', 'grcmanager'),
+            __('Title', 'grcmanager'),
+            __('Severity', 'grcmanager'),
+            __('Category', 'grcmanager'),
+            __('Blocker', 'grcmanager'),
+            __('Detail', 'grcmanager'),
+            __('Action to take', 'grcmanager'),
+        ]];
+        $categories = self::getCategories();
+        $severities = self::getSeverityStyles();
+        array_unshift($rows, [
+            'code'     => __('All controls', 'grcmanager'),
+            'title'    => __('Statement of Applicability', 'grcmanager'),
+            'blockers' => $general,
+        ]);
+        foreach ($rows as $row) {
+            foreach ($row['blockers'] as $blocker) {
+                $lines[] = [
+                    (string) $row['code'],
+                    (string) $row['title'],
+                    (string) ($severities[$blocker['severity']]['label'] ?? ''),
+                    (string) ($categories[$blocker['category']]['label'] ?? ''),
+                    (string) $blocker['name'],
+                    (string) $blocker['detail'],
+                    (string) $blocker['fix'],
+                ];
+            }
+        }
+
+        return $lines;
     }
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
@@ -650,6 +808,7 @@ class ControlBlocker extends CommonGLPI
             'categories' => self::getCategories(),
             'severities' => self::getSeverityStyles(),
             'list_url'   => self::getSearchURL(),
+            'general'    => self::soaBlockers(),
         ]);
 
         return true;

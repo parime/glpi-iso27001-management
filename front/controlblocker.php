@@ -22,7 +22,8 @@ use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlBlocker;
 use GlpiPlugin\Grcmanager\Services\Control\ControlBlockerRules;
 
-// Issue #867 : mesures bloquées de la SoA de l'entité active, triables. Lecture seule : chaque
+// Issue #867 : mesures bloquées de la SoA de l'entité active, triables et filtrées par catégorie
+// (#2007). Lecture seule : chaque
 // blocage renvoie à l'écran à corriger, rien n'est modifié.
 Session::checkRight(ControlBlocker::RIGHTNAME, READ);
 if (!ControlBlocker::canView()) {
@@ -32,7 +33,8 @@ if (!ControlBlocker::canView()) {
 $sort = ControlBlockerRules::normalizeSort($_GET['sort'] ?? null);
 $order = ControlBlockerRules::normalizeOrder($_GET['order'] ?? null);
 $collected = ControlBlocker::collect();
-$rows = ControlBlocker::rows($collected, $sort, $order);
+$category = ControlBlockerRules::normalizeCategory($_GET['category'] ?? null);
+$rows = ControlBlocker::rows($collected, $sort, $order, $category);
 $bySeverity = [];
 foreach ($rows as $row) {
     foreach ($row['summary']['by_severity'] as $severity => $count) {
@@ -61,6 +63,10 @@ TemplateRenderer::getInstance()->display('@grcmanager/control_blockers.html.twig
         'blockers' => __('Blockers', 'grcmanager'),
         'code'     => __('Control', 'grcmanager'),
     ],
+    'category'        => $category,
+    'export_url'      => ControlBlocker::getExportURL(),
+    // Issue #2007 : ce qui concerne toute la SoA, hors du décompte des mesures.
+    'general'         => ControlBlockerRules::ofCategory(ControlBlocker::soaBlockers(), $category),
     'categories'      => ControlBlocker::getCategories(),
     'severities'      => ControlBlocker::getSeverityStyles(),
     'consistency_url' => ConsistencyCheck::canView() ? ConsistencyCheck::getSearchURL() : '',

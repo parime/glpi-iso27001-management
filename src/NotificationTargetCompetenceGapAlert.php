@@ -109,7 +109,10 @@ class NotificationTargetCompetenceGapAlert extends NotificationTarget
                     'FROM'  => NotificationTarget::getTable(),
                     'WHERE' => [
                         'notifications_id' => $notificationsId,
-                        'NOT'              => ['items_id' => self::TARGET_SUPERVISOR, 'type' => Notification::USER_TYPE],
+                        'NOT'              => [
+                            'items_id' => self::TARGET_SUPERVISOR,
+                            'type'     => Notification::USER_TYPE,
+                        ],
                     ],
                 ]) as $target
             ) {

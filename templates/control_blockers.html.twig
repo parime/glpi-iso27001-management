@@ -29,11 +29,41 @@
             {% if readiness_url %}
                <a class="btn btn-sm btn-ghost-secondary" href="{{ readiness_url }}"><i class="ti ti-certificate me-1"></i>{{ __('Certification readiness', 'grcmanager') }}</a>
             {% endif %}
+            {% if rows is not empty or general is not empty %}
+               <a class="btn btn-sm btn-outline-primary" id="grc-blockers-export" href="{{ export_url }}?sort={{ sort }}&amp;order={{ order }}&amp;category={{ category }}"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+            {% endif %}
          </span>
+      </div>
+      <div class="card-footer py-2">
+         <form method="get" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2" id="grc-blockers-filter">
+            <input type="hidden" name="sort" value="{{ sort }}">
+            <input type="hidden" name="order" value="{{ order }}">
+            <label for="grc-blockers-category" class="form-label mb-0">{{ __('Category', 'grcmanager') }}</label>
+            <select class="form-select form-select-sm w-auto" id="grc-blockers-category" name="category">
+               <option value="">{{ __('All categories', 'grcmanager') }}</option>
+               {% for key, c in categories %}
+                  <option value="{{ key }}" {{ key == category ? 'selected' }}>{{ c.label }}</option>
+               {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Filter', 'grcmanager') }}</button>
+            {% if category %}
+               <a href="{{ action }}?sort={{ sort }}&amp;order={{ order }}" class="btn btn-sm btn-ghost-secondary"><i class="ti ti-x me-1"></i>{{ __('Remove the filter', 'grcmanager') }}</a>
+               <span class="text-muted small">{{ __('Only the blockers of this category are counted and exported.', 'grcmanager') }}</span>
+            {% endif %}
+         </form>
       </div>
    </div>
 
-   {% if rows is empty %}
+   {% if general is not empty %}
+      <div class="card mb-3" id="grc-general-blockers">
+         <div class="card-header py-2"><h2 class="card-title h4 mb-0"><i class="ti ti-list-check me-2"></i>{{ __('Concerns the whole Statement of Applicability', 'grcmanager') }}</h2></div>
+         {% include '@grcmanager/_control_blocker_list.html.twig' with {blockers: general} %}
+      </div>
+   {% endif %}
+
+   {% if rows is empty and category %}
+      <div class="alert alert-info" id="grc-blockers-none"><i class="ti ti-circle-check me-1"></i>{{ __('No control is blocked in this category among the checks you can read.', 'grcmanager') }}</div>
+   {% elseif rows is empty %}
       <div class="alert alert-success"><i class="ti ti-circle-check me-1"></i>{{ __('No control of the Statement of Applicability is blocked among the checks you can read.', 'grcmanager') }}</div>
    {% else %}
       <div class="card">
@@ -44,7 +74,7 @@
                      {% for key, label in sort_labels %}
                         {% set next = sort == key and order == 'ASC' ? 'DESC' : 'ASC' %}
                         <th class="text-nowrap">
-                           <a href="{{ action }}?sort={{ key }}&amp;order={{ next }}" class="text-reset text-decoration-none" title="{{ __('Sort', 'grcmanager') }}">
+                           <a href="{{ action }}?sort={{ key }}&amp;order={{ next }}&amp;category={{ category }}" class="text-reset text-decoration-none" title="{{ __('Sort', 'grcmanager') }}">
                               {{ label }}
                               {% if sort == key %}<i class="ti {{ order == 'ASC' ? 'ti-sort-ascending' : 'ti-sort-descending' }} ms-1"></i>{% else %}<i class="ti ti-arrows-sort ms-1 text-muted"></i>{% endif %}
                            </a>

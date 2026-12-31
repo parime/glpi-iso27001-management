@@ -309,6 +309,36 @@ class SoftwareLicenseCompliance extends CommonGLPI
     }
 
     /**
+     * Licences utilisées qui arrivent à échéance, dans toutes les entités (aucun droit vérifié ici) :
+     * réservé à la tâche automatique LicenseExpiryAlert, qui filtre par destinataire.
+     *
+     * @return list<Finding>
+     */
+    public static function expiringEverywhere(string $today): array
+    {
+        $settings = LicenseInventory::settings();
+        if ($settings['expiring_days'] <= 0) {
+            return [];
+        }
+        $data = LicenseInventory::everywhere();
+
+        return array_values(array_filter(
+            Rules::evaluate(
+                $data['software'],
+                $data['installs'],
+                $data['licences'],
+                $data['assignments'],
+                $data['ancestors'],
+                $settings['publishers'],
+                $settings['ignored'],
+                $today,
+                $settings['expiring_days']
+            ),
+            static fn (array $finding): bool => $finding['type'] === Rules::FINDING_EXPIRING
+        ));
+    }
+
+    /**
      * Ligne affichable d'un constat : libellés, entité, liens vers le logiciel, la licence et les
      * actifs (seulement ceux que la personne peut ouvrir).
      *

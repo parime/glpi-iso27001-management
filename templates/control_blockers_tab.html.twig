@@ -37,5 +37,9 @@
       {% else %}
          {% include '@grcmanager/_control_blocker_list.html.twig' %}
       {% endif %}
+      {% if general is not empty %}
+         <h3 class="h4 mt-3"><i class="ti ti-list-check me-1"></i>{{ __('Concerns the whole Statement of Applicability', 'grcmanager') }}</h3>
+         {% include '@grcmanager/_control_blocker_list.html.twig' with {blockers: general} %}
+      {% endif %}
    </div>
 </div>

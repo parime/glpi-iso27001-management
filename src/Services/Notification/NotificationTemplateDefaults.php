@@ -72,6 +72,8 @@ use GlpiPlugin\Grcmanager\SupplierRisk;
 use GlpiPlugin\Grcmanager\NotificationTargetReportedRisk;
 use GlpiPlugin\Grcmanager\CrisisAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetCrisisAlert;
+use GlpiPlugin\Grcmanager\LicenseExpiryAlert;
+use GlpiPlugin\Grcmanager\NotificationTargetLicenseExpiryAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetPersonalDigest;
 use GlpiPlugin\Grcmanager\PersonalDigest;
 use GlpiPlugin\Grcmanager\ReportedRisk;
@@ -581,6 +583,13 @@ final class NotificationTemplateDefaults
                 [NotificationTargetBackupAlert::TARGET_CISO_GROUP],
                 'Sauvegarde attendue non arrivée', '',
             ],
+            // Issue #2007 : licences logicielles utilisées arrivant à échéance (A.5.32).
+            'license_expiring' => [
+                // Nom repris du code (événement de NotificationTargetLicenseExpiryAlert).
+                LicenseExpiryAlert::class, LicenseExpiryAlert::EVENT, 'Software licenses about to expire', '',
+                [NotificationTargetLicenseExpiryAlert::TARGET_CISO_GROUP],
+                'Licences logicielles arrivant à échéance', '',
+            ],
             // Issue #774, lot 3 : écarts de compétence sans formation planifiée (article 7.2).
             // Issue #1567 : commentaire sans le SMSI, commun à toutes les normes ; c'est la description de
             // la tâche planifiée (CompetenceGapAlert::cronInfo()), déjà extraite et traduite.
@@ -756,6 +765,15 @@ final class NotificationTemplateDefaults
                     . $line('Number of assets with a late backup', '##backupalert.total##') . "\n\n"
                     . "##backupalert.advice##\n\n"
                     . $line('View the backup coverage', '##backupalert.url##'));
+
+            case 'license_expiring':
+                // Textes repris du code (balises et conseil de NotificationTargetLicenseExpiryAlert).
+                $title = $head('##licenseexpiry.action##', '##licenseexpiry.entity##');
+
+                return self::plain($title, $title . "\n\n"
+                    . "##licenseexpiry.licenses##\n\n"
+                    . "##licenseexpiry.advice##\n\n"
+                    . $line('View the software licenses', '##licenseexpiry.url##'));
 
             case 'context_review':
                 $title = $head('##contextitem.action##', '##contextitem.name##');
