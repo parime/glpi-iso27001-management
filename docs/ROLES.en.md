@@ -118,7 +118,7 @@ organization. Allow half an hour.
    **GRC & Compliance > Risks**: only the subsidiary's risks are listed.
 
 Options: with the [Docker inventory](https://github.com/parime/glpi-docker-inventory) plugin
-enabled, its data becomes evidence (A.5.9, A.8.8, A.8.9, A.8.32) with no extra setting; the same
+enabled, its data becomes evidence (A.5.9, A.5.32, A.8.8, A.8.9, A.8.16, A.8.32) with no extra setting; the same
 goes for the assetsign and Wazuh plugins.
 
 ## CISO or ISMS manager

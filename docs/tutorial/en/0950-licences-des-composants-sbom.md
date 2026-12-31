@@ -30,3 +30,8 @@ to change the Asset security section to attach a waiver.
 Reading rules: with `A AND B`, both licences apply and the strictest rule wins; with `A OR B`, you
 may choose, the most favourable rule wins. Everything is computed inside GLPI, nothing is sent
 outside.
+
+With the Docker Inventory plugin (0.34.0 or later), the **Docker inventory evidence** field of the same
+control adds the licences of the deployed images: share of services with a known SBOM, services with a
+watched or unknown licence, and their list. A service without an SBOM is not counted as compliant. The
+list of licences to watch is set in Docker Inventory; it is separate from the licence rules of GRC.

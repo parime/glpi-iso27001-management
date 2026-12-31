@@ -112,6 +112,43 @@ final class DockerInventoryEvidenceTest extends TestCase
                 ],
                 'total' => 2,
             ],
+            'licenses' => [
+                'watched' => ['AGPL-*', '', ['x']], 'active_services' => 5, 'without_sbom' => 2,
+                'with_unknown' => 1,
+                'levels' => ['applies' => $info('Surveillée', 'warning'), 'unclear' => $info('À vérifier', 'info'),
+                    'choice' => $info('Au choix', 'info')],
+                'services' => [
+                    ['service' => 'boutique_web', 'url' => '/s?id=1', 'stack' => 'boutique', 'image' => 'web',
+                        'tag' => '2.4', 'sbom_url' => 'javascript:alert(1)', 'components' => 12, 'unknown' => 1,
+                        'levels' => ['applies' => 2, 'unclear' => 0, 'choice' => 1],
+                        'licenses' => ['AGPL-3.0-only', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7'],
+                        'entities_id' => self::MINE],
+                    ['service' => 'licence-autre-entite', 'levels' => ['applies' => 9], 'licenses' => ['AGPL-3.0-only'],
+                        'entities_id' => self::OTHER],
+                ],
+                'services_total' => 1, 'page_url' => '/l',
+            ],
+            'runtime' => [
+                'sources' => [
+                    ['name' => 'falco-recent', 'last_read' => '2026-03-10 11:00:00', 'status' => 'Réussi'],
+                    ['name' => 'falco-ancien', 'last_read' => '2026-03-01 11:00:00', 'status' => 'Échec'],
+                    ['name' => 'falco-jamais', 'last_read' => '', 'status' => ''],
+                    'illisible',
+                ],
+                'recent_days' => 7,
+                'priorities' => [0 => $info('Urgence', 'danger'), 1 => $info('Alerte', 'danger'),
+                    2 => $info('Critique', 'danger')],
+                'by_priority' => [0 => 1, 1 => 0, 2 => 3],
+                'alerts_total' => 4, 'unlinked_total' => 1,
+                'alerts' => [
+                    ['rule' => 'Regle fictive', 'priority' => 0, 'services_id' => 0, 'occurrences' => 6,
+                        'first_date' => '2026-03-09 10:00:00', 'last_date' => '2026-03-10 10:00:00',
+                        'tickets_id' => 0, 'entities_id' => self::MINE],
+                    ['rule' => 'alerte-autre-entite', 'priority' => 0, 'services_id' => 3, 'occurrences' => 1,
+                        'first_date' => '', 'last_date' => '', 'tickets_id' => 0, 'entities_id' => self::OTHER],
+                ],
+                'page_url' => '/r',
+            ],
         ];
     }
 
@@ -126,19 +163,67 @@ final class DockerInventoryEvidenceTest extends TestCase
         return $evidence;
     }
 
-    public function testTheFourAnnexAControlsAreCovered(): void
+    public function testTheAnnexAControlsAreCovered(): void
     {
-        foreach (['A.5.9', 'A.8.8', 'A.8.9', 'A.8.32'] as $code) {
+        foreach (['A.5.9', 'A.5.32', 'A.8.8', 'A.8.9', 'A.8.16', 'A.8.32'] as $code) {
             $this->assertTrue(DockerInventoryEvidence::isRelevantControl($code), $code);
         }
-        $this->assertFalse(DockerInventoryEvidence::isRelevantControl('A.8.16'));
-        $this->assertNull(DockerInventoryEvidence::build('A.8.16', self::api(), self::ALLOWED, self::NOW));
+        $this->assertFalse(DockerInventoryEvidence::isRelevantControl('A.8.15'));
+        $this->assertNull(DockerInventoryEvidence::build('A.8.15', self::api(), self::ALLOWED, self::NOW));
         $this->assertSame(['gaps', 'vulnerabilities'], array_keys($this->evidence('A.8.8')));
+    }
+
+    public function testImageLicensesKeepServicesWithoutSbomApart(): void
+    {
+        $licenses = $this->evidence('A.5.32')['licenses'];
+        $this->assertSame([5, 3, 1, 1], [
+            $licenses['services'], $licenses['with_sbom'], $licenses['with_unknown'], $licenses['total'],
+        ]);
+        $this->assertSame(['AGPL-*'], $licenses['watched']);
+        $this->assertSame('/l', $licenses['page_url']);
+        $this->assertSame(['boutique_web'], array_column($licenses['rows'], 'service'));
+        $row = $licenses['rows'][0];
+        $this->assertSame(['applies' => 2, 'choice' => 1], array_column($row['levels'], 'count', 'code'));
+        $this->assertSame('', $row['sbom_url']);
+        $this->assertCount(DockerInventoryEvidence::MAX_LICENSES, $row['licenses']);
+        $this->assertSame(2, $row['more_licenses']);
+    }
+
+    public function testRuntimeAlertsGiveTheLastReadingOfEachSource(): void
+    {
+        $runtime = $this->evidence('A.8.16')['runtime'];
+        $this->assertSame([7, 4, 1, '/r'], [
+            $runtime['days'], $runtime['total'], $runtime['unlinked'], $runtime['page_url'],
+        ]);
+        $this->assertSame([
+            'falco-recent' => DockerInventoryEvidence::FRESHNESS_FRESH,
+            'falco-ancien' => DockerInventoryEvidence::FRESHNESS_STALE,
+            'falco-jamais' => DockerInventoryEvidence::FRESHNESS_NEVER,
+        ], array_column($runtime['sources'], 'freshness', 'name'));
+        $this->assertSame([1, 3], array_column($runtime['counts'], 'count'));
+        $this->assertSame(['Regle fictive'], array_column($runtime['rows'], 'rule'));
+        $this->assertSame([6, false], [$runtime['rows'][0]['occurrences'], $runtime['rows'][0]['has_service']]);
+    }
+
+    /**
+     * Réponse vide ou mal formée : des compteurs à zéro, jamais d'erreur.
+     */
+    public function testMalformedLicensesAndAlertsAreHarmless(): void
+    {
+        $bad = ['services' => 'x', 'levels' => 1, 'watched' => null, 'sources' => 'x', 'alerts' => null];
+        $licenses = DockerInventoryEvidence::build('A.5.32', ['licenses' => $bad], self::ALLOWED, self::NOW);
+        $this->assertSame([[], [], 0], [
+            $licenses['licenses']['rows'], $licenses['licenses']['watched'], $licenses['licenses']['with_sbom'],
+        ]);
+        $runtime = DockerInventoryEvidence::build('A.8.16', ['runtime' => $bad], self::ALLOWED, self::NOW);
+        $this->assertSame([[], [], 0], [
+            $runtime['runtime']['sources'], $runtime['runtime']['rows'], $runtime['runtime']['total'],
+        ]);
     }
 
     public function testWithoutAnyApiAnswerNothingIsShown(): void
     {
-        foreach (['A.5.9', 'A.8.8', 'A.8.9', 'A.8.32'] as $code) {
+        foreach (['A.5.9', 'A.5.32', 'A.8.8', 'A.8.9', 'A.8.16', 'A.8.32'] as $code) {
             $this->assertNull(DockerInventoryEvidence::build($code, [], self::ALLOWED, self::NOW), $code);
             $this->assertNull(DockerInventoryEvidence::build(
                 $code,
@@ -227,7 +312,7 @@ final class DockerInventoryEvidenceTest extends TestCase
 
     public function testAnEntityThatIsNotAllowedIsNeverCited(): void
     {
-        foreach (['A.5.9', 'A.8.8', 'A.8.9', 'A.8.32'] as $code) {
+        foreach (['A.5.9', 'A.5.32', 'A.8.8', 'A.8.9', 'A.8.16', 'A.8.32'] as $code) {
             $json = (string) json_encode($this->evidence($code));
             $this->assertStringNotContainsString('autre-entite', $json, $code);
             $this->assertStringNotContainsString('?id=9', $json, $code);
