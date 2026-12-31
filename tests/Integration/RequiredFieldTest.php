@@ -130,12 +130,12 @@ final class RequiredFieldTest extends GrcmanagerIntegrationTestCase
         $id = (int) $risk->add(['title' => 'Risque titré', 'entities_id' => 0]);
         $this->assertGreaterThan(0, $id);
 
-        $this->assertFalse($risk->update(['id' => $id, 'title' => '  ', 'description' => 'PHPUnit 2035 texte']));
+        $this->assertFalse($risk->update(['id' => $id, 'title' => '  ', 'description' => 'PHPUnit-2035-T']));
         $risk->getFromDB($id);
         $this->assertSame('Risque titré', $risk->fields['title']);
-        $this->assertNotSame('PHPUnit 2035 texte', $risk->fields['description']);
+        $this->assertNotSame('PHPUnit-2035-T', $risk->fields['description']);
         // Une modification qui ne porte pas sur le titre n'est pas concernée.
-        $this->assertTrue($risk->update(['id' => $id, 'description' => 'PHPUnit 2035 texte']));
+        $this->assertTrue($risk->update(['id' => $id, 'description' => 'PHPUnit-2035-T']));
     }
 
     public function testRecordAlreadyUntitledStaysEditableAndIsReported(): void
@@ -143,7 +143,7 @@ final class RequiredFieldTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         $risk = new Risk();
-        $id = (int) $risk->add(['title' => 'PHPUnit 2035 risque', 'entities_id' => 0]);
+        $id = (int) $risk->add(['title' => 'PHPUnit-2035-R', 'entities_id' => 0]);
         $titled = (int) (new Risk())->add(['title' => 'Autre risque', 'entities_id' => 0]);
         $DB->update(Risk::getTable(), ['title' => ''], ['id' => $id]);
 
@@ -168,7 +168,7 @@ final class RequiredFieldTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $id = (int) (new Risk())->add(['title' => 'PHPUnit 2035 risque', 'entities_id' => 0]);
+        $id = (int) (new Risk())->add(['title' => 'PHPUnit-2035-R', 'entities_id' => 0]);
         $DB->update(Risk::getTable(), ['title' => ''], ['id' => $id]);
         $profile = $_SESSION['glpiactiveprofile'];
         try {
@@ -228,7 +228,7 @@ final class RequiredFieldTest extends GrcmanagerIntegrationTestCase
 
     public function testTreatmentActionNeedsADescription(): void
     {
-        $riskId = (int) (new Risk())->add(['title' => 'PHPUnit 2035 risque', 'entities_id' => 0]);
+        $riskId = (int) (new Risk())->add(['title' => 'PHPUnit-2035-R', 'entities_id' => 0]);
         $input = ['plugin_grcmanager_risks_id' => $riskId];
         $this->assertFalse((new RiskTreatmentAction())->add($input + ['description' => '']));
         $this->assertGreaterThan(0, (int) (new RiskTreatmentAction())->add($input + ['description' => 'Chiffrer']));
@@ -238,7 +238,7 @@ final class RequiredFieldTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $ticketsId = (int) (new Ticket())->add(['name' => 'Ticket', 'content' => 'PHPUnit 2035 texte', 'entities_id' => 0]);
+        $ticketsId = (int) (new Ticket())->add(['name' => 'Ticket', 'content' => 'PHPUnit-2035-T', 'entities_id' => 0]);
         $DB->update('glpi_tickets', ['name' => ''], ['id' => $ticketsId]);
         $ticket = new Ticket();
         $ticket->getFromDB($ticketsId);
@@ -255,18 +255,18 @@ final class RequiredFieldTest extends GrcmanagerIntegrationTestCase
         global $DB;
 
         $reportId = (int) (new ReportedRisk())->add([
-            'name' => 'PHPUnit 2035 signalement', 'entities_id' => 0, 'users_id' => 2, 'status' => 'new',
+            'name' => 'PHPUnit-2035-S', 'entities_id' => 0, 'users_id' => 2, 'status' => 'new',
         ]);
         $DB->update(ReportedRisk::getTable(), ['name' => ''], ['id' => $reportId]);
         $title = RequiredField::orPlaceholder('', Risk::class);
         $this->assertNotSame('', trim($title));
-        $this->assertSame('PHPUnit 2035 signalement', RequiredField::orPlaceholder('PHPUnit 2035 signalement', Risk::class));
+        $this->assertSame('PHPUnit-2035-S', RequiredField::orPlaceholder('PHPUnit-2035-S', Risk::class));
         $this->assertGreaterThan(0, (int) (new Risk())->add(['title' => $title, 'entities_id' => 0]));
     }
 
     public function testMassiveActionReportsTheRefusal(): void
     {
-        $id = (int) (new Risk())->add(['title' => 'PHPUnit 2035 risque', 'entities_id' => 0]);
+        $id = (int) (new Risk())->add(['title' => 'PHPUnit-2035-R', 'entities_id' => 0]);
         $results = [];
         $action = $this->createStub(MassiveAction::class);
         $action->method('getAction')->willReturn('update');
@@ -281,7 +281,7 @@ final class RequiredFieldTest extends GrcmanagerIntegrationTestCase
         $this->assertNotSame(MassiveAction::ACTION_OK, $results[$id] ?? null);
         $risk = new Risk();
         $risk->getFromDB($id);
-        $this->assertSame('PHPUnit 2035 risque', $risk->fields['title']);
+        $this->assertSame('PHPUnit-2035-R', $risk->fields['title']);
     }
 
     public function testRefusedFormNamesItsFieldOnTheNextPage(): void
@@ -303,7 +303,7 @@ final class RequiredFieldTest extends GrcmanagerIntegrationTestCase
 
     public function testRefusedUpdateDoesNotFillTheNextCreationForm(): void
     {
-        $id = (int) (new Risk())->add(['title' => 'PHPUnit 2035 risque', 'entities_id' => 0]);
+        $id = (int) (new Risk())->add(['title' => 'PHPUnit-2035-R', 'entities_id' => 0]);
         (new Risk())->update(['id' => $id, 'title' => '', 'update' => '1']);
         $this->assertArrayNotHasKey(Risk::class, $_SESSION['saveInput'] ?? []);
     }
