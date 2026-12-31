@@ -7,6 +7,69 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.127.0] - 2026-12-31
+
+### Added
+
+- **Rapports de tests d'intrusion lus automatiquement** (issue #2017, mesures A.8.8 et A.8.29). GLPI lit chaque heure
+  les rapports ZAP, Nuclei, Nmap et Burp Suite déposés dans un dossier du serveur, pour l'entité et le test
+  d'intrusion choisis dans Configuration > Parc. Désactivé par défaut : le serveur doit d'abord permettre un dossier
+  (`PLUGIN_GRCMANAGER_SCAN_DIRS` dans `config/local_define.php`). La page des rapports de scanners montre chaque
+  fichier lu ou refusé, avec la raison. Un même rapport n'est jamais importé deux fois, aucun fichier n'est supprimé,
+  et un échec est signalé une seule fois.
+- **Vulnérabilités signalées par les scripts de Nmap** (issue #2017) : celles des scripts de la catégorie « vuln » et
+  du script « vulners » deviennent des constats, avec leur CVE et leur gravité quand Nmap les donne.
+
+- **Import du nouveau fichier d'une preuve suivie** (issue #2021, article 7.5). Quand une source surveillée
+  propose un renouvellement, **Importer le fichier et renouveler** copie le fichier dans les documents de
+  GLPI, le rattache à l'élément et renouvelle la validité. Seulement sur clic : la vérification ne lit que
+  les noms, les tailles et les dates.
+- **Plusieurs périmètres pour le dossier de preuves planifié** (issue #2021) : chacun a sa fréquence, sa
+  personne responsable et son nombre de dossiers conservés. Le réglage existant est gardé. L'échec d'un
+  périmètre n'empêche pas les autres.
+- **Deux notifications, livrées désactivées** (issue #2021) : « Renouvellement de preuve proposé », à la
+  personne responsable du renouvellement, et « Dossier de preuves planifié prêt », à qui peut lire le dossier.
+
+- **État des services : retour au vert complété** (issue #2022, mesures A.5.24, A.5.26 et A.5.30). Quand le
+  retour automatique est activé, lier un Problème déjà résolu à un service en panne le repasse en
+  opérationnel. Le message affiché au retour au vert est préréglé (« Service rétabli ») et se modifie dans
+  la configuration du plugin, bloc « État des services » ; vide, aucun message n'est affiché. Chaque
+  changement d'état, manuel ou automatique, est inscrit au journal d'audit de sécurité.
+- **Dependency-Track : indicateur de risque et carte du tableau de bord** (issue #2022, mesures A.8.28 et
+  A.8.30). Nombre de constats critiques ou élevés encore ouverts des applications rattachées à un projet,
+  dans les entités visibles.
+- **Canal d'alerte anonyme : suivi du récapitulatif quotidien** (issue #2022, mesure A.6.8). Un encadré, dans
+  les réglages et sur la liste des signalements, avertit quand la tâche planifiée `whistleblowdigest` n'a pas
+  tourné depuis un jour. À l'installation, elle suit le mode de la tâche d'envoi des courriels de GLPI. Les
+  sauvegardes du plugin contiennent les signalements et les échanges, sans les données de travail du canal.
+
+- **Plans de continuité : approbateur prévenu, réponse sans droit, dépendances choisies dans la cartographie**
+  (issue #2026, mesures A.5.29 et A.5.30). Un approbateur sans droit sur la continuité lit la version figée et répond
+  depuis Mon espace GRC, comme pour les politiques ; son remplaçant déclaré peut répondre pendant une absence si ce
+  type de décision est délégable. Nouvel onglet « Dépendances » : les éléments dont dépendent les processus couverts
+  sont proposés depuis la cartographie du système d'information, puis rangés par ordre de reprise et figés avec le
+  plan. Trois notifications, désactivées à l'installation : approbation demandée, décision, plan à revoir.
+- **Dossiers de vie privée confiés au groupe DPO** (issue #2026, RGPD articles 12, 33 et 35). Une demande de droits ou
+  une violation peut être confiée à un groupe : elle apparaît dans Mon espace GRC de ses membres tant que personne
+  n'est nommé. L'avis du DPO sur une analyse d'impact se signe, par un membre du groupe DPO ou son remplaçant ; une
+  modification de l'analyse retire la signature. Quatre notifications, désactivées à l'installation : nouvelle demande,
+  nouvelle violation, échéance proche ou dépassée, sans jamais citer de personne. Le bloc « Rôles du SMSI » propose
+  d'ajouter le groupe DPO aux notifications existantes, sur clic.
+
+### Changed
+
+- Page des rapports de scanners (issue #2017) : un rapport plus ancien qu'un contre-test ne change plus le résultat de
+  ce contre-test.
+
+### Fixed
+
+- **Preuves suivies dans un très grand dossier** (issue #2021) : au-delà de 1 000 fichiers, sur le serveur ou
+  dans SharePoint, le plus récent pouvait être manqué. Le dossier est lu jusqu'au bout ; s'il est trop
+  grand, la page le dit et aucun renouvellement n'est proposé.
+
+- **État des services sous GLPI 11** (issue #2022) : la liste « Services affichés » reprend les services déjà
+  choisis, et enregistrer le bloc de réglages les conserve.
+
 ## [2.126.0] - 2026-12-31
 
 ### Added
