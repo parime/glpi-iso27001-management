@@ -1663,6 +1663,11 @@ class Risk extends RiskBase
 
         global $DB;
         $DB->delete(self::ITEMS_LINK_TABLE, ['plugin_grcmanager_risks_id' => $this->fields['id']]);
+        // Ni ses liens vers les mesures de l'Annexe A.
+        $DB->delete(
+            'glpi_plugin_grcmanager_controls_risks',
+            ['plugin_grcmanager_risks_id' => $this->fields['id']]
+        );
 
         // Issue #31 : contrairement à ObjectiveMeasurement (jamais nettoyée quand
         // son objectif parent est supprimé, voir TECH_DEBT.md issue #32), on nettoie ici : ce hook
