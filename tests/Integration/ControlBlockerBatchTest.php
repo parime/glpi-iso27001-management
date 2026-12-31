@@ -348,7 +348,9 @@ final class ControlBlockerBatchTest extends GrcmanagerIntegrationTestCase
         // Premier passage : ce que GLPI lit une fois par processus (structure des tables...).
         $collect();
         $reference = self::queries($collect);
-        $this->assertLessThan(80, $reference);
+        // Dont une par document d'audit expiré (équipe de l'audit, AuditTeam) ; l'ancien calcul en
+        // faisait une dizaine par preuve, soit plus de mille.
+        $this->assertLessThan(120, $reference);
 
         $before = count(self::expired()['gaps']);
         $this->dataset->addExpiredEvidences(120);

@@ -7,7 +7,7 @@
 
 ### Changed
 
-- **Mesures bloquées, contrôles de cohérence et préparation à la certification plus rapides** (issue
-  #2019). Les preuves, leurs éléments et leurs documents sont lus en une fois au lieu d'une dizaine de
-  requêtes par preuve, et les intitulés des mesures ne sont traduits qu'une fois par page. Les
-  résultats affichés ne changent pas.
+- **Mesures bloquées et contrôles de cohérence plus rapides** (issue #2019). Les preuves, leurs éléments
+  et leurs documents sont lus en une fois au lieu d'une dizaine de requêtes par preuve. La préparation
+  à la certification, le tableau de bord et le dossier de revue de direction, qui utilisent le même
+  calcul, en profitent aussi. Les résultats affichés ne changent pas.

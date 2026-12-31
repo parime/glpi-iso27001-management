@@ -99,9 +99,6 @@ class Control extends ControlBase
     public const SEARCH_RESIDUAL_RISK = 19;
     public const SEARCH_COMPENSATING_CONTROLS = 20;
 
-    /** @var array{0: string, 1: array<string, string>}|null traducteur et langue, intitulés traduits */
-    private static ?array $titles = null;
-
     public static function getTable($classname = null)
     {
         return 'glpi_plugin_grcmanager_controls';
@@ -708,31 +705,9 @@ class Control extends ControlBase
      * en_GB translations in locales/ are real, reviewable strings rather than machine-translated
      * database content.
      *
-     * Les 93 intitulés sont traduits une seule fois par langue et par requête : les listes de mesures
-     * demandent un intitulé par ligne (getControlTitle()).
-     *
      * @return array<string, string>
      */
     public static function getControlTitles(): array
-    {
-        global $TRANSLATE;
-
-        if (!is_object($TRANSLATE)) {
-            return self::translateControlTitles();
-        }
-        // Un autre traducteur ou une autre langue (notification dans la langue du destinataire).
-        $key = spl_object_id($TRANSLATE) . '|' . $TRANSLATE->getLocale();
-        if (self::$titles === null || self::$titles[0] !== $key) {
-            self::$titles = [$key, self::translateControlTitles()];
-        }
-
-        return self::$titles[1];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private static function translateControlTitles(): array
     {
         return [
             // Organizational controls (A.5)
