@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Ui;
@@ -64,7 +65,10 @@ final class FirstSteps
         if (ActiveStandards::isActive(StandardRules::ISO27001) && SoaScoping::canView()) {
             $steps[] = [
                 'label' => __('Choose the controls that apply', 'grcmanager'),
-                'help'  => __('A few questions about your organisation suggest the answer for each control.', 'grcmanager'),
+                'help'  => __(
+                    'A few questions about your organisation suggest the answer for each control.',
+                    'grcmanager'
+                ),
                 'url'   => SoaScoping::getSearchURL(),
                 'icon'  => 'ti-checklist',
             ];

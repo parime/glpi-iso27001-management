@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
@@ -109,7 +110,8 @@ final class RegisterGuideTest extends GrcmanagerIntegrationTestCase
             'title' => 'Urgent', 'risk_level' => 'critical', 'status' => 'identified', 'review_date' => $later,
         ]);
         $closed = $this->add(Risk::class, [
-            'title' => 'Clos', 'risk_level' => 'critical', 'status' => 'closed', 'review_date' => $this->today('-9 days'),
+            'title' => 'Clos', 'risk_level' => 'critical', 'status' => 'closed',
+            'review_date' => $this->today('-9 days'),
         ]);
         $toReview = $this->add(Risk::class, [
             'title' => 'À revoir', 'risk_level' => 'low', 'status' => 'accepted', 'users_id' => $me,
@@ -206,7 +208,9 @@ final class RegisterGuideTest extends GrcmanagerIntegrationTestCase
             array_filter(array_column(RegisterGuide::withActive($views, $criteria), 'active'))
         );
         // Recherche par défaut de GLPI, puis chaque vue telle que GLPI la relit (chaînes, lien ajouté).
-        $this->assertSame([0], $active([['link' => 'AND', 'field' => 'view', 'searchtype' => 'contains', 'value' => '']]));
+        $this->assertSame([0], $active([
+            ['link' => 'AND', 'field' => 'view', 'searchtype' => 'contains', 'value' => ''],
+        ]));
         foreach ($views as $rank => $view) {
             parse_str((string) parse_url($view['url'], PHP_URL_QUERY), $query);
             $this->assertSame([$rank], $active((array) ($query['criteria'] ?? [])));

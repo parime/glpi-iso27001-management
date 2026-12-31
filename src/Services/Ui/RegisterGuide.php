@@ -14,6 +14,7 @@
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
  */
+
 declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Ui;
@@ -231,7 +232,10 @@ final class RegisterGuide
      * Registre vide : ce qu'il faut faire, avec les seuls boutons que le profil peut utiliser.
      *
      * @param class-string $itemtype
-     * @return array{}|array{title: string, text: string, actions: list<array{url: string, label: string, icon: string}>}
+     * @return array{}|array{
+     *     title: string, text: string,
+     *     actions: list<array{url: string, label: string, icon: string}>
+     * }
      */
     public static function guide(string $itemtype): array
     {
@@ -239,7 +243,11 @@ final class RegisterGuide
 
         $front = (string) ($CFG_GLPI['root_doc'] ?? '') . '/plugins/grcmanager/front/';
         $controls = Control::canView()
-            ? [['url' => Control::getSearchURL(), 'label' => __('Open the controls', 'grcmanager'), 'icon' => 'ti-checklist']]
+            ? [[
+                'url'   => Control::getSearchURL(),
+                'label' => __('Open the controls', 'grcmanager'),
+                'icon'  => 'ti-checklist',
+            ]]
             : [];
         [$title, $text, $actions] = match ($itemtype) {
             Risk::class => [
