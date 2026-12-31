@@ -1,0 +1,70 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# État de la dernière lecture de chaque connecteur réglé, en tête de l'onglet Connecteurs : en échec d'abord,
+   avec la raison et l'étape suivante. Lecture seule ; chaque nom mène au bloc de réglage du même onglet. #}
+{% set states = {
+   'ok': {label: __('Success', 'grcmanager'), color: 'success', icon: 'ti-check'},
+   'error': {label: __('Failure', 'grcmanager'), color: 'danger', icon: 'ti-alert-triangle'},
+   'never': {label: __('Never read', 'grcmanager'), color: 'secondary', icon: 'ti-clock-question'},
+} %}
+<div class="card mb-3" id="grc-connector-health">
+   <div class="card-body">
+      <h2 class="h4"><i class="ti ti-plug-connected me-1" aria-hidden="true"></i>{{ __('Status of the connectors', 'grcmanager') }}</h2>
+      {% if connector_health is empty %}
+         <p class="text-muted mb-0">{{ __('No connector is set up yet. Choose a tool below, enter its address and its key, save, then test the connection.', 'grcmanager') }}</p>
+      {% else %}
+         <p class="text-muted small">{{ __('Last read of each connector set up. The name leads to its settings, further down in this tab.', 'grcmanager') }}</p>
+         <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+               <thead>
+                  <tr>
+                     <th scope="col">{{ __('Connector', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Last read', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Automatic reading', 'grcmanager') }}</th>
+                     <th scope="col">{{ __('Next step', 'grcmanager') }}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  {% for row in connector_health %}
+                     {% set state = states[row.state] %}
+                     <tr data-grc-connector="{{ row.key }}">
+                        <td><a class="text-decoration-underline" href="{{ row.url }}">{{ row.name }}</a></td>
+                        <td>
+                           <span class="badge bg-{{ state.color }}-subtle text-{{ state.color }}-emphasis"><i class="ti {{ state.icon }} me-1" aria-hidden="true"></i>{{ state.label }}</span>
+                           {% if row.state == 'error' %}
+                              <div class="mt-1">{{ row.reasons|join(' ') }}</div>
+                              {% if row.success %}<div class="small text-muted">{{ __('Last successful reading', 'grcmanager') }} : {{ row.success|formatted_datetime }}</div>{% endif %}
+                           {% elseif row.date %}
+                              <span class="small text-muted">{{ row.date|formatted_datetime }}</span>
+                           {% endif %}
+                        </td>
+                        <td>{{ row.automatic is null ? __('On click only', 'grcmanager') : (row.automatic ? __('Enabled', 'grcmanager') : __('Disabled', 'grcmanager')) }}</td>
+                        <td>
+                           {% if row.state == 'error' %}
+                              {{ __('Correct the settings, then test the connection.', 'grcmanager') }}
+                           {% elseif row.state == 'never' %}
+                              {{ __('Test the connection, then start a first read from the page "%s".', 'grcmanager')|format(row.page) }}
+                           {% else %}
+                              {{ __('Results in the menu: %s', 'grcmanager')|format(row.page) }}
+                           {% endif %}
+                        </td>
+                     </tr>
+                  {% endfor %}
+               </tbody>
+            </table>
+         </div>
+      {% endif %}
+   </div>
+</div>

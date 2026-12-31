@@ -63,7 +63,7 @@
                               <form method="post" action="{{ action }}" class="d-inline">
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="license_waivers_id" value="{{ issue.waiver.id }}">
-                                 <button type="submit" name="unlink_license_waiver" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Detach the waiver', 'grcmanager') }}" aria-label="{{ __('Detach the waiver', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
+                                 <button type="submit" name="unlink_license_waiver" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Detach the waiver', 'grcmanager') }}" aria-label="{{ __('Detach the waiver', 'grcmanager') }}" data-grc-confirm="{{ __('Detach the waiver? The waiver itself is kept.', 'grcmanager') }}"><i class="ti ti-unlink"></i></button>
                               </form>
                            {% endif %}
                         </div>

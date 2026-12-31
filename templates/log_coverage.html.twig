@@ -205,6 +205,7 @@
             <li>{{ __('Graylog, Elastic or OpenSearch: a table of the sources with the most recent timestamp (columns source or host.name, and last timestamp), exported as CSV.', 'grcmanager') }}</li>
             <li>{{ __('Wazuh without the GLPI plugin, or a syslog server: a CSV file with a header, one host per line.', 'grcmanager') }}</li>
             <li>{{ __('Recognized columns: host (or hostname, source, agent.name), ip, and last event (or lastTime, last_seen, lastKeepAlive).', 'grcmanager') }}</li>
+            <li>{{ __('French column names are accepted too, with or without accents.', 'grcmanager') }}</li>
          </ul>
          {% if platforms is not empty %}
             <div class="table-responsive">
@@ -231,7 +232,7 @@
                                  <form method="post" action="{{ action }}" class="d-inline">
                                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                     <input type="hidden" name="platform" value="{{ p.platform }}">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_log_hosts" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_log_hosts" value="1" data-grc-confirm="{{ __('Delete this import? Its data leaves this page until a file is imported again.', 'grcmanager') }}"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
                                  </form>
                               {% endif %}
                            </td>

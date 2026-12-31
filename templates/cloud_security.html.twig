@@ -297,7 +297,7 @@
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="import" value="{{ import.id }}">
-                              <button type="submit" name="delete_cloud_import" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Deletes this import and the findings it was the last to see.', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                              <button type="submit" name="delete_cloud_import" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Deletes this import and the findings it was the last to see.', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}" data-grc-confirm="{{ __('Delete this import and the findings it was the last to see?', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                            </form>
                         </td>
                      {% endif %}

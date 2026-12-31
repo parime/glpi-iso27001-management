@@ -168,7 +168,7 @@
             <td class="text-end">
               <form method="post" action="{{ action }}" class="d-inline">
                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-                <button type="submit" name="delete_endoflife_mapping" value="{{ row.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete this link', 'grcmanager') }}" aria-label="{{ __('Delete this link', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                <button type="submit" name="delete_endoflife_mapping" value="{{ row.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete this link', 'grcmanager') }}" aria-label="{{ __('Delete this link', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this link?', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
               </form>
             </td>
             {% endif %}

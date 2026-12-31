@@ -116,7 +116,7 @@
                                     <input type="hidden" name="audience" value="public">
                                     <button type="submit" name="set_audience" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-world me-1"></i>{{ __('Make public', 'grcmanager') }}</button>
                                  {% endif %}
-                                 <button type="submit" name="purge_item" value="1" class="btn btn-sm btn-outline-danger" title="{{ __('Remove from the page', 'grcmanager') }}"><i class="ti ti-trash"></i><span class="visually-hidden">{{ __('Remove from the page', 'grcmanager') }}</span></button>
+                                 <button type="submit" name="purge_item" value="1" data-grc-confirm="{{ __('Remove this item from the page?', 'grcmanager') }}" class="btn btn-sm btn-outline-danger" title="{{ __('Remove from the page', 'grcmanager') }}"><i class="ti ti-trash"></i><span class="visually-hidden">{{ __('Remove from the page', 'grcmanager') }}</span></button>
                               </form>
                            {% endif %}
                         </td>

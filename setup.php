@@ -305,6 +305,8 @@ function plugin_init_grcmanager(): void
         'js/grcmanager-a11y.js',
         'js/grcmanager-tabs.js',
         'js/grcmanager-config.js',
+        // Question posée avant une suppression (attribut data-grc-confirm).
+        'js/grcmanager-actions.js',
     ];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture

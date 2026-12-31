@@ -78,17 +78,17 @@ final class M365ShareRules
     public const FIELDS = [
         'source'    => ['source', 'platform', 'service', 'workload', 'plateforme'],
         'tenant'    => ['tenant', 'tenantname', 'locataire', 'domain'],
-        'site'      => ['site', 'sitename', 'team', 'teamname', 'onedrive', 'library', 'equipe', 'quipe'],
+        'site'      => ['site', 'sitename', 'team', 'teamname', 'onedrive', 'library', 'equipe'],
         'url'       => ['siteurl', 'url', 'weburl', 'adresse'],
-        'item'      => ['item', 'itempath', 'itemurl', 'folder', 'file', 'path', 'element', 'lment', 'dossier'],
+        'item'      => ['item', 'itempath', 'itemurl', 'folder', 'file', 'path', 'element', 'dossier', 'fichier', 'chemin'],
         'identity'  => [
             'identity', 'user', 'username', 'userprincipalname', 'upn', 'email', 'principal', 'member',
-            'account', 'compte', 'utilisateur',
+            'account', 'compte', 'utilisateur', 'identite', 'membre',
         ],
         'type'      => ['type', 'principaltype', 'usertype', 'accounttype', 'typedecompte'],
         'rights'    => ['roles', 'role', 'rights', 'permission', 'permissions', 'access', 'droits', 'droit'],
-        'linkscope' => ['linkscope', 'sharinglink', 'link', 'scope', 'lien', 'portee', 'porte'],
-        'owner'     => ['owner', 'siteowner', 'proprietaire', 'propritaire'],
+        'linkscope' => ['linkscope', 'sharinglink', 'link', 'scope', 'lien', 'portee'],
+        'owner'     => ['owner', 'siteowner', 'proprietaire'],
     ];
 
     public static function isSource(string $source): bool

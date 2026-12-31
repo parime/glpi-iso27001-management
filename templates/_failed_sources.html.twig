@@ -1,0 +1,40 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Lectures en échec dont dépend la page, avec la raison : sans cela, une liste ancienne passe pour à jour.
+   Variable : failures (ConnectorHealth::failures(), plus url, vide sans le droit de configurer). #}
+<div class="container-fluid mb-2">
+   <div class="alert alert-danger mb-0" id="grc-failed-sources" style="max-width: 1100px;">
+      <div>
+         <strong>
+            <i class="ti ti-alert-circle me-1" aria-hidden="true"></i>
+            {{- __('Last read failed: the data shown may be out of date.', 'grcmanager') -}}
+         </strong>
+         <ul class="mb-0">
+            {% for failure in failures %}
+               <li>
+                  {% if failure.url %}
+                     <a class="text-decoration-underline" href="{{ failure.url }}">{{ failure.name }}</a>
+                  {%- else %}
+                     {{ failure.name }}
+                  {%- endif %} : {{ failure.reasons|join(' ') }}
+                  {% if failure.success %}
+                     <span class="text-muted">({{ __('Last successful reading', 'grcmanager') }} : {{ failure.success|formatted_datetime }})</span>
+                  {% endif %}
+               </li>
+            {% endfor %}
+         </ul>
+      </div>
+   </div>
+</div>

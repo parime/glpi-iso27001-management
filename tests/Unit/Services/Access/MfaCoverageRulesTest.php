@@ -131,4 +131,13 @@ final class MfaCoverageRulesTest extends TestCase
         $this->assertSame(1, R::match('alice.demo@exemple.test', '', $logins, $emails), 'Partie locale de l\'UPN.');
         $this->assertSame(0, R::match('inconnu', 'inconnu@exemple.test', $logins, $emails));
     }
+
+    public function testAccentedFrenchHeadersAreRecognized(): void
+    {
+        $french = R::parseCsv("Identifiant;Méthodes enregistrées;Privilégié;Accès distant\nalice;totp;oui;oui\n");
+        $english = R::parseCsv("login;methods;admin;remote_access\nalice;totp;oui;oui\n");
+
+        self::assertCount(1, $french['rows']);
+        self::assertSame($english['rows'], $french['rows']);
+    }
 }
