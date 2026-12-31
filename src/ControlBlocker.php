@@ -46,7 +46,8 @@ use Session;
  * des politiques et des contrôles techniques automatiques (ComplianceAudit, couverture Wazuh et
  * SentinelOne), des preuves Docker Inventory et AssetSign (ControlBlockerEvidence) et des approbations
  * (politiques, SoA). La SoA non approuvée concerne toutes les mesures : elle est signalée une fois, à
- * part (soaBlockers()), sans rendre chaque mesure « bloquée ». Chaque ligne renvoie à l'écran à corriger. Lecture seule : rien n'est modifié.
+ * part (soaBlockers()), sans rendre chaque mesure « bloquée ». Chaque ligne renvoie à l'écran à
+ * corriger. Lecture seule : rien n'est modifié.
  *
  * Droits : lecture de la SoA ; chaque source garde ses propres droits et un élément que la personne
  * ne peut pas lire (droit, entité) n'est jamais cité.
