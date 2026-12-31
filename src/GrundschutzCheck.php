@@ -522,9 +522,12 @@ final class GrundschutzCheck extends CommonGLPI
         $chunks = array_chunk($lines, self::PDF_PART_LINES) ?: [[]];
         $parts = [];
         foreach ($chunks as $index => $chunk) {
-            $parts[] = TemplateRenderer::getInstance()->render('@grcmanager/pdf/grundschutz_checks.html.twig', $context + [
-                'lines' => $chunk, 'is_first' => $index === 0, 'is_last' => $index === count($chunks) - 1,
-            ]);
+            $parts[] = TemplateRenderer::getInstance()->render(
+                '@grcmanager/pdf/grundschutz_checks.html.twig',
+                $context + [
+                    'lines' => $chunk, 'is_first' => $index === 0, 'is_last' => $index === count($chunks) - 1,
+                ]
+            );
         }
 
         return $parts;

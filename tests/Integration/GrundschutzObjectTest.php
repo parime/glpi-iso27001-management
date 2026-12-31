@@ -384,7 +384,9 @@ final class GrundschutzObjectTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($framework->update([
             'id' => $this->framework, 'source' => 'https://example.org/catalogue', 'copyright' => 'Licence inventée',
         ]));
-        $object = $this->object('PHPUnit serveur', ['security_level' => 'high', 'categories' => ['Serveurs', 'Postes']]);
+        $object = $this->object('PHPUnit serveur', [
+            'security_level' => 'high', 'categories' => ['Serveurs', 'Postes'],
+        ]);
         $id = (int) $object->getID();
         $this->limitTo([$this->site, $this->other]);
         $hidden = (int) (new Document())->add(['name' => 'PHPUnit preuve cachée', 'entities_id' => $this->other]);
