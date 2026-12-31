@@ -102,7 +102,8 @@ final class EvidencePackScheduleTables implements FeatureTables
     {
         global $DB;
 
-        // Jouée aussi à l'installation, après la création de la table des dossiers : même colonne partout.
+        // Jouée aussi par EvidencePackTables::migrate(), après la création de la table des dossiers : même
+        // colonne à l'installation et à la mise à jour.
         $packs = EvidencePackTables::PACKS;
         if ($DB->tableExists($packs) && !$DB->fieldExists($packs, self::RUN_FK, false)) {
             $migration->addField(

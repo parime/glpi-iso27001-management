@@ -81,6 +81,9 @@ final class EvidencePackTables implements FeatureTables
             );
             $migration->migrationOneTable(self::PACKS);
         }
+        // Issue #2013 : à une installation neuve, les tables de la planification passent avant celle des dossiers
+        // (ordre alphabétique) ; le lien vers le passage s'ajoute donc ici. Sans effet s'il existe déjà.
+        EvidencePackScheduleTables::migrate($migration);
     }
 
     public static function pluginClasses(): array
