@@ -46,6 +46,7 @@
     <form method="post" action="{{ action }}" enctype="multipart/form-data">
       <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <p class="text-muted">{{ __('CSV export of the alerts from your EDR or XDR console (Microsoft Defender, CrowdStrike, SentinelOne, Sophos, Wazuh...). The separator and the encoding are detected, the usual columns are recognised automatically: you check them at the next step.', 'grcmanager') }}</p>
+      <p class="text-muted">{{ __('French column names are accepted too, with or without accents.', 'grcmanager') }}</p>
       <div class="mb-3">
         <label class="form-label" for="grc-edr-file">{{ __('CSV file', 'grcmanager') }}</label>
         <input type="file" id="grc-edr-file" name="edr_file" class="form-control" accept=".csv,.txt,text/csv" required>

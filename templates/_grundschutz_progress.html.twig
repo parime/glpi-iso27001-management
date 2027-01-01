@@ -1,0 +1,21 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1873 : avancement d'une vérification (GrundschutzRules::summary() ou total()). Variable : summary. #}
+{% if summary.applicable == 0 %}
+  <span class="text-muted">{{ __('No requirement applies', 'grcmanager') }}</span>
+{% else %}
+  <div class="text-nowrap"><span class="fw-bold">{{ summary.rate }} %</span> <span class="text-muted">{{ __('%1$d of %2$d assessed', 'grcmanager')|format(summary.assessed, summary.applicable) }}</span></div>
+  <div class="progress progress-sm" role="progressbar" aria-label="{{ __('Compliance', 'grcmanager') }}" aria-valuenow="{{ summary.rate }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-green" style="width: {{ summary.rate }}%"></div></div>
+{% endif %}

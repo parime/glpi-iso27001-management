@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Dl125Requirement;
 use GlpiPlugin\Grcmanager\Feature\AiSystemFeature;
 use GlpiPlugin\Grcmanager\Feature\CraProductFeature;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
+use GlpiPlugin\Grcmanager\GrundschutzObject;
 use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\Nist80053Register;
 use GlpiPlugin\Grcmanager\Nonconformity;
@@ -147,6 +148,7 @@ final class RegulationSection extends AbstractSection
             // Noms propres, identiques dans toutes les langues.
             Nist80053Register::class                    => 'NIST 800-53',
             CmmcRegister::class                         => 'CMMC',
+            GrundschutzObject::class                    => 'IT-Grundschutz',
         ];
     }
 }
