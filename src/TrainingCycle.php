@@ -319,14 +319,14 @@ class TrainingCycle extends CommonGLPI
         $pending = [];
         foreach (
             $sessionIds === [] ? [] : $DB->request([
-            'SELECT'     => ["$links.plugin_grcmanager_trainings_id"],
-            'DISTINCT'   => true,
-            'FROM'       => $links,
-            'INNER JOIN' => ['glpi_users' => ['ON' => [$links => 'users_id', 'glpi_users' => 'id']]],
-            'WHERE'      => [
-                "$links.plugin_grcmanager_trainings_id" => array_values($sessionIds),
-                "$links.completion_status"              => 'pending',
-            ],
+                'SELECT'     => ["$links.plugin_grcmanager_trainings_id"],
+                'DISTINCT'   => true,
+                'FROM'       => $links,
+                'INNER JOIN' => ['glpi_users' => ['ON' => [$links => 'users_id', 'glpi_users' => 'id']]],
+                'WHERE'      => [
+                    "$links.plugin_grcmanager_trainings_id" => array_values($sessionIds),
+                    "$links.completion_status"              => 'pending',
+                ],
             ]) as $row
         ) {
             $pending[(int) $row['plugin_grcmanager_trainings_id']] = true;

@@ -79,12 +79,12 @@ final class TaskQuota
         $open = [];
         foreach (
             $wanted === [] ? [] : $DB->request([
-            'SELECT' => ['id'],
-            'FROM'   => Ticket::getTable(),
-            'WHERE'  => [
-                'id'  => $wanted,
-                'NOT' => ['status' => [CommonITILObject::SOLVED, CommonITILObject::CLOSED]],
-            ],
+                'SELECT' => ['id'],
+                'FROM'   => Ticket::getTable(),
+                'WHERE'  => [
+                    'id'  => $wanted,
+                    'NOT' => ['status' => [CommonITILObject::SOLVED, CommonITILObject::CLOSED]],
+                ],
             ]) as $ticket
         ) {
             $open[(int) $ticket['id']] = (int) $ticket['id'];

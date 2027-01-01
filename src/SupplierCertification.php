@@ -443,19 +443,19 @@ class SupplierCertification extends SupplierCertificationBase
         $replaced = [];
         foreach (
             $ids === [] ? [] : $DB->request([
-            'SELECT'     => ['c.id'],
-            'DISTINCT'   => true,
-            'FROM'       => self::getTable() . ' AS c',
-            'INNER JOIN' => [
-                self::getTable() . ' AS n' => ['ON' => ['n' => 'suppliers_id', 'c' => 'suppliers_id']],
-            ],
-            'WHERE'      => [
-                'c.id'   => $ids,
-                'n.type' => $column('type'),
-                'n.id'   => ['<>', $column('id')],
-                ['OR' => [['n.valid_until' => null], ['n.valid_until' => ['>', $column('valid_until')]]]],
-                ['OR' => [['c.type' => ['<>', Rules::TYPE_OTHER]], ['n.name' => $column('name')]]],
-            ],
+                'SELECT'     => ['c.id'],
+                'DISTINCT'   => true,
+                'FROM'       => self::getTable() . ' AS c',
+                'INNER JOIN' => [
+                    self::getTable() . ' AS n' => ['ON' => ['n' => 'suppliers_id', 'c' => 'suppliers_id']],
+                ],
+                'WHERE'      => [
+                    'c.id'   => $ids,
+                    'n.type' => $column('type'),
+                    'n.id'   => ['<>', $column('id')],
+                    ['OR' => [['n.valid_until' => null], ['n.valid_until' => ['>', $column('valid_until')]]]],
+                    ['OR' => [['c.type' => ['<>', Rules::TYPE_OTHER]], ['n.name' => $column('name')]]],
+                ],
             ]) as $row
         ) {
             $replaced[(int) $row['id']] = true;

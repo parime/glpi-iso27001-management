@@ -1056,16 +1056,16 @@ class AccessReview extends AccessReviewBase
         $pending = [];
         foreach (
             $campaigns === [] ? [] : $DB->request([
-            'SELECT'  => [
-                'plugin_grcmanager_accessreviews_id', 'reviewers_id', 'MAX' => 'date_reminder AS last_reminder',
-            ],
-            'FROM'    => self::LINES_TABLE,
-            'WHERE'   => [
-                'plugin_grcmanager_accessreviews_id' => array_column($campaigns, 'id'),
-                'decision'                           => AccessReviewLogic::DECISION_PENDING,
-            ],
-            'GROUPBY' => ['plugin_grcmanager_accessreviews_id', 'reviewers_id'],
-            'ORDER'   => 'reviewers_id',
+                'SELECT'  => [
+                    'plugin_grcmanager_accessreviews_id', 'reviewers_id', 'MAX' => 'date_reminder AS last_reminder',
+                ],
+                'FROM'    => self::LINES_TABLE,
+                'WHERE'   => [
+                    'plugin_grcmanager_accessreviews_id' => array_column($campaigns, 'id'),
+                    'decision'                           => AccessReviewLogic::DECISION_PENDING,
+                ],
+                'GROUPBY' => ['plugin_grcmanager_accessreviews_id', 'reviewers_id'],
+                'ORDER'   => 'reviewers_id',
             ]) as $line
         ) {
             $pending[(int) $line['plugin_grcmanager_accessreviews_id']][] = $line;
