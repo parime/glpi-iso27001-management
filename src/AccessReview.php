@@ -1054,7 +1054,8 @@ class AccessReview extends AccessReviewBase
         ]), false);
         // Issue #2042 : personnes en attente de toutes les campagnes, en une requête.
         $pending = [];
-        foreach ($campaigns === [] ? [] : $DB->request([
+        foreach (
+            $campaigns === [] ? [] : $DB->request([
             'SELECT'  => [
                 'plugin_grcmanager_accessreviews_id', 'reviewers_id', 'MAX' => 'date_reminder AS last_reminder',
             ],
@@ -1065,7 +1066,8 @@ class AccessReview extends AccessReviewBase
             ],
             'GROUPBY' => ['plugin_grcmanager_accessreviews_id', 'reviewers_id'],
             'ORDER'   => 'reviewers_id',
-        ]) as $line) {
+            ]) as $line
+        ) {
             $pending[(int) $line['plugin_grcmanager_accessreviews_id']][] = $line;
         }
         foreach ($campaigns as $row) {

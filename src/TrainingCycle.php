@@ -317,7 +317,8 @@ class TrainingCycle extends CommonGLPI
 
         $links = Training::PARTICIPANTS_TABLE;
         $pending = [];
-        foreach ($sessionIds === [] ? [] : $DB->request([
+        foreach (
+            $sessionIds === [] ? [] : $DB->request([
             'SELECT'     => ["$links.plugin_grcmanager_trainings_id"],
             'DISTINCT'   => true,
             'FROM'       => $links,
@@ -326,7 +327,8 @@ class TrainingCycle extends CommonGLPI
                 "$links.plugin_grcmanager_trainings_id" => array_values($sessionIds),
                 "$links.completion_status"              => 'pending',
             ],
-        ]) as $row) {
+            ]) as $row
+        ) {
             $pending[(int) $row['plugin_grcmanager_trainings_id']] = true;
         }
 

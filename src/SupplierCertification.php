@@ -441,7 +441,8 @@ class SupplierCertification extends SupplierCertificationBase
 
         $column = static fn (string $field): QueryExpression => new QueryExpression($DB->quoteName("c.$field"));
         $replaced = [];
-        foreach ($ids === [] ? [] : $DB->request([
+        foreach (
+            $ids === [] ? [] : $DB->request([
             'SELECT'     => ['c.id'],
             'DISTINCT'   => true,
             'FROM'       => self::getTable() . ' AS c',
@@ -455,7 +456,8 @@ class SupplierCertification extends SupplierCertificationBase
                 ['OR' => [['n.valid_until' => null], ['n.valid_until' => ['>', $column('valid_until')]]]],
                 ['OR' => [['c.type' => ['<>', Rules::TYPE_OTHER]], ['n.name' => $column('name')]]],
             ],
-        ]) as $row) {
+            ]) as $row
+        ) {
             $replaced[(int) $row['id']] = true;
         }
 
