@@ -8,8 +8,9 @@ votre profil, chaque évaluation de sécurité physique d'un site a un onglet **
    personnalisés), une exigence par ligne. Ajoutez au fichier une colonne facultative **levels**
    avec les niveaux auxquels chaque exigence s'applique (par exemple « A B » ; vide : tous les
    niveaux). Ces niveaux s'affichent sur chaque exigence du référentiel.
-2. Ouvrez **Parc > Sécurité du parc > Sécurité physique**, puis l'évaluation du site, onglet
-   **TAPA FSR**. Choisissez le **niveau visé** (A, B ou C), le **mode de certification**
+2. Ouvrez **GRC & Conformité > Sûreté de la chaîne logistique (TAPA)** : la page réunit les sites,
+   leur niveau, leur certificat et leur prochaine échéance. Cliquez sur un site pour ouvrir l'onglet
+   **TAPA FSR** de son évaluation (aussi dans **Parc > Sécurité du parc > Sécurité physique**). Choisissez le **niveau visé** (A, B ou C), le **mode de certification**
    (mono-site ou multi-site, audités par un organisme ; auto-certification, possible au niveau C
    seulement), la version de la norme, la date et le numéro du certificat, et le référentiel où vous
    avez importé vos exigences FSR. Le niveau A ou B avec l'auto-certification est refusé.

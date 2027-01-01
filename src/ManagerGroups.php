@@ -105,13 +105,13 @@ final class ManagerGroups
     /** @return list<string> noms du groupe d'un rôle ou d'une norme, le nom proposé en premier */
     private static function names(string $key): array
     {
-        $ciso = _x('group', 'CISO', 'grcmanager');
+        $ciso = __('CISO', 'grcmanager');
 
         return match ($key) {
             IsmsRoles::ROLE_CISO    => array_values(array_unique(
                 NotificationSupport::isCgaActive() ? [self::CGA_CISO_GROUP] : [$ciso, self::CGA_CISO_GROUP]
             )),
-            IsmsRoles::ROLE_DPO     => [_x('group', 'DPO', 'grcmanager')],
+            IsmsRoles::ROLE_DPO     => [__('DPO', 'grcmanager')],
             IsmsRoles::ROLE_MANAGER => [__('Management system manager', 'grcmanager')],
             StandardRules::ISO9001  => [__('Quality manager', 'grcmanager')],
             StandardRules::ISO14001 => [__('Environment manager', 'grcmanager')],

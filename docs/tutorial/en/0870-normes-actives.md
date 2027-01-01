@@ -18,8 +18,14 @@ the GDPR too as soon as its register holds a record.
 When the GDPR is not active, the **Privacy (GDPR)** section leaves the menu, with its screens and
 its tabs on other records; an old address of one of its pages shows a message that names the
 standard and says where to activate it. The **Personal data protection** right is no longer shown
-in the **GRC Manager** tab of the profiles, and is not changed. Other people see the new menu at
-their next login.
+in the **GRC Manager** tab of the profiles, and is not changed. Everyone
+sees the new menu on the next page they open, without signing in again.
+
+The **Dashboard** and the **Reference frameworks** page name the **Other standards available**, those
+that are not active. With the right to update the plugin configuration, **Activate a standard** opens
+the setting; otherwise the line says to ask the administrator. **Hide** removes it on your browser,
+until the list changes. To hide it for everyone, untick **Name the standards that are not active** in
+the **Active standards** box.
 
 Without ISO/IEC 27001 (ISO 9001 alone, for example), the scoping and the approvals of the Statement
 of Applicability are no longer offered, the start checklist no longer asks to scope the SoA, and

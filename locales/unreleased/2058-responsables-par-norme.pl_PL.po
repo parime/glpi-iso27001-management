@@ -1,0 +1,240 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%s: the group or the generic address is not valid, nothing was saved for it."
+msgstr "%s: grupa lub adres ogólny jest nieprawidłowy, nic dla tej normy nie zapisano."
+
+msgid "A different manager for an entity"
+msgstr "Inny odpowiedzialny dla jednostki"
+
+msgid "A different manager for each standard"
+msgstr "Inny odpowiedzialny dla każdej normy"
+
+msgid "A generic address is not a GLPI account. It only receives a short message: the event, the number of items and a link, never a title, a name or the content of a record, whatever template is chosen."
+msgstr "Adres ogólny nie jest kontem GLPI. Otrzymuje tylko krótką wiadomość: zdarzenie, liczbę elementów i odnośnik, nigdy tytułu, nazwiska ani treści karty, niezależnie od wybranego szablonu."
+
+msgid "A group is already chosen here: it was not replaced."
+msgstr "Grupa jest tu już wybrana: nie została zastąpiona."
+
+#, php-format
+msgid "A group named \"%s\" already exists: choose it in the list. No group was created."
+msgstr "Grupa o nazwie „%s” już istnieje: wybierz ją z listy. Nie utworzono żadnej grupy."
+
+#, php-format
+msgid "A group with this name already exists in the entity \"%s\"."
+msgstr "Grupa o tej nazwie już istnieje w jednostce „%s”."
+
+msgid "Activate a standard"
+msgstr "Aktywuj normę"
+
+msgid "Add members"
+msgstr "Dodaj członków"
+
+msgid "Anti-corruption manager"
+msgstr "Odpowiedzialny za przeciwdziałanie korupcji"
+
+msgid "Applies to the entity and its sub-entities. An empty group or address is taken from the parent entity, then from the managers above."
+msgstr "Dotyczy jednostki i jej jednostek podrzędnych. Pusta grupa lub adres pochodzi z jednostki nadrzędnej, a potem od odpowiedzialnych powyżej."
+
+msgid "Assessed sites without a TAPA level:"
+msgstr "Ocenione obiekty bez poziomu TAPA:"
+
+#, php-format
+msgid "Check the list, then confirm: the ticked groups are created empty in the entity \"%s\" and its sub-entities. A group with the same name is used instead of creating a second one."
+msgstr "Sprawdź listę, a potem potwierdź: zaznaczone grupy powstaną puste w jednostce „%s” i jej jednostkach podrzędnych. Grupa o tej samej nazwie zostanie użyta zamiast tworzenia drugiej."
+
+msgid "Choose an active standard."
+msgstr "Wybierz aktywną normę."
+
+msgid "Choose an entity other than the root entity: the managers above apply to the root entity."
+msgstr "Wybierz jednostkę inną niż główna: dla głównej obowiązują odpowiedzialni powyżej."
+
+msgid "Choose an entity"
+msgstr "Wybierz jednostkę"
+
+msgid "Choose the manager"
+msgstr "Wybierz odpowiedzialnego"
+
+msgid "Click a site to open the TAPA FSR tab of its physical security assessment, and choose its level there. A site without an assessment is added with \"Assess a site\"."
+msgstr "Kliknij obiekt, aby otworzyć kartę TAPA FSR jego oceny bezpieczeństwa fizycznego, i wybierz tam poziom. Obiekt bez oceny dodaje się przyciskiem „Oceń lokalizację”."
+
+msgid "Compliance manager"
+msgstr "Odpowiedzialny za zgodność"
+
+msgid "Confirm the ticked groups"
+msgstr "Potwierdź zaznaczone grupy"
+
+msgid "Create the group"
+msgstr "Utwórz grupę"
+
+msgid "Create the missing groups"
+msgstr "Utwórz brakujące grupy"
+
+#, php-format
+msgid "Created empty in the entity \"%s\" and its sub-entities. You add its members next."
+msgstr "Tworzona pusta w jednostce „%s” i jej jednostkach podrzędnych. Członków dodasz później."
+
+#, php-format
+msgid "Empty: %s"
+msgstr "Puste: %s"
+
+msgid "End of validity"
+msgstr "Koniec ważności"
+
+msgid "Energy manager"
+msgstr "Odpowiedzialny za energię"
+
+msgid "Environment manager"
+msgstr "Odpowiedzialny za środowisko"
+
+msgid "Existing group"
+msgstr "Istniejąca grupa"
+
+msgid "Gathers the sites that aim for a TAPA FSR level: level, certificate, end of validity and next audit."
+msgstr "Zbiera obiekty dążące do poziomu TAPA FSR: poziom, certyfikat, koniec ważności i następny audyt."
+
+msgid "Generic address of the standard (short message with a link)"
+msgstr "Adres ogólny normy (krótka wiadomość z odnośnikiem)"
+
+msgid "Give the group a name."
+msgstr "Podaj nazwę grupy."
+
+#, php-format
+msgid "Groups ready: %s. Now add their members: an empty group warns nobody."
+msgstr "Grupy gotowe: %s. Dodaj teraz ich członków: pusta grupa nikogo nie powiadamia."
+
+msgid "Health and safety manager"
+msgstr "Odpowiedzialny za BHP"
+
+msgid "Hide"
+msgstr "Ukryj"
+
+msgid "Hides this line on this browser. It comes back if the list changes. An administrator can hide it for everyone in the plugin configuration."
+msgstr "Ukrywa ten wiersz w tej przeglądarce. Wróci, gdy lista się zmieni. Administrator może ukryć go dla wszystkich w konfiguracji wtyczki."
+
+#, php-format
+msgid "Manager of %s"
+msgstr "Odpowiedzialny: %s"
+
+msgid "Manager of the standard (group)"
+msgstr "Odpowiedzialny za normę (grupa)"
+
+msgid "Name of the group"
+msgstr "Nazwa grupy"
+
+msgid "Name the standards that are not active on the dashboard and on the reference frameworks page"
+msgstr "Wymieniaj nieaktywne normy na pulpicie i na stronie ram odniesienia"
+
+msgid "Next deadline"
+msgstr "Najbliższy termin"
+
+msgid "No assessed site has a TAPA level yet. Open a site below and choose its level in the TAPA FSR tab."
+msgstr "Żaden oceniony obiekt nie ma jeszcze poziomu TAPA. Otwórz obiekt poniżej i wybierz jego poziom w karcie TAPA FSR."
+
+msgid "No site is followed yet. Start by assessing the physical security of a site, then choose its level in the TAPA FSR tab."
+msgstr "Żaden obiekt nie jest jeszcze śledzony. Zacznij od oceny bezpieczeństwa fizycznego obiektu, a potem wybierz poziom w karcie TAPA FSR."
+
+#, php-format
+msgid "Number of items concerned: %d"
+msgstr "Liczba elementów, których to dotyczy: %d"
+
+msgid "Open in GLPI"
+msgstr "Otwórz w GLPI"
+
+msgid "Optional. Quality, environment or supply chain security are often followed by different people. Leave a field empty to keep the management system manager above."
+msgstr "Opcjonalne. Jakością, środowiskiem czy bezpieczeństwem łańcucha dostaw często zajmują się różne osoby. Zostaw pole puste, aby zachować odpowiedzialnego za system zarządzania powyżej."
+
+msgid "Other available standards: reminder hidden"
+msgstr "Inne dostępne normy: przypomnienie ukryte"
+
+msgid "Other standards available:"
+msgstr "Inne dostępne normy:"
+
+msgid "Physical security of all the sites"
+msgstr "Bezpieczeństwo fizyczne wszystkich obiektów"
+
+msgid "Quality manager"
+msgstr "Odpowiedzialny za jakość"
+
+msgid "Remove this manager? The entity then follows its parent entity."
+msgstr "Usunąć tego odpowiedzialnego? Jednostka przejmie wtedy ustawienie jednostki nadrzędnej."
+
+#, php-format
+msgid "Remove: %s"
+msgstr "Usuń: %s"
+
+msgid "Sapin II law manager"
+msgstr "Odpowiedzialny za ustawę Sapin II"
+
+msgid "Save for this entity"
+msgstr "Zapisz dla tej jednostki"
+
+msgid "Send a test message"
+msgstr "Wyślij wiadomość testową"
+
+#, php-format
+msgid "Some groups are missing and your profile cannot create groups in the entity \"%s\". Ask a GLPI administrator (Administration > Groups), then choose them here."
+msgstr "Brakuje grup, a Twój profil nie może tworzyć grup w jednostce „%s”. Poproś administratora GLPI (Administracja > Grupy), a potem wybierz je tutaj."
+
+msgid "Supply chain security (TAPA)"
+msgstr "Bezpieczeństwo łańcucha dostaw (TAPA)"
+
+msgid "Supply chain security manager"
+msgstr "Odpowiedzialny za bezpieczeństwo łańcucha dostaw"
+
+msgid "TAPA FSR (the requirements themselves are reserved to TAPA members)"
+msgstr "TAPA FSR (same wymagania są zastrzeżone dla członków TAPA)"
+
+msgid "TAPA sites"
+msgstr "Obiekty TAPA"
+
+#, php-format
+msgid "Test message for %s added to the GLPI mail queue. It leaves with the next automatic sending."
+msgstr "Wiadomość testowa dla %s dodana do kolejki poczty GLPI. Wyjdzie przy następnej automatycznej wysyłce."
+
+msgid "Test message, no action needed"
+msgstr "Wiadomość testowa, nic nie trzeba robić"
+
+msgid "The e-mail notifications of GLPI are not active: no message can be sent."
+msgstr "Powiadomienia e-mail GLPI nie są aktywne: nie można wysłać żadnej wiadomości."
+
+msgid "The group could not be created: you need the GLPI right to create groups in this entity."
+msgstr "Nie udało się utworzyć grupy: potrzebne jest prawo GLPI do tworzenia grup w tej jednostce."
+
+msgid "The group or the generic address is not valid. Nothing was changed."
+msgstr "Grupa lub adres ogólny jest nieprawidłowy. Nic nie zmieniono."
+
+msgid "The test message could not be prepared: check the address and the GLPI e-mails."
+msgstr "Nie udało się przygotować wiadomości testowej: sprawdź adres i pocztę GLPI."
+
+msgid "This address is shared and is not a GLPI account: the details can only be read in GLPI, after signing in."
+msgstr "Ten adres jest wspólny i nie jest kontem GLPI: szczegóły można przeczytać tylko w GLPI, po zalogowaniu."
+
+msgid "This group has no active member: nobody would be warned."
+msgstr "Ta grupa nie ma aktywnych członków: nikt nie zostałby powiadomiony."
+
+msgid "Tick at least one group."
+msgstr "Zaznacz co najmniej jedną grupę."
+
+msgid "To be created"
+msgstr "Do utworzenia"
+
+msgid "To use one, ask your GLPI administrator."
+msgstr "Aby użyć którejś, poproś administratora GLPI."
+
+msgid "Try a generic address"
+msgstr "Wypróbuj adres ogólny"
+
+msgid "Use the existing group"
+msgstr "Użyj istniejącej grupy"
+
+msgid "Use this group"
+msgstr "Użyj tej grupy"
+
+msgid "inherited address"
+msgstr "adres dziedziczony"
+
+msgid "inherited group"
+msgstr "grupa dziedziczona"
