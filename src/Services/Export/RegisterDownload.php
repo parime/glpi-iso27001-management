@@ -24,17 +24,20 @@ use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 /**
  * Téléchargement d'un registre national (BSI C5 #1872, Cyber Essentials #1884) en CSV ou en PDF, à la
  * demande, jamais enregistré. La page appelante a déjà contrôlé les droits, le référentiel et l'entité.
+ * Sert aussi à la vérification d'un objet cible d'IT-Grundschutz (#1873), par le numéro de l'objet.
  */
 final class RegisterDownload
 {
     /**
      * @param class-string $register registre (csvRows() et reportHtml())
+     * @param int $id entité du registre, ou fiche exportée ; reportHtml() rend un document, ou ses parties
      * @param string $filename nom du fichier, sans extension
      */
-    public static function send(string $register, int $entityId, string $filename, bool $pdf): never
+    public static function send(string $register, int $id, string $filename, bool $pdf): never
     {
         if ($pdf) {
-            $content = PdfRenderer::renderHtmlToPdf($register::reportHtml($entityId));
+            $html = $register::reportHtml($id);
+            $content = is_array($html) ? PdfRenderer::renderPartsToPdf($html) : PdfRenderer::renderHtmlToPdf($html);
             header('Content-Type: application/pdf');
             header('Content-Disposition: attachment; filename="' . $filename . '.pdf"');
             header('Content-Length: ' . strlen($content));
@@ -46,7 +49,7 @@ final class RegisterDownload
         header('Content-Disposition: attachment; filename="' . $filename . '.csv"');
         $out = fopen('php://output', 'w');
         fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8, pour qu'Excel affiche correctement les accents.
-        foreach ($register::csvRows($entityId) as $line) {
+        foreach ($register::csvRows($id) as $line) {
             fputcsv($out, Csv::neutralizeRow($line), ';');
         }
         fclose($out);

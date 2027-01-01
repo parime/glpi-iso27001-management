@@ -49,6 +49,10 @@ abstract class GrcmanagerIntegrationTestCase extends TestCase
         // dans IN (...) ; une forme sans guillemets extérieurs laissée par un test précédent casse la
         // recherche des registres qui ont une entité.
         $_SESSION['glpiactiveentities_string'] = self::entitiesString($_SESSION['glpiactiveentities']);
+        // Posée par Session::loadEntity() dans toute session réelle. Absente, GLPI cherche les ancêtres
+        // de l'entité « » et la recherche d'un registre récursif contient « IN () » : SearchPageTest
+        // échouait lancé seul et ne passait qu'après un test qui avait laissé cette clé.
+        $_SESSION['glpiparententities'] ??= [0];
         $_SESSION['glpiID'] ??= 2; // native "glpi" super-admin account.
         $_SESSION['glpiname'] ??= 'glpi';
     }

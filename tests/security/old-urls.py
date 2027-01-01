@@ -12,6 +12,7 @@ adresses du plugin ; ce script les vérifie, pour chaque compte :
 Un compte autre que le premier peut recevoir un refus propre (403) : il n'a pas forcément le droit.
 
 Usage : python3 old-urls.py <url GLPI> [identifiant:mot-de-passe]...
+Variable : BROWSER_SHARD=i/n ne vérifie que la tranche i sur n (tranches lancées en parallèle par la CI).
 Sans compte : glpi:glpi. Sortie : une ligne par anomalie, puis « RESULT old-urls ... » ; code 1 s'il
 reste une anomalie.
 """
@@ -25,6 +26,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1].rstrip('/')
 ACCOUNTS = [a.split(':', 1) for a in sys.argv[2:]] or [['glpi', 'glpi']]
+SHARD, SHARDS = (int(v) for v in os.environ.get('BROWSER_SHARD', '1/1').split('/'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = 'plugins/grcmanager/front/config.php'
 ERR = re.compile(r'Fatal error|Uncaught |Stack trace|Twig\\Error'
@@ -123,7 +125,7 @@ def main():
                                    'config.php#' + anchor))
             elif first:
                 bad.append("%s : config.php sans barre d'onglets #grc-config-tabs" % user)
-            for url, target, label in checks:
+            for url, target, label in checks[SHARD - 1::SHARDS]:
                 checked += visit(pg, url, target, first, bad, user + ' ' + label)
             ctx.close()
         browser.close()

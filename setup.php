@@ -575,6 +575,11 @@ function plugin_init_grcmanager(): void
         'addtabon' => \GlpiPlugin\Grcmanager\BusinessDataItem::getItemtypes(),
     ]);
 
+    // Issue #1873 : objets cibles d'IT-Grundschutz où figure l'élément (onglet montré seulement s'il y en a).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\GrundschutzObjectItem::class, [
+        'addtabon' => \GlpiPlugin\Grcmanager\GrundschutzObjectItem::itemtypes(),
+    ]);
+
     // Issue #1896 : onglet « Ressources de reprise » du processus (niveau minimal d'activité, ressources).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RecoveryResource::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\BusinessProcess::class],

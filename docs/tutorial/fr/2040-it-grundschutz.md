@@ -30,7 +30,7 @@ et choisissez le même fichier : les niveaux et les catégories sont complétés
 7. Choisissez le **niveau de sécurité** : normal, ou élevé si une panne ou une fuite aurait de graves
    conséquences. Le niveau élevé ajoute des exigences et demande une analyse de risques.
 8. Dans l'onglet **Éléments de GLPI**, rattachez les ordinateurs, logiciels, processus, lieux ou fournisseurs
-   concernés.
+   concernés. La fiche de chacun montre alors un onglet **Objets cibles IT-Grundschutz** qui ramène ici.
 
 **Vérifier les exigences**
 
@@ -41,6 +41,9 @@ et choisissez le même fichier : les niveaux et les catégories sont complétés
     cochées** : seuls les champs remplis changent.
 11. L'onglet **Analyse de risque** liste les exigences non tenues. **Créer le risque de cet objet** les reprend
     dans un nouveau risque du registre, à évaluer vous-même.
+12. Pour un auditeur, **Export CSV** et **Export PDF**, en haut de l'onglet **Vérification**, reprennent toutes les
+    exigences de l'objet, évaluées ou non, avec la source et la licence du catalogue. Gardez ces mentions si vous
+    diffusez le fichier : les intitulés des exigences sont ceux du BSI.
 
 La page des objets cibles donne le taux de conformité de chacun et le total ; la même valeur existe en carte
 pour les tableaux de bord de GLPI. Conforme compte 1, partiellement conforme 0,5, non évaluée 0. Les exigences

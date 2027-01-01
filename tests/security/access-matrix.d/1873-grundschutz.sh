@@ -9,7 +9,9 @@ gs_b=$(id grundschutz_B)
 gs_req=$(id grundschutz_requirement)
 gs_type='GlpiPlugin%5CGrcmanager%5CGrundschutzObject'
 gs_new="add=1&name=Interdit&plugin_grcmanager_customframeworks_id=$(id grundschutz_framework)&categories[]=Serveurs"
-readable front/grundschutzobject.php "front/grundschutzobject.form.php?id=$gs_a"
+gs_export="$P/grundschutzobject.export.php"
+readable front/grundschutzobject.php "front/grundschutzobject.form.php?id=$gs_a" \
+  "front/grundschutzobject.export.php?format=csv&id=$gs_a" "front/grundschutzobject.export.php?format=pdf&id=$gs_a"
 case $ROLE in
   none|reader)
     expect "creer un objet cible sans droit" 403 "$(code -d "$gs_new&_glpi_csrf_token=$(csrf)" "$gs_form")"
@@ -23,6 +25,7 @@ case $ROLE in
     ;;
   limited|admin)
     expect "objet cible, entite B" "$DENY" "$(code "$gs_form?id=$gs_b")"
+    expect "export d'un objet cible, entite B" "$DENY" "$(code "$gs_export?format=csv&id=$gs_b")"
     expect "verifier une exigence de A" 302 \
       "$(code -d "save_check=1&id=$gs_a&gs_requirement=$gs_req&status=compliant&_glpi_csrf_token=$(csrf)" "$gs_form")"
     expect "verifier une exigence sans jeton CSRF" 403 \
@@ -52,3 +55,6 @@ GS_RISK=non; case $ROLE in reader|limited|admin) GS_RISK=oui ;; esac
 gs_risks=$(tab "$gs_type" "$gs_type\$1" "$gs_a")
 contains "risques de l'objet : risque de A" "Risque taxonomie securite A" $GS_RISK "$gs_risks"
 contains "risques de l'objet : risque de B" "Risque taxonomie securite B" "$SEE_B" "$gs_risks"
+# Lien retour sur l'ordinateur rattache : l'objet cible n'est nomme qu'a qui peut le lire.
+gs_back=$(tab Computer 'GlpiPlugin%5CGrcmanager%5CGrundschutzObjectItem$1' "$(id computer_A)")
+contains "ordinateur de A : objet cible de A" "Objet cible securite A" "$GS_A" "$gs_back"

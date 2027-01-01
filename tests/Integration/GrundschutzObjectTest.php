@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\GrundschutzCheck;
 use GlpiPlugin\Grcmanager\GrundschutzObject;
 use GlpiPlugin\Grcmanager\GrundschutzObjectItem;
+use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
@@ -374,6 +375,90 @@ final class GrundschutzObjectTest extends GrcmanagerIntegrationTestCase
         $this->assertSame([], GrundschutzCheck::rowsByObject([$id]));
         $this->assertSame([], Risk::getRisksLinkedToItem(GrundschutzObject::class, $id));
         $this->assertTrue($framework->delete(['id' => $this->framework], true));
+    }
+
+    public function testExportListsEveryRequirementWithItsSource(): void
+    {
+        $canary = '<b>gs-motif</b>';
+        $framework = new CustomFramework();
+        $this->assertTrue($framework->update([
+            'id' => $this->framework, 'source' => 'https://example.org/catalogue', 'copyright' => 'Licence inventée',
+        ]));
+        $object = $this->object('PHPUnit serveur', [
+            'security_level' => 'high', 'categories' => ['Serveurs', 'Postes'],
+        ]);
+        $id = (int) $object->getID();
+        $this->limitTo([$this->site, $this->other]);
+        $hidden = (int) (new Document())->add(['name' => 'PHPUnit preuve cachée', 'entities_id' => $this->other]);
+        GrundschutzCheck::save($object, [$this->ids()['XX.1']], [
+            'status' => 'non_compliant', 'comment' => $canary, 'date_due' => '2020-01-31', 'users_id' => 2,
+            'documents_id' => $hidden,
+        ]);
+        $this->limitTo([$this->site]);
+        GrundschutzObject::resetFrameworks();
+
+        $rows = GrundschutzCheck::csvRows($id);
+        $this->assertSame(['XX.1', 'XX.2', 'YY.1'], array_slice(array_column($rows, 1), 1), 'Évaluées ou non.');
+        foreach ($rows as $row) {
+            $this->assertCount(14, $row);
+        }
+        $this->assertSame(['PHPUnit serveur', $canary, '2020-01-31'], [$rows[1][0], $rows[1][7], $rows[1][9]]);
+        $this->assertNotSame('', $rows[1][8]);
+        $this->assertNotSame('', $rows[1][10], 'La preuve est signalée.');
+        $this->assertSame('', $rows[2][10]);
+        $this->assertSame(
+            ['PHPUnit catalogue GS 1', 'https://example.org/catalogue', 'Licence inventée'],
+            array_slice($rows[3], 11)
+        );
+
+        $parts = GrundschutzCheck::reportHtml($id);
+        $this->assertCount(1, $parts);
+        foreach (['XX.1', 'XX.2', 'YY.1', 'https://example.org/catalogue', 'Licence inventée'] as $text) {
+            $this->assertStringContainsString($text, $parts[0]);
+        }
+        $this->assertStringContainsString(htmlescape($canary), $parts[0]);
+        $this->assertStringNotContainsString($canary, $parts[0]);
+        $this->assertStringNotContainsString('PHPUnit preuve cachée', $parts[0] . implode('', array_merge(...$rows)));
+        $this->assertStringStartsWith('%PDF', PdfRenderer::renderPartsToPdf($parts));
+
+        // Hors des entités de la session : la ligne de titres seulement.
+        $this->limitTo([$this->other]);
+        $this->assertCount(1, GrundschutzCheck::csvRows($id));
+    }
+
+    public function testLinkedItemLeadsBackToReadableObjectsOnly(): void
+    {
+        $tab = new GrundschutzObjectItem();
+        $computer = new Computer();
+        $computer->add(['name' => 'PHPUnit-SRV', 'entities_id' => $this->site]);
+        $id = (int) $computer->getID();
+        $this->assertSame('', $tab->getTabNameForItem($computer), 'Pas d\'onglet sans objet cible.');
+        $this->assertFalse(GrundschutzObjectItem::displayTabContentForItem($computer));
+
+        $visible = $this->object('PHPUnit <b>visible</b>');
+        $this->limitTo([$this->site, $this->other]);
+        $hidden = $this->object('PHPUnit caché', ['entities_id' => $this->other]);
+        $this->assertTrue(GrundschutzObjectItem::link($visible, Computer::class, $id));
+        $this->assertTrue(GrundschutzObjectItem::link($hidden, Computer::class, $id));
+        $this->assertCount(2, GrundschutzObjectItem::recordsOf(Computer::class, $id));
+
+        $this->limitTo([$this->site]);
+        $this->assertSame(
+            [(int) $visible->getID()],
+            array_keys(GrundschutzObjectItem::recordsOf(Computer::class, $id))
+        );
+        $this->assertNotSame('', $tab->getTabNameForItem($computer));
+        ob_start();
+        $this->assertTrue(GrundschutzObjectItem::displayTabContentForItem($computer));
+        $html = (string) ob_get_clean();
+        $this->assertStringContainsString(htmlescape($visible->getLinkURL()), $html);
+        $this->assertStringContainsString(htmlescape('PHPUnit <b>visible</b>'), $html);
+        $this->assertStringNotContainsString('PHPUnit <b>visible</b>', $html);
+        $this->assertStringNotContainsString('PHPUnit caché', $html);
+
+        $_SESSION['glpiactiveprofile'][GrundschutzObject::RIGHTNAME] = 0;
+        $this->assertSame('', $tab->getTabNameForItem($computer), 'Sans le droit du registre.');
+        $this->assertFalse(GrundschutzObjectItem::displayTabContentForItem($computer));
     }
 
     public function testPagesAreRendered(): void

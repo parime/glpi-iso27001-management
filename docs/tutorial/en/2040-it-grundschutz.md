@@ -30,6 +30,7 @@ choose the same file: the levels and categories are filled in, and your assessme
 7. Choose the **security level**: normal, or high if a failure or a leak would have serious consequences. The
    high level adds requirements and calls for a risk analysis.
 8. In the **GLPI items** tab, attach the computers, software, processes, locations or suppliers concerned.
+   Each of them then shows an **IT-Grundschutz target objects** tab that leads back here.
 
 **Checking the requirements**
 
@@ -40,6 +41,9 @@ choose the same file: the levels and categories are filled in, and your assessme
     the fields you fill in are changed.
 11. The **Risk analysis** tab lists the requirements not met. **Create the risk of this object** copies them into
     a new risk of the register, for you to assess.
+12. For an auditor, **Export CSV** and **Export PDF**, at the top of the **Verification** tab, list every
+    requirement of the object, assessed or not, with the source and the licence of the catalog. Keep these
+    mentions if you share the file: the titles of the requirements are those of the BSI.
 
 The target objects page gives the compliance rate of each object and the total; the same value exists as a card
 for GLPI dashboards. Compliant counts 1, partially compliant 0.5, not assessed 0. Not applicable requirements are

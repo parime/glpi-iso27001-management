@@ -31,6 +31,8 @@ use Log;
  *
  * Rattacher ou retirer exige de pouvoir modifier la fiche et lire l'élément. Un élément que la personne ne
  * peut pas lire n'est ni nommé ni compté : une phrase dit seulement qu'il en existe.
+ *
+ * Déclarée avec « addtabon » (setup.php), la classe montre aussi l'onglet retour sur l'équipement.
  */
 trait RegisterItemsTrait
 {
@@ -54,7 +56,7 @@ trait RegisterItemsTrait
         return new $class();
     }
 
-    /** @phpstan-assert-if-true CommonDBTM $item */
+    /** @phpstan-assert-if-true =CommonDBTM $item */
     private static function isRecord(CommonGLPI $item): bool
     {
         return $item instanceof CommonDBTM && is_a($item, static::RECORD);
@@ -101,13 +103,8 @@ trait RegisterItemsTrait
                 $hasHidden = true;
                 continue;
             }
-            $others = [];
-            foreach (self::rows(['itemtype' => $itemtype, 'items_id' => $itemsId]) as $link) {
-                $other = self::newRecord();
-                if ((int) $link[static::RECORD_FK] !== $recordId && $other->can((int) $link[static::RECORD_FK], READ)) {
-                    $others[] = ['name' => $other->getName(), 'url' => $other->getLinkURL()];
-                }
-            }
+            $others = self::recordsOf($itemtype, $itemsId);
+            unset($others[$recordId]);
             $items[] = [
                 'link_id' => (int) $row['id'],
                 'type'    => $itemtype::getTypeName(1),
@@ -118,6 +115,37 @@ trait RegisterItemsTrait
         }
 
         return ['items' => $items, 'has_hidden' => $hasHidden];
+    }
+
+    /**
+     * Fiches lisibles par la personne où figure un équipement.
+     *
+     * @return array<int, array{name: string, url: string}>
+     */
+    public static function recordsOf(string $itemtype, int $itemsId): array
+    {
+        $records = [];
+        foreach (self::rows(['itemtype' => $itemtype, 'items_id' => $itemsId]) as $link) {
+            $record = self::newRecord();
+            $recordId = (int) $link[static::RECORD_FK];
+            if ($record->can($recordId, READ)) {
+                $records[$recordId] = ['name' => $record->getName(), 'url' => $record->getLinkURL()];
+            }
+        }
+
+        return $records;
+    }
+
+    /**
+     * Fiches à montrer sur un équipement (types déclarés dans setup.php) : aucune sans le droit du registre.
+     *
+     * @return array<int, array{name: string, url: string}>
+     */
+    private static function backLinks(CommonGLPI $item): array
+    {
+        return $item instanceof CommonDBTM && !$item->isNewItem()
+            && in_array($item::class, static::itemtypes(), true) && (static::RECORD)::canView()
+                ? self::recordsOf($item::class, (int) $item->getID()) : [];
     }
 
     /**
@@ -193,7 +221,18 @@ trait RegisterItemsTrait
 
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0): string
     {
-        if (!self::isRecord($item) || $item->isNewItem() || !(static::RECORD)::canView()) {
+        if (!self::isRecord($item)) {
+            // Sur un équipement, l'onglet n'apparaît que s'il figure dans une fiche lisible.
+            $records = self::backLinks($item);
+
+            return $records === [] ? '' : self::createTabEntry(
+                (static::RECORD)::getTypeName(2),
+                count($records),
+                $item::class,
+                (static::RECORD)::getIcon()
+            );
+        }
+        if ($item->isNewItem() || !(static::RECORD)::canView()) {
             return '';
         }
 
@@ -208,8 +247,20 @@ trait RegisterItemsTrait
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
         // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem() : droits revérifiés.
-        if (!self::isRecord($item) || !$item->can((int) $item->getID(), READ)) {
+        if (!$item instanceof CommonDBTM || !$item->can((int) $item->getID(), READ)) {
             return false;
+        }
+        if (!self::isRecord($item)) {
+            $records = self::backLinks($item);
+            if ($records !== []) {
+                TemplateRenderer::getInstance()->display('@grcmanager/tabs/item_registers.html.twig', [
+                    'title'   => (static::RECORD)::getTypeName(2),
+                    'icon'    => (static::RECORD)::getIcon(),
+                    'records' => $records,
+                ]);
+            }
+
+            return $records !== [];
         }
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/register_items.html.twig', [
             'record_id' => (int) $item->getID(),

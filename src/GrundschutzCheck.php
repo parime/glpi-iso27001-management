@@ -21,6 +21,8 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Document;
+use Dropdown;
+use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\GrundschutzTables;
 use GlpiPlugin\Grcmanager\Services\Grundschutz\GrundschutzProperties as Properties;
@@ -45,6 +47,9 @@ final class GrundschutzCheck extends CommonGLPI
 
     /** Exigences par page : une page de cases à cocher reste sous la limite max_input_vars de PHP. */
     public const PAGE_SIZE = 50;
+
+    /** Exigences par partie du rapport PDF. */
+    private const PDF_PART_LINES = 150;
 
     /** Filtres de l'onglet, repris dans son adresse. */
     private const FILTERS = ['gs_module', 'gs_obligation', 'gs_state', 'gs_page'];
@@ -348,6 +353,11 @@ final class GrundschutzCheck extends CommonGLPI
             'form_url'      => GrundschutzObject::getFormURL(),
             'tab_id'        => self::class . '$1',
             'reset_url'     => self::tabUrl($objectId),
+            'export_url'    => (string) preg_replace(
+                '/\.form\.php$/',
+                '.export.php',
+                GrundschutzObject::getFormURL()
+            ) . '?id=' . $objectId,
             'back_url'      => self::tabUrl($objectId, $filters + ['gs_page' => $page]),
             'can_edit'      => $canEdit,
             'summary'       => Rules::summary($applicable, $checks, $today),
@@ -410,6 +420,117 @@ final class GrundschutzCheck extends CommonGLPI
             'document_name' => $readable ? (string) $document->fields['name'] : '',
             'document_url'  => $readable ? Document::getFormURLWithID($stored['documents_id']) : '',
         ];
+    }
+
+    /**
+     * Toutes les exigences de l'objet pour un export, dans l'ordre du catalogue, avec les mots de l'onglet : un
+     * responsable ou une preuve que la personne ne peut pas lire n'est pas nommé.
+     *
+     * @return array{object: GrundschutzObject, framework: array<string, mixed>, lines: list<array<string, mixed>>}
+     */
+    private static function exportData(int $objectId): array
+    {
+        $object = new GrundschutzObject();
+        $framework = $object->can($objectId, READ)
+            ? GrundschutzObject::frameworks()[(int) $object->fields[GrundschutzObject::FRAMEWORK_FK]] : [];
+        $checks = self::rowsByObject([$objectId])[$objectId] ?? [];
+        $today = date('Y-m-d');
+        $lines = [];
+        foreach ($framework === [] ? [] : $object->applicable() as $id => $row) {
+            $line = self::line($row, $checks[$id] ?? [], $today);
+            $lines[] = $line + ['evidence' => $line['has_document'] && $line['document_url'] === ''
+                ? __('Attached, not open to your profile', 'grcmanager') : $line['document_name']];
+        }
+
+        return ['object' => $object, 'framework' => $framework, 'lines' => $lines];
+    }
+
+    /**
+     * Export CSV de la vérification : une ligne par exigence, évaluée ou non, avec le catalogue, sa source et
+     * sa licence.
+     *
+     * @return list<list<string>>
+     */
+    public static function csvRows(int $objectId): array
+    {
+        ['object' => $object, 'framework' => $framework, 'lines' => $lines] = self::exportData($objectId);
+        $rows = [[
+            GrundschutzObject::getTypeName(1),
+            __('Requirement', 'grcmanager'),
+            __('Title', 'grcmanager'),
+            __('Module', 'grcmanager'),
+            __('Obligation', 'grcmanager'),
+            __('Security level', 'grcmanager'),
+            __('Status', 'grcmanager'),
+            __('Justification or notes', 'grcmanager'),
+            __('Owner', 'grcmanager'),
+            __('Due date', 'grcmanager'),
+            __('Evidence', 'grcmanager'),
+            __('Catalog', 'grcmanager'),
+            __('Source', 'grcmanager'),
+            __('Licence and copyright', 'grcmanager'),
+        ]];
+        $levels = GrundschutzObject::securityLevels();
+        foreach ($lines as $line) {
+            $rows[] = [
+                (string) $object->fields['name'],
+                $line['code'],
+                $line['title'],
+                $line['module'],
+                $line['obligation']['label'] ?? '',
+                $levels[$line['is_high'] ? Properties::HIGH : Properties::NORMAL],
+                $line['status_badge']['label'],
+                $line['comment'],
+                $line['owner'],
+                (string) $line['date_due'],
+                $line['evidence'],
+                trim($framework['name'] . ' ' . $framework['version']),
+                $framework['source'],
+                $framework['copyright'],
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Rapport PDF de la vérification, en parties d'au plus PDF_PART_LINES exigences : un catalogue en compte
+     * plusieurs centaines.
+     *
+     * @return non-empty-list<string>
+     */
+    public static function reportHtml(int $objectId): array
+    {
+        ['object' => $object, 'framework' => $framework, 'lines' => $lines] = self::exportData($objectId);
+        $checks = self::rowsByObject([$objectId])[$objectId] ?? [];
+        $context = [
+            'report_title'       => sprintf(
+                __('IT-Grundschutz verification: %s', 'grcmanager'),
+                (string) $object->fields['name']
+            ),
+            'generated_at_label' => sprintf(
+                __('Generated on %s', 'grcmanager'),
+                Html::convDateTime(date('Y-m-d H:i:s'))
+            ),
+            'entity'             => Dropdown::getDropdownName(Entity::getTable(), (int) $object->fields['entities_id']),
+            'framework'          => $framework,
+            'level'              => GrundschutzObject::securityLevels()[$object->fields['security_level']] ?? '',
+            'categories'         => Properties::decode($object->fields['categories']),
+            'owner'              => GrundschutzObject::ownerName((int) $object->fields['users_id']),
+            'summary'            => Rules::summary($object->applicable(), $checks, date('Y-m-d')),
+        ];
+        $chunks = array_chunk($lines, self::PDF_PART_LINES) ?: [[]];
+        $parts = [];
+        foreach ($chunks as $index => $chunk) {
+            $parts[] = TemplateRenderer::getInstance()->render(
+                '@grcmanager/pdf/grundschutz_checks.html.twig',
+                $context + [
+                    'lines' => $chunk, 'is_first' => $index === 0, 'is_last' => $index === count($chunks) - 1,
+                ]
+            );
+        }
+
+        return $parts;
     }
 
     /** @return array{description: string, categories: list<string>} texte de l'exigence, dans la langue du catalogue */
