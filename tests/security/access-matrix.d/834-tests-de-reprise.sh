@@ -9,5 +9,5 @@ esac
 case $ROLE in
   admin)
     contains "competence : champ du responsable" 'name="users_id_owner"' oui \
-      "$(body "$P/competence.form.php?id=$(id competence_A)")" ;;
+      "$(tab 'GlpiPlugin%5CGrcmanager%5CCompetence' 'GlpiPlugin%5CGrcmanager%5CCompetence%24main' "$(id competence_A)")" ;;
 esac
