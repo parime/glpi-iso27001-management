@@ -19,7 +19,9 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         'entities_id'  => $entity,
         'is_recursive' => 0,
     ]);
-    $insertOnce(\GlpiPlugin\Grcmanager\Install\ProjectSecurityTables::QUALIFICATIONS, [
+    // Une seule qualification par projet (clé unique) : remise à ce niveau si le gestionnaire l'a modifiée,
+    // sinon la création d'une seconde ligne arrêtait setup.php.
+    $DB->updateOrInsert(\GlpiPlugin\Grcmanager\Install\ProjectSecurityTables::QUALIFICATIONS, [
         'projects_id'            => (int) $ids['project_1868_' . $suffix],
         'answers'                => (string) json_encode([
             'data_classification' => 'low', 'personal_data' => 'no', 'new_supplier' => 'no',
@@ -29,5 +31,5 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         'comment'                => 'Contexte securite projet ' . $suffix,
         'users_id_qualification' => 2,
         'date_qualification'     => date('Y-m-d H:i:s'),
-    ]);
+    ], ['projects_id' => (int) $ids['project_1868_' . $suffix]]);
 }
