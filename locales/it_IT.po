@@ -72837,11 +72837,6 @@ msgstr ""
 msgid "Your answer"
 msgstr "La vostra risposta"
 
-msgid "%d requirement updated."
-msgid_plural "%d requirements updated."
-msgstr[0] "%d requisito aggiornato."
-msgstr[1] "%d requisiti aggiornati."
-
 msgid "IEC 62443 requirement"
 msgid_plural "IEC 62443 requirements"
 msgstr[0] "Requisito IEC 62443"
@@ -90933,3 +90928,475 @@ msgid ""
 msgstr ""
 "Rischio creato dalla segnalazione. Completa responsabile, probabilità e "
 "impatto."
+
+#, php-format
+msgid "%1$d %%, %2$d assessed of %3$d"
+msgstr "%1$d %%, %2$d valutati su %3$d"
+
+#, php-format
+msgid "%1$d assessed of %2$d"
+msgstr "%1$d valutati su %2$d"
+
+#, php-format
+msgid "%1$d of %2$d assessed"
+msgstr "%1$d di %2$d valutati"
+
+#, php-format
+msgid ""
+"%1$s: %2$d requirements name no category. They concern the whole "
+"organisation and no target object carries them yet."
+msgstr ""
+"%1$s: %2$d requisiti non citano alcuna categoria. Riguardano tutta "
+"l'organizzazione e nessun oggetto li copre ancora."
+
+msgid "Add a target object"
+msgstr "Aggiungi un oggetto"
+
+#, php-format
+msgid "Add a target object: %s"
+msgstr "Aggiungi un oggetto: %s"
+
+msgid ""
+"Also tick the more general categories: a mail server is a mail application, "
+"an application and a host system. The number is that of the requirements of "
+"the category."
+msgstr ""
+"Seleziona anche le categorie più generali: un server di posta è "
+"un'applicazione di posta, un'applicazione e un sistema host. Il numero è "
+"quello dei requisiti della categoria."
+
+msgid ""
+"Applications, business processes, devices, locations or suppliers that this "
+"target object stands for. Group similar items: ten identical workstations "
+"are checked once."
+msgstr ""
+"Applicazioni, processi aziendali, apparecchiature, luoghi o fornitori "
+"rappresentati da questo oggetto. Raggruppa gli elementi simili: dieci "
+"postazioni identiche si verificano una volta sola."
+
+msgid ""
+"Applies the BSI IT-Grundschutz requirements to what you really operate: each "
+"target object stands for one or more similar applications, processes, "
+"devices or locations, and gets the requirements of its categories."
+msgstr ""
+"Applica i requisiti IT-Grundschutz del BSI a ciò che gestisci davvero: ogni "
+"oggetto rappresenta una o più applicazioni, processi, apparecchiature o "
+"luoghi simili e riceve i requisiti delle sue categorie."
+
+msgid "Apply to the ticked requirements"
+msgstr "Applica ai requisiti selezionati"
+
+msgid "BSI catalog (IT-Grundschutz)"
+msgstr "Catalogo del BSI (IT-Grundschutz)"
+
+msgid "BSI list of the categories and of their parents"
+msgstr "Elenco BSI delle categorie e delle categorie superiori"
+
+msgid "Back to the requirements"
+msgstr "Torna ai requisiti"
+
+msgid "Back to the target objects"
+msgstr "Torna agli oggetti"
+
+msgid "Categories that describe the object"
+msgstr "Categorie che descrivono l'oggetto"
+
+msgid "Categories"
+msgstr "Categorie"
+
+msgid "Check by target object"
+msgstr "Verifica per oggetto"
+
+msgid "Choose an enabled BSI catalog."
+msgstr "Scegli un catalogo del BSI attivato."
+
+msgid "Choose an item that is not in this target object yet."
+msgstr "Scegli un elemento non ancora presente in questo oggetto."
+
+msgid ""
+"Choose at least one category, or the requirements without category: no "
+"requirement would apply."
+msgstr ""
+"Scegli almeno una categoria, oppure i requisiti senza categoria: non si "
+"applicherebbe alcun requisito."
+
+msgid ""
+"Compliant counts 1, partially compliant 0.5, not assessed 0. Not applicable "
+"requirements are left out, and an optional requirement (KANN) only counts "
+"once assessed."
+msgstr ""
+"Conforme vale 1, parzialmente conforme 0,5, non valutato 0. I requisiti non "
+"applicabili sono esclusi e un requisito facoltativo (KANN) conta solo una "
+"volta valutato."
+
+msgid "Compliant or not applicable"
+msgstr "Conforme o non applicabile"
+
+msgid ""
+"Create one object for the whole organisation (requirements without "
+"category), then one for each group of similar items. On its Verification "
+"tab, give each requirement a status, an owner, a due date and the evidence. "
+"The Risk analysis tab links the gaps to the risk register."
+msgstr ""
+"Crea un oggetto per tutta l'organizzazione (requisiti senza categoria), poi "
+"uno per ogni gruppo di elementi simili. Nella scheda Verifica, assegna a "
+"ogni requisito uno stato, un responsabile, una scadenza e la prova. La "
+"scheda Analisi dei rischi collega gli scostamenti al registro dei rischi."
+
+msgid "Create the risk of this object"
+msgstr "Crea il rischio di questo oggetto"
+
+msgid "Create the target object of the whole organisation"
+msgstr "Crea l'oggetto di tutta l'organizzazione"
+
+msgid "Expected (SOLLTE)"
+msgstr "Atteso (SOLLTE)"
+
+msgid "Fill in at least one field to apply."
+msgstr "Compila almeno un campo da applicare."
+
+msgid "GLPI items"
+msgstr "Elementi di GLPI"
+
+msgid "High (erhöht)"
+msgstr "Alto (erhöht)"
+
+msgid ""
+"High security level: applying the requirements is not enough, the BSI also "
+"asks for a risk analysis of the object."
+msgstr ""
+"Livello di sicurezza alto: applicare i requisiti non basta, il BSI chiede "
+"anche un'analisi dei rischi dell'oggetto."
+
+msgid ""
+"High: the requirements of the high level are added, and the risks of the "
+"object must be looked at."
+msgstr ""
+"Alto: si aggiungono i requisiti del livello alto e vanno esaminati i rischi "
+"dell'oggetto."
+
+msgid "IT-Grundschutz target object"
+msgid_plural "IT-Grundschutz target objects"
+msgstr[0] "Oggetto IT-Grundschutz"
+msgstr[1] "Oggetti IT-Grundschutz"
+
+msgid "IT-Grundschutz: compliance of the target objects (%)"
+msgstr "IT-Grundschutz: conformità degli oggetti (%)"
+
+msgid "Linked target objects"
+msgstr "Oggetti collegati"
+
+msgid "Mandatory (MUSS)"
+msgstr "Obbligatorio (MUSS)"
+
+#, php-format
+msgid "Mandatory not met: %d"
+msgstr "Obbligatori non soddisfatti: %d"
+
+msgid "Mandatory requirements not met"
+msgstr "Requisiti obbligatori non soddisfatti"
+
+msgid ""
+"No gap found so far. Only the requirements already assessed on the "
+"Verification tab are counted."
+msgstr ""
+"Nessuno scostamento per ora. Si contano solo i requisiti già valutati nella "
+"scheda Verifica."
+
+msgid "No item to show."
+msgstr "Nessun elemento da mostrare."
+
+msgid "No requirement applies to this object: check its categories."
+msgstr ""
+"Nessun requisito si applica a questo oggetto: controlla le sue categorie."
+
+msgid "No requirement applies"
+msgstr "Nessun requisito applicabile"
+
+msgid "No requirement matches this filter."
+msgstr "Nessun requisito corrisponde a questo filtro."
+
+msgid "No risk that you can see is linked to this object."
+msgstr "Nessun rischio visibile per te è collegato a questo oggetto."
+
+msgid ""
+"No target object yet. Start with your most important application or server, "
+"then group similar items."
+msgstr ""
+"Ancora nessun oggetto. Inizia dall'applicazione o dal server più importante, "
+"poi raggruppa gli elementi simili."
+
+msgid "Normal (normal-SdT)"
+msgstr "Normale (normal-SdT)"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid ""
+"One item, or a group of similar items, e.g. \"Payroll application\" or "
+"\"Office workstations\"."
+msgstr ""
+"Un elemento, o un gruppo di elementi simili, ad es. «Applicazione paghe» o "
+"«Postazioni d'ufficio»."
+
+msgid "Only some modules (optional)"
+msgstr "Solo alcuni moduli (facoltativo)"
+
+msgid "Only the fields you fill in are changed."
+msgstr "Vengono modificati solo i campi compilati."
+
+#, php-format
+msgid "Open the check of %s"
+msgstr "Apri la verifica di %s"
+
+msgid "Open the check"
+msgstr "Apri la verifica"
+
+msgid "Optional (KANN)"
+msgstr "Facoltativo (KANN)"
+
+msgid "Pages of requirements"
+msgstr "Pagine dei requisiti"
+
+msgid ""
+"Required for \"Not applicable\". Also explain why an expected requirement "
+"(SOLLTE) is not met."
+msgstr ""
+"Obbligatorio per «Non applicabile». Spiega anche perché un requisito atteso "
+"(SOLLTE) non è soddisfatto."
+
+msgid "Requirements not met"
+msgstr "Requisiti non soddisfatti"
+
+msgid "Requirements to apply"
+msgstr "Requisiti da applicare"
+
+msgid ""
+"Requirements without category: the object stands for the whole organisation"
+msgstr ""
+"Requisiti senza categoria: l'oggetto rappresenta tutta l'organizzazione"
+
+#, php-format
+msgid "Risk analysis: %s (IT-Grundschutz)"
+msgstr "Analisi dei rischi: %s (IT-Grundschutz)"
+
+msgid "Security level"
+msgstr "Livello di sicurezza"
+
+msgid "Some items are not shown: you do not have the right to see them."
+msgstr "Alcuni elementi non sono mostrati: non hai il diritto di vederli."
+
+msgid "Source and licence:"
+msgstr "Fonte e licenza:"
+
+msgid "Target object with the high security level."
+msgstr "Oggetto con livello di sicurezza alto."
+
+msgid ""
+"Target objects are checked against this framework: delete them first, or "
+"only disable the framework."
+msgstr ""
+"Alcuni oggetti sono verificati con questo framework: eliminali prima, oppure "
+"disattiva soltanto il framework."
+
+msgid "Target objects"
+msgstr "Oggetti"
+
+msgid ""
+"The German BSI method: apply the requirements of the catalog to your "
+"applications, processes, devices and locations, then check them object by "
+"object."
+msgstr ""
+"Il metodo del BSI tedesco: applica i requisiti del catalogo alle tue "
+"applicazioni, processi, apparecchiature e luoghi, poi verificali oggetto per "
+"oggetto."
+
+msgid "The due date is not valid."
+msgstr "La scadenza non è valida."
+
+msgid ""
+"The new risk lists the gaps; its likelihood and impact remain to be "
+"assessed. To link a risk that already exists, open it and choose this target "
+"object in its form."
+msgstr ""
+"Il nuovo rischio elenca gli scostamenti; probabilità e impatto restano da "
+"valutare. Per collegare un rischio esistente, aprilo e scegli questo oggetto "
+"nella sua scheda."
+
+msgid ""
+"The obligation, the security level and the target object categories are "
+"kept. Once the framework is enabled, GRC & Compliance > Regulations > IT-"
+"Grundschutz lets you check each requirement on your applications, processes, "
+"devices and locations."
+msgstr ""
+"L'obbligo, il livello di sicurezza e le categorie di oggetti sono "
+"conservati. Una volta attivato il framework, GRC e conformità > Normative > "
+"IT-Grundschutz permette di verificare ogni requisito su applicazioni, "
+"processi, apparecchiature e luoghi."
+
+msgid ""
+"The risk also appears in the Risk analysis tab of each linked target object."
+msgstr ""
+"Il rischio appare anche nella scheda Analisi dei rischi di ogni oggetto "
+"collegato."
+
+#, php-format
+msgid "Tick %s"
+msgstr "Seleziona %s"
+
+msgid "Tick at least one requirement."
+msgstr "Seleziona almeno un requisito."
+
+msgid "Tick every requirement of this page"
+msgstr "Seleziona tutti i requisiti di questa pagina"
+
+msgid "To assess"
+msgstr "Da valutare"
+
+msgid "To handle"
+msgstr "Da trattare"
+
+#, php-format
+msgid "Use the catalog \"%s\" instead"
+msgstr "Usa invece il catalogo «%s»"
+
+msgid ""
+"Without a choice, every module of the catalog applies. Tick modules only to "
+"share the work between several target objects."
+msgstr ""
+"Senza scelta si applicano tutti i moduli del catalogo. Seleziona dei moduli "
+"solo per ripartire il lavoro tra più oggetti."
+
+msgid "licence text"
+msgstr "testo della licenza"
+
+#, php-format
+msgid "%d requirement applies to this object"
+msgid_plural "%d requirements apply to this object"
+msgstr[0] "%d requisito si applica a questo oggetto"
+msgstr[1] "%d requisiti si applicano a questo oggetto"
+
+#, php-format
+msgid "And %d other gap."
+msgid_plural "And %d other gaps."
+msgstr[0] "E %d altro scostamento."
+msgstr[1] "E altri %d scostamenti."
+
+msgid "Enter the passwords, keys and tokens again: they are never kept."
+msgstr ""
+"Inserire di nuovo password, chiavi e token: non vengono mai conservati."
+
+msgid "Anonymize this account? This cannot be undone."
+msgstr "Rendere anonimo questo account? L'operazione è definitiva."
+
+msgid "Automatic reading"
+msgstr "Lettura automatica"
+
+msgid "Correct the settings, then test the connection."
+msgstr "Correggere le impostazioni, poi provare la connessione."
+
+msgid "Delete the import and its archived report?"
+msgstr "Eliminare l'importazione e il suo rapporto archiviato?"
+
+msgid ""
+"Delete the readings? Everything already read is deleted, history included. "
+"The connection settings are kept."
+msgstr ""
+"Eliminare le letture? Tutto ciò che è già stato letto viene eliminato, "
+"cronologia compresa. Le impostazioni di connessione restano."
+
+msgid "Delete this SBOM? Its components and licences are deleted with it."
+msgstr ""
+"Eliminare questo SBOM? I suoi componenti e le sue licenze vengono eliminati "
+"con esso."
+
+msgid "Delete this copy? It cannot be recovered."
+msgstr "Eliminare questa copia? Non potrà essere recuperata."
+
+msgid ""
+"Delete this import? Its data leaves this page until a file is imported again."
+msgstr ""
+"Eliminare questa importazione? I suoi dati spariscono da questa pagina fino "
+"alla prossima importazione di un file."
+
+msgid "Delete this item? It cannot be recovered."
+msgstr "Eliminare questo elemento? Non potrà essere recuperato."
+
+msgid "Delete this report and its messages permanently?"
+msgstr "Eliminare definitivamente questa segnalazione e i suoi messaggi?"
+
+msgid "Delete this resource and all its measures?"
+msgstr "Eliminare questa risorsa e tutte le sue misurazioni?"
+
+msgid "Detach the waiver? The waiver itself is kept."
+msgstr "Scollegare la deroga? La deroga stessa resta."
+
+msgid "Failure"
+msgstr "Errore"
+
+msgid "French column names are accepted too, with or without accents."
+msgstr ""
+"Sono accettati anche i nomi di colonna in francese, con o senza accenti."
+
+msgid "Last read failed: the data shown may be out of date."
+msgstr ""
+"Ultima lettura non riuscita: i dati mostrati possono non essere aggiornati."
+
+msgid ""
+"Last read of each connector set up. The name leads to its settings, further "
+"down in this tab."
+msgstr ""
+"Ultima lettura di ogni connettore configurato. Il nome porta alle sue "
+"impostazioni, più in basso in questa scheda."
+
+msgid ""
+"No connector is set up yet. Choose a tool below, enter its address and its "
+"key, save, then test the connection."
+msgstr ""
+"Nessun connettore è ancora configurato. Scegliere uno strumento più in "
+"basso, inserire indirizzo e chiave, salvare, poi provare la connessione."
+
+msgid "On click only"
+msgstr "Solo su clic"
+
+msgid "Remove the validity date? The document itself is kept."
+msgstr "Rimuovere la data di validità? Il documento stesso resta."
+
+msgid "Remove this exception? The rule of the schedule applies again."
+msgstr ""
+"Rimuovere questa eccezione? Torna ad applicarsi la regola del calendario."
+
+msgid "Remove this file from your answer?"
+msgstr "Rimuovere questo file dalla risposta?"
+
+msgid "Remove this item from the page?"
+msgstr "Rimuovere questo elemento dalla pagina?"
+
+msgid "Remove this line?"
+msgstr "Rimuovere questa riga?"
+
+msgid "Remove this link? The nonconformity itself is kept."
+msgstr "Rimuovere questo collegamento? La non conformità stessa resta."
+
+msgid "Remove this person from the team?"
+msgstr "Rimuovere questa persona dal gruppo?"
+
+msgid "Restore the default values? Your own values are lost."
+msgstr "Ripristinare i valori predefiniti? I propri valori vanno persi."
+
+msgid "Status of the connectors"
+msgstr "Stato dei connettori"
+
+msgid "Test the connection, then start a first read from the page \"%s\"."
+msgstr ""
+"Provare la connessione, poi avviare una prima lettura dalla pagina «%s»."
+
+msgid "The applicability and implementation_status headers are accepted too."
+msgstr ""
+"Sono accettate anche le intestazioni applicability e implementation_status."
+
+#, php-format
+msgid "%d requirement updated."
+msgid_plural "%d requirements updated."
+msgstr[0] "%d requisito aggiornato."
+msgstr[1] "%d requisiti aggiornati."
