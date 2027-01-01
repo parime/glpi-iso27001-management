@@ -21,7 +21,6 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
 use CommonGLPI;
-use CommonITILObject;
 use CronTask;
 use Dropdown;
 use GlpiPlugin\Grcmanager\Install\SupplierSecNumCloudTables;
@@ -259,10 +258,11 @@ class SupplierSecNumCloud extends CommonGLPI
 
     public static function cronSecnumcloudexpiry(CronTask $task): int
     {
-        $count = self::openAlertTickets(date('Y-m-d'));
+        $quota = new TaskQuota();
+        $count = self::openAlertTickets(date('Y-m-d'), $quota);
         $task->addVolume($count);
 
-        return $count > 0 ? 1 : 0;
+        return $quota->finish($task, $count);
     }
 
     /**
@@ -271,7 +271,7 @@ class SupplierSecNumCloud extends CommonGLPI
      *
      * @return int nombre de tickets ouverts
      */
-    public static function openAlertTickets(string $today): int
+    public static function openAlertTickets(string $today, ?TaskQuota $quota = null): int
     {
         global $DB;
 
@@ -279,20 +279,23 @@ class SupplierSecNumCloud extends CommonGLPI
             return 0;
         }
         $count = 0;
-        $rows = $DB->request([
+        $quota ??= new TaskQuota();
+        // Issue #2042 : tickets et fournisseurs lus ensemble, qualifications finies le plus tôt d'abord.
+        $rows = iterator_to_array($DB->request([
             'FROM'  => SupplierSecNumCloudTables::QUALIFICATIONS,
             'WHERE' => [
                 'is_qualified'      => 1,
                 'NOT'               => ['qualification_end' => null],
                 'qualification_end' => ['<=', Rules::alertLimit($today)],
             ],
-        ]);
+            'ORDER' => ['qualification_end', 'id'],
+        ]), false);
+        $open = TaskQuota::openTicketIds(array_column($rows, 'alert_tickets_id'));
+        $rows = array_filter($rows, static fn (array $row): bool => !isset($open[(int) $row['alert_tickets_id']]));
+        $suppliers = (new LinkedItems())->load(Supplier::class, array_column($rows, 'suppliers_id'));
         foreach ($rows as $row) {
-            if (self::ticketOpen((int) $row['alert_tickets_id'])) {
-                continue;
-            }
-            $supplier = new Supplier();
-            if (!$supplier->getFromDB((int) $row['suppliers_id'])) {
+            $supplier = $suppliers->get(Supplier::class, (int) $row['suppliers_id']);
+            if ($supplier === null || !$quota->take()) {
                 continue;
             }
             $name = Dropdown::getDropdownName(Supplier::getTable(), (int) $row['suppliers_id']);
@@ -353,16 +356,5 @@ class SupplierSecNumCloud extends CommonGLPI
             return;
         }
         $DB->delete(SupplierSecNumCloudTables::QUALIFICATIONS, ['suppliers_id' => (int) $item->getID()]);
-    }
-
-    private static function ticketOpen(int $ticketId): bool
-    {
-        $ticket = new Ticket();
-
-        return $ticketId > 0 && $ticket->getFromDB($ticketId) && !in_array(
-            (int) $ticket->fields['status'],
-            [CommonITILObject::SOLVED, CommonITILObject::CLOSED],
-            true
-        );
     }
 }

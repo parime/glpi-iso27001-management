@@ -1426,7 +1426,8 @@ class Accreditation extends AccreditationBase
 
     public static function cronAccreditationreminder(CronTask $task): int
     {
-        $result = self::openReminderTickets(date('Y-m-d'));
+        $quota = new TaskQuota();
+        $result = self::openReminderTickets(date('Y-m-d'), $quota);
         $task->addVolume($result['opened']);
         $task->log(sprintf(
             __('%1$d accreditation(s) to renew, %2$d ticket(s) opened.', 'grcmanager'),
@@ -1434,7 +1435,7 @@ class Accreditation extends AccreditationBase
             $result['opened']
         ));
 
-        return $result['due'] > 0 ? 1 : 0;
+        return $quota->finish($task, $result['due']);
     }
 
     /**
@@ -1445,7 +1446,7 @@ class Accreditation extends AccreditationBase
      *
      * @return array{due: int, opened: int}
      */
-    public static function openReminderTickets(string $today): array
+    public static function openReminderTickets(string $today, ?TaskQuota $quota = null): array
     {
         global $DB;
 
@@ -1461,7 +1462,10 @@ class Accreditation extends AccreditationBase
                 'status' => [Rules::STATUS_ACCREDITED, Rules::STATUS_PROVISIONAL],
                 'NOT'    => ['expiry_date' => null],
             ],
+            // Issue #2042 : les échéances les plus proches, ou dépassées depuis le plus longtemps, d'abord.
+            'ORDER' => ['expiry_date', 'id'],
         ]);
+        $quota ??= new TaskQuota();
         foreach ($rows as $row) {
             $ticketsId = (int) ($row['reminder_tickets_id'] ?? 0);
             $state = Rules::state((string) $row['status'], (string) $row['expiry_date'], $today, $days);
@@ -1472,7 +1476,10 @@ class Accreditation extends AccreditationBase
             // Un ticket par dossier : un ticket déjà ouvert (même résolu depuis) n'est pas recréé ;
             // le renouvellement est un nouveau dossier, qui aura son propre rappel.
             $status = (string) $row['status'];
-            if (!Rules::reminderDue($status, (string) $row['expiry_date'], $ticketsId > 0, $today, $days)) {
+            if (
+                !Rules::reminderDue($status, (string) $row['expiry_date'], $ticketsId > 0, $today, $days)
+                || !$quota->take()
+            ) {
                 continue;
             }
             $name = (string) $row['name'];

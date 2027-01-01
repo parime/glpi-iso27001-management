@@ -1048,22 +1048,29 @@ class AccessReview extends AccessReviewBase
         global $DB;
 
         $count = 0;
-        $campaigns = $DB->request([
+        $campaigns = iterator_to_array($DB->request([
             'FROM'  => self::getTable(),
             'WHERE' => ['status' => AccessReviewLogic::STATUS_OPEN, 'due_date' => ['<', $today]],
-        ]);
+        ]), false);
+        // Issue #2042 : personnes en attente de toutes les campagnes, en une requête.
+        $pending = [];
+        foreach ($campaigns === [] ? [] : $DB->request([
+            'SELECT'  => [
+                'plugin_grcmanager_accessreviews_id', 'reviewers_id', 'MAX' => 'date_reminder AS last_reminder',
+            ],
+            'FROM'    => self::LINES_TABLE,
+            'WHERE'   => [
+                'plugin_grcmanager_accessreviews_id' => array_column($campaigns, 'id'),
+                'decision'                           => AccessReviewLogic::DECISION_PENDING,
+            ],
+            'GROUPBY' => ['plugin_grcmanager_accessreviews_id', 'reviewers_id'],
+            'ORDER'   => 'reviewers_id',
+        ]) as $line) {
+            $pending[(int) $line['plugin_grcmanager_accessreviews_id']][] = $line;
+        }
         foreach ($campaigns as $row) {
             $late = [];
-            $pending = $DB->request([
-                'SELECT' => ['reviewers_id', 'MAX' => 'date_reminder AS last_reminder'],
-                'FROM'   => self::LINES_TABLE,
-                'WHERE'  => [
-                    'plugin_grcmanager_accessreviews_id' => (int) $row['id'],
-                    'decision'                           => AccessReviewLogic::DECISION_PENDING,
-                ],
-                'GROUPBY' => 'reviewers_id',
-            ]);
-            foreach ($pending as $reviewer) {
+            foreach ($pending[(int) $row['id']] ?? [] as $reviewer) {
                 if (AccessReviewLogic::isReminderDue((string) $row['due_date'], $reviewer['last_reminder'], $today)) {
                     $late[] = (int) $reviewer['reviewers_id'];
                 }
@@ -1071,8 +1078,7 @@ class AccessReview extends AccessReviewBase
             if ($late === []) {
                 continue;
             }
-            $campaign = new self();
-            $campaign->getFromDB((int) $row['id']);
+            $campaign = LinkedItems::fromRow(self::class, $row);
             NotificationEvent::raiseEvent(self::REMINDER_EVENT, $campaign, [
                 'entities_id' => (int) $row['entities_id'],
                 'reviewers'   => $late,

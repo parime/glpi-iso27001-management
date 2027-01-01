@@ -922,10 +922,8 @@ class ComplianceEvent extends ComplianceEventBase
             if (!ComplianceCalendarRules::reminderDue('planned', $dateBegin, (int) $row['users_id'], null, $today)) {
                 continue;
             }
-            $event = new self();
-            if (!$event->getFromDB((int) $row['id'])) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier.
+            $event = LinkedItems::fromRow(self::class, $row);
             NotificationEvent::raiseEvent(self::REMINDER_EVENT, $event);
             $DB->update(self::getTable(), ['date_notified' => date('Y-m-d H:i:s')], ['id' => $event->getID()]);
             $notified++;

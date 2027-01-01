@@ -69,10 +69,8 @@ final class PolicyReviewReminderService
 
             $due++;
 
-            $item = new \GlpiPlugin\Grcmanager\Policy();
-            if (!$item->getFromDB((int) $row['id'])) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier par find().
+            $item = \GlpiPlugin\Grcmanager\LinkedItems::fromRow(\GlpiPlugin\Grcmanager\Policy::class, $row);
 
             if (NotificationEvent::raiseEvent(self::EVENT, $item)) {
                 $notified++;

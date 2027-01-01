@@ -75,12 +75,18 @@ class SecurityWatch extends CommonGLPI
      */
     public static function noticesFor(array $keywords, int $days): array
     {
-        if ($keywords === []) {
-            return [];
-        }
+        return $keywords === [] ? [] : self::mentioning(self::recentNotices($days), $keywords);
+    }
 
-        return array_values(array_filter(
-            self::recentNotices($days),
+    /**
+     * @param list<array<string, mixed>> $notices
+     * @param list<string> $keywords
+     * @return list<array<string, mixed>>
+     */
+    private static function mentioning(array $notices, array $keywords): array
+    {
+        return $keywords === [] ? [] : array_values(array_filter(
+            $notices,
             static fn (array $notice): bool => CertFrRules::mentionsAny(
                 $notice['title'] . ' ' . $notice['summary'],
                 $keywords
@@ -184,27 +190,32 @@ class SecurityWatch extends CommonGLPI
     {
         global $DB;
 
-        if (self::recentNotices(self::RECENT_DAYS) === []) {
+        $recent = self::recentNotices(self::RECENT_DAYS);
+        if ($recent === []) {
             return 0;
         }
         $sent = 0;
-        $risk = new SupplierRisk();
-        foreach ($risk->find(['users_id' => ['>', 0]]) as $row) {
-            $risk->getFromDB((int) $row['id']);
-            $notices = self::noticesFor(self::keywordsFor($risk), self::RECENT_DAYS);
+        // Issue #2042 : fournisseurs et avis déjà signalés lus ensemble, avis comparés une fois par fournisseur.
+        $risks = (new SupplierRisk())->find(['users_id' => ['>', 0]]);
+        $suppliers = (new LinkedItems())->load(Supplier::class, array_column($risks, 'suppliers_id'));
+        $notified = LinkedItems::rowsBy(self::NOTIFIED_TABLE, 'plugin_grcmanager_supplierrisks_id', array_keys($risks));
+        $bySupplier = [];
+        foreach ($risks as $row) {
+            $supplierId = (int) $row['suppliers_id'];
+            $supplier = $suppliers->get(Supplier::class, $supplierId);
+            $notices = $bySupplier[$supplierId] ??= $supplier === null
+                ? [] : self::mentioning($recent, CertFrRules::supplierKeywords((string) $supplier->fields['name']));
             if ($notices === []) {
                 continue;
             }
-            $known = [];
-            foreach (
-                $DB->request([
-                    'SELECT' => ['plugin_grcmanager_certfrnotices_id'],
-                    'FROM'   => self::NOTIFIED_TABLE,
-                    'WHERE'  => ['plugin_grcmanager_supplierrisks_id' => $risk->getID()],
-                ]) as $link
-            ) {
-                $known[(int) $link['plugin_grcmanager_certfrnotices_id']] = true;
-            }
+            $risk = LinkedItems::fromRow(SupplierRisk::class, $row);
+            $known = array_fill_keys(
+                array_map('intval', array_column(
+                    $notified[(int) $row['id']] ?? [],
+                    'plugin_grcmanager_certfrnotices_id'
+                )),
+                true
+            );
             $new = array_values(array_filter(
                 $notices,
                 static fn (array $notice): bool => !isset($known[(int) $notice['id']])

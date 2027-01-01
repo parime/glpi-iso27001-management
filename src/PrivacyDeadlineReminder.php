@@ -123,9 +123,12 @@ class PrivacyDeadlineReminder extends CommonGLPI
             }
             // Écriture directe : un rappel n'est pas une modification de la fiche (ni historique, ni date).
             $DB->update($itemtype::getTable(), ['reminder_key' => $key], ['id' => (int) $row['id']]);
-            $item = new $itemtype();
-            if ($key !== '' && $item->getFromDB((int) $row['id'])) {
-                NotificationEvent::raiseEvent($event, $item);
+            if ($key !== '') {
+                // Issue #2042 : ligne déjà lue en entier.
+                NotificationEvent::raiseEvent(
+                    $event,
+                    LinkedItems::fromRow($itemtype, ['reminder_key' => $key] + $row)
+                );
                 $sent++;
             }
         }

@@ -737,17 +737,24 @@ class CalibrationPlan extends CalibrationPlanBase
         }
         $today = self::today();
         $sent = 0;
-        foreach (
-            $DB->request([
-                'SELECT' => ['id'],
-                'FROM'   => self::getTable(),
-                'WHERE'  => ['NOT' => ['next_due_date' => null]],
-            ]) as $row
-        ) {
-            $plan = new self();
-            if (!$plan->getFromDB((int) $row['id']) || $plan->asset() === null) {
+        $rows = iterator_to_array($DB->request([
+            'FROM'  => self::getTable(),
+            'WHERE' => ['NOT' => ['next_due_date' => null]],
+        ]), false);
+        // Issue #2042 : équipements lus ensemble, par type.
+        $assets = [];
+        foreach (self::ITEMTYPES as $itemtype) {
+            $ids = array_column(
+                array_filter($rows, static fn (array $row): bool => $row['itemtype'] === $itemtype),
+                'items_id'
+            );
+            $assets[$itemtype] = LinkedItems::rowsBy($itemtype::getTable(), 'id', $ids);
+        }
+        foreach ($rows as $row) {
+            if (!isset($assets[(string) $row['itemtype']][(int) $row['items_id']])) {
                 continue;
             }
+            $plan = LinkedItems::fromRow(self::class, $row);
             $status = $plan->currentStatus();
             $lastDate = $plan->fields['date_last_alert'];
             $alert = Rules::shouldAlert(
