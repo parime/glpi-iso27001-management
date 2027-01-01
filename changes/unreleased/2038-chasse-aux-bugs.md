@@ -12,6 +12,9 @@
   perdue.
 - **Page « Satisfaction des clients »** : elle ne finit plus en erreur pour une personne rattachée à une entité
   fille. Les cartes ouvrent la liste de la période affichée.
+- **Actions énergie** : trier ou filtrer la liste par lieu n'affiche plus une page d'erreur (une action n'a pas de
+  lieu).
+- **Produit canonique** : un nom trop long saisi deux fois est signalé comme doublon, sans page d'erreur.
 - **Liens vers une page refusée** : un ticket, un incident, un document, une mesure ou un réglage n'est plus proposé
   en lien à une personne qui n'a pas le droit de l'ouvrir ; son numéro reste affiché.
 - **Boutons sans réponse** : les enregistrements qui rechargeaient la page sans rien dire confirment maintenant
@@ -25,4 +28,5 @@
 ### Changed
 
 - Un contrôle de la CI suit les liens proposés à un compte limité et remplit chaque formulaire d'ajout avec des
-  textes trop longs, des nombres énormes et des dates impossibles (`tests/security/everyday-use.py`).
+  textes trop longs, des nombres énormes et des dates impossibles, puis deux fois la même saisie
+  (`tests/security/everyday-use.py`). Un test d'intégration affiche et trie chaque colonne de chaque liste.

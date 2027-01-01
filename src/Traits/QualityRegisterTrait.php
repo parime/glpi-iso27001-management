@@ -247,6 +247,8 @@ trait QualityRegisterTrait
      */
     private static function followUpOptions(int $firstId, string $ownerLabel): array
     {
+        global $DB;
+
         $links = [
             ['glpi_users', 'name', 'users_id_owner', $ownerLabel, 'dropdown'],
             ['glpi_locations', 'completename', 'locations_id', Location::getTypeName(1), 'dropdown'],
@@ -254,6 +256,10 @@ trait QualityRegisterTrait
         ];
         $tab = [];
         foreach ($links as $i => [$table, $field, $linkfield, $name, $datatype]) {
+            // Une action n'a pas de lieu : proposer ce critère donnait une page d'erreur.
+            if (!$DB->fieldExists(static::getTable(), $linkfield)) {
+                continue;
+            }
             $tab[] = [
                 'id' => $firstId + $i, 'table' => $table, 'field' => $field, 'linkfield' => $linkfield,
                 'name' => $name, 'datatype' => $datatype, 'massiveaction' => false,
