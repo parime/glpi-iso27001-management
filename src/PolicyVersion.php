@@ -1056,6 +1056,7 @@ class PolicyVersion extends PolicyVersionBase
         $statuses = self::getStatuses();
         $answers = self::getAnswerLabels();
         $history = [];
+        $documents = (new DocumentState())->load(array_column($rows, 'documents_id'));
         foreach ($rows as $row) {
             $approvers = [];
             foreach (self::getApprovers((int) $row['id']) as $approver) {
@@ -1079,9 +1080,10 @@ class PolicyVersion extends PolicyVersionBase
                 'rule'         => self::ruleLabel((int) $row['quorum']),
                 'fingerprint'  => (string) $row['fingerprint'],
                 'pdf_sha256'   => (string) $row['pdf_sha256'],
-                'pdf_url'      => (int) $row['documents_id'] > 0
-                    ? self::getPageURL() . '?pdf=' . (int) $row['id']
-                    : null,
+                'pdf'          => $documents->frozen(
+                    (int) $row['documents_id'],
+                    self::getPageURL() . '?pdf=' . (int) $row['id']
+                ),
                 'approvers'    => $approvers,
             ];
         }

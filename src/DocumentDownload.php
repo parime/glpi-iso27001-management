@@ -140,8 +140,7 @@ class DocumentDownload extends CommonGLPI
         if ($usersId <= 0) {
             return;
         }
-        $settings = self::settings();
-        if (!$settings['enabled'] || in_array($usersId, $settings['excluded'], true)) {
+        if (!self::isLogged($usersId)) {
             return;
         }
         self::$pending[$documentsId] = true;
@@ -155,6 +154,22 @@ class DocumentDownload extends CommonGLPI
                 }
             }
         });
+    }
+
+    /** Issue #2056 : lien web ouvert par le plugin, noté comme le téléchargement d'un fichier. */
+    public static function recordOpening(int $documentsId): bool
+    {
+        $usersId = (int) Session::getLoginUserID();
+
+        return $usersId > 0 && self::isLogged($usersId)
+            && self::log($documentsId, $usersId, (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+    }
+
+    private static function isLogged(int $usersId): bool
+    {
+        $settings = self::settings();
+
+        return $settings['enabled'] && !in_array($usersId, $settings['excluded'], true);
     }
 
     /** Supprime les lignes d'un utilisateur purgé de GLPI ; renvoie le nombre de lignes supprimées. */

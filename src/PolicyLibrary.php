@@ -20,7 +20,6 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
-use Document;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\Services\Policy\AcknowledgementRules;
@@ -378,29 +377,6 @@ class PolicyLibrary extends CommonGLPI
     }
 
     /**
-     * Documents de la politique remis au lecteur (PolicyAcknowledgement::getPolicyDocuments()), dont
-     * le fichier existe : jamais un lien qui mènerait à une page introuvable.
-     *
-     * @return list<array{id: int, name: string, url: string}>
-     */
-    private static function availableDocuments(int $policyId): array
-    {
-        $available = [];
-        foreach (PolicyAcknowledgement::getPolicyDocuments($policyId) as $document) {
-            $item = new Document();
-            if (
-                $item->getFromDB($document['id'])
-                && (string) $item->fields['filepath'] !== ''
-                && is_file(GLPI_DOC_DIR . '/' . $item->fields['filepath'])
-            ) {
-                $available[] = $document;
-            }
-        }
-
-        return $available;
-    }
-
-    /**
      * Bibliothèque de la personne, filtrée par la recherche (vide : toute la bibliothèque) puis par
      * type (vide : tous les types). Le public est appliqué d'abord (getEntries()) : résultats,
      * compteurs par type, extraits et suggestions ne portent que sur ce qui est destiné à la personne.
@@ -508,11 +484,20 @@ class PolicyLibrary extends CommonGLPI
         bool $withHeadings,
         bool $opened = false
     ): array {
+        // Documents remis au lecteur, lus ensemble ; seulement là où ils sont montrés (isInline()).
+        $documents = PolicyAcknowledgement::documentsOfPolicies(array_values(array_map(
+            static fn (array $entry): int => (int) $entry['policies_id'],
+            array_filter($results, static fn (array $entry): bool => self::isInline($entry, $opened))
+        )));
+        $help = PolicyAcknowledgement::missingDocumentHelp(PolicyAcknowledgement::withMissingDocument($documents));
         $groups = [];
         foreach (PolicyCatalogRules::groupEntries($results, $configured) as $key => $entries) {
             $rows = [];
             foreach ($entries as $entry) {
-                $rows[] = self::renderRow($entry, $query, $opened);
+                $rows[] = self::renderRow($entry, $query, $opened) + [
+                    'documents'    => $documents[(int) $entry['policies_id']] ?? [],
+                    'missing_help' => $help[(int) $entry['policies_id']] ?? '',
+                ];
             }
             $groups[] = [
                 'key'     => (string) $key,
@@ -526,14 +511,23 @@ class PolicyLibrary extends CommonGLPI
     }
 
     /**
+     * Politique au journal de consultation : le texte et les documents ne s'ouvrent que par sa page de
+     * lecture, qui note l'ouverture. Aucun extrait n'est montré dans la liste.
+     *
+     * @param array<string, mixed> $entry
+     */
+    private static function isInline(array $entry, bool $opened): bool
+    {
+        return $opened || !$entry['logged'];
+    }
+
+    /**
      * @param array<string, mixed> $entry
      * @return array<string, mixed>
      */
     private static function renderRow(array $entry, string $query, bool $opened): array
     {
-        // Politique au journal de consultation : le texte et les documents ne s'ouvrent que par sa
-        // page de lecture, qui note l'ouverture. Aucun extrait n'est montré dans la liste.
-        $inline = $opened || !$entry['logged'];
+        $inline = self::isInline($entry, $opened);
         $inText = $query !== '' && PolicyLibraryRules::textMatches((string) $entry['text'], $query);
 
         return [
@@ -559,7 +553,6 @@ class PolicyLibrary extends CommonGLPI
             'acknowledged_text'  => $entry['acknowledged'] !== '' ? Html::convDateTime($entry['acknowledged']) : '',
             'due_text'           => $entry['due_date'] !== '' ? Html::convDate($entry['due_date']) : '',
             'approval_text'      => $entry['approval_date'] !== '' ? Html::convDate($entry['approval_date']) : '',
-            'documents'          => $inline ? self::availableDocuments((int) $entry['policies_id']) : [],
             'history_text'       => array_map(static fn (array $h): array => $h + [
                 'acknowledged_text' => Html::convDateTime($h['acknowledged']),
             ], $entry['history']),

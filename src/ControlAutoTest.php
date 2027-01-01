@@ -1009,7 +1009,9 @@ class ControlAutoTest extends CommonDBTM
         $canNc = $canEdit && Nonconformity::canCreate();
         $canViewNc = Nonconformity::canView();
         $tests = [];
-        foreach (self::forControl($controlsId) as $row) {
+        $rows = self::forControl($controlsId);
+        $documents = (new DocumentState())->load(array_column($rows, 'documents_id_evidence'));
+        foreach ($rows as $row) {
             $test = new self();
             $test->getFromResultSet($row);
             $kriId = (int) $row['plugin_grcmanager_riskindicators_id'];
@@ -1061,9 +1063,7 @@ class ControlAutoTest extends CommonDBTM
                 'ticket_url'    => $ticket !== null ? Ticket::getFormURLWithID($ticket->getID()) : '',
                 'nc_url'        => $ncReadable ? Nonconformity::getFormURLWithID($ncId) : '',
                 // Issue #2012 : historique archivé en preuve, test d'efficacité proposé.
-                'evidence_url'  => $documentsId > 0
-                    ? $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . $documentsId
-                    : '',
+                'evidence'      => $documents->download($documentsId),
                 'proposal'      => $canEdit ? $test->effectivenessProposal() : null,
                 'has_nc'        => $ncId > 0,
                 'can_edit_rule' => $canEdit && $kriVisible,

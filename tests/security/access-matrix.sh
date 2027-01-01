@@ -1312,7 +1312,7 @@ READ_POLICY=200; [ "$ROLE" = none ] && READ_POLICY=403
 mine_tab=$(tab Preference 'GlpiPlugin%5CGrcmanager%5CPolicyAcknowledgement$1' 2)
 contains "onglet Politiques a lire : politique du public" "Politique lecture securite" $IS_ADMIN "$mine_tab"
 contains "front/myspace.php : politique a lire" "Politique lecture securite" $IS_ADMIN "$(curl -s -c "$JAR" -b "$JAR" "$P/myspace.php")"
-expect "front/policyacknowledgement.send.php : document de la politique" "$([ "$ROLE" = admin ] && echo 404 || echo 403)" \
+expect "front/policyacknowledgement.send.php : document de la politique" "$([ "$ROLE" = admin ] && echo 200 || echo 403)" \
   "$(code "$P/policyacknowledgement.send.php?policies_id=$(id policy_ack)&documents_id=$(id document_A)")"
 expect "front/policyacknowledgement.send.php : document d'une autre politique" 403 \
   "$(code "$P/policyacknowledgement.send.php?policies_id=$(id policy_ack)&documents_id=$(id audit_document)")"

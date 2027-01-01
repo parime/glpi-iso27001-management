@@ -33,8 +33,8 @@
          <p>{{ __('Requested by %1$s on %2$s.', 'grcmanager')|format(version.requested_by, version.requested_at) }}
             {{ __('Rule: %s.', 'grcmanager')|format(version.rule) }}</p>
          {% if version.comment %}<p class="fst-italic">« {{ version.comment }} »</p>{% endif %}
-         {% if version.pdf_url %}
-            <p><a href="{{ version.pdf_url }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Read the frozen version (PDF)', 'grcmanager') }}</a>
+         {% if version.pdf %}
+            <p>{{ include('@grcmanager/_document_link.html.twig', {'doc': version.pdf, 'label': __('Read the frozen version (PDF)', 'grcmanager'), 'icon': 'ti-file-type-pdf', 'class': 'btn btn-outline-secondary btn-sm', 'new_tab': true}, with_context = false) }}
                <span class="text-muted small ms-2" title="{{ version.pdf_sha256 }}">SHA-256 {{ version.pdf_sha256|slice(0, 12) }}...</span></p>
          {% endif %}
          <form method="post" action="{{ action }}">

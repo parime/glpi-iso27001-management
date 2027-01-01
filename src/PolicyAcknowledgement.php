@@ -26,8 +26,10 @@ use Document_Item;
 use Dropdown;
 use Entity;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Install\PolicyAudienceTables;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
+use GlpiPlugin\Grcmanager\Services\Evidence\DocumentStateRules;
 use GlpiPlugin\Grcmanager\Services\Policy\AcknowledgementRules;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyLifecycle;
 use Group;
@@ -1486,17 +1488,31 @@ class PolicyAcknowledgement extends CommonGLPI
      * politique (onglet « Validités des preuves », soumise au droit de sa rubrique), et seulement
      * les documents des entités de la session du lecteur.
      *
-     * @return list<array{id: int, name: string, url: string}>
+     * @return list<array{id: int, name: string, state: string, url: string, host: string}>
      */
     public static function getPolicyDocuments(int $policyId): array
     {
+        return self::documentsOfPolicies([$policyId])[$policyId] ?? [];
+    }
+
+    /**
+     * Mêmes documents pour plusieurs politiques, en une requête, avec l'état de chacun (issue #2056).
+     *
+     * @param list<int> $policyIds
+     * @return array<int, list<array{id: int, name: string, state: string, url: string, host: string}>>
+     */
+    public static function documentsOfPolicies(array $policyIds): array
+    {
         global $DB;
 
+        if ($policyIds === []) {
+            return [];
+        }
         $evidence = Evidence::getTable();
         $list = [];
         foreach (
             $DB->request([
-                'SELECT'     => ['d.id', 'd.name', 'd.filename'],
+                'SELECT'     => ['di.items_id', 'd.id', 'd.name', 'd.filename', 'd.filepath', 'd.link'],
                 'FROM'       => Document_Item::getTable() . ' AS di',
                 'INNER JOIN' => [Document::getTable() . ' AS d' => ['FKEY' => ['di' => 'documents_id', 'd' => 'id']]],
                 'LEFT JOIN'  => [
@@ -1504,12 +1520,15 @@ class PolicyAcknowledgement extends CommonGLPI
                     $evidence . ' AS e' => ['ON' => [
                         'e' => 'documents_id',
                         'd' => 'id',
-                        ['AND' => ['e.itemtype' => Policy::class, 'e.items_id' => $policyId]],
+                        ['AND' => [
+                            'e.itemtype' => Policy::class,
+                            'e.items_id' => new QueryExpression($DB->quoteName('di.items_id')),
+                        ]],
                     ]],
                 ],
                 'WHERE'      => [
                     'di.itemtype' => Policy::class,
-                    'di.items_id' => $policyId,
+                    'di.items_id' => $policyIds,
                     'd.is_deleted' => 0,
                     // Rapports archivés (noms des retardataires) : jamais remis au public.
                     'r.id'        => null,
@@ -1519,14 +1538,42 @@ class PolicyAcknowledgement extends CommonGLPI
                 'ORDER'      => ['d.name'],
             ]) as $row
         ) {
-            $list[] = [
+            $policyId = (int) $row['items_id'];
+            $list[$policyId][] = [
                 'id'   => (int) $row['id'],
                 'name' => (string) ($row['name'] ?: $row['filename']),
-                'url'  => self::getDownloadURL($policyId, (int) $row['id']),
-            ];
+            ] + DocumentState::describe($row, self::getDownloadURL($policyId, (int) $row['id']));
         }
 
         return $list;
+    }
+
+    /**
+     * Issue #2056 : marche à suivre quand un document d'une politique n'est pas disponible. Le responsable
+     * n'est nommé qu'à qui peut lire les comptes de GLPI.
+     *
+     * @param list<int> $policyIds
+     * @return array<int, string>
+     */
+    public static function missingDocumentHelp(array $policyIds): array
+    {
+        $linked = (new LinkedItems())->load(Policy::class, $policyIds);
+        $owners = [];
+        foreach ($policyIds as $policyId) {
+            $owners[$policyId] = (int) ($linked->get(Policy::class, $policyId)->fields['users_id'] ?? 0);
+        }
+        $linked->load(User::class, $owners);
+        $help = [];
+        foreach ($owners as $policyId => $ownerId) {
+            $help[$policyId] = $linked->canRead(User::class, $ownerId)
+                ? sprintf(
+                    __('Please tell %s, who is responsible for this policy.', 'grcmanager'),
+                    $linked->userName($ownerId)
+                )
+                : __('Please tell the person responsible for this policy.', 'grcmanager');
+        }
+
+        return $help;
     }
 
     /**
@@ -1604,8 +1651,6 @@ class PolicyAcknowledgement extends CommonGLPI
 
     private static function showForPolicy(Policy $policy): void
     {
-        global $CFG_GLPI;
-
         $policyId = $policy->getID();
         $current = self::getCurrentCampaign($policyId);
         $hasAudience = self::hasAudience($policyId);
@@ -1613,7 +1658,9 @@ class PolicyAcknowledgement extends CommonGLPI
         $version = (string) ($policy->fields['version'] ?? '');
         $status = (string) ($policy->fields['status'] ?? '');
         $history = [];
-        foreach (self::getCampaigns($policyId) as $index => $campaign) {
+        $campaigns = self::getCampaigns($policyId);
+        $reports = (new DocumentState())->load(array_column($campaigns, 'documents_id'));
+        foreach ($campaigns as $index => $campaign) {
             if ($index === 0) {
                 continue;
             }
@@ -1625,9 +1672,7 @@ class PolicyAcknowledgement extends CommonGLPI
                 'close'      => $summary['dates']['close'],
                 'progress'   => $summary['progress'],
                 'id'         => (int) $campaign['id'],
-                'report_url' => (int) $campaign['documents_id'] > 0
-                    ? $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . (int) $campaign['documents_id']
-                    : '',
+                'report'     => $reports->download((int) $campaign['documents_id']),
                 'csv_url'    => self::getExportURL((int) $campaign['id'], 'csv'),
             ];
         }
@@ -1654,9 +1699,7 @@ class PolicyAcknowledgement extends CommonGLPI
             'history'         => $history,
             'csv_url'         => $current === null ? '' : self::getExportURL((int) $current['id'], 'csv'),
             'pdf_url'         => $current === null ? '' : self::getExportURL((int) $current['id'], 'pdf'),
-            'report_url'      => $current !== null && (int) $current['documents_id'] > 0
-                ? $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . (int) $current['documents_id']
-                : '',
+            'report'          => $reports->download((int) ($current['documents_id'] ?? 0)),
             'action'          => self::getFormURL(),
             'control_code'    => OperatingProcedure::controlCodeFor($policy),
             'good_rate'       => AcknowledgementRules::GOOD_RATE,
@@ -1674,14 +1717,33 @@ class PolicyAcknowledgement extends CommonGLPI
         ]);
     }
 
+    /**
+     * @param array<int, list<array{state: string}>> $documents par politique
+     * @return list<int> politiques dont un document au moins n'est pas disponible
+     */
+    public static function withMissingDocument(array $documents): array
+    {
+        return array_keys(array_filter(
+            $documents,
+            static fn (array $list): bool => in_array(DocumentStateRules::MISSING, array_column($list, 'state'), true)
+        ));
+    }
+
     private static function showMine(): void
     {
         $rows = [];
-        foreach (self::getMine((int) Session::getLoginUserID()) as $row) {
+        $mine = self::getMine((int) Session::getLoginUserID());
+        $documents = self::documentsOfPolicies(array_values(array_unique(array_column(
+            array_filter($mine, static fn (array $row): bool => $row['in_audience']),
+            'policies_id'
+        ))));
+        $help = self::missingDocumentHelp(self::withMissingDocument($documents));
+        foreach ($mine as $row) {
             $rows[] = $row + [
                 'due_text'          => Html::convDate($row['due_date']),
                 'acknowledged_text' => $row['acknowledged'] !== null ? Html::convDateTime($row['acknowledged']) : '',
-                'documents'         => $row['in_audience'] ? self::getPolicyDocuments($row['policies_id']) : [],
+                'documents'         => $row['in_audience'] ? $documents[$row['policies_id']] ?? [] : [],
+                'missing_help'      => $help[$row['policies_id']] ?? '',
             ];
         }
         TemplateRenderer::getInstance()->display('@grcmanager/my_policies_tab.html.twig', [

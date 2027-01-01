@@ -236,13 +236,21 @@ trait FrozenApprovalTrait
             if ((int) $row['version'] !== $version || !$document->getFromDB((int) $row['documents_id'])) {
                 continue;
             }
-            $path = GLPI_DOC_DIR . '/' . $document->fields['filepath'];
-            $pdf = is_file($path) ? (string) file_get_contents($path) : '';
+            $path = DocumentState::path($document->fields);
+            $pdf = $path !== '' ? (string) file_get_contents($path) : '';
 
             return hash_equals((string) $row['sha256'], hash('sha256', $pdf)) ? $pdf : null;
         }
 
         return null;
+    }
+
+    /** Cette version a été approuvée, que son PDF soit encore sur le disque ou non (issue #2056). */
+    public function hasVersion(int $version): bool
+    {
+        $numbers = array_map('intval', array_column(self::versionRows((int) $this->getID()), 'version'));
+
+        return in_array($version, $numbers, true);
     }
 
     /**
@@ -255,14 +263,19 @@ trait FrozenApprovalTrait
     private static function approvalView(array $fields, string $reportUrl): array
     {
         $versions = [];
-        foreach (self::versionRows((int) ($fields['id'] ?? 0)) as $row) {
+        $rows = self::versionRows((int) ($fields['id'] ?? 0));
+        $documents = (new DocumentState())->load(array_column($rows, 'documents_id'));
+        foreach ($rows as $row) {
             $versions[] = [
                 'version'    => (int) $row['version'],
                 'date'       => (string) Html::convDateTime((string) $row['date_creation']),
                 'user'       => (string) getUserName((int) $row['users_id']),
                 'conclusion' => self::conclusionLabel($row['conclusion']),
                 'sha256'     => (string) $row['sha256'],
-                'url'        => $reportUrl . '&version=' . (int) $row['version'],
+                'document'   => $documents->frozen(
+                    (int) $row['documents_id'],
+                    $reportUrl . '&version=' . (int) $row['version']
+                ),
             ];
         }
         $approver = (int) ($fields['users_id_approval'] ?? 0);

@@ -37,8 +37,8 @@
           {% if show_results %}<td>{{ row.score }}</td>{% endif %}
           <td>
             {% if row.has_copy %}
-              {% if row.can_read %}
-                <a href="{{ row.url }}"><i class="ti ti-download me-1"></i>{{ __('Download', 'grcmanager') }}</a>
+              {% if row.document %}
+                {{ include('@grcmanager/_document_link.html.twig', {'doc': row.document, 'label': __('Download', 'grcmanager'), 'icon': 'ti-download'}, with_context = false) }}
               {% else %}
                 <span class="text-muted"><i class="ti ti-lock me-1"></i>{{ __('Attached (restricted access)', 'grcmanager') }}</span>
               {% endif %}

@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Document not available"
+msgstr "Dokument nicht verfügbar"
+
+msgid "Its file is no longer on the server. Ask your GLPI administrator to restore it from a backup."
+msgstr "Die Datei ist nicht mehr auf dem Server. Bitten Sie Ihren GLPI-Administrator, sie aus einer Sicherung wiederherzustellen."
+
+#, php-format
+msgid "The document \"%s\" cannot be opened."
+msgstr "Das Dokument „%s“ kann nicht geöffnet werden."
+
+#, php-format
+msgid "Back to: %s"
+msgstr "Zurück zu: %s"
+
+#, php-format
+msgid "%s, new tab"
+msgstr "%s, neuer Tab"
+
+#, php-format
+msgid "%1$s, version %2$d"
+msgstr "%1$s, Version %2$d"
+
+#, php-format
+msgid "Please tell %s, who is responsible for this policy."
+msgstr "Bitte informieren Sie %s, verantwortlich für diese Richtlinie."
+
+msgid "Please tell the person responsible for this policy."
+msgstr "Bitte informieren Sie die für diese Richtlinie verantwortliche Person."
+
+msgid "Readers of this policy cannot open these documents:"
+msgstr "Die Leser dieser Richtlinie können diese Dokumente nicht öffnen:"
+
+msgid "The file is no longer on the server, or the web link does not start with http:// or https://. Attach the document again, correct its link, or ask your GLPI administrator to restore the file."
+msgstr "Die Datei ist nicht mehr auf dem Server, oder der Weblink beginnt nicht mit http:// oder https://. Fügen Sie das Dokument erneut an, korrigieren Sie den Link oder bitten Sie Ihren GLPI-Administrator, die Datei wiederherzustellen."
+
+msgid "Open the documents of this policy"
+msgstr "Dokumente dieser Richtlinie öffnen"
+
+msgid "The frozen PDF of this version is no longer on the server, or it was changed after the approval. Ask your GLPI administrator to restore it from a backup."
+msgstr "Das eingefrorene PDF dieser Version ist nicht mehr auf dem Server oder wurde nach der Genehmigung geändert. Bitten Sie Ihren GLPI-Administrator, es aus einer Sicherung wiederherzustellen."

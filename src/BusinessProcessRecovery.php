@@ -1051,15 +1051,16 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      * lisible. Le lien de téléchargement passe par le test (Document::canViewFile()).
      *
      * @param list<array<string, mixed>>|null $links liens déjà lus (evidenceLinksOf())
-     * @return list<array{id: int, name: string, url: string}>
+     * @return list<array{id: int, name: string, state: string, url: string, host: string}>
      */
     public static function evidenceFor(int $testsId, ?array $links = null, ?LinkedItems $linked = null): array
     {
-        global $CFG_GLPI;
-
         $documents = [];
         $linked ??= new LinkedItems();
-        foreach ($links ?? self::evidenceLinks($testsId) as $link) {
+        $links ??= self::evidenceLinks($testsId);
+        $states = (new DocumentState($linked))->load(array_column($links, 'documents_id'));
+        $context = ['itemtype' => self::class, 'items_id' => $testsId];
+        foreach ($links as $link) {
             $document = $linked->get(Document::class, (int) $link['documents_id']);
             if ($document === null) {
                 continue;
@@ -1067,12 +1068,7 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
             $documents[] = [
                 'id'   => (int) $document->getID(),
                 'name' => (string) ($document->fields['filename'] ?: $document->fields['name']),
-                'url'  => $CFG_GLPI['root_doc'] . '/front/document.send.php?' . http_build_query([
-                    'docid'    => (int) $document->getID(),
-                    'itemtype' => self::class,
-                    'items_id' => $testsId,
-                ]),
-            ];
+            ] + (array) $states->download((int) $document->getID(), $context);
         }
 
         return $documents;

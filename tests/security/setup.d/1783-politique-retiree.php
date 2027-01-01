@@ -12,6 +12,7 @@ $ids['withdrawn_policy_document'] = $add(new Document(), [
     'entities_id'  => 0,
     'is_recursive' => 1,
 ]);
+$giveFile((int) $ids['withdrawn_policy_document']);
 $insertOnce('glpi_documents_items', [
     'documents_id' => $ids['withdrawn_policy_document'],
     'itemtype'     => \GlpiPlugin\Grcmanager\Policy::class,

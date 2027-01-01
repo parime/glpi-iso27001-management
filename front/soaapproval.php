@@ -57,13 +57,24 @@ if (isset($_GET['pdf'])) {
             true
         ))
         || !$document->getFromDB((int) $version->fields['documents_id'])
-        || !is_file(GLPI_DOC_DIR . '/' . $document->fields['filepath'])
     ) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
+    $path = \GlpiPlugin\Grcmanager\DocumentState::path($document->fields);
+    if ($path === '') {
+        // Issue #2056 : fichier absent du disque, dit à qui pouvait le lire.
+        \GlpiPlugin\Grcmanager\DocumentOpening::showMissing(
+            $document->getName(),
+            '',
+            $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/soaapproval.php',
+            \GlpiPlugin\Grcmanager\SoaVersion::getTypeName(1)
+        );
+
+        return;
+    }
     header('Content-Type: application/pdf');
     header('Content-Disposition: inline; filename="' . basename((string) $document->fields['filename']) . '"');
-    readfile(GLPI_DOC_DIR . '/' . $document->fields['filepath']);
+    readfile($path);
     exit;
 }
 
@@ -131,6 +142,7 @@ $statuses = \GlpiPlugin\Grcmanager\SoaVersion::getStatuses();
 $answers  = \GlpiPlugin\Grcmanager\SoaVersion::getAnswerLabels();
 $selfUrl  = $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/soaapproval.php';
 $history  = [];
+$documents = (new \GlpiPlugin\Grcmanager\DocumentState())->load(array_column($myPending, 'documents_id'));
 // Historique et état de la SoA : réservés aux lecteurs de la SoA (un approbateur sans droit ne
 // voit que ses propres versions à approuver).
 $historyRows = $canRead
@@ -141,6 +153,8 @@ $historyRows = $canRead
         'ORDER' => 'version DESC',
     ])
     : [];
+$historyRows = iterator_to_array($historyRows, false);
+$documents->load(array_column($historyRows, 'documents_id'));
 foreach ($historyRows as $row) {
     $approvers = \GlpiPlugin\Grcmanager\SoaVersion::getApprovers((int) $row['id']);
     foreach ($approvers as &$approver) {
@@ -158,7 +172,7 @@ foreach ($historyRows as $row) {
         'answered_at'  => Html::convDateTime($row['date_answered']),
         'comment'      => (string) ($row['comment'] ?? ''),
         'pdf_sha256'   => (string) ($row['pdf_sha256'] ?? ''),
-        'pdf_url'      => (int) $row['documents_id'] > 0 ? $selfUrl . '?pdf=' . (int) $row['id'] : null,
+        'pdf'          => $documents->frozen((int) $row['documents_id'], $selfUrl . '?pdf=' . (int) $row['id']),
         'approvers'    => $approvers,
     ];
 }
@@ -177,7 +191,7 @@ $canRequest = (bool) \GlpiPlugin\Grcmanager\SoaVersion::canUpdate();
         'version'      => (int) $row['version'],
         'requested_by' => getUserName((int) $row['users_id']),
         'comment'      => (string) ($row['comment'] ?? ''),
-        'pdf_url'      => (int) $row['documents_id'] > 0 ? $selfUrl . '?pdf=' . (int) $row['id'] : null,
+        'pdf'          => $documents->frozen((int) $row['documents_id'], $selfUrl . '?pdf=' . (int) $row['id']),
         'on_behalf_of'   => (int) ($row['on_behalf_of'] ?? 0),
         'on_behalf_name' => (string) ($row['on_behalf_name'] ?? ''),
         'absent_until'   => (string) ($row['absent_until'] ?? ''),

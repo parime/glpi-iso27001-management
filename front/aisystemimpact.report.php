@@ -36,6 +36,17 @@ if ($assessment === null) {
 $pdf = $version > 0
     ? $assessment->frozenVersion($version)
     : PdfRenderer::renderHtmlToPdf(AiSystemImpact::renderReport($system, $assessment->fields));
+if ($pdf === null && $version > 0 && $assessment->hasVersion($version)) {
+    // Issue #2056 : PDF figé absent du disque ou modifié depuis, dit à qui pouvait le lire.
+    \GlpiPlugin\Grcmanager\DocumentOpening::showMissing(
+        sprintf(__('%1$s, version %2$d', 'grcmanager'), AiSystemImpact::getTypeName(1), $version),
+        __('The frozen PDF of this version is no longer on the server, or it was changed after the approval. Ask your GLPI administrator to restore it from a backup.', 'grcmanager'),
+        $system->getLinkURL(),
+        $system->getName()
+    );
+
+    return;
+}
 if ($pdf === null) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }

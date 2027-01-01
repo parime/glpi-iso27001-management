@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2056 : lien vers un document, selon son état (DocumentState) : fichier, lien web (nouvel onglet,
+   hôte affiché) ou document absent (aucun lien, marche à suivre).
+   doc : {state, url, host} ; label ; icon ; class ; help (marche à suivre) ; icon_only ; new_tab (fichier). #}
+{% set icon_only = icon_only|default(false) %}
+{% if doc.state == 'missing' %}
+   {% set missing_help = help|default(__('Its file is no longer on the server. Ask your GLPI administrator to restore it from a backup.', 'grcmanager')) %}
+   <span class="grc-document-missing d-inline-block text-wrap text-start"{% if icon_only %} title="{{ label }} : {{ missing_help }}"{% endif %}>
+      <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-file-off{{ icon_only ? '' : ' me-1' }}" aria-hidden="true"></i><span{% if icon_only %} class="visually-hidden"{% endif %}>{{ __('Document not available', 'grcmanager') }}</span></span>
+      <span class="{{ icon_only ? 'visually-hidden' : 'text-break' }}">{{ label }}</span>
+      <span class="{{ icon_only ? 'visually-hidden' : 'small text-body-secondary d-block' }}">{{ missing_help }}</span>
+   </span>
+{% elseif doc.state == 'link' %}
+   <a class="grc-document-link text-wrap text-break text-start {{ class|default('text-decoration-underline') }}" href="{{ doc.url }}" target="_blank" rel="noopener noreferrer"{% if icon_only %} title="{{ label }} ({{ doc.host }})"{% endif %}><i class="ti ti-external-link{{ icon_only ? '' : ' me-1' }}" aria-hidden="true"></i><span{% if icon_only %} class="visually-hidden"{% endif %}>{{ label }} <span class="small">({{ __('%s, new tab', 'grcmanager')|format(doc.host) }})</span></span></a>
+{% else %}
+   <a class="{{ class|default('') }}" href="{{ doc.url }}"{% if new_tab|default(false) %} target="_blank" rel="noopener"{% endif %}{% if icon_only %} title="{{ label }}"{% endif %}><i class="ti {{ icon|default('ti-file') }}{{ icon_only ? '' : ' me-1' }}" aria-hidden="true"></i><span{% if icon_only %} class="visually-hidden"{% endif %}>{{ label }}</span></a>
+{% endif %}

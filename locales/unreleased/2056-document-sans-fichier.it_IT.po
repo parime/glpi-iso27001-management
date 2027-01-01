@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Document not available"
+msgstr "Documento non disponibile"
+
+msgid "Its file is no longer on the server. Ask your GLPI administrator to restore it from a backup."
+msgstr "Il suo file non è più sul server. Chieda all'amministratore di GLPI di ripristinarlo da un backup."
+
+#, php-format
+msgid "The document \"%s\" cannot be opened."
+msgstr "Il documento «%s» non può essere aperto."
+
+#, php-format
+msgid "Back to: %s"
+msgstr "Torna a: %s"
+
+#, php-format
+msgid "%s, new tab"
+msgstr "%s, nuova scheda"
+
+#, php-format
+msgid "%1$s, version %2$d"
+msgstr "%1$s, versione %2$d"
+
+#, php-format
+msgid "Please tell %s, who is responsible for this policy."
+msgstr "Avvisi %s, responsabile di questa politica."
+
+msgid "Please tell the person responsible for this policy."
+msgstr "Avvisi la persona responsabile di questa politica."
+
+msgid "Readers of this policy cannot open these documents:"
+msgstr "I lettori di questa politica non possono aprire questi documenti:"
+
+msgid "The file is no longer on the server, or the web link does not start with http:// or https://. Attach the document again, correct its link, or ask your GLPI administrator to restore the file."
+msgstr "Il file non è più sul server, oppure il collegamento web non inizia con http:// o https://. Alleghi di nuovo il documento, corregga il collegamento o chieda all'amministratore di GLPI di ripristinare il file."
+
+msgid "Open the documents of this policy"
+msgstr "Apri i documenti di questa politica"
+
+msgid "The frozen PDF of this version is no longer on the server, or it was changed after the approval. Ask your GLPI administrator to restore it from a backup."
+msgstr "Il PDF congelato di questa versione non è più sul server, oppure è stato modificato dopo l'approvazione. Chieda all'amministratore di GLPI di ripristinarlo da un backup."

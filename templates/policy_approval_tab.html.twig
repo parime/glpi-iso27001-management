@@ -195,7 +195,7 @@
                         {% endfor %}
                      </td>
                      <td>
-                        {% if row.pdf_url %}<a href="{{ row.pdf_url }}"><i class="ti ti-file-type-pdf me-1"></i>PDF</a>{% endif %}
+                        {% if row.pdf %}{{ include('@grcmanager/_document_link.html.twig', {'doc': row.pdf, 'label': 'PDF', 'icon': 'ti-file-type-pdf'}, with_context = false) }}{% endif %}
                         {% if row.pdf_sha256 %}<div class="text-muted small" title="{{ row.pdf_sha256 }}">SHA-256 {{ row.pdf_sha256|slice(0, 12) }}...</div>{% endif %}
                      </td>
                   </tr>

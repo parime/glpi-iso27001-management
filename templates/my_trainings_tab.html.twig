@@ -89,7 +89,7 @@
           <td>{{ row.status }}</td>
           <td>{{ row.score }}</td>
           <td>{{ row.result }}</td>
-          <td>{% if row.url %}<a href="{{ row.url }}"><i class="ti ti-download me-1"></i>{{ __('Download', 'grcmanager') }}</a>{% endif %}</td>
+          <td>{% if row.document %}{{ include('@grcmanager/_document_link.html.twig', {'doc': row.document, 'label': __('Download', 'grcmanager'), 'icon': 'ti-download'}, with_context = false) }}{% endif %}</td>
         </tr>
       {% endfor %}
     </tbody>

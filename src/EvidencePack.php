@@ -583,14 +583,13 @@ class EvidencePack extends CommonGLPI
             if (!$linked->can(Document::class, $id)) {
                 return false;
             }
-            $filepath = (string) ($row['filepath'] ?? '');
-            $path = $filepath !== '' ? GLPI_DOC_DIR . '/' . $filepath : '';
-            $exists = $path !== '' && is_file($path);
+            $path = DocumentState::path($row);
+            $exists = $path !== '';
             $documents[$id] = [
                 'id'          => $id,
                 'name'        => (string) $row['name'],
                 'filename'    => (string) ($row['filename'] ?? ''),
-                'path'        => $exists ? $path : '',
+                'path'        => $path,
                 'size'        => $exists ? (int) filesize($path) : 0,
                 'entry'       => Rules::entryName($id, (string) ($row['filename'] ?? '') ?: (string) $row['name']),
                 'all_expired' => true,
@@ -994,8 +993,8 @@ class EvidencePack extends CommonGLPI
         }
         $links = ['page' => self::getSearchURL() . '?entities_id=' . $entityId, 'download' => '', 'date' => ''];
         foreach (self::history(50, $entityId) as $pack) {
-            if ($pack['url'] !== '') {
-                $links['download'] = $pack['url'];
+            if (($pack['document']['url'] ?? '') !== '') {
+                $links['download'] = $pack['document']['url'];
                 $links['date'] = (string) Html::convDateTime($pack['date']);
                 break;
             }
@@ -1011,24 +1010,23 @@ class EvidencePack extends CommonGLPI
      */
     public static function history(int $limit = 50, ?int $entityId = null): array
     {
-        global $DB, $CFG_GLPI;
+        global $DB;
 
         $entities = $entityId !== null
             ? [$entityId]
             : array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? []));
         $rows = [];
         $linked = new LinkedItems();
-        foreach (
-            $DB->request([
-                'FROM'  => self::TABLE,
-                'WHERE' => ['entities_id' => $entities],
-                'ORDER' => 'id DESC',
-                'LIMIT' => $limit,
-            ]) as $row
-        ) {
+        $packs = array_values(iterator_to_array($DB->request([
+            'FROM'  => self::TABLE,
+            'WHERE' => ['entities_id' => $entities],
+            'ORDER' => 'id DESC',
+            'LIMIT' => $limit,
+        ])));
+        $documents = (new DocumentState($linked))->load(array_column($packs, 'documents_id'));
+        foreach ($packs as $row) {
             $documentsId = (int) $row['documents_id'];
-            $document = new Document();
-            $exists = $documentsId > 0 && $document->getFromDB($documentsId);
+            $exists = $linked->get(Document::class, $documentsId) !== null;
             $readable = $exists && self::canRead((int) $row['id'], $linked);
             $rows[] = [
                 'id'        => (int) $row['id'],
@@ -1042,9 +1040,7 @@ class EvidencePack extends CommonGLPI
                 'skipped'   => (int) $row['skipped_count'],
                 'exists'    => $exists,
                 'scheduled' => (int) $row[EvidencePackScheduleTables::RUN_FK] > 0,
-                'url'       => $readable
-                    ? $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . $documentsId
-                    : '',
+                'document'  => $readable ? $documents->download($documentsId) : null,
             ];
         }
 

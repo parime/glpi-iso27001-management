@@ -51,7 +51,7 @@
             {% if row.comment %}<dt class="col-sm-3">{{ __('Comments') }}</dt><dd class="col-sm-9">{{ row.comment|nl2br }}</dd>{% endif %}
             {% if documents is not empty %}
                <dt class="col-sm-3">{{ __('Attached files', 'grcmanager') }}</dt>
-               <dd class="col-sm-9">{% for document in documents %}<div><a href="{{ document.url }}"><i class="ti ti-paperclip me-1" aria-hidden="true"></i>{{ document.name }}</a></div>{% endfor %}</dd>
+               <dd class="col-sm-9">{% for document in documents %}<div>{{ include('@grcmanager/_document_link.html.twig', {'doc': document, 'label': document.name, 'icon': 'ti-paperclip'}, with_context = false) }}</div>{% endfor %}</dd>
             {% endif %}
          </dl>
       </div>

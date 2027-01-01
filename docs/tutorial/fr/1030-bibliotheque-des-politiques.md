@@ -41,3 +41,9 @@ Le public (groupes, profils et entités de l'onglet **Prise de connaissance**) e
   restent enregistrées ; si elle n'avait pas confirmé, elle n'est plus comptée dans le taux ni
   relancée ;
 - pour retirer l'accès à une politique, il suffit donc de modifier son public.
+
+Un document joint à une politique peut être un fichier ou un **lien web** (champ **Lien web** de la fiche du
+document, adresse commençant par http:// ou https://) : le lien s'ouvre dans un nouvel onglet et sa
+consultation est notée comme celle d'un fichier. Si un fichier n'est plus sur le serveur, les lecteurs voient
+**Document non disponible** avec la personne à prévenir, et la fiche de la politique le signale à qui peut la
+modifier.

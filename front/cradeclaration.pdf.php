@@ -37,6 +37,17 @@ $version = (int) ($_GET['version'] ?? 0);
 $pdf = $version > 0
     ? CraDeclaration::frozenPdf($productId, $version)
     : PdfRenderer::renderHtmlToPdf(CraDeclaration::render($product, CraConformity::rowOf($productId)));
+if ($pdf === null && $version > 0 && CraDeclaration::hasVersion($productId, $version)) {
+    // Issue #2056 : PDF figé absent du disque ou modifié depuis, dit à qui pouvait le lire.
+    \GlpiPlugin\Grcmanager\DocumentOpening::showMissing(
+        sprintf(__('%1$s, version %2$d', 'grcmanager'), CraDeclaration::getTypeName(1), $version),
+        __('The frozen PDF of this version is no longer on the server, or it was changed after the approval. Ask your GLPI administrator to restore it from a backup.', 'grcmanager'),
+        $product->getLinkURL(),
+        $product->getName()
+    );
+
+    return;
+}
 if ($pdf === null) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }

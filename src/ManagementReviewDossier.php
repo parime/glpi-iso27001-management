@@ -246,19 +246,19 @@ class ManagementReviewDossier extends CommonGLPI
      */
     public static function history(int $reviewId): array
     {
-        global $DB, $CFG_GLPI;
+        global $DB;
 
         $rows = [];
-        foreach (
-            $DB->request([
-                'FROM'  => self::TABLE,
-                'WHERE' => ['plugin_grcmanager_managementreviews_id' => $reviewId],
-                'ORDER' => 'id DESC',
-            ]) as $row
-        ) {
+        $dossiers = array_values(iterator_to_array($DB->request([
+            'FROM'  => self::TABLE,
+            'WHERE' => ['plugin_grcmanager_managementreviews_id' => $reviewId],
+            'ORDER' => 'id DESC',
+        ])));
+        $linked = new LinkedItems();
+        $documents = (new DocumentState($linked))->load(array_column($dossiers, 'documents_id'));
+        foreach ($dossiers as $row) {
             $documentsId = (int) $row['documents_id'];
-            $document = new Document();
-            $exists = $documentsId > 0 && $document->getFromDB($documentsId);
+            $document = $linked->get(Document::class, $documentsId);
             $rows[] = [
                 'id'           => (int) $row['id'],
                 'date'         => (string) $row['date_creation'],
@@ -266,10 +266,8 @@ class ManagementReviewDossier extends CommonGLPI
                 'period_end'   => (string) $row['period_end'],
                 'author'       => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
                 'sha256'       => (string) $row['sha256'],
-                'filename'     => $exists ? (string) $document->fields['filename'] : '',
-                'url'          => $exists
-                    ? $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . $documentsId
-                    : '',
+                'filename'     => (string) ($document->fields['filename'] ?? ''),
+                'document'     => $document !== null ? $documents->download($documentsId) : null,
             ];
         }
 

@@ -40,8 +40,8 @@
       {% if version.on_behalf_of %}<div class="ms-auto">{{ include('@grcmanager/_delegation_on_behalf.html.twig', {name: version.on_behalf_name, until: version.absent_until}) }}</div>{% endif %}</div>
     <div class="card-body">
       <p>{{ __('Requested by %s.', 'grcmanager')|format(version.requested_by) }} {{ version.comment }}</p>
-      {% if version.pdf_url %}
-        <p><a href="{{ version.pdf_url }}" class="btn btn-outline-secondary btn-sm"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Read the frozen version (PDF)', 'grcmanager') }}</a></p>
+      {% if version.pdf %}
+        <p>{{ include('@grcmanager/_document_link.html.twig', {'doc': version.pdf, 'label': __('Read the frozen version (PDF)', 'grcmanager'), 'icon': 'ti-file-type-pdf', 'class': 'btn btn-outline-secondary btn-sm'}, with_context = false) }}</p>
       {% endif %}
       <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/soaapproval.php">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
@@ -117,7 +117,7 @@
                 {% endfor %}
               </td>
               <td>
-                {% if version.pdf_url %}<a href="{{ version.pdf_url }}"><i class="ti ti-file-type-pdf me-1"></i>PDF</a>{% endif %}
+                {% if version.pdf %}{{ include('@grcmanager/_document_link.html.twig', {'doc': version.pdf, 'label': 'PDF', 'icon': 'ti-file-type-pdf'}, with_context = false) }}{% endif %}
                 {% if version.pdf_sha256 %}<div class="text-muted small" title="{{ version.pdf_sha256 }}">SHA-256 {{ version.pdf_sha256|slice(0, 12) }}…</div>{% endif %}
               </td>
             </tr>

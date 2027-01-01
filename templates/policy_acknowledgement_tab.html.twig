@@ -192,8 +192,8 @@
                <div class="d-flex flex-wrap gap-2 mt-3">
                   <a class="btn btn-outline-secondary" href="{{ csv_url }}" id="grc-ack-csv"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Latecomers (CSV)', 'grcmanager') }}</a>
                   <a class="btn btn-outline-secondary" href="{{ pdf_url }}" id="grc-ack-pdf"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Report (PDF)', 'grcmanager') }}</a>
-                  {% if report_url %}
-                     <a class="btn btn-outline-success" href="{{ report_url }}"><i class="ti ti-file-certificate me-1"></i>{{ __('Archived evidence (%s)', 'grcmanager')|format(control_code) }}</a>
+                  {% if report %}
+                     {{ include('@grcmanager/_document_link.html.twig', {'doc': report, 'label': __('Archived evidence (%s)', 'grcmanager')|format(control_code), 'icon': 'ti-file-certificate', 'class': 'btn btn-outline-success'}, with_context = false) }}
                   {% endif %}
                   {% if can_update and current.is_open %}
                      <form method="post" action="{{ action }}" class="d-flex gap-2 m-0">
@@ -240,7 +240,7 @@
                            <td class="text-end">{{ ack.rate_badge(h.progress) }}</td>
                            <td class="text-end text-nowrap">
                               <a href="{{ h.csv_url }}" class="btn btn-sm btn-ghost-secondary" title="{{ __('Latecomers (CSV)', 'grcmanager') }}" aria-label="{{ __('Latecomers (CSV)', 'grcmanager') }}"><i class="ti ti-file-spreadsheet"></i></a>
-                              {% if h.report_url %}<a href="{{ h.report_url }}" class="btn btn-sm btn-ghost-success" title="{{ __('Archived evidence (%s)', 'grcmanager')|format(control_code) }}" aria-label="{{ __('Archived evidence (%s)', 'grcmanager')|format(control_code) }}"><i class="ti ti-file-certificate"></i></a>{% endif %}
+                              {% if h.report %}{{ include('@grcmanager/_document_link.html.twig', {'doc': h.report, 'label': __('Archived evidence (%s)', 'grcmanager')|format(control_code), 'icon': 'ti-file-certificate', 'class': 'btn btn-sm btn-ghost-success', 'icon_only': true}, with_context = false) }}{% endif %}
                               {% if can_update and h.status == 'open' %}
                                  <form method="post" action="{{ action }}" class="d-inline m-0">
                                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

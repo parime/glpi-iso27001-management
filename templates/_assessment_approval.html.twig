@@ -50,7 +50,7 @@
       <tbody>
         {% for row in versions %}
           <tr>
-            <td><a class="text-decoration-underline" href="{{ row.url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Version %d', 'grcmanager')|format(row.version) }}</a></td>
+            <td>{% if row.document %}{{ include('@grcmanager/_document_link.html.twig', {'doc': row.document, 'label': __('Version %d', 'grcmanager')|format(row.version), 'icon': 'ti-file-type-pdf', 'class': 'text-decoration-underline'}, with_context = false) }}{% else %}{{ __('Version %d', 'grcmanager')|format(row.version) }}{% endif %}</td>
             <td>{{ row.user }} - {{ row.date }}</td>
             <td>{{ row.conclusion }}</td>
             <td><code class="text-break">{{ row.sha256 }}</code></td>

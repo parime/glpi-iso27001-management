@@ -216,18 +216,33 @@ class TrainingQuiz extends CommonGLPI
         // Issue #1426 : note de chacun seulement avec le droit « Lire les résultats nominatifs ».
         $showResults = TrainingResultsPrivacy::canReadNominative();
         $rows = [];
-        foreach (Training::getParticipants($item->getID()) as $participant) {
-            $participationId = self::getParticipationId($item->getID(), $participant['users_id']);
-            $participation = self::getParticipation($participationId);
+        $participants = Training::getParticipants($item->getID());
+        $participations = [];
+        foreach ($participants as $participant) {
+            $participations[$participant['users_id']] = self::getParticipation(
+                self::getParticipationId($item->getID(), $participant['users_id'])
+            );
+        }
+        $linked = (new LinkedItems())->load(Document::class, array_column(
+            array_filter($participations),
+            'documents_id'
+        ));
+        foreach ($participants as $participant) {
+            $participation = $participations[$participant['users_id']];
+            $participationId = (int) ($participation['id'] ?? 0);
+            $documentsId = (int) ($participation['documents_id'] ?? 0);
             $canRead = self::canRead($participationId);
             $rows[] = [
                 'id'        => $participationId,
                 'name'      => $participant['name'],
                 'score'     => $showResults && $participant['score'] !== null && $maxScore > 0
                     ? TrainingScore::format($participant['score'], $maxScore) : '',
-                'has_copy'  => ($participation['documents_id'] ?? 0) > 0,
-                'can_read'  => $canRead,
-                'url'       => $canRead ? self::getDownloadURL($participationId) : '',
+                'has_copy'  => $documentsId > 0,
+                // Issue #2056 : état du document, seulement pour qui peut l'ouvrir.
+                'document'  => $canRead && $documentsId > 0 ? DocumentState::describe(
+                    $linked->get(Document::class, $documentsId)?->fields,
+                    self::getDownloadURL($participationId)
+                ) : null,
             ];
         }
 
@@ -259,12 +274,16 @@ class TrainingQuiz extends CommonGLPI
                     'links.id', 'links.completion_status', 'links.completion_date', 'links.assessment_result',
                     'links.score', 'links.documents_id', 't.id AS trainings_id', 't.title', 't.date_delivered',
                     't.max_score', 't.description', 't.format', 't.location', 't.users_id_trainer',
+                    'd.filepath', 'd.link',
                 ],
                 'FROM'       => self::TABLE . ' AS links',
                 'INNER JOIN' => [
                     Training::getTable() . ' AS t' => [
                         'FKEY' => ['links' => 'plugin_grcmanager_trainings_id', 't' => 'id'],
                     ],
+                ],
+                'LEFT JOIN'  => [
+                    Document::getTable() . ' AS d' => ['FKEY' => ['links' => 'documents_id', 'd' => 'id']],
                 ],
                 'WHERE'      => ['links.users_id' => (int) Session::getLoginUserID()],
                 'ORDER'      => ['t.date_delivered DESC', 't.id DESC'],
@@ -289,7 +308,8 @@ class TrainingQuiz extends CommonGLPI
                     ? ($results[$row['assessment_result']] ?? '') : '',
                 'score'  => $row['score'] !== null && $maxScore > 0
                     ? TrainingScore::format((float) $row['score'], $maxScore) : '',
-                'url'    => (int) $row['documents_id'] > 0 ? self::getDownloadURL((int) $row['id']) : '',
+                'document' => (int) $row['documents_id'] > 0
+                    ? DocumentState::describe($row, self::getDownloadURL((int) $row['id'])) : null,
                 // Issue #883 : quiz en ligne tiré de la banque de la formation, et échéance du cycle.
                 'quiz'   => TrainingAttempt::myQuizState((int) $row['id'], (int) $row['trainings_id']),
                 'due'    => ($cycle = TrainingCycle::forSession((int) $row['trainings_id'])) !== null

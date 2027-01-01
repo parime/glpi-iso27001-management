@@ -46,7 +46,7 @@
                      <td>{{ include('@grcmanager/_isms_communication_state.html.twig', {'state': row.state}, with_context = false) }}</td>
                      <td>{{ row.done ? row.done|formatted_date : '-' }}</td>
                      <td>{{ row.closer ?: '-' }}</td>
-                     <td>{% for document in row.documents %}<div><a href="{{ document.url }}"><i class="ti ti-paperclip me-1" aria-hidden="true"></i>{{ document.name }}</a></div>{% else %}-{% endfor %}</td>
+                     <td>{% for document in row.documents %}<div>{{ include('@grcmanager/_document_link.html.twig', {'doc': document, 'label': document.name, 'icon': 'ti-paperclip'}, with_context = false) }}</div>{% else %}-{% endfor %}</td>
                      <td>{{ row.comment|nl2br }}</td>
                      <td><a href="{{ row.url }}">{{ row.open ? __('Record', 'grcmanager') : _x('verb', 'Open', 'grcmanager') }}</a></td>
                   </tr>

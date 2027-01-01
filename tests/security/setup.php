@@ -850,6 +850,20 @@ $insertOnce = static function (string $table, array $row) use ($DB, $existing, &
     return $id;
 };
 
+// Issue #2056 : vrai fichier d'un document du jeu de données. Un document sans fichier ni lien web n'est plus
+// proposé au clic : seul setup.d/2056 en garde un, volontairement.
+$giveFile = static function (int $documentsId) use ($DB): void {
+    $path = "TXT/securite/document-$documentsId.txt";
+    if (!is_dir(GLPI_DOC_DIR . '/TXT/securite')) {
+        mkdir(GLPI_DOC_DIR . '/TXT/securite', 0o755, true);
+    }
+    file_put_contents(GLPI_DOC_DIR . '/' . $path, "Document fictif $documentsId\n");
+    $DB->update('glpi_documents', [
+        'filepath' => $path, 'filename' => "document-$documentsId.txt", 'mime' => 'text/plain',
+        'sha1sum' => sha1_file(GLPI_DOC_DIR . '/' . $path),
+    ], ['id' => $documentsId]);
+};
+
 $a = $entityId('Securite ISO A');
 $b = $entityId('Securite ISO B');
 // Issue #536 : entités créées après la connexion, ajoutées aux entités actives de la session (un
@@ -1093,6 +1107,7 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['document_' . $suffix] = $add(new Document(), [
         'name' => 'Preuve securite ' . $suffix, 'entities_id' => $entity,
     ]);
+    $giveFile((int) $ids['document_' . $suffix]);
     $add(new Document_Item(), [
         'documents_id' => $ids['document_' . $suffix],
         'itemtype' => \GlpiPlugin\Grcmanager\Policy::class, 'items_id' => $ids['policy_' . $suffix],

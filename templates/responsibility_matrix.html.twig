@@ -197,9 +197,7 @@
    {% else %}
       <div class="list-group list-group-flush">
          {% for export in exports %}
-            <a href="{{ export.url }}" class="list-group-item list-group-item-action">
-               <i class="ti ti-file-type-pdf me-1 text-danger"></i>{{ export.date }} <span class="text-secondary">- {{ export.user }}</span>
-            </a>
+            <div class="list-group-item">{{ include('@grcmanager/_document_link.html.twig', {'doc': export, 'label': export.date ~ ' - ' ~ export.user, 'icon': 'ti-file-type-pdf', 'class': 'text-decoration-underline'}, with_context = false) }}</div>
          {% endfor %}
       </div>
    {% endif %}

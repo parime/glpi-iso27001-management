@@ -460,7 +460,7 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
             $DB->request([
                 'SELECT'    => [
                     'p.id', 'p.documents_id', 'p.origin', 'p.users_id', 'p.is_submitted', 'p.date_submitted',
-                    'p.date_creation', 'd.name', 'd.filename',
+                    'p.date_creation', 'd.name', 'd.filename', 'd.filepath', 'd.link',
                 ],
                 'FROM'      => self::PIECES_TABLE . ' AS p',
                 'LEFT JOIN' => [Document::getTable() . ' AS d' => ['FKEY' => ['p' => 'documents_id', 'd' => 'id']]],
@@ -477,6 +477,7 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
                 'is_submitted'   => (int) $row['is_submitted'] === 1,
                 'date_submitted' => $row['date_submitted'] ?: null,
                 'date_creation'  => $row['date_creation'] ?: null,
+                'file'           => ['filepath' => $row['filepath'], 'link' => $row['link']],
             ];
         }
 
@@ -1086,8 +1087,12 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
                     'is_submitted' => $piece['is_submitted'] ? 1 : 0],
                 $usersId
             );
+            $file = $piece['file'];
+            unset($piece['file']);
             $pieces[] = $piece + [
-                'url'            => $canDownload ? self::getDownloadURL($piece['id']) : '',
+                // Issue #2056 : état du document, seulement pour qui peut l'ouvrir.
+                'document'       => $canDownload
+                    ? DocumentState::describe($file, self::getDownloadURL($piece['id'])) : null,
                 'submitted_text' => $piece['date_submitted'] !== null
                     ? Html::convDateTime($piece['date_submitted'])
                     : '',
