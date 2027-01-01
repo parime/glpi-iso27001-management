@@ -95,3 +95,6 @@ msgstr "Non è consentito modificarlo"
 
 msgid "You are not allowed to undo this import"
 msgstr "Non è consentito annullare questa importazione"
+
+msgid "The results per person of this file are deleted for good. The campaign itself stays, without results."
+msgstr "I risultati per persona di questo file vengono eliminati definitivamente. La campagna resta, senza risultati."

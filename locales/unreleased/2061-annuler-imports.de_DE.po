@@ -95,3 +95,6 @@ msgstr "Sie dürfen es nicht ändern"
 
 msgid "You are not allowed to undo this import"
 msgstr "Sie dürfen diesen Import nicht rückgängig machen"
+
+msgid "The results per person of this file are deleted for good. The campaign itself stays, without results."
+msgstr "Die Ergebnisse je Person aus dieser Datei werden endgültig gelöscht. Die Kampagne selbst bleibt ohne Ergebnisse bestehen."

@@ -75,6 +75,14 @@ final class PhishingType extends ImportedType
         ) : '';
     }
 
+    public function undoWarning(): string
+    {
+        return __(
+            'The results per person of this file are deleted for good. The campaign itself stays, without results.',
+            'grcmanager'
+        );
+    }
+
     public function values(array $ids): array
     {
         $fields = array_merge(

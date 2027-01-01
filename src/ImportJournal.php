@@ -594,6 +594,8 @@ class ImportJournal extends CommonDBTM
             'file'       => (string) $this->fields['file_name'],
             'date'       => (string) Html::convDateTime((string) $this->fields['date_creation']),
             'note'       => (string) $this->type()?->noteLabel((string) $this->fields['note']),
+            'warning'    => $review['removable'] !== [] || $restorable !== []
+                ? (string) $this->type()?->undoWarning() : '',
             'removable'  => $review['removable'],
             'restorable' => $restorable,
             'kept'       => $kept,

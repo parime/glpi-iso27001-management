@@ -107,6 +107,12 @@ abstract class ImportedType
         return '';
     }
 
+    /** Ce que l'annulation supprime sans que les listes le montrent, dit avant la question. */
+    public function undoWarning(): string
+    {
+        return '';
+    }
+
     // ------------------------------------------------------------------ Éléments.
 
     public function table(): string

@@ -64,9 +64,9 @@ final class ImportJournalTables implements FeatureTables
                 PRIMARY KEY (`id`),
                 KEY `entities_id` (`entities_id`),
                 KEY `itemtype` (`itemtype`),
-                KEY `owner` (`owner_itemtype`, `owner_items_id`),
                 KEY `users_id` (`users_id`),
-                KEY `date_creation` (`date_creation`)
+                KEY `date_creation` (`date_creation`),
+                KEY `owner` (`owner_itemtype`, `owner_items_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation}");
         }
         if (!$DB->tableExists(self::ITEMS)) {

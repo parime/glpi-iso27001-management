@@ -146,11 +146,11 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
     public function testControlsGetTheirOldValuesBack(): void
     {
         $id = $this->control([
-            'applicability' => 'applicable', 'implementation_status' => 'implemented',
+            'applicability' => 'yes', 'implementation_status' => 'implemented',
             'justification' => 'Justification fictive', 'is_reviewed' => 0,
         ]);
         $run = $this->importControl($id, [
-            'applicability' => 'not_applicable', 'implementation_status' => 'not_started',
+            'applicability' => 'no', 'implementation_status' => 'not_started',
             'justification' => 'Mauvais fichier',
         ]);
         $review = $run->review();
@@ -159,7 +159,7 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
 
         $this->assertSame(['deleted' => 0, 'restored' => 1, 'kept' => 0], $run->undo());
         $values = $this->controlValues($id);
-        $this->assertSame('applicable', $values['applicability']);
+        $this->assertSame('yes', $values['applicability']);
         $this->assertSame('implemented', $values['implementation_status']);
         $this->assertSame('Justification fictive', $values['justification']);
         $this->assertSame(0, (int) $values['is_reviewed'], 'Remettre une valeur n\'est pas une revue.');
@@ -171,10 +171,10 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
     public function testAControlFieldChangedSinceIsKept(): void
     {
         $id = $this->control([
-            'applicability' => 'applicable', 'implementation_status' => 'implemented', 'justification' => 'Avant',
+            'applicability' => 'yes', 'implementation_status' => 'implemented', 'justification' => 'Avant',
         ]);
         $run = $this->importControl($id, [
-            'applicability' => 'applicable', 'implementation_status' => 'not_started', 'justification' => 'Import',
+            'applicability' => 'yes', 'implementation_status' => 'not_started', 'justification' => 'Import',
         ]);
         $this->assertTrue((new Control())->update(['id' => $id, 'justification' => 'Relu depuis']));
 
@@ -190,15 +190,15 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $id = $this->control(['applicability' => 'applicable', 'justification' => 'Avant']);
-        $run = $this->importControl($id, ['applicability' => 'not_applicable', 'justification' => 'Import']);
+        $id = $this->control(['applicability' => 'yes', 'justification' => 'Avant']);
+        $run = $this->importControl($id, ['applicability' => 'no', 'justification' => 'Import']);
         $DB->update(Control::getTable(), ['compensating_measures' => 'Saisie depuis'], ['id' => $id]);
 
         $reasons = array_column($run->review()['kept'], 'fields', 'reason');
         $this->assertContains('applicability', $reasons[ImportedType::HELD_DEPENDENT]);
         $run->undo();
         $this->assertSame('Saisie depuis', $this->controlValues($id)['compensating_measures']);
-        $this->assertSame('not_applicable', $this->controlValues($id)['applicability']);
+        $this->assertSame('no', $this->controlValues($id)['applicability']);
     }
 
     public function testControlsNeedTheRightToUpdate(): void
@@ -424,7 +424,9 @@ final class ImportUndoTypesTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'] = $profile;
         $this->assertSame($before, $this->resultCount($campaign));
 
+        $this->assertNotSame('', $run->undoData()['warning'], 'La suppression des résultats est dite avant.');
         $this->assertSame(['deleted' => 0, 'restored' => 1, 'kept' => 0], $run->undo());
+        $this->assertSame('', $run->undoData()['warning']);
         $this->assertSame(0, $this->resultCount($campaign));
         $this->assertTrue($campaign->getFromDB($campaign->getID()));
         $this->assertSame(0, (int) $campaign->fields['nb_sent']);

@@ -31,6 +31,10 @@
       <div class="alert alert-info">{{ undo.note }}</div>
     {% endif %}
 
+    {% if undo.warning %}
+      <div class="alert alert-warning" data-grc-undo="warning">{{ undo.warning }}</div>
+    {% endif %}
+
     <h3 class="h4">{{ __('Will be deleted: %d', 'grcmanager')|format(deletions) }}</h3>
     {% if deletions > 0 %}
       <div style="{{ scroll }}" tabindex="0" role="region" aria-label="{{ __('Will be deleted: %d', 'grcmanager')|format(deletions) }}">
