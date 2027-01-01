@@ -160,7 +160,7 @@ final class CertificationSamplingTest extends GrcmanagerIntegrationTestCase
             'status' => 'completed', 'actual_date' => '2025-03-10',
         ]);
         $this->finding($initial, 'EX-01', '  accès LOGIQUES et physiques exemple ', '', 'open');
-        $this->finding($initial, 'EX-02', 'Autre processus', 'a.7.4', 'verified');
+        $this->finding($initial, 'EX-02', 'Autre processus', 'a.7.4', 'closed');
         $this->finding($initial, 'EX-03', 'Autre processus', 'A.8.8', 'open');
         $surv1 = $this->audit('Surveillance 1 Exemple', 'surveillance_1', '2026-12-03');
         $this->finding($surv1, 'EX-04', 'Accès logiques et physiques Exemple', '', 'open');

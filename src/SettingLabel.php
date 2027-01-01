@@ -22,7 +22,6 @@ namespace GlpiPlugin\Grcmanager;
 use Dropdown;
 use Entity;
 use Group;
-use GlpiPlugin\Grcmanager\Install\NonconformityActionTables;
 use GlpiPlugin\Grcmanager\Services\Settings\SettingsFile;
 use Session;
 
@@ -157,7 +156,6 @@ final class SettingLabel
             'notification_branding_color'  => __('Color of the notifications', 'grcmanager'),
             'audit_closure_needs_review'         => __('Review of the audit worksheets', 'grcmanager'),
             EffectivenessReview::SEPARATION_KEY  => __('Who checks the effectiveness of the actions', 'grcmanager'),
-            NonconformityActionTables::MIGRATED_KEY => __('Actions of the nonconformities', 'grcmanager'),
             'audit_cycle_start'                  => __('Default certification cycle', 'grcmanager'),
             'auditor_training_ids'               => __('Trainings that qualify an internal auditor', 'grcmanager'),
             'ai_act_incident_reporting'          => __('Serious incidents of AI systems (AI Act)', 'grcmanager'),

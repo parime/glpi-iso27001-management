@@ -24,6 +24,7 @@ use Document_Item;
 use GlpiPlugin\Grcmanager\Audit;
 use GlpiPlugin\Grcmanager\CertificationFinding;
 use GlpiPlugin\Grcmanager\CertificationReadiness;
+use GlpiPlugin\Grcmanager\EffectivenessReview;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\Nonconformity;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
@@ -149,7 +150,13 @@ final class CertificationFindingTest extends GrcmanagerIntegrationTestCase
             $finding = $this->finding($audit, $category, $ref);
             $expected = (Rules::fieldsFor($category) ?? [])['finding_type'] ?? '';
             $this->assertSame($expected, $finding->fields['finding_type']);
-            $this->assertTrue($finding->update(['id' => $finding->getID(), 'status' => 'verified']), $ref);
+            // Issue #2060 : « Vérifiée » passe par une vérification d'efficacité.
+            $this->assertSame('', EffectivenessReview::record($finding, [
+                'result' => 'effective', 'users_id_reviewer' => $this->createTestUser('Zoe', 'Fictive'),
+                'comment' => 'Point suivi', 'mark_verified' => '1',
+            ]), $ref);
+            $finding->getFromDB($finding->getID());
+            $this->assertSame('verified', $finding->fields['status'], $ref);
         }
 
         // Valeur inconnue : axes inchangés.
@@ -170,9 +177,10 @@ final class CertificationFindingTest extends GrcmanagerIntegrationTestCase
         $internal->getFromDB($internalId);
 
         $open = $this->finding($audit, Rules::CATEGORY_MAJOR_NC, 'GVE-40');
-        $this->finding($audit, Rules::CATEGORY_MINOR_NC, 'GVE-41', [
-            'status' => 'verified', 'corrective_action' => 'Action fictive',
+        $verified = $this->finding($audit, Rules::CATEGORY_MINOR_NC, 'GVE-41', [
+            'status' => 'closed', 'corrective_action' => 'Action fictive',
         ]);
+        $DB->update(Nonconformity::getTable(), ['status' => 'verified'], ['id' => $verified->getID()]);
         $this->finding($audit, Rules::CATEGORY_SENSITIVE_POINT, 'GVE-42', ['status' => 'in_progress']);
         $this->finding($other, Rules::CATEGORY_IMPROVEMENT, 'GVE-43', ['status' => 'closed']);
         $this->finding($internal, Rules::CATEGORY_MINOR_NC, 'INT-1');

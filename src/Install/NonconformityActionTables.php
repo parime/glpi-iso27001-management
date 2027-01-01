@@ -40,7 +40,7 @@ final class NonconformityActionTables implements FeatureTables
     public const REVIEWS = 'glpi_plugin_grcmanager_effectivenessreviews';
     public const FK = 'plugin_grcmanager_nonconformities_id';
 
-    public const MIGRATED_KEY = 'nonconformity_actions_migrated';
+    public const MIGRATED_KEY = 'nonconformity_actions_taken_over_at';
 
     private const ACTION_COLUMNS = [
         'id'              => 'int %u NOT NULL AUTO_INCREMENT',
@@ -96,7 +96,9 @@ final class NonconformityActionTables implements FeatureTables
         }
         if (empty($settings[self::MIGRATED_KEY])) {
             self::takeOverTexts();
-            Config::setConfigurationValues(EffectivenessReview::CONFIG_CONTEXT, [self::MIGRATED_KEY => '1']);
+            Config::setConfigurationValues(EffectivenessReview::CONFIG_CONTEXT, [
+                self::MIGRATED_KEY => date('Y-m-d H:i:s'),
+            ]);
         }
     }
 
