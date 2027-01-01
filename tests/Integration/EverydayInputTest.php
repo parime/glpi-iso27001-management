@@ -20,10 +20,13 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use CommonDBTM;
+use GlpiPlugin\Grcmanager\CanonicalProduct;
 use GlpiPlugin\Grcmanager\Config\StartChecklist;
+use GlpiPlugin\Grcmanager\CpeReference;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\FieldLimits;
 use GlpiPlugin\Grcmanager\Objective;
+use GlpiPlugin\Grcmanager\ProductAlias;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskIndicator;
 use GlpiPlugin\Grcmanager\SavedMessage;
@@ -59,6 +62,21 @@ final class EverydayInputTest extends GrcmanagerIntegrationTestCase
         ]);
         $this->assertGreaterThan(0, $id);
         $this->assertNotEmpty($_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING] ?? []);
+    }
+
+    public function testTheSameLongTextTwiceIsADuplicateNotAnError(): void
+    {
+        $product = ['manufacturer' => str_repeat('Éditeur ', 60), 'product' => str_repeat('Produit ', 60)];
+        $id = (int) (new CanonicalProduct())->add($product);
+        $this->assertGreaterThan(0, $id);
+        $this->assertFalse((new CanonicalProduct())->add($product));
+
+        foreach ([CpeReference::class => 'cpe', ProductAlias::class => 'alias'] as $class => $field) {
+            $input = ['plugin_grcmanager_canonicalproducts_id' => $id, $field => str_repeat('texte', 120)];
+            $this->assertGreaterThan(0, (int) (new $class())->add($input), $class);
+            $this->assertFalse((new $class())->add($input), $class);
+        }
+        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
     }
 
     public function testImpossibleNumberOrDateIsRefusedWithAMessage(): void

@@ -4,7 +4,8 @@
 1. liens : avec un compte limité, chaque lien proposé par les pages du plugin s'ouvre. Un lien vers une
    page refusée (403) ou introuvable (404) n'aurait pas dû être affiché.
 2. formulaires : chaque formulaire d'ajout reçoit des textes trop longs, des nombres énormes et des dates
-   impossibles : jamais d'erreur 500, jamais de fiche ni de message au nom « N/A ».
+   impossibles, puis deux fois la même saisie ordinaire (double clic, doublon) : jamais d'erreur 500, jamais
+   de fiche ni de message au nom « N/A ».
 
 Sans navigateur (requêtes HTTP en parallèle) : environ une minute. Écrit dans la base : instance jetable.
 
@@ -207,11 +208,22 @@ def wrong(name, kind, value):
     return 'Texte bien trop long, collé depuis un document. ' * 8
 
 
+def ordinary(name, kind, value):
+    """Saisie courante d'un champ, la même à chaque envoi."""
+    if kind in ('select', 'hidden') or name.startswith('_') or value not in ('', '0'):
+        return value
+    return {'date': '2027-01-15', 'number': '1', 'range': '1', 'email': 'essai@example.org'}.get(kind, 'Essai 1')
+
+
 def forms(base, account):
     pool = sessions(base, account)
     names = [n for n in sorted(os.listdir(FRONT)) if n.endswith('.form.php')]
 
     def fill(session, name):
+        passes = [send(session, name, entry) for entry in (wrong, ordinary, ordinary)]
+        return None if passes[0] is None else ', '.join(why for why in passes if why)
+
+    def send(session, name, entry):
         status, text, _ = session.get(PLUGIN + name)
         if status != 200:
             return None
@@ -223,7 +235,7 @@ def forms(base, account):
         form = next((f for f in page.forms if f['add']), None)
         if form is None:
             return None
-        fields = {n: wrong(n, k, v) for n, (k, v) in form['fields'].items()}
+        fields = {n: entry(n, k, v) for n, (k, v) in form['fields'].items()}
         fields['add'] = '1'
         fields['_glpi_csrf_token'] = token.group(1) if token else ''
         status, text, url = session.post(PLUGIN + name, fields)

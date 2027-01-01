@@ -121,6 +121,29 @@ final class FieldLimits
         self::check($item);
     }
 
+    /**
+     * Textes coupés à la longueur de leur colonne, avec un avertissement. À appeler avant une recherche de
+     * doublon : faite sur le texte entier, elle ne retrouve pas la fiche enregistrée avec le texte coupé.
+     *
+     * @param array<string, mixed> $input
+     * @return array<string, mixed>
+     */
+    public static function cutTexts(CommonDBTM $item, array $input): array
+    {
+        global $DB;
+
+        foreach ($DB->listFields($item::getTable()) ?: [] as $field => $column) {
+            $length = ColumnLimits::textLength((string) $column['Type']);
+            $value = $input[$field] ?? null;
+            if ($length !== null && is_scalar($value) && mb_strlen((string) $value) > $length) {
+                $input[$field] = mb_substr((string) $value, 0, $length);
+                self::warn($item, $field, $length);
+            }
+        }
+
+        return $input;
+    }
+
     private static function check(CommonDBTM $item): void
     {
         global $DB;
@@ -128,6 +151,7 @@ final class FieldLimits
         if (!is_array($item->input)) {
             return;
         }
+        $item->input = self::cutTexts($item, $item->input);
         $refused = [];
         foreach ($DB->listFields($item::getTable()) ?: [] as $field => $column) {
             $value = $item->input[$field] ?? null;
@@ -135,13 +159,7 @@ final class FieldLimits
                 continue;
             }
             $type = (string) $column['Type'];
-            $length = ColumnLimits::textLength($type);
-            if ($length !== null) {
-                if (mb_strlen((string) $value) > $length) {
-                    $item->input[$field] = mb_substr((string) $value, 0, $length);
-                    self::warn($item, $field, $length);
-                }
-            } elseif (!ColumnLimits::fits($type, (string) $value, self::server($type))) {
+            if (!ColumnLimits::fits($type, (string) $value, self::server($type))) {
                 unset($item->input[$field]);
                 $refused[] = self::label($item, $field);
             }

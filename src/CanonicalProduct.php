@@ -85,6 +85,7 @@ class CanonicalProduct extends CanonicalProductBase
      */
     private function rejectIfDuplicate(array $input, int $excludeId = 0)
     {
+        $input = FieldLimits::cutTexts($this, $input);
         $manufacturer = trim((string) ($input['manufacturer'] ?? ($this->fields['manufacturer'] ?? '')));
         $product = trim((string) ($input['product'] ?? ($this->fields['product'] ?? '')));
 

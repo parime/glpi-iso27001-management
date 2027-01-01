@@ -64,6 +64,7 @@ class ProductAlias extends ProductAliasBase
      */
     public function prepareInputForAdd($input)
     {
+        $input = FieldLimits::cutTexts($this, $input);
         $alias = trim((string) ($input['alias'] ?? ''));
 
         if ($alias === '') {

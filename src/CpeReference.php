@@ -59,6 +59,7 @@ class CpeReference extends CpeReferenceBase
      */
     public function prepareInputForAdd($input)
     {
+        $input = FieldLimits::cutTexts($this, $input);
         $cpe = trim((string) ($input['cpe'] ?? ''));
 
         if ($cpe === '') {
