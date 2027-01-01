@@ -48,6 +48,12 @@ final class AdAttackPath
     /** Mesures dont la fiche montre la preuve. */
     public const EVIDENCE_CONTROLS = ['A.5.15', 'A.5.18', 'A.8.2'];
 
+    /** Nom affiché dans le journal d'audit. */
+    public static function getTypeName(int $nb = 0): string
+    {
+        return __('Attack paths to Domain Admins', 'grcmanager');
+    }
+
     public static function canView(): bool
     {
         return AdSecurityAudit::canView();

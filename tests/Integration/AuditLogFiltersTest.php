@@ -190,8 +190,9 @@ final class AuditLogFiltersTest extends GrcmanagerIntegrationTestCase
         $line = AuditLog::csvRow($rows[0]);
         $this->assertCount(count($headers), $line, 'Une valeur par colonne.');
         $this->assertSame((string) $rows[0]['id'], $line[0]);
-        $this->assertSame('export', $line[5]);
-        $this->assertSame(AuditLog::class, $line[6]);
+        $this->assertSame(AuditLog::getActions()['export'], $line[5]);
+        $this->assertSame(AuditLog::getTypeName(1), $line[6]);
+        $this->assertStringNotContainsString('denied', $line[10], 'Résultat en clair, pas son code.');
         $this->assertSame($ip, $line[9]);
         $this->assertSame((string) $rows[0]['hash'], $line[13]);
         $this->assertNotSame('', $line[2], 'Nom de l\'utilisateur connecté.');

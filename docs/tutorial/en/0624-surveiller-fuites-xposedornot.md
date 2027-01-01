@@ -13,7 +13,7 @@ or with **Have I Been Pwned**, whose API key is paid.
    address of its documentation: no real address is sent.
 4. Without a key, XposedOrNot checks up to 20 addresses per run (the service allows 25 per hour and
    100 per day); the next run resumes where the previous one stopped. To cover many users faster,
-   set the **breachmonitor** automatic action (Setup > Automatic actions) to run every hour.
+   set the **Data breach monitoring** automatic action (Setup > Automatic actions) to run every hour.
 5. If you verified your domain on the XposedOrNot dashboard, paste the **domain API key** it gives
    you: the whole domain is then checked with a single request. The key is encrypted by GLPI and
    never displayed again.

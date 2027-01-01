@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Automatic action: %s"
+msgstr "Azione automatica: %s"
+
+msgid "Import automatically every hour"
+msgstr "Importare automaticamente ogni ora"
+
+msgid "Check the sources automatically every day"
+msgstr "Verificare le fonti automaticamente ogni giorno"
+
+msgid "Read this folder every hour"
+msgstr "Leggere questa cartella ogni ora"
+
+msgid "Read automatically every hour: the availability is more precise with regular readings"
+msgstr "Leggere automaticamente ogni ora: la disponibilità è più precisa con rilevazioni regolari"
+
+msgid "Automatic action \"%s\", every hour."
+msgstr "Azione automatica \"%s\", ogni ora."
+
+msgid "Automatic action \"%s\", once a day."
+msgstr "Azione automatica «%s», una volta al giorno."
+
+msgid "The automatic action \"%s\" has not run for several days: check that the system scheduler (cron) runs the automatic actions of GLPI."
+msgstr "L'azione automatica «%s» non viene eseguita da diversi giorni: verifichi che lo scheduler di sistema (cron) avvii le azioni automatiche di GLPI."
+
+msgid "The automatic action \"%s\" must be in CLI mode: from a page, GLPI does not generate the pack."
+msgstr "L'azione automatica «%s» deve essere in modalità CLI: da una pagina GLPI non genera il fascicolo."
+
+msgid "The daily summary has not run for a day: the people in charge are not informed of new reports. Check that the automatic action \"%s\" is enabled and that the scheduled tasks of GLPI are running."
+msgstr "Il riepilogo giornaliero non viene eseguito da un giorno: le persone responsabili non sono informate delle nuove segnalazioni. Verificare che l'azione automatica «%s» sia attivata e che le attività pianificate di GLPI siano in esecuzione."
+
+msgid "The automatic task \"%s\" is disabled: the next cycles are not opened and the reminders are not sent by themselves. Open each cycle with the button below, or ask your GLPI administrator to enable the task."
+msgstr "L'azione automatica «%s» è disattivata: i cicli successivi non si aprono e i promemoria non partono da soli. Apri ogni ciclo con il pulsante qui sotto, oppure chiedi al tuo amministratore GLPI di attivare l'azione."
+
+msgid "Values used by the training programmes that do not set their own. The participants who have not done the current cycle of a programme are reminded at this interval, counted from the opening of the cycle, at most this number of times. The reminders are sent by the automatic task \"%s\", disabled at installation."
+msgstr "Valori usati dai programmi di formazione che non ne impostano di propri. I partecipanti che non hanno svolto il ciclo in corso di un programma vengono sollecitati a questo intervallo, contato dall'apertura del ciclo, al massimo questo numero di volte. I promemoria sono inviati dall'azione automatica «%s», disattivata all'installazione."
+
+msgid "Scheduled reading: the automatic action \"%s\" reads every Redfish controller once a day (same read-only requests as \"Read now\", health and event log included). It is disabled after installation."
+msgstr "Lettura pianificata: l'azione automatica «%s» legge ogni controller Redfish una volta al giorno (stesse richieste in sola lettura di «Leggi ora», stato e registro eventi inclusi). È disattivata dopo l'installazione."
+
+msgid "the check follows the GLPI automatic action \"%s\", which is turned off (Setup > Automatic actions)"
+msgstr "il controllo segue l'azione automatica «%s» di GLPI, che è disattivata (Configurazione > Azioni automatiche)"
+
+msgid "Free API: up to %1$d addresses per run (the provider allows 25 per hour and 100 per day); the next run resumes where the previous one stopped. To go faster, run the \"%2$s\" automatic action every hour."
+msgstr "API gratuita: al massimo %1$d indirizzi per esecuzione (il fornitore ne accetta 25 all'ora e 100 al giorno); l'esecuzione successiva riprende da dove si è fermata la precedente. Per andare più veloce, eseguire l'azione automatica «%2$s» ogni ora."
+
+msgid "Disabled by default. Once enabled, each person receives one message for the new exposures found by the automatic monitoring. Exposures already in the register are sent only with the \"Notify the user\" action."
+msgstr "Disattivato per impostazione predefinita. Una volta attivato, ogni persona riceve un solo messaggio per le nuove esposizioni trovate dal monitoraggio automatico. Le esposizioni già nel registro sono inviate solo con l'azione \"Avvisare l'utente\"."
+
+msgid "Accreditation authority: job title"
+msgstr "Autorità di accreditamento: qualifica"
+
+msgid "Add to the fleet vulnerability tracking"
+msgstr "Aggiungere al monitoraggio delle vulnerabilità del parco"
+
+msgid "Automatic return to operational"
+msgstr "Ritorno automatico allo stato operativo"
+
+msgid "Contact details to rework"
+msgstr "Recapiti da rivedere"
+
+msgid "Deadline (days)"
+msgstr "Termine (giorni)"
+
+msgid "Excluded accounts"
+msgstr "Account esclusi"
+
+msgid "Excluded statuses"
+msgstr "Stati esclusi"
+
+msgid "Other setting"
+msgstr "Altra impostazione"
+
+msgid "Prefilled content"
+msgstr "Contenuto precompilato"
+
+msgid "Proof required"
+msgstr "Prova obbligatoria"
+
+msgid "Reminder (days before)"
+msgstr "Promemoria (giorni prima)"
+
+msgid "Repositories"
+msgstr "Repository"
+
+msgid "Statuses counted"
+msgstr "Stati conteggiati"
+
+msgid "Subscriptions"
+msgstr "Iscrizioni"
+
+msgid "Ticket: CVSS of at least"
+msgstr "Ticket: CVSS di almeno"
+
+msgid "Ticket: EPSS of at least"
+msgstr "Ticket: EPSS di almeno"
+
+msgid "Reminds the owner of each compliance obligation whose review is due"
+msgstr "Sollecita il proprietario di ogni obbligo di conformità da riesaminare"
+
+msgid "Reminds the owner of each context item whose review is due"
+msgstr "Sollecita il proprietario di ogni elemento di contesto da riesaminare"
+
+msgid "Reminds the person in charge of each overdue corrective action"
+msgstr "Sollecita il responsabile di ogni azione correttiva in ritardo"
+
+msgid "Reminds the owner of each policy whose review is due"
+msgstr "Sollecita il proprietario di ogni politica da riesaminare"
+
+msgid "Reminds the owner of each risk whose review is due"
+msgstr "Sollecita il proprietario di ogni rischio da riesaminare"
+
+msgid "Reminds the person in charge of each overdue risk treatment action"
+msgstr "Sollecita il responsabile di ogni azione di trattamento del rischio in ritardo"
+
+msgid "Reminds the owner of each supplier risk whose review is due"
+msgstr "Sollecita il proprietario di ogni rischio fornitore da riesaminare"
+
+msgid "Warns the participants whose training must be renewed"
+msgstr "Avvisa i partecipanti la cui formazione va rinnovata"
+
+msgid "Tells the CISO group who gains or loses access to the security incidents"
+msgstr "Segnala al gruppo CISO chi ottiene o perde l'accesso agli incidenti di sicurezza"
+
+msgid "Entry added from a report or a detection"
+msgstr "Voce aggiunta da un rapporto o da un rilevamento"
+
+msgid "Approval request withdrawn"
+msgstr "Richiesta di approvazione ritirata"
+
+msgid "Custom framework assessment created"
+msgstr "Valutazione di un framework personalizzato creata"
+
+msgid "Custom framework imported"
+msgstr "Framework personalizzato importato"
+
+msgid "Framework profile imported"
+msgstr "Profilo di framework importato"
+
+msgid "Custom framework deleted"
+msgstr "Framework personalizzato eliminato"
+
+msgid "Correspondence table removed"
+msgstr "Tabella di corrispondenza rimossa"
+
+msgid "Correspondence table imported"
+msgstr "Tabella di corrispondenza importata"
+
+msgid "Assessment copied to another framework"
+msgstr "Valutazione copiata in un altro framework"
+
+msgid "Link added"
+msgstr "Collegamento aggiunto"
+
+msgid "Link removed"
+msgstr "Collegamento rimosso"
+
+msgid "Security sign-off of a project"
+msgstr "Validazione di sicurezza di un progetto"
+
+msgid "Risk profile rights applied"
+msgstr "Diritti di un profilo rischi applicati"
+
+msgid "Ticket created"
+msgstr "Ticket creato"
+
+msgid "Fingerprint of the previous entry"
+msgstr "Impronta della voce precedente"
+
+msgid "Breadcrumb"
+msgstr "Percorso di navigazione"
+
+msgid "Updates the CVE data of the security incidents from the NVD"
+msgstr "Aggiorna i dati CVE degli incidenti di sicurezza dalla NVD"

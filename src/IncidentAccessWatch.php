@@ -188,6 +188,19 @@ class IncidentAccessWatch extends CommonDBTM
     }
 
     /**
+     * Libellé de l'action automatique dans la liste de GLPI.
+     *
+     * @param string $name
+     * @return array<string, string>
+     */
+    public static function cronInfo($name): array
+    {
+        return $name === 'accesswatch'
+            ? ['description' => __('Tells the CISO group who gains or loses access to the security incidents', 'grcmanager')]
+            : [];
+    }
+
+    /**
      * Texte lisible d'un écart, pour la notification.
      *
      * @param array{type: string, profiles_id: int, users_id: int, entities_id: int} $change

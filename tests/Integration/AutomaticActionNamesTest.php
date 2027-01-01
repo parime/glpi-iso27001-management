@@ -53,8 +53,9 @@ final class AutomaticActionNamesTest extends GrcmanagerIntegrationTestCase
     public function testTheSettingsPagesNeverShowAnInternalName(): void
     {
         // « zabbix », « virtualization » : aussi le nom courant du produit ou du sujet, permis hors guillemets.
+        // Casse respectée : la page « Virtualization » se cite par son titre, l'action s'écrit en minuscules.
         $names = implode('|', array_map(static fn (string $name): string => preg_quote($name, '/'), $this->names()));
-        $quoted = '/["«“]\s*(' . $names . ')\s*["»”]/iu';
+        $quoted = '/["«“]\s*(' . $names . ')\s*["»”]/u';
         $tabs = 0;
         foreach (ConfigTabs::tabClasses() as $tab) {
             $page = ConfigTabs::pageData($tab::key());
@@ -102,6 +103,23 @@ final class AutomaticActionNamesTest extends GrcmanagerIntegrationTestCase
         }
         $this->assertGreaterThan(1000, $read);
         $this->assertSame([], $found);
+    }
+
+    /** Sans libellé, la liste des actions automatiques de GLPI n'a que le nom interne à montrer. */
+    public function testEveryActionOfThePluginHasALabel(): void
+    {
+        global $DB;
+
+        $without = [];
+        $tasks = $DB->request(['FROM' => 'glpi_crontasks', 'WHERE' => ['itemtype' => ['LIKE', '%Grcmanager%']]]);
+        foreach ($tasks as $task) {
+            $class = (string) $task['itemtype'];
+            $info = method_exists($class, 'cronInfo') ? $class::cronInfo((string) $task['name']) : [];
+            if (trim((string) ($info['description'] ?? '')) === '') {
+                $without[] = $class . ' : ' . $task['name'];
+            }
+        }
+        $this->assertSame([], $without);
     }
 
     public function testTheTrainingProgrammeNamesTheActionByItsLabel(): void

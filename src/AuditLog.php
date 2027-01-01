@@ -114,6 +114,23 @@ class AuditLog extends CommonGLPI
             'retention_disposal' => __('Due data disposed of (GDPR)', 'grcmanager'),
             // État des services : panne, perturbation, maintenance, retour au vert (manuel ou automatique).
             ServiceStatus::AUDIT_ACTION => __('Service state changed', 'grcmanager'),
+            // Issue #1873 : toute action écrite au journal a un libellé (AuditLogLabelsTest).
+            'add'                             => __('Entry added from a report or a detection', 'grcmanager'),
+            'approval_withdraw'               => __('Approval request withdrawn', 'grcmanager'),
+            'continuity_plan_test'            => __('Plan test', 'grcmanager'),
+            'custom_assessment_create'        => __('Custom framework assessment created', 'grcmanager'),
+            'custom_framework_import'         => __('Custom framework imported', 'grcmanager'),
+            'custom_framework_profile_import' => __('Framework profile imported', 'grcmanager'),
+            'custom_framework_purge'          => __('Custom framework deleted', 'grcmanager'),
+            'delegated_decision'              => __('Delegated decision', 'grcmanager'),
+            'framework_mapping_delete'        => __('Correspondence table removed', 'grcmanager'),
+            'framework_mapping_import'        => __('Correspondence table imported', 'grcmanager'),
+            'framework_projection_copy'       => __('Assessment copied to another framework', 'grcmanager'),
+            'link'                            => __('Link added', 'grcmanager'),
+            'unlink'                          => __('Link removed', 'grcmanager'),
+            'project_signoff'                 => __('Security sign-off of a project', 'grcmanager'),
+            'risk_profile'                    => __('Risk profile rights applied', 'grcmanager'),
+            'ticket_create'                   => __('Ticket created', 'grcmanager'),
         ];
     }
 
@@ -391,6 +408,10 @@ class AuditLog extends CommonGLPI
             $row['profile'] = (int) $row['profiles_id'] > 0
                 ? \Dropdown::getDropdownName('glpi_profiles', (int) $row['profiles_id'])
                 : '';
+            // Sans adresse, l'entrée vient d'une action automatique ou d'une commande du serveur.
+            $row['ip_label'] = ($row['ip'] ?? '') === 'cli'
+                ? __('Command line', 'grcmanager')
+                : (string) ($row['ip'] ?? '');
             $itemtype = (string) $row['itemtype'];
             $row['object'] = $row['action'] === ServiceStatus::AUDIT_ACTION
                 ? ServiceStatus::auditLabel((string) $row['details'])
@@ -440,11 +461,24 @@ class AuditLog extends CommonGLPI
     {
         $headers = [
             'id', __('Date', 'grcmanager'), __('User', 'grcmanager'), __('Real user (impersonation)', 'grcmanager'),
-            __('Profile', 'grcmanager'), __('Action', 'grcmanager'), 'itemtype', 'items_id',
+            __('Profile', 'grcmanager'), __('Action', 'grcmanager'), __('Item type', 'grcmanager'),
+            __('Identifier', 'grcmanager'),
             __('Incident', 'grcmanager'), 'IP', __('Result', 'grcmanager'), __('Details', 'grcmanager'),
         ];
 
-        return self::isWholeLogVisible() ? [...$headers, 'prev_hash', 'hash'] : $headers;
+        return self::isWholeLogVisible() ? [
+            ...$headers, __('Fingerprint of the previous entry', 'grcmanager'), __('Fingerprint', 'grcmanager'),
+        ] : $headers;
+    }
+
+    /** Libellés gardés par langue : l'export en demande un par ligne. */
+    private static function actionLabel(string $action): string
+    {
+        static $labels = [];
+        $language = (string) ($_SESSION['glpilanguage'] ?? '');
+        $labels[$language] ??= self::getActions();
+
+        return $labels[$language][$action] ?? $action;
     }
 
     /**
@@ -459,8 +493,11 @@ class AuditLog extends CommonGLPI
 
         return array_map('strval', [
             $row['id'], $row['date'], $presented['user'], $presented['real_user'], $presented['profile'],
-            $row['action'], $row['itemtype'], $row['items_id'], $row['plugin_grcmanager_securityincidents_id'],
-            $row['ip'], $row['result'], $row['details'], ...$hashes,
+            self::actionLabel((string) $row['action']),
+            self::objectLabel((string) $row['itemtype'], 0), $row['items_id'],
+            $row['plugin_grcmanager_securityincidents_id'], $presented['ip_label'],
+            $row['result'] === 'denied' ? __('Denied', 'grcmanager') : __('Allowed', 'grcmanager'),
+            $row['details'], ...$hashes,
         ]);
     }
 

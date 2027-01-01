@@ -14,7 +14,7 @@ avec **XposedOrNot**, service gratuit, ou avec **Have I Been Pwned**, dont la cl
    l'adresse d'exemple de sa documentation : aucune adresse réelle n'est envoyée.
 4. Sans clé, XposedOrNot vérifie 20 adresses au plus par passage (le service en accepte 25 par heure
    et 100 par jour) ; le passage suivant reprend là où le précédent s'est arrêté. Pour couvrir plus
-   vite un grand nombre d'utilisateurs, réglez l'action automatique **breachmonitor**
+   vite un grand nombre d'utilisateurs, réglez l'action automatique **Surveillance des fuites de données**
    (Configuration > Actions automatiques) pour qu'elle s'exécute toutes les heures.
 5. Si vous avez vérifié votre domaine sur le tableau de bord de XposedOrNot, collez la **clé d'API de
    domaine** qu'il vous remet : tout le domaine est alors vérifié en une seule requête. La clé est

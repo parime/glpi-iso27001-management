@@ -907,4 +907,17 @@ class Policy extends PolicyBase
 
         return $result->getDue() > 0 ? 1 : 0;
     }
+
+    /**
+     * Libellé de l'action automatique dans la liste de GLPI.
+     *
+     * @param string $name
+     * @return array<string, string>
+     */
+    public static function cronInfo($name): array
+    {
+        return $name === 'reviewreminder'
+            ? ['description' => __('Reminds the owner of each policy whose review is due', 'grcmanager')]
+            : [];
+    }
 }
