@@ -24,6 +24,7 @@ use Document;
 use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\DBAL\QuerySubQuery;
 use GlpiPlugin\Grcmanager\Compat\Base\ControlTestBase;
 use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
 use GlpiPlugin\Grcmanager\Services\Compliance\ComplianceAuditScore;
@@ -217,6 +218,24 @@ class ControlTest extends ControlTestBase
 
         return $control->getFromDB((int) ($this->fields['plugin_grcmanager_controls_id'] ?? 0))
             && $control->can($control->getID(), READ);
+    }
+
+    /**
+     * Hooks::ADD_DEFAULT_WHERE : le registre suit les mêmes mesures que canViewItem().
+     *
+     * @param array<int|string, mixed> $criteria
+     * @return array<int|string, mixed>
+     */
+    public static function searchCriteria(array $criteria): array
+    {
+        $controls = Control::getTable();
+        $criteria[] = [self::getTable() . '.plugin_grcmanager_controls_id' => new QuerySubQuery([
+            'SELECT' => 'id',
+            'FROM'   => $controls,
+            'WHERE'  => EntityPerimeter::criteria($controls),
+        ])];
+
+        return $criteria;
     }
 
     public function canCreateItem(): bool

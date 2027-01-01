@@ -23,6 +23,8 @@ from html.parser import HTMLParser
 FRONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'front')
 PLUGIN = '/plugins/grcmanager/front/'
 WORKERS = 6
+# Fiches ouvertes par page et par type : un catalogue en propose des centaines, toutes soumises à la même règle.
+RECORDS = 5
 # Envois de courriels et fichiers volumineux : ouverts par d'autres contrôles.
 SKIP = re.compile(r'logout|\.(export|pdf|csv|ics|public|download|send)\.php|document\.send|[?&](delete|purge|lang)=')
 NOT_OFFERED = re.compile(r'N/A|%[sd]\b')
@@ -165,7 +167,7 @@ def links(base, account):
     pool = sessions(base, account)
     pages = [PLUGIN + n for n in sorted(os.listdir(FRONT))
              if n.endswith('.php') and not n.endswith('.form.php') and not SKIP.search(n)]
-    offered, errors = {}, []
+    offered, seen, errors = {}, {}, []
 
     def read(session, path):
         status, text, _ = session.get(path)
@@ -178,8 +180,12 @@ def links(base, account):
             errors.append('%s : HTTP %d' % (path, status))
         opened += status == 200
         for link in found:
-            if link:
-                offered.setdefault(shape(link), (link, path))
+            if not link or shape(link) in offered:
+                continue
+            kind = (path, link.partition('?')[0])
+            seen[kind] = seen.get(kind, 0) + 1
+            if seen[kind] <= RECORDS:
+                offered[shape(link)] = (link, path)
     targets = sorted(offered.values())
     for (link, origin), status in each(pool, targets, lambda s, target: s.get(target[0])[0]):
         if status >= 400:

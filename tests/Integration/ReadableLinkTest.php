@@ -20,7 +20,10 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\Control;
+use GlpiPlugin\Grcmanager\ControlTest;
 use GlpiPlugin\Grcmanager\ReadableLink;
+use Search;
 use Ticket;
 
 /** Un ticket cité par une page du plugin n'est un lien que pour qui peut l'ouvrir. */
@@ -54,6 +57,44 @@ final class ReadableLinkTest extends GrcmanagerIntegrationTestCase
             $this->assertStringContainsString('Ticket 1', $html);
         } finally {
             $_SESSION['glpiactiveprofile'][Ticket::$rightname] = $saved;
+        }
+    }
+
+    public function testTheTestRegisterOnlyOffersControlsThatOpen(): void
+    {
+        global $DB;
+
+        $entity = $this->createTestEntity(0, 'PHPUnit registre');
+        $tests = [];
+        foreach ([0, $entity] as $owner) {
+            $DB->insert(Control::getTable(), [
+                'code'         => 'PU.99.9',
+                'theme'        => 'organizational',
+                'entities_id'  => $owner,
+                'is_recursive' => 0,
+            ]);
+            $DB->insert(ControlTest::getTable(), [
+                'plugin_grcmanager_controls_id' => $DB->insertId(),
+                'test_date'                     => '2026-01-01',
+            ]);
+            $tests[$owner] = (int) $DB->insertId();
+        }
+        $found = static function () use ($tests): array {
+            $data = Search::getDatas(ControlTest::class, ['list_limit' => 100000, 'reset' => 'reset']);
+            $ids = array_map('intval', array_column($data['data']['rows'], 'id'));
+
+            return array_values(array_intersect($tests, $ids));
+        };
+        $session = $_SESSION;
+        try {
+            foreach ([[$entity], [0, $entity]] as $entities) {
+                $_SESSION['glpiactiveentities'] = $entities;
+                $_SESSION['glpiactiveentities_string'] = self::entitiesString($entities);
+                $_SESSION['glpishowallentities'] = 0;
+                $this->assertSame(array_values(array_intersect_key($tests, array_flip($entities))), $found());
+            }
+        } finally {
+            $_SESSION = $session;
         }
     }
 

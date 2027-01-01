@@ -931,6 +931,10 @@ function plugin_grcmanager_restricted_documents_where(array $params): array
         return [$itemtype, \GlpiPlugin\Grcmanager\ItemStandard::restrictSearch($itemtype, (array) $params[1])];
     }
 
+    if (($params[0] ?? '') === \GlpiPlugin\Grcmanager\ControlTest::class) {
+        return [$params[0], \GlpiPlugin\Grcmanager\ControlTest::searchCriteria((array) $params[1])];
+    }
+
     return \GlpiPlugin\Grcmanager\RestrictedDocument::addDefaultWhere($params);
 }
 
