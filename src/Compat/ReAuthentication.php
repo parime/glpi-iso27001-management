@@ -47,8 +47,13 @@ final class ReAuthentication
         // GLPI 12 répond dans le quatrième paramètre ; GLPI 11 ne l'a pas et l'ignore.
         $allowed = is_callable($method) && call_user_func_array($method, [$id, $right, &$input, &$needed]) === true;
 
-        /** @var bool|null $needed */
-        return $allowed || $needed === true;
+        return $allowed || self::isTrue($needed);
+    }
+
+    /** Valeur écrite par référence, que l'analyse statique ne suit pas. */
+    private static function isTrue(mixed $value): bool
+    {
+        return $value === true;
     }
 
     /**

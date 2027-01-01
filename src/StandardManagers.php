@@ -538,13 +538,14 @@ final class StandardManagers
      */
     public static function standardsOf(CommonDBTM $item): ?array
     {
+        $own = [$item::class, 'activeStandard'];
         $standards = match (true) {
             in_array($item::class, ItemStandard::ITEMTYPES, true)
                 => ItemStandard::of($item::class, (int) ($item->fields['id'] ?? 0)),
             $item instanceof PhysicalSecurityAssessment => self::physicalStandards($item),
             in_array($item::class, self::ISMS_ITEMTYPES, true)
                 => array_filter([StandardRules::ISO27001], ActiveStandards::isActive(...)),
-            method_exists($item, 'activeStandard') => [(string) $item::activeStandard()],
+            is_callable($own) => [(string) $own()],
             default => [],
         };
         if ($standards === []) {
