@@ -56,7 +56,7 @@ trait RegisterItemsTrait
         return new $class();
     }
 
-    /** @phpstan-assert-if-true CommonDBTM $item */
+    /** @phpstan-assert-if-true =CommonDBTM $item */
     private static function isRecord(CommonGLPI $item): bool
     {
         return $item instanceof CommonDBTM && is_a($item, static::RECORD);
