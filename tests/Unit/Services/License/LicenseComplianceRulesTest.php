@@ -412,4 +412,86 @@ final class LicenseComplianceRulesTest extends TestCase
             [self::licence(1, 10, 1, 10), self::licence(2, 10, 1, 4), self::licence(3, 10, 1, 6)]
         ));
     }
+
+    /** @return array{licence_id: int, itemtype: string, items_id: int} */
+    private static function person(int $licence, int $user): array
+    {
+        return ['licence_id' => $licence, 'itemtype' => R::USER, 'items_id' => $user];
+    }
+
+    /** Issue #834 : licence expirée ou bientôt échue, encore affectée à une personne, sans installation. */
+    public function testALicenceAssignedToAPersonIsInUseWithoutAnyInstallation(): void
+    {
+        $licences = [self::licence(1, 10, 1, 5, false, '2020-01-01')];
+        self::assertSame([], self::evaluate([], $licences), 'Ni personne ni appareil : pas utilisée.');
+        $findings = self::evaluate([], $licences, [self::person(1, 7), self::person(1, 8), self::person(1, 8)]);
+        self::assertSame([R::FINDING_EXPIRED . ':entity:1:10:0/5'], self::summary($findings));
+        self::assertSame(2, $findings[0]['users'] ?? null);
+        self::assertSame(0, $findings[0]['assigned'] ?? null);
+
+        // Une autre licence valable ne change rien : la personne est encore sur la licence expirée.
+        $licences[] = self::licence(2, 10, 1, 5);
+        self::assertCount(1, self::evaluate([], $licences, [self::person(1, 7)]));
+        self::assertSame([], self::evaluate([], $licences), 'Sans la personne, rien à signaler.');
+
+        $soon = [self::licence(3, 10, 1, 5, false, date('Y-m-d', (int) strtotime(self::TODAY . ' +10 days')))];
+        self::assertSame([], self::evaluate([], $soon, [], 60));
+        $findings = self::evaluate([], $soon, [self::person(3, 7)], 60);
+        self::assertSame(R::FINDING_EXPIRING, $findings[0]['type'] ?? null);
+        self::assertSame(1, $findings[0]['users'] ?? null);
+    }
+
+    /** Issue #834 : les appareils d'une personne affectée comptent pour un seul poste. */
+    public function testTheDevicesOfAnAssignedPersonCountForOneSeat(): void
+    {
+        $device = static fn (int $computer, int $user): array
+            => ['users_id' => $user] + self::install(10, 1, $computer);
+        $installs = [$device(100, 7), $device(101, 7), $device(102, 7)];
+        $licences = [self::licence(1, 10, 1, 1)];
+        self::assertSame(
+            [R::FINDING_OVERDEPLOYED . ':entity:1:10:3/1'],
+            self::summary(self::evaluate($installs, $licences)),
+            'Licence par appareil : trois postes.'
+        );
+        self::assertSame([], self::evaluate($installs, $licences, [self::person(1, 7)]));
+
+        // Un appareil d'une autre personne demande un deuxième poste.
+        $findings = self::evaluate([...$installs, $device(103, 9)], $licences, [self::person(1, 7)]);
+        self::assertSame([R::FINDING_OVERDEPLOYED . ':entity:1:10:4/1'], self::summary($findings));
+        self::assertSame([2, 1], [$findings[0]['needed'] ?? null, $findings[0]['users'] ?? null]);
+
+        // Affectation à une licence expirée : elle ne regroupe plus rien.
+        $expired = [self::licence(2, 10, 1, 5, false, '2020-01-01'), ...$licences];
+        self::assertContains(
+            R::FINDING_OVERDEPLOYED . ':entity:1:10:3/1',
+            self::summary(self::evaluate($installs, $expired, [self::person(2, 7)]))
+        );
+    }
+
+    /** Issue #834 : une personne sans appareil occupe un poste, sans double compte avec un appareil anonyme. */
+    public function testPeopleWithoutADeviceTakeASeat(): void
+    {
+        $licences = [self::licence(1, 10, 1, 2)];
+        $people = [self::person(1, 7), self::person(1, 8), self::person(1, 9)];
+        $findings = self::evaluate([], $licences, $people);
+        self::assertSame([R::FINDING_OVERDEPLOYED . ':entity:1:10:0/2'], self::summary($findings));
+        self::assertSame(3, $findings[0]['needed'] ?? null);
+        self::assertSame([], self::evaluate([], $licences, array_slice($people, 0, 2)));
+
+        // Deux appareils sans utilisateur connu : peut-être les leurs, donc deux postes et pas quatre.
+        $installs = [self::install(10, 1, 100), self::install(10, 1, 101)];
+        self::assertSame([], self::evaluate($installs, $licences, array_slice($people, 0, 2)));
+        // Illimitée : tout est couvert.
+        self::assertSame([], self::evaluate([], [self::licence(1, 10, 1, -1)], $people));
+    }
+
+    /** Issue #834 : licence partagée avec les sous-entités, personnes affectées sans appareil. */
+    public function testASharedLicenceCountsItsPeopleOnce(): void
+    {
+        $licences = [self::licence(1, 10, 1, 1, true)];
+        $people = [self::person(1, 7), self::person(1, 8)];
+        $findings = self::evaluate([['users_id' => 7] + self::install(10, 2, 100)], $licences, $people);
+        self::assertSame([R::FINDING_OVERDEPLOYED . ':subtree:1:10:1/1'], self::summary($findings));
+        self::assertSame(2, $findings[0]['needed'] ?? null);
+    }
 }

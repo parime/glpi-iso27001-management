@@ -51,6 +51,10 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
     public const EVENT = 'competence_gaps_unplanned';
     public const CRON_NAME = 'competencegaps';
 
+    /** Part limitée d'un destinataire : ses collaborateurs, ou les compétences dont il est responsable. */
+    public const SHARE_REPORTS = 'reports';
+    public const SHARE_COMPETENCES = 'competences';
+
     /** Écarts cités dans un envoi : au-delà, le nombre seul est donné. */
     public const MAX_LISTED = 50;
 
@@ -126,26 +130,28 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
     /**
      * Écarts de l'alerte que ce destinataire peut lire.
      *
-     * @param bool $reportsOnly seulement les personnes dont il est le responsable hiérarchique
+     * @param list<string> $shares parts qui le concernent (SHARE_*) ; vide : toute l'alerte
      * @return list<array{person: int, competence_id: int, level: int, trainings: list<int>, entities?: list<int>}>
      */
-    public function visibleGaps(int $usersId, bool $reportsOnly = false): array
+    public function visibleGaps(int $usersId, array $shares = []): array
     {
-        return $this->filterVisible($this->gaps(), $usersId, $reportsOnly);
+        return $this->filterVisible($this->gaps(), $usersId, $shares);
     }
 
     /**
      * Nombre d'écarts sans formation planifiée, déjà signalés compris, que ce destinataire peut lire.
      * Hors envoi (alerte relue), le total enregistré n'est donné qu'à qui lit toute l'alerte.
+     *
+     * @param list<string> $shares parts qui le concernent (SHARE_*) ; vide : toute l'alerte
      */
-    public function visibleTotal(int $usersId, bool $reportsOnly = false): int
+    public function visibleTotal(int $usersId, array $shares = []): int
     {
         if ($this->unplanned !== []) {
-            return count($this->filterVisible($this->unplanned, $usersId, $reportsOnly));
+            return count($this->filterVisible($this->unplanned, $usersId, $shares));
         }
-        $visible = count($this->visibleGaps($usersId, $reportsOnly));
+        $visible = count($this->visibleGaps($usersId, $shares));
 
-        return !$reportsOnly && $visible === count($this->gaps())
+        return $shares === [] && $visible === count($this->gaps())
             ? max($visible, (int) ($this->fields['total'] ?? 0))
             : $visible;
     }
@@ -153,18 +159,23 @@ class CompetenceGapAlert extends CompetenceGapAlertBase
     /**
      * @template T of array{person: int, competence_id: int, level: int, entities?: list<int>}
      * @param list<T> $gaps
+     * @param list<string> $shares
      * @return list<T>
      */
-    private function filterVisible(array $gaps, int $usersId, bool $reportsOnly): array
+    private function filterVisible(array $gaps, int $usersId, array $shares): array
     {
         if ($usersId <= 0) {
             return [];
         }
-        if ($reportsOnly) {
-            $supervisors = self::supervisors(array_column($gaps, 'person'));
+        if ($shares !== []) {
+            $supervisors = in_array(self::SHARE_REPORTS, $shares, true)
+                ? self::supervisors(array_column($gaps, 'person')) : [];
+            $owners = in_array(self::SHARE_COMPETENCES, $shares, true)
+                ? Competence::ownersFor(array_column($gaps, 'competence_id')) : [];
             $gaps = array_filter(
                 $gaps,
                 static fn (array $gap): bool => ($supervisors[$gap['person']] ?? 0) === $usersId
+                    || ($owners[$gap['competence_id']] ?? 0) === $usersId
             );
         }
 

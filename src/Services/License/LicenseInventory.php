@@ -20,11 +20,12 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\License;
 
 use Config;
+use GlpiPlugin\Grcmanager\Compat\GlpiVersion;
 
 /**
  * Issue #779 : lecture, en lecture seule, des objets natifs de GLPI utiles au contrôle des licences
  * (Software, SoftwareVersion, Item_SoftwareVersion, SoftwareLicense, Item_SoftwareLicense,
- * Manufacturer), et réglages des éditeurs surveillés.
+ * SoftwareLicense_User sous GLPI 12, Manufacturer), et réglages des éditeurs surveillés.
  *
  * Seul ce que la personne peut voir est lu :
  * - installations sur les types d'actifs qu'elle a le droit de lire, dans ses entités actives (#536),
@@ -140,8 +141,16 @@ final class LicenseInventory
             $installs[] = $row['install'];
             $software[$row['software']['id']] = $row['software'];
         }
+        // Issue #834 : logiciels sans installation, dont une licence est affectée à une personne.
+        $users = self::userAssignments();
+        $software += self::softwareOfLicences(array_column($users, 'licence_id'), array_keys($software));
         $licences = self::licences(array_keys($software), $restrict);
-        $assignments = self::assignments(array_map(static fn (array $l): int => $l['id'], $licences));
+        $licenceIds = array_column($licences, 'id');
+        $read = array_fill_keys($licenceIds, true);
+        $assignments = array_merge(
+            self::assignments($licenceIds),
+            array_values(array_filter($users, static fn (array $u): bool => isset($read[$u['licence_id']])))
+        );
         $entities = [];
         foreach ($installs as $install) {
             $entities[$install['entity_id']] = true;
@@ -232,8 +241,10 @@ final class LicenseInventory
                 continue;
             }
             $itemTable = $itemtype::getTable();
+            $withUser = self::hasUserAssignments() && $DB->fieldExists($itemTable, 'users_id');
             $iterator = $DB->request([
                 'SELECT'     => [
+                    ...($withUser ? ["{$itemTable}.users_id AS item_user"] : []),
                     'glpi_items_softwareversions.items_id',
                     "{$itemTable}.name AS item_name",
                     "{$itemTable}.entities_id AS item_entity",
@@ -280,6 +291,7 @@ final class LicenseInventory
                         'itemtype'    => $itemtype,
                         'items_id'    => (int) $row['items_id'],
                         'item_name'   => (string) ($row['item_name'] ?? ''),
+                        'users_id'    => (int) ($row['item_user'] ?? 0),
                     ],
                     'software' => [
                         'id'           => $softwareId,
@@ -368,6 +380,105 @@ final class LicenseInventory
         }
 
         return $assignments;
+    }
+
+    /**
+     * Les licences affectées à des personnes sont comptées sous GLPI 12 ; rien ne change sous GLPI 11.
+     */
+    public static function hasUserAssignments(): bool
+    {
+        global $DB;
+
+        return GlpiVersion::isAtLeast12() && $DB->tableExists('glpi_softwarelicenses_users');
+    }
+
+    /**
+     * Personnes affectées aux licences, hors comptes dans la corbeille (règle native de GLPI). Seul leur
+     * nombre est montré, et seulement pour les licences que la personne peut lire.
+     *
+     * @return list<Assignment>
+     */
+    private static function userAssignments(): array
+    {
+        global $DB;
+
+        if (!self::hasUserAssignments()) {
+            return [];
+        }
+        $assignments = [];
+        foreach (
+            $DB->request([
+                'SELECT'     => [
+                    'glpi_softwarelicenses_users.softwarelicenses_id',
+                    'glpi_softwarelicenses_users.users_id',
+                ],
+                'FROM'       => 'glpi_softwarelicenses_users',
+                'INNER JOIN' => [
+                    'glpi_users' => ['FKEY' => ['glpi_softwarelicenses_users' => 'users_id', 'glpi_users' => 'id']],
+                ],
+                'WHERE'      => ['glpi_users.is_deleted' => 0],
+            ]) as $row
+        ) {
+            $assignments[] = [
+                'licence_id' => (int) $row['softwarelicenses_id'],
+                'itemtype'   => LicenseComplianceRules::USER,
+                'items_id'   => (int) $row['users_id'],
+            ];
+        }
+
+        return $assignments;
+    }
+
+    /**
+     * Logiciels de ces licences, sans ceux déjà lus.
+     *
+     * @param list<int> $licenceIds
+     * @param list<int> $known
+     * @return array<int, Software>
+     */
+    private static function softwareOfLicences(array $licenceIds, array $known): array
+    {
+        global $DB;
+
+        if ($licenceIds === []) {
+            return [];
+        }
+        $software = [];
+        foreach (
+            $DB->request([
+                'SELECT'     => ['glpi_softwares.id', 'glpi_softwares.name', 'glpi_manufacturers.name AS manufacturer'],
+                'DISTINCT'   => true,
+                'FROM'       => 'glpi_softwares',
+                'INNER JOIN' => [
+                    'glpi_softwarelicenses' => ['FKEY' => [
+                        'glpi_softwarelicenses' => 'softwares_id',
+                        'glpi_softwares'        => 'id',
+                    ]],
+                ],
+                'LEFT JOIN'  => [
+                    'glpi_manufacturers' => ['FKEY' => [
+                        'glpi_softwares'     => 'manufacturers_id',
+                        'glpi_manufacturers' => 'id',
+                    ]],
+                ],
+                'WHERE'      => [
+                    'glpi_softwarelicenses.id'         => array_values(array_unique($licenceIds)),
+                    'glpi_softwarelicenses.is_deleted' => 0,
+                    'glpi_softwares.is_deleted'        => 0,
+                    'glpi_softwares.is_template'       => 0,
+                ],
+            ]) as $row
+        ) {
+            if (!in_array((int) $row['id'], $known, true)) {
+                $software[(int) $row['id']] = [
+                    'id'           => (int) $row['id'],
+                    'name'         => (string) ($row['name'] ?? ''),
+                    'manufacturer' => (string) ($row['manufacturer'] ?? ''),
+                ];
+            }
+        }
+
+        return $software;
     }
 
     /**

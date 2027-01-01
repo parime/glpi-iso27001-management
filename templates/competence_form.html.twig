@@ -34,6 +34,17 @@
       'full_width': true,
       'add_field_html': hints.hint(__('What a person with this competence knows how to do.', 'grcmanager')),
    }) }}
+   {# Issue #834 : responsable propre à la compétence. #}
+   {% set owner_hint = hints.hint(__('Can receive the gaps on this competence that have no planned training: add the recipient "Owner of the competence" to the "Competence gaps without planned training" notification. Without an owner, they go to the owner of the certification readiness, or else to the owner of the target audit.', 'grcmanager')) %}
+   {% if owner_choice %}
+      {{ fields.dropdownField('User', 'users_id_owner', item.fields['users_id_owner'], __('Owner', 'grcmanager'), {
+         'right': 'all',
+         'entity': item.fields['entities_id'],
+         'add_field_html': owner_hint,
+      }) }}
+   {% elseif owner_name %}
+      {{ fields.readOnlyField('', owner_name, __('Owner', 'grcmanager')) }}
+   {% endif %}
    {{ fields.textareaField('comment', item.fields['comment'], __('Comments'), {'full_width': true}) }}
 
    {% if not item.isNewItem() %}

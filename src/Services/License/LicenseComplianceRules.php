@@ -35,7 +35,10 @@ namespace GlpiPlugin\Grcmanager\Services\License;
  *   couvert par une licence qui autorise le dépassement (allow_overquota) reste signalé, avec cette
  *   précision. Taux de couverture des logiciels commerciaux surveillés (coverage()) ;
  * - lot 3 : hiérarchie des licences (licences filles) : une famille de licences comptée une fois
- *   dans les postes (seatCount()).
+ *   dans les postes (seatCount()) ;
+ * - issue #834 : personnes affectées à une licence (SoftwareLicense_User, GLPI 12). Une licence expirée
+ *   encore affectée à une personne est encore utilisée, même sans installation. Pour les postes, les
+ *   appareils d'une personne affectée comptent ensemble pour un seul (demand()).
  *
  * Entités (#536) : une licence compte pour une entité si elle lui appartient, ou si elle est
  * récursive et appartient à une entité parente. Une licence récursive est partagée par les
@@ -45,7 +48,7 @@ namespace GlpiPlugin\Grcmanager\Services\License;
  *
  * @phpstan-type Software array{id: int, name: string, manufacturer: string}
  * @phpstan-type Install array{software_id: int, entity_id: int, itemtype: string, items_id: int,
- *     item_name: string}
+ *     item_name: string, users_id?: int}
  * @phpstan-type Licence array{id: int, name: string, software_id: int, entity_id: int,
  *     is_recursive: bool, number: int, expire: string, allow_overquota?: bool, parent_id?: int}
  * @phpstan-type Assignment array{licence_id: int, itemtype: string, items_id: int}
@@ -53,7 +56,7 @@ namespace GlpiPlugin\Grcmanager\Services\License;
  * @phpstan-type Finding array{type: string, scope: string, entity_id: int, software_id: int,
  *     software_name: string, manufacturer: string, installs: int, seats: int, licence_id: int,
  *     licence_name: string, expire: string, assigned: int, assets: list<Asset>, overquota_allowed: bool,
- *     nested: bool}
+ *     nested: bool, users: int, needed: int}
  */
 final class LicenseComplianceRules
 {
@@ -94,6 +97,9 @@ final class LicenseComplianceRules
         'Redistributable', 'Runtime', 'Acrobat Reader', 'Edge', 'OneDrive', 'Teams', 'WebView', 'Update',
         'Language Pack', 'Visual Studio Code',
     ];
+
+    /** Issue #834 : type d'une affectation à une personne (les autres sont des actifs). */
+    public const USER = 'User';
 
     public const MAX_LIST_ENTRIES = 200;
 
@@ -365,7 +371,7 @@ final class LicenseComplianceRules
      * @param array<int, Software> $software Logiciels par identifiant.
      * @param list<Install> $installs Installations visibles (un actif peut avoir plusieurs versions).
      * @param list<Licence> $licences Licences visibles (non supprimées, hors gabarits).
-     * @param list<Assignment> $assignments Actifs affectés aux licences.
+     * @param list<Assignment> $assignments Actifs et personnes affectés aux licences.
      * @param array<int, list<int>> $ancestors Entités parentes de chaque entité citée.
      * @param list<string> $publishers Éditeurs surveillés.
      * @param list<string> $ignored Logiciels ignorés (partie du nom).
@@ -388,8 +394,10 @@ final class LicenseComplianceRules
 
         // Actifs équipés, par logiciel puis par entité (un actif compte une fois par logiciel).
         $bySoftware = [];
+        $assetUsers = [];
         foreach ($installs as $install) {
             $key = $install['itemtype'] . ':' . $install['items_id'];
+            $assetUsers[$key] = (int) ($install['users_id'] ?? 0);
             $bySoftware[$install['software_id']][$install['entity_id']][$key] = [
                 'itemtype'  => $install['itemtype'],
                 'items_id'  => $install['items_id'],
@@ -400,6 +408,13 @@ final class LicenseComplianceRules
         foreach ($licences as $licence) {
             $licencesBySoftware[$licence['software_id']][] = $licence;
         }
+        [$assignedByLicence, $usersByLicence] = self::splitAssignments($assignments);
+        // Logiciels sans installation visible, mais dont une licence est affectée à une personne.
+        foreach ($licences as $licence) {
+            if (isset($usersByLicence[$licence['id']])) {
+                $bySoftware[$licence['software_id']] ??= [];
+            }
+        }
 
         $findings = [];
         foreach ($bySoftware as $softwareId => $byEntity) {
@@ -408,6 +423,14 @@ final class LicenseComplianceRules
                 continue;
             }
             $softwareLicences = $licencesBySoftware[$softwareId] ?? [];
+            // Personnes qui ont le logiciel sur un appareil visible.
+            $equipped = array_flip(array_intersect_key($assetUsers, array_merge([], ...array_values($byEntity))));
+            // Entité d'une licence affectée à des personnes : contrôlée même sans appareil équipé.
+            foreach ($softwareLicences as $licence) {
+                if (isset($usersByLicence[$licence['id']])) {
+                    $byEntity[$licence['entity_id']] ??= [];
+                }
+            }
             ksort($byEntity);
             // Entités déjà en surdéploiement à elles seules.
             $flagged = [];
@@ -436,7 +459,9 @@ final class LicenseComplianceRules
                 $valid = self::valid($applicable, $today);
                 $count = self::seatCount($applicable, $today);
                 $seats = $count['seats'];
-                if ($valid !== [] && $seats !== null && count($assets) > $seats) {
+                $own = array_filter($valid, static fn (array $l): bool => $l['entity_id'] === $entityId);
+                $needed = self::demand($assets, $assetUsers, $valid, $own, $usersByLicence, $equipped);
+                if ($valid !== [] && $seats !== null && $needed > $seats) {
                     $flagged[$entityId] = true;
                     $finding = self::finding(
                         self::FINDING_OVERDEPLOYED,
@@ -448,6 +473,8 @@ final class LicenseComplianceRules
                     );
                     $finding['overquota_allowed'] = self::allowsOverquota($valid);
                     $finding['nested'] = $count['nested'];
+                    $finding['needed'] = $needed;
+                    $finding['users'] = count(self::assignedUsers($valid, $usersByLicence));
                     $findings[] = $finding;
                 }
             }
@@ -471,7 +498,7 @@ final class LicenseComplianceRules
                 }
                 // Chaque entité équipée est déjà signalée à elle seule (en particulier quand une seule
                 // entité est équipée) : le constat du périmètre n'apprendrait rien de plus.
-                if ($demand === [] || $alreadyFlagged) {
+                if ($alreadyFlagged) {
                     continue;
                 }
                 $supply = array_values(array_filter(
@@ -481,7 +508,10 @@ final class LicenseComplianceRules
                 ));
                 $count = self::seatCount($supply, $today);
                 $seats = $count['seats'];
-                if (self::valid($supply, $today) !== [] && $seats !== null && count($demand) > $seats) {
+                $valid = self::valid($supply, $today);
+                $own = array_filter($valid, static fn (array $l): bool => $isUnder($l['entity_id'], $owner));
+                $needed = self::demand($demand, $assetUsers, $valid, $own, $usersByLicence, $equipped);
+                if ($valid !== [] && $seats !== null && $needed > $seats) {
                     $finding = self::finding(
                         self::FINDING_OVERDEPLOYED,
                         self::SCOPE_SUBTREE,
@@ -490,19 +520,16 @@ final class LicenseComplianceRules
                         $demand,
                         $seats
                     );
-                    $finding['overquota_allowed'] = self::allowsOverquota(self::valid($supply, $today));
+                    $finding['overquota_allowed'] = self::allowsOverquota($valid);
                     $finding['nested'] = $count['nested'];
+                    $finding['needed'] = $needed;
+                    $finding['users'] = count(self::assignedUsers($valid, $usersByLicence));
                     $findings[] = $finding;
                 }
             }
         }
 
         // Licences expirées encore utilisées.
-        $assignedByLicence = [];
-        foreach ($assignments as $assignment) {
-            $assetKey = $assignment['itemtype'] . ':' . $assignment['items_id'];
-            $assignedByLicence[$assignment['licence_id']][$assetKey] = true;
-        }
         foreach ($licences as $licence) {
             if (!self::isExpired($licence['expire'], $today)) {
                 continue;
@@ -529,7 +556,8 @@ final class LicenseComplianceRules
                     && !self::isExpired($l['expire'], $today)
                     && self::countsFor($l, $licence['entity_id'], $ancestors[$licence['entity_id']] ?? [])
             );
-            if ($stillAssigned === [] && ($inScope === [] || $otherValid !== [])) {
+            $users = count($usersByLicence[$licence['id']] ?? []);
+            if ($stillAssigned === [] && $users === 0 && ($inScope === [] || $otherValid !== [])) {
                 continue;
             }
             $assets = $stillAssigned !== [] ? $stillAssigned + $inScope : $inScope;
@@ -545,6 +573,7 @@ final class LicenseComplianceRules
             $finding['licence_name'] = $licence['name'];
             $finding['expire'] = $licence['expire'];
             $finding['assigned'] = count($stillAssigned);
+            $finding['users'] = $users;
             $finding['assets'] = array_slice(array_values($assets), 0, self::MAX_ASSETS);
             $findings[] = $finding;
         }
@@ -572,7 +601,8 @@ final class LicenseComplianceRules
                     }
                 }
                 $stillAssigned = array_intersect_key($installed, $assignedByLicence[$licence['id']] ?? []);
-                if ($stillAssigned === [] && $inScope === []) {
+                $users = count($usersByLicence[$licence['id']] ?? []);
+                if ($stillAssigned === [] && $inScope === [] && $users === 0) {
                     continue;
                 }
                 // Renouvellement déjà enregistré : une autre licence valable au-delà de l'horizon.
@@ -598,6 +628,7 @@ final class LicenseComplianceRules
                 $finding['licence_name'] = $licence['name'];
                 $finding['expire'] = $licence['expire'];
                 $finding['assigned'] = count($stillAssigned);
+                $finding['users'] = $users;
                 $finding['assets'] = array_slice(array_values($stillAssigned + $inScope), 0, self::MAX_ASSETS);
                 $findings[] = $finding;
             }
@@ -712,7 +743,85 @@ final class LicenseComplianceRules
             'assets'        => array_slice(array_values($assets), 0, self::MAX_ASSETS),
             'overquota_allowed' => false,
             'nested'        => false,
+            'users'         => 0,
+            'needed'        => count($assets),
         ];
+    }
+
+    /**
+     * Affectations par licence : actifs d'un côté, personnes de l'autre.
+     *
+     * @param list<Assignment> $assignments
+     * @return array{0: array<int, array<string, true>>, 1: array<int, array<int, true>>}
+     */
+    private static function splitAssignments(array $assignments): array
+    {
+        $assets = [];
+        $users = [];
+        foreach ($assignments as $assignment) {
+            if ($assignment['itemtype'] === self::USER) {
+                $users[$assignment['licence_id']][$assignment['items_id']] = true;
+            } else {
+                $assets[$assignment['licence_id']][$assignment['itemtype'] . ':' . $assignment['items_id']] = true;
+            }
+        }
+
+        return [$assets, $users];
+    }
+
+    /**
+     * @param array<Licence> $licences
+     * @param array<int, array<int, true>> $usersByLicence
+     * @return array<int, true>
+     */
+    private static function assignedUsers(array $licences, array $usersByLicence): array
+    {
+        $users = [];
+        foreach ($licences as $licence) {
+            $users += $usersByLicence[$licence['id']] ?? [];
+        }
+
+        return $users;
+    }
+
+    /**
+     * Postes nécessaires : un par appareil équipé, sauf ceux d'une personne affectée à une licence valable,
+     * qui comptent ensemble pour un seul. Une personne affectée sans appareil équipé occupe aussi un poste ;
+     * elle peut être l'utilisateur d'un appareil qui n'en indique aucun : les deux ne s'ajoutent pas, pour
+     * ne jamais signaler un surdéploiement qui n'existe pas.
+     *
+     * @param array<string, Asset> $assets
+     * @param array<string, int> $assetUsers utilisateur de chaque appareil (0 : non renseigné)
+     * @param array<Licence> $valid licences valables qui comptent pour le périmètre
+     * @param array<Licence> $own celles qui appartiennent au périmètre (personnes sans appareil)
+     * @param array<int, array<int, true>> $usersByLicence
+     * @param array<int, mixed> $equipped personnes qui ont le logiciel sur un appareil, tous périmètres
+     */
+    private static function demand(
+        array $assets,
+        array $assetUsers,
+        array $valid,
+        array $own,
+        array $usersByLicence,
+        array $equipped
+    ): int {
+        $assigned = self::assignedUsers($valid, $usersByLicence);
+        $withDevice = [];
+        $others = 0;
+        $unknown = 0;
+        foreach (array_keys($assets) as $key) {
+            $user = $assetUsers[$key] ?? 0;
+            if ($user <= 0) {
+                $unknown++;
+            } elseif (isset($assigned[$user])) {
+                $withDevice[$user] = true;
+            } else {
+                $others++;
+            }
+        }
+        $idle = count(array_diff_key(self::assignedUsers($own, $usersByLicence), $equipped));
+
+        return $others + count($withDevice) + max($unknown, $idle);
     }
 
     /**

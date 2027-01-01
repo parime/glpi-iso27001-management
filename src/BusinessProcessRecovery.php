@@ -591,6 +591,60 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         return $result;
     }
 
+    public static function getProgrammeExportURL(): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/recoveryprogramme.export.php';
+    }
+
+    /**
+     * Issue #834 : programme des tests de reprise en CSV, une ligne par processus, avec les mêmes chiffres
+     * que la page. Cellules brutes : la page d'export les neutralise (Csv::neutralizeRow()).
+     *
+     * @param array{years: list<int>, rows: list<array<string, mixed>>, counts: array<string, int>} $programme
+     * @return list<list<string>>
+     */
+    public static function programmeCsvRows(array $programme): array
+    {
+        $results = self::resultLabels();
+        $due = self::dueLabels();
+        $lines = [array_merge([BusinessProcess::getTypeName(1)], array_map('strval', $programme['years']), [
+            __('Last test', 'grcmanager'),
+            __('Type of exercise', 'grcmanager'),
+            __('Measured recovery time', 'grcmanager'),
+            __('Measured data loss', 'grcmanager'),
+            __('Result', 'grcmanager'),
+            self::getTypeName(Session::getPluralNumber()),
+            __('Test frequency (months)', 'grcmanager'),
+            __('Next test due', 'grcmanager'),
+            __('Status', 'grcmanager'),
+        ])];
+        foreach ($programme['rows'] as $row) {
+            $last = $row['last'] ?? [];
+            $lines[] = array_merge(
+                [(string) $row['name']],
+                array_map(
+                    static fn (int $year): string => (string) $results[$row['coverage'][$year]][2],
+                    $programme['years']
+                ),
+                [
+                    (string) ($last['date'] ?? __('Never tested', 'grcmanager')),
+                    (string) ($last['type'] ?? ''),
+                    (string) ($last['duration'] ?? ''),
+                    (string) ($last['rpo_duration'] ?? ''),
+                    $last === [] ? '' : (string) $results[$last['result']][2],
+                    (string) $row['count'],
+                    (string) $row['months'],
+                    (string) $row['due_label'],
+                    (string) $due[$row['due_status']][2],
+                ]
+            );
+        }
+
+        return $lines;
+    }
+
     /**
      * Tests enregistrés pendant un exercice, limités aux processus lisibles (les autres sont comptés).
      *

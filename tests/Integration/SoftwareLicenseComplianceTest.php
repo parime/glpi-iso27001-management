@@ -563,4 +563,75 @@ final class SoftwareLicenseComplianceTest extends GrcmanagerIntegrationTestCase
         LicenseInventory::save('Microsoft', '', 0);
         $this->assertSame([], SoftwareLicenseCompliance::expiringEverywhere(self::TODAY));
     }
+
+    /** Issue #834 : personnes affectées à une licence, comptées sous GLPI 12 seulement. */
+    public function testLicencesAssignedToPeople(): void
+    {
+        global $DB;
+
+        $online = $this->software('Service en ligne', $this->microsoft);
+        $hiddenOnline = $this->software('Service caché', $this->microsoft);
+        $user = $this->createTestUser('Lea', 'Licence834');
+        $deleted = $this->createTestUser('Leo', 'Corbeille834');
+        $DB->update('glpi_users', ['is_deleted' => 1], ['id' => $deleted]);
+        $expired = $this->licence($online, $this->branch, 5, false, '2026-06-30');
+        $unused = $this->licence($online, $this->branch, 5, false, '2026-07-31');
+        $hidden = $this->licence($hiddenOnline, $this->hidden, 5, false, '2026-06-30');
+        $this->assertSame([], $this->mine(), 'Aucune affectation.');
+        foreach ([[$expired, $user], [$expired, $deleted], [$unused, $deleted], [$hidden, $user]] as [$licence, $id]) {
+            $DB->insert('glpi_softwarelicenses_users', ['softwarelicenses_id' => $licence, 'users_id' => $id]);
+        }
+
+        $desk = $this->software('Bureau', $this->microsoft);
+        $shared = $this->licence($desk, $this->branch, 1, false);
+        foreach ([$this->computerWith($desk, $this->branch), $this->computerWith($desk, $this->branch, '2.0')] as $pc) {
+            $DB->update('glpi_computers', ['users_id' => $user], ['id' => $pc]);
+        }
+        $DB->insert('glpi_softwarelicenses_users', ['softwarelicenses_id' => $shared, 'users_id' => $user]);
+
+        $header = SoftwareLicenseCompliance::csvRows(self::TODAY)[0];
+        if (!\GlpiPlugin\Grcmanager\Compat\GlpiVersion::isAtLeast12()) {
+            $this->assertSame(
+                [Rules::FINDING_OVERDEPLOYED . ':entity:' . $this->branch . ':' . $desk . ':2/1'],
+                $this->mine(),
+                'GLPI 11 : rien ne change.'
+            );
+            $this->assertCount(12, $header);
+
+            return;
+        }
+        $this->assertCount(13, $header);
+        $this->assertSame(
+            [Rules::FINDING_EXPIRED . ':entity:' . $this->branch . ':' . $online . ':0/5'],
+            $this->mine(),
+            'Une personne avec deux ordinateurs : un poste. Ni la corbeille ni l\'entité cachée.'
+        );
+        $findings = array_values(array_filter(
+            SoftwareLicenseCompliance::findings(self::TODAY),
+            static fn (array $f): bool => $f['licence_id'] === $expired
+        ));
+        $this->assertSame(1, $findings[0]['users']);
+        $detail = SoftwareLicenseCompliance::detail($findings[0]);
+        $this->assertStringStartsWith(SoftwareLicenseCompliance::detail(['users' => 0] + $findings[0]) . ' ', $detail);
+        $this->assertStringNotContainsString('Licence834', $detail, 'Un nombre, jamais un nom.');
+
+        // Troisième appareil, d'une autre personne : deux postes pour un seul licencié.
+        $this->computerWith($desk, $this->branch, '3.0');
+        $DB->update('glpi_computers', ['users_id' => 2], ['id' => $DB->request([
+            'SELECT' => ['MAX' => 'id AS id'], 'FROM' => 'glpi_computers',
+        ])->current()['id']]);
+        $this->assertContains(
+            Rules::FINDING_OVERDEPLOYED . ':entity:' . $this->branch . ':' . $desk . ':3/1',
+            $this->mine()
+        );
+        $over = array_values(array_filter(
+            SoftwareLicenseCompliance::findings(self::TODAY),
+            static fn (array $f): bool => $f['software_id'] === $desk
+        ));
+        $this->assertSame([2, 1], [$over[0]['needed'], $over[0]['users']]);
+        $this->assertNotSame(
+            SoftwareLicenseCompliance::detail(['users' => 0] + $over[0]),
+            SoftwareLicenseCompliance::detail($over[0])
+        );
+    }
 }

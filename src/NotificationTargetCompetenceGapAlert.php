@@ -27,12 +27,14 @@ use Session;
 /**
  * Issue #774, lot 3 : écarts de compétence sans formation planifiée (CompetenceGapAlert::runAlerts()),
  * envoyés au responsable de la préparation à la certification et, au choix, au groupe RSSI ou au
- * responsable hiérarchique de chaque personne (cible proposée, jamais cochée par défaut).
+ * responsable hiérarchique de chaque personne, ou au responsable de chaque compétence (issue #834) :
+ * ces deux cibles sont proposées, jamais cochées par défaut.
  *
  * L'alerte cite des personnes de plusieurs entités : chaque destinataire reçoit son propre contenu,
  * limité aux écarts qu'il peut lire (CompetenceGapAlert::visibleGaps(), issue #1557), quelle que soit
- * la cible. validateSendTo() écarte celui qui n'a rien à lire. Un responsable hiérarchique qui n'est
- * destinataire qu'à ce titre ne reçoit que les écarts de ses collaborateurs.
+ * la cible. validateSendTo() écarte celui qui n'a rien à lire. Un responsable hiérarchique ou de
+ * compétence qui n'est destinataire qu'à ce titre ne reçoit que les écarts de ses collaborateurs ou de
+ * ses compétences (les deux s'il est l'un et l'autre).
  */
 class NotificationTargetCompetenceGapAlert extends NotificationTarget
 {
@@ -41,9 +43,24 @@ class NotificationTargetCompetenceGapAlert extends NotificationTarget
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_CISO_GROUP = 1836;
     public const TARGET_SUPERVISOR = 1837;
+    public const TARGET_COMPETENCE_OWNER = 1838;
 
-    /** @var array<int, true> destinataires au seul titre de responsable hiérarchique */
-    private array $supervisorsOnly = [];
+    /** Cibles qui ne donnent qu'une part de l'alerte. */
+    private const SHARES = [
+        self::TARGET_SUPERVISOR       => CompetenceGapAlert::SHARE_REPORTS,
+        self::TARGET_COMPETENCE_OWNER => CompetenceGapAlert::SHARE_COMPETENCES,
+    ];
+
+    /** @var array<int, list<string>> destinataires d'une part seulement => leurs parts (SHARE_*) */
+    private array $shares = [];
+
+    /** Nouvelle notification du même envoi : les parts de la précédente ne valent plus. */
+    #[Override]
+    public function clearAddressesList()
+    {
+        parent::clearAddressesList();
+        $this->shares = [];
+    }
 
     #[Override]
     public function getEvents()
@@ -59,6 +76,7 @@ class NotificationTargetCompetenceGapAlert extends NotificationTarget
         $this->addTarget(Notification::ITEM_USER, __('Owner of the certification readiness', 'grcmanager'));
         $this->addTarget(self::TARGET_CISO_GROUP, \GlpiPlugin\Grcmanager\CisoGroupWording::notificationTarget());
         $this->addTarget(self::TARGET_SUPERVISOR, __('Line manager of the person', 'grcmanager'));
+        $this->addTarget(self::TARGET_COMPETENCE_OWNER, __('Owner of the competence', 'grcmanager'));
     }
 
     /**
@@ -85,48 +103,64 @@ class NotificationTargetCompetenceGapAlert extends NotificationTarget
         if ((int) ($data['items_id'] ?? 0) === self::TARGET_CISO_GROUP && $groupsId > 0) {
             $this->addForGroup(0, $groupsId);
         }
-        if ((int) ($data['items_id'] ?? 0) === self::TARGET_SUPERVISOR && $this->obj instanceof CompetenceGapAlert) {
-            $this->addSupervisors($this->obj, (int) ($data['notifications_id'] ?? 0), $options);
+        $target = (int) ($data['items_id'] ?? 0);
+        if (isset(self::SHARES[$target]) && $this->obj instanceof CompetenceGapAlert) {
+            $this->addShareOwners($this->obj, $target, (int) ($data['notifications_id'] ?? 0), $options);
         }
     }
 
     /**
-     * Responsables hiérarchiques des personnes en écart. GLPI envoie dès la première cible qui retient
-     * une personne : celles que les autres cibles de la notification retiennent aussi sont cherchées
-     * d'abord, pour qu'elles reçoivent toute leur part et pas seulement celle de leurs collaborateurs.
+     * Responsables hiérarchiques des personnes en écart, ou responsables des compétences. GLPI envoie dès
+     * la première cible qui retient une personne : celles que les autres cibles de la notification
+     * retiennent aussi sont cherchées d'abord, pour qu'elles reçoivent toute leur part ; une personne
+     * retenue par les deux cibles limitées reçoit la réunion des deux parts.
      *
      * @param array<string, mixed> $options
      */
-    private function addSupervisors(CompetenceGapAlert $alert, int $notificationsId, $options): void
+    private function addShareOwners(CompetenceGapAlert $alert, int $target, int $notificationsId, $options): void
     {
         global $DB;
 
         $others = clone $this;
         $others->clearAddressesList();
+        $limited = [$target];
         if ($notificationsId > 0) {
             foreach (
                 $DB->request([
                     'FROM'  => NotificationTarget::getTable(),
-                    'WHERE' => [
-                        'notifications_id' => $notificationsId,
-                        'NOT'              => [
-                            'items_id' => self::TARGET_SUPERVISOR,
-                            'type'     => Notification::USER_TYPE,
-                        ],
-                    ],
-                ]) as $target
+                    'WHERE' => ['notifications_id' => $notificationsId],
+                ]) as $row
             ) {
-                $others->addForTarget($target, $options);
+                if ((int) $row['type'] === Notification::USER_TYPE && isset(self::SHARES[(int) $row['items_id']])) {
+                    $limited[] = (int) $row['items_id'];
+                } else {
+                    $others->addForTarget($row, $options);
+                }
             }
         }
         $full = array_map('intval', array_column($others->getTargets(), 'users_id'));
-        $supervisors = CompetenceGapAlert::supervisors(array_column($alert->gaps(), 'person'));
-        foreach (array_unique($supervisors) as $usersId) {
-            if (!in_array($usersId, $full, true)) {
-                $this->supervisorsOnly[$usersId] = true;
+        $this->shares = [];
+        foreach (array_unique($limited) as $limitedTarget) {
+            foreach (self::shareOwners($alert, $limitedTarget) as $usersId) {
+                if (!in_array($usersId, $full, true)) {
+                    $this->shares[$usersId][] = self::SHARES[$limitedTarget];
+                }
             }
+        }
+        foreach (self::shareOwners($alert, $target) as $usersId) {
             $this->addToRecipientsList(['users_id' => $usersId] + NotificationSupport::userInfo($usersId));
         }
+    }
+
+    /** @return list<int> */
+    private static function shareOwners(CompetenceGapAlert $alert, int $target): array
+    {
+        $gaps = $alert->gaps();
+        $owners = $target === self::TARGET_SUPERVISOR
+            ? CompetenceGapAlert::supervisors(array_column($gaps, 'person'))
+            : Competence::ownersFor(array_column($gaps, 'competence_id'));
+
+        return array_values(array_unique(array_filter($owners)));
     }
 
     #[Override]
@@ -136,7 +170,7 @@ class NotificationTargetCompetenceGapAlert extends NotificationTarget
         $usersId = (int) ($infos['users_id'] ?? 0);
         if (
             !$this->obj instanceof CompetenceGapAlert
-            || $this->obj->visibleGaps($usersId, isset($this->supervisorsOnly[$usersId])) === []
+            || $this->obj->visibleGaps($usersId, $this->shares[$usersId] ?? []) === []
         ) {
             return false;
         }
@@ -154,8 +188,8 @@ class NotificationTargetCompetenceGapAlert extends NotificationTarget
         $alert = $this->obj;
         // Sans destinataire (aperçu du modèle) : la part de la personne connectée.
         $usersId = (int) ($options['additionnaloption']['users_id'] ?? 0) ?: (int) Session::getLoginUserID(false);
-        $reportsOnly = isset($this->supervisorsOnly[$usersId]);
-        $gaps = $alert->visibleGaps($usersId, $reportsOnly);
+        $shares = $this->shares[$usersId] ?? [];
+        $gaps = $alert->visibleGaps($usersId, $shares);
         $competenceIds = array_values(array_unique(array_column($gaps, 'competence_id')));
         $competences = Competence::labelsFor($competenceIds);
         $titles = $alert->visibleTrainings($usersId, $gaps);
@@ -196,7 +230,7 @@ class NotificationTargetCompetenceGapAlert extends NotificationTarget
         $this->data['##competencegaps.action##'] = $events[$event] ?? '';
         $this->data['##competencegaps.gaps##']   = implode("\n", $lines);
         $this->data['##competencegaps.count##']  = (string) count($gaps);
-        $this->data['##competencegaps.total##']  = (string) $alert->visibleTotal($usersId, $reportsOnly);
+        $this->data['##competencegaps.total##']  = (string) $alert->visibleTotal($usersId, $shares);
         $this->data['##competencegaps.url##']    = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/')
             . '/plugins/grcmanager/front/ismsfunction.php';
 

@@ -566,6 +566,17 @@ final class BusinessProcessTest extends GrcmanagerIntegrationTestCase
         $names = array_column(BusinessProcessRecovery::programme('2026-11-20')['rows'], 'name');
         $this->assertContains('Commandes DEMO', $names);
 
+        // Issue #834 : le même programme en CSV, une ligne par processus lisible.
+        $programme = BusinessProcessRecovery::programme('2026-11-20');
+        $lines = BusinessProcessRecovery::programmeCsvRows($programme);
+        $this->assertCount(count($programme['rows']) + 1, $lines);
+        $this->assertSame([count($lines[0])], array_values(array_unique(array_map('count', $lines))));
+        $this->assertSame(['2023', '2024', '2025', '2026'], array_slice($lines[0], 1, 4));
+        $line = array_values(array_filter($lines, static fn (array $l): bool => $l[0] === 'Commandes DEMO'))[0];
+        $results = BusinessProcessRecovery::resultLabels();
+        $this->assertSame([$results['failed'][2], $results['failed'][2], '3'], [$line[4], $line[9], $line[10]]);
+        $this->assertSame(BusinessProcessRecovery::formatMinutes(180), $line[8]);
+
         // Type changé dans la salle de crise, refusé après validation du bilan.
         $this->assertTrue($exercise->setExerciseType('functional'));
         $exercise->getFromDB($exerciseId);

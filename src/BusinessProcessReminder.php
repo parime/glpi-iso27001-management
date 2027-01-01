@@ -119,9 +119,10 @@ final class BusinessProcessReminder
     }
 
     /**
-     * Dernier test de reprise de chaque processus (date et temps mesuré), en une requête.
+     * Dernier test de reprise de chaque processus (date, temps et perte de données mesurés), en une
+     * requête.
      *
-     * @return array<int, array{test_date: string, measured_minutes: int}>
+     * @return array<int, array{test_date: string, measured_minutes: int, measured_rpo_minutes: int|null}>
      */
     public static function lastTests(): array
     {
@@ -130,7 +131,10 @@ final class BusinessProcessReminder
         $latest = [];
         foreach (
             $DB->request([
-                'SELECT' => ['id', 'plugin_grcmanager_businessprocesses_id', 'test_date', 'measured_minutes'],
+                'SELECT' => [
+                    'id', 'plugin_grcmanager_businessprocesses_id', 'test_date', 'measured_minutes',
+                    'measured_rpo_minutes',
+                ],
                 'FROM'   => BusinessProcessRecovery::getTable(),
                 'ORDER'  => ['test_date DESC', 'id DESC'],
             ]) as $row
@@ -138,6 +142,7 @@ final class BusinessProcessReminder
             $latest[(int) $row['plugin_grcmanager_businessprocesses_id']] ??= [
                 'test_date'        => (string) $row['test_date'],
                 'measured_minutes' => (int) $row['measured_minutes'],
+                'measured_rpo_minutes' => RecoveryExerciseRules::sanitizeRpoMinutes($row['measured_rpo_minutes']),
             ];
         }
 
@@ -227,13 +232,13 @@ final class BusinessProcessReminder
 
     /**
      * Indicateurs du tableau de bord, sur les processus des entités de la personne : sans BIA ou
-     * BIA à revoir dépassée, et dernier test de reprise au-delà du RTO.
+     * BIA à revoir dépassée, et dernier test de reprise au-delà du RTO, ou du RPO (issue #834).
      *
-     * @return array{bia_due: int, recovery_above_rto: int}
+     * @return array{bia_due: int, recovery_above_rto: int, recovery_above_rpo: int}
      */
     public static function dashboardCounts(string $today): array
     {
-        $counts = ['bia_due' => 0, 'recovery_above_rto' => 0];
+        $counts = ['bia_due' => 0, 'recovery_above_rto' => 0, 'recovery_above_rpo' => 0];
         if (!BusinessProcess::canView()) {
             return $counts;
         }
@@ -251,6 +256,12 @@ final class BusinessProcessReminder
                 && RecoveryStrategyRules::exceedsRto((int) $row['rto_hours'], $last['measured_minutes'])
             ) {
                 $counts['recovery_above_rto']++;
+            }
+            if (
+                $last !== null
+                && RecoveryExerciseRules::exceedsRpo((int) $row['rpo_hours'], $last['measured_rpo_minutes'])
+            ) {
+                $counts['recovery_above_rpo']++;
             }
         }
 
