@@ -39,6 +39,15 @@ final class ColumnLimitsTest extends TestCase
         $this->assertSame($expected, ColumnLimits::fits($type, $value));
     }
 
+    public function testLastTimestampDependsOnTheServer(): void
+    {
+        $value = '2099-01-01 08:00:00';
+        $this->assertTrue(ColumnLimits::fits('timestamp', $value, '11.8.2-MariaDB-ubu2404'));
+        $this->assertFalse(ColumnLimits::fits('timestamp', $value, '10.11.6-MariaDB'));
+        $this->assertFalse(ColumnLimits::fits('timestamp', $value, '12.0.1'));
+        $this->assertFalse(ColumnLimits::fits('timestamp', '2106-03-01 08:00:00', '11.8.2-MariaDB'));
+    }
+
     /** @return iterable<array{bool, string, string}> */
     public static function values(): iterable
     {

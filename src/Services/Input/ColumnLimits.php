@@ -26,6 +26,10 @@ final class ColumnLimits
 {
     private const INTEGER_BITS = ['tinyint' => 8, 'smallint' => 16, 'mediumint' => 24, 'int' => 32, 'bigint' => 64];
 
+    /** Dernière année entière d'un « timestamp » : 2038 sur MySQL, 2106 depuis MariaDB 11.5. */
+    private const LAST_YEAR = 2037;
+    private const LAST_YEAR_MARIADB = 2105;
+
     /** Nombre de caractères d'une colonne de texte court ; null pour les autres types. */
     public static function textLength(string $type): ?int
     {
@@ -35,8 +39,10 @@ final class ColumnLimits
     /**
      * La valeur tient-elle dans cette colonne de nombre ou de date ? Vrai pour les autres types, et pour
      * une valeur vide ou qui n'est pas un nombre : GLPI la traite lui-même.
+     *
+     * @param string $server version annoncée par la base (« 11.8.2-MariaDB », « 8.0.40 »)
      */
-    public static function fits(string $type, string $value): bool
+    public static function fits(string $type, string $value, string $server = ''): bool
     {
         $value = trim($value);
         if ($value === '' || $value === 'NULL') {
@@ -47,7 +53,7 @@ final class ColumnLimits
         return match (true) {
             isset(self::INTEGER_BITS[$name])                    => self::integerFits($name, $type, $value),
             $name === 'decimal'                                 => self::decimalFits($type, $value),
-            in_array($name, ['date', 'datetime', 'timestamp'], true) => self::dateFits($name, $value),
+            in_array($name, ['date', 'datetime', 'timestamp'], true) => self::dateFits($name, $value, $server),
             default                                             => true,
         };
     }
@@ -76,7 +82,7 @@ final class ColumnLimits
         return abs(round((float) $value, (int) $m[2])) < 10 ** ((int) $m[1] - (int) $m[2]);
     }
 
-    private static function dateFits(string $name, string $value): bool
+    private static function dateFits(string $name, string $value, string $server): bool
     {
         // Année sur quatre chiffres : un « 20270 » saisi au clavier passe les champs de date du navigateur.
         if (preg_match('/^(\d+)-(\d{1,2})-(\d{1,2})(?:[ T]|$)/', $value, $m) !== 1) {
@@ -85,7 +91,13 @@ final class ColumnLimits
         $year = (int) $m[1];
         $valid = strlen($m[1]) === 4 && checkdate((int) $m[2], (int) $m[3], $year);
 
-        // « timestamp » s'arrête au 19 janvier 2038 et commence en 1970.
-        return $valid && ($name !== 'timestamp' || ($year >= 1971 && $year <= 2037));
+        return $valid && ($name !== 'timestamp' || ($year >= 1971 && $year <= self::lastTimestampYear($server)));
+    }
+
+    private static function lastTimestampYear(string $server): int
+    {
+        $mariadb = stripos($server, 'mariadb') !== false && version_compare($server, '11.5', '>=');
+
+        return $mariadb ? self::LAST_YEAR_MARIADB : self::LAST_YEAR;
     }
 }

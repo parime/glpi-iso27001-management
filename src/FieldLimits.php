@@ -141,7 +141,7 @@ final class FieldLimits
                     $item->input[$field] = mb_substr((string) $value, 0, $length);
                     self::warn($item, $field, $length);
                 }
-            } elseif (!ColumnLimits::fits($type, (string) $value)) {
+            } elseif (!ColumnLimits::fits($type, (string) $value, self::server($type))) {
                 unset($item->input[$field]);
                 $refused[] = self::label($item, $field);
             }
@@ -154,6 +154,16 @@ final class FieldLimits
             implode(', ', $refused)
         )), false, ERROR);
         $item->input = false;
+    }
+
+    /** Version de la base, lue une seule fois et seulement pour une colonne dont les bornes en dépendent. */
+    private static function server(string $type): string
+    {
+        global $DB;
+
+        static $version = null;
+
+        return $type === 'timestamp' ? $version ??= (string) $DB->getVersion() : '';
     }
 
     private static function warn(CommonDBTM $item, string $field, int $length): void
