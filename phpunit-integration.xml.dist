@@ -15,7 +15,7 @@
             <directory>tests/InstallCycle</directory>
         </testsuite>
     </testsuites>
-    <!-- Périmètre de la couverture (rapport clover du job « Installation reelle sur GLPI (Docker) »,
+    <!-- Périmètre de la couverture (rapport clover du job « GLPI 11 - integration, installation et PHPStan »,
          transmis à SonarQube Cloud) : même code que sonar.sources, hors front/ (pages HTTP). -->
     <source>
         <include>

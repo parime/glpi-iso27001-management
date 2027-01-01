@@ -33,7 +33,8 @@ rubrique sont réunis par une barre d'onglets. Les incidents de sécurité sont 
 
 ### Étape 2 : Créer un risque dans le registre générique
 
-Depuis **GRC & Conformité > Risques**, la liste est vide tant qu'aucun risque n'a été créé.
+Depuis **GRC & Conformité > Risques**, la liste est vide tant qu'aucun risque n'a été créé. Un
+encadré propose alors de choisir des **risques types**, de créer un risque ou d'importer un fichier CSV.
 
 ![Registre de risques vide](screenshots/tutorial/03-risk-list-empty.png)
 
@@ -48,7 +49,7 @@ calculés automatiquement à partir de la probabilité et de l'impact, selon la 
 
 ![Risque enregistré avec niveau et score calculés](screenshots/tutorial/05-risk-created-level.png)
 
-Le propriétaire du risque peut ensuite fixer une décision de traitement (accepter/mitiger/
+Le propriétaire du risque peut ensuite fixer une décision de traitement (accepter/réduire/
 transférer/éviter) accompagnée d'une justification.
 
 ![Décision de traitement et justification avant enregistrement](screenshots/tutorial/06-risk-treatment-filled.png)
@@ -56,7 +57,8 @@ transférer/éviter) accompagnée d'une justification.
 ![Décision de traitement enregistrée](screenshots/tutorial/07-risk-treatment-saved.png)
 
 La liste affiche ensuite chaque risque avec des badges colorés pour la catégorie, le niveau de
-risque, l'impact et le traitement.
+risque, l'impact et le traitement. Au-dessus, des vues toutes prêtes montrent d'un clic les risques **à
+traiter en premier**, **en attente de revue** ou les vôtres.
 
 ![Registre de risques avec badges colorés](screenshots/tutorial/08-risk-list-with-badges.png)
 
@@ -273,7 +275,7 @@ Comme pour le registre générique, le niveau de risque et le score sont calcul�
 
 ![Risque fournisseur enregistré avec niveau calculé](screenshots/tutorial/30-supplierrisk-created-level.png)
 
-Le même cycle de décision de traitement (accepter/mitiger/transférer/éviter) et de justification
+Le même cycle de décision de traitement (accepter/réduire/transférer/éviter) et de justification
 que le registre générique s'applique ensuite.
 
 ![Décision de traitement et justification avant enregistrement](screenshots/tutorial/31-supplierrisk-treatment-filled.png)
@@ -548,7 +550,7 @@ chaque risque appartient à une entité : un utilisateur limité à Filiale Nord
 de Filiale Nord. Pour qu'une filiale tienne sa propre Déclaration d'Applicabilité :
 
 1. Choisissez l'entité Filiale Nord dans le sélecteur d'entité de GLPI.
-2. Ouvrez Conformité > Contrôles Annexe A : l'encadré indique « Filiale Nord suit la SoA de Entité
+2. Ouvrez GRC & Conformité > Mesures de sécurité (SoA) : l'encadré indique « Filiale Nord suit la SoA de Entité
    racine ». Cliquez sur **Créer la SoA de cette entité** et confirmez.
 3. Les 93 mesures de Filiale Nord reprennent l'applicabilité et les justifications de la SoA commune ;
    revoyez-les une à une, puis demandez l'approbation de la direction comme pour la SoA commune.
@@ -2712,7 +2714,7 @@ applications à ne pas utiliser. La fiche de la mesure A.5.23 reprend ces chiffr
 Un auditeur demande souvent si le plan de traitement des risques avance comme prévu (articles 6.1.3
 et 8.3). L'onglet **Trajectoire projetée** de chaque risque y répond d'un coup d'œil :
 
-1. Sur la fiche du risque, choisissez le traitement **Mitiger** ou **Transférer**, renseignez la
+1. Sur la fiche du risque, choisissez le traitement **Réduire** ou **Transférer**, renseignez la
    **probabilité résiduelle** et l'**impact résiduel** (le niveau visé une fois le traitement
    terminé), puis ajoutez les actions du plan de traitement, chacune avec une **échéance**.
 2. Ouvrez l'onglet **Trajectoire projetée**. La courbe en pointillés bleus part du niveau actuel et
@@ -2725,7 +2727,7 @@ et 8.3). L'onglet **Trajectoire projetée** de chaque risque y répond d'un coup
    attendu ensuite.
 
 Une action sans échéance est signalée : la courbe prévue n'atteint pas le niveau visé tant qu'elle
-n'en a pas. Pour une vue d'ensemble, la **Cartographie des risques** affiche en bas la carte
+n'en a pas. Pour une vue d'ensemble, la **Carte des risques** affiche en bas la carte
 **Trajectoire projetée du registre** : la somme des scores des risques en traitement, prévue et
 réelle, puis la liste des risques avec l'état de leur plan, les retards en premier. Tout est en
 lecture seule : rien n'est modifié automatiquement.
@@ -3014,7 +3016,7 @@ session.
 | Risques fournisseurs | GRC > Risques | Gestion > Sécurité des fournisseurs (et onglet **Sécurité** de la fiche du fournisseur) |
 | Modèles de questionnaire fournisseur | lien de la page des risques fournisseurs | Gestion > Sécurité des fournisseurs |
 | Registre d'informations DORA | GRC > Conformité | Gestion > Sécurité des fournisseurs, si DORA est activé |
-| Cartographie des risques, catalogue de risques types | hors menu (liens de la liste des risques) | GRC > Risques, onglets |
+| Carte des risques, catalogue de risques types | hors menu (liens de la liste des risques) | GRC > Risques, onglets |
 | Import et export des risques | Outils | GRC > Risques, onglet **Import et export** |
 | Applications approuvées | GRC > Risques | GRC > Politiques et procédures |
 | Cadrage de la SoA, mesures bloquées, tests d'efficacité | GRC > Conformité | GRC > Mesures de sécurité (SoA) |
@@ -8081,7 +8083,8 @@ Security incidents are in the **Assistance** menu.
 
 ### Step 2: Create a risk in the generic register
 
-From **GRC & Conformité > Risques**, the list is empty until a risk has been created.
+From **GRC & Conformité > Risques**, the list is empty until a risk has been created. A box
+then offers to choose **typical risks**, to create a risk or to import a CSV file.
 
 ![Empty risk register](screenshots/tutorial/03-risk-list-empty.png)
 
@@ -8103,7 +8106,8 @@ a justification.
 ![Saved treatment decision](screenshots/tutorial/07-risk-treatment-saved.png)
 
 The list then shows every risk with colored badges for category, risk level, impact and
-treatment.
+treatment. Above it, ready-made views show in one click the risks **to treat first**, **pending
+review** or your own.
 
 ![Risk register with colored badges](screenshots/tutorial/08-risk-list-with-badges.png)
 

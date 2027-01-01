@@ -228,6 +228,11 @@ CONTRAST_SCOPE += ['main#page:has(.grcmanager-assistance) :is(.container-fluid, 
 HEADING_PAGES += [page for page in ASSISTANCE_PAGES if page not in HEADING_PAGES]
 
 
+# Tranche i sur n des pages (BROWSER_SHARD=i/n), lancées en parallèle par la CI : réunies, les tranches
+# couvrent toutes les pages, une seule fois.
+SHARD, SHARDS = (int(v) for v in os.environ.get('BROWSER_SHARD', '1/1').split('/'))
+PAGES = PAGES[SHARD - 1::SHARDS]
+
 BASELINE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'a11y-baseline.json')
 RATCHET_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
 RATCHET_RUN = """async ([core, tags]) => {
