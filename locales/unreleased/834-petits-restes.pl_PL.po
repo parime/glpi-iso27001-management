@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Can receive the gaps on this competence that have no planned training: add the recipient \"Owner of the competence\" to the \"Competence gaps without planned training\" notification. Without an owner, they go to the owner of the certification readiness, or else to the owner of the target audit."
+msgstr "Może otrzymywać luki dotyczące tej kompetencji, dla których nie zaplanowano szkolenia: dodaj odbiorcę „Właściciel kompetencji” do powiadomienia „Luki kompetencyjne bez zaplanowanego szkolenia”. Bez właściciela trafiają do osoby odpowiedzialnej za przygotowanie do certyfikacji, a w razie jej braku do osoby odpowiedzialnej za audyt docelowy."
+
+msgid "Owner of the competence"
+msgstr "Właściciel kompetencji"
+
+#, php-format
+msgid "Seats needed: %1$d. Users assigned to these licenses: %2$d; all the devices of one of them count for one seat."
+msgstr "Potrzebne stanowiska: %1$d. Użytkownicy przypisani do tych licencji: %2$d; wszystkie urządzenia jednego z nich liczą się jako jedno stanowisko."
+
+#, php-format
+msgid "Users assigned to this license: %d."
+msgstr "Użytkownicy przypisani do tej licencji: %d."
+
+msgid "Users assigned"
+msgstr "Przypisani użytkownicy"
+
+msgid "Measured recovery time"
+msgstr "Zmierzony czas odtworzenia"
+
+msgid "Business processes whose last recovery test exceeded the RPO"
+msgstr "Procesy biznesowe, których ostatni test odtworzenia przekroczył RPO"

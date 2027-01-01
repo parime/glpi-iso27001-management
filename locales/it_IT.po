@@ -22995,13 +22995,6 @@ msgstr ""
 msgid "More installations than licensed seats"
 msgstr "Più installazioni che postazioni con licenza"
 
-msgid ""
-"More assets have the software than the valid licenses allow. An unlimited "
-"license (number 0 or less) covers everything."
-msgstr ""
-"Più asset hanno il software di quanto consentano le licenze valide. Una "
-"licenza illimitata (numero 0 o inferiore) copre tutto."
-
 msgid "Expired license still in use"
 msgstr "Licenza scaduta ancora in uso"
 

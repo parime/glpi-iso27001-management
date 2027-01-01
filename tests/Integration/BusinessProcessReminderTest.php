@@ -361,7 +361,21 @@ final class BusinessProcessReminderTest extends GrcmanagerIntegrationTestCase
             'test_date' => date('Y-m-d'), 'measured_minutes' => 300,
         ]);
 
+        // Issue #834 : perte de données au-delà du RPO ; une perte non mesurée ne compte pas.
+        $DB->update(BusinessProcess::getTable(), ['rpo_hours' => 1], ['id' => [$slow->getID(), $hiddenSlow->getID()]]);
+        $measured = ['plugin_grcmanager_businessprocesses_id' => $slow->getID(), 'test_date' => date('Y-m-d')];
+        $this->assertSame(
+            $before['recovery_above_rpo'],
+            BusinessProcessReminder::dashboardCounts(date('Y-m-d'))['recovery_above_rpo']
+        );
+        $DB->update(BusinessProcessRecovery::getTable(), ['measured_rpo_minutes' => 90], $measured);
+
         $counts = BusinessProcessReminder::dashboardCounts(date('Y-m-d'));
+        $this->assertSame($before['recovery_above_rpo'] + 1, $counts['recovery_above_rpo']);
+        $this->assertSame(
+            $counts['recovery_above_rpo'],
+            SecuredDashboardCards::businessProcessesRecoveryAboveRpoCount()['number']
+        );
         $this->assertSame($before['bia_due'] + 3, $counts['bia_due']);
         $this->assertSame($before['recovery_above_rto'] + 2, $counts['recovery_above_rto']);
 
@@ -388,9 +402,10 @@ final class BusinessProcessReminderTest extends GrcmanagerIntegrationTestCase
         $_SESSION['glpiactiveprofile'][BusinessProcess::RIGHTNAME] = 0;
         try {
             $this->assertSame(
-                ['bia_due' => 0, 'recovery_above_rto' => 0],
+                ['bia_due' => 0, 'recovery_above_rto' => 0, 'recovery_above_rpo' => 0],
                 BusinessProcessReminder::dashboardCounts(date('Y-m-d'))
             );
+            $this->assertFalse(SecuredDashboardCards::canShow('businessProcessesRecoveryAboveRpoCount'));
             $card = SecuredDashboardCards::businessProcessesRecoveryAboveRtoCount();
             $this->assertSame(0, $card['number']);
             $this->assertArrayNotHasKey('url', $card);
